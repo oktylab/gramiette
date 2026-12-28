@@ -1,0 +1,191 @@
+/* First run: a line of progress, one question, its answers, one button that never moves. */
+.su-app {
+  padding: calc(var(--sat) + 10px) calc(var(--pad) + var(--sar)) 0 calc(var(--pad) + var(--sal));
+  max-width: 520px;
+  margin: 0 auto;
+}
+.su {
+  min-height: calc(100dvh - var(--sat) - 10px);
+  display: flex;
+  flex-direction: column;
+}
+.su-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  /* large text needs its words more than the dots their width */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  min-height: 48px;
+  background: var(--bg);
+}
+.su-top > :first-child {
+  justify-self: start;
+  margin-inline-start: -8px;
+}
+.su-top > :last-child {
+  justify-self: end;
+  margin-inline-end: -12px;
+}
+.su-dots {
+  display: flex;
+  gap: 5px;
+}
+.su-dots i {
+  flex: 0 1 22px;
+  width: 22px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  transition: background var(--med) var(--ease);
+}
+.su-dots i.on {
+  background: var(--label);
+}
+
+.su-body {
+  flex: 1;
+  padding: 24px 0 28px;
+  animation: suin var(--med) var(--ease);
+}
+@keyframes suin {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * 28px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.su-step {
+  display: grid;
+  gap: 24px;
+}
+.su-step h1 {
+  font-size: 1.875rem;
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.032em;
+}
+.su-step .card {
+  margin-bottom: 0;
+}
+.su-mark {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 9vh 0 5vh;
+  text-align: center;
+}
+
+.su-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 20px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  text-align: start;
+  font-size: 1.0625rem;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  transition:
+    transform var(--med) var(--spring),
+    box-shadow var(--fast);
+}
+.su-choice .icn {
+  font-size: 1.375rem;
+  opacity: 0;
+  transition: opacity var(--fast);
+}
+.su-choice[aria-checked='true'] {
+  box-shadow: inset 0 0 0 2px var(--label);
+}
+.su-choice[aria-checked='true'] .icn {
+  opacity: 1;
+}
+
+.su-line {
+  --low: var(--surface-2);
+  --tile: var(--surface-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  min-height: 68px;
+  padding: 12px 20px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  font-size: 1.0625rem;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+}
+.su-line.wide {
+  display: grid;
+  justify-content: stretch;
+  padding: 14px 20px 16px;
+}
+/* nothing chosen yet: no pill under the first one */
+.su-line.none .seg::before {
+  opacity: 0;
+}
+/* beside its name, or across the card when the name needs the line */
+.su-line:has(.stp) > span {
+  flex: 999 0 auto;
+}
+.su-line .stp {
+  flex: 1 0 150px;
+}
+@media (max-height: 700px) {
+  .su-choice,
+  .su-line {
+    min-height: 56px;
+  }
+  .su-choice {
+    padding-block: 10px;
+  }
+}
+
+.su-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: grid;
+  gap: 4px;
+  padding: 10px 0 calc(16px + var(--sab));
+  background: var(--bg);
+}
+
+/* a phone on its side: the question left, the answers right */
+@media (min-width: 640px) and (max-height: 480px) {
+  .su-app {
+    max-width: 860px;
+  }
+  .su-body {
+    padding: 10px 0 14px;
+  }
+  .su-step {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .su-mark {
+    padding: 0;
+    align-content: center;
+  }
+  .su-foot {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 840px) and (min-height: 600px) {
+  .su {
+    min-height: min(760px, calc(100dvh - 40px));
+  }
+  .su-app {
+    padding-top: max(24px, calc(50dvh - 400px));
+  }
+}

@@ -1,0 +1,433 @@
+/* What a person taps, writes in or slides. `--tile` and `--low` are the greys of a control on what it stands on
+   (surfaces.css): a tile goes one step further on a card inside a sheet, a low one does not. */
+:root {
+  --low: var(--surface);
+  --tile: var(--surface);
+}
+
+/* a small control is as tall to the finger as a large one: `--reach` is how far its touch goes beyond it */
+.chip,
+.btn.sm,
+.btn.xs,
+.info-b,
+.iconbtn,
+.switch {
+  position: relative;
+}
+.chip::after,
+.btn.sm::after,
+.btn.xs::after,
+.info-b::before,
+.iconbtn::before,
+.switch::before {
+  position: absolute;
+  inset: var(--reach);
+  content: '';
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: var(--btn);
+  color: var(--label);
+  text-align: center;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.012em;
+  transition:
+    background var(--fast),
+    opacity var(--fast),
+    transform var(--med) var(--spring);
+}
+.btn .icn {
+  font-size: 1.25rem;
+}
+.btn.plain {
+  font-weight: 550;
+  background: none;
+}
+.btn.plain.dim {
+  color: var(--label-2);
+}
+.btn.danger {
+  color: var(--on-red);
+  background: var(--red-t);
+}
+.btn.sm {
+  --reach: -5px 0;
+  gap: 6px;
+  min-height: 40px;
+  width: auto;
+  padding: 8px 16px;
+  font-size: 0.9375rem;
+}
+.btn.sm .icn {
+  font-size: 1.0625rem;
+}
+.btn.xs {
+  --reach: -5px 0;
+  gap: 5px;
+  min-height: 34px;
+  width: auto;
+  padding: 5px 12px;
+  font-size: 0.875rem;
+}
+.btn:disabled {
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.iconbtn {
+  --reach: -4px;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--label);
+  font-size: 1.25rem;
+  transition:
+    background var(--fast),
+    transform var(--med) var(--spring);
+}
+.iconbtn.sm {
+  --reach: -8px;
+  width: 32px;
+  height: 32px;
+  font-size: 1.0625rem;
+}
+.iconbtn.bare {
+  background: none;
+}
+:is(.card, .sheet) .iconbtn:not(.bare, .primary) {
+  background: var(--surface-2);
+}
+.sheet .sect-b .iconbtn:not(.bare, .primary) {
+  background: var(--surface-3);
+}
+.iconbtn:disabled {
+  opacity: 0.35;
+}
+/* the small "i" that keeps explanations out of the way */
+.info-b {
+  --reach: -13px;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+  font-size: 1.125rem;
+  color: var(--label-3);
+}
+
+/* a line of chips goes past the edges of what it stands in, `--edge` on both sides */
+.chips {
+  --edge: var(--pad);
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--edge));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+}
+.card .chips {
+  --edge: 18px;
+}
+.sheet .chips {
+  --edge: 20px;
+}
+.chips.wrap {
+  margin-inline: 0;
+  padding-inline: 0;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.chips,
+.seg {
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar,
+.seg::-webkit-scrollbar {
+  display: none;
+}
+
+/* a date looks like a chip; the field of the browser lies over it, unseen */
+.chip,
+.pill-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: 99px;
+  font-size: 0.9375rem;
+}
+.chip {
+  --reach: -5px 0;
+  flex: none;
+  max-width: 100%;
+  background: var(--tile);
+  color: var(--label);
+  transition:
+    transform var(--med) var(--spring),
+    background var(--fast),
+    color var(--fast);
+}
+.pill-date {
+  position: relative;
+  background: var(--low);
+}
+.pill-date input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+/* the one that is chosen, or the one thing to do */
+.btn.primary,
+.iconbtn.primary,
+.chip.on {
+  color: var(--on-acc);
+  background: var(--acc);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  color: var(--label-2);
+}
+
+.lbl {
+  display: block;
+  margin: 0 2px 7px;
+  font-size: 0.875rem;
+  color: var(--label-2);
+}
+.field {
+  min-width: 0;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: var(--r);
+  outline: none;
+  background: var(--tile);
+  color: var(--label);
+  font-size: 1rem;
+  transition: box-shadow var(--fast);
+}
+.field:focus {
+  box-shadow: inset 0 0 0 1.5px var(--label);
+}
+.field::placeholder {
+  color: var(--label-3);
+}
+textarea.field {
+  field-sizing: content;
+  resize: none;
+  min-height: 100px;
+  line-height: 1.45;
+}
+
+/* Some to choose one from. A pill lies under the chosen one and slides to the next: Segmented measures it (--x, --y,
+   --w, --h), and draws it once before it may move. */
+.seg {
+  --track: var(--low);
+  display: flex;
+  min-width: 0;
+  padding: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  isolation: isolate;
+  position: relative;
+  border-radius: 99px;
+  background: var(--track-day, var(--track));
+}
+.sheet .card .seg {
+  --track: var(--bg-el);
+}
+.seg::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: var(--w, 0);
+  height: var(--h, 0);
+  transform: translate(var(--x, 0), var(--y, 0)) scale(var(--grip, 1));
+  border-radius: 99px;
+  background: var(--thumb);
+  box-shadow: var(--thumb-shadow);
+  content: '';
+}
+.seg[data-placed]::before {
+  transition:
+    width var(--med) var(--ease),
+    transform var(--med) var(--ease);
+}
+.seg > button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px clamp(9px, 10vw - 23px, 16px);
+  color: var(--label-2);
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.15;
+  transition: color var(--fast);
+}
+.seg > button.on {
+  color: var(--label);
+}
+/* the four paces: beside each other, or two by two when their words need more room */
+.pace-picks {
+  container-type: inline-size;
+  padding: 10px 12px 4px;
+}
+@container (width < 16rem) {
+  .pace-picks > .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 26px;
+  }
+}
+
+.switch {
+  --reach: -9px;
+  flex: none;
+  width: 50px;
+  height: 30px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  transition: background var(--med) var(--ease);
+}
+.switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  content: '';
+  transition:
+    background var(--fast),
+    width var(--fast),
+    transform var(--med) var(--spring);
+}
+.switch[aria-checked='true'] {
+  background: var(--acc);
+}
+.switch[aria-checked='true']::after {
+  background: var(--on-acc);
+  transform: translateX(20px);
+}
+/* held, the thumb gets wider towards the middle */
+[data-pressed='ink'] > .switch::after {
+  width: 28px;
+}
+[data-pressed='ink'] > .switch[aria-checked='true']::after {
+  transform: translateX(16px);
+}
+.switch:disabled {
+  opacity: 0.4;
+}
+
+/* less, a number to write, more */
+.stp-w {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.stp-l {
+  font-size: 0.875rem;
+  color: var(--label-2);
+}
+.stp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--surface-2);
+}
+.stp > button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  font-size: 1.125rem;
+  touch-action: manipulation;
+  transition: transform var(--med) var(--spring);
+}
+.stp .val {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+}
+.stp .num {
+  field-sizing: content;
+  width: auto;
+  min-width: 44px;
+  max-width: 6ch;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  background: none;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.stp .val i {
+  font-size: 0.875rem;
+  font-style: normal;
+  color: var(--label-2);
+}
+
+/* controls of different kinds on one line are equally high */
+.ctl {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ctl > .chip,
+.ctl > * > .chip {
+  min-height: 48px;
+  padding-inline: 18px;
+}
+.ctl > .seg {
+  max-width: 100%;
+  flex: none;
+}

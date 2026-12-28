@@ -1,0 +1,1117 @@
+{
+ "updated": "2026-12-28",
+ "shared": {
+  "pregnancy": {
+   "en": "Pregnant or breastfeeding: ask your doctor first.",
+   "fr": "Enceinte ou allaitante : demande d’abord au médecin."
+  },
+  "under18": {
+   "en": "Under 18: ask a parent and a doctor first.",
+   "fr": "Avant 18 ans : demande à un parent et à un médecin."
+  },
+  "overDay": {
+   "en": "{name}: {amount} with this dose. The limit is {limit}.",
+   "fr": "{name} : {amount} avec cette dose. Limite : {limit}."
+  },
+  "overOnce": {
+   "en": "{name}: {amount} at once. The limit is {limit}.",
+   "fr": "{name} : {amount} d’un coup. Limite : {limit}."
+  },
+  "folic_acid": {
+   "en": "Folic acid",
+   "fr": "Acide folique"
+  },
+  "retinol": {
+   "en": "Retinol",
+   "fr": "Rétinol"
+  },
+  "nicotinamide": {
+   "en": "Nicotinamide",
+   "fr": "Nicotinamide"
+  },
+  "nicotinic_acid": {
+   "en": "Nicotinic acid",
+   "fr": "Acide nicotinique"
+  }
+ },
+ "items": [
+  {
+   "id": "creatine",
+   "name": {
+    "en": "Creatine",
+    "fr": "Créatine"
+   },
+   "about": {
+    "en": "A bit more strength and lean mass, if you lift.",
+    "fr": "Un peu plus de force et de muscle, avec la musculation."
+   },
+   "grade": "A",
+   "dose": {
+    "min": 3,
+    "max": 5,
+    "unit": "g",
+    "per": "day",
+    "perKg": false
+   },
+   "timing": {
+    "en": "Any time, every day",
+    "fr": "N’importe quand, tous les jours"
+   },
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "Tell your doctor before a kidney blood test.",
+      "fr": "Préviens ton médecin avant une prise de sang des reins."
+     }
+    },
+    {
+     "level": "care",
+     "text": {
+      "en": "Kidney disease: ask your doctor first.",
+      "fr": "Maladie des reins : demande d’abord à ton médecin."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "creatine",
+   "refs": [
+    "kreider2017",
+    "antonio2021",
+    "pashayee2024",
+    "kazeminasab2025",
+    "deminice2016",
+    "desouza2026"
+   ],
+   "match": {
+    "names": [
+     "creatine",
+     "creapure"
+    ],
+    "nutrients": [
+     "creatine"
+    ],
+    "category": "creatine",
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "caffeine",
+   "name": {
+    "en": "Caffeine",
+    "fr": "Caféine"
+   },
+   "about": {
+    "en": "More endurance and a few more reps, but less sleep.",
+    "fr": "Plus d’endurance et de répétitions, mais moins de sommeil."
+   },
+   "grade": "A",
+   "dose": {
+    "min": 2,
+    "max": 3,
+    "unit": "mg",
+    "per": "use",
+    "perKg": true
+   },
+   "timing": {
+    "en": "1 h before training, at least 9 h before bed",
+    "fr": "1 h avant la séance, au moins 9 h avant le coucher"
+   },
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "Heart rhythm trouble or panic attacks: ask first.",
+      "fr": "Trouble du rythme ou crises de panique : demande avant."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "caffeine",
+   "refs": [
+    "guest2021",
+    "liang2026",
+    "gardiner2023",
+    "gardiner2025",
+    "efsa2015caffeine"
+   ],
+   "match": {
+    "names": [
+     "caffeine",
+     "cafeine",
+     "guarana"
+    ],
+    "nutrients": [
+     "caffeine"
+    ],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "protein-powder",
+   "name": {
+    "en": "Protein powder",
+    "fr": "Protéine en poudre"
+   },
+   "about": {
+    "en": "Handy food when your meals fall short.",
+    "fr": "Un aliment pratique quand les repas ne suffisent pas."
+   },
+   "grade": "A",
+   "dose": {
+    "min": 20,
+    "max": 40,
+    "unit": "g",
+    "per": "use",
+    "perKg": false
+   },
+   "timing": {
+    "en": "Any time, before or after training",
+    "fr": "N’importe quand, avant ou après la séance"
+   },
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "Kidney disease: ask your doctor first.",
+      "fr": "Maladie des reins : demande d’abord à ton médecin."
+     }
+    }
+   ],
+   "askInPregnancy": false,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "morton2018",
+    "jager2017",
+    "callegari2026",
+    "casuso2025",
+    "bethencourt2025",
+    "alsaad2026"
+   ],
+   "match": {
+    "names": [
+     "whey",
+     "casein",
+     "caseine",
+     "protein powder",
+     "pea protein",
+     "soy protein",
+     "plant protein",
+     "proteine en poudre",
+     "proteine de pois",
+     "proteine de soja"
+    ],
+    "nutrients": [],
+    "category": "protein",
+    "ingredient": "never"
+   }
+  },
+  {
+   "id": "beta-alanine",
+   "name": {
+    "en": "Beta-alanine",
+    "fr": "Bêta-alanine"
+   },
+   "about": {
+    "en": "Helps all-out efforts of 1 to 4 minutes.",
+    "fr": "Aide les efforts à fond de 1 à 4 minutes."
+   },
+   "grade": "B",
+   "dose": {
+    "min": 4,
+    "max": 6,
+    "unit": "g",
+    "per": "day",
+    "perKg": false
+   },
+   "timing": {
+    "en": "In small doses through the day, for 2 weeks or more",
+    "fr": "En petites prises dans la journée, 2 semaines ou plus"
+   },
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "The skin may tingle. It is harmless.",
+      "fr": "La peau peut picoter. C’est sans danger."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "trexler2015",
+    "liang2026beta"
+   ],
+   "match": {
+    "names": [
+     "beta alanine",
+     "carnosyn"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "sodium-bicarbonate",
+   "name": {
+    "en": "Sodium bicarbonate",
+    "fr": "Bicarbonate de sodium"
+   },
+   "about": {
+    "en": "Helps hard efforts of 30 seconds to 12 minutes.",
+    "fr": "Aide les efforts durs de 30 secondes à 12 minutes."
+   },
+   "grade": "B",
+   "dose": {
+    "min": 0.2,
+    "max": 0.3,
+    "unit": "g",
+    "per": "use",
+    "perKg": true
+   },
+   "timing": {
+    "en": "1 to 3 h before the effort",
+    "fr": "1 à 3 h avant l’effort"
+   },
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "Often upsets the stomach.",
+      "fr": "Dérange souvent l’estomac."
+     }
+    },
+    {
+     "level": "danger",
+     "text": {
+      "en": "High blood pressure, heart or kidney disease: avoid it.",
+      "fr": "Hypertension, maladie du cœur ou des reins : à éviter."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "grgic2021"
+   ],
+   "match": {
+    "names": [
+     "sodium bicarbonate",
+     "bicarbonate de sodium",
+     "bicarbonate de soude",
+     "baking soda"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "nitrate",
+   "name": {
+    "en": "Beetroot (nitrate)",
+    "fr": "Betterave (nitrate)"
+   },
+   "about": {
+    "en": "A few more reps and a bit more endurance.",
+    "fr": "Quelques répétitions et un peu d’endurance en plus."
+   },
+   "grade": "B",
+   "dose": {
+    "min": 400,
+    "max": 800,
+    "unit": "mg",
+    "per": "day",
+    "perKg": false
+   },
+   "timing": {
+    "en": "Every day for at least 3 days",
+    "fr": "Tous les jours pendant au moins 3 jours"
+   },
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "Low blood pressure or heart medicine: ask first.",
+      "fr": "Tension basse ou traitement du cœur : demande avant."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "lin2026",
+    "qin2026"
+   ],
+   "match": {
+    "names": [
+     "beetroot",
+     "beet root",
+     "beet juice",
+     "betterave"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "psyllium",
+   "name": {
+    "en": "Psyllium",
+    "fr": "Psyllium"
+   },
+   "about": {
+    "en": "Helps you reach your fibre goal.",
+    "fr": "Aide à atteindre ton objectif de fibres."
+   },
+   "grade": "B",
+   "dose": {
+    "min": 10,
+    "max": 11,
+    "unit": "g",
+    "per": "day",
+    "perKg": false
+   },
+   "timing": {
+    "en": "Just before meals, with a large glass of water",
+    "fr": "Juste avant les repas, avec un grand verre d’eau"
+   },
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "Keep it away from medicines. Ask your pharmacist.",
+      "fr": "Loin des médicaments. Demande à ton pharmacien."
+     }
+    }
+   ],
+   "askInPregnancy": false,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "gibb2023",
+    "jovanovski2020"
+   ],
+   "match": {
+    "names": [
+     "psyllium",
+     "ispaghul",
+     "ispaghula",
+     "metamucil"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "omega-3",
+   "name": {
+    "en": "Omega-3 (EPA and DHA)",
+    "fr": "Oméga-3 (EPA et DHA)"
+   },
+   "about": {
+    "en": "Covers a basic need if you rarely eat oily fish.",
+    "fr": "Couvre un besoin de base si tu manges peu de poisson gras."
+   },
+   "grade": "C",
+   "dose": {
+    "min": 250,
+    "max": 250,
+    "unit": "mg",
+    "per": "day",
+    "perKg": false
+   },
+   "timing": {
+    "en": "With a meal",
+    "fr": "Avec un repas"
+   },
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "Heart at risk: no more than 1500 mg a day.",
+      "fr": "Cœur à risque : pas plus de 1500 mg par jour."
+     }
+    },
+    {
+     "level": "care",
+     "text": {
+      "en": "Blood thinners: ask your doctor first.",
+      "fr": "Anticoagulants : demande d’abord à ton médecin."
+     }
+    }
+   ],
+   "askInPregnancy": false,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "efsa2010fats",
+    "therdyothin2025",
+    "abuknesha2026"
+   ],
+   "match": {
+    "names": [
+     "omega 3",
+     "fish oil",
+     "huile de poisson",
+     "krill",
+     "cod liver oil",
+     "huile de foie de morue"
+    ],
+    "nutrients": [
+     "omega3_epa",
+     "omega3_dha"
+    ],
+    "category": "omega3",
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "vitamin-d",
+   "name": {
+    "en": "Vitamin D",
+    "fr": "Vitamine D"
+   },
+   "about": {
+    "en": "For bones, if you are low. It adds no muscle.",
+    "fr": "Pour les os, si tu en manques. N’ajoute pas de muscle."
+   },
+   "grade": "C",
+   "dose": null,
+   "timing": null,
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "Too much is harmful. Do not stack products.",
+      "fr": "L’excès est nocif. Ne cumule pas les produits."
+     }
+    }
+   ],
+   "askInPregnancy": false,
+   "wiki": "vitamin-d",
+   "refs": [
+    "yu2026",
+    "bislev2021"
+   ],
+   "match": {
+    "names": [
+     "vitamin d",
+     "vitamin d3",
+     "vitamin d2",
+     "vitamine d",
+     "vitamine d3",
+     "vitamine d2",
+     "cholecalciferol"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "never"
+   }
+  },
+  {
+   "id": "citrulline",
+   "name": {
+    "en": "Citrulline",
+    "fr": "Citrulline"
+   },
+   "about": {
+    "en": "A small, uncertain effect. No reliable dose.",
+    "fr": "Un petit effet, incertain. Aucune dose fiable."
+   },
+   "grade": "C",
+   "dose": null,
+   "timing": null,
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "It can lower blood pressure. Ask if you treat yours.",
+      "fr": "Peut baisser la tension. Demande si la tienne est traitée."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "wang2026citrulline",
+    "xiao2026"
+   ],
+   "match": {
+    "names": [
+     "citrulline",
+     "l citrulline",
+     "citrulline malate",
+     "malate de citrulline"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "ashwagandha",
+   "name": {
+    "en": "Ashwagandha",
+    "fr": "Ashwagandha"
+   },
+   "about": {
+    "en": "May help performance, but it can harm the liver.",
+    "fr": "Aide peut-être l’effort, mais peut abîmer le foie."
+   },
+   "grade": "C",
+   "dose": null,
+   "timing": null,
+   "cautions": [
+    {
+     "level": "danger",
+     "text": {
+      "en": "Rare but serious liver injury. Not with liver disease.",
+      "fr": "Atteinte du foie rare mais grave. Pas si foie malade."
+     }
+    },
+    {
+     "level": "danger",
+     "text": {
+      "en": "Yellow eyes, dark urine or itching: stop, see a doctor.",
+      "fr": "Yeux jaunes, urines foncées, démangeaisons : arrête."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "li2026",
+    "mcintyre2026"
+   ],
+   "match": {
+    "names": [
+     "ashwagandha",
+     "withania somnifera",
+     "withania",
+     "ksm 66"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "collagen",
+   "name": {
+    "en": "Collagen",
+    "fr": "Collagène"
+   },
+   "about": {
+    "en": "May help trained tendons. Poor protein for muscle.",
+    "fr": "Aide peut-être les tendons. Peu utile pour le muscle."
+   },
+   "grade": "C",
+   "dose": null,
+   "timing": null,
+   "cautions": [],
+   "askInPregnancy": false,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "bischof2024",
+    "herreman2020"
+   ],
+   "match": {
+    "names": [
+     "collagen",
+     "collagene",
+     "collagen peptides",
+     "peptides de collagene"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "hmb",
+   "name": {
+    "en": "HMB",
+    "fr": "HMB"
+   },
+   "about": {
+    "en": "A little more lean mass after 50.",
+    "fr": "Un peu plus de masse maigre après 50 ans."
+   },
+   "grade": "C",
+   "dose": {
+    "min": 3,
+    "max": 3,
+    "unit": "g",
+    "per": "day",
+    "perKg": false
+   },
+   "timing": {
+    "en": "Every day, for more than 12 weeks",
+    "fr": "Tous les jours, plus de 12 semaines"
+   },
+   "cautions": [],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-work",
+   "refs": [
+    "li2025"
+   ],
+   "match": {
+    "names": [
+     "hmb",
+     "beta hydroxy beta methylbutyrate",
+     "beta hydroxy beta methylbutyrique"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "l-carnitine",
+   "name": {
+    "en": "L-carnitine",
+    "fr": "L-carnitine"
+   },
+   "about": {
+    "en": "About 1 kg less in trials. Not needed for fat loss.",
+    "fr": "Environ 1 kg de moins dans les essais. Pas nécessaire."
+   },
+   "grade": "C",
+   "dose": null,
+   "timing": null,
+   "cautions": [],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "talenezhad2020"
+   ],
+   "match": {
+    "names": [
+     "carnitine",
+     "l carnitine",
+     "acetyl l carnitine"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "berberine",
+   "name": {
+    "en": "Berberine",
+    "fr": "Berbérine"
+   },
+   "about": {
+    "en": "About 1 kg less, in weak trials.",
+    "fr": "Environ 1 kg de moins, dans des essais fragiles."
+   },
+   "grade": "C",
+   "dose": null,
+   "timing": null,
+   "cautions": [
+    {
+     "level": "danger",
+     "text": {
+      "en": "Acts like a medicine. Not without a doctor.",
+      "fr": "Agit comme un médicament. Pas sans médecin."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "elahivahed2026"
+   ],
+   "match": {
+    "names": [
+     "berberine",
+     "berberis"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "green-tea-extract",
+   "name": {
+    "en": "Green tea extract",
+    "fr": "Extrait de thé vert"
+   },
+   "about": {
+    "en": "Too small an effect to matter. Drink the tea instead.",
+    "fr": "Effet trop petit pour compter. Bois plutôt le thé."
+   },
+   "grade": "D",
+   "dose": null,
+   "timing": null,
+   "cautions": [
+    {
+     "level": "danger",
+     "text": {
+      "en": "From 800 mg of EGCG a day, it can harm the liver.",
+      "fr": "Dès 800 mg d’EGCG par jour, risque pour le foie."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "dehzad2025",
+    "efsa2018"
+   ],
+   "match": {
+    "names": [
+     "green tea extract",
+     "extrait de the vert",
+     "egcg",
+     "epigallocatechin gallate"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "bcaa",
+   "name": {
+    "en": "BCAA and leucine",
+    "fr": "BCAA et leucine"
+   },
+   "about": {
+    "en": "Not needed: your protein already contains them.",
+    "fr": "Inutile : tes protéines en contiennent déjà."
+   },
+   "grade": "D",
+   "dose": null,
+   "timing": null,
+   "cautions": [],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "plotkin2021",
+    "jager2017"
+   ],
+   "match": {
+    "names": [
+     "bcaa",
+     "bcaas",
+     "branched chain amino acids",
+     "acides amines ramifies",
+     "leucine",
+     "l leucine"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "notProtein"
+   }
+  },
+  {
+   "id": "glutamine",
+   "name": {
+    "en": "Glutamine",
+    "fr": "Glutamine"
+   },
+   "about": {
+    "en": "No effect in people who train.",
+    "fr": "Aucun effet chez ceux qui s’entraînent."
+   },
+   "grade": "D",
+   "dose": null,
+   "timing": null,
+   "cautions": [],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "ramezani2019"
+   ],
+   "match": {
+    "names": [
+     "glutamine",
+     "l glutamine"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "notProtein"
+   }
+  },
+  {
+   "id": "cla",
+   "name": {
+    "en": "CLA",
+    "fr": "CLA"
+   },
+   "about": {
+    "en": "No fat loss in the good trials.",
+    "fr": "Aucune perte de gras dans les bons essais."
+   },
+   "grade": "D",
+   "dose": null,
+   "timing": null,
+   "cautions": [],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "asbaghi2024"
+   ],
+   "match": {
+    "names": [
+     "cla",
+     "conjugated linoleic acid",
+     "acide linoleique conjugue"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "tribulus",
+   "name": {
+    "en": "Tribulus",
+    "fr": "Tribulus"
+   },
+   "about": {
+    "en": "Does not raise testosterone.",
+    "fr": "N’augmente pas la testostérone."
+   },
+   "grade": "D",
+   "dose": null,
+   "timing": null,
+   "cautions": [
+    {
+     "level": "care",
+     "text": {
+      "en": "Muscle products may hide hormones.",
+      "fr": "Les produits « muscle » cachent parfois des hormones."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "vilarneto2025",
+    "alsaad2026"
+   ],
+   "match": {
+    "names": [
+     "tribulus",
+     "tribulus terrestris",
+     "testosterone booster",
+     "booster de testosterone"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "apple-cider-vinegar",
+   "name": {
+    "en": "Apple cider vinegar",
+    "fr": "Vinaigre de cidre"
+   },
+   "about": {
+    "en": "Fine on a salad. Its best known trial was retracted.",
+    "fr": "Bien en salade. Son essai le plus connu a été retiré."
+   },
+   "grade": "D",
+   "dose": null,
+   "timing": null,
+   "cautions": [],
+   "askInPregnancy": false,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "bmjnph2025"
+   ],
+   "match": {
+    "names": [
+     "apple cider vinegar",
+     "vinaigre de cidre"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "garcinia",
+   "name": {
+    "en": "Garcinia cambogia",
+    "fr": "Garcinia cambogia"
+   },
+   "about": {
+    "en": "Do not take it: it can destroy the liver.",
+    "fr": "N’en prends pas : il peut détruire le foie."
+   },
+   "grade": "D",
+   "dose": null,
+   "timing": null,
+   "cautions": [
+    {
+     "level": "danger",
+     "text": {
+      "en": "Over 200 reports of liver injury, some with transplants.",
+      "fr": "Plus de 200 atteintes du foie, certaines avec greffe."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "vanbreemen2025",
+    "batsis2021"
+   ],
+   "match": {
+    "names": [
+     "garcinia",
+     "garcinia cambogia",
+     "garcinia gummi gutta",
+     "hydroxycitric acid",
+     "acide hydroxycitrique"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "fat-burners",
+   "name": {
+    "en": "Fat burners",
+    "fr": "Brûleurs de graisse"
+   },
+   "about": {
+    "en": "No useful fat loss, and higher blood pressure.",
+    "fr": "Aucune perte de gras utile, et la tension monte."
+   },
+   "grade": "D",
+   "dose": null,
+   "timing": null,
+   "cautions": [
+    {
+     "level": "danger",
+     "text": {
+      "en": "Raises blood pressure. May hide undeclared drugs.",
+      "fr": "Fait monter la tension. Peut cacher des médicaments."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "koncz2022",
+    "porrill2024",
+    "batsis2021",
+    "alsaad2026"
+   ],
+   "match": {
+    "names": [
+     "fat burner",
+     "bruleur de graisse",
+     "bruleurs de graisse",
+     "synephrine",
+     "p synephrine",
+     "bitter orange",
+     "orange amere",
+     "citrus aurantium",
+     "yohimbine",
+     "yohimbe"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  },
+  {
+   "id": "dnp",
+   "name": {
+    "en": "DNP",
+    "fr": "DNP"
+   },
+   "about": {
+    "en": "Never take it. It is a poison that kills.",
+    "fr": "N’en prends jamais. C’est un poison qui tue."
+   },
+   "grade": "D",
+   "dose": null,
+   "timing": null,
+   "cautions": [
+    {
+     "level": "danger",
+     "text": {
+      "en": "If someone took it, call emergency services now.",
+      "fr": "Si quelqu’un en a pris, appelle les urgences."
+     }
+    }
+   ],
+   "askInPregnancy": true,
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "kammerstetter2026"
+   ],
+   "match": {
+    "names": [
+     "dnp",
+     "2,4 dinitrophenol",
+     "2 4 dinitrophenol",
+     "dinitrophenol"
+    ],
+    "nutrients": [],
+    "category": null,
+    "ingredient": "always"
+   }
+  }
+ ],
+ "interactions": [
+  {
+   "id": "iron-calcium",
+   "level": "tip",
+   "a": {
+    "nutrient": "iron",
+    "min": 5
+   },
+   "b": {
+    "nutrient": "calcium",
+    "min": 200
+   },
+   "withinHours": 2,
+   "text": {
+    "en": "Calcium lowers iron absorption a little. Space them out.",
+    "fr": "Le calcium freine un peu le fer. Espace les prises."
+   },
+   "wiki": "iron",
+   "refs": [
+    "abioye2021"
+   ],
+   "note": "Short-term absorption fell by 5.6 points and haemoglobin did not change, so this is a tip, not a warning. The two minimum amounts and the 2 hours are our judgement."
+  },
+  {
+   "id": "caffeine-fat-burner",
+   "level": "care",
+   "a": {
+    "nutrient": "caffeine",
+    "min": 1
+   },
+   "b": {
+    "guide": "fat-burners"
+   },
+   "withinHours": null,
+   "text": {
+    "en": "Both can raise blood pressure. Better not together.",
+    "fr": "Les deux peuvent faire monter la tension. Évite les deux."
+   },
+   "wiki": "supplements-that-dont",
+   "refs": [
+    "koncz2022",
+    "ratamess2018"
+   ],
+   "note": "Synephrine over weeks and a high dose of caffeine each raised blood pressure. One small single-dose trial found nothing added by taking both, so this is a precaution, not a proven interaction."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+/* Supplements */
+.card.supp-now {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+.supp-warn {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.supp-warn li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.supp-warn .icn {
+  flex: none;
+  font-size: 1.25rem;
+}
+.supp-warn .danger {
+  color: var(--red-t);
+}
+/* fourteen days in a row; two rows of seven when there is no room for that */
+.supp-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(0px, (19rem - 100%) * 999, 12.6%), 1fr));
+  gap: 8px 4px;
+  padding: 16px 18px;
+}
+.supp-days > span {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--label-2);
+}
+.supp-days i {
+  width: 100%;
+  max-width: 22px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  font-size: 0.6875rem;
+}
+.supp-days i.on {
+  background: var(--acc);
+  color: var(--on-acc);
+}
+.supp-days + .lrow::before {
+  content: '';
+  position: absolute;
+  inset-inline: 18px 0;
+  top: 0;
+  height: 1px;
+  background: var(--sep);
+  transform: scaleY(0.5);
+}

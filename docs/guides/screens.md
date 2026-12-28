@@ -1,0 +1,100 @@
+# Screens
+
+Quiet, black and white, one thing at a time. If a screen needs explaining, it is not finished.
+
+## Colour
+- Ink on paper. Everything is `--label`, `--label-2` (second voice) or `--label-3` (chevrons, "~"), on `--bg`, `--surface`, `--surface-2`, `--surface-3`.
+- Three colours carry data: `--protein`, `--carbs`, `--fat`, always in that order, on bars and thin lines, always with a word next to them. Text is never coloured. A chart with one series is ink; a second series is `--label-3` or dashed, never a new hue.
+- Red (`--red-t`) only for deleting, a failure, and an allergen the person listed, with a word or icon beside it. No amber: what needs a decision says so and has a button. "Over target" is not a mistake: the bar is full with a gap where the target was, the number stays ink.
+- How much (calendar, year): ink steps `--surface-3`, `--label-4`, `--label-3`, `--label`. Nothing logged = empty.
+- No green. No coloured icon tiles, no coloured icons, no gradients. A flag (`Flag`) is the one thing with colours of its own, small and always for a country.
+- The accent is ink unless the person picks iris or orchid: it fills the primary button, the add circle, switches and chosen chips. Never a number, a chart or an icon.
+
+## Type
+Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet title), 24 to 52 (`.fig`, `.big`, the one number that matters), 16 (everything), 15 (chips, segments), 14 (second lines). 11 only under the tabs. Weights 400, 550, 600, 650. No capitals for emphasis, no text below 14 except tab names, and none below 11.
+
+## Words
+- Labels: 1 to 3 words. Second line: at most 60 characters, and only when it changes what someone does.
+- One idea needs one place. Explanations live behind `<Info>` (2 or 3 sentences) and in the wiki.
+- No em or en dashes as punctuation, no middle dots joining facts ("a · b · c"), no exclamation marks, no praise or blame. An estimate starts with "~".
+- English and French are both written, never translated word for word.
+
+## Layout
+- Page: `<Header>`, then blocks in `.cols > .col`. Phones get one column, from 840 px (or a phone on its side) two: main and support. `.cols.even` for equal halves. 20 px page padding (14 below 360 px), 10 px between cards, 28 px between sections.
+- One screen, one job, one filled button. At most five blocks before scrolling ends; more goes one level down.
+- Grids use `minmax(0, 1fr)`; text wraps or clamps (`.clamp`), numbers never break. No fixed widths except icons. Test 320 px, 200 % text, French, landscape 740 x 360, tablet.
+- The bar floats (four places, and the add circle beside them): pages already have the padding for it (`--bar-space`, `--rail-space`). Anything fixed must use those. Add, scan, create food and setup have no bar (`isTask` in `src/page/gestures/tabs.ts`): they are tasks with their own end, and no space is kept for one. The last thing on a page brings no margin of its own.
+- Copy limits (EN / FR characters): page title 18/22, section 22/28, row title 24/30, second line 48/60, button 18/24, toast 32/40, info 220/270. Too long means rewrite, not truncate.
+- Local data draws at once, no skeleton. Empty state: a title and a button.
+
+## Parts (`src/components/ui`)
+Everything comes from the index, `@/components/ui`, one part per file. Header, DetailHead, Card, Section, Row, CreateRow, SelectRow, Fold, SwipeRow, Segmented (2 to 4 views), Chips (choices), Switch, Stepper, NumField, AmountField and AmountStepper (they read sums; the one SumKeys of the layout lies on the keyboard while they are typed in), DatePill, TimePill, DayPicker, Field, FormFoot, Sheet, Menu, Info, Empty, ErrorBox, Bar, Stat, Skeleton, Icon, Flag. `toast()` and `confirm()` come from `src/page/app/`. Missing something? Add it there, not in a screen.
+
+## Interaction
+| To | Do |
+|---|---|
+| open one thing | tap the row: a page if it has its own life, a sheet if it is a quick look or edit |
+| act on one thing | `Menu` (the three dots), beside the title of a sheet too: remove, move, put back. Its end holds only the buttons that answer the sheet, and none stands loose above them. A long press on a food in Add starts choosing several |
+| explain a setting | in the sheet that changes it, or behind the `Info` of a switch. Under a row stands only what is wrong with it |
+| save a form | the button is there once something changed |
+| look through | the answer first (a sentence or a number), then the chart or list behind it |
+| delete | the last row of the three dots, in the list and on the page, never on a form; at once, with Undo in the toast. `confirm()` only when it cannot be undone |
+| add | the round add button from anywhere, for the day that is shown; the plus on a meal or card for that place |
+| make one more | `CreateRow`, the first row over the list it goes into, naming what it makes; never a button in the title that changes with the tab |
+| find a food | three lists, never mixed: Foods, Products, Mine. Typing is enough: no button asks a source, and each row has the small sign of its own (`SourceMark`) |
+| save | small edits save themselves; forms have one filled button, in `SheetFoot` on a sheet and in `FormFoot` on a page |
+| choose | up to 4: Segmented or Chips. More: SelectRow |
+| explain | `Info`, then the wiki |
+Every touch target is 44 px or more, every swipe has a button that does the same, Back closes the top sheet or menu first (`openThings`). Whatever lies over a page holds it still (`holdPage`).
+
+## Data
+`src/components/body/WeighSheet.tsx` is the pattern.
+
+| To | Do |
+|---|---|
+| show something | `useAnswer(bodyWeights.list, { query })`: the answer, whether it is still coming, the error. Its type comes from the contract |
+| change something | `ask(bodyWeights.save, { body })`, then `invalidate(bodyWeights)`. What else that makes old stands in `src/page/api/dependsOn.ts`, not in the screen |
+| save with a button | `save(work)` of `useSave()`: the button waits, a failure is told at the bottom |
+| save with a tap (a chip, a tab, a switch) | `useAtOnce(stored)`: it shows at once and is saved behind that, so quick taps are never lost. The settings do the same by `usePrefs()` |
+
+## Motion
+What a finger moved goes on as a spring from `src/page/gestures/spring.ts`, with the finger's speed, and can be caught again: sheets, row swipes, days, going back. What a tap started runs on one set in globals.css: `--fast` 140 ms (colour, fades), `--med` 240 ms (menus, folds, bars that move, everything that leaves), `--slow` 360 ms (pages that arrive), all on `--ease`. `--spring` only for a switch thumb, a pill, a check mark. Tabs are simply there (they stay open, `PageStack.tsx`), pages push, sheets rise, menus grow from their button, and each leaves the way it came, faster. Only `transform` and `opacity` move. Nothing loops, nothing staggers, numbers swap at once, input is never blocked. Less motion turns movement into a 120 ms fade.
+Pressed: `src/page/gestures/Press.ts` does it for every button, link and row; a screen writes no `:active`. A thing with a shape gets a thin layer in that shape, a row across its card gets it edge to edge, bare words dim, and a segment or a tab takes the colour it is about to have.
+Haptics (`haptic(kind)`): `done` when something was logged, taken, undone or scanned, `failed` when it was not, `on` and `off` for a switch, `passed` when a swipe is far enough to act, `step` for a held plus, `held` for a long press. Nothing for pages, tabs, sheets and menus.
+
+## Rules
+
+### 1. No paragraphs
+
+**Do:** Keep a text that stands on the screen by itself within 60 characters, and put anything longer behind `Info` (its key ends in `.info`) or in the wiki; `tests/i18n/copy.test.ts` measures it.
+**Why:** The owner threw out a whole version because each block explained itself, and a limit a check holds is one nobody argues with.
+
+### 2. A screen is a feature folder
+
+**Do:** Give each screen a folder in `src/features/` with its parts, its `messages.ts` and its css, and let the file in `src/app/` only render it.
+**Why:** A screen can then be changed or taken out without touching a file every other screen shares.
+
+### 3. Parts are shared once two screens use them
+
+**Do:** Take buttons, rows, sheets and menus from `src/components/ui/`, add what is missing there, and leave a part in its feature until a second one needs it.
+**Why:** Two copies of a row drift apart, and a shared part with one user is only a longer way to the same code.
+
+### 4. Look at it, and measure it
+
+**Do:** Run `node tooling/look/shots.mjs <folder> <paths>` at 320 and 390 px, on a tablet, in both languages and themes and with text at 200 %, look at the pictures, and leave no finding of `tooling/look/measure/` in its output.
+**Why:** A word that touched the edge of its pill went out in a control used on twenty screens; French is a third longer, and nobody sees two pixels until the owner does.
+
+### 5. Every action can be taken back
+
+**Do:** Act at once and offer Undo in the toast; ask first only for what cannot be undone. The toast names the thing and says what happened to it ("Oats", "Added to Lunch"), and there is none where the screen shows it already: a star, a tick, a number that was saved.
+**Why:** Logging happens many times a day, and a question on each one costs more than the rare mistake.
+
+### 6. One home for each thing
+
+**Do:** Give a function one place, and before adding a second button for it write down why the first is not enough; a swipe with its button, the round plus with the plus of a meal, and the way out of a dead end are the pairs that stand.
+**Why:** The owner found 33 functions that opened from several places under other names, and could not tell which one was meant for what.
+
+### 7. A sheet does not ask what the screen under it says
+
+**Do:** Show the meal and the day once, at the top of Add, and let the button of the sheet name them ("Add to Lunch"); a sheet has its own pills only when nothing under it says where the food goes.
+**Why:** The same two pills stood in seven sheets, each time somewhere else, and food went to the wrong meal.

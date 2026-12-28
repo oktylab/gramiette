@@ -1,0 +1,96 @@
+import type { RecipeInput } from '@/contracts/recipes'
+import type { FoodSnapshot } from '@/domain/food'
+import { filled } from '@/domain/typedText'
+import { computeRecipe, type RecipeSums } from '@/rules/meals/computeRecipe'
+import type { NutritionBasis } from '@/rules/nutrients/toBasis'
+
+export interface DraftFood {
+  id: string
+  /** another recipe as the ingredient */
+  isRecipe: boolean
+  brand: string | null
+  basis: NutritionBasis
+  /** the copy the ingredient has already; none for a food that was just chosen */
+  kept?: FoodSnapshot | undefined
+  /** its label states only the finished drink or dish: whether the person said that they weigh that */
+  prepared?: 'asks' | 'taken' | undefined
+}
+
+export interface DraftLine {
+  key: string
+  /** null when its food was deleted: another has to be chosen */
+  food: DraftFood | null
+  name: string
+  amount: number | null
+  unit: string
+}
+
+export interface Draft {
+  name: string
+  servings: number | null
+  cookedWeightG: number | null
+  notes: string
+  lines: DraftLine[]
+}
+
+export const EMPTY_DRAFT: Draft = { name: '', servings: 2, cookedWeightG: null, notes: '', lines: [] }
+
+interface DecidedLine {
+  food: DraftFood
+  amount: number
+  unit: string
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function decidedLines({ lines }: Draft): DecidedLine[] {
+  return lines.flatMap((line) => {
+    const { food, amount, unit } = line
+    return food && amount && !isOpen(line) ? [{ food, amount, unit }] : []
+  })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Its food, its amount or what is weighed of it still has to be said.
+export function isOpen({ food, amount }: DraftLine): boolean {
+  return !food || !amount || food.prepared === 'asks'
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Null without portions or foods, and when a food cannot be measured in the unit of its line.
+export function sumsOf(draft: Draft): RecipeSums | null {
+  const lines = decidedLines(draft)
+  const { servings, cookedWeightG } = draft
+  if (!lines.length || !servings) return null
+  try {
+    return computeRecipe(
+      lines.map(({ food, amount, unit }) => ({ food: food.basis, amount, unit })),
+      { servings, cookedWeightG },
+    )
+  } catch {
+    return null
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Null while it cannot be saved: it needs a name, portions and one ingredient.
+export function draftInput(draft: Draft): RecipeInput | null {
+  const { servings } = draft
+  const name = draft.name.trim()
+  const lines = decidedLines(draft)
+  if (!name || !servings || !lines.length) return null
+  return {
+    name,
+    servings,
+    cookedWeightG: draft.cookedWeightG || null,
+    notes: filled(draft.notes),
+    ingredients: lines.map(({ food, amount, unit }) => ({
+      ...(food.isRecipe ? { ingredientRecipeId: food.id } : { foodId: food.id, kept: food.kept }),
+      amount,
+      unit,
+    })),
+  }
+}

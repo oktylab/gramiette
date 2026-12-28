@@ -1,0 +1,108 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { AnswerCache } from '@/page/api/AnswerCache'
+import { ApiError } from '@/page/api/ApiError'
+
+describe('AnswerCache', () => {
+  let asked: string[]
+  let answers: { resolve: (data: unknown) => void; reject: (error: unknown) => void }[]
+  let cache: AnswerCache
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    asked = []
+    answers = []
+    cache = new AnswerCache((path) => {
+      asked.push(path)
+      return new Promise((resolve, reject) => answers.push({ resolve, reject }))
+    })
+  })
+  afterEach(() => void vi.useRealTimers())
+
+  async function answer(which: number, data: unknown): Promise<void> {
+    answers[which]?.resolve(data)
+    await vi.advanceTimersByTimeAsync(0)
+  }
+
+  it('asks once for two cards that want the same, and keeps the answer fresh for 3 seconds', async () => {
+    cache.show('/a')
+    cache.show('/a')
+    expect(asked).toEqual(['/a'])
+    await answer(0, 1)
+    expect(cache.get('/a')).toEqual({ data: 1, error: null })
+
+    vi.advanceTimersByTime(2999)
+    void cache.load('/a')
+    expect(asked).toEqual(['/a'])
+    vi.advanceTimersByTime(1)
+    void cache.load('/a')
+    expect(asked).toEqual(['/a', '/a'])
+  })
+
+  it('keeps the newest answer when an older one comes later', async () => {
+    cache.show('/a')
+    void cache.reload('/a')
+    await answer(1, 'after the change')
+    await answer(0, 'before the change')
+    expect(cache.get('/a').data).toBe('after the change')
+  })
+
+  it('keeps what is on screen when the next answer is an error', async () => {
+    cache.show('/a')
+    await answer(0, 1)
+    void cache.reload('/a')
+    answers[1]?.reject(new ApiError(500, 'internal', 'broken'))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(cache.get('/a').data).toBe(1)
+    expect(cache.get('/a').error?.code).toBe('internal')
+  })
+
+  it('says when nothing is on its way any more, a question asked again included', async () => {
+    const arrived = vi.fn()
+    cache.show('/a')
+    void cache.arrived().then(arrived)
+    void cache.reload('/a')
+    await answer(0, 1)
+    expect(arrived).not.toHaveBeenCalled()
+    await answer(1, 2)
+    expect(arrived).toHaveBeenCalledOnce()
+  })
+
+  it('has no answer for a path nobody asked, always the same object', () => {
+    expect(cache.get('/a')).toEqual({ error: null })
+    expect(cache.get('/a')).toBe(cache.get(null))
+  })
+
+  it('asks at once for what is on screen, then for the 12 pages left last, the newest first', async () => {
+    cache.show('/shown')
+    await answer(0, 1)
+    for (let page = 1; page <= 13; page++) {
+      const leave = cache.show(`/page/${page}`)
+      await answer(page, page)
+      vi.advanceTimersByTime(10)
+      leave()
+    }
+    asked.length = 0
+
+    cache.outdate((path) => path !== '/page/7')
+    expect(asked).toEqual(['/shown'])
+    await vi.advanceTimersByTimeAsync(0)
+    expect(asked).toEqual(['/shown', ...[13, 12, 11, 10, 9, 8, 6, 5, 4, 3, 2, 1].map((page) => `/page/${page}`)])
+  })
+
+  it('does not show an answer that was asked before the change', async () => {
+    const leave = cache.show('/a')
+    leave()
+    cache.outdate(() => true)
+    await answer(0, 'before the change')
+    expect(cache.get('/a').data).toBeUndefined()
+  })
+
+  it('tells who listens when an answer came', async () => {
+    const listener = vi.fn()
+    cache.subscribe(listener)
+    cache.show('/a')
+    expect(listener).not.toHaveBeenCalled()
+    await answer(0, 1)
+    expect(listener).toHaveBeenCalledTimes(1)
+  })
+})

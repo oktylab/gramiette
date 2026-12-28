@@ -1,0 +1,22 @@
+import type { ReactNode } from 'react'
+import type { Geometry } from './geometry'
+
+export interface Goal {
+  value: number
+  name: string
+}
+
+const ABOVE_PX = 6
+
+// Dashed, with its name on it.
+export function GoalLine({ goal, g }: { goal: Goal; g: Geometry }): ReactNode {
+  const y = g.y(goal.value)
+  return (
+    <>
+      <line x1={g.left} x2={g.right} y1={y} y2={y} className="plot-goal" />
+      <text x={g.left} y={y - ABOVE_PX} fontSize={g.font} className="plot-t halo">
+        {goal.name}
+      </text>
+    </>
+  )
+}

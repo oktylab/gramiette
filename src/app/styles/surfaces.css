@@ -1,0 +1,332 @@
+/* What a page is made of: cards, titled groups, rows, and rows that swipe. A card, a group and a sheet say which
+   greys their controls take (controls.css), so that a control is always one step off what it stands on. */
+.card,
+.sect-b,
+.sheet {
+  --low: var(--surface-2);
+  --tile: var(--surface-2);
+}
+.sheet :is(.card, .sect-b) {
+  --tile: var(--surface-3);
+}
+.card,
+.sect-b,
+.banner {
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.card {
+  min-width: 0;
+  margin-bottom: var(--gap);
+  padding: 18px;
+}
+.card.tap {
+  display: block;
+  width: 100%;
+  text-align: start;
+}
+.sect-b {
+  overflow: hidden;
+}
+
+/* the title of a card or a group, with room for something at its end */
+.sect-t,
+.card-h,
+.card h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--label);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+}
+.sect-t {
+  gap: 8px;
+  padding: 0 0 10px;
+}
+.card-h,
+.card h2 {
+  gap: 10px;
+  margin: 0 0 14px;
+}
+:is(.card-h, .card h2) > :first-child {
+  min-width: 0;
+}
+/* a bare button at the end of a line: its picture, not its box, ends where the text ends */
+:is(.card-h, .sect-t, .card h2) > .iconbtn.bare:last-child,
+:is(.card-h, .sect-t, .card h2) > :last-child > .iconbtn.bare:last-child {
+  margin-inline-end: -10px;
+}
+
+.sect {
+  min-width: 0;
+  margin-bottom: var(--gap-sec);
+}
+/* columns keep their blocks apart themselves, but for a titled group, which stands further off on both sides */
+.cols :is(.card, .sect) {
+  margin-bottom: 0;
+}
+.cols > .col > .sect:has(> .sect-t) {
+  --further: calc(var(--gap-sec) - var(--gap));
+}
+.cols > .col > .sect:has(> .sect-t):not(:first-child) {
+  margin-top: var(--further);
+}
+.cols > .col > .sect:has(> .sect-t):not(:last-child) {
+  margin-bottom: var(--further);
+}
+.cols > .col > .sect:has(> .sect-t) + .sect:has(> .sect-t) {
+  margin-top: 0;
+}
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: var(--gap);
+  padding: 14px 18px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.banner .icn {
+  flex: none;
+  font-size: 1.25rem;
+}
+
+/* a row: icon, title, value. Its texts grow with the phone's, but only so far that the longest word still fits beside
+   a switch on 320 px */
+.lrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 13px 18px;
+  color: var(--label);
+  text-align: start;
+}
+.lrow.tap {
+  cursor: pointer;
+}
+/* the hairline between two rows starts where their words do */
+.lrow + .lrow::before,
+.lrow-w + .lrow-w .lrow::before,
+:is(.lrow, .swrow) + .swrow .lrow::before,
+.swrow + .lrow::before {
+  position: absolute;
+  top: 0;
+  inset-inline: 18px 0;
+  height: 1px;
+  transform: scaleY(0.5);
+  background: var(--sep);
+  content: '';
+}
+.lrow.has-i + .lrow.has-i::before {
+  inset-inline-start: 54px;
+}
+.lrow-i {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: 22px;
+  color: var(--label);
+  font-size: 1.375rem;
+}
+.lrow-m {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.lrow-t,
+.lrow-v {
+  font-size: min(1rem, 8.8vw);
+}
+.lrow-t {
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.lrow-s,
+.lrow-v {
+  color: var(--label-2);
+}
+.lrow-s {
+  line-height: 1.35;
+  font-size: min(0.875rem, 7.7vw);
+}
+.lrow-v {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: none;
+  max-width: 55%;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+.lrow-c {
+  flex: none;
+  margin-inline-end: -4px;
+  font-size: 0.875rem;
+  color: var(--label-3);
+}
+.lrow.danger,
+.lrow.danger :is(.lrow-t, .lrow-i) {
+  color: var(--red-t);
+}
+
+/* a control is taller than words: the row stays as high as the ones around it */
+.lrow:has(> .switch) {
+  padding-block: 12px;
+}
+/* and with large text a wide one goes under the name, never into it */
+.lrow:has(.field, .pill-date, .stp) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding-block: 5px;
+}
+.lrow:has(.field, .pill-date, .stp) > :last-child {
+  margin-inline-start: auto;
+}
+.lrow:has(.field) > .lrow-m {
+  min-width: min-content;
+}
+
+/* a name and a value that go below each other when they do not fit in one line */
+.lrow-b {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 14px;
+  min-width: 0;
+}
+.lrow-b > :is(.lrow-m, .lrow-v) {
+  max-width: 100%;
+}
+.lrow-b > .lrow-m {
+  flex: 1 0 auto;
+}
+.lrow-b > .lrow-v {
+  text-align: start;
+}
+/* a name of any length gives way to the value, which goes below only when a word would break */
+.lrow-b.gives > .lrow-m,
+.lrow-b > .lrow-m:has(.clamp) {
+  min-width: 0;
+  flex: 1 1 min-content;
+}
+
+/* an icon, as large as the words around it */
+.icn {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+/* a country, as wide as an icon; the line around it keeps a white one from vanishing */
+.flag {
+  flex: none;
+  width: 21px;
+  height: 14px;
+  border-radius: 3px;
+}
+img.flag {
+  box-shadow: 0 0 0 1px var(--sep);
+}
+.signed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.signed > .icn,
+.sect-b .lrow > .icn.flag {
+  width: 21px;
+}
+
+/* A row that swipes: away to delete, the other way to repeat; every one has a button that does the same. The panes
+   lie under the row and only the one it uncovers is there. */
+.swrow {
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  overflow: hidden;
+  position: relative;
+}
+.swrow.dragging {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* a pixel more, or a row of 58.4 px shows its pane as a line */
+.swfront {
+  z-index: 1;
+  position: relative;
+  margin-bottom: -1px;
+  padding-bottom: 1px;
+  background: var(--surface);
+}
+.swrow:is(.dragging, .go-del, .go-cp) .swfront {
+  will-change: transform;
+}
+.swpane,
+.swpane button {
+  inset: 0;
+  position: absolute;
+}
+.swpane {
+  --says: var(--label);
+  z-index: 0;
+  visibility: hidden;
+  background: var(--surface-3);
+}
+.swpane.del {
+  --says: var(--on-red);
+  background: var(--red-t);
+}
+.swrow.go-del .swpane.del,
+.swrow.go-cp .swpane.cp {
+  visibility: visible;
+}
+.swpane button {
+  width: 100%;
+  color: var(--says);
+}
+.swpane .lab {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 76px;
+  transform: translateX(var(--along, 0px));
+}
+.swpane.cp .lab {
+  inset-inline-start: 0;
+}
+.swpane.del .lab {
+  inset-inline-end: 0;
+}
+.swpane .lab .icn {
+  transform: scale(var(--ready, 0.84));
+  font-size: 1.375rem;
+}
+.swpane.armed {
+  --ready: 1;
+}
+.swpane .lab,
+.swpane .lab .icn {
+  transition: transform var(--fast) var(--ease);
+}
+/* its word is for who cannot see the picture */
+.swpane .lab b {
+  clip-path: inset(50%);
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}

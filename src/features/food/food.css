@@ -1,0 +1,810 @@
+/* Adding food: the Add page, food sheet, scan, drinks, a food of one's own */
+
+/* ------------------------------------------------------------------ a food in a list (components/food) */
+.frow {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  min-width: 0;
+}
+.frow-b {
+  flex: 1;
+  min-width: 0;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px 10px 18px;
+  text-align: start;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.frow-b:only-child {
+  padding-inline-end: 18px;
+}
+.frow-s {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+/* where a food comes from: one small sign before its second line */
+.srcmark,
+svg.srcmark {
+  display: inline-block;
+  margin-inline-end: 6px;
+  color: var(--label-2);
+}
+svg.srcmark {
+  width: auto;
+  height: 0.9375em;
+  vertical-align: -0.125em;
+}
+img.srcmark {
+  vertical-align: -0.1em;
+}
+.fstab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.fstab.none {
+  opacity: 0.45;
+}
+/* where the photo of a food of one's own goes in its form, as high as the field beside it */
+.fnamed {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fphoto {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r);
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--label-2);
+  font-size: 1.5rem;
+}
+.fphoto > .fpic.big {
+  width: 100%;
+  height: 100%;
+}
+/* a food's picture, or the drawing of its kind */
+.fpic {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--label-2);
+  font-size: 1.375rem;
+}
+.fpic.big {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r);
+  font-size: 1.875rem;
+}
+.fpic path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sheet .fpic {
+  background: var(--surface-3);
+}
+.fpic > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease);
+}
+/* a photo fills its place; the picture of a product is shown whole */
+.fpic.own > img {
+  object-fit: cover;
+}
+.fpic.there > img {
+  opacity: 1;
+}
+.fpic.there > .icn {
+  visibility: hidden;
+}
+.frow-b > .lrow-m {
+  flex-basis: 7rem;
+}
+.frow-v {
+  flex: none;
+  text-align: end;
+  white-space: nowrap;
+}
+.frow-v i {
+  font-style: normal;
+  color: var(--label-3);
+}
+.frow-add {
+  flex: none;
+  width: 58px;
+  display: grid;
+  place-items: center;
+}
+.frow-add > span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.0625rem;
+  background: var(--surface-2);
+  transition:
+    transform var(--med) var(--spring),
+    background var(--fast),
+    color var(--fast);
+}
+/* the circle answers, not the column it stands in */
+.frow-add[data-pressed] {
+  background-image: none !important;
+}
+.frow-add[data-pressed='ink'] > span {
+  background-image: linear-gradient(var(--ink), var(--ink));
+  transform: scale(0.94);
+  transition-duration: 80ms;
+}
+.frow-add.done > span {
+  background: var(--acc);
+  color: var(--on-acc);
+}
+.sheet .frow-add > span {
+  background: var(--surface-3);
+}
+.frow > .iconbtn {
+  align-self: center;
+  margin-inline-end: 8px;
+}
+.frow-pick {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--label-3);
+  display: grid;
+  place-items: center;
+  font-size: 0.875rem;
+}
+.frow-pick.on {
+  background: var(--acc);
+  color: var(--on-acc);
+  box-shadow: none;
+}
+.sect-b > :is(.frow, .swrow, .lrow) + :is(.frow, .swrow, .lrow)::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset-inline: 18px 0;
+  top: 0;
+  height: 1px;
+  background: var(--sep);
+  transform: scaleY(0.5);
+  pointer-events: none;
+}
+.sect-b > .lrow + .lrow::after {
+  content: none;
+}
+.swrow > .swfront > .frow {
+  background: inherit;
+}
+/* a swipe that only changes the row is ink; red stays for what deletes */
+.swpane.del.keeps {
+  background: var(--surface-3);
+}
+.swpane.del.keeps button {
+  background: var(--surface-3);
+  color: var(--label);
+}
+
+/* ------------------------------------------------------------------ amounts that read sums */
+.amt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.amt > button {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform var(--med) var(--spring);
+}
+.amt > input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  text-align: center;
+  font-size: clamp(2rem, 11vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.amt > input::placeholder {
+  color: var(--label-3);
+}
+
+/* ------------------------------------------------------------------ the food sheet */
+.fform {
+  display: grid;
+  gap: 20px;
+  background: inherit;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fform > .sheet-foot {
+  margin-top: -4px;
+}
+/* the picture as Open Food Facts has it, whole */
+.fhead-l {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62dvh;
+  object-fit: contain;
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+}
+.fhead-n {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.fhead-a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--red-t);
+  font-weight: 550;
+}
+.fhead-a .icn {
+  font-size: 1.25rem;
+}
+.fnote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  min-height: 52px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  font-size: 0.9375rem;
+}
+.fnote .btn {
+  flex: none;
+  background: var(--surface-3);
+}
+.fweigh {
+  display: grid;
+  gap: 10px;
+}
+.fweigh-q {
+  font-weight: 550;
+}
+/* both choices in sight at 320 px when the phone's text is twice as large */
+.fweigh .seg button {
+  font-size: min(0.9375rem, 7.4vw);
+}
+.fweigh .fnote {
+  flex-wrap: wrap;
+}
+/* the editor of a food, over a list or a recipe */
+.sheet .cols,
+.sheet .form-foot,
+.sheet .form-foot::before {
+  background: inherit;
+}
+.sheet .form-foot {
+  --foot: 0px;
+}
+.sheet .form-foot::before {
+  inset: -14px -20px calc(-22px - var(--sab));
+}
+.famt-u {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 44px;
+  margin: -14px 0 -4px;
+  padding: 0 12px;
+  color: var(--label-2);
+}
+.famt-u .icn,
+.fwhere .icn {
+  font-size: 0.875rem;
+}
+/* the drinks: a drawing and a name each, four beside each other on a phone */
+.fdrinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(4.5rem, 20%), 1fr));
+  gap: 16px 6px;
+}
+.fdrink {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: center;
+}
+.fdrink > .fpic {
+  color: var(--label);
+}
+.fpic > .solid path {
+  fill: currentColor;
+  stroke: none;
+}
+.fdrink-b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: -8px 0 -8px -6px;
+  padding-inline-end: 12px;
+}
+.famt-c {
+  min-height: 40px;
+}
+.famt-c > :first-child {
+  margin-inline-start: auto;
+}
+.famt-c > :last-child {
+  margin-inline-end: auto;
+}
+.famt-c .chip {
+  max-width: 70%;
+  white-space: nowrap;
+}
+.fnut-e {
+  font-size: 2.25rem;
+  letter-spacing: -0.04em;
+}
+.fnut-e i {
+  font-style: normal;
+  color: var(--label-3);
+}
+.fnut-e small {
+  font-size: 0.45em;
+}
+/* a week is one row, also at 320 px inside a card */
+/* three side by side while each has room for its name, under one another with large text */
+.fthree {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.9rem), 1fr));
+  gap: 8px;
+}
+.fwhere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.fwhere > .chip {
+  min-width: 0;
+}
+.fnuts {
+  padding: 0 18px 10px;
+}
+.fnuts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--sep);
+}
+.fnuts dt {
+  flex: 1;
+  min-width: 0;
+}
+.fnuts .part dt {
+  padding-inline-start: 14px;
+  color: var(--label-2);
+}
+.fnuts dd {
+  flex: none;
+  text-align: end;
+}
+.fnuts dd + dd {
+  width: 4.2em;
+}
+.fnuts dd.fnuts-n {
+  width: 5.5em;
+}
+
+/* ------------------------------------------------------------------ the Add page */
+/* the meal is the title, the day a quiet line under it */
+.fadd-h {
+  margin-bottom: 10px;
+}
+.fadd-where {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fadd-where > .chip {
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 8px;
+  background: none;
+  /* whole at every text size */
+  font-size: min(1.25rem, 7.2vw);
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.fadd-where .icn {
+  font-size: 0.875rem;
+}
+.fadd-where .pill-date {
+  min-height: 44px;
+  padding: 0 8px;
+  background: none;
+  color: var(--label-2);
+}
+/* only the menu opens it */
+.fadd-today {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.fadd-left {
+  margin-inline-start: auto;
+  color: var(--label-2);
+  font-size: 0.875rem;
+}
+/* the typed words keep 4rem beside the glass and the cross; with less than that the buttons go below the field */
+.fadd .fsearch:has(.fadd-end) {
+  flex-wrap: wrap;
+}
+.fadd .fsearch-f {
+  flex-basis: calc(70px + 1.25rem + 4rem);
+}
+.fadd-end {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fadd-x {
+  flex: none;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-weight: 550;
+}
+.fadd > .col {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.fadd-v {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  min-height: 44px;
+  margin: 4px 0;
+  padding-inline: 4px;
+}
+.fadd-v h2,
+.fadd-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.fadd-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.fadd-tabs button {
+  min-height: 44px;
+  color: var(--label-3);
+  transition: color var(--fast);
+}
+.fadd-tabs [aria-checked='true'] {
+  color: var(--label);
+}
+.fadd-bolt {
+  width: 34px;
+  height: 34px;
+  margin-inline-end: -6px;
+  display: grid;
+  place-items: center;
+  font-size: 1.0625rem;
+}
+.fadd-pane {
+  position: sticky;
+  top: calc(var(--sat) + 8px);
+  margin-top: 8px;
+} /* level with the search field, also when both stick */
+.fadd-pane .card .sect-b {
+  background: var(--surface-2);
+}
+/* the field's band ends with its column instead of covering the edge of the pane */
+@media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
+  .fadd .fsearch {
+    margin-inline-end: 0;
+    padding-inline-end: 0;
+  }
+}
+.fadd-pane .sheet-foot {
+  position: static;
+  margin: 0;
+  padding: 0;
+}
+
+/* with large text the button goes below what went wrong */
+.ferr .lrow {
+  flex-wrap: wrap;
+}
+.ferr .lrow-m {
+  flex: 1 1 min(100% - 36px, 7rem);
+}
+.ferr .btn {
+  margin-inline-start: auto;
+}
+
+/* what was chosen, above the bottom edge; with large text the button goes below the sum */
+.ftray {
+  position: fixed;
+  z-index: 46;
+  inset-inline: calc(12px + var(--sal) + var(--rail-space)) calc(12px + var(--sar));
+  bottom: calc(12px + var(--sab));
+  max-width: 460px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 30px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  animation: sheetup var(--med) var(--ease);
+}
+.ftray-m {
+  flex: 1 1 7rem;
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  align-content: center;
+  text-align: start;
+  line-height: 1.25;
+  font-weight: 550;
+}
+.ftray .btn {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* ------------------------------------------------------------------ quick entry */
+.fquick {
+  display: grid;
+  gap: 16px;
+}
+.fquick-e {
+  min-height: 64px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+.fquick-e input {
+  width: 5ch;
+  field-sizing: content;
+  min-width: 1ch;
+  max-width: 70%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  text-align: end;
+  font-size: 2.75rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.fquick-e input::placeholder {
+  color: var(--label-3);
+}
+@supports (field-sizing: content) {
+  .fquick-e input {
+    width: auto;
+  }
+}
+
+:root:has(.sumkeys) .fform {
+  gap: 12px;
+}
+:root:has(.sumkeys) .fquick {
+  gap: 8px;
+}
+:root:has(.sumkeys) .fquick-e {
+  min-height: 52px;
+}
+
+/* ------------------------------------------------------------------ the camera */
+.scan {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: min(56dvh, 460px);
+  border-radius: var(--r-card);
+  background: #000;
+}
+.scan > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scan > i {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 78%;
+  height: 34%;
+  min-height: 96px;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 9999px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 2px #fff;
+  pointer-events: none;
+}
+.scan-n {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 18px;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% - 152px);
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+}
+.scan.front > video {
+  transform: scaleX(-1);
+}
+.scan-b {
+  position: absolute;
+  z-index: 1;
+  bottom: 14px;
+  left: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.375rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+.scan-b.turn {
+  left: auto;
+  right: 14px;
+}
+.scan-b.shutter {
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  background-clip: content-box;
+  border: 3px solid #fff;
+  padding: 4px;
+}
+.scan-b.on {
+  background: #fff;
+  color: #000;
+}
+.sheet .scan {
+  height: min(40dvh, 320px);
+}
+@media (max-height: 480px) {
+  .scan {
+    height: 62dvh;
+  }
+}
+
+/* ------------------------------------------------------------------ a food of one's own */
+/* under the values on a phone, beside them where there is room */
+@media (max-width: 839px) {
+  .col > .fextra {
+    margin-top: calc(var(--gap-sec) - var(--gap));
+  }
+}
+.fextra > .sect-b {
+  padding-top: 8px;
+}
+.fbasis {
+  padding: 12px 12px 6px;
+}
+.lrow.fline {
+  flex-wrap: wrap;
+  min-height: 52px;
+  padding-block: 4px;
+  row-gap: 4px;
+}
+.fform-s > .sect-b {
+  padding-bottom: 8px;
+}
+.lrow + .lrow.fline::before {
+  content: none;
+}
+/* the value goes below a name whose longest word does not fit beside it */
+.fline > .lrow-m {
+  flex: 1 1 min-content;
+}
+.fline.part > .lrow-m {
+  padding-inline-start: 14px;
+  color: var(--label-2);
+}
+.fval-w {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.field.fval {
+  width: 6.25rem;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  text-align: end;
+  font-weight: 550;
+}
+.field.fval.words {
+  width: min(11rem, 52vw);
+}
+.fval-u {
+  width: 1.9em;
+  flex: none;
+  font-size: 0.875rem;
+}

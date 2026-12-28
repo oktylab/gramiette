@@ -1,0 +1,42 @@
+import { type ReactElement, useLayoutEffect, useRef } from 'react'
+import { type Toast, toasts } from '@/page/app/toasts'
+import { haptic } from '@/page/native/haptics'
+import { Icon } from './Icon'
+import { stayAboveKeyboard } from './stayAboveKeyboard'
+
+// A tap beside its button sends it away.
+export function ToastCard({ toast: { about, text, icon = 'check', bad, action } }: { toast: Toast }): ReactElement {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => (ref.current ? stayAboveKeyboard(ref.current) : undefined), [])
+
+  function act(): void {
+    haptic()
+    toasts.remove()
+    action?.run()
+  }
+
+  return (
+    <div
+      ref={ref}
+      className={bad ? 'toast bad' : 'toast'}
+      role={bad ? 'alert' : 'status'}
+      onPointerEnter={() => toasts.hold()}
+      onPointerDown={() => toasts.hold()}
+      onPointerLeave={() => toasts.resume()}
+      onPointerCancel={() => toasts.resume()}
+      onClick={() => toasts.remove()}
+    >
+      <Icon name={bad ? 'warning' : icon} />
+      <span className="toast-msg">
+        {about && <b className="toast-of clamp">{about}</b>}
+        <span>{text}</span>
+      </span>
+      {action && (
+        <button type="button" className="toast-act" onClick={act}>
+          {action.icon && <Icon name={action.icon} />}
+          {action.label}
+        </button>
+      )}
+    </div>
+  )
+}

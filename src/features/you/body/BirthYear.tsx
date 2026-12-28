@@ -1,0 +1,27 @@
+import type { ReactElement } from 'react'
+import { NumField } from '@/components/ui'
+import { NumberFieldRow } from '@/features/you/NumberFieldRow'
+import { useApp } from '@/page/app/useApp'
+import { usePrefs } from '@/page/app/usePrefs'
+
+const YOUNGEST = 13
+const OLDEST = 100
+
+export function BirthYear(): ReactElement {
+  const { t, user } = useApp()
+  const save = usePrefs()
+  const year = new Date().getFullYear()
+  const [min, max] = [year - OLDEST, year - YOUNGEST]
+  return (
+    <NumberFieldRow
+      id="birthYear"
+      title={t('you.birthYear')}
+      value={user.birthYear}
+      min={min}
+      max={max}
+      limits={[String(min), String(max)]}
+      onSave={(birthYear) => void save({ birthYear })}
+      field={(value, type) => <NumField label={t('you.birthYear')} digits={4} value={value} onChange={type} />}
+    />
+  )
+}

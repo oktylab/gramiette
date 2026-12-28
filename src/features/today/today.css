@@ -1,0 +1,340 @@
+/* Today */
+.today-t {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+/* the longest word still fits beside the menu when the phone's text is twice as large */
+.hdr .today-t {
+  font-size: min(1.875rem, 12.5vw);
+}
+.today-t > .icn {
+  flex: none;
+  font-size: 1rem;
+  color: var(--label-3);
+}
+.today > * > * {
+  margin-bottom: var(--gap);
+}
+
+.today .week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.week-d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px 9px;
+  border-radius: 16px;
+  color: var(--label-2);
+  font-size: max(11px, 0.75rem);
+  transition:
+    background var(--fast),
+    color var(--fast);
+}
+.week-d b {
+  font-size: min(1.0625rem, 6.2vw);
+  font-weight: 550;
+  color: var(--label);
+}
+.week-d .bar {
+  width: 60%;
+  margin-top: 5px;
+}
+.week-d[aria-current] {
+  background: var(--surface);
+}
+.week-d[aria-current] b {
+  font-weight: 700;
+}
+.week-d:disabled {
+  opacity: 0.35;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9375rem;
+  color: var(--label-2);
+  min-height: 44px;
+  padding-inline: 4px;
+}
+.status > :first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-align: start;
+}
+
+.card.ov {
+  padding: 0;
+}
+.ov-b {
+  display: block;
+  width: 100%;
+  padding: 18px 18px 20px;
+  text-align: start;
+  border-radius: inherit;
+}
+.ov > .btn {
+  margin: 0 18px 20px;
+  width: calc(100% - 36px);
+}
+.ov-main {
+  display: block;
+  margin-bottom: 14px;
+}
+.ov-n {
+  font-size: min(2.75rem, 15vw);
+  line-height: 1.05;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.ov-n small {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--label-2);
+  margin-inline-start: 8px;
+}
+.ov-of {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--label-2);
+  margin-top: 8px;
+}
+.ov-macros {
+  display: grid;
+  /* three, or fewer when large text needs the room */
+  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 4.6rem), 33% - 12px), 1fr));
+  gap: 16px;
+}
+* + .ov-macros {
+  margin-top: 22px;
+}
+/* the bars stand in one line, also when a name takes two */
+.ov-macros > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ov-macros .bar {
+  margin-top: auto;
+}
+.ov-l {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--label-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ov-macros b {
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  margin: 1px 0 8px;
+}
+.ov-macros b small {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--label-2);
+}
+.ov-g {
+  display: block;
+  font-size: max(11px, 0.8125rem);
+  color: var(--label-2);
+  margin-top: 6px;
+}
+.ov-extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 7.4rem), 50% - 9px), 1fr));
+  gap: 12px 16px;
+  margin-top: 20px;
+  font-size: 0.9375rem;
+}
+
+.meal {
+  padding-block: 6px;
+  position: relative;
+}
+.meal + .meal::before {
+  content: '';
+  position: absolute;
+  inset-inline: 18px 0;
+  top: 0;
+  height: 1px;
+  background: var(--sep);
+  transform: scaleY(0.5);
+}
+.meal-h,
+.drinks-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+/* a button that does not fit beside the name goes below it */
+.meal-h {
+  flex-wrap: wrap;
+  row-gap: 0;
+  padding-inline: 18px 14px;
+}
+/* the figure goes below the name when both do not fit */
+.meal-m {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+.meal-n {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: start;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+}
+.meal-n > .icn {
+  font-size: 0.75rem;
+  color: var(--label-3);
+}
+.meal-n small {
+  font-size: 0.875rem;
+  font-weight: 450;
+  color: var(--label-2);
+}
+.meal-v {
+  font-size: 0.9375rem;
+  color: var(--label-2);
+}
+.food-l {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 18px;
+  text-align: start;
+}
+.food-l > .icn {
+  font-size: 1.25rem;
+  flex: none;
+  color: var(--label-3);
+}
+.food-l[aria-checked='true'] > .icn {
+  color: var(--label);
+}
+.food-l.soft {
+  color: var(--label-2);
+}
+.food-l.soft > .icn:last-child {
+  font-size: 1.125rem;
+}
+.food-n {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.food-s {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--label-2);
+  overflow-wrap: anywhere;
+}
+.food-v {
+  flex: none;
+  text-align: end;
+  color: var(--label-2);
+}
+.meals .swrow .food-l {
+  background: var(--surface);
+}
+
+.card.drinks {
+  padding-block: 6px;
+  padding-inline: 18px 14px;
+}
+.drinks-b {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  text-align: start;
+}
+.drinks .bar {
+  margin: 2px 4px 11px 0;
+}
+.day-note {
+  white-space: pre-line;
+  color: var(--label-2);
+}
+
+.dd-r {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-block: 9px;
+}
+.dd-r .bar {
+  flex-basis: 100%;
+}
+.dd-r small {
+  color: var(--label-2);
+  font-size: 0.875rem;
+}
+.dd-h {
+  font-weight: 600;
+  margin: 24px 0 4px;
+}
+.edit-r {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+}
+
+@media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
+  .today {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+}
+/* the days beside this one, there as soon as a finger holds the card (useSwipeNav) */
+.day-card {
+  position: relative;
+}
+.day-card > .beside {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.day-card > .prev {
+  right: calc(100% + 20px);
+}
+.day-card > .next {
+  left: calc(100% + 20px);
+}

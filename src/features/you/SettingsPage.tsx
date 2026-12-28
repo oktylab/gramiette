@@ -1,0 +1,31 @@
+'use client'
+import { type ReactElement, type ReactNode, useEffect, useRef } from 'react'
+import { Header } from '@/components/ui'
+import { useApp } from '@/page/app/useApp'
+import { pageHref, type PageId, PAGES } from './addresses'
+
+const MARKED_MS = 1600
+
+// An address with a # goes to that row and marks it for a moment.
+export function SettingsPage({ id, children }: { id: PageId; children: ReactNode }): ReactElement {
+  const { t } = useApp()
+  const page = useRef<HTMLDivElement>(null)
+  const { title, up } = PAGES[id]
+
+  useEffect(() => {
+    const row = window.location.hash.slice(1)
+    const element = row ? page.current?.querySelector(`#${CSS.escape(row)}`) : null
+    if (!element) return undefined
+    element.scrollIntoView({ block: 'center' })
+    element.classList.add('you-found')
+    const timer = setTimeout(() => element.classList.remove('you-found'), MARKED_MS)
+    return () => clearTimeout(timer)
+  }, [id])
+
+  return (
+    <div ref={page} className="you-page">
+      <Header title={t(title)} back={{ label: t('you.back'), to: up ? pageHref(up) : '/you' }} />
+      {children}
+    </div>
+  )
+}

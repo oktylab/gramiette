@@ -1,0 +1,24 @@
+import { describe, expect, it } from 'vitest'
+import { foodItem, withNews } from '@/components/food/items'
+import { listedFood } from '../../builders/listedFoods'
+
+const last = { amount: 30, unit: 'g', mealSlot: 'lunch' }
+
+describe('products on the phone and what was just told of them', () => {
+  it('shows the news of a product, in its old place and with its last amount', () => {
+    const here = [listedFood({ id: 'old', last }), listedFood({ id: 'other' })].map(foodItem)
+    const { last: _, ...told } = listedFood({ id: 'old', countries: ['US'] })
+
+    expect(withNews(here, [told])).toEqual([
+      foodItem(listedFood({ id: 'old', last, countries: ['US'] })),
+      foodItem(listedFood({ id: 'other' })),
+    ])
+  })
+
+  it('puts new ones after them, once', () => {
+    const here = [foodItem(listedFood({ id: 'old' }))]
+    const told = [listedFood({ id: 'new' }), listedFood({ id: 'old' }), listedFood({ id: 'new' })]
+
+    expect(withNews(here, told).map((item) => item.kind === 'food' && item.food.id)).toEqual(['old', 'new'])
+  })
+})

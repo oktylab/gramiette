@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The barcode scanner and the camera for photos (ScanActivity). The page names the three buttons below. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/scan_picture"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <io.github.oktylab.portion.ScanFrame
+        android:id="@+id/scan_frame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
+    <FrameLayout
+        android:id="@+id/scan_controls"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageButton
+            android:id="@+id/scan_close"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="8dp"
+            android:background="@null"
+            android:contentDescription="@android:string/cancel"
+            android:src="@drawable/scan_close" />
+
+        <ImageButton
+            android:id="@+id/scan_light"
+            style="@style/ScanButton"
+            android:layout_gravity="bottom|start"
+            android:src="@drawable/scan_light"
+            tools:ignore="ContentDescription" />
+
+        <ImageButton
+            android:id="@+id/scan_shutter"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_margin="16dp"
+            android:background="@drawable/scan_shutter"
+            android:visibility="gone"
+            tools:ignore="ContentDescription" />
+
+        <ImageButton
+            android:id="@+id/scan_turn"
+            style="@style/ScanButton"
+            android:layout_gravity="bottom|end"
+            android:src="@drawable/scan_flip"
+            tools:ignore="ContentDescription" />
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,405 @@
+/* Progress, check-in, nutrients, body, calendar */
+.card .verdict {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+/* three macros side by side; they wrap when the text is large */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr));
+  gap: 14px 12px;
+  margin-top: 20px;
+}
+.trio > div {
+  min-width: 0;
+}
+.trio > div > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trio b {
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  margin: 1px 0 8px;
+}
+.trio b small {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--label-2);
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  margin-inline-end: 6px;
+}
+
+/* a few names with their values, quieter than rows */
+.facts {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 0.875rem;
+}
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--label-2);
+}
+.facts dd {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+/* a row whose bar runs under name and amount */
+.nlist .lrow {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.nlist .lrow > .lrow-b {
+  flex-basis: calc(100% - 15px - 0.875rem);
+}
+.nlist .lrow > .bar {
+  order: 9;
+  flex-basis: 100%;
+  margin-bottom: 4px;
+}
+
+/* a page with one column stands in the middle, like the settings */
+.one {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+/* a second column that starts with a title keeps its distance when it stands under the first */
+@media (max-width: 639px), (max-width: 839px) and (min-height: 481px) {
+  .cols > .under {
+    margin-top: calc(var(--gap-sec) - var(--gap));
+  }
+}
+
+/* five short names fit a card at 320 px */
+.periods .seg > button {
+  padding-inline: 8px;
+}
+.page-in > .periods {
+  margin-bottom: 16px;
+}
+
+/* -------------------------------------------------------------------------------------------- check-in */
+.decision {
+  padding: 24px 20px 20px;
+}
+.card.decision > h2 {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.decision > p {
+  margin-top: 8px;
+  color: var(--label-2);
+}
+.decision-to {
+  margin-top: 24px;
+  container-type: inline-size;
+}
+/* from, arrow and to stay on one line: the figures shrink with the card */
+.decision-to > .num {
+  display: block;
+  white-space: nowrap;
+  font-size: min(1.75rem, 9.5cqi);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.decision-to .icn {
+  display: inline-block;
+  vertical-align: -0.1em;
+  font-size: 0.65em;
+  color: var(--label-3);
+  margin-inline: 0.2em;
+}
+.decision-to small {
+  font-size: 0.6em;
+  font-weight: 500;
+  color: var(--label-2);
+  letter-spacing: 0;
+}
+.decision-m {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  color: var(--label-2);
+}
+.decision-m i,
+.legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  margin-inline-end: 6px;
+}
+.decision-m b {
+  color: var(--label);
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------------------------- charts */
+.plot-w {
+  min-width: 0;
+}
+.plot {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline-offset: 6px;
+  border-radius: 8px;
+  animation: plot-in var(--fast) both;
+}
+@keyframes plot-in {
+  from {
+    opacity: 0;
+  }
+}
+.plot svg {
+  display: block;
+  overflow: visible;
+}
+.plot-grid {
+  stroke: var(--sep);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.plot-t {
+  fill: var(--label-2);
+  font-variant-numeric: tabular-nums;
+}
+.plot-t.halo {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.plot-line {
+  fill: none;
+  stroke: var(--label);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plot-line.ahead {
+  stroke: var(--label-3);
+  stroke-dasharray: 2 5;
+}
+.plot-line.level {
+  stroke: var(--label-2);
+  stroke-width: 1.5;
+}
+.plot-one {
+  fill: var(--label);
+}
+.plot-dot {
+  fill: var(--label-3);
+}
+.plot-band {
+  fill: var(--surface-3);
+}
+.plot-band.over {
+  opacity: 0.55;
+}
+.plot-goal {
+  stroke: var(--label-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.plot-bar {
+  fill: var(--label);
+}
+.plot-bar.quiet {
+  fill: var(--label-4);
+}
+.plot-at {
+  stroke: var(--label-3);
+  stroke-width: 1;
+}
+.plot-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: grid;
+  gap: 1px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.plot-tip span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plot-tip em {
+  font-style: normal;
+  color: var(--label-2);
+  flex: 1;
+}
+.plot-tip b {
+  font-weight: 620;
+}
+.plot-tip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+}
+.plot-tip .plot-when {
+  font-size: 0.875rem;
+  color: var(--label-2);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--label-2);
+}
+.ctable {
+  overflow-x: auto;
+}
+.ctable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.ctable th,
+.ctable td {
+  padding: 11px 6px;
+  text-align: end;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--sep);
+}
+.ctable th:first-child {
+  text-align: start;
+}
+.ctable :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+.ctable :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+.ctable thead th {
+  color: var(--label-2);
+  font-size: 0.875rem;
+}
+
+/* -------------------------------------------------------------------------------------------- calendar */
+.month {
+  padding: 14px 4px 10px;
+}
+.month-r {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.month-w {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--label-2);
+  padding-bottom: 6px;
+}
+.month-d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  font-size: min(1rem, 6.4vw);
+  border-radius: 14px;
+  transition: background var(--fast);
+}
+.month-d .bar {
+  width: 56%;
+}
+.month-d > i {
+  height: 3px;
+}
+.month-d[aria-current] .num {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.month-d[aria-pressed='true'] {
+  background: var(--surface-3);
+}
+.month-d:disabled {
+  color: var(--label-3);
+}
+.ygrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(84px, 100% / 6 - 16px), 1fr));
+  gap: 20px 16px;
+}
+.ygrid-m {
+  text-align: start;
+}
+.ygrid-m span {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  margin-bottom: 6px;
+  text-transform: capitalize;
+}
+.ygrid-m svg {
+  display: block;
+  width: 100%;
+}
+.ink-0 {
+  fill: none;
+  stroke: var(--sep);
+  stroke-width: 1;
+}
+.ink-1 {
+  fill: var(--surface-3);
+}
+.ink-2 {
+  fill: var(--label-4);
+}
+.ink-3 {
+  fill: var(--label-3);
+}
+.ink-4 {
+  fill: var(--label);
+}
+
+/* the name of the month beside both arrows, also when the phone's text is twice as large */
+.hdr.in h1:has(> .cal-title) {
+  font-size: min(1.25rem, 10vw);
+}

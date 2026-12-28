@@ -1,0 +1,63 @@
+import type { UserSettings } from '@/config/settings/app'
+import { energyConfig } from '@/config/settings/energy'
+import type { Verdict } from '@/domain/energy'
+import type { GoalKind } from '@/domain/goals'
+import type { MacroTargets } from '@/domain/targets'
+import { type BodyFacts, type BodyNow, targetBody } from './targetBody'
+import { macroTargets } from './targets'
+
+// A person with what the engine makes of them.
+export interface Standing {
+  user: BodyFacts & { settings: Pick<UserSettings, 'energyModel'> }
+  state: BodyNow & {
+    goal: { kind: GoalKind } | null
+    advice: { verdict: Verdict }
+    /** the targets of the plan in full */
+    planned: MacroTargets
+  }
+}
+
+const MACROS = ['protein', 'carbohydrate', 'fat'] as const
+const OTHERS = ['fibre', 'saturatedFat', 'water'] as const
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The targets once a fact they rest on is corrected: the new plan in full, because a correction is no check-in. Null when
+// they stay.
+export function correctedTargets(current: MacroTargets, before: Standing, after: Standing): MacroTargets | null {
+  if (current.energy === undefined) return null
+  const energy = isMoved(before, after) ? after.state.planned.energy : current.energy
+  if (energy === undefined) return null
+  const was = ruledFor(before, current.energy)
+  const now = ruledFor(after, current.energy)
+  const next = ruledFor(after, energy)
+  const hasNewRules = MACROS.some((key) => was[key] !== now[key])
+  const kept = energy === current.energy ? current : after.state.planned
+  const macros = hasNewRules ? next : kept
+  // the ones that the person set to another number stay
+  const others = OTHERS.filter((key) => current[key] !== undefined && current[key] === was[key])
+  const targets = { ...current, energy, ...only(macros, MACROS), ...only(next, others) }
+  return [...MACROS, ...OTHERS, 'energy' as const].some((key) => targets[key] !== current[key]) ? targets : null
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Once the diary has shown the burn, a fact moves the plan by little or nothing, and less than a step is no news.
+function isMoved(before: Standing, after: Standing): boolean {
+  const { smallestStep } = energyConfig(after.user.settings.energyModel)
+  const moved = Math.abs((after.state.planned.energy ?? 0) - (before.state.planned.energy ?? 0))
+  return after.state.advice.verdict === 'learning' ? moved > 0 : moved >= smallestStep
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function ruledFor({ user, state }: Standing, kcal: number): MacroTargets {
+  const body = targetBody(user, state)
+  return body ? macroTargets(kcal, body, state.goal?.kind ?? 'maintain', energyConfig(user.settings.energyModel)) : {}
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function only(targets: MacroTargets, keys: readonly (keyof MacroTargets)[]): MacroTargets {
+  return Object.fromEntries(keys.map((key) => [key, targets[key]]))
+}

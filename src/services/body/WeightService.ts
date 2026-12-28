@@ -1,0 +1,54 @@
+import type { Weight, WeightInput } from '@/contracts/bodyWeights'
+import { AppError } from '@/core/errors'
+import { Service } from '@/core/Service'
+import { originOf } from '@/domain/body'
+import type { BodyWeight } from '@/models/bodyWeights'
+import { WeightRepository } from '@/repositories/body/WeightRepository'
+import { ProfileRepository } from '@/repositories/profile/ProfileRepository'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export class WeightService extends Service {
+  private readonly weights = this.scope.use(WeightRepository)
+  private readonly profiles = this.scope.use(ProfileRepository)
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async list(userId: string, from: string, to: string): Promise<Weight[]> {
+    const rows = await this.weights.list(userId, from, to)
+    return rows.map((row) => this.toWeight(row))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  save(userId: string, { date, weightKg, note, source, sourceApp }: WeightInput): Promise<Weight> {
+    return this.transaction(async (tx) => {
+      const row = await tx.weights.put({
+        userId,
+        date,
+        weightKg,
+        note: note ?? null,
+        ...originOf(source, sourceApp),
+      })
+      if (source === 'health') await tx.profiles.unskipReading(userId, 'weight', date)
+      return tx.toWeight(row)
+    })
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  remove(userId: string, id: string): Promise<void> {
+    return this.transaction(async (tx) => {
+      const gone = await tx.weights.remove(userId, id)
+      if (!gone) throw new AppError('not_found', 'weight not found')
+      // the scale still has it and would bring it back
+      if (gone.source === 'health') await tx.profiles.skipReading(userId, 'weight', gone.date)
+    })
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private toWeight({ id, date, weightKg, note, source, sourceApp }: BodyWeight): Weight {
+    return { id, date, weightKg, note, source, sourceApp }
+  }
+}

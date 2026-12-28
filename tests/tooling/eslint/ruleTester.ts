@@ -1,0 +1,13 @@
+import { RuleTester } from 'eslint'
+import tseslint from 'typescript-eslint'
+import { describe, it } from 'vitest'
+
+RuleTester.describe = describe
+RuleTester.it = it
+
+export const LINE = '/'.repeat(120)
+export const IN_CLASS = `  ${'/'.repeat(118)}`
+
+export const ruleTester = new RuleTester({
+  languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
+})

@@ -1,0 +1,66 @@
+{
+  "name": "portion",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "node tooling/build/dev.mjs",
+    "build": "node tooling/build/build.mjs",
+    "serve": "node tooling/build/serve.mjs",
+    "test": "vitest run --config tooling/vitest.config.ts",
+    "conventions": "tsx tests/conventions/report.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "check": "node tooling/check.mjs",
+    "tidy": "node tooling/tidy.mjs",
+    "db:generate": "drizzle-kit generate --config tooling/drizzle.config.ts && node tooling/build/gen.mjs",
+    "apk": "bash mobile/scripts/build-apk.sh"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
+    "country-flag-icons": "1.6.20",
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.4.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/eslint-plugin": "1.6.29",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "knip": "6.59.0",
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.29",
+    "prettier": "3.10.3",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "8.71.1",
+    "vitest": "^5.0.3"
+  },
+  "prettier": {
+    "printWidth": 120,
+    "semi": false,
+    "singleQuote": true
+  },
+  "postcss": {
+    "plugins": {
+      "@tailwindcss/postcss": {}
+    }
+  }
+}

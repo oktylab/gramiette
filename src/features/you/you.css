@@ -1,0 +1,61 @@
+/* You and its pages: one readable column, two for the list on a wide screen. */
+.you-page {
+  max-width: 620px;
+  margin-inline: auto;
+}
+.you-found {
+  animation: youfound 1.6s var(--ease);
+}
+@keyframes youfound {
+  0%,
+  60% {
+    background: var(--surface-3);
+  }
+  100% {
+    background: transparent;
+  }
+}
+.you-seg {
+  padding: 12px 18px 14px;
+  display: grid;
+  gap: 10px;
+  position: relative;
+}
+.lrow + .you-seg::before,
+.lrow-w + .lrow-w .you-seg::before {
+  content: '';
+  position: absolute;
+  inset-inline: 18px 0;
+  top: 0;
+  height: 1px;
+  background: var(--sep);
+  transform: scaleY(0.5);
+}
+/* the accents as they look in this theme; the chosen chip is filled with it already, so it gets a ring */
+.you-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--d);
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+:root[data-theme='light'] .you-dot {
+  background: var(--l);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .you-dot {
+    background: var(--l);
+  }
+}
+.cols > .col.you-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sec);
+}
+/* the gap does it: progress.css gives titled sections margins of their own */
+.cols > .col.you-groups > .sect {
+  margin-block: 0 !important;
+}
+.cols:has(> .you-groups) {
+  row-gap: var(--gap-sec);
+}

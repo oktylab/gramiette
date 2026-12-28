@@ -1,0 +1,123 @@
+/* the wiki: long text, one comfortable column */
+.reading {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  letter-spacing: -0.004em;
+  color: var(--label);
+  color: color-mix(in srgb, var(--label) 88%, var(--bg));
+}
+.prose > * + * {
+  margin-top: 1em;
+}
+.prose h2 {
+  font-size: 1.25rem;
+  font-weight: 640;
+  letter-spacing: -0.022em;
+  line-height: 1.25;
+  margin-top: 2em;
+  color: var(--label);
+}
+.prose h3 {
+  font-size: 1.0625rem;
+  font-weight: 640;
+  margin-top: 1.6em;
+  color: var(--label);
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.6em;
+}
+.prose strong {
+  font-weight: 640;
+  color: var(--label);
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--label-3);
+  text-underline-offset: 3px;
+  color: var(--label);
+}
+.prose ul {
+  list-style: none;
+}
+.prose ol {
+  list-style: decimal;
+  padding-inline-start: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.5em;
+}
+.prose ul > li {
+  position: relative;
+  padding-inline-start: 1.15em;
+}
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 0.5em;
+  height: 1.5px;
+  background: var(--label-3);
+}
+.prose code {
+  font-size: 0.92em;
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 0.1em 0.38em;
+  overflow-wrap: anywhere;
+}
+.prose blockquote {
+  border-inline-start: 2px solid var(--label-4);
+  padding-inline-start: 1em;
+  color: var(--label-2);
+}
+.prose .cite {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  min-width: 1.55em;
+  padding: 0.28em 0.56em;
+  margin-inline: 0.22em 0;
+  border-radius: 99px;
+  background: var(--surface-2);
+  color: var(--label-2);
+  vertical-align: 0.22em;
+  position: relative;
+}
+.prose .cite::after {
+  content: '';
+  position: absolute;
+  inset: -12px -4px;
+}
+.prose .tbl {
+  overflow-x: auto;
+  background: var(--surface);
+  border-radius: var(--r-card);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  text-align: start;
+  vertical-align: top;
+  padding: 11px 14px;
+  min-width: 84px;
+}
+.prose th {
+  font-weight: 600;
+  color: var(--label-2);
+  font-size: 0.875rem;
+}
+.prose tr + tr td,
+.prose thead + tbody tr:first-child td {
+  border-top: 0.5px solid var(--sep);
+}

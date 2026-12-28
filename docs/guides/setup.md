@@ -1,0 +1,64 @@
+# Setup
+
+## What this is
+
+**Source:** the owner's requests, and `docs/decisions/`.
+
+Portion is a nutrition diary that lives entirely on one Android phone: food, body weight, supplements, and the energy
+model that turns them into targets. There is no server, no account and no sync. The screens are a static site, the
+engine is a Web Worker with a Postgres database (PGlite) in the phone's private storage, and Capacitor makes both an
+app. It covers nutrition only: no gym, running or step tracking.
+
+## Commands
+
+**Source:** `package.json`, `tooling/`.
+
+| To | Run |
+| --- | --- |
+| install | `npm ci` |
+| work on it in a browser | `npm run dev` (builds the engine first, and again whenever its code changes) |
+| build the site and the engine | `npm run build`, or one step of it: `node tooling/build/build.mjs worker` |
+| check everything but the tests | `npm run check`: format, ESLint, types, unused code, the project's own conventions |
+| test | `npm test` |
+| put a changed file in shape | `npm run tidy -- <file>` |
+| look at screens with a month of sample data | `node tooling/look/shots.mjs <folder> / /library --fr --light --w 320 --text 200` |
+| film how screens slide, frame by frame | `node tooling/look/films.mjs <folder>`, after any change to the page stack |
+| change the tables | edit the schema, then `npm run db:generate` |
+| see the built site as the phone does | `npm run serve` |
+| draw the icons again from the mark | `node tooling/build/icons.mjs` |
+| check the wiki | `node tooling/build/wiki.mjs --check` |
+| build the app | `npm run apk` (needs JDK 17 and the Android SDK) |
+
+A page only opens over https or on localhost: the database, the camera and random ids need a secure context.
+
+## Rules
+
+### 1. One heavy command at a time
+
+**Do:** Run one build, test run, type check or browser at a time, with vitest at the two workers its config sets, and check free memory first.
+**Why:** Every test file starts a whole Postgres in memory; 25 at once took 9.6 GB and froze the owner's laptop.
+
+### 2. Slow commands run in the background
+
+**Do:** Start anything over ten seconds in the background with its progress printed, and go on with other work until it reports.
+**Why:** A silent or blocking command leaves nobody able to say how far it is, and the time is lost.
+
+### 3. The running preview never breaks
+
+**Do:** Keep every save compiling while a dev server is in use: write the new file beside the old one, switch the route in one edit, then delete the old one.
+**Why:** The owner follows the work on a phone, and one page that does not compile takes the others down with it.
+
+### 4. Reproduce first, fix the cause
+
+**Do:** See a fault happen before changing anything, name its cause, and fix it where it starts, checking everything else that uses the same code.
+**Why:** The engine once failed to start because a long-running server still used an older build script; the message pointed at the worker, which was fine.
+
+### 5. Done means it ran
+
+**Do:** Call work done after running it the way a person uses it: the test, the screen at several sizes, the app on a phone; say plainly what was not checked.
+**Why:** Code that compiles and a screen that opens are different claims, and the second one is what was asked for.
+
+### 6. Nothing about a person leaves the phone
+
+**Do:** Use the network only for a lookup the person makes, words typed into the food search included, and for the pictures of products in lists and on Today; send the thing looked up and the app's name, never who asks. A new request goes into `docs/privacy.md` in the same edit.
+**Why:** That promise is why there is no account, and it has to hold in every feature, not in most.

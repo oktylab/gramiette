@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shutter: a white disc in a ring, grey while the photo is taken. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#99000000" />
+            <stroke android:width="4dp" android:color="@android:color/white" />
+        </shape>
+    </item>
+    <item android:bottom="9dp" android:left="9dp" android:right="9dp" android:top="9dp">
+        <selector>
+            <item android:state_enabled="false">
+                <shape android:shape="oval">
+                    <solid android:color="#99FFFFFF" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@android:color/white" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</layer-list>

@@ -1,0 +1,35 @@
+import { STOPWORDS } from '@/config/foodWords'
+import type { SearchWords } from '@/domain/foodSearch'
+import { searchKey } from '@/domain/searchKey'
+import { englishFor, hasOwnPlural, searchTerms } from './frenchTerms'
+
+const MOST_WORDS = 8
+// "riz" and "noix" stay as they are
+const SHORT_WORD = 4
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function searchWords(typed: string): SearchWords {
+  const key = searchKey(typed)
+  const terms = searchTerms(key)
+  const content = terms.filter((term) => !STOPWORDS.has(term))
+  const tokens = (content.length ? content : terms).slice(0, MOST_WORDS)
+  return { key, tokens, english: tokens.map((token) => englishFor(token)[0] ?? token) }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// "lentilles" and "lentille" are one word to who types them.
+export function singular(words: string): string {
+  return words
+    .split(' ')
+    .map((word) => (word.length > SHORT_WORD && !hasOwnPlural(word) ? word.replace(/[sx]$/, '') : word))
+    .join(' ')
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// How a word may stand in a food: as typed, or in English.
+export function waysToSay(token: string): string[] {
+  return [singular(token), ...englishFor(token)]
+}

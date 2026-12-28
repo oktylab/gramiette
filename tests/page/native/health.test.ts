@@ -1,0 +1,101 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { DiaryDay } from '@/contracts/diary'
+import { allowHealth, disableHealth, enableHealth, healthEnabled, syncDayToHealth } from '@/page/native/health'
+import { refuse, stubPhone, type StubbedPhone } from '../../stubs/phone'
+
+type Eaten = DiaryDay['totals']['combined']['totals']
+
+const EMPTY = { totals: {}, flags: {}, missing: {}, count: 0 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function dayWith(date: string, eaten: Eaten, water = 0): Parameters<typeof syncDayToHealth>[0] {
+  return {
+    date,
+    totals: { food: EMPTY, supplements: EMPTY, combined: { ...EMPTY, totals: eaten } },
+    drinks: { ml: water, mealMl: 0, entries: [], subtotal: EMPTY },
+  }
+}
+
+let phone: StubbedPhone
+
+beforeEach(() => {
+  vi.useFakeTimers({ now: new Date(2026, 9, 20, 13), toFake: ['Date'] })
+  phone = stubPhone('Health')
+})
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+describe('the switch', () => {
+  it.each([
+    [{ status: 'available', granted: true }, 'on', true],
+    [{ status: 'available', granted: false }, 'denied', false],
+    [{ status: 'unsupported' }, 'unavailable', false],
+  ])('with %o it is %s', async (answer, access, isOn) => {
+    phone.answers(() => answer)
+    expect(await enableHealth()).toBe(access)
+    expect(healthEnabled()).toBe(isOn)
+  })
+
+  it.each(['missing', 'update'])('opens the store when Health Connect is %s', async (status) => {
+    phone.answers(({ method }) => (method === 'status' ? { status } : refuse('failed')))
+    expect(await allowHealth({ what: 'read' })).toBe('install')
+    expect(phone.methods()).toEqual(['status', 'openSettings'])
+  })
+})
+
+describe('a day of the diary', () => {
+  beforeEach(() => {
+    phone.stored.set('app-health', '1')
+  })
+
+  it('goes over rounded, with its water, and without what is not known', async () => {
+    const eaten = { energy: 1893.36, saturated_fat: 0.04, fibre: 31.25, sodium: 2210, caffeine: 95, iron: 11 }
+    expect(await syncDayToHealth(dayWith('2026-10-20', eaten, 1250.5))).toBe('written')
+    expect(phone.calls).toEqual([
+      {
+        plugin: 'Health',
+        method: 'saveDay',
+        options: {
+          date: '2026-10-20',
+          values: { energy: 1893.4, fibre: 31.3, sodium: 2210, caffeine: 95, water: 1251 },
+        },
+      },
+    ])
+  })
+
+  it('goes over again only when it changed', async () => {
+    expect(await syncDayToHealth(dayWith('2026-10-18', { protein: 88 }))).toBe('written')
+    expect(await syncDayToHealth(dayWith('2026-10-18', { protein: 88 }))).toBe('skipped')
+    expect(await syncDayToHealth(dayWith('2026-10-18', { protein: 88 }, 200))).toBe('written')
+    expect(phone.methods()).toEqual(['saveDay', 'saveDay'])
+  })
+
+  it('is taken back when the diary is empty again', async () => {
+    await syncDayToHealth(dayWith('2026-10-18', { fat: 12 }))
+    expect(await syncDayToHealth(dayWith('2026-10-18', {}))).toBe('removed')
+    expect(phone.calls.at(-1)).toEqual({ plugin: 'Health', method: 'removeDay', options: { date: '2026-10-18' } })
+  })
+
+  it('waits when it lies ahead', async () => {
+    expect(await syncDayToHealth(dayWith('2026-10-21', { energy: 500 }))).toBe('skipped')
+    expect(phone.calls).toEqual([])
+  })
+
+  it('is tried again after a refusal', async () => {
+    phone.answers(() => refuse('permission'))
+    expect(await syncDayToHealth(dayWith('2026-10-19', { sugars: 40 }))).toBe('skipped')
+    phone.answers(() => ({}))
+    expect(await syncDayToHealth(dayWith('2026-10-19', { sugars: 40 }))).toBe('written')
+  })
+
+  it('stays on the phone while the switch is off, and all of it goes over after the next time on', async () => {
+    await syncDayToHealth(dayWith('2026-10-19', { energy: 2100 }))
+    disableHealth()
+    expect(await syncDayToHealth(dayWith('2026-10-19', { energy: 2100 }))).toBe('skipped')
+    phone.stored.set('app-health', '1')
+    expect(await syncDayToHealth(dayWith('2026-10-19', { energy: 2100 }))).toBe('written')
+  })
+})
