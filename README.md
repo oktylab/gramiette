@@ -34,13 +34,13 @@ The maths comes from published research, not from a rule of thumb like "7,700 kc
 The app has a wiki with **318 sources**, and says how much of each one was read. Where no study gives a number, Portion
 uses its own estimate and says so.
 
-| Today | Add food | Progress |
+| Today | Add | Activity |
 | :-: | :-: | :-: |
-| <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/1-today.png" width="250" alt="Today"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/2-add.png" width="250" alt="Add food"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/3-progress.png" width="250" alt="Progress"> |
+| <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/1-today.png" width="250" alt="Today"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/2-add.png" width="250" alt="Add"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/3-activity.png" width="250" alt="Activity"> |
 
-| My plan | The maths | Library |
+| Progress | My plan | The maths |
 | :-: | :-: | :-: |
-| <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/4-plan.png" width="250" alt="My plan"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/5-maths.png" width="250" alt="The maths"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/6-library.png" width="250" alt="Library"> |
+| <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/4-progress.png" width="250" alt="Progress"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/5-plan.png" width="250" alt="My plan"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/6-maths.png" width="250" alt="The maths"> |
 
 Everything stays on the phone. No account, no server, no ads, no tracking.
 
@@ -51,17 +51,17 @@ Everything stays on the phone. No account, no server, no ads, no tracking.
   switch: USDA, Ciqual (France), the Swiss table, BLS (Germany), Matvaretabellen (Norway), Livsmedelsverket (Sweden)
   and Taiwan's. Packaged foods come from Open Food Facts when you search or scan.
 - **More than calories.** Protein, carbs, fat, fibre, vitamins and minerals, compared with published reference values.
-  A nutrient a label does not give is shown as unknown, never as zero.
+  Where a label leaves a nutrient out, the total says "at least".
 - **Targets that learn.** A check-in compares what you logged with what the scale did, says how sure it is, and
   proposes new calories. Nothing changes until you accept.
 - **Water is not fat.** Salt, training or a cycle move the scale. Portion says how much of a change it
   can be sure of.
-- **What you do, too.** Walks and rides on a map with houses and hills, the gym with its sets, lengths, rounds. It goes on
-  with the screen off, and never adds to your food for the day.
+- **What you do, too.** Walks, runs and rides on a map with houses and hills, the gym with its sets, push-ups, lengths in a
+  pool. It goes on with the screen off, and never adds to your food for the day.
 - **Drinks and reminders.**
 - **A wiki inside the app,** 38 pages in English and French, each claim with its source.
 - **The whole sum, open.** Every step from resting energy to grams, with its formula, its studies and what you can change.
-- **Yours to change.** Meals, the numbers of the day, each weekday, what Today shows, and the choices studies leave open.
+- **Yours to change.** Meals, the numbers of the day, each weekday, and the choices studies leave open.
 - **Your data is a file.** Backup, restore, and export to JSON or CSV.
 
 English and French. Android 8 or newer, with Android System WebView 117 or newer (it updates through the Play Store).

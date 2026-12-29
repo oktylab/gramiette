@@ -2,92 +2,73 @@
 
 ## 1.1.0
 
+Portion records what you do, with your route on a map, and everything is logged from one plus.
+
 **Activity**
 
-- A new tab records what you do: walks, runs, rides and hikes with their route, the gym with its sets, push-ups and the like,
-  rounds, lengths in a pool, and a treadmill. One tap starts it, and it goes on with the screen off.
-- The bar at the bottom is one floating pill of pictures without names: the place that is open is filled, the others are
-  outlined, and adding is in the middle.
+- A new tab records walks, runs, rides and hikes with their route, the gym with its sets, push-ups and the like, rounds,
+  lengths in a pool, and a treadmill. One tap starts it, and it goes on with the screen off.
 - While it goes on, a pill above the bar shows its time on every other page, and one tap brings you back to it.
-- The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills. A place you saw once is there
-  without a connection. Two fingers turn and lean it, one button brings you back to yourself, and 3D, names and colours are
-  yours to choose while the map stays in your hands.
-- The houses look like hard clay with round edges, each in a quiet colour its neighbours do not have, one set of colours by
-  day and one by night. They stand on the ground and shade it only along the line where they touch it.
-- A roof lies over the whole hill its house stands on, and leans with a steep one, so no ground comes through it and no
-  wall becomes a tower.
-- Standing still at a light or in a shop adds less distance that nobody walked.
-- What was loaded once stays: going somewhere else and back loads nothing again. The streets are as sharp as the houses.
-- A dot shows where you are and which way you face. While the signal is still finding you, it and the line behind it are
-  faint, and nothing of it counts yet. Height and speed grow as graphs while you walk.
-- However short it was, it keeps the place where it was on the map. Graphs are read by a finger that goes along them, and one
-  that goes up or down scrolls.
-- Afterwards one page shows the picture, the numbers, how it compares with last time, and each kilometre. Its panel can be
-  pulled down, so that the map has the screen. Edit and Delete are behind the three dots, across from the way back.
+- The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills, light by day and dark by night. Two
+  fingers turn and lean it, and 3D, names and colours are yours to choose. A place you saw once is there without a
+  connection.
+- A dot shows where you are and which way you face. While the signal is still finding you, it is faint and nothing counts
+  yet. Height and speed grow as graphs while you walk.
+- Standing still at a light adds next to nothing, and a drive that was recorded by mistake does not count as a walk.
+- Afterwards one page shows the map, the numbers, how it compares with last time, and each kilometre. A finger along a graph
+  reads it.
+- In a list, a route is drawn small, with the sign of the activity on its corner. All others show their sign.
 - Trends and records of each kind stand beside the list: time, distance, climb and speed week by week, what you lifted, and
   your best of each, one tap away from the day it was.
 - In the gym, today's exercises are in the panel under the weight, with what you lifted last time.
-- A gym session you add or edit by hand takes any exercise, the ones you name yourself too. A set with 0 is taken out.
-- What you did comes up under your finger from the bottom of the tab. Swiped aside, there or on Today, it is gone, and one
-  tap brings it back.
-- The message with Undo is a pill like the bar and lies right over it. It can be thrown off the screen, down or to either
-  side.
-- A drive in a car or a bus that was recorded by mistake no longer counts as a walk.
-- The climb of a hill counts from its foot to its top. Before, the last metres of each were lost.
-- What you did stands on Today. The plus on that card adds what you did not record, on any day: what it was, when and how
-  long. The day, the time and the name of each can be changed afterwards. Your food for the day stays the same: the burn learned from your diary has it in.
-- After four weeks, what you recorded takes the place of the trainings a week you had typed.
-- Spoken kilometres, a screen that stays on and intervals wait under You, Recording, and are off at first.
+- What you did not record can be added by hand, on any day, a gym session with any exercise too. The day, the time and the
+  name can be changed afterwards. Swiped aside, an activity is gone, and one tap brings it back.
+- Your food for the day stays the same: the burn learned from your diary has what you did in it. After four weeks, what you
+  recorded takes the place of the trainings a week you had typed.
+- Spoken kilometres, a screen that stays on, and fast and slow parts are under You, Recording, and are off at first.
 
 **Today**
 
-- The days are one line that a finger rolls. The one in the middle is chosen, and today keeps its own mark: rolled out of
-  sight it waits at the edge, one tap away. The line lies under the calories, which are as high on every day.
-- Days lie side by side as pages. A finger on any card pulls the whole day along, food and activities too, and a day chosen
-  in the line comes in from its side.
-- While a finger rolls the line, the page leans a little that way, and goes on from there when it is let go.
-- "Edit this screen" is gone: the cards have one order. Showing the calories is a switch under You, General.
+- The bar at the bottom is one floating pill of pictures, with the plus in the middle.
 - The plus logs everything: food first, and one tap further a drink, your weight or an activity. It opens a sheet over the
-  page you are on, and the page stays as it was. A pull, Back or the plus again closes it.
-- Menus, the buttons on the map, the keys for sums and the note on a chart look like the message with Undo: solid, a soft
-  shadow and no line around them.
-- The activity tab opens on activity itself, and not on the last one that was looked at.
-- A page with a map keeps the map in view while it slides away and comes back.
-- Once something is added you are back on Today, on the day it went to.
-- Your weight of the day stands on Today, with a plus of its own.
+  page you are on. Once something is added you are back on Today, on the day it went to.
+- The days are one line that a finger rolls, under the calories. Whole days lie side by side as pages, and a finger on any
+  card pulls the day along.
+- Your weight and what you did stand on Today, each with a plus of its own.
+- What has no value yet says 0, or is not there. No dash stands for it any more.
+- The message with Undo lies right over the bar, and can be thrown off the screen.
 - A sheet that opens on another one stands out from it: what is behind steps back.
-- What has no value yet says 0, or is not there. No dash stands for it any more, in fields either.
-- The line ends with today: pulled further it comes back, and nothing is planned for a day that has not come yet.
-- Gone: "Fits what is left", which named again what the plus lists first. "Same as yesterday", choosing several foods at
-  once, and food for days ahead are gone too.
 
 **Progress**
 
 - The check-in is a sheet: what you ate and what you burned as two bars, your target under them, and the answer in one tap.
   It opens from Progress and from Today.
-- One choice of days counts for every page of Progress. Each nutrient has it too, and so has its average.
+- One choice of days counts for every page of Progress, each nutrient and its average too.
 - The weight says how far it went, over how long, and when the goal is reached.
 - What is low names two foods that help, from your own food first. Until there are enough full days, one bar says how many
   are left.
 - Drinks and measurements show what you logged, and nothing that is empty.
 
-**You**
+**You and your foods**
 
-- Three cards: what is yours, how the app behaves, and what there is to read.
+- You is three cards: what is yours, how the app behaves, and what there is to read.
 - The math ends at the number you are asked to eat now, with what is held back for later as a step of its own.
 - My plan is three cards: the goal with its pace, every day, and the rest for who wants more.
 - A meal has its name, its hours and its reminder in one sheet.
-- Every row of About me looks and works the same.
-- A tab stays lit while you are on a page you opened from it.
+- Your foods and recipes stand in Add, beside the recent ones. The page to tidy them up, once the Library tab, is under You.
 
-**Library**
+**Gone**
 
-- Your foods and recipes stand in Add, beside the recent ones. The page to tidy them up is under You.
+- "Edit this screen": the cards of Today have one order. Showing the calories is a switch under You, General.
+- "Fits what is left" and "Same as yesterday", choosing several foods at once, and food for days that have not come yet.
 
 **Fixed**
 
 - When something is refused, Portion says why. Often it had only said that something went wrong.
 - A file with a recipe that makes no portions is refused. Taking it in had left the list of recipes unable to open.
+- After the clock of the phone was set back, the diary could in very rare cases refuse to open until the next start.
+
+Your diary moves over by itself, and export files of 1.0.0 and 1.0.1 can still be read.
 
 ## 1.0.1
 
