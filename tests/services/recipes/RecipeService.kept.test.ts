@@ -85,6 +85,7 @@ describe('remove and restore', () => {
       {},
       { ...undo, recipe: { id } },
       { ...undo, recipe: { ...undo.recipe, id: 'x' } },
+      { ...undo, recipe: { ...undo.recipe, servings: 0 } },
       { ...undo, recipe: { ...undo.recipe, ingredients: [{ amount: 1 }] } },
       { ...undo, entryIds: ['x'] },
     ])

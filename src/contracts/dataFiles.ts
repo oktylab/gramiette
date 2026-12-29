@@ -82,7 +82,9 @@ export const ExportFile = z.object({
   planDays: z.array(PlanDayIn).default([]),
   keptFoods: z.array(KeptFoodIn).default([]),
   activities: z.array(ActivityIn).default([]),
-  recipes: z.array(z.looseObject({ id: z.guid(), ingredients: z.array(FoodIn).default([]) })).default([]),
+  recipes: z
+    .array(z.looseObject({ id: z.guid(), servings: z.number().default(1), ingredients: z.array(FoodIn).default([]) }))
+    .default([]),
   recentSearches: z.array(z.string()).default([]),
 })
 export type ExportFile = z.infer<typeof ExportFile>

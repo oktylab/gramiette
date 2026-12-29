@@ -1,0 +1,104 @@
+import { describe, expect } from 'vitest'
+import { activities } from '@/contracts/activities'
+import { it } from '../../plugins/it/activities'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('start and going', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has a row from the first second, and no other can start until it is finished', async ({
+    app,
+    date,
+    at,
+    start,
+    finish,
+  }) => {
+    const gym = await start('gym')
+    expect(gym).toMatchObject({ kind: 'gym', date, startedAt: at(0), goingSince: at(0), seconds: 0, track: null })
+    expect(gym).toMatchObject({ finishedAt: null, name: null, distanceM: null, kcal: null })
+    const { track: _track, ...line } = gym
+    expect(await app.ask(activities.going, {})).toEqual({ item: line })
+    expect(await app.refusal(activities.start, { body: { kind: 'walk', date, at: at(1) } })).toBe('activity_going')
+
+    await finish(gym.id, { at: at(1) })
+    expect(await app.ask(activities.going, {})).toEqual({ item: null })
+    expect((await start('walk', 2)).kind).toBe('walk')
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('begins the next time with the same exercises, but for those without a set', async ({
+    at,
+    start,
+    change,
+    finish,
+  }) => {
+    const { id } = await start('gym')
+    const squat = { id: 'squat' as const, sets: [{ kg: 82.5, times: 8 }] }
+    const climb = { id: 'own' as const, name: 'Rope climb', sets: [{ kg: 0, times: 3 }] }
+    await change(id, { detail: { way: 'gym', v: 1, exercises: [squat, climb, { id: 'dips', sets: [] }] } })
+    await finish(id, { at: at(40) })
+    const exercises = [
+      { id: 'squat', sets: [] },
+      { id: 'own', name: 'Rope climb', sets: [] },
+    ]
+    expect((await start('gym', 60)).detail).toEqual({ way: 'gym', v: 1, exercises })
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for([
+    ['a kind nobody knows', { kind: 'chess' }],
+    ['a day that does not exist', { date: '2026-02-30' }],
+    ['a start in words', { at: 'this morning' }],
+  ] as const)('refuses %s', async ([, wrong], { app, date, at }) => {
+    const body = { kind: 'gym', date, at: at(0), ...wrong }
+    expect(await app.refusal(activities.start, { body })).toBe('invalid_input')
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('refuses what is no JSON', async ({ app }) => {
+    expect(await app.refusal(activities.start, {})).toBe('invalid_json')
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('list', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has the finished ones of its days, the newest first', async ({ app, at, start, finish }) => {
+    const gym = await start('gym')
+    await finish(gym.id, { at: at(10) })
+    const swim = await start('swim', 20)
+    await finish(swim.id, { at: at(30) })
+    await start('walk', 40)
+    const idsIn = async (from: string, to: string): Promise<string[]> =>
+      (await app.ask(activities.list, { query: { from, to } })).items.map(({ id }) => id)
+    expect(await idsIn('2026-11-02', '2026-11-02')).toEqual([swim.id, gym.id])
+    expect(await idsIn('2026-11-03', '2026-11-30')).toEqual([])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('refuses days that end before they begin', async ({ app }) => {
+    const query = { from: '2026-11-30', to: '2026-11-01' }
+    expect(await app.refusal(activities.list, { query })).toBe('invalid_range')
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('get and remove', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('answers not found once it is deleted', async ({ app, start }) => {
+    const { id } = await start('gym')
+    await app.ask(activities.remove, { params: { id } })
+    expect(await app.refusal(activities.get, { params: { id } })).toBe('not_found')
+    expect(await app.refusal(activities.remove, { params: { id } })).toBe('not_found')
+    expect(await app.ask(activities.going, {})).toEqual({ item: null })
+  })
+})

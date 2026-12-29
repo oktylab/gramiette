@@ -72,6 +72,8 @@ export class TransferService extends Service {
   async import(userId: string, input: unknown): Promise<Imported> {
     const file = this.read(input)
     if (hasLoop(usesIn(file.recipes))) throw this.refusal('a recipe in the file contains itself')
+    // only here: an export has to come out whatever is in it
+    if (file.recipes.some(({ servings }) => servings <= 0)) throw this.refusal('a recipe in the file has no portions')
     const { profile, ignored } = this.readProfile(file.profile)
 
     try {

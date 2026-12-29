@@ -30,6 +30,10 @@ describe('import, of a file that is broken', () => {
       (whole) => ({ ...whole, diaryEntries: [{ ...whole.diaryEntries[0], name: null }] }),
     ],
     [
+      'has a recipe for nobody',
+      (whole) => ({ ...whole, recipes: whole.recipes.map((recipe) => ({ ...recipe, servings: 0 })) }),
+    ],
+    [
       'has an ingredient without an amount',
       (whole) => ({
         ...whole,

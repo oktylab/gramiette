@@ -21,6 +21,7 @@
 **Fixed**
 
 - When something is refused, Portion says why. Often it had only said that something went wrong.
+- A file with a recipe that makes no portions is refused. Taking it in had left the list of recipes unable to open.
 
 ## 1.0.1
 

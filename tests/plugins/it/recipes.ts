@@ -1,4 +1,3 @@
-import { dataFiles } from '@/contracts/dataFiles'
 import { foods } from '@/contracts/foods'
 import { type Recipe, recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
@@ -12,8 +11,7 @@ type Input = Sent<typeof recipes.save>['body']
 /**
  * `tomato`, `pasta`, `milk`: ids of foods with 20, 350 and 64 kcal; `add(name, ingredients, more)`: a new recipe of one
  * portion; `change(id, name, ingredients, servings)`: the changed one; `read(id)`: the one there is, and
- * `energyOf(id)`: the kcal of all of it; `bread()`: one for two, 400 g of a food of 250 kcal whose label says 350 now;
- * `noPortions()`: the id of one that makes none, as only a file from elsewhere can say
+ * `energyOf(id)`: the kcal of all of it; `bread()`: one for two, 400 g of a food of 250 kcal whose label says 350 now
  */
 export const it = base
   .extend('tomato', async ({ app: _app }) => {
@@ -54,10 +52,4 @@ export const it = base
     const { id } = await add('Bread', [grams(food.id, 400)], { servings: 2 })
     await app.ask(foods.update, { params: { id: food.id }, body: { ...label, nutrients: { energy: 350 } } })
     return read(id)
-  })
-  .extend('noPortions', ({ app }) => async (): Promise<string> => {
-    const id = '00000000-0000-4000-8000-000000000007'
-    const recipe = { id, name: 'Nobody', servings: 0, ingredients: [] }
-    await app.ask(dataFiles.import, { body: { format: 'portion-export', version: 2, profile: {}, recipes: [recipe] } })
-    return id
   })

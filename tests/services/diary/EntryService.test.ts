@@ -1,5 +1,4 @@
 import { describe, expect } from 'vitest'
-import { dataFiles } from '@/contracts/dataFiles'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { foods } from '@/contracts/foods'
 import { profile } from '@/contracts/profile'
@@ -91,16 +90,6 @@ describe('add', () => {
   ] as const)('refuses %s', async ([, entry, code], { app, date, foodId }) => {
     const body = { date, mealSlot: 'breakfast', foodId, amount: 1, unit: 'serving', ...entry }
     expect(await app.refusal(diaryEntries.add, { body })).toBe(code)
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('refuses a recipe that came without portions in a file', async ({ app, date }) => {
-    const recipeId = '00000000-0000-4000-8000-000000000001'
-    const soup = { id: recipeId, name: 'Soup', servings: 0, ingredients: [] }
-    await app.ask(dataFiles.import, { body: { format: 'portion-export', version: 2, profile: {}, recipes: [soup] } })
-    const body = { date, mealSlot: 'breakfast', recipeId, amount: 1, unit: 'serving' }
-    expect(await app.refusal(diaryEntries.add, { body })).toBe('invalid_amount')
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -83,7 +83,7 @@ export const EatenInput = z.object({
 export type EatenInput = z.infer<typeof EatenInput>
 
 export const DeletedRecipe = z.object({
-  recipe: KeptRecipe,
+  recipe: KeptRecipe.extend({ servings: z.number().positive() }),
   /** the entries that were it, and those that were logged as a part of it */
   entryIds: z.array(z.guid()),
   partIds: z.array(z.guid()),

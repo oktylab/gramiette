@@ -77,13 +77,6 @@ describe('save', () => {
     const body = { name: 'X', servings: 1, ingredients: [{ foodId: tomato, amount: 1, unit }] }
     expect(await app.refusal(recipes.save, { body })).toBe(code)
   })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('refuses a part of a recipe that makes no portions', async ({ app, noPortions }) => {
-    const body = { name: 'X', servings: 1, ingredients: [part(await noPortions(), 1, 'serving')] }
-    expect(await app.refusal(recipes.save, { body })).toBe('invalid_amount')
-  })
 })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -118,15 +111,6 @@ describe('change', () => {
     const body = { name: 'Bad', servings: 1, ingredients }
     expect(await app.refusal(recipes.change, { params: { id: recipe.id }, body })).toBe(code)
     expect(await read(recipe.id)).toEqual(recipe)
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('refuses a part of a recipe that makes no portions', async ({ app, noPortions, milk, add }) => {
-    const nobody = await noPortions()
-    const { id } = await add('Milk', [grams(milk, 100)])
-    const body = { name: 'Milk', servings: 1, ingredients: [part(nobody, 1, 'serving')] }
-    expect(await app.refusal(recipes.change, { params: { id }, body })).toBe('invalid_amount')
   })
 })
 
