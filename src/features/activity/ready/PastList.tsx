@@ -12,7 +12,6 @@ const MOST = 100
 export function PastList({ list }: { list: ActivityLine[] }): ReactElement {
   const { t, fmt } = useApp()
   const router = useRouter()
-  if (!list.length) return <p className="act-quiet act-none">{t('act.none')}</p>
   return (
     <div>
       {list.slice(0, MOST).map((item) => (

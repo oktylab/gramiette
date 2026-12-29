@@ -7,7 +7,7 @@
 - A new tab records what you do: walks, runs, rides and hikes with their route, the gym with its sets, push-ups and the like,
   rounds, lengths in a pool, and a treadmill. One tap starts it, and it goes on with the screen off.
 - The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills. A place you saw once is there
-  without a connection.
+  without a connection. Two fingers turn and lean it, and 3D, names and colours are yours to choose.
 - Afterwards one page shows the picture, the numbers, how it compares with last time, and each kilometre. The start or
   the end can be cut, sets corrected, and a route saved as a GPX file.
 - Today shows what you did in one line. Your food for the day stays the same: the burn learned from your diary has it in.

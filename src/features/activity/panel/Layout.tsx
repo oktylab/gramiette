@@ -16,8 +16,9 @@ export interface Room {
 
 interface LayoutProps {
   size: PanelSize
-  isUp: boolean
-  onUp: (isUp: boolean) => void
+  isUp?: boolean
+  /** without it there is nothing more to pull up, and no handle */
+  onUp?: ((isUp: boolean) => void) | undefined
   /** fills the room it is given */
   picture: (room: Room) => ReactNode
   /** over the picture, at its top */
@@ -28,7 +29,8 @@ interface LayoutProps {
 }
 
 // Every activity and every moment of it: a picture above, one panel below, and the main button always at the same place.
-export function Layout({ size, isUp, onUp, picture, over, foot, children }: LayoutProps): ReactElement {
+export function Layout(props: LayoutProps): ReactElement {
+  const { size, isUp = false, onUp, picture, over, foot, children } = props
   const { t } = useApp()
   const isWide = useWide()
   const page = useRef<HTMLDivElement>(null)
@@ -43,10 +45,11 @@ export function Layout({ size, isUp, onUp, picture, over, foot, children }: Layo
 
   useEffect(() => {
     latest.current = onUp
+    if (motion.current) motion.current.canPull = !!onUp
   })
   useLayoutEffect(() => {
     if (!panel.current || isWide) return
-    motion.current = new PanelMotion(panel.current, (up) => latest.current(up))
+    motion.current = new PanelMotion(panel.current, (up) => latest.current?.(up))
     const unfollow = motion.current.follow()
     return () => {
       unfollow()
@@ -65,7 +68,7 @@ export function Layout({ size, isUp, onUp, picture, over, foot, children }: Layo
       <div className="act-picture">{picture(rest)}</div>
       {over}
       <section ref={panel} className={isUp || isWide ? 'act-panel up' : 'act-panel'}>
-        {!isWide && high > low && (
+        {!isWide && onUp && (
           <button
             type="button"
             className="act-grab"

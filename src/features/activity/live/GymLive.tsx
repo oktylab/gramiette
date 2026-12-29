@@ -1,12 +1,10 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import type { GymSet } from '@/domain/activity'
 import { useExerciseName } from '@/features/activity/gym/exerciseName'
 import { ExercisePicker } from '@/features/activity/gym/ExercisePicker'
-import { ExerciseRow } from '@/features/activity/gym/ExerciseRow'
 import { SetSteppers } from '@/features/activity/gym/SetSteppers'
-import { useSetsText } from '@/features/activity/gym/useSetsText'
 import { useGym } from '@/features/activity/gym/useGym'
+import { useSetsText } from '@/features/activity/gym/useSetsText'
 import { Layout } from '@/features/activity/panel/Layout'
 import { Bars } from '@/features/activity/picture/Bars'
 import { type BarGroup, gymGroups, keyOf, setsOfLast } from '@/features/activity/picture/barGroups'
@@ -15,70 +13,61 @@ import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import { LiveFoot } from './LiveFoot'
 import type { LiveProps } from './liveProps'
+import { TakeBack } from './TakeBack'
 
-export function GymLive({ going, last, isUp, onUp }: LiveProps): ReactElement {
+// The name of the exercise opens the others.
+export function GymLive({ going, last }: LiveProps): ReactElement {
   const { t, fmt } = useApp()
   const nameOf = useExerciseName()
-  const { setText, setsText } = useSetsText()
-  const [isAdding, setAdding] = useState(false)
-  const gym = useGym(going, last?.detail ?? null)
-  const { exercises, chosen, current, aim, restFrom } = gym
-  const title = current ? nameOf(current) : t('act.kind.gym')
-  const about =
-    restFrom === null
-      ? t('act.gym.next', { what: setText(aim) })
-      : `${t('act.resting')} ${clockText(going.seconds - restFrom)}`
-  const groups = gymGroups(exercises, last?.detail ?? null, chosen).map((group) => {
+  const { setsText } = useSetsText()
+  const [isChoosing, setChoosing] = useState(false)
+  const before = last?.detail ?? null
+  const gym = useGym(going, before)
+  const { exercises, chosen, current, aim, restFrom, takeBack } = gym
+  const { isPaused, seconds } = going
+  const groups = gymGroups(exercises, before, chosen).map((group) => {
     const exercise = exercises.find((other) => keyOf(other) === group.key)
     return { ...group, name: exercise && nameOf(exercise), isQuiet: exercise !== current }
   })
   const label = (value: number, { unit }: BarGroup): string =>
     unit === 'kg' ? fmt.num(fmt.weightValue(value), 1) : fmt.num(value, 0)
 
-  function aboutOf(sets: GymSet[], before: GymSet[]): string | null {
-    if (sets.length) return setsText(sets)
-    return before.length ? t('act.lastTime', { what: setsText(before) }) : null
-  }
+  const about = ((): string | null => {
+    if (isPaused) return t('act.paused')
+    if (restFrom !== null) return `${t('act.resting')} ${clockText(seconds - restFrom)}`
+    const sets = current ? setsOfLast(before, current) : []
+    return sets.length ? t('act.lastTime', { what: setsText(sets) }) : null
+  })()
 
   return (
     <Layout
       size="going"
-      isUp={isUp}
-      onUp={onUp}
       picture={(room) => (
-        <Stage room={room} title={title} about={going.isPaused ? t('act.paused') : about}>
+        <Stage
+          room={room}
+          title={current ? nameOf(current) : t('act.kind.gym')}
+          about={about}
+          onTitle={() => setChoosing(true)}
+        >
           <Bars groups={groups} label={label} />
         </Stage>
       )}
+      over={takeBack && !isPaused && <TakeBack onBack={takeBack} />}
       foot={<LiveFoot going={going} main={{ label: t('act.setDone'), run: gym.finishSet }} />}
     >
       <SetSteppers set={aim} onChange={gym.setAim} />
-      <div>
-        {exercises.map((exercise, i) => {
-          const before = setsOfLast(last?.detail ?? null, exercise)
-          const { sets } = exercise
-          return (
-            <ExerciseRow
-              key={keyOf(exercise)}
-              name={nameOf(exercise)}
-              about={aboutOf(sets, before)}
-              isChosen={i === chosen}
-              onChoose={() => gym.choose(i)}
-              onUndo={sets.length ? () => gym.takeBack(i) : undefined}
-            />
-          )
-        })}
-      </div>
-      <button type="button" className="act-row" onClick={() => setAdding(true)}>
-        {t('act.gym.add')}
-      </button>
       <ExercisePicker
-        open={isAdding}
-        there={exercises.map(keyOf)}
-        onClose={() => setAdding(false)}
-        onPick={(exercise) => {
+        open={isChoosing}
+        exercises={exercises}
+        chosen={chosen}
+        onClose={() => setChoosing(false)}
+        onChoose={(i) => {
+          gym.choose(i)
+          setChoosing(false)
+        }}
+        onAdd={(exercise) => {
           gym.add(exercise)
-          setAdding(false)
+          setChoosing(false)
         }}
       />
     </Layout>

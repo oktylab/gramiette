@@ -11,7 +11,7 @@ interface Fact {
   value: string
 }
 
-// What was noted, set by set. A route has its kilometres instead.
+// What was noted, set by set, and how high it went.
 export function DoneRows({ item }: { item: ActivityLine }): ReactElement | null {
   const { t, fmt } = useApp()
   const way = useWay()
@@ -35,9 +35,8 @@ export function DoneRows({ item }: { item: ActivityLine }): ReactElement | null 
           { name: t('act.pool.of', { n: fmt.num(detail.poolM) }), value: t('act.lengths', { n: detail.lengths }) },
         ]
       case 'mill':
-        return [{ name: t('act.climbed'), value: way.height(climbM ?? 0) }]
       case 'route':
-        return []
+        return climbM ? [{ name: t('act.climb'), value: way.height(climbM) }] : []
     }
   })()
   if (!facts.length) return null

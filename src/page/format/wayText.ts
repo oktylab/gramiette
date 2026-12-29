@@ -2,7 +2,7 @@ import type { UnitSystem } from '@/domain/units'
 import type { Fmt } from './format'
 
 // The international mile and foot.
-export const METRES_IN = { mi: 1609.344, ft: 0.3048 } as const
+const METRES_IN = { mi: 1609.344, ft: 0.3048 } as const
 const KM = 1000
 
 // How long ways, heights and speeds read in what the person measures in.

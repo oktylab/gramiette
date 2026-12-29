@@ -1,5 +1,5 @@
 'use client'
-import { type ComponentType, type ReactElement, useState } from 'react'
+import type { ComponentType, ReactElement } from 'react'
 import type { ActivityLine } from '@/contracts/activities'
 import { type ActivityWay, WAY_OF } from '@/domain/activity'
 import { lastOf } from '@/features/activity/useActivities'
@@ -25,7 +25,6 @@ const LIVE: Record<ActivityWay, ComponentType<LiveProps>> = {
 export function LiveView({ item, list }: { item: ActivityLine; list: ActivityLine[] }): ReactElement {
   const going = useGoing(item)
   useScreenOn(!going.isPaused)
-  const [isUp, setUp] = useState(false)
   const Live = LIVE[WAY_OF[item.kind]]
-  return <Live going={going} last={lastOf(list, item.kind)} isUp={isUp} onUp={setUp} />
+  return <Live going={going} last={lastOf(list, item.kind)} />
 }

@@ -4,7 +4,7 @@ import { MAP_STORE } from '@/config/map'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The parts of the map that were seen, kept on the phone: a known way is there without a network, and nobody is asked
 // for it twice. When there are too many, those kept longest go.
-export class TileStore {
+class TileStore {
   private isTidying = false
 
   // The addresses of the tiles have the date they were made in them, which changes every week: a tile is known by its
@@ -74,6 +74,6 @@ export const tileStore = new TileStore()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function keyOf(url: string): string {
+function keyOf(url: string): string {
   return url.replace(/\/planet\/[^/]+\//, '/planet/')
 }

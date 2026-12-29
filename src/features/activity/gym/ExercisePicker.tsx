@@ -11,7 +11,7 @@ interface ExercisePickerProps extends ExerciseListProps {
 export function ExercisePicker({ open, onClose, ...list }: ExercisePickerProps): ReactElement {
   const { t } = useApp()
   return (
-    <Sheet open={open} onClose={onClose} title={t('act.gym.add')} full>
+    <Sheet open={open} onClose={onClose} title={t('act.gym.exercises')} full>
       <ExerciseList {...list} />
     </Sheet>
   )

@@ -1,10 +1,13 @@
 'use client'
 import dynamic from 'next/dynamic'
 import { type ReactElement, type ReactNode, useMemo } from 'react'
-import { HILLS, MAP_CREDITS } from '@/config/map'
+import { MAP_CREDITS } from '@/config/map'
 import type { Track } from '@/domain/activity'
 import type { Room } from '@/features/activity/panel/Layout'
 import { useWide } from '@/page/app/useWide'
+import { mapChoices } from '@/page/map/choices'
+import { useStoredValue } from '@/page/storage/useStoredValue'
+import { headingOf } from '@/rules/activity/headingOf'
 import type { Place } from '@/rules/activity/distance'
 import { useLastPlace } from './useLastPlace'
 import { useMapTheme } from './useMapTheme'
@@ -26,13 +29,13 @@ interface RoutePictureProps {
   isLive?: boolean
   /** in its place while no place is known: the sea would be the first thing somebody sees */
   empty: ReactNode
-  /** metres up for each kilometre */
-  climbPerKm?: number
 }
 
 export function RoutePicture(props: RoutePictureProps): ReactElement {
-  const { room, track, here, marked = null, isLive = false, empty, climbPerKm = 0 } = props
-  const theme = useMapTheme()
+  const { room, track, here, marked = null, isLive = false, empty } = props
+  const { is3d, hasNames, turns, ink } = useStoredValue(mapChoices)
+  const theme = useMapTheme(ink)
+  const heading = (turns && isLive && track && headingOf(track)) || 0
   const isWide = useWide()
   const last = useLastPlace(isLive ? here : null)
   const { covered } = room
@@ -45,9 +48,11 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
       marked,
       at: here,
       isLive,
-      isTilted: climbPerKm >= HILLS.from,
+      is3d,
+      hasNames,
+      heading,
     }),
-    [theme, covered, isWide, track, marked, here, isLive, climbPerKm],
+    [theme, covered, isWide, track, marked, here, isLive, is3d, hasNames, heading],
   )
   const isKnown = isLive ? !!(here ?? last) : !!track
   if (!isKnown) return <>{empty}</>

@@ -2,6 +2,7 @@
 import { useRouter } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
 import { titleOf } from '@/components/activity'
+import { Menu } from '@/components/ui'
 import { activities, type Activity } from '@/contracts/activities'
 import { ask } from '@/page/api/ask'
 import { useChange } from '@/page/api/useChange'
@@ -13,17 +14,17 @@ import { gpx } from '@/rules/activity/gpx'
 import { CorrectSheet } from './CorrectSheet'
 import { RenameSheet } from './RenameSheet'
 
-interface SavedActionsProps {
+interface SavedMenuProps {
   item: Activity
   onCut?: (() => void) | undefined
 }
 
-// Plain words at the very end of the page, deleting last.
-export function SavedActions({ item, onCut }: SavedActionsProps): ReactElement {
+// What can be done with one that is over.
+export function SavedMenu({ item, onCut }: SavedMenuProps): ReactElement {
   const { t } = useApp()
   const router = useRouter()
   const change = useChange()
-  const { saving, save } = useSave()
+  const { save } = useSave()
   const [open, setOpen] = useState<'name' | 'numbers' | null>(null)
   const { id, track, startedAt, date } = item
   const name = titleOf(item, t)
@@ -45,20 +46,20 @@ export function SavedActions({ item, onCut }: SavedActionsProps): ReactElement {
       if (track) await saveText(`${date}-${item.kind}.gpx`, 'application/gpx+xml', gpx({ name, startedAt, track }))
     })
 
-  const row = (label: string, run: () => void, className = 'act-row'): ReactElement => (
-    <button type="button" className={className} disabled={saving} onClick={run}>
-      {label}
-    </button>
-  )
   return (
-    <div className="act-ends">
-      {row(t('act.rename'), () => setOpen('name'))}
-      {onCut && row(t('act.cut'), onCut)}
-      {track && row(t('act.file'), () => void file())}
-      {!track && row(t('act.correct'), () => setOpen('numbers'))}
-      {row(t('common.delete'), () => void remove(), 'act-row red')}
+    <>
+      <Menu
+        label={t('common.more')}
+        items={[
+          { label: t('act.rename'), icon: 'pencil', onClick: () => setOpen('name') },
+          onCut && { label: t('act.cut'), icon: 'scissors', onClick: onCut },
+          track && { label: t('act.file'), icon: 'share', onClick: () => void file() },
+          !track && { label: t('act.correct'), icon: 'sliders', onClick: () => setOpen('numbers') },
+          { label: t('common.delete'), icon: 'trash', danger: true, onClick: () => void remove() },
+        ]}
+      />
       <RenameSheet open={open === 'name'} item={item} onClose={() => setOpen(null)} />
       <CorrectSheet open={open === 'numbers'} item={item} onClose={() => setOpen(null)} />
-    </div>
+    </>
   )
 }

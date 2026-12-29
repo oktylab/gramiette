@@ -24,22 +24,22 @@ export async function fillActivities(app) {
   ])
     await route(app, ago, 'walk', part(walk, share))
   await route(app, 12, 'run', { ...walk, t: walk.t.map((t) => Math.round(t / 2)) })
-  for (const [back, ago] of [2, 7, 14].entries()) await done(app, ago, 'gym', 2900, { detail: gym(back) })
-  await done(app, 6, 'pushups', 480, { detail: { way: 'reps', v: 1, sets: [20, 16, 14] } })
-  await done(app, 3, 'pushups', 540, { detail: { way: 'reps', v: 1, sets: [22, 18, 15, 12] } })
-  await done(app, 11, 'rope', 700, { detail: { way: 'rounds', v: 1, rounds: [110, 102, 90] } })
-  await done(app, 5, 'rope', 900, { detail: { way: 'rounds', v: 1, rounds: [124, 131, 95, 88] } })
-  await done(app, 15, 'swim', 1700, { detail: { way: 'pool', v: 1, poolM: 25, lengths: 32 } })
-  await done(app, 8, 'swim', 1980, { detail: { way: 'pool', v: 1, poolM: 25, lengths: 40 } })
-  await done(app, 10, 'treadmill', 1800, { detail: { way: 'mill', v: 1, legs: LEGS } })
+  for (const [back, ago] of [2, 7, 14].entries()) await done(app, ago, 'gym', { seconds: 2900, detail: gym(back) })
+  await done(app, 6, 'pushups', { seconds: 480, detail: { way: 'reps', v: 1, sets: [20, 16, 14] } })
+  await done(app, 3, 'pushups', { seconds: 540, detail: { way: 'reps', v: 1, sets: [22, 18, 15, 12] } })
+  await done(app, 11, 'rope', { seconds: 700, detail: { way: 'rounds', v: 1, rounds: [110, 102, 90] } })
+  await done(app, 5, 'rope', { seconds: 900, detail: { way: 'rounds', v: 1, rounds: [124, 131, 95, 88] } })
+  await done(app, 15, 'swim', { seconds: 1700, detail: { way: 'pool', v: 1, poolM: 25, lengths: 32 } })
+  await done(app, 8, 'swim', { seconds: 1980, detail: { way: 'pool', v: 1, poolM: 25, lengths: 40 } })
+  await done(app, 10, 'treadmill', { seconds: 1800, detail: { way: 'mill', v: 1, legs: LEGS } })
 }
 
-const route = (app, ago, kind, fixes) => done(app, ago, kind, fixes.t.at(-1), { fixes })
+const route = (app, ago, kind, fixes) => done(app, ago, kind, { seconds: fixes.t.at(-1), fixes })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Started, counted and finished as the screen does it, so that the engine works out the rest.
-async function done(app, ago, kind, seconds, { detail, fixes } = {}) {
+async function done(app, ago, kind, { seconds, detail, fixes }) {
   const start = new Date(Date.now() - ago * DAY_MS)
   start.setHours(18, 10, 0, 0)
   const date = new Date(start - start.getTimezoneOffset() * MINUTE_MS).toISOString().slice(0, 10)
@@ -90,6 +90,8 @@ function fixesOf(way) {
   return track
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 const part = (track, share) => {
   const until = Math.round(track.t.length * share)
   const lists = Object.entries(track).map(([key, value]) => [key, Array.isArray(value) ? value.slice(0, until) : value])

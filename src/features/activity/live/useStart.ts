@@ -18,6 +18,9 @@ export function useStart(): Start {
 
   function start(kind: ActivityKind): void {
     void save(async () => {
+      // the phone asks by itself; refused, the time is counted all the same
+      if (isRoute(kind) && (await recorder.places.allowed().catch(() => 'no')) === 'unasked')
+        await recorder.places.ask()
       const at = new Date().toISOString()
       const { item } = await ask(activities.start, { body: { kind, date: localISO(), at } })
       haptic('on')

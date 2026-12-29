@@ -68,7 +68,7 @@ export function evenHeights({ h }: Pick<Track, 'h'>, along: number[]): number[] 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // All that goes up. A rise counts once it is higher than the band, and then in full.
-export function climbOf(heights: number[], band: number): number {
+function climbOf(heights: number[], band: number): number {
   let up = 0
   let low = heights[0] ?? 0
   for (const height of heights) {

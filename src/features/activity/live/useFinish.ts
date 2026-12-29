@@ -1,7 +1,5 @@
-import { useState } from 'react'
 import { activities, type Activity, type ActivityLine } from '@/contracts/activities'
 import { type ActivityDetail, isRoute } from '@/domain/activity'
-import { ApiError } from '@/page/api/ApiError'
 import { ask, invalidate } from '@/page/api/ask'
 import { useSave } from '@/page/api/useSave'
 import { toast, toasts } from '@/page/app/toasts'
@@ -11,25 +9,16 @@ import { haptic } from '@/page/native/haptics'
 import { recorder } from '@/page/recording/Recorder'
 import { useNotice } from './useNotice'
 
-// Why it was not saved: it is too short to keep, or something failed.
-export type Unsaved = 'short' | 'failed'
-
 export interface Finish {
   finish: (detail?: ActivityDetail) => void
-  /** what is too short to keep goes for good */
-  discard: () => void
-  /** goes on after all */
-  forgive: () => void
   isFinishing: boolean
-  unsaved: Unsaved | null
 }
 
-// It is saved and shown at once, with a way back into it. What cannot be saved stays where it is, standing, and says why.
+// Whatever was done is saved and shown at once, with a way back into it.
 export function useFinish(item: ActivityLine): Finish {
   const { t } = useApp()
   const { saving, save } = useSave()
   const noticeOf = useNotice()
-  const [unsaved, setUnsaved] = useState<Unsaved | null>(null)
   const { id, kind } = item
 
   function goOn(done: Activity): void {
@@ -54,24 +43,5 @@ export function useFinish(item: ActivityLine): Finish {
     invalidate(activities)
   }
 
-  return {
-    finish: (detail) =>
-      void save(async () => {
-        try {
-          await keep(detail)
-        } catch (error) {
-          haptic('failed')
-          setUnsaved(error instanceof ApiError && error.code === 'nothing_done' ? 'short' : 'failed')
-        }
-      }),
-    discard: () =>
-      void save(async () => {
-        if (isRoute(kind)) await recorder.stop()
-        await ask(activities.remove, { params: { id } })
-        invalidate(activities)
-      }),
-    forgive: () => setUnsaved(null),
-    isFinishing: saving,
-    unsaved,
-  }
+  return { finish: (detail) => void save(() => keep(detail)), isFinishing: saving }
 }

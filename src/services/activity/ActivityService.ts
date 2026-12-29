@@ -18,7 +18,7 @@ import { activityKcal } from '@/rules/activity/activityKcal'
 import { stopped } from '@/rules/activity/clock'
 import { cutTrack } from '@/rules/activity/cutTrack'
 import { firstDetail } from '@/rules/activity/firstDetail'
-import { figuresOf, isWorthKeeping, type Measured } from '@/rules/activity/measureActivity'
+import { figuresOf, type Measured } from '@/rules/activity/measureActivity'
 import { measureTrack } from '@/rules/activity/measureTrack'
 import { outline } from '@/rules/activity/outline'
 import { trackOf } from '@/rules/activity/trackOf'
@@ -84,9 +84,10 @@ export class ActivityService extends Service {
     const row = await this.row(userId, id)
     const now = new Date(at)
     const { seconds } = stopped({ seconds: row.seconds, goingSince: row.goingSince?.toISOString() ?? null }, now)
-    const track = fixes?.t.length && isRoute(row.kind) ? trackOf(fixes, row.kind) : null
+    const line = fixes?.t.length && isRoute(row.kind) ? trackOf(fixes, row.kind) : null
+    // one place is no route, and only its time is known
+    const track = line && line.t.length > 1 ? line : null
     const measured = track ? this.measured(track) : { seconds, detail: row.detail, ...figuresOf(row.detail, seconds) }
-    this.assertDone(measured)
     return this.toActivity(
       await this.activities.update(userId, id, { ...measured, track, finishedAt: now, goingSince: null }),
     )
@@ -107,8 +108,8 @@ export class ActivityService extends Service {
     if (!track) throw new AppError('nothing_done', 'There is no route to cut')
     const first = track.t.find((t) => t >= from) ?? 0
     const rest = cutTrack(track, from, to)
+    if (rest.t.length < 2) throw new AppError('nothing_done', 'Nothing would be left of the route')
     const measured = this.measured(rest)
-    this.assertDone(measured)
     const later = new Date(startedAt.getTime() + first * SECOND_MS)
     return this.toActivity(await this.activities.update(userId, id, { ...measured, track: rest, startedAt: later }))
   }
@@ -158,12 +159,6 @@ export class ActivityService extends Service {
     const { metres, seconds, climb, bySlope } = measureTrack(track)
     const detail: RouteDetail = { way: 'route', v: 1, outline: outline(track), bySlope }
     return { seconds: Math.round(seconds), distanceM: metres, climbM: climb, detail }
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private assertDone(measured: Measured): void {
-    if (!isWorthKeeping(measured)) throw new AppError('nothing_done', 'Too short to keep')
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

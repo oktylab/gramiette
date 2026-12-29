@@ -18,8 +18,8 @@ interface Gym {
   finishSet: () => void
   choose: (i: number) => void
   add: (exercise: Pick<GymExercise, 'id' | 'name'>) => void
-  /** takes the last set of an exercise off again */
-  takeBack: (i: number) => void
+  /** takes the newest set off again; null as long as there is none */
+  takeBack: (() => void) | null
 }
 
 export function useGym({ item, seconds, save }: Going, last: ActivityDetail | null): Gym {
@@ -30,6 +30,7 @@ export function useGym({ item, seconds, save }: Going, last: ActivityDetail | nu
       exercises.findLastIndex(({ sets }) => sets.length > 0),
     ),
   )
+  const [newest, setNewest] = useState(picked)
   const [typed, setTyped] = useState<GymSet | null>(null)
   const [restFrom, setRestFrom] = useState<number | null>(null)
   const chosen = Math.min(picked, Math.max(0, exercises.length - 1))
@@ -51,6 +52,7 @@ export function useGym({ item, seconds, save }: Going, last: ActivityDetail | nu
     haptic('done')
     const done = withSets(chosen, [...current.sets, aim])
     store(done)
+    setNewest(chosen)
     setTyped(null)
     setRestFrom(seconds)
     // as many as the last time: on to the next one that has fewer
@@ -66,11 +68,13 @@ export function useGym({ item, seconds, save }: Going, last: ActivityDetail | nu
     choose(exercises.length)
   }
 
-  function takeBack(i: number): void {
-    store(withSets(i, exercises[i]?.sets.slice(0, -1) ?? []))
-    choose(i)
+  function takeBack(): void {
+    haptic('off')
+    store(withSets(newest, exercises[newest]?.sets.slice(0, -1) ?? []))
+    choose(newest)
     setRestFrom(null)
   }
 
-  return { exercises, chosen, current, aim, setAim: setTyped, restFrom, finishSet, choose, add, takeBack }
+  const undo = exercises[newest]?.sets.length ? takeBack : null
+  return { exercises, chosen, current, aim, setAim: setTyped, restFrom, finishSet, choose, add, takeBack: undo }
 }

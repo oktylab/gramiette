@@ -27,6 +27,8 @@ export class PanelMotion {
   private at = 0
   private low = 0
   private wasDragged = false
+  // without anything more to show it stays where it is
+  canPull = true
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -66,7 +68,7 @@ export class PanelMotion {
   private readonly start = ({ clientY, target, isPrimary }: PointerEvent): void => {
     this.wasDragged = false
     // Up, its content scrolls under the finger, so only the handle moves it.
-    if (!isPrimary || (this.at <= 0 && !isHandle(target))) return
+    if (!this.canPull || !isPrimary || (this.at <= 0 && !isHandle(target))) return
     this.at = this.moving?.stop() ?? this.at
     this.moving = null
     this.drag = { y: clientY, from: this.at, isMoving: false, speed: new FingerSpeed() }

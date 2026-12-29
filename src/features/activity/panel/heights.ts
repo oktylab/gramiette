@@ -1,8 +1,8 @@
 // The heights of the panel on a phone of 844 px, by what stands in it. The bar and the main button are part of them.
 export const HEIGHTS = {
-  ready: { low: 338, high: 640 },
+  /** the kinds and the button say themselves how much they need */
+  ready: { low: 0, high: 640 },
   going: { low: 298, high: 566 },
-  mill: { low: 374, high: 566 },
   cut: { low: 398, high: 398 },
   saved: { low: 476, high: 612 },
 } as const

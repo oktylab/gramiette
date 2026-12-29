@@ -11,7 +11,7 @@ export function useNeeded(panel: RefObject<HTMLElement | null>, foot: RefObject<
     const seen = [...top.querySelectorAll<HTMLElement>('[data-seen]')]
     const measure = (): void => {
       const lowest = Math.max(0, ...seen.map((element) => element.offsetTop + element.offsetHeight))
-      setNeeded(lowest && lowest + bottom.offsetHeight)
+      setNeeded(lowest + bottom.offsetHeight)
     }
     const observer = new ResizeObserver(measure)
     for (const element of [bottom, ...seen]) observer.observe(element)

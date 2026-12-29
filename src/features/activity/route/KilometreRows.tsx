@@ -4,6 +4,9 @@ import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import type { Kilometre } from '@/rules/activity/kilometres'
 
+// The pace of the whole says it already for one.
+export const LEAST_ROWS = 2
+
 interface KilometreRowsProps {
   rows: Kilometre[]
   /** the one that stands out on the map */
@@ -15,8 +18,7 @@ interface KilometreRowsProps {
 export function KilometreRows({ rows, chosen = null, onChoose }: KilometreRowsProps): ReactElement | null {
   const { t, fmt } = useApp()
   const { unit, unitM } = useWay()
-  // the pace of the whole says it already
-  if (rows.length < 2) return null
+  if (rows.length < LEAST_ROWS) return null
   const fastest = Math.min(...rows.map(({ secondsPerKm }) => secondsPerKm))
   return (
     <div className="num">

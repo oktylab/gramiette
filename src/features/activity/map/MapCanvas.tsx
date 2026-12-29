@@ -4,6 +4,7 @@ import { type ReactElement, useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import type { Place } from '@/rules/activity/distance'
+import { MapSheet } from './MapSheet'
 import { type MapView, WayMap } from './WayMap'
 
 interface MapCanvasProps {
@@ -17,11 +18,12 @@ export function MapCanvas({ view, start }: MapCanvasProps): ReactElement {
   const box = useRef<HTMLDivElement>(null)
   const map = useRef<WayMap | null>(null)
   const first = useRef({ view, start })
-  const [isAway, setAway] = useState(false)
+  const [isMoved, setMoved] = useState(false)
+  const [isChoosing, setChoosing] = useState(false)
 
   useEffect(() => {
     if (!box.current) return
-    const own = new WayMap(box.current, first.current.view, first.current.start, setAway)
+    const own = new WayMap(box.current, first.current.view, first.current.start, setMoved)
     map.current = own
     return () => {
       map.current = null
@@ -33,16 +35,22 @@ export function MapCanvas({ view, start }: MapCanvasProps): ReactElement {
   return (
     <>
       <div ref={box} className="act-map" />
-      {isAway && (
-        <button
-          type="button"
-          className="iconbtn act-here"
-          aria-label={t('act.map.here')}
-          onClick={() => map.current?.comeBack()}
-        >
-          <Icon name="crosshair" />
+      <div className="act-corner">
+        <button type="button" className="iconbtn" aria-label={t('act.map')} onClick={() => setChoosing(true)}>
+          <Icon name="layers" />
         </button>
-      )}
+        {isMoved && (
+          <button
+            type="button"
+            className="iconbtn"
+            aria-label={t(view.isLive ? 'act.map.here' : 'act.map.whole')}
+            onClick={() => map.current?.comeBack()}
+          >
+            <Icon name="crosshair" />
+          </button>
+        )}
+      </div>
+      <MapSheet open={isChoosing} onClose={() => setChoosing(false)} />
     </>
   )
 }

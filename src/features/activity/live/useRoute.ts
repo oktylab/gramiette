@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { TRACK } from '@/config/activity'
 import { isRoute, type Track } from '@/domain/activity'
 import { useRecorded } from '@/page/recording/useRecorded'
 import type { Place } from '@/rules/activity/distance'
@@ -16,7 +15,7 @@ interface Route {
   climb: number | null
   /** without standing still */
   movingSeconds: number
-  state: 'off' | 'searching' | 'standing' | 'moving'
+  state: 'off' | 'searching' | 'moving'
 }
 
 const NOTHING = { metres: 0, climb: null, seconds: 0 }
@@ -32,10 +31,7 @@ export function useRoute(going: Going): Route {
   const track = useMemo(() => (fixes && isRoute(kind) ? trackOf(fixes, kind) : null), [fixes, kind])
   const { metres, climb, seconds } = useMemo(() => (track ? measureTrack(track) : NOTHING), [track])
   const here = fixes && lastPlace(fixes)
-  const stoodFor = (fixes?.t.at(-1) ?? 0) - (track?.t.at(-1) ?? 0)
-  const isStanding = metres > 0 && stoodFor > TRACK.standsAfter
-  const moves = isStanding ? 'standing' : 'moving'
-  const seen = here ? moves : 'searching'
+  const seen = here ? 'moving' : 'searching'
   return { track, here, metres, climb, movingSeconds: seconds, state: recorded.isOff ? 'off' : seen }
 }
 

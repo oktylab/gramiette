@@ -20,9 +20,6 @@ export const ACTIVITY_LIMITS = {
   places: 172_800,
 }
 
-// Less than this was a wrong tap, and is not kept.
-export const LEAST_DONE = { seconds: 60, distanceM: 60 }
-
 // What a kind starts with that was never done before.
 export const FIRST_VALUES = {
   poolM: 25,

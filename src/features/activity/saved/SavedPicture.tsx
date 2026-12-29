@@ -21,7 +21,7 @@ interface SavedPictureProps {
 
 // The map or the drawing, with what is looked at below standing out.
 export function SavedPicture({ room, item, last, look, kms, kept }: SavedPictureProps): ReactElement {
-  const { track, detail, distanceM, climbM } = item
+  const { track, detail } = item
   const { at, km, line } = look
   if (detail.way !== 'route')
     return (
@@ -32,14 +32,12 @@ export function SavedPicture({ room, item, last, look, kms, kept }: SavedPicture
   const gone = at === null ? null : { from: 0, to: at }
   const chosen = km === null ? gone : (kms[km] ?? null)
   const place = track && at !== null ? { lat: track.lat[at] ?? 0, lon: track.lon[at] ?? 0 } : null
-  const climbPerKm = distanceM ? ((climbM ?? 0) / distanceM) * 1000 : 0
   return (
     <RoutePicture
       room={room}
       track={track}
       here={place}
       marked={kept ?? chosen}
-      climbPerKm={climbPerKm}
       empty={
         <Stage room={room}>
           <KindMark kind={item.kind} />

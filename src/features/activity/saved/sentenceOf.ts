@@ -10,8 +10,6 @@ export interface Sentence {
   values?: Record<string, number>
   /** what was lifted more than the last time, and on which exercise */
   lifted?: Lifted
-  /** metres up */
-  climbM?: number
 }
 
 interface Lifted {
@@ -22,36 +20,24 @@ interface Lifted {
 // Days a longest one is measured against, and as many others it takes to say so.
 const LONGEST_DAYS = 28
 const LEAST_OTHERS = 2
-// Metres of climb worth a sentence.
-const LEAST_CLIMB = 10
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The one thing worth saying of an activity, from its numbers and those of the ones before it. Null when there is none.
+// Said only of what went better than before.
 export function sentenceOf(item: ActivityLine, last: ActivityLine | null, list: ActivityLine[]): Sentence | null {
-  const { detail, climbM } = item
+  const { detail } = item
   switch (detail.way) {
     case 'route':
-      return ofRoute(item, list)
+      return isLongest(item, list) ? { key: 'act.say.longest' } : null
     case 'gym':
       return ofGym(detail, last?.detail ?? null)
     case 'mill':
-      return climbM && climbM >= LEAST_CLIMB ? { key: 'act.say.climbedInside', climbM } : { key: 'act.say.steady' }
+      return null
     case 'reps':
     case 'rounds':
     case 'pool':
       return ofCounts(detail, last?.detail)
   }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function ofRoute(item: ActivityLine, list: ActivityLine[]): Sentence | null {
-  const { distanceM, climbM } = item
-  if (!distanceM) return { key: 'act.say.noRoute' }
-  if (isLongest(item, list)) return { key: 'act.say.longest' }
-  if (climbM === null) return null
-  return climbM >= LEAST_CLIMB ? { key: 'act.say.climbed', climbM } : { key: 'act.say.flat' }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -64,12 +50,9 @@ function isLongest({ id, kind, date, distanceM }: ActivityLine, list: ActivityLi
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function ofGym({ exercises }: DetailOf<'gym'>, last: ActivityDetail | null): Sentence {
-  const done = exercises.filter(({ sets }) => sets.length)
-  if (!done.length) return { key: 'act.say.timeOnly' }
-  const [best] = done.map((exercise) => liftedMore(exercise, last)).sort((a, b) => b.kg - a.kg)
-  if (best && best.kg > 0) return { key: 'act.say.lifted', lifted: best }
-  return { key: done.length === 1 ? 'act.say.exercise' : 'act.say.exercises', values: { n: done.length } }
+function ofGym({ exercises }: DetailOf<'gym'>, last: ActivityDetail | null): Sentence | null {
+  const [best] = exercises.map((exercise) => liftedMore(exercise, last)).sort((a, b) => b.kg - a.kg)
+  return best && best.kg > 0 ? { key: 'act.say.lifted', lifted: best } : null
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -92,8 +75,7 @@ const MORE = {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function ofCounts(now: Counted, last: ActivityDetail | undefined): Sentence | null {
   const n = last?.way === now.way ? countOf(now) - countOf(last) : 0
-  if (n > 0) return { key: MORE[now.way][n === 1 ? 'one' : 'many'], values: { n } }
-  return now.way === 'pool' ? { key: 'act.say.lengths', values: { n: now.lengths } } : null
+  return n > 0 ? { key: MORE[now.way][n === 1 ? 'one' : 'many'], values: { n } } : null
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -1,14 +1,12 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import type { ActivityLine } from '@/contracts/activities'
-import { type ActivityKind, isRoute } from '@/domain/activity'
+import type { ActivityKind } from '@/domain/activity'
 import { useStart } from '@/features/activity/live/useStart'
 import { Layout } from '@/features/activity/panel/Layout'
 import { lastOf } from '@/features/activity/useActivities'
 import { useApp } from '@/page/app/useApp'
-import { recorder } from '@/page/recording/Recorder'
-import { AskPlace } from './AskPlace'
-import { KindList } from './KindList'
+import { KindGrid } from './KindGrid'
 import { KindPicker } from './KindPicker'
 import { PastList } from './PastList'
 import { ReadyPicture } from './ReadyPicture'
@@ -23,13 +21,9 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
   const { kind, choose, near } = useKinds(list)
   const { start, saving } = useStart()
   const [shown, setShown] = useState<Shown>('start')
-  const [isAsking, setAsking] = useState(false)
+  const hasPast = list.length > 0
+  const isKinds = shown === 'kinds'
 
-  async function begin(): Promise<void> {
-    const mustAsk = isRoute(kind) && (await recorder.places.allowed().catch(() => 'no')) === 'unasked'
-    if (mustAsk) setAsking(true)
-    else start(kind)
-  }
   function pick(next: ActivityKind): void {
     choose(next)
     setShown('start')
@@ -40,35 +34,28 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
     <Layout
       size="ready"
       isUp={shown !== 'start'}
-      onUp={(isUp) => setShown(isUp ? 'past' : 'start')}
+      onUp={hasPast || isKinds ? (isUp) => setShown(isUp ? 'past' : 'start') : undefined}
       picture={(room) => <ReadyPicture room={room} kind={kind} last={lastOf(list, kind)} />}
       foot={
         <>
-          {shown !== 'kinds' && (
-            <KindPicker kind={kind} near={near} onChoose={choose} onMore={() => setShown('kinds')} />
-          )}
-          <button type="button" className="act-main" disabled={saving} onClick={() => void begin()}>
+          {!isKinds && <KindPicker kind={kind} near={near} onChoose={choose} onMore={() => setShown('kinds')} />}
+          <button type="button" className="act-main" disabled={saving} onClick={() => start(kind)}>
             {label}
           </button>
         </>
       }
     >
-      {shown === 'kinds' ? (
-        <KindList kind={kind} onChoose={pick} />
-      ) : (
+      {isKinds && <KindGrid kind={kind} onChoose={pick} />}
+      {hasPast && !isKinds && (
         <>
-          <WeekLine list={list} onOpen={() => setShown(shown === 'past' ? 'start' : 'past')} />
+          <WeekLine
+            list={list}
+            isOpen={shown === 'past'}
+            onOpen={() => setShown(shown === 'past' ? 'start' : 'past')}
+          />
           {shown === 'past' && <PastList list={list} />}
         </>
       )}
-      <AskPlace
-        open={isAsking}
-        onClose={() => setAsking(false)}
-        onAnswer={() => {
-          setAsking(false)
-          start(kind)
-        }}
-      />
     </Layout>
   )
 }

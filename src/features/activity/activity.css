@@ -18,6 +18,10 @@
   position: absolute;
   inset: 0;
 }
+/* each tap shows on the map behind it */
+.scrim:has(+ .sheet .act-choices) {
+  background: none;
+}
 .act-map canvas:focus-visible {
   outline-offset: -4px;
 }
@@ -129,13 +133,6 @@
 }
 .act-foot > * {
   pointer-events: auto;
-}
-.act-why {
-  position: absolute;
-  top: 8px;
-  inset-inline: 20px;
-  color: var(--label-2);
-  font-size: 0.875rem;
 }
 .act-main {
   display: grid;
@@ -264,24 +261,9 @@
 .act-row.red {
   color: var(--red-t);
 }
-.act-line {
-  display: flex;
-  align-items: center;
-  border-bottom: 0.5px solid var(--sep);
-}
-.act-line > .act-row {
-  border: 0;
-}
 .act-quiet {
   color: var(--label-2);
   font-size: 0.875rem;
-}
-.act-three + .act-quiet {
-  margin-top: 14px;
-}
-.act-none {
-  padding: 28px 0;
-  text-align: center;
 }
 .act-small {
   flex: none;
@@ -351,6 +333,14 @@
   font-size: 0.875rem;
   line-height: 1.2;
 }
+/* three beside each other on a narrow phone, or the longest name is cut */
+.act-kinds.all {
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+}
+.act-kinds.all > button {
+  align-content: center;
+  min-height: 92px;
+}
 .act-kinds .icn {
   font-size: 1.5rem;
 }
@@ -379,7 +369,16 @@
   color: var(--label);
   font-weight: 620;
 }
+.act-week > .icn {
+  flex: none;
+  rotate: 180deg;
+  transition: rotate var(--med);
+}
+.act-week[aria-expanded='true'] > .icn {
+  rotate: 0deg;
+}
 .act-tiny {
+  margin-left: auto;
   flex: none;
   display: flex;
   align-items: flex-end;
@@ -393,9 +392,6 @@
 }
 .act-tiny > i:last-child {
   background: var(--label);
-}
-.act-ask {
-  padding-bottom: 20px;
 }
 
 /* -------------------------------------------- pictures that are no map -- */
@@ -411,6 +407,9 @@
 }
 .act-title {
   display: grid;
+  align-content: start;
+  /* the round button in the corner */
+  padding-right: 52px;
   gap: 2px;
   min-height: 76px;
 }
@@ -420,6 +419,26 @@
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
+.act-pick {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  margin: -6px 0;
+  text-align: start;
+}
+.act-pick > b {
+  font-size: 1.625rem;
+  font-weight: 660;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.act-pick > .icn {
+  flex: none;
+  color: var(--label-2);
+}
 .act-title > span {
   color: var(--label-2);
 }
@@ -428,6 +447,15 @@
   flex: 1;
   display: block;
   min-height: 0;
+}
+.act-allow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max-content;
+  max-width: 100%;
+  padding-inline: 24px;
 }
 .act-mark {
   display: grid;
@@ -526,20 +554,22 @@
 }
 
 /* ---------------------------------------------------- one that was done -- */
-.act-back,
-.act-here {
+:is(.act-back, .act-corner):is(div, a, button) {
   z-index: 1;
   position: absolute;
+  top: calc(var(--sat) + 12px);
+}
+:is(.act-back, button.act-corner, .act-corner > button) {
   background: var(--glass);
   box-shadow: inset 0 0 0 0.5px var(--raised-line);
 }
-.act-back {
-  top: calc(var(--sat) + 12px);
-  left: calc(14px + var(--sal) + var(--rail-space));
-}
-.act-here {
+.act-corner {
   right: calc(14px + var(--sar));
-  bottom: calc(var(--shown) + 30px);
+  display: grid;
+  gap: 10px;
+}
+.act-back {
+  left: calc(14px + var(--sal) + var(--rail-space));
 }
 .act-name {
   font-size: 1.625rem;
@@ -547,7 +577,16 @@
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
-.act-name + .act-quiet {
+.act-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.act-head > .iconbtn {
+  margin: -6px -10px 0 0;
+}
+.act-head + .act-quiet {
   margin-bottom: 12px;
 }
 .act-word {
@@ -622,9 +661,6 @@
 .act-energy .info-b {
   margin-left: 8px;
 }
-.act-ends {
-  margin-top: 24px;
-}
 .act-slide {
   display: grid;
   grid-template-columns: 64px 1fr;
@@ -682,7 +718,7 @@
     max-width: calc(100% - 420px);
     padding-left: calc(28px + var(--rail-space));
   }
-  :is(.act-here, .act-credit) {
+  :is(.act-corner, .act-credit) {
     right: 432px;
   }
 }

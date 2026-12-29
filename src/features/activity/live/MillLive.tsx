@@ -14,28 +14,29 @@ import { changeLeg, measureMill } from '@/rules/activity/mill'
 import { LiveFoot } from './LiveFoot'
 import type { LiveProps } from './liveProps'
 import { Numbers } from './Numbers'
-import { Three } from './Three'
 
-export function MillLive({ going, last, isUp, onUp }: LiveProps): ReactElement | null {
-  const { t, fmt } = useApp()
+export function MillLive({ going, last }: LiveProps): ReactElement | null {
+  const { t } = useApp()
   const way = useWay()
   const { item, seconds, isPaused, save } = going
   const { detail } = item
   if (detail.way !== 'mill') return null
   const { legs } = detail
   const { kmh, slope } = legs.at(-1) ?? { kmh: 0, slope: 0 }
-  const { metres, climb } = measureMill(legs, seconds)
+  const { metres } = measureMill(legs, seconds)
   const before = last?.detail.way === 'mill' ? { legs: last.detail.legs, seconds: last.seconds } : null
   const change = (part: Partial<MillLeg>): void =>
     save({ way: 'mill', v: 1, legs: changeLeg(legs, { kmh, slope, ...part, at: Math.round(seconds) }) })
 
   return (
     <Layout
-      size="mill"
-      isUp={isUp}
-      onUp={onUp}
+      size="going"
       picture={(room) => (
-        <Stage room={room} title={`${way.speed(kmh)} ${way.speedUnit}`} about={t('act.mill.set')}>
+        <Stage
+          room={room}
+          title={t('act.kind.treadmill')}
+          about={last?.distanceM ? t('act.lastTime', { what: `${way.distance(last.distanceM)} ${way.unit}` }) : null}
+        >
           <Belt now={{ legs, seconds }} last={before} />
         </Stage>
       )}
@@ -64,19 +65,6 @@ export function MillLive({ going, last, isUp, onUp }: LiveProps): ReactElement |
           onChange={(percent) => change({ slope: percent ?? 0 })}
         />
       </div>
-      <Three
-        facts={[
-          { value: kmh ? clockText((way.unitM / 1000 / kmh) * 3600) : '–', name: t('act.pace', { unit: way.unit }) },
-          { value: way.height(climb), name: t('act.climbed') },
-        ]}
-      />
-      {last?.distanceM ? (
-        <p className="act-quiet">
-          {t('act.lastTime', {
-            what: `${way.distance(last.distanceM)} ${way.unit} ${t('act.in')} ${fmt.num(last.seconds / 60, 0)} min`,
-          })}
-        </p>
-      ) : null}
     </Layout>
   )
 }

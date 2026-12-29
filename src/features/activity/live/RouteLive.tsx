@@ -1,12 +1,11 @@
 'use client'
-import type { ReactElement } from 'react'
+import { type ReactElement, useState } from 'react'
 import { useWay } from '@/components/activity'
 import { RoutePicture } from '@/features/activity/map/RoutePicture'
 import { Layout } from '@/features/activity/panel/Layout'
 import { KindMark } from '@/features/activity/picture/KindMark'
 import { Stage } from '@/features/activity/picture/Stage'
-import { KilometreRows } from '@/features/activity/route/KilometreRows'
-import type { MessageKey } from '@/i18n'
+import { KilometreRows, LEAST_ROWS } from '@/features/activity/route/KilometreRows'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import { kilometres } from '@/rules/activity/kilometres'
@@ -18,18 +17,15 @@ import { useRoute } from './useRoute'
 
 // Less than this has no pace to speak of.
 const LEAST_PACE_M = 40
-const STATES: Record<ReturnType<typeof useRoute>['state'], MessageKey | null> = {
-  off: 'act.placeOff',
-  searching: 'act.searching',
-  standing: 'act.standing',
-  moving: null,
-}
 
-export function RouteLive({ going, isUp, onUp }: LiveProps): ReactElement {
+export function RouteLive({ going }: LiveProps): ReactElement {
   const { t } = useApp()
   const way = useWay()
   const { track, here, metres, climb, movingSeconds, state } = useRoute(going)
-  const about = going.isPaused ? 'act.paused' : STATES[state]
+  const [isUp, setUp] = useState(false)
+  const rows = track ? kilometres(track, way.unitM) : []
+  const isSearching = state === 'searching' && t('act.searching')
+  const about = going.isPaused ? t('act.paused') : isSearching
   const isTimeOnly = state === 'off' && !metres
   const pace = metres > LEAST_PACE_M ? clockText((movingSeconds / metres) * way.unitM) : '–'
 
@@ -37,7 +33,7 @@ export function RouteLive({ going, isUp, onUp }: LiveProps): ReactElement {
     <Layout
       size="going"
       isUp={isUp}
-      onUp={onUp}
+      onUp={rows.length >= LEAST_ROWS ? setUp : undefined}
       picture={(room) => (
         <RoutePicture
           room={room}
@@ -54,15 +50,10 @@ export function RouteLive({ going, isUp, onUp }: LiveProps): ReactElement {
       foot={<LiveFoot going={going} />}
     >
       {isTimeOnly ? (
-        <Numbers main={clockText(going.seconds)} about={about && t(about)} />
+        <Numbers main={clockText(going.seconds)} about={about} />
       ) : (
         <>
-          <Numbers
-            main={way.distance(metres, 2)}
-            unit={way.unit}
-            about={about && t(about)}
-            second={clockText(going.seconds)}
-          />
+          <Numbers main={way.distance(metres, 2)} unit={way.unit} about={about} second={clockText(going.seconds)} />
           <Three
             facts={[
               { value: pace, name: t('act.pace', { unit: way.unit }) },
@@ -71,7 +62,7 @@ export function RouteLive({ going, isUp, onUp }: LiveProps): ReactElement {
           />
         </>
       )}
-      {track && <KilometreRows rows={kilometres(track, way.unitM)} />}
+      <KilometreRows rows={rows} />
     </Layout>
   )
 }

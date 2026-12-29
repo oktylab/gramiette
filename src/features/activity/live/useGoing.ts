@@ -9,7 +9,7 @@ import { stopped } from '@/rules/activity/clock'
 import { type Finish, useFinish } from './useFinish'
 import { useNotice } from './useNotice'
 
-export interface Going extends Pick<Finish, 'discard' | 'isFinishing' | 'unsaved'> {
+export interface Going extends Pick<Finish, 'isFinishing'> {
   item: ActivityLine
   /** on the clock now */
   seconds: number
@@ -26,7 +26,7 @@ export function useGoing(stored: ActivityLine): Going {
   const [item, tap] = useAtOnce(stored)
   const seconds = useSeconds(item)
   const noticeOf = useNotice()
-  const { finish, discard, forgive, isFinishing, unsaved } = useFinish(item)
+  const { finish, isFinishing } = useFinish(item)
   const { id, kind } = item
 
   function change(part: Pick<ActivityChange, 'detail' | 'seconds' | 'goingSince'>, thing: string): void {
@@ -48,14 +48,11 @@ export function useGoing(stored: ActivityLine): Going {
     },
     resume: () => {
       haptic('on')
-      forgive()
       change({ goingSince: new Date().toISOString() }, 'clock')
       if (isRoute(kind)) void recorder.start({ ...item, notice: noticeOf(kind) })
     },
     // the last set may still be on its way to the database
     finish: (detail = item.detail) => finish(isRoute(kind) ? undefined : detail),
-    discard,
     isFinishing,
-    unsaved,
   }
 }

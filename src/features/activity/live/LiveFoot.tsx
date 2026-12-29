@@ -11,14 +11,14 @@ export interface LiveFootProps {
   /** what is tapped most; without one it is Pause */
   main?: { label: string; run: () => void }
   /** what was begun and is not saved yet */
-  unsaved?: () => ActivityDetail
+  begun?: () => ActivityDetail
 }
 
 // Always at the same place and of the same size. Paused, the way on is where Pause was, and the end beside it is quiet.
-export function LiveFoot({ going, main, unsaved }: LiveFootProps): ReactElement {
+export function LiveFoot({ going, main, begun }: LiveFootProps): ReactElement {
   const { t } = useApp()
   const { isPaused, pause } = going
-  if (isPaused) return <PausedFoot going={going} unsaved={unsaved} />
+  if (isPaused) return <PausedFoot going={going} begun={begun} />
   if (!main)
     return (
       <button type="button" className="act-main" onClick={pause}>

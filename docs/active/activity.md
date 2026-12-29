@@ -21,6 +21,9 @@ the main button always at the same place. Food keeps its place, and logging it w
 | Recording | By the phone itself, with a notice that stays | A page stops when the screen goes dark |
 | Energy | From published formulas, above rest, and never added to the food of the day | The burn learned from food and weight has it in already |
 | Training days | Asked on the first day; what was recorded takes their place once there are four weeks of it | A guess is needed until something better is known |
+| Words on the screens | Names and numbers, and no sentence that explains | A screen that needs a sentence is changed until it needs none |
+| Finishing | Always finishes and saves, with Keep going for a slip and Delete in the three dots | Nobody has to argue with the app about what counts |
+| The hand on the map | Two fingers turn, lean and zoom at any time, one button brings it back; 3D, names, turning along and colours are in its own sheet | People know it from every other map |
 | Heart rate | Not shown | Nothing in the app measures it, and a made-up number is worse than none |
 
 ## Tasks

@@ -12,17 +12,17 @@ import { haptic } from '@/page/native/haptics'
 import { LiveFoot } from './LiveFoot'
 import type { LiveProps } from './liveProps'
 import { Numbers } from './Numbers'
-import { SetRows } from './SetRows'
+import { TakeBack } from './TakeBack'
 
 // Push-ups and pull-ups: the whole picture counts one with each tap, by hand, nose or chin.
-export function RepsLive({ going, last, isUp, onUp }: LiveProps): ReactElement {
+export function RepsLive({ going, last }: LiveProps): ReactElement {
   const { t, fmt } = useApp()
   const { item, seconds, isPaused, save } = going
   const { sets } = detailOf(going)
   const [count, setCount] = useState(0)
   const [restFrom, setRestFrom] = useState<number | null>(null)
   const before = last?.detail.way === 'reps' ? last.detail.sets : []
-  const toMatch = (before[sets.length] ?? 0) - count
+  const lastTime = before[sets.length]
   const isResting = restFrom !== null && count === 0
   const withThis = (): DetailOf<'reps'> => ({ way: 'reps', v: 1, sets: count ? [...sets, count] : sets })
 
@@ -38,24 +38,33 @@ export function RepsLive({ going, last, isUp, onUp }: LiveProps): ReactElement {
     setRestFrom(seconds)
   }
 
-  const compared = toMatch > 0 ? t('act.toMatch', { n: toMatch }) : t('act.matched')
+  // the last one, or the whole set that was just finished
+  function takeBack(): void {
+    haptic('off')
+    if (count) return setCount(count - 1)
+    save({ way: 'reps', v: 1, sets: sets.slice(0, -1) })
+    setCount(sets.at(-1) ?? 0)
+    setRestFrom(null)
+  }
+
+  const isUntouched = !count && !sets.length
+  const compared = lastTime ? t('act.lastTime', { what: fmt.num(lastTime, 0) }) : null
   const bars = pairs(sets, before, count)
   return (
     <Layout
       size="going"
-      isUp={isUp}
-      onUp={onUp}
       picture={(room) => (
         <Stage
           room={room}
           title={t('act.setN', { n: sets.length + 1 })}
-          about={count ? compared : t('act.reps.tap')}
+          about={isUntouched ? t('act.reps.tap') : compared}
           onCount={isPaused ? undefined : { label: t('act.reps.one'), run: add }}
         >
           <Bars groups={[{ key: item.kind, unit: 'times', bars }]} label={(value) => fmt.num(value, 0)} />
         </Stage>
       )}
-      foot={<LiveFoot going={going} main={{ label: t('act.setDone'), run: finishSet }} unsaved={withThis} />}
+      over={!isUntouched && !isPaused && <TakeBack onBack={takeBack} />}
+      foot={<LiveFoot going={going} main={{ label: t('act.setDone'), run: finishSet }} begun={withThis} />}
     >
       <Numbers
         main={isResting ? clockText(seconds - restFrom) : count}
@@ -63,12 +72,6 @@ export function RepsLive({ going, last, isUp, onUp }: LiveProps): ReactElement {
         about={isPaused ? t('act.paused') : t('act.together')}
         second={fmt.num(sum(sets) + count, 0)}
       />
-      <SetRows now={sets} before={before} say={(value) => fmt.num(value, 0)} />
-      {count > 0 && (
-        <button type="button" className="act-row" onClick={() => setCount(count - 1)}>
-          {t('act.reps.less')}
-        </button>
-      )}
     </Layout>
   )
 }

@@ -3,6 +3,12 @@ import { HILLS, MAP_INK, MAP_SOURCES, MAP_ZOOM, type MapInk } from '@/config/map
 
 export type MapTheme = keyof typeof MAP_INK
 
+export interface MapLook {
+  theme: MapTheme
+  is3d: boolean
+  hasNames: boolean
+}
+
 // The protocol of what the phone keeps.
 export const KEPT = 'kept'
 
@@ -22,21 +28,23 @@ const byZoom = (...stops: number[]): ExpressionSpecification => [
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The map in the ink of the app: ground, water, roads, houses and names, and nothing else. `tiles` is null without a
 // network and nothing kept: then only the way is drawn.
-export function mapStyle(theme: MapTheme, tiles: string[] | null): StyleSpecification {
+export function mapStyle({ theme, is3d, hasNames }: MapLook, tiles: string[] | null): StyleSpecification {
   const ink = MAP_INK[theme]
   const kept = (url: string): string => `${KEPT}://${url}`
   return {
     version: 8,
     sources: {
       ...(tiles && { ways: { type: 'vector', tiles: tiles.map(kept), maxzoom: MAP_ZOOM.ways } }),
-      ...(tiles && { ground: groundSource(kept) }),
+      ...(tiles && is3d && { ground: groundSource(kept) }),
       // drawing the shade and raising the ground from one source makes both blurred
       ...(tiles && { shade: groundSource(kept) }),
     },
-    ...(tiles && { terrain: { source: 'ground', exaggeration: HILLS.raised } }),
+    ...(tiles && is3d && { terrain: { source: 'ground', exaggeration: HILLS.raised } }),
     layers: [
       { id: 'ground', type: 'background', paint: { 'background-color': ink.ground } },
-      ...(tiles ? [...land(ink), ...roads(ink), ...houses(ink), ...names(ink)] : []),
+      ...(tiles
+        ? [...land(ink), ...roads(ink), is3d ? houses(ink) : flatHouses(ink), ...(hasNames ? names(ink) : [])]
+        : []),
     ],
   }
 }
@@ -141,24 +149,27 @@ function roads(ink: MapInk): LayerSpecification[] {
   ]
 }
 
+const HOUSES = { id: 'houses', source: 'ways', 'source-layer': 'building', minzoom: 14 } as const
+
+const flatHouses = (ink: MapInk): LayerSpecification => ({
+  ...HOUSES,
+  type: 'fill',
+  paint: { 'fill-color': ink.house },
+})
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function houses(ink: MapInk): LayerSpecification[] {
-  return [
-    {
-      id: 'houses',
-      type: 'fill-extrusion',
-      source: 'ways',
-      'source-layer': 'building',
-      minzoom: 14,
-      paint: {
-        'fill-extrusion-color': ink.house,
-        'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6],
-        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-        'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.6, 0.85],
-      },
+function houses(ink: MapInk): LayerSpecification {
+  return {
+    ...HOUSES,
+    type: 'fill-extrusion',
+    paint: {
+      'fill-extrusion-color': ink.house,
+      'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6],
+      'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+      'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.6, 0.85],
     },
-  ]
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

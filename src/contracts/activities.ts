@@ -65,7 +65,7 @@ export const Track = z
   })
   .refine(({ t, lat, lon, h }) => isEven(t, lat, lon, h), 'Each place needs all of its figures')
 
-export const Fixes = z
+const Fixes = z
   .object({
     t: z.array(Seconds).max(places),
     lat: z.array(Lat),
@@ -191,14 +191,13 @@ export const activities = {
     answer: One,
     errors: ['invalid_json', 'invalid_input', 'not_found'],
   }),
-  /** refuses with `nothing_done` what is too short to keep, and then changes nothing */
   finish: endpoint({
     method: 'POST',
     path: '/api/v1/activities/[id]/finish',
     params: ActivityId,
     body: ActivityFinish,
     answer: One,
-    errors: ['invalid_json', 'invalid_input', 'not_found', 'nothing_done'],
+    errors: ['invalid_json', 'invalid_input', 'not_found'],
   }),
   /** undo of finishing: the clock goes on from here */
   reopen: endpoint({
@@ -209,7 +208,7 @@ export const activities = {
     answer: One,
     errors: ['invalid_json', 'invalid_input', 'not_found', 'activity_going'],
   }),
-  /** takes the start or the end off a route */
+  /** takes the start or the end off a route; refuses with `nothing_done` when nothing would be left */
   cut: endpoint({
     method: 'POST',
     path: '/api/v1/activities/[id]/cut',

@@ -28,9 +28,7 @@ export const HILLS = {
   /** a hill looks flat from above without it */
   raised: 1.6,
   /** degrees the map leans over */
-  tilt: 55,
-  /** metres of climb for each kilometre from which a route is shown leaning */
-  from: 25,
+  tilt: 50,
 }
 
 export interface MapInk {
@@ -56,8 +54,8 @@ export const MAP_INK: Record<'dark' | 'light', MapInk> = {
     green: '#18191a',
     water: '#050506',
     house: '#26262a',
-    smallRoad: '#303034',
-    bigRoad: '#46464c',
+    smallRoad: '#404046',
+    bigRoad: '#5a5a61',
     roadEdge: '#131314',
     words: '#a1a1a8',
     halo: '#131314',
