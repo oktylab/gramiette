@@ -46,7 +46,7 @@ export const TRACK = {
   stepPerDoubt: 0.8,
   /** m/s that the satellites feel; somebody slower stands, and only a place this many times its doubt away moves them */
   stillBelow: 0.4,
-  stillReach: 2,
+  stillReach: 3,
   /** seconds at a start in which the places may still be finding themselves: those much worse than the best are left out */
   settles: 20,
   settledWithin: 1.5,
