@@ -2,7 +2,6 @@ import type { ReactElement } from 'react'
 import type { DiaryDay } from '@/contracts/diary'
 import { CopyMealSheet } from './meals/CopyMealSheet'
 import { DaySheet } from './day/DaySheet'
-import { EditScreen } from './edit/EditScreen'
 import { AddActivitySheet } from '@/features/activity'
 import { goToDay } from './goToDay'
 import type { Opened } from './opened'
@@ -20,8 +19,6 @@ export function OpenedSheet({ date, day, opened, onClose }: OpenedSheetProps): R
   switch (opened.is) {
     case 'day':
       return day ? <DaySheet date={date} info={day.day} onClose={onClose} /> : null
-    case 'edit':
-      return <EditScreen onClose={onClose} />
     case 'addActivity':
       return <AddActivitySheet date={date} onAdded={goToDay} onClose={onClose} />
     case 'copyMeal':

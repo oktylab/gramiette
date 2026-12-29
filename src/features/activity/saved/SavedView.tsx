@@ -11,11 +11,12 @@ import { useApp } from '@/page/app/useApp'
 import { kilometres } from '@/rules/activity/kilometres'
 import { profileOf } from '@/rules/activity/profile'
 import { BackOver } from './BackOver'
+import { SavedMenu } from './SavedMenu'
 import { SavedPanel } from './SavedPanel'
 import { SavedPicture } from './SavedPicture'
 import { useLook } from './useLook'
 
-// The same page for every kind: the picture, one number, one sentence, one graph, and at its end what can be done with it.
+// The same page for every kind: the picture, one number, one sentence, one graph and the facts.
 export function SavedView({ id, list }: { id: string; list: ActivityLine[] }): ReactElement | null {
   const { t } = useApp()
   const { unitM } = useWay()
@@ -35,7 +36,12 @@ export function SavedView({ id, list }: { id: string; list: ActivityLine[] }): R
       isUp={isUp}
       onUp={setUp}
       picture={(room) => <SavedPicture room={room} item={item} last={last} look={look} kms={kms} />}
-      over={<BackOver />}
+      over={
+        <>
+          <BackOver />
+          <SavedMenu item={item} />
+        </>
+      }
     >
       <SavedPanel item={item} list={list} last={last} profile={profile} kms={kms} look={look} />
     </Layout>

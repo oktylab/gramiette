@@ -79,10 +79,18 @@
   overscroll-behavior: contain;
   scrollbar-width: none;
   border-radius: var(--r-xl) var(--r-xl) 0 0;
-  background: var(--sheet);
+  /* a hair of see-through: what is solid to Chromium is solid in its round corners too, and leaves them undrawn */
+  background: color-mix(in srgb, var(--sheet) 99.9%, transparent);
 }
 .sheet.full {
   height: min(94dvh, var(--room));
+}
+/* the bar stays over its end, unless another sheet lies on it */
+.sheet.has-bar {
+  --end: calc(var(--bar-space) + 20px);
+}
+:root:has(.sheet.has-bar):not(:has(.sheet:not(.has-bar, .closing))) #bar {
+  z-index: 62;
 }
 /* the keyboard covers the edge that is kept free, and little room is left with the keys for sums */
 .sheet.kb,
@@ -161,7 +169,7 @@
   margin-top: 0;
   grid-column: 1 / -1;
 }
-.app-stack > .page:has(.form-foot) {
+:is(.app-stack, .page-layer) > .page:has(.form-foot) {
   padding-bottom: calc(var(--bar-space) + 12px);
 }
 :root:has(.sumkeys) .form-foot {
@@ -188,7 +196,6 @@
   align-items: stretch;
   height: var(--keys);
   padding-inline: var(--sal) var(--sar);
-  border-top: 0.5px solid var(--raised-line);
   background: var(--surface-raised);
 }
 .sumkeys > button {
@@ -219,26 +226,24 @@
 .menu {
   position: fixed;
   background: var(--surface-raised);
-  box-shadow:
-    var(--shadow),
-    inset 0 0 0 0.5px var(--raised-line);
+  box-shadow: var(--shadow);
   z-index: 71;
   min-width: 210px;
   max-width: min(300px, calc(100vw - 24px));
   max-height: 70dvh;
   overflow-y: auto;
-  padding: 6px;
-  border-radius: 18px;
-  animation: unfold 180ms var(--ease);
+  padding: 8px;
+  border-radius: 26px;
+  animation: unfold 140ms var(--ease);
 }
 .menu button {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   width: 100%;
-  min-height: 46px;
-  padding: 9px 12px;
-  border-radius: 13px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 18px;
   font-size: 1rem;
   text-align: start;
 }
@@ -252,7 +257,7 @@
 }
 .menu hr {
   height: 1px;
-  margin: 5px 12px;
+  margin: 6px 14px;
   border: 0;
   background: var(--sep);
 }
@@ -288,6 +293,9 @@
 }
 :root:has(.sheet:not(.closing) .sheet-foot) .toast {
   --above: calc(var(--sab) + 82px);
+}
+:root:has(.sheet.has-bar:not(.closing)):not(:has(.sheet:not(.has-bar, .closing))) .toast {
+  --above: var(--bar-space);
 }
 .toast.kb {
   --above: var(--kb);

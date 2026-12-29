@@ -4,6 +4,7 @@ import { DocTitle } from '@/components/shell/DocTitle'
 import { OnboardGate } from '@/components/shell/boot/OnboardGate'
 import { PhoneJobs } from '@/components/shell/jobs/PhoneJobs'
 import { TabBar } from '@/components/shell/TabBar'
+import { AddSheet } from '@/features/food'
 import { ConfirmHost, SumKeys, Toaster } from '@/components/ui'
 import { Screens } from './Screens'
 
@@ -13,6 +14,7 @@ export default function AppLayout({ children }: { children: ReactNode }): ReactE
       <Suspense>
         <OnboardGate>
           <Screens>{children}</Screens>
+          <AddSheet />
           <TabBar />
           <PhoneJobs />
         </OnboardGate>

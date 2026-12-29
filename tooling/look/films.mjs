@@ -5,7 +5,7 @@ import { fillBreakfast } from './samples.mjs'
 const FILM_MS = 1300
 const REST_MS = 1200
 const COPY_OVER = /leaving|slide-in/
-const VISITED = ['/settings/plan', '/settings/meals', '/nutrients', '/add', '/progress', '/you', '/activity']
+const VISITED = ['/settings/plan', '/settings/meals', '/nutrients', '/progress', '/you', '/activity']
 
 // Run it against `next dev`: React sets a page up twice there, which the built app never does, and that once left the
 // old page lying over the new one.
@@ -55,8 +55,8 @@ async function comesBackToItsPlace() {
   await page.evaluate(() => scrollTo(0, 260))
   await page.waitForTimeout(400)
   const y = await page.evaluate(() => Math.round(scrollY))
-  await film('today to add', '/add', () => page.locator('.add-dot').tap(), 'push')
-  const today = await film('back to Today', '/', () => on(':is([data-back], .fadd-h button)').tap(), 'pop')
+  await film('today to the calendar', '/calendar', () => page.locator('.hdr-m').evaluate((el) => el.click()), 'push')
+  const today = await film('back to Today', '/', () => on('[data-back]').tap(), 'pop')
   check('Today is where it was', Math.abs(today.y - y) < 3, `${y} ${today.y}`)
 }
 

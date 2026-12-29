@@ -53,8 +53,8 @@ describe('a phone of 1.0.0 with supplements', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('keeps the rest of the settings, the recipes and the weights', async ({ app, date }) => {
     const { settings } = (await app.ask(profile.get, {})).user
-    expect(settings).toMatchObject({ dayStartHour: 3, today: { hidden: [] } })
-    for (const gone of ['supplementReminders', 'weeklySummary']) expect(settings).not.toHaveProperty(gone)
+    expect(settings).toMatchObject({ dayStartHour: 3, showCalories: true })
+    for (const gone of ['supplementReminders', 'weeklySummary', 'today']) expect(settings).not.toHaveProperty(gone)
     expect((await app.ask(recipes.list, {})).items.length).toBeGreaterThan(0)
     const { items } = await app.ask(readings.list, { query: { from: date, to: date, kind: 'weight' } })
     expect(items).toMatchObject([{ value: 63.4 }])

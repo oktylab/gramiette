@@ -1,8 +1,8 @@
 'use client'
-import Link from 'next/link'
 import { type ReactElement, useState } from 'react'
 import { WeighSheet } from '@/components/body/WeighSheet'
 import type { ReadyEnergy } from '@/contracts/energy'
+import { addFood } from '@/page/app/add/addFood'
 import { useApp } from '@/page/app/useApp'
 
 interface LearningButtonProps {
@@ -20,9 +20,9 @@ export function LearningButton({ energy }: LearningButtonProps): ReactElement {
           {t('progress.weigh')}
         </button>
       ) : (
-        <Link className="btn primary" href={`/add?date=${energy.today}`}>
+        <button type="button" className="btn primary" onClick={() => addFood.open({ date: energy.today })}>
           {t('progress.logFood')}
-        </Link>
+        </button>
       )}
       {isWeighing && <WeighSheet lastKg={energy.body.scaleKg} onClose={() => setWeighing(false)} />}
     </div>

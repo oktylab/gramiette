@@ -1,31 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { listedNutrients, OVERVIEW_TILES, overviewOf, overviewToKeep } from '@/config/overviewLayout'
+import { listedNutrients, overviewToKeep } from '@/config/overviewLayout'
 import { ProfileInput } from '@/contracts/profile'
 import { NUTRIENT_CODES } from '@/domain/nutrients'
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('overviewOf, what the overview shows beside the calories', () => {
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('is nothing until something is chosen', () => {
-    for (const stored of [null, undefined, {}, { tiles: 'sodium' }]) expect(overviewOf(stored)).toEqual({ tiles: [] })
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('is what was chosen, in that order, once each', () => {
-    expect(overviewOf({ tiles: ['sodium', 'fat', 'sodium'] }).tiles).toEqual(['sodium', 'fat'])
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('is not what has a card or no place here, and never more than fits', () => {
-    expect(overviewOf({ tiles: ['water', 'zinc', 'sugars', null, 'fasting'] }).tiles).toEqual(['sugars'])
-    // there are five, and four fit
-    expect(overviewOf({ tiles: [...OVERVIEW_TILES] }).tiles).toEqual(['fat', 'fibre', 'sugars', 'saturated_fat'])
-  })
-})
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -64,22 +40,15 @@ describe('listedNutrients, the nutrients in the details', () => {
 describe('overviewToKeep, what is kept of it', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it.each([[null], [{ tiles: ['zinc'] }], [{ tiles: [], compact: true }], [{ compact: 'false' }]])(
-    'is nothing for %j, so that a better default reaches the person',
-    (stored) => {
-      expect(overviewToKeep(stored)).toBeNull()
-    },
-  )
+  it.each([[null], [{ more: 'iron' }]])('is nothing for %j, so that a better default reaches the person', (stored) => {
+    expect(overviewToKeep(stored)).toBeNull()
+  })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each([
-    [{ tiles: ['fibre', 'zinc'] }, { tiles: ['fibre'] }],
-    [{ more: [] }, { tiles: [], more: [] }],
-    [
-      { tiles: [], compact: false },
-      { tiles: [], compact: false },
-    ],
+    [{ more: [] }, { more: [] }],
+    [{ tiles: ['fibre'], more: ['energy', 'iron'] }, { more: ['iron'] }],
   ])('is for %j what was chosen', (stored, kept) => {
     expect(overviewToKeep(stored)).toEqual(kept)
   })
@@ -88,9 +57,9 @@ describe('overviewToKeep, what is kept of it', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('goes through the same on the way into the profile', () => {
     const saved = (overview: unknown): unknown => ProfileInput.parse({ settings: { overview } }).settings?.overview
-    expect(saved({ tiles: ['fat', 'zinc'], more: ['energy', 'iron'] })).toEqual({ tiles: ['fat'], more: ['iron'] })
-    expect(saved({ tiles: [] })).toBeNull()
+    expect(saved({ tiles: ['fat'], more: ['energy', 'iron'] })).toEqual({ more: ['iron'] })
     expect(saved(null)).toBeNull()
-    expect(() => saved({ tiles: 'fat' })).toThrow('expected array')
+    expect(saved(null)).toBeNull()
+    expect(() => saved({ more: 'iron' })).toThrow('expected array')
   })
 })

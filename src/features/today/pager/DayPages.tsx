@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
-import type { TodayCard } from '@/config/todayLayout'
 import type { Open } from '@/features/today/opened'
-import { DayCards } from './DayCards'
+import { DayCards, type TodayCard } from './DayCards'
 import type { DayPage } from './pagesOf'
 
 interface DayPagesProps {

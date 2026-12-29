@@ -30,8 +30,6 @@ export function DayMenu({ day, targets, onOpen }: DayMenuProps): ReactElement {
       items={[
         { icon: 'note', label: t('today.menu.day'), onClick: () => onOpen({ is: 'day' }) },
         hasFood(day) && { icon: 'share', label: t('today.menu.share'), onClick: () => void share(day) },
-        'line',
-        { icon: 'sliders', label: t('today.menu.edit'), onClick: () => onOpen({ is: 'edit' }) },
       ]}
     />
   )

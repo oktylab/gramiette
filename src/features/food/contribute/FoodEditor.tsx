@@ -27,7 +27,7 @@ interface FoodEditorProps {
 export function FoodEditor({ first, purpose, onMade }: FoodEditorProps): ReactElement {
   const { t } = useApp()
   const router = useRouter()
-  const [at] = useWhere()
+  const at = useWhere()
   const [made, setMade] = useState<SheetFood | null>(null)
   const { draft, change, isBusy, problem, save } = useFoodDraft(first, purpose, finish)
   const missing = missingField(draft)

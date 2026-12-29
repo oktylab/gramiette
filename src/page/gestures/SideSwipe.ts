@@ -1,12 +1,17 @@
+import { reducedMotion } from '@/page/app/look/LessMotion'
 import { capturePointer } from './capturePointer'
 import { FingerSpeed } from './FingerSpeed'
+import { leanOf } from './leanOf'
 import { SLOP_PX, turnOf } from './pages/pageTurn'
+import { sideCopy } from './sideCopy'
 import { type Moving, spring } from './spring'
 
 // The space between two neighbours: the page's own margin, so the next one starts at the screen's edge.
 const GAP = 20
 // Toward a side where nothing is, it goes at a quarter of the pace.
 const RESISTANCE = 0.25
+// Less of a step than this is the middle.
+const MIDDLE = 0.02
 
 export interface Turns {
   onPrev: () => void
@@ -48,6 +53,11 @@ export class SideSwipe {
   private wasDragged = false
   // on its way to a neighbour that is not the middle yet
   private turning: -1 | 0 | 1 = 0
+  // it comes in as the new middle
+  private isComing = false
+  private isLeaning = false
+  // where it was, beside its lean, when it began to lean: it fades within half a step
+  private caught = { at: 0, by: 0 }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -80,7 +90,26 @@ export class SideSwipe {
     this.drag = null
     this.put((this.moving?.stop() ?? this.at) + from * this.step)
     this.turning = 0
+    delete this.el.dataset.leans
     this.goHome(speed)
+    this.isComing = this.moving !== null
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Something else is rolled `by` so many neighbours: it leans that way, alone, as the neighbour changes with each step.
+  // One that is still coming in does so first.
+  lean(by: number): void {
+    if (this.turning || this.isComing || reducedMotion()) return
+    if (Math.abs(by) < MIDDLE) return this.moving ? undefined : this.goHome(0)
+    const lean = leanOf(by)
+    if (!this.isLeaning) {
+      this.caught = { at: (this.moving?.stop() ?? this.at) - lean, by }
+      this.moving = null
+      this.isLeaning = true
+      this.el.dataset.leans = ''
+    }
+    this.put(lean + this.caught.at * Math.max(0, 1 - 2 * Math.abs(by - this.caught.by)))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -107,6 +136,7 @@ export class SideSwipe {
     if (this.moving) {
       this.at = this.moving.stop()
       this.moving = null
+      this.isComing = false
     }
     const { pointerId: pointer, clientX: x, clientY: y } = e
     this.drag = { pointer, x, y, from: this.at, isSideways: false, speed: new FingerSpeed() }
@@ -126,6 +156,7 @@ export class SideSwipe {
         return this.goHome(0)
       }
       drag.isSideways = this.wasDragged = true
+      delete this.el.dataset.leans
       capturePointer(this.el, drag.pointer)
     }
     drag.speed.add(e.clientX, e.timeStamp)
@@ -172,8 +203,15 @@ export class SideSwipe {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // A copy of what was on screen hangs beside the new one, so both move as one.
   private replace(to: -1 | 1): void {
-    this.leaveBehind(-to * this.step)
+    const copy = sideCopy(this.el, -to * this.step)
+    if (copy) {
+      if (this.left) copy.lastElementChild?.remove()
+      this.left?.remove()
+      this.left = copy
+      this.el.append(copy)
+    }
     this.put(this.at + to * this.step)
     this.turn(to)
   }
@@ -181,25 +219,7 @@ export class SideSwipe {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private turn(to: -1 | 1): void {
-    if (to === 1) this.turns.onNext()
-    else this.turns.onPrev()
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A copy of what was on screen, hung beside the new one, so both move as one.
-  private leaveBehind(at: number): void {
-    const copy = this.el.cloneNode(true)
-    if (!(copy instanceof HTMLElement)) return
-    if (this.left) copy.lastElementChild?.remove()
-    copy.removeAttribute('id')
-    copy.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'))
-    copy.setAttribute('aria-hidden', 'true')
-    copy.inert = true
-    copy.style.cssText = `position:absolute;top:0;left:0;width:${this.el.offsetWidth}px;margin:0;transform:translateX(${at}px)`
-    this.left?.remove()
-    this.left = copy
-    this.el.append(copy)
+    return to === 1 ? this.turns.onNext() : this.turns.onPrev()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -207,8 +227,11 @@ export class SideSwipe {
   private goHome(speed: number): void {
     const from = this.at
     this.at = 0
+    this.isLeaning = false
     const rested = (): void => {
       this.moving = null
+      this.isComing = false
+      delete this.el.dataset.leans
       this.left?.remove()
       this.left = null
       for (const { el } of this.parts()) el.style.transform = ''

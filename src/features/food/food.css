@@ -419,22 +419,17 @@ img.srcmark {
 /* ------------------------------------------------------------------ the Add page */
 /* the meal is the title, the day a quiet line under it */
 /* as much on its right as the cross takes on its left, so the meal stands in the middle */
-.fadd-h {
-  margin-bottom: 10px;
-  padding-inline-end: 44px;
-}
 .fadd-where {
   position: relative;
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
 }
 .fadd-where > .chip {
   min-width: 0;
   min-height: 44px;
-  padding: 4px 8px;
+  padding: 4px 8px 4px 0;
   background: none;
   /* whole at every text size */
   font-size: min(1.25rem, 7.2vw);
@@ -466,6 +461,18 @@ img.srcmark {
   color: var(--label-2);
   font-size: 0.875rem;
 }
+/* stays under the meal while the list scrolls */
+.sheet .fadd > .fsearch {
+  position: sticky;
+  z-index: 4;
+  top: 77px;
+  margin: 0 calc(-1 * var(--side)) 6px;
+  padding: 0 var(--side) 8px;
+  background: var(--sheet);
+}
+.sheet.has-bar > .sheet-hd {
+  padding-bottom: 6px;
+}
 /* the typed words keep 4rem beside the glass and the cross; with less than that the buttons go below the field */
 .fadd .fsearch:has(.fadd-end) {
   flex-wrap: wrap;
@@ -484,10 +491,6 @@ img.srcmark {
   min-height: 44px;
   padding-inline: 4px;
   font-weight: 550;
-}
-.fadd > .col {
-  grid-template-columns: minmax(0, 1fr);
-  min-width: 0;
 }
 .fadd-v {
   display: flex;
@@ -527,27 +530,6 @@ img.srcmark {
   place-items: center;
   font-size: 1.0625rem;
 }
-.fadd-pane {
-  position: sticky;
-  top: calc(var(--sat) + 8px);
-  margin-top: 8px;
-} /* level with the search field, also when both stick */
-.fadd-pane .card .sect-b {
-  background: var(--surface-2);
-}
-/* the field's band ends with its column instead of covering the edge of the pane */
-@media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
-  .fadd .fsearch {
-    margin-inline-end: 0;
-    padding-inline-end: 0;
-  }
-}
-.fadd-pane .sheet-foot {
-  position: static;
-  margin: 0;
-  padding: 0;
-}
-
 /* with large text the button goes below what went wrong */
 .ferr .lrow {
   flex-wrap: wrap;

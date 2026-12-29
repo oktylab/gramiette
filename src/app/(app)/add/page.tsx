@@ -1,3 +1,3 @@
-import { AddScreen } from '@/features/food/add/AddScreen'
+import { AddPage } from '@/features/food/add/AddPage'
 
-export default AddScreen
+export default AddPage

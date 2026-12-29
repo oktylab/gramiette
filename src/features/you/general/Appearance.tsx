@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
-import { Section, SelectRow } from '@/components/ui'
+import { Row, Section, SelectRow, Switch } from '@/components/ui'
 import { SegRow } from '@/features/you/setting/SegRow'
 import { changeDisplay, display } from '@/page/app/look/display'
 import { followsSystemText, TEXT_ORDER } from '@/page/app/look/textSize'
@@ -43,6 +43,15 @@ export function Appearance(): ReactElement {
         options={MOTIONS.map((value) => ({ value, label: t(`you.motion.${value}`) }))}
         onChange={(chosen) => changeDisplay({ motion: chosen })}
       />
+      <Item id="showCalories">
+        <Row title={t('you.showCalories')}>
+          <Switch
+            checked={user.settings.showCalories}
+            label={t('you.showCalories')}
+            onChange={(showCalories) => void save({ settings: { showCalories } })}
+          />
+        </Row>
+      </Item>
     </Section>
   )
 }

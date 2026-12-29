@@ -21,14 +21,27 @@ const Older = z.object({
     .optional()
     .catch(undefined),
   dayTargets: Schedule.optional().catch(undefined),
+  // what was switched off on Today, card by card
+  today: z
+    .object({ hidden: z.array(z.unknown()) })
+    .optional()
+    .catch(undefined),
 })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // What stands in stored settings that this version keeps in another way.
-export function olderSettings(stored: unknown): { isFromDri: boolean; schedule: Schedule | null } {
-  const { energyModel, dayTargets } = Older.catch({}).parse(stored)
-  return { isFromDri: energyModel !== undefined, schedule: dayTargets ?? null }
+export function olderSettings(stored: unknown): {
+  isFromDri: boolean
+  schedule: Schedule | null
+  hidesCalories: boolean
+} {
+  const { energyModel, dayTargets, today } = Older.catch({}).parse(stored)
+  return {
+    isFromDri: energyModel !== undefined,
+    schedule: dayTargets ?? null,
+    hidesCalories: today?.hidden.includes('calories') ?? false,
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

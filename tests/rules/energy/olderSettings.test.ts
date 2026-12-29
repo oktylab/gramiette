@@ -48,6 +48,6 @@ describe('olderSettings, training days of an older version', () => {
   it('are nothing to keep when they were off, or are something else', () => {
     const off = { enabled: false, source: 'weekdays', weekdays: [2, 6], extraKcal: 250 }
     for (const dayTargets of [off, 'often', undefined]) expect(olderSettings({ dayTargets }).schedule).toBeNull()
-    expect(olderSettings(null)).toEqual({ isFromDri: false, schedule: null })
+    expect(olderSettings(null)).toEqual({ isFromDri: false, schedule: null, hidesCalories: false })
   })
 })

@@ -44,7 +44,8 @@
   --surface: #131314;
   --surface-2: #1e1e20;
   --surface-3: #2b2b2e;
-  --surface-raised: #232325;
+  /* what floats over all else: solid, lighter than whatever may lie under it, a shadow and no line around it */
+  --surface-raised: #27272a;
   --label: #f4f4f5;
   --label-2: #a1a1a8;
   --label-3: #84848c;
@@ -52,7 +53,6 @@
   --label-dim: #a1a1a8;
   --sep: rgba(255, 255, 255, 0.09);
   --sep-op: rgba(255, 255, 255, 0.09);
-  --raised-line: rgba(255, 255, 255, 0.1);
   --glass: rgba(28, 28, 30, 0.88);
   --shade: rgba(0, 0, 0, 0.55);
   --shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
@@ -125,7 +125,6 @@
   --label-dim: #5c5c64;
   --sep: rgba(0, 0, 0, 0.08);
   --sep-op: rgba(0, 0, 0, 0.08);
-  --raised-line: rgba(0, 0, 0, 0.07);
   --glass: rgba(255, 255, 255, 0.9);
   --shade: rgba(0, 0, 0, 0.32);
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
@@ -163,7 +162,6 @@
     --label-dim: #5c5c64;
     --sep: rgba(0, 0, 0, 0.08);
     --sep-op: rgba(0, 0, 0, 0.08);
-    --raised-line: rgba(0, 0, 0, 0.07);
     --glass: rgba(255, 255, 255, 0.9);
     --shade: rgba(0, 0, 0, 0.32);
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);

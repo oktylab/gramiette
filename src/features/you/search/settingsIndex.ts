@@ -73,6 +73,7 @@ export const SETTINGS_INDEX: FoundSetting[] = [
     ['accent', 'you.accent', 'colour color couleur'],
     ['text', 'you.text', 'font bigger letters police grandes lettres'],
     ['motion', 'you.motion', 'animation reduce réduire'],
+    ['showCalories', 'you.showCalories', 'hide numbers kcal masquer cacher chiffres'],
     ['language', 'you.language', 'english français anglais'],
     ['units', 'you.units', 'metric imperial kg lb cm inch pounds métrique impérial livres'],
     ['energyUnit', 'you.energyUnit', 'kcal kj kilojoules calories'],
@@ -105,17 +106,4 @@ export const SETTINGS_INDEX: FoundSetting[] = [
   ]),
   ...pageWith('licences', 'license credits open source agpl usda open food facts crédits'),
   { href: '/wiki', key: 'you.wiki', also: 'learn articles studies science apprendre études' },
-  // these live on the screen they change
-  {
-    href: '/?edit=cards',
-    key: 'today.menu.edit',
-    page: 'tab.today',
-    also: 'layout order hide cards widgets rings disposition ordre cartes',
-  },
-  {
-    href: '/?edit=calories',
-    key: 'today.edit.calories',
-    page: 'tab.today',
-    also: 'hide numbers kcal masquer cacher chiffres',
-  },
 ]

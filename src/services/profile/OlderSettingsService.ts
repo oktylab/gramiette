@@ -15,7 +15,7 @@ import { EnergyDayService } from '@/services/energy/EnergyDayService'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Settings of an older version that are kept in another way now. The first estimate could once come from the DRI equations
 // of 2023, which becomes a factor set by hand with the same burn; training days become an amount for each weekday,
-// and what quiet hours silenced is off.
+// what quiet hours silenced is off, and calories that were hidden on Today stay hidden.
 export class OlderSettingsService extends Service {
   private readonly energyDays = this.scope.use(EnergyDayService)
   private readonly profiles = this.scope.use(ProfileRepository)
@@ -35,9 +35,9 @@ export class OlderSettingsService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // `user` has what this version reads of `stored`, and saving that leaves the rest behind.
   async keep(user: Profile, stored: unknown): Promise<void> {
-    const { isFromDri, schedule } = olderSettings(stored)
+    const { isFromDri, schedule, hidesCalories } = olderSettings(stored)
     const reminders = keptSilent(stored, user.settings)
-    if (!isFromDri && !schedule && !reminders) return
+    if (!isFromDri && !schedule && !reminders && !hidesCalories) return
     const today = dayOf(new Date(), user.settings.dayStartHour)
     const activityFactor = isFromDri ? await this.factorOf(user, today) : null
     const energy = targetsOn(await this.targets.list(user.id), today)?.energy
@@ -46,7 +46,12 @@ export class OlderSettingsService extends Service {
     await this.profiles.update(user.id, {
       ...(activityFactor !== null && { activityFactor }),
       ...(week.trainingDays !== null && { trainingDays: week.trainingDays }),
-      settings: { ...user.settings, ...reminders, weekdayKcal: week.weekdayKcal },
+      settings: {
+        ...user.settings,
+        ...reminders,
+        weekdayKcal: week.weekdayKcal,
+        ...(hidesCalories && { showCalories: false }),
+      },
     })
   }
 

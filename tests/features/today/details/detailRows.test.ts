@@ -20,7 +20,7 @@ describe('detailRows, the nutrients of a day', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('shows what the person chose once', () => {
     const totals = { fibre: 8, iron: 4, protein: 20 }
-    const overview = { tiles: [], more: ['iron', 'fibre', 'protein'] }
+    const overview = { more: ['iron', 'fibre', 'protein'] }
     expect(detailRows({ totals, targets: null, overview, showMicronutrients: [] })).toEqual([
       'fibre',
       'iron',

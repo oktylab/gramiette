@@ -1,5 +1,4 @@
 import { type RefObject, useRef, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
 import { type FoodSearch, useFoodSearch } from '@/components/food'
 import { useBackStep } from './useBackStep'
 
@@ -12,8 +11,8 @@ interface Searching {
 }
 
 // The search, and whether somebody is at its field. Leaving empties it, and the phone's Back leaves it first.
-export function useSearching(): Searching {
-  const search = useFoodSearch({ initial: useSearchParams().get('q') ?? '' })
+export function useSearching(words: string): Searching {
+  const search = useFoodSearch({ initial: words })
   const field = useRef<HTMLInputElement>(null)
   const [isSearching, setSearching] = useState(false)
 

@@ -8,7 +8,7 @@ Quiet, black and white, one thing at a time. If a screen needs explaining, it is
 - Red (`--red-t`) only for deleting, a failure, and an allergen the person listed, with a word or icon beside it. No amber: what needs a decision says so and has a button. "Over target" is not a mistake: the bar is full with a gap where the target was, the number stays ink.
 - How much (calendar, year): ink steps `--surface-3`, `--label-4`, `--label-3`, `--label`. Nothing logged = empty.
 - No green. No coloured icon tiles, no coloured icons, no gradients. A flag (`Flag`) is the one thing with colours of its own, small and always for a country.
-- The accent is ink unless the person picks iris or orchid: it fills the primary button, the add circle, switches and chosen chips. Never a number, a chart or an icon.
+- The accent is ink unless the person picks iris or orchid: it fills the primary button, the add circle while its sheet is open, switches and chosen chips. Never a number, a chart or an icon.
 
 ## Type
 Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet title), 24 to 52 (`.fig`, `.big`, the one number that matters), 76 for the one number of a running activity, which is read at arm's length, 16 (everything), 15 (chips, segments), 14 (second lines). Weights 400, 550, 600, 650. No capitals for emphasis, no text below 14.
@@ -23,6 +23,7 @@ Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet t
 - Page: `<Header>`, then blocks in `.cols > .col`. Phones get one column, from 840 px (or a phone on its side) two: main and support. `.cols.even` for equal halves. 20 px page padding (14 below 360 px), 10 px between cards, 28 px between sections.
 - One screen, one job, one filled button. At most five blocks before scrolling ends; more goes one level down.
 - Grids use `minmax(0, 1fr)`; text wraps or clamps (`.clamp`), numbers never break. No fixed widths except icons. Test 320 px, 200 % text, French, landscape 740 x 360, tablet.
+- What floats (menus, the message with Undo, buttons on a map) is `--surface-raised`, solid, with a shadow and never a line around it.
 - The bar floats, one pill without a line around it: four places and the add circle in the middle, all as pictures without names (each has its name for a screen reader). The place that is open is the filled form of its picture, the others are outlined, so only a picture with two clearly different forms can stand there. The message with Undo is the same pill, right over the bar, and only a button that must stay free (a form's, a sheet's, Pause and Finish) lifts it. Pages already have the padding for it (`--bar-space`, `--rail-space`). Anything fixed must use those. An activity that goes on lies as a pill on the bar of every other page, and the bar itself tells no state. Add, scan, create food and setup have no bar (`isTask` in `src/page/gestures/pages/tabs.ts`): they are tasks with their own end, and no space is kept for one. The last thing on a page brings no margin of its own.
 - Copy limits (EN / FR characters): page title 18/22, section 22/28, row title 24/30, second line 48/60, button 18/24, toast 32/40, info 220/270. Too long means rewrite, not truncate.
 - Local data draws at once, no skeleton. Empty state: a title and a button. A card that has nothing to say yet is not there: no drawn stand-in for a chart, no sentence on when it fills. What a line or a band means is behind the `Info` of its card.
@@ -41,7 +42,7 @@ Everything comes from the index, `@/components/ui`, one part per file. Header, D
 | save a form | the button is there once something changed |
 | look through | the answer first (a sentence or a number), then the chart or list behind it |
 | delete | the last row of the three dots of the page or sheet it opens, never on a row of a list or a form, but for a row that opens nothing; at once, with Undo in the toast. `confirm()` only when it cannot be undone |
-| add | the round add button from anywhere, for the day that is shown; the plus on a meal or card for that place |
+| add | the round add button from anywhere, for the day that is shown; the plus on a meal or card for that place. Both open the one sheet over the page (`addFood` in `src/page/app/add/`), with the bar still there; the button closes it again, and there is no cross |
 | make one more | a tile for each kind over the list, naming what it makes; no menu that asks first |
 | find a food | three lists, never mixed: Foods, Products, Mine. Typing is enough: no button asks a source, and each row has the small sign of its own (`SourceMark`) |
 | save | small edits save themselves; forms have one filled button, in `SheetFoot` on a sheet and in `FormFoot` on a page |

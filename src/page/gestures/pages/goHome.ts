@@ -6,6 +6,7 @@ import { pageHistory } from './PageHistory'
 // into the task again.
 export function goHome(router: { replace: (href: string) => void }, date: string): void {
   const home = date === localISO() ? '/' : `/?date=${date}`
+  if (window.location.pathname === '/') return setAddress(home)
   const steps = pageHistory.stepsBackTo('/')
   if (steps === null) {
     pageHistory.expectBack()

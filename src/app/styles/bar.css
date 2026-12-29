@@ -36,14 +36,17 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: var(--acc);
-  color: var(--on-acc);
-  font-size: min(1.5rem, 28px);
-}
-/* beside a main button there is only one */
-#bar > .add-dot.quiet {
   background: var(--surface-3);
   color: var(--label);
+  font-size: min(1.5rem, 28px);
+  transition:
+    background-color var(--fast) linear,
+    color var(--fast) linear;
+}
+/* its sheet is open: lit like the place that is open, and a tap closes it */
+#bar > .add-dot.on {
+  background: var(--acc);
+  color: var(--on-acc);
 }
 /* An activity goes on: it is one tap away from every page, on the bar and as wide as it. */
 .going {

@@ -14,7 +14,7 @@ import { useBarcode } from './useBarcode'
 // A food that was found opens its sheet, and once it is logged the scan is done.
 export function ScanScreen(): ReactElement {
   const { t } = useApp()
-  const [at] = useWhere()
+  const at = useWhere()
   const items = useItems()
   const [food, setFood] = useState<SheetFood | null>(null)
   const [typed, setTyped] = useState('')

@@ -1,6 +1,8 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { type LogCall, logCalls, type Where } from '@/components/food'
+import { addFood } from '@/page/app/add/addFood'
+import { useAddFood } from '@/page/app/add/useAddFood'
 import { useApp } from '@/page/app/useApp'
 import { goHome } from '@/page/gestures/pages/goHome'
 import { isTask } from '@/page/gestures/pages/tabs'
@@ -14,12 +16,13 @@ interface LogTo {
   log: (calls: LogCall[], about: string) => Promise<boolean>
 }
 
-// One toast for all that is written, "Added to Lunch", and one Undo. With that a page that is one task is done; on any
-// other `onDone` closes what was open.
+// One toast for all that is written, "Added to Lunch", and one Undo. With that a page that is one task is done, and so
+// is the sheet that adds food; anywhere else `onDone` closes what was open.
 export function useLogTo({ date, meal }: Where, onDone?: () => void): LogTo {
   const { t, user } = useApp()
   const router = useRouter()
-  const path = usePathname()
+  const isAdding = useAddFood() !== null
+  const isEnd = isTask(usePathname()) || isAdding
   const [isBusy, setBusy] = useState(false)
   const name = mealName(user, meal, t)
 
@@ -27,8 +30,10 @@ export function useLogTo({ date, meal }: Where, onDone?: () => void): LogTo {
     setBusy(true)
     const isLogged = await logCalls(calls, { about, done: t('food.addedTo', { meal: name }) }, t)
     setBusy(false)
-    if (isLogged && isTask(path)) goHome(router, date)
-    else if (isLogged) onDone?.()
+    if (isLogged && isEnd) {
+      addFood.close()
+      goHome(router, date)
+    } else if (isLogged) onDone?.()
     return isLogged
   }
 

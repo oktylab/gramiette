@@ -22,7 +22,7 @@
 - However short it was, it keeps the place where it was on the map. Graphs are read by a finger that goes along them, and one
   that goes up or down scrolls.
 - Afterwards one page shows the picture, the numbers, how it compares with last time, and each kilometre. Its panel can be
-  pulled down, so that the map has the screen. Edit and Delete are all it asks.
+  pulled down, so that the map has the screen. Edit and Delete are behind the three dots, across from the way back.
 - Trends and records of each kind stand beside the list: time, distance, climb and speed week by week, what you lifted, and
   your best of each, one tap away from the day it was.
 - In the gym, today's exercises are in the panel under the weight, with what you lifted last time.
@@ -43,6 +43,14 @@
   sight it waits at the edge, one tap away. The line lies under the calories, which are as high on every day.
 - Days lie side by side as pages. A finger on any card pulls the whole day along, food and activities too, and a day chosen
   in the line comes in from its side.
+- While a finger rolls the line, the page leans a little that way, and goes on from there when it is let go.
+- "Edit this screen" is gone: the cards have one order, and what fits is there for everybody. Showing the calories is a
+  switch under You, General.
+- The plus opens a sheet over the page you are on, and the page stays as it was. A pull, Back or the plus again closes it.
+- Menus, the buttons on the map, the keys for sums and the note on a chart look like the message with Undo: solid, a soft
+  shadow and no line around them.
+- The activity tab opens on activity itself, and not on the last one that was looked at.
+- A page with a map keeps the map in view while it slides away and comes back.
 - Once a food is added you are back on Today, on the day it went to.
 - What has no value yet says 0, or is not there. No dash stands for it any more, in fields either.
 - The line ends with today: pulled further it comes back, and nothing is planned for a day that has not come yet.

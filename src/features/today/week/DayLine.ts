@@ -1,20 +1,14 @@
 import { reducedMotion } from '@/page/app/look/LessMotion'
 import { haptic } from '@/page/native/haptics'
-
-// As many as fit beside each other. An odd number, so that one is the middle.
-export const SEEN = 7
-// From the middle to the last one that is seen, in days.
-const HALF = (SEEN - 1) / 2
-// What today loses with each day it is further from the middle; the other days do so in the stylesheet.
-const SMALLER = 0.05
-// A longer way is not shown whole: it starts this many days before its end.
-const FAR = 7
+import { SEEN, HALF, SMALLER, FAR, SLOW, FURTHER, BETWEEN, THERE, STILL_MS, TRIES } from './DayLine.const'
 
 export interface Told {
   /** the last day that can be chosen: a finger gets a little further, and the line comes back to it */
   last: number
-  /** the line came to rest with this day in the middle */
+  /** the line stops with this day in the middle; told before it is there, so that the pages move along with it */
   onRest: (i: number) => void
+  /** a finger rolls it, and it is so many days from the shown one */
+  onRoll: (by: number) => void
   /** this day passes through the middle */
   onPass: (i: number) => void
 }
@@ -33,6 +27,14 @@ export class DayLine {
   private passed: number | null = null
   // It rolls by itself, to a day that was chosen elsewhere.
   private isLed = false
+  // The finger that rolled it is gone, and it is not known yet where it stops.
+  private isThrown = false
+  // Its day was told before it was there.
+  private isEarly = false
+  private isHeld = false
+  private tries = 0
+  private waiting: ReturnType<typeof setTimeout> | undefined
+  private was = { at: 0, time: 0 }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -44,6 +46,10 @@ export class DayLine {
     box.addEventListener('scrollend', () => this.rest(), quiet)
     box.addEventListener('pointerdown', () => this.letGo(), quiet)
     box.addEventListener('wheel', () => this.letGo(), quiet)
+    box.addEventListener('touchstart', () => this.hold(), quiet)
+    box.addEventListener('touchend', () => this.throw(), quiet)
+    box.addEventListener('touchcancel', () => this.throw(), quiet)
+    box.addEventListener('click', (e) => this.tap(e), quiet)
     this.sizes.observe(box)
   }
 
@@ -51,6 +57,7 @@ export class DayLine {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   stop(): void {
     this.listening.abort()
+    clearTimeout(this.waiting)
     this.sizes.disconnect()
   }
 
@@ -60,11 +67,8 @@ export class DayLine {
     const isFirst = this.shown === null
     if (this.shown === i) return
     this.shown = i
-    if (isFirst || reducedMotion()) return this.place()
-    this.isLed = true
-    const way = i - this.at
-    if (Math.abs(way) > FAR) this.box.scrollLeft = (i - Math.sign(way) * FAR) * this.cell
-    this.box.scrollTo({ left: i * this.cell, behavior: 'smooth' })
+    if (isFirst) this.place()
+    else this.lead(i)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -80,8 +84,54 @@ export class DayLine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // To a day that was chosen, wherever it is and whatever a finger did to it before.
+  private lead(i: number): void {
+    this.letGo()
+    this.shown = i
+    this.tries = 0
+    if (reducedMotion()) this.place()
+    else this.go(i)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The browser breaks this off when a week is drawn into the line on the way, so it is looked after until it is there.
+  private go(i: number): void {
+    this.isLed = true
+    const way = i - this.at
+    if (Math.abs(way) > FAR) this.box.scrollLeft = (i - Math.sign(way) * FAR) * this.cell
+    this.box.scrollTo({ left: i * this.cell, behavior: 'smooth' })
+    this.watch()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private watch(): void {
+    clearTimeout(this.waiting)
+    this.waiting = setTimeout(() => (this.isStill ? this.goOn() : this.watch()), STILL_MS)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private goOn(): void {
+    const { shown } = this
+    if (shown === null || !this.isLed || this.isEarly || this.isHeld || Math.abs(this.at - shown) < THERE) return
+    this.tries += 1
+    if (this.tries > TRIES) this.place()
+    else this.go(shown)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Not a rounded width: over ten years of days a third of a pixel makes two days.
   private get cell(): number {
-    return this.box.clientWidth / SEEN
+    return this.box.getBoundingClientRect().width / SEEN
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private get isStill(): boolean {
+    return performance.now() - this.was.time >= STILL_MS
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -109,26 +159,81 @@ export class DayLine {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private letGo(): void {
     this.isLed = false
+    this.isThrown = false
+    this.isEarly = false
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private throw(): void {
+    this.isHeld = false
+    this.isThrown = !this.isLed
+    this.waiting = setTimeout(() => {
+      if (!this.isThrown || !this.isStill) return
+      this.choose()
+      this.lead(this.middle)
+    }, STILL_MS)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private hold(): void {
+    clearTimeout(this.waiting)
+    this.isHeld = true
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // A tap says which day, also while the line rolls: nothing that the line works out by itself counts after it.
+  private tap(e: Event): void {
+    const day = e.target instanceof Element && e.target.closest<HTMLElement>('button[data-i]')
+    if (day) this.lead(Number(day.dataset.i))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private roll(): void {
     this.paint()
+    const isSure = this.isSure()
+    if (this.isThrown && isSure) {
+      this.isEarly = true
+      this.isLed = true
+      this.isThrown = false
+      this.choose()
+    } else if (!this.isLed) this.told.onRoll(Math.min(this.told.last, this.at) - (this.shown ?? 0))
     const { middle } = this
     if (middle === this.passed) return
     this.passed = middle
-    if (!this.isLed) haptic('step')
+    if (!this.isLed || this.isEarly) haptic('step')
     this.told.onPass(middle)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private isSure(): boolean {
+    const { at, was } = this
+    const time = performance.now()
+    const speed = (at - was.at) / Math.max(1, time - was.time)
+    this.was = { at, time }
+    const stop = Math.round(at)
+    return Math.abs(speed) < SLOW && Math.abs(at - stop) < BETWEEN && Math.round(at + speed * FURTHER) === stop
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private rest(): void {
-    const isLed = this.isLed
-    this.isLed = false
+    // a finger stopped it, and may be about to choose a day
+    if (this.isHeld) return
+    if (this.isLed && !this.isEarly) return this.goOn()
+    this.letGo()
+    this.choose()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private choose(): void {
     const { middle } = this
-    if (isLed || middle === this.shown) return
+    if (middle === this.shown) return this.told.onRoll(0)
     this.shown = middle
     this.told.onRest(middle)
   }

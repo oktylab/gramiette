@@ -2,6 +2,7 @@ import { addProtocol, type LngLatLike, Map as Canvas, type PaddingOptions, setWo
 import { HILLS, MAP_SOURCES, MAP_ZOOM } from '@/config/map'
 import { reducedMotion } from '@/page/app/look/LessMotion'
 import { tileStore } from '@/page/map/tileStore'
+import { COPYING } from '@/page/gestures/pages/pageCopy'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
 import { drawFiner } from './groundSharpness'
@@ -82,6 +83,7 @@ export class WayMap {
     this.canvas.on('touchstart', this.hold)
     this.canvas.on('touchend', this.hold)
     this.canvas.on('touchcancel', this.hold)
+    this.canvas.getCanvas().addEventListener(COPYING, () => this.canvas.redraw())
     this.listen(view.isLive)
     void this.loadTiles()
   }

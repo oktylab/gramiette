@@ -21,7 +21,7 @@ export function DayActivities({ date, onOpen }: DayActivitiesProps): ReactElemen
   const done = useAnswer(activities.list, { query: { from: date, to: date } }).data?.items ?? []
   const seconds = done.reduce((sum, item) => sum + item.seconds, 0)
   return (
-    <section className="card today-acts act-rows" aria-label={t('today.edit.activities')}>
+    <section className="card today-acts act-rows" aria-label={t('tab.activity')}>
       <div className="meal-h">
         <div className="meal-m">
           <span className="meal-n">{t('tab.activity')}</span>

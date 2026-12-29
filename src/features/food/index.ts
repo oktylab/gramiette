@@ -1,3 +1,4 @@
+export { AddSheet } from './add/AddSheet'
 export { TypeInSold } from './contribute/TypeInSold'
 export { DrinkSheet } from './drinks/DrinkSheet'
 export { SplitSheet } from './lines/SplitSheet'

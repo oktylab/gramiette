@@ -2,7 +2,7 @@
 import { type ReactElement, useRef, useState } from 'react'
 import { addDays, DAYS_A_WEEK, daysBetween } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
-import { SEEN } from './DayLine'
+import { SEEN } from './DayLine.const'
 import { useDayLine } from './useDayLine'
 import { useEatenOf } from './useEatenOf'
 import { WeekDay } from './WeekDay'
@@ -13,11 +13,13 @@ interface WeekStripProps {
   date: string
   today: string
   onPick: (date: string) => void
+  /** a finger rolls the line, and it is so many days from `date` */
+  onRoll: (by: number) => void
 }
 
 // All days as one line. The one in the middle is the one that is shown. It ends with today: the days after it are only
 // seen.
-export function WeekStrip({ date, today, onPick }: WeekStripProps): ReactElement {
+export function WeekStrip({ date, today, onPick, onRoll }: WeekStripProps): ReactElement {
   const { fmt } = useApp()
   const box = useRef<HTMLDivElement>(null)
   const oldest = addDays(today, -DAYS_BACK)
@@ -30,6 +32,7 @@ export function WeekStrip({ date, today, onPick }: WeekStripProps): ReactElement
   useDayLine(box, first, shown, {
     last: todayAt,
     onRest: (i) => onPick(addDays(first, i)),
+    onRoll,
     onPass: (i) => setMiddle(Math.floor(i / DAYS_A_WEEK)),
   })
   const eatenOf = useEatenOf(fmt.weekOf(today))

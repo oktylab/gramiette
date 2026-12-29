@@ -1,5 +1,4 @@
 import { Fragment, type ReactElement, type ReactNode } from 'react'
-import type { TodayCard } from '@/config/todayLayout'
 import { useDay } from '@/features/today/data/useDay'
 import { DayActivities } from '@/features/today/day/DayActivities'
 import { DayNote } from '@/features/today/day/DayNote'
@@ -8,6 +7,8 @@ import { Meals } from '@/features/today/meals/Meals'
 import type { Open } from '@/features/today/opened'
 import { DayOverview } from '@/features/today/overview/DayOverview'
 import { Drinks } from '@/features/today/water/Drinks'
+
+export type TodayCard = 'overview' | 'activities' | 'meals' | 'fits' | 'drinks' | 'note'
 
 interface DayCardsProps {
   ids: TodayCard[]

@@ -1,13 +1,11 @@
 import Link from 'next/link'
 import type { ReactElement } from 'react'
 import { Bar } from '@/components/ui'
-import { todayLayout } from '@/config/todayLayout'
 import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
 import type { Eaten } from './eaten'
 import { EatenAmount } from './EatenAmount'
 import { headlineOf } from './headline'
-import { OverviewExtras } from './OverviewExtras'
 import { OverviewHeadline } from './OverviewHeadline'
 import { OverviewMacros } from './OverviewMacros'
 
@@ -23,7 +21,7 @@ export function Overview({ eaten, targets, delta, onOpen }: OverviewProps): Reac
   const { t, fmt, user } = useApp()
   const kcal = eaten.totals.energy ?? 0
   const goal = targets?.energy
-  const hasCalories = !todayLayout(user.settings.today).hidden.includes('calories')
+  const hasCalories = user.settings.showCalories
   return (
     <section className="card ov">
       <button type="button" className="ov-b" onClick={onOpen}>
@@ -48,7 +46,6 @@ export function Overview({ eaten, targets, delta, onOpen }: OverviewProps): Reac
           </>
         )}
         <OverviewMacros eaten={eaten} targets={targets} />
-        <OverviewExtras eaten={eaten} targets={targets} />
       </button>
       {!targets && (
         <Link href="/settings/plan" className="btn">

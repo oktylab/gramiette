@@ -1,7 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
 import { titleOf, useWay } from '@/components/activity'
-import { Info } from '@/components/ui'
 import type { Activity, ActivityLine } from '@/contracts/activities'
 import { useExerciseName } from '@/features/activity/gym/exerciseName'
 import { KilometreRows } from '@/features/activity/route/KilometreRows'
@@ -10,9 +9,9 @@ import { relDay } from '@/page/format/days'
 import type { Kilometre } from '@/rules/activity/kilometres'
 import type { Profile } from '@/rules/activity/profile'
 import { DoneRows } from './DoneRows'
+import { EnergyFact } from './EnergyFact'
 import { Graph } from '@/features/activity/route/Graph'
 import { WayGraphs } from '@/features/activity/route/WayGraphs'
-import { SavedActions } from './SavedActions'
 import { linesOf } from './lines/linesOf'
 import { SavedNumbers } from './SavedNumbers'
 import type { Looked } from './useLook'
@@ -66,18 +65,7 @@ export function SavedPanel(props: SavedPanelProps): ReactElement {
       )}
       <KilometreRows rows={kms} chosen={look.km} onChoose={look.onKm} />
       <DoneRows item={item} />
-      {item.kcal !== null && (
-        <h2 className="act-h act-energy">
-          <span>
-            {t('act.energy')}
-            <Info title={t('act.energy')} wiki="activity-energy" more={t('wiki.readMore')}>
-              {t('act.energy.info')}
-            </Info>
-          </span>
-          <span className="num">~{fmt.energy(Math.round(item.kcal / 10) * 10)}</span>
-        </h2>
-      )}
-      <SavedActions item={item} />
+      <EnergyFact kcal={item.kcal} />
     </>
   )
 }

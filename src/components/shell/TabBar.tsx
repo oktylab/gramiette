@@ -4,9 +4,11 @@ import { usePathname, useRouter } from 'next/navigation'
 import { Fragment, type MouseEvent, type ReactElement, useState } from 'react'
 import { Icon } from '@/components/ui'
 import { reducedMotion } from '@/page/app/look/LessMotion'
+import { addFood } from '@/page/app/add/addFood'
+import { useAddFood } from '@/page/app/add/useAddFood'
 import { useApp } from '@/page/app/useApp'
-import { setAddress } from '@/page/gestures/pages/address'
-import { isTask, tabOf, tabViews } from '@/page/gestures/pages/tabs'
+import { toRoot } from '@/page/gestures/pages/goBack'
+import { isTask, tabOf } from '@/page/gestures/pages/tabs'
 import { AddButton } from './AddButton'
 import { RunningPill } from './RunningPill'
 import { useTyping } from './useTyping'
@@ -23,21 +25,21 @@ export function TabBar(): ReactElement {
   // A tap fills its picture at once, because the page behind it can take a moment.
   const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null)
   if (tapped && tapped.from !== path) setTapped(null)
-  const lit = TABS.findIndex(({ href }) => href === (tapped?.href ?? tabOf(path)))
+  const isAdding = useAddFood() !== null
+  const lit = isAdding || isTask(path) ? -1 : TABS.findIndex(({ href }) => href === (tapped?.href ?? tabOf(path)))
 
   function open(event: MouseEvent, href: string): void {
+    addFood.close()
+    // the page under the sheet is there already, as it was
+    if (isAdding && path === href) return event.preventDefault()
     if (path === href) {
       event.preventDefault()
-      // that tab always means this day
-      if (href === '/') setAddress(href)
+      // a tab means its first page: this day, and not the one activity that was opened
+      if (window.location.search) toRoot(router, href)
       window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })
       return
     }
     setTapped({ href, from: path })
-    const left = tabViews.hrefOf(href)
-    if (left === href) return
-    event.preventDefault()
-    router.replace(left)
   }
 
   return (
@@ -46,7 +48,7 @@ export function TabBar(): ReactElement {
       <nav id="bar" className={isAway ? 'away' : undefined} inert={isAway} aria-label={t('tab.main')}>
         {TABS.map(({ href, icon, label }, i) => (
           <Fragment key={href}>
-            {i === TABS.length / 2 && <AddButton path={path} />}
+            {i === TABS.length / 2 && <AddButton path={path} isOn={isAdding} />}
             {/* Tabs lie beside each other: one takes the place of the other, and Back does not walk through them. */}
             <Link
               href={href}

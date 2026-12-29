@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import type { ReactElement } from 'react'
 import { Icon, Menu } from '@/components/ui'
+import { addFood } from '@/page/app/add/addFood'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import { EatenAmount } from '@/features/today/overview/EatenAmount'
@@ -40,13 +40,14 @@ export function MealHead({ date, meal, onOpen }: MealHeadProps): ReactElement {
           </span>
         )}
       </div>
-      <Link
-        href={`/add?date=${date}&meal=${id}`}
+      <button
+        type="button"
         className="iconbtn bare sm"
+        onClick={() => addFood.open({ date, meal: id })}
         aria-label={t('today.add.aria', { meal: name })}
       >
         <Icon name="plus" />
-      </Link>
+      </button>
     </div>
   )
 }

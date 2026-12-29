@@ -1,7 +1,8 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
 import { SideSwipe, type Turns } from './SideSwipe'
 
-export function useSwipeNav(ref: RefObject<HTMLElement | null>, turns: Turns): void {
+// Answers what leans it toward a neighbour while something else is rolled.
+export function useSwipeNav(ref: RefObject<HTMLElement | null>, turns: Turns): (by: number) => void {
   const latest = useRef(turns)
   const swipe = useRef<SideSwipe | null>(null)
   const shown = turns.beside?.shown ?? ''
@@ -27,4 +28,6 @@ export function useSwipeNav(ref: RefObject<HTMLElement | null>, turns: Turns): v
       own.stop()
     }
   }, [ref])
+
+  return (by) => swipe.current?.lean(by)
 }

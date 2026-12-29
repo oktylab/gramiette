@@ -1,4 +1,3 @@
-import { todayLayout } from '@/config/todayLayout'
 import { diary } from '@/contracts/diary'
 import type { User } from '@/contracts/profile'
 import { targets as targetsOf } from '@/contracts/targets'
@@ -78,7 +77,7 @@ export async function syncWidget({ settings }: User, t: T, fmt: Fmt): Promise<vo
       targetsOn(today),
       targetsOn(addDays(today, 1)),
     ])
-    const shown = { calories: !todayLayout(settings.today).hidden.includes('calories'), t, fmt }
+    const shown = { calories: settings.showCalories, t, fmt }
     const { energy, protein } = day.totals.totals
     await callNative('Widget', 'show', {
       until: dayEnds(new Date(), settings.dayStartHour),

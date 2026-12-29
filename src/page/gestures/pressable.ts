@@ -1,7 +1,7 @@
 const TAPPED = 'button, a[href], [role="button"], [role="switch"], summary, [data-press]'
 const FIELD = 'input, select, textarea, label'
 // A row whose switch is its only control works as a whole.
-const SWITCH_ROW = '.lrow, .edit-r'
+const SWITCH_ROW = '.lrow'
 const SLIDES = '.seg > *, #bar > .tab'
 // Wider than this, and as wide as its list: a row.
 const ROW_FROM_PX = 200

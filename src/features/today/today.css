@@ -226,7 +226,7 @@
   grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 4.6rem), 33% - 12px), 1fr));
   gap: 16px;
 }
-* + .ov-macros {
+:not(.sr-only) + .ov-macros {
   margin-top: 22px;
 }
 /* the bars stand in one line, also when a name takes two */
@@ -262,13 +262,6 @@
   font-size: max(11px, 0.8125rem);
   color: var(--label-2);
   margin-top: 6px;
-}
-.ov-extra {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 7.4rem), 50% - 9px), 1fr));
-  gap: 12px 16px;
-  margin-top: 20px;
-  font-size: 0.9375rem;
 }
 
 .meal {
@@ -415,12 +408,6 @@
   font-weight: 600;
   margin: 24px 0 4px;
 }
-.edit-r {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 52px;
-}
 
 @media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
   .today {
@@ -437,6 +424,13 @@
   min-height: calc(100dvh - var(--bar-space) - 150px);
   overflow-y: clip;
 }
+/* the rail leaves room at the side, where the day before would be seen */
+@media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
+  .today {
+    overflow: clip;
+    overflow-clip-margin: 18px;
+  }
+}
 .day-pages {
   position: relative;
 }
@@ -444,6 +438,10 @@
   position: absolute;
   top: 0;
   width: 100%;
+}
+/* it leans while the line of days is rolled, and which day comes is not said before it stops */
+[data-leans] .day-page:not(.here) {
+  visibility: hidden;
 }
 .day-page.prev {
   left: calc(-100cqw - 20px);
