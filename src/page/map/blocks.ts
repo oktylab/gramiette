@@ -1,6 +1,7 @@
 import type { House } from './houses'
 import { areaOf, cleaned, lengthOf, type Point } from './outline'
 import type { Site } from './site'
+import { tintsOf } from './tints'
 
 // A roof stays at least this far above the highest ground at its walls.
 const CLEAR_M = 2.5
@@ -19,17 +20,23 @@ export interface Block {
   /** how wide it is on the whole: that of a long street of houses is their depth */
   wide: number
   part: number
+  /** which of the colours it has */
+  tint: number
+  /** all of it lies in the tile beside, which draws it; here it only shades the ground */
+  isBeside: boolean
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function blocksOf(houses: House[], site: Site): Block[] {
-  return houses.flatMap((house) => blockOf(house, site) ?? [])
+  const blocks = houses.flatMap((house) => blockOf(house, site) ?? [])
+  const tints = tintsOf(blocks, site.across)
+  return blocks.map((block, i) => ({ ...block, tint: tints[i] ?? 0 }))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function blockOf({ rings, top }: House, { across, groundAt }: Site): Block | null {
+function blockOf({ rings, top }: House, { across, groundAt }: Site): Omit<Block, 'tint'> | null {
   const walls = rings
     .map((ring) => cleaned(ring.map(({ x, y }) => ({ x: x * across, y: y * across }))))
     .filter((ring) => ring.length > 2)
@@ -50,6 +57,9 @@ function blockOf({ rings, top }: House, { across, groundAt }: Site): Block | nul
     roof: Math.max(ground + top, Math.max(...grounds) + CLEAR_M),
     wide: (2 * area) / walls.reduce((sum, ring) => sum + lengthOf(ring), 0),
     part: partOf(middle.x / across) + PARTS * partOf(middle.y / across),
+    isBeside: [({ x }: Point) => x, ({ y }: Point) => y].some(
+      (of) => outer.every((corner) => of(corner) <= 0) || outer.every((corner) => of(corner) >= across),
+    ),
   }
 }
 

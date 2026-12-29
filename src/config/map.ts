@@ -12,7 +12,14 @@ export const MAP_CREDITS = [
 ]
 
 // About 200 MB at 40 kB each: a large city with the country around it.
-export const MAP_STORE = { name: 'portion-map', tiles: 5000, dropped: 500 }
+export const MAP_STORE = {
+  name: 'portion-map',
+  tiles: 5000,
+  /** new ones until the oldest are looked for again */
+  dropped: 500,
+  /** how long the list of the tiles counts as new */
+  listMs: 24 * 3_600_000,
+}
 
 export const MAP_ZOOM = {
   /** while recording: the next few corners */
@@ -34,7 +41,7 @@ export const HILLS = {
   tilt: 50,
 }
 
-// One sun for the ground, the houses and their shadows. It stays where it is when the map is turned.
+// One sun for the hills and the houses. It stays where it is when the map is turned.
 export const SUN = {
   /** degrees from north it shines from */
   from: 320,
@@ -63,14 +70,21 @@ export interface MapLight {
   sky: [number, number, number]
   /** of the sun, how far it wraps around, and how much an edge catches */
   key: [number, number, number]
-  /** 0 to 1: how much the clay throws back into its own corners */
-  clay: number
+  /** where a wall stands on the ground, how much darker both are: at the line itself, softly around it, and over a wall */
+  foot: [number, number, number]
 }
 
-// Dark clay needs a stronger sun and brighter edges, pale clay lives from the shade in its corners.
+// Dark clay needs a stronger sun, brighter edges and a darker foot than pale clay.
 export const MAP_LIGHT: Record<'dark' | 'light', MapLight> = {
-  dark: { sky: [0.34, 0.14, 0.05], key: [0.62, 0.45, 0.1], clay: 0.35 },
-  light: { sky: [0.62, 0.34, 0.07], key: [0.5, 0.35, 0.03], clay: 0.84 },
+  dark: { sky: [0.34, 0.14, 0.05], key: [0.72, 0.18, 0.34], foot: [0.45, 0.5, 0.16] },
+  light: { sky: [0.62, 0.34, 0.07], key: [0.58, 0.15, 0.09], foot: [0.2, 0.2, 0.08] },
+}
+
+// Each house has a colour of its own, and its neighbours another. In OKLCH: how bright and how colourful all of them are,
+// and the hue the circle begins with. Deep and dusty by night, pale as paper by day.
+export const MAP_HOUSES: Record<'dark' | 'light', { bright: number; colourful: number; from: number }> = {
+  dark: { bright: 0.46, colourful: 0.045, from: 20 },
+  light: { bright: 0.9, colourful: 0.036, from: 20 },
 }
 
 // The greys of the app, so that only the way is ink.

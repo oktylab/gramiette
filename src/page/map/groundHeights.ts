@@ -1,13 +1,22 @@
-import { HILLS, MAP_SOURCES, MAP_ZOOM } from '@/config/map'
+import { HILLS, MAP_ZOOM } from '@/config/map'
 import type { Corner } from './houses'
-import { type Square, tileUrl } from './square'
-import { tileStore } from './tileStore'
+import type { Square } from './square'
 
+const partsOf = (square: Square): number => 2 ** (square.z - MAP_ZOOM.ground)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The tile with the heights of the ground that a smaller one lies in.
+export function groundSquareOf(square: Square): Square {
+  const parts = partsOf(square)
+  return { z: MAP_ZOOM.ground, x: Math.floor(square.x / parts), y: Math.floor(square.y / parts) }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // How high the ground is inside one tile, raised as the hills on the map are. Without its heights all is flat.
-export async function groundOf(square: Square): Promise<(corner: Corner) => number> {
-  const parts = 2 ** (square.z - MAP_ZOOM.ground)
-  const of = { z: MAP_ZOOM.ground, x: Math.floor(square.x / parts), y: Math.floor(square.y / parts) }
-  const bytes = await tileStore.load(tileUrl(MAP_SOURCES.ground, of))
+export async function groundOf(square: Square, bytes: ArrayBuffer): Promise<(corner: Corner) => number> {
+  const [parts, of] = [partsOf(square), groundSquareOf(square)]
   if (!bytes.byteLength) return () => 0
   const picture = await createImageBitmap(new Blob([bytes]), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
   const { width, height } = picture

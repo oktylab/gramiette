@@ -10,7 +10,9 @@
 - The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills. A place you saw once is there
   without a connection. Two fingers turn and lean it, and 3D, names and colours are yours to
   choose while the map stays in your hands.
-- The houses look like soft clay: round corners, light that fades into the streets, and they come into view out of a blur.
+- The houses look like hard clay with fine round edges, each in a quiet colour its neighbours do not have, one set of colours by
+  day and one by night. They stand on the ground and shade it only along the line where they touch it.
+- What was loaded once stays: going somewhere else and back loads nothing again. The streets are as sharp as the houses.
 - A dot shows where you are and which way you face. While the signal is still finding you, it and the line behind it are
   faint, and nothing of it counts yet. Height and speed grow as graphs while you walk.
 - However short it was, it keeps the place where it was on the map. Graphs are read by a finger that goes along them, and one

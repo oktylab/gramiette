@@ -35,9 +35,10 @@ export function mapStyle({ theme, is3d, hasNames }: MapLook, tiles: string[] | n
     version: 8,
     sources: {
       ...(tiles && { ways: { type: 'vector', tiles: tiles.map(kept), maxzoom: MAP_ZOOM.ways } }),
-      ...(tiles && is3d && { ground: groundSource(kept) }),
+      // half as large as they are: the ground is drawn in twice as many pictures
+      ...(tiles && is3d && { ground: groundSource(kept, 256) }),
       // drawing the shade and raising the ground from one source makes both blurred
-      ...(tiles && { shade: groundSource(kept) }),
+      ...(tiles && { shade: groundSource(kept, 512) }),
     },
     ...(tiles && is3d && { terrain: { source: 'ground', exaggeration: HILLS.raised } }),
     layers: [
@@ -57,12 +58,12 @@ export function mapStyle({ theme, is3d, hasNames }: MapLook, tiles: string[] | n
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function groundSource(kept: (url: string) => string): StyleSpecification['sources'][string] {
+function groundSource(kept: (url: string) => string, tileSize: number): StyleSpecification['sources'][string] {
   return {
     type: 'raster-dem',
     tiles: [kept(MAP_SOURCES.ground)],
     encoding: 'terrarium',
-    tileSize: 512,
+    tileSize,
     maxzoom: MAP_ZOOM.ground,
   }
 }

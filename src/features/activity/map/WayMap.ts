@@ -4,6 +4,7 @@ import { reducedMotion } from '@/page/app/LessMotion'
 import { tileStore } from '@/page/map/tileStore'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
+import { drawFiner } from './groundSharpness'
 import { HouseLayer } from './HouseLayer'
 import { FIRST_NAME, KEPT, mapStyle } from './mapStyle'
 import { type Drawn, WayDrawing } from './WayDrawing'
@@ -36,7 +37,7 @@ type Hand = 'off' | 'turned' | 'away'
 type Touched = { originalEvent?: Event }
 
 setWorkerUrl('/map/worker.mjs')
-addProtocol(KEPT, async ({ url }, { signal }) => ({ data: await tileStore.load(url.slice(KEPT.length + 3), signal) }))
+addProtocol(KEPT, async ({ url }) => ({ data: await tileStore.load(url.slice(KEPT.length + 3)) }))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -182,6 +183,7 @@ export class WayMap {
     const { is3d, hasNames, theme } = this.view
     const [ways] = this.tiles ?? []
     if (!is3d || !ways) return
+    drawFiner(this.canvas)
     this.houses.theme = theme
     this.houses.stock.ways = ways
     for (const layer of [this.houses.shade, this.houses]) this.canvas.addLayer(layer, hasNames ? FIRST_NAME : undefined)

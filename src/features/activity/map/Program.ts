@@ -26,15 +26,15 @@ export class Program {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Whatever `values` holds goes to the shaders by its name; a list of 16 is a matrix.
+  // Whatever `values` holds goes to the shaders by its name; a list of 16 is a matrix, and every other one goes in threes.
   use(values: Record<string, number | number[] | Float32Array>): void {
     const { gl } = this
     gl.useProgram(this.program)
     for (const [name, value] of Object.entries(values)) {
       const place = this.placeOf(name)
       if (typeof value === 'number') gl.uniform1f(place, value)
-      else if (value.length === 3) gl.uniform3fv(place, value)
-      else gl.uniformMatrix4fv(place, false, value)
+      else if (value.length === 16) gl.uniformMatrix4fv(place, false, value)
+      else gl.uniform3fv(place, value)
     }
   }
 

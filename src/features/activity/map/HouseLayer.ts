@@ -8,18 +8,28 @@ import {
 import { MAP_INK, MAP_LIGHT, MAP_ZOOM, SUN } from '@/config/map'
 import { reducedMotion } from '@/page/app/LessMotion'
 import { type Body, HouseStock, type Ready } from './HouseStock'
-import { GROUND_FRAGMENT, GROUND_VERTEX, HOUSE_FRAGMENT, HOUSE_VERTEX } from './houseShaders'
+import { houseInks } from './houseInks'
+import { FOOT_FRAGMENT, FOOT_VERTEX, HOUSE_FRAGMENT, HOUSE_VERTEX } from './houseShaders'
 import { seenOf } from './houseView'
+import { sharpen } from './groundSharpness'
 import type { MapTheme } from './mapStyle'
 import { Program } from './Program'
 
 // Further away than this the houses would be dust.
 const FROM_ZOOM = 13.6
-// From so many px for each metre on, a house has rounded corners, and then finely rounded ones.
-const FINER = [0.55, 1.7]
+// From so many px for each metre on, a house has rounded corners, and then ever finer ones.
+const FINER = [0.55, 1.7, 5]
 // The seconds until everything of a tile has settled, and how long the wave from the middle takes over one.
 const SETTLED_S = 1.4
 const WAVE_S = 1.1
+// The longest that houses wait for the ground under them.
+const WAITS_MS = 1500
+// The shade at the foot of a wall: a thin line where they touch, and a soft end. Never narrower than so many px of the
+// ground, or it would flicker from far.
+const LINE = { metres: 0.4, px: 0.7 }
+const SOFT = { metres: 1.5, px: 2.5 }
+// Metres that the shade reaches at most.
+const REACH = 9
 const DEGREE = Math.PI / 180
 const TO_SUN = [
   Math.sin(SUN.from * DEGREE) * Math.sin(SUN.down * DEGREE),
@@ -36,12 +46,12 @@ interface Drawn {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The houses and the shade between them. Everything reads one light, so that ground, walls and roofs belong together.
+// The houses, and the shade along the line where they stand on the ground.
 export class HouseLayer implements CustomLayerInterface {
   readonly id = 'houses'
   readonly type = 'custom'
   readonly renderingMode = '3d'
-  // The shade they throw on the ground and the roads: the library draws a layer either on the ground or standing up.
+  // The shade at their feet, on the ground and the roads: the library draws a layer either on the ground or standing up.
   readonly shade = {
     id: 'house-shade',
     type: 'custom' as const,
@@ -51,10 +61,10 @@ export class HouseLayer implements CustomLayerInterface {
       this.drawShade(gl, input),
   }
   theme: MapTheme = 'dark'
-  readonly stock = new HouseStock((thing) => this.redraw(thing))
+  readonly stock = new HouseStock(() => this.map.triggerRepaint())
   private readonly map: Canvas
   private isNear = false
-  private programs: { house: Program; ground: Program } | null = null
+  private programs: { house: Program; foot: Program } | null = null
   // Where the first houses came from: the middle of the screen, in tiles.
   private wave: { x: number; y: number; at: number } | null = null
 
@@ -73,7 +83,7 @@ export class HouseLayer implements CustomLayerInterface {
   onAdd(_map: Canvas, gl: WebGL2RenderingContext): void {
     this.programs ??= {
       house: new Program(gl, HOUSE_VERTEX, HOUSE_FRAGMENT),
-      ground: new Program(gl, GROUND_VERTEX, GROUND_FRAGMENT),
+      foot: new Program(gl, FOOT_VERTEX, FOOT_FRAGMENT),
     }
     this.shade.terrainTileRevision++
   }
@@ -89,24 +99,21 @@ export class HouseLayer implements CustomLayerInterface {
     gl.enable(gl.CULL_FACE)
     gl.cullFace(gl.BACK)
     gl.frontFace(gl.CW)
-    gl.activeTexture(gl.TEXTURE0)
-    const tiles = this.inSight(gl)
+    if (this.stock.take(gl)) this.redrawGround()
+    const tiles = this.inSight()
     const ink = MAP_INK[this.theme]
     let parts = 0
     for (const tile of tiles) {
       const { mainMatrix } = getProjectionData({ tileID: { wrap: 0, canonical: tile.square } })
-      const drawn = this.drawnOf(gl, tile, mainMatrix)
+      const drawn = this.drawnOf(tile, mainMatrix)
       parts += drawn.length
       this.programs.house.use({
         ...this.lightFor(tile),
         u_matrix: new Float32Array(mainMatrix),
         u_base: tile.base,
-        u_house: rgb(ink.house),
+        u_inks: houseInks(this.theme, this.map.getZoom()),
         u_ground: rgb(ink.ground),
-        u_across: tile.across,
-        u_near: drawn.some(({ body }) => body !== tile) ? 1 : 0,
       })
-      gl.bindTexture(gl.TEXTURE_2D, tile.light)
       for (const { body, first, count } of drawn) {
         gl.bindVertexArray(body.body)
         gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, first * Uint32Array.BYTES_PER_ELEMENT)
@@ -119,44 +126,63 @@ export class HouseLayer implements CustomLayerInterface {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // For one tile of the map, which may be larger or smaller than ours.
-  private drawShade(gl: WebGL2RenderingContext, { tileID }: CustomTerrainRenderInput): void {
+  // For one tile of the map, which may be larger or smaller than ours. Where the shade of two houses meets, only that of
+  // the nearer wall counts: the first round finds out which it is, the second one draws it.
+  private drawShade(gl: WebGL2RenderingContext, { tileID, width }: CustomTerrainRenderInput): void {
+    sharpen(gl)
     const { z, x, y } = tileID.canonical
-    if (!this.programs || !this.isNear) return
-    for (const tile of this.stock.all) {
+    const { programs } = this
+    if (!programs || !this.isNear) return
+    gl.disable(gl.CULL_FACE)
+    gl.enable(gl.DEPTH_TEST)
+    gl.depthMask(true)
+    gl.clearDepth(1)
+    gl.clear(gl.DEPTH_BUFFER_BIT)
+    for (const tile of this.stock.all.filter(({ since }) => since !== null)) {
       const size = 2 ** (z - tile.square.z)
-      const part = [tile.square.x * size - x, tile.square.y * size - y, size]
-      if (part.some((at, i) => i < 2 && (at >= 1 || at + size <= 0))) continue
-      this.programs.ground.use({ ...this.lightFor(tile), u_part: part })
-      gl.activeTexture(gl.TEXTURE0)
-      gl.bindTexture(gl.TEXTURE_2D, tile.light)
-      gl.bindVertexArray(null)
-      gl.disable(gl.CULL_FACE)
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      const at = { x: tile.square.x * size - x, y: tile.square.y * size - y, size }
+      const parts = feetIn(tile, at)
+      if (!parts.length) continue
+      const perPx = tile.across / size / width
+      programs.foot.use({
+        ...this.lightFor(tile),
+        u_part: [at.x, at.y, size],
+        u_across: tile.across,
+        u_reach: [Math.max(LINE.metres, LINE.px * perPx), Math.max(SOFT.metres, SOFT.px * perPx), 0],
+      })
+      gl.bindVertexArray(tile.foot.body)
+      for (const isDrawn of [false, true]) {
+        gl.colorMask(isDrawn, isDrawn, isDrawn, isDrawn)
+        gl.depthMask(!isDrawn)
+        gl.depthFunc(isDrawn ? gl.EQUAL : gl.LESS)
+        for (const { first, count } of parts)
+          gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, first * Uint32Array.BYTES_PER_ELEMENT)
+      }
     }
+    gl.bindVertexArray(null)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private lightFor(tile: Ready): Record<string, number | number[]> {
-    const { sky, key, clay } = MAP_LIGHT[this.theme]
+    const { sky, key, foot } = MAP_LIGHT[this.theme]
     const { wave } = this
     // only what comes with the first houses comes as a wave
-    const isFirst = !!wave && tile.since - wave.at < 1000 * WAVE_S
+    const isFirst = !!wave && (tile.since ?? 0) - wave.at < 1000 * WAVE_S
     const from = isFirst ? [wave.x - tile.square.x, wave.y - tile.square.y, WAVE_S] : [0, 0, 0]
-    return { u_sun: TO_SUN, u_sky: sky, u_key: key, u_clay: clay, u_age: ageOf(tile), u_wave: from }
+    return { u_sun: TO_SUN, u_sky: sky, u_key: key, u_foot: foot, u_age: ageOf(tile), u_wave: from }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The tiles in sight that are ready.
-  private inSight(gl: WebGL2RenderingContext): Ready[] {
+  private inSight(): Ready[] {
     const { ways } = MAP_ZOOM
     const wanted = this.map
-      .coveringTiles({ tileSize: 512, minzoom: ways, maxzoom: ways })
+      .coveringTiles({ tileSize: 512, minzoom: ways, maxzoom: ways, roundZoom: true })
       .map(({ canonical: { z, x, y } }) => ({ z, x, y }))
       .filter(({ z }) => z === ways)
-    const ready = wanted.flatMap((square) => this.stock.tile(gl, square) ?? [])
+    const ready = wanted.flatMap((square) => this.stock.tile(square) ?? []).filter((tile) => this.isShown(tile))
     if (ready.length && !this.wave) {
       const { x, y } = MercatorCoordinate.fromLngLat(this.map.getCenter())
       this.wave = { x: x * 2 ** ways, y: y * 2 ** ways, at: performance.now() }
@@ -167,13 +193,13 @@ export class HouseLayer implements CustomLayerInterface {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The parts of a tile on the screen, each as fine as it is near. The nearest first, so that what they hide costs nothing.
-  private drawnOf(gl: WebGL2RenderingContext, tile: Ready, matrix: ArrayLike<number>): Drawn[] {
+  private drawnOf(tile: Ready, matrix: ArrayLike<number>): Drawn[] {
     const screen = { across: tile.across, width: this.map.getCanvas().clientWidth }
     return tile.parts
       .flatMap((part): Drawn[] => {
         const { isSeen, far, perMetre } = seenOf(matrix, part, screen)
         if (!isSeen) return []
-        const body = this.stock.part(gl, tile, part.part, FINER.filter((from) => perMetre >= from).length)
+        const body = this.stock.part(tile, part.part, FINER.filter((from) => perMetre >= from).length)
         return [
           body ? { body, first: 0, count: body.count, far } : { body: tile, first: part.first, count: part.count, far },
         ]
@@ -183,10 +209,17 @@ export class HouseLayer implements CustomLayerInterface {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A part from near changes no shade, and drawing the ground anew is the dearest of all.
-  private redraw(thing: 'tile' | 'part'): void {
-    if (thing === 'tile') this.redrawGround()
-    else this.map.triggerRepaint()
+  // Houses come once the ground under them is there, and not onto one that is still blurred.
+  private isShown(tile: Ready): boolean {
+    if (tile.since !== null) return true
+    const waited = performance.now() - tile.cameAt
+    if (waited < WAITS_MS && !this.map.areTilesLoaded()) {
+      setTimeout(() => this.map.triggerRepaint(), WAITS_MS - waited)
+      return false
+    }
+    tile.since = performance.now()
+    this.redrawGround()
+    return true
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -197,7 +230,20 @@ export class HouseLayer implements CustomLayerInterface {
   }
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The parts of a tile whose shade falls on one tile of the ground, of which `at` says where ours begins and how large it is.
+function feetIn({ parts, foot, across }: Ready, at: { x: number; y: number; size: number }): Ready['foot']['parts'] {
+  const reach = REACH / across
+  const isIn = (from: number, to: number, start: number): boolean =>
+    start + (to + reach) * at.size > 0 && start + (from - reach) * at.size < 1
+  return foot.parts.filter((_, i) => {
+    const box = parts[i]?.box
+    return !!box && isIn(box.west, box.east, at.x) && isIn(box.north, box.south, at.y)
+  })
+}
+
 // In seconds since the tile was there.
-const ageOf = ({ since }: Ready): number => (reducedMotion() ? SETTLED_S : (performance.now() - since) / 1000)
+const ageOf = ({ since }: Ready): number => (reducedMotion() ? SETTLED_S : (performance.now() - (since ?? 0)) / 1000)
 
 const rgb = (hex: string): number[] => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
