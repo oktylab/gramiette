@@ -20,11 +20,15 @@ export const ACTIVITY_LIMITS = {
   places: 172_800,
 }
 
+// Of an activity that is entered afterwards, while none of its kind was done before.
+export const FIRST_MINUTES = 30
+
 // What a kind starts with that was never done before.
 export const FIRST_VALUES = {
   poolM: 25,
   mill: { kmh: 5, slope: 0 },
   set: { kg: 20, times: 8 },
+  reps: 10,
   exercises: ['squat', 'benchPress', 'barbellRow'],
 } as const
 

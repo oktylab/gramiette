@@ -8,8 +8,8 @@ describe('shownDay, the day of the address', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each([
     ['a day before', '2025-12-31', '2025-12-31'],
-    ['the last day ahead', '2026-03-09', '2026-03-09'],
-    ['a day too far ahead', '2026-03-10', '2026-03-02'],
+    ['today', '2026-03-02', '2026-03-02'],
+    ['a day that has not come yet', '2026-03-03', '2026-03-02'],
     ['no day', null, '2026-03-02'],
     ['something else', 'soon', '2026-03-02'],
   ])('%s', (_, asked, shown) => {
@@ -22,10 +22,10 @@ describe('shownDay, the day of the address', () => {
 describe('nearDay, the name of a day', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('is a word for the days next to today only', () => {
+  it('is a word for today and the day before only', () => {
     const names = ['2026-02-28', '2026-03-01', '2026-03-02', '2026-03-03', '2026-03-04'].map((date) =>
       nearDay(date, '2026-03-02'),
     )
-    expect(names).toEqual([null, 'yesterday', 'today', 'tomorrow', null])
+    expect(names).toEqual([null, 'yesterday', 'today', null, null])
   })
 })

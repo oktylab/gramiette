@@ -14,12 +14,12 @@ import { OverviewMacros } from './OverviewMacros'
 interface OverviewProps {
   eaten: Eaten
   targets: MacroTargets | null
-  /** a day to come */
-  isPlanned: boolean
+  /** kcal that this weekday has over the target or under it */
+  delta: number
   onOpen: () => void
 }
 
-export function Overview({ eaten, targets, isPlanned, onOpen }: OverviewProps): ReactElement {
+export function Overview({ eaten, targets, delta, onOpen }: OverviewProps): ReactElement {
   const { t, fmt, user } = useApp()
   const kcal = eaten.totals.energy ?? 0
   const goal = targets?.energy
@@ -30,7 +30,7 @@ export function Overview({ eaten, targets, isPlanned, onOpen }: OverviewProps): 
         <span className="sr-only">{t('today.details')}</span>
         {hasCalories && (
           <span className="ov-main">
-            <OverviewHeadline headline={headlineOf(kcal, goal, isPlanned)} eaten={eaten} />
+            <OverviewHeadline headline={headlineOf(kcal, goal)} eaten={eaten} />
           </span>
         )}
         {hasCalories && goal !== undefined && (
@@ -43,6 +43,7 @@ export function Overview({ eaten, targets, isPlanned, onOpen }: OverviewProps): 
                 show={fmt.energyNum}
                 within={(v) => t('today.vOf', { v, goal: fmt.energyNum(goal) })}
               />
+              {delta !== 0 && <span>{t(delta > 0 ? 'today.status.high' : 'today.status.low')}</span>}
             </span>
           </>
         )}

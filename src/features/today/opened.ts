@@ -4,6 +4,8 @@ export type Meal = DiaryDay['meals'][number]
 
 // The sheet that lies over Today.
 export type Opened =
-  { is: 'details' | 'day' | 'edit' } | { is: 'entry'; entry: DayEntry } | { is: 'copyMeal' | 'saveMeal'; meal: Meal }
+  | { is: 'details' | 'day' | 'edit' | 'addActivity' }
+  | { is: 'entry'; entry: DayEntry }
+  | { is: 'copyMeal' | 'saveMeal'; meal: Meal }
 
 export type Open = (sheet: Opened) => void

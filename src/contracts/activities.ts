@@ -1,85 +1,9 @@
 import { z } from 'zod'
-import { ACTIVITY_LIMITS, SLOPES, TRACK } from '@/config/activity'
+import { ACTIVITY_LIMITS } from '@/config/activity'
 import { endpoint } from '@/core/endpoint'
-import { ACTIVITY_KINDS, type ActivityKind, EXERCISES, WAY_OF } from '@/domain/activity'
+import { ACTIVITY_KINDS, type ActivityKind, WAY_OF } from '@/domain/activity'
+import { ActivityDetail, Fixes, Name, Seconds, Track } from './activityDetail'
 import { ById, CalendarDay, DayRange, Done } from './common'
-import { named } from './typed'
-
-const { exercises, kg, kmh, legs, lengths, nameLength, places, poolM, sets, slope, times } = ACTIVITY_LIMITS
-
-const Seconds = z.number().min(0).max(ACTIVITY_LIMITS.seconds)
-const Share = z.number().min(0).max(1)
-const Version = z.literal(1)
-const Name = named(nameLength)
-
-const GymExercise = z
-  .object({
-    id: z.enum(EXERCISES),
-    name: Name.optional(),
-    sets: z.array(z.object({ kg: z.number().min(0).max(kg), times: z.number().int().min(1).max(times) })).max(sets),
-  })
-  .refine(({ id, name }) => (id === 'own') === (name !== undefined), 'Only an exercise of your own has a name')
-
-export const ActivityDetail = z.discriminatedUnion('way', [
-  z.object({
-    way: z.literal('route'),
-    v: Version,
-    outline: z.array(z.tuple([Share, Share])).max(TRACK.outlinePoints),
-    bySlope: z.array(z.number().min(0)).max((2 * SLOPES.most) / SLOPES.step + 1),
-  }),
-  z.object({ way: z.literal('gym'), v: Version, exercises: z.array(GymExercise).max(exercises) }),
-  z.object({ way: z.literal('reps'), v: Version, sets: z.array(z.number().int().min(1).max(times)).max(sets) }),
-  z.object({ way: z.literal('rounds'), v: Version, rounds: z.array(Seconds).max(sets) }),
-  z.object({
-    way: z.literal('pool'),
-    v: Version,
-    poolM: z.number().min(poolM.least).max(poolM.most),
-    lengths: z.number().int().min(0).max(lengths),
-  }),
-  z.object({
-    way: z.literal('mill'),
-    v: Version,
-    legs: z
-      .array(z.object({ at: Seconds, kmh: z.number().min(0).max(kmh), slope: z.number().min(0).max(slope) }))
-      .min(1)
-      .max(legs),
-  }),
-])
-
-const Lat = z.number().min(-90).max(90)
-const Lon = z.number().min(-180).max(180)
-const Height = z.number().min(-1000).max(20_000).nullable()
-const Places = z.array(z.number().int().min(0)).max(places)
-
-const isEven = (...lists: unknown[][]): boolean => lists.every(({ length }) => length === lists[0]?.length)
-
-export const Track = z
-  .object({
-    v: Version,
-    t: z.array(Seconds).max(places),
-    lat: z.array(Lat),
-    lon: z.array(Lon),
-    h: z.array(Height),
-    after: Places,
-    air: z.boolean(),
-  })
-  .refine(({ t, lat, lon, h }) => isEven(t, lat, lon, h), 'Each place needs all of its figures')
-
-const Fixes = z
-  .object({
-    t: z.array(Seconds).max(places),
-    lat: z.array(Lat),
-    lon: z.array(Lon),
-    h: z.array(Height),
-    acc: z.array(z.number().min(0)),
-    air: z.array(z.number().min(200).max(1200).nullable()),
-    speed: z.array(z.number().min(0).nullable()),
-    after: Places,
-  })
-  .refine(
-    ({ t, lat, lon, h, acc, air, speed }) => isEven(t, lat, lon, h, acc, air, speed),
-    'Each place needs all of its figures',
-  )
 
 // What a list shows: everything but the line of the route.
 export const ActivityLine = z.object({
@@ -156,7 +80,7 @@ export const ActivityFinish = z.object({
 })
 export type ActivityFinish = z.infer<typeof ActivityFinish>
 
-// One that was deleted or cut, as it was.
+// One that was deleted, as it was.
 export const ActivityInput = Activity.omit({ kcal: true })
   .extend({
     name: Name.nullable(),
@@ -166,12 +90,6 @@ export const ActivityInput = Activity.omit({ kcal: true })
   })
   .refine(isRecordedSo, wrongWay)
 export type ActivityInput = z.infer<typeof ActivityInput>
-
-// Seconds since the start, of what stays.
-export const ActivityCut = z
-  .object({ from: Seconds, to: Seconds })
-  .refine(({ from, to }) => from < to, 'from must be before to')
-export type ActivityCut = z.infer<typeof ActivityCut>
 
 const One = z.object({ item: Activity })
 const ActivityId = ById('activity')
@@ -241,16 +159,7 @@ export const activities = {
     answer: One,
     errors: ['invalid_json', 'invalid_input', 'not_found', 'activity_going'],
   }),
-  /** takes the start or the end off a route; refuses with `nothing_done` when nothing would be left */
-  cut: endpoint({
-    method: 'POST',
-    path: '/api/v1/activities/[id]/cut',
-    params: ActivityId,
-    body: ActivityCut,
-    answer: One,
-    errors: ['invalid_json', 'invalid_input', 'not_found', 'nothing_done'],
-  }),
-  /** undo of deleting and cutting */
+  /** undo of deleting */
   putBack: endpoint({
     method: 'POST',
     path: '/api/v1/activities',

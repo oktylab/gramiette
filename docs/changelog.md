@@ -10,15 +10,15 @@
 - The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills. A place you saw once is there
   without a connection. Two fingers turn and lean it, and 3D, names and colours are yours to
   choose while the map stays in your hands.
-- The houses look like hard clay with fine round edges, each in a quiet colour its neighbours do not have, one set of colours by
+- The houses look like hard clay with round edges, each in a quiet colour its neighbours do not have, one set of colours by
   day and one by night. They stand on the ground and shade it only along the line where they touch it.
 - What was loaded once stays: going somewhere else and back loads nothing again. The streets are as sharp as the houses.
 - A dot shows where you are and which way you face. While the signal is still finding you, it and the line behind it are
   faint, and nothing of it counts yet. Height and speed grow as graphs while you walk.
 - However short it was, it keeps the place where it was on the map. Graphs are read by a finger that goes along them, and one
   that goes up or down scrolls.
-- Afterwards one page shows the picture, the numbers, how it compares with last time, and each kilometre. The start or
-  the end can be cut, sets corrected, and a route saved as a GPX file.
+- Afterwards one page shows the picture, the numbers, how it compares with last time, and each kilometre. Its panel can be
+  pulled down, so that the map has the screen. Edit and Delete are all it asks.
 - Trends and records of each kind stand beside the list: time, distance, climb and speed week by week, what you lifted, and
   your best of each, one tap away from the day it was.
 - In the gym, today's exercises are in the panel under the weight, with what you lifted last time.
@@ -26,17 +26,20 @@
 - What you did comes up under your finger from the bottom of the tab. Swiped aside, there or on Today, it is gone, and one
   tap brings it back.
 - The bar with Undo can be thrown off the screen, down or to either side.
-- What you did stands on Today, with a plus that leads to the next one. Your food for the day stays the same: the burn learned from your diary has it in.
+- What you did stands on Today. The plus on that card adds what you did not record, on any day: what it was, when and how
+  long. The day, the time and the name of each can be changed afterwards. Your food for the day stays the same: the burn learned from your diary has it in.
 - After four weeks, what you recorded takes the place of the trainings a week you had typed.
 - Spoken kilometres, a screen that stays on and intervals wait under You, Activity, and are off at first.
 
 **Today**
 
 - The days are one line that a finger rolls. The one in the middle is chosen, and today keeps its own mark: rolled out of
-  sight it waits at the edge, one tap away. The line stands at the top, and the cards under it change in one step.
+  sight it waits at the edge, one tap away. The line lies under the calories, which are as high on every day, and all
+  cards change in one step.
 - Once a food is added you are back on Today, on the day it went to.
 - What has no value yet says 0, or is not there. No dash stands for it any more, in fields either.
-- Gone: "Same as yesterday", and choosing several foods at once.
+- The line ends with today: pulled further it comes back, and nothing is planned for a day that has not come yet.
+- Gone: "Same as yesterday", choosing several foods at once, and food for days ahead.
 
 **Library**
 

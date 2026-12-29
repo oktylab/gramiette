@@ -11,6 +11,8 @@ const SMALLER = 0.05
 const FAR = 7
 
 export interface Told {
+  /** the last day that can be chosen: a finger gets a little further, and the line comes back to it */
+  last: number
   /** the line came to rest with this day in the middle */
   onRest: (i: number) => void
   /** this day passes through the middle */
@@ -90,6 +92,12 @@ export class DayLine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private get middle(): number {
+    return Math.min(this.told.last, Math.round(this.at))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private place(): void {
     if (this.shown === null) return
     this.isLed = true
@@ -107,7 +115,7 @@ export class DayLine {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private roll(): void {
     this.paint()
-    const middle = Math.round(this.at)
+    const { middle } = this
     if (middle === this.passed) return
     this.passed = middle
     if (!this.isLed) haptic('step')
@@ -119,7 +127,7 @@ export class DayLine {
   private rest(): void {
     const isLed = this.isLed
     this.isLed = false
-    const middle = Math.round(this.at)
+    const { middle } = this
     if (isLed || middle === this.shown) return
     this.shown = middle
     this.told.onRest(middle)

@@ -85,7 +85,7 @@ export function Layout(props: LayoutProps): ReactElement {
           {foot}
         </div>
       ) : (
-        <div className="act-under" />
+        <div ref={bottom} className="act-under" />
       )}
     </div>
   )

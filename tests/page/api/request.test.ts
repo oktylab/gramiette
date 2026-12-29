@@ -50,7 +50,7 @@ describe('request', () => {
   it('reads why it was refused', async ({ answers, refusal }) => {
     answers(409, '{"error":{"code":"taken","message":"There is one","details":{"id":"7"}}}')
     expect(await refusal()).toEqual({ status: 409, code: 'taken', message: 'There is one', details: { id: '7' } })
-    const short = { code: 'nothing_done', message: 'Too short to keep' }
+    const short = { code: 'activity_going', message: 'Another activity goes on' }
     answers(409, JSON.stringify({ error: short }))
     expect(await refusal()).toMatchObject({ status: 409, ...short })
     answers(404, '{"status":"unknown","code":"123"}')

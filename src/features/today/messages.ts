@@ -1,7 +1,6 @@
 export const today = {
   'today.day.today': ['Today', "Aujourd'hui"],
   'today.day.yesterday': ['Yesterday', 'Hier'],
-  'today.day.tomorrow': ['Tomorrow', 'Demain'],
   'today.week.today': ['Today', 'Auj.'],
   'today.menu': ['More', 'Plus'],
   'today.menu.day': ['About this day', 'Cette journée'],
@@ -32,7 +31,6 @@ export const today = {
   'today.left': ['{unit} left', '{unit} restantes'],
   'today.over': ['{unit} over', '{unit} en plus'],
   'today.eaten': ['{unit} eaten', '{unit} mangées'],
-  'today.planned': ['{unit} planned', '{unit} prévues'],
   'today.onTarget': ['On target', 'Dans la cible'],
   'today.of': ['of {goal}', 'sur {goal}'],
   'today.vOf': ['{v} of {goal}', '{v} sur {goal}'],
@@ -44,7 +42,7 @@ export const today = {
   'today.details.protein': ['Protein per meal', 'Protéines par repas'],
   'today.details.more': ['Nutrients of this day', 'Nutriments du jour'],
 
-  'today.activity.start': ['Start an activity', 'Démarrer une activité'],
+  'today.activity.add': ['Add an activity', 'Ajouter une activité'],
   'today.add.aria': ['Add to {meal}', 'Ajouter à {meal}'],
   'today.added': ['Added', 'Ajouté'],
   'today.copied': ['Copied', 'Copié'],

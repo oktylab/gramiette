@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { NumberField } from '@/components/ui'
 
-interface CorrectRowProps {
+interface NumberRowProps {
   label: string
   value: number | null
   max?: number
@@ -9,7 +9,7 @@ interface CorrectRowProps {
   onChange: (value: number | null) => void
 }
 
-export function CorrectRow({ label, value, max, unit, onChange }: CorrectRowProps): ReactElement {
+export function NumberRow({ label, value, max, unit, onChange }: NumberRowProps): ReactElement {
   return (
     <div className="lrow">
       <span className="lrow-m">{label}</span>

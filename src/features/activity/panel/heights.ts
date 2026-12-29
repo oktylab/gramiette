@@ -3,8 +3,8 @@ export const HEIGHTS = {
   /** the kinds and the button say themselves how much they need */
   ready: { low: 0, high: 640 },
   going: { low: 298, high: 566 },
-  cut: { low: 398, high: 398 },
-  saved: { low: 476, high: 612 },
+  /** down, only its name and its number are left, and the map has the screen */
+  saved: { low: 0, high: 500 },
 } as const
 export type PanelSize = keyof typeof HEIGHTS
 

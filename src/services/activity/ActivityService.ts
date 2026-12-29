@@ -2,7 +2,6 @@ import type {
   Activity,
   ActivityAdd,
   ActivityChange,
-  ActivityCut,
   ActivityFinish,
   ActivityInput,
   ActivityLine,
@@ -17,7 +16,6 @@ import { ActivityRepository } from '@/repositories/activity/ActivityRepository'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { activityKcal } from '@/rules/activity/activityKcal'
 import { stopped } from '@/rules/activity/clock'
-import { cutTrack } from '@/rules/activity/cutTrack'
 import { firstDetail } from '@/rules/activity/firstDetail'
 import { figuresOf, type Measured } from '@/rules/activity/measureActivity'
 import { measureTrack } from '@/rules/activity/measureTrack'
@@ -119,19 +117,6 @@ export class ActivityService extends Service {
     const [, going] = await Promise.all([this.row(userId, id), this.activities.going(userId)])
     if (going && going.id !== id) throw this.isGoing()
     return this.toActivity(await this.activities.update(userId, id, { finishedAt: null, goingSince: new Date(at) }))
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async cut(userId: string, id: string, { from, to }: ActivityCut): Promise<Activity> {
-    const { track, startedAt } = await this.row(userId, id)
-    if (!track) throw new AppError('nothing_done', 'There is no route to cut')
-    const first = track.t.find((t) => t >= from) ?? 0
-    const rest = cutTrack(track, from, to)
-    if (rest.t.length < 2) throw new AppError('nothing_done', 'Nothing would be left of the route')
-    const measured = this.measured(rest)
-    const later = new Date(startedAt.getTime() + first * SECOND_MS)
-    return this.toActivity(await this.activities.update(userId, id, { ...measured, track: rest, startedAt: later }))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

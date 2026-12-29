@@ -10,7 +10,6 @@ export const common = {
   'common.search': ['Search', 'Rechercher'],
   'common.today': ['Today', "Aujourd'hui"],
   'common.yesterday': ['Yesterday', 'Hier'],
-  'common.tomorrow': ['Tomorrow', 'Demain'],
   'common.more': ['More', 'Plus'],
   'common.yes': ['Yes', 'Oui'],
   'common.no': ['No', 'Non'],

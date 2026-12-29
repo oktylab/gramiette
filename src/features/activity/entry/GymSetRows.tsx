@@ -2,24 +2,32 @@
 import type { ReactElement } from 'react'
 import { NumberField } from '@/components/ui'
 import { ACTIVITY_LIMITS } from '@/config/activity'
-import type { DetailOf, GymSet } from '@/domain/activity'
+import type { ActivityDetail, DetailOf, GymExercise, GymSet } from '@/domain/activity'
 import { tenths } from '@/domain/numbers'
 import { lbToKg } from '@/domain/units'
 import { useExerciseName } from '@/features/activity/gym/exerciseName'
-import { keyOf } from '@/features/activity/picture/barGroups'
+import { keyOf, setsOfLast } from '@/features/activity/picture/barGroups'
 import { useApp } from '@/page/app/useApp'
-import { replaced, whole } from './correct'
+import { nextSet } from '@/rules/activity/nextSet'
+import { AddSetRow } from './AddSetRow'
+import { replaced, whole } from './lists'
 
-interface CorrectGymProps {
+interface GymSetRowsProps {
   detail: DetailOf<'gym'>
+  last: ActivityDetail | null
   onChange: (detail: DetailOf<'gym'>) => void
 }
 
-export function CorrectGym({ detail, onChange }: CorrectGymProps): ReactElement {
+export function GymSetRows({ detail, last, onChange }: GymSetRowsProps): ReactElement {
   const { t, fmt } = useApp()
   const nameOf = useExerciseName()
   const { exercises } = detail
   const toKg = (shown: number | null): number => (fmt.weightUnit === 'lb' ? lbToKg(shown ?? 0) : (shown ?? 0))
+
+  const add = (i: number, exercise: GymExercise): void => {
+    const sets = [...exercise.sets, nextSet(exercise.sets, setsOfLast(last, exercise))]
+    onChange({ ...detail, exercises: replaced(exercises, i, { ...exercise, sets }) })
+  }
 
   const row = (i: number, k: number, set: GymSet, name: string): ReactElement => {
     const change = (part: Partial<GymSet>): void => {
@@ -53,7 +61,12 @@ export function CorrectGym({ detail, onChange }: CorrectGymProps): ReactElement 
   return (
     <>
       {exercises.map((exercise, i) => (
-        <div key={keyOf(exercise)}>{exercise.sets.map((set, k) => row(i, k, set, `${nameOf(exercise)} ${k + 1}`))}</div>
+        <div key={keyOf(exercise)}>
+          {exercise.sets.map((set, k) => row(i, k, set, `${nameOf(exercise)} ${k + 1}`))}
+          {exercise.sets.length < ACTIVITY_LIMITS.sets && (
+            <AddSetRow label={nameOf(exercise)} onAdd={() => add(i, exercise)} />
+          )}
+        </div>
       ))}
     </>
   )

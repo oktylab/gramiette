@@ -2,10 +2,10 @@ import earcut, { deviation } from 'earcut'
 import type { Block } from './blocks'
 import { type Point, type Rim, rounded, type Roundness } from './outline'
 
-// How round a house is, in metres and as shares of it: like a block of hard clay whose edges were taken off with a tool, so
-// that its faces stay flat.
-const CORNER = { most: 0.6, ofWide: 0.1 }
-const EDGE = { most: 0.38, ofWide: 0.07, ofTop: 0.08 }
+// How round a house is, in metres and as shares of it: like a block of hard clay, round at its edges
+// and flat on its faces.
+const CORNER = { most: 1.25, ofWide: 0.31 }
+const EDGE = { most: 0.85, ofWide: 0.21, ofTop: 0.18 }
 // An outline that crosses itself when it is made round is tried again with less.
 const TRIES = [1, 0.5, 0.25, 0.1]
 // A roof may miss this share of its place.

@@ -18,7 +18,7 @@ interface TodayCardsProps {
   shown: ShownDay
   onGo: (date: string) => void
   onOpen: Open
-  /** above the cards, whatever their order */
+  /** under the overview, wherever that stands */
   days: ReactNode
 }
 
@@ -28,8 +28,13 @@ export function TodayCards({ date, today, shown, onGo, onOpen, days }: TodayCard
   const { day, goals, error } = shown
   const targets = goals?.current
   const cards: Record<TodayCard, ReactNode> = {
-    overview: <OverviewCard date={date} today={today} shown={shown} onGo={onGo} onOpen={onOpen} />,
-    activities: <DayActivities date={date} today={today} />,
+    overview: (
+      <>
+        <OverviewCard date={date} today={today} shown={shown} onGo={onGo} onOpen={onOpen} />
+        {days}
+      </>
+    ),
+    activities: <DayActivities date={date} onOpen={onOpen} />,
     meals: (day ?? !error) && <Meals day={day} onOpen={onOpen} />,
     fits: date === today && day && targets && <Fits date={date} totals={day.totals} targets={targets} />,
     drinks: <Drinks date={date} drinks={day?.drinks} goal={targets?.water} onOpen={onOpen} />,
@@ -39,7 +44,6 @@ export function TodayCards({ date, today, shown, onGo, onOpen, days }: TodayCard
     <div className="today">
       {columns.map((ids, i) => (
         <div key={i}>
-          {i === 0 && days}
           {ids.map((id) => (
             <Fragment key={id}>{cards[id]}</Fragment>
           ))}

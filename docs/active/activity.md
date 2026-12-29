@@ -20,6 +20,7 @@ the main button always at the same place. Food keeps its place, and logging it w
 | Map | OpenStreetMap in the app's own ink, with houses and hills; kept on the phone once seen | No photos, no colours, no key, and a known way is there without a network |
 | Recording | By the phone itself, with a notice that stays | A page stops when the screen goes dark |
 | Energy | From published formulas, above rest, and never added to the food of the day | The burn learned from food and weight has it in already |
+| Days | Nothing is planned ahead, neither food nor activities; any day before can be added to and changed | What was forgotten is added later, and a plan nobody follows only makes every screen harder |
 | Training days | Asked on the first day; what was recorded takes their place once there are four weeks of it | A guess is needed until something better is known |
 | Words on the screens | Names and numbers, and no sentence that explains | A screen that needs a sentence is changed until it needs none |
 | Finishing | Always finishes and saves, with Keep going for a slip and Delete in the three dots | Nobody has to argue with the app about what counts |
@@ -51,7 +52,7 @@ opened, a look at the screens it changed, and its line in the changelog.
    none that were written, that a refused permission still counts the time, and that nothing runs once it is finished. Read
    what the current Android asks of an app that does this.
 7. **Looking back.** One page for every kind: the picture, one number, one sentence, height and speed under each other, the kilometres,
-   and at the end renaming, cutting, a file for other apps, and deleting. Prove that the file opens as the standard says.
+   and at the end Edit and Delete. No cutting and no file for other apps: the owner found them needless.
 8. **One picture with food.** Today shows what was done, in one quiet line. Progress splits the burn in three. What was
    recorded takes the place of the training days, and the simulation of the energy model gets no worse in an ordinary
    situation. Raise the version of the estimate.

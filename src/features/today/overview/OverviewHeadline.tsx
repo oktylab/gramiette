@@ -8,7 +8,7 @@ import type { Headline } from './headline'
 export function OverviewHeadline({ headline, eaten }: { headline: Headline; eaten: Eaten }): ReactElement {
   const { t, fmt } = useApp()
   const { shows, kcal, isOnTarget } = headline
-  const isSum = shows === 'eaten' || shows === 'planned'
+  const isSum = shows === 'eaten'
   if (isOnTarget) return <span className="ov-n">{t('today.onTarget')}</span>
   return (
     <span className="ov-n num">

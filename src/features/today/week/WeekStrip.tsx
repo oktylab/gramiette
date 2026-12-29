@@ -2,13 +2,12 @@
 import { type ReactElement, useRef, useState } from 'react'
 import { addDays, DAYS_A_WEEK, daysBetween } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
-import { lastDay } from '@/features/today/data/shownDay'
 import { SEEN } from './DayLine'
 import { useDayLine } from './useDayLine'
 import { useEatenOf } from './useEatenOf'
 import { WeekDay } from './WeekDay'
 import { WeekDays } from './WeekDays'
-import { BESIDE, DAYS_BACK } from './WeekStrip.const'
+import { BESIDE, DAYS_BACK, DAYS_TO_COME } from './WeekStrip.const'
 
 interface WeekStripProps {
   date: string
@@ -16,19 +15,20 @@ interface WeekStripProps {
   onPick: (date: string) => void
 }
 
-// All days as one line. The one in the middle is the one that is shown.
+// All days as one line. The one in the middle is the one that is shown. It ends with today: the days after it are only
+// seen.
 export function WeekStrip({ date, today, onPick }: WeekStripProps): ReactElement {
   const { fmt } = useApp()
   const box = useRef<HTMLDivElement>(null)
   const oldest = addDays(today, -DAYS_BACK)
   const first = fmt.weekOf(date < oldest ? date : oldest)
-  const last = lastDay(today)
-  const count = daysBetween(first, last) + 1
   const shown = daysBetween(first, date)
   const todayAt = daysBetween(first, today)
+  const count = todayAt + 1 + DAYS_TO_COME
   const weekOfShown = Math.floor(shown / DAYS_A_WEEK)
   const [middle, setMiddle] = useState(weekOfShown)
   useDayLine(box, first, shown, {
+    last: todayAt,
     onRest: (i) => onPick(addDays(first, i)),
     onPass: (i) => setMiddle(Math.floor(i / DAYS_A_WEEK)),
   })
@@ -39,21 +39,11 @@ export function WeekStrip({ date, today, onPick }: WeekStripProps): ReactElement
   return (
     <div className="week">
       <div ref={box} className="week-line">
-        <div className="week-all" style={{ '--n': count + SEEN - 1, '--today': todayAt }}>
+        <div className="week-all" style={{ '--n': (SEEN - 1) / 2 + count, '--today': todayAt }}>
           <WeekDay isToday date={today} i={todayAt} isShown={today === date} {...eatenOf(today)} onPick={onPick} />
           {weeks.map((week) => {
             const i = week * DAYS_A_WEEK
-            return (
-              <WeekDays
-                key={week}
-                from={addDays(first, i)}
-                i={i}
-                date={date}
-                today={today}
-                last={last}
-                onPick={onPick}
-              />
-            )
+            return <WeekDays key={week} from={addDays(first, i)} i={i} date={date} today={today} onPick={onPick} />
           })}
         </div>
       </div>

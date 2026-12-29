@@ -9,6 +9,10 @@
 .hdr .today-t {
   font-size: min(1.875rem, 12.5vw);
 }
+/* French writes its days small, and this is a title */
+.today-t > span::first-letter {
+  text-transform: uppercase;
+}
 .today-t > .icn {
   flex: none;
   font-size: 1rem;
@@ -24,7 +28,7 @@
   position: relative;
 }
 .today .week {
-  margin: 0 calc(-1 * var(--pad)) 16px;
+  margin: 0 calc(-1 * var(--pad)) var(--gap);
 }
 @media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
   .today .week {
@@ -111,6 +115,13 @@
     transform: none;
     opacity: 1;
   }
+}
+/* the line comes to rest on a day that was, never on one of these */
+.week-d.to-come {
+  scroll-snap-align: none;
+}
+.week-d.to-come > * {
+  opacity: 0.35;
 }
 /* today is told apart wherever it is, and waits at the end of the line when it has rolled out of it */
 .week-d[data-today] {
@@ -201,7 +212,9 @@
   margin-inline-start: 8px;
 }
 .ov-of {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
   font-size: 0.875rem;
   color: var(--label-2);
   margin-top: 8px;

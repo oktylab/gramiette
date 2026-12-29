@@ -2,9 +2,8 @@
 import { type ReactElement, useRef } from 'react'
 import type { Where } from '@/components/food'
 import { DatePill, Icon, Menu, openPicker } from '@/components/ui'
-import { addDays } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
-import { DAYS_AHEAD, localISO, relDay } from '@/page/format/days'
+import { localISO, relDay } from '@/page/format/days'
 import { mealName } from '@/page/format/mealName'
 
 interface AddWhereProps {
@@ -54,7 +53,7 @@ export function AddWhere({ at, onChange }: AddWhereProps): ReactElement {
           value={at.date}
           onChange={(date) => onChange({ ...at, date })}
           label={t('food.day')}
-          max={addDays(today, DAYS_AHEAD)}
+          max={today}
           format={dayText}
         />
       </span>

@@ -3,7 +3,7 @@ import { ACTIVITY_KINDS, type ActivityKind } from '@/domain/activity'
 import { KindTile } from './KindTile'
 
 interface KindGridProps {
-  kind: ActivityKind
+  kind: ActivityKind | null
   onChoose: (kind: ActivityKind) => void
 }
 

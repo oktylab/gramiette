@@ -36,10 +36,6 @@ export default routes(activities, {
     item: await scope.use(ActivityService).reopen(user.id, params.id, body.at),
   }),
 
-  cut: async ({ scope, user, params, body }) => ({
-    item: await scope.use(ActivityService).cut(user.id, params.id, body),
-  }),
-
   putBack: async ({ scope, user, body }) => ({
     item: await scope.use(ActivityService).putBack(user.id, body),
   }),

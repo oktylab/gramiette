@@ -1,9 +1,6 @@
 import { addDays, HOUR_MS } from '@/domain/days'
 import type { T } from '@/i18n'
 
-// How far ahead food can be logged.
-export const DAYS_AHEAD = 7
-
 const LATEST_START = 6
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -21,13 +18,24 @@ class Calendar {
     const two = (value: number): string => String(value).padStart(2, '0')
     return `${moment.getFullYear()}-${two(moment.getMonth() + 1)}-${two(moment.getDate())}`
   }
+
+  // The moment of a time (HH:MM) on a day of theirs: before their day starts, it is the night after it.
+  readonly momentOn = (day: string, time: string): Date =>
+    new Date(`${Number(time.slice(0, 2)) < this.startHour ? addDays(day, 1) : day}T${time}:00`)
 }
 
-export const { localISO, setDayStart } = new Calendar()
+export const { localISO, momentOn, setDayStart } = new Calendar()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// "Today", "Yesterday" and "Tomorrow", else a short date.
+// HH:MM on the wall.
+export function timeOf(moment: Date): string {
+  return moment.toTimeString().slice(0, 5)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// "Today" and "Yesterday", else a short date.
 export function relDay(
   date: string,
   t: T,
@@ -36,6 +44,5 @@ export function relDay(
   const today = localISO()
   if (date === today) return t('common.today')
   if (date === addDays(today, -1)) return t('common.yesterday')
-  if (date === addDays(today, 1)) return t('common.tomorrow')
   return dateText(date, { day: 'numeric', month: 'short', year: 'numeric' })
 }

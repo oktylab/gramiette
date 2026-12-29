@@ -76,8 +76,8 @@ export interface MapLight {
 
 // Dark clay needs a stronger sun, brighter edges and a darker foot than pale clay.
 export const MAP_LIGHT: Record<'dark' | 'light', MapLight> = {
-  dark: { sky: [0.34, 0.14, 0.05], key: [0.72, 0.18, 0.34], foot: [0.45, 0.5, 0.16] },
-  light: { sky: [0.62, 0.34, 0.07], key: [0.58, 0.15, 0.09], foot: [0.2, 0.2, 0.08] },
+  dark: { sky: [0.34, 0.14, 0.05], key: [0.66, 0.35, 0.18], foot: [0.45, 0.5, 0.16] },
+  light: { sky: [0.62, 0.34, 0.07], key: [0.54, 0.27, 0.05], foot: [0.2, 0.2, 0.08] },
 }
 
 // Each house has a colour of its own, and its neighbours another. In OKLCH: how bright and how colourful all of them are,

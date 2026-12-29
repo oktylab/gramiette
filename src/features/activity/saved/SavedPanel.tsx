@@ -25,11 +25,10 @@ interface SavedPanelProps {
   profile: Profile | null
   kms: Kilometre[]
   look: Looked
-  onCut?: (() => void) | undefined
 }
 
 export function SavedPanel(props: SavedPanelProps): ReactElement {
-  const { item, list, last, profile, kms, look, onCut } = props
+  const { item, list, last, profile, kms, look } = props
   const { t, fmt } = useApp()
   const way = useWay()
   const nameOf = useExerciseName()
@@ -40,7 +39,9 @@ export function SavedPanel(props: SavedPanelProps): ReactElement {
     <>
       <h1 className="act-name">{titleOf(item, t)}</h1>
       <p className="act-quiet">{`${relDay(item.date, t, fmt.date)}, ${fmt.time(item.startedAt)}`}</p>
-      <SavedNumbers item={item} />
+      <div data-seen>
+        <SavedNumbers item={item} />
+      </div>
       {said && <p className="act-word">{said}</p>}
       {profile && (
         <WayGraphs
@@ -76,7 +77,7 @@ export function SavedPanel(props: SavedPanelProps): ReactElement {
           <span className="num">~{fmt.energy(Math.round(item.kcal / 10) * 10)}</span>
         </h2>
       )}
-      <SavedActions item={item} onCut={onCut} />
+      <SavedActions item={item} />
     </>
   )
 }

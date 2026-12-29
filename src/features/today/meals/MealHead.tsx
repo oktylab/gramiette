@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ReactElement } from 'react'
 import { Icon, Menu } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
+import { localISO } from '@/page/format/days'
 import { EatenAmount } from '@/features/today/overview/EatenAmount'
 import type { Meal, Open } from '@/features/today/opened'
 
@@ -15,7 +16,11 @@ export function MealHead({ date, meal, onOpen }: MealHeadProps): ReactElement {
   const { t, fmt } = useApp()
   const { id, name, entries, subtotal } = meal
   const menu = [
-    { icon: 'calendar', label: t('today.meal.copyTo'), onClick: () => onOpen({ is: 'copyMeal', meal }) },
+    date < localISO() && {
+      icon: 'calendar',
+      label: t('today.meal.copyTo'),
+      onClick: () => onOpen({ is: 'copyMeal', meal }),
+    },
     { icon: 'bowl', label: t('today.meal.save'), onClick: () => onOpen({ is: 'saveMeal', meal }) },
   ]
   return (

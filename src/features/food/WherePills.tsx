@@ -2,9 +2,8 @@
 import type { ReactElement } from 'react'
 import type { Where } from '@/components/food'
 import { DatePill, Icon, Menu } from '@/components/ui'
-import { addDays } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
-import { DAYS_AHEAD, localISO, relDay } from '@/page/format/days'
+import { localISO, relDay } from '@/page/format/days'
 import { mealName } from '@/page/format/mealName'
 
 interface WherePillsProps {
@@ -34,7 +33,7 @@ export function WherePills({ at, onChange }: WherePillsProps): ReactElement {
         value={at.date}
         onChange={(date) => onChange({ ...at, date })}
         label={t('food.day')}
-        max={addDays(localISO(), DAYS_AHEAD)}
+        max={localISO()}
         format={(date) => relDay(date, t, fmt.date)}
       />
     </div>

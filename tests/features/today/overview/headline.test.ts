@@ -13,12 +13,6 @@ describe('headlineOf, the big number', () => {
     ['on target just above', 2050, 2000, { shows: 'over', kcal: 50, isOnTarget: true }],
     ['what was eaten, without a target', 1200, undefined, { shows: 'eaten', kcal: 1200, isOnTarget: false }],
   ])('%s', (_, eaten, goal, expected) => {
-    expect(headlineOf(eaten, goal, false)).toEqual(expected)
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('is what is planned on a day to come, however close to the target', () => {
-    expect(headlineOf(2000, 2000, true)).toEqual({ shows: 'planned', kcal: 2000, isOnTarget: false })
+    expect(headlineOf(eaten, goal)).toEqual(expected)
   })
 })

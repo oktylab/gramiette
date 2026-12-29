@@ -1,5 +1,4 @@
 import { addDays, isDay } from '@/domain/days'
-import { DAYS_AHEAD } from '@/page/format/days'
 import { addMonths, monthStart } from './months'
 
 export interface CalendarView {
@@ -46,7 +45,6 @@ export function turned({ kind, at }: CalendarView, by: -1 | 1): string {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// As far ahead as food can be logged.
 export function canTurnOn(view: CalendarView, today: string): boolean {
-  return turned(view, 1) <= addDays(today, DAYS_AHEAD)
+  return turned(view, 1) <= today
 }

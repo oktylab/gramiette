@@ -58,8 +58,8 @@ describe('turned, turning a page', () => {
 describe('canTurnOn, turning a page', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('stops where no food can be logged yet', ({ at }) => {
+  it('stops at the month of today', ({ at }) => {
     expect(canTurnOn(at('d=2026-09-01'), '2026-10-12')).toBe(true)
-    expect(canTurnOn(at('d=2027-12-01'), '2026-10-12')).toBe(false)
+    expect(canTurnOn(at('d=2026-10-01'), '2026-10-12')).toBe(false)
   })
 })

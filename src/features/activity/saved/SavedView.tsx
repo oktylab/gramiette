@@ -4,7 +4,6 @@ import { useWay } from '@/components/activity'
 import { ErrorBox } from '@/components/ui'
 import { lineOf } from '@/domain/activity'
 import { activities, type ActivityLine } from '@/contracts/activities'
-import type { Stretch } from '@/features/activity/map/wayLines'
 import { Layout, type Room } from '@/features/activity/panel/Layout'
 import { lastOf } from '@/features/activity/useActivities'
 import { useAnswer } from '@/page/api/useAnswer'
@@ -12,7 +11,6 @@ import { useApp } from '@/page/app/useApp'
 import { kilometres } from '@/rules/activity/kilometres'
 import { profileOf } from '@/rules/activity/profile'
 import { BackOver } from './BackOver'
-import { CutPanel } from './CutPanel'
 import { SavedPanel } from './SavedPanel'
 import { SavedPicture } from './SavedPicture'
 import { useLook } from './useLook'
@@ -23,8 +21,7 @@ export function SavedView({ id, list }: { id: string; list: ActivityLine[] }): R
   const { unitM } = useWay()
   const { data, error, reload } = useAnswer(activities.get, { params: { id } })
   const look = useLook()
-  const [isUp, setUp] = useState(false)
-  const [kept, setKept] = useState<Stretch | null>(null)
+  const [isUp, setUp] = useState(true)
   const track = lineOf(data?.item.track ?? null)
   const profile = useMemo(() => track && profileOf(track), [track])
   const kms = useMemo(() => (track ? kilometres(track, unitM) : []), [track, unitM])
@@ -33,21 +30,11 @@ export function SavedView({ id, list }: { id: string; list: ActivityLine[] }): R
   const { item } = data
   const last = lastOf(list, item.kind, item.startedAt)
   const picture = (room: Room): ReactElement => (
-    <SavedPicture room={room} item={item} last={last} look={look} kms={kms} kept={kept} />
+    <SavedPicture room={room} item={item} last={last} look={look} kms={kms} />
   )
-  if (kept && track)
-    return <CutPanel id={id} track={track} kept={kept} onKept={setKept} onEnd={() => setKept(null)} picture={picture} />
   return (
     <Layout size="saved" isUp={isUp} onUp={setUp} picture={picture} over={<BackOver />}>
-      <SavedPanel
-        item={item}
-        list={list}
-        last={last}
-        profile={profile}
-        kms={kms}
-        look={look}
-        onCut={track ? () => setKept({ from: 0, to: track.t.length - 1 }) : undefined}
-      />
+      <SavedPanel item={item} list={list} last={last} profile={profile} kms={kms} look={look} />
     </Layout>
   )
 }

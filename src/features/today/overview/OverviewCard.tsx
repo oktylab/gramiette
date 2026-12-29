@@ -16,10 +16,10 @@ interface OverviewCardProps {
 
 export function OverviewCard({ date, today, shown, onGo, onOpen }: OverviewCardProps): ReactElement {
   const { t } = useApp()
-  const { day, goals, error, reload } = shown
+  const { day, error, reload } = shown
   return (
     <>
-      <StatusLine today={today} delta={goals?.delta ?? 0} />
+      <StatusLine today={today} />
       {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} stale={!!day} />}
       <SwipedDays date={date} today={today} shown={shown} onGo={onGo} onOpen={() => onOpen({ is: 'details' })} />
     </>

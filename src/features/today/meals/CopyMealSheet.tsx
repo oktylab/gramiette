@@ -1,11 +1,10 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Chips, Sheet, SheetFoot } from '@/components/ui'
-import { addDays } from '@/domain/days'
+import { addDays, DAYS_A_WEEK } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
-import { DAYS_AHEAD, localISO } from '@/page/format/days'
+import { localISO } from '@/page/format/days'
 import type { Meal } from '@/features/today/opened'
-import { lastDay } from '@/features/today/data/shownDay'
 import { useCopyFood } from './useCopyFood'
 
 interface CopyMealSheetProps {
@@ -14,10 +13,11 @@ interface CopyMealSheetProps {
   onClose: () => void
 }
 
+// To a day after it, up to today: what was cooked once is often eaten again.
 export function CopyMealSheet({ date, meal, onClose }: CopyMealSheetProps): ReactElement {
   const { t, fmt } = useApp()
-  const next = Array.from({ length: DAYS_AHEAD }, (_, i) => addDays(date, i + 1))
-  const days = next.filter((day) => day <= lastDay(localISO()))
+  const next = Array.from({ length: DAYS_A_WEEK }, (_, i) => addDays(date, i + 1))
+  const days = next.filter((day) => day <= localISO())
   const [picked, setPicked] = useState(days.slice(0, 1))
   const [isBusy, setBusy] = useState(false)
   const toggle = (day: string): void =>

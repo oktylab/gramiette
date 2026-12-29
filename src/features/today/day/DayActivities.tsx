@@ -1,21 +1,21 @@
 'use client'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { ReactElement } from 'react'
 import { ActivityRow, durationText } from '@/components/activity'
-import { Icon } from '@/components/ui'
+import { IconButton } from '@/components/ui'
 import { activities } from '@/contracts/activities'
 import { useAnswer } from '@/page/api/useAnswer'
+import type { Open } from '@/features/today/opened'
 import { useApp } from '@/page/app/useApp'
 
 interface DayActivitiesProps {
   date: string
-  today: string
+  onOpen: Open
 }
 
-// What was done that day. The card is there on every day, so that nothing under it moves, and today its plus leads to the start of one. No
-// calories: the food of the day stays the same.
-export function DayActivities({ date, today }: DayActivitiesProps): ReactElement {
+// What was done that day. The card is there on every day, so that nothing under it moves. No calories: the food of the day
+// stays the same.
+export function DayActivities({ date, onOpen }: DayActivitiesProps): ReactElement {
   const { t, fmt } = useApp()
   const router = useRouter()
   const done = useAnswer(activities.list, { query: { from: date, to: date } }).data?.items ?? []
@@ -27,11 +27,7 @@ export function DayActivities({ date, today }: DayActivitiesProps): ReactElement
           <span className="meal-n">{t('tab.activity')}</span>
           <span className="meal-v num">{seconds ? durationText(seconds, t) : t('act.minutes', { n: 0 })}</span>
         </div>
-        {date === today && (
-          <Link href="/activity" replace className="iconbtn bare sm" aria-label={t('today.activity.start')}>
-            <Icon name="plus" />
-          </Link>
-        )}
+        <IconButton icon="plus" label={t('today.activity.add')} onClick={() => onOpen({ is: 'addActivity' })} />
       </div>
       {done.toReversed().map((item) => (
         <ActivityRow

@@ -1,19 +1,15 @@
 import { addDays, isDay } from '@/domain/days'
-import { DAYS_AHEAD } from '@/page/format/days'
-
-export const lastDay = (today: string): string => addDays(today, DAYS_AHEAD)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Anything else in the address, or a day too far ahead, shows today.
+// Anything else in the address, or a day that has not come yet, shows today.
 export function shownDay(asked: string | null, today: string): string {
-  return asked && isDay(asked) && asked <= lastDay(today) ? asked : today
+  return asked && isDay(asked) && asked <= today ? asked : today
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function nearDay(date: string, today: string): 'today' | 'yesterday' | 'tomorrow' | null {
+export function nearDay(date: string, today: string): 'today' | 'yesterday' | null {
   if (date === today) return 'today'
-  if (date === addDays(today, -1)) return 'yesterday'
-  return date === addDays(today, 1) ? 'tomorrow' : null
+  return date === addDays(today, -1) ? 'yesterday' : null
 }

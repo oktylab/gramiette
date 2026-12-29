@@ -26,7 +26,6 @@ export const ERRORS = {
   meal_changed: 409,
   not_a_recipe: 409,
   not_ready: 409,
-  nothing_done: 409,
   recipe_deleted: 409,
   recipe_loop: 409,
   superseded: 409,

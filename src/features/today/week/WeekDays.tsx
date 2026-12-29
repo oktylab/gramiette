@@ -1,7 +1,9 @@
 import type { ReactElement } from 'react'
 import { addDays, DAYS_A_WEEK, eachDate } from '@/domain/days'
+import { DayToCome } from './DayToCome'
 import { useEatenOf } from './useEatenOf'
 import { WeekDay } from './WeekDay'
+import { DAYS_TO_COME } from './WeekStrip.const'
 
 interface WeekDaysProps {
   /** the first day of the week */
@@ -10,24 +12,20 @@ interface WeekDaysProps {
   i: number
   date: string
   today: string
-  /** the last day there is */
-  last: string
   onPick: (date: string) => void
 }
 
-export function WeekDays({ from, i, date, today, last, onPick }: WeekDaysProps): ReactElement {
+export function WeekDays({ from, i, date, today, onPick }: WeekDaysProps): ReactElement {
   const eatenOf = useEatenOf(from)
-  const end = addDays(from, DAYS_A_WEEK - 1)
+  const days = eachDate(from, addDays(from, DAYS_A_WEEK - 1)).filter((day) => day <= addDays(today, DAYS_TO_COME))
   return (
     <>
-      {eachDate(from, end < last ? end : last).map((day, nth) =>
+      {days.map((day, nth) => {
         // today stands in the line by itself, and only its place is kept here
-        day === today ? (
-          <i key={day} className="week-gap" style={{ '--i': i + nth }} />
-        ) : (
-          <WeekDay key={day} date={day} i={i + nth} isShown={day === date} {...eatenOf(day)} onPick={onPick} />
-        ),
-      )}
+        if (day === today) return <i key={day} className="week-gap" style={{ '--i': i + nth }} />
+        if (day > today) return <DayToCome key={day} date={day} i={i + nth} />
+        return <WeekDay key={day} date={day} i={i + nth} isShown={day === date} {...eatenOf(day)} onPick={onPick} />
+      })}
     </>
   )
 }

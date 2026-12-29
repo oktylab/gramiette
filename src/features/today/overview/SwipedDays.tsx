@@ -4,7 +4,6 @@ import { Skeleton } from '@/components/ui'
 import { addDays } from '@/domain/days'
 import { useSwipeNav } from '@/page/gestures/useSwipeNav'
 import { Overview } from './Overview'
-import { lastDay } from '@/features/today/data/shownDay'
 import { type ShownDay, useDay } from '@/features/today/data/useDay'
 
 interface SwipedDaysProps {
@@ -22,7 +21,7 @@ export function SwipedDays({ date, today, shown, onGo, onOpen }: SwipedDaysProps
   const { day, goals, error } = shown
   const before = addDays(date, -1)
   const after = addDays(date, 1)
-  const hasAfter = after <= lastDay(today)
+  const hasAfter = after <= today
   const beside = [
     { side: 'prev', date: before, ...useDay(day ? before : null) },
     { side: 'next', date: after, ...useDay(day && hasAfter ? after : null) },
@@ -35,8 +34,8 @@ export function SwipedDays({ date, today, shown, onGo, onOpen }: SwipedDaysProps
   })
   return (
     <div ref={box} className="day-card">
-      {day && goals && <Overview eaten={day.totals} targets={goals.current} isPlanned={date > today} onOpen={onOpen} />}
-      {!(day && goals) && !error && <Skeleton height={226} />}
+      {day && goals && <Overview eaten={day.totals} targets={goals.current} delta={goals.delta} onOpen={onOpen} />}
+      {!(day && goals) && !error && <Skeleton height={243} />}
       {isHeld &&
         beside.map(
           (near) =>
@@ -46,7 +45,7 @@ export function SwipedDays({ date, today, shown, onGo, onOpen }: SwipedDaysProps
                 <Overview
                   eaten={near.day.totals}
                   targets={near.goals.current}
-                  isPlanned={near.date > today}
+                  delta={near.goals.delta}
                   onOpen={onOpen}
                 />
               </div>
