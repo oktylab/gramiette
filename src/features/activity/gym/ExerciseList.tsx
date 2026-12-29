@@ -14,7 +14,8 @@ type Picked = Pick<GymExercise, 'id' | 'name'>
 export interface ExerciseListProps {
   /** those of today */
   exercises: GymExercise[]
-  chosen: number
+  /** the one that is being done, if any is */
+  chosen: number | null
   onChoose: (i: number) => void
   onAdd: (exercise: Picked) => void
 }

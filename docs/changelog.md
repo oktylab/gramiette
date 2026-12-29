@@ -27,6 +27,7 @@
 - Trends and records of each kind stand beside the list: time, distance, climb and speed week by week, what you lifted, and
   your best of each, one tap away from the day it was.
 - In the gym, today's exercises are in the panel under the weight, with what you lifted last time.
+- A gym session you add or edit by hand takes any exercise, the ones you name yourself too. A set with 0 is taken out.
 - What you did comes up under your finger from the bottom of the tab. Swiped aside, there or on Today, it is gone, and one
   tap brings it back.
 - The message with Undo is a pill like the bar and lies right over it. It can be thrown off the screen, down or to either

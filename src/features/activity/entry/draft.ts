@@ -3,6 +3,7 @@ import type { ActivityAdd, ActivityChange, ActivityLine } from '@/contracts/acti
 import { type ActivityDetail, type ActivityKind, WAY_OF } from '@/domain/activity'
 import { hundredths, tenths } from '@/domain/numbers'
 import { momentOn, timeOf } from '@/page/format/days'
+import { doneSets } from '@/rules/activity/doneSets'
 import { firstDetail } from '@/rules/activity/firstDetail'
 
 // An activity as it stands in the form.
@@ -54,7 +55,7 @@ export function addedOf(draft: Draft, unitM: number): ActivityAdd {
     startedAt: momentOn(day, time).toISOString(),
     seconds: secondsOf(draft),
     distanceM: far ? far * unitM : null,
-    detail,
+    detail: doneSets(detail),
   }
 }
 
@@ -68,7 +69,7 @@ export function changesOf(before: Draft, draft: Draft, unitM: number): ActivityC
     ...(name !== before.name && { name: name.trim() || null }),
     ...(isMoved && { date: day, startedAt: momentOn(day, time).toISOString() }),
     ...(minutes !== before.minutes && { seconds: secondsOf(draft) }),
-    ...(detail !== before.detail && { detail }),
+    ...(detail !== before.detail && { detail: doneSets(detail) }),
     ...(far !== before.far && { distanceM: far ? far * unitM : null }),
   }
 }

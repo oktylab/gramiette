@@ -30,10 +30,10 @@ export function GymSetRow({ name, set, onChange }: GymSetRowProps): ReactElement
         />
         <NumberField
           label={`${name}, ${t('act.gym.count')}`}
-          value={set.times}
+          value={set.times || null}
           max={ACTIVITY_LIMITS.times}
           unit="×"
-          onChange={(times) => onChange({ ...set, times: Math.max(1, whole(times)) })}
+          onChange={(times) => onChange({ ...set, times: whole(times) })}
         />
       </span>
     </div>

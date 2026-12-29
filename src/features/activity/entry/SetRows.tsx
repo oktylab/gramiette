@@ -46,9 +46,9 @@ export function SetRows({ detail, last, onChange }: SetRowsProps): ReactElement 
             <NumberRow
               key={i}
               label={t('act.setN', { n: i + 1 })}
-              value={count}
+              value={count || null}
               max={times}
-              onChange={(next) => onChange({ ...detail, sets: replaced(detail.sets, i, Math.max(1, whole(next))) })}
+              onChange={(next) => onChange({ ...detail, sets: replaced(detail.sets, i, whole(next)) })}
             />
           ))}
           {detail.sets.length < sets && (
