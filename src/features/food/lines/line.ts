@@ -3,7 +3,7 @@ import type { NutrientFlags, NutrientMap } from '@/domain/nutrients'
 import { type Amount, nutritionOf } from '@/features/food/amount'
 import { type NutrientTotals, sumNutrients } from '@/rules/nutrients/sumNutrients'
 
-// One of several foods on their way into the diary: picked on Add, scanned one after another, or of a recipe.
+// One food of a recipe on its way into the diary.
 export interface Line {
   key: string
   name: string
@@ -23,15 +23,6 @@ interface LineNumbers {
   flags: NutrientFlags
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Scanned or picked again, a food keeps the amount it was given; the camera may see the same code twice.
-export function withLine(lines: Line[], line: Line): Line[] {
-  return lines.some(({ key }) => key === line.key) ? lines : [...lines, line]
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // undefined: no food, no amount, a unit the food does not have, or values that may be those of the drink.
 export function lineNumbers({ split, food, amount, prepared }: Line): LineNumbers | undefined {
   if (prepared === 'asks') return undefined

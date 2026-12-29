@@ -6,16 +6,15 @@ import type { Open } from './opened'
 
 interface Props {
   day: DiaryDay | undefined
-  before: DiaryDay | undefined
   onOpen: Open
 }
 
-export function Meals({ day, before, onOpen }: Props): ReactElement {
+export function Meals({ day, onOpen }: Props): ReactElement {
   if (!day) return <Skeleton height={220} />
   return (
     <section className="sect-b meals">
       {day.meals.map((meal) => (
-        <MealSection key={meal.id} date={day.date} meal={meal} before={before} onOpen={onOpen} />
+        <MealSection key={meal.id} date={day.date} meal={meal} onOpen={onOpen} />
       ))}
     </section>
   )

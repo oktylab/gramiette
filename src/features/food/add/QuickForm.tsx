@@ -19,7 +19,7 @@ interface QuickFormProps {
 // Numbers off a menu, or what this meal usually is, without looking for a food.
 export function QuickForm({ at, onClose, firstName }: QuickFormProps): ReactElement {
   const { t, fmt, user } = useApp()
-  const { label, isBusy, log } = useLogTo(at)
+  const { label, isBusy, log } = useLogTo(at, onClose)
   const [name, setName] = useState(firstName)
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   const [typed, setTyped] = useState(NO_NUMBERS)
@@ -30,7 +30,7 @@ export function QuickForm({ at, onClose, firstName }: QuickFormProps): ReactElem
 
   async function add(what: Pick<NewEntry, 'custom' | 'snapshot'>, about = called): Promise<void> {
     const whole = { amount: 1, unit: 'serving', sourceKind: 'custom', estimated: true } as const
-    if (await log([entryCall({ date: at.date, mealSlot: at.meal, ...whole, ...what })], about)) onClose()
+    await log([entryCall({ date: at.date, mealSlot: at.meal, ...whole, ...what })], about)
   }
 
   const average = (

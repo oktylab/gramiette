@@ -18,42 +18,99 @@
   margin-bottom: var(--gap);
 }
 
+/* All days as one line, `--cell` wide each. The middle stays where it is and the days roll through it; `DayLine.ts` makes
+   those further out smaller. */
+.week {
+  position: relative;
+}
 .today .week {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  margin-bottom: 16px;
+  margin: 0 calc(-1 * var(--pad)) 16px;
+}
+@media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
+  .today .week {
+    margin-inline: 0;
+  }
+}
+.week::before {
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 100% / 14 + 1px);
+  width: calc(100% / 7 - 2px);
+  border-radius: 18px;
+  background: var(--surface);
+  content: '';
+}
+.week-line {
+  position: relative;
+  container-type: inline-size;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.week-all {
+  --cell: calc(100cqw / 7);
+  position: relative;
+  display: flex;
+  width: calc(var(--n) * var(--cell));
+}
+/* today lies in the row itself, or it could not stick; this is all that lies before it */
+.week-all::before {
+  flex: none;
+  width: calc((var(--today) + 3) * var(--cell));
+  content: '';
+}
+.week-d,
+.week-gap {
+  position: absolute;
+  top: 0;
+  left: calc((var(--i) + 3) * var(--cell));
+  width: var(--cell);
+  height: 100%;
+  scroll-snap-align: center;
 }
 .week-d {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 7px 4px 9px;
-  border-radius: 16px;
+  padding: 9px 2px 11px;
+  border-radius: 18px;
   color: var(--label-2);
-  font-size: max(11px, 0.75rem);
-  transition:
-    background var(--fast),
-    color var(--fast);
+  font-size: min(0.8125rem, 3.6vw);
+  white-space: nowrap;
 }
 .week-d b {
-  font-size: min(1.0625rem, 6.2vw);
-  font-weight: 550;
+  min-width: 1.75em;
+  padding: 0.1em 0.3em;
+  border-radius: 99px;
+  font-size: min(1.1875rem, 5.6vw);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
   color: var(--label);
 }
 .week-d .bar {
-  width: 60%;
-  margin-top: 5px;
+  width: 50%;
+  margin-top: 4px;
 }
-.week-d[aria-current] {
-  background: var(--surface);
+/* today is told apart wherever it is, and waits at the end of the line when it has rolled out of it */
+.week-d[data-today] {
+  z-index: 1;
+  position: sticky;
+  inset-inline: 0;
+  flex: none;
+  height: auto;
+  scroll-snap-align: none;
+  color: var(--label);
 }
-.week-d[aria-current] b {
-  font-weight: 700;
+.week-d[data-today] b {
+  background: var(--label);
+  color: var(--bg);
 }
-.week-d:disabled {
-  opacity: 0.35;
+.week-d[data-waits] {
+  background: var(--bg);
+  box-shadow: 0 0 10px 10px var(--bg);
 }
 
 .status {
@@ -78,6 +135,9 @@
 .card.today-acts {
   overflow: hidden;
   padding: 4px 0;
+}
+.today-acts > .meal-h:not(:has(> .iconbtn)) {
+  padding-inline-end: 18px;
 }
 /* from edge to edge, as the meals */
 .today-acts > .swrow {
@@ -261,12 +321,6 @@
 }
 .food-l[aria-checked='true'] > .icn {
   color: var(--label);
-}
-.food-l.soft {
-  color: var(--label-2);
-}
-.food-l.soft > .icn:last-child {
-  font-size: 1.125rem;
 }
 .food-n {
   display: -webkit-box;

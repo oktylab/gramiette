@@ -105,7 +105,6 @@ export const food = {
   'food.other': ['Another food', 'Un autre aliment'],
   'food.done': ['Done', 'OK'],
   'food.cancel': ['Cancel', 'Annuler'],
-  'food.logN': ['Add {n}', 'Ajouter {n}'],
 
   'food.title': ['Add food', 'Ajouter un aliment'],
   'food.close': ['Close', 'Fermer'],
@@ -133,7 +132,6 @@ export const food = {
   'food.back': ['Back', 'Retour'],
   'food.reading': ['Reading', 'Lecture'],
   'food.notInDatabase': ['Not in the database', 'Pas dans la base'],
-  'food.several.short': ['Several', 'Plusieurs'],
   'food.typeCode': ['Type the code', 'Taper le code'],
   'food.find': ['Find', 'Chercher'],
   'food.byName': ['Search by name', 'Chercher par nom'],

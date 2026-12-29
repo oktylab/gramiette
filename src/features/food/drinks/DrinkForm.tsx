@@ -17,13 +17,13 @@ interface DrinkFormProps {
 // How much of it. It starts with the second size, which is the usual glass.
 export function DrinkForm({ kind, date, onClose }: DrinkFormProps): ReactElement {
   const { t, fmt } = useApp()
-  const { isBusy, log } = useLogTo({ date, meal: 'drinks' })
+  const { isBusy, log } = useLogTo({ date, meal: 'drinks' }, onClose)
   const [ml, setMl] = useState<number | null>(kind.sizes[1] ?? kind.sizes[0] ?? null)
 
   async function add(): Promise<void> {
     if (!ml) return
     const about = t('food.drinkAdded', { name: t(`drinks.kind.${kind.id}`), ml: fmt.volume(ml) })
-    if (await log([entryCall(drinkEntry(kind, ml, date, t))], about)) onClose()
+    await log([entryCall(drinkEntry(kind, ml, date, t))], about)
   }
   return (
     <div className="fform">

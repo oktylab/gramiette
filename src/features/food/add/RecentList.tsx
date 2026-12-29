@@ -15,7 +15,6 @@ interface RecentListProps {
   at: Where
   items: Items
   row: AddRow
-  isChoosing: boolean
   /** the first row */
   first: ReactNode
   /** opens a food known only by its id */
@@ -23,7 +22,7 @@ interface RecentListProps {
 }
 
 // What is quick to reach before searching.
-export function RecentList({ at, items, row, isChoosing, first, onFood }: RecentListProps): ReactElement | null {
+export function RecentList({ at, items, row, first, onFood }: RecentListProps): ReactElement | null {
   const { t } = useApp()
   const { meal } = at
   const recent = useAnswer(habits.recent, {})
@@ -43,7 +42,7 @@ export function RecentList({ at, items, row, isChoosing, first, onFood }: Recent
     <div className="grid gap-[var(--gap)]">
       <div className="sect-b">
         {first}
-        {!isChoosing && <Companions at={at} onFood={onFood} />}
+        <Companions at={at} onFood={onFood} />
         {listed.map((item) => (
           <ItemRow key={item.kind + itemId(item)} item={item} items={items} {...row(item)} />
         ))}

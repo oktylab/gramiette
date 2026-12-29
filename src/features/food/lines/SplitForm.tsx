@@ -20,7 +20,7 @@ interface SplitFormProps {
 
 export function SplitForm({ recipe, at, onAt, onClose }: SplitFormProps): ReactElement {
   const { t } = useApp()
-  const { label, isBusy, log } = useLogTo(at)
+  const { label, isBusy, log } = useLogTo(at, onClose)
   const [first] = useState(() => linesFromRecipe(recipe))
   const list = useLines(first)
   const ready = list.lines.filter(isReady)
@@ -28,7 +28,7 @@ export function SplitForm({ recipe, at, onAt, onClose }: SplitFormProps): ReactE
   // Unchanged it is logged as the recipe it is, so the diary knows that it was this one.
   async function add(): Promise<void> {
     const isUnchanged = list.lines === first
-    if (await log(isUnchanged ? [splitCall(recipe.id, at)] : lineCalls(ready, at), recipe.name)) onClose()
+    await log(isUnchanged ? [splitCall(recipe.id, at)] : lineCalls(ready, at), recipe.name)
   }
 
   return (

@@ -7,12 +7,11 @@ import { nearDay } from './shownDay'
 interface Props {
   date: string
   today: string
-  onToday: () => void
   /** the menu at the end */
   children: ReactNode
 }
 
-export function TodayHeader({ date, today, onToday, children }: Props): ReactElement {
+export function TodayHeader({ date, today, children }: Props): ReactElement {
   const { t, fmt } = useApp()
   const near = nearDay(date, today)
   const title = near ? t(`today.day.${near}`) : fmt.date(date, { weekday: 'long' })
@@ -28,14 +27,7 @@ export function TodayHeader({ date, today, onToday, children }: Props): ReactEle
         </h1>
         <div className="sub">{under}</div>
       </Link>
-      <div className="hdr-r">
-        {date !== today && (
-          <button type="button" className="btn sm" onClick={onToday}>
-            {t('today.day.today')}
-          </button>
-        )}
-        {children}
-      </div>
+      <div className="hdr-r">{children}</div>
     </header>
   )
 }

@@ -36,8 +36,6 @@ public class TouchPlugin extends Plugin {
         boolean eleven = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R;
         boolean fourteen = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
         switch (kind) {
-            case "held":
-                return HapticFeedbackConstants.LONG_PRESS;
             case "failed":
                 return eleven ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS;
             case "on":

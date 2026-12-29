@@ -31,10 +31,10 @@ export function Today(): ReactElement {
   const targets = goals?.current ?? null
   return (
     <>
-      <TodayHeader date={date} today={today} onToday={() => goTo(today)}>
-        <DayMenu date={date} day={day} before={before} targets={targets} onOpen={setOpened} />
+      <TodayHeader date={date} today={today}>
+        <DayMenu day={day} targets={targets} onOpen={setOpened} />
       </TodayHeader>
-      <TodayCards date={date} today={today} shown={shown} before={before} onGo={goTo} onOpen={setOpened} />
+      <TodayCards date={date} today={today} shown={shown} onGo={goTo} onOpen={setOpened} />
       <TodaySheets date={date} day={day} targets={targets} opened={opened} onClose={() => setOpened(null)} />
     </>
   )

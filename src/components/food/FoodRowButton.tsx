@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react'
-import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { useHold } from '@/page/gestures/useHold'
 import { FoodPic } from './FoodPic'
 import type { FoodRowProps } from './FoodRow'
 import { LeastText } from './LeastText'
@@ -16,19 +14,11 @@ export function FoodRowButton({
   least,
   about,
   onOpen,
-  picked,
-  onHold,
 }: FoodRowProps): ReactNode {
   const { t, fmt } = useApp()
-  const hold = useHold(onHold)
   const reason = note ?? (kcal === undefined ? t('library.noEnergy') : null)
   return (
-    <button type="button" className="frow-b" onClick={onOpen} aria-pressed={picked} {...hold}>
-      {picked !== undefined && (
-        <span className={picked ? 'frow-pick on' : 'frow-pick'} aria-hidden="true">
-          {picked && <Icon name="check" />}
-        </span>
-      )}
+    <button type="button" className="frow-b" onClick={onOpen}>
       <FoodPic key={pic} src={pic} icon={icon} />
       <span className="lrow-m">
         <span className="lrow-t clamp">{name}</span>

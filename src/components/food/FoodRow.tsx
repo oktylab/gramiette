@@ -31,9 +31,6 @@ export interface FoodRowProps {
   onOpen?: () => void
   /** the round plus. Answers false when it did not work */
   onAdd?: Add
-  /** choosing several: true and false show the tick, undefined is a normal row */
-  picked?: boolean
-  onHold?: () => void
   /** to the left; to the right does what the plus does */
   swipe?: SwipeAction
   /** at the end of the row instead of the plus: a menu */
@@ -43,15 +40,14 @@ export interface FoodRowProps {
 // One food in a list, wherever it is: name, amount, energy, and a round plus that logs it at once.
 export function FoodRow(props: FoodRowProps): ReactNode {
   const { t } = useApp()
-  const { name, picked, onAdd, swipe, end } = props
-  const isChoosing = picked !== undefined
+  const { name, onAdd, swipe, end } = props
   const row = (
     <div className="frow">
       <FoodRowButton {...props} />
-      {!isChoosing && (end ?? (onAdd && <AddDot onAdd={onAdd} label={t('food.add', { name })} />))}
+      {end ?? (onAdd && <AddDot onAdd={onAdd} label={t('food.add', { name })} />)}
     </div>
   )
-  if (isChoosing || (!onAdd && !swipe)) return row
+  if (!onAdd && !swipe) return row
   return (
     <SwipeRow
       onCopy={onAdd && (() => void onAdd())}

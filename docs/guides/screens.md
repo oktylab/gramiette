@@ -36,7 +36,7 @@ Everything comes from the index, `@/components/ui`, one part per file. Header, D
 | open one thing | tap the row: a page if it has its own life, a sheet if it is a quick look or edit |
 | do the one other thing | `IconButton`: a menu needs two entries |
 | sort, filter or arrange | nothing: one good order. A search stands over a long list |
-| act on one thing | `Menu` (the three dots), beside the title of a sheet too: remove, move, put back. Its end holds only the buttons that answer the sheet, and none stands loose above them. A long press on a food in Add starts choosing several |
+| act on one thing | `Menu` (the three dots), beside the title of a sheet too: remove, move, put back. Its end holds only the buttons that answer the sheet, and none stands loose above them. |
 | explain a setting | in the sheet that changes it, or behind the `Info` of a switch. Under a row stands only what is wrong with it |
 | save a form | the button is there once something changed |
 | look through | the answer first (a sentence or a number), then the chart or list behind it |
@@ -62,7 +62,7 @@ Every touch target is 44 px or more, every swipe has a button that does the same
 ## Motion
 What a finger moved goes on as a spring from `src/page/gestures/spring.ts`, with the finger's speed, and can be caught again: sheets, row swipes, days, going back. What a tap started runs on one set in globals.css: `--fast` 140 ms (colour, fades), `--med` 240 ms (menus, folds, bars that move, everything that leaves), `--slow` 360 ms (pages that arrive), all on `--ease`. `--spring` only for a switch thumb, a pill, a check mark. Tabs are simply there (they stay open, `PageStack.tsx`), pages push, sheets rise, menus grow from their button, and each leaves the way it came, faster. Only `transform` and `opacity` move. Nothing loops, nothing staggers, numbers swap at once, input is never blocked. Less motion turns movement into a 120 ms fade.
 Pressed: `src/page/gestures/Press.ts` does it for every button, link and row; a screen writes no `:active`. A thing with a shape gets a thin layer in that shape, a row across its card gets it edge to edge, bare words dim, and a segment or a tab takes the colour it is about to have.
-Haptics (`haptic(kind)`): `done` when something was logged, taken, undone or scanned, `failed` when it was not, `on` and `off` for a switch, `passed` when a swipe is far enough to act, `step` for a held plus, `held` for a long press. Nothing for pages, tabs, sheets and menus.
+Haptics (`haptic(kind)`): `done` when something was logged, taken, undone or scanned, `failed` when it was not, `on` and `off` for a switch, `passed` when a swipe is far enough to act, `step` for a held plus and for each day that rolls by. Nothing for pages, tabs, sheets and menus.
 
 ## Rules
 

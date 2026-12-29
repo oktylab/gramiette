@@ -3,8 +3,8 @@ import { callNative, hasPlugin } from './native'
 // A finger cannot tell two of them apart that come closer than this.
 const APART_MS = 40
 
-// passed, unpassed: a swipe is far enough to act, or no longer. step: a held plus counts on. held: a long press took hold.
-export type Feel = 'done' | 'failed' | 'on' | 'off' | 'passed' | 'unpassed' | 'step' | 'held'
+// passed, unpassed: a swipe is far enough to act, or no longer. step: a held plus counts on, or a day rolls by.
+export type Feel = 'done' | 'failed' | 'on' | 'off' | 'passed' | 'unpassed' | 'step'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

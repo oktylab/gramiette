@@ -3,7 +3,6 @@ import { useSearchParams } from 'next/navigation'
 import { type ReactElement, useRef, useState } from 'react'
 import { useFoodSearch, useItems } from '@/components/food'
 import { SplitSheet } from '@/features/food/lines/SplitSheet'
-import { Tray } from '@/features/food/lines/Tray'
 import { FoodSheet } from '@/features/food/sheet/FoodSheet'
 import { useWhere } from '@/features/food/useWhere'
 import { useWide } from '@/page/app/useWide'
@@ -14,7 +13,6 @@ import { AddPane } from './AddPane'
 import { LastSearches } from './LastSearches'
 import { QuickSheet } from './QuickSheet'
 import { useBackStep } from './useBackStep'
-import { useChoosing } from './useChoosing'
 import { useOpened } from './useOpened'
 
 export function AddScreen(): ReactElement {
@@ -22,14 +20,13 @@ export function AddScreen(): ReactElement {
   const isWide = useWide()
   const search = useFoodSearch({ initial: useSearchParams().get('q') ?? '' })
   const items = useItems()
-  const choosing = useChoosing(items)
   const { food, split, foundBy, open, close } = useOpened(items)
   const field = useRef<HTMLInputElement>(null)
   const [isSearching, setSearching] = useState(false)
   const [isQuick, setQuick] = useState(false)
   const showsSearches = isSearching && !search.active && !isWide
   const form = { food, date: at.date, meal: at.meal, sourceKind: foundBy, onClose: close }
-  useBackStep(isSearching || choosing.isOn, isSearching ? leaveSearch : choosing.stop)
+  useBackStep(isSearching, leaveSearch)
 
   function leaveSearch(): void {
     setSearching(false)
@@ -53,12 +50,11 @@ export function AddScreen(): ReactElement {
           {showsSearches ? (
             <LastSearches onSearch={search.setQ} />
           ) : (
-            <AddList {...{ at, search, items, choosing }} onOpen={open} onQuick={() => setQuick(true)} />
+            <AddList {...{ at, search, items }} onOpen={open} onQuick={() => setQuick(true)} />
           )}
         </div>
         {isWide && <AddPane {...form} onSearch={search.setQ} />}
       </div>
-      {choosing.isOn && <Tray list={choosing.list} at={at} onDone={choosing.stop} />}
       {!isWide && <FoodSheet open={!!food} placed {...form} />}
       <SplitSheet recipe={split} at={at} onClose={close} />
       <QuickSheet open={isQuick} onClose={() => setQuick(false)} at={at} name={search.text} />

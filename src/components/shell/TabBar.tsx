@@ -5,6 +5,7 @@ import { type MouseEvent, type ReactNode, useState } from 'react'
 import { Icon } from '@/components/ui'
 import { reducedMotion } from '@/page/app/LessMotion'
 import { useApp } from '@/page/app/useApp'
+import { setAddress } from '@/page/gestures/address'
 import { isTask, tabOf, tabViews } from '@/page/gestures/tabs'
 import { AddButton } from './AddButton'
 import { RunningTime } from './RunningTime'
@@ -33,6 +34,8 @@ export function TabBar(): ReactNode {
   function open(event: MouseEvent, href: string): void {
     if (path === href) {
       event.preventDefault()
+      // that tab always means this day
+      if (href === '/') setAddress(href)
       window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })
       return
     }

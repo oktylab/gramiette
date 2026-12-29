@@ -1,6 +1,9 @@
+import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { type LogCall, logCalls, type Where } from '@/components/food'
 import { useApp } from '@/page/app/useApp'
+import { goHome } from '@/page/gestures/goHome'
+import { isTask } from '@/page/gestures/tabs'
 import { mealName } from '@/page/format/mealName'
 
 interface LogTo {
@@ -11,9 +14,12 @@ interface LogTo {
   log: (calls: LogCall[], about: string) => Promise<boolean>
 }
 
-// Several writes with one toast, "Added to Lunch", and Undo for all of them.
-export function useLogTo({ meal }: Where): LogTo {
+// One toast for all that is written, "Added to Lunch", and one Undo. With that a page that is one task is done; on any
+// other `onDone` closes what was open.
+export function useLogTo({ date, meal }: Where, onDone?: () => void): LogTo {
   const { t, user } = useApp()
+  const router = useRouter()
+  const path = usePathname()
   const [isBusy, setBusy] = useState(false)
   const name = mealName(user, meal, t)
 
@@ -21,6 +27,8 @@ export function useLogTo({ meal }: Where): LogTo {
     setBusy(true)
     const isLogged = await logCalls(calls, { about, done: t('food.addedTo', { meal: name }) }, t)
     setBusy(false)
+    if (isLogged && isTask(path)) goHome(router, date)
+    else if (isLogged) onDone?.()
     return isLogged
   }
 

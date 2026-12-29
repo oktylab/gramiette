@@ -11,22 +11,20 @@ import { QuickRow } from './QuickRow'
 import { RecentList } from './RecentList'
 import { useAddRows } from './useAddRows'
 import { useView } from './useView'
-import type { Choosing } from './useChoosing'
 
 interface AddListProps {
   at: Where
   search: FoodSearch
   items: Items
-  choosing: Choosing
   onOpen: (item: Item, foundBy: EntrySource) => void
   onQuick: () => void
 }
 
 // What was found, or without a search what was logged before.
-export function AddList({ at, search, items, choosing, onOpen, onQuick }: AddListProps): ReactElement {
+export function AddList({ at, search, items, onOpen, onQuick }: AddListProps): ReactElement {
   const { save } = useSave()
   const [view, setView] = useView()
-  const rowsOf = useAddRows({ at, items, search, choosing, onOpen })
+  const rowsOf = useAddRows({ at, items, search, onOpen })
 
   function openFood(id: string): void {
     void save(async () => {
@@ -39,13 +37,11 @@ export function AddList({ at, search, items, choosing, onOpen, onQuick }: AddLis
     const none = <NothingFound at={at} words={search.text} onQuick={onQuick} />
     return <SearchResults search={search} items={items} row={rowsOf('search')} none={none} />
   }
-  const { isOn: isChoosing } = choosing
-  const quick = !isChoosing && <QuickRow onQuick={onQuick} />
-  const recent = { at, items, isChoosing, row: rowsOf('recent'), first: quick, onFood: openFood }
+  const recent = { at, items, row: rowsOf('recent'), first: <QuickRow onQuick={onQuick} />, onFood: openFood }
   return (
     <>
       <ListHead view={view} onView={setView} date={at.date} />
-      {view === 'library' ? <KeptList {...{ items, rowsOf, isChoosing }} /> : <RecentList {...recent} />}
+      {view === 'library' ? <KeptList items={items} rowsOf={rowsOf} /> : <RecentList {...recent} />}
     </>
   )
 }

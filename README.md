@@ -46,7 +46,7 @@ Everything stays on the phone. No account, no server, no ads, no tracking.
 
 ## What it does
 
-- **Log fast.** Search, scan a barcode, repeat yesterday, copy a meal, save your own foods and recipes. Swipe a row to log or delete it, and take anything back with Undo.
+- **Log fast.** Search, scan a barcode, copy a meal, save your own foods and recipes. Swipe a row to log or delete it, and take anything back with Undo.
 - **Foods from good sources.** Seven national food tables with 31,600 foods are on the phone, each with its own
   switch: USDA, Ciqual (France), the Swiss table, BLS (Germany), Matvaretabellen (Norway), Livsmedelsverket (Sweden)
   and Taiwan's. Packaged foods come from Open Food Facts when you search or scan.

@@ -15,9 +15,16 @@
 - What you did comes up under your finger from the bottom of the tab. Swiped aside, there or on Today, it is gone, and one
   tap brings it back.
 - The bar with Undo can be thrown off the screen, down or to either side.
-- Today shows what you did in one line. Your food for the day stays the same: the burn learned from your diary has it in.
+- What you did stands on Today, with a plus that leads to the next one. Your food for the day stays the same: the burn learned from your diary has it in.
 - After four weeks, what you recorded takes the place of the trainings a week you had typed.
 - Spoken kilometres, a screen that stays on and intervals wait under You, Activity, and are off at first.
+
+**Today**
+
+- The days are one line that a finger rolls. The one in the middle is chosen, and today keeps its own mark: rolled out of
+  sight it waits at the edge, one tap away.
+- Once a food is added you are back on Today, on the day it went to.
+- Gone: "Same as yesterday", and choosing several foods at once.
 
 **Library**
 

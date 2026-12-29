@@ -40,7 +40,7 @@ export function useFoodForm({ food: given, date, meal, entry, sourceKind = 'sear
   const [isGuess, setGuess] = useState(entry?.estimated ?? false)
   const [weighed, setWeighed] = useState<Weighed>(null)
   const { saving, save } = useSave()
-  const { label, isBusy, log } = useLogTo(at)
+  const { label, isBusy, log } = useLogTo(at, onClose)
   const asks = !entry && isForPrepared(food)
   const isAnswered = !asks || weighed === 'prepared'
 
@@ -55,7 +55,7 @@ export function useFoodForm({ food: given, date, meal, entry, sourceKind = 'sear
       })
     }
     const foundBy = food.recipeId ? 'recipe' : sourceKind
-    if (await log([entryCall({ ...input, sourceKind: foundBy, ...foodRef(food) })], tidyName(food.name))) onClose()
+    await log([entryCall({ ...input, sourceKind: foundBy, ...foodRef(food) })], tidyName(food.name))
   }
 
   return {

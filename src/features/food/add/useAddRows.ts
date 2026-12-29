@@ -1,22 +1,25 @@
+import { useRouter } from 'next/navigation'
 import { type EntrySource, type FoodSearch, type Item, type Items, logPicked, type Where } from '@/components/food'
 import { useApp } from '@/page/app/useApp'
+import { goHome } from '@/page/gestures/goHome'
 import { type AddRow, addRow } from './addRow'
-import type { Choosing } from './useChoosing'
 
 interface Page {
   at: Where
   items: Items
   search: FoodSearch
-  choosing: Choosing
   onOpen: (item: Item, foundBy: EntrySource) => void
 }
 
-export function useAddRows({ at, items, search, choosing, onOpen }: Page): (foundBy: EntrySource) => AddRow {
+export function useAddRows({ at, items, search, onOpen }: Page): (foundBy: EntrySource) => AddRow {
   const { t, user } = useApp()
-  function add(item: Item, foundBy: EntrySource): Promise<boolean> {
+  const router = useRouter()
+  async function add(item: Item, foundBy: EntrySource): Promise<boolean> {
     const { portion, guess } = items.facts(item)
     if (search.active) search.remember()
-    return logPicked([{ item, portion, guess }], at, { user, t }, foundBy)
+    const isLogged = await logPicked([{ item, portion, guess }], at, { user, t }, foundBy)
+    if (isLogged) goHome(router, at.date)
+    return isLogged
   }
   function open(item: Item, foundBy: EntrySource): void {
     if (search.active) search.remember()
@@ -24,11 +27,7 @@ export function useAddRows({ at, items, search, choosing, onOpen }: Page): (foun
   }
   return (foundBy) => (item) =>
     addRow(item, {
-      isChoosing: choosing.isOn,
-      isPicked: choosing.has(item),
       open: () => open(item, foundBy),
       add: () => add(item, foundBy),
-      toggle: () => choosing.toggle(item, foundBy),
-      startChoosing: choosing.start,
     })
 }
