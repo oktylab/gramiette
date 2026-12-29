@@ -38,15 +38,15 @@ uses its own estimate and says so.
 | :-: | :-: | :-: |
 | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/1-today.png" width="250" alt="Today"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/2-add.png" width="250" alt="Add food"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/3-progress.png" width="250" alt="Progress"> |
 
-| Check-in | Goal | Nutrients |
+| My plan | The maths | Library |
 | :-: | :-: | :-: |
-| <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/4-checkin.png" width="250" alt="Check-in"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/5-goal.png" width="250" alt="Goal"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/6-nutrients.png" width="250" alt="Nutrients"> |
+| <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/4-plan.png" width="250" alt="My plan"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/5-maths.png" width="250" alt="The maths"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/6-library.png" width="250" alt="Library"> |
 
 Everything stays on the phone. No account, no server, no ads, no tracking.
 
 ## What it does
 
-- **Log fast.** Search, scan a barcode, repeat yesterday, copy a meal, save meals and recipes. Swipe a row to log or delete it, and take anything back with Undo.
+- **Log fast.** Search, scan a barcode, repeat yesterday, copy a meal, save your own foods and recipes. Swipe a row to log or delete it, and take anything back with Undo.
 - **Foods from good sources.** Seven national food tables with 31,600 foods are on the phone, each with its own
   switch: USDA, Ciqual (France), the Swiss table, BLS (Germany), Matvaretabellen (Norway), Livsmedelsverket (Sweden)
   and Taiwan's. Packaged foods come from Open Food Facts when you search or scan.
@@ -58,7 +58,8 @@ Everything stays on the phone. No account, no server, no ads, no tracking.
   can be sure of.
 - **Drinks and reminders.**
 - **A wiki inside the app,** 36 pages in English and French, each claim with its source.
-- **Yours to change.** Meals, targets per day, what each screen shows, and the formulas behind the targets.
+- **The whole sum, open.** Every step from resting energy to grams, with its formula, its studies and what you can change.
+- **Yours to change.** Meals, the numbers of the day, each weekday, what Today shows, and the choices studies leave open.
 - **Your data is a file.** Backup, restore, and export to JSON or CSV.
 
 English and French. Android 8 or newer, with Android System WebView 117 or newer (it updates through the Play Store).
@@ -117,4 +118,4 @@ scanner, Health Connect, reminders, vibration and the back gesture.
 
 ## Licence
 
-Portion is free software under the [AGPL-3.0-or-later](LICENSE). The food data keeps its own licences: Open Food Facts (ODbL), USDA FoodData Central (public domain) and Anses-Ciqual (Licence Ouverte 2.0). Product photos in the pictures above come from Open Food Facts (CC BY-SA 3.0). [NOTICE.md](NOTICE.md) has the full list.
+Portion is free software under the [AGPL-3.0-or-later](LICENSE). The food data keeps its own licences: Open Food Facts (ODbL), USDA FoodData Central (public domain) and Anses-Ciqual (Licence Ouverte 2.0). [NOTICE.md](NOTICE.md) has the full list.
