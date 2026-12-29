@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { ACTIVITY_LIMITS, SLOPES, TRACK } from '@/config/activity'
 import { endpoint } from '@/core/endpoint'
-import { ACTIVITY_KINDS, EXERCISES, WAY_OF } from '@/domain/activity'
+import { ACTIVITY_KINDS, type ActivityKind, EXERCISES, WAY_OF } from '@/domain/activity'
 import { ById, CalendarDay, DayRange, Done } from './common'
 import { named } from './typed'
 
@@ -112,15 +112,39 @@ export const ActivityStart = z.object({
 })
 export type ActivityStart = z.infer<typeof ActivityStart>
 
+const Far = z.number().min(0).max(ACTIVITY_LIMITS.distanceM).nullable()
+
+const isRecordedSo = ({ kind, detail }: { kind: ActivityKind; detail: { way: string } }): boolean =>
+  WAY_OF[kind] === detail.way
+const wrongWay = { message: 'That is not how this kind is recorded', path: ['detail'] }
+
+// One that nothing recorded, entered afterwards.
+export const ActivityAdd = z
+  .object({
+    kind: z.enum(ACTIVITY_KINDS),
+    name: Name.nullable(),
+    date: CalendarDay,
+    startedAt: z.iso.datetime(),
+    seconds: Seconds.int(),
+    detail: ActivityDetail,
+    /** null: it follows from the detail, or nobody knows it */
+    distanceM: Far,
+  })
+  .refine(isRecordedSo, wrongWay)
+export type ActivityAdd = z.infer<typeof ActivityAdd>
+
 // What is not sent stays as it is.
 export const ActivityChange = z
   .object({
     name: Name.nullable(),
+    date: CalendarDay,
+    /** its end moves with it */
+    startedAt: z.iso.datetime(),
     detail: ActivityDetail,
     seconds: Seconds.int(),
     goingSince: z.iso.datetime().nullable(),
     /** typed by the person, where nothing measured it better */
-    distanceM: z.number().min(0).max(ACTIVITY_LIMITS.distanceM).nullable(),
+    distanceM: Far,
   })
   .partial()
 export type ActivityChange = z.infer<typeof ActivityChange>
@@ -137,13 +161,10 @@ export const ActivityInput = Activity.omit({ kcal: true })
   .extend({
     name: Name.nullable(),
     seconds: Seconds.int(),
-    distanceM: z.number().min(0).max(ACTIVITY_LIMITS.distanceM).nullable(),
+    distanceM: Far,
     climbM: z.number().min(0).max(ACTIVITY_LIMITS.climbM).nullable(),
   })
-  .refine(({ kind, detail }) => WAY_OF[kind] === detail.way, {
-    message: 'That is not how this kind is recorded',
-    path: ['detail'],
-  })
+  .refine(isRecordedSo, wrongWay)
 export type ActivityInput = z.infer<typeof ActivityInput>
 
 // Seconds since the start, of what stays.
@@ -186,6 +207,14 @@ export const activities = {
     answer: One,
     status: 201,
     errors: ['invalid_json', 'invalid_input', 'activity_going'],
+  }),
+  add: endpoint({
+    method: 'POST',
+    path: '/api/v1/activities/add',
+    body: ActivityAdd,
+    answer: One,
+    status: 201,
+    errors: ['invalid_json', 'invalid_input'],
   }),
   change: endpoint({
     method: 'PATCH',

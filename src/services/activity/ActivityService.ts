@@ -1,5 +1,6 @@
 import type {
   Activity,
+  ActivityAdd,
   ActivityChange,
   ActivityCut,
   ActivityFinish,
@@ -59,13 +60,29 @@ export class ActivityService extends Service {
     const last = await this.activities.lastOf(userId, kind)
     const detail = firstDetail(kind, last?.detail ?? null)
     const now = new Date(at)
-    return this.add({ userId, kind, date, detail, startedAt: now, goingSince: now })
+    return this.insert({ userId, kind, date, detail, startedAt: now, goingSince: now })
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  add(userId: string, { startedAt, distanceM, ...activity }: ActivityAdd): Promise<Activity> {
+    const { detail, seconds } = activity
+    const from = new Date(startedAt)
+    const figures = figuresOf(detail, seconds)
+    return this.insert({
+      ...activity,
+      ...figures,
+      distanceM: distanceM ?? figures.distanceM,
+      userId,
+      startedAt: from,
+      finishedAt: new Date(from.getTime() + seconds * SECOND_MS),
+    })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // While it goes on after every set, and afterwards to correct it.
-  async change(userId: string, id: string, { goingSince, ...changes }: ActivityChange): Promise<Activity> {
+  async change(userId: string, id: string, { goingSince, startedAt, ...changes }: ActivityChange): Promise<Activity> {
     const before = await this.row(userId, id)
     const detail = changes.detail ?? before.detail
     if (detail.way !== WAY_OF[before.kind])
@@ -74,6 +91,7 @@ export class ActivityService extends Service {
     const row = await this.activities.update(userId, id, {
       ...(isCounted && !lineOf(before.track) && figuresOf(detail, changes.seconds ?? before.seconds)),
       ...changes,
+      ...(startedAt !== undefined && this.movedTo(new Date(startedAt), before)),
       ...(goingSince !== undefined && !before.finishedAt && { goingSince: this.toMoment(goingSince) }),
     })
     return this.toActivity(row)
@@ -122,7 +140,7 @@ export class ActivityService extends Service {
   putBack(userId: string, { startedAt, finishedAt, goingSince, ...activity }: ActivityInput): Promise<Activity> {
     return this.transaction(async (tx) => {
       await tx.activities.remove(userId, activity.id)
-      return tx.add({
+      return tx.insert({
         ...activity,
         userId,
         startedAt: new Date(startedAt),
@@ -140,7 +158,7 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async add(activity: NewActivityRow): Promise<Activity> {
+  private async insert(activity: NewActivityRow): Promise<Activity> {
     const row = await this.activities.add(activity)
     if (!row) throw this.isGoing()
     return this.toActivity(row)
@@ -194,6 +212,13 @@ export class ActivityService extends Service {
       detail,
       kcal: kg === null ? null : Math.round(activityKcal(row, kg)),
     }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private movedTo(startedAt: Date, before: ActivityRow): Pick<ActivityRow, 'startedAt' | 'finishedAt'> {
+    const lasted = before.finishedAt && before.finishedAt.getTime() - before.startedAt.getTime()
+    return { startedAt, finishedAt: lasted === null ? null : new Date(startedAt.getTime() + lasted) }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

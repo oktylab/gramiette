@@ -20,6 +20,10 @@ export default routes(activities, {
     item: await scope.use(ActivityService).start(user.id, body),
   }),
 
+  add: async ({ scope, user, body }) => ({
+    item: await scope.use(ActivityService).add(user.id, body),
+  }),
+
   change: async ({ scope, user, params, body }) => ({
     item: await scope.use(ActivityService).change(user.id, params.id, body),
   }),
