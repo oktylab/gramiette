@@ -18,8 +18,8 @@
   margin-bottom: var(--gap);
 }
 
-/* All days as one line, `--cell` wide each. The middle stays where it is and the days roll through it; `DayLine.ts` makes
-   those further out smaller. */
+/* All days as one line, `--cell` wide each. The middle stays where it is and the days roll through it; those
+   further out are smaller and fainter, 5 % and 20 % for each day. */
 .week {
   position: relative;
 }
@@ -93,6 +93,24 @@
 .week-d .bar {
   width: 50%;
   margin-top: 4px;
+}
+@supports (animation-timeline: view()) {
+  .week-d:not([data-today]) {
+    animation: week-day linear both;
+    animation-timeline: view(inline);
+  }
+}
+/* from one end to the other a day comes by eight places, and the middle is the fourth */
+@keyframes week-day {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.2;
+  }
+  50% {
+    transform: none;
+    opacity: 1;
+  }
 }
 /* today is told apart wherever it is, and waits at the end of the line when it has rolled out of it */
 .week-d[data-today] {

@@ -13,13 +13,12 @@ interface Props {
   today: string
 }
 
-// What was done that day. The card is there on a day without as well, and today its plus leads to the start of one. No
+// What was done that day. The card is there on every day, so that nothing under it moves, and today its plus leads to the start of one. No
 // calories: the food of the day stays the same.
-export function DayActivities({ date, today }: Props): ReactElement | null {
+export function DayActivities({ date, today }: Props): ReactElement {
   const { t, fmt } = useApp()
   const router = useRouter()
   const done = useAnswer(activities.list, { query: { from: date, to: date } }).data?.items ?? []
-  if (date > today) return null
   const seconds = done.reduce((sum, item) => sum + item.seconds, 0)
   return (
     <section className="card today-acts act-rows" aria-label={t('today.edit.activities')}>

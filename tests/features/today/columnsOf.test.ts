@@ -3,7 +3,7 @@ import { columnsOf } from '@/features/today/columnsOf'
 
 /** `layout`: the cards of Today in an order of the person's own, two of them hidden */
 const it = base.extend('layout', {
-  order: ['drinks', 'week', 'overview', 'meals', 'note', 'fits'],
+  order: ['drinks', 'overview', 'meals', 'note', 'fits'],
   hidden: ['note', 'fits'],
 })
 
@@ -13,12 +13,12 @@ describe('columnsOf, the columns of Today', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is one on a phone, in the order the person chose', ({ layout }) => {
-    expect(columnsOf(layout, false)).toEqual([['drinks', 'week', 'overview', 'activities', 'meals']])
+    expect(columnsOf(layout, false)).toEqual([['drinks', 'overview', 'activities', 'meals']])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('keeps the week, the overview and the meals in the first of two', ({ layout }) => {
-    expect(columnsOf(layout, true)).toEqual([['week', 'overview', 'activities', 'meals'], ['drinks']])
+  it('keeps the overview and the meals in the first of two', ({ layout }) => {
+    expect(columnsOf(layout, true)).toEqual([['overview', 'activities', 'meals'], ['drinks']])
   })
 })

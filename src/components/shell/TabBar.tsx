@@ -8,7 +8,7 @@ import { useApp } from '@/page/app/useApp'
 import { setAddress } from '@/page/gestures/address'
 import { isTask, tabOf, tabViews } from '@/page/gestures/tabs'
 import { AddButton } from './AddButton'
-import { RunningTime } from './RunningTime'
+import { RunningPill } from './RunningPill'
 import { useTyping } from './useTyping'
 
 const TABS = [
@@ -47,25 +47,28 @@ export function TabBar(): ReactNode {
   }
 
   return (
-    <div id="bar" className={isAway ? 'away' : undefined} inert={isAway}>
-      <nav id="tabbar" aria-label={t('tab.main')} style={{ '--i': Math.max(0, lit) }}>
-        {lit >= 0 && <i className="tab-pill" aria-hidden="true" />}
-        {TABS.map(({ href, icon, label }, i) => (
-          // Tabs lie beside each other: one takes the place of the other, and Back does not walk through them.
-          <Link
-            key={href}
-            href={href}
-            replace
-            className={i === lit ? 'on' : ''}
-            aria-current={path === href ? 'page' : undefined}
-            onClick={(event) => open(event, href)}
-          >
-            <Icon name={icon} fill={i === lit} />
-            {href === '/activity' ? <RunningTime name={t(label)} /> : <span>{t(label)}</span>}
-          </Link>
-        ))}
-      </nav>
-      <AddButton path={path} />
-    </div>
+    <>
+      {!isAway && path !== '/activity' && <RunningPill />}
+      <div id="bar" className={isAway ? 'away' : undefined} inert={isAway}>
+        <nav id="tabbar" aria-label={t('tab.main')} style={{ '--i': Math.max(0, lit) }}>
+          {lit >= 0 && <i className="tab-pill" aria-hidden="true" />}
+          {TABS.map(({ href, icon, label }, i) => (
+            // Tabs lie beside each other: one takes the place of the other, and Back does not walk through them.
+            <Link
+              key={href}
+              href={href}
+              replace
+              className={i === lit ? 'on' : ''}
+              aria-current={path === href ? 'page' : undefined}
+              onClick={(event) => open(event, href)}
+            >
+              <Icon name={icon} fill={i === lit} />
+              <span>{t(label)}</span>
+            </Link>
+          ))}
+        </nav>
+        <AddButton path={path} />
+      </div>
+    </>
   )
 }

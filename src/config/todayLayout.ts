@@ -1,6 +1,6 @@
 import { type Layout, layoutOf, type StoredLayout } from './cardLayout'
 
-const CARDS = ['week', 'overview', 'activities', 'meals', 'fits', 'drinks', 'note'] as const
+const CARDS = ['overview', 'activities', 'meals', 'fits', 'drinks', 'note'] as const
 export type TodayCard = (typeof CARDS)[number]
 // Without these two there is no Today.
 export const TODAY_FIXED: readonly TodayCard[] = ['overview', 'meals']

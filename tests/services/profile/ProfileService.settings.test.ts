@@ -55,10 +55,10 @@ describe('change, every setting', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('cards of Today that are not named stand where they stand for somebody new', async ({ change, settings }) => {
-    await change({ today: { order: ['meals'], hidden: ['week'] } })
+    await change({ today: { order: ['meals'], hidden: ['drinks'] } })
     const { today } = await settings()
-    const order = ['week', 'overview', 'activities', 'meals', 'fits', 'drinks', 'note']
-    expect(today).toEqual({ order, hidden: ['week'] })
+    const order = ['overview', 'activities', 'meals', 'fits', 'drinks', 'note']
+    expect(today).toEqual({ order, hidden: ['drinks'] })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -6,6 +6,7 @@
 
 - A new tab records what you do: walks, runs, rides and hikes with their route, the gym with its sets, push-ups and the like,
   rounds, lengths in a pool, and a treadmill. One tap starts it, and it goes on with the screen off.
+- While it goes on, a pill above the bar shows its time on every other page, and one tap brings you back to it.
 - The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills. A place you saw once is there
   without a connection. Two fingers turn and lean it, and 3D, names and colours are yours to choose.
 - A dot shows where you are and which way you face. While the signal is still finding you, it and the line behind it are
@@ -22,7 +23,7 @@
 **Today**
 
 - The days are one line that a finger rolls. The one in the middle is chosen, and today keeps its own mark: rolled out of
-  sight it waits at the edge, one tap away.
+  sight it waits at the edge, one tap away. The line stands at the top, and the cards under it change in one step.
 - Once a food is added you are back on Today, on the day it went to.
 - What has no value yet says 0, or is not there. No dash stands for it any more, in fields either.
 - Gone: "Same as yesterday", and choosing several foods at once.

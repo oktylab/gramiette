@@ -19,7 +19,7 @@ export const OTHER_SETTINGS = {
   foodSources: { usda: false },
   allergens: ['milk'],
   accent: 'iris',
-  today: { order: ['meals', 'week', 'overview', 'activities', 'fits', 'drinks', 'note'], hidden: ['week'] },
+  today: { order: ['meals', 'overview', 'activities', 'fits', 'drinks', 'note'], hidden: ['drinks'] },
   overview: { tiles: ['fibre'], more: ['iron'], compact: false },
   showMicronutrients: ['iron'],
   onboarded: true,

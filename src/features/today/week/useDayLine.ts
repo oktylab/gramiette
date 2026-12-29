@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
+import { type RefObject, useLayoutEffect, useRef } from 'react'
 import { DayLine, type Told } from './DayLine'
 
 // `from` is the day the line counts from: another one makes another line.
@@ -22,7 +22,4 @@ export function useDayLine(box: RefObject<HTMLElement | null>, from: string, sho
   }, [box, from])
 
   useLayoutEffect(() => line.current?.show(shown), [from, shown])
-
-  // the days that came with this drawing have no size yet
-  useEffect(() => line.current?.paint())
 }

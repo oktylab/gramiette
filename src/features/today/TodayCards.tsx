@@ -11,7 +11,6 @@ import { Meals } from './Meals'
 import type { Open } from './opened'
 import { OverviewCard } from './OverviewCard'
 import type { ShownDay } from './useDay'
-import { WeekStrip } from './week/WeekStrip'
 
 interface Props {
   date: string
@@ -19,15 +18,16 @@ interface Props {
   shown: ShownDay
   onGo: (date: string) => void
   onOpen: Open
+  /** above the cards, whatever their order */
+  days: ReactNode
 }
 
-export function TodayCards({ date, today, shown, onGo, onOpen }: Props): ReactElement {
+export function TodayCards({ date, today, shown, onGo, onOpen, days }: Props): ReactElement {
   const { user } = useApp()
   const columns = columnsOf(user.settings.today, useWide())
   const { day, goals, error } = shown
   const targets = goals?.current
   const cards: Record<TodayCard, ReactNode> = {
-    week: <WeekStrip date={date} today={today} onPick={onGo} />,
     overview: <OverviewCard date={date} today={today} shown={shown} onGo={onGo} onOpen={onOpen} />,
     activities: <DayActivities date={date} today={today} />,
     meals: (day ?? !error) && <Meals day={day} onOpen={onOpen} />,
@@ -39,6 +39,7 @@ export function TodayCards({ date, today, shown, onGo, onOpen }: Props): ReactEl
     <div className="today">
       {columns.map((ids, i) => (
         <div key={i}>
+          {i === 0 && days}
           {ids.map((id) => (
             <Fragment key={id}>{cards[id]}</Fragment>
           ))}

@@ -9,7 +9,6 @@ export const today = {
   'today.share.target': ['Target: {sums}', 'Objectif : {sums}'],
   'today.menu.edit': ['Edit this screen', "Modifier l'écran"],
 
-  'today.edit.week': ['Week', 'Semaine'],
   'today.edit.overview': ['Overview', 'Résumé'],
   'today.edit.activities': ['Activities', 'Activités'],
   'today.edit.meals': ['Meals', 'Repas'],

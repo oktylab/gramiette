@@ -10,17 +10,16 @@ import { newsOf } from './news'
 import { NewsLine } from './NewsLine'
 
 interface Props {
-  date: string
   today: string
   /** kcal that this weekday has over the target or under it */
   delta: number
 }
 
 // One line at most.
-export function StatusLine({ date, today, delta }: Props): ReactElement | null {
+export function StatusLine({ today, delta }: Props): ReactElement | null {
   const { t, fmt } = useApp()
   const backup = useBackupProblem()
-  const state = useAnswer(energy.get, date === today ? { query: { date } } : null).data
+  const state = useAnswer(energy.get, { query: { date: today } }).data
   const [closed, close] = useStoredText('app-status-closed')
   const isCheckInDue = !!state?.ready && state.due
   const news = newsOf({ today, backup, isCheckInDue }, t).find(({ id }) => id !== closed)

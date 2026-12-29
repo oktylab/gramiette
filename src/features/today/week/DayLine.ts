@@ -5,9 +5,8 @@ import { haptic } from '@/page/native/haptics'
 export const SEEN = 7
 // From the middle to the last one that is seen, in days.
 const HALF = (SEEN - 1) / 2
-// What each day further from the middle loses.
+// What today loses with each day it is further from the middle; the other days do so in the stylesheet.
 const SMALLER = 0.05
-const FAINTER = 0.2
 // A longer way is not shown whole: it starts this many days before its end.
 const FAR = 7
 
@@ -21,7 +20,7 @@ export interface Told {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The days as one line that a finger rolls: the one in the middle is chosen, and the further from it the smaller they
-// are. The browser does the rolling, the days are told apart by the number in `data-i`.
+// are. The browser does the rolling and the sizes, so both go on while the app is busy; only today is told here.
 export class DayLine {
   told: Told
 
@@ -69,16 +68,12 @@ export class DayLine {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   paint(): void {
-    const { at } = this
-    for (const day of this.box.querySelectorAll<HTMLElement>('[data-i]')) {
-      const far = Math.abs(Number(day.dataset.i) - at)
-      const away = Math.min(HALF, far)
-      const isToday = 'today' in day.dataset
-      day.style.transform = `scale(${1 - away * SMALLER})`
-      day.style.opacity = isToday ? '1' : String(1 - away * FAINTER)
-      // today waits at the end of the line that it left by
-      if (isToday) day.toggleAttribute('data-waits', far > HALF)
-    }
+    const today = this.box.querySelector<HTMLElement>('[data-today]')
+    if (!today) return
+    const far = Math.abs(Number(today.dataset.i) - this.at)
+    today.style.transform = `scale(${1 - Math.min(HALF, far) * SMALLER})`
+    // it waits at the end of the line that it left by
+    today.toggleAttribute('data-waits', far > HALF)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
