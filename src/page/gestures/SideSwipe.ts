@@ -12,11 +12,12 @@ export interface Turns {
   onPrev: () => void
   onNext: () => void
   canNext?: boolean
-  /** the element draws its neighbours itself, one GAP to each side of it; else a copy of what was there leaves */
+  /** the element draws its neighbours itself, one GAP to each side, in every `.day-pages` in it; else a copy of what was
+      there leaves */
   beside?: {
-    /** names what is in the middle: when it changes, the middle takes the place its neighbour had */
+    /** names what is in the middle, in the order they lie: when it changes, the middle comes from the side it was on */
     shown: string
-    onHold: () => void
+    onRest: () => void
   }
 }
 
@@ -68,16 +69,16 @@ export class SideSwipe {
     this.listening.abort()
     this.moving?.stop()
     this.left?.remove()
-    this.el.style.transform = ''
+    for (const { el } of this.parts()) el.style.transform = ''
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The neighbour is the middle now: it goes on from where it was.
-  swapped(): void {
-    if (!this.turning) return
+  // Another one is the middle now: it goes on from where it was, or comes in from its side.
+  swapped(from: -1 | 1): void {
     const speed = this.moving?.speed() ?? 0
-    this.put((this.moving?.stop() ?? this.at) + this.turning * this.step)
+    this.drag = null
+    this.put((this.moving?.stop() ?? this.at) + from * this.step)
     this.turning = 0
     this.goHome(speed)
   }
@@ -90,12 +91,19 @@ export class SideSwipe {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // What moves: all of it, or only the pages in it, and the rest stays.
+  private parts(): { el: HTMLElement; draw: typeof draw }[] {
+    const pages = this.turns.beside ? [...this.el.querySelectorAll<HTMLElement>('.day-pages')] : [this.el]
+    return pages.map((el) => ({ el, draw }))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private down(e: PointerEvent): void {
     if (e.button !== 0 || this.drag) return
-    if (e.target instanceof Element && e.target.closest('input, select, textarea, [data-noswipe]')) return
     this.wasDragged = false
+    if (e.target instanceof Element && e.target.closest('input, select, textarea, .swrow, [data-noswipe]')) return
     if (this.turning) return
-    this.turns.beside?.onHold()
     if (this.moving) {
       this.at = this.moving.stop()
       this.moving = null
@@ -156,7 +164,7 @@ export class SideSwipe {
     const from = this.at
     this.turning = to
     this.at = -to * this.step
-    this.moving = spring([{ el: this.el, draw }], { from, to: this.at, speed }, () => {
+    this.moving = spring(this.parts(), { from, to: this.at, speed }, () => {
       this.moving = null
     })
     this.turn(to)
@@ -203,9 +211,10 @@ export class SideSwipe {
       this.moving = null
       this.left?.remove()
       this.left = null
-      this.el.style.transform = ''
+      for (const { el } of this.parts()) el.style.transform = ''
+      this.turns.beside?.onRest()
     }
-    if (from) this.moving = spring([{ el: this.el, draw }], { from, to: 0, speed }, rested)
+    if (from) this.moving = spring(this.parts(), { from, to: 0, speed }, rested)
     else rested()
   }
 
@@ -213,6 +222,6 @@ export class SideSwipe {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private put(at: number): void {
     this.at = at
-    Object.assign(this.el.style, draw(at))
+    for (const { el } of this.parts()) Object.assign(el.style, draw(at))
   }
 }

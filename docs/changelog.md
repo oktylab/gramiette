@@ -28,7 +28,10 @@
 - In the gym, today's exercises are in the panel under the weight, with what you lifted last time.
 - What you did comes up under your finger from the bottom of the tab. Swiped aside, there or on Today, it is gone, and one
   tap brings it back.
-- The bar with Undo can be thrown off the screen, down or to either side.
+- The message with Undo is a pill like the bar and lies right over it. It can be thrown off the screen, down or to either
+  side.
+- A drive in a car or a bus that was recorded by mistake no longer counts as a walk.
+- The climb of a hill counts from its foot to its top. Before, the last metres of each were lost.
 - What you did stands on Today. The plus on that card adds what you did not record, on any day: what it was, when and how
   long. The day, the time and the name of each can be changed afterwards. Your food for the day stays the same: the burn learned from your diary has it in.
 - After four weeks, what you recorded takes the place of the trainings a week you had typed.
@@ -37,8 +40,9 @@
 **Today**
 
 - The days are one line that a finger rolls. The one in the middle is chosen, and today keeps its own mark: rolled out of
-  sight it waits at the edge, one tap away. The line lies under the calories, which are as high on every day, and all
-  cards change in one step.
+  sight it waits at the edge, one tap away. The line lies under the calories, which are as high on every day.
+- Days lie side by side as pages. A finger on any card pulls the whole day along, food and activities too, and a day chosen
+  in the line comes in from its side.
 - Once a food is added you are back on Today, on the day it went to.
 - What has no value yet says 0, or is not there. No dash stands for it any more, in fields either.
 - The line ends with today: pulled further it comes back, and nothing is planned for a day that has not come yet.

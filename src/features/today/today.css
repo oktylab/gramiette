@@ -18,7 +18,8 @@
   font-size: 1rem;
   color: var(--label-3);
 }
-.today > * > * {
+.today > * > :not(.day-pages),
+.day-page > * {
   margin-bottom: var(--gap);
 }
 
@@ -429,18 +430,24 @@
     align-items: start;
   }
 }
-/* the days beside this one, there as soon as a finger holds the card (useSwipeNav) */
-.day-card {
+/* A day and the ones beside it, a whole width of the screen apart. They move as one (SideSwipe). */
+/* A longer day beside this one adds nothing to scroll. The room below is for its end while it moves by. */
+.today {
+  container-type: inline-size;
+  min-height: calc(100dvh - var(--bar-space) - 150px);
+  overflow-y: clip;
+}
+.day-pages {
   position: relative;
 }
-.day-card > .beside {
+.day-page:not(.here) {
   position: absolute;
   top: 0;
   width: 100%;
 }
-.day-card > .prev {
-  right: calc(100% + 20px);
+.day-page.prev {
+  left: calc(-100cqw - 20px);
 }
-.day-card > .next {
-  left: calc(100% + 20px);
+.day-page.next {
+  left: calc(100cqw + 20px);
 }

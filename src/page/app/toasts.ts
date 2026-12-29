@@ -9,7 +9,6 @@ const SAME_ACT_MS = 1000
 
 export interface ToastAction {
   label: string
-  icon?: string
   run: () => void
 }
 
@@ -94,4 +93,4 @@ export function toast(text: string, options?: ToastOptions): void {
   toasts.show(text, options)
 }
 
-export const undoAction = (t: T, run: () => void): ToastAction => ({ label: t('common.undo'), icon: 'undo', run })
+export const undoAction = (t: T, run: () => void): ToastAction => ({ label: t('common.undo'), run })

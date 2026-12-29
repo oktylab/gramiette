@@ -40,7 +40,7 @@ export function useFinish(item: ActivityLine): Finish {
     if (fixes) await recorder.stop()
     haptic('done')
     setQuery({ id })
-    toast(t('act.saved'), { action: { label: t('act.goOn'), icon: 'undo', run: () => goOn(done) } })
+    toast(t('act.saved'), { action: { label: t('act.goOn'), run: () => goOn(done) } })
     invalidate(activities)
   }
 

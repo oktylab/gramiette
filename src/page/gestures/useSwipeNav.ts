@@ -4,9 +4,14 @@ import { SideSwipe, type Turns } from './SideSwipe'
 export function useSwipeNav(ref: RefObject<HTMLElement | null>, turns: Turns): void {
   const latest = useRef(turns)
   const swipe = useRef<SideSwipe | null>(null)
-  const shown = turns.beside?.shown
+  const shown = turns.beside?.shown ?? ''
+  const was = useRef(shown)
 
-  useLayoutEffect(() => swipe.current?.swapped(), [shown])
+  useLayoutEffect(() => {
+    if (shown === was.current) return
+    swipe.current?.swapped(shown > was.current ? 1 : -1)
+    was.current = shown
+  }, [shown])
 
   useEffect(() => {
     latest.current = turns

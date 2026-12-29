@@ -38,7 +38,6 @@ export function ToastCard({ toast: { about, text, icon = 'check', bad, action } 
       </span>
       {action && (
         <button type="button" className="toast-act" onClick={act}>
-          {action.icon && <Icon name={action.icon} />}
           {action.label}
         </button>
       )}

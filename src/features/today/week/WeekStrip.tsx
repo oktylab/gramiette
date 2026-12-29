@@ -38,7 +38,7 @@ export function WeekStrip({ date, today, onPick }: WeekStripProps): ReactElement
   const weeks = [...new Set(near)].filter((week) => week >= 0 && week * DAYS_A_WEEK < count)
   return (
     <div className="week">
-      <div ref={box} className="week-line">
+      <div ref={box} className="week-line" data-noswipe>
         <div className="week-all" style={{ '--n': (SEEN - 1) / 2 + count, '--today': todayAt }}>
           <WeekDay isToday date={today} i={todayAt} isShown={today === date} {...eatenOf(today)} onPick={onPick} />
           {weeks.map((week) => {

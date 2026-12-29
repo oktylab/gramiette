@@ -1,54 +1,42 @@
-import { Fragment, type ReactElement, type ReactNode } from 'react'
-import type { TodayCard } from '@/config/todayLayout'
+import { type ReactElement, type ReactNode, useRef } from 'react'
 import { useApp } from '@/page/app/useApp'
 import { useWide } from '@/page/app/useWide'
 import { columnsOf } from './columnsOf'
-import { DayActivities } from './day/DayActivities'
-import { DayNote } from './day/DayNote'
-import { Drinks } from './water/Drinks'
-import { Fits } from './fits/Fits'
-import { Meals } from './meals/Meals'
 import type { Open } from './opened'
-import { OverviewCard } from './overview/OverviewCard'
-import type { ShownDay } from './data/useDay'
+import { StatusLine } from './overview/StatusLine'
+import { DayPages } from './pager/DayPages'
+import { useDayPages } from './pager/useDayPages'
 
 interface TodayCardsProps {
   date: string
   today: string
-  shown: ShownDay
-  onGo: (date: string) => void
   onOpen: Open
-  /** under the overview, wherever that stands */
+  /** under the overview, wherever that stands; it stays while the cards over and under it move */
   days: ReactNode
 }
 
-export function TodayCards({ date, today, shown, onGo, onOpen, days }: TodayCardsProps): ReactElement {
+export function TodayCards({ date, today, onOpen, days }: TodayCardsProps): ReactElement {
   const { user } = useApp()
+  const box = useRef<HTMLDivElement>(null)
+  const pages = useDayPages(box, date, today)
   const columns = columnsOf(user.settings.today, useWide())
-  const { day, goals, error } = shown
-  const targets = goals?.current
-  const cards: Record<TodayCard, ReactNode> = {
-    overview: (
-      <>
-        <OverviewCard date={date} today={today} shown={shown} onGo={onGo} onOpen={onOpen} />
-        {days}
-      </>
-    ),
-    activities: <DayActivities date={date} onOpen={onOpen} />,
-    meals: (day ?? !error) && <Meals day={day} onOpen={onOpen} />,
-    fits: date === today && day && targets && <Fits date={date} totals={day.totals} targets={targets} />,
-    drinks: <Drinks date={date} drinks={day?.drinks} goal={targets?.water} onOpen={onOpen} />,
-    note: day?.day.note && <DayNote note={day.day.note} onOpen={() => onOpen({ is: 'day' })} />,
-  }
   return (
-    <div className="today">
-      {columns.map((ids, i) => (
-        <div key={i}>
-          {ids.map((id) => (
-            <Fragment key={id}>{cards[id]}</Fragment>
-          ))}
-        </div>
-      ))}
+    <div ref={box} className="today">
+      {columns.map((ids, i) => {
+        const under = ids.indexOf('overview') + 1
+        return (
+          <div key={i}>
+            {under > 0 && (
+              <>
+                <StatusLine today={today} />
+                <DayPages pages={pages} ids={ids.slice(0, under)} today={today} onOpen={onOpen} />
+                {days}
+              </>
+            )}
+            <DayPages pages={pages} ids={ids.slice(under)} today={today} onOpen={onOpen} />
+          </div>
+        )
+      })}
     </div>
   )
 }

@@ -31,8 +31,6 @@ export function Today(): ReactElement {
       <TodayCards
         date={there}
         today={today}
-        shown={shown}
-        onGo={goToDay}
         onOpen={setOpened}
         days={<WeekStrip date={date} today={today} onPick={goToDay} />}
       />
