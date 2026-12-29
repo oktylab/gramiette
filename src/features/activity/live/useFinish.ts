@@ -7,6 +7,7 @@ import { useApp } from '@/page/app/useApp'
 import { setQuery } from '@/page/gestures/address'
 import { haptic } from '@/page/native/haptics'
 import { recorder } from '@/page/recording/Recorder'
+import { orHere } from './orHere'
 import { useNotice } from './useNotice'
 
 export interface Finish {
@@ -33,7 +34,7 @@ export function useFinish(item: ActivityLine): Finish {
 
   async function keep(detail?: ActivityDetail): Promise<void> {
     if (detail) await ask(activities.change, { params: { id }, body: { detail } })
-    const fixes = isRoute(kind) ? (await recorder.read(id)).fixes : undefined
+    const fixes = isRoute(kind) ? orHere(await recorder.read(id)) : undefined
     const at = new Date().toISOString()
     const { item: done } = await ask(activities.finish, { params: { id }, body: { at, fixes } })
     if (fixes) await recorder.stop()

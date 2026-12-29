@@ -30,12 +30,12 @@ describe('finish, of a route', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([
-    ['whose places were never known', 0],
-    ['with one place', 1],
-  ] as const)('keeps the time of a walk %s', async ([, places], { at, start, finish }) => {
+    ['whose places were never known', 0, null],
+    ['with one place, and the place', 1, { lat: [expect.any(Number)] }],
+  ] as const)('keeps the time of a walk %s', async ([, places, track], { at, start, finish }) => {
     const { id } = await start('walk')
     const fixes = fixesOf(places, () => ({ north: 0 }))
-    expect(await finish(id, { at: at(30), fixes })).toMatchObject({ seconds: 1800, distanceM: null, track: null })
+    expect(await finish(id, { at: at(30), fixes })).toMatchObject({ seconds: 1800, distanceM: null, track })
   })
 })
 

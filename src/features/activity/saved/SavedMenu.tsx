@@ -4,6 +4,7 @@ import { type ReactElement, useState } from 'react'
 import { titleOf, useRemoveActivity } from '@/components/activity'
 import { Menu } from '@/components/ui'
 import type { Activity } from '@/contracts/activities'
+import { lineOf } from '@/domain/activity'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
 import { goBack } from '@/page/gestures/goBack'
@@ -24,7 +25,8 @@ export function SavedMenu({ item, onCut }: SavedMenuProps): ReactElement {
   const removeOne = useRemoveActivity()
   const { save } = useSave()
   const [open, setOpen] = useState<'name' | 'numbers' | null>(null)
-  const { track, startedAt, date } = item
+  const { startedAt, date } = item
+  const track = lineOf(item.track)
   const name = titleOf(item, t)
 
   async function remove(): Promise<void> {

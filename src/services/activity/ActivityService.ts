@@ -10,7 +10,7 @@ import type {
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
 import { SECOND_MS } from '@/domain/days'
-import { isRoute, type RouteDetail, type Track, WAY_OF } from '@/domain/activity'
+import { isRoute, lineOf, type RouteDetail, type Track, WAY_OF } from '@/domain/activity'
 import type { ActivityLineRow, ActivityRow, NewActivityRow } from '@/models/activities'
 import { ActivityRepository } from '@/repositories/activity/ActivityRepository'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
@@ -21,6 +21,7 @@ import { firstDetail } from '@/rules/activity/firstDetail'
 import { figuresOf, type Measured } from '@/rules/activity/measureActivity'
 import { measureTrack } from '@/rules/activity/measureTrack'
 import { outline } from '@/rules/activity/outline'
+import { placeOf } from '@/rules/activity/placeOf'
 import { trackOf } from '@/rules/activity/trackOf'
 import { weightOn } from '@/rules/activity/weightOn'
 
@@ -71,7 +72,7 @@ export class ActivityService extends Service {
       throw new AppError('invalid_input', 'That is not how this kind is recorded', { path: 'detail' })
     const isCounted = changes.detail !== undefined || changes.seconds !== undefined
     const row = await this.activities.update(userId, id, {
-      ...(isCounted && !before.track && figuresOf(detail, changes.seconds ?? before.seconds)),
+      ...(isCounted && !lineOf(before.track) && figuresOf(detail, changes.seconds ?? before.seconds)),
       ...changes,
       ...(goingSince !== undefined && !before.finishedAt && { goingSince: this.toMoment(goingSince) }),
     })
@@ -84,10 +85,11 @@ export class ActivityService extends Service {
     const row = await this.row(userId, id)
     const now = new Date(at)
     const { seconds } = stopped({ seconds: row.seconds, goingSince: row.goingSince?.toISOString() ?? null }, now)
-    const line = fixes?.t.length && isRoute(row.kind) ? trackOf(fixes, row.kind) : null
-    // one place is no route, and only its time is known
-    const track = line && line.t.length > 1 ? line : null
-    const measured = track ? this.measured(track) : { seconds, detail: row.detail, ...figuresOf(row.detail, seconds) }
+    const line = fixes && isRoute(row.kind) ? lineOf(trackOf(fixes, row.kind)) : null
+    const timed = { seconds, detail: row.detail, ...figuresOf(row.detail, seconds) }
+    const measured = line ? this.measured(line) : timed
+    // too short for a line, it still has the place where it was
+    const track = line ?? (fixes && isRoute(row.kind) ? placeOf(fixes) : null)
     return this.toActivity(
       await this.activities.update(userId, id, { ...measured, track, finishedAt: now, goingSince: null }),
     )

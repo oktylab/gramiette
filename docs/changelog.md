@@ -11,6 +11,8 @@
   without a connection. Two fingers turn and lean it, and 3D, names and colours are yours to choose.
 - A dot shows where you are and which way you face. While the signal is still finding you, it and the line behind it are
   faint, and nothing of it counts yet. Height and speed grow as graphs while you walk.
+- However short it was, it keeps the place where it was on the map. Graphs are read by a finger that goes along them, and one
+  that goes up or down scrolls.
 - Afterwards one page shows the picture, the numbers, how it compares with last time, and each kilometre. The start or
   the end can be cut, sets corrected, and a route saved as a GPX file.
 - What you did comes up under your finger from the bottom of the tab. Swiped aside, there or on Today, it is gone, and one

@@ -2,7 +2,7 @@
 import type { KeyboardEvent, PointerEvent, ReactElement } from 'react'
 import { useBox } from '@/components/charts'
 import { clamp } from '@/domain/numbers'
-import { capturePointer } from '@/page/gestures/capturePointer'
+import { useAlong } from '@/page/gestures/useAlong'
 import { drawnPlaces, type GraphLine, nearestTo } from './graphLine'
 
 const HEIGHT = 112
@@ -39,6 +39,7 @@ export function Graph({ line, at, onAt, label }: GraphProps): ReactElement {
     const share = clamp((clientX - left - EDGE) / Math.max(1, width - 2 * EDGE), 0, 1)
     onAt(nearestTo(xs, first + share * (last - first)))
   }
+  const along = useAlong(point)
   function step(event: KeyboardEvent): void {
     const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
     if (!by) return
@@ -61,13 +62,7 @@ export function Graph({ line, at, onAt, label }: GraphProps): ReactElement {
         aria-valuenow={at ?? values.length - 1}
         aria-valuetext={at === null ? line.sayAll : line.say(at)}
         onKeyDown={step}
-        onPointerDown={(event) => {
-          capturePointer(event.currentTarget, event.pointerId)
-          point(event)
-        }}
-        onPointerMove={(event) => {
-          if (event.currentTarget.hasPointerCapture(event.pointerId)) point(event)
-        }}
+        {...along}
       >
         {width > 0 && (
           <svg width={width} height={HEIGHT} aria-hidden="true">

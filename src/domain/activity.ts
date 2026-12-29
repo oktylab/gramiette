@@ -151,6 +151,9 @@ export interface Fixes {
   after: number[]
 }
 
+// Null for the one place of somebody who did not get far.
+export const lineOf = (track: Track | null): Track | null => (track && track.t.length > 1 ? track : null)
+
 // A clock that can stand still: what is counted so far, and since when it runs again.
 export interface ActivityClock {
   seconds: number

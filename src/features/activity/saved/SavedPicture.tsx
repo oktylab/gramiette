@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import type { Activity, ActivityLine } from '@/contracts/activities'
 import { RoutePicture } from '@/features/activity/map/RoutePicture'
+import { lineOf } from '@/domain/activity'
 import type { Stretch } from '@/features/activity/map/wayLines'
 import type { Room } from '@/features/activity/panel/Layout'
 import { DonePicture } from '@/features/activity/picture/DonePicture'
@@ -31,7 +32,9 @@ export function SavedPicture({ room, item, last, look, kms, kept }: SavedPicture
     )
   const gone = at === null ? null : { from: 0, to: at }
   const chosen = km === null ? gone : (kms[km] ?? null)
-  const place = track && at !== null ? { lat: track.lat[at] ?? 0, lon: track.lon[at] ?? 0 } : null
+  // a way too short for a line is the dot where it was
+  const dot = lineOf(track) ? at : 0
+  const place = track && dot !== null ? { lat: track.lat[dot] ?? 0, lon: track.lon[dot] ?? 0 } : null
   return (
     <RoutePicture
       room={room}

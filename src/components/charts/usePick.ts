@@ -1,4 +1,5 @@
 import { type KeyboardEvent, type PointerEvent, type RefObject, useEffect, useState } from 'react'
+import { useAlong } from '@/page/gestures/useAlong'
 import type { Geometry } from './geometry'
 import { nearest } from './nearest'
 
@@ -17,6 +18,7 @@ interface Pick {
     onKeyDown: (event: KeyboardEvent) => void
     onPointerDown: (event: PointerEvent<HTMLElement>) => void
     onPointerMove: (event: PointerEvent<HTMLElement>) => void
+    onPointerUp: (event: PointerEvent<HTMLElement>) => void
     onPointerCancel: () => void
     onPointerLeave: (event: PointerEvent) => void
   }
@@ -42,6 +44,7 @@ export function usePick({ plot, g, count, isKnown }: Plotted): Pick {
     if (i >= 0) setAt(i)
   }
 
+  const along = useAlong(point)
   function step(event: KeyboardEvent): void {
     if (event.key === 'Escape' && held !== null) return setAt(null)
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
@@ -58,9 +61,9 @@ export function usePick({ plot, g, count, isKnown }: Plotted): Pick {
     held,
     handlers: {
       onKeyDown: step,
-      onPointerDown: point,
-      onPointerMove: point,
-      onPointerCancel: () => setAt(null),
+      ...along,
+      // a mouse reads without a button held down
+      onPointerMove: (event) => (event.pointerType === 'mouse' ? point(event) : along.onPointerMove(event)),
       onPointerLeave: ({ pointerType }) => {
         if (pointerType === 'mouse') setAt(null)
       },

@@ -2,7 +2,7 @@
 import { type ReactElement, useMemo, useState } from 'react'
 import { useWay } from '@/components/activity'
 import { ErrorBox } from '@/components/ui'
-import { isRoute } from '@/domain/activity'
+import { lineOf } from '@/domain/activity'
 import { activities, type ActivityLine } from '@/contracts/activities'
 import type { Stretch } from '@/features/activity/map/wayLines'
 import { Layout, type Room } from '@/features/activity/panel/Layout'
@@ -25,13 +25,12 @@ export function SavedView({ id, list }: { id: string; list: ActivityLine[] }): R
   const look = useLook()
   const [isUp, setUp] = useState(false)
   const [kept, setKept] = useState<Stretch | null>(null)
-  const track = data?.item.track ?? null
+  const track = lineOf(data?.item.track ?? null)
   const profile = useMemo(() => track && profileOf(track), [track])
   const kms = useMemo(() => (track ? kilometres(track, unitM) : []), [track, unitM])
 
   if (!data) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : null
   const { item } = data
-  const hasMore = !!(isRoute(item.kind) ? track : item.detail)
   const last = lastOf(list, item.kind, item.startedAt)
   const picture = (room: Room): ReactElement => (
     <SavedPicture room={room} item={item} last={last} look={look} kms={kms} kept={kept} />
@@ -39,7 +38,7 @@ export function SavedView({ id, list }: { id: string; list: ActivityLine[] }): R
   if (kept && track)
     return <CutPanel id={id} track={track} kept={kept} onKept={setKept} onEnd={() => setKept(null)} picture={picture} />
   return (
-    <Layout size="saved" isUp={isUp} onUp={hasMore ? setUp : undefined} picture={picture} over={<BackOver />}>
+    <Layout size="saved" isUp={isUp} onUp={setUp} picture={picture} over={<BackOver />}>
       <SavedPanel
         item={item}
         list={list}
