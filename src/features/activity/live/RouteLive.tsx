@@ -1,14 +1,16 @@
 'use client'
-import { type ReactElement, useState } from 'react'
+import { type ReactElement, useMemo, useState } from 'react'
 import { useWay } from '@/components/activity'
 import { RoutePicture } from '@/features/activity/map/RoutePicture'
 import { Layout } from '@/features/activity/panel/Layout'
 import { KindMark } from '@/features/activity/picture/KindMark'
 import { Stage } from '@/features/activity/picture/Stage'
-import { KilometreRows, LEAST_ROWS } from '@/features/activity/route/KilometreRows'
+import { KilometreRows } from '@/features/activity/route/KilometreRows'
+import { WayGraphs } from '@/features/activity/route/WayGraphs'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import { kilometres } from '@/rules/activity/kilometres'
+import { profileOf } from '@/rules/activity/profile'
 import { LiveFoot } from './LiveFoot'
 import type { LiveProps } from './liveProps'
 import { Numbers } from './Numbers'
@@ -21,24 +23,25 @@ const LEAST_PACE_M = 40
 export function RouteLive({ going }: LiveProps): ReactElement {
   const { t } = useApp()
   const way = useWay()
-  const { track, here, metres, climb, movingSeconds, state } = useRoute(going)
+  const { track, unsure, metres, climb, movingSeconds, isOff } = useRoute(going)
   const [isUp, setUp] = useState(false)
+  const profile = useMemo(() => track && profileOf(track), [track])
+  const [at, setAt] = useState<number | null>(null)
   const rows = track ? kilometres(track, way.unitM) : []
-  const isSearching = state === 'searching' && t('act.searching')
-  const about = going.isPaused ? t('act.paused') : isSearching
-  const isTimeOnly = state === 'off' && !metres
+  const about = going.isPaused && t('act.paused')
+  const isTimeOnly = isOff && !metres
   const pace = metres > LEAST_PACE_M ? clockText((movingSeconds / metres) * way.unitM) : '–'
 
   return (
     <Layout
       size="going"
       isUp={isUp}
-      onUp={rows.length >= LEAST_ROWS ? setUp : undefined}
+      onUp={profile && profile.along.length > 1 ? setUp : undefined}
       picture={(room) => (
         <RoutePicture
           room={room}
           track={track}
-          here={here}
+          unsure={unsure}
           isLive
           empty={
             <Stage room={room}>
@@ -62,6 +65,7 @@ export function RouteLive({ going }: LiveProps): ReactElement {
           />
         </>
       )}
+      {profile && <WayGraphs profile={profile} metres={metres} seconds={movingSeconds} at={at} onAt={setAt} />}
       <KilometreRows rows={rows} />
     </Layout>
   )

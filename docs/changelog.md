@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet
+## 1.1.0
 
 **Activity**
 
@@ -8,8 +8,13 @@
   rounds, lengths in a pool, and a treadmill. One tap starts it, and it goes on with the screen off.
 - The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills. A place you saw once is there
   without a connection. Two fingers turn and lean it, and 3D, names and colours are yours to choose.
+- A dot shows where you are and which way you face. While the signal is still finding you, it and the line behind it are
+  faint, and nothing of it counts yet. Height and speed grow as graphs while you walk.
 - Afterwards one page shows the picture, the numbers, how it compares with last time, and each kilometre. The start or
   the end can be cut, sets corrected, and a route saved as a GPX file.
+- What you did comes up under your finger from the bottom of the tab. Swiped aside, there or on Today, it is gone, and one
+  tap brings it back.
+- The bar with Undo can be thrown off the screen, down or to either side.
 - Today shows what you did in one line. Your food for the day stays the same: the burn learned from your diary has it in.
 - After four weeks, what you recorded takes the place of the trainings a week you had typed.
 - Spoken kilometres, a screen that stays on and intervals wait under You, Activity, and are off at first.

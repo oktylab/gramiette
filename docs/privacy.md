@@ -15,8 +15,10 @@ who could look at it, the makers of the app included.
     recorded. They see the address of your phone and the squares of map it asked for, so they could tell roughly
     where you are or were. Your line is drawn on the phone and never sent. A square that was seen once is kept on the
     phone and not asked for again. Recordings without a route, such as the gym, ask for no map.
-- **Your location** is followed only while a route is being recorded, also with the screen off, and a notice stands on the
-  phone as long as it is. Once you allowed it, the Activity tab also opens its map at the last place the phone knows. It stops with Pause and Finish. The route stays in the app, and is part of your backups and exports.
+- **Your location** is asked for while a map with the dot is open in front of you, and followed while a route is being
+  recorded, also with the screen off; then a notice stands on the phone as long as it is. Only a recorded route is kept, and
+  the last place of the dot, so that the map opens there. Pause and Finish stop the recording, and leaving the map stops
+  the dot. The compass turns the arrow and is not kept. The route is part of your backups and exports.
   Refuse the permission, and Portion counts the time alone.
 - **A photo** you take or choose for a food or an entry stays in the app, made small, and without the place and time
   the camera wrote into it. It is part of your backups and exports.

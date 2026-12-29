@@ -1,0 +1,38 @@
+import type { MapInk } from '@/config/map'
+import { reducedMotion } from '@/page/app/LessMotion'
+
+export const WAY = { width: 5, halo: 9, gap: 3, dash: [3, 7] }
+// One soft blink of what is not sure yet, and how faint it gets.
+const BLINK = { ms: 1700, faint: 0.25, full: 0.75 }
+
+interface Stroke {
+  color: string
+  width: number
+  dash?: number[]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function stroke(pen: CanvasRenderingContext2D, path: Path2D, { color, width, dash = [] }: Stroke): void {
+  pen.strokeStyle = color
+  pen.lineWidth = width
+  pen.setLineDash(dash)
+  pen.stroke(path)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function drawEnd(pen: CanvasRenderingContext2D, path: Path2D, ink: MapInk, strength: number): void {
+  pen.globalAlpha = strength
+  stroke(pen, path, { color: ink.halo, width: WAY.halo })
+  stroke(pen, path, { color: ink.way, width: WAY.width })
+  pen.globalAlpha = 1
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function blink(): number {
+  if (reducedMotion()) return BLINK.full
+  const wave = (1 + Math.cos((2 * Math.PI * performance.now()) / BLINK.ms)) / 2
+  return BLINK.faint + (BLINK.full - BLINK.faint) * wave
+}

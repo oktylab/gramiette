@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react'
 export interface Bridge {
   isNativePlatform?: () => boolean
   PluginHeaders?: { name: string }[]
+  nativeCallback?: (plugin: string, method: string, options: object, answer: (value: unknown) => void) => unknown
   nativePromise?: (plugin: string, method: string, options?: object) => Promise<unknown>
 }
 
@@ -40,6 +41,14 @@ export async function callNative<Answer = unknown>(plugin: string, method: strin
   if (!ask || !hasPlugin(plugin)) throw new Error(`${plugin} is not available here`)
   // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- the Java side promises this shape
   return (await ask(plugin, method, options ?? {})) as Answer
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// For a method that answers again and again, until the plugin is told to stop.
+export function listenNative<Answer>(plugin: string, method: string, onAnswer: (answer: Answer) => void): void {
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- the Java side promises this shape
+  phone().nativeCallback?.(plugin, method, {}, (answer) => answer && onAnswer(answer as Answer))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

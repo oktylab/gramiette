@@ -16,6 +16,11 @@ final class RouteMeter {
         double worstAccuracy;
         double evenOver;
         double leastStep;
+        double stepPerDoubt;
+        double stillBelow;
+        double stillReach;
+        double settles;
+        double settledWithin;
         int believedAfter;
         double fastestKmh;
     }
@@ -25,11 +30,17 @@ final class RouteMeter {
         final double t;
         final double lat;
         final double lon;
+        /** metres it may be off */
+        final double accuracy;
+        /** m/s; not a number where the phone does not say */
+        final double speed;
 
-        Fix(double t, double lat, double lon) {
+        Fix(double t, double lat, double lon, double accuracy, double speed) {
             this.t = t;
             this.lat = lat;
             this.lon = lon;
+            this.accuracy = accuracy;
+            this.speed = speed;
         }
     }
 
@@ -41,6 +52,8 @@ final class RouteMeter {
     private final Rules rules;
     private final List<Fix> piece = new ArrayList<>();
     private final List<Fix> doubted = new ArrayList<>();
+    /** the first ones after a start or a break, until it is known how good they get; null after that */
+    private List<Fix> early = new ArrayList<>();
     private int next;
     private Fix step;
     private double metres;
@@ -53,13 +66,41 @@ final class RouteMeter {
     double metres() {
         if (step == null || piece.isEmpty()) return metres;
         double rest = between(step, piece.get(piece.size() - 1));
-        return rest < rules.leastStep ? metres : metres + rest;
+        return rest < leastStep(step, piece.get(piece.size() - 1)) ? metres : metres + rest;
     }
 
-    void add(double t, double lat, double lon, double accuracy, boolean isAfterBreak) {
-        if (isAfterBreak) begin();
-        if (accuracy > rules.worstAccuracy) return;
-        Fix fix = new Fix(t, lat, lon);
+    void add(double t, double lat, double lon, double accuracy, double speed, boolean isAfterBreak) {
+        Fix fix = new Fix(t, lat, lon, accuracy, speed);
+        if (isAfterBreak) {
+            settle();
+            begin();
+            early = new ArrayList<>();
+        }
+        if (early != null && (early.isEmpty() || t - early.get(0).t <= rules.settles)) {
+            early.add(fix);
+            return;
+        }
+        settle();
+        take(fix);
+    }
+
+    /** At a start the places get better from one to the next: those before the first good one are left out. */
+    private void settle() {
+        if (early == null) return;
+        List<Fix> first = early;
+        early = null;
+        double best = Double.MAX_VALUE;
+        for (Fix fix : first) best = Math.min(best, fix.accuracy);
+        double good = Math.max(rules.leastStep, best * rules.settledWithin);
+        boolean isGood = false;
+        for (Fix fix : first) {
+            isGood = isGood || fix.accuracy <= good;
+            if (isGood) take(fix);
+        }
+    }
+
+    private void take(Fix fix) {
+        if (fix.accuracy > rules.worstAccuracy) return;
         if (piece.isEmpty() || isReachable(piece.get(piece.size() - 1), fix)) {
             piece.add(fix);
             doubted.clear();
@@ -96,10 +137,16 @@ final class RouteMeter {
     private void walk(Fix fix) {
         if (step != null) {
             double gone = between(step, fix);
-            if (gone < rules.leastStep) return;
+            if (gone < leastStep(step, fix)) return;
             metres += gone;
         }
         step = fix;
+    }
+
+    /** Only what cannot be wandering is a step. */
+    private double leastStep(Fix from, Fix to) {
+        double doubt = Math.max(from.accuracy, to.accuracy);
+        return Math.max(rules.leastStep, doubt * (to.speed < rules.stillBelow ? rules.stillReach : rules.stepPerDoubt));
     }
 
     private Fix evened(int i) {
@@ -111,6 +158,7 @@ final class RouteMeter {
         double weights = 0;
         double lat = 0;
         double lon = 0;
+        double felt = 0;
         for (int way = -1; way <= 1; way += 2) {
             for (int at = way < 0 ? i : i + 1; at >= 0 && at < piece.size(); at += way) {
                 Fix fix = piece.get(at);
@@ -120,9 +168,11 @@ final class RouteMeter {
                 weights += weight;
                 lat += weight * fix.lat;
                 lon += weight * fix.lon;
+                felt += weight * (Double.isNaN(fix.speed) ? 0 : fix.speed);
             }
         }
-        return new Fix(middle.t, lat / weights, lon / weights);
+        double feels = Double.isNaN(middle.speed) ? middle.speed : felt / weights;
+        return new Fix(middle.t, lat / weights, lon / weights, middle.accuracy, feels);
     }
 
     /** Places that no later one is evened out with any more. */

@@ -10,6 +10,7 @@ interface At {
   h?: number | null
   acc?: number
   air?: number
+  speed?: number | null
 }
 
 // What a phone says once a second, near the point where the equator meets the first meridian.
@@ -23,6 +24,7 @@ export function fixesOf(seconds: number, at: (t: number) => At): Fixes {
     h: places.map(({ h = 100 }) => h),
     acc: places.map(({ acc = 5 }) => acc),
     air: places.map(({ air = null }) => air),
+    speed: places.map(({ speed = null }) => speed),
     after: [],
   }
 }

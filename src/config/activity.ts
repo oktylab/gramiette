@@ -38,6 +38,14 @@ export const TRACK = {
   evenOver: 3,
   /** metres of a step that is believed: the place of a phone that lies still wanders by a few */
   leastStep: 8,
+  /** a step is also longer than this many times how far off its places may be: indoors the wandering is larger */
+  stepPerDoubt: 0.8,
+  /** m/s that the satellites feel; somebody slower stands, and only a place this many times its doubt away moves them */
+  stillBelow: 0.4,
+  stillReach: 2,
+  /** seconds at a start in which the places may still be finding themselves: those much worse than the best are left out */
+  settles: 20,
+  settledWithin: 1.5,
   /** seconds a step may take; the rest of a longer one is standing still */
   standsAfter: 15,
   /** seconds without a place until the way between is not known */

@@ -1,11 +1,9 @@
 'use client'
 import { useRouter } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
-import { titleOf } from '@/components/activity'
+import { titleOf, useRemoveActivity } from '@/components/activity'
 import { Menu } from '@/components/ui'
-import { activities, type Activity } from '@/contracts/activities'
-import { ask } from '@/page/api/ask'
-import { useChange } from '@/page/api/useChange'
+import type { Activity } from '@/contracts/activities'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
 import { goBack } from '@/page/gestures/goBack'
@@ -23,23 +21,14 @@ interface SavedMenuProps {
 export function SavedMenu({ item, onCut }: SavedMenuProps): ReactElement {
   const { t } = useApp()
   const router = useRouter()
-  const change = useChange()
+  const removeOne = useRemoveActivity()
   const { save } = useSave()
   const [open, setOpen] = useState<'name' | 'numbers' | null>(null)
-  const { id, track, startedAt, date } = item
+  const { track, startedAt, date } = item
   const name = titleOf(item, t)
 
   async function remove(): Promise<void> {
-    const { kcal: _kcal, ...before } = item
-    const isGone = await change({
-      changed: activities,
-      work: () => ask(activities.remove, { params: { id } }),
-      done: t('common.deleted'),
-      about: name,
-      icon: 'trash',
-      undo: () => ask(activities.putBack, { body: before }),
-    })
-    if (isGone) goBack(router, '/activity')
+    if (await removeOne(item)) goBack(router, '/activity')
   }
   const file = (): Promise<void> =>
     save(async () => {

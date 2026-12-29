@@ -3,7 +3,7 @@ import type { KeyboardEvent, PointerEvent, ReactElement } from 'react'
 import { useBox } from '@/components/charts'
 import { clamp } from '@/domain/numbers'
 import { capturePointer } from '@/page/gestures/capturePointer'
-import { drawnPlaces, type GraphLine, nearestTo } from './lines/graphLine'
+import { drawnPlaces, type GraphLine, nearestTo } from './graphLine'
 
 const HEIGHT = 112
 const EDGE = 8
@@ -21,10 +21,12 @@ interface GraphProps {
 // One line, read by dragging along it.
 export function Graph({ line, at, onAt, label }: GraphProps): ReactElement {
   const [box, { width }] = useBox()
-  const { values, xs, isFilled, fromZero, hasDots } = line
+  const { values, xs, isFilled, fromZero, hasDots, least = 0 } = line
   const [first, last] = [xs[0] ?? 0, xs.at(-1) ?? 0]
-  const low = fromZero ? 0 : Math.min(...values)
-  const high = Math.max(...values)
+  const lowest = fromZero ? 0 : Math.min(...values)
+  const highest = Math.max(...values)
+  const spare = Math.max(0, least - (highest - lowest)) / 2
+  const [low, high] = [lowest - spare, highest + spare]
   const x = (i: number): number =>
     last === first ? width / 2 : EDGE + (((xs[i] ?? 0) - first) / (last - first)) * (width - 2 * EDGE)
   const y = (value: number): number =>

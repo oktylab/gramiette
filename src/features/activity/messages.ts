@@ -48,7 +48,6 @@ export const act = {
   'act.finish': ['Finish', 'Terminer'],
   'act.saved': ['Saved', 'Enregistré'],
   'act.goOn': ['Keep going', 'Continuer'],
-  'act.searching': ['Finding you', 'Recherche'],
   'act.climb': ['Climb', 'Dénivelé'],
   'act.climbed': ['climbed', 'de montée'],
   'act.pace': ['min per {unit}', 'min par {unit}'],

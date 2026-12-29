@@ -53,7 +53,7 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
             isOpen={shown === 'past'}
             onOpen={() => setShown(shown === 'past' ? 'start' : 'past')}
           />
-          {shown === 'past' && <PastList list={list} />}
+          <PastList list={list} isOpen={shown === 'past'} />
         </>
       )}
     </Layout>

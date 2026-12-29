@@ -1,23 +1,36 @@
 import { type Map as Canvas, MercatorCoordinate } from 'maplibre-gl'
-import { MAP_INK } from '@/config/map'
+import { MAP_INK, SURE_M } from '@/config/map'
 import type { Track } from '@/domain/activity'
+import { reducedMotion } from '@/page/app/LessMotion'
+import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
+import { drawBeam, drawDot, drawDoubt } from './dot'
+import { Glide } from './Glide'
 import type { MapTheme } from './mapStyle'
+import { blink, drawEnd, stroke, WAY } from './strokes'
 import { type Stretch, thinned, type WayLine, wayLines } from './wayLines'
+
+// What is recorded and may still be wrong, because the phone is only just finding out where it is.
+export interface Unsure {
+  places: Place[]
+  /** the newest place is not sure yet */
+  isSettling: boolean
+}
 
 export interface Drawn {
   theme: MapTheme
   track: Pick<Track, 'lat' | 'lon' | 'after'> | null
   /** the part in full ink; the rest is quiet. Without one all of it is ink */
   marked: Stretch | null
-  /** the dot */
+  /** the dot of a way that was gone; a live map has the one of the phone */
   at: Place | null
+  unsure: Unsure | null
+  isLive: boolean
 }
 
-const WAY = { width: 5, halo: 9, gap: 3, dash: [3, 7] }
-const DOT = { radius: 9, halo: 13 }
 // px of the whole world at zoom 0
 const WORLD = 512
+const AROUND_M = 40_075_016
 const DEGREE = Math.PI / 180
 // Nearer to the eye than this share of the way to the middle, a place is beside the camera or behind it.
 const NEAREST = 0.1
@@ -32,6 +45,10 @@ export class WayDrawing {
   private drawn: Drawn
   private quiet: WayLine[] = []
   private ink: WayLine[] = []
+  private readonly glide = new Glide()
+  private frame = 0
+  // The way on the screen, the quiet part first. It stays while only the dot moves.
+  private paths: { gaps: Path2D; whole: Path2D }[] | null = null
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -43,7 +60,7 @@ export class WayDrawing {
     this.sheet.setAttribute('aria-hidden', 'true')
     map.getCanvasContainer().append(this.sheet)
     this.sort()
-    map.on('render', this.draw)
+    map.on('render', this.redraw)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -52,12 +69,28 @@ export class WayDrawing {
     const { track, marked } = this.drawn
     this.drawn = drawn
     if (drawn.track !== track || drawn.marked !== marked) this.sort()
-    this.map.triggerRepaint()
+    this.notice()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The dot moved, or turned: only this sheet is drawn again, not the map under it.
+  notice(): void {
+    if (this.drawn.isLive) this.glide.to(whereabouts.now())
+    this.next()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  remove(): void {
+    cancelAnimationFrame(this.frame)
+    this.frame = -1
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private sort(): void {
+    this.paths = null
     const { track, marked } = this.drawn
     const last = (track?.lat.length ?? 0) - 1
     const lines = (stretch: Stretch | null): WayLine[] =>
@@ -67,27 +100,71 @@ export class WayDrawing {
     this.ink = lines(marked ?? all)
   }
 
-  private readonly draw = (): void => {
+  // The map moved under the way.
+  private readonly redraw = (): void => {
+    this.paths = null
+    this.draw()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private draw(): void {
     const pen = this.freshSheet()
     if (!pen) return
-    const { theme, at } = this.drawn
+    const { theme, at, isLive } = this.drawn
     const ink = MAP_INK[theme]
     pen.lineCap = 'round'
     pen.lineJoin = 'round'
     const isBefore = this.beforeTheEye()
-    for (const [lines, color] of [
-      [this.quiet, ink.wayQuiet],
-      [this.ink, ink.way],
-    ] as const) {
-      const [gaps, whole] = [true, false].map((isGap) => this.pathOf(lines, isGap, isBefore))
-      if (whole) stroke(pen, whole, { color: ink.halo, width: WAY.halo })
-      if (whole) stroke(pen, whole, { color, width: WAY.width })
-      if (gaps) stroke(pen, gaps, { color, width: WAY.gap, dash: WAY.dash })
+    this.paths ??= [this.quiet, this.ink].map((lines) => ({
+      gaps: this.pathOf(lines, true, isBefore),
+      whole: this.pathOf(lines, false, isBefore),
+    }))
+    for (const [i, { gaps, whole }] of this.paths.entries()) {
+      const color = i ? ink.way : ink.wayQuiet
+      stroke(pen, whole, { color: ink.halo, width: WAY.halo })
+      stroke(pen, whole, { color, width: WAY.width })
+      stroke(pen, gaps, { color, width: WAY.gap, dash: WAY.dash })
     }
-    if (!at || !isBefore(at)) return
-    const middle = this.map.project([at.lon, at.lat])
-    disc(pen, middle, { color: ink.halo, radius: DOT.halo })
-    disc(pen, middle, { color: ink.way, radius: DOT.radius })
+    if (at && !isLive && isBefore(at)) drawDot(pen, this.map.project([at.lon, at.lat]), ink, 1)
+    if (isLive) this.drawHere(pen, isBefore)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The dot of the phone. While it is not sure, it and the way to it blink softly inside the circle it may be in.
+  private drawHere(pen: CanvasRenderingContext2D, isBefore: (place: Place) => boolean): void {
+    const { theme, unsure } = this.drawn
+    const { place, heading, isGliding } = this.glide.now()
+    const { acc } = whereabouts.now()
+    if (!place || !isBefore(place)) return
+    const ink = MAP_INK[theme]
+    const at = this.map.project([place.lon, place.lat])
+    const isSure = isSureOf(acc, unsure)
+    const strength = isSure ? 1 : blink()
+    if (!isSure && acc !== null) drawDoubt(pen, at, ink, acc / this.metresPerPx(place))
+    if (unsure) {
+      const end = this.pathOf([{ isGap: false, places: [...unsure.places, place] }], false, isBefore)
+      drawEnd(pen, end, ink, unsure.isSettling ? strength * 0.7 : 1)
+    }
+    if (heading !== null) drawBeam(pen, at, ink, { turn: heading - this.map.getBearing(), lean: this.map.getPitch() })
+    drawDot(pen, at, ink, strength)
+    if (isGliding || (!isSure && !reducedMotion())) this.next()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private next(): void {
+    this.frame ||= requestAnimationFrame(() => {
+      this.frame = 0
+      this.draw()
+    })
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private metresPerPx({ lat }: Place): number {
+    return (AROUND_M * Math.cos(lat * DEGREE)) / (WORLD * 2 ** this.map.getZoom())
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -143,31 +220,5 @@ export class WayDrawing {
   }
 }
 
-interface Stroke {
-  color: string
-  width: number
-  dash?: number[]
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function stroke(pen: CanvasRenderingContext2D, path: Path2D, { color, width, dash = [] }: Stroke): void {
-  pen.strokeStyle = color
-  pen.lineWidth = width
-  pen.setLineDash(dash)
-  pen.stroke(path)
-}
-
-interface Disc {
-  color: string
-  radius: number
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function disc(pen: CanvasRenderingContext2D, { x, y }: { x: number; y: number }, { color, radius }: Disc): void {
-  pen.fillStyle = color
-  pen.beginPath()
-  pen.arc(x, y, radius, 0, 2 * Math.PI)
-  pen.fill()
-}
+const isSureOf = (acc: number | null, unsure: Unsure | null): boolean =>
+  acc !== null && acc <= SURE_M && !unsure?.isSettling

@@ -73,9 +73,13 @@ const Fixes = z
     h: z.array(Height),
     acc: z.array(z.number().min(0)),
     air: z.array(z.number().min(200).max(1200).nullable()),
+    speed: z.array(z.number().min(0).nullable()),
     after: Places,
   })
-  .refine(({ t, lat, lon, h, acc, air }) => isEven(t, lat, lon, h, acc, air), 'Each place needs all of its figures')
+  .refine(
+    ({ t, lat, lon, h, acc, air, speed }) => isEven(t, lat, lon, h, acc, air, speed),
+    'Each place needs all of its figures',
+  )
 
 // What a list shows: everything but the line of the route.
 export const ActivityLine = z.object({

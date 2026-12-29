@@ -7,6 +7,8 @@ export interface GraphLine {
   xs: number[]
   /** filled down to the ground, as a hill */
   isFilled?: boolean
+  /** the lowest and the highest value are drawn as if they were at least this far apart */
+  least?: number
   /** the ground is 0, and not the lowest value */
   fromZero?: boolean
   /** a dot at each value: they are single days, and no line between them was measured */

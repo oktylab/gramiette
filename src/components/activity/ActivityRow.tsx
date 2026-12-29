@@ -1,10 +1,11 @@
 import type { ReactElement } from 'react'
-import { RowText } from '@/components/ui'
+import { RowText, SwipeRow } from '@/components/ui'
 import type { ActivityLine } from '@/contracts/activities'
 import { useApp } from '@/page/app/useApp'
 import { resultText } from './resultText'
 import { SmallPicture } from './SmallPicture'
 import { titleOf } from './titleOf'
+import { useRemoveActivity } from './useRemoveActivity'
 import { useWay } from './useWay'
 
 interface ActivityRowProps {
@@ -17,11 +18,14 @@ interface ActivityRowProps {
 export function ActivityRow({ item, about, onOpen }: ActivityRowProps): ReactElement {
   const { t, fmt } = useApp()
   const way = useWay()
+  const remove = useRemoveActivity()
   return (
-    <button type="button" className="act-row" onClick={onOpen}>
-      <SmallPicture item={item} />
-      <RowText title={titleOf(item, t)} subtitle={about} />
-      <b className="num">{resultText(item, { t, num: fmt.num, way })}</b>
-    </button>
+    <SwipeRow onDelete={() => void remove(item)} deleteLabel={t('common.delete')}>
+      <button type="button" className="act-row" onClick={onOpen}>
+        <SmallPicture item={item} />
+        <RowText title={titleOf(item, t)} subtitle={about} />
+        <b className="num">{resultText(item, { t, num: fmt.num, way })}</b>
+      </button>
+    </SwipeRow>
   )
 }

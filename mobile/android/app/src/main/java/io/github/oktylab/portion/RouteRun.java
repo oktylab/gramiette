@@ -45,6 +45,11 @@ final class RouteRun {
         rules.worstAccuracy = from.optDouble("worstAccuracy", 30);
         rules.evenOver = from.optDouble("evenOver", 3);
         rules.leastStep = from.optDouble("leastStep", 8);
+        rules.stepPerDoubt = from.optDouble("stepPerDoubt", 0.8);
+        rules.stillBelow = from.optDouble("stillBelow", 0.4);
+        rules.stillReach = from.optDouble("stillReach", 2);
+        rules.settles = from.optDouble("settles", 20);
+        rules.settledWithin = from.optDouble("settledWithin", 1.5);
         rules.believedAfter = from.optInt("believedAfter", 5);
         rules.fastestKmh = from.optDouble("fastestKmh", 110);
     }

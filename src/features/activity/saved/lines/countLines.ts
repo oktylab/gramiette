@@ -1,7 +1,7 @@
 import type { ActivityLine } from '@/contracts/activities'
 import { sum } from '@/domain/numbers'
 import { clockText } from '@/page/format/clockText'
-import type { GraphLine } from './graphLine'
+import type { GraphLine } from '@/features/activity/route/graphLine'
 import type { Look } from './look'
 import { type Measure, overTime } from './overTime'
 

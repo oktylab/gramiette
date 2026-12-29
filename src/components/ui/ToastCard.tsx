@@ -1,13 +1,18 @@
-import { type ReactElement, useLayoutEffect, useRef } from 'react'
+import { type ReactElement, useEffect, useLayoutEffect, useRef } from 'react'
 import { type Toast, toasts } from '@/page/app/toasts'
+import { ThrownToast } from '@/page/gestures/ThrownToast'
 import { haptic } from '@/page/native/haptics'
 import { Icon } from './Icon'
 import { stayAboveKeyboard } from './stayAboveKeyboard'
 
-// A tap beside its button sends it away.
+// A tap beside its button sends it away, and so does a finger that throws it left, right or down.
 export function ToastCard({ toast: { about, text, icon = 'check', bad, action } }: { toast: Toast }): ReactElement {
   const ref = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => (ref.current ? stayAboveKeyboard(ref.current) : undefined), [])
+  useEffect(() => {
+    const thrown = ref.current && new ThrownToast(ref.current, () => toasts.remove())
+    return () => thrown?.stop()
+  }, [])
 
   function act(): void {
     haptic()

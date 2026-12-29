@@ -5,7 +5,7 @@ import { clockText } from '@/page/format/clockText'
 import type { Kilometre } from '@/rules/activity/kilometres'
 
 // The pace of the whole says it already for one.
-export const LEAST_ROWS = 2
+const LEAST_ROWS = 2
 
 interface KilometreRowsProps {
   rows: Kilometre[]

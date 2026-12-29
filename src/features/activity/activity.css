@@ -13,6 +13,10 @@
   position: absolute;
   inset: 0;
 }
+.act-box {
+  position: absolute;
+  inset: 0;
+}
 /* the map gives its own box a place in the text */
 .act-map.maplibregl-map {
   position: absolute;
@@ -118,6 +122,10 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+/* at its top a finger that goes down pulls the panel, and does not scroll */
+.act-panel.up:not([data-scrolled]) > .act-body {
+  touch-action: pan-down;
+}
 
 /* ------------------------------------------------------------ the foot -- */
 .act-foot {
@@ -133,6 +141,7 @@
 }
 .act-foot > * {
   pointer-events: auto;
+  touch-action: none;
 }
 .act-main {
   display: grid;
@@ -242,15 +251,29 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  position: relative;
   width: 100%;
-  min-height: 60px;
-  padding: 8px 0;
-  border-bottom: 0.5px solid var(--sep);
+  min-height: 62px;
+  padding: 9px 12px;
+  border-radius: 18px;
   font-size: 1rem;
   text-align: start;
 }
-.act-row:last-child {
-  border-bottom: 0;
+/* what a finger lights up or pushes aside is a little wider than the words, and round */
+.act-rows > .swrow {
+  margin-inline: -12px;
+  border-radius: 18px;
+}
+.act-panel .swfront {
+  background: var(--bg-el);
+}
+.swrow + .swrow .act-row::before {
+  position: absolute;
+  top: 0;
+  inset-inline: 70px 12px;
+  height: 0.5px;
+  background: var(--sep);
+  content: '';
 }
 .act-row:disabled {
   opacity: 0.45;
@@ -294,7 +317,10 @@
   grid-template-columns: 28px 1fr auto;
   align-items: center;
   gap: 12px;
-  width: 100%;
+  width: calc(100% + 24px);
+  margin-inline: -12px;
+  padding-inline: 12px;
+  border-radius: 14px;
   min-height: 44px;
   text-align: start;
 }
@@ -360,7 +386,10 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  width: 100%;
+  width: calc(100% + 24px);
+  margin-inline: -12px;
+  padding-inline: 12px;
+  border-radius: 14px;
   min-height: 48px;
   color: var(--label-2);
   text-align: start;
@@ -568,6 +597,11 @@
   display: grid;
   gap: 10px;
 }
+/* the map stays with the dot */
+.act-corner > [aria-pressed='true'] {
+  background: var(--acc);
+  color: var(--on-acc);
+}
 .act-back {
   left: calc(14px + var(--sal) + var(--rail-space));
 }
@@ -606,6 +640,17 @@
 .act-words > [aria-pressed='true'] {
   color: var(--label);
   font-weight: 640;
+}
+.act-hill {
+  margin-top: 18px;
+}
+.act-hill > h2 {
+  float: left;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.act-hill > .act-read {
+  text-align: end;
 }
 .act-read {
   display: block;

@@ -1,5 +1,4 @@
 import type { ActivityClock, ActivityKind, Fixes } from '@/domain/activity'
-import type { Place } from '@/rules/activity/distance'
 
 // What the notice of the phone says while it records, in the language of the person.
 export interface Notice {
@@ -34,12 +33,24 @@ export interface Run {
 }
 
 export interface Read {
-  /** those after the ones that are known, one a line: seconds, latitude, longitude, height, accuracy, pressure, break */
+  /** those after the ones that are known, one a line: seconds, latitude, longitude, height, accuracy, pressure, break, speed */
   lines: string[]
   /** the clock of the recorder, which the notice can stop; null when it does not record this activity */
   clock: ActivityClock | null
   /** the phone does not say where it is: refused, or switched off */
   isOff: boolean
+}
+
+// One thing the phone noticed: where it is, or which way it points.
+export interface Noticed {
+  lat?: number
+  lon?: number
+  /** metres it may be off */
+  acc?: number
+  /** from before, and not where the phone is now */
+  isOld?: boolean
+  /** degrees from north */
+  heading?: number
 }
 
 export type Allowed = 'yes' | 'no' | 'unasked'
@@ -49,8 +60,8 @@ export interface Places {
   allowed: () => Promise<Allowed>
   /** asks the person; false when they refuse */
   ask: () => Promise<boolean>
-  /** about where it is, without recording; null when the phone does not know or may not say */
-  here: () => Promise<Place | null>
+  /** says where the phone is and which way it points, without recording, until what it returns is called */
+  watch: (onNoticed: (noticed: Noticed) => void) => () => void
   /** where a refusal can be taken back */
   openSettings: () => Promise<void>
   start: (run: Run) => Promise<void>
@@ -61,7 +72,9 @@ export interface Places {
   read: (id: string, known: number) => Promise<Read>
 }
 
-export const NO_FIXES: Fixes = { t: [], lat: [], lon: [], h: [], acc: [], air: [], after: [] }
+export const NO_FIXES: Fixes = { t: [], lat: [], lon: [], h: [], acc: [], air: [], speed: [], after: [] }
+
+const FIELDS = 8
 
 // A new object, because the screen compares. A line that was cut off when the phone died is left out.
 export function withLines(fixes: Fixes, lines: string[]): Fixes {
@@ -72,12 +85,13 @@ export function withLines(fixes: Fixes, lines: string[]): Fixes {
     h: [...fixes.h],
     acc: [...fixes.acc],
     air: [...fixes.air],
+    speed: [...fixes.speed],
     after: [...fixes.after],
   }
   for (const line of lines) {
     const fields = line.split(',')
-    const [t, lat, lon, h, acc, air] = fields.map((field) => (field === '' ? null : Number(field)))
-    if (fields.length !== 7 || !isKnown(t) || !isKnown(lat) || !isKnown(lon) || !isKnown(acc)) continue
+    const [t, lat, lon, h, acc, air, , speed] = fields.map((field) => (field === '' ? null : Number(field)))
+    if (fields.length !== FIELDS || !isKnown(t) || !isKnown(lat) || !isKnown(lon) || !isKnown(acc)) continue
     if (fields[6] === '1' && all.t.length) all.after.push(all.t.length)
     all.t.push(t)
     all.lat.push(lat)
@@ -85,6 +99,7 @@ export function withLines(fixes: Fixes, lines: string[]): Fixes {
     all.h.push(isKnown(h) ? h : null)
     all.acc.push(acc)
     all.air.push(isKnown(air) ? air : null)
+    all.speed.push(isKnown(speed) ? speed : null)
   }
   return all
 }

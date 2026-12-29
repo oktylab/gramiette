@@ -1,6 +1,6 @@
 import type { DetailOf, MillLeg } from '@/domain/activity'
 import { clockText } from '@/page/format/clockText'
-import type { GraphLine } from './graphLine'
+import type { GraphLine } from '@/features/activity/route/graphLine'
 import type { Look } from './look'
 
 // Speed and slope as steps, each as long as it was set.

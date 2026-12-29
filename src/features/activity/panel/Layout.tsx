@@ -8,7 +8,7 @@ import { useNeeded } from './useNeeded'
 import { useScreenHeight } from './useScreenHeight'
 
 export interface Room {
-  /** px from the top that the panel leaves free */
+  /** px from the top that the panel leaves free when it is down */
   height: number
   /** px at the bottom that it covers */
   covered: number
@@ -48,8 +48,8 @@ export function Layout(props: LayoutProps): ReactElement {
     if (motion.current) motion.current.canPull = !!onUp
   })
   useLayoutEffect(() => {
-    if (!panel.current || isWide) return
-    motion.current = new PanelMotion(panel.current, (up) => latest.current?.(up))
+    if (!page.current || !panel.current || isWide) return
+    motion.current = new PanelMotion(page.current, panel.current, (up) => latest.current?.(up))
     const unfollow = motion.current.follow()
     return () => {
       unfollow()
@@ -62,7 +62,8 @@ export function Layout(props: LayoutProps): ReactElement {
     placed.current = true
   }, [isUp, high, low, isWide])
 
-  const rest = { height: screen - covered + (covered && OVERLAP), covered }
+  // a drawing gets the room over the lower panel and is moved from there, a map is told what is covered
+  const rest = { height: screen - (isWide ? 0 : low - OVERLAP), covered }
   return (
     <div ref={page} className="act" style={{ '--high': `${high}px`, '--shown': `${covered}px` }}>
       <div className="act-picture">{picture(rest)}</div>

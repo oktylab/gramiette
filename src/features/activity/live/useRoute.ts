@@ -1,21 +1,23 @@
 import { useMemo } from 'react'
-import { isRoute, type Track } from '@/domain/activity'
+import { type Fixes, isRoute, type Track } from '@/domain/activity'
+import type { Unsure } from '@/features/activity/map/WayDrawing'
 import { useRecorded } from '@/page/recording/useRecorded'
 import type { Place } from '@/rules/activity/distance'
 import { measureTrack } from '@/rules/activity/measureTrack'
-import { trackOf } from '@/rules/activity/trackOf'
+import { surePlaces, trackOf } from '@/rules/activity/trackOf'
 import type { Going } from './useGoing'
 import { useRecorderClock } from './useRecorderClock'
 
 interface Route {
   track: Track | null
-  /** the newest place, however sure the phone is of it */
-  here: Place | null
+  /** the newest part, from the last place that counts to the dot */
+  unsure: Unsure | null
   metres: number
   climb: number | null
   /** without standing still */
   movingSeconds: number
-  state: 'off' | 'searching' | 'moving'
+  /** no place will come: only the time counts */
+  isOff: boolean
 }
 
 const NOTHING = { metres: 0, climb: null, seconds: 0 }
@@ -30,14 +32,31 @@ export function useRoute(going: Going): Route {
   const fixes = recorded.id === id ? recorded.fixes : null
   const track = useMemo(() => (fixes && isRoute(kind) ? trackOf(fixes, kind) : null), [fixes, kind])
   const { metres, climb, seconds } = useMemo(() => (track ? measureTrack(track) : NOTHING), [track])
-  const here = fixes && lastPlace(fixes)
-  const seen = here ? 'moving' : 'searching'
-  return { track, here, metres, climb, movingSeconds: seconds, state: recorded.isOff ? 'off' : seen }
+  const unsure = useMemo(
+    () => (fixes && !going.isPaused ? unsureOf(fixes, track) : null),
+    [fixes, track, going.isPaused],
+  )
+  return { track, unsure, metres, climb, movingSeconds: seconds, isOff: recorded.isOff }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function lastPlace({ lat, lon }: Pick<Track, 'lat' | 'lon'>): Place | null {
-  const [north, east] = [lat.at(-1), lon.at(-1)]
-  return north === undefined || east === undefined ? null : { lat: north, lon: east }
+// While the phone finds out where it is, every place it says since the last sure one; after that only the end of the line, so
+// that the dot never runs ahead of its way.
+function unsureOf(fixes: Fixes, track: Track | null): Unsure {
+  const isSure = surePlaces(fixes)
+  const isSettling = !isSure.at(-1)
+  // before the first step that counts, the line begins at the first sure place
+  const last = track ? placeAt(track, track.t.length - 1) : placeAt(fixes, isSure.indexOf(true))
+  if (!isSettling) return { isSettling, places: last ? [last] : [] }
+  const since = track?.t.at(-1) ?? -1
+  const loose = fixes.t.flatMap((t, i) => (t > since ? (placeAt(fixes, i) ?? []) : []))
+  return { isSettling, places: last ? [last, ...loose] : loose }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const placeAt = (line: Pick<Track, 'lat' | 'lon'> | null, i: number): Place | null => {
+  const [lat, lon] = [line?.lat[i], line?.lon[i]]
+  return lat === undefined || lon === undefined ? null : { lat, lon }
 }

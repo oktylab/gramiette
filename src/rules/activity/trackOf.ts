@@ -6,6 +6,10 @@ import { metresBetween, type Place } from './distance'
 interface Fix extends Place {
   t: number
   h: number | null
+  /** metres it may be off */
+  acc: number
+  /** m/s */
+  speed: number | null
   isAfterBreak: boolean
 }
 
@@ -23,11 +27,13 @@ const DEGREES = 1e7
 export function trackOf(fixes: Fixes, kind: RouteKind): Track {
   const { heights, isAir } = heightsOf(fixes)
   const breaks = new Set(fixes.after)
+  const isSure = surePlaces(fixes)
   let isAfterBreak = false
   const sure = fixes.t.flatMap((t, i) => {
     isAfterBreak ||= breaks.has(i)
-    if ((fixes.acc[i] ?? Infinity) > TRACK.worstAccuracy) return []
-    const fix = { t, lat: fixes.lat[i] ?? 0, lon: fixes.lon[i] ?? 0, h: heights[i] ?? null, isAfterBreak }
+    if (!isSure[i]) return []
+    const [lat = 0, lon = 0, acc = 0] = [fixes.lat[i], fixes.lon[i], fixes.acc[i]]
+    const fix = { t, lat, lon, acc, h: heights[i] ?? null, speed: fixes.speed[i] ?? null, isAfterBreak }
     isAfterBreak = false
     return [fix]
   })
@@ -41,6 +47,25 @@ export function trackOf(fixes: Fixes, kind: RouteKind): Track {
     after: steps.flatMap((step, i) => (step.isAfterBreak && i > 0 ? [i] : [])),
     air: isAir,
   }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Which places are believed at all. At a start the first ones are often far off, and each is better than the one before: they
+// are left out until they are nearly as good as they get.
+export function surePlaces({ t, acc, after }: Pick<Fixes, 't' | 'acc' | 'after'>): boolean[] {
+  const isSure = acc.map((metres) => metres <= TRACK.worstAccuracy)
+  for (const start of [0, ...after]) {
+    const until = (t[start] ?? 0) + TRACK.settles
+    const end = t.findIndex((at, i) => i > start && at > until)
+    const first = acc.slice(start, end < 0 ? undefined : end)
+    const good = Math.max(TRACK.leastStep, Math.min(...first) * TRACK.settledWithin)
+    for (const [i, metres] of first.entries()) {
+      if (metres <= good) break
+      isSure[start + i] = false
+    }
+  }
+  return isSure
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -103,29 +128,46 @@ function meanAround(piece: Fix[], i: number, seconds: number): Fix {
   let weights = 0
   let lat = 0
   let lon = 0
+  let speed = 0
   const add = (fix: Fix | undefined): boolean => {
     if (!fix || Math.abs(fix.t - middle.t) > 3 * seconds) return false
     const weight = Math.exp(-((fix.t - middle.t) ** 2) / (2 * seconds * seconds))
     weights += weight
     lat += weight * fix.lat
     lon += weight * fix.lon
+    speed += weight * (fix.speed ?? 0)
     return true
   }
   add(middle)
   for (let back = i - 1; add(piece[back]); back--);
   for (let on = i + 1; add(piece[on]); on++);
-  return { ...middle, lat: lat / weights, lon: lon / weights }
+  return {
+    ...middle,
+    lat: lat / weights,
+    lon: lon / weights,
+    speed: middle.speed === null ? null : speed / weights,
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The last place ends the line, also when it is less than a whole step away.
+// Only what cannot be wandering is a step. The last place ends the line, also when it is less than a whole step away.
 function stepsOf(piece: Fix[]): Fix[] {
   const steps: Fix[] = []
   for (const fix of piece) {
     const last = steps.at(-1)
-    const least = fix === piece.at(-1) ? TRACK.leastStep / 2 : TRACK.leastStep
+    const isEnd = fix === piece.at(-1) && !isStill(fix)
+    const least = last ? leastStep(last, fix) * (isEnd ? 0.5 : 1) : 0
     if (!last || metresBetween(last, fix) >= least) steps.push(fix)
   }
   return steps
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function leastStep(from: Fix, to: Fix): number {
+  const doubt = Math.max(from.acc, to.acc)
+  return Math.max(TRACK.leastStep, doubt * (isStill(to) ? TRACK.stillReach : TRACK.stepPerDoubt))
+}
+
+const isStill = ({ speed }: Fix): boolean => speed !== null && speed < TRACK.stillBelow

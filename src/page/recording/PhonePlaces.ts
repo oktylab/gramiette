@@ -1,8 +1,7 @@
 import { FASTEST_KMH, TRACK } from '@/config/activity'
 import { type ActivityClock, isRoute } from '@/domain/activity'
-import { callNative } from '@/page/native/native'
-import type { Place } from '@/rules/activity/distance'
-import type { Allowed, Places, Read, Run } from './places'
+import { callNative, listenNative } from '@/page/native/native'
+import type { Allowed, Noticed, Places, Read, Run } from './places'
 
 const PLUGIN = 'Recorder'
 
@@ -20,8 +19,10 @@ export class PhonePlaces implements Places {
 
   readonly ask = async (): Promise<boolean> => (await callNative<{ allowed: Allowed }>(PLUGIN, 'ask')).allowed === 'yes'
 
-  readonly here = async (): Promise<Place | null> =>
-    (await callNative<{ place: Place | null }>(PLUGIN, 'here')).place ?? null
+  readonly watch = (onNoticed: (noticed: Noticed) => void): (() => void) => {
+    listenNative(PLUGIN, 'watch', onNoticed)
+    return () => void callNative(PLUGIN, 'unwatch').catch(() => undefined)
+  }
 
   readonly openSettings = async (): Promise<void> => {
     await callNative(PLUGIN, 'openSettings')

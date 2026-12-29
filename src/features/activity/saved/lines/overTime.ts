@@ -1,6 +1,6 @@
 import type { ActivityLine } from '@/contracts/activities'
 import { relDay } from '@/page/format/days'
-import type { GraphLine } from './graphLine'
+import type { GraphLine } from '@/features/activity/route/graphLine'
 import type { Look } from './look'
 
 // As many times back.

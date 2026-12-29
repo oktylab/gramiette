@@ -23,7 +23,7 @@ export function Toaster(): ReactElement | null {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function subscribe(listener: () => void): () => void {
   return toasts.subscribe(() => {
-    const last = document.querySelector<HTMLElement>('.toast:not(.closing)')
+    const last = document.querySelector<HTMLElement>('.toast:not(.closing, [data-thrown])')
     if (last && !toasts.now()) leaveCopy(last, LEAVING_MS)
     listener()
   })

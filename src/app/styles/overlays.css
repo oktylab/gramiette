@@ -277,7 +277,8 @@
   touch-action: none;
   animation: toastin var(--med) var(--ease);
 }
-:root:has(.app-stack :is(.form-foot, .act-foot)) .toast {
+/* of the page that is shown: the tabs behind it are still there */
+:root:has(.app-stack > .page[data-shown] :is(.form-foot, .act-foot)) .toast {
   --above: calc(var(--bar-space) + 76px);
 }
 :root:has(.ftray) .toast {

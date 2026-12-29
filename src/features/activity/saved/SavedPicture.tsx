@@ -36,7 +36,7 @@ export function SavedPicture({ room, item, last, look, kms, kept }: SavedPicture
     <RoutePicture
       room={room}
       track={track}
-      here={place}
+      at={place}
       marked={kept ?? chosen}
       empty={
         <Stage room={room}>

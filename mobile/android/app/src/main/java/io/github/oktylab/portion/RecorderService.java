@@ -169,14 +169,15 @@ public class RecorderService extends Service {
         double t = Math.max(0, (time - run.startedAt) / 1000.0);
         String line = String.format(
             Locale.ROOT,
-            "%.1f,%.7f,%.7f,%s,%.1f,%s,%d",
+            "%.1f,%.7f,%.7f,%s,%.1f,%s,%d,%s",
             t,
             at.getLatitude(),
             at.getLongitude(),
             height == null ? "" : String.format(Locale.ROOT, "%.1f", height),
             at.hasAccuracy() ? at.getAccuracy() : 999f,
             pressure == null ? "" : String.format(Locale.ROOT, "%.3f", pressure),
-            isBreak ? 1 : 0
+            isBreak ? 1 : 0,
+            at.hasSpeed() ? String.format(Locale.ROOT, "%.2f", at.getSpeed()) : ""
         );
         try {
             log.add(line);
@@ -192,13 +193,14 @@ public class RecorderService extends Service {
     /** From the line, so that one that was read again counts like one that has just come. */
     private void measure(String line) {
         String[] fields = line.split(",", -1);
-        if (fields.length != 7) return;
+        if (fields.length != 8) return;
         try {
             meter.add(
                 Double.parseDouble(fields[0]),
                 Double.parseDouble(fields[1]),
                 Double.parseDouble(fields[2]),
                 Double.parseDouble(fields[4]),
+                fields[7].isEmpty() ? Double.NaN : Double.parseDouble(fields[7]),
                 fields[6].equals("1")
             );
         } catch (NumberFormatException e) {

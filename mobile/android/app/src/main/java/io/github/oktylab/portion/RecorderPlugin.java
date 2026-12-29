@@ -26,7 +26,7 @@ import org.json.JSONObject;
  * The page's side of the recorder of routes (src/page/recording/PhonePlaces.ts).
  *
  *   allowed()             { allowed }: yes, no or unasked
- *   here()                { place }: the last one the phone knows, or null
+ *   watch()               answers again and again until unwatch(): { lat, lon, acc, isOld } and { heading }
  *   ask()                 { allowed }, after the person has answered
  *   openSettings()        where a refusal can be taken back
  *   start({ ... })        see RouteRun; also to go on with one that was paused or ended
@@ -45,6 +45,9 @@ import org.json.JSONObject;
     }
 )
 public class RecorderPlugin extends Plugin {
+
+    private Whereabouts whereabouts;
+    private PluginCall watcher;
 
     @PluginMethod
     public void allowed(PluginCall call) {
@@ -69,13 +72,56 @@ public class RecorderPlugin extends Plugin {
         call.resolve();
     }
 
+    @PluginMethod(returnType = PluginMethod.RETURN_CALLBACK)
+    public void watch(PluginCall call) {
+        if (!allowed().equals("yes")) {
+            call.reject("no location", "permission");
+            return;
+        }
+        call.setKeepAlive(true);
+        getBridge().executeOnMainThread(() -> {
+            forget();
+            watcher = call;
+            whereabouts = new Whereabouts(getContext(), new Whereabouts.Taker() {
+                @Override
+                public void place(Location at, boolean isOld) {
+                    call.resolve(new JSObject()
+                        .put("lat", at.getLatitude())
+                        .put("lon", at.getLongitude())
+                        .put("acc", at.hasAccuracy() ? at.getAccuracy() : 999)
+                        .put("isOld", isOld));
+                }
+
+                @Override
+                public void heading(double degrees) {
+                    call.resolve(new JSObject().put("heading", degrees));
+                }
+            });
+            whereabouts.start();
+        });
+    }
+
     @PluginMethod
-    public void here(PluginCall call) {
-        Location place = allowed().equals("yes") ? RoutePlaces.last(getContext()) : null;
-        JSObject answer = new JSObject();
-        if (place == null) answer.put("place", JSONObject.NULL);
-        else answer.put("place", new JSObject().put("lat", place.getLatitude()).put("lon", place.getLongitude()));
-        call.resolve(answer);
+    public void unwatch(PluginCall call) {
+        onMain(call, this::forget);
+    }
+
+    private void forget() {
+        if (whereabouts != null) whereabouts.stop();
+        if (watcher != null) watcher.release(getBridge());
+        whereabouts = null;
+        watcher = null;
+    }
+
+    // Nobody looks at the dot while the app is behind another one or the screen is off.
+    @Override
+    protected void handleOnPause() {
+        if (whereabouts != null) whereabouts.stop();
+    }
+
+    @Override
+    protected void handleOnResume() {
+        if (whereabouts != null && allowed().equals("yes")) whereabouts.start();
     }
 
     @PluginMethod

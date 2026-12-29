@@ -76,7 +76,20 @@
 }
 
 .card.today-acts {
-  padding-block: 4px;
+  overflow: hidden;
+  padding: 4px 0;
+}
+/* from edge to edge, as the meals */
+.today-acts > .swrow {
+  margin-inline: 0;
+  border-radius: 0;
+}
+.today-acts .act-row {
+  padding-inline: 18px;
+  border-radius: 0;
+}
+.today-acts > .swrow + .swrow .act-row::before {
+  inset-inline: 76px 18px;
 }
 .card.ov {
   padding: 0;

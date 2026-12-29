@@ -145,6 +145,8 @@ export interface Fixes {
   acc: number[]
   /** hPa, from phones that measure the air */
   air: (number | null)[]
+  /** m/s as the satellites feel it, which wanders less than the places do; null where the phone does not say */
+  speed: (number | null)[]
   /** the places that came first after a break */
   after: number[]
 }

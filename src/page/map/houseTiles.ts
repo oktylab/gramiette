@@ -1,0 +1,36 @@
+import type { HouseAnswer, HouseOrder, HouseTile } from './houses.worker'
+import type { Square } from './square'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The houses of the map with their light, made beside the page so that a finger never waits for them.
+class HouseTiles {
+  private worker: Worker | null = null
+  private readonly waiting = new Map<number, (tile: HouseTile | null) => void>()
+  private asked = 0
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  load(square: Square, ways: string): Promise<HouseTile | null> {
+    const id = ++this.asked
+    return new Promise((resolve) => {
+      this.waiting.set(id, resolve)
+      const order: HouseOrder = { id, square, ways }
+      this.open().postMessage(order)
+    })
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private open(): Worker {
+    if (this.worker) return this.worker
+    this.worker = new Worker(new URL('./houses.worker.ts', import.meta.url), { type: 'module' })
+    this.worker.onmessage = ({ data }: MessageEvent<HouseAnswer>) => {
+      this.waiting.get(data.id)?.(data.tile)
+      this.waiting.delete(data.id)
+    }
+    return this.worker
+  }
+}
+
+export const houseTiles = new HouseTiles()

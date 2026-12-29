@@ -11,13 +11,17 @@ interface Reader {
   way: WayText
 }
 
+// Of a kilometre or a mile: anything shorter is said in metres or feet, or the first steps would be 0 km.
+const SHORT = 0.1
+
 // The one number a list shows of an activity. What was only timed shows its time.
 export function resultText({ detail, distanceM, seconds }: ActivityLine, { t, num, way }: Reader): string {
   const time = durationText(seconds, t)
   switch (detail.way) {
     case 'route':
     case 'mill':
-      return distanceM ? `${way.distance(distanceM, 1)} ${way.unit}` : time
+      if (!distanceM) return time
+      return distanceM < way.unitM * SHORT ? way.height(distanceM) : `${way.distance(distanceM, 1)} ${way.unit}`
     case 'pool':
       return `${num(detail.lengths * detail.poolM, 0)} m`
     case 'gym': {

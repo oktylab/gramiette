@@ -1,5 +1,5 @@
 import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl'
-import { HILLS, MAP_INK, MAP_SOURCES, MAP_ZOOM, type MapInk } from '@/config/map'
+import { HILLS, MAP_INK, MAP_SOURCES, MAP_ZOOM, type MapInk, SUN } from '@/config/map'
 
 export type MapTheme = keyof typeof MAP_INK
 
@@ -43,7 +43,13 @@ export function mapStyle({ theme, is3d, hasNames }: MapLook, tiles: string[] | n
     layers: [
       { id: 'ground', type: 'background', paint: { 'background-color': ink.ground } },
       ...(tiles
-        ? [...land(ink), ...roads(ink), is3d ? houses(ink) : flatHouses(ink), ...(hasNames ? names(ink) : [])]
+        ? [
+            ...land(ink),
+            ...roads(ink),
+            // standing up they are a layer of their own (HouseLayer)
+            ...(is3d ? [] : [flatHouses(ink)]),
+            ...(hasNames ? names(ink) : []),
+          ]
         : []),
     ],
   }
@@ -80,7 +86,9 @@ function land(ink: MapInk): LayerSpecification[] {
       type: 'hillshade',
       source: 'shade',
       paint: {
-        'hillshade-exaggeration': 0.45,
+        'hillshade-exaggeration': 0.6,
+        'hillshade-illumination-anchor': 'map',
+        'hillshade-illumination-direction': SUN.from,
         'hillshade-shadow-color': ink.shade,
         'hillshade-highlight-color': ink.light,
         'hillshade-accent-color': ink.ground,
@@ -149,28 +157,17 @@ function roads(ink: MapInk): LayerSpecification[] {
   ]
 }
 
-const HOUSES = { id: 'houses', source: 'ways', 'source-layer': 'building', minzoom: 14 } as const
-
 const flatHouses = (ink: MapInk): LayerSpecification => ({
-  ...HOUSES,
+  id: 'houses',
   type: 'fill',
+  source: 'ways',
+  'source-layer': 'building',
+  minzoom: 14,
   paint: { 'fill-color': ink.house },
 })
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function houses(ink: MapInk): LayerSpecification {
-  return {
-    ...HOUSES,
-    type: 'fill-extrusion',
-    paint: {
-      'fill-extrusion-color': ink.house,
-      'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6],
-      'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-      'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.6, 0.85],
-    },
-  }
-}
+// The first of them, under which the houses stand.
+export const FIRST_NAME = 'street-names'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -181,7 +178,7 @@ function names(ink: MapInk): LayerSpecification[] {
   const place = { type: 'symbol', source: 'ways', 'source-layer': 'place' } as const
   return [
     {
-      id: 'street-names',
+      id: FIRST_NAME,
       type: 'symbol',
       source: 'ways',
       'source-layer': 'transportation_name',

@@ -34,7 +34,8 @@ export async function fillActivities(app) {
   await done(app, 10, 'treadmill', { seconds: 1800, detail: { way: 'mill', v: 1, legs: LEGS } })
 }
 
-const route = (app, ago, kind, fixes) => done(app, ago, kind, { seconds: fixes.t.at(-1), fixes })
+const route = (app, ago, kind, { speed = [], ...fixes }) =>
+  done(app, ago, kind, { seconds: fixes.t.at(-1), fixes: { ...fixes, speed: fixes.t.map((_, i) => speed[i] ?? null) } })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

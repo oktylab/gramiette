@@ -23,6 +23,7 @@ the main button always at the same place. Food keeps its place, and logging it w
 | Training days | Asked on the first day; what was recorded takes their place once there are four weeks of it | A guess is needed until something better is known |
 | Words on the screens | Names and numbers, and no sentence that explains | A screen that needs a sentence is changed until it needs none |
 | Finishing | Always finishes and saves, with Keep going for a slip and Delete in the three dots | Nobody has to argue with the app about what counts |
+| Where somebody is | The dot is there from the first screen to the last; faint, blinking and inside a circle while the phone is not sure, with a beam where they face | What is seen needs no words, and nothing disappears when Start is tapped |
 | The hand on the map | Two fingers turn, lean and zoom at any time, one button brings it back; 3D, names, turning along and colours are in its own sheet | People know it from every other map |
 | Heart rate | Not shown | Nothing in the app measures it, and a made-up number is worse than none |
 
@@ -49,7 +50,7 @@ opened, a look at the screens it changed, and its line in the changelog.
 6. **Recording by the phone.** The places come with the screen off, in a pocket, for hours. Prove that a stopped app loses
    none that were written, that a refused permission still counts the time, and that nothing runs once it is finished. Read
    what the current Android asks of an app that does this.
-7. **Looking back.** One page for every kind: the picture, one number, one sentence, one graph at a time, the kilometres,
+7. **Looking back.** One page for every kind: the picture, one number, one sentence, height and speed under each other, the kilometres,
    and at the end renaming, cutting, a file for other apps, and deleting. Prove that the file opens as the standard says.
 8. **One picture with food.** Today shows what was done, in one quiet line. Progress splits the burn in three. What was
    recorded takes the place of the training days, and the simulation of the energy model gets no worse in an ordinary

@@ -2,8 +2,7 @@ import type { ActivityClock } from '@/domain/activity'
 import { SECOND_MS } from '@/domain/days'
 import { phoneStorage } from '@/page/storage/phoneStorage'
 import { stopped } from '@/rules/activity/clock'
-import type { Place } from '@/rules/activity/distance'
-import type { Allowed, Places, Read, Run } from './places'
+import type { Allowed, Noticed, Places, Read, Run } from './places'
 
 const KEY = 'portion.recording'
 const ANSWERS: Record<PermissionState, Allowed> = { granted: 'yes', denied: 'no', prompt: 'unasked' }
@@ -41,15 +40,20 @@ export class BrowserPlaces implements Places {
       )
     })
 
-  readonly here = async (): Promise<Place | null> => {
-    if ((await this.allowed()) !== 'yes') return null
-    return new Promise((resolve) => {
-      navigator.geolocation.getCurrentPosition(
-        ({ coords }) => resolve({ lat: coords.latitude, lon: coords.longitude }),
-        () => resolve(null),
-        { maximumAge: 60 * SECOND_MS, timeout: 10 * SECOND_MS },
-      )
-    })
+  readonly watch = (onNoticed: (noticed: Noticed) => void): (() => void) => {
+    const turn = ({ alpha }: DeviceOrientationEvent): void => {
+      if (alpha !== null) onNoticed({ heading: (360 - alpha + screen.orientation.angle) % 360 })
+    }
+    const watching = navigator.geolocation.watchPosition(
+      ({ coords }) => onNoticed({ lat: coords.latitude, lon: coords.longitude, acc: coords.accuracy }),
+      () => undefined,
+      { enableHighAccuracy: true, maximumAge: 5 * SECOND_MS },
+    )
+    window.addEventListener('deviceorientationabsolute', turn)
+    return () => {
+      navigator.geolocation.clearWatch(watching)
+      window.removeEventListener('deviceorientationabsolute', turn)
+    }
   }
 
   readonly start = async ({ id, startedAt, seconds }: Run): Promise<void> => {
@@ -96,9 +100,9 @@ export class BrowserPlaces implements Places {
   }
 
   private readonly add = ({ coords, timestamp }: GeolocationPosition): void => {
-    const { latitude, longitude, altitude, accuracy } = coords
+    const { latitude, longitude, altitude, accuracy, speed } = coords
     const t = Math.max(0, Math.round((timestamp - this.startedAt) / SECOND_MS))
-    const place = [t, latitude, longitude, altitude ?? '', accuracy, '', this.isBreak ? 1 : 0]
+    const place = [t, latitude, longitude, altitude ?? '', accuracy, '', this.isBreak ? 1 : 0, speed ?? '']
     this.lines.push(place.join(','))
     this.isBreak = false
     if (this.lines.length % WRITE_EVERY === 0) this.write()

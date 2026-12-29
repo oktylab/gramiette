@@ -13,7 +13,7 @@ export function DayActivities({ date }: { date: string }): ReactElement | null {
   const done = useAnswer(activities.list, { query: { from: date, to: date } }).data?.items
   if (!done?.length) return null
   return (
-    <section className="card today-acts" aria-label={t('today.edit.activities')}>
+    <section className="card today-acts act-rows" aria-label={t('today.edit.activities')}>
       {done.toReversed().map((item) => (
         <ActivityRow
           key={item.id}

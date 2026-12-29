@@ -10,7 +10,8 @@ import { relDay } from '@/page/format/days'
 import type { Kilometre } from '@/rules/activity/kilometres'
 import type { Profile } from '@/rules/activity/profile'
 import { DoneRows } from './DoneRows'
-import { Graph } from './Graph'
+import { Graph } from '@/features/activity/route/Graph'
+import { WayGraphs } from '@/features/activity/route/WayGraphs'
 import { SavedMenu } from './SavedMenu'
 import { linesOf } from './lines/linesOf'
 import { SavedNumbers } from './SavedNumbers'
@@ -32,7 +33,7 @@ export function SavedPanel(props: SavedPanelProps): ReactElement {
   const { t, fmt } = useApp()
   const way = useWay()
   const nameOf = useExerciseName()
-  const lines = linesOf({ item, list, profile, t, fmt, way, nameOf })
+  const lines = profile ? [] : linesOf({ item, list, t, fmt, way, nameOf })
   const said = useSentence()(item, last, list)
   const line = lines[look.line] ?? lines[0]
   return (
@@ -44,6 +45,15 @@ export function SavedPanel(props: SavedPanelProps): ReactElement {
       <p className="act-quiet">{`${relDay(item.date, t, fmt.date)}, ${fmt.time(item.startedAt)}`}</p>
       <SavedNumbers item={item} />
       {said && <p className="act-word">{said}</p>}
+      {profile && (
+        <WayGraphs
+          profile={profile}
+          metres={item.distanceM ?? 0}
+          seconds={item.seconds}
+          at={look.at}
+          onAt={look.onAt}
+        />
+      )}
       {line && (
         <>
           <div className="act-words" role="group" aria-label={t('act.graph')}>

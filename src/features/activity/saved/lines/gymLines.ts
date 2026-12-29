@@ -1,6 +1,6 @@
 import type { ActivityDetail, DetailOf, GymExercise } from '@/domain/activity'
 import { keyOf } from '@/features/activity/picture/barGroups'
-import type { GraphLine } from './graphLine'
+import type { GraphLine } from '@/features/activity/route/graphLine'
 import type { Look } from './look'
 import { overTime } from './overTime'
 
