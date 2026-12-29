@@ -130,7 +130,8 @@ describe('planFor, a pace that the person sets', () => {
     expect(earliest).toBeGreaterThanOrEqual(wayOf(own({ kcalPerDay: 800 })).daysToGoal ?? NaN)
     expect(problem(84)).toBeNull()
     expect(problem(earliest)).toBeNull()
-    const named = { field: 'reachOn', side: 'least', nearest: addDays(today, earliest) }
+    // on 800 kcal 1.6 kg go in the first week and 1.5 in the last: 15 kg take 68 days
+    const named = { field: 'reachOn', side: 'least', nearest: '2027-03-06' }
     for (const days of [earliest - 1, 30, 0, -5]) expect(problem(days)).toEqual(named)
     // it does get there on that day, and a day sooner it would not
     const lasting = { kind: 'lose' as const, pctPerWeek: -0.5, targetKg: 80, taper: true }
@@ -146,7 +147,8 @@ describe('planFor, a pace that the person sets', () => {
     const problem = (over: Partial<OwnPace>, way = whose): unknown =>
       ownPaceProblem({ ...NO_OWN_PACE, ...over }, way, '2026-12-28')
     expect(problem({ kgPerWeek: -1 })).toBeNull()
-    expect(problem({ kgPerWeek: -3 })).toEqual({ field: 'kgPerWeek', side: 'most', nearest: mostKgPerWeek(whose) })
+    // 800 kcal: 2170 x 0.76 x 7 / 7194 kcal in a kg = 1.605
+    expect(problem({ kgPerWeek: -3 })).toEqual({ field: 'kgPerWeek', side: 'most', nearest: 1.6 })
     expect(problem({ kgPerWeek: 0 })).toEqual({ field: 'kgPerWeek', side: 'least', nearest: 0.01 })
     expect(problem({ kcalPerDay: 800 })).toBeNull()
     expect(problem({ kcalPerDay: 790 })).toEqual({ field: 'kcalPerDay', side: 'least', nearest: 800 })

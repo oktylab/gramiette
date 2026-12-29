@@ -20,7 +20,7 @@ describe('textScaleFor', () => {
     const { browser } = stubPage()
     const scales = TEXT_ORDER.map((size) => textScaleFor(size, browser))
     expect(scales).toEqual(scales.toSorted((a, b) => a - b))
-    expect(new Set(scales).size).toBe(TEXT_ORDER.length)
+    expect(new Set(scales).size).toBe(6)
     expect(textScaleFor('default', browser)).toBe(1)
   })
 })
@@ -41,9 +41,8 @@ describe('textScaleFor, on an iPhone', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('stays between the smallest and the largest step', ({ onIphone }) => {
-    const { browser } = stubPage()
-    expect(onIphone(60)).toBe(textScaleFor('largest', browser))
-    expect(onIphone(9)).toBe(textScaleFor('smallest', browser))
+    expect(onIphone(60)).toBe(1.4)
+    expect(onIphone(9)).toBe(0.82)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -56,7 +55,7 @@ describe('textScaleFor, on an iPhone', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('does not count for a size the person picked', () => {
     const { browser } = stubPage({ applePx: 28 })
-    expect(textScaleFor('small', browser)).toBe(textScaleFor('small', stubPage().browser))
+    expect(textScaleFor('small', browser)).toBe(0.9)
   })
 })
 

@@ -1,13 +1,12 @@
 import { describe, expect, vi } from 'vitest'
 import { barcodes } from '@/contracts/barcodes'
-import { answerRequest } from '@/entrypoints/api/router'
-import { FoodRepository } from '@/repositories/foods/FoodRepository'
 import { plain } from '../../plugins/builders/foods'
 import { recordedPowder } from '../../plugins/builders/offProducts'
 import { it as base } from '../../plugins/it'
-import { requestTo } from '../../plugins/app'
-import { stored } from '../../plugins/person'
+import { owner, stored } from '../../plugins/person'
+import { noRoomLeft } from '../../plugins/phoneTrouble'
 import { type Answer, network } from '../../plugins/stubs/network'
+import { tooLate } from '../../plugins/stubs/tooLate'
 
 /**
  * `puree`: the code of a product; `nobodys`: one that no product has, because shops use those with a 2 for themselves;
@@ -87,8 +86,7 @@ describe('get, a scanned barcode', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('does not wait for ever', async ({ puree, knows, scan }) => {
-    const tooLate = AbortSignal.abort(new DOMException('too late', 'TimeoutError'))
-    vi.spyOn(AbortSignal, 'timeout').mockReturnValue(tooLate)
+    tooLate()
     network({ '/product/': knows(puree) })
     expect(await scan(puree)).toHaveProperty('providerError', expect.stringContaining('in time'))
   })
@@ -108,15 +106,17 @@ describe('get, a scanned barcode', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('fails loudly when the phone cannot store what was found: that is no silence of the service', async ({
-    app: _app,
     puree,
     knows,
+    scan,
   }) => {
-    network({ '/product/': knows(puree) })
+    const asked = network({ '/product/': knows(puree) })
     const errors = vi.spyOn(console, 'error').mockReturnValue()
-    vi.spyOn(FoodRepository.prototype, 'put').mockRejectedValue(new Error('no room left'))
-    const { status } = await answerRequest(requestTo(barcodes.get, { params: { code: puree } }))
-    expect(status).toBe(500)
+    // the person is there before the phone is full
+    await owner()
+    await noRoomLeft()
+    await expect(scan(puree)).rejects.toThrow('status: 500')
+    expect(asked).toHaveLength(1)
     expect(errors).toHaveBeenCalled()
   })
 })

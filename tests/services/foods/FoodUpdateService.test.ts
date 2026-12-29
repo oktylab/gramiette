@@ -1,14 +1,14 @@
 import { describe, expect } from 'vitest'
 import { z } from 'zod'
+import { diary } from '@/contracts/diary'
 import { foods } from '@/contracts/foods'
 import { foodUpdates } from '@/contracts/foodUpdates'
-import { openScope } from '@/entrypoints/api/database'
-import { diaryEntries } from '@/models/diaryEntries'
 import { plain } from '../../plugins/builders/foods'
 import { offFood, recordedProduct, type Told } from '../../plugins/builders/offProducts'
 import { it as base } from '../../plugins/it'
 import { eaten, stored } from '../../plugins/person'
 import { network } from '../../plugins/stubs/network'
+import { tooLate } from '../../plugins/stubs/tooLate'
 
 /**
  * `nutella`: the product as it was recorded; `id`: the food made of it, on the phone; `offSays(change, values)`: Open Food
@@ -68,7 +68,7 @@ describe('check, then save', () => {
     nutrients,
   }) => {
     const before = await nutrients()
-    await eaten(id, { amount: 100 })
+    const { date } = await eaten(id, { amount: 100 })
     offSays({}, { 'energy-kcal_100g': 500, 'saturated-fat_100g': null, 'saturated-fat_serving': null })
     const { status, changes } = await check()
     expect(status).toBe('changed')
@@ -84,7 +84,8 @@ describe('check, then save', () => {
     const { food } = await app.ask(foodUpdates.save, { params: { id } })
     expect(food).toMatchObject({ id, nutrients: { energy: 500 } })
     expect((await check()).status).toBe('same')
-    const logged = await (await openScope()).db.select().from(diaryEntries)
+    const { meals } = await app.ask(diary.day, { params: { date } })
+    const logged = meals.flatMap(({ entries }) => entries)
     expect(logged.map((entry) => entry.nutrients.energy)).toEqual([before.energy])
   })
 
@@ -118,6 +119,27 @@ describe('check, then save', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for([
+    ['is asked too often', { status: 429 }, 'provider_rate_limited'],
+    ['is out of order', { status: 503 }, 'provider_http'],
+    ['answers with a page', { body: 'Back soon' }, 'provider_invalid_response'],
+  ] as const)('says so when the service %s', async ([, answer, refusal], { app, id }) => {
+    network({ '/product/': answer })
+    for (const endpoint of [foodUpdates.check, foodUpdates.save])
+      expect(await app.refusal(endpoint, { params: { id } })).toBe(refusal)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('does not wait for ever', async ({ app, id, offSays }) => {
+    offSays({})
+    tooLate()
+    for (const endpoint of [foodUpdates.check, foodUpdates.save])
+      expect(await app.refusal(endpoint, { params: { id } })).toBe('provider_timeout')
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('asks nobody about a food that did not come from there', async ({ app, offSays }) => {
     const asked = offSays({})
     const [oats = ''] = await stored(plain('1', 'Oats, rolled', 379))
@@ -126,7 +148,8 @@ describe('check, then save', () => {
       for (const endpoint of [foodUpdates.check, foodUpdates.save])
         expect(await app.refusal(endpoint, { params: { id } })).toBe('not_refreshable')
     const nobodys = '00000000-0000-4000-8000-000000000000'
-    expect(await app.refusal(foodUpdates.check, { params: { id: nobodys } })).toBe('not_found')
+    for (const endpoint of [foodUpdates.check, foodUpdates.save])
+      expect(await app.refusal(endpoint, { params: { id: nobodys } })).toBe('not_found')
     expect(asked).toEqual([])
   })
 })

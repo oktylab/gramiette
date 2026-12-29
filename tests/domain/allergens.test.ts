@@ -1,21 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { ALLERGENS, allergensFromTags, asWritten } from '@/domain/allergens'
-import { translator } from '@/i18n'
+import { allergensFromTags, asWritten } from '@/domain/allergens'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('allergensFromTags, the allergens of a label', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('are the 14 of the EU as Open Food Facts names them, each with a name in both languages', () => {
+  it('are the 14 of the EU as Open Food Facts names them', () => {
     // "en" names of their list of allergens (static.openfoodfacts.org/data/taxonomies/allergens.json), read on 2026-12-28
     const theirs =
       'gluten crustaceans eggs fish peanuts soybeans milk nuts celery mustard sesame-seeds sulphur-dioxide-and-sulphites lupin molluscs'
-    expect(allergensFromTags(theirs.split(' ').map((id) => `en:${id}`))).toEqual([...ALLERGENS])
-    for (const locale of ['en', 'fr']) {
-      const names = ALLERGENS.map((id) => translator(locale)(`allergen.${id}`))
-      expect(new Set(names.filter(Boolean)).size).toBe(14)
-    }
+    expect(allergensFromTags(theirs.split(' ').map((id) => `en:${id}`))).toEqual(theirs.split(' '))
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

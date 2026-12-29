@@ -73,6 +73,7 @@ A test file has nothing of its own but tests, so what one test needs, the next o
 | a boundary: answers in place of what is not ours | `tests/plugins/stubs/`, recorded answers in `tests/plugins/stubs/answers/` | `network()`, `stubPhone()`, `emptyStorage()` |
 | the engine: opens, feeds or updates the app | `tests/plugins/` | `app` in `it.ts`, `stored()`, `updatedPhone()`, `startWorker()` |
 | what several tests of a file share, a value or a thing they do | a fixture there, `const it = base.extend('name', …)`, with a line that says how it is called | `save` above |
+| what the files of one subject share, once it is split by topic | `tests/plugins/it/`, an `it` for the subject | `tests/plugins/it/entries.ts`, for `EntryService.test.ts` and its topics |
 | a check of the code or the tests | `tests/plugins/conventions/` | `layout.ts` |
 
 ## Why it is fast
@@ -94,7 +95,7 @@ in `tooling/ownWorker.json`, and each loads the app again.
 | `tests/plugins/conventions/names.ts` | a test not named after the file it tests |
 | `tests/plugins/conventions/layout.ts` | a constant, a function or a variable in a test file, anything but tests and their fixtures in a group |
 | `tests/plugins/conventions/expected.ts` | an expected value made with the app's own code or constants |
-| `tests/plugins/conventions/helpers.ts` | two helpers of one name, a shared one that one file uses, one that checks or decides |
+| `tests/plugins/conventions/helpers.ts` | two helpers of one name, one that nobody uses, one that checks or decides |
 | `tests/plugins/conventions/shape.ts` | a test over 30 lines, a file over 150 |
 | `tests/plugins/conventions/suite.ts` | a mock of our own code, a stubbed `fetch`, a worker of its own without a reason |
 | `tests/plugins/conventions/asked.ts` | an endpoint nobody asks, an error code nobody sees; only after a whole run |

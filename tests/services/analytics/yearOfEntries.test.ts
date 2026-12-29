@@ -1,7 +1,6 @@
-import { sql } from 'drizzle-orm'
 import { describe, expect } from 'vitest'
 import { readings } from '@/contracts/readings'
-import { dataFiles } from '@/contracts/dataFiles'
+import { dataFiles, ExportFile } from '@/contracts/dataFiles'
 import { diary } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { energy } from '@/contracts/energy'
@@ -9,14 +8,14 @@ import { habits } from '@/contracts/habits'
 import { history } from '@/contracts/history'
 import { nutrients } from '@/contracts/nutrients'
 import { rings } from '@/contracts/rings'
-import { openScope } from '@/entrypoints/api/database'
+import { addDays } from '@/domain/days'
 import { record } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 import { stored } from '../../plugins/person'
 
 /** `year`: its first and last day, after somebody ate and weighed themselves on each of its days */
 const it = base.extend('year', async ({ app }) => {
-  // a first day by hand, and the same on every other, straight into the tables
+  // a first day by hand, and the same on every other, by way of the file for another phone
   const date = '2025-03-01'
   const foods = await stored(
     record({ name: 'Muesli', nutrients: { energy: 390, protein: 11, iron: 4 } }),
@@ -26,15 +25,13 @@ const it = base.extend('year', async ({ app }) => {
     for (const foodId of foods)
       await app.ask(diaryEntries.add, { body: { date, mealSlot, foodId, amount: 120, unit: 'g' } })
   await app.ask(readings.save, { body: { date, kind: 'weight', value: 71.5 } })
-  const { db } = await openScope()
-  await db.execute(sql`
-    insert into diary_entries (user_id, date, meal_slot, position, name, amount, unit, nutrients, equivalent_quantity,
-      equivalent_unit, source_kind, snapshot, food_id)
-    select user_id, date + day, meal_slot, position, name, amount, unit, nutrients, equivalent_quantity,
-      equivalent_unit, source_kind, snapshot, food_id from diary_entries, generate_series(1, 364) as day`)
-  await db.execute(sql`
-    insert into body_readings (user_id, date, kind, value)
-    select user_id, date + day, kind, value from body_readings, generate_series(1, 364) as day`)
+  const file = ExportFile.parse(JSON.parse((await app.file(dataFiles.export, {})).text))
+  const everyDay = (rows: Record<string, unknown>[]): Record<string, unknown>[] =>
+    Array.from({ length: 365 }, (_, day) =>
+      rows.map(({ id: _id, ...row }) => ({ ...row, date: addDays(date, day) })),
+    ).flat()
+  const body = { ...file, diaryEntries: everyDay(file.diaryEntries), bodyReadings: everyDay(file.bodyReadings) }
+  await app.ask(dataFiles.import, { body })
   return { from: date, to: '2026-02-28' }
 })
 

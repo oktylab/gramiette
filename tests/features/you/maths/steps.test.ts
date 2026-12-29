@@ -1,19 +1,21 @@
 import { readFileSync, globSync } from 'node:fs'
 import { describe, expect, it as base } from 'vitest'
 import { z } from 'zod'
-import { DEFAULT_ENERGY_CONFIG } from '@/config/settings/energy'
+import { DEFAULT_ENERGY_CONFIG, ENERGY } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { stepFormula } from '@/features/you/maths/stepFormula'
 import { stepInfo, stepTitle, stepValue } from '@/features/you/maths/stepWords'
 import { BURN_STEPS, EAT_STEPS, EQUATION_PAPER, FOOD_STEPS, papersOf, STEPS } from '@/features/you/maths/steps'
 import { translator } from '@/i18n'
+import { messages } from '@/i18n/messages'
 import { ruledTargets } from '@/rules/energy/targets'
 import { energyOf } from '../../../plugins/builders/energy'
 import { formatOf } from '../../../plugins/builders/formats'
 
 /**
  * `state`, `ruled`: the energy and the targets of a woman of 70 kg who trains three times a week;
- * `formula(id, shown)`: a step as a sum of her figures; `value(id)`: what it comes to
+ * `formula(id, shown)`: a step as a sum of her figures; `value(id)`: what it comes to;
+ * `maths`: the keys of the settings of the engine that a page shows
  */
 const it = base
   .extend('state', () => {
@@ -42,6 +44,7 @@ const it = base
       (id: keyof typeof STEPS): string =>
         stepValue(id, state, ruled.targets, formatOf()),
   )
+  .extend('maths', [...Object.values(STEPS).flatMap(({ settings }) => settings), 'checkInEvery' as const])
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -109,5 +112,27 @@ describe('the steps', () => {
     expect(papers.filter((key) => !refs.includes(key))).toEqual([])
     expect(papersOf('resting', 'katch')[0]).toBe('cunningham1991')
     expect(papersOf('resting', 'measured')).toEqual([])
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('the settings of the engine', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('that a person can change have a name, and so have their options', ({ maths }) => {
+    const wanted = maths.flatMap((key) => {
+      const spec = ENERGY.specs[key]
+      const options = spec.kind === 'choice' ? spec.options.map((option) => `you.set.${key}.${option}`) : []
+      return [`you.set.${key}`, ...options]
+    })
+    expect(wanted.filter((key) => !Object.hasOwn(messages, key))).toEqual([])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('that are not on the page are not settings any more', ({ maths }) => {
+    expect(ENERGY.keys.filter((key) => !maths.includes(key))).toEqual([])
+    expect(maths.filter((key, at) => maths.indexOf(key) !== at)).toEqual([])
   })
 })

@@ -21,7 +21,8 @@ its addresses. `src/page` is what every screen needs and only the page has; the 
 
 PGlite keeps its files in the web view's private folder (OPFS), or in IndexedDB where that is missing. The store under it
 is ours, on the same files as PGlite's own: `src/entrypoints/worker/SafeOpfsFS.ts` answers Postgres, `DatabaseFiles.ts`
-keeps the files and `DatabaseTree.ts` says which is which. `tests/entrypoints/worker/SafeOpfsFS.test.ts` holds it to this:
+keeps the files and `DatabaseTree.ts` says which is which. `tests/entrypoints/worker/SafeOpfsFS.test.ts` and
+`tests/entrypoints/worker/SafeOpfsFS.pool.test.ts` hold it to this:
 
 - **Never out of files.** Postgres opens files in the middle of a statement, where a browser can create none, so spare ones
   are kept open. When a statement needs more, the rest waits in memory and is a real file before the answer goes out.

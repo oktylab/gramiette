@@ -20,12 +20,25 @@ describe('entryAgain, an entry that comes back', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.each([
+    { foodId: '00000000-0000-4000-8000-000000000009' },
+    { recipeId: '00000000-0000-4000-8000-000000000009' },
+    {},
+  ])('brings the copy it was logged with: %j', (what) => {
+    const snapshot = snapshotOf({ nutrients: { energy: 250 }, density: 0.92 })
+    expect(entryAgain(entryOf({ ...what, snapshot })).kept).toEqual(snapshot)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('comes from its own copy when the catalogue has it no longer', () => {
-    const snapshot = snapshotOf({ source: 'off', nutrients: { energy: 250 }, license: 'ODbL' })
+    const imageUrl = 'photo:00000000-0000-4000-8000-000000000008'
+    const kept = { source: 'off', nutrients: { energy: 250 }, license: 'ODbL', imageUrl }
+    const snapshot = snapshotOf(kept)
     const again = entryAgain(entryOf({ name: 'Old biscuit', brand: 'B', snapshot, note: 'late' }))
     expect(again).toMatchObject({
       note: 'late',
-      snapshot: { name: 'Old biscuit', brand: 'B', source: 'off', nutrients: { energy: 250 }, license: 'ODbL' },
+      snapshot: { name: 'Old biscuit', brand: 'B', ...kept },
     })
     expect(EntryInput.safeParse(again).success).toBe(true)
   })

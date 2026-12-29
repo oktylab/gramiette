@@ -2,8 +2,6 @@ import { describe, expect } from 'vitest'
 import { readings } from '@/contracts/readings'
 import { profile, type ProfileInput, type User } from '@/contracts/profile'
 import { EVERYDAY } from '@/domain/person'
-import { openScope } from '@/entrypoints/api/database'
-import { ProfileService } from '@/services/profile/ProfileService'
 import { weighed } from '../../plugins/builders/pastWeeks'
 import { it as base } from '../../plugins/it'
 
@@ -25,8 +23,7 @@ describe('get', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is there from the first call, once, with no facts filled in', async ({ user }) => {
-    const scope = await openScope()
-    const all = await Promise.all(Array.from({ length: 5 }, () => scope.use(ProfileService).get()))
+    const all = await Promise.all(Array.from({ length: 5 }, () => user()))
     expect(new Set(all.map(({ id }) => id)).size).toBe(1)
     const mina = await user()
     expect(mina).toMatchObject({

@@ -52,7 +52,7 @@ describe('the tables that became part of others', () => {
       searches: rowsOf('recent_searches').length,
       entries: rowsOf('diary_entries').length,
     })
-    expect(await read(`select tablename from pg_tables where schemaname = 'public'`)).toHaveLength(11)
+    expect(await read(`select tablename from pg_tables where schemaname = 'public'`)).toHaveLength(12)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

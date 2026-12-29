@@ -5,7 +5,7 @@ import type { TestApp } from '../app'
 
 export const END = '2026-10-31'
 
-export const MAN = { sex: 'male', birthYear: 1996, heightCm: null } as const
+export const MAN_PROFILE = { sex: 'male', birthYear: 1996, heightCm: null } as const
 
 type Nutrients = Record<string, number>
 

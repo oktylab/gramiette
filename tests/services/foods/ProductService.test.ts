@@ -1,61 +1,11 @@
 import { describe, expect, vi } from 'vitest'
-import type { UserSettings } from '@/config/settings/app'
 import type { Food } from '@/contracts/foods'
 import { foodUpdates } from '@/contracts/foodUpdates'
-import { products } from '@/contracts/products'
-import { profile } from '@/contracts/profile'
-import { openScope } from '@/entrypoints/api/database'
-import { foods } from '@/models/foods'
+import { plain } from '../../plugins/builders/foods'
 import { recordedHits, recordedProduct } from '../../plugins/builders/offProducts'
-import { it as base } from '../../plugins/it'
-import { type Answer, type Asked, network } from '../../plugins/stubs/network'
-
-/**
- * `izem`: what the search answered for three products on 2026-12-28; `server(says)`: the newer search, the old one and the
- * products, each answers in turn, the last answer again and again; `which(asked)`: which of the three was asked;
- * `later(minutes)`: so much time goes by; `choose(settings)`: the person changes them; `search(q, again)`: the foods the
- * app answers; `refused(q, again)`: the code it refuses with
- */
-const it = base
-  .extend('izem', () => recordedHits('off-search.json'))
-  .extend(
-    'server',
-    () =>
-      (says: { typed?: Answer[]; pressed?: Answer[]; product?: Answer[] }): Asked[] =>
-        network({
-          'https://search.': says.typed ?? { status: 404 },
-          '/cgi/search.pl': says.pressed ?? { status: 404 },
-          '/product/': says.product ?? { status: 404 },
-        }),
-  )
-  .extend(
-    'which',
-    () => (asked: Asked[]) =>
-      asked.map(({ url }) => {
-        if (url.startsWith('https://search.')) return 'typed'
-        return url.includes('/cgi/search.pl') ? 'pressed' : 'product'
-      }),
-  )
-  .extend('later', () => {
-    vi.useFakeTimers({ toFake: ['Date'] })
-    return (minutes: number) => void vi.advanceTimersByTime(minutes * 60_000)
-  })
-  .extend(
-    'choose',
-    ({ app }) =>
-      (settings: Partial<UserSettings>) =>
-        app.ask(profile.change, { body: { settings } }),
-  )
-  .extend('search', ({ app }) => async (q: string, again = false) => {
-    const { items } = await app.ask(products.list, { body: { q, again } })
-    return items
-  })
-  .extend(
-    'refused',
-    ({ app }) =>
-      (q: string, again = false) =>
-        app.refusal(products.list, { body: { q, again } }),
-  )
+import { it } from '../../plugins/it/products'
+import { stored } from '../../plugins/person'
+import { network } from '../../plugins/stubs/network'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -178,146 +128,6 @@ describe('list, what a search result carries', () => {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('list, the order', () => {
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('the jar everybody buys is first, each product is there once, and what helps nobody is last', async ({
-    server,
-    search,
-  }) => {
-    // 17 of the hundred that came for "nutella" on 2026-12-28
-    server({ typed: [{ body: recordedHits('off-search-nutella.json') }] })
-    const items = await search('nutella')
-    // second in their order and one of the most scanned
-    expect(items[0]).toMatchObject({ name: 'Nutella', brand: 'Ferrero', nutrients: { energy: 539 } })
-    expect(items[0]?.barcode).toContain('8000500179864')
-    const keys = items.map(({ name, brand }) => `${name}|${brand}`.toLowerCase())
-    expect(new Set(keys).size).toBe(keys.length)
-    const known = items.map(({ nutrients }) => nutrients.energy !== undefined)
-    expect(known.lastIndexOf(true), 'no values: after all the others').toBeLessThan(known.indexOf(false))
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('"milk" is milk: not the chocolate of that name, not Milka, not a Kinder egg', async ({ server, search }) => {
-    // 16 of the hundred that came for "milk"
-    server({ typed: [{ body: recordedHits('off-search-milk.json') }] })
-    const items = await search('milk')
-    const kcal = (food: Food): number => food.nutrients.energy ?? 0
-    // the four called just that with 48, 64, 64 and 63 kcal
-    expect(items.slice(0, 4).map((food) => [food.name.toLowerCase(), kcal(food) < 70])).toEqual(
-      Array.from({ length: 4 }, () => ['milk', true]),
-    )
-    const at = (part: string): number => items.findIndex(({ name }) => name.includes(part))
-    const chocolate = items.findIndex((food) => food.name.toLowerCase() === 'milk' && kcal(food) > 500)
-    expect(chocolate).toBeGreaterThan(3)
-    expect(at('KINDER Joy')).toBeGreaterThan(at('Chocolate Milk'))
-    expect(items.findIndex(({ name }) => name === 'Milka')).toBeGreaterThan(at('Chocolate Milk'))
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it("the person's country is first, and the others still follow", async ({ server, choose, search }) => {
-    const from = async (offCountry: string | null): Promise<Food[]> => {
-      await choose({ offCountry })
-      // 14 of the hundred that came for "yaourt nature"
-      server({ typed: [{ body: recordedHits('off-search-yaourt.json') }] })
-      return search('yaourt nature')
-    }
-    const algeria = await from('DZ')
-    // the only one of them that is sold in Algeria; nobody scanned it
-    expect(algeria[0]).toMatchObject({ name: 'Yaourt Nature', nutrients: { energy: 48.22 } })
-    expect(algeria.length).toBeGreaterThan(5)
-    // the one called just that of the two that are sold in Tunisia
-    expect((await from('TN'))[0]?.barcode).toContain('6191442500075')
-    expect((await from(null))[0]?.barcode).not.toContain('15621113')
-  })
-})
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('list, when the search does not answer', () => {
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('says so at once, asks nothing else, and leaves the service alone for five minutes', async ({
-    izem,
-    server,
-    which,
-    later,
-    search,
-    refused,
-  }) => {
-    const asked = server({ typed: [{ status: 503 }, { body: izem }] })
-    expect(await refused('izem')).toBe('provider_http')
-    later(4)
-    expect(await refused('cola')).toBe('provider_http')
-    expect(which(asked)).toEqual(['typed'])
-    later(2)
-    expect(await search('izem')).not.toEqual([])
-    expect(which(asked)).toEqual(['typed', 'typed'])
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('an answer that is no list of products is a failure too', async ({ server, refused }) => {
-    server({ typed: [{ body: { error: 'busy' } }] })
-    expect(await refused('izem')).toBe('provider_invalid_response')
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('pressing "Try again" asks at once, and the old search when the newer one fails or knows nothing', async ({
-    server,
-    which,
-    search,
-    refused,
-  }) => {
-    const cola = { code: '5449000000996', product_name: 'Cola', nutriments: { 'energy-kcal_100g': 42 } }
-    const asked = server({
-      typed: [{ status: 503 }, { status: 503 }, { body: { hits: [] } }],
-      pressed: [{ body: { products: [cola] } }],
-    })
-    await refused('cola')
-    for (let i = 0; i < 2; i++) expect((await search('cola', true)).map(({ name }) => name)).toEqual(['Cola'])
-    expect(which(asked)).toEqual(['typed', 'typed', 'pressed', 'typed', 'pressed'])
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('marks what the old search says of a powder, and asks nothing else', async ({ server, which, search }) => {
-    const powder = { code: '26019178', product_name: 'Purée', nutriments: { 'energy-kj_prepared_100g': 400 } }
-    const plain = { code: '3017620422003', product_name: 'Purée spread', nutriments: { 'energy-kcal_100g': 539 } }
-    const asked = server({ typed: [{ body: { hits: [] } }], pressed: [{ body: { products: [powder, plain] } }] })
-    const flags = (await search('puree', true)).map(({ qualityFlags }) => qualityFlags)
-    expect(flags).toEqual([['prepared', 'partial'], []])
-    expect(which(asked)).toEqual(['typed', 'pressed'])
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('says so when both fail, each asked once', async ({ server, which, refused }) => {
-    const asked = server({ typed: [{ status: 503 }], pressed: [{ status: 503 }] })
-    expect(await refused('cola', true)).toBe('provider_http')
-    expect(which(asked)).toEqual(['typed', 'pressed'])
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('offline is not their fault: back online the next word is asked for', async ({
-    izem,
-    server,
-    search,
-    refused,
-  }) => {
-    const asked = server({ typed: ['offline', { body: izem }] })
-    expect(await refused('izem')).toBe('provider_network')
-    expect(await search('izem')).not.toEqual([])
-    expect(asked).toHaveLength(2)
-  })
-})
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('list, a product that is on the phone already', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -345,17 +155,18 @@ describe('list, a product that is on the phone already', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('says where a product is sold, also of one that was made whole before that was kept', async ({
     server,
-    later,
     search,
   }) => {
+    const [soummam = '', carrefour = ''] = await stored(
+      plain('15621113', 'Yaourt Nature', 48, { source: 'off' }),
+      plain('3560071016944', 'Yaourt nature', 43, { source: 'off' }),
+    )
     server({ typed: [{ body: recordedHits('off-search-yaourt.json') }] })
-    const [first] = await search('yaourt nature')
-    const { db } = await openScope()
-    await db.update(foods).set({ countries: [], qualityFlags: [] })
-    later(120)
-    const again = await search('yaourt nature')
-    expect(again.find(({ id }) => id === first?.id)?.countries).toEqual(first?.countries)
+    const found = await search('yaourt nature')
+    const soldIn = new Map(found.map(({ id, countries }) => [id, countries.toSorted()]))
+    expect(soldIn.get(soummam)).toEqual(['DZ'])
+    expect(soldIn.get(carrefour)).toEqual(['BE', 'ES', 'FR'])
     // one of the recorded ones names Algeria
-    expect(again.filter(({ countries }) => countries.join() === 'DZ')).toHaveLength(1)
+    expect(found.filter(({ countries }) => countries.join() === 'DZ')).toHaveLength(1)
   })
 })

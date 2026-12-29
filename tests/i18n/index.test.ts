@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { ALLERGENS } from '@/domain/allergens'
 import { translator } from '@/i18n'
 import { intlLocale, pickLocale } from '@/i18n/locales'
 import { messages } from '@/i18n/messages'
@@ -17,6 +18,13 @@ describe('translator and pickLocale', () => {
     }
     expect(translator('fr')('meta.locale')).toBe('fr')
     for (const locale of ['en', 'fr']) expect(translator(locale)('weekday.short').split(',')).toHaveLength(7)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.each(['en', 'fr'])('has a name of its own for each of the 14 allergens in %s', (locale) => {
+    const names = ALLERGENS.map((id) => translator(locale)(`allergen.${id}`))
+    expect(new Set(names.filter(Boolean)).size).toBe(14)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

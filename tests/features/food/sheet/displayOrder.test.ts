@@ -24,7 +24,8 @@ describe('displayOrder', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('no nutrient gets lost, and none shows twice', () => {
     const order = displayOrder(NUTRIENT_CODES)
-    expect([...order].sort()).toEqual([...NUTRIENT_CODES].sort())
+    expect(NUTRIENT_CODES.filter((code) => !order.includes(code))).toEqual([])
+    expect(order.filter((code, at) => order.indexOf(code) !== at)).toEqual([])
     // a label prints of what the fat is right after the fat
     const [next] = order.slice(order.indexOf('fat') + 1)
     expect(next).toBe('saturated_fat')

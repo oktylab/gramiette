@@ -30,7 +30,7 @@ export const TESTS = [
   {
     files: ['tests/**/*.test.ts'],
     plugins: { vitest },
-    settings: { vitest: { vitestImports: [/plugins\/it$/] } },
+    settings: { vitest: { vitestImports: [/plugins\/it(\/\w+)?$/] } },
     rules: {
       'vitest/no-disabled-tests': 'error',
       'vitest/no-focused-tests': 'error',

@@ -5,7 +5,7 @@ import { type GoalDraft, savedGoal } from '@/features/you/plan/goalDraft'
 import { type GoalPlan, planGoal } from '@/features/you/plan/goalPlan'
 import { targetBody } from '@/rules/energy/targetBody'
 import { paceNow } from '@/rules/energy/goal'
-import { planEnergy, planFor } from '@/rules/energy/plan'
+import { planFor } from '@/rules/energy/plan'
 import { goalWith } from '@/rules/energy/ownPace'
 import { splitEnergy } from '@/rules/energy/split'
 import { checkInOf, energyOf, goalOf } from '../../../plugins/builders/energy'
@@ -63,9 +63,12 @@ describe('planGoal, the plan of a goal', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('uses the weight people know, not the tissue inside the model', ({ cfg, goal, body, halfWay, planOf }) => {
-    const slower = { ...goal, pctPerWeek: -0.5 }
-    expect(planOf(slower, halfWay()).plan).toEqual(planEnergy(2150, paceNow(slower, body, cfg).kgPerWeek, body, cfg))
+  it('uses the weight people know, not the tissue inside the model', ({ goal, halfWay, planOf }) => {
+    // half a percent of 70 kg is 0.35 kg a week. 36 % fat is 25.2 kg: (9441 x 25.2 + 1816 x 10.4) / 35.6 = 7213 kcal in a
+    // kg, so 0.35 x 7213 / 7 / 0.76 = 475 less than 2150
+    const { kgPerWeek, ...plan } = planOf({ ...goal, pctPerWeek: -0.5 }, halfWay()).plan
+    expect(plan).toEqual({ kcal: 1675, target: 1680, asked: 1675, limit: null, warnings: [] })
+    expect(kgPerWeek).toBeCloseTo(-0.35, 8)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

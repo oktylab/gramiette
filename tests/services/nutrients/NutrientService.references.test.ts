@@ -3,7 +3,7 @@ import { nutrients } from '@/contracts/nutrients'
 import { profile, type ProfileInput } from '@/contracts/profile'
 import { addDays } from '@/domain/days'
 import type { DriCode } from '@/domain/nutrients'
-import { ateFor, END, MAN } from '../../plugins/builders/nutrientDays'
+import { ateFor, END, MAN_PROFILE } from '../../plugins/builders/nutrientDays'
 import { person, weighed } from '../../plugins/builders/pastWeeks'
 import { it as base } from '../../plugins/it'
 
@@ -70,7 +70,7 @@ describe('report, whose reference it is', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('pregnancy changes the values and the caffeine limit, in both tables', async ({ app, about, refs, settings }) => {
-    await person({ ...MAN, sex: 'female', lifeStage: 'pregnant2' })
+    await person({ ...MAN_PROFILE, sex: 'female', lifeStage: 'pregnant2' })
     await ateFor(app, { energy: 2200, caffeine: 250 }, { days: 1, name: 'Coffee' })
     expect(await refs('vitamin_b9', 'iodine', 'caffeine')).toEqual([600, 200, 200])
     expect(await about('caffeine')).toMatchObject({ status: 'high', system: 'efsa' })
@@ -81,7 +81,7 @@ describe('report, whose reference it is', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('your own number wins over both tables until you take it back', async ({ app, about, settings }) => {
-    await person(MAN)
+    await person(MAN_PROFILE)
     await ateFor(app, { energy: 2200, iron: 5 }, { days: 14 })
     expect(await about('iron')).toMatchObject({ reference: 11, own: false, status: 'low' })
     await settings({ nutrientRefs: { iron: 5 } })

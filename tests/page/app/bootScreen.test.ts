@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it as base } from 'vitest'
-import { MARK } from '@/components/shell/Logo'
 import { BOOT_CSS, BOOT_MARKUP } from '@/page/app/bootScreen'
 
 /** `launch`: Android's own first screen; `numbers(text, pattern)`: the numbers in the groups of the pattern */
@@ -19,7 +18,7 @@ describe('bootScreen', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is the mark and a bar, without words', () => {
-    expect(BOOT_MARKUP).toContain(MARK)
+    expect(BOOT_MARKUP.match(/<path /g)).toHaveLength(1)
     expect(BOOT_MARKUP).toContain('id="boot-bar"')
     expect(BOOT_MARKUP.replace(/<[^>]*>/g, '')).toBe('')
   })

@@ -1,8 +1,7 @@
-import { assert, describe, expect, it as base } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import { checkIns } from '@/contracts/checkIns'
 import { goals } from '@/contracts/goals'
 import { addDays } from '@/domain/days'
-import { asSaved, goalWith } from '@/rules/energy/ownPace'
 import { energyToday, TODAY } from '../../plugins/builders/pastWeeks'
 import { app as engine } from '../../plugins/app'
 import { phoneWith } from '../../plugins/rawRows'
@@ -59,9 +58,15 @@ describe('save, a goal from before the pace was stored', () => {
   it('goes under it once the person chooses the pace again, with a warning in the place of the limit', async ({
     app,
   }) => {
-    const { goal, body } = await energyToday(app)
-    assert(goal, 'no goal')
-    const again = goalWith('normal', asSaved(goal), body.trendKg, 'metric')
+    // what the plan sends for the normal pace: half a percent of 80 kg
+    const again = {
+      kind: 'lose',
+      pctPerWeek: -0.5,
+      targetKg: 70,
+      taper: true,
+      pace: 'normal',
+      kgPerWeek: -0.4,
+    } as const
     await app.ask(goals.save, { query: { date: TODAY }, body: again })
     const { plan } = (await energyToday(app)).advice
     expect(plan).toMatchObject({ target: 1310, limit: null, warnings: [{ by: 'floor', at: 1500 }] })

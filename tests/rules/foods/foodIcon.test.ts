@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { FOOD_SHAPES } from '@/components/food/foodIcons.gen'
-import { FOOD_ICONS } from '@/domain/foodIcons'
 import { foodIcon } from '@/rules/foods/foodIcon'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -38,11 +36,5 @@ describe('foodIcon, the drawing of a food', () => {
   it('goes by what a product says it is before its name', () => {
     expect(foodIcon('Kiri', 'cream cheeses')).toBe('cheese')
     expect(foodIcon('Pomme', null)).toBe('apple')
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('exists for every kind', () => {
-    expect(FOOD_ICONS.filter((icon) => !FOOD_SHAPES[icon].startsWith('M'))).toEqual([])
   })
 })

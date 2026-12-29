@@ -88,8 +88,10 @@ describe('kcalPerKg, the energy in a kg', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('lean people lose more lean, which holds less', () => {
+    // (9441 x fat + 1816 x 10.4) / (fat + 10.4)
+    expect(Math.round(kcalPerKg(8, false, C))).toBe(5131)
     expect(Math.round(kcalPerKg(20, false, C))).toBe(6832)
-    expect(kcalPerKg(8, false, C)).toBeLessThan(kcalPerKg(30, false, C))
+    expect(Math.round(kcalPerKg(30, false, C))).toBe(7478)
     expect(kcalPerKg(20, true, C) - kcalPerKg(20, false, C)).toBe(200)
   })
 })

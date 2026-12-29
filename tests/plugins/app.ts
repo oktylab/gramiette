@@ -61,7 +61,7 @@ export const app = asking(answerRequest)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function requestTo(endpoint: EndpointSpec, sent: Parts): Request {
+function requestTo(endpoint: EndpointSpec, sent: Parts): Request {
   const body = sent.body === undefined ? undefined : JSON.stringify(sent.body)
   return new Request(`http://localhost${pathTo(endpoint, sent)}`, { method: endpoint.method, body })
 }

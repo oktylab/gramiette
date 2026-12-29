@@ -1,12 +1,11 @@
 import { describe, expect } from 'vitest'
+import { diaryEntries } from '@/contracts/diaryEntries'
 import { favourites } from '@/contracts/favourites'
 import { foods } from '@/contracts/foods'
 import { recipes } from '@/contracts/recipes'
 import { plain } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
-import { eaten, owner, stored } from '../../plugins/person'
-import { EntryInput } from '@/contracts/diaryEntries'
-import { EntryService } from '@/services/diary/EntryService'
+import { eaten, stored } from '../../plugins/person'
 
 /** `oats`: their id in the catalogue */
 const it = base.extend('oats', async ({ app: _app }) => {
@@ -40,12 +39,10 @@ describe('last, how a food or a recipe was logged', () => {
     const last = async (): Promise<unknown> => (await app.ask(recipes.list, {})).items[0]?.last
     expect(await last()).toBeNull()
 
-    const { scope, user } = await owner()
     const use = { recipeId: recipe.id, amount: 1.5, unit: 'serving:portion', mealSlot: 'lunch' }
-    const { createdAt } = await scope
-      .use(EntryService)
-      .add(user, EntryInput.parse({ ...use, date: '2026-12-01', sourceKind: 'recipe' }))
-    expect(await last()).toEqual({ amount: 1.5, unit: 'serving:portion', mealSlot: 'lunch', at: createdAt })
+    const body = { ...use, date: '2026-12-01', sourceKind: 'recipe' as const }
+    const { entry } = await app.ask(diaryEntries.add, { body })
+    expect(await last()).toEqual({ amount: 1.5, unit: 'serving:portion', mealSlot: 'lunch', at: entry.createdAt })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -1,5 +1,5 @@
 import { describe, expect, it as base } from 'vitest'
-import { armedFor, axisOf, BAND, commitFor, inEdgeZone, shapeOffset } from '@/page/gestures/rowSwipe'
+import { armedFor, axisOf, commitFor, inEdgeZone, shapeOffset } from '@/page/gestures/rowSwipe'
 
 /** `width`: of the row, in px */
 const it = base.extend('width', 350)
@@ -34,7 +34,7 @@ describe('shapeOffset, armedFor and commitFor, a row', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('barely gives toward a side without an action, and does nothing there', ({ width }) => {
     const only = { delete: true, copy: false }
-    expect(shapeOffset(300, width, only)).toBe(BAND)
+    expect(shapeOffset(300, width, only)).toBe(14)
     expect(armedFor(width, width, only)).toBeNull()
     expect(commitFor(width, width, 5000, only)).toBe('close')
     expect(commitFor(-width, width, -5000, { delete: false, copy: true })).toBe('close')
@@ -60,9 +60,12 @@ describe('shapeOffset, armedFor and commitFor, a row', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('says it will act exactly when letting go acts', ({ width }) => {
-    for (let at = -width; at <= width; at += 5) {
-      expect(armedFor(at, width) !== null).toBe(['delete', 'copy'].includes(commitFor(at, width)))
-    }
+    // six tenths of 350 to delete, and four tenths to copy
+    const sides = [-350, -210, -205, -5, 0, 5, 135, 140, 350].map((at) => armedFor(at, width))
+    expect(sides).toEqual(['delete', 'delete', null, null, null, null, null, 'copy', 'copy'])
+    const places = Array.from({ length: 141 }, (_, step) => 5 * step - width)
+    const acts = (at: number): boolean => ['delete', 'copy'].includes(commitFor(at, width))
+    expect(places.filter((at) => (armedFor(at, width) !== null) !== acts(at))).toEqual([])
   })
 })
 

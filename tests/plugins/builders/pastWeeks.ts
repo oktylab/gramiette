@@ -110,9 +110,9 @@ export async function lived(userId: string, life: Life & { days: number }): Prom
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the app says of today, when it knows enough to say all.
-export async function energyToday(app: TestApp): Promise<ReadyEnergy> {
-  return ReadyEnergy.parse(await app.ask(energy.get, { query: { date: TODAY } }))
+// What the app says of today, when it knows enough to say all. Another `date` is for a test that sets the clock.
+export async function energyToday(app: TestApp, date = TODAY): Promise<ReadyEnergy> {
+  return ReadyEnergy.parse(await app.ask(energy.get, { query: { date } }))
 }
 
 // The owner's own case: a man of 25, 184 cm and 95 kg. 1980 kcal at rest: x 1.9 for heavy work is 3762, x 1.5 for sitting

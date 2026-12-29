@@ -11,8 +11,24 @@ describe('buckets, the days behind one column', () => {
     const year = eachDate('2026-01-01', '2026-12-31')
     const inWeeksFrom = (start: WeekStart): string[][] => buckets(year, (day) => weekOf(day, start))
     // 1 January 2026 is a Thursday, so the first week is cut off at its start
-    expect(inWeeksFrom('monday').at(1)).toEqual(eachDate('2026-01-05', '2026-01-11'))
-    expect(inWeeksFrom('saturday').at(1)).toEqual(eachDate('2026-01-03', '2026-01-09'))
+    expect(inWeeksFrom('monday').at(1)).toEqual([
+      '2026-01-05',
+      '2026-01-06',
+      '2026-01-07',
+      '2026-01-08',
+      '2026-01-09',
+      '2026-01-10',
+      '2026-01-11',
+    ])
+    expect(inWeeksFrom('saturday').at(1)).toEqual([
+      '2026-01-03',
+      '2026-01-04',
+      '2026-01-05',
+      '2026-01-06',
+      '2026-01-07',
+      '2026-01-08',
+      '2026-01-09',
+    ])
     expect(inWeeksFrom('monday').flat()).toEqual(year)
   })
 

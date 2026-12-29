@@ -6,7 +6,7 @@ export const OVERVIEW_TILES = ['fat', 'fibre', 'sugars', 'saturated_fat', 'sodiu
 type Tile = (typeof OVERVIEW_TILES)[number]
 
 // More would push the meals off the screen, or make a list that nobody reads.
-export const MOST = { tiles: 4, listed: 30 }
+const MOST = { tiles: 4, listed: 30 }
 
 export interface Overview {
   tiles: Tile[]

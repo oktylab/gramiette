@@ -62,7 +62,7 @@ describe('save', () => {
       date: TODAY,
       status: 'accepted',
       verdict: 'eatLess',
-      modelVersion: 3,
+      modelVersion: 4,
       previous: set,
       proposed,
       applied: proposed,

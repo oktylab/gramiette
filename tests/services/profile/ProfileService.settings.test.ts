@@ -1,41 +1,16 @@
 import { describe, expect } from 'vitest'
-import { APP_SETTINGS, type UserSettings } from '@/config/settings/app'
+import { dataFiles, ExportFile } from '@/contracts/dataFiles'
 import { profile } from '@/contracts/profile'
-import { openScope } from '@/entrypoints/api/database'
-import { profiles } from '@/models/profiles'
 import { person } from '../../plugins/builders/pastWeeks'
+import { OTHER_SETTINGS } from '../../plugins/builders/settings'
 import { it as base } from '../../plugins/it'
 
 /**
- * `others`: another value for each setting, and one without a value here does not pass the type check;
- * `change(settings)`; `refusal(settings)`: the code of it; `settings()`: what the app says of them; `kept()`: what
- * stands in the database, where `store(settings)` writes them as they are, also what nobody may send
+ * `change(settings)`; `refusal(settings)`: the code of it; `settings()`: what the app says of them; `changed()`: those a
+ * file with the data names, which are the ones that are not at their default; `store(settings)`: writes them into the
+ * database as they are, also what nobody may send, and says what the app makes of them
  */
 const it = base
-  .extend('others', {
-    mealSlots: [{ id: 'one', name: 'One meal', from: '11:30' }],
-    dayStartHour: 4,
-    weekStart: 'sunday',
-    glassSmall: 200,
-    glassLarge: 750,
-    ownTargets: { protein: 150 },
-    weekdayKcal: [0, 100, 0, -100, 0, 0, 0],
-    energyModel: { fatPerKg: 1 },
-    nutrientSystem: 'dri',
-    nutrientRefs: { iron: 20 },
-    waterReminders: { enabled: true, from: '08:00', to: '20:00', everyMin: 60 },
-    mealReminders: { lunch: { enabled: true, time: '12:00' } },
-    weighInReminder: { enabled: true, time: '06:30' },
-    offCountry: 'FR',
-    foodSources: { usda: false },
-    allergens: ['milk'],
-    accent: 'iris',
-    today: { order: ['meals'], hidden: ['week'] },
-    overview: { tiles: ['fibre'], more: ['iron'], compact: false },
-    showMicronutrients: ['iron'],
-    onboarded: true,
-    healthSkip: ['weight:2026-12-01'],
-  } satisfies { [Key in keyof UserSettings]: UserSettings[Key] })
   .extend('change', ({ app }) => (settings: object): Promise<unknown> => {
     return app.ask(profile.change, { body: { settings } })
   })
@@ -45,18 +20,16 @@ const it = base
   .extend(
     'settings',
     ({ app }) =>
-      async (): Promise<UserSettings> =>
+      async (): Promise<Record<string, unknown>> =>
         (await app.ask(profile.get, {})).user.settings,
   )
-  .extend(
-    'store',
-    ({ app: _app }) =>
-      (settings: object): Promise<string> =>
-        person({ settings }),
-  )
-  .extend('kept', () => async (): Promise<unknown> => {
-    const rows = await (await openScope()).db.select().from(profiles)
-    return rows.at(0)?.settings
+  .extend('changed', ({ app }) => async (): Promise<unknown> => {
+    const { text } = await app.file(dataFiles.export, {})
+    return ExportFile.parse(JSON.parse(text)).profile.settings
+  })
+  .extend('store', ({ settings }) => async (stored: object): Promise<Record<string, unknown>> => {
+    await person({ settings: stored })
+    return settings()
   })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -64,31 +37,41 @@ const it = base
 describe('change, every setting', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it.for(APP_SETTINGS.keys)(
+  it.for(Object.entries(OTHER_SETTINGS))(
     '%s: changed, kept, and back at its default without a trace',
-    async (key, { others, change, settings, store, kept }) => {
-      const { checks, defaults } = APP_SETTINGS
-      const want = checks[key]?.parse(others[key])
-      expect(want).not.toEqual(defaults[key])
-      await store({})
-      await change({ [key]: others[key] })
-      expect(await settings()).toEqual({ ...defaults, [key]: want })
-      expect(await kept()).toEqual({ [key]: want })
+    async ([key, other], { change, settings, store, changed }) => {
+      const before = await store({})
+      expect(before[key]).not.toEqual(other)
+      await change({ [key]: other })
+      expect(await settings()).toEqual({ ...before, [key]: other })
+      expect(await changed()).toEqual({ [key]: other })
 
-      await change({ [key]: defaults[key] })
-      expect(await kept()).toEqual({})
+      await change({ [key]: before[key] })
+      expect(await settings()).toEqual(before)
+      expect(await changed()).toEqual({})
     },
   )
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it.for(APP_SETTINGS.keys)(
+  it('cards of Today that are not named stand where they stand for somebody new', async ({ change, settings }) => {
+    await change({ today: { order: ['meals'], hidden: ['week'] } })
+    const { today } = await settings()
+    const order = ['week', 'overview', 'activities', 'meals', 'fits', 'drinks', 'note']
+    expect(today).toEqual({ order, hidden: ['week'] })
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for(Object.keys(OTHER_SETTINGS))(
     '%s: something impossible is refused, and falls back when it is stored',
-    async (key, { refusal, settings, store }) => {
-      const { defaults } = APP_SETTINGS
+    async (key, { refusal, store }) => {
+      const defaults = await store({})
       expect(await refusal({ [key]: { not: ['this'] } })).toBe('invalid_input')
-      await store({ onboarded: true, [key]: { not: ['this'] } })
-      expect(await settings()).toEqual({ ...defaults, onboarded: key !== 'onboarded' })
+      expect(await store({ onboarded: true, [key]: { not: ['this'] } })).toEqual({
+        ...defaults,
+        onboarded: key !== 'onboarded',
+      })
     },
   )
 })
@@ -98,12 +81,11 @@ describe('change, every setting', () => {
 describe('change, a setting that cannot be', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('one that nobody knows is refused, and ignored when it is stored', async ({ refusal, settings, store }) => {
-    const { defaults } = APP_SETTINGS
+  it('one that nobody knows is refused, and ignored when it is stored', async ({ refusal, store }) => {
+    const defaults = await store({})
     expect(await refusal({ rings: [] })).toBe('invalid_input')
     expect(await refusal({ foodSources: { gold: true } })).toBe('invalid_input')
-    await store({ rings: [], dayStartHour: 3 })
-    expect(await settings()).toEqual({ ...defaults, dayStartHour: 3 })
+    expect(await store({ rings: [], dayStartHour: 3 })).toEqual({ ...defaults, dayStartHour: 3 })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -136,17 +118,13 @@ describe('change, a setting that cannot be', () => {
 describe('get, a stored setting that is broken in part', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('of a list or a table only the broken part falls back: an allergen is not forgotten', async ({
-    settings,
-    store,
-  }) => {
-    await store({
+  it('of a list or a table only the broken part falls back: an allergen is not forgotten', async ({ store }) => {
+    const { allergens, foodSources, energyModel } = await store({
       allergens: ['milk', 'moonstone'],
       foodSources: { usda: false, atlantis: true, off: 'yes' },
       // floorMale was a setting once
       energyModel: { fatPerKg: 1, floorMale: 1600 },
     })
-    const { allergens, foodSources, energyModel } = await settings()
     expect(allergens).toEqual(['milk'])
     expect(foodSources).toEqual({ usda: false })
     expect(energyModel).toEqual({ fatPerKg: 1 })

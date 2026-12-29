@@ -29,7 +29,10 @@ describe('foods', () => {
   it('says so when a table is missing', async () => {
     installed({})
     const reading = Array.fromAsync(new ShippedTables().foods('usda', 2))
-    await expect(reading).rejects.toMatchObject({ kind: 'http' })
+    await expect(reading).rejects.toMatchObject({
+      kind: 'http',
+      message: 'the food table usda is missing from this app',
+    })
   })
 })
 

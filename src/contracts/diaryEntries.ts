@@ -195,6 +195,16 @@ export const diaryEntries = {
     path: '/api/v1/diary/entries/pack',
     body: PackInput,
     answer: z.object({ entry: Entry }),
-    errors: ['invalid_json', 'invalid_input', 'not_found', 'meal_changed', ...AMOUNT_ERRORS],
+    // no `invalid_amount`: the body holds the amount itself, above 0
+    errors: [
+      'invalid_json',
+      'invalid_input',
+      'not_found',
+      'meal_changed',
+      'needs_density',
+      'no_serving',
+      'serving_basis',
+      'unknown_unit',
+    ],
   }),
 }

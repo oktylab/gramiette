@@ -19,11 +19,16 @@ export function problems(root: string): string[] {
   const shared = list(root, SHARED)
   const own = tests.flatMap((file) => functionsOf(parse(root, file), file))
   const given = shared.flatMap((file) => exportsOf(parse(root, file), file))
-  const users = [...tests, ...shared, ...list(root, 'tests/{sim,plugins/conventions}/*.ts'), 'tests/setup.ts']
+  const users = [
+    ...tests,
+    ...shared,
+    ...list(root, 'tests/{sim,plugins/conventions,plugins/it}/*.ts'),
+    'tests/setup.ts',
+  ]
   return [
     ...namedTwice([...given, ...own]),
     ...own.flatMap((helper) => doesTooMuch(helper)),
-    ...given.flatMap((helper) => usedByOne(root, helper, users)),
+    ...given.flatMap((helper) => unused(root, helper, users)),
   ]
 }
 
@@ -55,7 +60,8 @@ function doesTooMuch({ name, file, line, body }: Helper): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function usedByOne(root: string, { name, file, line }: Helper, users: string[]): string[] {
+// One user is enough: a test file has no place for a helper of its own.
+function unused(root: string, { name, file, line }: Helper, users: string[]): string[] {
   const place = file.slice(file.lastIndexOf('/'), -'.ts'.length)
   const names = (user: string, wanted: (node: ts.Node) => boolean): boolean => nodesOf(parse(root, user)).some(wanted)
   const by = users
@@ -63,9 +69,7 @@ function usedByOne(root: string, { name, file, line }: Helper, users: string[]):
     .filter((user) => names(user, (node) => ts.isStringLiteral(node) && `/${node.text}`.endsWith(place)))
     .filter((user) => names(user, (node) => ts.isIdentifier(node) && node.text === name))
   const isAtHome = nodesOf(parse(root, file)).filter((node) => ts.isIdentifier(node) && node.text === name).length > 1
-  if (by.length > 1 || (by.length === 1 && isAtHome)) return []
-  const [only] = by
-  return [`${file}:${line}: ${only ? `only ${only} uses ${name}: move it there` : `nobody uses ${name}: delete it`}`]
+  return by.length || isAtHome ? [] : [`${file}:${line}: nobody uses ${name}: delete it`]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

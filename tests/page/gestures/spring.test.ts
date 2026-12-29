@@ -22,9 +22,10 @@ describe('springPath', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is quicker the stiffer it is', () => {
-    const frames = (stiffness: number): number => springPath(600, 0, 0, stiffness).length
-    expect(frames(SPRINGS.fast)).toBeLessThan(frames(SPRINGS.normal))
-    expect(frames(SPRINGS.normal)).toBeLessThan(frames(SPRINGS.slow))
+    const kinds = [SPRINGS.fast, SPRINGS.normal, SPRINGS.slow]
+    const [fast = 0, normal = 0, slow = 0] = kinds.map((stiffness) => springPath(600, 0, 0, stiffness).length)
+    expect(fast).toBeLessThan(normal)
+    expect(normal).toBeLessThan(slow)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

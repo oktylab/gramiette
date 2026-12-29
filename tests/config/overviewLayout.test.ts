@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { listedNutrients, MOST, OVERVIEW_TILES, overviewOf, overviewToKeep } from '@/config/overviewLayout'
+import { listedNutrients, OVERVIEW_TILES, overviewOf, overviewToKeep } from '@/config/overviewLayout'
 import { ProfileInput } from '@/contracts/profile'
 import { NUTRIENT_CODES } from '@/domain/nutrients'
 
@@ -22,7 +22,8 @@ describe('overviewOf, what the overview shows beside the calories', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is not what has a card or no place here, and never more than fits', () => {
     expect(overviewOf({ tiles: ['water', 'zinc', 'sugars', null, 'fasting'] }).tiles).toEqual(['sugars'])
-    expect(overviewOf({ tiles: [...OVERVIEW_TILES] }).tiles).toEqual(OVERVIEW_TILES.slice(0, MOST.tiles))
+    // there are five, and four fit
+    expect(overviewOf({ tiles: [...OVERVIEW_TILES] }).tiles).toEqual(['fat', 'fibre', 'sugars', 'saturated_fat'])
   })
 })
 
@@ -52,9 +53,9 @@ describe('listedNutrients, the nutrients in the details', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('end somewhere', () => {
-    expect(NUTRIENT_CODES.length).toBeGreaterThan(MOST.listed + 1)
-    expect(listedNutrients({ more: [...NUTRIENT_CODES] }, [])).toHaveLength(MOST.listed)
+  it('end after 30', () => {
+    expect(NUTRIENT_CODES.length).toBeGreaterThan(31)
+    expect(listedNutrients({ more: [...NUTRIENT_CODES] }, [])).toHaveLength(30)
   })
 })
 

@@ -1,13 +1,11 @@
 import { describe, expect } from 'vitest'
+import { foods } from '@/contracts/foods'
 import { recentSearches } from '@/contracts/recentSearches'
-import { RecentSearchService } from '@/services/foods/RecentSearchService'
 import { it as base } from '../../plugins/it'
-import { owner } from '../../plugins/person'
 
 /** `search(...words)`: the person searches for each of them, one after the other */
-const it = base.extend('search', ({ app: _app }) => async (...all: string[]) => {
-  const { scope, user } = await owner()
-  for (const words of all) await scope.use(RecentSearchService).save(user.id, words)
+const it = base.extend('search', ({ app }) => async (...all: string[]) => {
+  for (const q of all) await app.ask(foods.list, { query: { q, remember: '1' } })
 })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

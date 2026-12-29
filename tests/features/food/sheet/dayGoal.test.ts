@@ -2,7 +2,7 @@ import { describe, expect } from 'vitest'
 import { nutrients } from '@/contracts/nutrients'
 import { addDays } from '@/domain/days'
 import { dayGoal } from '@/features/food/sheet/dayGoal'
-import { END, MAN } from '../../../plugins/builders/nutrientDays'
+import { END, MAN_PROFILE } from '../../../plugins/builders/nutrientDays'
 import { person, weighed } from '../../../plugins/builders/pastWeeks'
 import { it } from '../../../plugins/it'
 
@@ -12,7 +12,7 @@ describe('dayGoal, what an amount of a food is a share of', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is the need of the Nutrients page, also with heavy work', async ({ app }) => {
-    const id = await person({ ...MAN, heightCm: 180, everyday: 'heavy', trainingDays: 5 })
+    const id = await person({ ...MAN_PROFILE, heightCm: 180, everyday: 'heavy', trainingDays: 5 })
     await weighed(id, '2026-10-01', 90)
     const { needs } = await app.ask(nutrients.needs, { query: { date: END } })
     const { items } = await app.ask(nutrients.report, { query: { from: addDays(END, -6), to: END } })

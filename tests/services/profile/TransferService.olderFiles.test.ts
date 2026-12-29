@@ -17,7 +17,8 @@ import { it as base } from '../../plugins/it'
 
 /**
  * `file`: one of version 1, as 1.0.0 wrote it. Those of the versions before it had less, or parts that are gone since:
- * `takeIn(then)` imports it with those parts; `date`, and `at`: a moment of it; `id(n)`: an id for a row
+ * `takeIn(then)` imports it with those parts; `early`: it with all that an app with the AI, imports, plans and fasting
+ * kept; `date`, and `at`: a moment of it; `id(n)`: an id for a row
  */
 const it = base
   .extend('date', '2026-12-07')
@@ -29,6 +30,32 @@ const it = base
         `00000000-0000-4000-8000-00000000000${n}`,
   )
   .extend('file', () => FirstExportFile.parse(fileOf1))
+  .extend('early', ({ at, id, file }) => ({
+    ...file,
+    profile: {
+      ...file.profile,
+      settings: {
+        ...z.looseObject({}).parse(file.profile.settings),
+        dayStartHour: 3,
+        aiPhotoConsent: true,
+        planDays: 30,
+        fasting: { enabled: true, goalHours: 16 },
+        today: { order: ['fasting', 'meals', 'overview'], hidden: ['week'] },
+        energyModel: { palSitting: 1.55, checkInEvery: 14 },
+      },
+    },
+    diaryEntries: file.diaryEntries.map((entry) => ({
+      ...entry,
+      sourceKind: entry.name === 'My bread' ? 'ai_photo' : 'import',
+      importId: id(4),
+      aiAnalysisId: id(5),
+    })),
+    bodyWeights: file.bodyWeights.map((weight) => ({ ...weight, importId: id(4) })),
+    userImports: [{ id: id(4), app: 'cronometer', fileNames: [], stats: {}, createdAt: at }],
+    aiAnalyses: [{ id: id(5), provider: 'anthropic', model: 'x', status: 'confirmed', createdAt: at }],
+    mealPlan: [{ id: id(6), savedMealId: id(3), foodId: null, mealSlot: 'breakfast', days: [1], position: 0 }],
+    fasts: [{ id: id(7), startedAt: at, endedAt: null, goalHours: 16 }],
+  }))
   .extend('takeIn', ({ app, file }) => (then: object): Promise<unknown> => {
     return app.ask(dataFiles.import, { body: { ...file, ...then } })
   })
@@ -55,37 +82,19 @@ describe('import, of a file from an earlier version', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('that had the AI, imports, plans and fasting', async ({ app, date, at, id, file, takeIn }) => {
-    const entries = file.diaryEntries.map((entry) => ({
-      ...entry,
-      sourceKind: entry.name === 'My bread' ? 'ai_photo' : 'import',
-      importId: id(4),
-      aiAnalysisId: id(5),
-    }))
-    const settings = {
-      ...z.looseObject({}).parse(file.profile.settings),
-      dayStartHour: 3,
-      aiPhotoConsent: true,
-      planDays: 30,
-      fasting: { enabled: true, goalHours: 16 },
-      today: { order: ['fasting', 'meals', 'overview'], hidden: ['week'] },
-      energyModel: { palSitting: 1.55, checkInEvery: 14 },
-    }
-    await takeIn({
-      profile: { ...file.profile, settings },
-      diaryEntries: entries,
-      bodyWeights: file.bodyWeights.map((weight) => ({ ...weight, importId: id(4) })),
-      userImports: [{ id: id(4), app: 'cronometer', fileNames: [], stats: {}, createdAt: at }],
-      aiAnalyses: [{ id: id(5), provider: 'anthropic', model: 'x', status: 'confirmed', createdAt: at }],
-      mealPlan: [{ id: id(6), savedMealId: id(3), foodId: null, mealSlot: 'breakfast', days: [1], position: 0 }],
-      fasts: [{ id: id(7), startedAt: at, endedAt: null, goalHours: 16 }],
-    })
-
+  it('that had the AI, plans and fasting in its settings', async ({ app, early }) => {
+    await app.ask(dataFiles.import, { body: early })
     const { user } = await app.ask(profile.get, {})
     expect(user.settings).toMatchObject({ dayStartHour: 3, energyModel: { checkInEvery: 14 } })
     for (const gone of ['aiPhotoConsent', 'planDays', 'fasting']) expect(user.settings).not.toHaveProperty(gone)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('that had entries of the AI and of imports', async ({ app, date, early }) => {
+    await app.ask(dataFiles.import, { body: early })
     const { meals, totals } = await app.ask(diary.day, { params: { date } })
-    const kinds = meals.flatMap(({ entries: eaten }) => eaten.map(({ sourceKind }) => sourceKind))
+    const kinds = meals.flatMap(({ entries }) => entries.map(({ sourceKind }) => sourceKind))
     expect(kinds.sort()).toEqual(['ai_photo', 'import', 'import', 'import', 'import', 'import'])
     expect(totals.count).toBe(6)
     const { items } = await app.ask(readings.list, { query: { from: date, to: date, kind: 'weight' } })
@@ -150,10 +159,11 @@ describe('import, of a file from an earlier version', () => {
   it('is the same data once it was written again', async ({ app }) => {
     await app.ask(dataFiles.import, { body: fileOf1 })
     const again = ExportFile.parse(JSON.parse((await app.file(dataFiles.export, {})).text))
-    const before = await app.ask(recipes.list, {})
+    const { items } = await app.ask(recipes.list, {})
+    expect(items.map(({ name }) => name).sort()).toEqual(['Bowl', 'Granola', 'Lunch out', 'Mornings'])
     await app.ask(profile.erase, {})
     await app.ask(dataFiles.import, { body: again })
     expect(again.version).toBe(2)
-    expect(await app.ask(recipes.list, {})).toEqual(before)
+    expect(await app.ask(recipes.list, {})).toEqual({ items })
   })
 })

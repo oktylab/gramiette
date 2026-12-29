@@ -1,6 +1,7 @@
 {
   "tests/entrypoints/worker/PhoneDatabase.test.ts": "Postgres is replaced by one that finds its extension",
   "tests/entrypoints/worker/worker.backup.test.ts": "Postgres is replaced by one that finds its extension",
+  "tests/entrypoints/worker/SafeOpfsFS.pool.test.ts": "it opens databases of its own on a disk that breaks",
   "tests/entrypoints/worker/SafeOpfsFS.test.ts": "it opens databases of its own on a disk that breaks",
   "tests/page/api/request.test.ts": "the engine is started, which happens once and is remembered",
   "tests/page/native/autoBackup.test.ts": "the engine is started, which happens once and is remembered",

@@ -117,13 +117,21 @@ describe('recipeDraft, a recipe being written', () => {
 describe('draftOfCopy, where a new recipe starts from', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('a copy has a name of its own and lines of its own, and the name stays inside the limit', ({ ragu }) => {
+  it('a copy has a name of its own and lines of its own, and the name stays inside the limit', ({
+    beef,
+    tomato,
+    ragu,
+  }) => {
     const recipe = ragu()
     const copy = draftOfCopy(recipe, translator('en'))
     expect(copy.name).not.toBe(recipe.name)
     expect(copy.name).toContain('Sunday ragu')
-    expect(copy.lines.map(({ key }) => key)).not.toEqual(draftOf(recipe).lines.map(({ key }) => key))
-    expect(draftInput(copy)?.ingredients).toEqual(draftInput(draftOf(recipe))?.ingredients)
+    const taken = draftOf(recipe).lines.map(({ key }) => key)
+    expect(copy.lines.filter(({ key }) => taken.includes(key))).toEqual([])
+    expect(draftInput(copy)?.ingredients).toEqual([
+      { foodId: 'beef', kept: beef.snapshot, amount: 300, unit: 'g' },
+      { foodId: 'tomato', kept: tomato.snapshot, amount: 200, unit: 'g' },
+    ])
     const long = draftOfCopy(ragu({ name: '🍝'.repeat(60) }), translator('en')).name
     expect(long.length).toBeLessThanOrEqual(120)
     expect(long).toBe(long.toWellFormed())

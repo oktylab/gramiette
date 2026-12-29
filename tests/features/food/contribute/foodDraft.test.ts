@@ -10,10 +10,27 @@ import {
 } from '@/features/food/contribute/foodDraft'
 import { listedFood } from '../../../plugins/builders/listedFoods'
 
-/** `grams`, `cup`: portions a stored food has */
+/** `grams`, `cup`: portions a stored food has; `egg`: a food with all that the form does not show */
 const it = base
   .extend('grams', { id: 'p1', label: '1 slice', quantity: 30, unit: 'g' as const })
   .extend('cup', { id: 'p2', label: '1 cup', quantity: 240, unit: 'ml' as const })
+  .extend(
+    'egg',
+    listedFood({
+      name: 'Egg',
+      category: 'eggs',
+      nutrients: { energy: 143, protein: 12.6, vitamin_d: 2 },
+      nutrientFlags: { vitamin_d: 'estimated' },
+      density: 1.03,
+      servings: [
+        { id: 'p1', label: '1 large', quantity: 50, unit: 'g' },
+        { id: 'p2', label: '1 medium', quantity: 44, unit: 'g' },
+        { id: 'p3', label: '1 cup', quantity: 240, unit: 'ml' },
+      ],
+      defaultServingId: 'p2',
+      ingredientsText: 'egg',
+    }),
+  )
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -108,6 +125,29 @@ describe('draftOf, from a stored food', () => {
     const drink = draftOf(listedFood({ servings: [cup] }), false)
     expect(drink.portion.size).toBeNull()
     expect(toInput(drink, false, 'portion').servings).toEqual([cup])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('sends all that it does not show of a food as it was, the usual portion first', ({ egg }) => {
+    expect(toInput(draftOf(egg, false), false, 'portion')).toEqual({
+      name: 'Egg',
+      brand: null,
+      barcode: null,
+      imageUrl: null,
+      category: 'eggs',
+      basisUnit: 'g',
+      nutrients: { energy: 143, protein: 12.6, vitamin_d: 2 },
+      nutrientFlags: { vitamin_d: 'estimated' },
+      density: 1.03,
+      servings: [
+        { id: 'p2', label: '1 medium', quantity: 44, unit: 'g' },
+        { id: 'p1', label: '1 large', quantity: 50, unit: 'g' },
+        { id: 'p3', label: '1 cup', quantity: 240, unit: 'ml' },
+      ],
+      packageQuantity: null,
+      ingredientsText: 'egg',
+    })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

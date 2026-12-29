@@ -2,7 +2,6 @@ import { describe, expect, vi } from 'vitest'
 import { type GoalInput, goals } from '@/contracts/goals'
 import { readings } from '@/contracts/readings'
 import { addDays } from '@/domain/days'
-import { NO_OWN_PACE } from '@/domain/goals'
 import { it as base } from '../../plugins/it'
 
 /** `today`: the day it is, on the clock too; `save(body)`: the goal that runs after it */
@@ -120,15 +119,20 @@ describe('save, a pace of the person', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is a weight a week, a day to be there or an energy, and the last one counts', async ({ save }) => {
-    expect(await save({ kgPerWeek: -0.4 })).toMatchObject({ ...NO_OWN_PACE, kgPerWeek: -0.4 })
+    expect(await save({ kgPerWeek: -0.4 })).toMatchObject({ kgPerWeek: -0.4, reachOn: null, kcalPerDay: null })
     expect(await save({ kgPerWeek: -0.7, reachOn: '2027-04-01' })).toMatchObject({
       kgPerWeek: -0.7,
       reachOn: '2027-04-01',
       kcalPerDay: null,
     })
-    expect(await save({ kcalPerDay: 1750 })).toMatchObject({ ...NO_OWN_PACE, kcalPerDay: 1750 })
-    expect(await save({ pace: 'easy', pctPerWeek: -0.25 })).toMatchObject({ ...NO_OWN_PACE, pace: 'easy' })
-    expect(await save({})).toMatchObject({ ...NO_OWN_PACE, pace: null })
+    expect(await save({ kcalPerDay: 1750 })).toMatchObject({ kgPerWeek: null, reachOn: null, kcalPerDay: 1750 })
+    expect(await save({ pace: 'easy', pctPerWeek: -0.25 })).toMatchObject({
+      pace: 'easy',
+      kgPerWeek: null,
+      reachOn: null,
+      kcalPerDay: null,
+    })
+    expect(await save({})).toMatchObject({ pace: null, kgPerWeek: null, reachOn: null, kcalPerDay: null })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

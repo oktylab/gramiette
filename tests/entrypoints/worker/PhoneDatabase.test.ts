@@ -5,8 +5,7 @@ import { ProfileService } from '@/services/profile/ProfileService'
 import { record } from '../../plugins/builders/foods'
 import { network } from '../../plugins/stubs/network'
 import { emptyStorage, type PhoneStorage, stubStorage } from '../../plugins/stubs/phoneStorage'
-import { addTo } from '../../plugins/rawRows'
-import { packed, shippedWith } from '../../plugins/packedDatabase'
+import { olderBackup, packed, shippedWith } from '../../plugins/packedDatabase'
 import { scopeOn } from '../../plugins/scopeOn'
 
 vi.mock('@electric-sql/pglite', async () => (await import('../../plugins/stubs/pgliteWithSearch')).pgliteWithSearch())
@@ -64,25 +63,30 @@ describe('restore', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The conversion is not SQL: it runs after the file was opened.
-  it('keeps the burn of a file whose person started from the DRI', async ({ hers }) => {
+  it('keeps the burn of a file whose person started from the DRI, and converts it only once', async ({
+    hers,
+    start,
+  }) => {
     vi.setSystemTime('2026-12-28')
-    const id = '00000000-0000-4000-8000-000000000001'
-    const file = await packed(async (pg) => {
-      const add = addTo(pg)
-      const facts = { sex: 'male', birth_year: 1990, height_cm: 175, everyday: 'sitting', training_days: 0 }
-      await add('profiles', { id, ...facts, settings: { energyModel: { startFrom: 'dri2023' } } })
-      await add('body_readings', { user_id: id, date: '2026-12-01', kind: 'weight', value: 70 })
-      const oats = { source: 'usda', source_id: '1', name: 'Oats', basis_unit: 'g', search_text: 'oats' }
-      await add('foods', { ...oats, nutrients: {}, license: '', attribution: '' })
-    })
-    const { db, close } = await hers.database.restore(file)
+    const { db, close } = await hers.database.restore(await olderBackup())
     const [person] = await db.select().from(profiles)
-    await close()
     const age = 36
     // what the DRI says for a man who sits, over the whole kcal Mifflin says for him at rest
     const factor = (753.07 - 10.83 * age + 6.5 * 175 + 14.1 * 70) / Math.round(700 + 1093.75 - 5 * age + 5)
     expect(person?.activityFactor).toBeCloseTo(factor, 4)
-    expect(person?.settings).toEqual({})
+    // 2 x 300 over 5 days
+    expect(person?.settings).toEqual({ weekdayKcal: [-120, -120, 300, -120, -120, -120, 300] })
+
+    // what the person takes away after that stays away
+    const taken = { activityFactor: null, settings: { weekdayKcal: null } }
+    await scopeOn(db)
+      .use(ProfileService)
+      .change(person?.id ?? '', taken)
+    await close()
+    const again = await start(hers.phone.copy()).open()
+    const [after] = await again.db.select().from(profiles)
+    await again.close()
+    expect([after?.activityFactor, after?.settings]).toEqual([null, {}])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

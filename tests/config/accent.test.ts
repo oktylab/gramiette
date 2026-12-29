@@ -1,9 +1,6 @@
-import { describe, expect, it, vi } from 'vitest'
-import { ACCENT_IDS, ACCENT_STORAGE_KEY, accentId, ACCENTS, DEFAULT_ACCENT } from '@/config/accent'
-import { applyAccent } from '@/page/app/appearance'
+import { describe, expect, it } from 'vitest'
+import { ACCENT_IDS, accentId, ACCENTS } from '@/config/accent'
 import { contrast, css, dark, hex, light, lightAuto, over, token } from '../plugins/stylesheet'
-
-type Shades = (typeof ACCENTS)[typeof DEFAULT_ACCENT]['dark']
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -21,28 +18,6 @@ describe('accentId, an accent from the profile', () => {
       expect(accentId(stored)).toBe('ink')
     },
   )
-})
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('applyAccent, the page', () => {
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('carries the accent as an attribute, the first one as none, and the phone remembers it', () => {
-    const page = new Map<string, string>()
-    const phone = new Map<string, string>()
-    const documentElement = {
-      setAttribute: (name: string, value: string) => page.set(name, value),
-      removeAttribute: (name: string) => page.delete(name),
-    }
-    vi.stubGlobal('document', { documentElement })
-    vi.stubGlobal('localStorage', { setItem: (key: string, value: string) => phone.set(key, value) })
-
-    applyAccent('orchid')
-    expect([page.get('data-accent'), phone.get(ACCENT_STORAGE_KEY)]).toEqual(['orchid', 'orchid'])
-    applyAccent('turquoise')
-    expect([page.has('data-accent'), phone.get(ACCENT_STORAGE_KEY)]).toEqual([false, 'ink'])
-  })
 })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -73,33 +48,51 @@ describe.each(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('the stylesheet', () => {
+describe('the stylesheet and the list of accents', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each([
-    ['dark', dark, ACCENTS.ink.dark],
-    ['light', light, ACCENTS.ink.light],
-    ['light because the phone is', lightAuto, ACCENTS.ink.light],
-  ])('has the first accent where the page is %s', (_, block, shades) => {
-    const names = ['--acc', '--acc-2', '--on-acc', '--acc-ink']
-    expect(names.map((name) => token(block, name))).toEqual([shades.fill, shades.pressed, shades.onFill, shades.words])
+    // dark, then light, each as fill, pressed, on the fill and words
+    ['ink', '#f4f4f5 #d2d2d6 #0b0b0c #f4f4f5', '#0f0f10 #34343a #ffffff #0f0f10'],
+    ['iris', '#bebdf7 #a5a4e0 #0b0b0c #cbcaf9', '#48408b #393272 #ffffff #48408b'],
+    ['orchid', '#eb9dbb #d088a5 #0b0b0c #f0b3ca', '#7c3b77 #632e5f #ffffff #7c3b77'],
+  ] as const)('the list has the colours of %s', (id, onDark, onLight) => {
+    const { dark: night, light: day } = ACCENTS[id]
+    expect([night.fill, night.pressed, night.onFill, night.words]).toEqual(onDark.split(' '))
+    expect([day.fill, day.pressed, day.onFill, day.words]).toEqual(onLight.split(' '))
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('has the same colours as here for the others, in each of the three cases', () => {
-    const others = ACCENT_IDS.filter((id) => id !== DEFAULT_ACCENT)
-    const rule = (page: string, id: string, { fill, pressed, onFill, words }: Shades): string =>
-      `:root${page}[data-accent="${id}"]{--acc:${fill};--acc-2:${pressed};--on-acc:${onFill};--acc-ink:${words};}`
-    const onLight = (page: string): string => others.map((id) => rule(page, id, ACCENTS[id].light)).join('')
-    const automatic = onLight(':not([data-theme="dark"]):not([data-theme="light"])')
-    const expected = [
-      ...others.map((id) => rule('', id, ACCENTS[id].dark)),
-      onLight('[data-theme="light"]'),
-      `@media(prefers-color-scheme:light){${automatic}}`,
-    ].join('')
+  it.each([
+    ['dark', dark, '#f4f4f5 #d2d2d6 #0b0b0c #f4f4f5'],
+    ['light', light, '#0f0f10 #34343a #ffffff #0f0f10'],
+    ['light because the phone is', lightAuto, '#0f0f10 #34343a #ffffff #0f0f10'],
+  ])('the stylesheet has the first accent where the page is %s', (_, block, colours) => {
+    const names = ['--acc', '--acc-2', '--on-acc', '--acc-ink']
+    expect(names.map((name) => token(block, name))).toEqual(colours.split(' '))
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('the stylesheet has the same colours for the others, in each of the three cases', () => {
+    expect(ACCENT_IDS).toEqual(['ink', 'iris', 'orchid'])
+    const automatic = ':root:not([data-theme="dark"]):not([data-theme="light"])'
+    const irisLight = '{--acc:#48408b;--acc-2:#393272;--on-acc:#ffffff;--acc-ink:#48408b;}'
+    const orchidLight = '{--acc:#7c3b77;--acc-2:#632e5f;--on-acc:#ffffff;--acc-ink:#7c3b77;}'
     const [, block = ''] = /\/\* accents:start.*?\*\/(.*?)\/\* accents:end \*\//s.exec(css) ?? []
-    expect(block.replace(/\s+/g, '').replaceAll("'", '"')).toBe(expected)
+    expect(block.replace(/\s+/g, '').replaceAll("'", '"')).toBe(
+      [
+        ':root[data-accent="iris"]{--acc:#bebdf7;--acc-2:#a5a4e0;--on-acc:#0b0b0c;--acc-ink:#cbcaf9;}',
+        ':root[data-accent="orchid"]{--acc:#eb9dbb;--acc-2:#d088a5;--on-acc:#0b0b0c;--acc-ink:#f0b3ca;}',
+        `:root[data-theme="light"][data-accent="iris"]${irisLight}`,
+        `:root[data-theme="light"][data-accent="orchid"]${orchidLight}`,
+        '@media(prefers-color-scheme:light){',
+        `${automatic}[data-accent="iris"]${irisLight}`,
+        `${automatic}[data-accent="orchid"]${orchidLight}`,
+        '}',
+      ].join(''),
+    )
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

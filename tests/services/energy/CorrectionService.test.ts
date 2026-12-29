@@ -6,7 +6,6 @@ import { targets } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
 import { NO_OWN_PACE } from '@/domain/goals'
 import type { MacroTargets, TargetSource } from '@/domain/targets'
-import { goalWith, paceTowards } from '@/rules/energy/ownPace'
 import { energyToday, heavyWorker, TODAY } from '../../plugins/builders/pastWeeks'
 import { it as base } from '../../plugins/it'
 
@@ -92,19 +91,20 @@ describe('correct, a target that follows', () => {
     // 7194 / 7 / 0.76 = 1352 less than 2970
     expect(await energyToday(app)).toMatchObject({ current: { energy: 1620 }, goal: { kgPerWeek: -1 } })
 
-    const normal = goalWith('normal', { kind: 'lose', targetKg: 80 }, 95, 'metric')
+    const custom = { kind: 'lose', pctPerWeek: -0.5, targetKg: 80, pace: 'custom' } as const
+    // 15 kg in 20 weeks are 0.75 a week
     const day = addDays(TODAY, 140)
-    await app.ask(goals.save, { query, body: { ...normal, pace: 'custom', ...paceTowards(day, -15, TODAY) } })
+    await app.ask(goals.save, { query, body: { ...custom, kgPerWeek: -0.75, reachOn: day } })
     await save((await energyToday(app)).planned, 'plan')
     await correct({ everyday: 'heavy' })
-    // 15 kg in 20 weeks are 0.75 a week: 1014 less than 3762
+    // 1014 less than 3762
     expect(await energyToday(app)).toMatchObject({
       current: { energy: 2750 },
       goal: { reachOn: day },
       forecast: { date: day },
     })
 
-    await app.ask(goals.save, { query, body: { ...normal, pace: 'custom', ...NO_OWN_PACE, kcalPerDay: 2400 } })
+    await app.ask(goals.save, { query, body: { ...custom, kcalPerDay: 2400 } })
     await save((await energyToday(app)).planned, 'plan')
     const early = (await energyToday(app)).forecast.date
     expect((await correct({ everyday: 'sitting' }))?.to[0]?.targets.energy ?? 2400).toBe(2400)
@@ -122,14 +122,14 @@ describe('correct, a target that follows', () => {
     undo,
   }) => {
     await heavyWorker(app)
-    await app.ask(breaks.start, { query, body: { days: 7 } })
+    const { break: week } = await app.ask(breaks.start, { query, body: { days: 7 } })
     const target = await correct({ everyday: 'sitting' })
     expect(target?.to).toHaveLength(2)
-    expect(await energyToday(app)).toMatchObject({ current: { energy: 2970 }, break: { until: addDays(TODAY, 6) } })
+    expect(await energyToday(app)).toMatchObject({ current: { energy: 2970 }, break: week })
     const { base } = await app.ask(targets.get, { query: { date: addDays(TODAY, 7) } })
     expect(base?.energy).toBe(2330)
     assert(target, 'nothing to correct')
     await undo({ everyday: 'heavy' }, target)
-    expect(await energyToday(app)).toMatchObject({ current: { energy: 3760 }, break: { until: addDays(TODAY, 6) } })
+    expect(await energyToday(app)).toMatchObject({ current: { energy: 3760 }, break: week })
   })
 })

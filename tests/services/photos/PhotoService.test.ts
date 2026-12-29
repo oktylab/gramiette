@@ -1,15 +1,13 @@
-import { sql } from 'drizzle-orm'
-import { describe, expect } from 'vitest'
-import { entryAgain } from '@/components/food/entryAgain'
+import { describe, expect, vi } from 'vitest'
 import { diary, type DayEntry } from '@/contracts/diary'
 import { diaryEntries, type Entry } from '@/contracts/diaryEntries'
 import { foods, type Food } from '@/contracts/foods'
 import { photos } from '@/contracts/photos'
 import { recipes } from '@/contracts/recipes'
+import { sources } from '@/contracts/sources'
 import type { Sent } from '@/core/endpoint'
-import { openScope } from '@/entrypoints/api/database'
-import { PhotoService } from '@/services/photos/PhotoService'
 import { it as base } from '../../plugins/it'
+import { installed } from '../../plugins/shippedTables'
 
 /**
  * `date`; `jpeg`: the data of a photo; `address()`: saves it and gives what names it, as 'photo:…';
@@ -126,6 +124,7 @@ describe('diaryEntries, with a photo', () => {
   it('stays with a quick entry that is copied, and with one that is deleted and comes back', async ({
     app,
     address,
+    log,
     quick,
     lunch,
   }) => {
@@ -133,7 +132,9 @@ describe('diaryEntries, with a photo', () => {
     const entry = await quick(imageUrl)
     await app.ask(diaryEntries.duplicate, { params: { id: entry.id }, body: { date: '2026-10-02' } })
     await app.ask(diaryEntries.remove, { params: { id: entry.id } })
-    await app.ask(diaryEntries.add, { body: entryAgain(entry) })
+    const { source, basisUnit, nutrients } = entry.snapshot
+    const again = { name: 'Canteen', source, basisUnit, nutrients, imageUrl }
+    await log({ sourceKind: 'copy', kept: entry.snapshot, snapshot: again })
     expect((await lunch()).map((one) => one.imageUrl)).toEqual([imageUrl])
     expect((await lunch('2026-10-02')).map((one) => one.imageUrl)).toEqual([imageUrl])
   })
@@ -141,17 +142,14 @@ describe('diaryEntries, with a photo', () => {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('removeUnused', () => {
+describe('removeUnused, at a start of the app', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('goes once nothing names it, a day after it was taken', async ({ app, address, isThere, makeFood, quick }) => {
-    const [ofFood, ofDeleted, ofEntry, ofMeal, ofNothing] = [
-      await address(),
-      await address(),
-      await address(),
-      await address(),
-      await address(),
-    ]
+    installed({})
+    vi.setSystemTime('2026-10-01T12:00:00Z')
+    const [ofFood, ofDeleted, ofEntry, ofMeal] = [await address(), await address(), await address(), await address()]
+    const ofNothing = await address()
     await makeFood(ofFood)
     await app.ask(foods.remove, { params: { id: (await makeFood(ofDeleted)).id } })
     await quick(ofEntry)
@@ -159,13 +157,12 @@ describe('removeUnused', () => {
     await app.ask(recipes.saveEaten, { body: { name: 'Canteen', entryIds: [id] } })
     await app.ask(diaryEntries.remove, { params: { id } })
 
-    const scope = await openScope()
-    await scope.use(PhotoService).removeUnused()
+    vi.setSystemTime('2026-10-02T11:59:00Z')
+    await app.ask(sources.bring, {})
     expect(await isThere(ofNothing)).toBe(true)
 
-    // as if every photo was taken two days ago
-    await scope.db.execute(sql`update photos set created_at = created_at - interval '2 days'`)
-    await scope.use(PhotoService).removeUnused()
+    vi.setSystemTime('2026-10-02T12:01:00Z')
+    await app.ask(sources.bring, {})
     // a deleted food can still be brought back
     for (const named of [ofFood, ofDeleted, ofEntry, ofMeal]) expect(await isThere(named)).toBe(true)
     expect(await isThere(ofNothing)).toBe(false)

@@ -6,6 +6,8 @@ import { network } from './stubs/network'
 
 export type ShippedTables = Partial<Record<FoodTableId, [version: string, NormalizedFood[]]>>
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The app as it is installed: these tables in these versions. The answer grows with the files that are read.
 export function installed(tables: ShippedTables): string[] {
   const read: string[] = []
@@ -21,4 +23,13 @@ export function installed(tables: ShippedTables): string[] {
     },
   })
   return read
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The same with one table, whose file stops coming half way.
+export function stalled(table: FoodTableId, foods: NormalizedFood[]): void {
+  const file = gzipSync(linesOf(foods).join('\n'))
+  const half = new ReadableStream({ start: (coming) => coming.enqueue(file.subarray(0, file.length / 2)) })
+  network({ 'catalogue.json': { body: { [table]: '1' } }, '.bundle': () => new Response(half) })
 }

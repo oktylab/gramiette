@@ -13,8 +13,8 @@ describe('withNews, products on the phone and what was just told of them', () =>
     const { last: _, ...told } = listedFood({ id: 'old', countries: ['US'] })
 
     expect(withNews(here, [told])).toEqual([
-      foodItem(listedFood({ id: 'old', last, countries: ['US'] })),
-      foodItem(listedFood({ id: 'other' })),
+      { kind: 'food', food: listedFood({ id: 'old', last, countries: ['US'] }) },
+      { kind: 'food', food: listedFood({ id: 'other' }) },
     ])
   })
 

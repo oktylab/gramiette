@@ -10,7 +10,7 @@ const OPEN_FROM_PX = 40
 const FLING = 500
 const RESISTANCE = 0.35
 // How far a row gives toward a side that has no action.
-export const BAND = 14
+const BAND = 14
 // As shares of the row's width: let go beyond `held` and it acts, thrown beyond `flung` too.
 const ACTS_AT = { delete: { held: 0.6, flung: 0.4 }, copy: { held: 0.4, flung: 0.25 } }
 

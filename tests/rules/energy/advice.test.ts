@@ -1,63 +1,10 @@
-// The check-in's verdict, and the notes that come with it.
-import { describe, expect, it as base } from 'vitest'
-import { DEFAULT_ENERGY_CONFIG as C } from '@/config/settings/energy'
-import { type Advice, advise, type Situation } from '@/rules/energy/advice'
-import { believableBurn } from '@/rules/energy/believable'
+// The check-in's verdict.
+import { describe, expect } from 'vitest'
+import type { Situation } from '@/rules/energy/advice'
 import type { Person } from '@/rules/energy/burn'
-import { planEnergy } from '@/rules/energy/plan'
-import { eatsTooLittle } from '@/rules/energy/lowEnergy'
-import type { ModelResult } from '@/rules/energy/model'
-import { proposeFor } from '@/rules/energy/propose'
-import { MAN, MEASURED_MAN } from '../../plugins/builders/bodies'
+import { MEASURED_MAN } from '../../plugins/builders/bodies'
 import { paceOf } from '../../plugins/builders/energy'
-
-/**
- * `ask(estimate, current, more)`: the check-in of a man of 80 kg after 60 days, on `current` kcal, with an estimate that
- * says he loses 0.4 kg a week; `short`: a burn of 1800, for which 0.4 kg a week would mean 1286, the share limit 1260 and
- * the floor for men 1500; `lean`: 63 kg lean, with 103 kcal of training a day; `eats(person, kcal, days)`: is it too little
- */
-const it = base
-  .extend(
-    'ask',
-    () =>
-      (estimate: Partial<ModelResult>, current: number, more: Partial<Situation> = {}): Advice =>
-        advise({
-          model: {
-            points: [],
-            burn: 2480,
-            burnSd: 120,
-            maintenance: 2600,
-            certainty: 0.7,
-            tissueKg: 80,
-            trendKg: 79.6,
-            waterKg: -0.4,
-            hiddenKg: 0,
-            hiddenSd: 0.4,
-            hiddenSure: false,
-            trendKgPerWeek: -0.4,
-            waterSd: 0.5,
-            kgPerWeek: -0.4,
-            kgPerWeekSd: 0.1,
-            scaleKgPerWeek: -0.4,
-            basis: { days: 21, loggedDays: 19, weighIns: 18, waists: 0, meanIntake: 2100 },
-            ...estimate,
-          },
-          pace: paceOf(),
-          body: MEASURED_MAN,
-          current,
-          phaseDays: 60,
-          cfg: C,
-          ...more,
-        }),
-  )
-  .extend('short', { burn: 1700, maintenance: 1800, burnSd: 150 })
-  .extend('lean', (): Person => ({ ...MAN, weightKg: 70, trainingDays: 3, measured: { bodyFatPct: 10 } }))
-  .extend(
-    'eats',
-    () =>
-      (person: Person, kcal: number, days = 12): boolean =>
-        eatsTooLittle(person, { kcal, days }, C),
-  )
+import { it } from '../../plugins/it/advice'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -135,7 +82,7 @@ describe('advise, the verdict', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('takes the loss that a limit allows for as planned, and sees no water behind it', ({ ask }) => {
     // 0.6 kg a week would mean 1800 - 771 = 1029 kcal; the floor leaves 1500, a gap of 300 x 0.76 x 7 / 6832 = 0.23 kg
-    const older = { pace: paceOf({ kgPerWeek: -0.6 }) }
+    const older: Partial<Situation> = { pace: paceOf({ kgPerWeek: -0.6 }) }
     const lost = {
       burn: 1700,
       maintenance: 1800,
@@ -155,7 +102,7 @@ describe('advise, the verdict', () => {
     ask,
   }) => {
     // 1.6 x 0.6 is 0.96 kg a week, 1 % of 80 kg is 0.8
-    const older = { pace: paceOf({ kgPerWeek: -0.6 }) }
+    const older: Partial<Situation> = { pace: paceOf({ kgPerWeek: -0.6 }) }
     const fast = { burn: 1700, maintenance: 1800, trendKgPerWeek: -0.9, kgPerWeek: -0.9 }
     expect(ask(fast, 1400, older).verdict).toBe('tooFast')
     expect(ask({ ...fast, trendKgPerWeek: -0.7 }, 1400, older).verdict).toBe('eatMore')
@@ -213,162 +160,5 @@ describe('advise, the verdict', () => {
       verdict: 'onTrack',
       energy: 1400,
     })
-  })
-})
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('proposeFor, one proposal and one reason', () => {
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('the plan is held at the floor, the check-in goes there in steps, and says which of the two it is', ({
-    ask,
-    short,
-  }) => {
-    const a = ask(short, 2100)
-    expect(a.plan).toMatchObject({ kcal: 1500, limit: 'floor' })
-    expect(a).toMatchObject({ energy: 1620, because: 'step', held: 120 }) // 2100 - 0.8 × 600
-    expect(ask(short, 1510)).toMatchObject({ energy: 1510, because: 'limit' })
-    expect(proposeFor(a.plan, a, MEASURED_MAN, C)).toEqual({ energy: 1620, because: 'step' })
-    expect(proposeFor(planEnergy(1800, -0.2, MEASURED_MAN, C), a, MEASURED_MAN, C)).toEqual({
-      energy: 1660,
-      because: 'step',
-    }) // 1800 - 257 + 120
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('the check-in goes to a chosen pace in steps, and says which of the two it is', ({ ask, short }) => {
-    const a = ask(short, 2100, { pace: paceOf({ isOwn: true }) })
-    expect(a.plan).toMatchObject({ kcal: 1286, limit: null })
-    expect(a).toMatchObject({ energy: 1450, because: 'step', held: 164 }) // 2100 - 0.8 × 814
-    expect(ask({}, 2090)).toMatchObject({ energy: 2090, because: 'plan' })
-    expect(ask({}, 2100)).toMatchObject({ energy: 2100, because: 'keep', verdict: 'onTrack' })
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('the goal page asks the same question and gets the same answer', ({ ask, short }) => {
-    const a = ask(short, 2100, { pace: paceOf({ isOwn: true }) })
-    expect(proposeFor(a.plan, a, MEASURED_MAN, C)).toEqual({ energy: 1450, because: 'step' })
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('losing at another pace keeps the step, and a step never goes under the floor', ({ ask, short }) => {
-    const a = ask(short, 2100, { pace: paceOf({ isOwn: true }) }) // 164 held back
-    expect(proposeFor(planEnergy(1800, -0.2, MEASURED_MAN, C), a, MEASURED_MAN, C)).toEqual({
-      energy: 1710,
-      because: 'step',
-    }) // 1800 - 257 + 164
-    const eatsLess = ask({ burnSd: 300 }, 1700) // half way from 1700 up to 2086
-    expect(eatsLess).toMatchObject({ energy: 1890, because: 'step', held: -196 })
-    expect(proposeFor(planEnergy(1800, -0.2, MEASURED_MAN, C), eatsLess, MEASURED_MAN, C).energy).toBe(1500) // 1543 - 196 would be 1347
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('another direction gets its plan in full: holding holds, gaining is never a deficit', ({ ask, short }) => {
-    // the old target, 2100 or 3400, says nothing about a burn of 3300
-    for (const current of [2100, 3400]) {
-      const now = ask(
-        { burn: 3200, maintenance: 3300, basis: { days: 5, loggedDays: 3, weighIns: 2, waists: 0, meanIntake: 2000 } },
-        current,
-      )
-      expect(now).toMatchObject({ verdict: 'learning', because: 'keep', energy: current })
-      expect(proposeFor(planEnergy(3300, 0, MEASURED_MAN, C), now, MEASURED_MAN, C)).toEqual({
-        energy: 3300,
-        because: 'plan',
-      })
-      expect(proposeFor(planEnergy(3300, 0.2, MEASURED_MAN, C), now, MEASURED_MAN, C).energy).toBeGreaterThan(3300)
-      expect(proposeFor(planEnergy(3300, -0.2, MEASURED_MAN, C), now, MEASURED_MAN, C).energy).toBe(3040) // 3300 - 257, not the old target
-    }
-    expect(proposeFor(planEnergy(1800, 0, MEASURED_MAN, C), ask(short, 2100), MEASURED_MAN, C)).toEqual({
-      energy: 1800,
-      because: 'plan',
-    })
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('from under the floor back to it in one step, also when it holds the plan', ({ ask, short }) => {
-    expect(ask({ ...short, burnSd: 300 }, 1200)).toMatchObject({ verdict: 'eatMore', energy: 1500, because: 'limit' })
-    // the plan of 1586 is 386 up, and half of that would be 1390
-    expect(ask({ burn: 2000, maintenance: 2100, burnSd: 300 }, 1200)).toMatchObject({
-      verdict: 'eatMore',
-      energy: 1500,
-      because: 'step',
-    })
-  })
-})
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('advise, the notes', () => {
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('a deficit over 500 kcal, only for people who train', ({ ask }) => {
-    expect(ask({}, 2090, { body: { ...MEASURED_MAN, trainingDays: 3 } }).notes).toContain('bigDeficit') // 510
-    expect(ask({}, 2110, { body: { ...MEASURED_MAN, trainingDays: 3 } }).notes).not.toContain('bigDeficit') // 490
-    expect(ask({}, 2090).notes).not.toContain('bigDeficit')
-    expect(
-      ask({}, 2090, { body: { ...MEASURED_MAN, trainingDays: 3 }, cfg: { ...C, deficitNote: 0 } }).notes,
-    ).not.toContain('bigDeficit')
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('a log that misses food: 28 days, a settled estimate, and a burn this body cannot have', ({ ask }) => {
-    const body = { ...MEASURED_MAN, heightCm: 178 }
-    expect(believableBurn(body)).toMatchObject({ usual: 3009, low: 1879 })
-    const points = (n: number): ModelResult['points'] =>
-      Array.from({ length: n }, () => ({
-        date: '',
-        scaleKg: 80,
-        tissueKg: 80,
-        tissueSd: 0.3,
-        trendKg: 80,
-        trendSd: 0.3,
-        waterKg: 0,
-        burn: 1800,
-        burnSd: 100,
-      }))
-    const notes = (m: Partial<ModelResult>, more: Partial<Situation> = {}): Advice['notes'] =>
-      ask({ burn: 1800, maintenance: 1800, points: points(28), ...m }, 1700, { body, ...more }).notes
-    expect(notes({})).toContain('logShort')
-    expect(notes({ burn: 1900 })).not.toContain('logShort')
-    expect(notes({ points: points(27) })).not.toContain('logShort')
-    expect(notes({ burnSd: 210 })).not.toContain('logShort')
-    expect(notes({}, { body: { ...body, age: 17 } })).not.toContain('logShort')
-  })
-})
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('eatsTooLittle, too little left after training', () => {
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('men under 25 kcal per kg lean', ({ lean, eats }) => {
-    expect(eats(lean, 1670)).toBe(true) // 25 × 63 + 103 = 1678
-    expect(eats(lean, 1690)).toBe(false)
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('women under 30, and "other" as they chose', ({ lean, eats }) => {
-    const body: Person = { ...lean, measured: { bodyFatPct: 22 } } // 54.6 kg lean: 30 × 54.6 + 103 = 1741
-    expect(eats({ ...body, sex: 'female' }, 1730)).toBe(true)
-    expect(eats({ ...body, sex: 'female' }, 1750)).toBe(false)
-    expect(eats({ ...body, sex: 'other', calcAs: 'female' }, 1730)).toBe(true)
-    // 22 % is not lean for a man
-    expect(eats({ ...body, sex: 'other', calcAs: 'male' }, 1000)).toBe(false)
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('only with ten logged days, and never for someone with fat to spare', ({ lean, eats }) => {
-    expect(eats(lean, 1200, 9)).toBe(false)
-    expect(eatsTooLittle(lean, null, C)).toBe(false)
-    expect(eats({ ...lean, measured: { bodyFatPct: 20 } }, 1200)).toBe(false)
   })
 })

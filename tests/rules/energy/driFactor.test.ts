@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { OWN_FACTOR } from '@/config/energy/burn'
 import { DEFAULT_ENERGY_CONFIG as C } from '@/config/settings/energy'
 import { firstGuess, type Person } from '@/rules/energy/burn'
 import { driFactor } from '@/rules/energy/driFactor'
@@ -28,7 +27,7 @@ describe('driFactor, the factor in place of the 2023 equations', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('can be stored for every body, small and large', () => {
+  it('can be stored for every body, small and large: a profile takes 1.1 to 2.5', () => {
     const factors = [MAN, WOMAN].flatMap((sex) =>
       [19, 80].flatMap((age) =>
         [145, 205].flatMap((heightCm) =>
@@ -40,7 +39,7 @@ describe('driFactor, the factor in place of the 2023 equations', () => {
         ),
       ),
     )
-    expect(Math.min(...factors)).toBeGreaterThanOrEqual(OWN_FACTOR.min)
-    expect(Math.max(...factors)).toBeLessThanOrEqual(OWN_FACTOR.max)
+    expect(Math.min(...factors)).toBeGreaterThanOrEqual(1.1)
+    expect(Math.max(...factors)).toBeLessThanOrEqual(2.5)
   })
 })

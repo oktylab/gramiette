@@ -15,7 +15,8 @@ describe('searchSettings', () => {
   it('every entry has words to show in both languages, and its own address', ({ en, fr }) => {
     const keys = SETTINGS_INDEX.flatMap(({ key, page }) => (page ? [key, page] : [key]))
     for (const key of keys) for (const t of [en, fr]) expect(t(key), key).not.toBe(key)
-    expect(new Set(SETTINGS_INDEX.map(({ href }) => href)).size).toBe(SETTINGS_INDEX.length)
+    const addresses = SETTINGS_INDEX.map(({ href }) => href)
+    expect(addresses.filter((href, at) => addresses.indexOf(href) !== at)).toEqual([])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

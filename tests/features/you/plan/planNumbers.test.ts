@@ -56,8 +56,9 @@ describe('numbersOf, the daily numbers of the plan', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('bring one back to what the rules give', ({ targets, goal, nowWith, numbers }) => {
-    const ruled = automaticOf('protein', 1900, nowWith({ protein: 150 }), 'lose')
-    expect(numbers({}, { protein: 150 }).protein).toBe(ruled)
+    // 36 % fat leaves 44.8 kg lean, and 2 g for each is 89.6, in steps of five
+    expect(automaticOf('protein', 1900, nowWith({ protein: 150 }), 'lose')).toBe(90)
+    expect(numbers({}, { protein: 150 }).protein).toBe(90)
     const drinks = energyOf({
       current: { ...targets, water: 3000 },
       ruled: { ...energyOf().ruled, targets: { water: 2100 } },
