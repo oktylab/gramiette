@@ -2,6 +2,7 @@
 import { type ReactElement, useState } from 'react'
 import { useExerciseName } from '@/features/activity/gym/exerciseName'
 import { ExercisePicker } from '@/features/activity/gym/ExercisePicker'
+import { ExerciseRows } from '@/features/activity/gym/ExerciseRows'
 import { SetSteppers } from '@/features/activity/gym/SetSteppers'
 import { useGym } from '@/features/activity/gym/useGym'
 import { useSetsText } from '@/features/activity/gym/useSetsText'
@@ -15,12 +16,13 @@ import { LiveFoot } from './LiveFoot'
 import type { LiveProps } from './liveProps'
 import { TakeBack } from './TakeBack'
 
-// The name of the exercise opens the others.
+// The others are in the panel under the weight, and the name over the picture pulls it up.
 export function GymLive({ going, last }: LiveProps): ReactElement {
   const { t, fmt } = useApp()
   const nameOf = useExerciseName()
   const { setsText } = useSetsText()
-  const [isChoosing, setChoosing] = useState(false)
+  const [isUp, setUp] = useState(false)
+  const [isAdding, setAdding] = useState(false)
   const before = last?.detail ?? null
   const gym = useGym(going, before)
   const { exercises, chosen, current, aim, restFrom, takeBack } = gym
@@ -42,12 +44,14 @@ export function GymLive({ going, last }: LiveProps): ReactElement {
   return (
     <Layout
       size="going"
+      isUp={isUp}
+      onUp={setUp}
       picture={(room) => (
         <Stage
           room={room}
           title={current ? nameOf(current) : t('act.kind.gym')}
           about={about}
-          onTitle={() => setChoosing(true)}
+          onTitle={() => setUp(!isUp)}
         >
           <Bars groups={groups} label={label} />
         </Stage>
@@ -56,18 +60,25 @@ export function GymLive({ going, last }: LiveProps): ReactElement {
       foot={<LiveFoot going={going} main={{ label: t('act.setDone'), run: gym.finishSet }} />}
     >
       <SetSteppers set={aim} onChange={gym.setAim} />
-      <ExercisePicker
-        open={isChoosing}
+      <ExerciseRows
         exercises={exercises}
         chosen={chosen}
-        onClose={() => setChoosing(false)}
+        before={before}
+        onChoose={gym.choose}
+        onAdd={() => setAdding(true)}
+      />
+      <ExercisePicker
+        open={isAdding}
+        exercises={exercises}
+        chosen={chosen}
+        onClose={() => setAdding(false)}
         onChoose={(i) => {
           gym.choose(i)
-          setChoosing(false)
+          setAdding(false)
         }}
         onAdd={(exercise) => {
           gym.add(exercise)
-          setChoosing(false)
+          setAdding(false)
         }}
       />
     </Layout>

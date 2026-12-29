@@ -34,7 +34,7 @@ export function MillLive({ going, last }: LiveProps): ReactElement | null {
       picture={(room) => (
         <Stage
           room={room}
-          title={t('act.kind.treadmill')}
+          title={`${way.speed(kmh)} ${way.speedUnit}`}
           about={last?.distanceM ? t('act.lastTime', { what: `${way.distance(last.distanceM)} ${way.unit}` }) : null}
         >
           <Belt now={{ legs, seconds }} last={before} />

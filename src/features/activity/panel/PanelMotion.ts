@@ -7,9 +7,6 @@ const SLOP_PX = 6
 // px a second: let go faster than this, and it goes where the finger went
 const FLICK = 500
 
-// Of a drawing, its title stays where it is.
-const TITLE_PX = 150
-
 const slide = (at: number): { transform: string } => ({ transform: `translateY(${at}px)` })
 
 interface Drag {
@@ -145,7 +142,7 @@ export class PanelMotion {
     this.at = at
     this.panel.style.transform = slide(at).transform
     const drawing = this.drawing()
-    if (drawing) drawing.style.transform = this.lift(at).transform
+    if (drawing) drawing.style.marginBottom = this.lift(at).marginBottom
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -154,12 +151,8 @@ export class PanelMotion {
     return this.page.querySelector('.act-drawing')
   }
 
-  // The drawing over the panel gets out of its way and stays whole. A map lies still.
-  private readonly lift = (at: number): { transform: string } => {
-    const covered = this.low - at
-    const room = Math.max(1, this.page.clientHeight - (this.panel.offsetHeight - this.low) - TITLE_PX)
-    return { transform: `translateY(${-covered / 2}px) scale(${Math.max(0.3, 1 - covered / room)})` }
-  }
+  // The drawing over the panel stays as wide as it is and gets lower by what is covered. A map lies still.
+  private readonly lift = (at: number): { marginBottom: string } => ({ marginBottom: `${this.low - at}px` })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

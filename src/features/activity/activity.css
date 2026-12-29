@@ -243,8 +243,70 @@
   gap: 8px;
   margin-top: 14px;
 }
+/* the number is what is read here: large, its unit under it, a round button at each side */
+.act-steps {
+  gap: 8px 16px;
+}
+.act-steps > .stp {
+  padding: 0;
+  background: none;
+}
+.act-steps > .stp > button {
+  width: 48px;
+  height: 48px;
+  background: var(--surface-2);
+}
+.act-steps .numf.step {
+  grid-auto-flow: row;
+  justify-items: center;
+  gap: 0;
+}
+.act-steps .numf.step > input {
+  max-width: none;
+  min-height: 0;
+  font-size: 1.5rem;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-align: center;
+}
+.act-steps .numf.step > span {
+  color: var(--label-2);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
 .act-steps.large {
   margin: 6px 0 20px;
+}
+.act-steps.large .numf.step > input {
+  font-size: 2.25rem;
+}
+.act-exercises > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: calc(100% + 24px);
+  min-height: 62px;
+  margin-inline: -12px;
+  padding: 9px 12px;
+  border-radius: 18px;
+  text-align: start;
+}
+.act-exercises > button > span {
+  display: grid;
+  gap: 2px;
+}
+.act-exercises b {
+  font-weight: 600;
+}
+.act-exercises :is(small, em, .icn),
+.act-exercises > button:last-child {
+  color: var(--label-2);
+}
+.act-exercises :is(small, em) {
+  font-size: 0.875rem;
+  font-style: normal;
 }
 
 /* ---------------------------------------------------------------- rows -- */
@@ -261,14 +323,17 @@
   text-align: start;
 }
 /* what a finger lights up or pushes aside is a little wider than the words, and round */
-.act-rows > .swrow {
+.act-rows > :is(.swrow, .act-row) {
   margin-inline: -12px;
   border-radius: 18px;
+}
+.act-rows > .act-row {
+  width: calc(100% + 24px);
 }
 .act-panel .swfront {
   background: var(--bg-el);
 }
-.swrow + .swrow .act-row::before {
+:is(.swrow + .swrow .act-row, .act-rows > .act-row + .act-row)::before {
   position: absolute;
   top: 0;
   inset-inline: 70px 12px;
@@ -348,6 +413,7 @@
   grid-template-columns: repeat(auto-fit, minmax(max(4rem, 20%), 1fr));
   gap: 8px;
 }
+/* on the strip only the chosen one has a ground */
 .act-kinds > button {
   display: grid;
   justify-items: center;
@@ -355,7 +421,6 @@
   min-width: 0;
   padding: 10px 2px 8px;
   border-radius: 18px;
-  background: var(--surface-2);
   color: var(--label-2);
   font-size: 0.875rem;
   line-height: 1.2;
@@ -367,13 +432,13 @@
 .act-kinds.all > button {
   align-content: center;
   min-height: 92px;
+  background: var(--surface-2);
 }
 .act-kinds .icn {
   font-size: 1.5rem;
 }
 .act-kinds > .on {
   background: var(--surface-3);
-  box-shadow: inset 0 0 0 1.5px var(--label);
   color: var(--label);
 }
 .act-kinds span {
@@ -530,7 +595,7 @@
 .act-cols > span {
   position: relative;
   flex: 1;
-  max-width: 44px;
+  max-width: 84px;
 }
 .act-cols :is(i, b) {
   position: absolute;
@@ -612,16 +677,7 @@
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
-.act-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
-.act-head > .iconbtn {
-  margin: -6px -10px 0 0;
-}
-.act-head + .act-quiet {
+.act-name + .act-quiet {
   margin-bottom: 12px;
 }
 .act-word {
@@ -641,6 +697,12 @@
 .act-words > [aria-pressed='true'] {
   color: var(--label);
   font-weight: 640;
+}
+.act-past > .act-words {
+  margin: 0 0 6px;
+}
+.act-span {
+  margin-top: 6px;
 }
 .act-hill {
   margin-top: 18px;
@@ -706,6 +768,22 @@
 }
 .act-energy .info-b {
   margin-left: 8px;
+}
+/* what can be done with one that is over: plain words, a line between them */
+.act-deeds {
+  margin-top: 20px;
+}
+.act-deeds > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  border-top: 0.5px solid var(--sep);
+  font-weight: 500;
+  text-align: start;
+}
+.act-deeds > .red {
+  color: var(--red-t);
 }
 .act-slide {
   display: grid;

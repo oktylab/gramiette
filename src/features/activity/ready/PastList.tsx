@@ -9,12 +9,12 @@ import { relDay } from '@/page/format/days'
 // More than these are asked for by nobody, and each has a drawing.
 const MOST = 100
 
-// It is always there under the week, so that it comes up with the panel under a finger.
-export function PastList({ list, isOpen }: { list: ActivityLine[]; isOpen: boolean }): ReactElement {
+// Every activity, the newest first.
+export function PastList({ list }: { list: ActivityLine[] }): ReactElement {
   const { t, fmt } = useApp()
   const router = useRouter()
   return (
-    <div className="act-rows" inert={!isOpen}>
+    <div className="act-rows">
       {list.slice(0, MOST).map((item) => (
         <ActivityRow
           key={item.id}

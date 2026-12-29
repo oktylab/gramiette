@@ -25,7 +25,7 @@ export function DoneRows({ item }: { item: ActivityLine }): ReactElement | null 
           .filter(({ sets }) => sets.length)
           .map((exercise) => ({ name: nameOf(exercise), value: setsText(exercise.sets) }))
       case 'reps':
-        return detail.sets.length ? [{ name: t('act.unit.sets'), value: detail.sets.join(', ') }] : []
+        return detail.sets.length ? [{ name: t('act.trend.sets'), value: detail.sets.join(', ') }] : []
       case 'rounds':
         return detail.rounds.length
           ? [{ name: t('act.unit.rounds'), value: detail.rounds.map(clockText).join(', ') }]
@@ -41,13 +41,16 @@ export function DoneRows({ item }: { item: ActivityLine }): ReactElement | null 
   })()
   if (!facts.length) return null
   return (
-    <dl className="act-facts num">
-      {facts.map(({ name, value }) => (
-        <div key={name}>
-          <dt>{name}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      {item.detail.way === 'gym' && <h2 className="act-h">{t('act.gym.done')}</h2>}
+      <dl className="act-facts num">
+        {facts.map(({ name, value }) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
   )
 }

@@ -48,7 +48,8 @@ export function RepsLive({ going, last }: LiveProps): ReactElement {
   }
 
   const isUntouched = !count && !sets.length
-  const compared = lastTime ? t('act.lastTime', { what: fmt.num(lastTime, 0) }) : null
+  const left = (lastTime ?? 0) - count
+  const compared = left > 0 ? t('act.toMatch', { n: left }) : null
   const bars = pairs(sets, before, count)
   return (
     <Layout

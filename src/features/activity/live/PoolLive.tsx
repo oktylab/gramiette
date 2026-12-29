@@ -43,7 +43,7 @@ export function PoolLive({ going, last }: LiveProps): ReactElement | null {
         <Stage
           room={room}
           title={t('act.pool.of', { n: fmt.num(poolM) })}
-          about={before ? t('act.lastTime', { what: before }) : null}
+          about={before > lengths ? t('act.toMatch.lengths', { n: before - lengths }) : null}
           onTitle={() => setPool(true)}
         >
           <Pool lengths={lengths} last={before} />

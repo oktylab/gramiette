@@ -34,7 +34,7 @@ export function SetSteppers({ set, onChange }: SetSteppersProps): ReactElement {
         value={set.times}
         min={1}
         max={ACTIVITY_LIMITS.times}
-        unit="×"
+        unit={t('act.gym.unit')}
         onChange={(times) => onChange({ ...set, times: Math.round(times ?? 0) })}
       />
     </div>

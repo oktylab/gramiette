@@ -17,6 +17,10 @@
   that goes up or down scrolls.
 - Afterwards one page shows the picture, the numbers, how it compares with last time, and each kilometre. The start or
   the end can be cut, sets corrected, and a route saved as a GPX file.
+- Trends and records of each kind stand beside the list: time, distance, climb and speed week by week, what you lifted, and
+  your best of each, one tap away from the day it was.
+- In the gym, today's exercises are in the panel under the weight, with what you lifted last time.
+- The calendar shows how long you were active each day, and what you did on it.
 - What you did comes up under your finger from the bottom of the tab. Swiped aside, there or on Today, it is gone, and one
   tap brings it back.
 - The bar with Undo can be thrown off the screen, down or to either side.

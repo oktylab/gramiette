@@ -26,7 +26,10 @@ export function SavedNumbers({ item }: { item: Activity }): ReactElement {
       break
     }
     case 'reps':
-      if (detail.sets.length) return <Numbers main={fmt.num(sum(detail.sets), 0)} second={time} />
+      if (detail.sets.length)
+        return (
+          <Numbers main={fmt.num(sum(detail.sets), 0)} unit={t(`act.kind.${item.kind}`).toLowerCase()} second={time} />
+        )
       break
     case 'rounds':
       if (detail.rounds.length)

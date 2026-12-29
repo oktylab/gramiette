@@ -8,7 +8,7 @@ import { lastOf } from '@/features/activity/useActivities'
 import { useApp } from '@/page/app/useApp'
 import { KindGrid } from './KindGrid'
 import { KindPicker } from './KindPicker'
-import { PastList } from './PastList'
+import { Past } from './Past'
 import { ReadyPicture } from './ReadyPicture'
 import { useKinds } from './useKinds'
 import { WeekLine } from './WeekLine'
@@ -53,7 +53,7 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
             isOpen={shown === 'past'}
             onOpen={() => setShown(shown === 'past' ? 'start' : 'past')}
           />
-          <PastList list={list} isOpen={shown === 'past'} />
+          <Past list={list} kind={kind} isOpen={shown === 'past'} />
         </>
       )}
     </Layout>

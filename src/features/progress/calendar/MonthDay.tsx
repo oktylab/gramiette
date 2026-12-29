@@ -1,16 +1,13 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Bar } from '@/components/ui'
-import type { RingDay } from '@/contracts/rings'
-import type { RingMetric } from '@/domain/rings'
 import { useApp } from '@/page/app/useApp'
-import { hasData } from './hasData'
-import { metricColor } from './metricColor'
+import type { Measured } from './measures'
 
 interface MonthDayProps {
   date: string
-  day: RingDay | undefined
-  metric: RingMetric
+  measured: Measured
+  color: string
   isToday: boolean
   isSelected: boolean
   isDisabled: boolean
@@ -20,18 +17,18 @@ interface MonthDayProps {
 // The number of the day over a thin bar, filled as far as the target was. Blank where nothing was logged.
 export function MonthDay({
   date,
-  day,
-  metric,
+  measured,
+  color,
   isToday,
   isSelected,
   isDisabled,
   onSelect,
 }: MonthDayProps): ReactElement {
   const { t, fmt } = useApp()
-  const value = hasData(day) ? day.values[metric] : undefined
-  const goal = day?.targets[metric]
+  const { goal, isKnown } = measured
+  const value = isKnown ? measured.value : undefined
   const state = (): string => {
-    if (!hasData(day)) return t('progress.cal.nothing')
+    if (!isKnown) return t('progress.cal.nothing')
     return value !== undefined && goal ? `${Math.round((value / goal) * 100)} %` : ''
   }
   const name = [fmt.date(date, { weekday: 'long', day: 'numeric', month: 'long' }), state()].filter(Boolean).join(', ')
@@ -46,7 +43,7 @@ export function MonthDay({
       onClick={onSelect}
     >
       <span className="num">{Number(date.slice(8))}</span>
-      {value === undefined ? <i /> : <Bar size="thin" value={value} max={goal ?? value} color={metricColor(metric)} />}
+      {value === undefined ? <i /> : <Bar size="thin" value={value} max={goal ?? value} color={color} />}
     </button>
   )
 }

@@ -12,7 +12,7 @@ import type { Profile } from '@/rules/activity/profile'
 import { DoneRows } from './DoneRows'
 import { Graph } from '@/features/activity/route/Graph'
 import { WayGraphs } from '@/features/activity/route/WayGraphs'
-import { SavedMenu } from './SavedMenu'
+import { SavedActions } from './SavedActions'
 import { linesOf } from './lines/linesOf'
 import { SavedNumbers } from './SavedNumbers'
 import type { Looked } from './useLook'
@@ -38,10 +38,7 @@ export function SavedPanel(props: SavedPanelProps): ReactElement {
   const line = lines[look.line] ?? lines[0]
   return (
     <>
-      <div className="act-head">
-        <h1 className="act-name">{titleOf(item, t)}</h1>
-        <SavedMenu item={item} onCut={onCut} />
-      </div>
+      <h1 className="act-name">{titleOf(item, t)}</h1>
       <p className="act-quiet">{`${relDay(item.date, t, fmt.date)}, ${fmt.time(item.startedAt)}`}</p>
       <SavedNumbers item={item} />
       {said && <p className="act-word">{said}</p>}
@@ -79,6 +76,7 @@ export function SavedPanel(props: SavedPanelProps): ReactElement {
           <span className="num">~{fmt.energy(Math.round(item.kcal / 10) * 10)}</span>
         </h2>
       )}
+      <SavedActions item={item} onCut={onCut} />
     </>
   )
 }
