@@ -25,7 +25,7 @@ the main button always at the same place. Food keeps its place, and logging it w
 | Words on the screens | Names and numbers, and no sentence that explains | A screen that needs a sentence is changed until it needs none |
 | Finishing | Always finishes and saves, with Keep going for a slip and Delete in the three dots | Nobody has to argue with the app about what counts |
 | Where somebody is | The dot is there from the first screen to the last; faint, blinking and inside a circle while the phone is not sure, with a beam where they face | What is seen needs no words, and nothing disappears when Start is tapped |
-| The hand on the map | Two fingers turn, lean and zoom at any time, one button brings it back; 3D, names, turning along and colours are in its own sheet | People know it from every other map |
+| The hand on the map | Two fingers turn, lean and zoom at any time, one button brings it back; 3D, names and colours are in its own sheet | People know it from every other map |
 | Heart rate | Not shown | Nothing in the app measures it, and a made-up number is worse than none |
 
 ## Tasks

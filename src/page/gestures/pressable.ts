@@ -2,7 +2,7 @@ const TAPPED = 'button, a[href], [role="button"], [role="switch"], summary, [dat
 const FIELD = 'input, select, textarea, label'
 // A row whose switch is its only control works as a whole.
 const SWITCH_ROW = '.lrow, .edit-r'
-const SLIDES = '.seg > *, #tabbar > a'
+const SLIDES = '.seg > *, #bar > .tab'
 // Wider than this, and as wide as its list: a row.
 const ROW_FROM_PX = 200
 const ROW_SHARE = 0.9
@@ -33,7 +33,7 @@ export function pressable(target: EventTarget | null): HTMLElement | null {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // How it is drawn. ink: a thin layer over a thing with a shape of its own. dim: words or a picture without one, where a
-// layer would be a box around nothing. aim: one of several with a pill that slides between them.
+// layer would be a box around nothing. aim: one of several to choose from, which answers by itself.
 export function lookOf(el: HTMLElement): 'ink' | 'dim' | 'aim' {
   if (el.matches(SLIDES)) return 'aim'
   const { backgroundColor, borderTopLeftRadius } = getComputedStyle(el)

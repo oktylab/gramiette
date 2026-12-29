@@ -11,7 +11,7 @@ Quiet, black and white, one thing at a time. If a screen needs explaining, it is
 - The accent is ink unless the person picks iris or orchid: it fills the primary button, the add circle, switches and chosen chips. Never a number, a chart or an icon.
 
 ## Type
-Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet title), 24 to 52 (`.fig`, `.big`, the one number that matters), 76 for the one number of a running activity, which is read at arm's length, 16 (everything), 15 (chips, segments), 14 (second lines). 11 only under the tabs. Weights 400, 550, 600, 650. No capitals for emphasis, no text below 14 except tab names, and none below 11.
+Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet title), 24 to 52 (`.fig`, `.big`, the one number that matters), 76 for the one number of a running activity, which is read at arm's length, 16 (everything), 15 (chips, segments), 14 (second lines). Weights 400, 550, 600, 650. No capitals for emphasis, no text below 14.
 
 ## Words
 - Labels: 1 to 3 words. Second line: at most 60 characters, and only when it changes what someone does.
@@ -23,7 +23,7 @@ Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet t
 - Page: `<Header>`, then blocks in `.cols > .col`. Phones get one column, from 840 px (or a phone on its side) two: main and support. `.cols.even` for equal halves. 20 px page padding (14 below 360 px), 10 px between cards, 28 px between sections.
 - One screen, one job, one filled button. At most five blocks before scrolling ends; more goes one level down.
 - Grids use `minmax(0, 1fr)`; text wraps or clamps (`.clamp`), numbers never break. No fixed widths except icons. Test 320 px, 200 % text, French, landscape 740 x 360, tablet.
-- The bar floats (four places, and the add circle beside them): pages already have the padding for it (`--bar-space`, `--rail-space`). Anything fixed must use those. An activity that goes on lies as a pill on the bar of every other page, and the bar itself tells no state. Add, scan, create food and setup have no bar (`isTask` in `src/page/gestures/pages/tabs.ts`): they are tasks with their own end, and no space is kept for one. The last thing on a page brings no margin of its own.
+- The bar floats, one pill without a line around it: four places and the add circle in the middle, all as pictures without names (each has its name for a screen reader). The place that is open is the filled form of its picture, the others are outlined, so only a picture with two clearly different forms can stand there. Pages already have the padding for it (`--bar-space`, `--rail-space`). Anything fixed must use those. An activity that goes on lies as a pill on the bar of every other page, and the bar itself tells no state. Add, scan, create food and setup have no bar (`isTask` in `src/page/gestures/pages/tabs.ts`): they are tasks with their own end, and no space is kept for one. The last thing on a page brings no margin of its own.
 - Copy limits (EN / FR characters): page title 18/22, section 22/28, row title 24/30, second line 48/60, button 18/24, toast 32/40, info 220/270. Too long means rewrite, not truncate.
 - Local data draws at once, no skeleton. Empty state: a title and a button. A card that has nothing to say yet is not there: no drawn stand-in for a chart, no sentence on when it fills. What a line or a band means is behind the `Info` of its card.
 

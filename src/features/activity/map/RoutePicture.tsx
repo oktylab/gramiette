@@ -31,7 +31,7 @@ interface RoutePictureProps {
 
 export function RoutePicture(props: RoutePictureProps): ReactElement {
   const { room, track, at = null, unsure = null, marked = null, isLive = false, empty } = props
-  const { is3d, hasNames, turns, ink } = useStoredValue(mapChoices)
+  const { is3d, hasNames, ink } = useStoredValue(mapChoices)
   const theme = useMapTheme(ink)
   const isWide = useWide()
   const isPlaced = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, hasPlace, () => false)
@@ -48,9 +48,8 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
       isLive,
       is3d,
       hasNames,
-      turns,
     }),
-    [theme, covered, isWide, track, marked, at, unsure, isLive, is3d, hasNames, turns],
+    [theme, covered, isWide, track, marked, at, unsure, isLive, is3d, hasNames],
   )
   const isKnown = isLive ? isPlaced : !!track
   if (!isKnown) return <>{empty}</>

@@ -15,7 +15,7 @@ interface MapSheetProps {
 // The map over it changes with each tap, and can be moved and turned all the while.
 export function MapSheet({ open, covered, onClose }: MapSheetProps): ReactElement {
   const { t } = useApp()
-  const { is3d, hasNames, turns, ink } = useStoredValue(mapChoices)
+  const { is3d, hasNames, ink } = useStoredValue(mapChoices)
   return (
     <Sheet open={open} onClose={onClose} title={t('act.map')} isBeside>
       <div className="act-choices grid gap-4" style={{ '--covered': `${covered}px` }}>
@@ -25,11 +25,6 @@ export function MapSheet({ open, covered, onClose }: MapSheetProps): ReactElemen
             title={t('act.map.names')}
             checked={hasNames}
             onChange={(next) => mapChoices.change({ hasNames: next })}
-          />
-          <SwitchRow
-            title={t('act.map.turns')}
-            checked={turns}
-            onChange={(next) => mapChoices.change({ turns: next })}
           />
         </div>
         <Segmented

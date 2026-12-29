@@ -6,10 +6,12 @@
 
 - A new tab records what you do: walks, runs, rides and hikes with their route, the gym with its sets, push-ups and the like,
   rounds, lengths in a pool, and a treadmill. One tap starts it, and it goes on with the screen off.
+- The bar at the bottom is one floating pill of pictures without names: the place that is open is filled, the others are
+  outlined, and adding is in the middle.
 - While it goes on, a pill above the bar shows its time on every other page, and one tap brings you back to it.
 - The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills. A place you saw once is there
-  without a connection. Two fingers turn and lean it, and 3D, names and colours are yours to
-  choose while the map stays in your hands.
+  without a connection. Two fingers turn and lean it, one button brings you back to yourself, and 3D, names and colours are
+  yours to choose while the map stays in your hands.
 - The houses look like hard clay with round edges, each in a quiet colour its neighbours do not have, one set of colours by
   day and one by night. They stand on the ground and shade it only along the line where they touch it.
 - A roof lies over the whole hill its house stands on, and leans with a steep one, so no ground comes through it and no
@@ -24,7 +26,6 @@
 - Trends and records of each kind stand beside the list: time, distance, climb and speed week by week, what you lifted, and
   your best of each, one tap away from the day it was.
 - In the gym, today's exercises are in the panel under the weight, with what you lifted last time.
-- The calendar shows how long you were active each day, and what you did on it.
 - What you did comes up under your finger from the bottom of the tab. Swiped aside, there or on Today, it is gone, and one
   tap brings it back.
 - The bar with Undo can be thrown off the screen, down or to either side.

@@ -101,7 +101,7 @@
   --sab: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
   --sal: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
   --sar: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
-  --bar-h: 64px;
+  --bar-h: 62px;
   /* what the floating bar covers at the bottom and, on wide screens, at the side */
   --bar-space: calc(var(--bar-h) + 12px + var(--sab) + var(--going, 0px));
   /* the pill of an activity that goes on, above the bar */
@@ -372,8 +372,11 @@ body {
   color: var(--label) !important;
   transition: none !important;
 }
-:is(.seg:has(> .on[data-pressed='aim'])::before, #tabbar:has(> .on[data-pressed='aim']) > .tab-pill) {
+.seg:has(> .on[data-pressed='aim'])::before {
   --grip: 0.95;
+}
+#bar > .tab[data-pressed='aim'] {
+  scale: 0.86;
 }
 [data-pressed='out'] {
   transition:

@@ -56,7 +56,6 @@ export const act = {
   'act.map.whole': ['Whole route', 'Tout le trajet'],
   'act.map.3d': ['3D', '3D'],
   'act.map.names': ['Names', 'Noms'],
-  'act.map.turns': ['Turn with me', 'Tourner avec moi'],
   'act.map.ink': ['Colours', 'Couleurs'],
   'act.map.ink.auto': ['Auto', 'Auto'],
   'act.map.ink.light': ['Light', 'Clair'],

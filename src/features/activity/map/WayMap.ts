@@ -14,9 +14,9 @@ const MOVE_MS = 700
 const PANEL_MS = 380
 const EDGE = 44
 // The map goes to its place again when one of these changed.
-const KEEPS = ['track', 'at', 'turns', 'is3d'] as const
-// The map follows the dot once it is this many px or degrees away: moving for each step would keep it busy all the way.
-const FOLLOWS = { px: 28, degrees: 10 }
+const KEEPS = ['track', 'at', 'is3d'] as const
+// The map follows the dot once it is this many px away: moving for each step would keep it busy all the way.
+const FOLLOWS_PX = 28
 
 // What the map shows, all of it, each time.
 export interface MapView extends Drawn {
@@ -27,8 +27,6 @@ export interface MapView extends Drawn {
   /** houses and hills stand up, and the map leans */
   is3d: boolean
   hasNames: boolean
-  /** where somebody faces is up, and not the north */
-  turns: boolean
 }
 
 // What a finger did to the map: nothing, turned or leaned it over, or moved it away from the dot.
@@ -121,10 +119,10 @@ export class WayMap {
     this.listen(false)
   }
 
-  // Back to the dot, or to the whole way.
+  // Back to the dot and as near as at first, or to the whole way. North is up again.
   readonly comeBack = (): void => {
     this.setHand('off')
-    this.place(MOVE_MS)
+    this.place(MOVE_MS, Math.max(MAP_ZOOM.here, this.canvas.getZoom()))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -144,15 +142,13 @@ export class WayMap {
   }
 
   private readonly follow = (): void => {
-    const { place, heading } = whereabouts.now()
+    const { place } = whereabouts.now()
     this.drawing.notice()
     if (!place || this.canvas.isMoving()) return
     const { x, y } = this.canvas.project(pointOf(place))
     const middle = this.canvas.project(this.canvas.getCenter())
-    const isTurned = this.view.turns && this.hand === 'off' && heading !== null
-    const away = isTurned ? Math.abs(((heading - this.canvas.getBearing() + 540) % 360) - 180) : 0
-    const isAway = Math.hypot(x - middle.x, y - middle.y) > FOLLOWS.px
-    if (!this.isPlaced || isAway || away > FOLLOWS.degrees) this.place(MOVE_MS)
+    const isAway = Math.hypot(x - middle.x, y - middle.y) > FOLLOWS_PX
+    if (!this.isPlaced || isAway) this.place(MOVE_MS)
   }
 
   // Two fingers that turn the map also move it a little, and still want to stay with the dot.
@@ -205,17 +201,17 @@ export class WayMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The whole way while nothing goes on, and the dot while it does. How a finger turned it stays.
-  private place(ms: number): void {
-    const { track, isLive, turns, covered } = this.view
+  private place(ms: number, near?: number): void {
+    const { track, isLive, covered } = this.view
     const duration = reducedMotion() || !this.isPlaced ? 0 : ms
     const padding: PaddingOptions = { ...covered, left: 0 }
     const isFree = this.hand === 'off'
     if (isLive) {
-      const { place, heading } = whereabouts.now()
+      const { place } = whereabouts.now()
       if (!place || this.hand === 'away' || this.isHeld) return
-      const zoom = this.isPlaced ? this.canvas.getZoom() : MAP_ZOOM.here
+      const zoom = near ?? (this.isPlaced ? this.canvas.getZoom() : MAP_ZOOM.here)
       this.isPlaced = true
-      const turned = isFree && { pitch: leanOf(this.view), bearing: (turns && heading) || 0 }
+      const turned = isFree && { pitch: leanOf(this.view), bearing: 0 }
       this.canvas.easeTo({ center: pointOf(place), zoom, padding, duration, ...turned })
       return
     }

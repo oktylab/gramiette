@@ -37,7 +37,7 @@ export function MapCanvas({ view }: MapCanvasProps): ReactElement {
             aria-label={t(view.isLive ? 'act.map.here' : 'act.map.whole')}
             onClick={comeBack}
           >
-            <Icon name="crosshair" />
+            <Icon name={view.isLive ? 'gps' : 'frame'} fill={!isMoved} />
           </button>
         )}
       </div>
