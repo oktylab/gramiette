@@ -1,5 +1,6 @@
 import { type Block, PARTS } from './blocks'
 import type { Rim } from './outline'
+import { roofAt } from './roof'
 import { shapeOf } from './shape'
 import type { Site } from './site'
 
@@ -99,7 +100,7 @@ class HouseMesh {
     const { middle, tint } = block
     this.block = { middle: [this.placed(middle.x), this.placed(middle.y)], tint }
     const { rims, order, edge } = shapeOf(block, pieces, this.site.across)
-    this.build(rims, order, { roof: block.roof, edge, rows })
+    this.build(rims, order, { block, edge, rows })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -107,12 +108,13 @@ class HouseMesh {
   private build(
     rims: Rim[][],
     roof: number[],
-    { roof: top, edge, rows }: { roof: number; edge: number; rows: number },
+    { block, edge, rows }: { block: Block; edge: number; rows: number },
   ): void {
     const lids: number[] = []
     for (const ring of rims) {
       const columns = ring.map((rim) => {
         const ground = this.site.groundAt({ x: rim.x / this.site.across, y: rim.y / this.site.across })
+        const top = roofAt(block.roof, block.middle, rim)
         const column = [this.corner(rim, 0, ground - BELOW_M, ground)]
         for (let row = 0; row <= rows; row++) {
           const lean = rows ? (Math.PI / 2) * (row / rows) : 0
@@ -188,7 +190,7 @@ function boxOf(blocks: Block[], { across, groundAt }: Site): Part['box'] {
     north: least(y),
     south: most(y),
     low: least(grounds),
-    high: most(blocks.map(({ roof }) => roof)),
+    high: most(blocks.flatMap(({ roof, middle, rings }) => (rings[0] ?? []).map((at) => roofAt(roof, middle, at)))),
   }
 }
 

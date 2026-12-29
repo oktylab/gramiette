@@ -1,10 +1,9 @@
 import type { House } from './houses'
 import { areaOf, cleaned, lengthOf, type Point } from './outline'
+import { type Roof, roofOf } from './roof'
 import type { Site } from './site'
 import { tintsOf } from './tints'
 
-// A roof stays at least this far above the highest ground at its walls.
-const CLEAR_M = 2.5
 // A tile is drawn in this many parts each way, so that only those in sight cost anything.
 export const PARTS = 8
 
@@ -15,8 +14,7 @@ export interface Block {
   middle: Point
   /** metres above its own ground */
   top: number
-  /** metres above the sea */
-  roof: number
+  roof: Roof
   /** how wide it is on the whole: that of a long street of houses is their depth */
   wide: number
   part: number
@@ -36,15 +34,14 @@ export function blocksOf(houses: House[], site: Site): Block[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function blockOf({ rings, top }: House, { across, groundAt }: Site): Omit<Block, 'tint'> | null {
+function blockOf({ rings, top }: House, site: Site): Omit<Block, 'tint'> | null {
+  const { across } = site
   const walls = rings
     .map((ring) => cleaned(ring.map(({ x, y }) => ({ x: x * across, y: y * across }))))
     .filter((ring) => ring.length > 2)
     .map((ring, i) => (areaOf(ring) > 0 === (i === 0) ? ring : ring.toReversed()))
   const [outer] = walls
   if (!outer) return null
-  const grounds = outer.map(({ x, y }) => groundAt({ x: x / across, y: y / across }))
-  const ground = grounds.reduce((sum, metres) => sum + metres, 0) / grounds.length
   const middle = {
     x: outer.reduce((sum, { x }) => sum + x, 0) / outer.length,
     y: outer.reduce((sum, { y }) => sum + y, 0) / outer.length,
@@ -54,7 +51,7 @@ function blockOf({ rings, top }: House, { across, groundAt }: Site): Omit<Block,
     rings: walls,
     middle,
     top,
-    roof: Math.max(ground + top, Math.max(...grounds) + CLEAR_M),
+    roof: roofOf({ rings: walls, middle, top }, site),
     wide: (2 * area) / walls.reduce((sum, ring) => sum + lengthOf(ring), 0),
     part: partOf(middle.x / across) + PARTS * partOf(middle.y / across),
     isBeside: [({ x }: Point) => x, ({ y }: Point) => y].some(

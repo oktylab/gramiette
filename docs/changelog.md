@@ -12,6 +12,8 @@
   choose while the map stays in your hands.
 - The houses look like hard clay with round edges, each in a quiet colour its neighbours do not have, one set of colours by
   day and one by night. They stand on the ground and shade it only along the line where they touch it.
+- A roof lies over the whole hill its house stands on, and leans with a steep one, so no ground comes through it and no
+  wall becomes a tower.
 - What was loaded once stays: going somewhere else and back loads nothing again. The streets are as sharp as the houses.
 - A dot shows where you are and which way you face. While the signal is still finding you, it and the line behind it are
   faint, and nothing of it counts yet. Height and speed grow as graphs while you walk.
