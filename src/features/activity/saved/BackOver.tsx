@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation'
 import type { ReactElement } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { goBack } from '@/page/gestures/goBack'
+import { goBack } from '@/page/gestures/pages/goBack'
 
 export function BackOver(): ReactElement {
   const { t } = useApp()

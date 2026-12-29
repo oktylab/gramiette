@@ -1,8 +1,8 @@
-import { type ReactNode, useLayoutEffect, useRef } from 'react'
-import { pageLayers } from '@/page/gestures/PageLayers'
-import { isTask } from '@/page/gestures/tabs'
+import { type ReactElement, type ReactNode, useLayoutEffect, useRef } from 'react'
+import { pageLayers } from '@/page/gestures/pages/PageLayers'
+import { isTask } from '@/page/gestures/pages/tabs'
 
-export function PageFrame({ path, children }: { path: string; children: ReactNode }): ReactNode {
+export function PageFrame({ path, children }: { path: string; children: ReactNode }): ReactElement {
   const frame = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const page = frame.current

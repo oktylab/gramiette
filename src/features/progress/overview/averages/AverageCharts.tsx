@@ -1,13 +1,12 @@
 'use client'
 import type { ReactElement } from 'react'
 import { BarChart, LineChart } from '@/components/charts'
-import { MACROS } from '@/components/food/macros'
+import { MACROS } from '@/components/food/item/macros'
 import { firstDayOf } from '@/features/progress/dateWords'
 import { shownEnergy } from '@/features/progress/overview/shownEnergy'
 import { useApp } from '@/page/app/useApp'
 import { type Average, averageEnergy, type AveragesBy, averagesTable, energyReadout, macroReadout } from './averages'
-
-const HEIGHT = 150
+import { HEIGHT } from './AverageCharts.const'
 
 interface AverageChartsProps {
   by: AveragesBy

@@ -1,7 +1,7 @@
 import { dataFiles } from '@/contracts/dataFiles'
 import { ApiError } from '@/page/api/ApiError'
 import { ask } from '@/page/api/ask'
-import { restoreBackup } from '@/page/native/backup'
+import { restoreBackup } from '@/page/native/files/backup'
 
 // Enough to see past the white space a file may begin with.
 const FIRST_BYTES = 64

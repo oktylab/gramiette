@@ -7,8 +7,7 @@ import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { FoodEditor } from './FoodEditor'
 import { draftAsSold, draftOf, EMPTY_DRAFT } from './foodDraft'
-
-const EDITOR_HEIGHT = 320
+import { EDITOR_HEIGHT } from './ContributeScreen.const'
 
 // A food of one's own. ?edit= changes one, ?copy= starts from any food, ?sold= from the powder of one that states only its
 // drink, ?barcode= and ?name= come from a scan or a search.

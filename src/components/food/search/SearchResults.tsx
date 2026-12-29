@@ -1,18 +1,19 @@
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { ErrorBox, Row, Skeleton } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { lacksAllergens } from '@/components/food/avoidedIn'
-import { ItemRow, type ItemRowProps } from '@/components/food/ItemRow'
-import { foodItem, type Item, itemId } from '@/components/food/items'
-import type { Items } from '@/components/food/useItems'
-import { barcodeIn } from './barcodeIn'
-import { CodeRow } from './CodeRow'
-import { ListTabs } from './ListTabs'
+import { lacksAllergens } from '@/components/food/item/avoidedIn'
+import { ItemRow, type ItemRowProps } from '@/components/food/row/ItemRow'
+import { foodItem, type Item, itemId } from '@/components/food/item/items'
+import type { Items } from '@/components/food/item/useItems'
+import { barcodeIn } from './online/barcodeIn'
+import { CodeRow } from './online/CodeRow'
+import { ListTabs } from './filter/ListTabs'
 import { NothingFound } from './NothingFound'
-import { OnlineError } from './OnlineError'
+import { OnlineError } from './online/OnlineError'
 import type { FoodSearch } from './useFoodSearch'
+import { ROW_PX, THREE_ROWS_PX } from './SearchResults.const'
 
-interface Props {
+interface SearchResultsProps {
   search: FoodSearch
   items: Items
   /** what the row of an item can do */
@@ -21,11 +22,8 @@ interface Props {
   none?: ReactNode
 }
 
-const ROW_PX = 62
-const THREE_ROWS_PX = 186
-
 // The answer to a search, one list at a time. The screen decides what a tap and the plus do.
-export function SearchResults({ search, items, row, none }: Props): ReactNode {
+export function SearchResults({ search, items, row, none }: SearchResultsProps): ReactElement {
   const { t, user } = useApp()
   const { online } = search
   if (search.error) return <ErrorBox error={search.error} onRetry={() => void search.retry()} t={t} />

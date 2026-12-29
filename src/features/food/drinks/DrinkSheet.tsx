@@ -5,7 +5,7 @@ import { Icon, Sheet } from '@/components/ui'
 import type { DrinkKind } from '@/config/drinks'
 import { whereQuery } from '@/features/food/whereQuery'
 import { useApp } from '@/page/app/useApp'
-import { openThings } from '@/page/gestures/openThings'
+import { openThings } from '@/page/gestures/pages/openThings'
 import { DrinkForm } from './DrinkForm'
 import { DrinkGrid } from './DrinkGrid'
 

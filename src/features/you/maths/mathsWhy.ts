@@ -1,7 +1,7 @@
 import type { EnergySettings } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { MACROS } from '@/config/energy/macros'
-import { kilos } from '@/features/you/plan/targetWhy'
+import { kilos } from '@/features/you/plan/numbers/targetWhy'
 import type { T } from '@/i18n'
 import type { Fmt } from '@/page/format/format'
 

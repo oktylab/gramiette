@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { NumberField } from '@/components/ui'
 import { tenths } from '@/domain/numbers'
 import { useApp } from '@/page/app/useApp'
 import { cmToFeet, feetToCm } from './feet'
 
-interface Props {
+interface HeightFieldProps {
   label: string
   cm: number | null
   onChange: (cm: number | null) => void
 }
 
 // In the units of the person, handed over in cm.
-export function HeightField({ label, cm, onChange }: Props): ReactNode {
+export function HeightField({ label, cm, onChange }: HeightFieldProps): ReactElement {
   const { user } = useApp()
   if (user.unitSystem !== 'imperial') {
     return <NumberField label={label} unit="cm" value={cm === null ? null : tenths(cm)} onChange={onChange} />

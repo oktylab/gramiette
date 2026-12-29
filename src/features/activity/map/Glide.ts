@@ -1,4 +1,4 @@
-import { reducedMotion } from '@/page/app/LessMotion'
+import { reducedMotion } from '@/page/app/look/LessMotion'
 import type { Whereabout } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
 

@@ -1,8 +1,7 @@
 import type { ReactElement } from 'react'
 import { Row, Section } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-
-const WHY = { denied: 'you.remind.blocked', prompt: 'you.remind.ask', browser: 'you.remind.browser' } as const
+import { WHY } from './NotAllowed.const'
 
 interface NotAllowedProps {
   state: keyof typeof WHY

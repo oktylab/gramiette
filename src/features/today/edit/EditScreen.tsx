@@ -3,7 +3,7 @@ import { Sheet, Switch } from '@/components/ui'
 import { moved } from '@/config/cardLayout'
 import { TODAY_FIXED, todayLayout, type TodayPart } from '@/config/todayLayout'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { CardRow } from './CardRow'
 import { ExtraNutrients } from './ExtraNutrients'
 

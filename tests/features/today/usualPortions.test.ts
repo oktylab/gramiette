@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { OwnPortions } from '@/components/food/OwnPortions'
+import { OwnPortions } from '@/components/food/item/OwnPortions'
 import { usualPortions } from '@/features/today/usualPortions'
 import { listedFood } from '../../plugins/builders/listedFoods'
 

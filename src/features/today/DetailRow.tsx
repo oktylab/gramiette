@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { MACRO_COLOR } from '@/components/food/macros'
+import { MACRO_COLOR } from '@/components/food/item/macros'
 import { Bar } from '@/components/ui'
 import { MACRO_CODES } from '@/domain/macros'
 import type { NutrientCode } from '@/domain/nutrients'

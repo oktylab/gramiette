@@ -3,8 +3,8 @@ import { useSave } from '@/page/api/useSave'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
-import { runAutoBackup, useAutoBackup } from '@/page/native/autoBackup'
-import { lastBackup, restart, saveBackup } from '@/page/native/backup'
+import { runAutoBackup, useAutoBackup } from '@/page/native/files/autoBackup'
+import { lastBackup, restart, saveBackup } from '@/page/native/files/backup'
 import { isWrongFile, restoreFile } from './restoreFile'
 
 interface Backup {

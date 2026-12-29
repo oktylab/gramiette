@@ -6,8 +6,7 @@ import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { FoodEditor } from './FoodEditor'
 import { draftAsSold } from './foodDraft'
-
-const EDITOR_HEIGHT = 320
+import { EDITOR_HEIGHT } from './ContributeScreen.const'
 
 interface TypeInSoldProps {
   /** the food whose label states only the finished product */

@@ -1,52 +1,35 @@
 'use client'
-import { useSearchParams } from 'next/navigation'
-import { type ReactElement, useRef, useState } from 'react'
-import { useFoodSearch, useItems } from '@/components/food'
+import { type ReactElement, useState } from 'react'
+import { useItems } from '@/components/food'
 import { SplitSheet } from '@/features/food/lines/SplitSheet'
 import { FoodSheet } from '@/features/food/sheet/FoodSheet'
 import { useWhere } from '@/features/food/useWhere'
 import { useWide } from '@/page/app/useWide'
 import { AddField } from './AddField'
 import { AddHead } from './AddHead'
-import { AddList } from './AddList'
+import { AddList } from './list/AddList'
 import { AddPane } from './AddPane'
 import { LastSearches } from './LastSearches'
-import { QuickSheet } from './QuickSheet'
-import { useBackStep } from './useBackStep'
+import { QuickSheet } from './quick/QuickSheet'
 import { useOpened } from './useOpened'
+import { useSearching } from './useSearching'
 
 export function AddScreen(): ReactElement {
   const [at, setAt] = useWhere()
   const isWide = useWide()
-  const search = useFoodSearch({ initial: useSearchParams().get('q') ?? '' })
   const items = useItems()
   const { food, split, foundBy, open, close } = useOpened(items)
-  const field = useRef<HTMLInputElement>(null)
-  const [isSearching, setSearching] = useState(false)
+  const { search, field, isSearching, begin, leave } = useSearching()
   const [isQuick, setQuick] = useState(false)
   const showsSearches = isSearching && !search.active && !isWide
   const form = { food, date: at.date, meal: at.meal, sourceKind: foundBy, onClose: close }
-  useBackStep(isSearching, leaveSearch)
-
-  function leaveSearch(): void {
-    setSearching(false)
-    search.setQ('')
-    field.current?.blur()
-  }
 
   return (
     <>
       <AddHead at={at} onAt={setAt} />
       <div className="cols fadd">
         <div className="col !gap-0">
-          <AddField
-            ref={field}
-            at={at}
-            search={search}
-            isSearching={isSearching}
-            onOpen={() => setSearching(true)}
-            onLeave={leaveSearch}
-          />
+          <AddField ref={field} at={at} search={search} isSearching={isSearching} onOpen={begin} onLeave={leave} />
           {showsSearches ? (
             <LastSearches onSearch={search.setQ} />
           ) : (

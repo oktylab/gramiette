@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import type { MouseEvent, ReactNode } from 'react'
+import type { MouseEvent, ReactElement } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 
-export function AddButton({ path }: { path: string }): ReactNode {
+export function AddButton({ path }: { path: string }): ReactElement {
   const { t } = useApp()
   const router = useRouter()
   // On Today it adds to the day that is shown, which only the address knows.

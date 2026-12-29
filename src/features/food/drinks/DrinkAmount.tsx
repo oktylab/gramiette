@@ -2,10 +2,7 @@
 import type { ReactElement } from 'react'
 import { AmountStepper } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-
-const MOST_ML = 5000
-const SHOT_ML = 40
-const STEP_ML = { shot: 10, glass: 50 }
+import { MOST_ML, SHOT_ML, STEP_ML } from './DrinkAmount.const'
 
 interface DrinkAmountProps {
   ml: number | null

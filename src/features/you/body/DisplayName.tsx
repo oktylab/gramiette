@@ -3,7 +3,7 @@ import { Item } from '@/components/settings/Item'
 import { Row, TextField } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 
 export function DisplayName(): ReactElement {
   const { t, user } = useApp()

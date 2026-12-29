@@ -1,33 +1,16 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Fold, Section, Segmented } from '@/components/ui'
-import { NUTRIENT_CODES } from '@/domain/nutrients'
 import { useApp } from '@/page/app/useApp'
 import { AmountRow } from './AmountRow'
-import { type FieldCode, fieldUnit } from './foodDraft'
+import { NutrientField } from './NutrientField'
 import type { DraftProps } from './useFoodDraft'
-
-// In the order of a packet in Europe, so that it is typed from top to bottom. Every other nutrient is folded away.
-const LABEL: FieldCode[] = ['energy', 'fat', 'saturated_fat', 'carbohydrate', 'sugars', 'fibre', 'protein', 'salt']
-const PARTS: FieldCode[] = ['saturated_fat', 'sugars']
-const ABOVE: readonly string[] = ['water', ...LABEL]
-const REST = NUTRIENT_CODES.flatMap((code) => (code === 'sodium' || ABOVE.includes(code) ? [] : [code]))
+import { LABEL, REST } from './NutrientFields.const'
 
 // What the values are for, then the values.
 export function NutrientFields({ draft, onChange }: DraftProps): ReactElement {
-  const { t, user } = useApp()
-  const { values, unit, isPerPortion, portion } = draft
-  const rowOf = (code: FieldCode): ReactElement => (
-    <AmountRow
-      key={code}
-      name={code}
-      label={t(`nutrient.${code}`)}
-      unit={fieldUnit(code, user.energyUnit === 'kj')}
-      isPart={PARTS.includes(code)}
-      value={values[code] ?? null}
-      onChange={(value) => onChange({ values: { ...values, [code]: value } })}
-    />
-  )
+  const { t } = useApp()
+  const { unit, isPerPortion, portion } = draft
   return (
     <>
       <Section title={t('food.nutrition')} className="fform-s">
@@ -54,9 +37,15 @@ export function NutrientFields({ draft, onChange }: DraftProps): ReactElement {
             onChange={(size) => onChange({ portion: { ...portion, size } })}
           />
         )}
-        {LABEL.map(rowOf)}
+        {LABEL.map((code) => (
+          <NutrientField key={code} {...{ code, draft, onChange }} />
+        ))}
       </Section>
-      <Fold title={t('food.moreNutrients')}>{REST.map(rowOf)}</Fold>
+      <Fold title={t('food.moreNutrients')}>
+        {REST.map((code) => (
+          <NutrientField key={code} {...{ code, draft, onChange }} />
+        ))}
+      </Fold>
     </>
   )
 }

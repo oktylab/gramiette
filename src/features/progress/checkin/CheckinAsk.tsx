@@ -2,10 +2,10 @@
 import type { ReactElement } from 'react'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { useApp } from '@/page/app/useApp'
-import { checkinActions } from './checkinActions'
-import { Decision } from './Decision'
-import { LowDays } from './LowDays'
-import { Pause } from './Pause'
+import { checkinActions } from './decision/checkinActions'
+import { Decision } from './decision/Decision'
+import { LowDays } from './pause/LowDays'
+import { Pause } from './pause/Pause'
 
 // How the plan goes, and what the app asks about it.
 export function CheckinAsk({ energy }: { energy: ReadyEnergy }): ReactElement {

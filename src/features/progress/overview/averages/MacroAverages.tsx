@@ -2,9 +2,9 @@
 import type { ReactElement } from 'react'
 import { mean } from '@/components/charts'
 import { LeastText } from '@/components/food'
-import { MACROS } from '@/components/food/macros'
+import { MACROS } from '@/components/food/item/macros'
 import { Bar } from '@/components/ui'
-import type { HistoryDay } from '@/features/progress/useHistory'
+import type { HistoryDay } from '@/features/progress/data/useHistory'
 import { useApp } from '@/page/app/useApp'
 
 interface MacroAveragesProps {

@@ -45,10 +45,9 @@ function misnamed(root: string, file: string): string[] {
   }
   // an endpoint reaches a service, a builder reads a recorded answer, and a migration runs when a phone is opened
   if (/^tests\/(services|clients|models|entrypoints\/worker)\//.test(file)) return []
-  // what several files of a folder make up is taken from its index
-  const folder = place.split('/').slice(0, -1).join('/')
+  // what the files of a folder make up is taken from its index
   const isTested = imports(root, file).some(
-    ({ to }) => to.replace(/\.mjs$/, '') === place || to === folder || to.startsWith(`${place}/`),
+    ({ to }) => to.replace(/\.(mjs|const)$/, '') === place || place.startsWith(`${to}/`) || to.startsWith(`${place}/`),
   )
   if (isTested || place.endsWith('/index')) return []
   return [`${file}: does not import ${place}: call that file, or name the test after the one it calls`]

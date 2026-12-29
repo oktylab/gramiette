@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import { Chips } from '@/components/ui'
 import { OVERVIEW_TILES, overviewOf, overviewToKeep } from '@/config/overviewLayout'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 
 // Fat stands in the overview already.
 const OFFERED = OVERVIEW_TILES.filter((code) => code !== 'fat')

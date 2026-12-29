@@ -1,5 +1,5 @@
 import type { Readout, TableData } from '@/components/charts'
-import { MACROS } from '@/components/food/macros'
+import { MACROS } from '@/components/food/item/macros'
 import type { History } from '@/contracts/history'
 import { periodName } from '@/features/progress/dateWords'
 import { shownEnergy } from '@/features/progress/overview/shownEnergy'

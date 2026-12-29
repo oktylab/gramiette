@@ -1,7 +1,8 @@
-import { createContext, useContext } from 'react'
+import { useContext } from 'react'
 import type { User } from '@/contracts/profile'
 import type { T } from '@/i18n'
 import type { Fmt } from '@/page/format/format'
+import { AppContext } from './AppContext'
 
 export interface App {
   user: User
@@ -9,8 +10,6 @@ export interface App {
   t: T
   fmt: Fmt
 }
-
-export const AppContext = createContext<App | null>(null)
 
 export function useApp(): App {
   const app = useContext(AppContext)

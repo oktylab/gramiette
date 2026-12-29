@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 
-interface Props {
+interface SetupHeadProps {
   /** the place of this step, from 0 */
   at: number
   count: number
@@ -16,7 +16,7 @@ interface Props {
 
 // A step back or the way out, how far one is, and Skip. What is missing keeps its place, so that the dots stay in the
 // middle.
-export function SetupHead({ at, count, onBack, onClose, onSkip }: Props): ReactNode {
+export function SetupHead({ at, count, onBack, onClose, onSkip }: SetupHeadProps): ReactElement {
   const { t } = useApp()
   const onLeft = onBack ?? onClose
   return (

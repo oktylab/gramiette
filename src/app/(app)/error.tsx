@@ -1,19 +1,18 @@
 'use client'
 import Link from 'next/link'
-import { type ReactNode, useEffect } from 'react'
+import { type ReactElement, useEffect } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { useOffline } from '@/page/app/useOffline'
+import { reloadPage } from './reloadPage'
 
-interface Props {
+interface ScreenErrorProps {
   error: Error
   reset: () => void
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // A screen that failed. Offline it is almost always one this device has not opened before: say so, and point to what works.
-export default function ScreenError({ error, reset }: Props): ReactNode {
+export default function ScreenError({ error, reset }: ScreenErrorProps): ReactElement {
   const { t } = useApp()
   const isOffline = useOffline()
   useEffect(() => console.error(error), [error])
@@ -37,10 +36,4 @@ export default function ScreenError({ error, reset }: Props): ReactNode {
       </div>
     </div>
   )
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function reloadPage(): void {
-  window.location.reload()
 }

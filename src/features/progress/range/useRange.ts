@@ -1,15 +1,14 @@
 import { goals } from '@/contracts/goals'
 import { history } from '@/contracts/history'
 import { addDays } from '@/domain/days'
-import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
+import { useReadyEnergy } from '@/features/progress/data/useReadyEnergy'
 import { wayAhead } from '@/features/progress/wayAhead'
 import { useAnswer } from '@/page/api/useAnswer'
 import { localISO } from '@/page/format/days'
 import { useStoredChoice } from '@/page/storage/useStoredChoice'
 import { useStoredText } from '@/page/storage/useStoredText'
 import { chosenOf, type Range, RANGES, type RangeFacts, rangesFor, type Span, spanOf, USUAL_RANGE } from './range'
-
-const BETWEEN = '/'
+import { BETWEEN } from './useRange.const'
 
 export interface ChosenRange {
   range: Range

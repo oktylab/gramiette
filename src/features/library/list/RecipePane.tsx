@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { recipes } from '@/contracts/recipes'
-import { RecipeView } from '@/features/library/recipe/RecipeView'
+import { RecipeView } from '@/features/library/recipe/view/RecipeView'
 import { useAnswer } from '@/page/api/useAnswer'
 
 interface RecipePaneProps {

@@ -2,12 +2,11 @@
 import Image from 'next/image'
 import { type ReactElement, useState } from 'react'
 import { FoodPic } from '@/components/food'
-import { usePicture } from '@/components/food/usePicture'
+import { usePicture } from '@/components/food/row/usePicture'
 import { Sheet } from '@/components/ui'
 import type { FoodIcon } from '@/domain/foodIcons'
 import { useApp } from '@/page/app/useApp'
-
-const LARGE_PX = 400
+import { LARGE_PX } from './FoodPhoto.const'
 
 interface FoodPhotoProps {
   src: string

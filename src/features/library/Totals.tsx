@@ -5,8 +5,6 @@ import { MACRO_CODES } from '@/domain/macros'
 import type { NutrientFlags, NutrientMap } from '@/domain/nutrients'
 import { useApp } from '@/page/app/useApp'
 
-const TENTHS_BELOW = 10
-
 interface TotalsProps {
   nutrients: NutrientMap
   flags: NutrientFlags
@@ -28,7 +26,7 @@ export function Totals({ nutrients, flags }: TotalsProps): ReactElement {
       <dl className="lib-macros">
         {MACRO_CODES.map((code) => {
           const grams = nutrients[code]
-          const text = grams === undefined ? '?' : `${fmt.num(grams, grams < TENTHS_BELOW ? 1 : 0)}\u00a0g`
+          const text = grams === undefined ? '?' : `${fmt.amount(grams)}\u00a0g`
           return (
             <div key={code}>
               <dt>{t(`nutrient.${code}`)}</dt>

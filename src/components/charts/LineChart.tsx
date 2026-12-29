@@ -1,15 +1,17 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { useApp } from '@/page/app/useApp'
 import { cap } from '@/page/format/cap'
-import type { TableData } from './ChartTable'
+import type { TableData } from './plot/ChartTable'
 import { type Goal, GoalLine } from './GoalLine'
 import { type Line, LineShape } from './LineShape'
 import { bandPath, type Values } from './paths'
-import { Plot, type PlotProps } from './Plot'
-import type { Readout } from './readout'
-import { valueAxis } from './valueAxis'
+import { Plot, type PlotProps } from './plot/Plot'
+import type { Readout } from './plot/readout'
+import { valueAxis } from './plot/valueAxis'
+import { DOT_PX } from './LineChart.const'
+import { isNear } from './isNear'
 
-interface Props extends Omit<PlotProps, 'readout' | 'table'>, Partial<Pick<PlotProps, 'readout' | 'table'>> {
+interface LineChartProps extends Omit<PlotProps, 'readout' | 'table'>, Partial<Pick<PlotProps, 'readout' | 'table'>> {
   /** the first one in ink; its values have a place for every date, like all others */
   lines: Line[]
   /** single readings */
@@ -28,12 +30,8 @@ interface Props extends Omit<PlotProps, 'readout' | 'table'>, Partial<Pick<PlotP
   zero?: boolean | undefined
 }
 
-const DOT_PX = 2.5
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Something over time. Without a readout and a table of its own it says the date and the value of the first line.
-export function LineChart(props: Props): ReactNode {
+export function LineChart(props: LineChartProps): ReactElement {
   const { t, fmt } = useApp()
   const { label, dates, lines, dots = [], bands = [], format, axis: short = format, least = 0, zero, height } = props
   const all = [...lines.map(({ values }) => values), dots, ...bands.flatMap(({ low, high }) => [low, high])]
@@ -79,13 +77,4 @@ export function LineChart(props: Props): ReactNode {
       )}
     </Plot>
   )
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// No further away than the values are high.
-function isNear(goal: number, drawn: number[], least: number): boolean {
-  if (!drawn.length) return true
-  const [low, high] = [Math.min(...drawn), Math.max(...drawn)]
-  return Math.max(low - goal, goal - high) <= Math.max(high - low, least)
 }

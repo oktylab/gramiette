@@ -1,5 +1,5 @@
 import { describe, expect, it as base } from 'vitest'
-import { OwnPortions } from '@/components/food/OwnPortions'
+import { OwnPortions } from '@/components/food/item/OwnPortions'
 import { isReady, type Line, lineNumbers, linesSum } from '@/features/food/lines/line'
 import { foodRef } from '@/features/food/lines/lineCall'
 import { linesFromRecipe } from '@/features/food/lines/lineFrom'

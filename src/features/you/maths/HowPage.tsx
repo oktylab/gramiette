@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { isChanged } from '@/components/settings/registry'
+import { isChanged } from '@/features/you/setting/registry'
 import { Section, Skeleton } from '@/components/ui'
 import { ENERGY } from '@/config/settings/energy'
 import { SettingsPage } from '@/features/you/SettingsPage'

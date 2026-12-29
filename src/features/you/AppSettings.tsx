@@ -3,7 +3,7 @@ import { Row, Section } from '@/components/ui'
 import { isLocale, LOCALE_NAMES } from '@/i18n/locales'
 import { useApp } from '@/page/app/useApp'
 import { relDay } from '@/page/format/days'
-import { lastBackup } from '@/page/native/backup'
+import { lastBackup } from '@/page/native/files/backup'
 
 export function AppSettings(): ReactElement {
   const { t, fmt, user } = useApp()

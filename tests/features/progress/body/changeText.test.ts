@@ -1,7 +1,7 @@
 import { describe, expect, it as base } from 'vitest'
 import { changeText } from '@/features/progress/body/changeText'
 import { tapeUnits } from '@/features/progress/tapeUnits'
-import type { Measurement } from '@/features/progress/useMeasurements'
+import type { Measurement } from '@/features/progress/data/useMeasurements'
 import { translator } from '@/i18n'
 import { formatOf } from '../../../plugins/builders/formats'
 import { readingOf } from '../../../plugins/builders/readings'

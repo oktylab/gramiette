@@ -2,19 +2,17 @@
 import type { ReactElement } from 'react'
 import { BarChart } from '@/components/charts'
 import { Card, ErrorBox, Skeleton } from '@/components/ui'
-import { DAYS_A_WEEK } from '@/domain/days'
 import { shownEnergy } from '@/features/progress/overview/shownEnergy'
 import type { Span } from '@/features/progress/range/range'
-import { type HistoryDay, useHistory } from '@/features/progress/useHistory'
-import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
+import { useHistory } from '@/features/progress/data/useHistory'
+import { useReadyEnergy } from '@/features/progress/data/useReadyEnergy'
 import { useApp } from '@/page/app/useApp'
 import { EatAndBurn } from './EatAndBurn'
 import { energyChart } from './energyChart'
 import { EnergyInfo } from './EnergyInfo'
 import { energyReadout, energyRows, energyTable } from './energyRows'
+import { fromFirstLogged } from './fromFirstLogged'
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Not there while no day of the range has food.
 export function EnergyCard({ days: span }: { days: Span }): ReactElement | null {
   const { t, fmt } = useApp()
@@ -47,12 +45,4 @@ export function EnergyCard({ days: span }: { days: Span }): ReactElement | null 
       </div>
     </Card>
   )
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The empty days before the diary began are not part of it, but a week is always drawn.
-function fromFirstLogged(days: HistoryDay[]): HistoryDay[] {
-  const first = days.findIndex((day) => day.logged)
-  return first < 0 ? days : days.slice(Math.min(first, Math.max(0, days.length - DAYS_A_WEEK)))
 }

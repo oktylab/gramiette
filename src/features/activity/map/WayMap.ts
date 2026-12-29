@@ -1,6 +1,6 @@
 import { addProtocol, type LngLatLike, Map as Canvas, type PaddingOptions, setWorkerUrl } from 'maplibre-gl'
 import { HILLS, MAP_SOURCES, MAP_ZOOM } from '@/config/map'
-import { reducedMotion } from '@/page/app/LessMotion'
+import { reducedMotion } from '@/page/app/look/LessMotion'
 import { tileStore } from '@/page/map/tileStore'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'

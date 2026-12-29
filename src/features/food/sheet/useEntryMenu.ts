@@ -1,6 +1,6 @@
 import { useRouter } from 'next/navigation'
 import type { SheetFood } from '@/components/food'
-import { useRemoveEntry } from '@/components/food/useRemoveEntry'
+import { useRemoveEntry } from '@/components/food/log/useRemoveEntry'
 import type { MenuItem } from '@/components/ui'
 import { diaryEntries, type Entry, PackInput } from '@/contracts/diaryEntries'
 import { ask } from '@/page/api/ask'

@@ -1,5 +1,5 @@
 import type { T } from '@/i18n'
-import type { useBackupProblem } from '@/page/native/autoBackup'
+import type { useBackupProblem } from '@/page/native/files/autoBackup'
 
 export interface News {
   id: string

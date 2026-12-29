@@ -1,7 +1,7 @@
 'use client'
 import { addDays } from '@/domain/days'
-import { lowText } from '@/features/progress/nutrients/lowText'
-import { useNutrients } from '@/features/progress/useNutrients'
+import { lowText } from '@/features/progress/nutrients/report/lowText'
+import { useNutrients } from '@/features/progress/data/useNutrients'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 

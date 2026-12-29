@@ -11,7 +11,7 @@ const INK = '#f5f5f5'
 const GROUND = '#0b0b0b'
 const WHITE = '#FFFFFFFF'
 
-const { MARK: drawn } = await exportsOf('src/components/shell/Logo.tsx')
+const { MARK: drawn } = await exportsOf('src/components/shell/Mark.const.ts')
 // The mark on a grid of 1024: 560 wide, with its middle at 522, 512.
 const MARK = {
   path: drawn,

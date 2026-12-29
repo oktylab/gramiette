@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { Row, Section } from '@/components/ui'
 import { type Wiki, WIKI_GROUPS } from '@/contracts/wiki'
 import { useApp } from '@/page/app/useApp'
 import { PageRow } from './PageRow'
 
-export function Subjects({ wiki: { pages, refs } }: { wiki: Wiki }): ReactNode {
+export function Subjects({ wiki: { pages, refs } }: { wiki: Wiki }): ReactElement {
   const { t } = useApp()
   const groups = WIKI_GROUPS.map((group) => ({ group, pages: pages.filter((page) => page.group === group) }))
   return (

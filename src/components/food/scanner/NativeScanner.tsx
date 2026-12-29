@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
+import { type ReactElement, useEffect, useEffectEvent, useState } from 'react'
 import { Empty } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { haptic } from '@/page/native/haptics'
@@ -6,7 +6,7 @@ import { scanCancelled, scanNative } from '@/page/native/nativeScan'
 import type { ScannerProps } from './BarcodeScanner'
 
 // Opens the scanner of the Android app by itself, and again when `rearm` changes.
-export function NativeScanner({ onDetected, paused, rearm = 0, children }: ScannerProps): ReactNode {
+export function NativeScanner({ onDetected, paused, rearm = 0, children }: ScannerProps): ReactElement {
   const { t } = useApp()
   const [hasFailed, setHasFailed] = useState(false)
   const [isOpen, setIsOpen] = useState(false)

@@ -1,5 +1,5 @@
 import { isForPrepared, sheetFoodFromFood } from '@/components/food'
-import type { OwnPortions } from '@/components/food/OwnPortions'
+import type { OwnPortions } from '@/components/food/item/OwnPortions'
 import type { LoggedFood } from '@/contracts/foods'
 import { nutrientsFor } from '@/rules/nutrients/nutrientsFor'
 import type { Portion } from './whatFits'

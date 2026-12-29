@@ -1,23 +1,16 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Info, Row } from '@/components/ui'
-import type { ReadyEnergy } from '@/contracts/energy'
-import type { Measurements } from '@/features/progress/useMeasurements'
-import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
+import type { Measurements } from '@/features/progress/data/useMeasurements'
+import { useReadyEnergy } from '@/features/progress/data/useReadyEnergy'
 import { useApp } from '@/page/app/useApp'
-import type { User } from '@/contracts/profile'
-import { fatFromTape } from '@/rules/body/tape'
-
-// The error of the tape method, in points of body fat.
-const TAPE_SD = 4
+import { tapedFat } from './tapedFat'
 
 interface BodyFatRowProps {
   measured: Measurements
   onHistory: () => void
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function BodyFatRow({ measured, onHistory }: BodyFatRowProps): ReactElement | null {
   const { t, fmt, user } = useApp()
   const energy = useReadyEnergy()
@@ -44,15 +37,4 @@ export function BodyFatRow({ measured, onHistory }: BodyFatRowProps): ReactEleme
       )}
     </Row>
   )
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function tapedFat({ latest }: Measurements, person: User): ReadyEnergy['body']['fat'] | null {
-  const pct = fatFromTape(person, {
-    neckCm: latest('neck')?.value,
-    waistCm: latest('waist')?.value,
-    hipsCm: latest('hips')?.value,
-  })
-  return pct === null ? null : { pct, source: 'tape', sd: TAPE_SD }
 }

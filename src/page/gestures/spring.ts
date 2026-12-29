@@ -1,4 +1,4 @@
-import { reducedMotion } from '@/page/app/LessMotion'
+import { reducedMotion } from '@/page/app/look/LessMotion'
 
 // Movement that goes on where a finger let go: a damped spring that starts with the finger's speed. The path is worked
 // out beforehand and handed to the browser as keyframes, so it runs beside the page's own work.

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactElement, useEffect, useRef } from 'react'
 import type { BarcodeFormat } from '@/domain/barcode'
 import { useApp } from '@/page/app/useApp'
 import { haptic } from '@/page/native/haptics'
@@ -6,7 +6,7 @@ import type { ScannerProps } from './BarcodeScanner'
 import { CameraView } from './CameraView'
 
 // The scanner of a browser.
-export function WebScanner({ onDetected, paused, rearm = 0, children }: ScannerProps): ReactNode {
+export function WebScanner({ onDetected, paused, rearm = 0, children }: ScannerProps): ReactElement {
   const { t } = useApp()
   const video = useRef<HTMLVideoElement>(null)
   const lastCode = useRef('')

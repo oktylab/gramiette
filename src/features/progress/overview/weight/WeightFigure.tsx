@@ -3,12 +3,11 @@ import type { ReactElement } from 'react'
 import { arrivalDay } from '@/components/goal/arrivalDay'
 import type { Reading } from '@/contracts/readings'
 import { tenths } from '@/domain/numbers'
-import { wayAhead } from '@/features/progress/wayAhead'
 import { useApp } from '@/page/app/useApp'
 import { within } from './change'
 import type { WeightChart, WeightFacts } from './weightChart'
-import { heldKg } from './weightDrawing'
 import { changeSentence } from './weightWords'
+import { arrivalOf } from './arrivalOf'
 
 interface WeightFigureProps {
   chart: WeightChart
@@ -17,8 +16,6 @@ interface WeightFigureProps {
   last: Reading
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The weight, how it moved, and the day of the goal.
 export function WeightFigure({ chart, held, facts, last }: WeightFigureProps): ReactElement {
   const { t, fmt, user } = useApp()
@@ -41,12 +38,4 @@ export function WeightFigure({ chart, held, facts, last }: WeightFigureProps): R
       )}
     </>
   )
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A weight that is held has been reached already.
-function arrivalOf({ energy, goal }: WeightFacts): string | null {
-  if (!energy || !goal?.targetKg || heldKg(goal)) return null
-  return wayAhead(energy.forecast).date
 }

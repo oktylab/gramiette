@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Row, Switch } from '@/components/ui'
 import { Item } from './Item'
 
-interface Props {
+interface SwitchRowProps {
   id?: string | undefined
   icon?: string | undefined
   title: string
@@ -15,7 +15,16 @@ interface Props {
 }
 
 // Something that is on or off.
-export function SwitchRow({ id, icon, title, subtitle, checked, onChange, disabled, children }: Props): ReactNode {
+export function SwitchRow({
+  id,
+  icon,
+  title,
+  subtitle,
+  checked,
+  onChange,
+  disabled,
+  children,
+}: SwitchRowProps): ReactElement {
   return (
     <Item id={id}>
       <Row icon={icon} title={title} subtitle={subtitle}>

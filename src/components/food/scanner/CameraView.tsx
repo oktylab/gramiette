@@ -1,4 +1,4 @@
-import { type ReactNode, type RefObject, useEffect, useEffectEvent, useRef, useState } from 'react'
+import { type ReactElement, type ReactNode, type RefObject, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Camera, type CameraError } from './Camera'
 import { LightButton } from './LightButton'
 import { NoCamera } from './NoCamera'
@@ -17,7 +17,7 @@ interface CameraViewProps {
 }
 
 // The camera of a browser. ScanActivity.java has the same two buttons on its picture.
-export function CameraView({ label, video, onCode, note, children }: CameraViewProps): ReactNode {
+export function CameraView({ label, video, onCode, note, children }: CameraViewProps): ReactElement {
   const camera = useRef<Camera>(null)
   const [error, setError] = useState<CameraError | null>(null)
   const [isFront, setIsFront] = useState(false)

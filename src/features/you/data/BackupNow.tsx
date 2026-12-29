@@ -1,11 +1,11 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
 import { Row, Section } from '@/components/ui'
-import { usePickFile } from '@/components/ui/usePickFile'
+import { usePickFile } from '@/components/ui/field/usePickFile'
 import { confirm } from '@/page/app/confirm'
 import { useApp } from '@/page/app/useApp'
 import { relDay } from '@/page/format/days'
-import { BACKUP_TYPES } from '@/page/native/backup'
+import { BACKUP_TYPES } from '@/page/native/files/backup'
 import { useBackup } from './useBackup'
 
 export function BackupNow(): ReactElement {

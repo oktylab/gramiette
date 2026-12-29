@@ -11,6 +11,8 @@ import { PaceLines } from './PaceLines'
 import { PaceNumber } from './PaceNumber'
 import type { PaceWay } from './paceWay'
 import { wayEnd } from './wayText'
+import { ENERGY_STEP } from '@/config/goals'
+import { WEEK_STEP } from './PaceFields.const'
 
 export interface PaceFieldsProps {
   goal: SavedGoal
@@ -24,9 +26,6 @@ export interface PaceFieldsProps {
   hasKcal?: boolean
   onSet: (own: OwnPace) => void
 }
-
-const WEEK_STEP = { metric: 0.05, imperial: 0.1 }
-const KCAL_STEP = { kcal: 50, kj: 200 }
 
 // Three sides of one plan: any of them can be set, and the other two follow.
 export function PaceFields({
@@ -78,7 +77,7 @@ export function PaceFields({
           unit={fmt.energyUnit}
           value={fmt.energyValue(way.kcal)}
           digits={0}
-          step={KCAL_STEP[user.energyUnit]}
+          step={ENERGY_STEP[user.energyUnit]}
           onTyping={setTyping}
           onChange={(typed) => onSet({ ...NO_OWN_PACE, kcalPerDay: Math.round(typed / fmt.energyValue(1)) })}
         />

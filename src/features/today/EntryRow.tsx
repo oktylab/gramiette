@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from 'react'
-import { useRemoveEntry } from '@/components/food/useRemoveEntry'
+import { useRemoveEntry } from '@/components/food/log/useRemoveEntry'
 import { SwipeRow } from '@/components/ui'
 import { photoIdIn } from '@/domain/photos'
 import { sourcesOn } from '@/config/foodSources'

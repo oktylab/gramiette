@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { z } from 'zod'
 import { type Food, foods } from '@/contracts/foods'
-import { ApiError } from '@/page/api/ApiError'
-import { ask, invalidate } from '@/page/api/ask'
+import { invalidate } from '@/page/api/ask'
 import { useApp } from '@/page/app/useApp'
 import { errorText } from '@/page/format/errorText'
 import { type Draft, toInput } from './foodDraft'
+import { sendFood } from './sendFood'
+import { takenBy } from './takenBy'
 
 export interface DraftProps {
   draft: Draft
@@ -33,10 +33,6 @@ interface FoodDraft {
   save: () => Promise<void>
 }
 
-const Taken = z.object({ foodId: z.string().optional() })
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // What goes wrong stands above the button and not at the bottom, because it is about what was typed.
 export function useFoodDraft(first: Draft, purpose: Purpose, onSaved: (food: Food) => void): FoodDraft {
   const { t, user } = useApp()
@@ -49,7 +45,7 @@ export function useFoodDraft(first: Draft, purpose: Purpose, onSaved: (food: Foo
     setProblem(null)
     try {
       const input = toInput(draft, user.energyUnit === 'kj', t('food.portion'))
-      const { food } = await send(input, purpose)
+      const { food } = await sendFood(input, purpose)
       invalidate(foods)
       onSaved(food)
     } catch (error) {
@@ -61,19 +57,4 @@ export function useFoodDraft(first: Draft, purpose: Purpose, onSaved: (food: Foo
   }
 
   return { draft, change: (change) => setDraft((typed) => ({ ...typed, ...change })), isBusy, problem, save }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function send(input: ReturnType<typeof toInput>, { editId, copyOf }: Purpose): Promise<{ food: Food }> {
-  if (editId) return ask(foods.update, { params: { id: editId }, body: input })
-  return ask(foods.save, { body: copyOf ? { ...input, copyOf } : input })
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// null: it went wrong for another reason than the barcode.
-function takenBy(error: unknown): string | undefined | null {
-  if (!(error instanceof ApiError) || error.code !== 'barcode_exists') return null
-  return Taken.catch({}).parse(error.details).foodId
 }

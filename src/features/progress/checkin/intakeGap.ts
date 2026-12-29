@@ -1,7 +1,7 @@
 import type { ReadyEnergy } from '@/contracts/energy'
 import { addDays } from '@/domain/days'
 import { mean } from '@/domain/numbers'
-import type { HistoryDay } from '@/features/progress/useHistory'
+import type { HistoryDay } from '@/features/progress/data/useHistory'
 import { round10 } from '@/rules/energy/propose'
 
 // Up to this share of the target nobody ate "more" or "less".

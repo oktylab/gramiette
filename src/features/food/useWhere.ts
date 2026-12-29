@@ -3,7 +3,7 @@ import type { Where } from '@/components/food'
 import { addDays, isDay } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
 import { DAYS_AHEAD, localISO } from '@/page/format/days'
-import { setQuery } from '@/page/gestures/address'
+import { setQuery } from '@/page/gestures/pages/address'
 import { mealAt } from '@/rules/meals/mealTimes'
 
 // In the address, so Back and a reload keep them.

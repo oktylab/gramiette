@@ -1,14 +1,14 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactElement, useState } from 'react'
 import { Icon } from '@/components/ui'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 
-interface Props {
+interface LightButtonProps {
   /** answers false when the light did not change */
   onSwitch: (isOn: boolean) => Promise<boolean>
 }
 
-export function LightButton({ onSwitch }: Props): ReactNode {
+export function LightButton({ onSwitch }: LightButtonProps): ReactElement {
   const { t } = useApp()
   const [isOn, setIsOn] = useState(false)
 

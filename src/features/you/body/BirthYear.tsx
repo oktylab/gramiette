@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
 import { NumberField } from '@/components/ui'
 import { ASKED } from '@/config/body'
-import { NumberFieldRow } from '@/features/you/NumberFieldRow'
+import { NumberFieldRow } from '@/features/you/setting/NumberFieldRow'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 
 export function BirthYear(): ReactElement {
   const { t, user } = useApp()

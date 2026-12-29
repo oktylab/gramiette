@@ -1,7 +1,7 @@
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 import { localISO } from '@/page/format/days'
-import { setAddress } from '@/page/gestures/address'
+import { setAddress } from '@/page/gestures/pages/address'
 import { useWater } from './useWater'
 
 // More than this in one glass is a typing mistake.

@@ -1,16 +1,16 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { useApp } from '@/page/app/useApp'
-import { RestoreButton } from './RestoreButton'
+import { RestoreButton } from './steps/RestoreButton'
 import type { Step } from './useSteps'
 
-interface Props {
+interface SetupFootProps {
   step: Step
   /** opened from the settings: the diary is there already */
   isAgain: boolean
   isDisabled: boolean
 }
 
-export function SetupFoot({ step, isAgain, isDisabled }: Props): ReactNode {
+export function SetupFoot({ step, isAgain, isDisabled }: SetupFootProps): ReactElement {
   const { t } = useApp()
   const next = t('setup.next')
   const words: Record<Step, string> = {

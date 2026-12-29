@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { LeastText } from '@/components/food'
-import { MACROS } from '@/components/food/macros'
+import { MACROS } from '@/components/food/item/macros'
 import { Card, Row } from '@/components/ui'
 import type { RingDay } from '@/contracts/rings'
 import { useApp } from '@/page/app/useApp'

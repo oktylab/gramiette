@@ -1,9 +1,9 @@
 import { sourcesOn, tablesOn } from '@/config/foodSources'
 import { useApp } from '@/page/app/useApp'
-import { foodItem, type Item, withNews } from '@/components/food/items'
-import { type FoodFilters, passes } from './foodFilters'
-import { type FoodList, type FoodListQuery, listQueries } from './foodLists'
-import { type OnlineFoods, useOnlineFoods } from './useOnlineFoods'
+import { foodItem, type Item, withNews } from '@/components/food/item/items'
+import { type FoodFilters, passes } from './filter/foodFilters'
+import { type FoodList, type FoodListQuery, listQueries } from './filter/foodLists'
+import { type OnlineFoods, useOnlineFoods } from './online/useOnlineFoods'
 import { useOwnDishes } from './useOwnDishes'
 import { type PhoneFoods, usePhoneFoods } from './usePhoneFoods'
 

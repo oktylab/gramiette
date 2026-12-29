@@ -4,7 +4,7 @@ import type { DiaryDay } from '@/contracts/diary'
 import type { MacroTargets } from '@/domain/targets'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { shareText } from '@/page/native/shareText'
+import { shareText } from '@/page/native/files/shareText'
 import { dayText } from './dayText'
 import type { Open } from './opened'
 

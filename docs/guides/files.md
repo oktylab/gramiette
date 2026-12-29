@@ -1,6 +1,7 @@
 # How a file looks
 
-**Source:** `tooling/eslint/strict.mjs`, `tooling/eslint/layers.mjs`.
+**Source:** `tooling/eslint/strict.mjs`, `tooling/eslint/layers.mjs`, `tooling/eslint/one-thing.mjs`,
+`tests/plugins/conventions/folders.ts`.
 
 Body weights are the pattern. Copy the file of the same kind:
 
@@ -17,6 +18,8 @@ Body weights are the pattern. Copy the file of the same kind:
 | page | `src/app/(app)/progress/page.tsx` | which screen stands at this address |
 | screen | `src/features/progress/body/BodyScreen.tsx` | one component: the parts in their order |
 | part of a screen | `src/components/body/WeighSheet.tsx` | one component, with its own state and its own question |
+| hook | `src/features/food/add/useSearching.ts` | one hook |
+| numbers of one file | `src/components/charts/plot/DateNames.const.ts` | the constants of the component or hook beside it |
 | what a screen works out | `src/features/progress/body/changeText.ts` | a function without React, so that a test can call it |
 | texts | `src/features/progress/messages.ts` | each text as a pair, English and French |
 | test of a service | `tests/services/body/ReadingService.test.ts` | what the endpoints answer and refuse |
@@ -51,8 +54,10 @@ Body weights are the pattern. Copy the file of the same kind:
 - A schema and its type share one name: `Weight`, and `WeightInput` for what is sent.
 - Two lines of slashes stand above each class and method, and above each function when a file has several.
   `npm run tidy -- <file>` writes them.
-- A component has its props as an interface above it, its hooks first, then its functions, then what it draws. More than
-  about 80 lines: a part of it is a component of its own.
+- A component has its props as an interface above it (`CardProps`), at most seven hooks first, then its functions, then what
+  it draws. More than about 80 lines, or a small function that draws: a part of it is a component of its own.
+- A helper of a component or a hook has a file of its own name beside it. One that calculates goes to `src/rules/`.
+- A folder of screens is one topic with at most 15 files; `index.ts`, `messages.ts` and `.const.ts` do not count.
 - State that outlives a component is an object of a class with a name, held by its file; `useSyncExternalStore` reads it.
 - Another folder is imported by `@/`, only a file beside this one by `./`.
 - `app` in a test asks the way a screen does, on an empty database, and fails when an answer has a field too many or

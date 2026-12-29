@@ -6,8 +6,8 @@ import { ask } from '@/page/api/ask'
 import { useChange } from '@/page/api/useChange'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
-import { type GoalDraft, savedGoal } from './goalDraft'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
+import { type GoalDraft, savedGoal } from './goal/goalDraft'
 import type { PlanDraft } from './usePlanDraft'
 
 interface SavePlan {

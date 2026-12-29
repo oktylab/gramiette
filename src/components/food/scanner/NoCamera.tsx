@@ -1,15 +1,15 @@
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Empty } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import type { CameraError } from './Camera'
 
-interface Props {
+interface NoCameraProps {
   error: CameraError
   onRetry: () => void
   note: ReactNode
 }
 
-export function NoCamera({ error, onRetry, note }: Props): ReactNode {
+export function NoCamera({ error, onRetry, note }: NoCameraProps): ReactElement {
   const { t } = useApp()
   const retry = (
     <button type="button" className="btn primary" onClick={onRetry}>

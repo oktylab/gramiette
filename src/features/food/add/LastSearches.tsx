@@ -4,8 +4,7 @@ import { Row } from '@/components/ui'
 import { recentSearches } from '@/contracts/recentSearches'
 import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
-
-const MOST = 6
+import { MOST } from './LastSearches.const'
 
 // What is behind the empty search field.
 export function LastSearches({ onSearch }: { onSearch: (words: string) => void }): ReactElement | null {

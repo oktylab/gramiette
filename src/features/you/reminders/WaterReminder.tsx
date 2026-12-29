@@ -6,11 +6,10 @@ import type { UserSettings } from '@/config/settings/app'
 import { useTargetsToday } from '@/features/you/useTargetsToday'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { SpanRows } from './SpanRows'
 import type { ToggleReminder } from './usePhoneReminders'
-
-const EVERY_MIN = [30, 60, 90, 120, 180, 240, 300, 360]
+import { EVERY_MIN } from './WaterReminder.const'
 
 export function WaterReminder({ toggle }: { toggle: ToggleReminder }): ReactElement {
   const { t, fmt, user } = useApp()

@@ -1,7 +1,7 @@
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useWide } from '@/page/app/useWide'
-import { openThings } from './openThings'
+import { openThings } from './pages/openThings'
 
 interface Pane {
   /** what stands beside the list; null on a narrow screen */

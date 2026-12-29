@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
-import { SettingRow } from '@/components/settings/SettingRow'
+import { SettingRow } from '@/features/you/setting/SettingRow'
 import { APP_SETTINGS } from '@/config/settings/app'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { usualGlasses } from '@/page/format/format'
 
 export function GlassRow({ id }: { id: 'glassSmall' | 'glassLarge' }): ReactElement {

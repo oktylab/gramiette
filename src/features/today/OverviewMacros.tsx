@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { MACROS } from '@/components/food/macros'
+import { MACROS } from '@/components/food/item/macros'
 import { Bar } from '@/components/ui'
 import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'

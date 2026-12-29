@@ -1,11 +1,11 @@
 import { usePathname, useSearchParams } from 'next/navigation'
-import { Activity, type ComponentType, type ReactNode, useEffect, useRef, useState } from 'react'
-import { pageLayers } from '@/page/gestures/PageLayers'
-import { tellSystemBack } from '@/page/gestures/systemBack'
-import { tabViews } from '@/page/gestures/tabs'
+import { Activity, type ComponentType, type ReactElement, type ReactNode, useEffect, useRef, useState } from 'react'
+import { pageLayers } from '@/page/gestures/pages/PageLayers'
+import { tellSystemBack } from '@/page/gestures/pages/systemBack'
+import { tabViews } from '@/page/gestures/pages/tabs'
 import { PageFrame } from './PageFrame'
 
-interface Props {
+interface PageStackProps {
   /** the screens of the tabs, by their path */
   tabs: Record<string, ComponentType>
   /** any other page */
@@ -14,7 +14,7 @@ interface Props {
 
 // One page at a time, each in a frame of its own that moves. A tab that was visited stays, hidden, with what was typed,
 // opened and scrolled in it, and shows in the same frame it is asked for.
-export function PageStack({ tabs, children }: Props): ReactNode {
+export function PageStack({ tabs, children }: PageStackProps): ReactElement {
   const path = usePathname()
   const query = useSearchParams().toString()
   const [visited, setVisited] = useState<string[]>([])

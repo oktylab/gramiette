@@ -4,7 +4,7 @@ import { Section } from '@/components/ui'
 import { ALLERGENS } from '@/domain/allergens'
 import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { cap } from '@/page/format/cap'
 
 // The 14 a label must name: a food that has a chosen one says so.

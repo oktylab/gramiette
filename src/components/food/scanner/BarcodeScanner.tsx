@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { useHasPlugin } from '@/page/native/native'
 import { NativeScanner } from './NativeScanner'
 import type { OnCode } from './readCodes'
@@ -15,6 +15,6 @@ export interface ScannerProps {
 }
 
 // The camera, until a barcode is seen. The Android app has a full screen of its own for it.
-export function BarcodeScanner(props: ScannerProps): ReactNode {
+export function BarcodeScanner(props: ScannerProps): ReactElement {
   return useHasPlugin('BarcodeScanner') ? <NativeScanner {...props} /> : <WebScanner {...props} />
 }

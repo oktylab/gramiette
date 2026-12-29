@@ -1,9 +1,9 @@
 import { useRouter } from 'next/navigation'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { type Saving, useSave } from '@/page/api/useSave'
-import { goBack } from '@/page/gestures/goBack'
-import { saveSetup } from './saveSetup'
-import { type Answers, useDraft } from './useDraft'
+import { goBack } from '@/page/gestures/pages/goBack'
+import { saveSetup } from './draft/saveSetup'
+import { type Answers, useDraft } from './draft/useDraft'
 
 interface Setup extends Answers, Pick<Saving, 'saving'> {
   /** without a target */

@@ -1,16 +1,14 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
 import { Section, SelectRow } from '@/components/ui'
-import { SegRow } from '@/features/you/SegRow'
-import { changeDisplay, display } from '@/page/app/display'
-import { followsSystemText, TEXT_ORDER } from '@/page/app/textSize'
+import { SegRow } from '@/features/you/setting/SegRow'
+import { changeDisplay, display } from '@/page/app/look/display'
+import { followsSystemText, TEXT_ORDER } from '@/page/app/look/textSize'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useStoredValue } from '@/page/storage/useStoredValue'
 import { AccentChips } from './AccentChips'
-
-const THEMES = ['system', 'light', 'dark'] as const
-const MOTIONS = ['system', 'less'] as const
+import { MOTIONS, THEMES } from './Appearance.const'
 
 export function Appearance(): ReactElement {
   const { t, user } = useApp()

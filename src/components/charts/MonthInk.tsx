@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { addDays, DAYS_A_WEEK, daysBetween, eachDate, monthOf } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
 import type { Ink } from './ink'
+import { CELL, GAP, LONGEST, SQUARE, VIEW } from './MonthInk.const'
 
-interface Props {
+interface MonthInkProps {
   /** the first day of the month */
   first: string
   ink: (date: string) => Ink
@@ -11,15 +12,7 @@ interface Props {
   onMonth: (first: string) => void
 }
 
-const LONGEST = 31
-const ROWS = 6
-// In units of the drawing: a square with a gap around it.
-const CELL = 10
-const GAP = 0.75
-const SQUARE = CELL - 2 * GAP
-const VIEW = `0 0 ${DAYS_A_WEEK * CELL} ${ROWS * CELL}`
-
-export function MonthInk({ first, ink, summary, onMonth }: Props): ReactNode {
+export function MonthInk({ first, ink, summary, onMonth }: MonthInkProps): ReactElement {
   const { fmt } = useApp()
   const days = eachDate(first, addDays(first, LONGEST - 1)).filter((day) => monthOf(day) === monthOf(first))
   const before = daysBetween(fmt.weekOf(first), first)

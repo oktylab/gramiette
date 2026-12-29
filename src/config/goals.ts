@@ -9,3 +9,6 @@ export const PACE_RANGE = {
 
 // What a person can type for the way to a goal; no limit of health, only of what can be meant.
 export const OWN_PACE = { mostKgPerWeek: 5, mostKcal: 10000 }
+
+// What a plus or a minus adds to the energy of a day.
+export const ENERGY_STEP = { kcal: 50, kj: 200 }

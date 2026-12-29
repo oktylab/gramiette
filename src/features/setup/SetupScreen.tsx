@@ -1,24 +1,23 @@
 'use client'
 import { useSearchParams } from 'next/navigation'
-import { type FormEvent, type ReactNode, useRef, useState } from 'react'
+import { type FormEvent, type ReactElement, useRef, useState } from 'react'
 import { leaveField } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { ActivityStep } from './ActivityStep'
-import { BodyStep } from './BodyStep'
-import { bodyProblem, type Draft, goalProblem, type Problem, type SetDraft } from './draft'
-import { GoalStep } from './GoalStep'
-import { LanguageStep } from './LanguageStep'
-import { ResultStep } from './ResultStep'
+import { ActivityStep } from './steps/ActivityStep'
+import { BodyStep } from './steps/BodyStep'
+import type { Problem, SetDraft } from './draft/draft'
+import { GoalStep } from './steps/GoalStep'
+import { LanguageStep } from './steps/LanguageStep'
+import { ResultStep } from './steps/ResultStep'
 import { SetupFoot } from './SetupFoot'
 import { SetupHead } from './SetupHead'
-import { usePhonePrefs } from './usePhonePrefs'
+import { usePhonePrefs } from './draft/usePhonePrefs'
 import { useSetup } from './useSetup'
-import { type Step, useSteps } from './useSteps'
-
-const problemOf: Partial<Record<Step, (draft: Draft) => Problem | null>> = { body: bodyProblem, goal: goalProblem }
+import { useSteps } from './useSteps'
+import { problemOf } from './SetupScreen.const'
 
 // Five short steps to the first target of a day. Opened again from the settings it leaves out the language.
-export function SetupScreen(): ReactNode {
+export function SetupScreen(): ReactElement {
   const { user } = useApp()
   const isAgain = useSearchParams().get('from') === 'settings'
   usePhonePrefs(!isAgain && !user.settings.onboarded)

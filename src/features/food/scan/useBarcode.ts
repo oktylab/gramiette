@@ -5,8 +5,7 @@ import { ApiError } from '@/page/api/ApiError'
 import { useApp } from '@/page/app/useApp'
 import { errorText } from '@/page/format/errorText'
 import { lookUp } from './lookUp'
-
-const PATIENCE_MS = 15_000
+import { PATIENCE_MS } from './useBarcode.const'
 
 // Unreadable is no barcode at all: trying again changes nothing.
 export type Lookup =

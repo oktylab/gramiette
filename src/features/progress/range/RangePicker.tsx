@@ -2,13 +2,11 @@
 import { type ReactElement, useState } from 'react'
 import { CheckRow, Icon, Sheet } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import type { Fmt } from '@/page/format/format'
 import { OwnDates } from './OwnDates'
 import type { Range, Span } from './range'
 import type { ChosenRange } from './useRange'
+import { spanDates } from './spanDates'
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The days that the charts show, in words. Not there while nothing else could be chosen.
 export function RangePicker({ range }: { range: ChosenRange | null }): ReactElement | null {
   const { t, fmt } = useApp()
@@ -48,14 +46,4 @@ export function RangePicker({ range }: { range: ChosenRange | null }): ReactElem
       </Sheet>
     </>
   )
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Its first and last day, with the years when there are two.
-function spanDates({ from, to }: Span, fmt: Fmt): [from: string, to: string] {
-  const isOneYear = from.slice(0, 4) === to.slice(0, 4)
-  const day = (date: string): string =>
-    fmt.date(date, { day: 'numeric', month: 'short', ...(isOneYear ? {} : { year: 'numeric' }) })
-  return [day(from), day(to)]
 }

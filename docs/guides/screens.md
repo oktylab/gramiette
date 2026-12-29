@@ -23,7 +23,7 @@ Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet t
 - Page: `<Header>`, then blocks in `.cols > .col`. Phones get one column, from 840 px (or a phone on its side) two: main and support. `.cols.even` for equal halves. 20 px page padding (14 below 360 px), 10 px between cards, 28 px between sections.
 - One screen, one job, one filled button. At most five blocks before scrolling ends; more goes one level down.
 - Grids use `minmax(0, 1fr)`; text wraps or clamps (`.clamp`), numbers never break. No fixed widths except icons. Test 320 px, 200 % text, French, landscape 740 x 360, tablet.
-- The bar floats (four places, and the add circle beside them): pages already have the padding for it (`--bar-space`, `--rail-space`). Anything fixed must use those. An activity that goes on lies as a pill on the bar of every other page, and the bar itself tells no state. Add, scan, create food and setup have no bar (`isTask` in `src/page/gestures/tabs.ts`): they are tasks with their own end, and no space is kept for one. The last thing on a page brings no margin of its own.
+- The bar floats (four places, and the add circle beside them): pages already have the padding for it (`--bar-space`, `--rail-space`). Anything fixed must use those. An activity that goes on lies as a pill on the bar of every other page, and the bar itself tells no state. Add, scan, create food and setup have no bar (`isTask` in `src/page/gestures/pages/tabs.ts`): they are tasks with their own end, and no space is kept for one. The last thing on a page brings no margin of its own.
 - Copy limits (EN / FR characters): page title 18/22, section 22/28, row title 24/30, second line 48/60, button 18/24, toast 32/40, info 220/270. Too long means rewrite, not truncate.
 - Local data draws at once, no skeleton. Empty state: a title and a button. A card that has nothing to say yet is not there: no drawn stand-in for a chart, no sentence on when it fills. What a line or a band means is behind the `Info` of its card.
 
@@ -78,7 +78,7 @@ Haptics (`haptic(kind)`): `done` when something was logged, taken, undone or sca
 
 ### 3. Parts are shared once two screens use them
 
-**Do:** Take buttons, rows, sheets and menus from `src/components/ui/`, add what is missing there, and leave a part in its feature until a second one needs it.
+**Do:** Take buttons, rows, sheets and menus from `src/components/ui/`, add what is missing there, and leave a part in its feature until a second one needs it. Check: `tests/plugins/conventions/folders.ts`.
 **Why:** Two copies of a row drift apart, and a shared part with one user is only a longer way to the same code.
 
 ### 4. Look at it, and measure it

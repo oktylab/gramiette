@@ -14,6 +14,8 @@ export interface Prefs {
 // Stored are kcal, g, mg, µg, ml and kg. These turn them into what the person reads.
 export interface Fmt {
   num: (value: number, digits?: number) => string
+  /** with a tenth below 10, whole from there on */
+  amount: (value: number) => string
   energyUnit: 'kJ' | 'kcal'
   energyValue: (kcal: number) => number
   energy: (kcal: number) => string
@@ -78,6 +80,7 @@ export function makeFormat(prefs: Prefs): Fmt {
   const energy = energyFormat(energyUnit, num)
   return {
     num,
+    amount: (value) => amountOf(num, value),
     ...energy,
     nutrient: (code, amount) => (code === 'energy' ? energy.energy(amount) : `${num(amount)} ${unitOf(code)}`),
     ...(isImperial ? imperialAmounts(num) : metricAmounts(num)),
@@ -123,13 +126,15 @@ function energyFormat(
   return { energyUnit, energyValue, energyNum, energy: (kcal) => `${energyNum(kcal)} ${energyUnit}` }
 }
 
+const amountOf = (num: Num, value: number): string => num(value, value < 10 ? 1 : 0)
+
 type Amounts = Pick<Fmt, 'grams' | 'volume' | 'litres' | 'volumeUnit' | 'toMl' | 'fromMl'>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function metricAmounts(num: Num): Amounts {
   return {
-    grams: (amount, unit = 'g') => `${num(amount, amount < 10 ? 1 : 0)} ${unit}`,
+    grams: (amount, unit = 'g') => `${amountOf(num, amount)} ${unit}`,
     volume: (ml) => (ml >= 1000 ? `${num(ml / 1000, litreDigits(ml))} l` : `${num(Math.round(ml), 0)} ml`),
     litres: (ml, digits = 1) => `${num(ml / 1000, digits)} l`,
     volumeUnit: 'ml',
@@ -152,7 +157,7 @@ function imperialAmounts(num: Num): Amounts {
   return {
     grams: (amount, unit = 'g') =>
       unit === 'g' ? `${num(amount / G_PER_OZ, 1)} oz` : `${num(ounces(amount), 1)} fl oz`,
-    volume: (ml) => `${num(ounces(ml), ounces(ml) < 10 ? 1 : 0)} fl oz`,
+    volume: (ml) => `${amountOf(num, ounces(ml))} fl oz`,
     litres: (ml) => `${num(Math.round(ounces(ml)), 0)} fl oz`,
     volumeUnit: 'fl oz',
     toMl: (typed) => typed * FL_OZ_ML,

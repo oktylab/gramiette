@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { type FoodPage, foods } from '@/contracts/foods'
 import type { ApiError } from '@/page/api/ApiError'
 import { useAnswer } from '@/page/api/useAnswer'
-import type { FoodListQuery } from './foodLists'
+import type { FoodListQuery } from './filter/foodLists'
 
 export interface PhoneFoods {
   page: FoodPage | undefined

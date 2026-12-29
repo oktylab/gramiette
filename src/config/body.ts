@@ -25,3 +25,6 @@ export const ASKED = {
 
 // Measured in a lab, a day.
 export const RESTING_KCAL = { least: 600, most: 5000 }
+
+// As far back as one question to the engine may go, and further than the energy model looks.
+export const WEIGHTS_DAYS_BACK = 730

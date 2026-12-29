@@ -11,7 +11,7 @@ import {
   setBackupEvery,
   setBackupKeep,
   useAutoBackup,
-} from '@/page/native/autoBackup'
+} from '@/page/native/files/autoBackup'
 import { useHasPlugin } from '@/page/native/native'
 
 // Written by the app itself, into a folder the person chose. Only on the phone.

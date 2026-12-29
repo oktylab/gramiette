@@ -2,7 +2,7 @@ import { type ReactElement, useState } from 'react'
 import { Item } from '@/components/settings/Item'
 import { Row } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import type { Person } from '@/rules/energy/burn'
 import { ActivitySheet } from './ActivitySheet'
 
