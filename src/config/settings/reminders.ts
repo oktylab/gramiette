@@ -1,8 +1,9 @@
 import { z } from 'zod'
 import { clock, mealId, switched, whole } from './checks'
-import { own, type OwnSpec, type Specs } from './define'
+import { own, type Specs } from './define'
 
-interface AtTime {
+// A reminder at a time of its own.
+export interface AtTime {
   enabled: boolean
   time: string
 }
@@ -15,14 +16,12 @@ interface Hours {
 
 const MOST_MEALS = 20
 const atTime = switched({ time: clock })
-const dailyAt = (time: string): OwnSpec<AtTime> => own({ default: { enabled: false, time }, check: atTime })
 
 export const REMINDERS = {
   waterReminders: own<Hours & { everyMin: number }>({
     default: { enabled: false, from: '09:00', to: '21:00', everyMin: 120 },
     check: switched({ from: clock, to: clock, everyMin: whole(30, 360) }),
   }),
-  logReminder: dailyAt('20:00'),
   /** by meal; that of a meal which was removed says nothing */
   mealReminders: own<Record<string, AtTime>>({
     default: {},
@@ -30,13 +29,5 @@ export const REMINDERS = {
       .record(mealId, atTime)
       .refine((byMeal) => Object.keys(byMeal).length <= MOST_MEALS, `At most ${MOST_MEALS} meals`),
   }),
-  weighInReminder: dailyAt('07:00'),
-  proteinNudge: dailyAt('19:00'),
-  /** the week in three numbers, on its last evening */
-  weeklySummary: { kind: 'toggle', default: false },
-  /** when nothing may remind; it may go over midnight */
-  quietHours: own<Hours>({
-    default: { enabled: false, from: '22:00', to: '07:00' },
-    check: switched({ from: clock, to: clock }),
-  }),
+  weighInReminder: own<AtTime>({ default: { enabled: false, time: '07:00' }, check: atTime }),
 } as const satisfies Specs

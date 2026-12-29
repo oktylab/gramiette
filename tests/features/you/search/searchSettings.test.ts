@@ -22,7 +22,7 @@ describe('search in settings', () => {
   })
 
   it('finds a setting by its own words and opens its row', () => {
-    expect(searchSettings('quiet', en)[0]).toMatchObject({ href: '/settings/notifications#quiet' })
+    expect(searchSettings('water reminders', en)[0]).toMatchObject({ href: '/settings/notifications#water' })
     expect(searchSettings('accent', en)[0]?.href).toBe('/settings/general#accent')
   })
 
@@ -35,7 +35,6 @@ describe('search in settings', () => {
 
   it('finds what is set on the screen it changes', () => {
     expect(searchSettings('show calories', en)[0]?.href).toBe('/?edit=calories')
-    expect(searchSettings('clavier', fr)[0]?.href).toBe('/add?menu=keyboard')
     expect(searchSettings('disposition', fr).map(({ href }) => href)).toEqual(['/?edit=cards'])
   })
 

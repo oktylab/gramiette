@@ -14,7 +14,6 @@ export type MainTarget = (typeof MAIN_TARGETS)[number]
 
 export interface TargetUnit {
   unit: string
-  digits: 4 | 5
   shown: (stored: number) => number
   stored: (typed: number) => number
 }
@@ -31,14 +30,13 @@ export function unitOf(field: TargetField, fmt: Fmt): TargetUnit {
   if (field === 'energy')
     return {
       unit: fmt.energyUnit,
-      digits: 5,
       shown: (kcal) => Math.round(fmt.energyValue(kcal)),
       stored: (typed) => typed / fmt.energyValue(1),
     }
   if (field === 'water')
-    return { unit: fmt.volumeUnit, digits: 5, shown: fmt.fromMl, stored: (typed) => Math.round(fmt.toMl(typed)) }
-  if (field === 'sodium') return { unit: 'mg', digits: 5, shown: same, stored: same }
-  return { unit: 'g', digits: 4, shown: same, stored: same }
+    return { unit: fmt.volumeUnit, shown: fmt.fromMl, stored: (typed) => Math.round(fmt.toMl(typed)) }
+  if (field === 'sodium') return { unit: 'mg', shown: same, stored: same }
+  return { unit: 'g', shown: same, stored: same }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

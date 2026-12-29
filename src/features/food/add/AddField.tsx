@@ -12,11 +12,10 @@ interface AddFieldProps {
   isSearching: boolean
   onOpen: () => void
   onLeave: () => void
-  autoFocus: boolean
   ref: Ref<HTMLInputElement>
 }
 
-export function AddField({ at, search, isSearching, onOpen, onLeave, autoFocus, ref }: AddFieldProps): ReactElement {
+export function AddField({ at, search, isSearching, onOpen, onLeave, ref }: AddFieldProps): ReactElement {
   const { t } = useApp()
   const isEmpty = !search.active && !isSearching
   const buttons = isEmpty ? (
@@ -42,7 +41,6 @@ export function AddField({ at, search, isSearching, onOpen, onLeave, autoFocus, 
         search.setQ(words)
       }}
       onOpen={onOpen}
-      autoFocus={autoFocus}
       end={buttons}
     />
   )

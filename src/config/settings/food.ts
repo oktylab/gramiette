@@ -4,27 +4,9 @@ import { ALLERGENS } from '@/domain/allergens'
 import { offCountryTag } from '@/domain/countries'
 import { own, type Specs } from './define'
 
-export const ORDERS = ['meal', 'latest', 'often'] as const
-export type Order = (typeof ORDERS)[number]
-
-interface Adding {
-  /** which foods come first: those of this meal, the latest, or the most frequent */
-  order: Order
-  /** whether the keyboard is up at once */
-  keyboard: boolean
-}
-
-const FIRST: Adding = { order: 'meal', keyboard: false }
 const ownSwitches = z.partialRecord(z.enum(FOOD_SOURCE_IDS), z.boolean())
 
 export const FOOD = {
-  add: own<Adding>({
-    default: FIRST,
-    check: z.strictObject({
-      order: z.enum(ORDERS).default(FIRST.order),
-      keyboard: z.boolean().default(FIRST.keyboard),
-    }),
-  }),
   /** the country whose products a search shows first, as its ISO code */
   offCountry: own<string | null>({
     default: null,

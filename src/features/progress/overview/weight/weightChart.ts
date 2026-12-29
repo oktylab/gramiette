@@ -27,7 +27,6 @@ export interface Ahead {
 export interface Shown extends Span {
   /** up to the day the goal is reached */
   showsGoal: boolean
-  wantsForecast: boolean
 }
 
 // In kg. The lists are in step with `past`, null for a day without a value.
@@ -62,7 +61,7 @@ export function weightChart(facts: WeightFacts, shown: Shown): WeightChart {
     sd: along(past, points, (point) => point.trendSd),
     hasTrend,
     line: hasTrend ? trend : scale,
-    ahead: shown.wantsForecast && isUpToNow && hasTrend ? daysAhead(facts, shown, past.length) : null,
+    ahead: isUpToNow && hasTrend ? daysAhead(facts, shown, past.length) : null,
   }
 }
 

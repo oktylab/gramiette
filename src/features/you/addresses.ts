@@ -9,7 +9,6 @@ interface Page {
 export type PageId =
   | 'plan'
   | 'how'
-  | 'maths'
   | 'history'
   | 'body'
   | 'meals'
@@ -26,7 +25,6 @@ export type PageId =
 export const PAGES: Record<PageId, Page> = {
   plan: { title: 'you.plan.mine' },
   how: { title: 'you.how', up: 'plan' },
-  maths: { title: 'you.maths', up: 'how' },
   history: { title: 'you.history', up: 'plan' },
   body: { title: 'you.body' },
   meals: { title: 'you.meals' },
@@ -51,7 +49,8 @@ const MOVED: Partial<Record<string, PageId>> = {
   drinks: 'plan',
   training: 'plan',
   split: 'plan',
-  formulas: 'maths',
+  maths: 'how',
+  formulas: 'how',
   connections: 'data',
   privacy: 'help',
 }

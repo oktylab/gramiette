@@ -61,12 +61,9 @@ export const progress = {
   'progress.scale': ['Scale', 'Balance'],
   'progress.scale.today': ['Scale today {v}', "Balance aujourd'hui {v}"],
   'progress.scale.last': ['Last on the scale {v}', 'Dernière pesée {v}'],
-  'progress.lead.trend': ['Trend as main number', 'Tendance en grand'],
-  'progress.dots': ['Show weigh-ins', 'Afficher les pesées'],
   'progress.ahead.now': ['As you eat now', 'Si tu continues ainsi'],
   'progress.ahead.plan': ['Your plan', 'Ton plan'],
   'progress.ahead.never': ['Not reached', 'Pas atteint'],
-  'progress.ahead': ['Show forecast', 'Afficher la prévision'],
   'progress.goal': ['Goal', 'But'],
 
   'progress.energy': ['Energy', 'Énergie'],
@@ -84,7 +81,6 @@ export const progress = {
   'progress.burned': ['Burned', 'Dépensé'],
   'progress.target': ['Daily target', 'Objectif du jour'],
   'progress.limit': ['Limit', 'Limite'],
-  'progress.target.line': ['Show target', "Afficher l'objectif"],
   'progress.meals': ['Protein meals', 'Repas protéinés'],
   'progress.meals.info': [
     'Meals with at least {g} g of protein, about 0.4 g per kg of body weight. Four of them make the day’s total easy to reach. A bigger meal is not wasted.',

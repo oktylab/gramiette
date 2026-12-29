@@ -2,7 +2,8 @@
 import { type ReactElement, useState } from 'react'
 import { entryCall, type NewEntry, type Where } from '@/components/food'
 import { MacroFields } from '@/features/food/MacroFields'
-import { Sheet } from '@/components/ui'
+import { Sheet, TextField } from '@/components/ui'
+import { LETTERS } from '@/config/letters'
 import { PhotoTile } from '@/features/food/photo/PhotoTile'
 import { useLogTo } from '@/features/food/useLogTo'
 import { useApp } from '@/page/app/useApp'
@@ -44,21 +45,14 @@ export function QuickForm({ at, onClose, firstName }: QuickFormProps): ReactElem
       <div className="fform">
         <div className="fnamed">
           <PhotoTile value={imageUrl} onChange={setImageUrl} />
-          <input
-            className="field"
-            value={name}
-            maxLength={120}
-            onChange={({ target }) => setName(target.value)}
-            placeholder={t('food.name')}
-            aria-label={t('food.name')}
-          />
+          <TextField label={t('food.name')} value={name} maxLength={LETTERS.foodName} onChange={setName} />
         </div>
         <div className="fquick">
           <MacroFields
             autoFocus
             values={typed}
             onChange={(code, value) => setTyped((numbers) => ({ ...numbers, [code]: value }))}
-            energyHint={energy === null ? '0' : `~${fmt.energyNum(energy)}`}
+            energyHint={energy === null ? null : `~${fmt.energyNum(energy)}`}
           />
         </div>
         <div className="sheet-foot">

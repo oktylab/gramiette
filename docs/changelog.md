@@ -9,7 +9,12 @@
 - The weight chart looks ahead twice: where your plan leads, and where the way you eat now leads, each with its day. A
   target you kept counts as kept.
 - An empty card shows the place of its chart and says what fills it. Nothing logged is never shown as zero.
-- The library is one list of your own foods and recipes. A tap opens one, and what can be done with it is there.
+- The library shows your recipes, then your foods. New food and New recipe are one tap each. Deleted foods wait at the end.
+- Menus that only sorted lists or switched parts of a chart are gone. Foods of this meal come first when you add.
+- Every field looks and works the same: the unit is in it, and a dash shows that nothing is typed yet.
+- The maths behind your numbers is one page: each step with its formula, its studies and what can be changed in it.
+- Reminders are for meals, weighing and water. Those for logging, protein and the week are gone, and so are quiet hours;
+  what they kept silent stays silent.
 - A saved meal is a recipe now. A switch in the recipe says whether it is logged as one line or food by food.
 - Supplements are gone, with what was logged of them. Portion counts food and drinks, and nothing else.
 - Vitamins and minerals are those of your food. Limits that only tablets can pass are no longer shown.

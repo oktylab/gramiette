@@ -15,17 +15,15 @@ interface WeightFigureProps {
   held: { kg: number | null; margin: number }
   last: Reading
   today: string
-  leadsWithTrend: boolean
   /** the only weigh-in there is */
   isFirst: boolean
 }
 
-export function WeightFigure({ chart, held, last, today, leadsWithTrend, isFirst }: WeightFigureProps): ReactElement {
+export function WeightFigure({ chart, held, last, today, isFirst }: WeightFigureProps): ReactElement {
   const { t, fmt, user } = useApp()
-  const isTrend = chart.hasTrend && leadsWithTrend
-  const kg = (isTrend ? chart.line.at(-1) : null) ?? last.value
+  const kg = (chart.hasTrend ? chart.line.at(-1) : null) ?? last.value
   const days = held.kg ? within(chart.line, held.kg, held.margin) : null
-  const isOff = isTrend && Math.abs(kg - last.value) >= SAME
+  const isOff = chart.hasTrend && Math.abs(kg - last.value) >= SAME
   const scaleKey = last.date === today ? 'progress.scale.today' : 'progress.scale.last'
   const inside = days?.of ? t('progress.weight.inside', { n: days.inside, of: days.of }) : null
   const line = isFirst ? t('progress.weight.first') : (inside ?? changeSentence(chart, t, fmt, user.locale))

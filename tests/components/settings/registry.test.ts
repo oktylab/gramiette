@@ -3,12 +3,12 @@ import { digitsOf, inUnits, shown, stored } from '@/components/settings/registry
 import { APP_SETTINGS } from '@/config/settings/app'
 import { defineSettings, type NumberSpec } from '@/config/settings/define'
 import { ENERGY } from '@/config/settings/energy'
-import { MATHS } from '@/features/you/maths/mathsSettings'
+import { STEPS } from '@/features/you/maths/steps'
 import { messages } from '@/i18n/messages'
 import { makeFormat } from '@/page/format/format'
 
 describe('the settings of the engine', () => {
-  const maths = Object.values(MATHS).flat()
+  const maths = [...Object.values(STEPS).flatMap(({ settings }) => settings), 'checkInEvery' as const]
 
   it('that a person can change have a name, and so have their options', () => {
     const wanted = maths.flatMap((key) => {

@@ -59,7 +59,17 @@ export const energyOf = (over: Partial<ReadyEnergy> = {}): ReadyEnergy => ({
     sd: 100,
     doubt: 100,
     guess: 2150,
-    resting: { kcal: 1400, formula: 'mifflin' },
+    // 10 x 70 + 6.25 x 165 - 5 x 34 - 161 = 1400
+    resting: {
+      kcal: 1400,
+      formula: 'mifflin',
+      terms: [
+        { of: 'weightKg', factor: 10, value: 70 },
+        { of: 'heightCm', factor: 6.25, value: 165 },
+        { of: 'age', factor: -5, value: 34 },
+      ],
+      plus: -161,
+    },
     pal: 1.5,
     training: 0,
     certainty: 0.5,

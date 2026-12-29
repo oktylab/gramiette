@@ -1,13 +1,11 @@
 import type { UserSettings } from '@/config/settings/app'
 
-export function remindersOn(settings: UserSettings): number {
-  const { waterReminders, logReminder, weighInReminder, proteinNudge, weeklySummary } = settings
-  return [
-    waterReminders.enabled,
-    logReminder.enabled,
-    weighInReminder.enabled,
-    proteinNudge.enabled,
-    weeklySummary,
-    ...settings.mealSlots.map(({ id }) => settings.mealReminders[id]?.enabled),
-  ].filter(Boolean).length
+export function remindersOn({
+  waterReminders,
+  weighInReminder,
+  mealReminders,
+  mealSlots,
+}: Pick<UserSettings, 'waterReminders' | 'weighInReminder' | 'mealReminders' | 'mealSlots'>): number {
+  const ofMeals = mealSlots.map(({ id }) => mealReminders[id]?.enabled)
+  return [waterReminders.enabled, weighInReminder.enabled, ...ofMeals].filter(Boolean).length
 }

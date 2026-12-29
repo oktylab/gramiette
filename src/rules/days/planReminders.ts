@@ -1,33 +1,16 @@
-import {
-  DAYS_AHEAD,
-  MAX_REMINDERS,
-  PROTEIN_ENOUGH,
-  PROTEIN_GAP_G,
-  WATER_BEHIND_ML,
-  WATER_DAYS_AHEAD,
-  WEEK_SUMMARY_AT,
-} from '@/config/reminders'
+import { DAYS_AHEAD, MAX_REMINDERS, WATER_BEHIND_ML, WATER_DAYS_AHEAD } from '@/config/reminders'
 import type { UserSettings } from '@/config/settings/app'
-import { addDays, dayOf, weekdaysFrom } from '@/domain/days'
+import { dayOf } from '@/domain/days'
 import type { Reminder } from '@/domain/reminders'
 import { minutesOf } from './clock'
-import { inQuietHours } from './quietHours'
 import { waterBehind } from './waterBehind'
-import { weekSummary } from './weekSummary'
 
 export interface DayState {
-  logged: boolean
-  /** with an entry that is no drink */
-  hasFood: boolean
   /** the meals, by id, that have something in them */
   meals: Set<string>
   weighed: boolean
   drankMl: number
-  /** null when no food of the day states it */
-  kcal: number | null
-  /** null when no food of the day states it */
-  protein: number | null
-  target: { water?: number; protein?: number } | null
+  target: { water?: number } | null
 }
 
 export interface ReminderState {
@@ -46,7 +29,6 @@ interface Moment {
 // Every change in the app plans them again. So a reminder can be exact: when nothing was logged since, what it says is
 // still true.
 export function planReminders(state: ReminderState, now: Date): Reminder[] {
-  const { quietHours } = state.settings
   const midnights = Array.from(
     { length: DAYS_AHEAD },
     (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + i),
@@ -55,9 +37,9 @@ export function planReminders(state: ReminderState, now: Date): Reminder[] {
     .flatMap((midnight, i) => [
       ...(i < WATER_DAYS_AHEAD ? water(state, midnight) : []),
       ...meals(state, midnight),
-      ...once(state, midnight),
+      ...weighIn(state, midnight),
     ])
-    .filter(({ at }) => at > now && !inQuietHours(quietHours, at.getHours() * 60 + at.getMinutes()))
+    .filter(({ at }) => at > now)
     .sort((a, b) => a.at.getTime() - b.at.getTime())
     .slice(0, MAX_REMINDERS)
 }
@@ -102,41 +84,9 @@ function meals(state: ReminderState, midnight: Date): Reminder[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What comes at most once a day.
-function once(state: ReminderState, midnight: Date): Reminder[] {
-  const { logReminder, weighInReminder, proteinNudge, weeklySummary, weekStart } = state.settings
-  const reminders: Reminder[] = []
-  const at = (time: string): Moment & { day: DayState } => {
-    const when = moment(state, midnight, minutesOf(time))
-    return { ...when, day: state.day(when.date) }
-  }
-  if (logReminder.enabled) {
-    const { day, ...when } = at(logReminder.time)
-    if (!day.logged) reminders.push({ kind: 'log', ...when })
-  }
-  if (weighInReminder.enabled) {
-    const { day, ...when } = at(weighInReminder.time)
-    if (!day.weighed) reminders.push({ kind: 'weigh', ...when })
-  }
-  if (proteinNudge.enabled) {
-    const { day, ...when } = at(proteinNudge.time)
-    const gap = proteinGap(day)
-    if (gap) reminders.push({ kind: 'protein', ...when, gap })
-  }
-  if (weeklySummary && midnight.getDay() === weekdaysFrom(weekStart).at(-1)) {
-    const { day: _day, ...when } = at(WEEK_SUMMARY_AT)
-    // the seven days that are over: this one still has its evening
-    const week = [7, 6, 5, 4, 3, 2, 1].map((daysAgo) => state.day(addDays(when.date, -daysAgo)))
-    reminders.push({ kind: 'week', ...when, summary: weekSummary(week) })
-  }
-  return reminders
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Grams short of the target; null when that is little or not known, and on a day without food, which is for the log reminder.
-function proteinGap({ hasFood, protein, target }: DayState): number | null {
-  if (!hasFood || protein === null || !target?.protein) return null
-  const gap = Math.round(target.protein - protein)
-  return protein >= target.protein * PROTEIN_ENOUGH || gap < PROTEIN_GAP_G ? null : gap
+function weighIn(state: ReminderState, midnight: Date): Reminder[] {
+  const { enabled, time } = state.settings.weighInReminder
+  if (!enabled) return []
+  const when = moment(state, midnight, minutesOf(time))
+  return state.day(when.date).weighed ? [] : [{ kind: 'weigh', ...when }]
 }

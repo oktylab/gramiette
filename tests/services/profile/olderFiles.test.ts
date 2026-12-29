@@ -87,9 +87,9 @@ describe('a file with the data from an earlier version', () => {
     ])
   })
 
-  it('comes in whole, with every answer as 1.0.0 gave it', async () => {
+  it('comes in whole, with every answer as 1.0.0 gave it, and names the one setting that went', async () => {
     const { imported, ignored } = await app.ask(dataFiles.import, { body: fileOf1 })
-    expect(ignored).toEqual([])
+    expect(ignored).toEqual(['settings.weeklySummary'])
     expect(imported).toMatchObject({
       recipes: file.recipes.length + file.savedMeals.length,
       bodyReadings: file.bodyWeights.length + file.bodyMeasurements.length,

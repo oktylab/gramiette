@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { haptic } from '@/page/native/haptics'
-import { AmountField } from './AmountField'
+import { NumberField } from './NumberField'
 import { nextStep } from './nextStep'
 import { StepButtons } from './StepButtons'
 
@@ -13,10 +13,11 @@ interface AmountStepperProps {
   onChange: (value: number | null) => void
   step: number
   max?: number
+  unit?: string
   ariaLabel: string
 }
 
-export function AmountStepper({ value, onChange, step, max, ariaLabel }: AmountStepperProps): ReactElement {
+export function AmountStepper({ value, onChange, step, max, unit, ariaLabel }: AmountStepperProps): ReactElement {
   return (
     <StepButtons
       className="amt"
@@ -27,7 +28,7 @@ export function AmountStepper({ value, onChange, step, max, ariaLabel }: AmountS
         if (count && count % STEPS_PER_TICK === 0) haptic('step')
       }}
     >
-      <AmountField className="num" value={value} onChange={onChange} ariaLabel={ariaLabel} max={max} placeholder="0" />
+      <NumberField look="large" takesSums {...{ value, onChange, max, unit }} label={ariaLabel} />
     </StepButtons>
   )
 }

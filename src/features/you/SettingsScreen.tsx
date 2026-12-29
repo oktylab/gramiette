@@ -10,7 +10,6 @@ import { GeneralPage } from './general/GeneralPage'
 import { HelpPage } from './help/HelpPage'
 import { LicencesPage } from './help/LicencesPage'
 import { HowPage } from './maths/HowPage'
-import { MathsPage } from './maths/MathsPage'
 import { MealsPage } from './meals/MealsPage'
 import { RemindersPage } from './reminders/RemindersPage'
 import { HistoryPage } from './plan/HistoryPage'
@@ -19,7 +18,6 @@ import { PlanPage } from './plan/PlanPage'
 const SCREENS: Record<PageId, ComponentType> = {
   plan: PlanPage,
   how: HowPage,
-  maths: MathsPage,
   history: HistoryPage,
   body: BodyPage,
   meals: MealsPage,

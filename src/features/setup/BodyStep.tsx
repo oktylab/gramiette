@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { HeightField } from '@/components/body/HeightField'
 import { WeightField } from '@/components/body/WeightField'
-import { NumField, Segmented } from '@/components/ui'
+import { NumberField, Segmented } from '@/components/ui'
 import type { Sex } from '@/domain/person'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/usePrefs'
@@ -15,8 +15,6 @@ interface Props {
   set: SetDraft
   problem: Problem | null
 }
-
-const YEAR_DIGITS = 4
 
 // The four facts the formula cannot do without, and the units.
 export function BodyStep({ draft, set, problem }: Props): ReactNode {
@@ -53,9 +51,8 @@ export function BodyStep({ draft, set, problem }: Props): ReactNode {
         </FactLine>
       )}
       <FactLine field="birthYear" label={t('setup.birthYear')} error={error('birthYear')}>
-        <NumField
+        <NumberField
           label={t('setup.birthYear')}
-          digits={YEAR_DIGITS}
           value={draft.birthYear}
           onChange={(birthYear) => set({ birthYear })}
         />

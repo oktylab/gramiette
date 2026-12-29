@@ -3,6 +3,7 @@ import { type ReactElement, type ReactNode, useState } from 'react'
 import { CheckRow } from './CheckRow'
 import { Row } from './Row'
 import { Sheet } from './Sheet'
+import { TextField } from './TextField'
 
 const MANY = 8
 
@@ -63,14 +64,9 @@ export function SelectRow<T extends string | number>({
       <Sheet open={isOpen} onClose={() => setIsOpen(false)} title={sheetTitle} full={hasSearch}>
         {about && <p className="mb-4 text-label-2">{about}</p>}
         {hasSearch && (
-          <input
-            className="field mb-3"
-            type="search"
-            value={query}
-            onChange={({ target }) => setQuery(target.value)}
-            placeholder={searchPlaceholder}
-            aria-label={searchPlaceholder}
-          />
+          <div className="mb-3">
+            <TextField type="search" label={searchPlaceholder} value={query} onChange={setQuery} />
+          </div>
         )}
         <div className="sect-b">
           {shown.map((option) => (

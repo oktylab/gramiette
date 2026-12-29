@@ -12,10 +12,9 @@ describe('how many reminders are on', () => {
   it('counts each one, but not that of a meal that was removed', () => {
     const settings = {
       ...APP_SETTINGS.defaults,
-      weeklySummary: true,
-      logReminder: at(true),
+      weighInReminder: at(true),
       mealReminders: { breakfast: at(true), lunch: at(false), gone: at(true) },
     }
-    expect(remindersOn(settings)).toBe(3)
+    expect(remindersOn(settings)).toBe(2)
   })
 })

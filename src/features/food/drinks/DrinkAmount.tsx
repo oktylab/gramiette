@@ -18,15 +18,15 @@ export function DrinkAmount({ ml, sizes: [smallest = 0, ...larger], onChange }: 
   const { t, fmt } = useApp()
   const stepMl = smallest <= SHOT_ML ? STEP_ML.shot : STEP_ML.glass
   return (
-    <div className="grid gap-1">
+    <div className="grid gap-3">
       <AmountStepper
         value={ml === null ? null : fmt.fromMl(ml)}
         onChange={(typed) => onChange(typed === null ? null : Math.round(fmt.toMl(typed)))}
         step={fmt.volumeUnit === 'ml' ? stepMl : 1}
         max={fmt.fromMl(MOST_ML)}
         ariaLabel={t('food.amount')}
+        unit={fmt.volumeUnit}
       />
-      <p className="muted -mt-1 mb-3 text-center">{fmt.volumeUnit}</p>
       <div className="chips famt-c" role="group" aria-label={t('food.amounts')}>
         {[smallest, ...larger].map((size) => (
           <button

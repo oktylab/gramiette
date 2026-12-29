@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { NumField } from '@/components/ui'
+import { NumberField } from '@/components/ui'
 import { ASKED } from '@/config/body'
 import { NumberFieldRow } from '@/features/you/NumberFieldRow'
 import { useApp } from '@/page/app/useApp'
@@ -19,7 +19,7 @@ export function BirthYear(): ReactElement {
       max={max}
       limits={[String(min), String(max)]}
       onSave={(birthYear) => void save({ birthYear })}
-      field={(value, type) => <NumField label={t('you.birthYear')} digits={4} value={value} onChange={type} />}
+      field={(value, type) => <NumberField label={t('you.birthYear')} value={value} onChange={type} />}
     />
   )
 }

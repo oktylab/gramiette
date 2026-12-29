@@ -1,9 +1,12 @@
+import { isSumText, readSum } from '@/rules/sum'
+
 export type Typed = { isNumber: false } | { isNumber: true; value: number | null }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Both "1.5" and "1,5" are numbers, and an empty field is one that is not known yet.
-export function typedNumber(text: string): Typed {
+// Both "1.5" and "1,5" are numbers, and an empty field is one that is not known yet. Some fields take sums too.
+export function typedNumber(text: string, takesSums = false): Typed {
+  if (takesSums) return isSumText(text) ? { isNumber: true, value: readSum(text) } : { isNumber: false }
   const digits = text.replace(',', '.')
   if (!/^\d*\.?\d*$/.test(digits)) return { isNumber: false }
   return { isNumber: true, value: digits === '' || digits === '.' ? null : Number(digits) }
@@ -11,6 +14,8 @@ export function typedNumber(text: string): Typed {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// With three decimals at most, after the sign that the language of the person puts before them.
 export function writtenNumber(value: number | null, point: string): string {
-  return value === null || Number.isNaN(value) ? '' : String(value).replace('.', point)
+  if (value === null || Number.isNaN(value)) return ''
+  return String(Math.round(value * 1000) / 1000).replace('.', point)
 }

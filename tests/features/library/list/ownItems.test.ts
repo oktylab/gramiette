@@ -11,24 +11,19 @@ const own = {
   ],
   foods: [listedFood({ name: 'Bread', brand: 'Paul', updatedAt: '2026-03-02T08:00:00.000Z' })],
 }
-const wanted = { show: 'all', order: 'new', query: '' } as const
-const names = (over: Partial<Parameters<typeof ownItems>[1]>): string[] =>
-  ownItems(own, { ...wanted, ...over }).map(itemName)
+const names = (query: string): { foods: string[]; recipes: string[] } => {
+  const { foods, recipes } = ownItems(own, query)
+  return { foods: foods.map(itemName), recipes: recipes.map(itemName) }
+}
 
-describe('own foods and recipes in one list', () => {
-  it('has the one changed last on top, or goes by name', () => {
-    expect(names({})).toEqual(['Ragù', 'Bread', 'Apple pie'])
-    expect(names({ order: 'name' })).toEqual(['Apple pie', 'Bread', 'Ragù'])
-  })
-
-  it('shows one kind when that is asked for', () => {
-    expect(names({ show: 'recipes' })).toEqual(['Ragù', 'Apple pie'])
-    expect(names({ show: 'foods' })).toEqual(['Bread'])
+describe('own foods and recipes', () => {
+  it('has the one changed last on top', () => {
+    expect(names('')).toEqual({ recipes: ['Ragù', 'Apple pie'], foods: ['Bread'] })
   })
 
   it('finds a name without its accents, and a food by its brand', () => {
-    expect(names({ query: 'ragu' })).toEqual(['Ragù'])
-    expect(names({ query: 'paul' })).toEqual(['Bread'])
-    expect(names({ query: 'soup' })).toEqual([])
+    expect(names('ragu')).toEqual({ recipes: ['Ragù'], foods: [] })
+    expect(names('paul')).toEqual({ recipes: [], foods: ['Bread'] })
+    expect(names('soup')).toEqual({ recipes: [], foods: [] })
   })
 })

@@ -1,5 +1,5 @@
 import { type ReactElement, useState } from 'react'
-import { Sheet } from '@/components/ui'
+import { Sheet, TextField } from '@/components/ui'
 import { profile } from '@/contracts/profile'
 import { ask } from '@/page/api/ask'
 import { useSave } from '@/page/api/useSave'
@@ -24,15 +24,7 @@ export function EraseSheet({ onClose }: { onClose: () => void }): ReactElement {
   return (
     <Sheet open onClose={onClose} title={t('you.erase')}>
       <p className="mb-4 text-label-2">{t('you.erase.ask')}</p>
-      <input
-        className="field"
-        autoComplete="off"
-        autoCapitalize="characters"
-        placeholder={hint}
-        aria-label={hint}
-        value={typed}
-        onChange={({ target }) => setTyped(target.value)}
-      />
+      <TextField autoCapitalize="characters" label={hint} value={typed} onChange={setTyped} />
       <button
         type="button"
         className="btn danger mt-4"

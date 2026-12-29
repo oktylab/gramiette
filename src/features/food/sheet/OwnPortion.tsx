@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Row } from '@/components/ui'
+import { Row, TextField } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
 import { servings } from '@/contracts/servings'
 import { tenths } from '@/domain/numbers'
@@ -63,15 +63,15 @@ export function OwnPortion({ foodId, basis, unit, weight, onAmount }: OwnPortion
             keep()
           }}
         >
-          <input
-            className="field flex-1"
-            autoFocus
-            maxLength={LETTERS.portion}
-            value={name}
-            onChange={({ target }) => setName(target.value)}
-            placeholder={t('food.portionName')}
-            aria-label={t('food.portionName')}
-          />
+          <span className="flex-1">
+            <TextField
+              autoFocus
+              label={t('food.portionName')}
+              maxLength={LETTERS.portion}
+              value={name}
+              onChange={setName}
+            />
+          </span>
           <button className="btn sm" disabled={!label}>
             {t('food.save')}
           </button>

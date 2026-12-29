@@ -37,12 +37,11 @@ export const SETTINGS_INDEX: FoundSetting[] = [
     ['more', 'you.plan.more', 'sodium salt saturated sel saturés'],
     ['weekdays', 'you.plan.week', 'training rest day carb cycling repos sport entraînement'],
   ]),
-  ...pageWith('how', 'tdee burn maintenance formula calcul dépense formule'),
-  ...pageWith('maths', 'expert engine formula formulas moteur calcul formule', [
-    ['resting', 'you.set.resting', 'bmr rmr mifflin harris cunningham katch'],
-    ['proteinBasis', 'you.set.proteinBasis', 'lean mass masse maigre'],
-    ['proteinPerKg', 'you.set.proteinPerKg'],
-    ['fatPerKg', 'you.set.fatPerKg'],
+  ...pageWith('how', 'tdee maintenance expert engine calculation formulas moteur formules paramètres', [
+    ['resting', 'you.set.resting', 'bmr rmr mifflin harris cunningham katch formula formule'],
+    ['learned', 'you.how.learned', 'burn tdee adaptive dépense'],
+    ['protein', 'you.set.proteinPerKg', 'lean mass masse maigre'],
+    ['fat', 'you.set.fatPerKg'],
     ['checkInEvery', 'you.set.checkInEvery', 'week days semaine jours'],
   ]),
   ...pageWith('history', 'old previous versions past check-ins anciens bilans'),
@@ -61,12 +60,8 @@ export const SETTINGS_INDEX: FoundSetting[] = [
   ...pageWith('meals', 'breakfast lunch dinner snacks start hour petit déjeuner dîner collation début heure'),
   ...pageWith('notifications', 'notifications alerts alarm push alertes', [
     ['weigh', 'you.remind.weigh', 'scale weight balance poids'],
-    ['log', 'you.remind.log'],
-    ['protein', 'you.remind.protein'],
-    ['week', 'you.remind.week', 'report bilan'],
     ['water', 'you.remind.water', 'drink hydration boire'],
     ['meals', 'you.remind.meals', 'breakfast lunch dinner petit déjeuner dîner'],
-    ['quiet', 'you.remind.quiet', 'night silence do not disturb nuit ne pas déranger'],
   ]),
   ...pageWith('general', 'appearance design style look apparence affichage', [
     ['theme', 'you.theme', 'dark mode light night mode sombre clair nuit'],
@@ -118,11 +113,4 @@ export const SETTINGS_INDEX: FoundSetting[] = [
     page: 'tab.today',
     also: 'hide numbers kcal masquer cacher chiffres',
   },
-  {
-    href: '/add?menu=order',
-    key: 'you.search.order',
-    page: 'tab.add',
-    also: 'recent latest often sort tri récents fréquents',
-  },
-  { href: '/add?menu=keyboard', key: 'food.keyboard', page: 'tab.add' },
 ]

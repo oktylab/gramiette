@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { nextStep } from '@/components/ui/nextStep'
-import { writtenAmount } from '@/components/ui/sumField'
 import { typedNumber, writtenNumber } from '@/components/ui/typedNumber'
 
 describe('the plus and minus of an amount', () => {
@@ -25,15 +24,6 @@ describe('the plus and minus of an amount', () => {
   })
 })
 
-describe('an amount as it is written', () => {
-  it('has three decimals at most, and nothing for an unknown one', () => {
-    expect(writtenAmount(0.12345)).toBe('0.123')
-    expect(writtenAmount(145)).toBe('145')
-    expect(writtenAmount(null)).toBe('')
-    expect(writtenAmount(NaN)).toBe('')
-  })
-})
-
 describe('a typed number', () => {
   it.each([
     ['81.4', 81.4],
@@ -55,5 +45,8 @@ describe('a typed number', () => {
     expect(writtenNumber(81.4, ',')).toBe('81,4')
     expect(writtenNumber(81.4, '.')).toBe('81.4')
     expect(writtenNumber(null, ',')).toBe('')
+    expect(writtenNumber(NaN, ',')).toBe('')
+    expect(writtenNumber(0.12345, ',')).toBe('0,123')
+    expect(writtenNumber(145, ',')).toBe('145')
   })
 })

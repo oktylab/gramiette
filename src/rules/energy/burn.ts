@@ -1,9 +1,9 @@
 import { OWN_FACTOR } from '@/config/energy/burn'
 import type { EnergyConfig } from '@/config/settings/energy'
-import type { RestingFormula } from '@/domain/energy'
+import { RESTING_FIGURES, type RestingFigure, type RestingFormula, type RestingTerm } from '@/domain/energy'
 import type { Everyday } from '@/domain/person'
 import { type Body, bodyFat, bySex, composition } from './body'
-import { clamp } from '@/domain/numbers'
+import { clamp, sum } from '@/domain/numbers'
 
 export interface Person extends Body {
   everyday: Everyday
@@ -18,6 +18,9 @@ export interface Resting {
   kcal: number
   /** where it came from */
   formula: RestingFormula | 'measured'
+  /** the sum it comes from; none for one from a lab */
+  terms: RestingTerm[]
+  plus: number
 }
 
 export interface FirstGuess {
@@ -31,28 +34,38 @@ export interface FirstGuess {
   training: number
 }
 
-const EQUATIONS: Record<RestingFormula, (body: Body) => number> = {
+// What an equation multiplies, and what it adds in the end.
+type Equation = Partial<Record<RestingFigure, number>> & { plus: number }
+
+const EQUATIONS: Record<RestingFormula, (body: Body) => Equation> = {
   // Mifflin and St Jeor 1990: the best general start when nothing is known about the body fat
-  mifflin: (body) =>
-    10 * body.weightKg + 6.25 * body.heightCm - 5 * body.age + bySex(body, (sex) => (sex === 'male' ? 5 : -161)),
+  mifflin: (body) => ({
+    weightKg: 10,
+    heightCm: 6.25,
+    age: -5,
+    plus: bySex(body, (sex) => (sex === 'male' ? 5 : -161)),
+  }),
   // ten Haaf 2014, from people of 18 to 35 who train: 80 % of athletes within 10 %, the others 41 to 64 % (O'Neill 2023)
-  tenhaaf: (body) =>
-    11.936 * body.weightKg +
-    5.87728 * body.heightCm -
-    8.129 * body.age +
-    bySex(body, (sex) => (sex === 'male' ? 191.027 : 0)) +
-    29.279,
+  tenhaaf: (body) => ({
+    weightKg: 11.936,
+    heightCm: 5.87728,
+    age: -8.129,
+    plus: bySex(body, (sex) => (sex === 'male' ? 191.027 : 0)) + 29.279,
+  }),
   // Harris and Benedict 1918: right a little more often than the rest in obesity (Macena 2022)
-  harris: (body) =>
-    bySex(body, (sex) =>
-      sex === 'male'
-        ? 66.473 + 13.7516 * body.weightKg + 5.0033 * body.heightCm - 6.755 * body.age
-        : 655.0955 + 9.5634 * body.weightKg + 1.8496 * body.heightCm - 4.6756 * body.age,
-    ),
+  harris: (body) => {
+    const either = (male: number, female: number): number => bySex(body, (sex) => (sex === 'male' ? male : female))
+    return {
+      weightKg: either(13.7516, 9.5634),
+      heightCm: either(5.0033, 1.8496),
+      age: either(-6.755, -4.6756),
+      plus: either(66.473, 655.0955),
+    }
+  },
   // Cunningham 1980, from the lean mass
-  cunningham: (body) => 500 + 22 * composition(body).leanKg,
+  cunningham: () => ({ leanKg: 22, plus: 500 }),
   // Cunningham 1991, known as Katch-McArdle
-  katch: (body) => 370 + 21.6 * composition(body).leanKg,
+  katch: () => ({ leanKg: 21.6, plus: 370 }),
 }
 
 // Extra kcal a day. Breastfeeding: 2023 DRI, first and second half year. Pregnancy: the values of 2005; the edition of 2023
@@ -69,9 +82,17 @@ const LIFE_STAGE_KCAL = {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function restingEnergy(person: Person, formula: RestingFormula | 'auto' = 'auto'): Resting {
-  if (person.measuredRestingKcal) return { kcal: Math.round(person.measuredRestingKcal), formula: 'measured' }
+  if (person.measuredRestingKcal)
+    return { kcal: Math.round(person.measuredRestingKcal), formula: 'measured', terms: [], plus: 0 }
   const chosen = formula === 'auto' ? bestFormula(person) : formula
-  return { kcal: Math.round(EQUATIONS[chosen](person)), formula: chosen }
+  const { plus, ...factors } = EQUATIONS[chosen](person)
+  const figures = { ...person, leanKg: composition(person).leanKg }
+  const terms = RESTING_FIGURES.flatMap((of) => {
+    const factor = factors[of]
+    return factor === undefined ? [] : [{ of, factor, value: figures[of] }]
+  })
+  const kcal = plus + sum(terms.map(({ factor, value }) => factor * value))
+  return { kcal: Math.round(kcal), formula: chosen, terms, plus }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

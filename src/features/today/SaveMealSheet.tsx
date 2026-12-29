@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Field, Sheet, SheetFoot } from '@/components/ui'
+import { Sheet, SheetFoot, TextField } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
 import { recipes } from '@/contracts/recipes'
 import { ask } from '@/page/api/ask'
@@ -33,18 +33,13 @@ export function SaveMealSheet({ meal, onClose }: Props): ReactElement {
   }
   return (
     <Sheet open onClose={onClose} title={t('today.meal.save')}>
-      <Field label={t('today.meal.name')}>
-        {(id) => (
-          <input
-            id={id}
-            className="field"
-            value={name}
-            maxLength={LETTERS.recipeName}
-            placeholder={meal.name}
-            onChange={(e) => setName(e.target.value)}
-          />
-        )}
-      </Field>
+      <TextField
+        label={t('today.meal.name')}
+        value={name}
+        maxLength={LETTERS.recipeName}
+        placeholder={meal.name}
+        onChange={setName}
+      />
       <SheetFoot label={t('today.meal.saveGo')} isOff={isBusy} onGo={save} />
     </Sheet>
   )

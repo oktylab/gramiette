@@ -28,19 +28,21 @@ Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet t
 - Local data draws at once, no skeleton. Empty state: a title and a button.
 
 ## Parts (`src/components/ui`)
-Everything comes from the index, `@/components/ui`, one part per file. Header, DetailHead, Card, Section, Row, SelectRow, Fold, SwipeRow, Segmented (2 to 4 views), Chips (choices), Switch, Stepper, NumField, AmountField and AmountStepper (they read sums; the one SumKeys of the layout lies on the keyboard while they are typed in), DatePill, TimePill, Field, FormFoot, Sheet, Menu, Info, Empty, ErrorBox, Bar, Stat, Skeleton, Icon, Flag. `toast()` and `confirm()` come from `src/page/app/`. Missing something? Add it there, not in a screen.
+Everything comes from the index, `@/components/ui`, one part per file. Header, DetailHead, Card, Section, Row, SelectRow, Fold, SwipeRow, Segmented (2 to 4 views), Chips (choices), Switch, NumberField, TextField and NoteField (the only three things that are typed into, beside the search; a number has its unit in the field behind it, and an empty field shows a dash, or its name where that does not stand beside it), Stepper and AmountStepper (a NumberField between two buttons), SumKeys (lies on the keyboard while a field that `takesSums` is typed in), IconButton, DatePill, TimePill, FormFoot, Sheet, Menu, Info, Empty, ErrorBox, Bar, Stat, Skeleton, Icon, Flag. `toast()` and `confirm()` come from `src/page/app/`. Missing something? Add it there, not in a screen.
 
 ## Interaction
 | To | Do |
 |---|---|
 | open one thing | tap the row: a page if it has its own life, a sheet if it is a quick look or edit |
+| do the one other thing | `IconButton`: a menu needs two entries |
+| sort, filter or arrange | nothing: one good order. A search stands over a long list |
 | act on one thing | `Menu` (the three dots), beside the title of a sheet too: remove, move, put back. Its end holds only the buttons that answer the sheet, and none stands loose above them. A long press on a food in Add starts choosing several |
 | explain a setting | in the sheet that changes it, or behind the `Info` of a switch. Under a row stands only what is wrong with it |
 | save a form | the button is there once something changed |
 | look through | the answer first (a sentence or a number), then the chart or list behind it |
-| delete | the last row of the three dots of the page or sheet it opens, never on a row of a list or a form; at once, with Undo in the toast. `confirm()` only when it cannot be undone |
+| delete | the last row of the three dots of the page or sheet it opens, never on a row of a list or a form, but for a row that opens nothing; at once, with Undo in the toast. `confirm()` only when it cannot be undone |
 | add | the round add button from anywhere, for the day that is shown; the plus on a meal or card for that place |
-| make one more | `CreateMenu` over the list it goes into, naming what it makes; never a button in the title that changes with the tab |
+| make one more | a tile for each kind over the list, naming what it makes; no menu that asks first |
 | find a food | three lists, never mixed: Foods, Products, Mine. Typing is enough: no button asks a source, and each row has the small sign of its own (`SourceMark`) |
 | save | small edits save themselves; forms have one filled button, in `SheetFoot` on a sheet and in `FormFoot` on a page |
 | choose | up to 4: Segmented or Chips. More: SelectRow |

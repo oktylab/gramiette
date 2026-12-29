@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Card, Menu } from '@/components/ui'
+import { Card, IconButton } from '@/components/ui'
 import type { NutrientItem } from '@/contracts/nutrients'
 import type { DriCode } from '@/domain/nutrients'
 import { useApp } from '@/page/app/useApp'
@@ -18,14 +18,9 @@ interface AverageCardProps {
 export function AverageCard({ code, item, name }: AverageCardProps): ReactElement {
   const { t } = useApp()
   const [isOpen, setOpen] = useState(false)
-  const menu = item && (
-    <Menu
-      label={t('progress.average')}
-      items={[{ icon: 'target', label: t('progress.own'), onClick: () => setOpen(true) }]}
-    />
-  )
+  const own = item && <IconButton icon="target" label={t('progress.own')} onClick={() => setOpen(true)} />
   return (
-    <Card title={name ?? t('progress.average')} action={menu}>
+    <Card title={name ?? t('progress.average')} action={own}>
       {item && name && <p className="small muted mb-1">{t('progress.average')}</p>}
       {item && <AverageFigure item={item} />}
       <DailyChart code={code} reference={item?.reference} isLimit={item?.limit} />

@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { AmountField } from '@/components/ui'
+import { NumberField } from '@/components/ui'
 import { FieldRow } from './FieldRow'
 
 interface AmountRowProps {
@@ -14,14 +14,15 @@ interface AmountRowProps {
 
 export function AmountRow({ label, unit, value, onChange, isPart, name }: AmountRowProps): ReactElement {
   return (
-    <FieldRow label={label} unit={unit} isPart={isPart}>
-      <AmountField
-        className="field num fval"
+    <FieldRow label={label} isPart={isPart}>
+      <NumberField
+        takesSums
         name={name}
         enterKeyHint="next"
         value={value}
         onChange={onChange}
-        ariaLabel={`${label}, ${unit}`}
+        label={`${label}, ${unit}`}
+        unit={unit}
       />
     </FieldRow>
   )

@@ -1,16 +1,21 @@
 /* Library, recipes */
 
 /* ------------------------------------------------------------------ the library */
-.lib-seg {
-  margin-bottom: var(--gap);
+/* the two things to make, beside each other */
+.lib-new {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--gap-sec);
 }
-.lib-filter {
-  display: flex;
-  margin-block: var(--gap);
+.lib-new > .card.tap {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  font-weight: 550;
 }
-.lib-filter .icn {
-  font-size: 0.875rem;
-  color: var(--label-2);
+.lib-new .icn {
+  font-size: 1.375rem;
 }
 /* a row with something around it still has its line */
 .lib-row {

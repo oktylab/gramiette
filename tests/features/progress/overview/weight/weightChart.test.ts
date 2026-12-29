@@ -44,7 +44,7 @@ function chartOf(daysAgo: number, over: Partial<ReadyEnergy> = {}, days = 30, sh
   })
   const items: [Reading, ...Reading[]] = [weighed(daysAgo), weighed(0)]
   const to = shows.to ?? TODAY
-  const shown = { from: addDays(to, 1 - days), to, showsGoal: false, wantsForecast: true, ...shows }
+  const shown = { from: addDays(to, 1 - days), to, showsGoal: false, ...shows }
   return weightChart({ items, energy, goal: energy.goal, today: TODAY }, shown)
 }
 
@@ -74,10 +74,9 @@ describe('the days ahead in the weight chart', () => {
     ).toHaveLength(10)
   })
 
-  it('stay away without a goal, without a way to go, and when they are switched off', () => {
+  it('stay away without a goal, and without a way to go', () => {
     expect(chartOf(200, { goal: null }).ahead).toBeNull()
     expect(chartOf(200, { forecast: { date: null, stop: null, days: [], asNow: null } }).ahead).toBeNull()
-    expect(chartOf(200, {}, 30, { wantsForecast: false }).ahead).toBeNull()
     expect(chartOf(200, { goal: goalOf({ targetKg: null }) }).ahead?.plan).toHaveLength(28)
   })
 

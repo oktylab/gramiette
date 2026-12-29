@@ -1,6 +1,6 @@
 # One plan, and nothing hidden
 
-**Written:** 2026-12-29. **Status:** approved by the owner on the same day, under way. **Baseline:** 4751e84.
+**Written:** 2026-12-29. **Status:** done on the same day. **Baseline:** 4751e84.
 
 ## Goal
 
@@ -56,6 +56,11 @@ Each ends with every check, every test, a 1.0.0 phone opened by the built app, a
    - The projection has two lines: where the plan leads, and where the food of now leads. Each says its day. A target that
      was kept is not drawn as if the new one had been taken.
    - Drinks and single nutrients use the same range.
+8. **Nothing to sort, nothing twice.** Look at every menu of the app. The ones that only sort, filter or switch parts of
+   a chart go, and one entry is a button. Recipes and foods stand under their names in the library, and making either is
+   one tap.
+9. **One way to type.** One field for numbers and one for words. The unit is always in the field, an empty one always
+   says so in the same way, and a sum, a comma and a tap work the same everywhere.
 
 ## Not part of this
 

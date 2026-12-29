@@ -36,7 +36,7 @@ export async function fillDiary({ ask }: Asking): Promise<Made> {
       sex: 'female',
       birthYear: 1995,
       heightCm: 168,
-      settings: { weeklySummary: true, dayStartHour: 3 },
+      settings: { onboarded: true, dayStartHour: 3 },
     },
   })
   await ask(targets.save, { body: { effectiveFrom: '2026-12-01', targets: { energy: 2000, protein: 120 } } })

@@ -1,38 +1,34 @@
 import type { ReactElement } from 'react'
-import { SwitchRow } from '@/components/settings/SwitchRow'
 import { Section } from '@/components/ui'
 import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
+import { usePrefs } from '@/page/app/usePrefs'
 import { MealReminders } from './MealReminders'
 import { NotAllowed } from './NotAllowed'
-import { QuietHours } from './QuietHours'
-import { TimedReminder } from './TimedReminder'
+import { ReminderRow } from './ReminderRow'
 import { usePhoneReminders } from './usePhoneReminders'
 import { WaterReminder } from './WaterReminder'
 
 export function RemindersPage(): ReactElement {
   const { t, user } = useApp()
   const { state, allow, toggle, test } = usePhoneReminders()
-  const { weeklySummary } = user.settings
+  const save = usePrefs()
   return (
     <SettingsPage id="notifications">
       {state !== 'granted' && state !== 'checking' && <NotAllowed state={state} onAllow={() => void allow()} />}
       <Section>
-        <TimedReminder id="weigh" setting="weighInReminder" toggle={toggle} />
-        <TimedReminder id="log" setting="logReminder" toggle={toggle} />
-        <TimedReminder id="protein" setting="proteinNudge" toggle={toggle} />
-        <SwitchRow
-          id="week"
-          title={t('you.remind.week')}
-          checked={weeklySummary}
-          onChange={(on) => toggle(on, { weeklySummary: on })}
+        <ReminderRow
+          id="weigh"
+          title={t('you.remind.weigh')}
+          reminder={user.settings.weighInReminder}
+          onSwitch={(next) => toggle(next.enabled, { weighInReminder: next })}
+          onTime={(next) => void save({ settings: { weighInReminder: next } })}
         />
         <WaterReminder toggle={toggle} />
       </Section>
       <div id="meals">
         <MealReminders toggle={toggle} />
       </div>
-      <QuietHours />
       {state === 'granted' && (
         <button type="button" className="btn" onClick={test}>
           {t('you.remind.test')}

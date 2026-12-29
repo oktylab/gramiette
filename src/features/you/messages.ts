@@ -13,7 +13,6 @@ export const you = {
   'you.set.back': ['Back to {v}', 'Revenir à {v}'],
   'you.title': ['You', 'Toi'],
   'you.search': ['Search settings', 'Chercher un réglage'],
-  'you.search.order': ['Order of my foods', 'Ordre de mes aliments'],
   'you.search.none': ['Nothing found', 'Rien trouvé'],
   'you.plan': ['Plan', 'Plan'],
   'you.app': ['App', 'App'],

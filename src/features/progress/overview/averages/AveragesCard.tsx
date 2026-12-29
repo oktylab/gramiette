@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Card, ErrorBox, Menu, Skeleton } from '@/components/ui'
+import { Card, ErrorBox, IconButton, Skeleton } from '@/components/ui'
 import { useHistory } from '@/features/progress/useHistory'
 import type { Span } from '@/features/progress/range/range'
 import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
@@ -20,11 +20,11 @@ export function AveragesCard({ days }: { days: Span }): ReactElement {
 
   const title = t('progress.link.averages')
   const logged = history.days.filter((day) => day.logged)
-  const menu = logged.length > 0 && (
-    <Menu label={title} items={[{ icon: 'chart', label: t('progress.overTime'), onClick: () => setOpen(true) }]} />
+  const more = logged.length > 0 && (
+    <IconButton icon="chart" label={t('progress.overTime')} onClick={() => setOpen(true)} />
   )
   return (
-    <Card title={title} action={menu}>
+    <Card title={title} action={more}>
       <MacroAverages days={wholeDays(logged, energy)} />
       {logged.length > 0 && <FoodFacts history={history} />}
       {isOpen && <AveragesSheet onClose={() => setOpen(false)} />}

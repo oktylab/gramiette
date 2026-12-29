@@ -4,13 +4,5 @@ export const DAYS_AHEAD = 14
 export const WATER_DAYS_AHEAD = 3
 export const MAX_REMINDERS = 400
 
-// Ours: a glass behind before a word about water, and none about protein from this share of the target on or when it is
-// short of this little.
+// Ours: a glass behind before a word about water.
 export const WATER_BEHIND_ML = 250
-export const PROTEIN_ENOUGH = 0.8
-export const PROTEIN_GAP_G = 15
-
-export const WEEK_SUMMARY_AT = '19:00'
-export const WEEK_SUMMARY_DAYS = 7
-// Ours: so many logged days of the week get a word of praise.
-export const GOOD_WEEK_DAYS = 5

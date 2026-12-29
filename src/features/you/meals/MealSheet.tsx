@@ -1,5 +1,5 @@
 import { type FormEvent, type ReactElement, useState } from 'react'
-import { Menu, Row, Sheet, TimePill } from '@/components/ui'
+import { Menu, Row, Sheet, TextField, TimePill } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
 import { mealStarts } from '@/rules/meals/mealTimes'
@@ -39,14 +39,7 @@ export function MealSheet({ meal, onClose }: { meal: MealSlot; onClose: () => vo
   return (
     <Sheet open onClose={() => close()} title={t('you.meals.list')} action={menu}>
       <form onSubmit={close}>
-        <input
-          className="field"
-          value={typed}
-          maxLength={LETTERS.mealSlot}
-          autoComplete="off"
-          aria-label={t('you.name')}
-          onChange={({ target }) => setTyped(target.value)}
-        />
+        <TextField label={t('you.name')} value={typed} maxLength={LETTERS.mealSlot} onChange={setTyped} />
         <div className="sect-b mt-3">
           <Row title={t('you.meals.from')}>
             <TimePill

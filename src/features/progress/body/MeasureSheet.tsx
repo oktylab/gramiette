@@ -1,7 +1,7 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { PastDayPill } from '@/components/body/PastDayPill'
-import { Fold, NumField, Sheet, SheetFoot } from '@/components/ui'
+import { Fold, NumberField, Sheet, SheetFoot } from '@/components/ui'
 import { readings } from '@/contracts/readings'
 import { MEASURE_KINDS, type MeasureKind } from '@/domain/body'
 import type { Measurements } from '@/features/progress/useMeasurements'
@@ -43,9 +43,8 @@ export function MeasureSheet({ measured, onClose }: MeasureSheetProps): ReactEle
     return (
       <div key={kind} className="flex min-h-[56px] items-center justify-between gap-3">
         <span className="min-w-0">{name}</span>
-        <NumField
+        <NumberField
           label={name}
-          digits={4}
           unit={measured.unit(kind)}
           value={typed[kind] ?? null}
           placeholder={last && fmt.num(measured.toShown(kind, last.value), 1)}

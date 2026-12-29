@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_ENERGY_CONFIG } from '@/config/settings/energy'
+import { DEFAULT_ENERGY_CONFIG, ENERGY } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
-import { MATHS } from '@/features/you/maths/mathsSettings'
 import { mathsWhy } from '@/features/you/maths/mathsWhy'
 import { translator } from '@/i18n'
 import { makeFormat } from '@/page/format/format'
@@ -19,7 +18,9 @@ describe('what a setting of the calculation does', () => {
   it('says what is worked out now', () => {
     expect(mathsWhy('resting', base)).toBe('1,400 kcal a day, by Mifflin St Jeor')
     const { burn } = base.energy
-    const measured: ReadyEnergy = energyOf({ burn: { ...burn, resting: { kcal: 1510, formula: 'measured' } } })
+    const measured: ReadyEnergy = energyOf({
+      burn: { ...burn, resting: { kcal: 1510, formula: 'measured', terms: [], plus: 0 } },
+    })
     expect(mathsWhy('resting', { ...base, energy: measured })).toBe('1,510 kcal a day, the value you typed in')
     expect(mathsWhy('proteinBasis', base)).toBe('55 kg of your 70 kg count')
   })
@@ -33,9 +34,7 @@ describe('what a setting of the calculation does', () => {
 
   it('has a line for each of them, also before anything is known', () => {
     const needsBody = ['resting', 'proteinBasis']
-    const silent = Object.values(MATHS)
-      .flat()
-      .filter((id) => !mathsWhy(id, { ...base, energy: null }))
+    const silent = ENERGY.keys.filter((id) => !mathsWhy(id, { ...base, energy: null }))
     expect(silent.filter((id) => !needsBody.includes(id))).toEqual([])
   })
 })

@@ -40,9 +40,9 @@ describe('ProfileService', () => {
       birthYear: 1995,
       heightCm: 169,
     })
-    expect((await change({ settings: { weeklySummary: true } })).settings).toMatchObject({
+    expect((await change({ settings: { onboarded: true } })).settings).toMatchObject({
       dayStartHour: 4,
-      weeklySummary: true,
+      onboarded: true,
     })
   })
 

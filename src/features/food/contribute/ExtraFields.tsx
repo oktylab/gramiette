@@ -1,6 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
-import { Section } from '@/components/ui'
+import { Section, TextField } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
 import { AmountRow } from './AmountRow'
@@ -14,12 +14,13 @@ export function ExtraFields({ draft, onChange }: DraftProps): ReactElement {
   return (
     <Section title={t('food.optional')} className="fform-s fextra">
       <FieldRow label={t('food.ownPortionName')}>
-        <input
-          className="field fval words"
+        <TextField
+          isInRow
+          label={t('food.ownPortionName')}
           enterKeyHint="next"
           value={portion.label}
           maxLength={LETTERS.portion}
-          onChange={({ target }) => onChange({ portion: { ...portion, label: target.value } })}
+          onChange={(label) => onChange({ portion: { ...portion, label } })}
           placeholder={t('food.portionExample')}
         />
       </FieldRow>
@@ -33,22 +34,24 @@ export function ExtraFields({ draft, onChange }: DraftProps): ReactElement {
       )}
       <AmountRow label={t('food.packWeight')} unit={unit} value={pack} onChange={(size) => onChange({ pack: size })} />
       <FieldRow label={t('food.brand')}>
-        <input
-          className="field fval words"
+        <TextField
+          isInRow
+          label={t('food.brand')}
           enterKeyHint="next"
           value={brand}
           maxLength={LETTERS.brand}
-          onChange={({ target }) => onChange({ brand: target.value })}
+          onChange={(name) => onChange({ brand: name })}
         />
       </FieldRow>
       <FieldRow label={t('food.barcode')}>
-        <input
-          className="field num fval words"
+        <TextField
+          isInRow
+          label={t('food.barcode')}
           inputMode="numeric"
           enterKeyHint="done"
           value={barcode}
           maxLength={LETTERS.barcode}
-          onChange={({ target }) => onChange({ barcode: target.value.replace(/\D/g, '') })}
+          onChange={(code) => onChange({ barcode: code.replace(/\D/g, '') })}
         />
       </FieldRow>
     </Section>

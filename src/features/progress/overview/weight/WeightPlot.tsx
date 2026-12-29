@@ -15,14 +15,13 @@ interface WeightPlotProps {
   chart: WeightChart
   held: { kg: number | null; margin: number }
   goalKg: number | null
-  showsDots: boolean
   table: TableData
 }
 
-export function WeightPlot({ chart, held, goalKg, showsDots, table }: WeightPlotProps): ReactElement {
+export function WeightPlot({ chart, held, goalKg, table }: WeightPlotProps): ReactElement {
   const { t, fmt } = useApp()
   const { dates, lines, bands, dots } = weightDrawing(chart, held, fmt.weightValue)
-  const hasDots = showsDots && chart.hasTrend && chart.past.length <= MOST_DAYS_WITH_DOTS
+  const hasDots = chart.hasTrend && chart.past.length <= MOST_DAYS_WITH_DOTS
   return (
     <LineChart
       label={t('progress.weight')}

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { itemId, type ListedFood } from '@/components/food'
-import type { Order } from '@/config/settings/food'
 import { quickItems } from '@/features/food/add/quickItems'
 import { listedFood } from '../../../builders/listedFoods'
 import { listedRecipe } from '../../../builders/recipes'
@@ -22,21 +21,19 @@ const used = {
     listedRecipe({ id: 'new' }),
   ],
 }
-const ids = (order: Order, often = used.often): string[] =>
-  quickItems({ ...used, often }, order, 'breakfast').map(itemId)
+const ids = (often = used.often): string[] => quickItems({ ...used, often }, 'breakfast').map(itemId)
 
 describe('what is quick to reach', () => {
   it('has on top what was used at this meal, then the first foods, each once', () => {
-    expect(ids('meal')).toEqual(['breakfast', 'c', 'e', 'a', 'soup', 'new', 'b', 'd'])
+    expect(ids()).toEqual(['breakfast', 'c', 'e', 'a', 'soup', 'new', 'b', 'd'])
   })
 
-  it('has the own things after the first foods in any other order', () => {
-    expect(ids('latest', [])).toEqual(['a', 'b', 'c', 'breakfast', 'soup', 'new', 'd'])
-    expect(ids('often')).toEqual(['c', 'e', 'a', 'breakfast', 'soup', 'new', 'b', 'd'])
+  it('has the recent foods where nothing was logged at this meal', () => {
+    expect(ids([])).toEqual(['breakfast', 'a', 'b', 'c', 'soup', 'new', 'd'])
   })
 
   it('is thirty things long at most', () => {
     const recent = foods(...Array.from({ length: 40 }, (_, index) => String(index)))
-    expect(quickItems({ ...used, recent }, 'latest', 'breakfast')).toHaveLength(30)
+    expect(quickItems({ ...used, recent }, 'breakfast')).toHaveLength(30)
   })
 })

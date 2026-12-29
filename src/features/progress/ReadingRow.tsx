@@ -1,6 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
-import { Menu, RowText, SwipeRow } from '@/components/ui'
+import { IconButton, RowText, SwipeRow } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 
 interface ReadingRowProps {
@@ -18,10 +18,7 @@ export function ReadingRow({ title, reading, value, onDelete }: ReadingRowProps)
       <div className="lrow">
         <RowText title={title} subtitle={reading.sourceApp} />
         <span className="lrow-v">{value}</span>
-        <Menu
-          label={fmt.date(reading.date)}
-          items={[{ icon: 'trash', label: t('common.delete'), danger: true, onClick: onDelete }]}
-        />
+        <IconButton icon="trash" label={`${t('common.delete')}, ${fmt.date(reading.date)}`} onClick={onDelete} />
       </div>
     </SwipeRow>
   )

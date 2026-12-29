@@ -110,3 +110,13 @@ export interface CheckInRecord {
   /** none after a skip */
   applied: MacroTargets | null
 }
+
+// What the equations for the energy at rest are made of.
+export const RESTING_FIGURES = ['weightKg', 'heightCm', 'age', 'leanKg'] as const
+export type RestingFigure = (typeof RESTING_FIGURES)[number]
+
+export interface RestingTerm {
+  of: RestingFigure
+  factor: number
+  value: number
+}

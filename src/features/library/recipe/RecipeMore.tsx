@@ -1,6 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
-import { Fold, Info, NumField, Row, Switch } from '@/components/ui'
+import { Fold, Info, NoteField, NumberField, Row, Switch } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
 import type { Draft } from './recipeDraft'
@@ -26,23 +26,19 @@ export function RecipeMore({ draft, onChange }: RecipeMoreProps): ReactElement {
         <Switch checked={split} onChange={(isOn) => onChange({ split: isOn })} label={t('library.split')} />
       </Row>
       <Row title={titled(t('library.cooked'), t('library.cooked.info'))}>
-        <NumField
+        <NumberField
           label={t('library.cooked')}
           value={cookedWeightG}
           onChange={(grams) => onChange({ cookedWeightG: grams })}
           unit="g"
-          digits={5}
         />
       </Row>
       <div className="p-[var(--gap)]">
-        <textarea
-          className="field"
-          rows={3}
+        <NoteField
+          label={t('library.notes')}
           maxLength={LETTERS.recipeNotes}
           value={notes}
-          onChange={(event) => onChange({ notes: event.target.value })}
-          placeholder={t('library.notes')}
-          aria-label={t('library.notes')}
+          onChange={(text) => onChange({ notes: text })}
         />
       </div>
     </Fold>

@@ -4,16 +4,14 @@ import { Empty, ErrorBox, Row } from '@/components/ui'
 import { foods } from '@/contracts/foods'
 import { useChange } from '@/page/api/useChange'
 import { ask } from '@/page/api/ask'
-import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { tidyName } from '@/page/format/foodName'
-
-const MOST = 50
+import { useDeleted } from './useDeleted'
 
 export function DeletedFoods(): ReactElement | null {
   const { t } = useApp()
   const change = useChange()
-  const { data, error, reload } = useAnswer(foods.list, { query: { archived: 'true', pageSize: MOST } })
+  const { data, error, reload } = useDeleted()
   if (!data) return error && <ErrorBox error={error} onRetry={() => void reload()} t={t} />
   if (!data.items.length) return <Empty icon="trash" title={t('library.noDeleted')} />
 

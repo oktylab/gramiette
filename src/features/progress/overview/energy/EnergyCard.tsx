@@ -1,14 +1,13 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { BarChart, GhostChart, ChartTable } from '@/components/charts'
-import { Card, ErrorBox, Info, Menu, Sheet, Skeleton } from '@/components/ui'
+import { Card, ErrorBox, IconButton, Info, Sheet, Skeleton } from '@/components/ui'
 import { DAYS_A_WEEK } from '@/domain/days'
 import { shownEnergy } from '@/features/progress/overview/shownEnergy'
 import type { Span } from '@/features/progress/range/range'
 import { type HistoryDay, useHistory } from '@/features/progress/useHistory'
 import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
 import { useApp } from '@/page/app/useApp'
-import { useStoredChoice } from '@/page/storage/useStoredChoice'
 import { EatAndBurn } from './EatAndBurn'
 import { energyChart } from './energyChart'
 import { energyReadout, energyRows, energyTable } from './energyRows'
@@ -17,7 +16,6 @@ import { energyReadout, energyRows, energyTable } from './energyRows'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function EnergyCard({ days: span }: { days: Span }): ReactElement {
   const { t, fmt } = useApp()
-  const [target, setTarget] = useStoredChoice('app-energy-target', ['on', 'off'], 'off')
   const [isTableOpen, setTableOpen] = useState(false)
   const { data: history, error, reload } = useHistory(span)
   const energy = useReadyEnergy()
@@ -27,7 +25,6 @@ export function EnergyCard({ days: span }: { days: Span }): ReactElement {
   const days = fromFirstLogged(history.days)
   const isLogged = days.some((day) => day.logged)
   const chart = energyChart(days, energy, fmt)
-  const goal = chart.columns.findLast((column) => column.target !== null)?.target
   const rows = energyRows(chart, days.length, t, fmt)
   const table = energyTable(rows, !!chart.burned, t)
   const info = energy && (
@@ -35,21 +32,9 @@ export function EnergyCard({ days: span }: { days: Span }): ReactElement {
       {t('progress.energy.info')}
     </Info>
   )
-  const menu = isLogged && (
-    <Menu
-      label={title}
-      items={[
-        {
-          label: t('progress.target.line'),
-          checked: target === 'on',
-          onClick: () => setTarget(target === 'on' ? 'off' : 'on'),
-        },
-        { icon: 'grid', label: t('progress.table'), onClick: () => setTableOpen(true) },
-      ]}
-    />
-  )
+  const more = isLogged && <IconButton icon="grid" label={t('progress.table')} onClick={() => setTableOpen(true)} />
   return (
-    <Card title={title} info={info} action={menu}>
+    <Card title={title} info={info} action={more}>
       <EatAndBurn days={days} energy={energy} />
       {!isLogged && (
         <>
@@ -65,7 +50,6 @@ export function EnergyCard({ days: span }: { days: Span }): ReactElement {
             dates={chart.columns.map((column) => column.first)}
             columns={chart.columns}
             level={chart.burned}
-            goal={target === 'on' && goal ? { value: fmt.energyValue(goal), name: t('progress.target') } : null}
             format={(value) => shownEnergy(value, fmt)}
             axis={(value) => fmt.num(value, 0)}
             readout={(i) => energyReadout(rows[i], t)}

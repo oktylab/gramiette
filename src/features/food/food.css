@@ -237,24 +237,6 @@ img.srcmark {
   -webkit-user-select: none;
   transition: transform var(--med) var(--spring);
 }
-.amt > input {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  height: 60px;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  text-align: center;
-  font-size: clamp(2rem, 11vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.amt > input::placeholder {
-  color: var(--label-3);
-}
 
 /* ------------------------------------------------------------------ the food sheet */
 .fform {
@@ -451,8 +433,10 @@ img.srcmark {
 
 /* ------------------------------------------------------------------ the Add page */
 /* the meal is the title, the day a quiet line under it */
+/* as much on its right as the cross takes on its left, so the meal stands in the middle */
 .fadd-h {
   margin-bottom: 10px;
+  padding-inline-end: 44px;
 }
 .fadd-where {
   position: relative;
@@ -628,36 +612,6 @@ img.srcmark {
   display: grid;
   gap: 16px;
 }
-.fquick-e {
-  min-height: 64px;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 8px;
-}
-.fquick-e input {
-  width: 5ch;
-  field-sizing: content;
-  min-width: 1ch;
-  max-width: 70%;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  text-align: end;
-  font-size: 2.75rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.2;
-}
-.fquick-e input::placeholder {
-  color: var(--label-3);
-}
-@supports (field-sizing: content) {
-  .fquick-e input {
-    width: auto;
-  }
-}
 
 :root:has(.sumkeys) .fform {
   gap: 12px;
@@ -665,7 +619,7 @@ img.srcmark {
 :root:has(.sumkeys) .fquick {
   gap: 8px;
 }
-:root:has(.sumkeys) .fquick-e {
+:root:has(.sumkeys) .fquick > .numf.large {
   min-height: 52px;
 }
 
@@ -785,26 +739,6 @@ img.srcmark {
   padding-inline-start: 14px;
   color: var(--label-2);
 }
-.fval-w {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-inline-start: auto;
-}
-.field.fval {
-  width: 6.25rem;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 12px;
-  text-align: end;
-  font-weight: 550;
-}
-.field.fval.words {
-  width: min(11rem, 52vw);
-}
-.fval-u {
-  width: 1.9em;
-  flex: none;
-  font-size: 0.875rem;
+.fthree .numf {
+  padding-inline: 12px;
 }

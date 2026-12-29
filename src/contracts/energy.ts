@@ -8,6 +8,7 @@ import {
   PLAN_LIMITS,
   PLAN_WARNINGS,
   REASONS,
+  RESTING_FIGURES,
   RESTING_FORMULAS,
   VERDICTS,
 } from '@/domain/energy'
@@ -28,7 +29,13 @@ export const Burn = z.object({
   /** the kcal to each side that a screen shows, see `burnDoubt` */
   doubt: z.number(),
   guess: z.number(),
-  resting: z.object({ kcal: z.number(), formula: z.enum([...RESTING_FORMULAS, 'measured']) }),
+  resting: z.object({
+    kcal: z.number(),
+    formula: z.enum([...RESTING_FORMULAS, 'measured']),
+    /** the equation with the person's figures; empty for a value from a lab */
+    terms: z.array(z.object({ of: z.enum(RESTING_FIGURES), factor: z.number(), value: z.number() })),
+    plus: z.number(),
+  }),
   /** activity level: the first guess as a multiple of the resting energy */
   pal: z.number(),
   /** kcal of `guess` that training adds */

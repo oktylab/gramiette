@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import { Section } from '@/components/ui'
 import type { UserSettings } from '@/config/settings/app'
+import type { AtTime } from '@/config/settings/reminders'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/usePrefs'
 import { ReminderRow } from './ReminderRow'
@@ -15,7 +16,7 @@ export function MealReminders({ toggle }: { toggle: ToggleReminder }): ReactElem
   const { t, user } = useApp()
   const save = usePrefs()
   const { mealSlots, mealReminders } = user.settings
-  const changed = (id: string, next: UserSettings['logReminder']): Partial<UserSettings> => ({
+  const changed = (id: string, next: AtTime): Partial<UserSettings> => ({
     mealReminders: { ...mealReminders, [id]: next },
   })
   return (

@@ -1,5 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
+import { TextField } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 
 interface CodeFormProps {
@@ -19,14 +20,11 @@ export function CodeForm({ code, onChange, isBusy, onFind }: CodeFormProps): Rea
         onFind()
       }}
     >
-      <input
-        className="field num"
+      <TextField
         inputMode="numeric"
-        autoComplete="off"
-        placeholder={t('food.typeCode')}
-        aria-label={t('food.typeCode')}
+        label={t('food.typeCode')}
         value={code}
-        onChange={({ target }) => onChange(target.value.replace(/[^\d\s]/g, ''))}
+        onChange={(text) => onChange(text.replace(/[^\d\s]/g, ''))}
       />
       {code.trim() && (
         <button className="btn !w-auto flex-none" disabled={isBusy}>

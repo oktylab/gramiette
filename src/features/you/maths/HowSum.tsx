@@ -1,56 +1,66 @@
 import type { ReactElement } from 'react'
-import { factorText } from '@/components/activity/factorText'
-import { BurnBasis } from '@/components/energy/BurnBasis'
 import { Row, Section } from '@/components/ui'
+import { energyConfig } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
+import { Why } from '@/features/progress'
 import { useApp } from '@/page/app/useApp'
-import { HowStep } from './HowStep'
+import { ruledTargets, type TargetBody } from '@/rules/energy/targets'
 import { HowTotal } from './HowTotal'
+import { stepFormula } from './stepFormula'
+import { StepRow, type StepRowProps } from './StepRow'
+import { BURN_STEPS, EAT_STEPS, FOOD_STEPS, papersOf, type StepId } from './steps'
+import { stepInfo, stepValue } from './stepWords'
 
-export function HowSum({ state }: { state: ReadyEnergy }): ReactElement {
-  const { t, fmt, user } = useApp()
-  const { burn, advice, current } = state
-  const day = user.activityFactor === null ? t(`activity.${user.everyday ?? 'sitting'}`) : t('activity.own')
-  const factor = factorText(burn.pal - burn.training / burn.resting.kcal, fmt)
-  const signed = (kcal: number): string => `${Math.round(kcal) < 0 ? '−' : '+'} ${fmt.energy(Math.abs(kcal))}`
+interface HowSumProps {
+  state: ReadyEnergy
+  body: TargetBody
+}
+
+// The whole sum, from lying still to grams and water, in the order it is made.
+export function HowSum({ state, body }: HowSumProps): ReactElement {
+  const app = useApp()
+  const { t, fmt, user } = app
+  const { burn, advice, current, goal } = state
+  const cfg = energyConfig(user.settings.energyModel)
+  const energy = current?.energy ?? advice.plan.target
+  const ruled = ruledTargets(energy, body, goal?.kind ?? 'maintain', cfg)
+  const { trainingDays } = body
+
+  function row(id: StepId): StepRowProps {
+    return {
+      id,
+      value: stepValue(id, state, ruled.targets, fmt),
+      formula: id === 'learned' ? null : stepFormula(id, { state, ruled, trainingDays, cfg, t, fmt }),
+      info: stepInfo(id, burn, ruled.reasons, app),
+      papers: papersOf(id, burn.resting.formula),
+    }
+  }
+
   return (
     <>
       <Section>
-        <HowStep id="resting" value={fmt.energy(burn.resting.kcal)} wiki="resting-energy" />
-        <HowStep
-          id="activity"
-          basis={`${day}, ${factor}`}
-          value={signed(burn.guess - burn.training - burn.resting.kcal)}
-          wiki="daily-burn"
-        />
-        {burn.training > 0 && (
-          <HowStep
-            id="training"
-            basis={t('you.how.training.week', { n: user.trainingDays ?? 0 })}
-            value={signed(burn.training)}
-            wiki="daily-burn"
-          />
-        )}
-        <HowStep
-          id="learned"
-          value={signed(burn.kcal - burn.guess)}
-          basis={<BurnBasis energy={state} />}
-          wiki="how-burn-is-estimated"
-        />
+        {BURN_STEPS.filter((id) => id !== 'training' || burn.training > 0).map((id) => (
+          <StepRow key={id} {...row(id)}>
+            {id === 'resting' && (
+              <Section>
+                <Row title={t('you.restingKcal')} chevron href="/settings/body#restingKcal" />
+              </Section>
+            )}
+            {id === 'learned' && <Why energy={state} />}
+          </StepRow>
+        ))}
         <HowTotal title={t('you.how.burn')} kcal={burn.kcal} />
       </Section>
       <Section>
-        <HowStep id="follow" value={signed(burn.maintenance - burn.kcal)} wiki="adaptation-and-plateaus" />
-        <HowStep id="pace" value={signed(advice.plan.kcal - burn.maintenance)} wiki="pace-of-loss" />
+        {EAT_STEPS.map((id) => (
+          <StepRow key={id} {...row(id)} />
+        ))}
         <HowTotal title={t('you.how.plan')} kcal={advice.plan.kcal} />
-        {current?.energy !== undefined && (
-          <Row
-            title={t('you.how.target')}
-            value={<span className="num">{fmt.energy(current.energy)}</span>}
-            chevron
-            href="/settings/plan"
-          />
-        )}
+      </Section>
+      <Section title={t('you.how.of', { kcal: fmt.energy(energy) })}>
+        {FOOD_STEPS.map((id) => (
+          <StepRow key={id} {...row(id)} />
+        ))}
       </Section>
     </>
   )

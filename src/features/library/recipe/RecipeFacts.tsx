@@ -1,6 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
-import { Row, Stepper } from '@/components/ui'
+import { Row, Stepper, TextField } from '@/components/ui'
 import { MOST_RECIPE_SERVINGS } from '@/config/amounts'
 import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
@@ -15,13 +15,11 @@ export function RecipeFacts({ draft, onChange }: RecipeFactsProps): ReactElement
   const { t } = useApp()
   return (
     <div className="col">
-      <input
-        className="field"
+      <TextField
+        label={t('library.name')}
         value={draft.name}
         maxLength={LETTERS.recipeName}
-        onChange={(event) => onChange({ name: event.target.value })}
-        placeholder={t('library.name')}
-        aria-label={t('library.name')}
+        onChange={(name) => onChange({ name })}
       />
       <div className="sect-b">
         <Row title={t('library.portionsLabel')}>

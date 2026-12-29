@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { clamp, hundredths } from '@/domain/numbers'
-import { NumberInput } from './NumberInput'
+import { NumberField } from './NumberField'
 import { nextStep } from './nextStep'
 import { StepButtons } from './StepButtons'
 import type { Direction } from './useHeldSteps'
@@ -38,10 +38,7 @@ export function Stepper({
   }
   const stepper = (
     <StepButtons className="stp" name={ariaLabel} onStep={moveBy} pace={PACE}>
-      <span className="val">
-        <NumberInput className="num" value={value} onChange={onChange} ariaLabel={ariaLabel} />
-        {unit && <i>{unit}</i>}
-      </span>
+      <NumberField look="step" label={ariaLabel ?? ''} value={value} onChange={onChange} unit={unit} />
     </StepButtons>
   )
   return label ? (

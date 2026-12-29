@@ -72,7 +72,7 @@ describe('TransferService', () => {
   beforeEach(async () => {
     const [oats = ''] = await stored(OATS)
     const facts = { displayName: 'Mina', sex: 'female', birthYear: 1995, heightCm: 168, locale: 'fr' } as const
-    await app.ask(profile.change, { body: { ...facts, settings: { weeklySummary: true } } })
+    await app.ask(profile.change, { body: { ...facts, settings: { onboarded: true } } })
     await app.ask(targets.save, { body: { effectiveFrom: '2026-10-01', targets: { energy: 2000, protein: 120 } } })
     await app.ask(goals.save, { query: { date: D }, body: { kind: 'lose', pctPerWeek: -0.5, targetKg: 58 } })
     const bread: z.input<typeof OwnFoodInput> = {
@@ -110,7 +110,7 @@ describe('TransferService', () => {
     expect(file).toMatchObject({
       format: 'portion-export',
       version: 2,
-      profile: { displayName: 'Mina', sex: 'female', settings: { weeklySummary: true } },
+      profile: { displayName: 'Mina', sex: 'female', settings: { onboarded: true } },
     })
     const empty = [...PERSONAL_KINDS, 'foods', 'recentSearches'].filter(
       (kind) => z.array(z.unknown()).parse(file[kind]).length === 0,

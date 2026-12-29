@@ -42,38 +42,6 @@ describe('ReminderService', () => {
     expect(await plan()).toEqual([])
   })
 
-  it('protein: today, when it is well short on a day with food', async () => {
-    await set({ proteinNudge: { enabled: true, time: '19:00' } })
-    await aim()
-    expect(await plan()).toEqual([])
-    await eat(TODAY, 60)
-    const items = await plan()
-    expect(items.map(({ kind }) => kind)).toEqual(['protein'])
-    expect(items.map(local)).toEqual(['19 19:00'])
-    expect(items[0]?.body).toContain('80')
-    await eat(TODAY, 60)
-    expect(await plan()).toEqual([])
-  })
-
-  it('protein: silent from 80 % of the target on', async () => {
-    await set({ proteinNudge: { enabled: true, time: '19:00' } })
-    await aim()
-    // 79.3 % of 140
-    await eat(TODAY, 111)
-    expect(await plan()).toHaveLength(1)
-    await eat(TODAY, 1)
-    expect(await plan()).toEqual([])
-  })
-
-  it('log: every evening of the next two weeks, not today once something is logged', async () => {
-    await set({ logReminder: { enabled: true, time: '20:00' } })
-    const evenings = await times()
-    expect(evenings.slice(0, 2)).toEqual(['19 20:00', '20 20:00'])
-    expect(evenings).toHaveLength(14)
-    await eat(TODAY, 1)
-    expect((await times())[0]).toBe('20 20:00')
-  })
-
   it('a meal: at its own time, by its name, on every day it is still empty', async () => {
     await set({
       mealReminders: {
@@ -99,11 +67,8 @@ describe('ReminderService', () => {
     ])
   })
 
-  it('a meal: a time that has passed today is for tomorrow, and quiet hours count', async () => {
-    await set({
-      mealReminders: { breakfast: { enabled: true, time: '12:00' }, dinner: { enabled: true, time: '22:30' } },
-      quietHours: { enabled: true, from: '22:00', to: '07:00' },
-    })
+  it('a meal: a time that has passed today is for tomorrow', async () => {
+    await set({ mealReminders: { breakfast: { enabled: true, time: '12:00' } } })
     expect((await times()).slice(0, 2)).toEqual(['20 12:00', '21 12:00'])
   })
 
@@ -129,46 +94,5 @@ describe('ReminderService', () => {
     expect(items.map(local).slice(0, 5)).toEqual(['19 14:00', '19 16:00', '19 18:00', '19 20:00', '20 10:00'])
     expect(new Set(items.map((item) => local(item).split(' ')[0]))).toEqual(new Set(['19', '20', '21']))
     expect(items[0]?.body).toContain(drank)
-  })
-
-  it.each([
-    ['monday', ['25 19:00', '1 19:00']],
-    ['sunday', ['24 19:00', '31 19:00']],
-  ] as const)('the week on the evening before a new one begins on %s', async (weekStart, evenings) => {
-    await set({ weeklySummary: true, weekStart })
-    await aim()
-    await eat(TODAY, 130)
-    const items = await plan()
-    expect(items.map(({ kind }) => kind)).toEqual(['week', 'week'])
-    expect(items.map(local)).toEqual(evenings)
-    expect(items[0]?.body).toContain('500')
-  })
-
-  it('the week is the seven days that are over, not the evening it is told on', async () => {
-    // a Sunday
-    vi.setSystemTime(new Date(2026, 9, 25, 12))
-    await set({ weeklySummary: true, weekStart: 'monday' })
-    for (const date of ['2026-10-18', '2026-10-19', '2026-10-24', '2026-10-25']) await eat(date, 100)
-    expect((await plan())[0]?.body).toContain('3 of 7')
-    // the target is only there from now on
-    await aim()
-    expect((await plan())[0]?.body).toContain('0 days')
-  })
-
-  it('protein: says nothing when no food states it', async () => {
-    await set({ proteinNudge: { enabled: true, time: '19:00' } })
-    await aim()
-    const custom = { name: 'x', nutrients: { energy: 500 } }
-    await app.ask(diaryEntries.add, { body: { date: TODAY, mealSlot: 'lunch', custom, amount: 1, unit: 'serving' } })
-    expect(await plan()).toEqual([])
-  })
-
-  it('quiet hours keep it silent, over midnight too', async () => {
-    await set({
-      logReminder: { enabled: true, time: '22:30' },
-      weighInReminder: { enabled: true, time: '07:00' },
-      quietHours: { enabled: true, from: '22:00', to: '07:00' },
-    })
-    expect(new Set((await plan()).map(({ kind }) => kind))).toEqual(new Set(['weigh']))
   })
 })

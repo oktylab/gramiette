@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Chips, Field, Info, Segmented, Sheet } from '@/components/ui'
+import { Chips, Info, NoteField, Segmented, Sheet } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
 import { type DayInput, days } from '@/contracts/days'
 import { DAY_STATUSES, DAY_TAGS, type DayInfo, type DayTag } from '@/domain/dayInfo'
@@ -56,18 +56,7 @@ export function DaySheet({ date, info, onClose }: Props): ReactElement {
         options={tags.map((value) => ({ value, label: t(`today.tag.${value}`) }))}
       />
       <div className="mt-6">
-        <Field label={t('today.note')}>
-          {(id) => (
-            <textarea
-              id={id}
-              className="field"
-              rows={3}
-              maxLength={LETTERS.dayNote}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-            />
-          )}
-        </Field>
+        <NoteField label={t('today.note')} maxLength={LETTERS.dayNote} value={note} onChange={setNote} />
       </div>
     </Sheet>
   )

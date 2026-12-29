@@ -1,6 +1,7 @@
 import type { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { reminders } from '@/contracts/reminders'
 import { readings } from '@/contracts/readings'
 import { dataFiles, ExportFile } from '@/contracts/dataFiles'
 import { energy } from '@/contracts/energy'
@@ -99,5 +100,18 @@ describe('settings of an older version', () => {
     await app.ask(profile.change, { body: { settings: { weekdayKcal: null } } })
     await convert()
     expect((await person()).settings.weekdayKcal).toBeNull()
+  })
+
+  it('reminders that went are none, and what the quiet hours silenced is off', async () => {
+    const settings = {
+      logReminder: { enabled: true, time: '20:00' },
+      proteinNudge: { enabled: true, time: '19:00' },
+      weeklySummary: true,
+      quietHours: { enabled: true, from: '22:00', to: '07:00' },
+      mealReminders: { dinner: { enabled: true, time: '22:30' } },
+    }
+    await phoneOf({}, 60, settings)
+    expect(await app.ask(reminders.list, {})).toEqual({ items: [] })
+    expect((await person()).settings.mealReminders).toEqual({ dinner: { enabled: false, time: '22:30' } })
   })
 })
