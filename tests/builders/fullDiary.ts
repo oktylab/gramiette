@@ -1,4 +1,4 @@
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { days } from '@/contracts/days'
 import { diary } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
@@ -8,7 +8,6 @@ import { foods } from '@/contracts/foods'
 import { goals } from '@/contracts/goals'
 import { habits } from '@/contracts/habits'
 import { history } from '@/contracts/history'
-import { measurements } from '@/contracts/measurements'
 import { profile } from '@/contracts/profile'
 import { recipes } from '@/contracts/recipes'
 import { servings } from '@/contracts/servings'
@@ -42,9 +41,9 @@ export async function fillDiary({ ask }: Asking): Promise<Made> {
   })
   await ask(targets.save, { body: { effectiveFrom: '2026-12-01', targets: { energy: 2000, protein: 120 } } })
   await ask(goals.save, { query: { date: DATE }, body: { kind: 'lose', pctPerWeek: -0.5, targetKg: 58 } })
-  await ask(bodyWeights.save, { body: { date: '2026-12-01', weightKg: 64 } })
-  await ask(bodyWeights.save, { body: { date: DATE, weightKg: 63.4 } })
-  await ask(measurements.save, { body: { date: DATE, kind: 'waist', value: 74 } })
+  await ask(readings.save, { body: { date: '2026-12-01', kind: 'weight', value: 64 } })
+  await ask(readings.save, { body: { date: DATE, kind: 'weight', value: 63.4 } })
+  await ask(readings.save, { body: { date: DATE, kind: 'waist', value: 74 } })
   await ask(favourites.save, { params: { foodId: oats } })
   const made = await eat({ ask }, oats)
   await ask(days.save, { params: { date: DATE }, body: { status: 'complete', tags: ['salty'], note: 'Out' } })
@@ -64,8 +63,8 @@ export async function everything({ ask }: Asking, { bread, recipe }: Made): Prom
     servings: await ask(servings.list, {}),
     recipes: await ask(recipes.list, {}),
     recipe: await ask(recipes.get, { params: { id: recipe } }),
-    weights: await ask(bodyWeights.list, { query: { from: '2026-11-01', to: DATE } }),
-    measurements: await ask(measurements.list, { query: THAT_DAY }),
+    weights: await ask(readings.list, { query: { from: '2026-11-01', to: DATE, kind: 'weight' } }),
+    measurements: await ask(readings.list, { query: { ...THAT_DAY, kind: 'waist' } }),
     targets: await ask(targets.get, { query: { date: DATE } }),
     goals: await ask(goals.list, { query: { date: DATE } }),
     days: await ask(days.list, { query: THAT_DAY }),

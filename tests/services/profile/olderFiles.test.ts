@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { dataFiles, ExportFile, FirstExportFile } from '@/contracts/dataFiles'
 import { diary } from '@/contracts/diary'
 import { energy } from '@/contracts/energy'
@@ -71,8 +71,8 @@ describe('a file with the data from an earlier version', () => {
     const kinds = meals.flatMap(({ entries: eaten }) => eaten.map(({ sourceKind }) => sourceKind))
     expect(kinds.sort()).toEqual(['ai_photo', 'import', 'import', 'import', 'import', 'import'])
     expect(totals.count).toBe(6)
-    const { items } = await app.ask(bodyWeights.list, { query: { from: DATE, to: DATE } })
-    expect(items.map(({ weightKg }) => weightKg)).toEqual([63.4])
+    const { items } = await app.ask(readings.list, { query: { from: DATE, to: DATE, kind: 'weight' } })
+    expect(items).toMatchObject([{ value: 63.4 }])
     // and what reads the settings and the entries has an answer
     await app.ask(energy.get, { query: { date: DATE } })
   })

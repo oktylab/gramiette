@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { ErrorBox, Skeleton } from '@/components/ui'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { goals } from '@/contracts/goals'
 import { addDays } from '@/domain/days'
 import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
@@ -17,8 +17,8 @@ const DAYS_BACK = 730
 export function WeightCard(): ReactElement {
   const { t } = useApp()
   const today = localISO()
-  const { data, error, reload } = useAnswer(bodyWeights.list, {
-    query: { from: addDays(today, -DAYS_BACK), to: today },
+  const { data, error, reload } = useAnswer(readings.list, {
+    query: { from: addDays(today, -DAYS_BACK), to: today, kind: 'weight' },
   })
   const energy = useReadyEnergy()
   const goal = useAnswer(goals.list, {}).data?.current ?? null

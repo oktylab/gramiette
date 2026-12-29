@@ -18,7 +18,7 @@ Schemas become contracts. An entrypoint is one file per contract, its handlers a
 the same contract, so a wrong field does not compile on either side. The table of who may import whom is
 `tooling/eslint/layers.mjs`.
 
-A scope makes each service and repository once per request and hands it out by its class: `this.scope.use(WeightRepository)`
+A scope makes each service and repository once per request and hands it out by its class: `this.scope.use(ReadingRepository)`
 in a field. There is no list of services. In a transaction the callback gets the same service again, bound to the
 transaction; a lint rule refuses `this` in there. What must outlive a request (how often an outside service was asked, the
 products a search brought) lives in the scope's `shared`.

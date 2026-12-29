@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { UserSettings } from '@/config/settings/app'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { type PlannedReminder, reminders } from '@/contracts/reminders'
 import { targets } from '@/contracts/targets'
@@ -114,7 +114,7 @@ describe('ReminderService', () => {
 
   it('weighing: not on a day that has a weight', async () => {
     await set({ weighInReminder: { enabled: true, time: '07:00' } })
-    await app.ask(bodyWeights.save, { body: { date: '2026-10-20', weightKg: 64 } })
+    await app.ask(readings.save, { body: { date: '2026-10-20', kind: 'weight', value: 64 } })
     expect((await times())[0]).toBe('21 07:00')
   })
 

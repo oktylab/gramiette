@@ -1,4 +1,3 @@
-import { bodyWeights } from '@/contracts/bodyWeights'
 import { breaks } from '@/contracts/breaks'
 import { checkIns } from '@/contracts/checkIns'
 import { days } from '@/contracts/days'
@@ -10,15 +9,15 @@ import { foods } from '@/contracts/foods'
 import { goals } from '@/contracts/goals'
 import { habits } from '@/contracts/habits'
 import { history } from '@/contracts/history'
-import { measurements } from '@/contracts/measurements'
 import { nutrients } from '@/contracts/nutrients'
 import { profile } from '@/contracts/profile'
+import { readings } from '@/contracts/readings'
 import { recipes } from '@/contracts/recipes'
 import { rings } from '@/contracts/rings'
 import { targets } from '@/contracts/targets'
 import type { EndpointSpec } from '@/core/endpoint'
 
-// The contract of one resource, such as bodyWeights.
+// The contract of one resource, such as readings.
 export type Resource = Record<string, EndpointSpec>
 
 interface Row {
@@ -31,16 +30,15 @@ const PLAN = [checkIns, energy, goals, targets, diary, ...ANALYTICS]
 
 // What is worked out from a resource, beside its own answers. One that is not here is used by nothing else.
 const ROWS: readonly Row[] = [
-  { changed: bodyWeights, outdates: [energy, goals, ...ANALYTICS] },
   { changed: breaks, outdates: PLAN },
   { changed: checkIns, outdates: PLAN },
   { changed: days, outdates: [energy, diary, ...ANALYTICS] },
   { changed: diaryEntries, outdates: [energy, diary, habits, ...ANALYTICS] },
   { changed: foods, outdates: [favourites] },
   { changed: goals, outdates: PLAN },
-  { changed: measurements, outdates: [energy] },
   // the settings hold the meals, the day's start and the references
   { changed: profile, outdates: [energy, targets, diary, ...ANALYTICS] },
+  { changed: readings, outdates: [energy, goals, ...ANALYTICS] },
   // the entries that were it name it
   { changed: recipes, outdates: [diary] },
   { changed: targets, outdates: [energy, diary, ...ANALYTICS] },
@@ -62,7 +60,7 @@ function startsOf(resource: Resource): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Whole parts only: '/api/v1/me' is not the start of '/api/v1/measurements'.
+// Whole parts only: '/api/v1/me' would not be the start of an '/api/v1/meals'.
 function isUnder(start: string, path: string): boolean {
   return path.startsWith(start) && (start.endsWith('/') || ['', '/', '?'].includes(path.charAt(start.length)))
 }

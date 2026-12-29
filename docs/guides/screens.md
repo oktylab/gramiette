@@ -52,8 +52,8 @@ Every touch target is 44 px or more, every swipe has a button that does the same
 
 | To | Do |
 |---|---|
-| show something | `useAnswer(bodyWeights.list, { query })`: the answer, whether it is still coming, the error. Its type comes from the contract |
-| change something | `ask(bodyWeights.save, { body })`, then `invalidate(bodyWeights)`. What else that makes old stands in `src/page/api/dependsOn.ts`, not in the screen |
+| show something | `useAnswer(readings.list, { query })`: the answer, whether it is still coming, the error. Its type comes from the contract |
+| change something | `ask(readings.save, { body })`, then `invalidate(readings)`. What else that makes old stands in `src/page/api/dependsOn.ts`, not in the screen |
 | save with a button | `save(work)` of `useSave()`: the button waits, a failure is told at the bottom |
 | save with a tap (a chip, a tab, a switch) | `useAtOnce(stored)`: it shows at once and is saved behind that, so quick taps are never lost. The settings do the same by `usePrefs()` |
 

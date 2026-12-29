@@ -1,7 +1,7 @@
 import type { PGlite } from '@electric-sql/pglite'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { diary } from '@/contracts/diary'
 import { history, History } from '@/contracts/history'
 import { Totals } from '@/contracts/nutrition'
@@ -50,7 +50,7 @@ describe('a phone of 1.0.0 with supplements', () => {
     expect(settings).toMatchObject({ weeklySummary: true, dayStartHour: 3, today: { hidden: ['week'] } })
     expect(settings).not.toHaveProperty('supplementReminders')
     expect((await app.ask(recipes.list, {})).items.length).toBeGreaterThan(0)
-    const { items } = await app.ask(bodyWeights.list, { query: { from: DATE, to: DATE } })
-    expect(items.map(({ weightKg }) => weightKg)).toEqual([63.4])
+    const { items } = await app.ask(readings.list, { query: { from: DATE, to: DATE, kind: 'weight' } })
+    expect(items).toMatchObject([{ value: 63.4 }])
   })
 })

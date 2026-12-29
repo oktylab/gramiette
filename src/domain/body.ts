@@ -10,6 +10,7 @@ export type BodyKind = (typeof BODY_KINDS)[number]
 
 // What a connected scale can say.
 export type ReadingKind = 'weight' | 'bodyFat'
+export const isOffScale = (kind: BodyKind): kind is ReadingKind => kind === 'weight' || kind === 'bodyFat'
 
 export interface Origin {
   source: ReadingSource

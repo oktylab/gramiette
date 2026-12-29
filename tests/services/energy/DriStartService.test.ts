@@ -1,7 +1,7 @@
 import type { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { dataFiles, ExportFile } from '@/contracts/dataFiles'
 import { energy } from '@/contracts/energy'
 import { profile, type User } from '@/contracts/profile'
@@ -58,7 +58,7 @@ describe('a burn that came from the DRI equations', () => {
   it('was never there without a weight, or for somebody too young for the equations', async () => {
     await phoneOf({}, null)
     expect(await person()).toMatchObject({ activityFactor: null, settings: { energyModel: { resting: 'mifflin' } } })
-    await app.ask(bodyWeights.save, { body: { date: TODAY, weightKg: 60 } })
+    await app.ask(readings.save, { body: { date: TODAY, kind: 'weight', value: 60 } })
     expect(await burn()).toBe(1905) // 1270 x 1.5, the level of who sits
     await pg.close()
     await phoneOf({ birth_year: 2010 })

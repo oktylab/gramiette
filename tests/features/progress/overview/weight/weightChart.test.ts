@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Weight } from '@/contracts/bodyWeights'
 import type { ReadyEnergy } from '@/contracts/energy'
+import type { Reading } from '@/contracts/readings'
 import { addDays } from '@/domain/days'
 import { type WeightChart, weightChart } from '@/features/progress/overview/weight/weightChart'
 import type { WeightPeriod } from '@/features/progress/overview/weight/useWeightChoices'
@@ -8,10 +8,11 @@ import { energyOf, goalOf } from '../../../../builders/energy'
 
 const TODAY = '2026-12-28'
 
-const weighed = (daysAgo: number): Weight => ({
+const weighed = (daysAgo: number): Reading => ({
   id: '00000000-0000-4000-8000-000000000001',
   date: addDays(TODAY, -daysAgo),
-  weightKg: 70,
+  kind: 'weight',
+  value: 70,
   note: null,
   source: 'typed',
   sourceApp: null,
@@ -47,7 +48,7 @@ function chartOf(
     forecast: { date: null, stop: null, days: wayOf(182) },
     ...over,
   })
-  const items: [Weight, ...Weight[]] = [weighed(daysAgo), weighed(0)]
+  const items: [Reading, ...Reading[]] = [weighed(daysAgo), weighed(0)]
   return weightChart({ items, energy, goal: energy.goal, today: TODAY }, period, wants)
 }
 

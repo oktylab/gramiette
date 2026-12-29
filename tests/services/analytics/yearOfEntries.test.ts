@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { dataFiles } from '@/contracts/dataFiles'
 import { diary } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
@@ -33,7 +33,7 @@ async function eatForAYear(): Promise<void> {
       await app.ask(diaryEntries.add, { body: { date: FIRST, mealSlot, foodId, amount: 120, unit: 'g' } })
   for (let day = FIRST; day < LAST; day = addDays(day, 1)) {
     await app.ask(diaryEntries.copy, { body: { fromDate: day, toDate: addDays(day, 1) } })
-    await app.ask(bodyWeights.save, { body: { date: day, weightKg: 71.5 } })
+    await app.ask(readings.save, { body: { date: day, kind: 'weight', value: 71.5 } })
   }
 }
 
@@ -45,7 +45,7 @@ it('is as quick after a year as on the first day', { timeout: 120_000 }, async (
     calendar: () => app.ask(rings.list, { query: YEAR }),
     nutrients: () => app.ask(nutrients.report, { query: { from: '2026-02-01', to: LAST } }),
     energy: () => app.ask(energy.get, { query: { date: LAST } }),
-    weights: () => app.ask(bodyWeights.list, { query: YEAR }),
+    weights: () => app.ask(readings.list, { query: { ...YEAR, kind: 'weight' } }),
     recent: () => app.ask(habits.recent, {}),
     today: () => app.ask(diary.day, { params: { date: LAST } }),
     export: () => app.file(dataFiles.export, {}),

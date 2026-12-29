@@ -16,7 +16,7 @@ let phone: StubbedPhone
 let worker: StubbedWorker
 let health: typeof HealthRead
 
-const handedOver = (): unknown[] => worker.asked.filter(({ path }) => path.endsWith('/health')).map(({ body }) => body)
+const handedOver = (): unknown[] => worker.asked.filter(({ path }) => path.endsWith('/scale')).map(({ body }) => body)
 
 function available({ method }: PhoneCall): unknown {
   if (method === 'status') return { status: 'available' }

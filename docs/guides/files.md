@@ -6,9 +6,9 @@ Body weights are the pattern. Copy the file of the same kind:
 
 | Kind | File | Holds, and nothing beside it |
 | --- | --- | --- |
-| contract | `src/contracts/bodyWeights.ts` | the endpoints of one resource, their schemas, and the types read from those |
-| handler | `src/entrypoints/api/bodyWeights.ts` | one line per endpoint: which method of which service answers |
-| service | `src/services/body/WeightService.ts` | one class: what the app does, in the order it happens |
+| contract | `src/contracts/readings.ts` | the endpoints of one resource, their schemas, and the types read from those |
+| handler | `src/entrypoints/api/readings.ts` | one line per endpoint: which method of which service answers |
+| service | `src/services/body/ReadingService.ts` | one class: what the app does, in the order it happens |
 | rule | `src/rules/body/morningReading.ts` | one calculation, its helpers below it, its constants above it |
 | repository | `src/repositories/body/ReadingRepository.ts` | one class: questions to one table |
 | table | `src/models/bodyReadings.ts` | one table and its two row types |
@@ -19,7 +19,7 @@ Body weights are the pattern. Copy the file of the same kind:
 | part of a screen | `src/components/body/WeighSheet.tsx` | one component, with its own state and its own question |
 | what a screen works out | `src/features/progress/body/changeText.ts` | a function without React, so that a test can call it |
 | texts | `src/features/progress/messages.ts` | each text as a pair, English and French |
-| test of a service | `tests/services/body/WeightService.test.ts` | what the endpoints answer and refuse |
+| test of a service | `tests/services/body/ReadingService.test.ts` | what the endpoints answer and refuse |
 | test of a rule | `tests/rules/body/morningReading.test.ts` | what the function returns, with numbers worked out by hand |
 
 ## A new endpoint
@@ -43,7 +43,7 @@ Body weights are the pattern. Copy the file of the same kind:
 
 ## The rest of the shape
 
-- A service names whom it works with in its first lines: `private readonly weights = this.scope.use(WeightRepository)`.
+- A service names whom it works with in its first lines: `private readonly readings = this.scope.use(ReadingRepository)`.
 - A service and its endpoints say `list`, `save` and `remove`, unless they really do something else.
 - More than one write goes through `this.transaction(async (tx) => ...)`, and in there everything is asked of `tx`.
 - A row of the database never leaves the service. A private `toWeight(row)`, named after what it makes,

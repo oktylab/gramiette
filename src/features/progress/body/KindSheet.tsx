@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Sheet } from '@/components/ui'
-import { type Measurement, measurements } from '@/contracts/measurements'
+import { type Reading, readings } from '@/contracts/readings'
 import type { MeasureKind } from '@/domain/body'
 import { ReadingRow } from '@/features/progress/ReadingRow'
 import type { Measurements } from '@/features/progress/useMeasurements'
@@ -20,14 +20,14 @@ export function KindSheet({ kind, measured, onClose }: KindSheetProps): ReactEle
   const { t, fmt } = useApp()
   const change = useChange()
 
-  function remove({ id, ...reading }: Measurement): void {
+  function remove({ id, ...reading }: Reading): void {
     void change({
-      changed: measurements,
-      work: () => ask(measurements.remove, { params: { id } }),
+      changed: readings,
+      work: () => ask(readings.remove, { params: { id } }),
       done: t('common.deleted'),
       about: measured.text(kind, reading.value),
       icon: 'trash',
-      undo: () => ask(measurements.save, { body: reading }),
+      undo: () => ask(readings.save, { body: reading }),
     })
   }
 

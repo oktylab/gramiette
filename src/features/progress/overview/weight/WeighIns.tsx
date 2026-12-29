@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Sheet } from '@/components/ui'
-import { bodyWeights, type Weight } from '@/contracts/bodyWeights'
+import { type Reading, readings } from '@/contracts/readings'
 import { ReadingRow } from '@/features/progress/ReadingRow'
 import { ask } from '@/page/api/ask'
 import { useChange } from '@/page/api/useChange'
@@ -10,7 +10,7 @@ import { cap } from '@/page/format/cap'
 import { localISO } from '@/page/format/days'
 
 interface WeighInsProps {
-  items: Weight[]
+  items: Reading[]
   onClose: () => void
 }
 
@@ -18,14 +18,14 @@ export function WeighIns({ items, onClose }: WeighInsProps): ReactElement {
   const { t, fmt } = useApp()
   const change = useChange()
 
-  function remove({ id, date, weightKg, source, sourceApp }: Weight): void {
+  function remove({ id, ...reading }: Reading): void {
     void change({
-      changed: bodyWeights,
-      work: () => ask(bodyWeights.remove, { params: { id } }),
+      changed: readings,
+      work: () => ask(readings.remove, { params: { id } }),
       done: t('common.deleted'),
-      about: fmt.weight(weightKg),
+      about: fmt.weight(reading.value),
       icon: 'trash',
-      undo: () => ask(bodyWeights.save, { body: { date, weightKg, source, sourceApp } }),
+      undo: () => ask(readings.save, { body: reading }),
     })
   }
 
@@ -48,7 +48,7 @@ export function WeighIns({ items, onClose }: WeighInsProps): ReactElement {
             key={item.id}
             title={dateText(item.date)}
             reading={item}
-            value={fmt.weight(item.weightKg)}
+            value={fmt.weight(item.value)}
             onDelete={() => remove(item)}
           />
         ))}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { Measurement } from '@/contracts/measurements'
 import { changeText } from '@/features/progress/body/changeText'
 import { tapeUnits } from '@/features/progress/tapeUnits'
+import type { Measurement } from '@/features/progress/useMeasurements'
 import { translator } from '@/i18n'
 import { makeFormat } from '@/page/format/format'
 
@@ -12,6 +12,7 @@ const waist = (date: string, value: number): Measurement => ({
   date,
   kind: 'waist',
   value,
+  note: null,
   source: 'typed',
   sourceApp: null,
 })

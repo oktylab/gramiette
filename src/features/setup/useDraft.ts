@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { energy } from '@/contracts/energy'
 import { goals } from '@/contracts/goals'
 import { addDays } from '@/domain/days'
@@ -37,10 +37,12 @@ export function useDraft(): Answers {
   const { user } = useApp()
   const [today] = useState(() => localISO())
   const [own, setOwn] = useState<Partial<Draft>>({})
-  const weights = useAnswer(bodyWeights.list, { query: { from: addDays(today, -WEIGHT_DAYS), to: today } })
+  const weights = useAnswer(readings.list, {
+    query: { from: addDays(today, -WEIGHT_DAYS), to: today, kind: 'weight' },
+  })
   const stored = useAnswer(goals.list, {}).data?.current ?? null
   const state = useAnswer(energy.get, { query: { date: today } }).data
-  const weightKg = weights.data?.items.at(-1)?.weightKg ?? null
+  const weightKg = weights.data?.items.at(-1)?.value ?? null
 
   const learnt: Learnt | null = state?.ready
     ? { burn: state.burn, answers: answersOf(user, weightKg, stored, {}) }

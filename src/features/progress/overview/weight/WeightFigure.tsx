@@ -1,6 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
-import type { Weight } from '@/contracts/bodyWeights'
+import type { Reading } from '@/contracts/readings'
 import { tenths } from '@/domain/numbers'
 import { useApp } from '@/page/app/useApp'
 import { within } from './change'
@@ -10,7 +10,7 @@ import { changeSentence } from './weightWords'
 interface WeightFigureProps {
   chart: WeightChart
   held: { kg: number | null; margin: number }
-  last: Weight
+  last: Reading
   today: string
   leadsWithTrend: boolean
 }
@@ -18,7 +18,7 @@ interface WeightFigureProps {
 export function WeightFigure({ chart, held, last, today, leadsWithTrend }: WeightFigureProps): ReactElement {
   const { t, fmt, user } = useApp()
   const isTrend = chart.hasTrend && leadsWithTrend
-  const kg = (isTrend ? chart.line.at(-1) : null) ?? last.weightKg
+  const kg = (isTrend ? chart.line.at(-1) : null) ?? last.value
   const days = held.kg ? within(chart.line, held.kg, held.margin) : null
   const scaleKey = last.date === today ? 'progress.scale.today' : 'progress.scale.last'
   return (
@@ -32,7 +32,7 @@ export function WeightFigure({ chart, held, last, today, leadsWithTrend }: Weigh
           ? t('progress.weight.inside', { n: days.inside, of: days.of })
           : changeSentence(chart, t, fmt, user.locale)}
       </p>
-      {isTrend && <p className="small muted">{t(scaleKey, { v: fmt.weight(last.weightKg) })}</p>}
+      {isTrend && <p className="small muted">{t(scaleKey, { v: fmt.weight(last.value) })}</p>}
     </>
   )
 }

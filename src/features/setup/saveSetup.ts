@@ -1,4 +1,4 @@
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { goals } from '@/contracts/goals'
 import { targets } from '@/contracts/targets'
 import { tenths } from '@/domain/numbers'
@@ -15,10 +15,11 @@ export async function saveSetup({
 }: Pick<Answers, 'draft' | 'hasNewWeight' | 'goal' | 'result'>): Promise<void> {
   if (!result || !goal || !draft.weightKg) return
   const today = localISO()
-  if (hasNewWeight) await ask(bodyWeights.save, { body: { date: today, weightKg: tenths(draft.weightKg) } })
+  const weight = { date: today, kind: 'weight', value: tenths(draft.weightKg) } as const
+  if (hasNewWeight) await ask(readings.save, { body: weight })
   await ask(goals.save, { query: {}, body: goal })
   // What the setup does not ask, such as sodium, stays as it was.
   const { base } = await ask(targets.get, { query: { date: today } })
   await ask(targets.save, { body: { effectiveFrom: today, targets: { ...base, ...result.targets }, source: 'setup' } })
-  for (const changed of [bodyWeights, goals, targets]) invalidate(changed)
+  for (const changed of [readings, goals, targets]) invalidate(changed)
 }

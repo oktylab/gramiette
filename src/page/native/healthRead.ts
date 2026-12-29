@@ -1,7 +1,5 @@
 import { z } from 'zod'
-import { bodyWeights } from '@/contracts/bodyWeights'
-import { healthReadings } from '@/contracts/healthReadings'
-import { measurements } from '@/contracts/measurements'
+import { readings } from '@/contracts/readings'
 import { addDays } from '@/domain/days'
 import { ask, invalidate } from '@/page/api/ask'
 import { localISO } from '@/page/format/days'
@@ -77,11 +75,11 @@ class ScaleReader {
     const body = { weight: wanted(weight), bodyFat: wanted(bodyFat) }
     const sent = JSON.stringify(body)
     if (!all.length || (!again && sent === this.taken)) return 0
-    const { changed } = await ask(healthReadings.save, { body })
+    const { changed } = await ask(readings.saveFromScale, { body })
     this.taken = sent
-    if (changed.weight) invalidate(bodyWeights)
-    if (changed.bodyFat) invalidate(measurements)
-    return changed.weight + changed.bodyFat
+    const days = changed.weight + changed.bodyFat
+    if (days) invalidate(readings)
+    return days
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

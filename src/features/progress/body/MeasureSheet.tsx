@@ -2,7 +2,7 @@
 import { type ReactElement, useState } from 'react'
 import { PastDayPill } from '@/components/body/PastDayPill'
 import { Fold, NumField, Sheet, SheetFoot } from '@/components/ui'
-import { measurements } from '@/contracts/measurements'
+import { readings } from '@/contracts/readings'
 import { MEASURE_KINDS, type MeasureKind } from '@/domain/body'
 import type { Measurements } from '@/features/progress/useMeasurements'
 import { ask, invalidate } from '@/page/api/ask'
@@ -28,11 +28,11 @@ export function MeasureSheet({ measured, onClose }: MeasureSheetProps): ReactEle
     try {
       for (const kind of MEASURE_KINDS) {
         const shown = typed[kind]
-        if (shown) await ask(measurements.save, { body: { date, kind, value: measured.toStored(kind, shown) } })
+        if (shown) await ask(readings.save, { body: { date, kind, value: measured.toStored(kind, shown) } })
       }
     } finally {
       // What was stored before a failure shows, the rest stays in the fields.
-      invalidate(measurements)
+      invalidate(readings)
     }
     onClose()
   }

@@ -61,10 +61,14 @@ export class ReadingRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Null when it is not there, or of another kind than these.
-  remove(userId: string, id: string, kinds: readonly BodyKind[]): Promise<BodyReading | null> {
-    const reading = and(rowOf(userId, bodyReadings, id), this.among(kinds))
-    return this.one(this.db.delete(bodyReadings).where(reading).returning())
+  // Null when it is not there.
+  remove(userId: string, id: string): Promise<BodyReading | null> {
+    return this.one(
+      this.db
+        .delete(bodyReadings)
+        .where(rowOf(userId, bodyReadings, id))
+        .returning(),
+    )
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

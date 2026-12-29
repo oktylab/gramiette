@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { goals, type GoalInput } from '@/contracts/goals'
 import { addDays } from '@/domain/days'
 import { openApp } from '../../support/openApp'
@@ -16,7 +16,7 @@ describe('GoalService', () => {
   })
 
   it('starts the next goal when the direction changes, with the weight of that day', async () => {
-    await app.ask(bodyWeights.save, { body: { date: addDays(TODAY, -3), weightKg: 82 } })
+    await app.ask(readings.save, { body: { date: addDays(TODAY, -3), kind: 'weight', value: 82 } })
     const lose = await save({ kind: 'lose', pctPerWeek: -0.5, targetKg: 76, startedOn: addDays(TODAY, -40) })
     expect(lose).toMatchObject({ kind: 'lose', pctPerWeek: -0.5, targetKg: 76, taper: true, startKg: null })
 

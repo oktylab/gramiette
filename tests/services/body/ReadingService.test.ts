@@ -1,107 +1,105 @@
 import { describe, expect, it } from 'vitest'
-import type { z } from 'zod'
-import { bodyWeights, type Weight } from '@/contracts/bodyWeights'
-import { type ChangedDays, type HealthReadings, healthReadings } from '@/contracts/healthReadings'
-import { type Measurement, measurements } from '@/contracts/measurements'
+import { readings } from '@/contracts/readings'
 import { openApp } from '../../support/openApp'
 
 const NOVEMBER = { from: '2026-11-01', to: '2026-11-30' }
-
-const reading = (at: string, value: number): { at: string; value: number; app: string } => ({ at, value, app: 'Scale' })
+const DAY = '2026-11-02'
+const NOBODY = '00000000-0000-4000-8000-000000000000'
 
 describe('ReadingService', () => {
   const app = openApp()
-  const save = (body: z.input<typeof HealthReadings>): Promise<{ changed: ChangedDays }> =>
-    app.ask(healthReadings.save, { body })
-  const weights = async (): Promise<Weight[]> => (await app.ask(bodyWeights.list, { query: NOVEMBER })).items
-  const fats = async (): Promise<Measurement[]> => (await app.ask(measurements.list, { query: NOVEMBER })).items
 
-  it('takes readings in once, with the app they are from', async () => {
-    const body = {
-      weight: [reading('2026-11-02T07:00:12', 80.123), reading('2026-11-03T07:00', 80)],
-      bodyFat: [reading('2026-11-02T07:00', 18.26)],
-    }
-    expect(await save(body)).toEqual({ changed: { weight: 2, bodyFat: 1 } })
-    expect(await save(body)).toEqual({ changed: { weight: 0, bodyFat: 0 } })
+  it('keeps one of a kind a day: the last one typed', async () => {
+    await app.ask(readings.save, { body: { date: DAY, kind: 'weight', value: 82.4, note: 'after a run' } })
+    const { item: weight } = await app.ask(readings.save, { body: { date: DAY, kind: 'weight', value: 82.1 } })
+    await app.ask(readings.save, { body: { date: DAY, kind: 'waist', value: 82 } })
+    const { item: waist } = await app.ask(readings.save, { body: { date: DAY, kind: 'waist', value: 81.5 } })
 
-    expect(await weights()).toMatchObject([
-      { date: '2026-11-02', weightKg: 80.12, source: 'health', sourceApp: 'Scale' },
-      { date: '2026-11-03', weightKg: 80, source: 'health', sourceApp: 'Scale' },
-    ])
-    expect(await fats()).toMatchObject([{ kind: 'bodyFat', value: 18.26, source: 'health', sourceApp: 'Scale' }])
+    const typed = { date: DAY, note: null, source: 'typed', sourceApp: null }
+    expect(weight).toEqual({ id: weight.id, kind: 'weight', value: 82.1, ...typed })
+    expect(waist).toEqual({ id: waist.id, kind: 'waist', value: 81.5, ...typed })
+    const { items } = await app.ask(readings.list, { query: NOVEMBER })
+    expect(items).toHaveLength(2)
+    expect(items).toEqual(expect.arrayContaining([weight, waist]))
   })
 
-  it('never replaces what was typed, before or after', async () => {
-    const body = {
-      weight: [reading('2026-11-02T07:00', 80), reading('2026-11-03T07:00', 80)],
-      bodyFat: [reading('2026-11-02T07:00', 18)],
-    }
-    await app.ask(bodyWeights.save, { body: { date: '2026-11-02', weightKg: 79 } })
-    await app.ask(measurements.save, { body: { date: '2026-11-02', kind: 'bodyFat', value: 20 } })
-    expect(await save(body)).toEqual({ changed: { weight: 1, bodyFat: 0 } })
+  it('lists one kind when asked for one', async () => {
+    await app.ask(readings.save, { body: { date: DAY, kind: 'weight', value: 80 } })
+    await app.ask(readings.save, { body: { date: DAY, kind: 'bodyFat', value: 24 } })
 
-    await app.ask(bodyWeights.save, { body: { date: '2026-11-03', weightKg: 78 } })
-    expect(await save(body)).toEqual({ changed: { weight: 0, bodyFat: 0 } })
-    expect(await weights()).toMatchObject([
-      { weightKg: 79, source: 'typed', sourceApp: null },
-      { weightKg: 78, source: 'typed', sourceApp: null },
-    ])
+    const { items } = await app.ask(readings.list, { query: { ...NOVEMBER, kind: 'bodyFat' } })
+    expect(items).toMatchObject([{ kind: 'bodyFat', value: 24 }])
   })
 
-  it('follows a correction made on the scale', async () => {
-    await save({ weight: [reading('2026-11-02T07:00', 80)] })
-    const { changed } = await save({ weight: [reading('2026-11-02T06:50', 79.5)] })
+  it('lists the days asked for, both ends included, oldest first', async () => {
+    for (const date of ['2026-11-30', '2026-11-01', '2026-10-31', '2026-12-01'])
+      await app.ask(readings.save, { body: { date, kind: 'weight', value: 80 } })
 
-    expect(changed.weight).toBe(1)
-    expect(await weights()).toMatchObject([{ weightKg: 79.5 }])
+    const { items } = await app.ask(readings.list, { query: NOVEMBER })
+    expect(items.map(({ date }) => date)).toEqual(['2026-11-01', '2026-11-30'])
   })
 
-  it('does not bring back what was deleted here', async () => {
-    const body = { weight: [reading('2026-11-02T07:00', 80)] }
-    await save(body)
-    for (const { id } of await weights()) await app.ask(bodyWeights.remove, { params: { id } })
-
-    expect(await save(body)).toEqual({ changed: { weight: 0, bodyFat: 0 } })
-    expect(await weights()).toEqual([])
-  })
-
-  it('follows the scale again on a day whose reading came back with Undo', async () => {
-    await save({
-      weight: [reading('2026-11-02T07:00', 80), reading('2026-11-03T07:00', 81)],
-      bodyFat: [reading('2026-11-02T07:00', 18)],
-    })
-    for (const { id } of await weights()) await app.ask(bodyWeights.remove, { params: { id } })
-    for (const { id } of await fats()) await app.ask(measurements.remove, { params: { id } })
-
-    const from = { source: 'health', sourceApp: 'Scale' } as const
-    const weight = await app.ask(bodyWeights.save, { body: { date: '2026-11-02', weightKg: 80, ...from } })
-    const fat = await app.ask(measurements.save, { body: { date: '2026-11-02', kind: 'bodyFat', value: 18, ...from } })
-    expect(weight.item).toMatchObject(from)
-    expect(fat.item).toMatchObject(from)
-
-    // the 3rd was not undone, so it stays away
-    const body = {
-      weight: [reading('2026-11-02T06:50', 79.5), reading('2026-11-03T07:00', 81)],
-      bodyFat: [reading('2026-11-02T06:50', 17)],
-    }
-    expect(await save(body)).toEqual({ changed: { weight: 1, bodyFat: 1 } })
-    expect(await weights()).toMatchObject([{ date: '2026-11-02', weightKg: 79.5 }])
-  })
-
-  it('leaves out what no body weighs', async () => {
-    const body = {
-      weight: [reading('2026-11-02T07:00', 3), reading('2026-11-03T07:00', 900)],
-      bodyFat: [reading('2026-11-02T07:00', 0)],
-    }
-    expect(await save(body)).toEqual({ changed: { weight: 0, bodyFat: 0 } })
+  it('answers an empty list when nothing was measured', async () => {
+    expect(await app.ask(readings.list, { query: NOVEMBER })).toEqual({ items: [] })
   })
 
   it.each([
-    ['a month 13', { weight: [reading('2026-13-02T07:00', 80)] }],
-    ['a time in words', { weight: [reading('yesterday', 80)] }],
-    ['a reading of no app', { weight: [{ at: '2026-11-02T07:00', value: 80 }] }],
-    ['steps', { steps: [] }],
+    { kind: 'weight', value: 20 },
+    { kind: 'weight', value: 400 },
+    { kind: 'neck', value: 0.1 },
+    { kind: 'chest', value: 400 },
+    { kind: 'bodyFat', value: 75 },
+  ] as const)('takes $value for $kind', async (measured) => {
+    const { item } = await app.ask(readings.save, { body: { date: DAY, ...measured } })
+    expect(item).toMatchObject(measured)
+  })
+
+  it.each([
+    ['19.9 kg', { date: DAY, kind: 'weight', value: 19.9 }],
+    ['400.1 kg', { date: DAY, kind: 'weight', value: 400.1 }],
+    ['a weight in words', { date: DAY, kind: 'weight', value: 'eighty' }],
+    ['a waist of nothing', { date: DAY, kind: 'waist', value: 0 }],
+    ['a waist of 400.1 cm', { date: DAY, kind: 'waist', value: 400.1 }],
+    ['75.1 % of fat', { date: DAY, kind: 'bodyFat', value: 75.1 }],
+    ['a kind it does not know', { date: DAY, kind: 'ankle', value: 20 }],
+    ['no kind', { date: DAY, value: 80 }],
+    ['a day that does not exist', { date: '2026-02-30', kind: 'weight', value: 80 }],
+    ['a source it does not know', { date: DAY, kind: 'weight', value: 80, source: 'guess' }],
+    ['a note of 201 characters', { date: DAY, kind: 'weight', value: 80, note: 'x'.repeat(201) }],
   ])('refuses %s', async (_what, body) => {
-    expect(await app.refusal(healthReadings.save, { body })).toBe('invalid_input')
+    expect(await app.refusal(readings.save, { body })).toBe('invalid_input')
+  })
+
+  it.each([
+    ['that ends before it starts', { from: '2026-11-02', to: '2026-11-01' }],
+    // 2024-01-01 to 2026-01-02 is 366 + 365 + 1 days
+    ['of more than two years', { from: '2024-01-01', to: '2026-01-02' }],
+    ['of more than two years, of one kind', { from: '2024-01-01', to: '2026-01-02', kind: 'weight' }],
+    ['without an end', { from: '2026-11-01' }],
+  ])('refuses a range %s', async (_what, query) => {
+    expect(await app.refusal(readings.list, { query })).toBe('invalid_range')
+  })
+
+  it('takes a range of exactly two years', async () => {
+    expect(await app.ask(readings.list, { query: { from: '2024-01-01', to: '2026-01-01' } })).toEqual({ items: [] })
+  })
+
+  it.each(['weight', 'waist'] as const)('forgets a deleted %s, and says so the second time', async (kind) => {
+    const { item } = await app.ask(readings.save, { body: { date: DAY, kind, value: 80 } })
+    await app.ask(readings.remove, { params: { id: item.id } })
+
+    expect(await app.ask(readings.list, { query: NOVEMBER })).toEqual({ items: [] })
+    expect(await app.refusal(readings.remove, { params: { id: item.id } })).toBe('not_found')
+  })
+
+  it.each([NOBODY, 'not-an-id'])('finds nothing under the id %s', async (id) => {
+    expect(await app.refusal(readings.remove, { params: { id } })).toBe('not_found')
+  })
+
+  it('has no app behind a typed weight, whatever was sent', async () => {
+    const { item } = await app.ask(readings.save, {
+      body: { date: DAY, kind: 'weight', value: 79, sourceApp: 'Scale' },
+    })
+    expect(item).toMatchObject({ source: 'typed', sourceApp: null })
   })
 })

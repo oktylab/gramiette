@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { dataFiles, type Imported } from '@/contracts/dataFiles'
 import { days } from '@/contracts/days'
 import { diary } from '@/contracts/diary'
@@ -8,7 +8,6 @@ import { diaryEntries, type EntryInput } from '@/contracts/diaryEntries'
 import { favourites } from '@/contracts/favourites'
 import { foods, type OwnFoodInput } from '@/contracts/foods'
 import { goals } from '@/contracts/goals'
-import { measurements } from '@/contracts/measurements'
 import { photos } from '@/contracts/photos'
 import { profile } from '@/contracts/profile'
 import { type IngredientInput, type Recipe, recipes } from '@/contracts/recipes'
@@ -102,8 +101,8 @@ describe('TransferService', () => {
     await app.ask(recipes.saveEaten, { body: { name: 'Matin', entryIds: [entry] } })
     await app.ask(favourites.save, { params: { foodId: oats } })
     await app.ask(days.save, { params: { date: D }, body: { status: 'complete', tags: ['salty'], note: 'Resto' } })
-    await app.ask(bodyWeights.save, { body: { date: D, weightKg: 63.4 } })
-    await app.ask(measurements.save, { body: { date: D, kind: 'waist', value: 74 } })
+    await app.ask(readings.save, { body: { date: D, kind: 'weight', value: 63.4 } })
+    await app.ask(readings.save, { body: { date: D, kind: 'waist', value: 74 } })
     file = await exported()
   })
 
@@ -122,7 +121,7 @@ describe('TransferService', () => {
   it('comes back complete on a phone whose shared foods have other ids', async () => {
     await anotherPhone()
     // something of an earlier start, which goes
-    await app.ask(bodyWeights.save, { body: { date: '2025-01-01', weightKg: 99 } })
+    await app.ask(readings.save, { body: { date: '2025-01-01', kind: 'weight', value: 99 } })
     expect((await takeIn(file)).imported).toMatchObject({ diaryEntries: 3, bodyReadings: 2, foods: 1, recipes: 3 })
     expect(comparable(await exported())).toEqual(comparable(file))
 

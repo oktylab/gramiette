@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { dataFiles } from '@/contracts/dataFiles'
 import { days } from '@/contracts/days'
 import { diaryEntries } from '@/contracts/diaryEntries'
-import { measurements } from '@/contracts/measurements'
 import type { Sent } from '@/core/endpoint'
 import { record } from '../../builders/foods'
 import { openApp } from '../../support/openApp'
@@ -55,9 +54,9 @@ describe('CsvService', () => {
 
   it('writes the body and the days', async () => {
     const date = '2026-02-03'
-    await app.ask(bodyWeights.save, { body: { date, weightKg: 58.35, note: 'after a run; dry' } })
-    await app.ask(measurements.save, { body: { date, kind: 'thigh', value: 54.5 } })
-    await app.ask(measurements.save, { body: { date, kind: 'bodyFat', value: 23 } })
+    await app.ask(readings.save, { body: { date, kind: 'weight', value: 58.35, note: 'after a run; dry' } })
+    await app.ask(readings.save, { body: { date, kind: 'thigh', value: 54.5 } })
+    await app.ask(readings.save, { body: { date, kind: 'bodyFat', value: 23 } })
     await app.ask(days.save, {
       params: { date },
       body: { status: 'complete', tags: ['poorSleep', 'period'], note: null },

@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { bodyWeights } from '@/contracts/bodyWeights'
 import { breaks } from '@/contracts/breaks'
 import { checkIns } from '@/contracts/checkIns'
 import { days } from '@/contracts/days'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { foods } from '@/contracts/foods'
 import { goals } from '@/contracts/goals'
-import { measurements } from '@/contracts/measurements'
 import { profile } from '@/contracts/profile'
+import { readings } from '@/contracts/readings'
 import { recipes } from '@/contracts/recipes'
 import { targets } from '@/contracts/targets'
 import { isOutdatedBy, type Resource } from '@/page/api/dependsOn'
@@ -17,7 +16,6 @@ const QUESTIONS = [
   '/api/v1/analytics/history?from=2026-03-01&to=2026-03-07',
   '/api/v1/analytics/nutrients?from=2026-03-01&to=2026-03-07',
   '/api/v1/analytics/rings?from=2026-03-01&to=2026-03-07',
-  '/api/v1/body-weights?from=2026-03-01&to=2026-03-07',
   '/api/v1/checkin',
   '/api/v1/days?from=2026-03-01&to=2026-03-07',
   '/api/v1/diary/2026-03-01',
@@ -27,7 +25,7 @@ const QUESTIONS = [
   '/api/v1/foods/recent',
   '/api/v1/goals',
   '/api/v1/me/targets',
-  '/api/v1/measurements',
+  '/api/v1/readings?from=2026-03-01&to=2026-03-07&kind=weight',
   '/api/v1/recipes',
 ]
 const ANALYTICS = ['analytics/history', 'analytics/nutrients', 'analytics/rings']
@@ -38,8 +36,7 @@ const outdatedBy = (changed: Resource): string[] =>
 
 describe('what a change makes old', () => {
   it.each([
-    ['a weight', bodyWeights, [...ANALYTICS, 'body-weights', 'energy', 'goals']],
-    ['a measurement', measurements, ['energy', 'measurements']],
+    ['a reading', readings, [...ANALYTICS, 'energy', 'goals', 'readings']],
     ['an entry', diaryEntries, [...ANALYTICS, 'diary/2026-03-01', 'energy', 'foods/recent']],
     ['the status of a day', days, [...ANALYTICS, 'days', 'diary/2026-03-01', 'energy']],
     ['a check-in', checkIns, PLAN],

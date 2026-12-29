@@ -1,4 +1,4 @@
-import type { Weight } from '@/contracts/bodyWeights'
+import type { Reading } from '@/contracts/readings'
 import type { Forecast, ReadyEnergy } from '@/contracts/energy'
 import type { Goal } from '@/contracts/goals'
 import { addDays, daysBetween, eachDate } from '@/domain/days'
@@ -12,7 +12,7 @@ const LEAST_GOAL_DAYS = 7
 
 export interface WeightFacts {
   /** the oldest first */
-  items: [Weight, ...Weight[]]
+  items: [Reading, ...Reading[]]
   energy: ReadyEnergy | null
   goal: Goal | null
   today: string
@@ -47,7 +47,7 @@ export function weightChart(facts: WeightFacts, period: WeightPeriod, wantsForec
   const { items, energy, today } = facts
   const past = eachDate(firstDay(facts, period), today)
   const points = energy?.points ?? []
-  const scale = along(past, items, (item) => item.weightKg)
+  const scale = along(past, items, (item) => item.value)
   const trend = along(past, points, (point) => point.trendKg)
   const hasTrend = trend.some((kg) => kg !== null)
   return {

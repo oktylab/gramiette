@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { profile, type ProfileInput, type User } from '@/contracts/profile'
 import { EVERYDAY } from '@/domain/person'
 import { openScope } from '@/entrypoints/api/database'
@@ -92,6 +92,8 @@ describe('ProfileService', () => {
     await weighed(id, '2026-10-05', 60)
     await app.ask(profile.erase, {})
     expect(await read()).toMatchObject({ sex: null, heightCm: null })
-    expect(await app.ask(bodyWeights.list, { query: { from: '2026-10-01', to: '2026-10-31' } })).toEqual({ items: [] })
+    expect(await app.ask(readings.list, { query: { from: '2026-10-01', to: '2026-10-31', kind: 'weight' } })).toEqual({
+      items: [],
+    })
   })
 })

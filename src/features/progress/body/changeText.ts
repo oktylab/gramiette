@@ -1,8 +1,8 @@
-import type { Measurement } from '@/contracts/measurements'
 import { daysBetween } from '@/domain/days'
 import { timeSpan } from '@/features/progress/dateWords'
 import { signed } from '@/features/progress/signed'
 import type { TapeUnits } from '@/features/progress/tapeUnits'
+import type { Measurement } from '@/features/progress/useMeasurements'
 import type { T } from '@/i18n'
 import type { Fmt } from '@/page/format/format'
 

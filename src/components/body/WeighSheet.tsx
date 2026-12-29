@@ -2,7 +2,7 @@
 import { type ReactElement, useState } from 'react'
 import { PastDayPill } from './PastDayPill'
 import { Sheet, SheetFoot, Stepper } from '@/components/ui'
-import { bodyWeights } from '@/contracts/bodyWeights'
+import { readings } from '@/contracts/readings'
 import { tenths } from '@/domain/numbers'
 import { lbToKg } from '@/domain/units'
 import { ask, invalidate } from '@/page/api/ask'
@@ -22,9 +22,9 @@ export function WeighSheet({ lastKg, onClose }: WeighSheetProps): ReactElement {
   const [date, setDate] = useState(localISO())
 
   async function log(shown: number): Promise<void> {
-    const weightKg = user.unitSystem === 'imperial' ? lbToKg(shown) : shown
-    await ask(bodyWeights.save, { body: { date, weightKg } })
-    invalidate(bodyWeights)
+    const value = user.unitSystem === 'imperial' ? lbToKg(shown) : shown
+    await ask(readings.save, { body: { date, kind: 'weight', value } })
+    invalidate(readings)
     onClose()
   }
 

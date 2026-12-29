@@ -40,7 +40,7 @@ export async function fillMonth(app, looks) {
   await app.call('/me/targets', 'PUT', { effectiveFrom: daysAgo(DAYS), targets })
   const ids = await saveFoods(app, Object.values(MENU).flat())
   for (let ago = DAYS; ago >= 0; ago--) {
-    await app.call('/body-weights', 'POST', { date: daysAgo(ago), weightKg: weightOn(ago) })
+    await app.call('/readings', 'POST', { date: daysAgo(ago), kind: 'weight', value: weightOn(ago) })
     for (const slot of mealsOn(ago)) await eat(app, { ago, slot, ids })
   }
   await cook(app, ids)
