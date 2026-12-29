@@ -2,7 +2,7 @@ import { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import type { Db, DbHandle } from '@/core/Database'
 import { Scope, Shared } from '@/core/Scope'
-import { DriStartService } from '@/services/energy/DriStartService'
+import { OlderSettingsService } from '@/services/profile/OlderSettingsService'
 import { BootProgress, type TellStep } from './BootProgress'
 import { DatabaseBusy, DatabaseDamaged } from './databaseErrors'
 import { DatabaseFolders } from './DatabaseFolders'
@@ -121,7 +121,7 @@ export class PhoneDatabase {
   // What SQL cannot work out. It never keeps the diary shut: what fails is tried again at the next start.
   private async convert(db: Db): Promise<void> {
     await new Scope(db, new Shared())
-      .use(DriStartService)
+      .use(OlderSettingsService)
       .convert()
       .catch((error: unknown) => console.error('conversion:', error))
   }

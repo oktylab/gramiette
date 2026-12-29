@@ -1,6 +1,5 @@
 import type { ReactElement, ReactNode } from 'react'
 import { LeastText } from '@/components/food'
-import { Bar } from '@/components/ui'
 import type { DiaryDay } from '@/contracts/diary'
 import type { Entry } from '@/contracts/diaryEntries'
 import { useApp } from '@/page/app/useApp'
@@ -15,16 +14,14 @@ import { useCopyFood } from './useCopyFood'
 interface Props {
   date: string
   meal: Meal
-  /** the share of the day this meal is meant to have, kcal */
-  goal: number | null
   before: DiaryDay | undefined
   onOpen: Open
 }
 
-export function MealSection({ date, meal, goal, before, onOpen }: Props): ReactElement {
+export function MealSection({ date, meal, before, onOpen }: Props): ReactElement {
   const { t, fmt } = useApp()
   const copy = useCopyFood()
-  const { id, name, entries, subtotal } = meal
+  const { id, name, entries } = meal
   const again = entries.length ? undefined : before?.meals.find((other) => other.id === id && other.entries.length > 0)
   function kcalOf({ nutrients: { energy }, nutrientFlags, estimated }: Entry): ReactNode {
     if (energy === undefined) return '?'
@@ -33,12 +30,7 @@ export function MealSection({ date, meal, goal, before, onOpen }: Props): ReactE
   }
   return (
     <div className="meal" role="group" aria-label={name}>
-      <MealHead date={date} meal={meal} goal={goal} onOpen={onOpen} />
-      {goal !== null && entries.length > 0 && (
-        <div className="px-[18px] pb-1">
-          <Bar size="thin" value={subtotal.totals.energy ?? 0} max={goal} />
-        </div>
-      )}
+      <MealHead date={date} meal={meal} onOpen={onOpen} />
       {entries.map((entry) => (
         <EntryRow
           key={entry.id}

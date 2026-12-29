@@ -29,7 +29,9 @@ export class GoalService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Another direction ends the goal and starts the next. Another pace or goal weight changes the one that runs.
   save(userId: string, today: string, sent: GoalInput): Promise<Goal> {
-    const input = sent.kind === 'maintain' ? { ...sent, ...NO_OWN_PACE, pace: null, pctPerWeek: 0 } : sent
+    const { kcalPerDay = null } = sent
+    const held = { ...sent, ...NO_OWN_PACE, kcalPerDay, pace: null, pctPerWeek: 0 }
+    const input = sent.kind === 'maintain' ? held : sent
     return this.transaction(async (tx) => {
       const open = await tx.goals.open(userId)
       const row = open?.kind === input.kind ? await tx.change(open, input) : await tx.start(userId, today, input, open)

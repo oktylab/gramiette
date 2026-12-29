@@ -9,13 +9,12 @@ import { youBody } from '@/features/you/body/messages'
 import { youData } from '@/features/you/data/messages'
 import { youFood } from '@/features/you/food/messages'
 import { youGeneral } from '@/features/you/general/messages'
-import { youGoal } from '@/features/you/goal/messages'
 import { youHelp } from '@/features/you/help/messages'
 import { youMaths } from '@/features/you/maths/messages'
 import { youMeals } from '@/features/you/meals/messages'
 import { you } from '@/features/you/messages'
+import { youPlan } from '@/features/you/plan/messages'
 import { youReminders } from '@/features/you/reminders/messages'
-import { youTargets } from '@/features/you/targets/messages'
 import { common } from '@/i18n/messages/common'
 import { data } from '@/i18n/messages/data'
 import { shell } from '@/i18n/messages/shell'
@@ -32,13 +31,12 @@ export const messages = {
   ...youData,
   ...youFood,
   ...youGeneral,
-  ...youGoal,
   ...youHelp,
   ...youMaths,
   ...youMeals,
   ...you,
+  ...youPlan,
   ...youReminders,
-  ...youTargets,
   ...common,
   ...data,
   ...shell,

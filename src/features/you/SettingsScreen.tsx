@@ -7,21 +7,19 @@ import { AllergensPage } from './food/AllergensPage'
 import { FoodPage } from './food/FoodPage'
 import { SourcesPage } from './food/SourcesPage'
 import { GeneralPage } from './general/GeneralPage'
-import { GoalPage } from './goal/GoalPage'
 import { HelpPage } from './help/HelpPage'
 import { LicencesPage } from './help/LicencesPage'
 import { HowPage } from './maths/HowPage'
 import { MathsPage } from './maths/MathsPage'
 import { MealsPage } from './meals/MealsPage'
 import { RemindersPage } from './reminders/RemindersPage'
-import { HistoryPage } from './targets/HistoryPage'
-import { TargetsPage } from './targets/TargetsPage'
+import { HistoryPage } from './plan/HistoryPage'
+import { PlanPage } from './plan/PlanPage'
 
 const SCREENS: Record<PageId, ComponentType> = {
-  goal: GoalPage,
+  plan: PlanPage,
   how: HowPage,
   maths: MathsPage,
-  targets: TargetsPage,
   history: HistoryPage,
   body: BodyPage,
   meals: MealsPage,

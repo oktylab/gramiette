@@ -21,7 +21,6 @@ describe('what a setting of the calculation does', () => {
     const { burn } = base.energy
     const measured: ReadyEnergy = energyOf({ burn: { ...burn, resting: { kcal: 1510, formula: 'measured' } } })
     expect(mathsWhy('resting', { ...base, energy: measured })).toBe('1,510 kcal a day, the value you typed in')
-    expect(mathsWhy('maxDeficit', base)).toBe('650 kcal a day less than you burn')
     expect(mathsWhy('proteinBasis', base)).toBe('55 kg of your 70 kg count')
   })
 
@@ -33,7 +32,7 @@ describe('what a setting of the calculation does', () => {
   })
 
   it('has a line for each of them, also before anything is known', () => {
-    const needsBody = ['resting', 'maxDeficit', 'proteinBasis']
+    const needsBody = ['resting', 'proteinBasis']
     const silent = Object.values(MATHS)
       .flat()
       .filter((id) => !mathsWhy(id, { ...base, energy: null }))

@@ -90,7 +90,7 @@ describe('PhoneDatabase, taking in a backup', () => {
     // what the DRI says for a man who sits, over the whole kcal Mifflin says for him at rest
     const factor = (753.07 - 10.83 * age + 6.5 * 175 + 14.1 * 70) / Math.round(700 + 1093.75 - 5 * age + 5)
     expect(person?.activityFactor).toBeCloseTo(factor, 4)
-    expect(person?.settings).toEqual({ energyModel: {} })
+    expect(person?.settings).toEqual({})
   })
 
   it('has the old diary or the new one, whole, when it is killed at any moment', async () => {

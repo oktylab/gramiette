@@ -71,22 +71,12 @@ export class ProfileRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Whether the first estimate came from the DRI equations, which could once be chosen.
-  async startsFromDri(id: string): Promise<boolean> {
-    const [row] = await this.db
-      .select({ startFrom: sql<string | null>`${profiles.settings} #>> '{energyModel,startFrom}'` })
-      .from(profiles)
-      .where(eq(profiles.id, id))
-    return row?.startFrom === 'dri2023'
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async forgetDri(id: string): Promise<void> {
-    await this.db
-      .update(profiles)
-      .set({ settings: sql`${profiles.settings} #- '{energyModel,startFrom}'` })
-      .where(eq(profiles.id, id))
+  // As they lie there, with what this version no longer knows.
+  async storedSettings(id: string): Promise<unknown> {
+    const row = await this.one(
+      this.db.select({ settings: profiles.settings }).from(profiles).where(eq(profiles.id, id)).limit(1),
+    )
+    return row?.settings
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

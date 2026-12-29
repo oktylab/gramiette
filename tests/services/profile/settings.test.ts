@@ -13,10 +13,9 @@ const OTHER: { [Key in keyof UserSettings]: UserSettings[Key] } = {
   weekStart: 'sunday',
   glassSmall: 200,
   glassLarge: 750,
-  mealSplit: { enabled: true, pct: { breakfast: 30, lunch: 70 } },
-  dayTargets: { enabled: true, source: 'custom', weekdays: [2], extraKcal: 300, perDay: [0, 100, 0, -100, 0, 0, 0] },
-  daySwaps: { '2026-12-01': 'rest' },
-  energyModel: { floorMale: 1600 },
+  ownTargets: { protein: 150 },
+  weekdayKcal: [0, 100, 0, -100, 0, 0, 0],
+  energyModel: { fatPerKg: 1 },
   nutrientSystem: 'dri',
   nutrientRefs: { iron: 20 },
   waterReminders: { enabled: true, from: '08:00', to: '20:00', everyMin: 60 },
@@ -86,13 +85,13 @@ describe('every setting', () => {
     await store({
       allergens: ['milk', 'moonstone'],
       foodSources: { usda: false, atlantis: true, off: 'yes' },
-      // palSitting was a setting once
-      energyModel: { floorMale: 1600, palSitting: 1.55 },
+      // floorMale was a setting once
+      energyModel: { fatPerKg: 1, floorMale: 1600 },
     })
     const settings = await read()
     expect(settings.allergens).toEqual(['milk'])
     expect(settings.foodSources).toEqual({ usda: false })
-    expect(settings.energyModel).toEqual({ floorMale: 1600 })
+    expect(settings.energyModel).toEqual({ fatPerKg: 1 })
   })
 
   it('two meals with one id are refused', async () => {

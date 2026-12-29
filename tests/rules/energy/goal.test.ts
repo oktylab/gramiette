@@ -69,7 +69,7 @@ describe('pace and limits', () => {
     const own = paceNow({ kind: 'lose', pctPerWeek: -1, kgPerWeek: -0.45 }, her, C)
     expect(planFor(1900, own, her, C)).toMatchObject({ limit: null, warnings: [{ by: 'share', at: 0.3 }] })
   })
-  it('the person can move every warning, but not the 800', () => {
+  it('a warning moves with its limit, and the 800 stays', () => {
     const warned = (cfg: Partial<typeof C>): unknown => planEnergy(1700, -0.2, known, { ...C, ...cfg }).warnings
     expect(warned({ floorMale: 1400 })).toEqual([])
     expect(warned({ floorMale: 1400, maxDeficit: 0.1 })).toEqual([{ by: 'share', at: 0.1 }])

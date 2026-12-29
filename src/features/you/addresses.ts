@@ -7,10 +7,9 @@ interface Page {
 }
 
 export type PageId =
-  | 'goal'
+  | 'plan'
   | 'how'
   | 'maths'
-  | 'targets'
   | 'history'
   | 'body'
   | 'meals'
@@ -25,11 +24,10 @@ export type PageId =
 
 // Each is a page of its own at /settings/<id>.
 export const PAGES: Record<PageId, Page> = {
-  goal: { title: 'you.goal' },
-  how: { title: 'you.how', up: 'goal' },
+  plan: { title: 'you.plan.mine' },
+  how: { title: 'you.how', up: 'plan' },
   maths: { title: 'you.maths', up: 'how' },
-  targets: { title: 'you.targets' },
-  history: { title: 'you.targets.history', up: 'targets' },
+  history: { title: 'you.history', up: 'plan' },
   body: { title: 'you.body' },
   meals: { title: 'you.meals' },
   notifications: { title: 'you.remind' },
@@ -48,9 +46,11 @@ const MOVED: Partial<Record<string, PageId>> = {
   rings: 'general',
   stats: 'general',
   look: 'general',
-  drinks: 'targets',
-  training: 'targets',
-  split: 'targets',
+  goal: 'plan',
+  targets: 'plan',
+  drinks: 'plan',
+  training: 'plan',
+  split: 'plan',
   formulas: 'maths',
   connections: 'data',
   privacy: 'help',
@@ -61,7 +61,7 @@ export const PAGE_IDS = [...Object.keys(PAGES), ...Object.keys(MOVED)]
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function pageOf(id: string): PageId {
-  return isPage(id) ? id : (MOVED[id] ?? 'goal')
+  return isPage(id) ? id : (MOVED[id] ?? 'plan')
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

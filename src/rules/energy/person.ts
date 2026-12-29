@@ -1,9 +1,7 @@
-import type { UserSettings } from '@/config/settings/app'
 import type { Fact } from '@/domain/energy'
 import type { Everyday, LifeStage, Sex } from '@/domain/person'
 import type { Body } from './body'
 import type { Person } from './burn'
-import { trainingsAWeek } from './dayTargets'
 
 export interface PersonFacts {
   sex: Sex | null
@@ -15,7 +13,6 @@ export interface PersonFacts {
   trainingDays: number | null
   activityFactor: number | null
   measuredRestingKcal: number | null
-  settings: Pick<UserSettings, 'dayTargets'>
 }
 
 export function personOf(
@@ -24,7 +21,8 @@ export function personOf(
   today: string,
   measured: Body['measured'] = {},
 ): { person: Person | null; missing: Fact[] } {
-  const { sex, calcAs, birthYear, heightCm, lifeStage, everyday, activityFactor, measuredRestingKcal } = facts
+  const { sex, calcAs, birthYear, heightCm, lifeStage, everyday, trainingDays, activityFactor, measuredRestingKcal } =
+    facts
   if (!sex || !birthYear || !heightCm || !weightKg) {
     const known: [Fact, unknown][] = [
       ['sex', sex],
@@ -44,7 +42,7 @@ export function personOf(
       weightKg,
       lifeStage,
       everyday: everyday ?? 'sitting',
-      trainingDays: trainingsAWeek(facts),
+      trainingDays: trainingDays ?? 0,
       activityFactor,
       measuredRestingKcal,
       measured,

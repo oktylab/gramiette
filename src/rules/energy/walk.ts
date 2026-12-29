@@ -180,7 +180,7 @@ function withWaist(
   waistKnown: boolean,
   cfg: EnergyConfig,
 ): { known: Estimate; waistKnown: boolean } {
-  if (!cfg.useWaist || waistCm === undefined) return { known, waistKnown }
+  if (waistCm === undefined) return { known, waistKnown }
   if (!waistKnown) return { known: firstWaist(known, waistCm, cfg), waistKnown: true }
   const reading = { of: [cfg.waistPerKg, 0, 0, 0, 1], value: waistCm, variance: square(cfg.waistError) }
   return { known: observe(known, reading), waistKnown }

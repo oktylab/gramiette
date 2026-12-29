@@ -5,7 +5,7 @@ import { fillBreakfast } from './samples.mjs'
 const FILM_MS = 1300
 const REST_MS = 1200
 const COPY_OVER = /leaving|slide-in/
-const VISITED = ['/settings/goal', '/settings/meals', '/nutrients', '/add', '/progress', '/you', '/library']
+const VISITED = ['/settings/plan', '/settings/meals', '/nutrients', '/add', '/progress', '/you', '/library']
 
 // Run it against `next dev`: React sets a page up twice there, which the built app never does, and that once left the
 // old page lying over the new one.
@@ -42,7 +42,7 @@ process.exit(failed.length ? 1 : 0)
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 async function slides() {
   await film('to the tab You', '/you', () => tab(4), 'still')
-  await film('you to goal', '/settings/goal', () => link('/settings/goal'), 'push')
+  await film('you to plan', '/settings/plan', () => link('/settings/plan'), 'push')
   await film('back with the button', '/you', () => on('[data-back]').tap(), 'pop')
   await film('you to meal times', '/settings/meals', () => link('/settings/meals'), 'push')
   await film('back with the browser', '/you', () => page.goBack(), 'pop')
@@ -66,14 +66,14 @@ async function tapsFasterThanTheSlide() {
   await tab(4)
   await page.waitForTimeout(REST_MS)
   await film('open, then a tab at once', '/library', async () => {
-    await link('/settings/goal')
+    await link('/settings/plan')
     await page.waitForTimeout(140)
     await tab(2)
   })
   await tab(4)
   await page.waitForTimeout(REST_MS)
   await film('open, then back at once', '/you', async () => {
-    await link('/settings/goal')
+    await link('/settings/plan')
     await page.waitForTimeout(160)
     await page.goBack()
   })

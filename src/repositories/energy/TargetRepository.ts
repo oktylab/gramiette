@@ -1,4 +1,4 @@
-import { and, gt, isNotNull, isNull, lte, type SQL } from 'drizzle-orm'
+import { and, isNotNull, isNull, type SQL } from 'drizzle-orm'
 import { Repository } from '@/core/Repository'
 import type { MacroTargets, TargetSource } from '@/domain/targets'
 import { rowOf, rowsOf } from '@/models/conditions'
@@ -27,13 +27,6 @@ export class TargetRepository extends Repository {
       added.onConflictDoUpdate({ target: sameDay, set: { targets, source } }).returning(),
     )
     return { id, userId, effectiveFrom, targets, source, createdAt }
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The day `after` stays, the day `until` goes.
-  removeBetween(userId: string, after: string, until: string): Promise<void> {
-    return this.clear(and(rowsOf(userId, planDays), gt(planDays.date, after), lte(planDays.date, until)))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

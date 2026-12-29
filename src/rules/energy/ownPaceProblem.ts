@@ -35,10 +35,8 @@ export function ownPaceProblem(own: OwnPace, way: Way, today: string): OwnPacePr
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function kcalProblem(kcal: number, { goal, maintenance, cfg }: Way): OwnPaceProblem | null {
   // targets go in steps of ten: the last one below what holds the weight, and the first one above
-  const [least, most] =
-    goal.kind === 'gain'
-      ? [Math.floor(maintenance / 10) * 10 + 10, OWN_PACE.mostKcal]
-      : [cfg.leastKcal, Math.ceil(maintenance / 10) * 10 - 10]
+  const least = goal.kind === 'gain' ? Math.floor(maintenance / 10) * 10 + 10 : cfg.leastKcal
+  const most = goal.kind === 'lose' ? Math.ceil(maintenance / 10) * 10 - 10 : OWN_PACE.mostKcal
   if (kcal < least) return { field: 'kcalPerDay', side: 'least', nearest: least }
   return kcal > most ? { field: 'kcalPerDay', side: 'most', nearest: most } : null
 }

@@ -30,7 +30,7 @@ export function TodayCards({ date, today, shown, before, onGo, onOpen }: Props):
   const cards: Record<TodayCard, ReactNode> = {
     week: <WeekStrip date={date} today={today} onPick={onGo} />,
     overview: <OverviewCard date={date} today={today} shown={shown} onGo={onGo} onOpen={onOpen} />,
-    meals: (day ?? !error) && <Meals day={day} before={before} energy={targets?.energy} onOpen={onOpen} />,
+    meals: (day ?? !error) && <Meals day={day} before={before} onOpen={onOpen} />,
     fits: date === today && day && targets && <Fits date={date} totals={day.totals} targets={targets} />,
     drinks: <Drinks date={date} drinks={day?.drinks} goal={targets?.water} onOpen={onOpen} />,
     note: day?.day.note && <DayNote note={day.day.note} onOpen={() => onOpen({ is: 'day' })} />,

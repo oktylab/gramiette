@@ -70,7 +70,6 @@ describe('the verdict', () => {
       })
     }
     expect(ask({ kgPerWeek: -0.6 }, 1700, { phaseDays: 28 }).verdict).toBe('eatMore')
-    expect(ask({ kgPerWeek: -0.6 }, 1700, { phaseDays: 10, cfg: { ...C, holdEarly: false } }).verdict).toBe('eatMore')
   })
   it('but not when it goes too fast, or under the floor', () => {
     expect(ask({ kgPerWeek: -0.9, trendKgPerWeek: -0.9 }, 1700, { phaseDays: 10 }).verdict).toBe('tooFast') // over 1 % a week
@@ -226,7 +225,6 @@ describe('notes', () => {
     expect(notes({ points: points(27) })).not.toContain('logShort')
     expect(notes({ burnSd: 210 })).not.toContain('logShort')
     expect(notes({}, { body: { ...body, age: 17 } })).not.toContain('logShort')
-    expect(notes({}, { cfg: { ...C, logCheck: false } })).not.toContain('logShort')
   })
 })
 

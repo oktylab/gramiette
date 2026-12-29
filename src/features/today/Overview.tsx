@@ -50,7 +50,7 @@ export function Overview({ eaten, targets, isPlanned, onOpen }: Props): ReactEle
         <OverviewExtras eaten={eaten} targets={targets} />
       </button>
       {!targets && (
-        <Link href="/settings/targets" className="btn">
+        <Link href="/settings/plan" className="btn">
           {t('today.setTarget')}
         </Link>
       )}

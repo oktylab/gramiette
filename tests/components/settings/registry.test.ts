@@ -3,7 +3,7 @@ import { digitsOf, inUnits, shown, stored } from '@/components/settings/registry
 import { APP_SETTINGS } from '@/config/settings/app'
 import { defineSettings, type NumberSpec } from '@/config/settings/define'
 import { ENERGY } from '@/config/settings/energy'
-import { floorsOf, MATHS } from '@/features/you/maths/mathsSettings'
+import { MATHS } from '@/features/you/maths/mathsSettings'
 import { messages } from '@/i18n/messages'
 import { makeFormat } from '@/page/format/format'
 
@@ -21,19 +21,6 @@ describe('the settings of the engine', () => {
 
   it('that are not on the page are not settings any more', () => {
     expect([...maths].sort()).toEqual([...ENERGY.keys].sort())
-  })
-
-  it('show the minimum of the person, and both when the maths takes the average', () => {
-    expect(floorsOf({ sex: 'male', calcAs: null })).toEqual(['floorMale'])
-    expect(floorsOf({ sex: 'other', calcAs: 'female' })).toEqual(['floorFemale'])
-    expect(floorsOf({ sex: 'other', calcAs: null })).toHaveLength(2)
-  })
-
-  it('show a share as a percentage and store it as a share', () => {
-    const spec = ENERGY.specs.maxDeficit
-    expect(shown(spec, 0.33)).toBe(33)
-    expect(stored(spec, 40)).toBeCloseTo(0.4)
-    expect(stored(spec, 400)).toBe(spec.max)
   })
 })
 

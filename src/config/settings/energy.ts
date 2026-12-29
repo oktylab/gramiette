@@ -15,34 +15,6 @@ export const MODEL_VERSION = 3
 // both as one config.
 export const ENERGY = defineSettings({
   resting: { kind: 'choice', options: ['auto', ...RESTING_FORMULAS], default: 'auto', wiki: 'resting-energy' },
-  floorMale: {
-    kind: 'number',
-    default: 1500,
-    min: 800,
-    max: 2500,
-    step: 50,
-    unit: 'kcal',
-    wiki: 'pace-of-loss',
-  },
-  floorFemale: {
-    kind: 'number',
-    default: 1200,
-    min: 800,
-    max: 2200,
-    step: 50,
-    unit: 'kcal',
-    wiki: 'pace-of-loss',
-  },
-  maxDeficit: {
-    kind: 'number',
-    default: 0.3,
-    min: 0.1,
-    max: 0.5,
-    step: 0.01,
-    unit: '%',
-    show: 100,
-    wiki: 'pace-of-loss',
-  },
   proteinBasis: { kind: 'choice', options: ['lean', 'weight'], default: 'lean', wiki: 'protein' },
   proteinPerKg: {
     kind: 'auto',
@@ -62,7 +34,6 @@ export const ENERGY = defineSettings({
     unit: 'g/kg',
     wiki: 'dietary-fat',
   },
-  onChange: { kind: 'choice', options: ['formula', 'carbs', 'scale'], default: 'formula' },
   checkInEvery: {
     kind: 'number',
     default: 7,
@@ -71,21 +42,6 @@ export const ENERGY = defineSettings({
     step: 1,
     unit: 'days',
     wiki: 'how-burn-is-estimated',
-  },
-  holdEarly: { kind: 'toggle', default: true, wiki: 'water-weight' },
-  /** say so when the burn that comes out of the log is lower than is believable for this body */
-  logCheck: { kind: 'toggle', default: true, wiki: 'logging-accuracy' },
-  useWaist: { kind: 'toggle', default: true, wiki: 'water-weight' },
-  /** an unmarked day under this share of the usual day (median of 14) is asked about; 0 = never ask */
-  lowDayShare: {
-    kind: 'number',
-    default: 0.7,
-    min: 0,
-    max: 0.9,
-    step: 0.05,
-    unit: '%',
-    show: 100,
-    wiki: 'logging-accuracy',
   },
 })
 

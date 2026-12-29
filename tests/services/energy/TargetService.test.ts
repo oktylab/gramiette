@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest'
+import { history } from '@/contracts/history'
+import { profile } from '@/contracts/profile'
 import { targets } from '@/contracts/targets'
 import type { MacroTargets } from '@/domain/targets'
 import { openApp } from '../../support/openApp'
 
 describe('TargetService', () => {
   const app = openApp()
-  const save = async (effectiveFrom: string, set: MacroTargets, replaceUntil?: string): Promise<unknown> =>
-    (await app.ask(targets.save, { body: { effectiveFrom, targets: set, replaceUntil } })).target
+  const save = async (effectiveFrom: string, set: MacroTargets): Promise<unknown> =>
+    (await app.ask(targets.save, { body: { effectiveFrom, targets: set } })).target
   const energyOn = async (date: string): Promise<number | undefined> =>
     (await app.ask(targets.get, { query: { date } })).base?.energy
 
@@ -14,7 +16,7 @@ describe('TargetService', () => {
     expect(await app.ask(targets.get, { query: { date: '2026-10-01' } })).toEqual({
       current: null,
       base: null,
-      day: { training: null, delta: 0, swapped: false },
+      delta: 0,
       history: [],
     })
   })
@@ -28,15 +30,23 @@ describe('TargetService', () => {
     expect((await app.ask(targets.get, { query: { date: '2026-10-10' } })).history).toEqual([first, second])
   })
 
-  it('puts targets that start in the past over the ones since, but not over the planned ones', async () => {
-    await save('2026-10-01', { energy: 2400 })
-    await save('2026-10-10', { energy: 2200 })
-    await save('2026-10-15', { energy: 2100 })
-    await save('2026-10-25', { energy: 2000 })
-    await save('2026-10-05', { energy: 2500 }, '2026-10-15')
-    expect(await energyOn('2026-10-04')).toBe(2400)
-    expect(await energyOn('2026-10-20')).toBe(2500)
-    expect(await energyOn('2026-10-25')).toBe(2000)
+  it('gives each day the amount of its weekday, and what was set stays what it was', async () => {
+    const base = { energy: 2100, protein: 120, carbohydrate: 230, fat: 75 }
+    await save('2026-11-02', base)
+    const weekdayKcal = [300, -50, -50, -50, -50, -50, -50]
+    await app.ask(profile.change, { body: { settings: { weekdayKcal } } })
+    // 8 November 2026 was a Sunday: 300 kcal more are 75 g
+    expect(await app.ask(targets.get, { query: { date: '2026-11-08' } })).toMatchObject({
+      current: { ...base, energy: 2400, carbohydrate: 305 },
+      base,
+      delta: 300,
+    })
+    const { days } = await app.ask(history.get, { query: { from: '2026-11-02', to: '2026-11-08' } })
+    expect(days.map((day) => day.targets?.energy)).toEqual([2050, 2050, 2050, 2050, 2050, 2050, 2400])
+  })
+
+  it.each([[[300, -300]], [[0, 0, 0, 0, 0, 0, 1600]]])('refuses %j as a week', async (weekdayKcal) => {
+    expect(await app.refusal(profile.change, { body: { settings: { weekdayKcal } } })).toBe('invalid_input')
   })
 
   it.each<Record<string, string>>([{}, { date: 'today' }, { date: '2026-02-30' }])(

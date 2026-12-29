@@ -24,20 +24,9 @@ export const CheckIn = z.object({
 })
 export type CheckIn = z.infer<typeof CheckIn>
 
-const upTo = (most: number): z.ZodNumber => z.number().min(0).max(most)
-
 export const CheckInInput = z.object({
-  /** take what is proposed, take one's own numbers, or change nothing */
-  action: z.enum(['accept', 'edit', 'skip']),
-  /** one's own numbers */
-  targets: z
-    .object({
-      energy: z.number().min(500).max(10_000),
-      protein: upTo(1000),
-      carbohydrate: upTo(2000),
-      fat: upTo(1000),
-    })
-    .optional(),
+  /** take what is proposed, or change nothing */
+  action: z.enum(['accept', 'skip']),
 })
 export type CheckInInput = z.infer<typeof CheckInInput>
 
@@ -55,6 +44,6 @@ export const checkIns = {
     body: CheckInInput,
     answer: z.object({ checkIn: CheckIn }),
     status: 201,
-    errors: ['invalid_json', 'invalid_input', 'not_ready', 'targets_required', 'already_checked_in'],
+    errors: ['invalid_json', 'invalid_input', 'not_ready', 'already_checked_in'],
   }),
 }

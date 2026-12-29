@@ -15,17 +15,12 @@ export const Targets = z.object({
 export type Targets = z.infer<typeof Targets>
 
 export const DayTargets = z.object({
-  /** what counts on that day, with training or rest in it */
+  /** what counts on that day, with what its weekday has more or less */
   current: MacroTargets.nullable(),
   /** as they were set */
   base: MacroTargets.nullable(),
-  day: z.object({
-    /** null when no schedule knows training from rest */
-    training: z.boolean().nullable(),
-    /** kcal */
-    delta: z.number(),
-    swapped: z.boolean(),
-  }),
+  /** kcal that this weekday is over or under them */
+  delta: z.number(),
   history: z.array(Targets),
 })
 export type DayTargets = z.infer<typeof DayTargets>
@@ -47,20 +42,8 @@ export const TargetsInput = z.object({
   }),
   /** typed by hand when left out */
   source: z.enum(TARGET_SOURCES).optional(),
-  /** targets that begin after `effectiveFrom` go, up to this day; the ones planned for later stay */
-  replaceUntil: CalendarDay.optional(),
 })
 export type TargetsInput = z.infer<typeof TargetsInput>
-
-export const DaySwap = z.object({
-  date: CalendarDay,
-  /** null puts the day back on the schedule */
-  kind: z.enum(['train', 'rest']).nullable(),
-})
-export type DaySwap = z.infer<typeof DaySwap>
-
-export const SwappedDay = z.object({ training: z.boolean(), swapped: z.boolean() })
-export type SwappedDay = z.infer<typeof SwappedDay>
 
 export const targets = {
   get: endpoint({
@@ -77,12 +60,5 @@ export const targets = {
     body: TargetsInput,
     answer: z.object({ target: Targets }),
     errors: ['invalid_json', 'invalid_input'],
-  }),
-  swapDay: endpoint({
-    method: 'PUT',
-    path: '/api/v1/me/targets/swap',
-    body: DaySwap,
-    answer: SwappedDay,
-    errors: ['invalid_json', 'invalid_input', 'no_schedule'],
   }),
 }

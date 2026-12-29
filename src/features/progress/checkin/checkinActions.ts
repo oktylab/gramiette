@@ -10,13 +10,10 @@ import { toast } from '@/page/app/toasts'
 import { localISO } from '@/page/format/days'
 import { errorText } from '@/page/format/errorText'
 
-export type CheckInTargets = NonNullable<CheckInInput['targets']>
-
 // Each says whether it went through; a failure is told at the bottom.
 export interface CheckinActions {
   accept: () => Promise<boolean>
   skip: () => Promise<boolean>
-  edit: (targets: CheckInTargets) => Promise<boolean>
   /** the goal is reached: from now on it is to stay there */
   hold: (goal: Goal | null) => Promise<boolean>
   pause: (length: number) => Promise<boolean>
@@ -35,7 +32,6 @@ export function checkinActions(t: T): CheckinActions {
   return {
     accept: () => attempt(checkIns, () => decide({ action: 'accept' }), t('progress.saved')),
     skip: () => attempt(checkIns, () => decide({ action: 'skip' }), t('progress.kept')),
-    edit: (targets) => attempt(checkIns, () => decide({ action: 'edit', targets }), t('progress.saved')),
     hold: (goal) => attempt(checkIns, () => holdWeight(decide, query, goal), t('progress.saved')),
     pause: (length) => attempt(breaks, () => ask(breaks.start, { query, body: { days: length } })),
     endPause: () => attempt(breaks, () => ask(breaks.end, { query })),

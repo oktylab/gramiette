@@ -8,7 +8,7 @@ interface PaceNumberProps {
   value: number
   digits: number
   step: number
-  onTyping: (isTyping: boolean) => void
+  onTyping?: (isTyping: boolean) => void
   onChange: (value: number) => void
 }
 
@@ -20,12 +20,12 @@ export function PaceNumber({ label, unit, value, digits, step, onTyping, onChang
   function startTyping({ target }: { target: EventTarget }): void {
     if (!(target instanceof HTMLInputElement)) return
     setTyped({ value: rounded })
-    onTyping(true)
+    onTyping?.(true)
   }
 
   function stopTyping(): void {
     setTyped(null)
-    onTyping(false)
+    onTyping?.(false)
   }
 
   function change(next: number | null): void {

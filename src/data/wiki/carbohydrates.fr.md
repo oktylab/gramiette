@@ -52,4 +52,4 @@ Tes muscles stockent les glucides avec de l’eau. Coupe-les d’un coup et cett
 
 L’application fixe d’abord les protéines et les lipides. Les glucides reçoivent toutes les calories qui restent. Il n’y a ni minimum ni alerte, car aucune part ne s’est montrée meilleure pour perdre du gras ou prendre du muscle.
 
-Tu peux échanger des glucides contre des lipides dans les réglages si tu aimes manger plus riche. Les calories restent les mêmes, et le résultat attendu aussi.
+Tu peux échanger des glucides contre des lipides dans Mon plan si tu aimes manger plus riche. Les calories restent les mêmes, et le résultat attendu aussi.

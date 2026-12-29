@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { APP_SETTINGS } from '@/config/settings/app'
 import { personOf, type PersonFacts } from '@/rules/energy/person'
 
 const FACTS: PersonFacts = {
@@ -12,17 +11,13 @@ const FACTS: PersonFacts = {
   trainingDays: 2,
   activityFactor: null,
   measuredRestingKcal: null,
-  settings: APP_SETTINGS.defaults,
 }
 
 describe('the person the sums are made for', () => {
-  it('trains on the fixed weekdays while these are switched on', () => {
-    const dayTargets = { enabled: true, source: 'weekdays', weekdays: [1, 2, 4, 6], extraKcal: 200 } as const
-    const trainings = (facts: PersonFacts): number | undefined => personOf(facts, 80, '2026-12-28').person?.trainingDays
-    expect(trainings(FACTS)).toBe(2)
-    expect(
-      trainings({ ...FACTS, settings: { dayTargets: { ...dayTargets, weekdays: [...dayTargets.weekdays] } } }),
-    ).toBe(4)
+  it('trains as often as they said, and not at all while they said nothing', () => {
+    const trainings = (trainingDays: number | null): number | undefined =>
+      personOf({ ...FACTS, trainingDays }, 80, '2026-12-28').person?.trainingDays
+    expect([trainings(2), trainings(null)]).toEqual([2, 0])
   })
 
   it('is nobody without a weight', () => {

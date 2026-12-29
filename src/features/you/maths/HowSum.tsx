@@ -4,7 +4,6 @@ import { BurnBasis } from '@/components/energy/BurnBasis'
 import { Row, Section } from '@/components/ui'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { useApp } from '@/page/app/useApp'
-import { trainingsAWeek } from '@/rules/energy/dayTargets'
 import { HowStep } from './HowStep'
 import { HowTotal } from './HowTotal'
 
@@ -27,7 +26,7 @@ export function HowSum({ state }: { state: ReadyEnergy }): ReactElement {
         {burn.training > 0 && (
           <HowStep
             id="training"
-            basis={t('you.how.training.week', { n: trainingsAWeek(user) })}
+            basis={t('you.how.training.week', { n: user.trainingDays ?? 0 })}
             value={signed(burn.training)}
             wiki="daily-burn"
           />
@@ -49,7 +48,7 @@ export function HowSum({ state }: { state: ReadyEnergy }): ReactElement {
             title={t('you.how.target')}
             value={<span className="num">{fmt.energy(current.energy)}</span>}
             chevron
-            href="/settings/targets"
+            href="/settings/plan"
           />
         )}
       </Section>

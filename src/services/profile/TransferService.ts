@@ -2,8 +2,7 @@ import { APP } from '@/config/app'
 import { APP_SETTINGS } from '@/config/settings/app'
 import { ExportFile, FirstExportFile, type Imported, PersonalRows } from '@/contracts/dataFiles'
 import { ProfileInput } from '@/contracts/profile'
-import { DriStartService } from '@/services/energy/DriStartService'
-import { z } from 'zod'
+import { type z } from 'zod'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
 import { PERSONAL_KINDS, type Row } from '@/domain/dataFile'
@@ -14,6 +13,7 @@ import { foodIcon } from '@/rules/foods/foodIcon'
 import { fromFirstFile } from '@/rules/firstFile'
 import { hasLoop, usesIn } from '@/rules/meals/recipeTree'
 import { swapIds } from '@/rules/swapIds'
+import { OlderSettingsService } from './OlderSettingsService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -22,7 +22,7 @@ import { swapIds } from '@/rules/swapIds'
 export class TransferService extends Service {
   private readonly transfer = this.scope.use(TransferRepository)
   private readonly profiles = this.scope.use(ProfileRepository)
-  private readonly driStart = this.scope.use(DriStartService)
+  private readonly older = this.scope.use(OlderSettingsService)
 
   // What the file does not say about the person is not known: what this phone has does not stand in.
   private readonly noFacts = {
@@ -73,7 +73,6 @@ export class TransferService extends Service {
     const file = this.read(input)
     if (hasLoop(usesIn(file.recipes))) throw this.refusal('a recipe in the file contains itself')
     const { profile, ignored } = this.readProfile(file.profile)
-    const isFromDri = this.startsFromDri(file.profile.settings)
 
     try {
       return await this.transaction(async (tx) => {
@@ -87,7 +86,7 @@ export class TransferService extends Service {
           imported[kind] = rows.length
         }
         const user = await tx.profiles.update(userId, { ...profile, recentSearches: file.recentSearches })
-        if (isFromDri) await tx.driStart.keepBurn(user)
+        await tx.older.keep(user, file.profile.settings)
         return { imported, ignored }
       })
     } catch (error) {
@@ -166,13 +165,6 @@ export class TransferService extends Service {
       }
     }
     return moved
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Settings of an older backup whose first estimate came from the DRI equations.
-  private startsFromDri(settings: unknown): boolean {
-    return z.object({ energyModel: z.object({ startFrom: z.literal('dri2023') }) }).safeParse(settings).success
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

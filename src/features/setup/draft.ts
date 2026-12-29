@@ -5,7 +5,6 @@ import type { GoalKind, OwnPace, PaceChoice } from '@/domain/goals'
 import type { Everyday, Sex } from '@/domain/person'
 import type { UnitSystem } from '@/domain/units'
 import { localISO } from '@/page/format/days'
-import { trainingsAWeek } from '@/rules/energy/dayTargets'
 import type { Person } from '@/rules/energy/burn'
 import { deficitBlock, isMoving, isTooLightToLose, kindFor } from '@/rules/energy/goal'
 import { asSaved, choiceOf, goalOn, goalWith, ownOf, paceAgain, type SavedGoal } from '@/rules/energy/ownPace'
@@ -76,21 +75,13 @@ export function bodyRanges(): Record<'birthYear' | 'heightCm' | 'weightKg', Rang
 export function answersOf(
   user: Pick<
     User,
-    | 'sex'
-    | 'calcAs'
-    | 'birthYear'
-    | 'heightCm'
-    | 'everyday'
-    | 'trainingDays'
-    | 'activityFactor'
-    | 'settings'
-    | 'unitSystem'
+    'sex' | 'calcAs' | 'birthYear' | 'heightCm' | 'everyday' | 'trainingDays' | 'activityFactor' | 'unitSystem'
   >,
   weightKg: number | null,
   stored: SavedGoal | null,
   given: Partial<Draft>,
 ): Draft {
-  const { sex, calcAs, birthYear, heightCm, everyday, activityFactor, unitSystem } = user
+  const { sex, calcAs, birthYear, heightCm, everyday, trainingDays, activityFactor, unitSystem } = user
   return {
     sex,
     calcAs,
@@ -98,7 +89,7 @@ export function answersOf(
     heightCm,
     weightKg,
     everyday,
-    trainingDays: trainingsAWeek({ ...user, trainingDays: user.trainingDays ?? TRAINING_DAYS }),
+    trainingDays: trainingDays ?? TRAINING_DAYS,
     activityFactor,
     goal: stored?.kind ?? null,
     pace: null,

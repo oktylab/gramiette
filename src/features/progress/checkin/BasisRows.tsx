@@ -2,7 +2,7 @@
 import type { ReactElement } from 'react'
 import { Row } from '@/components/ui'
 import type { ReadyEnergy } from '@/contracts/energy'
-import { signed } from '@/features/progress/signed'
+import { signed } from '@/page/format/signed'
 import { useApp } from '@/page/app/useApp'
 import { round10 } from '@/rules/energy/propose'
 

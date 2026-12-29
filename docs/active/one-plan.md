@@ -39,6 +39,23 @@ Each ends with every check, every test, a 1.0.0 phone opened by the built app, a
 4. **The sum, for whoever wants it.** Every step with its formula, its article and its studies, and the choices beside
    the number they change.
 5. **Three reminders.** Prove that a phone with the others set gets none of them after the update.
+6. **Cards that belong together.** Look at every card of Progress empty, with a day and with a month. Each has one main
+   number, at most one short line under it, and the same places for the same things. Nothing is said on two cards, and
+   nothing logged is never shown as zero.
+   Seen on the first look, to be gone at the end:
+   - Energy says 0 kcal when nothing was logged, and stacks four lines under what is burned.
+   - An empty chart is a grid without a scale that stops before the edge of its card.
+   - Weight says one weigh-in three times, and draws its doubt as a grey block.
+   - An average day of nothing has 0 g of everything.
+   - Two switches for the period on one page, and one that changes nothing while there is no data.
+   - "A few facts missing" does not say which.
+7. **One range, and an honest projection.**
+   - One range for the whole page, in words: the last days, this goal, everything, or dates of one's own. Only ranges that
+     would show something else are offered, and none while there is nothing to show.
+   - "This goal" runs from the day the goal began to the day it is reached.
+   - The projection has two lines: where the plan leads, and where the food of now leads. Each says its day. A target that
+     was kept is not drawn as if the new one had been taken.
+   - Drinks and single nutrients use the same range.
 
 ## Not part of this
 

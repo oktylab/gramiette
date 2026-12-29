@@ -54,8 +54,6 @@ describe('DecisionService', () => {
     await decide({ action: 'accept' })
     const before = await targetsNow()
     expect(await app.refusal(checkIns.save, { query, body: { action: 'accept' } })).toBe('already_checked_in')
-    const edit = { action: 'edit', targets: SET }
-    expect(await app.refusal(checkIns.save, { query, body: edit })).toBe('already_checked_in')
     expect(await targetsNow()).toEqual(before)
   })
 
@@ -66,17 +64,6 @@ describe('DecisionService', () => {
 
     const accepted = await decide({ action: 'accept' })
     expect(await history()).toEqual([accepted])
-  })
-
-  it('applies edited targets over the ones that hold', async () => {
-    await eatsTooMuch()
-    await app.ask(targets.save, { body: { effectiveFrom: addDays(TODAY, -200), targets: { ...SET, fibre: 41 } } })
-    const edited = { energy: 2300, protein: 160, carbohydrate: 230, fat: 75 }
-    expect(await decide({ action: 'edit', targets: edited })).toMatchObject({
-      status: 'edited',
-      applied: { ...edited, fibre: 41 },
-    })
-    expect((await targetsNow()).base).toEqual({ ...edited, fibre: 41 })
   })
 
   it('proposes to hold once the goal weight is there', async () => {
@@ -93,7 +80,6 @@ describe('DecisionService', () => {
     expect(await app.refusal(checkIns.save, { query, body: { action: 'accept' } })).toBe('not_ready')
     expect(await app.refusal(checkIns.save, { query, body: { action: 'later' } })).toBe('invalid_input')
     await eatsTooMuch()
-    expect(await app.refusal(checkIns.save, { query, body: { action: 'edit' } })).toBe('targets_required')
     expect(await history()).toEqual([])
   })
 })

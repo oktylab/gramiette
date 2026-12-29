@@ -177,7 +177,7 @@ export const common = {
   'target.changed': ['Your targets have changed', 'Tes objectifs ont changé'],
   'target.stays': ['Your own target stays', 'Ton propre objectif reste'],
   'target.use': ['Use {v}', 'Prendre {v}'],
-  'goal.held.floor': ['Held by your lowest calories', 'Limité par ton minimum de calories'],
+  'goal.held.floor': ['Limited by your lowest calories', 'Limité par ton minimum de calories'],
   'goal.held.share': ['Held by your largest deficit', 'Limité par ton déficit maximum'],
   'goal.held.fatSupply': ['Held by what your fat can give', 'Limité par ce que ton gras peut donner'],
   'goal.held.info': [

@@ -30,13 +30,13 @@ export function CheckinCard(): ReactElement {
     return (
       <section className="card">
         {answer}
-        <Link href="/checkin" className="btn primary mt-4">
+        <Link href="/settings/plan" className="btn primary mt-4">
           {t('progress.checkin.open')}
         </Link>
       </section>
     )
   return (
-    <Link href="/checkin" className="card tap">
+    <Link href="/settings/plan" className="card tap">
       {answer}
     </Link>
   )

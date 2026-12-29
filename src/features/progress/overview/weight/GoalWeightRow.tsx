@@ -19,7 +19,7 @@ export function GoalWeightRow({ goalKg, on, today }: GoalWeightRowProps): ReactE
       subtitle={goalKg && on ? t('goal.around', { date: arrivalDay(on, today, fmt) }) : undefined}
       value={goalKg ? fmt.weight(goalKg) : t('progress.none')}
       chevron
-      href="/settings/goal#targetKg"
+      href="/settings/plan#targetKg"
     />
   )
 }

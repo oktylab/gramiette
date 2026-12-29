@@ -149,13 +149,10 @@ describe('CorrectionService', () => {
     expect(await state()).toMatchObject({ current: { energy: 3760 }, break: { until: addDays(TODAY, 6) } })
   })
 
-  it('knows a number typed at the check-in as typed, and an accepted one as its own', async () => {
+  it('knows a number accepted at the check-in as its own', async () => {
     await lived(await person(HIM), { days: 60, burn: 2900, deficit: 0 })
     await app.ask(goals.save, { query, body: { kind: 'lose', pctPerWeek: -0.5, startedOn: addDays(TODAY, -59) } })
-    await app.ask(checkIns.save, {
-      query,
-      body: { action: 'edit', targets: { energy: 2222, protein: 140, carbohydrate: 257, fat: 70 } },
-    })
-    expect((await app.ask(targets.get, { query })).history.at(-1)?.source).toBe('manual')
+    await app.ask(checkIns.save, { query, body: { action: 'accept' } })
+    expect((await app.ask(targets.get, { query })).history.at(-1)?.source).toBe('checkin')
   })
 })

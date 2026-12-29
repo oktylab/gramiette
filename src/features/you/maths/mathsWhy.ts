@@ -1,11 +1,9 @@
 import type { EnergySettings } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { MACROS } from '@/config/energy/macros'
-import { CHECK_IN } from '@/config/energy/checkIn'
-import { kilos } from '@/features/you/targets/targetWhy'
+import { kilos } from '@/features/you/plan/targetWhy'
 import type { T } from '@/i18n'
 import type { Fmt } from '@/page/format/format'
-import { round10 } from '@/rules/energy/propose'
 
 interface Now {
   t: T
@@ -20,19 +18,10 @@ type Setting = keyof EnergySettings
 
 const WHY: Record<Setting, (now: Now) => string | null> = {
   resting: restingWhy,
-  useWaist: ({ t }) => t('you.set.useWaist.why'),
-  floorMale: ({ t }) => t('you.set.floor.why'),
-  floorFemale: ({ t }) => t('you.set.floor.why'),
-  maxDeficit: ({ t, fmt, values, energy }) =>
-    energy && t('you.set.maxDeficit.why', { kcal: fmt.energy(round10(energy.burn.maintenance * values.maxDeficit)) }),
-  onChange: ({ t }) => t('you.set.onChange.why'),
   proteinBasis: basisWhy,
   proteinPerKg: proteinWhy,
   fatPerKg: ({ t }) => t('you.set.fatPerKg.why'),
   checkInEvery: ({ t }) => t('you.set.checkInEvery.why'),
-  holdEarly: ({ t }) => t('you.set.holdEarly.why', { n: Math.round(CHECK_IN.settleDays / 7) }),
-  logCheck: ({ t }) => t('you.set.logCheck.why'),
-  lowDayShare: ({ t }) => t('you.set.lowDayShare.why'),
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

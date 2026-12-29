@@ -107,7 +107,7 @@ function hidesInWater({ model }: Situation, plan: EnergyPlan): boolean {
 // In the first weeks water hides what tissue does, both ways. While losing, more food waits too: real danger was found
 // before, as too fast, and eating under the floor never waits.
 function isSettling({ model, pace, body, current, phaseDays, cfg }: Situation, difference: number): boolean {
-  if (!cfg.holdEarly || phaseDays >= cfg.settleDays || pace.block) return false
+  if (phaseDays >= cfg.settleDays || pace.block) return false
   if (difference > 0 && pace.kgPerWeek < 0) return (current ?? 0) >= floorOf({ pace, body, cfg })
   return Math.abs(difference) < 2 * model.burnSd
 }
@@ -143,7 +143,7 @@ function notesOn(now: Situation, plan: EnergyPlan): AdviceNote[] {
     basis.weighIns < cfg.needWeighIns && 'fewWeighIns',
     eatsTooLittle(body, eaten, cfg) && 'lowEnergy',
     losesMuscleGain(now, plan) && 'bigDeficit',
-    cfg.logCheck && logLooksShort(body, burn, burnSd, daysKnown) && 'logShort',
+    logLooksShort(body, burn, burnSd, daysKnown) && 'logShort',
     pace.kgPerWeek < 0 && phaseDays >= cfg.longDietWeeks * 7 && 'longDiet',
   ] as const
   return notes.filter((note) => typeof note === 'string')

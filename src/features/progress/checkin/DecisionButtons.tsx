@@ -1,11 +1,9 @@
 'use client'
-import { useRouter } from 'next/navigation'
-import { type ReactElement, useState } from 'react'
+import type { ReactElement } from 'react'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { useApp } from '@/page/app/useApp'
 import type { CheckinActions } from './checkinActions'
 import type { DecisionToMake } from './decisionOf'
-import { EditTargetsSheet } from './EditTargetsSheet'
 
 interface DecisionButtonsProps {
   energy: ReadyEnergy
@@ -18,8 +16,6 @@ interface DecisionButtonsProps {
 
 export function DecisionButtons({ energy, decision, actions, isBusy, act }: DecisionButtonsProps): ReactElement {
   const { t, fmt } = useApp()
-  const router = useRouter()
-  const [isEditing, setEditing] = useState(false)
   const { now, next, isChange, switchesGoal } = decision
   const { verdict } = energy.advice
 
@@ -30,11 +26,7 @@ export function DecisionButtons({ energy, decision, actions, isBusy, act }: Deci
     return t('progress.do.keep', { v: fmt.energyNum(next) })
   }
   async function accept(): Promise<void> {
-    await act(async () => {
-      const isDone = await (switchesGoal ? actions.hold(energy.goal) : actions.accept())
-      if (isDone) router.push('/progress')
-      return isDone
-    })
+    await act(() => (switchesGoal ? actions.hold(energy.goal) : actions.accept()))
   }
 
   return (
@@ -46,14 +38,6 @@ export function DecisionButtons({ energy, decision, actions, isBusy, act }: Deci
         <button type="button" className="btn plain" disabled={isBusy} onClick={() => void act(actions.skip)}>
           {t('progress.do.keep', { v: fmt.energyNum(now) })}
         </button>
-      )}
-      {isChange && (
-        <button type="button" className="btn plain dim" onClick={() => setEditing(true)}>
-          {t('progress.edit.targets')}
-        </button>
-      )}
-      {isEditing && (
-        <EditTargetsSheet start={energy.proposed} onSave={actions.edit} onClose={() => setEditing(false)} />
       )}
     </div>
   )

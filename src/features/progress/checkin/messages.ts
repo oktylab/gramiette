@@ -51,7 +51,6 @@ export const checkin = {
   'progress.logFood': ['Add food', 'Ajouter un aliment'],
   'progress.saved': ['Saved', 'Enregistré'],
   'progress.kept': ['Kept as it was', 'Rien changé'],
-  'progress.edit.targets': ['Edit targets', 'Modifier les objectifs'],
   'progress.past': ['Past check-ins', 'Bilans passés'],
   'progress.status.accepted': ['Accepted', 'Accepté'],
   'progress.status.edited': ['Edited', 'Modifié'],

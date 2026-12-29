@@ -1,3 +1,6 @@
-import { CheckinScreen } from '@/features/progress/checkin/CheckinScreen'
+import type { ReactElement } from 'react'
+import { SettingsScreen } from '@/features/you/SettingsScreen'
 
-export default CheckinScreen
+export default function Page(): ReactElement {
+  return <SettingsScreen page="plan" />
+}

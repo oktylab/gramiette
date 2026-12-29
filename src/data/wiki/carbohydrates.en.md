@@ -52,4 +52,4 @@ Your muscles store carbohydrate together with water. Cut carbs hard and that wat
 
 The app sets protein and fat first. Carbohydrate gets all the calories left. It has no minimum and no warning, because no share has proved better for fat loss or muscle.
 
-You may trade carbohydrate for fat in the settings if you like richer food. The calories stay the same, and so does the expected result.
+You may trade carbohydrate for fat in My plan if you like richer food. The calories stay the same, and so does the expected result.

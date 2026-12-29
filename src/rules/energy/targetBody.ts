@@ -1,12 +1,8 @@
 import type { BodyFatSource } from '@/domain/energy'
-import { trainingsAWeek } from './dayTargets'
 import type { PersonFacts } from './person'
 import type { TargetBody } from './targets'
 
-export type BodyFacts = Pick<
-  PersonFacts,
-  'sex' | 'calcAs' | 'birthYear' | 'heightCm' | 'lifeStage' | 'trainingDays' | 'settings'
->
+export type BodyFacts = Pick<PersonFacts, 'sex' | 'calcAs' | 'birthYear' | 'heightCm' | 'lifeStage' | 'trainingDays'>
 
 export interface BodyNow {
   today: string
@@ -15,7 +11,7 @@ export interface BodyNow {
 
 // The body that targets are worked out for, from the facts and what the engine says. Null while a fact is missing.
 export function targetBody(facts: BodyFacts, { body, today }: BodyNow): TargetBody | null {
-  const { sex, calcAs, birthYear, heightCm, lifeStage } = facts
+  const { sex, calcAs, birthYear, heightCm, lifeStage, trainingDays } = facts
   if (!sex || !birthYear || !heightCm) return null
   return {
     sex,
@@ -24,7 +20,7 @@ export function targetBody(facts: BodyFacts, { body, today }: BodyNow): TargetBo
     heightCm,
     weightKg: body.trendKg,
     lifeStage,
-    trainingDays: trainingsAWeek(facts),
+    trainingDays: trainingDays ?? 0,
     measured: body.fat.source === 'bmi' ? undefined : { bodyFatPct: body.fat.pct },
   }
 }

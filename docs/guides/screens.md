@@ -28,7 +28,7 @@ Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet t
 - Local data draws at once, no skeleton. Empty state: a title and a button.
 
 ## Parts (`src/components/ui`)
-Everything comes from the index, `@/components/ui`, one part per file. Header, DetailHead, Card, Section, Row, SelectRow, Fold, SwipeRow, Segmented (2 to 4 views), Chips (choices), Switch, Stepper, NumField, AmountField and AmountStepper (they read sums; the one SumKeys of the layout lies on the keyboard while they are typed in), DatePill, TimePill, DayPicker, Field, FormFoot, Sheet, Menu, Info, Empty, ErrorBox, Bar, Stat, Skeleton, Icon, Flag. `toast()` and `confirm()` come from `src/page/app/`. Missing something? Add it there, not in a screen.
+Everything comes from the index, `@/components/ui`, one part per file. Header, DetailHead, Card, Section, Row, SelectRow, Fold, SwipeRow, Segmented (2 to 4 views), Chips (choices), Switch, Stepper, NumField, AmountField and AmountStepper (they read sums; the one SumKeys of the layout lies on the keyboard while they are typed in), DatePill, TimePill, Field, FormFoot, Sheet, Menu, Info, Empty, ErrorBox, Bar, Stat, Skeleton, Icon, Flag. `toast()` and `confirm()` come from `src/page/app/`. Missing something? Add it there, not in a screen.
 
 ## Interaction
 | To | Do |

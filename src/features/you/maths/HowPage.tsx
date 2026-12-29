@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { Row, Section, Skeleton } from '@/components/ui'
+import { Why } from '@/features/progress'
 import { SettingsPage } from '@/features/you/SettingsPage'
 import { useEnergyToday } from '@/features/you/useEnergyToday'
 import { useApp } from '@/page/app/useApp'
@@ -13,6 +14,11 @@ export function HowPage(): ReactElement {
     <SettingsPage id="how">
       {!data && <Skeleton height={330} gap={28} />}
       {data?.ready && <HowSum state={data} />}
+      {data?.ready && (
+        <Section title={t('you.how.learned')}>
+          <Why energy={data} />
+        </Section>
+      )}
       <Section>
         <Row title={t('you.maths')} chevron href="/settings/maths" />
       </Section>

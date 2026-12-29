@@ -20,6 +20,8 @@ export interface PaceFieldsProps {
   /** from the weight now to the goal weight, below 0 when losing; null without one, and then there is no day to set */
   leftKg: number | null
   today: string
+  /** false where the calories stand elsewhere on the page */
+  hasKcal?: boolean
   onSet: (own: OwnPace) => void
 }
 
@@ -27,7 +29,15 @@ const WEEK_STEP = { metric: 0.05, imperial: 0.1 }
 const KCAL_STEP = { kcal: 50, kj: 200 }
 
 // Three sides of one plan: any of them can be set, and the other two follow.
-export function PaceFields({ goal, way, problem, leftKg, today, onSet }: PaceFieldsProps): ReactElement {
+export function PaceFields({
+  goal,
+  way,
+  problem,
+  leftKg,
+  today,
+  hasKcal = true,
+  onSet,
+}: PaceFieldsProps): ReactElement {
   const app = useApp()
   const { t, fmt, user } = app
   const isImperial = user.unitSystem === 'imperial'
@@ -62,15 +72,17 @@ export function PaceFields({ goal, way, problem, leftKg, today, onSet }: PaceFie
           />
         </div>
       )}
-      <PaceNumber
-        label={t('goal.day')}
-        unit={fmt.energyUnit}
-        value={fmt.energyValue(way.kcal)}
-        digits={0}
-        step={KCAL_STEP[user.energyUnit]}
-        onTyping={setTyping}
-        onChange={(typed) => onSet({ ...NO_OWN_PACE, kcalPerDay: Math.round(typed / fmt.energyValue(1)) })}
-      />
+      {hasKcal && (
+        <PaceNumber
+          label={t('goal.day')}
+          unit={fmt.energyUnit}
+          value={fmt.energyValue(way.kcal)}
+          digits={0}
+          step={KCAL_STEP[user.energyUnit]}
+          onTyping={setTyping}
+          onChange={(typed) => onSet({ ...NO_OWN_PACE, kcalPerDay: Math.round(typed / fmt.energyValue(1)) })}
+        />
+      )}
       <PaceLines way={way} problem={isTyping ? null : problem} today={today} />
     </>
   )

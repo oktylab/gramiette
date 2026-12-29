@@ -19,17 +19,10 @@ export function PlanSettings(): ReactElement {
     <Section title={t('you.plan')}>
       <Row
         icon="flag"
-        title={t('you.goal')}
-        value={energy && t(energy.goal ? `you.goal.${energy.goal.kind}` : 'you.none')}
-        chevron
-        href="/settings/goal"
-      />
-      <Row
-        icon="target"
-        title={t('you.targets')}
+        title={t('you.plan.mine')}
         value={calories ? <span className="num">{fmt.energy(calories)}</span> : targets && t('you.none')}
         chevron
-        href="/settings/targets"
+        href="/settings/plan"
       />
       <Row
         icon="ruler"

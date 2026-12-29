@@ -9,7 +9,8 @@ import { useApp } from './useApp'
 
 const MOVES_NUMBERS = [
   'energyModel',
-  'dayTargets',
+  'ownTargets',
+  'weekdayKcal',
   'dayStartHour',
   'mealSlots',
   'nutrientRefs',
@@ -83,7 +84,7 @@ function movesNumbers({ settings = {}, ...facts }: ProfileInput): boolean {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function movesPlan({ settings = {}, ...facts }: ProfileInput): boolean {
-  return PLAN_FACTS.some((name) => name in facts) || 'energyModel' in settings || 'dayTargets' in settings
+  return PLAN_FACTS.some((name) => name in facts) || 'energyModel' in settings
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

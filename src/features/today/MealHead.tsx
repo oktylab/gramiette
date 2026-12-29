@@ -8,15 +8,12 @@ import type { Meal, Open } from './opened'
 interface Props {
   date: string
   meal: Meal
-  /** kcal */
-  goal: number | null
   onOpen: Open
 }
 
-export function MealHead({ date, meal, goal, onOpen }: Props): ReactElement {
+export function MealHead({ date, meal, onOpen }: Props): ReactElement {
   const { t, fmt } = useApp()
   const { id, name, entries, subtotal } = meal
-  const ofGoal = (v: string): string => (goal === null ? v : t('today.vOf', { v, goal: fmt.energyNum(goal) }))
   const menu = [
     { icon: 'calendar', label: t('today.meal.copyTo'), onClick: () => onOpen({ is: 'copyMeal', meal }) },
     { icon: 'bowl', label: t('today.meal.save'), onClick: () => onOpen({ is: 'saveMeal', meal }) },
@@ -32,9 +29,9 @@ export function MealHead({ date, meal, goal, onOpen }: Props): ReactElement {
         ) : (
           <span className="meal-n">{name}</span>
         )}
-        {(entries.length > 0 || goal !== null) && (
+        {entries.length > 0 && (
           <span className="meal-v num">
-            <EatenAmount eaten={subtotal} code="energy" show={fmt.energyNum} within={ofGoal} />
+            <EatenAmount eaten={subtotal} code="energy" show={fmt.energyNum} />
           </span>
         )}
       </div>

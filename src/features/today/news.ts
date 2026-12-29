@@ -22,7 +22,12 @@ export function newsOf({ today, backup, isCheckInDue }: Facts, t: T): News[] {
     news.push({ id: `backup:${backup}:${today}`, icon: 'warning', text, href: '/settings/data' })
   }
   if (isCheckInDue) {
-    news.push({ id: `checkin:${today}`, icon: 'calendarCheck', text: t('today.status.checkin'), href: '/checkin' })
+    news.push({
+      id: `checkin:${today}`,
+      icon: 'calendarCheck',
+      text: t('today.status.checkin'),
+      href: '/settings/plan',
+    })
   }
   return news
 }

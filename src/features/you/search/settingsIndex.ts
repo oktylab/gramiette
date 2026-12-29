@@ -25,40 +25,27 @@ function pageWith(id: PageId, also: string, rows: SettingOnPage[] = []): FoundSe
 }
 
 export const SETTINGS_INDEX: FoundSetting[] = [
-  ...pageWith('goal', 'diet cut bulk régime sèche prise de masse', [
-    ['pace', 'goal.pace', 'speed kg week vitesse semaine deficit déficit surplus'],
+  ...pageWith('plan', 'diet cut bulk régime sèche prise de masse targets goal check-in but objectif bilan', [
+    ['kind', 'you.goal', 'lose gain hold perdre prendre garder'],
     ['targetKg', 'goal.weight', 'target weight objectif'],
+    ['pace', 'goal.pace', 'speed kg week vitesse semaine deficit déficit surplus'],
+    ['energy', 'nutrient.energy', 'calories kcal target objectif'],
+    ['protein', 'nutrient.protein', 'macros grams grammes'],
+    ['carbohydrate', 'nutrient.carbohydrate', 'macros keto low carb cétogène'],
+    ['fat', 'nutrient.fat', 'macros lipids'],
+    ['water', 'nutrient.water', 'drink glass hydration boire verre hydratation'],
+    ['more', 'you.plan.more', 'sodium salt saturated sel saturés'],
+    ['weekdays', 'you.plan.week', 'training rest day carb cycling repos sport entraînement'],
   ]),
   ...pageWith('how', 'tdee burn maintenance formula calcul dépense formule'),
   ...pageWith('maths', 'expert engine formula formulas moteur calcul formule', [
     ['resting', 'you.set.resting', 'bmr rmr mifflin harris cunningham katch'],
-    ['useWaist', 'you.set.useWaist', 'tape ruban ventre'],
-    ['floor', 'you.set.floor', 'minimum least limit calories'],
-    ['maxDeficit', 'you.set.maxDeficit', 'limit limite'],
-    ['onChange', 'you.set.onChange', 'recalculate recalculer'],
     ['proteinBasis', 'you.set.proteinBasis', 'lean mass masse maigre'],
     ['proteinPerKg', 'you.set.proteinPerKg'],
     ['fatPerKg', 'you.set.fatPerKg'],
     ['checkInEvery', 'you.set.checkInEvery', 'week days semaine jours'],
-    ['holdEarly', 'you.set.holdEarly', 'water weight eau'],
-    ['logCheck', 'you.set.logCheck', 'forgotten missing manque'],
-    ['lowDayShare', 'you.set.lowDayShare', 'forgotten missing oublis'],
   ]),
-  ...pageWith(
-    'targets',
-    'calories macros kcal protein carbs fat fibre sodium sugar protéines glucides lipides sel sucre',
-    [
-      ['style', 'you.targets.style', 'keto low carb balanced preset cétogène'],
-      ['training', 'you.training', 'rest day carb cycling repos sport'],
-      ['split', 'you.split', 'budget share breakfast lunch dinner petit déjeuner dîner'],
-      [
-        'more',
-        'you.targets.more',
-        'fibre sugar salt water drink glass hydration sucre sel eau boire verre hydratation',
-      ],
-    ],
-  ),
-  ...pageWith('history', 'old previous versions'),
+  ...pageWith('history', 'old previous versions past check-ins anciens bilans'),
   ...pageWith('body', 'profile profil', [
     ['name', 'you.name'],
     ['height', 'you.height'],

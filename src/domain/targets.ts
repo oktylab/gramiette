@@ -11,6 +11,10 @@ export interface MacroTargets {
   water?: number
 }
 
+// What a person may set for themselves and have worked out again.
+export const OWN_TARGETS = ['protein', 'carbohydrate', 'fat', 'water'] as const
+export type OwnTargets = Pick<MacroTargets, (typeof OWN_TARGETS)[number]>
+
 export const TARGET_SOURCES = [
   'manual',
   'setup',

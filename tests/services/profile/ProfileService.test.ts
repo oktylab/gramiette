@@ -68,10 +68,10 @@ describe('ProfileService', () => {
     expect((await change({ settings: { nutrientSystem: 'dri' } })).settings.nutrientSystem).toBe('dri')
   })
 
-  it('keeps the percentages per meal and the allergens to warn about', async () => {
-    const mealSplit = { enabled: true, pct: { breakfast: 25, lunch: 35, dinner: 30, snacks: 10 } }
-    const { settings } = await change({ settings: { mealSplit, allergens: ['milk', 'nuts'] } })
-    expect(settings).toMatchObject({ mealSplit, allergens: ['milk', 'nuts'] })
+  it('keeps the numbers somebody typed and the allergens to warn about', async () => {
+    const ownTargets = { protein: 150, water: 2500 }
+    const { settings } = await change({ settings: { ownTargets, allergens: ['milk', 'nuts'] } })
+    expect(settings).toMatchObject({ ownTargets, allergens: ['milk', 'nuts'] })
   })
 
   it.each([
@@ -80,8 +80,8 @@ describe('ProfileService', () => {
     { heightCm: 20 },
     { settings: { checkIn: {} } },
     { settings: { nutrientSystem: 'rda' } },
-    { settings: { mealSplit: { enabled: true, pct: { lunch: 140 } } } },
-    { settings: { mealSplit: { enabled: true, pct: { lunch: 12.5 } } } },
+    { settings: { ownTargets: { protein: -1 } } },
+    { settings: { ownTargets: { energy: 2000 } } },
     { settings: { allergens: ['kryptonite'] } },
   ])('refuses what it does not know: %o', async (body) => {
     expect(await app.refusal(profile.change, { body })).toBe('invalid_input')

@@ -8,6 +8,4 @@ export default routes(targets, {
   save: async ({ scope, user, body }) => ({
     target: await scope.use(TargetService).save(user.id, body),
   }),
-
-  swapDay: ({ scope, user, body }) => scope.use(TargetService).swapDay(user, body),
 })

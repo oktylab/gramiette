@@ -13,8 +13,8 @@ import { answerRequest } from '@/entrypoints/api/router'
 import { type Draft, goalOf, resultOf } from '@/features/setup/draft'
 import { wayOf, withPace } from '@/features/setup/draftPace'
 import { saveSetup } from '@/features/setup/saveSetup'
-import { savedGoal } from '@/features/you/goal/goalDraft'
-import { planGoal } from '@/features/you/goal/goalPlan'
+import { savedGoal } from '@/features/you/plan/goalDraft'
+import { planGoal } from '@/features/you/plan/goalPlan'
 import { targetBody } from '@/rules/energy/targetBody'
 import { engine } from '@/page/api/engine'
 import { goalWith, paceTowards } from '@/rules/energy/ownPace'
@@ -85,7 +85,7 @@ describe('a pace that the person sets', () => {
 
     const body = targetBody(user, now)
     if (!body) throw new Error('no body')
-    const page = planGoal(savedGoal(now), body, now, energyConfig())
+    const page = planGoal(savedGoal(now), { body, state: now, cfg: energyConfig(), own: {} })
     expect(page).toMatchObject({ saved: true, energy: shown.kcal, date: shown.date })
     expect(page.planned.energy).toBe(shown.kcal)
   })

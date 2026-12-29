@@ -25,8 +25,6 @@ export const today = {
   'today.status.backup.folder_gone': ['Backup folder is gone', 'Dossier de sauvegarde introuvable'],
   'today.status.backup.full': ['No room for the backup', 'Pas de place pour la sauvegarde'],
   'today.status.backup.failed': ['The backup failed', 'La sauvegarde a échoué'],
-  'today.status.training': ['Training day', 'Jour de sport'],
-  'today.status.rest': ['Rest day', 'Jour de repos'],
   'today.status.high': ['Higher day', 'Jour plus haut'],
   'today.status.low': ['Lower day', 'Jour plus bas'],
 

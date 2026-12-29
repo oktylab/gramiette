@@ -10,6 +10,10 @@
 - Vitamins and minerals are those of your food. Limits that only tablets can pass are no longer shown.
 - The form of a recipe starts with its name, portions and foods. The rest is folded away.
 - A deleted recipe can always be taken back, with its place in the diary and in other recipes.
+- One page, "My plan", holds the goal, the pace, the numbers of the day and the check-in. A number is worked out until you
+  type your own, and goes back to that with a tap.
+- The calories can differ by weekday. That one switch replaces training days and days to swap.
+- Shares per meal, ready-made ways of eating and seven settings behind the formulas are gone; the usual values stay.
 - The diary is kept in 11 tables instead of 22. Older data moves by itself, and export files of 1.0.0 can still be read.
 
 ## 1.0.0

@@ -1,27 +1,28 @@
 import { z } from 'zod'
 import { DRI_CODES, type NutrientCode } from '@/domain/nutrients'
-import { switched, whole } from './checks'
-import { DAY_KINDS, type DaySchedule, type DaySwaps, DEFAULT_SCHEDULE, EXTRA_KCAL, MOST_KCAL_OFF } from './dayTargets'
+import type { OwnTargets } from '@/domain/targets'
+import { whole } from './checks'
 import { own, type Specs } from './define'
 import { ENERGY, energyConfigSchema, type EnergySettings } from './energy'
+import { MOST_KCAL_OFF } from './weekdayKcal'
+
+// a day
+const grams = z.number().min(0).max(2000)
 
 // How much a person needs, and how that is worked out.
 export const NEEDS = {
-  /** more food on training days and less on rest days, the same in a week */
-  dayTargets: own<DaySchedule>({
-    default: DEFAULT_SCHEDULE,
-    check: switched({
-      source: z.enum(['weekdays', 'custom']),
-      weekdays: z
-        .array(whole(0, 6))
-        .max(7)
-        .transform((days) => [...new Set(days)]),
-      extraKcal: whole(EXTRA_KCAL.least, EXTRA_KCAL.most),
-      perDay: z.array(whole(-MOST_KCAL_OFF, MOST_KCAL_OFF)).length(7).optional(),
-    }),
+  /** the daily numbers a person typed, in g and ml: a check-in works out the others around them */
+  ownTargets: own<OwnTargets>({
+    default: {},
+    check: z
+      .strictObject({ protein: grams, carbohydrate: grams, fat: grams, water: z.number().min(0).max(10_000) })
+      .partial(),
   }),
-  /** single days made training or rest by hand, whatever the schedule says */
-  daySwaps: own<DaySwaps>({ default: {}, check: z.record(z.iso.date(), z.enum(DAY_KINDS)) }),
+  /** kcal over the target or, below 0, under it, Sunday first; null: every day is the same */
+  weekdayKcal: own<number[] | null>({
+    default: null,
+    check: z.array(whole(-MOST_KCAL_OFF, MOST_KCAL_OFF)).length(7).nullable(),
+  }),
   /** the formulas and their numbers: only what differs from the default */
   energyModel: own<Partial<EnergySettings>>({
     default: {},

@@ -177,17 +177,3 @@ function fitted(energy: number, protein: number, fat: number, body: TargetBody):
     fat: lessFat,
   }
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Grams from a split in percent of the energy.
-export function splitMacros(
-  energy: number,
-  pct: { protein: number; carbohydrate: number; fat: number },
-): Pick<MacroTargets, 'protein' | 'carbohydrate' | 'fat'> {
-  return {
-    protein: Math.round((energy * pct.protein) / 400),
-    carbohydrate: Math.round((energy * pct.carbohydrate) / 400),
-    fat: Math.round((energy * pct.fat) / 900),
-  }
-}

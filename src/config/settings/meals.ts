@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { LETTERS } from '@/config/letters'
 import { MEAL_NAMES } from '@/config/mealNames'
-import { clock, mealId, switched, whole } from './checks'
+import { clock, mealId } from './checks'
 import { own, type Specs } from './define'
 
 interface Meal {
@@ -11,14 +11,7 @@ interface Meal {
   from?: string
 }
 
-interface MealShares {
-  enabled: boolean
-  /** by meal */
-  pct: Record<string, number>
-}
-
 export const MOST_MEALS = 10
-const MOST_SHARES = 12
 const meal = z.object({ id: mealId, name: z.string().trim().min(1).max(LETTERS.mealSlot), from: clock.optional() })
 const haveOwnIds = (meals: Meal[]): boolean => new Set(meals.map(({ id }) => id)).size === meals.length
 
@@ -34,13 +27,4 @@ export const MEALS = {
   weekStart: { kind: 'choice', options: ['monday', 'saturday', 'sunday'], default: 'monday' },
   glassSmall: GLASS,
   glassLarge: GLASS,
-  /** how much of the day's energy each meal gets, in percent */
-  mealSplit: own<MealShares>({
-    default: { enabled: false, pct: {} },
-    check: switched({
-      pct: z
-        .record(z.string().max(32), whole(0, 100))
-        .refine((shares) => Object.keys(shares).length <= MOST_SHARES, `At most ${MOST_SHARES} meals`),
-    }),
-  }),
 } as const satisfies Specs

@@ -39,7 +39,8 @@ export class EnergyService extends Service {
     const { person, missing } = personOf(user, data.lastWeight?.kg ?? null, today, data.measured)
     const known = { today, missing, goal, current, break: breakAt(history, today), last }
     if (!person) return { ready: false, ...known }
-    const assessment = assess({ person, data, goal, current, pausedUntil: known.break?.until ?? null, today, cfg })
+    const own = user.settings.ownTargets
+    const assessment = assess({ person, data, goal, current, own, pausedUntil: known.break?.until ?? null, today, cfg })
     const body = { ...person, weightKg: assessment.trendKg }
     const kcal = current?.energy ?? assessment.advice.energy
     const ruled = ruledTargets(kcal, body, goal?.kind ?? 'maintain', cfg)

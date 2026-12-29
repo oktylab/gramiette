@@ -3,7 +3,7 @@ import { tabOf } from '@/page/gestures/tabs'
 
 it('lights the tab a page is opened from', () => {
   expect(tabOf('/')).toBe('/')
-  expect(tabOf('/settings/targets')).toBe('/you')
+  expect(tabOf('/settings/plan')).toBe('/you')
   expect(tabOf('/nutrients/iron')).toBe('/progress')
   expect(tabOf('/recipes/12')).toBe('/library')
   expect(tabOf('/somewhere')).toBeNull()

@@ -9,8 +9,8 @@ import { answerRequest } from '@/entrypoints/api/router'
 import { type Draft, goalOf, resultOf } from '@/features/setup/draft'
 import { wayOf } from '@/features/setup/draftPace'
 import { saveSetup } from '@/features/setup/saveSetup'
-import { savedGoal } from '@/features/you/goal/goalDraft'
-import { planGoal } from '@/features/you/goal/goalPlan'
+import { savedGoal } from '@/features/you/plan/goalDraft'
+import { planGoal } from '@/features/you/plan/goalPlan'
 import { targetBody } from '@/rules/energy/targetBody'
 import { engine } from '@/page/api/engine'
 import { lived, person, TODAY } from '../../builders/pastWeeks'
@@ -122,7 +122,7 @@ describe('saving the setup', () => {
       expect(state.burn).toMatchObject({ kcal, guess: kcal, training: 0, maintenance: kcal })
       const body = targetBody(user, state)
       if (!body) throw new Error('no body')
-      const { planned } = planGoal(savedGoal(state), body, state, energyConfig())
+      const { planned } = planGoal(savedGoal(state), { body, state, cfg: energyConfig(), own: {} })
       expect(planned.energy).toBe(result?.targets.energy)
     },
   )

@@ -1,3 +1,4 @@
+import type { OwnTargets } from '@/domain/targets'
 import type { EnergyConfig } from '@/config/settings/energy'
 import { daysBetween } from '@/domain/days'
 import { hundredths } from '@/domain/numbers'
@@ -26,6 +27,8 @@ export interface Known {
   goal: (SavedGoal & { startedOn: string }) | null
   /** the targets of today */
   current: MacroTargets | null
+  /** the macros the person typed */
+  own: OwnTargets
   /** the last day of the maintenance week that runs */
   pausedUntil: string | null
   today: string
@@ -52,7 +55,7 @@ export interface Assessment {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // From what is known about a person to what they burn, what that means for their goal, and the targets that would follow.
-export function assess({ person, data, goal, current, pausedUntil, today, cfg }: Known): Assessment {
+export function assess({ person, data, goal, current, own, pausedUntil, today, cfg }: Known): Assessment {
   const { guess, model, guessShare } = estimate(person, data, cfg)
   const body = { ...person, weightKg: model.trendKg ?? person.weightKg }
   const plan = goal ? goalOn(goal, today) : HOLD
@@ -62,7 +65,7 @@ export function assess({ person, data, goal, current, pausedUntil, today, cfg }:
   const targetsFor = (energy: number): MacroTargets =>
     current?.energy === energy
       ? current
-      : { ...current, ...splitEnergy({ energy, current, body, kind: plan.kind, cfg }) }
+      : { ...current, ...splitEnergy({ energy, current, own, body, kind: plan.kind, cfg }) }
   return {
     guess,
     model,
