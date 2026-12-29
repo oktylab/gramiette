@@ -14,7 +14,7 @@ interface ActivityRowProps {
   onOpen: () => void
 }
 
-// One activity in a list: its drawing, its name, and the number that says how much.
+// One activity in a list: its picture, its name, and the number that says how much.
 export function ActivityRow({ item, about, onOpen }: ActivityRowProps): ReactElement {
   const { t, fmt } = useApp()
   const way = useWay()

@@ -354,6 +354,7 @@
   font-size: 0.875rem;
 }
 .act-small {
+  position: relative;
   flex: none;
   display: grid;
   place-items: center;
@@ -371,6 +372,20 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2.2;
+}
+/* it floats over the corner of the line, out of its way as far as the gap to the name allows */
+.act-sign {
+  position: absolute;
+  inset-block-end: -5px;
+  inset-inline-end: -5px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 99px;
+  background: var(--sign);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+  font-size: 14px;
 }
 .act-h {
   margin: 26px 0 8px;
