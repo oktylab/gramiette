@@ -8,6 +8,10 @@ import { routes } from './routes'
 export default routes(foods, {
   list: ({ scope, user, query }) => scope.use(FoodSearchService).list(user, query),
 
+  own: async ({ scope, user }) => ({
+    items: await scope.use(OwnFoodService).list(user.id),
+  }),
+
   categories: async ({ scope, user }) => ({
     items: await scope.use(FoodService).categories(user),
   }),

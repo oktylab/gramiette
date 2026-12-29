@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { favourites } from '@/contracts/favourites'
 import { foods } from '@/contracts/foods'
 import { recipes } from '@/contracts/recipes'
-import { savedMeals } from '@/contracts/savedMeals'
 import { plain } from '../../builders/foods'
 import { openApp } from '../../support/openApp'
 import { eaten, owner, stored } from '../../support/person'
@@ -37,7 +36,7 @@ describe('how it was logged last', () => {
 
   it('comes with recipes', async () => {
     const input = { name: 'Porridge', servings: 2, ingredients: [{ foodId: oats, amount: 80, unit: 'g' }] }
-    const { recipe } = await app.ask(recipes.create, { body: input })
+    const { recipe } = await app.ask(recipes.save, { body: input })
     const last = async (): Promise<unknown> => (await app.ask(recipes.list, {})).items[0]?.last
     expect(await last()).toBeNull()
 
@@ -52,9 +51,9 @@ describe('how it was logged last', () => {
   it('comes with saved meals, for the meal as a whole and not for one of its foods', async () => {
     const eatenBefore = [await eaten(oats, { amount: 80 }), await eaten(rice, { amount: 50 })]
     const body = { name: 'Usual', entryIds: eatenBefore.map(({ id }) => id) }
-    const { meal } = await app.ask(savedMeals.save, { body })
-    await app.ask(savedMeals.log, { params: { id: meal.id }, body: { date: '2026-12-01', mealSlot: 'snacks' } })
-    const last = (await app.ask(savedMeals.list, {})).items[0]?.last
+    const { recipe: meal } = await app.ask(recipes.saveEaten, { body })
+    await app.ask(recipes.logFoods, { params: { id: meal.id }, body: { date: '2026-12-01', mealSlot: 'snacks' } })
+    const last = (await app.ask(recipes.list, {})).items[0]?.last
     expect(last).toMatchObject({ amount: 1, unit: 'serving', mealSlot: 'snacks' })
     expect(last?.at).toMatch(/^\d{4}-/)
   })

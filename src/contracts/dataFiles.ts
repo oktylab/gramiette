@@ -4,35 +4,51 @@ import { endpoint } from '@/core/endpoint'
 import type { PersonalKind } from '@/domain/dataFile'
 import { FOOD_SOURCES } from '@/domain/food'
 import { FOOD_ICONS } from '@/domain/foodIcons'
+import { SUPPLEMENT_SOURCES } from '@/domain/supplements'
+import { NutrientMap } from './nutrition'
+import { SupplementIngredient } from './supplements'
+import { BasisUnit } from './typed'
 
 export const CsvKind = z.enum(['diary', 'weights', 'intakes', 'measurements', 'days'])
 export type CsvKind = z.infer<typeof CsvKind>
 
 const Row = z.record(z.string(), z.unknown())
-export const Rows = z.array(Row).default([])
+const Rows = z.array(Row).default([])
 
 export const PersonalRows = z.object({
   goals: Rows,
   nutritionTargets: Rows,
   checkIns: Rows,
   days: Rows,
-  bodyWeights: Rows,
-  bodyMeasurements: Rows,
+  bodyReadings: Rows,
   recipes: Rows,
-  savedMeals: Rows,
   diaryEntries: Rows,
   favouriteFoods: Rows,
   userServings: Rows,
-  recentSearches: Rows,
   userSupplements: Rows,
   supplementIntakes: Rows,
   photos: Rows,
 } satisfies Record<PersonalKind, typeof Rows>)
 
-// People keep these files, so no name in here may change within version 1. What a row holds is checked against its table.
-export const ExportFile = z.object({
+// What stands in a list inside a row is checked here, because its table cannot.
+const FoodIn = z.object({
+  foodId: z.guid().nullish().default(null),
+  recipeId: z.guid().nullish().default(null),
+  amount: z.number().positive(),
+  unit: z.string(),
+  snapshot: z.looseObject({ name: z.string(), basisUnit: BasisUnit, nutrients: NutrientMap }),
+})
+
+const SupplementIn = z.looseObject({
+  id: z.guid(),
+  source: z.enum(SUPPLEMENT_SOURCES),
+  sourceId: z.string(),
+  own: z.boolean().default(false),
+  ingredients: z.array(SupplementIngredient).default([]),
+})
+
+const Always = z.object({
   format: z.literal(`${APP.id}-export`),
-  version: z.literal(1),
   exportedAt: z.unknown().optional(),
   profile: z.looseObject({
     /** since when the diary is kept */
@@ -57,21 +73,38 @@ export const ExportFile = z.object({
       }),
     )
     .default([]),
+})
+
+// People keep these files, so no name in here may change within a version. What a row holds is checked against its table.
+export const ExportFile = z.object({
+  ...Always.shape,
+  version: z.literal(2),
+  ...PersonalRows.shape,
+  supplements: z.array(SupplementIn).default([]),
+  recipes: z.array(z.looseObject({ id: z.guid(), ingredients: z.array(FoodIn).default([]) })).default([]),
+  recentSearches: z.array(z.string()).default([]),
+})
+export type ExportFile = z.infer<typeof ExportFile>
+
+// As 1.0.0 wrote it.
+export const FirstExportFile = z.object({
+  ...Always.shape,
+  version: z.literal(1),
+  ...PersonalRows.omit({ bodyReadings: true }).shape,
+  bodyWeights: Rows,
+  bodyMeasurements: Rows,
+  recipeIngredients: z.array(z.looseObject({ recipeId: z.guid(), ingredientRecipeId: z.guid().nullish() })).default([]),
+  savedMeals: Rows,
+  recentSearches: Rows,
   supplements: z
     .array(
-      z.looseObject({
-        id: z.guid(),
-        source: z.enum(['dsld', 'user', 'off']),
-        sourceId: z.string(),
-        own: z.boolean().default(false),
-        ingredients: Rows,
+      SupplementIn.extend({
+        ingredients: z.array(SupplementIngredient.extend({ position: z.number().default(0) })).default([]),
       }),
     )
     .default([]),
-  ...PersonalRows.shape,
-  recipeIngredients: z.array(z.looseObject({ recipeId: z.guid(), ingredientRecipeId: z.guid().nullish() })).default([]),
 })
-export type ExportFile = z.infer<typeof ExportFile>
+export type FirstExportFile = z.infer<typeof FirstExportFile>
 
 export const Imported = z.object({
   /** rows of each kind */

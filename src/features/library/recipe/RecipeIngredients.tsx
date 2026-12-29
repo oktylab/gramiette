@@ -44,17 +44,16 @@ export function RecipeIngredients({ recipeId, lines, onPut, onRemove }: RecipeIn
           <IngredientRow
             key={line.key}
             line={line}
-            onOpen={() => (line.food ? setOpenKey(line.key) : setPicking({ instead: line }))}
+            onOpen={() => setOpenKey(line.key)}
             onRemove={() => onRemove(line)}
           />
         ))}
         <Row icon="plus" title={t('library.addIngredient')} onClick={() => setPicking({})} />
       </div>
-      {opened?.food && (
+      {opened && (
         <IngredientSheet
           key={opened.food.id}
           line={opened}
-          food={opened.food}
           onChange={onPut}
           onMade={(food) => take(sheetFoodFromFood(food), opened)}
           onClose={() => setOpenKey(null)}
@@ -74,7 +73,6 @@ export function RecipeIngredients({ recipeId, lines, onPut, onRemove }: RecipeIn
         onPick={(food) => take(sheetFoodFromFood(food))}
         onRecipe={(recipe) => take(sheetFoodFromRecipe(recipe, t))}
         without={recipeId}
-        initialQuery={instead && !instead.food ? instead.name : ''}
         scan
       />
     </>

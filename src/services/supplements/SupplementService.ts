@@ -6,7 +6,7 @@ import { productCode } from '@/domain/barcode'
 import { searchKey } from '@/domain/searchKey'
 import type { NormalizedSupplement } from '@/domain/supplements'
 import { isUuid } from '@/domain/uuid'
-import type { LabelledSupplement } from '@/models/supplementIngredients'
+import type { Supplement as SupplementRow } from '@/models/supplements'
 import { SupplementRepository } from '@/repositories/supplements/SupplementRepository'
 import { nutrientShare } from '@/rules/supplements/nutrientShare'
 
@@ -58,31 +58,16 @@ export class SupplementService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Safe to repeat: by its source and its number there, with the lines of the label replaced.
-  save({ ingredients, ...supplement }: NormalizedSupplement, ownerId: string | null = null): Promise<string> {
-    return this.transaction(async (tx) => {
-      const { name, brand } = supplement
-      const id = await tx.rows.put({
-        ...supplement,
-        ownerId,
-        searchText: searchKey(name, brand),
-        updatedAt: new Date(),
-      })
-      await tx.rows.removeIngredients(id)
-      await tx.rows.addIngredients(ingredients.map((line, position) => ({ ...line, supplementId: id, position })))
-      return id
-    })
+  // Safe to repeat: by its source and its number there, with the label replaced.
+  save(supplement: NormalizedSupplement, ownerId: string | null = null): Promise<string> {
+    const searchText = searchKey(supplement.name, supplement.brand)
+    return this.rows.put({ ...supplement, ownerId, searchText, updatedAt: new Date() })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Public for the stack, whose repository joins the supplements.
-  toSupplement({ searchText: _searchText, ingredients, ...supplement }: LabelledSupplement): Supplement {
-    return {
-      ...supplement,
-      createdAt: supplement.createdAt.toISOString(),
-      updatedAt: supplement.updatedAt.toISOString(),
-      ingredients: ingredients.map(({ supplementId: _supplementId, ...line }) => line),
-    }
+  toSupplement({ searchText: _searchText, createdAt, updatedAt, ...supplement }: SupplementRow): Supplement {
+    return { ...supplement, createdAt: createdAt.toISOString(), updatedAt: updatedAt.toISOString() }
   }
 }

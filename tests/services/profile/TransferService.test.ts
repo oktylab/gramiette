@@ -13,7 +13,6 @@ import { measurements } from '@/contracts/measurements'
 import { photos } from '@/contracts/photos'
 import { profile } from '@/contracts/profile'
 import { type IngredientInput, type Recipe, recipes } from '@/contracts/recipes'
-import { savedMeals } from '@/contracts/savedMeals'
 import { stack } from '@/contracts/stack'
 import { supplements } from '@/contracts/supplements'
 import { targets } from '@/contracts/targets'
@@ -34,12 +33,20 @@ const File = z.looseObject({
   profile: Row,
   foods: z.array(z.looseObject({ id: z.string(), name: z.string() })),
   supplements: z.array(z.looseObject({ id: z.string(), name: z.string() })),
-  recipeIngredients: z.array(z.looseObject({ recipeId: z.string(), ingredientRecipeId: z.string().nullable() })),
-  bodyWeights: z.array(Row),
+  recipes: z.array(z.looseObject({ id: z.string(), name: z.string(), ingredients: z.array(Row) })),
+  bodyReadings: z.array(Row),
   goals: z.array(Row),
   supplementIntakes: z.array(Row),
 })
 type File = z.infer<typeof File>
+
+function withIngredient(whole: File, change: object): object {
+  const recipes = whole.recipes.map((recipe) => ({
+    ...recipe,
+    ingredients: recipe.ingredients.map((line) => ({ ...line, ...change })),
+  }))
+  return { ...whole, recipes }
+}
 
 describe('TransferService', () => {
   const app = openApp()
@@ -93,7 +100,7 @@ describe('TransferService', () => {
     const entry = await eat('breakfast', { foodId: oats, amount: 60, unit: 'g' })
     await eat('breakfast', { foodId: own, amount: 100, unit: 'g' })
     const save = async (name: string, servings: number, ingredients: IngredientInput[]): Promise<Recipe> =>
-      (await app.ask(recipes.create, { body: { name, servings, ingredients } })).recipe
+      (await app.ask(recipes.save, { body: { name, servings, ingredients } })).recipe
     granola = (
       await save('Granola', 2, [
         { foodId: oats, amount: 200, unit: 'g' },
@@ -101,8 +108,8 @@ describe('TransferService', () => {
       ])
     ).id
     await eat('snacks', { recipeId: granola, amount: 1, unit: 'serving', sourceKind: 'recipe' })
-    await save('Muesli bar', 1, [{ ingredientRecipeId: granola, amount: 125, unit: 'g' }])
-    await app.ask(savedMeals.save, { body: { name: 'Matin', entryIds: [entry] } })
+    await save('Muesli bar', 1, [{ recipeId: granola, amount: 125, unit: 'g' }])
+    await app.ask(recipes.saveEaten, { body: { name: 'Matin', entryIds: [entry] } })
     await app.ask(favourites.save, { params: { foodId: oats } })
     await app.ask(days.save, { params: { date: D }, body: { status: 'complete', tags: ['salty'], note: 'Resto' } })
     await app.ask(bodyWeights.save, { body: { date: D, weightKg: 63.4 } })
@@ -124,20 +131,20 @@ describe('TransferService', () => {
   it('writes everything into the file', () => {
     expect(file).toMatchObject({
       format: 'portion-export',
-      version: 1,
+      version: 2,
       profile: { displayName: 'Mina', sex: 'female', settings: { weeklySummary: true } },
     })
-    const empty = [...PERSONAL_KINDS, 'recipeIngredients', 'foods', 'supplements'].filter(
+    const empty = [...PERSONAL_KINDS, 'foods', 'supplements', 'recentSearches'].filter(
       (kind) => z.array(z.unknown()).parse(file[kind]).length === 0,
     )
-    expect(empty).toEqual(['checkIns', 'userServings', 'recentSearches', 'photos'])
+    expect(empty).toEqual(['checkIns', 'userServings', 'photos', 'recentSearches'])
   })
 
   it('comes back complete on a phone whose shared foods have other ids', async () => {
     await anotherPhone()
     // something of an earlier start, which goes
     await app.ask(bodyWeights.save, { body: { date: '2025-01-01', weightKg: 99 } })
-    expect((await takeIn(file)).imported).toMatchObject({ diaryEntries: 3, bodyWeights: 1, foods: 1, recipes: 2 })
+    expect((await takeIn(file)).imported).toMatchObject({ diaryEntries: 3, bodyReadings: 2, foods: 1, recipes: 3 })
     expect(comparable(await exported())).toEqual(comparable(file))
 
     // and it works, not only looks the same
@@ -191,7 +198,7 @@ describe('TransferService', () => {
     ['is of another app', (whole) => ({ ...whole, format: 'other-export' })],
     [
       'has a weight that is no number',
-      (whole) => ({ ...whole, bodyWeights: [{ ...whole.bodyWeights[0], weightKg: 'heavy' }] }),
+      (whole) => ({ ...whole, bodyReadings: [{ ...whole.bodyReadings[0], value: 'heavy' }] }),
     ],
     ['has a date that is none', (whole) => ({ ...whole, profile: { ...whole.profile, createdAt: 'long ago' } })],
     ['has two goals that run', (whole) => ({ ...whole, goals: [...whole.goals, { ...whole.goals[0], id: ID }] })],
@@ -200,33 +207,22 @@ describe('TransferService', () => {
       'breaks at its very end',
       (whole) => ({ ...whole, supplementIntakes: [{ ...whole.supplementIntakes[0], servings: null }] }),
     ],
-    [
-      'has an ingredient of no recipe',
-      (whole) => ({ ...whole, recipeIngredients: whole.recipeIngredients.map((line) => ({ ...line, recipeId: ID })) }),
-    ],
-    [
-      'has an ingredient that is a recipe of nobody',
-      (whole) => ({
-        ...whole,
-        recipeIngredients: whole.recipeIngredients.map((line) => ({
-          ...line,
-          ingredientRecipeId: line.ingredientRecipeId && ID,
-        })),
-      }),
-    ],
+    ['has an ingredient without an amount', (whole) => withIngredient(whole, { amount: null })],
+    ['has an ingredient without its copy', (whole) => withIngredient(whole, { snapshot: undefined })],
   ])('a file that %s is refused, and everything stays as it was', async (_, broken) => {
     expect(await refused(broken(file))).toBe('bad_export')
     expect(comparable(await exported())).toEqual(comparable(file))
   })
 
   it('refuses a file with a recipe in itself, directly or through another', async () => {
-    const inner = file.recipeIngredients.find(({ ingredientRecipeId }) => ingredientRecipeId)
-    const outer = inner?.recipeId ?? ''
-    for (const recipeIngredients of [
-      [...file.recipeIngredients, { ...inner, id: ID, recipeId: granola, ingredientRecipeId: outer }],
-      [{ ...inner, ingredientRecipeId: outer }],
-    ])
-      expect(await refused({ ...file, recipeIngredients })).toBe('bad_export')
+    const outer = file.recipes.find(({ name }) => name === 'Muesli bar')?.id ?? ''
+    for (const recipeId of [outer, granola]) {
+      const looped = file.recipes.map((recipe) => {
+        const [first] = recipe.ingredients
+        return recipe.id === granola ? { ...recipe, ingredients: [{ ...first, foodId: null, recipeId }] } : recipe
+      })
+      expect(await refused({ ...file, recipes: looped })).toBe('bad_export')
+    }
     expect(comparable(await exported())).toEqual(comparable(file))
   })
 
@@ -240,10 +236,14 @@ describe('TransferService', () => {
     },
   )
 
-  it('reads a file from before recipes held recipes', async () => {
-    const recipeIngredients = file.recipeIngredients.map(({ ingredientRecipeId: _inner, ...line }) => line)
-    await takeIn({ ...file, recipeIngredients })
+  it('keeps an ingredient whose food or recipe is not in the file, by its copy', async () => {
+    const gone = file.recipes.map((recipe) => ({
+      ...recipe,
+      ingredients: recipe.ingredients.map((line) => ({ ...line, foodId: line.foodId && ID })),
+    }))
+    await takeIn({ ...file, recipes: gone })
     const { recipe } = await app.ask(recipes.get, { params: { id: granola } })
+    expect(recipe.ingredients.map(({ foodId }) => foodId)).toEqual([null, null])
     expect(recipe.nutrition.total.energy).toBeCloseTo(379 * 2 + 125)
   })
 

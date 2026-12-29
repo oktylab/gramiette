@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { OwnPortions } from '@/components/food/OwnPortions'
 import { isReady, type Line, lineNumbers, linesSum, withLine } from '@/features/food/lines/line'
 import { foodRef } from '@/features/food/lines/lineCall'
-import { linesFromMeal } from '@/features/food/lines/lineFrom'
+import { linesFromRecipe } from '@/features/food/lines/lineFrom'
 import { linesEnergy } from '@/features/food/lines/linesText'
 import { makeFormat } from '@/page/format/format'
-import { listedMeal, mealFood } from '../../../builders/recipes'
+import { ingredient, listedRecipe } from '../../../builders/recipes'
 import { sheetFood } from '../../../builders/sheetFoods'
 
 const OATS = sheetFood()
@@ -40,15 +40,16 @@ describe('several foods before they are logged', () => {
     expect(foodRef({ ...OATS, foodId: null })).toMatchObject({ snapshot: { name: 'Oats', basisUnit: 'g' } })
   })
 
-  it('takes a saved meal apart with its amounts', () => {
-    const meal = listedMeal({ items: [mealFood('Oats', 380, 60)] })
-    expect(linesFromMeal(meal).at(0)).toMatchObject({ amount: { amount: 60, unit: 'g' }, isGuess: false })
-    expect(linesSum(linesFromMeal(meal)).totals.energy).toBe(228)
+  it('takes one portion of a recipe apart with its amounts', () => {
+    const recipe = listedRecipe({ servings: 2, ingredients: [ingredient('Oats', 380, 120)] })
+    expect(linesFromRecipe(recipe).at(0)).toMatchObject({ amount: { amount: 60, unit: 'g' }, isGuess: false })
+    expect(linesSum(linesFromRecipe(recipe)).totals.energy).toBe(228)
   })
 
-  it('counts a whole saved meal as the meal says', () => {
-    const meal = listedMeal({ totals: { totals: { energy: 427 }, flags: {}, missing: {}, count: 2 } })
-    expect(linesSum([line({ food: null, meal }), line()]).totals.energy).toBe(617)
+  it('counts a recipe that goes in food by food as its portion', () => {
+    const nutrition = { ...listedRecipe().nutrition, total: { energy: 854 }, perServing: { energy: 427 } }
+    const split = listedRecipe({ split: true, nutrition })
+    expect(linesSum([line({ food: null, split }), line()]).totals.energy).toBe(617)
   })
 })
 
@@ -63,12 +64,13 @@ describe('what they have together, as text', () => {
   const fmt = makeFormat({ locale: 'en', unitSystem: 'metric', energyUnit: 'kcal' })
   const silent = line({ key: '2', food: sheetFood({ basis: { basisUnit: 'g', nutrients: { protein: 5 } } }) })
 
-  it('is the least it can be with a food that does not state its calories, alone or in a saved meal', () => {
+  it('is the least it can be with a food that does not state its calories, alone or in a recipe', () => {
     expect(linesEnergy([line()], fmt)).toEqual({ text: '190 kcal', isLeast: false })
     expect(linesEnergy([line({ isGuess: true })], fmt)).toEqual({ text: '~190 kcal', isLeast: false })
     expect(linesEnergy([line(), silent], fmt)).toEqual({ text: '190 kcal', isLeast: true })
-    const totals = { totals: { energy: 427 }, flags: { energy: 'partial' as const }, missing: { energy: 1 }, count: 2 }
-    const saved = line({ food: null, meal: listedMeal({ totals }) })
+    const flags = { energy: 'partial' as const }
+    const nutrition = { ...listedRecipe().nutrition, perServing: { energy: 427 }, flags }
+    const saved = line({ food: null, split: listedRecipe({ split: true, nutrition }) })
     expect(linesEnergy([saved], fmt)).toEqual({ text: '427 kcal', isLeast: true })
   })
 

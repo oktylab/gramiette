@@ -3,7 +3,7 @@ import { itemId, type ListedFood } from '@/components/food'
 import type { Order } from '@/config/settings/food'
 import { quickItems } from '@/features/food/add/quickItems'
 import { listedFood } from '../../../builders/listedFoods'
-import { listedMeal, listedRecipe } from '../../../builders/recipes'
+import { listedRecipe } from '../../../builders/recipes'
 
 const last = (mealSlot: string): { amount: number; unit: string; mealSlot: string; at: string } => ({
   amount: 1,
@@ -16,8 +16,11 @@ const foods = (...ids: string[]): ListedFood[] => ids.map((id) => listedFood({ i
 const used = {
   recent: foods('a', 'b', 'c', 'd'),
   often: foods('c', 'e'),
-  meals: [listedMeal({ id: 'breakfast', last: last('breakfast') })],
-  recipes: [listedRecipe({ id: 'soup', last: last('dinner') }), listedRecipe({ id: 'new' })],
+  recipes: [
+    listedRecipe({ id: 'breakfast', last: last('breakfast') }),
+    listedRecipe({ id: 'soup', last: last('dinner') }),
+    listedRecipe({ id: 'new' }),
+  ],
 }
 const ids = (order: Order, often = used.often): string[] =>
   quickItems({ ...used, often }, order, 'breakfast').map(itemId)

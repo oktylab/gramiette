@@ -1,2 +1,2 @@
-// The list of the supplements is a view of the library.
-export const LIST = '/library?view=supplements'
+// Without a product this page is the list of them.
+export const LIST = '/supplements'

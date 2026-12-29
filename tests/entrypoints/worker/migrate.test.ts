@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { openScope } from '@/entrypoints/api/database'
 import { migrate } from '@/entrypoints/worker/migrate'
 import { MIGRATIONS } from '@/entrypoints/worker/migrations.gen'
-import { bodyWeights } from '@/models/bodyWeights'
+import { bodyReadings } from '@/models/bodyReadings'
 import { foods } from '@/models/foods'
 import { goals } from '@/models/goals'
 import { profiles } from '@/models/profiles'
@@ -58,13 +58,16 @@ describe('a database with every migration', () => {
     ['goals_kind_ck', sql`update goals set kind = 'loose'`],
     ['goals_pace_ck', sql`update goals set pct_per_week = 0.5`],
     ['goals_dates_ck', sql`update goals set ended_on = '2026-09-01'`],
-    ['body_weights_ck', sql`update body_weights set weight_kg = 820`],
+    ['body_readings_value_ck', sql`update body_readings set value = 820`],
+    ['body_readings_value_ck', sql`update body_readings set value = 19`],
+    ['body_readings_value_ck', sql`update body_readings set kind = 'waist', value = 401`],
+    ['body_readings_value_ck', sql`update body_readings set kind = 'waist', value = 0`],
     ['profiles_sex_ck', sql`update profiles set sex = 'x'`],
   ])('refuses by %s what no screen can produce but a file could', async (rule, change) => {
     const userId = (await owner()).user.id
     const { db } = await openScope()
     await db.insert(goals).values({ userId, ...LOSING })
-    await db.insert(bodyWeights).values({ userId, date: '2026-10-01', weightKg: 82 })
+    await db.insert(bodyReadings).values({ userId, date: '2026-10-01', kind: 'weight', value: 82 })
     await expect(db.execute(change)).rejects.toMatchObject({ cause: { constraint: rule } })
   })
 

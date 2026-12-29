@@ -1,5 +1,5 @@
 import { diaryEntries } from '@/contracts/diaryEntries'
-import { savedMeals } from '@/contracts/savedMeals'
+import { recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
 import type { T } from '@/i18n'
 import { ask } from '@/page/api/ask'
@@ -28,10 +28,11 @@ export const entryCall =
   (body: NewEntry): LogCall =>
   async () => [(await ask(diaryEntries.add, { body })).entry.id]
 
-export const mealCall =
+// One portion of a recipe, a line for each food in it.
+export const splitCall =
   (id: string, { date, meal }: Where): LogCall =>
   async () => {
-    const { entries } = await ask(savedMeals.log, { params: { id }, body: { date, mealSlot: meal } })
+    const { entries } = await ask(recipes.logFoods, { params: { id }, body: { date, mealSlot: meal } })
     return entries.map((entry) => entry.id)
   }
 

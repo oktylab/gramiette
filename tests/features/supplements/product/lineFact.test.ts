@@ -10,8 +10,6 @@ const words = {
 // so that a share is easy to work out
 const needs = { magnesium: 400 }
 const line = (facts: Partial<LabelLine>): LabelLine => ({
-  id: 'one',
-  position: 0,
   name: 'Magnesium',
   amount: 100,
   unit: 'mg',

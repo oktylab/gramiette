@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm'
-import { index, pgTable, real, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
+import { index, jsonb, pgTable, real, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
 import { SUPPLEMENT_CATEGORIES } from '@/domain/supplementCategories'
-import { SUPPLEMENT_FORMS, SUPPLEMENT_SOURCES } from '@/domain/supplements'
+import { type StoredLine, SUPPLEMENT_FORMS, SUPPLEMENT_SOURCES } from '@/domain/supplements'
 import { added, changed, rowId } from './columns'
 import { profiles } from './profiles'
 
@@ -24,6 +24,8 @@ export const supplements = pgTable(
     servingUnit: text('serving_unit').default('serving').notNull(),
     servingWeightG: real('serving_weight_g'),
     servingsPerContainer: real('servings_per_container'),
+    /** the lines of the label in their order, for one serving */
+    ingredients: jsonb('ingredients').$type<StoredLine[]>().default([]).notNull(),
 
     source: text('source', { enum: SUPPLEMENT_SOURCES }).notNull(),
     sourceId: text('source_id').notNull(),

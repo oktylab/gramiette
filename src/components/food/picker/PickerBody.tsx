@@ -24,13 +24,12 @@ export function PickerBody({ initialQuery = '', onPick, onRecipe, without, scan 
   const found = useFoodSearch({ initial: initialQuery, own: Boolean(onRecipe) })
   const items = useItems()
   const [isScanning, setIsScanning] = useState(false)
-  const canPick = (item: Item): boolean =>
-    item.kind === 'food' || (item.kind === 'recipe' && item.recipe.id !== without)
+  const canPick = (item: Item): boolean => item.kind === 'food' || item.recipe.id !== without
   const search = { ...found, items: found.items.filter(canPick) }
 
   function pick(item: Item): void {
     if (item.kind === 'food') onPick(item.food)
-    if (item.kind === 'recipe') onRecipe?.(item.recipe)
+    else onRecipe?.(item.recipe)
   }
 
   return (

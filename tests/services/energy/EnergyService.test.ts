@@ -5,7 +5,7 @@ import { goals } from '@/contracts/goals'
 import { targets } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
 import { openScope } from '@/entrypoints/api/database'
-import { bodyMeasurements } from '@/models/bodyMeasurements'
+import { bodyReadings } from '@/models/bodyReadings'
 import { days } from '@/models/days'
 import { ate, lived, person, TODAY, took, tookCreatine, weighed } from '../../builders/pastWeeks'
 import { openApp } from '../../support/openApp'
@@ -211,7 +211,7 @@ describe('EnergyService', () => {
     await weighed(userId, TODAY, 80)
     const measured = async (daysAgo: number, value: number): Promise<void> => {
       const date = addDays(TODAY, -daysAgo)
-      await (await openScope()).db.insert(bodyMeasurements).values({ userId, date, kind: 'bodyFat', value })
+      await (await openScope()).db.insert(bodyReadings).values({ userId, date, kind: 'bodyFat', value })
     }
     await measured(181, 15)
     expect((await ready()).body.fat.source).toBe('bmi')

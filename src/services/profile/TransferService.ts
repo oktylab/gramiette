@@ -1,6 +1,6 @@
 import { APP } from '@/config/app'
 import { APP_SETTINGS } from '@/config/settings/app'
-import { ExportFile, type Imported, PersonalRows, Rows } from '@/contracts/dataFiles'
+import { ExportFile, FirstExportFile, type Imported, PersonalRows } from '@/contracts/dataFiles'
 import { ProfileInput } from '@/contracts/profile'
 import { DriStartService } from '@/services/energy/DriStartService'
 import { z } from 'zod'
@@ -10,9 +10,9 @@ import { PERSONAL_KINDS, type Row } from '@/domain/dataFile'
 import type { NewProfile, Profile } from '@/models/profiles'
 import { ProfileRepository } from '@/repositories/profile/ProfileRepository'
 import { TransferRepository } from '@/repositories/profile/TransferRepository'
-import { RecipeRepository } from '@/repositories/recipes/RecipeRepository'
 import { foodIcon } from '@/rules/foods/foodIcon'
-import { hasLoop } from '@/rules/meals/recipeTree'
+import { fromFirstFile } from '@/rules/firstFile'
+import { hasLoop, usesIn } from '@/rules/meals/recipeTree'
 import { swapIds } from '@/rules/swapIds'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -22,7 +22,6 @@ import { swapIds } from '@/rules/swapIds'
 export class TransferService extends Service {
   private readonly transfer = this.scope.use(TransferRepository)
   private readonly profiles = this.scope.use(ProfileRepository)
-  private readonly recipes = this.scope.use(RecipeRepository)
   private readonly driStart = this.scope.use(DriStartService)
 
   // What the file does not say about the person is not known: what this phone has does not stand in.
@@ -45,17 +44,17 @@ export class TransferService extends Service {
     // every kind, still empty
     const rows = PersonalRows.parse({})
     for (const kind of PERSONAL_KINDS) rows[kind] = await this.transfer.rows(kind, user.id)
-    const recipeIngredients = await this.recipes.lines(this.idsIn(rows.recipes, 'id'))
-    const inMeals = rows.savedMeals.flatMap(({ items }) => Rows.parse(items))
-    const withFood = [...rows.diaryEntries, ...recipeIngredients, ...rows.favouriteFoods, ...rows.userServings]
-    const foods = await this.transfer.foods(user.id, this.idsIn([...withFood, ...inMeals], 'foodId'))
+    const recipes = ExportFile.shape.recipes.parse(rows.recipes)
+    const inRecipes = recipes.flatMap(({ ingredients }) => ingredients)
+    const withFood = [...rows.diaryEntries, ...inRecipes, ...rows.favouriteFoods, ...rows.userServings]
+    const foods = await this.transfer.foods(user.id, this.idsIn(withFood, 'foodId'))
     const withSupplement = [...rows.userSupplements, ...rows.supplementIntakes]
     const supplements = await this.transfer.supplements(user.id, this.idsIn(withSupplement, 'supplementId'))
 
-    const { id: _id, createdAt, updatedAt: _updatedAt, settings, ...profile } = user
+    const { id: _id, createdAt, updatedAt: _updatedAt, settings, recentSearches, ...profile } = user
     return {
       format: `${APP.id}-export`,
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       profile: { ...profile, settings: APP_SETTINGS.changed(settings), createdAt },
       foods: foods.map(({ food: { createdBy, importRunId: _run, ...food }, barcodes }) => ({
@@ -63,13 +62,10 @@ export class TransferService extends Service {
         own: createdBy === user.id,
         barcodes,
       })),
-      supplements: supplements.map(({ supplement: { ownerId, ...supplement }, ingredients }) => ({
-        ...supplement,
-        own: ownerId === user.id,
-        ingredients,
-      })),
+      supplements: supplements.map(({ ownerId, ...supplement }) => ({ ...supplement, own: ownerId === user.id })),
       ...rows,
-      recipeIngredients,
+      recipes,
+      recentSearches,
     }
   }
 
@@ -77,13 +73,8 @@ export class TransferService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Replaces what the person has here. All or nothing: a file that does not fit leaves this phone as it was.
   async import(userId: string, input: unknown): Promise<Imported> {
-    const read = ExportFile.safeParse(input)
-    if (!read.success) throw this.refusal(`That file is not a ${APP.name} export`)
-    const file = read.data
-    const uses = file.recipeIngredients.flatMap(({ recipeId: outer, ingredientRecipeId: inner }) =>
-      inner ? [{ outer, inner }] : [],
-    )
-    if (hasLoop(uses)) throw this.refusal('a recipe in the file contains itself')
+    const file = this.read(input)
+    if (hasLoop(usesIn(file.recipes))) throw this.refusal('a recipe in the file contains itself')
     const { profile, ignored } = this.readProfile(file.profile)
     const isFromDri = this.startsFromDri(file.profile.settings)
 
@@ -103,11 +94,8 @@ export class TransferService extends Service {
           const rows = file[kind].map((row) => ({ ...here(row), userId }))
           await tx.transfer.add(kind, rows)
           imported[kind] = rows.length
-          if (kind !== 'recipes') continue
-          await tx.transfer.add('recipeIngredients', file.recipeIngredients.map(here))
-          imported.recipeIngredients = file.recipeIngredients.length
         }
-        const user = await tx.profiles.update(userId, profile)
+        const user = await tx.profiles.update(userId, { ...profile, recentSearches: file.recentSearches })
         if (isFromDri) await tx.driStart.keepBurn(user)
         return { imported, ignored }
       })
@@ -115,6 +103,42 @@ export class TransferService extends Service {
       if (this.isBadRow(error)) throw this.refusal('the records in the file do not fit together')
       throw error
     }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Of either version, in the shape of today.
+  private read(input: unknown): ExportFile {
+    const first = FirstExportFile.safeParse(input)
+    const file = first.success ? this.ofToday(first.data) : this.known(ExportFile.safeParse(input))
+    // a food nobody can look up any more is only its copy
+    const foods = new Set(file.foods.map(({ id }) => id))
+    const recipes = file.recipes.map((recipe) => ({
+      ...recipe,
+      ingredients: recipe.ingredients.map((line) =>
+        line.foodId && !foods.has(line.foodId) ? { ...line, foodId: null } : line,
+      ),
+    }))
+    return { ...file, recipes }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private ofToday(first: FirstExportFile): ExportFile {
+    const { bodyReadings, diaryEntries, ...listed } = fromFirstFile(first)
+    const lists = this.known(ExportFile.pick({ recipes: true, recentSearches: true }).safeParse(listed))
+    const supplements = first.supplements.map(({ ingredients, ...supplement }) => ({
+      ...supplement,
+      ingredients: ingredients.sort((a, b) => a.position - b.position).map(({ position: _place, ...line }) => line),
+    }))
+    return { ...first, version: 2, supplements, bodyReadings, diaryEntries, ...lists }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private known<T>(read: z.ZodSafeParseResult<T>): T {
+    if (!read.success) throw this.refusal(`That file is not a ${APP.name} export`)
+    return read.data
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -160,13 +184,11 @@ export class TransferService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async takeSupplements(userId: string, supplements: ExportFile['supplements']): Promise<Map<string, string>> {
     const moved = new Map<string, string>()
-    for (const { own, ingredients, ...supplement } of supplements) {
+    for (const { own, ...supplement } of supplements) {
       const there = await this.transfer.supplementId(supplement.source, supplement.sourceId)
       if (there) moved.set(supplement.id, there)
       else {
         await this.transfer.add('supplements', [{ ...supplement, ownerId: own ? userId : null }])
-        const lines = ingredients.map(({ id: _id, ...line }) => ({ ...line, supplementId: supplement.id }))
-        await this.transfer.add('supplementIngredients', lines)
       }
     }
     return moved

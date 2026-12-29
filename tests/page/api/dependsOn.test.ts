@@ -56,7 +56,7 @@ describe('what a change makes old', () => {
     ['the targets', targets, [...ANALYTICS, 'diary/2026-03-01', 'energy', 'me/targets']],
     ['the person and their settings', profile, [...ANALYTICS, 'diary/2026-03-01', 'energy', 'me/targets']],
     ['a food', foods, ['favourites', 'foods', 'foods/recent']],
-    ['a recipe', recipes, ['recipes']],
+    ['a recipe', recipes, ['diary/2026-03-01', 'recipes']],
     ['a dose', intakes, [...ANALYTICS, 'diary/2026-03-01', 'energy', 'intakes', ...SUPPLEMENTS]],
     ['the stack', stack, [...ANALYTICS, 'diary/2026-03-01', 'intakes', ...SUPPLEMENTS]],
     ['a supplement', supplements, [...ANALYTICS, 'diary/2026-03-01', 'intakes', ...SUPPLEMENTS]],

@@ -5,8 +5,7 @@ import { AppError } from '@/core/errors'
 import { Repository } from '@/core/Repository'
 import { type FileKind, PERSONAL_KINDS, type PersonalKind, type Row } from '@/domain/dataFile'
 import type { FoodSource } from '@/domain/food'
-import { bodyMeasurements } from '@/models/bodyMeasurements'
-import { bodyWeights } from '@/models/bodyWeights'
+import { bodyReadings } from '@/models/bodyReadings'
 import { checkIns } from '@/models/checkIns'
 import { rowsOf } from '@/models/conditions'
 import { days } from '@/models/days'
@@ -17,11 +16,7 @@ import { type Food, foods } from '@/models/foods'
 import { goals } from '@/models/goals'
 import { nutritionTargets } from '@/models/nutritionTargets'
 import { photos } from '@/models/photos'
-import { recentSearches } from '@/models/recentSearches'
-import { recipeIngredients } from '@/models/recipeIngredients'
 import { recipes } from '@/models/recipes'
-import { savedMeals } from '@/models/savedMeals'
-import { type SupplementIngredient, supplementIngredients } from '@/models/supplementIngredients'
 import { supplementIntakes } from '@/models/supplementIntakes'
 import { type Supplement, supplements } from '@/models/supplements'
 import { userServings } from '@/models/userServings'
@@ -36,14 +31,11 @@ export class TransferRepository extends Repository {
     nutritionTargets,
     checkIns,
     days,
-    bodyWeights,
-    bodyMeasurements,
+    bodyReadings,
     recipes,
-    savedMeals,
     diaryEntries,
     favouriteFoods,
     userServings,
-    recentSearches,
     userSupplements,
     supplementIntakes,
     photos,
@@ -53,8 +45,6 @@ export class TransferRepository extends Repository {
     ...this.personal,
     foods,
     supplements,
-    supplementIngredients,
-    recipeIngredients,
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -86,19 +76,9 @@ export class TransferRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async supplements(
-    userId: string,
-    ids: string[],
-  ): Promise<{ supplement: Supplement; ingredients: SupplementIngredient[] }[]> {
+  supplements(userId: string, ids: string[]): Promise<Supplement[]> {
     const taken = or(inArray(supplements.id, ids), eq(supplements.ownerId, userId))
-    const rows = await this.db.select().from(supplements).where(taken)
-    const found = rows.map(({ id }) => id)
-    const lines = await this.db
-      .select()
-      .from(supplementIngredients)
-      .where(inArray(supplementIngredients.supplementId, found))
-    const bySupplement = Map.groupBy(lines, ({ supplementId }) => supplementId)
-    return rows.map((supplement) => ({ supplement, ingredients: bySupplement.get(supplement.id) ?? [] }))
+    return this.db.select().from(supplements).where(taken)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

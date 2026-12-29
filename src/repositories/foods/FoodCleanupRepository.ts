@@ -5,14 +5,13 @@ import { Repository } from '@/core/Repository'
 import { diaryEntries } from '@/models/diaryEntries'
 import { favouriteFoods } from '@/models/favouriteFoods'
 import { foods } from '@/models/foods'
-import { recipeIngredients } from '@/models/recipeIngredients'
-import { savedMeals } from '@/models/savedMeals'
+import { recipes } from '@/models/recipes'
 import { userServings } from '@/models/userServings'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class FoodCleanupRepository extends Repository {
-  private readonly pointing = [diaryEntries, recipeIngredients, favouriteFoods, userServings]
+  private readonly pointing = [diaryEntries, favouriteFoods, userServings]
   private readonly perDelete = CATALOGUE_UPDATE.foodsPerDelete
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -56,9 +55,9 @@ export class FoodCleanupRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Saved meals name their foods in a list, not by a key.
+  // Recipes name their foods in a list, not by a key.
   private unused(): SQL | undefined {
-    const inMeal = sql`select 1 from ${savedMeals}, jsonb_array_elements(${savedMeals.items}) item where item ->> 'foodId' = ${foods.id}::text`
+    const inRecipe = sql`select 1 from ${recipes}, jsonb_array_elements(${recipes.ingredients}) item where item ->> 'foodId' = ${foods.id}::text`
     return and(
       isNull(foods.createdBy),
       ...this.pointing.map((table) =>
@@ -69,7 +68,7 @@ export class FoodCleanupRepository extends Repository {
             .where(eq(table.foodId, foods.id)),
         ),
       ),
-      sql`not exists (${inMeal})`,
+      sql`not exists (${inRecipe})`,
     )
   }
 }

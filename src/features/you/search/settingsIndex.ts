@@ -72,6 +72,7 @@ export const SETTINGS_INDEX: FoundSetting[] = [
     ['life', 'you.life', 'pregnant breastfeeding nursing enceinte allaitement'],
   ]),
   ...pageWith('meals', 'breakfast lunch dinner snacks start hour petit déjeuner dîner collation début heure'),
+  { href: '/supplements', key: 'supplements.title', also: 'vitamins pills creatine vitamines gélules créatine' },
   ...pageWith('notifications', 'notifications alerts alarm push alertes', [
     ['supplements', 'you.remind.supplements', 'vitamins doses vitamines'],
     ['weigh', 'you.remind.weigh', 'scale weight balance poids'],

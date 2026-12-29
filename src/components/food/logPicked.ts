@@ -3,7 +3,7 @@ import type { App } from '@/page/app/useApp'
 import { tidyName } from '@/page/format/foodName'
 import { mealName } from '@/page/format/mealName'
 import { type Item, itemName } from './items'
-import { entryCall, type EntrySource, type LogCall, logCalls, mealCall, type Where } from './logEntries'
+import { entryCall, type EntrySource, type LogCall, logCalls, splitCall, type Where } from './logEntries'
 
 export interface Picked {
   item: Item
@@ -14,7 +14,7 @@ export interface Picked {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Foods, recipes and saved meals into the diary at once, without a sheet to adjust them.
+// Foods and recipes into the diary at once, without a sheet to adjust them.
 export function logPicked(
   picked: Picked[],
   at: Where,
@@ -30,7 +30,7 @@ export function logPicked(
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function callOf({ item, portion, guess }: Picked, at: Where, sourceKind: EntrySource): LogCall {
-  if (item.kind === 'meal') return mealCall(item.meal.id, at)
+  if (item.kind === 'recipe' && item.recipe.split) return splitCall(item.recipe.id, at)
   const { amount, unit } = portion ?? { amount: 1, unit: 'serving' }
   const entry = { date: at.date, mealSlot: at.meal, amount, unit, estimated: guess }
   return item.kind === 'recipe'

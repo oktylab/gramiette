@@ -31,7 +31,7 @@ describe('a goal from before the pace was stored', () => {
       const food = { source_kind: 'custom', name: 'All of it', amount: 1, unit: 'serving', snapshot: { name: 'All' } }
       for (let day = 0; day < DAYS; day++) {
         const on = { ...of, date: addDays(start, day) }
-        await add('body_weights', { ...on, weight_kg: 80 })
+        await add('body_readings', { ...on, kind: 'weight', value: 80 })
         await add('diary_entries', { ...on, meal_slot: 'lunch', ...food, nutrients: { energy: 1800 } })
       }
     })

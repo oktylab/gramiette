@@ -8,6 +8,7 @@ import { useApp } from '@/page/app/useApp'
 import { AllergenNote } from './AllergenNote'
 import { FoodPhoto } from './FoodPhoto'
 import { useEntryMenu } from './useEntryMenu'
+import { useOwnFoodMenu } from './useOwnFoodMenu'
 
 interface FoodHeadProps {
   food: SheetFood
@@ -19,7 +20,8 @@ interface FoodHeadProps {
 export function FoodHead({ food, entry, onClose, headingId }: FoodHeadProps): ReactElement {
   const { t, user } = useApp()
   const favourites = useFavourites()
-  const items = useEntryMenu(food, entry, onClose)
+  const own = useOwnFoodMenu(food, !!entry, onClose)
+  const items = [...own, ...useEntryMenu(food, entry, onClose)]
   const { foodId, source, imageUrl, icon } = food
   const isStarred = !!foodId && favourites.ids.has(foodId)
   const name = food.names?.[user.locale] ?? food.name

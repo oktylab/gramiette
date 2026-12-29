@@ -1,8 +1,8 @@
 import { CsvKind } from '@/contracts/dataFiles'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
-import { MeasurementRepository } from '@/repositories/body/MeasurementRepository'
-import { WeightRepository } from '@/repositories/body/WeightRepository'
+import { MEASURE_KINDS } from '@/domain/body'
+import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DayRepository } from '@/repositories/days/DayRepository'
 import { EntryRepository } from '@/repositories/diary/EntryRepository'
 import { IntakeRepository } from '@/repositories/supplements/IntakeRepository'
@@ -14,9 +14,8 @@ import { type Cell, toCsv } from '@/rules/csv/toCsv'
 // One kind of record as a table for a spreadsheet.
 export class CsvService extends Service {
   private readonly diary = this.scope.use(EntryRepository)
-  private readonly weights = this.scope.use(WeightRepository)
+  private readonly readings = this.scope.use(ReadingRepository)
   private readonly intakes = this.scope.use(IntakeRepository)
-  private readonly measurements = this.scope.use(MeasurementRepository)
   private readonly days = this.scope.use(DayRepository)
 
   private readonly tables: Record<CsvKind, (userId: string) => Promise<Cell[][]>> = {
@@ -39,17 +38,17 @@ export class CsvService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async weightTable(userId: string): Promise<Cell[][]> {
-    const rows = await this.weights.all(userId)
+    const rows = await this.readings.list(userId, ['weight'])
     return [
       ['date', 'weight_kg', 'note', 'source'],
-      ...rows.map(({ date, weightKg, note, sourceApp }) => [date, weightKg, note, sourceApp]),
+      ...rows.map(({ date, value, note, sourceApp }) => [date, value, note, sourceApp]),
     ]
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async measurementTable(userId: string): Promise<Cell[][]> {
-    const rows = await this.measurements.all(userId)
+    const rows = await this.readings.list(userId, MEASURE_KINDS)
     return [
       ['date', 'kind', 'value', 'unit', 'source'],
       ...rows.map(({ date, kind, value, sourceApp }) => [

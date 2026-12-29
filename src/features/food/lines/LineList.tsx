@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { FoodRow, missingWords } from '@/components/food'
+import { foodCount, FoodRow, missingWords } from '@/components/food'
 import { useApp } from '@/page/app/useApp'
 import { amountText } from '@/page/format/amountText'
 import { foodIcon } from '@/rules/foods/foodIcon'
@@ -19,8 +19,8 @@ export function LineList({ list, date }: LineListProps): ReactElement {
   const openLine = list.lines.find(({ key }) => key === openKey)
   const spoken = { t, num: fmt.num, imperial: user.unitSystem === 'imperial' }
 
-  function sub({ meal, food, amount: { amount, unit }, prepared }: Line): string {
-    if (meal) return t(meal.items.length === 1 ? 'food.oneFood' : 'food.nFoods', { n: meal.items.length })
+  function sub({ split, food, amount: { amount, unit }, prepared }: Line): string {
+    if (split) return foodCount(split.ingredients.length, t)
     if (food && prepared === 'asks') return missingWords(null, food.basis, t) ?? ''
     return food && amount !== null ? amountText({ amount, unit }, food.basis, spoken) : t('food.howMuch')
   }

@@ -539,7 +539,8 @@ body {
   margin-inline-start: -8px;
 }
 .hdr h1 {
-  font-size: 1.875rem;
+  /* large text on a narrow phone: a long word still stands on one line */
+  font-size: min(1.875rem, 13vw);
   font-weight: 650;
   line-height: 1.12;
   letter-spacing: -0.032em;

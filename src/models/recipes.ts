@@ -1,4 +1,5 @@
-import { index, pgTable, real, text } from 'drizzle-orm/pg-core'
+import { boolean, index, jsonb, pgTable, real, text } from 'drizzle-orm/pg-core'
+import type { Ingredient } from '@/domain/recipes'
 import { added, changed, rowId } from './columns'
 import { personId } from './personId'
 
@@ -13,11 +14,14 @@ export const recipes = pgTable(
     servings: real('servings').default(1).notNull(),
     /** as it was weighed when done; without it the ingredients say what it weighs */
     cookedWeightG: real('cooked_weight_g'),
+    /** goes into the diary food by food, not as one line */
+    split: boolean('split').default(false).notNull(),
+    /** in their order. One may name a recipe that was deleted since */
+    ingredients: jsonb('ingredients').$type<Ingredient[]>().default([]).notNull(),
     ...added(),
     ...changed(),
   },
   ({ userId }) => [index('recipes_user_idx').on(userId)],
 )
-
 export type RecipeRow = typeof recipes.$inferSelect
 export type NewRecipe = typeof recipes.$inferInsert

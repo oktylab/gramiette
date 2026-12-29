@@ -44,9 +44,3 @@ export interface FoodAmount {
   amount: number
   unit: string
 }
-
-export interface SavedMealItem extends FoodAmount {
-  foodId: string | null
-  recipeId: string | null
-  name: string
-}

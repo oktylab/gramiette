@@ -4,20 +4,17 @@ export const PERSONAL_KINDS = [
   'nutritionTargets',
   'checkIns',
   'days',
-  'bodyWeights',
-  'bodyMeasurements',
+  'bodyReadings',
   'recipes',
-  'savedMeals',
   'diaryEntries',
   'favouriteFoods',
   'userServings',
-  'recentSearches',
   'userSupplements',
   'supplementIntakes',
   'photos',
 ] as const
 export type PersonalKind = (typeof PERSONAL_KINDS)[number]
 
-export type FileKind = PersonalKind | 'foods' | 'supplements' | 'supplementIngredients' | 'recipeIngredients'
+export type FileKind = PersonalKind | 'foods' | 'supplements'
 
 export type Row = Record<string, unknown>

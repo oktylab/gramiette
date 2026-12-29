@@ -56,10 +56,10 @@ export const today = {
   'today.duplicate': ['Duplicate', 'Dupliquer'],
   'today.meal.copyTo': ['Copy to other days', "Copier à d'autres jours"],
   'today.meal.copyGo': ['Copy', 'Copier'],
-  'today.meal.save': ['Save this meal', 'Enregistrer ce repas'],
+  'today.meal.save': ['Save as recipe', 'Enregistrer en recette'],
   'today.meal.saveGo': ['Save', 'Enregistrer'],
   'today.meal.name': ['Name', 'Nom'],
-  'today.saved': ['Saved in your library', 'Dans ta bibliothèque'],
+  'today.saved': ['Saved in your library', 'Ajouté au catalogue'],
 
   'today.supplements': ['Supplements', 'Compléments'],
   'today.takeAll': ['Take all', 'Tout prendre'],

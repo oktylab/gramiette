@@ -5,7 +5,6 @@ import { Empty, ErrorBox } from '@/components/ui'
 import type { Order } from '@/config/settings/food'
 import { habits } from '@/contracts/habits'
 import { recipes } from '@/contracts/recipes'
-import { savedMeals } from '@/contracts/savedMeals'
 import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
@@ -34,13 +33,12 @@ export function RecentList({ order, at, items, row, isChoosing, first, onFood }:
   const frequent = { query: { today, meal: order === 'meal' ? meal : undefined } }
   const often = useAnswer(habits.frequent, order === 'latest' ? null : frequent).data?.items
   const recipeList = useAnswer(recipes.list, {}).data?.items
-  const mealList = useAnswer(savedMeals.list, {}).data?.items
 
   const listed = useMemo(() => {
     if (!recent.data || (order !== 'latest' && !often)) return null
-    const used = { recent: recent.data.items, often: often ?? [], meals: mealList ?? [], recipes: recipeList ?? [] }
+    const used = { recent: recent.data.items, often: often ?? [], recipes: recipeList ?? [] }
     return quickItems(used, order, meal)
-  }, [recent.data, often, recipeList, mealList, order, meal])
+  }, [recent.data, often, recipeList, order, meal])
 
   if (!listed) {
     return recent.error ? <ErrorBox error={recent.error} onRetry={() => void recent.reload()} t={t} /> : null

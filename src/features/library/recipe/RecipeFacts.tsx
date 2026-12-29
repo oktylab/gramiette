@@ -1,6 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
-import { Info, NumField, Row, Stepper } from '@/components/ui'
+import { Row, Stepper } from '@/components/ui'
 import { MOST_RECIPE_SERVINGS } from '@/config/amounts'
 import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
@@ -13,12 +13,6 @@ interface RecipeFactsProps {
 
 export function RecipeFacts({ draft, onChange }: RecipeFactsProps): ReactElement {
   const { t } = useApp()
-  const cooked = (
-    <span className="flex items-center gap-2">
-      {t('library.cooked')}
-      <Info title={t('library.cooked')}>{t('library.cooked.info')}</Info>
-    </span>
-  )
   return (
     <div className="col">
       <input
@@ -40,15 +34,6 @@ export function RecipeFacts({ draft, onChange }: RecipeFactsProps): ReactElement
               ariaLabel={t('library.portionsLabel')}
             />
           </span>
-        </Row>
-        <Row title={cooked}>
-          <NumField
-            label={t('library.cooked')}
-            value={draft.cookedWeightG}
-            onChange={(cookedWeightG) => onChange({ cookedWeightG })}
-            unit="g"
-            digits={5}
-          />
         </Row>
       </div>
     </div>

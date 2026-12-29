@@ -38,7 +38,8 @@ export const Entry = z.object({
   snapshot: FoodSnapshot,
   foodId: z.guid().nullable(),
   recipeId: z.guid().nullable(),
-  savedMealId: z.guid().nullable(),
+  /** the recipe it was logged as a part of */
+  partOf: z.guid().nullable(),
 
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
@@ -79,8 +80,8 @@ export const EntryInput = z.object({
   unit: Unit,
   estimated: z.boolean().default(false),
   note: Note.nullish(),
-  // two that only entries of older versions have
-  sourceKind: z.enum(ENTRY_SOURCES).exclude(['ai_photo', 'import']).default('search'),
+  // three that only entries of older versions have
+  sourceKind: z.enum(ENTRY_SOURCES).exclude(['ai_photo', 'import', 'saved_meal']).default('search'),
   // what it is: the first of these four that is there
   foodId: z.uuid().nullish(),
   recipeId: z.uuid().nullish(),
@@ -135,7 +136,7 @@ export const PackInput = z.object({
     }),
     estimated: z.boolean(),
     note: Note.nullable(),
-    savedMealId: z.uuid().nullable(),
+    partOf: z.uuid().nullable(),
     createdAt: z.iso.datetime(),
   }),
 })

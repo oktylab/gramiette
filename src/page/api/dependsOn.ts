@@ -14,6 +14,7 @@ import { intakes } from '@/contracts/intakes'
 import { measurements } from '@/contracts/measurements'
 import { nutrients } from '@/contracts/nutrients'
 import { profile } from '@/contracts/profile'
+import { recipes } from '@/contracts/recipes'
 import { rings } from '@/contracts/rings'
 import { stack } from '@/contracts/stack'
 import { supplements } from '@/contracts/supplements'
@@ -45,6 +46,8 @@ const ROWS: readonly Row[] = [
   { changed: measurements, outdates: [energy] },
   // the settings hold the meals, the day's start and the references
   { changed: profile, outdates: [energy, targets, diary, ...ANALYTICS] },
+  // the entries that were it name it
+  { changed: recipes, outdates: [diary] },
   { changed: stack, outdates: [intakes, supplements, diary, ...ANALYTICS] },
   { changed: supplements, outdates: [intakes, stack, diary, ...ANALYTICS] },
   { changed: targets, outdates: [energy, diary, ...ANALYTICS] },

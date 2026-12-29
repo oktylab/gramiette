@@ -1,4 +1,4 @@
-import { entryCall, type LogCall, mealCall, type NewEntry, type SheetFood, type Where } from '@/components/food'
+import { entryCall, type LogCall, type NewEntry, type SheetFood, splitCall, type Where } from '@/components/food'
 import type { Line } from './line'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -18,8 +18,8 @@ export function foodRef(food: SheetFood): Pick<NewEntry, 'foodId' | 'recipeId' |
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Nothing for a line without a food or an amount.
 export function lineCalls(lines: Line[], at: Where): LogCall[] {
-  return lines.flatMap(({ meal, food, amount: { amount, unit }, isGuess, foundBy }) => {
-    if (meal) return [mealCall(meal.id, at)]
+  return lines.flatMap(({ split, food, amount: { amount, unit }, isGuess, foundBy }) => {
+    if (split) return [splitCall(split.id, at)]
     if (!food || !amount) return []
     const sourceKind = food.recipeId ? 'recipe' : foundBy
     const place = { date: at.date, mealSlot: at.meal }

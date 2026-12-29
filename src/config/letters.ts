@@ -8,7 +8,6 @@ export const LETTERS = {
   portion: 40,
   recipeName: 120,
   recipeNotes: 4000,
-  savedMeal: 80,
   mealSlot: 40,
   dayNote: 1000,
   supplementName: 200,

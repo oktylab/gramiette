@@ -10,7 +10,7 @@ const OPENED_FROM: [string, string][] = [
   ['/add', '/'],
   ['/scan', '/'],
   ['/recipes', '/library'],
-  ['/supplements', '/library'],
+  ['/supplements', '/you'],
   ['/contribute', '/library'],
   ['/checkin', '/progress'],
   ['/nutrients', '/progress'],

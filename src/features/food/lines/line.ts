@@ -1,15 +1,15 @@
-import type { EntrySource, SavedMeal, SheetFood } from '@/components/food'
+import type { EntrySource, RecipeDto, SheetFood } from '@/components/food'
 import type { NutrientFlags, NutrientMap } from '@/domain/nutrients'
 import { type Amount, nutritionOf } from '@/features/food/amount'
 import { type NutrientTotals, sumNutrients } from '@/rules/nutrients/sumNutrients'
 
-// One of several foods on their way into the diary: picked on Add, scanned one after another, or of a saved meal.
+// One of several foods on their way into the diary: picked on Add, scanned one after another, or of a recipe.
 export interface Line {
   key: string
   name: string
-  /** the food the numbers come from; null for a whole saved meal */
+  /** the food the numbers come from; null for a recipe that goes in food by food */
   food: SheetFood | null
-  meal?: SavedMeal
+  split?: RecipeDto
   amount: Amount
   /** an estimate: shown as "~" and kept with the entry */
   isGuess: boolean
@@ -33,9 +33,9 @@ export function withLine(lines: Line[], line: Line): Line[] {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // undefined: no food, no amount, a unit the food does not have, or values that may be those of the drink.
-export function lineNumbers({ meal, food, amount, prepared }: Line): LineNumbers | undefined {
+export function lineNumbers({ split, food, amount, prepared }: Line): LineNumbers | undefined {
   if (prepared === 'asks') return undefined
-  if (meal) return { nutrients: meal.totals.totals, flags: meal.totals.flags }
+  if (split) return { nutrients: split.nutrition.perServing, flags: split.nutrition.flags }
   return (food && nutritionOf(food.basis, amount)) ?? undefined
 }
 

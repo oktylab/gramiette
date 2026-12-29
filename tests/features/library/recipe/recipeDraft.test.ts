@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Recipe } from '@/contracts/recipes'
-import { draftOf, draftOfCopy, draftOfMeal } from '@/features/library/recipe/draftStart'
+import { draftOf, draftOfCopy } from '@/features/library/recipe/draftStart'
 import { lineOfFood } from '@/features/library/recipe/lineOfFood'
 import { draftInput, EMPTY_DRAFT, isOpen, sumsOf } from '@/features/library/recipe/recipeDraft'
 import { translator } from '@/i18n'
-import { ingredient, listedMeal, listedRecipe, mealFood } from '../../../builders/recipes'
+import { ingredient, listedRecipe } from '../../../builders/recipes'
 import { sheetFood } from '../../../builders/sheetFoods'
 
 const t = translator('en')
@@ -29,17 +29,29 @@ describe('a recipe being written', () => {
     expect(sumsOf(draftOf(ragu({ ingredients: [BEEF, { ...TOMATO, unit: 'serving:gone' }] })))).toBeNull()
   })
 
-  it('asks about a line whose food is gone or that has no amount, and does not send it', () => {
-    const gone = ingredient('gone', 20, 200, { foodId: null })
-    const draft = draftOf(ragu({ ingredients: [BEEF, gone] }))
-    expect(draft.lines.map(isOpen)).toEqual([false, true])
-    expect(draft.lines.map((line) => isOpen({ ...line, amount: null }))).toEqual([true, true])
-    expect(draftInput({ ...draft, name: ' Ragu ', notes: ' ', cookedWeightG: 0 })).toEqual({
+  it('asks about a line without an amount, and does not send it', () => {
+    const draft = draftOf(ragu())
+    const lines = draft.lines.map((line, i) => (i === 0 ? line : { ...line, amount: null }))
+    expect(lines.map(isOpen)).toEqual([false, true])
+    expect(draftInput({ ...draft, lines, name: ' Ragu ', notes: ' ', cookedWeightG: 0 })).toEqual({
       name: 'Ragu',
       servings: 4,
       cookedWeightG: null,
+      split: false,
       notes: null,
       ingredients: [{ foodId: 'beef', kept: BEEF.snapshot, amount: 300, unit: 'g' }],
+    })
+  })
+
+  it('keeps a food that is gone by its copy, and a recipe in it as a recipe', () => {
+    const gone = ingredient('gone', 20, 200, { foodId: null })
+    const sauce = ingredient('sauce', 60, 100, { foodId: null, recipeId: 'r1' })
+    expect(draftInput(draftOf(ragu({ split: true, ingredients: [gone, sauce] })))).toMatchObject({
+      split: true,
+      ingredients: [
+        { foodId: null, kept: gone.snapshot, amount: 200 },
+        { recipeId: 'r1', amount: 100 },
+      ],
     })
   })
 
@@ -57,13 +69,13 @@ describe('a recipe being written', () => {
     const cocoa = sheetFood({ foodId: 'cocoa', qualityFlags: ['prepared'] })
     const line = lineOfFood(cocoa, { imperial: false }, t)
     const draft = { ...draftOf(ragu()), lines: [...draftOf(ragu()).lines, line] }
-    expect(line.food?.prepared).toBe('asks')
+    expect(line.food.prepared).toBe('asks')
     expect(isOpen(line)).toBe(true)
     expect(draftInput(draft)?.ingredients).toHaveLength(2)
-    const taken = { ...line, food: line.food && { ...line.food, prepared: 'taken' as const } }
+    const taken = { ...line, food: { ...line.food, prepared: 'taken' as const } }
     expect(isOpen(taken)).toBe(false)
     expect(draftInput({ ...draft, lines: [taken] })?.ingredients).toMatchObject([{ foodId: 'cocoa' }])
-    expect(lineOfFood(sheetFood(), { imperial: false }, t).food?.prepared).toBeUndefined()
+    expect(lineOfFood(sheetFood(), { imperial: false }, t).food.prepared).toBeUndefined()
   })
 
   it('cannot be saved without a name, portions or one decided ingredient', () => {
@@ -71,7 +83,7 @@ describe('a recipe being written', () => {
     expect(draftInput(draft)).not.toBeNull()
     expect(draftInput({ ...draft, name: ' ' })).toBeNull()
     expect(draftInput({ ...draft, servings: null })).toBeNull()
-    expect(draftInput({ ...draft, lines: draft.lines.map((line) => ({ ...line, food: null })) })).toBeNull()
+    expect(draftInput({ ...draft, lines: draft.lines.map((line) => ({ ...line, amount: null })) })).toBeNull()
   })
 })
 
@@ -86,14 +98,5 @@ describe('where a new recipe starts from', () => {
     const long = draftOfCopy(ragu({ name: '🍝'.repeat(60) }), t).name
     expect(long.length).toBeLessThanOrEqual(120)
     expect(long).toBe(long.toWellFormed())
-  })
-
-  it('a saved meal becomes one portion, with a recipe in it still a recipe', () => {
-    const items = [mealFood('oats', 380, 60), mealFood('Ragu', 160, 1, { foodId: null, recipeId: 'r1' })]
-    expect(draftInput(draftOfMeal(listedMeal({ name: 'Usual breakfast', items })))).toMatchObject({
-      name: 'Usual breakfast',
-      servings: 1,
-      ingredients: [{ foodId: 'oats' }, { ingredientRecipeId: 'r1' }],
-    })
   })
 })

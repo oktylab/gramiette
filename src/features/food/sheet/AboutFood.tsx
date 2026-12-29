@@ -31,7 +31,6 @@ export function AboutFood({ food, isLogged, onFood, isGuess, onGuess, portion }:
         <Switch checked={isGuess} onChange={onGuess} label={t('food.guess')} />
       </Row>
       <OwnPortion foodId={foodId} {...portion} />
-      {foodId && isOwn && <Row title={t('food.edit')} href={`/contribute?edit=${foodId}`} chevron />}
       {foodId && canCopy && <Row title={t('food.copy')} href={`/contribute?copy=${foodId}`} chevron />}
       {foodId && isProduct && !isLogged && <CheckUpdates foodId={foodId} onUpdated={onFood} />}
       {foodId && isProduct && sourceUrl && <Row title={t('food.report')} href={sourceUrl} chevron />}

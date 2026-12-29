@@ -136,6 +136,13 @@ export const foods = {
     answer: FoodPage,
     errors: ['invalid_input'],
   }),
+  /** all that the person made, the one changed last first */
+  own: endpoint({
+    method: 'GET',
+    path: '/api/v1/foods/own',
+    answer: z.object({ items: z.array(LoggedFood) }),
+    errors: [],
+  }),
   categories: endpoint({
     method: 'GET',
     path: '/api/v1/foods/categories',

@@ -43,6 +43,33 @@ export async function fillMonth(app, looks) {
     await app.call('/body-weights', 'POST', { date: daysAgo(ago), weightKg: weightOn(ago) })
     for (const slot of mealsOn(ago)) await eat(app, { ago, slot, ids })
   }
+  await cook(app, ids)
+  await takePills(app)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// One that is a line of its own in the diary, and one that goes in food by food.
+async function cook(app, ids) {
+  const grams = (name, amount) => ({ foodId: ids[name], amount, unit: 'g' })
+  const curry = [grams('Chicken breast, grilled', 450), grams('Rice, cooked', 540)]
+  await app.call('/recipes', 'POST', { name: 'Chicken and rice', servings: 3, ingredients: curry })
+  const oats = [grams('Oats, dry', 60), grams('Milk, half fat', 200)]
+  await app.call('/recipes', 'POST', { name: 'Usual breakfast', servings: 1, split: true, ingredients: oats })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+async function takePills(app) {
+  for (const [name, time] of [
+    ['Vitamin D3', '08:00'],
+    ['Magnesium', '21:00'],
+  ]) {
+    const label = { name, category: 'mineral', form: 'tablet', servingQuantity: 1, servingUnit: 'tablet' }
+    const { supplement } = await app.call('/supplements', 'POST', { ...label, ingredients: [] })
+    const schedule = { times: [time], days: [], servings: 1 }
+    await app.call('/stack', 'POST', { supplementId: supplement.id, schedule })
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

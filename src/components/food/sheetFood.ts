@@ -5,7 +5,7 @@ import type { Food } from '@/contracts/foods'
 import { foodIcon } from '@/rules/foods/foodIcon'
 import { recipeBasis } from '@/rules/meals/computeRecipe'
 import type { NutritionBasis } from '@/rules/nutrients/toBasis'
-import type { ListedFood, RecipeDto, SavedMeal } from './items'
+import type { ListedFood, RecipeDto } from './items'
 
 type MoreOfFood = Pick<
   Food,
@@ -52,12 +52,14 @@ export function sheetFoodFromFood(food: ListedFood): SheetFood {
   }
 }
 
-type Logged = Pick<SavedMeal['items'][number], 'foodId' | 'recipeId' | 'name' | 'snapshot'> &
-  Pick<Partial<SheetFood>, 'brand' | 'imageUrl' | 'imageLicense' | 'icon'>
+type Logged = Pick<RecipeDto['ingredients'][number], 'foodId' | 'recipeId' | 'snapshot'> & { name: string } & Pick<
+    Partial<SheetFood>,
+    'brand' | 'imageUrl' | 'imageLicense' | 'icon'
+  >
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// From the copy of the food that an entry or a saved meal keeps.
+// From the copy of the food that an entry or a recipe keeps.
 export function sheetFoodFromEntry(logged: Logged): SheetFood {
   const { foodId, recipeId, name, brand = null, imageLicense, icon = foodIcon(name), snapshot } = logged
   const { source, license, attribution } = snapshot

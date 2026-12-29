@@ -111,15 +111,15 @@ One file per table in `src/models/`. Where a thing belongs:
 
 | Table | Holds |
 | --- | --- |
-| `profiles` | who the person is: the facts the formulas need, units, language, settings |
+| `profiles` | who the person is: the facts the formulas need, units, language, settings, the last searches |
 | `goals` | a row for each phase; the open one has no `ended_on` |
 | `nutrition_targets` | the daily numbers by the date they start, and where each came from |
 | `days` | what is true of a whole day: how completely it was logged, what moves the scale, a note. No row: nothing was said |
 | `diary_entries`, `supplement_intakes` | what was eaten and taken, each with a copy of the record as it was |
 | `user_supplements` | the plan of each supplement, and in `past` the plans before it: a change today leaves the days before as they were |
-| `body_weights`, `body_measurements` | what was measured, a row for each time |
+| `body_readings` | the weight and what was measured with a tape: one of a kind on a day |
 | `check_ins` | what the energy model said on a day, and what the person decided |
-| `foods`, `supplements`, `recipes`, `saved_meals` | the library |
+| `foods`, `supplements`, `recipes` | what can be logged. The lines of a label and the foods of a recipe are a list in the row, each food with its copy. `split` on a recipe: it is logged food by food |
 | `photos` | the person's own pictures of foods. A food, or the copy of a quick entry, names one as `photo:<id>`; one that nothing names goes at a later start |
 
 - A row of a person has their `user_id` and goes with their profile.

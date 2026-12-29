@@ -1,5 +1,5 @@
 import { LICENSES } from '@/config/licenses'
-import type { Food, OwnFoodInput } from '@/contracts/foods'
+import type { Food, LoggedFood, OwnFoodInput } from '@/contracts/foods'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
 import { productCode } from '@/domain/barcode'
@@ -10,6 +10,7 @@ import type { Food as StoredFood, NewFood } from '@/models/foods'
 import { FoodRepository } from '@/repositories/foods/FoodRepository'
 import { foodIcon } from '@/rules/foods/foodIcon'
 import { energyLooksInconsistent } from '@/rules/nutrients/energyLooksInconsistent'
+import { HabitService } from '@/services/diary/HabitService'
 import { FoodService } from './FoodService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -17,6 +18,17 @@ import { FoodService } from './FoodService'
 export class OwnFoodService extends Service {
   private readonly rows = this.scope.use(FoodRepository)
   private readonly foods = this.scope.use(FoodService)
+  private readonly habits = this.scope.use(HabitService)
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async list(userId: string): Promise<LoggedFood[]> {
+    const rows = await this.rows.allOwn(userId)
+    return this.habits.withLast(
+      userId,
+      rows.map((row) => this.foods.toFood(row)),
+    )
+  }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -2,7 +2,6 @@
 import { useRouter } from 'next/navigation'
 import { type ReactElement, useMemo } from 'react'
 import { FormFoot, Header } from '@/components/ui'
-import { LETTERS } from '@/config/letters'
 import { type RecipeInput, recipes } from '@/contracts/recipes'
 import { ApiError } from '@/page/api/ApiError'
 import { ask, invalidate } from '@/page/api/ask'
@@ -15,6 +14,7 @@ import { PortionEnergy } from './PortionEnergy'
 import { type Draft, draftInput, isOpen, sumsOf } from './recipeDraft'
 import { RecipeFacts } from './RecipeFacts'
 import { RecipeIngredients } from './RecipeIngredients'
+import { RecipeMore } from './RecipeMore'
 import { useRecipeDraft } from './useRecipeDraft'
 
 interface RecipeEditorProps {
@@ -34,7 +34,7 @@ export function RecipeEditor({ id, start }: RecipeEditorProps): ReactElement {
 
   async function store(body: RecipeInput): Promise<void> {
     try {
-      await (id ? ask(recipes.change, { params: { id }, body }) : ask(recipes.create, { body }))
+      await (id ? ask(recipes.change, { params: { id }, body }) : ask(recipes.save, { body }))
     } catch (error) {
       if (!(error instanceof ApiError) || error.code !== 'recipe_loop') throw error
       toast(t('library.loop.error'), { bad: true })
@@ -65,15 +65,7 @@ export function RecipeEditor({ id, start }: RecipeEditorProps): ReactElement {
         <RecipeFacts draft={draft} onChange={change} />
         <div className="col !gap-[var(--gap-sec)]">
           <RecipeIngredients recipeId={id} lines={draft.lines} onPut={putLine} onRemove={removeLine} />
-          <textarea
-            className="field"
-            rows={3}
-            maxLength={LETTERS.recipeNotes}
-            value={draft.notes}
-            onChange={(event) => change({ notes: event.target.value })}
-            placeholder={t('library.notes')}
-            aria-label={t('library.notes')}
-          />
+          <RecipeMore draft={draft} onChange={change} />
         </div>
         <FormFoot>
           <PortionEnergy sums={sums} />

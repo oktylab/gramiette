@@ -5,7 +5,7 @@ import { diary, type DayEntry } from '@/contracts/diary'
 import { diaryEntries, type Entry } from '@/contracts/diaryEntries'
 import { foods, type Food } from '@/contracts/foods'
 import { photos } from '@/contracts/photos'
-import { savedMeals } from '@/contracts/savedMeals'
+import { recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
 import { openScope } from '@/entrypoints/api/database'
 import { PhotoService } from '@/services/photos/PhotoService'
@@ -119,7 +119,7 @@ describe('PhotoService', () => {
     await app.ask(foods.remove, { params: { id: (await makeFood(ofDeleted)).id } })
     await quick(ofEntry)
     const { id } = await quick(ofMeal)
-    await app.ask(savedMeals.save, { body: { name: 'Canteen', entryIds: [id] } })
+    await app.ask(recipes.saveEaten, { body: { name: 'Canteen', entryIds: [id] } })
     await app.ask(diaryEntries.remove, { params: { id } })
 
     await (await openScope()).use(PhotoService).removeUnused()

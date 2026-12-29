@@ -226,7 +226,7 @@ describe('EntryService', () => {
 
     it('does the same for a portion of a recipe that changed', async () => {
       const dish = { name: 'Porridge', servings: 1, ingredients: [{ foodId: buckwheat, amount: 100, unit: 'g' }] }
-      const { recipe } = await app.ask(recipes.create, { body: dish })
+      const { recipe } = await app.ask(recipes.save, { body: dish })
       const portion = await log({ foodId: null, recipeId: recipe.id, amount: 1, unit: 'serving' })
       await app.ask(recipes.change, { params: { id: recipe.id }, body: { ...dish, servings: 2 } })
 

@@ -10,8 +10,8 @@ Body weights are the pattern. Copy the file of the same kind:
 | handler | `src/entrypoints/api/bodyWeights.ts` | one line per endpoint: which method of which service answers |
 | service | `src/services/body/WeightService.ts` | one class: what the app does, in the order it happens |
 | rule | `src/rules/body/morningReading.ts` | one calculation, its helpers below it, its constants above it |
-| repository | `src/repositories/body/WeightRepository.ts` | one class: questions to one table |
-| table | `src/models/bodyWeights.ts` | one table and its two row types |
+| repository | `src/repositories/body/ReadingRepository.ts` | one class: questions to one table |
+| table | `src/models/bodyReadings.ts` | one table and its two row types |
 | words | `src/domain/body.ts` | closed lists, their types, small functions on them |
 | numbers | `src/config/body.ts` | limits and defaults somebody could want to change |
 | page | `src/app/(app)/progress/page.tsx` | which screen stands at this address |

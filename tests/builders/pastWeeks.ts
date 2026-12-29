@@ -5,7 +5,7 @@ import type { FoodSnapshot } from '@/domain/food'
 import type { NutrientMap } from '@/domain/nutrients'
 import type { SupplementSnapshot } from '@/domain/supplements'
 import { openScope } from '@/entrypoints/api/database'
-import { bodyWeights } from '@/models/bodyWeights'
+import { bodyReadings } from '@/models/bodyReadings'
 import { diaryEntries } from '@/models/diaryEntries'
 import { profiles } from '@/models/profiles'
 import { supplementIntakes } from '@/models/supplementIntakes'
@@ -60,7 +60,7 @@ export async function person(facts: Partial<typeof profiles.$inferInsert> = {}):
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function weighed(userId: string, date: string, weightKg: number): Promise<void> {
-  await (await openScope()).db.insert(bodyWeights).values({ userId, date, weightKg })
+  await (await openScope()).db.insert(bodyReadings).values({ userId, date, kind: 'weight', value: weightKg })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

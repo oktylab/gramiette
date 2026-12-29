@@ -156,6 +156,6 @@ export class EntryService extends Service {
   private async snapshotOfRecipe(userId: string, recipeId: string): Promise<FoodSnapshot> {
     const recipe = await this.recipes.get(userId, recipeId)
     if (!recipe) throw new AppError('not_found', 'recipe not found')
-    return recipeSnapshot(recipe, await this.recipes.lines([recipeId]))
+    return recipeSnapshot(recipe, recipe.ingredients)
   }
 }

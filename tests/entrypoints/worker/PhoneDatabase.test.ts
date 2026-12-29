@@ -79,7 +79,7 @@ describe('PhoneDatabase, taking in a backup', () => {
       const add = addTo(pg)
       const facts = { sex: 'male', birth_year: 1990, height_cm: 175, everyday: 'sitting', training_days: 0 }
       await add('profiles', { id, ...facts, settings: { energyModel: { startFrom: 'dri2023' } } })
-      await add('body_weights', { user_id: id, date: '2026-12-01', weight_kg: 70 })
+      await add('body_readings', { user_id: id, date: '2026-12-01', kind: 'weight', value: 70 })
       await add('foods', { source: 'usda', source_id: '1', name: 'Oats', ...OATS })
     })
     const { database } = await diaryOf(emptyStorage(), 'Mina')

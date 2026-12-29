@@ -10,7 +10,6 @@ const SIGNS: Partial<Record<string, string>> = {
   user: 'person',
   custom: 'person',
   recipe: 'bowl',
-  meal: 'bookmark',
   csv: 'file',
 }
 

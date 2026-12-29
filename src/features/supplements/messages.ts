@@ -1,10 +1,10 @@
 export const supplements = {
+  'supplements.title': ['Supplements', 'Compléments'],
   'supplements.one': ['Supplement', 'Complément'],
-  'supplements.more': ['More', 'Plus'],
 
   // the list
-  'supplements.none': ['No supplements yet', 'Pas encore de compléments'],
   'supplements.nothing': ['Nothing found', 'Rien trouvé'],
+  'supplements.none': ['No supplements yet', 'Pas encore de compléments'],
   'supplements.aside': ['Not taking now', 'En pause'],
   'supplements.star': ['Add a star', 'Ajouter aux favoris'],
   'supplements.unstar': ['Remove the star', 'Retirer des favoris'],

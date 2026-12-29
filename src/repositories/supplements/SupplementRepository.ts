@@ -2,11 +2,6 @@ import { and, desc, eq, inArray, type SQL, sql } from 'drizzle-orm'
 import { Repository } from '@/core/Repository'
 import type { SupplementSearch } from '@/domain/supplements'
 import { contains, visibleSupplement } from '@/models/conditions'
-import {
-  type LabelledSupplement,
-  type NewSupplementIngredient,
-  supplementIngredients,
-} from '@/models/supplementIngredients'
 import { type NewSupplement, type Supplement, supplements } from '@/models/supplements'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -14,47 +9,31 @@ import { type NewSupplement, type Supplement, supplements } from '@/models/suppl
 export class SupplementRepository extends Repository {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  get(userId: string, id: string): Promise<LabelledSupplement | null> {
+  get(userId: string, id: string): Promise<Supplement | null> {
     return this.oneWhere(userId, eq(supplements.id, id))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  byBarcode(userId: string, codes: string[]): Promise<LabelledSupplement | null> {
+  byBarcode(userId: string, codes: string[]): Promise<Supplement | null> {
     return this.oneWhere(userId, inArray(supplements.barcode, codes))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The closest name first; without words, what changed last.
-  async list(userId: string, { words, category, limit, offset }: SupplementSearch): Promise<LabelledSupplement[]> {
+  list(userId: string, { words, category, limit, offset }: SupplementSearch): Promise<Supplement[]> {
     const { searchText, name, updatedAt } = supplements
     const ofCategory = category ? sql`${supplements.category} = ${category}` : undefined
     const named = words ? sql`(${contains(searchText, words)} or ${words} <% ${searchText})` : undefined
     const first = words ? sql`word_similarity(${words}, ${searchText}) desc` : desc(updatedAt)
-    const rows = await this.db
+    return this.db
       .select()
       .from(supplements)
       .where(and(visibleSupplement(userId), ofCategory, named))
       .orderBy(first, name)
       .limit(limit)
       .offset(offset)
-    return this.labelled(rows)
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Each with the lines of its label, in their order.
-  async labelled(rows: Supplement[]): Promise<LabelledSupplement[]> {
-    if (!rows.length) return []
-    const { supplementId, position } = supplementIngredients
-    const ofThese = inArray(
-      supplementId,
-      rows.map(({ id }) => id),
-    )
-    const lines = await this.db.select().from(supplementIngredients).where(ofThese).orderBy(position)
-    const byId = Map.groupBy(lines, (line) => line.supplementId)
-    return rows.map((row) => ({ ...row, ingredients: byId.get(row.id) ?? [] }))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -77,18 +56,6 @@ export class SupplementRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async addIngredients(lines: NewSupplementIngredient[]): Promise<void> {
-    if (lines.length) await this.db.insert(supplementIngredients).values(lines).onConflictDoNothing()
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async removeIngredients(supplementId: string): Promise<void> {
-    await this.db.delete(supplementIngredients).where(eq(supplementIngredients.supplementId, supplementId))
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The stack loses it too, and what was taken of it only its link.
   async remove(userId: string, id: string): Promise<void> {
     await this.db.delete(supplements).where(and(eq(supplements.ownerId, userId), eq(supplements.id, id)))
@@ -96,8 +63,8 @@ export class SupplementRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async oneWhere(userId: string, which: SQL): Promise<LabelledSupplement | null> {
+  private oneWhere(userId: string, which: SQL): Promise<Supplement | null> {
     const visible = and(visibleSupplement(userId), which)
-    return this.one(this.labelled(await this.db.select().from(supplements).where(visible).limit(1)))
+    return this.one(this.db.select().from(supplements).where(visible).limit(1))
   }
 }

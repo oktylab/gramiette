@@ -17,7 +17,7 @@ export interface ItemRowProps extends Omit<FoodRowProps, 'name' | 'icon' | 'pic'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A food, a recipe or a saved meal as a FoodRow.
+// A food or a recipe as a FoodRow.
 export function ItemRow({ item, items, marked, protein, ...row }: ItemRowProps): ReactNode {
   const { t, fmt } = useApp()
   const starred = useStar(item, items)
@@ -34,7 +34,7 @@ export function ItemRow({ item, items, marked, protein, ...row }: ItemRowProps):
             (item.kind === 'food' ? (
               <SourceMark source={item.food.source} food={item.food} />
             ) : (
-              <SourceMark source={item.kind} />
+              <SourceMark source="recipe" />
             ))}
           {more ? `${sub}, ${more}` : sub}
         </>

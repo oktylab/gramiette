@@ -29,7 +29,7 @@ export function newsOf({ today, backup, isCheckInDue, day }: Facts, t: T): News[
   const twice = day?.supplementIntakes.find(({ id }) => day.possibleDoubleCount.includes(id))
   if (twice) {
     const text = t('today.status.double', { name: twice.snapshot.name })
-    news.push({ id: `double:${twice.id}`, icon: 'warning', text, href: '/library?view=supplements' })
+    news.push({ id: `double:${twice.id}`, icon: 'warning', text, href: '/supplements' })
   }
   return news
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Not released yet
+
+- The library is one list of your own foods and recipes. A tap opens one, and what can be done with it is there.
+- A saved meal is a recipe now. A switch in the recipe says whether it is logged as one line or food by food.
+- Supplements have a page of their own under You, and behind their title on Today.
+- The form of a recipe starts with its name, portions and foods. The rest is folded away.
+- A deleted recipe can always be taken back, with its place in the diary and in other recipes.
+- The diary is kept in 17 tables instead of 22. Older data moves by itself, and export files of 1.0.0 can still be read.
+
 ## 1.0.0
 
 The first version of Portion, a nutrition diary for one person on one Android phone, in English and French.

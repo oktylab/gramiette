@@ -12,7 +12,6 @@ import { intakes } from '@/contracts/intakes'
 import { measurements } from '@/contracts/measurements'
 import { profile } from '@/contracts/profile'
 import { recipes } from '@/contracts/recipes'
-import { savedMeals } from '@/contracts/savedMeals'
 import { servings } from '@/contracts/servings'
 import { stack } from '@/contracts/stack'
 import { supplements } from '@/contracts/supplements'
@@ -73,7 +72,6 @@ export async function everything(
     servings: await ask(servings.list, {}),
     recipes: await ask(recipes.list, {}),
     recipe: await ask(recipes.get, { params: { id: recipe } }),
-    savedMeals: await ask(savedMeals.list, {}),
     supplement: await ask(supplements.get, { params: { id: supplement } }),
     stack: await ask(stack.list, { query: { date: DATE } }),
     intakes: await ask(intakes.list, { query: THAT_DAY }),
@@ -102,11 +100,11 @@ async function eat({ ask }: Asking, oats: string): Promise<Pick<Made, 'bread' | 
     { foodId: oats, amount: 200, unit: 'g' },
     { foodId: bread, amount: 50, unit: 'g' },
   ] as const
-  const recipe = (await ask(recipes.create, { body: { name: 'Granola', servings: 2, ingredients: [...ingredients] } }))
+  const recipe = (await ask(recipes.save, { body: { name: 'Granola', servings: 2, ingredients: [...ingredients] } }))
     .recipe.id
   const portion = { recipeId: recipe, amount: 1, unit: 'serving', sourceKind: 'recipe' } as const
   await ask(diaryEntries.add, { body: { date: DATE, mealSlot: 'snacks', ...portion } })
-  await ask(savedMeals.save, { body: { name: 'Mornings', entryIds: [entry.id] } })
+  await ask(recipes.saveEaten, { body: { name: 'Mornings', entryIds: [entry.id] } })
   return { bread, recipe }
 }
 

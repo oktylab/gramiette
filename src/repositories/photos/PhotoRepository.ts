@@ -6,7 +6,7 @@ import { rowOf } from '@/models/conditions'
 import { diaryEntries } from '@/models/diaryEntries'
 import { foods } from '@/models/foods'
 import { photos } from '@/models/photos'
-import { savedMeals } from '@/models/savedMeals'
+import { recipes } from '@/models/recipes'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -33,10 +33,10 @@ export class PhotoRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Those older than this that no food, entry or saved meal names. Answers how many.
+  // Those older than this that no food, entry or recipe names. Answers how many.
   async removeUnused(before: Date): Promise<number> {
     const inEntry = sql<string>`${diaryEntries.snapshot} ->> 'imageUrl'`
-    const inMeal = sql<string>`item -> 'snapshot' ->> 'imageUrl'`
+    const inRecipe = sql<string>`item -> 'snapshot' ->> 'imageUrl'`
     const named = union(
       this.db
         .select({ address: sql<string>`${foods.imageUrl}` })
@@ -44,9 +44,9 @@ export class PhotoRepository extends Repository {
         .where(and(isNotNull(foods.createdBy), isNotNull(foods.imageUrl))),
       this.db.select({ address: inEntry }).from(diaryEntries).where(isNotNull(inEntry)),
       this.db
-        .select({ address: inMeal })
-        .from(sql`${savedMeals}, jsonb_array_elements(${savedMeals.items}) item`)
-        .where(isNotNull(inMeal)),
+        .select({ address: inRecipe })
+        .from(sql`${recipes}, jsonb_array_elements(${recipes.ingredients}) item`)
+        .where(isNotNull(inRecipe)),
     )
     const address = sql`${photoAddress('')}::text || ${photos.id}::text`
     const gone = await this.db

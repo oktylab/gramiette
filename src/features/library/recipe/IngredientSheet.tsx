@@ -10,11 +10,10 @@ import { tidyName } from '@/page/format/foodName'
 import { unitOptions } from '@/page/format/unitOptions'
 import { convertAmount } from '@/rules/foods/convertAmount'
 import { stepFor } from '@/rules/foods/stepFor'
-import type { DraftFood, DraftLine } from './recipeDraft'
+import type { DraftLine } from './recipeDraft'
 
 interface IngredientSheetProps {
   line: DraftLine
-  food: DraftFood
   onChange: (line: DraftLine) => void
   /** the powder, typed in, in the place of the drink */
   onMade: (food: Food) => void
@@ -25,10 +24,10 @@ interface IngredientSheetProps {
 
 // Every change shows in the recipe at once.
 export function IngredientSheet(props: IngredientSheetProps): ReactElement {
-  const { line, food, onChange, onMade, onReplace, onRemove, onClose } = props
+  const { line, onChange, onMade, onReplace, onRemove, onClose } = props
   const { t, fmt, user } = useApp()
   const imperial = user.unitSystem === 'imperial'
-  const { amount, unit } = line
+  const { food, amount, unit } = line
   const { id, basis, prepared } = food
   const [weighed, setWeighed] = useState<Weighed>(prepared === 'taken' ? 'prepared' : null)
   const missing = prepared ? missingWords(weighed, basis, t) : null
@@ -40,7 +39,7 @@ export function IngredientSheet(props: IngredientSheetProps): ReactElement {
   }
   const menu = (
     <Menu
-      label={t('library.more')}
+      label={t('common.more')}
       items={[
         { label: t('library.replace'), icon: 'swap', onClick: onReplace },
         { label: t('library.remove'), icon: 'trash', danger: true, onClick: onRemove },
@@ -55,7 +54,7 @@ export function IngredientSheet(props: IngredientSheetProps): ReactElement {
             basis={basis}
             value={weighed}
             onChange={weigh}
-            typeIn={<TypeInSold foodId={id} onMade={onMade} />}
+            typeIn={id && <TypeInSold foodId={id} onMade={onMade} />}
           />
         )}
         <AmountStepper

@@ -30,7 +30,7 @@ describe('a burn that came from the DRI equations', () => {
   async function phoneOf(facts: object, kg: number | null = 60): Promise<void> {
     pg = await phoneWith(async (add) => {
       await add('profiles', { id: PERSON, ...FACTS, ...facts, settings: FROM_DRI })
-      if (kg) await add('body_weights', { user_id: PERSON, date: TODAY, weight_kg: kg })
+      if (kg) await add('body_readings', { user_id: PERSON, date: TODAY, kind: 'weight', value: kg })
     })
     await convert()
   }

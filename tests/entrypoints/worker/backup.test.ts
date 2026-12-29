@@ -69,8 +69,7 @@ describe('the files a full diary is kept in', () => {
     const energy: unknown = expect.closeTo(379 * 0.6 + 250 + (379 * 2 + 125) / 2)
     expect(before).toMatchObject({
       day: { totals: { food: { totals: { energy } } } },
-      recipes: { items: [{}] },
-      savedMeals: { items: [{}] },
+      recipes: { items: [{}, {}] },
       favourites: { items: [{}] },
       measurements: { items: [{}] },
       intakes: { items: [{}] },
@@ -142,8 +141,8 @@ const changed = (file: string, change: object): string =>
   JSON.stringify({ ...z.record(z.string(), z.unknown()).parse(JSON.parse(file)), ...change })
 
 function withHeavyWeight(file: string): string {
-  const [first, ...others] = ExportFile.parse(JSON.parse(file)).bodyWeights
-  return changed(file, { bodyWeights: [{ ...first, weightKg: 'heavy' }, ...others] })
+  const [first, ...others] = ExportFile.parse(JSON.parse(file)).bodyReadings
+  return changed(file, { bodyReadings: [{ ...first, value: 'heavy' }, ...others] })
 }
 
 // Whose they are is a number this phone gives itself, and when a row was last touched is not in a file.

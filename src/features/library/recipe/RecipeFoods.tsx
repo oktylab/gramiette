@@ -10,14 +10,14 @@ import { useChange } from '@/page/api/useChange'
 import { ask } from '@/page/api/ask'
 import { useApp } from '@/page/app/useApp'
 import { tidyName } from '@/page/format/foodName'
-import { canRestore, inputOf, resizedInput } from './recipeInput'
+import { inputOf, resizedInput } from './recipeInput'
 
 // What is in it, for as many portions as it is cooked for this time.
 export function RecipeFoods({ recipe }: { recipe: Recipe }): ReactElement {
   const { t } = useApp()
   const amountText = useAmountText()
   const change = useChange()
-  const { id, servings, ingredients } = recipe
+  const { id, servings, split, ingredients } = recipe
   const [cookedFor, setCookedFor] = useState<number | null>(servings)
   const factor = (cookedFor || servings) / servings
   const params = { id }
@@ -33,26 +33,28 @@ export function RecipeFoods({ recipe }: { recipe: Recipe }): ReactElement {
 
   return (
     <div className="sect-b">
-      <Row title={t('library.makeFor')}>
-        <span className="lib-step">
-          <Stepper
-            value={cookedFor}
-            onChange={setCookedFor}
-            min={0.5}
-            max={MOST_RECIPE_SERVINGS}
-            ariaLabel={t('library.makeFor')}
-          />
-        </span>
-      </Row>
-      {!!cookedFor && factor !== 1 && canRestore(recipe) && (
+      {!split && (
+        <Row title={t('library.makeFor')}>
+          <span className="lib-step">
+            <Stepper
+              value={cookedFor}
+              onChange={setCookedFor}
+              min={0.5}
+              max={MOST_RECIPE_SERVINGS}
+              ariaLabel={t('library.makeFor')}
+            />
+          </span>
+        </Row>
+      )}
+      {!!cookedFor && factor !== 1 && (
         <Row icon="check" title={t('library.keepSize')} onClick={() => void keepSize(cookedFor)} />
       )}
-      {ingredients.map(({ id: key, name, amount, unit, snapshot, ingredientRecipeId }) => (
+      {ingredients.map(({ recipeId, amount, unit, snapshot }, index) => (
         <Row
-          key={key}
-          href={ingredientRecipeId ? `/recipes/${ingredientRecipeId}` : undefined}
-          chevron={!!ingredientRecipeId}
-          title={<span className="clamp">{tidyName(name)}</span>}
+          key={index}
+          href={recipeId ? `/recipes/${recipeId}` : undefined}
+          chevron={!!recipeId}
+          title={<span className="clamp">{tidyName(snapshot.name)}</span>}
           subtitle={nutrientsOf(snapshot, amount, unit)?.energy === undefined ? t('library.noEnergy') : undefined}
           value={amountText(snapshot, scaleAmount(amount, unit, factor), unit)}
         />

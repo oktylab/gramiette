@@ -41,6 +41,8 @@ export const profiles = pgTable(
     /** those that were changed; for the others a better default of a later version counts */
     settings: jsonb('settings').$type<Partial<UserSettings>>().notNull(),
 
+    /** the last words a food was searched by, the newest first */
+    recentSearches: jsonb('recent_searches').$type<string[]>().default([]).notNull(),
     ...added(),
     ...changed(),
   },

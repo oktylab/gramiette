@@ -1,23 +1,19 @@
 import type { Food, LoggedFood } from '@/contracts/foods'
 import type { ListedRecipe } from '@/contracts/recipes'
-import type { ListedMeal } from '@/contracts/savedMeals'
 
 // With the amount it was logged with last, where the list tells it.
 export type ListedFood = Food & Partial<Pick<LoggedFood, 'last'>>
-export type RecipeDto = Pick<ListedRecipe, 'id' | 'name' | 'servings' | 'ingredients' | 'nutrition'>
-export type SavedMeal = Pick<ListedMeal, 'id' | 'name' | 'items' | 'totals'>
+export type RecipeDto = Pick<ListedRecipe, 'id' | 'name' | 'servings' | 'split' | 'ingredients' | 'nutrition'>
 
 // What a list of foods holds.
-export type Item =
-  { kind: 'food'; food: ListedFood } | { kind: 'recipe'; recipe: RecipeDto } | { kind: 'meal'; meal: SavedMeal }
+export type Item = { kind: 'food'; food: ListedFood } | { kind: 'recipe'; recipe: RecipeDto }
 
 export const foodItem = (food: ListedFood): Item => ({ kind: 'food', food })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function contentOf(item: Item): { id: string; name: string } {
-  if (item.kind === 'food') return item.food
-  return item.kind === 'recipe' ? item.recipe : item.meal
+  return item.kind === 'food' ? item.food : item.recipe
 }
 
 export const itemId = (item: Item): string => contentOf(item).id

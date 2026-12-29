@@ -8,7 +8,6 @@ import { added, changed, day, rowId } from './columns'
 import { foods } from './foods'
 import { personId } from './personId'
 import { recipes } from './recipes'
-import { savedMeals } from './savedMeals'
 
 // What was eaten. A line stands for itself: its food may change or go without a number in it changing.
 export const diaryEntries = pgTable(
@@ -40,7 +39,8 @@ export const diaryEntries = pgTable(
     snapshot: jsonb('snapshot').$type<FoodSnapshot>().notNull(),
     foodId: uuid('food_id').references(() => foods.id, { onDelete: 'set null' }),
     recipeId: uuid('recipe_id').references(() => recipes.id, { onDelete: 'set null' }),
-    savedMealId: uuid('saved_meal_id').references(() => savedMeals.id, { onDelete: 'set null' }),
+    /** the recipe it was logged as a part of */
+    partOf: uuid('part_of').references(() => recipes.id, { onDelete: 'set null' }),
 
     ...added(),
     ...changed(),

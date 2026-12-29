@@ -8,7 +8,6 @@ import type { Profile } from '@/models/profiles'
 import type { UserSupplement } from '@/models/userSupplements'
 import { IntakeRepository } from '@/repositories/supplements/IntakeRepository'
 import { StackRepository } from '@/repositories/supplements/StackRepository'
-import { SupplementRepository } from '@/repositories/supplements/SupplementRepository'
 import { dueOn } from '@/rules/supplements/dueOn'
 import { filledDoses } from '@/rules/supplements/filledDoses'
 import { pastAfter } from '@/rules/supplements/pastAfter'
@@ -21,19 +20,14 @@ import { SupplementService } from './SupplementService'
 export class StackService extends Service {
   private readonly rows = this.scope.use(StackRepository)
   private readonly intakes = this.scope.use(IntakeRepository)
-  private readonly labels = this.scope.use(SupplementRepository)
   private readonly supplements = this.scope.use(SupplementService)
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async list(userId: string, date: string): Promise<StackItem[]> {
     const rows = await this.rows.list(userId)
-    const labelled = await this.labels.labelled(rows.map(({ supplement }) => supplement))
-    const byId = new Map(labelled.map((supplement) => [supplement.id, supplement]))
     const intakes = await this.intakes.day(userId, date)
-    return rows.flatMap(({ item }) => {
-      const supplement = byId.get(item.supplementId)
-      if (!supplement) return []
+    return rows.map(({ item, supplement }) => {
       const taken = intakes.filter(({ supplementId }) => supplementId === item.supplementId)
       const { active, schedule } = planOn(item, date)
       const due = active && schedule && dueOn(schedule, date) ? schedule : { times: [], servings: 0 }

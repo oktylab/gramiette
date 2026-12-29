@@ -3,21 +3,15 @@ import { scaleAmount } from '@/features/library/scaleAmount'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Whether it can be saved again as it is: an ingredient whose food is gone cannot.
-export function canRestore({ ingredients }: Recipe): boolean {
-  return ingredients.every(({ foodId, ingredientRecipeId }) => foodId || ingredientRecipeId)
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function inputOf({ name, servings, cookedWeightG, notes, ingredients }: Recipe): RecipeInput {
+export function inputOf({ name, servings, cookedWeightG, split, notes, ingredients }: Recipe): RecipeInput {
   return {
     name,
     servings,
     cookedWeightG,
+    split,
     notes,
-    ingredients: ingredients.map(({ foodId, ingredientRecipeId, amount, unit, snapshot }) => ({
-      ...(ingredientRecipeId ? { ingredientRecipeId } : { foodId, kept: snapshot }),
+    ingredients: ingredients.map(({ foodId, recipeId, amount, unit, snapshot }) => ({
+      ...(recipeId ? { recipeId } : { foodId, kept: snapshot }),
       amount,
       unit,
     })),

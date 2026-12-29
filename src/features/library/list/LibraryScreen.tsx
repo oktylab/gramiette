@@ -1,93 +1,62 @@
 'use client'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { type ReactElement, useEffect, useState } from 'react'
-import { SearchField } from '@/components/food'
-import { Header, Segmented } from '@/components/ui'
-import { FindSheet, StackList } from '@/features/supplements'
+import { type ReactElement, useState } from 'react'
+import { type Item, SearchField, type SheetFood, sheetFoodFromFood } from '@/components/food'
+import { Header, Menu, Sheet } from '@/components/ui'
+import { FoodSheet } from '@/features/food'
 import { useApp } from '@/page/app/useApp'
-import { useWide } from '@/page/app/useWide'
-import { setAddress } from '@/page/gestures/address'
-import { openThings } from '@/page/gestures/openThings'
+import { localISO } from '@/page/format/days'
+import { usePane } from '@/page/gestures/usePane'
 import { useStoredChoice } from '@/page/storage/useStoredChoice'
-import { type Chosen, pageOf } from './chosen'
-import { ChosenPane } from './ChosenPane'
-import { FoodsView } from './FoodsView'
-import { MealsView } from './MealsView'
+import { mealAt } from '@/rules/meals/mealTimes'
+import { DeletedFoods } from './DeletedFoods'
+import { ORDERS } from './ownItems'
+import { OwnList } from './OwnList'
+import { RecipePane } from './RecipePane'
 
-const VIEWS = ['foods', 'meals', 'supplements'] as const
-type View = (typeof VIEWS)[number]
-
-// The field finds only what is kept here; any other food is found where it is added.
-const FIND = { foods: 'library.findMine', meals: 'library.findMeal', supplements: 'library.findSupplement' } as const
-
+// What the person made. Any other food is found where food is added.
 export function LibraryScreen(): ReactElement {
-  const { t } = useApp()
-  const router = useRouter()
-  const isWide = useWide()
-  const asked = useSearchParams().get('view')
-  const [kept, keep] = useStoredChoice('app-library-view', VIEWS, 'foods')
-  const view = VIEWS.find((name) => name === asked) ?? kept
+  const { t, user } = useApp()
   const [query, setQuery] = useState('')
-  const [chosen, setChosen] = useState<Chosen | null>(null)
-  const [isFinding, setFinding] = useState(false)
-  const inPane = isWide ? chosen : null
-  const isPaneOpen = !!inPane
-  const chosenId = inPane?.id ?? null
-  // Back empties the pane before it leaves the page.
-  useEffect(() => (isPaneOpen ? openThings.add(() => setChosen(null)) : undefined), [isPaneOpen])
+  const [order, setOrder] = useStoredChoice('app-library-order', ORDERS, 'new')
+  const [food, setFood] = useState<SheetFood | null>(null)
+  const [showsDeleted, setShowsDeleted] = useState(false)
+  const pane = usePane((id) => `/recipes/${id}`)
 
-  // In the address, so Back returns to it.
-  function show(next: View): void {
-    keep(next)
-    setChosen(null)
-    setQuery('')
-    setAddress(`/library?view=${next}`)
-  }
-  function open(next: Chosen): void {
-    if (isWide) setChosen(next)
-    else router.push(pageOf(next))
-  }
-  function openSupplement(id: string): void {
-    setFinding(false)
-    open({ kind: 'supplement', id })
-  }
-  function forget(id: string): void {
-    if (id === chosenId) setChosen(null)
-  }
-
+  const open = (item: Item): void =>
+    item.kind === 'recipe' ? pane.open(item.recipe.id) : setFood(sheetFoodFromFood(item.food))
+  const menu = [
+    ...ORDERS.map((name) => ({
+      label: t(`library.order.${name}`),
+      checked: name === order,
+      onClick: () => setOrder(name),
+    })),
+    'line' as const,
+    { label: t('library.deleted'), icon: 'trash', onClick: () => setShowsDeleted(true) },
+  ]
   return (
     <>
-      <Header title={t('library.title')} />
-      <div className={inPane ? 'lib-split' : undefined}>
+      <Header title={t('library.title')} right={<Menu items={menu} label={t('common.more')} className="iconbtn" />} />
+      <div className={pane.id ? 'lib-split' : undefined}>
         <div className="min-w-0">
-          <SearchField still value={query} onChange={setQuery} placeholder={t(FIND[view])} />
-          <div className="lib-seg">
-            <Segmented
-              value={view}
-              onChange={show}
-              label={t('library.title')}
-              options={VIEWS.map((value) => ({ value, label: t(`library.view.${value}`) }))}
-            />
-          </div>
-          {view === 'foods' && <FoodsView query={query} />}
-          {view === 'meals' && <MealsView query={query} chosenId={chosenId} onOpen={open} onGone={forget} />}
-          {view === 'supplements' && (
-            <StackList
-              q={query}
-              chosen={chosenId}
-              onOpen={openSupplement}
-              onGone={forget}
-              onFind={() => setFinding(true)}
-            />
-          )}
+          <SearchField still value={query} onChange={setQuery} placeholder={t('library.find')} />
+          <OwnList query={query} order={order} chosenId={pane.id} onOpen={open} />
         </div>
-        {inPane && (
+        {pane.id && (
           <div className="lib-pane">
-            <ChosenPane key={inPane.id} chosen={inPane} onGone={() => setChosen(null)} />
+            <RecipePane key={pane.id} id={pane.id} onGone={pane.close} />
           </div>
         )}
       </div>
-      <FindSheet open={isFinding} onClose={() => setFinding(false)} onPick={openSupplement} />
+      <FoodSheet
+        open={!!food}
+        onClose={() => setFood(null)}
+        food={food}
+        date={localISO()}
+        meal={mealAt(user.settings)}
+      />
+      <Sheet open={showsDeleted} onClose={() => setShowsDeleted(false)} title={t('library.deleted')}>
+        <DeletedFoods />
+      </Sheet>
     </>
   )
 }

@@ -8,7 +8,7 @@ import { kcalToKj, VOLUME_UNITS } from '@/domain/units'
 import { translator } from '@/i18n'
 import { intlLocale } from '@/i18n/locales'
 import type { Profile } from '@/models/profiles'
-import { WeightRepository } from '@/repositories/body/WeightRepository'
+import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
 import { IntakeRepository } from '@/repositories/supplements/IntakeRepository'
 import { dayOf } from '@/domain/days'
@@ -24,7 +24,7 @@ import { StackService } from '@/services/supplements/StackService'
 export class ReminderService extends Service {
   private readonly diary = this.scope.use(DiaryStatisticsRepository)
   private readonly intakes = this.scope.use(IntakeRepository)
-  private readonly weights = this.scope.use(WeightRepository)
+  private readonly readings = this.scope.use(ReadingRepository)
   private readonly targets = this.scope.use(TargetService)
   private readonly stack = this.scope.use(StackService)
 
@@ -49,7 +49,7 @@ export class ReminderService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async dayStates(user: Profile, from: string): Promise<ReminderState['day']> {
     const entries = await this.diary.lightWithLabels(user.id, from, this.lastDay)
-    const weights = await this.weights.list(user.id, from, this.lastDay)
+    const weights = await this.readings.list(user.id, ['weight'], { from, to: this.lastDay })
     const intakes = await this.intakes.list(user.id, from, this.lastDay)
     const targetOn = await this.targets.resolver(user)
     const byDate = Map.groupBy(entries, ({ date }) => date)

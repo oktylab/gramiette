@@ -17,7 +17,7 @@ type Online = FoodSearch['online']
 interface Options {
   /** text to start with */
   initial?: string
-  /** false leaves out recipes and saved meals */
+  /** false leaves out recipes */
   own?: boolean
   filters?: Partial<FoodFilters>
 }

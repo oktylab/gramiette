@@ -29,7 +29,7 @@ export function LabelRowSheet({ row, compounds, onChange, onRemove, onClose }: L
     <div className="flex items-center">
       <Info title={t('supplements.amountIs')}>{t('supplements.amountIs.info')}</Info>
       <Menu
-        label={t('supplements.more')}
+        label={t('common.more')}
         items={[{ label: t('supplements.removeRow'), icon: 'trash', danger: true, onClick: onRemove }]}
       />
     </div>

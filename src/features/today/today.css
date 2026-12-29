@@ -215,6 +215,11 @@
   font-size: 0.75rem;
   color: var(--label-3);
 }
+/* large text: the time goes under the name, not out of the card */
+.meal-n:has(> small) {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
 .meal-n small {
   font-size: 0.875rem;
   font-weight: 450;

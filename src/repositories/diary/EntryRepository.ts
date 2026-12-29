@@ -1,6 +1,7 @@
 import { and, eq, gt, inArray, isNull, max, type SQL, sql } from 'drizzle-orm'
 import type { AnyPgColumn } from 'drizzle-orm/pg-core'
 import { Repository } from '@/core/Repository'
+import type { RecipeLink } from '@/domain/recipes'
 import { rowOf, rowsOf } from '@/models/conditions'
 import { diaryEntries, type DiaryEntry, type NewDiaryEntry } from '@/models/diaryEntries'
 
@@ -43,9 +44,10 @@ export class EntryRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async idsOfSavedMeal(userId: string, savedMealId: string): Promise<string[]> {
-    const from = and(rowsOf(userId, diaryEntries), eq(diaryEntries.savedMealId, savedMealId))
-    const rows = await this.db.select({ id: diaryEntries.id }).from(diaryEntries).where(from)
+  // The entries that were this recipe, or a part of it.
+  async idsOf(userId: string, link: RecipeLink, recipeId: string): Promise<string[]> {
+    const linked = and(rowsOf(userId, diaryEntries), eq(diaryEntries[link], recipeId))
+    const rows = await this.db.select({ id: diaryEntries.id }).from(diaryEntries).where(linked)
     return rows.map(({ id }) => id)
   }
 
@@ -94,16 +96,19 @@ export class EntryRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async setSavedMeal(userId: string, ids: string[], savedMealId: string): Promise<void> {
-    await this.db.update(diaryEntries).set({ savedMealId }).where(this.among(userId, ids))
+  async setPartOf(userId: string, ids: string[], recipeId: string): Promise<void> {
+    await this.db.update(diaryEntries).set({ partOf: recipeId }).where(this.among(userId, ids))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Entries that became another saved meal in the meantime stay with that one.
-  async returnToSavedMeal(userId: string, ids: string[], savedMealId: string): Promise<void> {
-    const loose = and(this.among(userId, ids), isNull(diaryEntries.savedMealId))
-    await this.db.update(diaryEntries).set({ savedMealId }).where(loose)
+  // Entries that belong to another recipe by now stay with that one.
+  async linkAgain(userId: string, link: RecipeLink, ids: string[], recipeId: string): Promise<void> {
+    const loose = and(this.among(userId, ids), isNull(diaryEntries[link]))
+    await this.db
+      .update(diaryEntries)
+      .set({ [link]: recipeId })
+      .where(loose)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

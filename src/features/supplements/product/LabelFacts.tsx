@@ -29,9 +29,9 @@ export function LabelFacts({ lines, servings, date }: LabelFactsProps): ReactEle
   )
   return (
     <div className="sect-b">
-      {lines.map((line) => (
+      {lines.map((line, index) => (
         <Row
-          key={line.id}
+          key={index}
           title={line === firstForm ? explained(line.name) : <span className="clamp">{line.name}</span>}
           subtitle={lineFact(line, servings, needs, { t, fmt })}
           value={

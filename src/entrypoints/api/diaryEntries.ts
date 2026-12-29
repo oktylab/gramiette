@@ -1,7 +1,7 @@
 import { DONE } from '@/contracts/common'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { EntryService } from '@/services/diary/EntryService'
-import { UnpackService } from '@/services/diary/UnpackService'
+import { RecipeEntryService } from '@/services/diary/RecipeEntryService'
 import { routes } from './routes'
 
 export default routes(diaryEntries, {
@@ -26,9 +26,9 @@ export default routes(diaryEntries, {
     entries: await scope.use(EntryService).copy(user, body),
   }),
 
-  unpack: ({ scope, user, params }) => scope.use(UnpackService).unpack(user.id, params.id),
+  unpack: ({ scope, user, params }) => scope.use(RecipeEntryService).unpack(user.id, params.id),
 
   pack: async ({ scope, user, body }) => ({
-    entry: await scope.use(UnpackService).pack(user.id, body),
+    entry: await scope.use(RecipeEntryService).pack(user.id, body),
   }),
 })

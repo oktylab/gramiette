@@ -25,7 +25,6 @@ import recentSearches from './recentSearches'
 import recipes from './recipes'
 import reminders from './reminders'
 import rings from './rings'
-import savedMeals from './savedMeals'
 import servings from './servings'
 import sources from './sources'
 import stack from './stack'
@@ -35,4 +34,4 @@ import supplements from './supplements'
 import targets from './targets'
 import type { RouteGroup } from './routes'
 
-export const GROUPS: RouteGroup[] = [barcodes, bodyWeights, breaks, checkIns, dataFiles, days, diary, diaryEntries, energy, favourites, foodUpdates, foods, goals, habits, healthReadings, history, intakes, measurements, nutrients, photos, products, profile, recentSearches, recipes, reminders, rings, savedMeals, servings, sources, stack, supplementGuide, supplementLabels, supplements, targets]
+export const GROUPS: RouteGroup[] = [barcodes, bodyWeights, breaks, checkIns, dataFiles, days, diary, diaryEntries, energy, favourites, foodUpdates, foods, goals, habits, healthReadings, history, intakes, measurements, nutrients, photos, products, profile, recentSearches, recipes, reminders, rings, servings, sources, stack, supplementGuide, supplementLabels, supplements, targets]

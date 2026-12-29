@@ -1,36 +1,30 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { bodyWeights } from '@/contracts/bodyWeights'
-import { dataFiles, ExportFile } from '@/contracts/dataFiles'
+import { dataFiles, ExportFile, FirstExportFile } from '@/contracts/dataFiles'
 import { diary } from '@/contracts/diary'
 import { energy } from '@/contracts/energy'
 import { goals } from '@/contracts/goals'
 import { profile } from '@/contracts/profile'
+import { recentSearches } from '@/contracts/recentSearches'
 import { recipes } from '@/contracts/recipes'
 import { rings } from '@/contracts/rings'
 import { stack } from '@/contracts/stack'
-import { fillDiary, type Made } from '../../builders/fullDiary'
-import { record } from '../../builders/foods'
+import fileOf1 from '../../stubs/older/file-1.0.0.json'
+import { PHONE_1_0_0 } from '../../support/olderPhone'
 import { openApp } from '../../support/openApp'
-import { stored } from '../../support/person'
 
 const DATE = '2026-12-07'
 const day = { params: { date: DATE } }
 const AT = `${DATE}T08:00:00Z`
 const id = (n: number): string => `00000000-0000-4000-8000-00000000000${n}`
 
-// Files that people saved with earlier versions. Each has less than one of today, or parts that are gone since.
+// Files of version 1, as 1.0.0 wrote them. Those of the versions before it had less, or parts that are gone since.
 describe('a file with the data from an earlier version', () => {
   const app = openApp()
-  let file: ExportFile
-  let made: Made
+  const file = FirstExportFile.parse(fileOf1)
+  const { made } = PHONE_1_0_0
 
-  beforeEach(async () => {
-    await stored(record({ sourceId: '1', name: 'Oats' }))
-    made = await fillDiary(app)
-    file = ExportFile.parse(JSON.parse((await app.file(dataFiles.export, {})).text))
-    await app.ask(profile.erase, {})
-  })
   const takeIn = (then: object): Promise<unknown> => app.ask(dataFiles.import, { body: { ...file, ...then } })
 
   it('that knew no factor for the activity', async () => {
@@ -52,17 +46,19 @@ describe('a file with the data from an earlier version', () => {
       createdAt: '2026-12-01T12:00:00Z',
     }))
     await takeIn({ userSupplements: older })
-    const [line] = (await app.ask(stack.list, { query: { date: DATE } })).items
+    const { items } = await app.ask(stack.list, { query: { date: DATE } })
+    const line = items.find(({ supplement }) => supplement.name === 'Zinc')
     expect(line).toMatchObject({ schedule: { times: ['08:00'] }, active: true, past: [] })
     await app.ask(stack.update, { params: { id: line?.id ?? '' }, body: { active: false } })
     const { days } = await app.ask(rings.list, { query: { from: DATE, to: DATE } })
-    expect(days[0]?.targets.supplements).toBe(1)
+    // the zinc of every day, and the fish oil of Mondays
+    expect(days[0]?.targets.supplements).toBe(2)
   })
 
   it('that had the AI, imports, plans and fasting', async () => {
-    const entries = file.diaryEntries.map((entry, i) => ({
+    const entries = file.diaryEntries.map((entry) => ({
       ...entry,
-      sourceKind: i === 0 ? 'ai_photo' : 'import',
+      sourceKind: entry.name === 'My bread' ? 'ai_photo' : 'import',
       importId: id(4),
       aiAnalysisId: id(5),
     }))
@@ -90,8 +86,8 @@ describe('a file with the data from an earlier version', () => {
     for (const gone of ['aiPhotoConsent', 'planDays', 'fasting']) expect(user.settings).not.toHaveProperty(gone)
     const { meals, totals } = await app.ask(diary.day, day)
     const kinds = meals.flatMap(({ entries: eaten }) => eaten.map(({ sourceKind }) => sourceKind))
-    expect(kinds.sort()).toEqual(['ai_photo', 'import', 'import'])
-    expect(totals.food.count).toBe(3)
+    expect(kinds.sort()).toEqual(['ai_photo', 'import', 'import', 'import', 'import', 'import'])
+    expect(totals.food.count).toBe(6)
     const { items } = await app.ask(bodyWeights.list, { query: { from: DATE, to: DATE } })
     expect(items.map(({ weightKg }) => weightKg)).toEqual([63.4])
     // and what reads the settings and the entries has an answer
@@ -99,12 +95,35 @@ describe('a file with the data from an earlier version', () => {
   })
 
   it('whose recipes knew no recipes in them', async () => {
-    const { recipeIngredients = [] } = file
+    const { recipeIngredients } = file
     await takeIn({ recipeIngredients: recipeIngredients.map(({ ingredientRecipeId: _unknown, ...line }) => line) })
     const { recipe } = await app.ask(recipes.get, { params: { id: made.recipe } })
-    expect(recipe.ingredients.map(({ amount, ingredientRecipeId }) => [amount, ingredientRecipeId])).toEqual([
+    expect(recipe.ingredients.map(({ amount, recipeId }) => [amount, recipeId])).toEqual([
       [200, null],
       [50, null],
     ])
+  })
+
+  it('comes in whole, with every answer as 1.0.0 gave it', async () => {
+    const { imported, ignored } = await app.ask(dataFiles.import, { body: fileOf1 })
+    expect(ignored).toEqual([])
+    expect(imported).toMatchObject({
+      recipes: file.recipes.length + file.savedMeals.length,
+      bodyReadings: file.bodyWeights.length + file.bodyMeasurements.length,
+      diaryEntries: file.diaryEntries.length,
+    })
+    const mornings = (await app.ask(recipes.list, {})).items.find(({ name }) => name === 'Mornings')
+    expect(mornings).toMatchObject({ split: true, servings: 1 })
+    expect((await app.ask(recentSearches.list, {})).items).toEqual(['oats', 'milk'])
+  })
+
+  it('is the same data once it was written again', async () => {
+    await app.ask(dataFiles.import, { body: fileOf1 })
+    const again = ExportFile.parse(JSON.parse((await app.file(dataFiles.export, {})).text))
+    const before = await app.ask(recipes.list, {})
+    await app.ask(profile.erase, {})
+    await app.ask(dataFiles.import, { body: again })
+    expect(again.version).toBe(2)
+    expect(await app.ask(recipes.list, {})).toEqual(before)
   })
 })

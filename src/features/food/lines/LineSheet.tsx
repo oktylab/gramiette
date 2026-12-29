@@ -21,7 +21,7 @@ interface LineSheetProps {
 export function LineSheet({ line, date, onClose, onChange, onRemove }: LineSheetProps): ReactElement {
   const { t, user } = useApp()
   const [isFinding, setFinding] = useState(false)
-  const { food, meal, prepared } = line
+  const { food, split, prepared } = line
   const { replaceWith, weighed, weigh, missing } = useLineFood(line, onChange)
   const { nutrients = {}, flags } = lineNumbers(line) ?? {}
 
@@ -29,7 +29,7 @@ export function LineSheet({ line, date, onClose, onChange, onRemove }: LineSheet
     <Menu
       label={t('food.more')}
       items={[
-        !meal && { label: t('food.other'), icon: 'swap', onClick: () => setFinding(true) },
+        !split && { label: t('food.other'), icon: 'swap', onClick: () => setFinding(true) },
         { label: t('food.remove'), icon: 'trash', danger: true, onClick: onRemove },
       ]}
     />

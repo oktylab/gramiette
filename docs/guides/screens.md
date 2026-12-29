@@ -38,9 +38,9 @@ Everything comes from the index, `@/components/ui`, one part per file. Header, D
 | explain a setting | in the sheet that changes it, or behind the `Info` of a switch. Under a row stands only what is wrong with it |
 | save a form | the button is there once something changed |
 | look through | the answer first (a sentence or a number), then the chart or list behind it |
-| delete | the last row of the three dots, in the list and on the page, never on a form; at once, with Undo in the toast. `confirm()` only when it cannot be undone |
+| delete | the last row of the three dots of the page or sheet it opens, never on a row of a list or a form; at once, with Undo in the toast. `confirm()` only when it cannot be undone |
 | add | the round add button from anywhere, for the day that is shown; the plus on a meal or card for that place |
-| make one more | `CreateRow`, the first row over the list it goes into, naming what it makes; never a button in the title that changes with the tab |
+| make one more | `CreateRow`, the first row over the list it goes into, naming what it makes, or `CreateMenu` where the list holds more than one kind; never a button in the title that changes with the tab |
 | find a food | three lists, never mixed: Foods, Products, Mine. Typing is enough: no button asks a source, and each row has the small sign of its own (`SourceMark`) |
 | save | small edits save themselves; forms have one filled button, in `SheetFoot` on a sheet and in `FormFoot` on a page |
 | choose | up to 4: Segmented or Chips. More: SelectRow |

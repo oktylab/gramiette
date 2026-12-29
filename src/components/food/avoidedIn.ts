@@ -23,7 +23,7 @@ export function avoidedIn(scores: Scores, avoided: string[]): AvoidedIn | null {
   return isStated(scores) ? null : { kind: 'notStated', ids: [] }
 }
 
-// Recipes and saved meals carry none, whatever is in them.
+// Recipes carry none, whatever is in them.
 export const lacksAllergens = (item: Item): boolean => item.kind !== 'food' || !isStated(item.food.scores)
 
 // Only Open Food Facts gives allergens, and there none entered is not the same as none in it.

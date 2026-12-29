@@ -2,7 +2,7 @@ import type { History } from '@/contracts/history'
 import { Service } from '@/core/Service'
 import { eachDate, monthOf, weekOf } from '@/domain/days'
 import type { Profile } from '@/models/profiles'
-import { WeightRepository } from '@/repositories/body/WeightRepository'
+import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
 import { GoalRepository } from '@/repositories/energy/GoalRepository'
 import { IntakeRepository } from '@/repositories/supplements/IntakeRepository'
@@ -19,7 +19,7 @@ export class HistoryService extends Service {
   private readonly goals = this.scope.use(GoalRepository)
   private readonly intakes = this.scope.use(IntakeRepository)
   private readonly targets = this.scope.use(TargetService)
-  private readonly weights = this.scope.use(WeightRepository)
+  private readonly readings = this.scope.use(ReadingRepository)
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -28,7 +28,7 @@ export class HistoryService extends Service {
       this.diary.lightWithLabels(user.id, from, to),
       this.intakes.list(user.id, from, to),
       this.targets.resolver(user),
-      this.weights.list(user.id, from, to),
+      this.readings.list(user.id, ['weight'], { from, to }),
       this.goals.open(user.id),
     ])
     const entriesOn = Map.groupBy(entries, ({ date }) => date)
@@ -44,7 +44,7 @@ export class HistoryService extends Service {
       months: averagesBy(monthOf, days),
       consistency: consistency(days),
       supplements: takenByIngredient(intakes),
-      bodyWeights: weights.map(({ date, weightKg }) => ({ date, weightKg })),
+      bodyWeights: weights.map(({ date, value }) => ({ date, weightKg: value })),
       weightGoalKg: goal?.targetKg ?? null,
     }
   }

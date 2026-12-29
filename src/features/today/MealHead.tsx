@@ -19,7 +19,7 @@ export function MealHead({ date, meal, goal, onOpen }: Props): ReactElement {
   const ofGoal = (v: string): string => (goal === null ? v : t('today.vOf', { v, goal: fmt.energyNum(goal) }))
   const menu = [
     { icon: 'calendar', label: t('today.meal.copyTo'), onClick: () => onOpen({ is: 'copyMeal', meal }) },
-    { icon: 'bookmark', label: t('today.meal.save'), onClick: () => onOpen({ is: 'saveMeal', meal }) },
+    { icon: 'bowl', label: t('today.meal.save'), onClick: () => onOpen({ is: 'saveMeal', meal }) },
   ]
   return (
     <div className="meal-h">

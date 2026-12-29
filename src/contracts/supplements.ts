@@ -22,12 +22,7 @@ export const LabelRow = z.object({
   elementalSource: z.enum(ELEMENTAL_SOURCES).nullable(),
 })
 
-const Ingredient = z.object({
-  ...LabelRow.shape,
-  id: z.guid(),
-  position: z.number(),
-  notes: z.string().nullable(),
-})
+export const SupplementIngredient = z.object({ ...LabelRow.shape, notes: z.string().nullable() })
 
 export const Label = z.object({
   id: z.guid(),
@@ -51,7 +46,7 @@ export const Label = z.object({
   updatedAt: z.iso.datetime(),
 })
 
-export const Supplement = z.object({ ...Label.shape, ingredients: z.array(Ingredient) })
+export const Supplement = z.object({ ...Label.shape, ingredients: z.array(SupplementIngredient) })
 export type Supplement = z.infer<typeof Supplement>
 
 export const SupplementQuery = z.object({ ...pagesOf(200), category: text(40).optional() })
@@ -100,8 +95,7 @@ export type Compound = z.infer<typeof Compound>
 
 // What deleting a product answers, and what brings it back.
 export const DeletedSupplement = z.object({
-  supplement: z.object({ ...Label.shape, id: z.uuid(), searchText: z.string() }),
-  ingredients: z.array(z.object({ ...Ingredient.shape, id: z.uuid(), supplementId: z.guid() })),
+  supplement: z.object({ ...Supplement.shape, id: z.uuid(), searchText: z.string() }),
   stack: z.object({ ...StackLine.shape, id: z.uuid() }).nullable(),
   /** what was taken of it */
   intakeIds: z.array(z.uuid()),

@@ -11,7 +11,7 @@ import { CAUTION_LEVELS } from '@/domain/supplementGuide'
 import { translator } from '@/i18n'
 import { intlLocale, isLocale } from '@/i18n/locales'
 import type { Profile } from '@/models/profiles'
-import { WeightRepository } from '@/repositories/body/WeightRepository'
+import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { ceilingFor } from '@/rules/nutrients/ceiling'
 import { referencePerson } from '@/rules/nutrients/referencePerson'
 import { supplementContribution } from '@/rules/supplements/contribution'
@@ -30,7 +30,7 @@ export class SupplementAdviceService extends Service {
   private readonly supplements = this.scope.use(SupplementService)
   private readonly stack = this.scope.use(StackService)
   private readonly diary = this.scope.use(DiaryService)
-  private readonly weights = this.scope.use(WeightRepository)
+  private readonly readings = this.scope.use(ReadingRepository)
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -66,7 +66,7 @@ export class SupplementAdviceService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Who the doses and limits are for, on that day.
   private async personOn(user: Profile, date: string): Promise<GuidePerson> {
-    const weightKg = (await this.weights.latest(user.id, date))?.kg ?? null
+    const weightKg = (await this.readings.latestWeight(user.id, date))?.kg ?? null
     const person = { ...referencePerson(user, yearOf(date)), weightKg }
     const system = user.settings.nutrientSystem
     return {

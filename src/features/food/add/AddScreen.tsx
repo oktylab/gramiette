@@ -2,7 +2,7 @@
 import { useSearchParams } from 'next/navigation'
 import { type ReactElement, useRef, useState } from 'react'
 import { useFoodSearch, useItems } from '@/components/food'
-import { MealSheet } from '@/features/food/lines/MealSheet'
+import { SplitSheet } from '@/features/food/lines/SplitSheet'
 import { Tray } from '@/features/food/lines/Tray'
 import { FoodSheet } from '@/features/food/sheet/FoodSheet'
 import { useWhere } from '@/features/food/useWhere'
@@ -26,7 +26,7 @@ export function AddScreen(): ReactElement {
   const items = useItems()
   const choosing = useChoosing(items)
   const settings = useAddSettings()
-  const { food, meal, foundBy, open, close } = useOpened(items)
+  const { food, split, foundBy, open, close } = useOpened(items)
   const field = useRef<HTMLInputElement>(null)
   const [isSearching, setSearching] = useState(false)
   const [isQuick, setQuick] = useState(false)
@@ -64,7 +64,7 @@ export function AddScreen(): ReactElement {
       </div>
       {choosing.isOn && <Tray list={choosing.list} at={at} onDone={choosing.stop} />}
       {!isWide && <FoodSheet open={!!food} placed {...form} />}
-      <MealSheet meal={meal} at={at} onClose={close} />
+      <SplitSheet recipe={split} at={at} onClose={close} />
       <QuickSheet open={isQuick} onClose={() => setQuick(false)} at={at} name={search.text} />
     </>
   )

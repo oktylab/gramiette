@@ -2,7 +2,7 @@
 import { type ReactElement, useState } from 'react'
 import { Field, Sheet, SheetFoot } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
-import { savedMeals } from '@/contracts/savedMeals'
+import { recipes } from '@/contracts/recipes'
 import { ask } from '@/page/api/ask'
 import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
@@ -12,8 +12,6 @@ interface Props {
   meal: Meal
   onClose: () => void
 }
-
-// The contract takes no longer one.
 
 export function SaveMealSheet({ meal, onClose }: Props): ReactElement {
   const { t } = useApp()
@@ -25,8 +23,8 @@ export function SaveMealSheet({ meal, onClose }: Props): ReactElement {
     const called = name.trim() || meal.name
     const body = { name: called, entryIds: meal.entries.map(({ id }) => id) }
     const isSaved = await change({
-      changed: savedMeals,
-      work: () => ask(savedMeals.save, { body }),
+      changed: recipes,
+      work: () => ask(recipes.saveEaten, { body }),
       done: t('today.saved'),
       about: called,
     })
@@ -41,7 +39,7 @@ export function SaveMealSheet({ meal, onClose }: Props): ReactElement {
             id={id}
             className="field"
             value={name}
-            maxLength={LETTERS.savedMeal}
+            maxLength={LETTERS.recipeName}
             placeholder={meal.name}
             onChange={(e) => setName(e.target.value)}
           />

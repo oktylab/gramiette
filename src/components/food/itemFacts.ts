@@ -35,25 +35,21 @@ interface Reader {
   own?: OwnPortions
 }
 
+export const foodCount = (n: number, t: T): string => t(n === 1 ? 'food.oneFood' : 'food.nFoods', { n })
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function itemFacts(item: Item, reader: Reader): ItemFacts {
   if (item.kind === 'food') return foodFacts(item.food, reader)
   const { t } = reader
-  if (item.kind === 'recipe') {
-    const { name, nutrition } = item.recipe
-    const portion = { amount: 1, unit: 'serving:portion' }
-    return {
-      name,
-      sub: `1 ${t('food.portion')}`,
-      ...energyOf(nutrition.perServing, nutrition.flags),
-      guess: false,
-      portion,
-    }
+  const { name, nutrition, split, ingredients } = item.recipe
+  return {
+    name,
+    sub: split ? foodCount(ingredients.length, t) : `1 ${t('food.portion')}`,
+    ...energyOf(nutrition.perServing, nutrition.flags),
+    guess: false,
+    portion: { amount: 1, unit: 'serving:portion' },
   }
-  const { name, items, totals } = item.meal
-  const sub = t(items.length === 1 ? 'food.oneFood' : 'food.nFoods', { n: items.length })
-  return { name, sub, ...energyOf(totals.totals, totals.flags), guess: false, portion: null }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

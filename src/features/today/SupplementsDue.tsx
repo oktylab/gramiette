@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import type { ReactElement } from 'react'
+import { Icon } from '@/components/ui'
 import type { StackItem } from '@/contracts/stack'
 import { useAtOnce } from '@/page/api/useAtOnce'
 import { useApp } from '@/page/app/useApp'
@@ -36,9 +38,10 @@ export function SupplementsDue({ date, items }: Props): ReactElement | null {
         return (
           <div key={time} className="meal">
             <div className="meal-h">
-              <span className="meal-n">
+              <Link className="meal-n" href="/supplements">
                 {t('today.supplements')} <small className="num">{time}</small>
-              </span>
+                <Icon name="chevronRight" />
+              </Link>
               {open.length > 1 && (
                 <button type="button" className="btn xs" onClick={() => takeAll(time, open)}>
                   {t('today.takeAll')}

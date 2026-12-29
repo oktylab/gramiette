@@ -25,7 +25,7 @@ export const entryOf = (over: Partial<Entry> = {}): Entry => ({
   snapshot: snapshotOf(),
   estimated: false,
   note: null,
-  savedMealId: null,
+  partOf: null,
   createdAt: AT,
   updatedAt: AT,
   ...over,

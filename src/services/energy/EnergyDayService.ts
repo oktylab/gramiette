@@ -1,8 +1,8 @@
 import type { EnergyConfig } from '@/config/settings/energy'
 import { Service } from '@/core/Service'
+import { MEASURE_KINDS } from '@/domain/body'
 import { addDays } from '@/domain/days'
-import { MeasurementRepository } from '@/repositories/body/MeasurementRepository'
-import { WeightRepository } from '@/repositories/body/WeightRepository'
+import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DayRepository } from '@/repositories/days/DayRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
 import { IntakeRepository } from '@/repositories/supplements/IntakeRepository'
@@ -15,8 +15,7 @@ export class EnergyDayService extends Service {
   private readonly days = this.scope.use(DayRepository)
   private readonly diary = this.scope.use(DiaryStatisticsRepository)
   private readonly intakes = this.scope.use(IntakeRepository)
-  private readonly measurements = this.scope.use(MeasurementRepository)
-  private readonly weights = this.scope.use(WeightRepository)
+  private readonly readings = this.scope.use(ReadingRepository)
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -27,15 +26,16 @@ export class EnergyDayService extends Service {
     cfg: EnergyConfig,
   ): Promise<EnergyData> {
     const from = addDays(today, -HISTORY_DAYS)
-    const [food, doses, said, weights, tape, creatine] = await Promise.all([
+    const [food, doses, said, weighed, tape, creatine] = await Promise.all([
       this.diary.energyByDay(userId, from, today),
       this.intakes.energyByDay(userId, from, today),
       this.days.list(userId, from, today),
-      this.weights.list(userId, from, today),
-      this.measurements.list(userId, '0001-01-01', today),
+      this.readings.list(userId, ['weight'], { from, to: today }),
+      this.readings.list(userId, MEASURE_KINDS, { from: '0001-01-01', to: today }),
       this.intakes.creatineDays(userId, today),
     ])
     const eaten = withDoses(food, doses)
+    const weights = weighed.map(({ date, value }) => ({ date, weightKg: value }))
     return energyData({ eaten, said, weights, tape, creatine }, today, targetOn, cfg)
   }
 }

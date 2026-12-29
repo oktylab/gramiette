@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 import type { FoodTableId } from '@/config/foodSources'
 import { diary } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
-import { savedMeals } from '@/contracts/savedMeals'
 import { favourites } from '@/contracts/favourites'
 import { foods as foodEndpoints } from '@/contracts/foods'
 import { recipes } from '@/contracts/recipes'
@@ -126,18 +125,18 @@ describe('CatalogueService', () => {
       const bowl = { foodId: await idOf('weighed'), label: 'my bowl', quantity: 240, unit: 'g' } as const
       await app.ask(servings.save, { body: bowl })
       const ingredients = [{ foodId: await idOf('cooked'), amount: 50, unit: 'g' }]
-      await app.ask(recipes.create, { body: { name: 'Soup', servings: 2, ingredients } })
+      await app.ask(recipes.save, { body: { name: 'Soup', servings: 2, ingredients } })
       // a saved meal alone points to this one: its entry goes again
       const entry = await eaten(await idOf('saved'))
-      const { meal } = await app.ask(savedMeals.save, { body: { name: 'Usual', entryIds: [entry.id] } })
+      const { recipe: usual } = await app.ask(recipes.saveEaten, { body: { name: 'Usual', entryIds: [entry.id] } })
       await app.ask(diaryEntries.remove, { params: { id: entry.id } })
       installed({ usda: ['2', usda('stays')] })
       await update()
 
       expect(await names()).toEqual(['cooked', 'logged', 'saved', 'starred', 'stays', 'weighed'])
       expect((await app.ask(servings.list, {})).items).toHaveLength(1)
-      const { entries } = await app.ask(savedMeals.log, {
-        params: { id: meal.id },
+      const { entries } = await app.ask(recipes.logFoods, {
+        params: { id: usual.id },
         body: { date: '2026-12-02', mealSlot: 'dinner' },
       })
       expect(entries[0]?.foodId).toBe(await idOf('saved'))

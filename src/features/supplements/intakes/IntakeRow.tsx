@@ -24,7 +24,7 @@ export function IntakeRow({ intake, onRepeat, onDelete }: IntakeRowProps): React
     <Row title={relDay(date, t, fmt.date)} subtitle={facts.join(', ')}>
       <Menu
         className="iconbtn bare !-me-2.5"
-        label={t('supplements.more')}
+        label={t('common.more')}
         items={[
           supplementId !== null && { label: t('supplements.again'), icon: 'check', onClick: onRepeat },
           { label: t('common.delete'), icon: 'trash', danger: true, onClick: onDelete },

@@ -1,15 +1,17 @@
-import type { IngredientInput, ListedRecipe, Recipe, RecipeInput } from '@/contracts/recipes'
+import type { DeletedRecipe, IngredientInput, ListedRecipe, Recipe, RecipeInput } from '@/contracts/recipes'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
+import type { LastUse } from '@/domain/entries'
 import type { FoodSnapshot } from '@/domain/food'
-import type { NewRecipeIngredient, RecipeIngredientRow } from '@/models/recipeIngredients'
-import type { NewRecipe, RecipeRow } from '@/models/recipes'
+import type { Ingredient, RecipeUse } from '@/domain/recipes'
+import type { RecipeRow } from '@/models/recipes'
+import { EntryRepository } from '@/repositories/diary/EntryRepository'
 import { HabitRepository } from '@/repositories/diary/HabitRepository'
 import { RecipeRepository } from '@/repositories/recipes/RecipeRepository'
 import { snapshotOfFood } from '@/rules/foods/snapshot'
 import { recipeNutrition } from '@/rules/meals/recipeNutrition'
 import { recipeSnapshot } from '@/rules/meals/recipeSnapshot'
-import { reaches, upwards } from '@/rules/meals/recipeTree'
+import { reaches, upwards, usesIn } from '@/rules/meals/recipeTree'
 import { refit } from '@/rules/meals/refit'
 import { resolveToBasis } from '@/rules/nutrients/toBasis'
 import { FoodService } from '@/services/foods/FoodService'
@@ -20,6 +22,7 @@ import { FoodService } from '@/services/foods/FoodService'
 // of a recipe follows that recipe, up through all recipes above it; diary entries keep theirs.
 export class RecipeService extends Service {
   private readonly recipes = this.scope.use(RecipeRepository)
+  private readonly entries = this.scope.use(EntryRepository)
   private readonly foods = this.scope.use(FoodService)
   private readonly habits = this.scope.use(HabitRepository)
 
@@ -28,30 +31,27 @@ export class RecipeService extends Service {
   async list(userId: string): Promise<ListedRecipe[]> {
     const rows = await this.recipes.list(userId)
     const ids = rows.map(({ id }) => id)
-    const lines = Map.groupBy(await this.recipes.lines(ids), ({ recipeId }) => recipeId)
-    const lastUses = await this.habits.lastUses(userId, 'recipe', ids)
+    const there = new Set(ids)
+    const asOne = await this.habits.lastUses(userId, 'recipe', ids)
+    const inParts = await this.habits.lastUses(userId, 'partOf', ids)
     return rows.map((row) => ({
-      ...this.toRecipe(row, lines.get(row.id) ?? []),
-      last: lastUses.get(row.id) ?? null,
+      ...this.toRecipe(row, there),
+      last: this.later(asOne.get(row.id), inParts.get(row.id)),
     }))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async get(userId: string, id: string): Promise<Recipe> {
-    return this.toRecipe(await this.row(userId, id), await this.recipes.lines([id]))
+    return this.toRecipe(await this.row(userId, id), await this.recipes.ids(userId))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // `usedIn`: when it brings a deleted recipe back, the ingredients that were it.
-  create(userId: string, input: RecipeInput, usedIn: string[] = []): Promise<Recipe> {
-    return this.transaction(async (tx) => {
-      const { id } = await tx.recipes.add({ userId, ...tx.toValues(input) })
-      await tx.recipes.setLines(id, await tx.linesOf(userId, id, input.ingredients))
-      if (usedIn.length > 0) await tx.putBack(userId, id, usedIn)
-      return tx.get(userId, id)
-    })
+  async save(userId: string, input: RecipeInput): Promise<Recipe> {
+    const ingredients = await this.ingredientsOf(userId, input.ingredients)
+    const { id } = await this.recipes.add({ userId, ...this.toValues(input), ingredients })
+    return this.get(userId, id)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -59,13 +59,9 @@ export class RecipeService extends Service {
   change(userId: string, id: string, input: RecipeInput): Promise<Recipe> {
     return this.transaction(async (tx) => {
       await tx.row(userId, id)
-      await tx.assertNoLoop(
-        userId,
-        id,
-        input.ingredients.flatMap(({ ingredientRecipeId }) => ingredientRecipeId ?? []),
-      )
-      await tx.recipes.update(userId, id, tx.toValues(input))
-      await tx.recipes.setLines(id, await tx.linesOf(userId, id, input.ingredients))
+      await tx.assertNoLoop(userId, id, input.ingredients)
+      const ingredients = await tx.ingredientsOf(userId, input.ingredients)
+      await tx.recipes.update(userId, id, { ...tx.toValues(input), ingredients })
       await tx.refreshAbove(userId, id)
       return tx.get(userId, id)
     })
@@ -73,76 +69,98 @@ export class RecipeService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Recipes with it as an ingredient keep its numbers; the answer is what create() needs to bring it back.
-  async remove(userId: string, id: string): Promise<string[]> {
-    await this.row(userId, id)
-    const lines = await this.recipes.linesUsing(id)
-    await this.recipes.remove(userId, id)
-    return lines.map((line) => line.id)
+  // Recipes with it as an ingredient keep its numbers, and its id for when it comes back.
+  remove(userId: string, id: string): Promise<DeletedRecipe> {
+    return this.transaction(async (tx) => {
+      const entryIds = await tx.entries.idsOf(userId, 'recipeId', id)
+      const partIds = await tx.entries.idsOf(userId, 'partOf', id)
+      const gone = await tx.recipes.remove(userId, id)
+      if (!gone) throw new AppError('not_found', 'recipe not found')
+      const { userId: _userId, createdAt, updatedAt, ...recipe } = gone
+      const dates = { createdAt: createdAt.toISOString(), updatedAt: updatedAt.toISOString() }
+      return { recipe: { ...recipe, ...dates }, entryIds, partIds }
+    })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async putBack(userId: string, id: string, lineIds: string[]): Promise<void> {
-    await this.recipes.pointLinesTo(userId, id, lineIds)
-    const own = await this.recipes.lines([id])
-    await this.assertNoLoop(
-      userId,
-      id,
-      own.flatMap(({ ingredientRecipeId }) => ingredientRecipeId ?? []),
-    )
-    await this.refreshAbove(userId, id)
+  // Pressed twice, the second time does nothing.
+  restore(userId: string, { recipe, entryIds, partIds }: DeletedRecipe): Promise<void> {
+    return this.transaction(async (tx) => {
+      const { id, createdAt, updatedAt } = recipe
+      const dates = { createdAt: new Date(createdAt), updatedAt: new Date(updatedAt) }
+      if (!(await tx.recipes.putBack({ ...recipe, ...dates, userId }))) return
+      await tx.assertNoLoop(userId, id, recipe.ingredients)
+      await tx.entries.linkAgain(userId, 'recipeId', entryIds, id)
+      await tx.entries.linkAgain(userId, 'partOf', partIds, id)
+      await tx.refreshAbove(userId, id)
+    })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async assertNoLoop(userId: string, id: string, inner: string[]): Promise<void> {
-    if (reaches(await this.recipes.uses(userId), inner, id))
-      throw new AppError('recipe_loop', 'A recipe cannot contain itself')
+  private async assertNoLoop(
+    userId: string,
+    id: string,
+    ingredients: { recipeId?: string | null | undefined }[],
+  ): Promise<void> {
+    const inner = ingredients.flatMap(({ recipeId }) => recipeId ?? [])
+    if (reaches(await this.uses(userId), inner, id)) throw new AppError('recipe_loop', 'A recipe cannot contain itself')
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private async uses(userId: string): Promise<RecipeUse[]> {
+    return usesIn(await this.recipes.list(userId))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async refreshAbove(userId: string, id: string): Promise<void> {
-    for (const inner of upwards(await this.recipes.uses(userId), id)) {
-      const lines = await this.recipes.linesUsing(inner)
-      if (lines.length === 0) continue
-      const snapshot = await this.snapshotOfRecipe(userId, inner)
-      for (const line of lines) await this.recipes.updateLine(line.id, { snapshot, ...refit(line, snapshot) })
+    const byId = new Map((await this.recipes.list(userId)).map((row) => [row.id, row]))
+    for (const inner of upwards(usesIn([...byId.values()]), id)) {
+      const changed = byId.get(inner)
+      if (!changed) continue
+      const snapshot = recipeSnapshot(changed, changed.ingredients)
+      for (const outer of byId.values()) {
+        if (!outer.ingredients.some(({ recipeId }) => recipeId === inner)) continue
+        const ingredients = outer.ingredients.map((line) =>
+          line.recipeId === inner ? { ...line, snapshot, ...refit(line, snapshot) } : line,
+        )
+        byId.set(outer.id, { ...outer, ingredients })
+        await this.recipes.refresh(userId, outer.id, ingredients)
+      }
     }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async linesOf(
-    userId: string,
-    recipeId: string,
-    ingredients: IngredientInput[],
-  ): Promise<NewRecipeIngredient[]> {
-    const lines: NewRecipeIngredient[] = []
-    for (const { foodId, ingredientRecipeId, amount, unit, kept } of ingredients) {
-      const snapshot = ingredientRecipeId
-        ? await this.snapshotOfRecipe(userId, ingredientRecipeId)
-        : await this.snapshotOfFood(userId, foodId ?? '', kept)
+  private async ingredientsOf(userId: string, inputs: IngredientInput[]): Promise<Ingredient[]> {
+    const ingredients: Ingredient[] = []
+    for (const input of inputs) {
+      const { foodId = null, recipeId = null, amount, unit } = input
+      const snapshot = await this.snapshotFor(userId, input)
       // refuses a unit that food does not have
       resolveToBasis(snapshot, { amount, unit })
-      lines.push({ recipeId, position: lines.length, foodId, ingredientRecipeId, amount, unit, snapshot })
+      ingredients.push({ foodId, recipeId, amount, unit, snapshot })
     }
-    return lines
+    return ingredients
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The copy it has already stays, else a new name for the recipe would change its numbers.
-  private async snapshotOfFood(userId: string, foodId: string, kept: IngredientInput['kept']): Promise<FoodSnapshot> {
-    const food = await this.foods.get(userId, foodId)
-    return kept ? { ...kept, foodId, recipeId: null } : snapshotOfFood(food)
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async snapshotOfRecipe(userId: string, id: string): Promise<FoodSnapshot> {
-    return recipeSnapshot(await this.row(userId, id), await this.recipes.lines([id]))
+  private async snapshotFor(userId: string, { foodId, recipeId, kept }: IngredientInput): Promise<FoodSnapshot> {
+    if (recipeId) {
+      const recipe = await this.row(userId, recipeId)
+      return recipeSnapshot(recipe, recipe.ingredients)
+    }
+    if (foodId) {
+      const food = await this.foods.get(userId, foodId)
+      return kept ? { ...kept, foodId, recipeId: null } : snapshotOfFood(food)
+    }
+    if (!kept) throw new AppError('invalid_input', 'An ingredient names a food or brings its copy')
+    return { ...kept, foodId: null, recipeId: null }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -156,28 +174,37 @@ export class RecipeService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // What is left out is taken away.
-  private toValues({ name, servings, cookedWeightG = null, notes = null }: RecipeInput): Omit<NewRecipe, 'userId'> {
-    return { name, servings, cookedWeightG, notes }
+  private toValues({
+    name,
+    servings,
+    split,
+    cookedWeightG = null,
+    notes = null,
+  }: RecipeInput): Pick<RecipeRow, 'name' | 'servings' | 'split' | 'cookedWeightG' | 'notes'> {
+    return { name, servings, split, cookedWeightG, notes }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private toRecipe(row: RecipeRow, lines: RecipeIngredientRow[]): Recipe {
+  // Of its parts the last use knows one: it is always logged whole.
+  private later(asOne: LastUse | undefined, part: LastUse | undefined): LastUse | null {
+    const inParts = part && { ...part, amount: 1, unit: 'serving' }
+    if (!asOne || !inParts) return asOne ?? inParts ?? null
+    return asOne.at > inParts.at ? asOne : inParts
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // An ingredient that was a recipe names it only as long as that is there.
+  private toRecipe({ userId: _userId, ...row }: RecipeRow, there: ReadonlySet<string>): Recipe {
     return {
       ...row,
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
-      ingredients: lines.map(({ id, foodId, ingredientRecipeId, amount, unit, snapshot }) => ({
-        id,
-        foodId,
-        ingredientRecipeId,
-        amount,
-        unit,
-        name: snapshot.name,
-        brand: snapshot.brand,
-        snapshot,
-      })),
-      nutrition: recipeNutrition(row, lines),
+      ingredients: row.ingredients.map((line) =>
+        line.recipeId && !there.has(line.recipeId) ? { ...line, recipeId: null } : line,
+      ),
+      nutrition: recipeNutrition(row, row.ingredients),
     }
   }
 }

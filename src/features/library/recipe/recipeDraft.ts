@@ -5,7 +5,8 @@ import { computeRecipe, type RecipeSums } from '@/rules/meals/computeRecipe'
 import type { NutritionBasis } from '@/rules/nutrients/toBasis'
 
 export interface DraftFood {
-  id: string
+  /** null for what is in no list, or was deleted since: its copy counts */
+  id: string | null
   /** another recipe as the ingredient */
   isRecipe: boolean
   brand: string | null
@@ -18,8 +19,7 @@ export interface DraftFood {
 
 export interface DraftLine {
   key: string
-  /** null when its food was deleted: another has to be chosen */
-  food: DraftFood | null
+  food: DraftFood
   name: string
   amount: number | null
   unit: string
@@ -29,11 +29,13 @@ export interface Draft {
   name: string
   servings: number | null
   cookedWeightG: number | null
+  /** goes into the diary food by food */
+  split: boolean
   notes: string
   lines: DraftLine[]
 }
 
-export const EMPTY_DRAFT: Draft = { name: '', servings: 2, cookedWeightG: null, notes: '', lines: [] }
+export const EMPTY_DRAFT: Draft = { name: '', servings: 2, cookedWeightG: null, split: false, notes: '', lines: [] }
 
 interface DecidedLine {
   food: DraftFood
@@ -46,15 +48,15 @@ interface DecidedLine {
 function decidedLines({ lines }: Draft): DecidedLine[] {
   return lines.flatMap((line) => {
     const { food, amount, unit } = line
-    return food && amount && !isOpen(line) ? [{ food, amount, unit }] : []
+    return amount && !isOpen(line) ? [{ food, amount, unit }] : []
   })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Its food, its amount or what is weighed of it still has to be said.
+// Its amount or what is weighed of it still has to be said.
 export function isOpen({ food, amount }: DraftLine): boolean {
-  return !food || !amount || food.prepared === 'asks'
+  return !amount || food.prepared === 'asks'
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -86,9 +88,10 @@ export function draftInput(draft: Draft): RecipeInput | null {
     name,
     servings,
     cookedWeightG: draft.cookedWeightG || null,
+    split: draft.split,
     notes: filled(draft.notes),
     ingredients: lines.map(({ food, amount, unit }) => ({
-      ...(food.isRecipe ? { ingredientRecipeId: food.id } : { foodId: food.id, kept: food.kept }),
+      ...(food.isRecipe ? { recipeId: food.id } : { foodId: food.id, kept: food.kept }),
       amount,
       unit,
     })),

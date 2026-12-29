@@ -5,7 +5,7 @@ import { Service } from '@/core/Service'
 import { productCode } from '@/domain/barcode'
 import type { NormalizedSupplement } from '@/domain/supplements'
 import { isUuid } from '@/domain/uuid'
-import type { LabelledSupplement } from '@/models/supplementIngredients'
+import type { Supplement as SupplementRow } from '@/models/supplements'
 import { IntakeRepository } from '@/repositories/supplements/IntakeRepository'
 import { StackRepository } from '@/repositories/supplements/StackRepository'
 import { SupplementRepository } from '@/repositories/supplements/SupplementRepository'
@@ -40,7 +40,7 @@ export class OwnSupplementService extends Service {
   // What was taken of it stays in the diary. The answer is all that restore needs.
   remove(userId: string, id: string): Promise<DeletedSupplement> {
     return this.transaction(async (tx) => {
-      const { ingredients, ...supplement } = await tx.ownRow(userId, id)
+      const supplement = await tx.ownRow(userId, id)
       const line = await tx.stack.ofSupplement(userId, id)
       const intakeIds = await tx.intakes.idsOf(userId, id)
       await tx.rows.remove(userId, id)
@@ -50,7 +50,6 @@ export class OwnSupplementService extends Service {
           createdAt: supplement.createdAt.toISOString(),
           updatedAt: supplement.updatedAt.toISOString(),
         },
-        ingredients,
         stack: line && { ...line, createdAt: line.createdAt.toISOString() },
         intakeIds,
       }
@@ -60,7 +59,7 @@ export class OwnSupplementService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Nothing happens when it is there already.
-  restore(userId: string, { supplement, ingredients, stack, intakeIds }: DeletedSupplement): Promise<void> {
+  restore(userId: string, { supplement, stack, intakeIds }: DeletedSupplement): Promise<void> {
     return this.transaction(async (tx) => {
       const { id: supplementId, createdAt, updatedAt } = supplement
       const isBack = await tx.rows.restore({
@@ -71,7 +70,6 @@ export class OwnSupplementService extends Service {
         updatedAt: new Date(updatedAt),
       })
       if (!isBack) return
-      await tx.rows.addIngredients(ingredients.map((line) => ({ ...line, supplementId })))
       if (stack) await tx.stack.restore({ ...stack, userId, supplementId, createdAt: new Date(stack.createdAt) })
       await tx.intakes.linkAgain(userId, supplementId, intakeIds)
     })
@@ -79,7 +77,7 @@ export class OwnSupplementService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async ownRow(userId: string, id: string): Promise<LabelledSupplement> {
+  private async ownRow(userId: string, id: string): Promise<SupplementRow> {
     const found = isUuid(id) ? await this.rows.get(userId, id) : null
     if (!found) throw new AppError('not_found', 'supplement not found')
     if (found.ownerId !== userId)

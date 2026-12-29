@@ -10,14 +10,14 @@ export class HabitRepository extends Repository {
   private readonly idOf = {
     food: diaryEntries.foodId,
     recipe: diaryEntries.recipeId,
-    savedMeal: diaryEntries.savedMealId,
+    partOf: diaryEntries.partOf,
   }
   private readonly often = desc(count())
   private readonly lately = desc(max(diaryEntries.createdAt))
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async lastUses(userId: string, of: 'food' | 'recipe' | 'savedMeal', ids: string[]): Promise<Map<string, LastUse>> {
+  async lastUses(userId: string, of: 'food' | 'recipe' | 'partOf', ids: string[]): Promise<Map<string, LastUse>> {
     if (!ids.length) return new Map()
     return this.lastUsesWhere(of, and(rowsOf(userId, diaryEntries), inArray(this.idOf[of], ids)))
   }

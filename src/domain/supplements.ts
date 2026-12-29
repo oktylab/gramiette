@@ -67,9 +67,13 @@ export interface PastPlan extends SupplementPlan {
   until: string
 }
 
-export interface LabelLine extends SnapshotLine {
-  nutrientCode: NutrientCode | null
+// A line as a product keeps it.
+export interface StoredLine extends SnapshotLine {
   notes: string | null
+}
+
+export interface LabelLine extends StoredLine {
+  nutrientCode: NutrientCode | null
 }
 
 // What a label from the database of the NIH and one the person typed are both turned into.

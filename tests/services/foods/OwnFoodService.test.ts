@@ -204,6 +204,17 @@ describe('OwnFoodService', () => {
     }
   })
 
+  it('lists all that the person made and nothing else, however many, without the deleted ones', async () => {
+    const saved: string[] = []
+    for (let i = 0; i < 60; i++) {
+      const { food } = await app.ask(foods.save, { body: typed({ name: `Muffin ${i}` }) })
+      saved.push(food.id)
+    }
+    await app.ask(foods.remove, { params: { id: saved[0] ?? '' } })
+    const { items } = await app.ask(foods.own, {})
+    expect(items.map(({ id }) => id).sort()).toEqual(saved.slice(1).sort())
+  })
+
   it('brings a deleted food back into every list, its barcode too, and twice is as good as once', async () => {
     const { food } = await app.ask(foods.save, { body: typed({ barcode: CODE }) })
     const { id } = food

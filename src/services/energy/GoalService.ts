@@ -2,14 +2,14 @@ import type { Goal, GoalInput } from '@/contracts/goals'
 import { Service } from '@/core/Service'
 import { NO_OWN_PACE, type OwnPace } from '@/domain/goals'
 import type { Goal as GoalRow } from '@/models/goals'
-import { WeightRepository } from '@/repositories/body/WeightRepository'
+import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { GoalRepository } from '@/repositories/energy/GoalRepository'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class GoalService extends Service {
   private readonly goals = this.scope.use(GoalRepository)
-  private readonly weights = this.scope.use(WeightRepository)
+  private readonly readings = this.scope.use(ReadingRepository)
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -57,7 +57,7 @@ export class GoalService extends Service {
     if (open && open.startedOn >= startedOn) await this.goals.remove(open.id)
     else if (open) await this.goals.update(open.id, { endedOn: startedOn })
 
-    const weight = await this.weights.latest(userId, startedOn)
+    const weight = await this.readings.latestWeight(userId, startedOn)
     return this.goals.add({
       userId,
       kind: input.kind,

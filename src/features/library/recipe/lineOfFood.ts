@@ -18,7 +18,7 @@ export function lineOfFood(food: SheetFood, { imperial, instead }: Chosen, t: T)
   const chosen = draftFood({ foodId: food.foodId, recipeId: food.recipeId ?? null, brand, basis })
   return {
     key: instead?.key ?? crypto.randomUUID(),
-    food: chosen && isForPrepared(food) ? { ...chosen, prepared: 'asks' } : chosen,
+    food: isForPrepared(food) ? { ...chosen, prepared: 'asks' } : chosen,
     name,
     amount,
     unit,

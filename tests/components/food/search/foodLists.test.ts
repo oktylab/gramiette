@@ -2,13 +2,11 @@ import { describe, expect, it } from 'vitest'
 import type { Item } from '@/components/food/items'
 import { NO_FILTERS } from '@/components/food/search/foodFilters'
 import { likelyList, listQueries } from '@/components/food/search/foodLists'
+import { listedRecipe } from '../../../builders/recipes'
 
 const TABLES = 'usda,ciqual'
 
-const meal = (id: string, name: string): Item => ({
-  kind: 'meal',
-  meal: { id, name, items: [], totals: { totals: {}, flags: {}, missing: {}, count: 0 } },
-})
+const recipe = (id: string, name: string): Item => ({ kind: 'recipe', recipe: listedRecipe({ id, name }) })
 
 describe('what the lists of a search ask for', () => {
   it('asks for nothing before there are words', () => {
@@ -35,10 +33,10 @@ describe('what the lists of a search ask for', () => {
 })
 
 describe('the list that opens by itself', () => {
-  const soup = meal('m1', 'Énergie du matin')
+  const soup = recipe('m1', 'Énergie du matin')
 
   it('is their own when they typed its very name, in capitals and accents or not', () => {
-    const found = { foods: [meal('f1', 'x')], products: [], mine: [soup] }
+    const found = { foods: [recipe('f1', 'x')], products: [], mine: [soup] }
     expect(likelyList(found, 'energie du matin', false)).toBe('mine')
     expect(likelyList(found, 'energie', false)).toBe('foods')
   })
