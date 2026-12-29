@@ -3,15 +3,14 @@ import { CATALOGUE_UPDATE } from '@/config/foods'
 import type { FoodTableId } from '@/config/foodSources'
 import { Repository } from '@/core/Repository'
 import { diaryEntries } from '@/models/diaryEntries'
-import { favouriteFoods } from '@/models/favouriteFoods'
 import { foods } from '@/models/foods'
+import { keptFoods } from '@/models/keptFoods'
 import { recipes } from '@/models/recipes'
-import { userServings } from '@/models/userServings'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class FoodCleanupRepository extends Repository {
-  private readonly pointing = [diaryEntries, favouriteFoods, userServings]
+  private readonly pointing = [diaryEntries, keptFoods]
   private readonly perDelete = CATALOGUE_UPDATE.foodsPerDelete
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

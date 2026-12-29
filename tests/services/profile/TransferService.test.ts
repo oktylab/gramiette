@@ -115,7 +115,7 @@ describe('TransferService', () => {
     const empty = [...PERSONAL_KINDS, 'foods', 'recentSearches'].filter(
       (kind) => z.array(z.unknown()).parse(file[kind]).length === 0,
     )
-    expect(empty).toEqual(['checkIns', 'userServings', 'photos', 'recentSearches'])
+    expect(empty).toEqual(['photos', 'recentSearches'])
   })
 
   it('comes back complete on a phone whose shared foods have other ids', async () => {

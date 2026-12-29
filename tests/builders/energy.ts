@@ -26,9 +26,7 @@ export const goalOf = (over: Partial<Goal> = {}): Goal => ({
 
 export const checkInOf = (over: Partial<CheckIn> = {}): CheckIn => ({
   id: ID,
-  userId: ID,
   date: TODAY,
-  goalId: ID,
   modelVersion: 2,
   expenditure: 2150,
   expenditureSd: 100,
@@ -41,7 +39,6 @@ export const checkInOf = (over: Partial<CheckIn> = {}): CheckIn => ({
   applied: TARGETS,
   basis: {},
   status: 'accepted',
-  createdAt: AT,
   ...over,
 })
 

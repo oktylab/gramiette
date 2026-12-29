@@ -15,7 +15,7 @@ import { FOOD_SOURCE_LIST, type FoodTableId } from '../../src/config/foodSources
 import { Scope, Shared } from '../../src/core/Scope'
 import type { NormalizedFood } from '../../src/domain/food'
 import { openNodeDb } from '../../src/entrypoints/worker/nodeDb'
-import { ImportRunRepository } from '../../src/repositories/foods/ImportRunRepository'
+import { FoodTableRepository } from '../../src/repositories/foods/FoodTableRepository'
 import { FoodService } from '../../src/services/foods/FoodService'
 import { packTable, readTable } from './foodFiles'
 
@@ -64,14 +64,12 @@ async function fill(dataDir: string, tables: ShippedTable[]): Promise<void> {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 async function fillFoods(scope: Scope, { id, foods, version }: ShippedTable): Promise<void> {
-  const runs = scope.use(ImportRunRepository)
-  const importRunId = await runs.begin(id)
   let written = 0
   for (let from = 0; from < foods.length; from += FOODS_AT_ONCE) {
-    const saved = await scope.use(FoodService).save(foods.slice(from, from + FOODS_AT_ONCE), { importRunId })
+    const saved = await scope.use(FoodService).save(foods.slice(from, from + FOODS_AT_ONCE))
     written += saved.length
   }
-  await runs.finish(importRunId, version, { read: foods.length, written })
+  await scope.use(FoodTableRepository).put(id, version)
   console.log(`${id}: ${written} foods in the database`)
 }
 

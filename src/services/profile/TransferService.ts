@@ -44,9 +44,11 @@ export class TransferService extends Service {
     // every kind, still empty
     const rows = PersonalRows.parse({})
     for (const kind of PERSONAL_KINDS) rows[kind] = await this.transfer.rows(kind, user.id)
-    const recipes = ExportFile.shape.recipes.parse(rows.recipes)
+    const { recipes, planDays, keptFoods } = ExportFile.pick({ recipes: true, planDays: true, keptFoods: true }).parse(
+      rows,
+    )
     const inRecipes = recipes.flatMap(({ ingredients }) => ingredients)
-    const withFood = [...rows.diaryEntries, ...inRecipes, ...rows.favouriteFoods, ...rows.userServings]
+    const withFood = [...rows.diaryEntries, ...inRecipes, ...rows.keptFoods]
     const foods = await this.transfer.foods(user.id, this.idsIn(withFood, 'foodId'))
 
     const { id: _id, createdAt, updatedAt: _updatedAt, settings, recentSearches, ...profile } = user
@@ -55,13 +57,11 @@ export class TransferService extends Service {
       version: 2,
       exportedAt: new Date().toISOString(),
       profile: { ...profile, settings: APP_SETTINGS.changed(settings), createdAt },
-      foods: foods.map(({ food: { createdBy, importRunId: _run, ...food }, barcodes }) => ({
-        ...food,
-        own: createdBy === user.id,
-        barcodes,
-      })),
+      foods: foods.map(({ createdBy, ...food }) => ({ ...food, own: createdBy === user.id })),
       ...rows,
       recipes,
+      planDays,
+      keptFoods,
       recentSearches,
     }
   }
@@ -117,7 +117,9 @@ export class TransferService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private ofToday(first: FirstExportFile): ExportFile {
     const { bodyReadings, diaryEntries, ...listed } = fromFirstFile(first)
-    const lists = this.known(ExportFile.pick({ recipes: true, recentSearches: true }).safeParse(listed))
+    const lists = this.known(
+      ExportFile.pick({ recipes: true, planDays: true, keptFoods: true, recentSearches: true }).safeParse(listed),
+    )
     return { ...first, version: 2, bodyReadings, diaryEntries, ...lists }
   }
 
@@ -155,13 +157,12 @@ export class TransferService extends Service {
   // Only those this phone does not have. Answers the id here of each it has under another one.
   private async takeFoods(userId: string, foods: ExportFile['foods']): Promise<Map<string, string>> {
     const moved = new Map<string, string>()
-    for (const { own, barcodes, ...food } of foods) {
+    for (const { own, ...food } of foods) {
       const there = await this.transfer.foodId(food.source, food.sourceId)
       if (there) moved.set(food.id, there)
       else {
         const icon = food.icon ?? foodIcon(food.name, food.category)
-        await this.transfer.add('foods', [{ ...food, icon, importRunId: null, createdBy: own ? userId : null }])
-        await this.transfer.addBarcodes(food.id, barcodes)
+        await this.transfer.add('foods', [{ ...food, icon, createdBy: own ? userId : null }])
       }
     }
     return moved

@@ -1,11 +1,10 @@
 import { sql } from 'drizzle-orm'
-import { index, integer, jsonb, pgTable, real, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
+import { index, jsonb, pgTable, real, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
 import { FOOD_SOURCES, type FoodScores, type Serving } from '@/domain/food'
 import { FOOD_ICONS } from '@/domain/foodIcons'
 import type { NutrientFlags, NutrientMap } from '@/domain/nutrients'
 import { BASIS_UNITS, MEASURED_UNITS } from '@/domain/units'
 import { added, changed, moment, rowId } from './columns'
-import { importRuns } from './importRuns'
 import { profiles } from './profiles'
 
 // The catalogue and the foods that somebody made.
@@ -25,8 +24,10 @@ export const foods = pgTable(
     category: text('category'),
     /** what it is drawn as where it has no picture */
     icon: text('icon', { enum: FOOD_ICONS }).default('dish').notNull(),
-    /** as the pack has it. What a scan can say instead of it is in food_barcodes */
+    /** as the pack has it */
     barcode: text('barcode'),
+    /** every number a scan may give for it: one pack can be read as UPC-A, as EAN-13 and as GTIN-14 */
+    barcodes: jsonb('barcodes').$type<string[]>().default([]).notNull(),
     /** where a product is sold, ISO codes */
     countries: jsonb('countries').$type<string[]>().default([]).notNull(),
     /** all that a search may find it by, through searchKey */
@@ -59,15 +60,15 @@ export const foods = pgTable(
     language: text('language'),
     license: text('license').notNull(),
     attribution: text('attribution').notNull(),
-    importRunId: integer('import_run_id').references(() => importRuns.id, { onDelete: 'set null' }),
     importedAt: moment('imported_at').defaultNow().notNull(),
 
     ...added(),
     ...changed(),
   },
-  ({ source, sourceId, createdBy, searchText }) => [
+  ({ source, sourceId, createdBy, searchText, barcodes }) => [
     uniqueIndex('foods_source_uq').on(source, sourceId),
     index('foods_owner_idx').on(createdBy),
+    index('foods_barcodes_idx').using('gin', barcodes),
     index('foods_search_trgm').using('gin', sql`${searchText} gin_trgm_ops`),
   ],
 )

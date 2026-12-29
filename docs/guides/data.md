@@ -106,12 +106,13 @@ One file per table in `src/models/`. Where a thing belongs:
 | --- | --- |
 | `profiles` | who the person is: the facts the formulas need, units, language, settings, the last searches |
 | `goals` | a row for each phase; the open one has no `ended_on` |
-| `nutrition_targets` | the daily numbers by the date they start, and where each came from |
+| `plan_days` | what was decided on a day: the daily numbers that count from it and where they came from, what a check-in said and what the person took, or both |
 | `days` | what is true of a whole day: how completely it was logged, what moves the scale, a note. No row: nothing was said |
 | `diary_entries` | what was eaten, each with a copy of the record as it was |
 | `body_readings` | the weight and what was measured with a tape: one of a kind on a day |
-| `check_ins` | what the energy model said on a day, and what the person decided |
 | `foods`, `recipes` | what can be logged. The foods of a recipe are a list in the row, each with its copy. `split` on a recipe: it is logged food by food |
+| `kept_foods` | what the person keeps about a food: a star, and portions of their own. No row: neither |
+| `food_tables` | which version of each national table is among the foods |
 | `photos` | the person's own pictures of foods. A food, or the copy of a quick entry, names one as `photo:<id>`; one that nothing names goes at a later start |
 
 - A row of a person has their `user_id` and goes with their profile.

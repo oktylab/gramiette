@@ -3,7 +3,6 @@ import { FOOD_TABLE_IDS } from '@/config/foodSources'
 import { Repository } from '@/core/Repository'
 import type { FoodSource } from '@/domain/food'
 import { listedFood, visibleFood } from '@/models/conditions'
-import { foodBarcodes, type FoodBarcode } from '@/models/foodBarcodes'
 import { type Food, foods, type NewFood } from '@/models/foods'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -12,7 +11,7 @@ export class FoodRepository extends Repository {
   // columns no source tells about
   private readonly ours = ['id', 'source', 'sourceId', 'createdBy', 'archivedAt', 'createdAt']
   // new with every table, whether it says something new or not
-  private readonly stamps = ['importRunId', 'importedAt', 'sourceUpdatedAt', 'updatedAt']
+  private readonly stamps = ['importedAt', 'sourceUpdatedAt', 'updatedAt']
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -163,26 +162,23 @@ export class FoodRepository extends Repository {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The person's own first: a copy they filled in wins over the gaps of the catalogue.
   async byBarcode(userId: string, keys: string[]): Promise<Food | null> {
-    const coded = this.db.select({ id: foodBarcodes.foodId }).from(foodBarcodes)
     const theirs = sql`${foods.createdBy} is null`
     const found = this.db
       .select()
       .from(foods)
-      .where(and(inArray(foods.id, coded.where(inArray(foodBarcodes.barcode, keys))), listedFood(userId)))
+      .where(and(this.coded(keys), listedFood(userId)))
       .orderBy(theirs, desc(foods.completeness))
     return this.one(found.limit(1))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async addBarcodes(codes: FoodBarcode[]): Promise<void> {
-    if (codes.length) await this.db.insert(foodBarcodes).values(codes).onConflictDoNothing()
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async removeBarcodes(foodId: string): Promise<void> {
-    await this.db.delete(foodBarcodes).where(eq(foodBarcodes.foodId, foodId))
+  private coded(keys: string[]): SQL {
+    const list = sql.join(
+      keys.map((key) => sql`${key}`),
+      sql`, `,
+    )
+    return sql`${foods.barcodes} ?| array[${list}]::text[]`
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -2,7 +2,7 @@ import type { DaySwap, DayTargets, SwappedDay, Targets, TargetsInput } from '@/c
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
 import type { MacroTargets } from '@/domain/targets'
-import type { TargetRow } from '@/models/nutritionTargets'
+import type { TargetRow } from '@/models/planDays'
 import type { Profile } from '@/models/profiles'
 import { TargetRepository } from '@/repositories/energy/TargetRepository'
 import { ProfileRepository } from '@/repositories/profile/ProfileRepository'

@@ -8,13 +8,13 @@ const SEARCH_TEXT_LENGTH = 2000
 const WITHOUT_CARBOHYDRATE: readonly (string | null)[] = ['meat', 'fish'] satisfies FoodGroup[]
 
 type Told = Omit<NormalizedFood, 'barcodeAliases' | 'synonyms'>
-export type FoodRow = Required<Told> & { completeness: number; searchText: string }
+export type FoodRow = Required<Told> & { barcodes: string[]; completeness: number; searchText: string }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // What a source says about a food, as the database keeps it.
 export function foodRow(food: NormalizedFood): FoodRow {
-  const { barcodeAliases: _aliases, synonyms, names: named, scores, countries, ...told } = withoutNul(food)
+  const { barcodeAliases = [], synonyms, names: named, scores, countries, ...told } = withoutNul(food)
   // a packed table says null, not undefined, for what others of its foods have and this one lacks
   const names = named ?? {}
   const otherNames = Object.values(names).filter((name) => name !== told.name)
@@ -23,6 +23,7 @@ export function foodRow(food: NormalizedFood): FoodRow {
     ...told,
     ...values,
     names,
+    barcodes: [...new Set([told.barcode, ...barcodeAliases])].filter((code) => code !== null),
     scores: scores ?? {},
     countries: countries ?? [],
     completeness: completeness(values.nutrients),

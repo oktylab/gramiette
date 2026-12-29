@@ -27,7 +27,7 @@ describe('a goal from before the pace was stored', () => {
       await add('profiles', { id: PERSON, sex: 'male', birth_year: born, height_cm: 180, ...sitting, settings: {} })
       await add('goals', { ...of, kind: 'lose', pct_per_week: -0.5, target_kg: 70, started_on: start })
       const targets = { energy: 1800, protein: 130, carbohydrate: 190, fat: 60 }
-      await add('nutrition_targets', { ...of, effective_from: start, targets, source: 'setup' })
+      await add('plan_days', { ...of, date: start, targets, source: 'setup' })
       const food = { source_kind: 'custom', name: 'All of it', amount: 1, unit: 'serving', snapshot: { name: 'All' } }
       for (let day = 0; day < DAYS; day++) {
         const on = { ...of, date: addDays(start, day) }

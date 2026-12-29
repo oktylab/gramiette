@@ -1,8 +1,8 @@
-import { and, gt, lte } from 'drizzle-orm'
+import { and, gt, isNotNull, isNull, lte, type SQL } from 'drizzle-orm'
 import { Repository } from '@/core/Repository'
 import type { MacroTargets, TargetSource } from '@/domain/targets'
 import { rowOf, rowsOf } from '@/models/conditions'
-import { nutritionTargets, type TargetRow } from '@/models/nutritionTargets'
+import { planDays, type TargetRow } from '@/models/planDays'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -10,31 +10,48 @@ export class TargetRepository extends Repository {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Oldest first.
-  list(userId: string): Promise<TargetRow[]> {
-    const { effectiveFrom } = nutritionTargets
-    return this.db.select().from(nutritionTargets).where(rowsOf(userId, nutritionTargets)).orderBy(effectiveFrom)
+  async list(userId: string): Promise<TargetRow[]> {
+    const mine = and(rowsOf(userId, planDays), isNotNull(planDays.targets))
+    return (await this.db.select().from(planDays).where(mine).orderBy(planDays.date)).flatMap(
+      ({ id, date: effectiveFrom, targets, source, createdAt }) =>
+        targets && source ? { id, userId, effectiveFrom, targets, source, createdAt } : [],
+    )
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  put(userId: string, effectiveFrom: string, targets: MacroTargets, source: TargetSource): Promise<TargetRow> {
-    const added = this.db.insert(nutritionTargets).values({ userId, effectiveFrom, targets, source })
-    const sameDay = [nutritionTargets.userId, nutritionTargets.effectiveFrom]
-    return this.written(added.onConflictDoUpdate({ target: sameDay, set: { targets, source } }).returning())
+  async put(userId: string, effectiveFrom: string, targets: MacroTargets, source: TargetSource): Promise<TargetRow> {
+    const added = this.db.insert(planDays).values({ userId, date: effectiveFrom, targets, source })
+    const sameDay = [planDays.userId, planDays.date]
+    const { id, createdAt } = await this.written(
+      added.onConflictDoUpdate({ target: sameDay, set: { targets, source } }).returning(),
+    )
+    return { id, userId, effectiveFrom, targets, source, createdAt }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The day `after` stays, the day `until` goes.
-  async removeBetween(userId: string, after: string, until: string): Promise<void> {
-    const { effectiveFrom } = nutritionTargets
-    const between = and(rowsOf(userId, nutritionTargets), gt(effectiveFrom, after), lte(effectiveFrom, until))
-    await this.db.delete(nutritionTargets).where(between)
+  removeBetween(userId: string, after: string, until: string): Promise<void> {
+    return this.clear(and(rowsOf(userId, planDays), gt(planDays.date, after), lte(planDays.date, until)))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async remove(userId: string, id: string): Promise<void> {
-    await this.db.delete(nutritionTargets).where(rowOf(userId, nutritionTargets, id))
+  remove(userId: string, id: string): Promise<void> {
+    return this.clear(rowOf(userId, planDays, id))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // A check-in of the same day stays.
+  private async clear(rows: SQL | undefined): Promise<void> {
+    const { checkIn } = planDays
+    const none = { targets: null, source: null }
+    await this.db
+      .update(planDays)
+      .set(none)
+      .where(and(rows, isNotNull(checkIn)))
+    await this.db.delete(planDays).where(and(rows, isNull(checkIn)))
   }
 }

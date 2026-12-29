@@ -11,7 +11,7 @@ import { sources } from '@/contracts/sources'
 import type { NormalizedFood } from '@/domain/food'
 import { openScope } from '@/entrypoints/api/database'
 import { type Food, foods } from '@/models/foods'
-import { ImportRunRepository } from '@/repositories/foods/ImportRunRepository'
+import { FoodTableRepository } from '@/repositories/foods/FoodTableRepository'
 import { CatalogueService } from '@/services/foods/CatalogueService'
 import { ProfileService } from '@/services/profile/ProfileService'
 import { plain } from '../../builders/foods'
@@ -43,7 +43,7 @@ async function idOf(name: string): Promise<string> {
 }
 
 async function version(table: FoodTableId): Promise<string | null> {
-  return (await openScope()).use(ImportRunRepository).version(table)
+  return (await openScope()).use(FoodTableRepository).version(table)
 }
 
 describe('CatalogueService', () => {

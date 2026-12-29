@@ -1,20 +1,20 @@
 import type { LoggedFood } from '@/contracts/foods'
 import { Service } from '@/core/Service'
-import { FavouriteRepository } from '@/repositories/foods/FavouriteRepository'
+import { KeptFoodRepository } from '@/repositories/foods/KeptFoodRepository'
 import { HabitService } from '@/services/diary/HabitService'
 import { FoodService } from './FoodService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class FavouriteService extends Service {
-  private readonly favourites = this.scope.use(FavouriteRepository)
+  private readonly kept = this.scope.use(KeptFoodRepository)
   private readonly foods = this.scope.use(FoodService)
   private readonly habits = this.scope.use(HabitService)
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async list(userId: string): Promise<LoggedFood[]> {
-    const rows = await this.favourites.list(userId)
+    const rows = await this.kept.starred(userId)
     return this.habits.withLast(
       userId,
       rows.map((row) => this.foods.toFood(row)),
@@ -25,13 +25,13 @@ export class FavouriteService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async save(userId: string, foodId: string): Promise<void> {
     await this.foods.get(userId, foodId)
-    await this.favourites.add(userId, foodId)
+    await this.kept.star(userId, foodId)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async remove(userId: string, foodId: string): Promise<void> {
     await this.foods.get(userId, foodId)
-    await this.favourites.remove(userId, foodId)
+    await this.kept.unstar(userId, foodId)
   }
 }

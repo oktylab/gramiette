@@ -103,6 +103,8 @@ describe('the portions a person makes for a food', () => {
   it('leave the phone with the rest', async () => {
     await make()
     const { text } = await app.file(dataFiles.export, {})
-    expect(JSON.parse(text)).toMatchObject({ userServings: [{ foodId: butter, label: 'heaped spoon', quantity: 25 }] })
+    expect(JSON.parse(text)).toMatchObject({
+      keptFoods: [{ foodId: butter, starredAt: null, servings: [{ label: 'heaped spoon', quantity: 25 }] }],
+    })
   })
 })

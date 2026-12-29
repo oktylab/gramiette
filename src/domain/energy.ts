@@ -1,3 +1,5 @@
+import type { MacroTargets } from './targets'
+
 // What the formulas need to know about a person before they say anything.
 export const FACTS = ['sex', 'birthYear', 'heightCm', 'weight'] as const
 export type Fact = (typeof FACTS)[number]
@@ -87,3 +89,24 @@ export const ADVICE_NOTES = [
 export type AdviceNote = (typeof ADVICE_NOTES)[number]
 
 export const DECISIONS = ['accepted', 'edited', 'skipped'] as const
+
+// What the person was told and what they decided. The numbers stay those of that day, whatever later versions would say.
+export interface CheckInRecord {
+  /** raised when the estimate itself changes */
+  modelVersion: number
+  // kcal a day, and one standard deviation of it
+  expenditure: number
+  expenditureSd: number
+  // the weight in two: the body, and the water that comes and goes
+  tissueKg: number | null
+  waterKg: number | null
+  kgPerWeek: number | null
+  /** one that a later version dropped stays as it was */
+  verdict: string
+  basis: Record<string, unknown>
+  status: (typeof DECISIONS)[number]
+  previous: MacroTargets
+  proposed: MacroTargets
+  /** none after a skip */
+  applied: MacroTargets | null
+}

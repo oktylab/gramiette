@@ -6,7 +6,7 @@
 
 Somebody new sees what Progress will show them before there is anything to show. A person's goal, daily numbers and
 check-in are one page. Whoever wants to know why a number is what it is reads the whole sum, and changes the few choices
-in it that are a matter of opinion. The diary is kept in 10 tables instead of 14.
+in it that are a matter of opinion. The diary is kept in 11 tables instead of 14.
 
 ## Decisions
 
@@ -23,7 +23,7 @@ in it that are a matter of opinion. The diary is kept in 10 tables instead of 14
 | The other seven | Fixed at their defaults of today | Levels at which a word is said, and switches of the estimate itself |
 | Numbers and formulas | None changes. What is the app's own estimate is called that | The research stands |
 | Reminders | Meals, weight, water | The others repeat what Today and Progress show |
-| Tables | The notes of the food import go; numbers of packs stand in the food; favourites and own servings are one; targets and check-ins are one | Each pair is one thing to a person, or nothing at all |
+| Tables | The notes of the food import shrink to the version of each food table; numbers of packs stand in the food; favourites and own servings are one; targets and check-ins are one | Each pair is one thing to a person, or nothing at all |
 
 ## Tasks
 
@@ -31,7 +31,7 @@ Each ends with every check, every test, a 1.0.0 phone opened by the built app, a
 
 1. **Progress is whole from the first day.** Learn what each card and each page behind it shows with nothing, with one
    day, and with a week. None may vanish.
-2. **Ten tables.** Learn who asks each table, how fast a scan finds a pack among all foods, and what a file of 1.0.0
+2. **Eleven tables.** Learn who asks each table, how fast a scan finds a pack among all foods, and what a file of 1.0.0
    holds of them. Prove that favourites, servings, targets and check-ins are the same after the move.
 3. **One plan.** Read the research on energy and macros first. Prove that the numbers proposed to somebody who changed
    nothing are the same as before, that a typed number stays through a check-in, and that saved training days keep the

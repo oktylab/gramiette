@@ -6,9 +6,7 @@ import { MacroTargets } from './macroTargets'
 
 export const CheckIn = z.object({
   id: z.guid(),
-  userId: z.guid(),
   date: CalendarDay,
-  goalId: z.guid().nullable(),
   modelVersion: z.number(),
   expenditure: z.number(),
   expenditureSd: z.number(),
@@ -23,7 +21,6 @@ export const CheckIn = z.object({
   applied: MacroTargets.nullable(),
   basis: z.record(z.string(), z.unknown()),
   status: z.enum(DECISIONS),
-  createdAt: z.iso.datetime(),
 })
 export type CheckIn = z.infer<typeof CheckIn>
 

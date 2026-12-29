@@ -37,7 +37,7 @@ export class FoodService extends Service {
   // says the same as before is not written, and is not in the answer.
   save(
     told: NormalizedFood[],
-    { importRunId = null, onlyChanged = false }: { importRunId?: number | null; onlyChanged?: boolean } = {},
+    { onlyChanged = false }: { onlyChanged?: boolean } = {},
   ): Promise<{ id: string; sourceId: string }[]> {
     // one statement cannot write a row twice: the last one counts
     const byKey = new Map(told.map((food) => [foodKey(food), food]))
@@ -45,18 +45,10 @@ export class FoodService extends Service {
       const rows = await tx.merged([...byKey.values()].map(foodRow))
       if (!rows.length) return []
       const now = new Date()
-      const stamps = { importRunId, importedAt: now, updatedAt: now }
+      const stamps = { importedAt: now, updatedAt: now }
       const saved = await tx.foods.put(
         rows.map((row) => ({ ...row, ...stamps })),
         onlyChanged,
-      )
-      await tx.foods.addBarcodes(
-        saved.flatMap((row) => {
-          const { barcode = null, barcodeAliases = [] } = byKey.get(foodKey(row)) ?? {}
-          return [...new Set([barcode, ...barcodeAliases])].flatMap((code) =>
-            code ? { barcode: code, foodId: row.id } : [],
-          )
-        }),
       )
       return saved.map(({ id, sourceId }) => ({ id, sourceId }))
     })
@@ -75,7 +67,7 @@ export class FoodService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Public for the services whose repositories join the foods.
-  toFood({ searchText: _searchText, importRunId: _importRunId, ...food }: StoredFood): Food {
+  toFood({ searchText: _searchText, barcodes: _barcodes, ...food }: StoredFood): Food {
     return {
       ...food,
       archivedAt: food.archivedAt?.toISOString() ?? null,

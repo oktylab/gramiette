@@ -1,7 +1,8 @@
-import { desc } from 'drizzle-orm'
+import { and, desc, isNotNull } from 'drizzle-orm'
 import { Repository } from '@/core/Repository'
-import { type CheckIn, checkIns, type NewCheckIn } from '@/models/checkIns'
+import type { CheckInRecord } from '@/domain/energy'
 import { rowsOf } from '@/models/conditions'
+import { type CheckInRow, planDays } from '@/models/planDays'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -9,22 +10,30 @@ export class CheckInRepository extends Repository {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Newest first.
-  list(userId: string, most: number): Promise<CheckIn[]> {
-    const newest = desc(checkIns.date)
-    return this.db.select().from(checkIns).where(rowsOf(userId, checkIns)).orderBy(newest).limit(most)
+  async list(userId: string, most: number): Promise<CheckInRow[]> {
+    const { id, date, checkIn } = planDays
+    const rows = await this.db
+      .select({ id, date, checkIn })
+      .from(planDays)
+      .where(and(rowsOf(userId, planDays), isNotNull(checkIn)))
+      .orderBy(desc(date))
+      .limit(most)
+    return rows.flatMap((row) => (row.checkIn ? { id: row.id, date: row.date, ...row.checkIn } : []))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  latest(userId: string): Promise<CheckIn | null> {
-    return this.one(this.list(userId, 1))
+  async latest(userId: string): Promise<CheckInRow | null> {
+    return (await this.list(userId, 1))[0] ?? null
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  put(checkIn: NewCheckIn): Promise<CheckIn> {
-    const added = this.db.insert(checkIns).values(checkIn)
-    const sameDay = [checkIns.userId, checkIns.date]
-    return this.written(added.onConflictDoUpdate({ target: sameDay, set: checkIn }).returning())
+  // One a day: a second one takes the place of the first.
+  async put(userId: string, date: string, checkIn: CheckInRecord): Promise<CheckInRow> {
+    const added = this.db.insert(planDays).values({ userId, date, checkIn })
+    const sameDay = [planDays.userId, planDays.date]
+    const { id } = await this.written(added.onConflictDoUpdate({ target: sameDay, set: { checkIn } }).returning())
+    return { id, date, ...checkIn }
   }
 }

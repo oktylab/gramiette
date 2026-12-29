@@ -6,18 +6,15 @@ import { Repository } from '@/core/Repository'
 import { type FileKind, PERSONAL_KINDS, type PersonalKind, type Row } from '@/domain/dataFile'
 import type { FoodSource } from '@/domain/food'
 import { bodyReadings } from '@/models/bodyReadings'
-import { checkIns } from '@/models/checkIns'
 import { rowsOf } from '@/models/conditions'
 import { days } from '@/models/days'
 import { diaryEntries } from '@/models/diaryEntries'
-import { favouriteFoods } from '@/models/favouriteFoods'
-import { foodBarcodes } from '@/models/foodBarcodes'
 import { type Food, foods } from '@/models/foods'
 import { goals } from '@/models/goals'
-import { nutritionTargets } from '@/models/nutritionTargets'
+import { keptFoods } from '@/models/keptFoods'
 import { photos } from '@/models/photos'
+import { planDays } from '@/models/planDays'
 import { recipes } from '@/models/recipes'
-import { userServings } from '@/models/userServings'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -25,14 +22,12 @@ import { userServings } from '@/models/userServings'
 export class TransferRepository extends Repository {
   private readonly personal = {
     goals,
-    nutritionTargets,
-    checkIns,
+    planDays,
     days,
     bodyReadings,
     recipes,
     diaryEntries,
-    favouriteFoods,
-    userServings,
+    keptFoods,
     photos,
   } satisfies Record<PersonalKind, PgTable>
 
@@ -47,7 +42,7 @@ export class TransferRepository extends Repository {
   async rows(kind: PersonalKind, userId: string): Promise<Row[]> {
     const table = this.personal[kind]
     const columns: Record<string, PgColumn> = getTableColumns(table)
-    const order = ['date', 'createdAt', 'id'].flatMap((name) => (columns[name] ? [asc(columns[name])] : []))
+    const order = ['date', 'createdAt', 'id', 'foodId'].flatMap((name) => (columns[name] ? [asc(columns[name])] : []))
     const rows: Row[] = await this.db
       .select()
       .from(table)
@@ -59,13 +54,9 @@ export class TransferRepository extends Repository {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The person's own ones and these.
-  async foods(userId: string, ids: string[]): Promise<{ food: Food; barcodes: string[] }[]> {
+  foods(userId: string, ids: string[]): Promise<Food[]> {
     const taken = or(inArray(foods.id, ids), eq(foods.createdBy, userId))
-    const rows = await this.db.select().from(foods).where(taken)
-    const found = rows.map(({ id }) => id)
-    const codes = await this.db.select().from(foodBarcodes).where(inArray(foodBarcodes.foodId, found))
-    const byFood = Map.groupBy(codes, ({ foodId }) => foodId)
-    return rows.map((food) => ({ food, barcodes: (byFood.get(food.id) ?? []).map(({ barcode }) => barcode) }))
+    return this.db.select().from(foods).where(taken)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -92,17 +83,6 @@ export class TransferRepository extends Repository {
     const values = rows.map((row) => this.toColumns(kind, table, row))
     for (let i = 0; i < values.length; i += ROWS_PER_INSERT)
       await this.db.insert(table).values(values.slice(i, i + ROWS_PER_INSERT))
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One that another food has already stays with that food.
-  async addBarcodes(foodId: string, codes: string[]): Promise<void> {
-    if (codes.length === 0) return
-    await this.db
-      .insert(foodBarcodes)
-      .values(codes.map((barcode) => ({ barcode, foodId })))
-      .onConflictDoNothing()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -24,7 +24,7 @@ describe('the foods of the catalogue', () => {
     expect(semolina).toMatchObject({ id, source: 'usda', sourceId: 'sr-20466', name: 'Semolina', createdBy: null })
     expect(semolina.names).toEqual({ fr: 'Semoule' })
     expect(semolina).not.toHaveProperty('searchText')
-    expect(semolina).not.toHaveProperty('importRunId')
+    expect(semolina).not.toHaveProperty('barcodes')
   })
 
   it('are not made up for an id that is not there', async () => {

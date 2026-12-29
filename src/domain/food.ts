@@ -1,6 +1,6 @@
 import type { FoodIcon } from './foodIcons'
 import type { NutrientFlags, NutrientMap } from './nutrients'
-import type { BasisUnit } from './units'
+import type { BasisUnit, MEASURED_UNITS } from './units'
 
 // The national tables, then packaged products, foods read from a file, and the person's own.
 const TABLES = ['usda', 'ciqual', 'swiss', 'bls', 'norway', 'sweden', 'tfda'] as const
@@ -23,6 +23,14 @@ export interface Serving {
   label: string
   quantity: number
   unit: BasisUnit
+}
+
+// One the person made for a food.
+export interface OwnServing {
+  id: string
+  label: string
+  quantity: number
+  unit: (typeof MEASURED_UNITS)[number]
 }
 
 export interface Portion {

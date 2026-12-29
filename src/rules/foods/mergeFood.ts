@@ -1,7 +1,7 @@
 import { type FoodRow, searchTextOf } from './foodRow'
 
 type Values = Pick<FoodRow, 'basisUnit' | 'nutrients' | 'nutrientFlags' | 'completeness' | 'qualityFlags'>
-export type StoredFood = Values & Pick<FoodRow, 'source' | 'attribution' | 'names'>
+export type StoredFood = Values & Pick<FoodRow, 'source' | 'attribution' | 'names' | 'barcodes'>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -15,7 +15,8 @@ export function mergeFood(there: StoredFood, told: FoodRow): FoodRow | null {
   for (const name of [told.name, ...Object.values(told.names)]) kept.delete(name)
   const replaces = isFrom('SR Legacy', there) && isFrom('Foundation', told)
   const lostEnergy = there.nutrients.energy !== undefined && told.nutrients.energy === undefined
-  const now = { ...told, names, searchText: searchTextOf(told.searchText, ...kept) }
+  const barcodes = [...new Set([...there.barcodes, ...told.barcodes])]
+  const now = { ...told, names, barcodes, searchText: searchTextOf(told.searchText, ...kept) }
   return lostEnergy && !replaces ? { ...now, ...valuesOf(there) } : now
 }
 

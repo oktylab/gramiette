@@ -4,7 +4,9 @@ import { endpoint } from '@/core/endpoint'
 import type { PersonalKind } from '@/domain/dataFile'
 import { FOOD_SOURCES } from '@/domain/food'
 import { FOOD_ICONS } from '@/domain/foodIcons'
+import { CheckIn } from './checkIns'
 import { NutrientMap } from './nutrition'
+import { MyServing } from './servings'
 import { BasisUnit } from './typed'
 
 export const CsvKind = z.enum(['diary', 'weights', 'measurements', 'days'])
@@ -15,14 +17,12 @@ const Rows = z.array(Row).default([])
 
 export const PersonalRows = z.object({
   goals: Rows,
-  nutritionTargets: Rows,
-  checkIns: Rows,
+  planDays: Rows,
   days: Rows,
   bodyReadings: Rows,
   recipes: Rows,
   diaryEntries: Rows,
-  favouriteFoods: Rows,
-  userServings: Rows,
+  keptFoods: Rows,
   photos: Rows,
 } satisfies Record<PersonalKind, typeof Rows>)
 
@@ -33,6 +33,13 @@ const FoodIn = z.object({
   amount: z.number().positive(),
   unit: z.string(),
   snapshot: z.looseObject({ name: z.string(), basisUnit: BasisUnit, nutrients: NutrientMap }),
+})
+
+const PlanDayIn = z.looseObject({ checkIn: CheckIn.omit({ id: true, date: true }).nullish() })
+
+const KeptFoodIn = z.looseObject({
+  foodId: z.guid(),
+  servings: z.array(MyServing.omit({ foodId: true }).extend({ id: z.guid() })).default([]),
 })
 
 const Always = z.object({
@@ -68,6 +75,8 @@ export const ExportFile = z.object({
   ...Always.shape,
   version: z.literal(2),
   ...PersonalRows.shape,
+  planDays: z.array(PlanDayIn).default([]),
+  keptFoods: z.array(KeptFoodIn).default([]),
   recipes: z.array(z.looseObject({ id: z.guid(), ingredients: z.array(FoodIn).default([]) })).default([]),
   recentSearches: z.array(z.string()).default([]),
 })
@@ -77,11 +86,15 @@ export type ExportFile = z.infer<typeof ExportFile>
 export const FirstExportFile = z.object({
   ...Always.shape,
   version: z.literal(1),
-  ...PersonalRows.omit({ bodyReadings: true }).shape,
+  ...PersonalRows.omit({ bodyReadings: true, planDays: true, keptFoods: true }).shape,
   bodyWeights: Rows,
   bodyMeasurements: Rows,
   recipeIngredients: z.array(z.looseObject({ recipeId: z.guid(), ingredientRecipeId: z.guid().nullish() })).default([]),
   savedMeals: Rows,
+  nutritionTargets: Rows,
+  checkIns: Rows,
+  favouriteFoods: Rows,
+  userServings: Rows,
   recentSearches: Rows,
 })
 export type FirstExportFile = z.infer<typeof FirstExportFile>

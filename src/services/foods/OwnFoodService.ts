@@ -44,7 +44,6 @@ export class OwnFoodService extends Service {
         attribution: LICENSES.user.attribution,
         createdBy: userId,
       })
-      await tx.rows.addBarcodes(codes.map((barcode) => ({ barcode, foodId: food.id })))
       return tx.foods.toFood(food)
     })
   }
@@ -59,8 +58,6 @@ export class OwnFoodService extends Service {
       const ingredientsText = input.ingredientsText ?? before.ingredientsText
       const row = tx.toRow({ ...input, ingredientsText }, codes)
       const food = await tx.rows.update(id, { ...row, updatedAt: new Date() })
-      await tx.rows.removeBarcodes(id)
-      await tx.rows.addBarcodes(codes.map((barcode) => ({ barcode, foodId: id })))
       return tx.foods.toFood(food)
     })
   }
@@ -127,7 +124,7 @@ export class OwnFoodService extends Service {
   // The whole record as it was typed: what was left out is unknown, also where the food said it before.
   private toRow(
     input: OwnFoodInput,
-    [barcode]: string[],
+    barcodes: string[],
   ): Omit<NewFood, 'source' | 'sourceId' | 'license' | 'attribution'> {
     const { name, brand = null, category = null, density = null, basisUnit } = input
     const { nutrientFlags = {}, ingredientsText = null, imageUrl = null } = input
@@ -138,7 +135,8 @@ export class OwnFoodService extends Service {
     const packageQuantity = input.packageQuantity ?? null
     return {
       ...typed,
-      barcode: barcode ?? null,
+      barcode: barcodes[0] ?? null,
+      barcodes,
       packageQuantity,
       packageUnit: packageQuantity ? basisUnit : null,
       ingredientsText,

@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { PHONE_1_0_0, updatedPhone } from '../support/olderPhone'
 
 const { tables } = PHONE_1_0_0
+const [FIRST, SECOND] = ['11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222']
 const rowsOf = (table: string): Record<string, unknown>[] => tables[table] ?? []
 
 describe('the tables that became part of others', () => {
@@ -26,7 +27,7 @@ describe('the tables that became part of others', () => {
       entries: rowsOf('diary_entries').length,
     })
     const names = 'select tablename from pg_tables where schemaname = $1'
-    expect((await phone.query(names, ['public'])).rows).toHaveLength(14)
+    expect((await phone.query(names, ['public'])).rows).toHaveLength(11)
   })
 
   it('keep the order, the amounts and the copies of a recipe', async () => {
@@ -78,5 +79,73 @@ describe('the tables that became part of others', () => {
     expect(await read(`select ingredients from recipes where name = 'Mornings'`)).toEqual([{ ingredients: [] }])
     expect(await read(`select kind from body_readings where value = 74`)).toEqual([{ kind: 'calf' }])
     expect(await read('select recent_searches from profiles')).toEqual([{ recent_searches: [] }])
+  })
+
+  it('keep every number of a pack, the stars and the portions of a food together', async () => {
+    const { bread } = PHONE_1_0_0.made
+    phone = await updatedPhone(`
+      insert into food_barcodes (food_id, barcode) values ('${bread}', '04006381333931');
+      insert into user_servings (id, user_id, food_id, label, quantity, unit, created_at)
+        select '${FIRST}'::uuid, id, '${bread}'::uuid, 'my slice', 42.5, 'g', '2026-12-02'::timestamptz from profiles union all
+        select '${SECOND}'::uuid, id, '${bread}'::uuid, 'end piece', 20, 'g', '2026-12-01'::timestamptz from profiles;
+      insert into user_servings (user_id, food_id, label, quantity, unit)
+        select user_id, food_id, 'my bowl', 240, 'ml' from favourite_foods;`)
+    expect(await read(`select barcodes from foods where id = '${bread}'`)).toEqual([
+      { barcodes: ['04006381333931', '4006381333931'] },
+    ])
+    expect(await read(`select starred_at, servings from kept_foods where food_id = '${bread}'`)).toEqual([
+      {
+        starred_at: null,
+        servings: [
+          { id: SECOND, label: 'end piece', quantity: 20, unit: 'g' },
+          { id: FIRST, label: 'my slice', quantity: 42.5, unit: 'g' },
+        ],
+      },
+    ])
+    const [star] = rowsOf('favourite_foods')
+    const starred = `select food_id, servings -> 0 ->> 'label' as own from kept_foods where starred_at is not null`
+    expect(await read(starred)).toEqual([{ food_id: star?.food_id, own: 'my bowl' }])
+  })
+
+  // One on the day of the targets of 1 December, which it had not changed, and one on a day without any.
+  it('put a check-in beside the targets of its day', async () => {
+    const told = `null::uuid, 2, 2150, 100, 70.25, 0.4, null::real, 'onTrack', '{"loggedDays": 9}'::jsonb,
+      '{"energy": 2000}'::jsonb, '{"energy": 1950}'::jsonb`
+    phone = await updatedPhone(`
+      insert into check_ins (user_id, date, goal_id, model_version, expenditure, expenditure_sd, tissue_kg, water_kg,
+        kg_per_week, verdict, basis, previous, proposed, status, applied)
+        select id, '2026-12-01'::date, ${told}, 'accepted', '{"energy": 1950}'::jsonb from profiles union all
+        select id, '2026-12-08'::date, ${told}, 'skipped', null from profiles;`)
+    const record = {
+      modelVersion: 2,
+      expenditure: 2150,
+      expenditureSd: 100,
+      tissueKg: 70.25,
+      waterKg: 0.4,
+      kgPerWeek: null,
+      verdict: 'onTrack',
+      basis: { loggedDays: 9 },
+      previous: { energy: 2000 },
+      proposed: { energy: 1950 },
+    }
+    expect(await read(`select date::text, targets, source, check_in from plan_days order by date`)).toEqual([
+      {
+        date: '2026-12-01',
+        targets: { energy: 2000, protein: 120 },
+        source: 'manual',
+        check_in: { ...record, status: 'accepted', applied: { energy: 1950 } },
+      },
+      { date: '2026-12-08', targets: null, source: null, check_in: { ...record, status: 'skipped', applied: null } },
+    ])
+  })
+
+  it('know which version of a food table is there, and that one was being filled', async () => {
+    phone = await updatedPhone(`
+      insert into import_runs (source, source_version, status) values
+        ('usda', 'old', 'done'), ('usda', 'new', 'done'), ('swiss', 'old', 'done'), ('swiss', 'old', 'running');`)
+    expect(await read('select id, version from food_tables order by id')).toEqual([
+      { id: 'swiss', version: null },
+      { id: 'usda', version: 'new' },
+    ])
   })
 })

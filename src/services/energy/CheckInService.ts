@@ -1,7 +1,6 @@
 import { CHECK_INS_SHOWN } from '@/config/energy/checkIn'
 import type { CheckIn } from '@/contracts/checkIns'
 import { Service } from '@/core/Service'
-import type { CheckIn as CheckInRow, NewCheckIn } from '@/models/checkIns'
 import { CheckInRepository } from '@/repositories/energy/CheckInRepository'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -12,45 +11,7 @@ export class CheckInService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Newest first.
-  async list(userId: string): Promise<CheckIn[]> {
-    return (await this.checkIns.list(userId, CHECK_INS_SHOWN)).map((row) => this.toCheckIn(row))
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async latest(userId: string): Promise<CheckIn | null> {
-    const row = await this.checkIns.latest(userId)
-    return row && this.toCheckIn(row)
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One a day: a second one takes the place of the first.
-  async save(checkIn: NewCheckIn): Promise<CheckIn> {
-    return this.toCheckIn(await this.checkIns.put(checkIn))
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private toCheckIn(row: CheckInRow): CheckIn {
-    return {
-      id: row.id,
-      userId: row.userId,
-      date: row.date,
-      goalId: row.goalId,
-      modelVersion: row.modelVersion,
-      expenditure: row.expenditure,
-      expenditureSd: row.expenditureSd,
-      tissueKg: row.tissueKg,
-      waterKg: row.waterKg,
-      kgPerWeek: row.kgPerWeek,
-      verdict: row.verdict,
-      previous: row.previous,
-      proposed: row.proposed,
-      applied: row.applied,
-      basis: row.basis,
-      status: row.status,
-      createdAt: row.createdAt.toISOString(),
-    }
+  list(userId: string): Promise<CheckIn[]> {
+    return this.checkIns.list(userId, CHECK_INS_SHOWN)
   }
 }

@@ -4,6 +4,7 @@ import type { BodyState, Burn, EnergyDay, EnergyState, Forecast, Rate, ReadyEner
 import { Service } from '@/core/Service'
 import { addDays, daysBetween } from '@/domain/days'
 import type { Profile } from '@/models/profiles'
+import { CheckInRepository } from '@/repositories/energy/CheckInRepository'
 import { TargetRepository } from '@/repositories/energy/TargetRepository'
 import { assess, type Assessment } from '@/rules/energy/assess'
 import { burnDoubt } from '@/rules/energy/burnDoubt'
@@ -13,14 +14,13 @@ import { personOf } from '@/rules/energy/person'
 import { hundredths } from '@/domain/numbers'
 import { breakAt, targetsOn } from '@/rules/energy/targetsOn'
 import { ruledTargets } from '@/rules/energy/targets'
-import { CheckInService } from './CheckInService'
 import { EnergyDayService } from './EnergyDayService'
 import { GoalService } from './GoalService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class EnergyService extends Service {
-  private readonly checkIns = this.scope.use(CheckInService)
+  private readonly checkIns = this.scope.use(CheckInRepository)
   private readonly energyDays = this.scope.use(EnergyDayService)
   private readonly goals = this.scope.use(GoalService)
   private readonly targets = this.scope.use(TargetRepository)
