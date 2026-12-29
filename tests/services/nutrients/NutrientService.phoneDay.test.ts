@@ -1,7 +1,8 @@
 import { describe, expect } from 'vitest'
 import { nutrients } from '@/contracts/nutrients'
 import { addDays } from '@/domain/days'
-import { ate, person, TODAY } from '../../plugins/builders/pastWeeks'
+import { ate, person } from '../../plugins/builders/pastWeeks'
+import { TODAY } from '../../plugins/clock'
 import { it as base } from '../../plugins/it'
 
 /**

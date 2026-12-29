@@ -1,11 +1,11 @@
-import { describe, expect, it as base, vi } from 'vitest'
+import { it as base, vi, describe, expect } from 'vitest'
 import { PhoneDatabase } from '@/entrypoints/worker/PhoneDatabase'
 import { profiles } from '@/models/profiles'
 import { ProfileService } from '@/services/profile/ProfileService'
 import { record } from '../../plugins/builders/foods'
 import { network } from '../../plugins/stubs/network'
 import { emptyStorage, type PhoneStorage, stubStorage } from '../../plugins/stubs/phoneStorage'
-import { olderBackup, packed, shippedWith } from '../../plugins/packedDatabase'
+import { packed, shippedWith, olderBackup } from '../../plugins/packedDatabase'
 import { scopeOn } from '../../plugins/scopeOn'
 
 vi.mock('@electric-sql/pglite', async () => (await import('../../plugins/stubs/pgliteWithSearch')).pgliteWithSearch())
@@ -67,7 +67,6 @@ describe('restore', () => {
     hers,
     start,
   }) => {
-    vi.setSystemTime('2026-12-28')
     const { db, close } = await hers.database.restore(await olderBackup())
     const [person] = await db.select().from(profiles)
     const age = 36

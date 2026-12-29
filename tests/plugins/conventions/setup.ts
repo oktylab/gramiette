@@ -16,8 +16,7 @@ export default async function setup(project: TestProject): Promise<(() => Promis
     // a test that failed may not have come to its question
     if (!project.vitest.state.getTestModules().every((module) => module.ok())) return
     const { problems } = await import('./asked')
-    const { stillOpen } = await import('./open')
-    const left = stillOpen('What tests ask', await problems(ROOT))
+    const left = await problems(ROOT)
     if (left.length) throw new Error(`what tests ask: ${left.length} to fix\n  - ${left.join('\n  - ')}\n`)
   }
 }

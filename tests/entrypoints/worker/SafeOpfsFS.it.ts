@@ -1,9 +1,10 @@
-// What the tests of the phone's only copy of the diary share: a running app that can be killed at any moment.
 import { PGlite } from '@electric-sql/pglite'
 import type { OpfsAhpFS } from '@electric-sql/pglite/opfs-ahp'
 import { it as base, vi } from 'vitest'
 import { SafeOpfsFS } from '@/entrypoints/worker/SafeOpfsFS'
-import { FakeOpfs } from '../stubs/opfs'
+import { FakeOpfs } from '../../plugins/stubs/opfs'
+
+// What the tests of the phone's only copy of the diary share: a running app that can be killed at any moment.
 
 type Files = SafeOpfsFS | OpfsAhpFS
 

@@ -1,6 +1,6 @@
 import { describe, expect } from 'vitest'
 import { record } from '../../plugins/builders/foods'
-import { it as base } from '../../plugins/it/diaryDay'
+import { it as base } from './DiaryService.it'
 
 /** `water`: the nutrients of it; `drank(amount, unit, name, nutrients)`: adds a drink with that in 100 ml */
 const it = base

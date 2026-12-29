@@ -3,19 +3,12 @@ import { readings } from '@/contracts/readings'
 import { profile, type ProfileInput, type User } from '@/contracts/profile'
 import { EVERYDAY } from '@/domain/person'
 import { weighed } from '../../plugins/builders/pastWeeks'
-import { it as base } from '../../plugins/it'
+import { it as base } from '../../plugins/it/profile'
 
-/** `user()`: who the app knows; `change(body)`: them after it */
-const it = base
-  .extend(
-    'user',
-    ({ app }) =>
-      async (): Promise<User> =>
-        (await app.ask(profile.get, {})).user,
-  )
-  .extend('change', ({ app }) => async (body: ProfileInput): Promise<User> => {
-    return (await app.ask(profile.change, { body })).user
-  })
+/** `change(body)`: who the app knows after it */
+const it = base.extend('change', ({ app }) => async (body: ProfileInput): Promise<User> => {
+  return (await app.ask(profile.change, { body })).user
+})
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

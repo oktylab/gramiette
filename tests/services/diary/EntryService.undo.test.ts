@@ -4,7 +4,7 @@ import { foods } from '@/contracts/foods'
 import { recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
 import { record } from '../../plugins/builders/foods'
-import { it as base } from '../../plugins/it/entries'
+import { it as base } from './EntryService.it'
 import { stored } from '../../plugins/person'
 
 type What = Pick<Sent<typeof diaryEntries.add>['body'], 'foodId' | 'recipeId' | 'snapshot'>

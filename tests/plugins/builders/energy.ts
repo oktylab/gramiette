@@ -3,10 +3,10 @@ import type { ReadyEnergy } from '@/contracts/energy'
 import type { Goal } from '@/contracts/goals'
 import { NO_OWN_PACE } from '@/domain/goals'
 import type { PaceNow } from '@/rules/energy/goal'
+import { TODAY } from '../clock'
 
 const ID = '00000000-0000-4000-8000-000000000001'
 const AT = '2026-12-01T12:00:00.000Z'
-const TODAY = '2026-12-28'
 const TARGETS = { energy: 1900, protein: 110, carbohydrate: 215, fat: 65 }
 
 export const goalOf = (over: Partial<Goal> = {}): Goal => ({

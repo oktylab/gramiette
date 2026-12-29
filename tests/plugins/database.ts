@@ -75,6 +75,9 @@ function keep(name: string, file: URL, made: Uint8Array): void {
   for (const one of older) rmSync(new URL(one, FOLDER), { force: true })
 }
 
+// From here on emptying a table at once is faster than row by row.
+const MANY_ROWS = 500
+
 // The one database that all test files of a worker use, one after the other.
 let shared: Promise<{ pg: PGlite; toEmpty: string }> | undefined
 
@@ -89,11 +92,16 @@ export async function emptyDatabase(): Promise<PGlite> {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Truncating a table takes a millisecond also when it is empty, and most tests write to two or three of them.
+// Truncating a table takes milliseconds however little is in it, and most tests write a few rows to two or three of them:
+// those are deleted, without a look at who points to them, as all of it goes.
 async function emptying(pg: PGlite): Promise<string> {
   const { rows } = await pg.query<{ name: string }>(
     `select quote_ident(tablename) as name from pg_tables where schemaname = 'public'`,
   )
-  const each = rows.map(({ name }) => `if exists (select 1 from ${name}) then truncate ${name} cascade; end if;`)
-  return `do $$ begin ${each.join(' ')} end $$`
+  const each = rows.map(
+    ({ name }) =>
+      `if exists (select 1 from ${name} offset ${MANY_ROWS}) then truncate ${name} cascade;
+       elsif exists (select 1 from ${name}) then delete from ${name}; end if;`,
+  )
+  return `do $$ begin perform set_config('session_replication_role', 'replica', true); ${each.join(' ')} end $$`
 }

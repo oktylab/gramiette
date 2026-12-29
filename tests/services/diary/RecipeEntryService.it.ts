@@ -3,10 +3,9 @@ import { diary, type DiaryDay } from '@/contracts/diary'
 import { diaryEntries, type Entry, type Unpacked } from '@/contracts/diaryEntries'
 import { recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
-import { EGG, plain } from '../builders/foods'
-import { grams } from '../builders/recipes'
-import { it as base } from '../it'
-import { stored } from '../person'
+import { EGG, plain } from '../../plugins/builders/foods'
+import { grams } from '../../plugins/builders/recipes'
+import { it as base } from '../../plugins/it'
 
 type Input = Sent<typeof diaryEntries.add>['body']
 type Lunch = DiaryDay['meals'][number]
@@ -18,19 +17,13 @@ type Lunch = DiaryDay['meals'][number]
  */
 export const it = base
   .extend('date', '2026-12-07')
-  .extend('rice', async ({ app: _app }) => {
-    const [id = ''] = await stored(plain('r', 'Rice', 130))
-    return id
-  })
-  .extend('egg', async ({ app: _app }) => {
-    const [id = ''] = await stored(EGG)
-    return id
-  })
+  .extend('rice', ({ app }) => app.stored(plain('r', 'Rice', 130)))
+  .extend('egg', ({ app }) => app.stored(EGG))
   .extend('saveRecipe', ({ app }) => async (body: Sent<typeof recipes.save>['body']): Promise<string> => {
     return (await app.ask(recipes.save, { body })).recipe.id
   })
-  .extend('chili', async ({ rice, saveRecipe }) => {
-    const [beans = ''] = await stored(plain('b', 'Beans', 110))
+  .extend('chili', async ({ app, rice, saveRecipe }) => {
+    const beans = await app.stored(plain('b', 'Beans', 110))
     return saveRecipe({ name: 'Rice and beans', servings: 4, ingredients: [grams(rice, 600), grams(beans, 400)] })
   })
   .extend('eat', ({ app, date }) => async (entry: Partial<Input>): Promise<Entry> => {

@@ -1,17 +1,36 @@
-import { afterEach, beforeEach, describe, expect, it as base, vi } from 'vitest'
-import { recipes } from '@/contracts/recipes'
+import { afterEach, describe, expect, vi } from 'vitest'
+import { foods } from '@/contracts/foods'
+import { pathTo } from '@/core/endpoint'
 import { translator } from '@/i18n'
 import { answers } from '@/page/api/answers'
+import { ask } from '@/page/api/ask'
 import { makeChange } from '@/page/api/useChange'
 import { toasts } from '@/page/app/toasts'
+import { it as base } from '../../plugins/it'
+import { pageOnEngine } from '../../plugins/pageOnEngine'
 
-/** `t`; `outdated`: gets a line each time answers are asked for again, which goes no further in any test */
+/**
+ * `t`; `soup`: the id of a food of the person, whose foods are on the screen; `onScreen()`: the names it shows, once
+ * nothing is asked any more; `remove()`: deletes the soup and answers its id
+ */
 const it = base
   .extend('t', () => translator('en'))
-  .extend('outdated', { auto: true }, () => {
-    const outdated: string[] = []
-    vi.spyOn(answers, 'outdate').mockImplementation(() => void outdated.push('asked again'))
-    return outdated
+  .extend('soup', async ({ app }, { onCleanup }) => {
+    pageOnEngine()
+    const body = { name: 'Soup', basisUnit: 'g' as const, nutrients: { energy: 40 }, servings: [] }
+    const { food } = await app.ask(foods.save, { body })
+    onCleanup(answers.show(pathTo(foods.own, {})))
+    await answers.reload(pathTo(foods.own, {}))
+    return food.id
+  })
+  .extend('onScreen', () => async (): Promise<string[]> => {
+    await answers.arrived()
+    const { items } = foods.own.answer.parse(answers.get(pathTo(foods.own, {})).data)
+    return items.map(({ name }) => name)
+  })
+  .extend('remove', ({ soup }) => async (): Promise<string> => {
+    await ask(foods.remove, { params: { id: soup } })
+    return soup
   })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -19,52 +38,48 @@ const it = base
 describe('makeChange, a change made at once', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  beforeEach(() => void vi.useFakeTimers())
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   afterEach(() => toasts.remove())
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('says so, and what was worked out from it is asked for again', async ({ t, outdated }) => {
-    expect(await makeChange({ changed: recipes, work: () => Promise.resolve(), done: 'Deleted' }, t)).toBe(true)
-    expect(toasts.now()?.text).toBe('Deleted')
-    expect(outdated).toEqual(['asked again'])
+  it('says so, and the screen shows what became of it', async ({ t, remove, onScreen }) => {
+    expect(await onScreen()).toEqual(['Soup'])
+    expect(await makeChange({ changed: foods, work: remove, done: 'Deleted' }, t)).toBe(true)
+    expect(toasts.now()).toMatchObject({ text: 'Deleted' })
+    expect(await onScreen()).toEqual([])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('says nothing where the screen shows it', async ({ t }) => {
-    await makeChange({ changed: recipes, work: () => Promise.resolve() }, t)
-    expect(toasts.now()?.text).toBeUndefined()
+  it('says nothing where the screen shows it', async ({ t, remove }) => {
+    await makeChange({ changed: foods, work: remove }, t)
+    expect(toasts.now()).toBeNull()
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('offers no way back when there is none', async ({ t }) => {
-    await makeChange({ changed: recipes, work: () => Promise.resolve(), done: 'Deleted' }, t)
+  it('offers no way back when there is none', async ({ t, remove }) => {
+    await makeChange({ changed: foods, work: remove, done: 'Deleted' }, t)
     expect(toasts.now()?.action).toBeUndefined()
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('takes it back with what the change answered', async ({ t, outdated }) => {
-    const undo = vi.fn(() => Promise.resolve())
-    const work = (): Promise<string> => Promise.resolve('what it was')
-    await makeChange({ changed: recipes, work, done: 'Deleted', about: 'Oats', undo }, t)
-    expect(toasts.now()).toMatchObject({ about: 'Oats', action: { label: 'Undo' } })
+  it('takes it back with what the change answered', async ({ t, remove, onScreen }) => {
+    const undo = (id: string): Promise<unknown> => ask(foods.restore, { params: { id } })
+    await makeChange({ changed: foods, work: remove, done: 'Deleted', about: 'Soup', undo }, t)
+    expect(toasts.now()).toMatchObject({ about: 'Soup', action: { label: 'Undo' } })
+    expect(await onScreen()).toEqual([])
     toasts.now()?.action?.run()
-    await vi.waitFor(() => expect(outdated).toEqual(['asked again', 'asked again']))
-    expect(undo).toHaveBeenCalledWith('what it was')
+    await vi.waitFor(async () => expect(await onScreen()).toEqual(['Soup']))
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('says what went wrong, and answers that it did not work', async ({ t, outdated }) => {
+  it('says what went wrong, and answers that it did not work', async ({ t, soup: _soup, onScreen }) => {
     const work = (): Promise<never> => Promise.reject(new Error('no'))
-    expect(await makeChange({ changed: recipes, work, done: 'Deleted' }, t)).toBe(false)
-    expect(toasts.now()?.bad).toBe(true)
-    expect(outdated).toEqual([])
+    expect(await makeChange({ changed: foods, work, done: 'Deleted' }, t)).toBe(false)
+    expect(toasts.now()).toMatchObject({ bad: true })
+    expect(await onScreen()).toEqual(['Soup'])
   })
 })

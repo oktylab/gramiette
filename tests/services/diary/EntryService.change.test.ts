@@ -1,7 +1,7 @@
 import { describe, expect } from 'vitest'
 import { diaryEntries, type Entry } from '@/contracts/diaryEntries'
 import type { Sent } from '@/core/endpoint'
-import { it as base } from '../../plugins/it/entries'
+import { it as base } from './EntryService.it'
 import { stored } from '../../plugins/person'
 import { phoneWith } from '../../plugins/rawRows'
 

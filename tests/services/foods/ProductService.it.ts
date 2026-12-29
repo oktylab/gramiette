@@ -2,9 +2,9 @@ import { vi } from 'vitest'
 import type { UserSettings } from '@/config/settings/app'
 import { products } from '@/contracts/products'
 import { profile } from '@/contracts/profile'
-import { recordedHits } from '../builders/offProducts'
-import { it as base } from '../it'
-import { type Answer, type Asked, network } from '../stubs/network'
+import { recordedHits } from '../../plugins/builders/offProducts'
+import { it as base } from '../../plugins/it'
+import { type Answer, type Asked, network } from '../../plugins/stubs/network'
 
 /**
  * `izem`: what the search answered for three products on 2026-12-28; `server(says)`: the newer search, the old one and the

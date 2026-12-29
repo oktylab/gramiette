@@ -5,30 +5,15 @@ import { profile, type ProfileInput, type TargetCorrection } from '@/contracts/p
 import { targets } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
 import { NO_OWN_PACE } from '@/domain/goals'
-import type { MacroTargets, TargetSource } from '@/domain/targets'
-import { energyToday, heavyWorker, TODAY } from '../../plugins/builders/pastWeeks'
-import { it as base } from '../../plugins/it'
+import { energyToday, heavyWorker } from '../../plugins/builders/pastWeeks'
+import { TODAY } from '../../plugins/clock'
+import { it as base } from './CorrectionService.it'
 
-/**
- * `query`: today; `save(set, source)`: targets from today on; `correct(facts)`: what becomes of the target;
- * `undo(facts, target)`: puts both back
- */
-const it = base
-  .extend('query', { date: TODAY })
-  .extend(
-    'save',
-    ({ app }) =>
-      (set: MacroTargets, source?: TargetSource) =>
-        app.ask(targets.save, { body: { effectiveFrom: TODAY, targets: set, source } }),
-  )
-  .extend('correct', ({ app, query }) => async (facts: ProfileInput) => {
-    const { target } = await app.ask(profile.correct, { query, body: facts })
-    return target
-  })
-  .extend('undo', ({ app }) => async (facts: ProfileInput, target: TargetCorrection) => {
-    await app.ask(profile.change, { body: facts })
-    for (const body of target.from) await app.ask(targets.save, { body })
-  })
+/** `undo(facts, target)`: puts both back */
+const it = base.extend('undo', ({ app }) => async (facts: ProfileInput, target: TargetCorrection) => {
+  await app.ask(profile.change, { body: facts })
+  for (const body of target.from) await app.ask(targets.save, { body })
+})
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

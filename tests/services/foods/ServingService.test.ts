@@ -11,14 +11,8 @@ import { eaten, stored } from '../../plugins/person'
  * `make(more)`: saves it and answers its id; `sizes()`: all portions there are, as `label: 25 g`
  */
 const it = base
-  .extend('butter', async ({ app: _app }) => {
-    const [id = ''] = await stored(record({ name: 'Peanut butter', nutrients: { energy: 600 } }))
-    return id
-  })
-  .extend('juice', async ({ app: _app }) => {
-    const [id = ''] = await stored(record({ name: 'Juice', basisUnit: 'ml', nutrients: { energy: 45 } }))
-    return id
-  })
+  .extend('butter', ({ app }) => app.stored(record({ name: 'Peanut butter', nutrients: { energy: 600 } })))
+  .extend('juice', ({ app }) => app.stored(record({ name: 'Juice', basisUnit: 'ml', nutrients: { energy: 45 } })))
   .extend('heapedSpoon', ({ butter }) => (more: Partial<ServingInput> = {}): ServingInput => ({
     foodId: butter,
     label: 'heaped spoon',

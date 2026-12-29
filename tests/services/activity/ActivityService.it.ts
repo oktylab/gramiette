@@ -1,8 +1,8 @@
 import { activities, type Activity } from '@/contracts/activities'
 import type { Sent } from '@/core/endpoint'
 import type { ActivityKind } from '@/domain/activity'
-import { fixesOf } from '../builders/fixes'
-import { it as base } from '../it'
+import { fixesOf } from '../../plugins/builders/fixes'
+import { it as base } from '../../plugins/it'
 
 type Change = Sent<typeof activities.change>['body']
 type Finish = Sent<typeof activities.finish>['body']

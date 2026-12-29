@@ -1,10 +1,9 @@
-import { describe, expect } from 'vitest'
-import { blockOf, bodyProblem, type Draft, goalOf, goalProblem, resultOf } from '@/features/setup/draft'
+import { it as base, describe, expect } from 'vitest'
+import { type Draft, resultOf, blockOf, bodyProblem, goalOf, goalProblem } from '@/features/setup/draft'
 import { wayOf, withPace } from '@/features/setup/draftPace'
 import type { Pace } from '@/domain/goals'
 import type { PaceWay } from '@/components/goal/paceWay'
 import { NEW_USER, setupDraft } from '../../plugins/builders/setupDrafts'
-import { it as base } from '../../plugins/it/setupDay'
 
 /** `wayAt(answers, pace)`: where a pace leads */
 const it = base.extend('wayAt', () => (answers: Draft, pace: Pace): PaceWay | null => {

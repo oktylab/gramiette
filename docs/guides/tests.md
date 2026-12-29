@@ -57,9 +57,12 @@ describe('save', () => {
 })
 ```
 
-`app` comes from `tests/plugins/it.ts`: the engine, on a database that is empty at the start of the test. `ask` checks each
-answer against its contract. Nothing has to be put back: after a test the clock, the globals and the network are as they
-were. An address no test named fails the test. A table of cases is `it.each`, or `it.for` when its tests ask for something.
+`app` comes from `tests/plugins/it.ts`: the engine, on a database that is empty at the start of the test. `ask` checks
+each answer against its contract. A test starts at midday of `TODAY` in `tests/plugins/clock.ts`, and the clock goes on
+from there. Nothing has to be put back: after a test the clock, the globals, the network and the database are as they
+were. The tests of a file run in another order each time; the run prints its seed, and `--sequence.seed=<number>`
+repeats it. An address no test named fails the test. A table of cases is `it.each`, or `it.for` when its tests ask for
+something.
 
 ## Where things live
 
@@ -71,9 +74,10 @@ A test file has nothing of its own but tests, so what one test needs, the next o
 | --- | --- | --- |
 | a builder: makes a person, a food, an entry, a day | the file of its subject in `tests/plugins/builders/` | `plain` and `record` in `foods.ts`, `entryOf` in `diary.ts` |
 | a boundary: answers in place of what is not ours | `tests/plugins/stubs/`, recorded answers in `tests/plugins/stubs/answers/` | `network()`, `stubPhone()`, `emptyStorage()` |
-| the engine: opens, feeds or updates the app | `tests/plugins/` | `app` in `it.ts`, `stored()`, `updatedPhone()`, `startWorker()` |
+| the engine: opens, feeds or updates the app | `tests/plugins/` | `app` in `it.ts`, `app.stored(food)` for the id of a food, `updatedPhone()`, `startWorker()` |
 | what several tests of a file share, a value or a thing they do | a fixture there, `const it = base.extend('name', …)`, with a line that says how it is called | `save` above |
-| what the files of one subject share, once it is split by topic | `tests/plugins/it/`, an `it` for the subject | `tests/plugins/it/entries.ts`, for `EntryService.test.ts` and its topics |
+| what the files of one subject share, once it is split by topic | `Name.it.ts` beside them, an `it` for the subject | `tests/services/diary/EntryService.it.ts` |
+| what tests of several subjects share | `tests/plugins/it/` | `tests/plugins/it/profile.ts` |
 | a check of the code or the tests | `tests/plugins/conventions/` | `layout.ts` |
 
 ## Why it is fast
@@ -81,7 +85,8 @@ A test file has nothing of its own but tests, so what one test needs, the next o
 **Source:** `tests/plugins/database.ts`, `tests/setup.ts`.
 
 A worker opens one real Postgres, from a finished copy in `.build/tests/`, and keeps it and the loaded app for all the
-files it runs. The copy is made again when a migration changes. Three things a test needs its own for: tables it alters
+files it runs. The copy is made again when a migration changes. The files with a worker of their own are the longest and
+start first. Three things a test needs its own for: tables it alters
 (`copyOf`), a module that remembers between calls, and a replaced package. The files of the last two stand with a reason
 in `tooling/ownWorker.json`, and each loads the app again.
 
@@ -92,18 +97,17 @@ in `tooling/ownWorker.json`, and each loads the app again.
 | Check | What it refuses |
 | --- | --- |
 | `tests/plugins/conventions/kinds.ts` | an import that the kind of test has no business with, SQL included |
-| `tests/plugins/conventions/names.ts` | a test not named after the file it tests |
+| `tests/plugins/conventions/names.ts` | a test not named after the file it tests, a file that never runs because of its name |
 | `tests/plugins/conventions/layout.ts` | a constant, a function or a variable in a test file, anything but tests and their fixtures in a group |
 | `tests/plugins/conventions/expected.ts` | an expected value made with the app's own code or constants |
 | `tests/plugins/conventions/helpers.ts` | two helpers of one name, one that nobody uses, one that checks or decides |
+| `tests/plugins/conventions/fixtures.ts` | a fixture that stands twice, that checks something, or that lives too far from its tests or too near |
+| `tests/plugins/conventions/ownEndpoint.ts` | a test of a service that asks nothing this service answers |
 | `tests/plugins/conventions/shape.ts` | a test over 30 lines, a file over 150 |
-| `tests/plugins/conventions/suite.ts` | a mock of our own code, a stubbed `fetch`, a worker of its own without a reason |
+| `tests/plugins/conventions/suite.ts` | a mock or a spy on our own code, a stubbed `fetch`, a worker of its own without a reason |
 | `tests/plugins/conventions/asked.ts` | an endpoint nobody asks, an error code nobody sees; only after a whole run |
-| `tooling/eslint/tests.mjs` | snapshots, `toBeTruthy` and its like, counted calls, an `if` or `try`, the real clock, an unnamed error, a group in a group |
+| `tooling/eslint/tests.mjs` | snapshots, `toBeTruthy` and its like, counted calls, an `if` or `try`, the real clock (also in `tests/plugins/`), an unnamed error, a group in a group |
 | `tooling/eslint/separators.mjs` | a group or a test without its two lines of slashes |
-
-What was there before its check is counted per file in `tests/plugins/conventions/open.json`. The numbers only go down: one more
-fails, and so does one that was fixed and is still counted.
 
 ## Rules
 

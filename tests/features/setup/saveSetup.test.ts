@@ -10,10 +10,11 @@ import { saveSetup } from '@/features/setup/saveSetup'
 import { savedGoal } from '@/features/you/plan/goalDraft'
 import { planGoal } from '@/features/you/plan/goalPlan'
 import { targetBody } from '@/rules/energy/targetBody'
-import { lived, person, TODAY } from '../../plugins/builders/pastWeeks'
+import { person, lived } from '../../plugins/builders/pastWeeks'
 import { NEW_USER, setupDraft } from '../../plugins/builders/setupDrafts'
 import { it as base } from '../../plugins/it'
 import { pageOnEngine } from '../../plugins/pageOnEngine'
+import { TODAY } from '../../plugins/clock'
 
 /**
  * `app`: the engine the page asks, with the sitting man of `person` in it; `answers`: what he says in the setup;

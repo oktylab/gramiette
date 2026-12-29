@@ -1,4 +1,4 @@
-import { describe, expect, vi } from 'vitest'
+import { describe, expect } from 'vitest'
 import { breaks } from '@/contracts/breaks'
 import { energy } from '@/contracts/energy'
 import { goals } from '@/contracts/goals'
@@ -6,24 +6,21 @@ import { targets } from '@/contracts/targets'
 import type { MacroTargets } from '@/domain/targets'
 import { person, weighed } from '../../plugins/builders/pastWeeks'
 import { it as base } from '../../plugins/it'
+import { TODAY } from '../../plugins/clock'
 
 /**
- * `today`: the day it is, on the clock too, and `query`: the same as it is sent; `weighsIn()`: a person of 30 and 80 kg;
+ * `query`: today; `weighsIn()`: a person of 30 and 80 kg;
  * `set`: the targets of a person; `onPlan(targets)`: that person with them, or others;
  * `start(days)`: the break that begins; `targetsOn(date)`: what holds on a day
  */
 const it = base
-  .extend('today', () => {
-    vi.setSystemTime('2026-12-28')
-    return '2026-12-28'
-  })
-  .extend('query', ({ today }) => ({ date: today }))
+  .extend('query', { date: TODAY })
   .extend('set', { energy: 2000, protein: 160, carbohydrate: 180, fat: 70 })
   .extend(
     'weighsIn',
-    ({ app: _app, today }) =>
+    ({ app: _app }) =>
       async () =>
-        weighed(await person({ birthYear: 1996 }), today, 80),
+        weighed(await person({ birthYear: 1996 }), TODAY, 80),
   )
   .extend('onPlan', ({ app, set, weighsIn }) => async (all: MacroTargets = set) => {
     await weighsIn()
@@ -82,7 +79,6 @@ describe('start', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('refuses a second one, one without targets, and more than four weeks', async ({
     app,
-    today,
     query,
     set,
     weighsIn,
@@ -90,7 +86,7 @@ describe('start', () => {
   }) => {
     await weighsIn()
     expect(await app.refusal(breaks.start, { query, body: { days: 7 } })).toBe('not_ready')
-    await app.ask(targets.save, { body: { effectiveFrom: today, targets: set } })
+    await app.ask(targets.save, { body: { effectiveFrom: TODAY, targets: set } })
     expect(await app.refusal(breaks.start, { query, body: { days: 29 } })).toBe('invalid_input')
     await start(28)
     expect(await app.refusal(breaks.start, { query, body: { days: 7 } })).toBe('break_running')

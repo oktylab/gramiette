@@ -1,6 +1,6 @@
 import ts from 'typescript'
 import ownWorker from '../../../tooling/ownWorker.json'
-import { exists, lineOf, list, nodesOf, parse } from './tree'
+import { importedNames, exists, lineOf, list, nodesOf, parse } from './tree'
 
 // '@/...' or a path. A package of another scope ('@electric-sql/...') is not ours.
 const OURS = /^['"](@\/|\.)/
@@ -12,13 +12,14 @@ export function problems(root: string): string[] {
   const gone = Object.keys(ownWorker).filter((file) => !exists(root, file))
   return [
     ...gone.map((file) => `${file}: is not there: take it off the list in tooling/ownWorker.json`),
-    ...list(root, 'tests/**/*.test.ts').flatMap((file) => replacedParts(parse(root, file), file)),
+    ...list(root, 'tests/**/*.{test,it}.ts').flatMap((file) => replacedParts(parse(root, file), file)),
   ]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function replacedParts(source: ts.SourceFile, file: string): string[] {
+  const ours = importedNames(source, /^(@\/|\.)/)
   return nodesOf(source)
     .filter(ts.isCallExpression)
     .flatMap((call) => {
@@ -33,6 +34,9 @@ function replacedParts(source: ts.SourceFile, file: string): string[] {
       }
       if (/^vi\.(stubGlobal|spyOn)$/.test(name) && /^\(?['"]fetch/.test(first)) {
         return [`${at}: stubs the network itself: say what an address answers with network()`]
+      }
+      if (name === 'vi.spyOn' && ours.has(/^\w+/.exec(first)?.[0] ?? '')) {
+        return [`${at}: replaces ${first}, a part of the app: let it work, and check what comes of it`]
       }
       return []
     })

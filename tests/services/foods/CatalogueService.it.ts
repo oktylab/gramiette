@@ -2,8 +2,8 @@ import type { FoodTableId } from '@/config/foodSources'
 import { foods, type LoggedFood } from '@/contracts/foods'
 import { sources } from '@/contracts/sources'
 import type { NormalizedFood } from '@/domain/food'
-import { plain } from '../builders/foods'
-import { it as base } from '../it'
+import { plain } from '../../plugins/builders/foods'
+import { it as base } from '../../plugins/it'
 
 /**
  * `food(source, sourceId, name, energy)`: a food as a table or a product has it; `usda(...names)`: foods of that table;

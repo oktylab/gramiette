@@ -1,10 +1,11 @@
-import { describe, expect, it as base } from 'vitest'
+import { it as base, describe, expect } from 'vitest'
 import { checkIns } from '@/contracts/checkIns'
 import { goals } from '@/contracts/goals'
 import { addDays } from '@/domain/days'
-import { energyToday, TODAY } from '../../plugins/builders/pastWeeks'
+import { energyToday } from '../../plugins/builders/pastWeeks'
 import { app as engine } from '../../plugins/app'
 import { phoneWith } from '../../plugins/rawRows'
+import { TODAY } from '../../plugins/clock'
 
 /**
  * `app`: the engine on the phone of a man with a goal from before the pace was stored. 1200 kcal at rest x 1.5 = 1800,

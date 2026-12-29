@@ -6,13 +6,14 @@ import { diaryEntries } from '@/contracts/diaryEntries'
 import type { Sent } from '@/core/endpoint'
 import { record } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
-import { stored } from '../../plugins/person'
 
 /** `date`; `linesOf(kind)`: the lines of that table, without the mark that tells a spreadsheet how it is written */
 const it = base.extend('date', '2026-02-03').extend('linesOf', ({ app }) => async (kind: string): Promise<string[]> => {
   const { text } = await app.file(dataFiles.export, { query: { format: 'csv', kind } })
-  expect(text.startsWith('\uFEFF')).toBe(true)
-  return text.slice(1).split('\r\n').slice(0, -1)
+  return text
+    .replace(/^\uFEFF/, '')
+    .split('\r\n')
+    .slice(0, -1)
 })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -20,12 +21,19 @@ const it = base.extend('date', '2026-02-03').extend('linesOf', ({ app }) => asyn
 describe('export, as a table', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('starts with the mark that tells a spreadsheet how it is written', async ({ app }) => {
+    const { text } = await app.file(dataFiles.export, { query: { format: 'csv', kind: 'weights' } })
+    expect(text).toMatch(/^\uFEFFdate,/)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('writes the diary with a column for each nutrient that is in it, and nothing where it is not known', async ({
     app,
     date,
     linesOf,
   }) => {
-    const [curry = ''] = await stored(
+    const curry = await app.stored(
       record({
         name: 'Curry',
         brand: 'Chez Lina',

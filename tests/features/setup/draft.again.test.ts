@@ -1,4 +1,4 @@
-import { describe, expect } from 'vitest'
+import { it as base, describe, expect } from 'vitest'
 import { APP_SETTINGS } from '@/config/settings/app'
 import { NO_OWN_PACE } from '@/domain/goals'
 import { answersOf, type Draft, goalOf, resultOf, withGoal } from '@/features/setup/draft'
@@ -6,7 +6,6 @@ import { paceProblem, withPace } from '@/features/setup/draftPace'
 import type { Learnt } from '@/features/setup/learnt'
 import type { SavedGoal } from '@/rules/energy/ownPace'
 import { NEW_USER, setupDraft } from '../../plugins/builders/setupDrafts'
-import { it as base } from '../../plugins/it/setupDay'
 
 /**
  * `own`: a goal from before that no preset gives; `again(stored, change)`: the answers when the setup is run again with

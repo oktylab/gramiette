@@ -1,6 +1,6 @@
 import { describe, expect } from 'vitest'
 import { foods } from '@/contracts/foods'
-import { it } from '../../plugins/it/ownFoods'
+import { it } from './OwnFoodService.it'
 import { owner } from '../../plugins/person'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

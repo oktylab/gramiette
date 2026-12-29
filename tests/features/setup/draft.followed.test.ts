@@ -3,12 +3,13 @@ import type { ReadyEnergy } from '@/contracts/energy'
 import { goals } from '@/contracts/goals'
 import { targets } from '@/contracts/targets'
 import { addDays, daysBetween } from '@/domain/days'
-import { NO_OWN_PACE, type OwnPace } from '@/domain/goals'
+import { type OwnPace, NO_OWN_PACE } from '@/domain/goals'
 import { resultOf } from '@/features/setup/draft'
 import { paceTowards } from '@/rules/energy/ownPace'
-import { ate, person, TODAY, weighed } from '../../plugins/builders/pastWeeks'
+import { person, ate, weighed } from '../../plugins/builders/pastWeeks'
 import { NEW_USER } from '../../plugins/builders/setupDrafts'
 import { it as base } from '../../plugins/it/ownPace'
+import { TODAY } from '../../plugins/clock'
 
 /** `followed(own)`: his energy after four weeks on the plan, and the day it was `due` at first */
 const it = base.extend(

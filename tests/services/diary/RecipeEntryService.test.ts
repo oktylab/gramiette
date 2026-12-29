@@ -2,8 +2,7 @@ import { describe, expect } from 'vitest'
 import type { Entry } from '@/contracts/diaryEntries'
 import { type Recipe, recipes } from '@/contracts/recipes'
 import { record } from '../../plugins/builders/foods'
-import { it as base } from '../../plugins/it/recipeEntries'
-import { stored } from '../../plugins/person'
+import { it as base } from './RecipeEntryService.it'
 
 /**
  * `saveEaten(name, entryIds)`: the recipe made of them; `logFoods(id, date)`: the entries it became in the lunch of
@@ -44,8 +43,8 @@ describe('saveEaten', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('is a least when something in it does not state its calories', async ({ eat, quick, saveEaten }) => {
-    const [sauce = ''] = await stored(record({ sourceId: 's', name: 'Sauce', nutrients: { fat: 1 } }))
+  it('is a least when something in it does not state its calories', async ({ app, eat, quick, saveEaten }) => {
+    const sauce = await app.stored(record({ sourceId: 's', name: 'Sauce', nutrients: { fat: 1 } }))
     const silent = await eat({ foodId: sauce, amount: 100, unit: 'g', sourceKind: 'search' })
     const { nutrition } = await saveEaten('Lunch', [(await quick('Olives')).id, silent.id])
     expect(nutrition).toMatchObject({ perServing: { energy: 10 }, flags: { energy: 'partial' } })

@@ -6,7 +6,7 @@ import { foodUpdates } from '@/contracts/foodUpdates'
 import { plain } from '../../plugins/builders/foods'
 import { offFood, recordedProduct, type Told } from '../../plugins/builders/offProducts'
 import { it as base } from '../../plugins/it'
-import { eaten, stored } from '../../plugins/person'
+import { eaten } from '../../plugins/person'
 import { network } from '../../plugins/stubs/network'
 import { tooLate } from '../../plugins/stubs/tooLate'
 
@@ -16,10 +16,7 @@ import { tooLate } from '../../plugins/stubs/tooLate'
  */
 const it = base
   .extend('nutella', () => recordedProduct('off-3017620422003.json'))
-  .extend('id', async ({ app: _app, nutella }) => {
-    const [id = ''] = await stored(offFood({ ...nutella, code: '3017620422003' }))
-    return id
-  })
+  .extend('id', ({ app, nutella }) => app.stored(offFood({ ...nutella, code: '3017620422003' })))
   .extend('offSays', ({ nutella }) => (change: Told, values: Told = {}) => {
     const nutriments = { ...z.looseObject({}).parse(nutella.nutriments), ...values }
     return network({ '/product/': { body: { status: 1, product: { ...nutella, ...change, nutriments } } } })
@@ -142,7 +139,7 @@ describe('check, then save', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('asks nobody about a food that did not come from there', async ({ app, offSays }) => {
     const asked = offSays({})
-    const [oats = ''] = await stored(plain('1', 'Oats, rolled', 379))
+    const oats = await app.stored(plain('1', 'Oats, rolled', 379))
     const own = await app.ask(foods.save, { body: { name: 'Mine', basisUnit: 'g', nutrients: { energy: 100 } } })
     for (const id of [oats, own.food.id])
       for (const endpoint of [foodUpdates.check, foodUpdates.save])

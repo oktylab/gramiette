@@ -4,7 +4,6 @@ import { diaryEntries } from '@/contracts/diaryEntries'
 import { addDays } from '@/domain/days'
 import { plain } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
-import { stored } from '../../plugins/person'
 
 /**
  * `sunday`; `picture`: the one of the hummus; `bread`, `hummus`: their ids in the catalogue;
@@ -13,14 +12,8 @@ import { stored } from '../../plugins/person'
 const it = base
   .extend('sunday', '2026-05-31')
   .extend('picture', { imageUrl: 'https://images.openfoodfacts.org/hummus.jpg', icon: 'bean' } as const)
-  .extend('bread', async ({ app: _app }) => {
-    const [id = ''] = await stored(plain('sourdough', 'Sourdough', 240))
-    return id
-  })
-  .extend('hummus', async ({ app: _app, picture }) => {
-    const [id = ''] = await stored(plain('hummus', 'Hummus', 300, { source: 'off', ...picture }))
-    return id
-  })
+  .extend('bread', ({ app }) => app.stored(plain('sourdough', 'Sourdough', 240)))
+  .extend('hummus', ({ app, picture }) => app.stored(plain('hummus', 'Hummus', 300, { source: 'off', ...picture })))
   .extend('eat', ({ app }) => async (date: string, foodId: string, amount = 50): Promise<void> => {
     await app.ask(diaryEntries.add, { body: { date, mealSlot: 'lunch', foodId, amount, unit: 'g' } })
   })

@@ -1,5 +1,5 @@
 import { describe, expect } from 'vitest'
-import { it } from '../../plugins/it/products'
+import { it } from './ProductService.it'
 import { tooLate } from '../../plugins/stubs/tooLate'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

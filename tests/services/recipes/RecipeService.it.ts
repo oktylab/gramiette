@@ -1,10 +1,9 @@
 import { foods } from '@/contracts/foods'
 import { type Recipe, recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
-import { plain } from '../builders/foods'
-import { grams, type SentIngredient } from '../builders/recipes'
-import { it as base } from '../it'
-import { stored } from '../person'
+import { plain } from '../../plugins/builders/foods'
+import { grams, type SentIngredient } from '../../plugins/builders/recipes'
+import { it as base } from '../../plugins/it'
 
 type Input = Sent<typeof recipes.save>['body']
 
@@ -14,18 +13,9 @@ type Input = Sent<typeof recipes.save>['body']
  * `energyOf(id)`: the kcal of all of it; `bread()`: one for two, 400 g of a food of 250 kcal whose label says 350 now
  */
 export const it = base
-  .extend('tomato', async ({ app: _app }) => {
-    const [id = ''] = await stored(plain('t', 'Tomato', 20))
-    return id
-  })
-  .extend('pasta', async ({ app: _app }) => {
-    const [id = ''] = await stored(plain('p', 'Pasta', 350))
-    return id
-  })
-  .extend('milk', async ({ app: _app }) => {
-    const [id = ''] = await stored(plain('m', 'Milk', 64, { basisUnit: 'ml', density: 1.03 }))
-    return id
-  })
+  .extend('tomato', ({ app }) => app.stored(plain('t', 'Tomato', 20)))
+  .extend('pasta', ({ app }) => app.stored(plain('p', 'Pasta', 350)))
+  .extend('milk', ({ app }) => app.stored(plain('m', 'Milk', 64, { basisUnit: 'ml', density: 1.03 })))
   .extend(
     'add',
     ({ app }) =>

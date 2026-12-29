@@ -1,5 +1,8 @@
 import { exists, imports, list } from './tree'
 
+// What stands in tests/ and is neither a test nor what tests share.
+const NO_TEST = /^tests\/(plugins\/|sim\/|setup\.ts$|tooling\/eslint\/(ruleTester|rules\.d)\.ts$)/
+
 // Tests of something that no file of ours is named after. The list is closed: most tests have a place beside others.
 const NAMED_BY_WHAT_THEY_SAY: Record<string, string> = {
   'tests/app/designTokens.test.ts': 'reads the stylesheets, which are several files',
@@ -15,9 +18,21 @@ export function problems(root: string): string[] {
   const files = list(root, 'tests/**/*.test.ts')
   const gone = Object.keys(NAMED_BY_WHAT_THEY_SAY).filter((file) => !files.includes(file))
   return [
+    ...stray(root),
     ...gone.map((file) => `${file}: is not there: take it off the list in tests/plugins/conventions/names.ts`),
     ...files.filter((file) => !(file in NAMED_BY_WHAT_THEY_SAY)).flatMap((file) => misnamed(root, file)),
   ]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Vitest passes by a file of any other name, and nobody would hear of it.
+function stray(root: string): string[] {
+  const inTests = list(root, 'tests/**/*.*').filter((file) => !NO_TEST.test(file) && !/\.(test|it)\.ts$/.test(file))
+  const elsewhere = list(root, '{src,tooling}/**/*.{test,spec}.*', 'tests/{plugins,sim}/**/*.{test,spec}.*')
+  return [...inTests, ...elsewhere].map(
+    (file) => `${file}: never runs: a test is tests/<folder of the code>/Name.test.ts, what its files share Name.it.ts`,
+  )
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -43,4 +58,4 @@ export const placeOf = (file: string): string =>
   file
     .replace(/^tests\/(?!tooling)/, 'src/')
     .replace(/^tests\//, '')
-    .replace(/(\.[\w-]+)?\.test\.ts$/, '')
+    .replace(/(\.[\w-]+)?\.test\.ts$|\.it\.ts$/, '')

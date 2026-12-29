@@ -29,7 +29,7 @@ describe('save and remove', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('takes a star twice as once, and a missing one away without a word', async ({ app }) => {
-    const [foodId = ''] = await stored(plain('o', 'Oats', 380))
+    const foodId = await app.stored(plain('o', 'Oats', 380))
     await app.ask(favourites.save, { params: { foodId } })
     await app.ask(favourites.save, { params: { foodId } })
     expect((await app.ask(favourites.list, {})).items).toHaveLength(1)

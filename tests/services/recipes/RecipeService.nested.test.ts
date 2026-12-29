@@ -4,8 +4,7 @@ import { diaryEntries } from '@/contracts/diaryEntries'
 import { recipes } from '@/contracts/recipes'
 import { EGG } from '../../plugins/builders/foods'
 import { grams, part } from '../../plugins/builders/recipes'
-import { it } from '../../plugins/it/recipes'
-import { stored } from '../../plugins/person'
+import { it } from './RecipeService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -84,7 +83,7 @@ describe('save and change, with a recipe in it', () => {
     // 4 portions of 125 g, and the dish takes two of them by weight
     const sauce = await add('Sauce', [grams(tomato, 500)], { servings: 4 })
     const dish = await add('Dish', [part(sauce.id, 250)])
-    const [egg = ''] = await stored(EGG)
+    const egg = await app.stored(EGG)
     // an egg has no weight here, so neither has the sauce: 2 eggs, 140 kcal, 4 portions
     await change(sauce.id, 'Sauce', [{ foodId: egg, amount: 2, unit: 'serving' }], 4)
     expect((await read(dish.id)).ingredients[0]).toMatchObject({ amount: 2, unit: 'serving' })

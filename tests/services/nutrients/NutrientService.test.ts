@@ -3,25 +3,9 @@ import { days } from '@/contracts/days'
 import { nutrients } from '@/contracts/nutrients'
 import { profile } from '@/contracts/profile'
 import { addDays } from '@/domain/days'
-import type { DriCode } from '@/domain/nutrients'
 import { ateFor, ateOn, END, MAN_PROFILE } from '../../plugins/builders/nutrientDays'
 import { person } from '../../plugins/builders/pastWeeks'
-import { it as base } from '../../plugins/it'
-
-/** `report(from)`: of the days up to END, a week when nothing is said; `about(code)`: what that week says of a nutrient */
-const it = base
-  .extend(
-    'report',
-    ({ app }) =>
-      (from = addDays(END, -6)) =>
-        app.ask(nutrients.report, { query: { from, to: END } }),
-  )
-  .extend(
-    'about',
-    ({ report }) =>
-      async (code: DriCode) =>
-        (await report()).items.find((item) => item.code === code),
-  )
+import { it } from './NutrientService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

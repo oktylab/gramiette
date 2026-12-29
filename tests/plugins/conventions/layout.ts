@@ -9,7 +9,7 @@ const STEPS = ['it', 'beforeAll', 'beforeEach', 'afterEach', 'afterAll']
 // constant, no function and no variable stands beside them: what makes data is a builder, and what several tests share is
 // a fixture.
 export function problems(root: string): string[] {
-  return list(root, 'tests/**/*.test.ts').flatMap((file) => {
+  return list(root, 'tests/**/*.{test,it}.ts').flatMap((file) => {
     const source = parse(root, file)
     const says = (node: ts.Node, problem: string): string => `${file}:${lineOf(source, node)}: ${problem}`
     return source.statements.flatMap((one) => {

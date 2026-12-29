@@ -1,8 +1,8 @@
 import { assert, describe, expect } from 'vitest'
-import { diaryEntries, type Entry, type Unpacked } from '@/contracts/diaryEntries'
+import { diaryEntries, type Unpacked, type Entry } from '@/contracts/diaryEntries'
 import { recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
-import { it as base } from '../../plugins/it/recipeEntries'
+import { it as base } from './RecipeEntryService.it'
 
 type Undo = Sent<typeof diaryEntries.pack>['body']
 

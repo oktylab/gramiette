@@ -2,7 +2,7 @@ import { describe, expect } from 'vitest'
 import { diary } from '@/contracts/diary'
 import { favourites } from '@/contracts/favourites'
 import { foods } from '@/contracts/foods'
-import { it } from '../../plugins/it/ownFoods'
+import { it } from './OwnFoodService.it'
 import { eaten } from '../../plugins/person'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

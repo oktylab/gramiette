@@ -21,6 +21,8 @@ export default defineConfig({
     testTimeout: 30_000,
     hookTimeout: 30_000,
     restoreMocks: true,
+    // a test that needs the one before it fails some day; the run prints the seed that shows it again
+    sequence: { shuffle: { tests: true } },
     projects: [
       {
         extends: true,
@@ -33,8 +35,9 @@ export default defineConfig({
           unstubGlobals: true,
         },
       },
-      // each of these loads the app for itself, a second or more; the list is closed, with a reason for each
-      { extends: true, test: { name: 'worker', include: Object.keys(OWN_WORKER) } },
+      // each of these loads the app for itself, a second or more; the list is closed, with a reason for each. Vitest goes
+      // by the name: these are the longest files and have to start first
+      { extends: true, test: { name: 'alone', include: Object.keys(OWN_WORKER) } },
     ],
   },
 })

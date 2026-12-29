@@ -3,7 +3,7 @@ import { diaryEntries } from '@/contracts/diaryEntries'
 import { foods } from '@/contracts/foods'
 import { profile } from '@/contracts/profile'
 import { plain, record } from '../../plugins/builders/foods'
-import { it } from '../../plugins/it/entries'
+import { it } from './EntryService.it'
 import { stored } from '../../plugins/person'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -60,9 +60,7 @@ describe('add', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('logs the name in the language of the person, and the food keeps its own', async ({ app, log }) => {
-    const [chicken = ''] = await stored(
-      plain('100', 'Chicken breast, raw', 110, { names: { fr: 'Poulet, blanc, cru' } }),
-    )
+    const chicken = await app.stored(plain('100', 'Chicken breast, raw', 110, { names: { fr: 'Poulet, blanc, cru' } }))
     await app.ask(profile.change, { body: { locale: 'fr' } })
     expect((await log({ foodId: chicken, amount: 100, unit: 'g' })).name).toBe('Poulet, blanc, cru')
     expect((await app.ask(foods.get, { params: { id: chicken } })).food.name).toBe('Chicken breast, raw')

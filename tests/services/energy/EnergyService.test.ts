@@ -1,19 +1,12 @@
-import { describe, expect, vi } from 'vitest'
+import { describe, expect } from 'vitest'
 import { days } from '@/contracts/days'
-import { energy, type ReadyEnergy } from '@/contracts/energy'
+import type { ReadyEnergy } from '@/contracts/energy'
 import { readings } from '@/contracts/readings'
 import { targets } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
-import { ate, energyToday, lived, person, TODAY, weighed } from '../../plugins/builders/pastWeeks'
-import { it as base } from '../../plugins/it/energy'
-
-/** `state()`: what the app says of today */
-const it = base.extend(
-  'state',
-  ({ app }) =>
-    () =>
-      app.ask(energy.get, { query: { date: TODAY } }),
-)
+import { ate, energyToday, lived, person, weighed } from '../../plugins/builders/pastWeeks'
+import { TODAY } from '../../plugins/clock'
+import { it } from './EnergyService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -106,13 +99,12 @@ describe('get, the days it is made from', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('believes what the person says about a day over its own guess', async ({ app }) => {
-    vi.setSystemTime('2026-12-28')
     const userId = await person()
     await weighed(userId, '2026-12-24', 80)
     await ate(userId, '2026-12-24', [2000, 2000, 500])
     const said = { '2026-12-24': 'partial', '2026-12-26': 'complete', '2026-12-27': 'fast' } as const
     for (const [date, status] of Object.entries(said)) await app.ask(days.save, { params: { date }, body: { status } })
-    const { points } = await energyToday(app, '2026-12-28')
+    const { points } = await energyToday(app)
     expect(points.map(({ date, intake }) => [date, intake])).toEqual([
       ['2026-12-24', null],
       ['2026-12-25', 2000],

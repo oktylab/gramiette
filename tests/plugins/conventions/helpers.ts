@@ -22,13 +22,14 @@ export function problems(root: string): string[] {
   const users = [
     ...tests,
     ...shared,
-    ...list(root, 'tests/{sim,plugins/conventions,plugins/it}/*.ts'),
+    ...list(root, 'tests/{sim,plugins/conventions,plugins/it}/*.ts', 'tests/**/*.it.ts'),
     'tests/setup.ts',
   ]
+  const words = new Map(users.map((file) => [file, wordsOf(parse(root, file))]))
   return [
     ...namedTwice([...given, ...own]),
     ...own.flatMap((helper) => doesTooMuch(helper)),
-    ...given.flatMap((helper) => unused(root, helper, users)),
+    ...given.flatMap((helper) => unused(helper, words)),
   ]
 }
 
@@ -61,15 +62,31 @@ function doesTooMuch({ name, file, line, body }: Helper): string[] {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // One user is enough: a test file has no place for a helper of its own.
-function unused(root: string, { name, file, line }: Helper, users: string[]): string[] {
+function unused({ name, file, line }: Helper, words: ReadonlyMap<string, Words>): string[] {
   const place = file.slice(file.lastIndexOf('/'), -'.ts'.length)
-  const names = (user: string, wanted: (node: ts.Node) => boolean): boolean => nodesOf(parse(root, user)).some(wanted)
-  const by = users
-    .filter((user) => user !== file)
-    .filter((user) => names(user, (node) => ts.isStringLiteral(node) && `/${node.text}`.endsWith(place)))
-    .filter((user) => names(user, (node) => ts.isIdentifier(node) && node.text === name))
-  const isAtHome = nodesOf(parse(root, file)).filter((node) => ts.isIdentifier(node) && node.text === name).length > 1
-  return by.length || isAtHome ? [] : [`${file}:${line}: nobody uses ${name}: delete it`]
+  const isUsed = [...words].some(([user, { names, texts }]) =>
+    user === file ? (names.get(name) ?? 0) > 1 : names.has(name) && texts.some((text) => text.endsWith(place)),
+  )
+  return isUsed ? [] : [`${file}:${line}: nobody uses ${name}: delete it`]
+}
+
+interface Words {
+  /** how often each name stands there */
+  names: Map<string, number>
+  texts: string[]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Of a file, once for all helpers that are looked for in it.
+function wordsOf(source: ts.SourceFile): Words {
+  const names = new Map<string, number>()
+  const texts: string[] = []
+  for (const node of nodesOf(source)) {
+    if (ts.isIdentifier(node)) names.set(node.text, (names.get(node.text) ?? 0) + 1)
+    else if (ts.isStringLiteral(node)) texts.push(`/${node.text}`)
+  }
+  return { names, texts }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

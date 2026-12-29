@@ -2,7 +2,7 @@ import { describe, expect } from 'vitest'
 import { diary } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { plain } from '../../plugins/builders/foods'
-import { it as base } from '../../plugins/it/entries'
+import { it as base } from './EntryService.it'
 import { stored } from '../../plugins/person'
 
 /** `nextDay`: the one after `date` */

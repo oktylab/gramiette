@@ -15,22 +15,25 @@ const WEAK = {
 }
 const COUNTED = 'How often a part of the app is called is its own business: check what comes of it.'
 
-const SYNTAX = [
-  { selector: 'TryStatement', message: 'Say what is thrown: await expect(…).rejects.toThrow(…).' },
-  {
-    selector:
-      'NewExpression[callee.name="Date"][arguments.length=0], CallExpression[callee.object.name="Date"][callee.property.name="now"]',
-    message: 'The day a test runs on may not decide it: write the day out, or set the clock with vi.setSystemTime(…).',
-  },
-]
+const CLOCK = {
+  selector:
+    'NewExpression[callee.name="Date"][arguments.length=0], CallExpression[callee.object.name="Date"][callee.property.name="now"]',
+  message: 'All tests run on TODAY of tests/plugins/clock.ts: use that, or set the clock with vi.setSystemTime(…).',
+}
+const SYNTAX = [{ selector: 'TryStatement', message: 'Say what is thrown: await expect(…).rejects.toThrow(…).' }, CLOCK]
 
 const matchers = (more = {}) => ({ 'vitest/no-restricted-matchers': ['error', { ...WEAK, ...more }] })
 
 export const TESTS = [
   {
+    files: ['tests/**/*.ts'],
+    ignores: ['tests/plugins/conventions/**', 'tests/sim/**'],
+    rules: { 'no-restricted-syntax': ['error', CLOCK] },
+  },
+  {
     files: ['tests/**/*.test.ts'],
     plugins: { vitest },
-    settings: { vitest: { vitestImports: [/plugins\/it(\/\w+)?$/] } },
+    settings: { vitest: { vitestImports: [/plugins\/it(\/\w+)?$/, /\.it$/] } },
     rules: {
       'vitest/no-disabled-tests': 'error',
       'vitest/no-focused-tests': 'error',

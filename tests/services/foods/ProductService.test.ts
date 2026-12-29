@@ -3,7 +3,7 @@ import type { Food } from '@/contracts/foods'
 import { foodUpdates } from '@/contracts/foodUpdates'
 import { plain } from '../../plugins/builders/foods'
 import { recordedHits, recordedProduct } from '../../plugins/builders/offProducts'
-import { it } from '../../plugins/it/products'
+import { it } from './ProductService.it'
 import { stored } from '../../plugins/person'
 import { network } from '../../plugins/stubs/network'
 

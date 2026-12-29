@@ -1,10 +1,11 @@
-import { describe, expect, vi } from 'vitest'
+import { describe, expect } from 'vitest'
 import { breaks } from '@/contracts/breaks'
 import { goals } from '@/contracts/goals'
 import { targets } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
-import { energyToday, lived, person, TODAY, weighed } from '../../plugins/builders/pastWeeks'
-import { it } from '../../plugins/it/energy'
+import { energyToday, lived, person, weighed } from '../../plugins/builders/pastWeeks'
+import { TODAY } from '../../plugins/clock'
+import { it } from './EnergyService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -92,11 +93,9 @@ describe('get, the way ahead', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('gives a date and the way there from the first weigh-in on, both from the plan', async ({ app }) => {
-    const date = '2026-12-28'
-    vi.setSystemTime(date)
-    await weighed(await person({ birthYear: 1996 }), date, 80)
-    await app.ask(goals.save, { query: { date }, body: { kind: 'lose', pctPerWeek: -0.5, targetKg: 76 } })
-    const { forecast, advice, rate } = await energyToday(app, date)
+    await weighed(await person({ birthYear: 1996 }), TODAY, 80)
+    await app.ask(goals.save, { query: { date: TODAY }, body: { kind: 'lose', pctPerWeek: -0.5, targetKg: 76 } })
+    const { forecast, advice, rate } = await energyToday(app)
     expect(advice.verdict).toBe('learning')
     // half a percent of 80 kg
     expect(rate.wanted).toBe(-0.4)

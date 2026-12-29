@@ -1,9 +1,8 @@
 import { barcodes } from '@/contracts/barcodes'
 import { foods, type OwnFoodInput } from '@/contracts/foods'
-import { plain } from '../builders/foods'
-import { it as base } from '../it'
-import { stored } from '../person'
-import { network } from '../stubs/network'
+import { plain } from '../../plugins/builders/foods'
+import { it as base } from '../../plugins/it'
+import { network } from '../../plugins/stubs/network'
 
 /**
  * `code`: a barcode; `syrup`: the id of the product in the catalogue that has it; `typed(more)`: a food as the form sends
@@ -11,10 +10,9 @@ import { network } from '../stubs/network'
  */
 export const it = base
   .extend('code', '9780201379624')
-  .extend('syrup', async ({ app: _app, code }) => {
-    const [id = ''] = await stored(plain(code, 'Syrup', 270, { source: 'off', barcode: code, barcodeAliases: [code] }))
-    return id
-  })
+  .extend('syrup', ({ app, code }) =>
+    app.stored(plain(code, 'Syrup', 270, { source: 'off', barcode: code, barcodeAliases: [code] })),
+  )
   .extend('typed', () => (more: Partial<OwnFoodInput> = {}): OwnFoodInput => ({
     name: 'Carrot muffin',
     basisUnit: 'g',

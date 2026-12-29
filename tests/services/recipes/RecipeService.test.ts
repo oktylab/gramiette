@@ -2,8 +2,7 @@ import { describe, expect } from 'vitest'
 import { recipes } from '@/contracts/recipes'
 import { EGG } from '../../plugins/builders/foods'
 import { grams, part } from '../../plugins/builders/recipes'
-import { it } from '../../plugins/it/recipes'
-import { stored } from '../../plugins/person'
+import { it } from './RecipeService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -105,7 +104,7 @@ describe('change', () => {
     ['pasta by the handful', 'pasta', 'handful', 'unknown_unit'],
     ['an egg by weight', 'egg', 'g', 'serving_basis'],
   ] as const)('refuses %s, and changes nothing', async ([, food, unit, code], { app, pasta, add, read }) => {
-    const [egg = ''] = await stored(EGG)
+    const egg = await app.stored(EGG)
     const recipe = await add('Pasta', [grams(pasta, 100)])
     const ingredients = [{ foodId: { pasta, egg }[food], amount: 1, unit }]
     const body = { name: 'Bad', servings: 1, ingredients }

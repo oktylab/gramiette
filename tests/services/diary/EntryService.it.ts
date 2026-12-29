@@ -1,9 +1,8 @@
 import { diary } from '@/contracts/diary'
 import { diaryEntries, type Entry } from '@/contracts/diaryEntries'
 import type { Sent } from '@/core/endpoint'
-import { record } from '../builders/foods'
-import { it as base } from '../it'
-import { stored } from '../person'
+import { record } from '../../plugins/builders/foods'
+import { it as base } from '../../plugins/it'
 
 type Input = Sent<typeof diaryEntries.add>['body']
 
@@ -23,10 +22,7 @@ export const it = base
       defaultServingId: 'mug',
     }),
   )
-  .extend('foodId', async ({ app: _app, buckwheat }) => {
-    const [id = ''] = await stored(buckwheat)
-    return id
-  })
+  .extend('foodId', ({ app, buckwheat }) => app.stored(buckwheat))
   .extend('log', ({ app, date, foodId }) => async (entry: Partial<Input>): Promise<Entry> => {
     const body = { date, mealSlot: 'breakfast', foodId, amount: 1, unit: 'serving', ...entry }
     return (await app.ask(diaryEntries.add, { body })).entry

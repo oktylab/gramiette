@@ -6,7 +6,7 @@ import { foods } from '@/contracts/foods'
 import { recipes } from '@/contracts/recipes'
 import { servings } from '@/contracts/servings'
 import { plain } from '../../plugins/builders/foods'
-import { it } from '../../plugins/it/catalogue'
+import { it } from './CatalogueService.it'
 import { eaten, stored } from '../../plugins/person'
 import { installed } from '../../plugins/shippedTables'
 

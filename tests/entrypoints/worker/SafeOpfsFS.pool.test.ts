@@ -5,7 +5,7 @@ import { describe, expect } from 'vitest'
 import { z } from 'zod'
 import { DatabaseBusy, DatabaseDamaged } from '@/entrypoints/worker/databaseErrors'
 import { fileOf, TODAYS_TABLES } from '../../plugins/database'
-import { it as base } from '../../plugins/it/safeOpfs'
+import { it as base } from './SafeOpfsFS.it'
 import { FakeOpfs } from '../../plugins/stubs/opfs'
 
 /** `many(pg, name)`: makes 80 tables, twice the files that are ready; `sum(pg, name)`: of the numbers 0 to 79 in them */

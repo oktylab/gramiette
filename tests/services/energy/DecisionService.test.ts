@@ -3,8 +3,9 @@ import { checkIns, type CheckInInput } from '@/contracts/checkIns'
 import { goals } from '@/contracts/goals'
 import { targets } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
-import { energyToday, lived, person, TODAY } from '../../plugins/builders/pastWeeks'
+import { lived, person, energyToday } from '../../plugins/builders/pastWeeks'
 import { it as base } from '../../plugins/it'
+import { TODAY } from '../../plugins/clock'
 
 /**
  * `query`: today; `set`: the targets so far; `eatsTooMuch(goal)`: two months at 80 kg with as much food as burn, while

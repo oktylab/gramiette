@@ -8,10 +8,11 @@ import * as kinds from './kinds'
 import * as layout from './layout'
 import * as migrations from './migrations'
 import * as names from './names'
-import { stillOpen } from './open'
 import * as origins from './origins'
 import * as shape from './shape'
 import * as suite from './suite'
+import * as fixtures from './fixtures'
+import * as ownEndpoint from './ownEndpoint'
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -24,6 +25,8 @@ export const CONVENTIONS: Record<string, { problems: (root: string) => string[] 
   'Kinds of test': kinds,
   'Names of tests': names,
   'Layout of tests': layout,
+  'What tests share': fixtures,
+  'What a test of a service asks': ownEndpoint,
   'What a test expects': expected,
   'Helpers of tests': helpers,
   'Length of tests': shape,
@@ -31,7 +34,7 @@ export const CONVENTIONS: Record<string, { problems: (root: string) => string[] 
 
 export function report(root = ROOT): string {
   return Object.entries(CONVENTIONS)
-    .map(([name, { problems }]) => ({ name, found: stillOpen(name, problems(root)) }))
+    .map(([name, { problems }]) => ({ name, found: problems(root) }))
     .filter(({ found }) => found.length > 0)
     .map(({ name, found }) => `${name}: ${found.length} to fix\n${found.map((one) => `  - ${one}`).join('\n')}`)
     .join('\n\n')

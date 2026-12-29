@@ -2,9 +2,9 @@ import { diary, type DiaryDay } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import type { Sent } from '@/core/endpoint'
 import type { NormalizedFood } from '@/domain/food'
-import { record } from '../builders/foods'
-import { it as base } from '../it'
-import { stored } from '../person'
+import { record } from '../../plugins/builders/foods'
+import { it as base } from '../../plugins/it'
+import { stored } from '../../plugins/person'
 
 type Logged = Sent<typeof diaryEntries.add>['body']
 

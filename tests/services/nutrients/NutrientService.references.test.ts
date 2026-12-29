@@ -1,29 +1,15 @@
 import { describe, expect } from 'vitest'
-import { nutrients } from '@/contracts/nutrients'
 import { profile, type ProfileInput } from '@/contracts/profile'
-import { addDays } from '@/domain/days'
 import type { DriCode } from '@/domain/nutrients'
-import { ateFor, END, MAN_PROFILE } from '../../plugins/builders/nutrientDays'
+import { ateFor, MAN_PROFILE } from '../../plugins/builders/nutrientDays'
 import { person, weighed } from '../../plugins/builders/pastWeeks'
-import { it as base } from '../../plugins/it'
+import { it as base } from './NutrientService.it'
 
 /**
- * `report()`: of the week up to END; `about(code)`: what it says of a nutrient; `refs(...codes)`: the reference of each;
+ * `refs(...codes)`: the reference of each;
  * `settings(sent)`: the person changes these
  */
 const it = base
-  .extend(
-    'report',
-    ({ app }) =>
-      () =>
-        app.ask(nutrients.report, { query: { from: addDays(END, -6), to: END } }),
-  )
-  .extend(
-    'about',
-    ({ report }) =>
-      async (code: DriCode) =>
-        (await report()).items.find((item) => item.code === code),
-  )
   .extend('refs', ({ report }) => async (...codes: DriCode[]) => {
     const { items } = await report()
     return codes.map((code) => items.find((item) => item.code === code)?.reference)

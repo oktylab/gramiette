@@ -10,11 +10,11 @@ import { profile } from '@/contracts/profile'
 import { readings } from '@/contracts/readings'
 import { recipes } from '@/contracts/recipes'
 import { targets } from '@/contracts/targets'
-import { record } from '../builders/foods'
-import { grams, part } from '../builders/recipes'
-import { it as base } from '../it'
-import { stored } from '../person'
-import { phoneWith } from '../rawRows'
+import { record } from '../../plugins/builders/foods'
+import { grams, part } from '../../plugins/builders/recipes'
+import { it as base } from '../../plugins/it'
+import { stored } from '../../plugins/person'
+import { phoneWith } from '../../plugins/rawRows'
 
 type Row = Record<string, unknown>
 export interface Exported extends Row {
@@ -36,7 +36,7 @@ export const it = base
   .extend('date', '2026-10-16')
   .extend('oats', record({ sourceId: '173904', name: 'Oats', nutrients: { energy: 379, protein: 13 } }))
   .extend('granola', async ({ app, date, oats }) => {
-    const [oatsId = ''] = await stored(oats)
+    const oatsId = await app.stored(oats)
     const facts = { displayName: 'Mina', sex: 'female', birthYear: 1995, heightCm: 168, locale: 'fr' } as const
     await app.ask(profile.change, { body: { ...facts, settings: { onboarded: true } } })
     await app.ask(targets.save, { body: { effectiveFrom: '2026-10-01', targets: { energy: 2000, protein: 120 } } })

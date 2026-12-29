@@ -3,7 +3,7 @@ import { days } from '@/contracts/days'
 import { diary, type DiaryDay } from '@/contracts/diary'
 import { profile } from '@/contracts/profile'
 import { record } from '../../plugins/builders/foods'
-import { it as base } from '../../plugins/it/diaryDay'
+import { it as base } from './DiaryService.it'
 
 /** `slice`: a quick entry of 410 kcal */
 const it = base.extend('slice', { name: 'Slice from the bakery', nutrients: { energy: 410 } })

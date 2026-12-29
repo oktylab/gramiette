@@ -2,12 +2,11 @@ import { describe, expect } from 'vitest'
 import { foods, type OwnFoodInput } from '@/contracts/foods'
 import { record } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
-import { stored } from '../../plugins/person'
 
 /** `egg`: a food of the catalogue with all that the form does not show; `sent`: what the form sends of it */
 const it = base
   .extend('egg', async ({ app }) => {
-    const [id = ''] = await stored(
+    const id = await app.stored(
       record({
         name: 'Egg',
         category: 'eggs',

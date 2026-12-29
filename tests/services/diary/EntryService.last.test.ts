@@ -5,13 +5,10 @@ import { foods } from '@/contracts/foods'
 import { recipes } from '@/contracts/recipes'
 import { plain } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
-import { eaten, stored } from '../../plugins/person'
+import { eaten } from '../../plugins/person'
 
 /** `oats`: their id in the catalogue */
-const it = base.extend('oats', async ({ app: _app }) => {
-  const [id = ''] = await stored(plain('1', 'Oats, rolled', 379))
-  return id
-})
+const it = base.extend('oats', ({ app }) => app.stored(plain('1', 'Oats, rolled', 379)))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -19,7 +16,7 @@ describe('last, how a food or a recipe was logged', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('comes with search results and favourites, and is null for a food never logged', async ({ app, oats }) => {
-    const [instant = ''] = await stored(plain('3', 'Oats, instant', 379))
+    const instant = await app.stored(plain('3', 'Oats, instant', 379))
     await eaten(oats, { amount: 55, mealSlot: 'dinner' })
     for (const foodId of [oats, instant]) await app.ask(favourites.save, { params: { foodId } })
     const found = await app.ask(foods.list, { query: { q: 'oats' } })
@@ -48,7 +45,7 @@ describe('last, how a food or a recipe was logged', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('comes with saved meals, for the meal as a whole and not for one of its foods', async ({ app, oats }) => {
-    const [rice = ''] = await stored(plain('2', 'Rice, white', 379))
+    const rice = await app.stored(plain('2', 'Rice, white', 379))
     const eatenBefore = [await eaten(oats, { amount: 80 }), await eaten(rice, { amount: 50 })]
     const body = { name: 'Usual', entryIds: eatenBefore.map(({ id }) => id) }
     const { recipe: meal } = await app.ask(recipes.saveEaten, { body })

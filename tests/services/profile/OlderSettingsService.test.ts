@@ -1,30 +1,27 @@
-import { describe, expect, vi } from 'vitest'
+import { describe, expect } from 'vitest'
 import { reminders } from '@/contracts/reminders'
 import { readings } from '@/contracts/readings'
 import { dataFiles, ExportFile } from '@/contracts/dataFiles'
 import { energy } from '@/contracts/energy'
-import { profile, type User } from '@/contracts/profile'
-import { it as base } from '../../plugins/it'
+import { profile } from '@/contracts/profile'
+import { it as base } from '../../plugins/it/profile'
+import { TODAY } from '../../plugins/clock'
 
 /**
- * `today`: the day it is, on the clock too; `fromDri`: the settings of who chose the DRI equations; `phoneOf(facts, kg,
+ * `fromDri`: the settings of who chose the DRI equations; `phoneOf(facts, kg,
  * settings)`: the phone after it took in a file of an older version, of a woman of 40, 165 cm and 60 kg who sits;
  * `writtenAgain()`: after a file of its own, written now; `user()`: who the app then knows; `burn()`: its first guess.
  * The start of the app converts what lies on the phone itself: tests/entrypoints/worker/PhoneDatabase.test.ts
  */
 const it = base
-  .extend('today', () => {
-    vi.setSystemTime('2026-12-28')
-    return '2026-12-28'
-  })
   .extend('fromDri', { energyModel: { startFrom: 'dri2023', resting: 'mifflin' } })
   .extend(
     'phoneOf',
-    ({ app, today, fromDri }) =>
+    ({ app, fromDri }) =>
       async (facts: object, kg: number | null = 60, settings: object = fromDri): Promise<void> => {
         // at rest 600 + 1031.25 - 200 - 161 = 1270 kcal, and by the DRI 584.90 - 7.01 x 40 + 5.72 x 165 + 11.71 x 60 = 1951
         const woman = { sex: 'female', birthYear: 1986, heightCm: 165, everyday: 'sitting', trainingDays: 0 }
-        const bodyReadings = kg ? [{ date: today, kind: 'weight', value: kg }] : []
+        const bodyReadings = kg ? [{ date: TODAY, kind: 'weight', value: kg }] : []
         const file = { format: 'portion-export', version: 2, profile: { ...woman, ...facts, settings }, bodyReadings }
         await app.ask(dataFiles.import, { body: file })
       },
@@ -33,14 +30,8 @@ const it = base
     const file = ExportFile.parse(JSON.parse((await app.file(dataFiles.export, {})).text))
     await app.ask(dataFiles.import, { body: file })
   })
-  .extend(
-    'user',
-    ({ app }) =>
-      async (): Promise<User> =>
-        (await app.ask(profile.get, {})).user,
-  )
-  .extend('burn', ({ app, today }) => async (): Promise<number | null> => {
-    const state = await app.ask(energy.get, { query: { date: today } })
+  .extend('burn', ({ app }) => async (): Promise<number | null> => {
+    const state = await app.ask(energy.get, { query: { date: TODAY } })
     return state.ready ? state.burn.guess : null
   })
 
@@ -73,14 +64,13 @@ describe('convert', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('that burn was never there without a weight, or for somebody too young for the equations', async ({
     app,
-    today,
     phoneOf,
     user,
     burn,
   }) => {
     await phoneOf({}, null)
     expect(await user()).toMatchObject({ activityFactor: null, settings: { energyModel: { resting: 'mifflin' } } })
-    await app.ask(readings.save, { body: { date: today, kind: 'weight', value: 60 } })
+    await app.ask(readings.save, { body: { date: TODAY, kind: 'weight', value: 60 } })
     expect(await burn()).toBe(1905) // 1270 x 1.5, the level of who sits
     await phoneOf({ birthYear: 2010 })
     expect((await user()).activityFactor).toBeNull()

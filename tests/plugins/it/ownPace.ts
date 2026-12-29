@@ -2,10 +2,10 @@
 import { energy, ReadyEnergy } from '@/contracts/energy'
 import type { OwnPace } from '@/domain/goals'
 import type { Draft } from '@/features/setup/draft'
-import { TODAY } from '../builders/pastWeeks'
 import { setupDraft } from '../builders/setupDrafts'
 import { it as base } from '../it'
 import { pageOnEngine } from '../pageOnEngine'
+import { TODAY } from '../clock'
 
 /**
  * `app`: the engine the page asks; `him`: the facts of the man; `draft(own)`: his answers with a pace of his own;

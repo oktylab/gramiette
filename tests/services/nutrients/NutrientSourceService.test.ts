@@ -2,7 +2,7 @@ import { describe, expect } from 'vitest'
 import { nutrients } from '@/contracts/nutrients'
 import { record } from '../../plugins/builders/foods'
 import { ateOn } from '../../plugins/builders/nutrientDays'
-import { TODAY } from '../../plugins/builders/pastWeeks'
+import { TODAY } from '../../plugins/clock'
 import { it as base } from '../../plugins/it'
 import { stored } from '../../plugins/person'
 
