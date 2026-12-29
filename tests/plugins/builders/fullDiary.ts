@@ -1,3 +1,4 @@
+import { activities } from '@/contracts/activities'
 import { readings } from '@/contracts/readings'
 import { days } from '@/contracts/days'
 import { diary } from '@/contracts/diary'
@@ -45,6 +46,9 @@ export async function fillDiary({ ask }: Asking): Promise<Made> {
   await ask(readings.save, { body: { date: DATE, kind: 'weight', value: 63.4 } })
   await ask(readings.save, { body: { date: DATE, kind: 'waist', value: 74 } })
   await ask(favourites.save, { params: { foodId: oats } })
+  const walk = { kind: 'walk', date: DATE, at: `${DATE}T17:00:00.000Z` } as const
+  const { id } = (await ask(activities.start, { body: walk })).item
+  await ask(activities.finish, { params: { id }, body: { at: `${DATE}T17:40:00.000Z` } })
   const made = await eat({ ask }, oats)
   await ask(days.save, { params: { date: DATE }, body: { status: 'complete', tags: ['salty'], note: 'Out' } })
   return made
@@ -67,6 +71,7 @@ export async function everything({ ask }: Asking, { bread, recipe }: Made): Prom
     measurements: await ask(readings.list, { query: { ...THAT_DAY, kind: 'waist' } }),
     targets: await ask(targets.get, { query: { date: DATE } }),
     goals: await ask(goals.list, { query: { date: DATE } }),
+    activities: await ask(activities.list, { query: THAT_DAY }),
     days: await ask(days.list, { query: THAT_DAY }),
     energy: await ask(energy.get, { query: { date: DATE } }),
     history: await ask(history.get, { query: { from: '2026-12-01', to: DATE } }),

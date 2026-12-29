@@ -1,5 +1,6 @@
 import { describe, expect } from 'vitest'
 import { z } from 'zod'
+import { activities } from '@/contracts/activities'
 import { readings } from '@/contracts/readings'
 import { dataFiles, type Imported } from '@/contracts/dataFiles'
 import { days } from '@/contracts/days'
@@ -60,6 +61,9 @@ const it = base
     await app.ask(days.save, { params: { date }, body: { status: 'complete', tags: ['salty'], note: 'Resto' } })
     await app.ask(readings.save, { body: { date, kind: 'weight', value: 63.4 } })
     await app.ask(readings.save, { body: { date, kind: 'waist', value: 74 } })
+    const walk = { kind: 'walk', date, at: `${date}T10:00:00.000Z` } as const
+    const { id } = (await app.ask(activities.start, { body: walk })).item
+    await app.ask(activities.finish, { params: { id }, body: { at: `${date}T10:40:00.000Z` } })
     return recipe.id
   })
   .extend('exported', ({ app }) => async (): Promise<Exported> => {
