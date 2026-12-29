@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.1
+
+Maps are downloaded once and then work without a connection.
+
+- The map of a place is downloaded once and is then there without a connection: streets, houses and hills. A pin floats over
+  a place that is not on the phone yet, and shows its name, how large it is and how far the download is.
+- A download goes on behind other apps, with its progress in a notification.
+- Backup and data, Maps, lists every downloaded map with its size, and deletes it.
+- Nothing of the map is loaded while you walk any more. A route starts where its map is on the phone.
+- When the location of the phone is off, the button in the middle, or a start with a route, asks for it. Until a new place is
+  found, the old one stays and blinks.
+- The map stays in view while it changes its colours or gets a new part.
+
 ## 1.1.0
 
 Portion records what you do, with your route on a map, and everything is logged from one plus.
