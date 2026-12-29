@@ -1,72 +1,96 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it as base, vi } from 'vitest'
 import { z } from 'zod'
 import { AppError } from '@/core/errors'
 import { ProviderError } from '@/core/ProviderError'
 import { file, json, queryOf, readBody, refusal } from '@/entrypoints/api/http'
 
-const MESSAGE = 'Open Food Facts said no'
-const read = async (response: Response): Promise<unknown> => [response.status, await response.json()]
+/**
+ * `refused(error)`: the status and the body of the answer to what was thrown; `Amount`: the body a request has to have;
+ * `sent(body)`: such a request
+ */
+const it = base
+  .extend('refused', () => async (error: unknown): Promise<unknown> => {
+    const response = refusal(error)
+    return [response.status, await response.json()]
+  })
+  .extend('Amount', z.object({ n: z.number() }))
+  .extend('sent', () => (body: string) => new Request('http://localhost/x?a=1&b=two%20words', { method: 'POST', body }))
 
-describe('what was thrown, as an answer', () => {
-  afterEach(() => vi.restoreAllMocks())
-
-  it.each([
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('refusal, what was thrown as an answer', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for([
     ['timeout', 504],
     ['network', 502],
     ['http', 502],
     ['invalid_response', 502],
     ['rate_limited', 429],
-  ] as const)('%s of an outside service is %d', async (kind, status) => {
-    expect(await read(refusal(new ProviderError(kind, MESSAGE)))).toEqual([
+  ] as const)('%s of an outside service is %d', async ([kind, status], { refused }) => {
+    const message = 'Open Food Facts said no'
+    expect(await refused(new ProviderError(kind, message))).toEqual([
       status,
-      { error: { code: `provider_${kind}`, message: MESSAGE } },
+      { error: { code: `provider_${kind}`, message } },
     ])
   })
 
-  it('has the details of a refusal of ours', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has the details of a refusal of ours', async ({ refused }) => {
     const error = new AppError('barcode_exists', 'It is there', { foodId: 'f1' })
-    expect(await read(refusal(error))).toEqual([
+    expect(await refused(error)).toEqual([
       409,
       { error: { code: 'barcode_exists', message: 'It is there', details: { foodId: 'f1' } } },
     ])
   })
 
-  it('names each field that is wrong', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('names each field that is wrong', async ({ refused }) => {
     const { error } = z.object({ a: z.object({ b: z.string() }), c: z.number() }).safeParse({ a: { b: 1 }, c: 2 })
-    expect(await read(refusal(error))).toMatchObject([
-      400,
-      { error: { code: 'invalid_input', details: [{ path: 'a.b' }] } },
-    ])
+    expect(await refused(error)).toMatchObject([400, { error: { code: 'invalid_input', details: [{ path: 'a.b' }] } }])
   })
 
-  it('keeps the words of an error nobody expected out of the answer, and in the log', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('keeps the words of an error nobody expected out of the answer, and in the log', async ({ refused }) => {
     const log = vi.spyOn(console, 'error').mockReturnValue(undefined)
     const error = new Error('column "x" does not exist')
-    expect(await read(refusal(error))).toEqual([500, { error: { code: 'internal', message: 'Something went wrong' } }])
+    expect(await refused(error)).toEqual([500, { error: { code: 'internal', message: 'Something went wrong' } }])
     expect(log).toHaveBeenCalledWith(error)
   })
 })
 
-describe('a request', () => {
-  const Body = z.object({ n: z.number() })
-  const sent = (body: string): Request => new Request('http://localhost/x?a=1&b=two%20words', { method: 'POST', body })
-
-  it('is read by its schema', async () => {
-    expect(await readBody(sent('{"n":3}'), Body)).toEqual({ n: 3 })
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('readBody and queryOf, a request', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is read by its schema', async ({ sent, Amount }) => {
+    expect(await readBody(sent('{"n":3}'), Amount)).toEqual({ n: 3 })
     expect(queryOf(sent('{}'))).toEqual({ a: '1', b: 'two words' })
   })
 
-  it('that is no JSON is refused as that', async () => {
-    await expect(readBody(sent('{"n":'), Body)).rejects.toMatchObject({ code: 'invalid_json' })
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('that is no JSON is refused as that', async ({ sent, Amount }) => {
+    await expect(readBody(sent('{"n":'), Amount)).rejects.toMatchObject({ code: 'invalid_json' })
   })
 })
 
-it('says what an answer and a file are', () => {
-  expect(json({}, 201).status).toBe(201)
-  expect(json({}).headers.get('content-type')).toBe('application/json; charset=utf-8')
-  const { headers } = file('a,b', 'text/csv', 'days.csv')
-  expect([...headers]).toEqual([
-    ['content-disposition', 'attachment; filename="days.csv"'],
-    ['content-type', 'text/csv; charset=utf-8'],
-  ])
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('json and file', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says what an answer and a file are', () => {
+    expect(json({}, 201).status).toBe(201)
+    expect(json({}).headers.get('content-type')).toBe('application/json; charset=utf-8')
+    const { headers } = file('a,b', 'text/csv', 'days.csv')
+    expect([...headers]).toEqual([
+      ['content-disposition', 'attachment; filename="days.csv"'],
+      ['content-type', 'text/csv; charset=utf-8'],
+    ])
+  })
 })

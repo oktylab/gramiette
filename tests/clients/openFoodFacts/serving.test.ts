@@ -1,28 +1,32 @@
 // Half of the products state a serving only as text, and many say nothing about the pack.
-import { describe, expect, it } from 'vitest'
-import type { NormalizedFood } from '@/domain/food'
-import { offFood, recordedPowder, type Told } from '../../builders/offProducts'
+import { describe, expect, it as base } from 'vitest'
+import { offFood, recordedPowder, type Told } from '../../plugins/builders/offProducts'
 
-const product = (more: Told): NormalizedFood =>
-  offFood({
-    code: '3017620422003',
-    product_name: 'X',
-    lang: 'en',
-    nutriments: { 'energy-kcal_100g': 100, proteins_100g: 5 },
-    ...more,
-  })
+/** `product(more)`: the food that is read from a product with 100 kcal, of which the server tells this too */
+const it = base.extend('product', () => (more: Told) => {
+  const known = { code: '3017620422003', product_name: 'X', lang: 'en' }
+  return offFood({ ...known, nutriments: { 'energy-kcal_100g': 100, proteins_100g: 5 }, ...more })
+})
 
-describe('the serving', () => {
-  it('comes out of its text when nobody entered the number', () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('foodOf, the serving', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('comes out of its text when nobody entered the number', ({ product }) => {
     expect(product({ quantity: '400 g', serving_size: '2 biscuits (32 g)' }).servings).toEqual([
       { id: 'serving', label: '2 biscuits (32 g)', quantity: 32, unit: 'g' },
     ])
   })
 
-  it.each(['200 ml', '1 bowl'])('is left out when "%s" measures something else than the pack', (text) => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for(['200 ml', '1 bowl'])('is left out when "%s" measures something else than the pack', (text, { product }) => {
     expect(product({ quantity: '400 g', serving_size: text }).servings).toEqual([])
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each([
     ['7613036009102', []],
     ['3560070128778', []], // 230 g of purée
@@ -34,8 +38,12 @@ describe('the serving', () => {
   })
 })
 
-describe('liquid or solid', () => {
-  it.each([
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('foodOf, liquid or solid', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for([
     [{ quantity: '1 L' }, 'ml'],
     [{ quantity: '500 g', serving_size: '250 ml' }, 'g'],
     [{ serving_size: '1 glass (250 ml)' }, 'ml'],
@@ -43,7 +51,7 @@ describe('liquid or solid', () => {
     [{}, 'g'],
     // 200 ml is the cocoa, not the powder
     [{ serving_size: '200 ml', nutriments: { 'energy-kcal_100g': 370, 'energy-kcal_prepared_100g': 80 } }, 'g'],
-  ])('%j is measured in %s', (more, unit) => {
+  ] as const)('%j is measured in %s', ([more, unit], { product }) => {
     expect(product(more).basisUnit).toBe(unit)
   })
 })

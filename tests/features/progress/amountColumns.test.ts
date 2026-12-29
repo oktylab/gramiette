@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { amountColumns } from '@/features/progress/amountColumns'
 import { translator } from '@/i18n'
-import { makeFormat } from '@/page/format/format'
+import { formatOf } from '../../plugins/builders/formats'
 
-const t = translator('en')
-const fmt = makeFormat({ locale: 'en', energyUnit: 'kcal', unitSystem: 'metric' })
-
-describe('the columns of an amount', () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('amountColumns, the columns of an amount', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('leave a day without a number empty, and call an incomplete one a minimum', () => {
     const columns = amountColumns(
       [
@@ -15,8 +16,8 @@ describe('the columns of an amount', () => {
         { date: '2026-10-14', value: 5, isLeast: true },
       ],
       'mg',
-      t,
-      fmt,
+      translator('en'),
+      formatOf(),
     )
     expect(columns.map(({ first, value, text }) => ({ first, value, text }))).toEqual([
       { first: '2026-10-12', value: 8, text: '8 mg' },
@@ -25,7 +26,9 @@ describe('the columns of an amount', () => {
     ])
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('are none for no days', () => {
-    expect(amountColumns([], 'mg', t, fmt)).toEqual([])
+    expect(amountColumns([], 'mg', translator('en'), formatOf())).toEqual([])
   })
 })

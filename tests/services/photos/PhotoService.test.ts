@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm'
-import { describe, expect, it } from 'vitest'
+import { describe, expect } from 'vitest'
 import { entryAgain } from '@/components/food/entryAgain'
 import { diary, type DayEntry } from '@/contracts/diary'
 import { diaryEntries, type Entry } from '@/contracts/diaryEntries'
@@ -9,70 +9,83 @@ import { recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
 import { openScope } from '@/entrypoints/api/database'
 import { PhotoService } from '@/services/photos/PhotoService'
-import { openApp } from '../../support/openApp'
+import { it as base } from '../../plugins/it'
 
-const DAY = '2026-10-01'
-const NEXT = '2026-10-02'
-const JPEG = '/9j/4AAQSkZJRg=='
-const MOST = 270_000
-const NOBODY = '00000000-0000-4000-8000-000000000009'
-
-describe('PhotoService', () => {
-  const app = openApp()
-
-  const save = async (data = JPEG): Promise<string> => (await app.ask(photos.save, { body: { data } })).id
-  const address = async (): Promise<string> => `photo:${await save()}`
-  const isThere = (imageUrl: string): Promise<boolean> =>
-    app.ask(photos.get, { params: { id: imageUrl.replace('photo:', '') } }).then(
+/**
+ * `date`; `jpeg`: the data of a photo; `address()`: saves it and gives what names it, as 'photo:…';
+ * `isThere(imageUrl)`: whether the app still has it; `makeFood(imageUrl)`: a bread with that picture;
+ * `log(entry)`: adds one portion to lunch; `quick(imageUrl)`: adds a quick entry; `lunch(date)`: what is in it
+ */
+const it = base
+  .extend('date', '2026-10-01')
+  .extend('jpeg', '/9j/4AAQSkZJRg==')
+  .extend('address', ({ app, jpeg }) => async (): Promise<string> => {
+    const { id } = await app.ask(photos.save, { body: { data: jpeg } })
+    return `photo:${id}`
+  })
+  .extend('isThere', ({ app }) => (imageUrl: string): Promise<boolean> => {
+    return app.ask(photos.get, { params: { id: imageUrl.replace('photo:', '') } }).then(
       () => true,
       () => false,
     )
-
-  async function makeFood(imageUrl?: string | null): Promise<Food> {
+  })
+  .extend('makeFood', ({ app }) => async (imageUrl: string): Promise<Food> => {
     const body = { name: 'Bread', basisUnit: 'g' as const, nutrients: { energy: 250 }, imageUrl }
     return (await app.ask(foods.save, { body })).food
-  }
-
-  async function log(more: Partial<Sent<typeof diaryEntries.add>['body']>): Promise<Entry> {
-    const body = { date: DAY, mealSlot: 'lunch', amount: 1, unit: 'serving', ...more }
+  })
+  .extend('log', ({ app, date }) => async (more: Partial<Sent<typeof diaryEntries.add>['body']>): Promise<Entry> => {
+    const body = { date, mealSlot: 'lunch', amount: 1, unit: 'serving', ...more }
     return (await app.ask(diaryEntries.add, { body })).entry
-  }
-
-  const quick = (imageUrl?: string): Promise<Entry> =>
-    log({ custom: { name: 'Canteen', nutrients: { energy: 650 }, imageUrl } })
-
-  async function lunch(date = DAY): Promise<DayEntry[]> {
+  })
+  .extend('quick', ({ log }) => (imageUrl?: string): Promise<Entry> => {
+    return log({ custom: { name: 'Canteen', nutrients: { energy: 650 }, imageUrl } })
+  })
+  .extend('lunch', ({ app, date: today }) => async (date = today): Promise<DayEntry[]> => {
     const { meals } = await app.ask(diary.day, { params: { date } })
     return meals.find(({ id }) => id === 'lunch')?.entries ?? []
-  }
-
-  // As if every photo was taken two days ago.
-  async function twoDaysLater(): Promise<void> {
-    const scope = await openScope()
-    await scope.db.execute(sql`update photos set created_at = created_at - interval '2 days'`)
-    await scope.use(PhotoService).removeUnused()
-  }
-
-  it('gives back what was saved', async () => {
-    expect(await app.ask(photos.get, { params: { id: await save() } })).toEqual({ data: JPEG })
   })
 
-  it('knows no other photo', async () => {
-    expect(await app.refusal(photos.get, { params: { id: NOBODY } })).toBe('not_found')
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('save and get', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('gives back what was saved', async ({ app, jpeg }) => {
+    const { id } = await app.ask(photos.save, { body: { data: jpeg } })
+    expect(await app.ask(photos.get, { params: { id } })).toEqual({ data: jpeg })
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('knows no other photo', async ({ app }) => {
+    expect(await app.refusal(photos.get, { params: { id: '00000000-0000-4000-8000-000000000009' } })).toBe('not_found')
     expect(await app.refusal(photos.get, { params: { id: 'one' } })).toBe('not_found')
   })
 
-  it('takes a photo up to the limit and none above it', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('takes a photo up to the limit and none above it', async ({ app }) => {
     const letters = (count: number): string => '/9j/'.padEnd(count, 'a')
-    await save(letters(MOST))
-    expect(await app.refusal(photos.save, { body: { data: letters(MOST + 1) } })).toBe('invalid_input')
+    await app.ask(photos.save, { body: { data: letters(270_000) } })
+    expect(await app.refusal(photos.save, { body: { data: letters(270_001) } })).toBe('invalid_input')
   })
 
-  it.each(['', 'iVBORw0KGgo=', 'data:image/jpeg;base64,/9j/4AAQ', '/9j/<svg>'])('refuses %j, no JPEG', async (data) => {
-    expect(await app.refusal(photos.save, { body: { data } })).toBe('invalid_input')
-  })
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for(['', 'iVBORw0KGgo=', 'data:image/jpeg;base64,/9j/4AAQ', '/9j/<svg>'])(
+    'refuses %j, no JPEG',
+    async (data, { app }) => {
+      expect(await app.refusal(photos.save, { body: { data } })).toBe('invalid_input')
+    },
+  )
+})
 
-  it('is the picture of a food, which another one replaces and none removes', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('foods, with a photo', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is the picture of a food, which another one replaces and none removes', async ({ app, address, makeFood }) => {
     const [first, second] = [await address(), await address()]
     const { id, imageUrl, imageLicense } = await makeFood(first)
     expect({ imageUrl, imageLicense }).toEqual({ imageUrl: first, imageLicense: null })
@@ -84,12 +97,23 @@ describe('PhotoService', () => {
     expect(await change(null)).toBeNull()
   })
 
-  it.each(['https://example.com/a.jpg', 'photo:one', 'photo:'])('no food takes %s for a photo', async (imageUrl) => {
-    const body = { name: 'Bread', basisUnit: 'g', nutrients: { energy: 250 }, imageUrl }
-    expect(await app.refusal(foods.save, { body })).toBe('invalid_input')
-  })
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for(['https://example.com/a.jpg', 'photo:one', 'photo:'])(
+    'no food takes %s for a photo',
+    async (imageUrl, { app }) => {
+      const body = { name: 'Bread', basisUnit: 'g', nutrients: { energy: 250 }, imageUrl }
+      expect(await app.refusal(foods.save, { body })).toBe('invalid_input')
+    },
+  )
+})
 
-  it('stands beside the entries of a food and of a quick entry', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('diaryEntries, with a photo', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('stands beside the entries of a food and of a quick entry', async ({ address, makeFood, log, quick, lunch }) => {
     const [ofFood, ofEntry] = [await address(), await address()]
     await log({ foodId: (await makeFood(ofFood)).id, amount: 100, unit: 'g' })
     await quick(ofEntry)
@@ -97,17 +121,30 @@ describe('PhotoService', () => {
     expect((await lunch()).map(({ imageUrl }) => imageUrl)).toEqual([ofFood, ofEntry, null])
   })
 
-  it('stays with a quick entry that is copied, and with one that is deleted and comes back', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('stays with a quick entry that is copied, and with one that is deleted and comes back', async ({
+    app,
+    address,
+    quick,
+    lunch,
+  }) => {
     const imageUrl = await address()
     const entry = await quick(imageUrl)
-    await app.ask(diaryEntries.duplicate, { params: { id: entry.id }, body: { date: NEXT } })
+    await app.ask(diaryEntries.duplicate, { params: { id: entry.id }, body: { date: '2026-10-02' } })
     await app.ask(diaryEntries.remove, { params: { id: entry.id } })
     await app.ask(diaryEntries.add, { body: entryAgain(entry) })
     expect((await lunch()).map((one) => one.imageUrl)).toEqual([imageUrl])
-    expect((await lunch(NEXT)).map((one) => one.imageUrl)).toEqual([imageUrl])
+    expect((await lunch('2026-10-02')).map((one) => one.imageUrl)).toEqual([imageUrl])
   })
+})
 
-  it('goes once nothing names it, a day after it was taken', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('removeUnused', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('goes once nothing names it, a day after it was taken', async ({ app, address, isThere, makeFood, quick }) => {
     const [ofFood, ofDeleted, ofEntry, ofMeal, ofNothing] = [
       await address(),
       await address(),
@@ -122,10 +159,13 @@ describe('PhotoService', () => {
     await app.ask(recipes.saveEaten, { body: { name: 'Canteen', entryIds: [id] } })
     await app.ask(diaryEntries.remove, { params: { id } })
 
-    await (await openScope()).use(PhotoService).removeUnused()
+    const scope = await openScope()
+    await scope.use(PhotoService).removeUnused()
     expect(await isThere(ofNothing)).toBe(true)
 
-    await twoDaysLater()
+    // as if every photo was taken two days ago
+    await scope.db.execute(sql`update photos set created_at = created_at - interval '2 days'`)
+    await scope.use(PhotoService).removeUnused()
     // a deleted food can still be brought back
     for (const named of [ofFood, ofDeleted, ofEntry, ofMeal]) expect(await isThere(named)).toBe(true)
     expect(await isThere(ofNothing)).toBe(false)

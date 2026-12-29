@@ -55,7 +55,7 @@ Body weights are the pattern. Copy the file of the same kind:
   about 80 lines: a part of it is a component of its own.
 - State that outlives a component is an object of a class with a name, held by its file; `useSyncExternalStore` reads it.
 - Another folder is imported by `@/`, only a file beside this one by `./`.
-- `openApp()` in a test asks the way a screen does, on an empty database, and fails when an answer has a field too many or
+- `app` in a test asks the way a screen does, on an empty database, and fails when an answer has a field too many or
   a refusal a code the contract does not name.
 
 ## Mistakes already made
@@ -76,11 +76,11 @@ Body weights are the pattern. Copy the file of the same kind:
 | A rule that imported the type of a contract | the rule has a type of its own, and a private `toRate(...)` of the service turns it into the answer |
 | Two sums of the same numbers in another order, and an answer that differed in its last digit | keep the order of a sum when you move it, and compare old and new with random input |
 | The day of a moment read with `toISOString()`: around midnight that is the day of UTC, not the person's | `query.date` of the contract for today, `dayOf(moment, dayStartHour)` for a moment that was stored |
-| A component a layout imports lost its `'use client'` in a rewrite, and every page answered with an error | the convention `tests/conventions/clientEdge.ts` finds it now; open a page after touching a layout |
+| A component a layout imports lost its `'use client'` in a rewrite, and every page answered with an error | the convention `tests/plugins/conventions/clientEdge.ts` finds it now; open a page after touching a layout |
 | A list of names exported again from an `index.ts`, so that everything was loaded with it | import from the file itself; an `index.ts` stands only where screens share parts, and names those |
 | Two languages in two files, the second loaded later, and a first screen that waited for it | both in one pair, in the file of the feature |
 | An address written as text, and a type of the answer that the caller claimed | the endpoint of the contract, which knows both |
-| A value of the browser (`localStorage`, `Capacitor`) replaced by hand in each test | one stand-in in `tests/stubs/`, named after what it stands for |
+| A value of the browser (`localStorage`, `Capacitor`) replaced by hand in each test | one stand-in in `tests/plugins/stubs/`, named after what it stands for |
 | Names to look up: `answer(row)`, `one(row)`, `take` beside `save` | what it makes or demands (`toWeight`, `required`), and the same verb for the same thing |
 
 ## Rules

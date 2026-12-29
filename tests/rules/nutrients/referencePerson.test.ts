@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { type Facts, referencePerson } from '@/rules/nutrients/referencePerson'
 
-const NOTHING: Facts = { sex: null, calcAs: null, birthYear: null }
-
-describe('whom the reference values are taken for', () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('referencePerson, whom the reference values are taken for', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each<[string, Partial<Facts>, object]>([
     ['somebody who told nothing: a grown-up between the two sets', {}, { sex: 'other', age: 30, lifeStage: 'none' }],
     ['somebody of another sex who chose a set', { sex: 'other', calcAs: 'male' }, { sex: 'male' }],
@@ -14,6 +16,6 @@ describe('whom the reference values are taken for', () => {
     ['a typing error', { birthYear: 1885 }, { age: 100 }],
     ['somebody who is pregnant', { sex: 'female', lifeStage: 'pregnant2' }, { lifeStage: 'pregnant2' }],
   ])('%s', (_who, told, person) => {
-    expect(referencePerson({ ...NOTHING, ...told }, 2026)).toMatchObject(person)
+    expect(referencePerson({ sex: null, calcAs: null, birthYear: null, ...told }, 2026)).toMatchObject(person)
   })
 })

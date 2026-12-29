@@ -12,7 +12,7 @@
     "build": "node tooling/build/build.mjs",
     "serve": "node tooling/build/serve.mjs",
     "test": "vitest run --config tooling/vitest.config.ts",
-    "conventions": "tsx tests/conventions/report.ts",
+    "conventions": "tsx tests/plugins/conventions/report.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",

@@ -1,42 +1,56 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it as base, vi } from 'vitest'
 import { ProviderThrottle } from '@/clients/ProviderThrottle'
 
-beforeEach(() => vi.useFakeTimers())
-afterEach(() => vi.useRealTimers())
+/** `throttle(most)`: lets so many requests through in a minute of a clock the test moves; `never`: nobody gives up */
+const it = base.extend('never', new AbortController().signal).extend('throttle', () => {
+  vi.useFakeTimers()
+  return (most: number) => new ProviderThrottle({ name: 'X', requests: { most, withinMs: 60_000 } })
+})
 
-const NEVER = new AbortController().signal
-const throttle = (most: number): ProviderThrottle =>
-  new ProviderThrottle({ name: 'X', requests: { most, withinMs: 60_000 } })
-
-describe('ProviderThrottle', () => {
-  it('lets the eleventh wait until the first is a minute old', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('turn', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('lets the eleventh wait until the first is a minute old', async ({ throttle, never }) => {
     const ten = throttle(10)
-    for (let i = 0; i < 10; i++) await ten.turn(NEVER)
+    for (let i = 0; i < 10; i++) await ten.turn(never)
     const went = vi.fn()
-    void ten.turn(NEVER).then(went)
+    void ten.turn(never).then(went)
     await vi.advanceTimersByTimeAsync(59_999)
     expect(went).not.toHaveBeenCalled()
     await vi.advanceTimersByTimeAsync(1)
     expect(went).toHaveBeenCalled()
   })
 
-  it('gives the place of one that is given up while it waits to the next', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('gives the place of one that is given up while it waits to the next', async ({ throttle, never }) => {
     const one = throttle(1)
-    await one.turn(NEVER)
+    await one.turn(never)
     const old = new AbortController()
     const waiting = one.turn(old.signal)
     old.abort()
-    await expect(waiting).rejects.toThrow()
+    await expect(waiting).rejects.toThrow('aborted')
     await vi.advanceTimersByTimeAsync(60_000)
     const went = vi.fn()
-    void one.turn(NEVER).then(went)
+    void one.turn(never).then(went)
     await vi.advanceTimersByTimeAsync(0)
     expect(went).toHaveBeenCalled()
   })
+})
 
-  it('refuses a pressed button instead of letting it wait', () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('take', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('refuses a pressed button instead of letting it wait, and takes one again each minute', ({ throttle }) => {
     const one = throttle(1)
-    one.take()
-    expect(() => one.take()).toThrow(/try again in a minute/)
+    for (let minute = 0; minute < 3; minute++) {
+      one.take()
+      expect(() => one.take()).toThrow(/try again in a minute/)
+      vi.advanceTimersByTime(60_000)
+    }
   })
 })

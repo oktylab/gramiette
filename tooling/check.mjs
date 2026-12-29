@@ -37,7 +37,7 @@ const STEPS = {
   'ESLint (npm run lint -- --fix)': () => whole('eslint', '.'),
   Types: () => whole('tsc', '--noEmit'),
   'Used by nobody': unused,
-  Conventions: () => whole('tsx', 'tests/conventions/report.ts'),
+  Conventions: () => whole('tsx', 'tests/plugins/conventions/report.ts'),
 }
 
 const problems = []

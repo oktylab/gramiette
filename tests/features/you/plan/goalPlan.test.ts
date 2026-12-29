@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { assert, describe, expect, it as base } from 'vitest'
 import { energyConfig } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { type GoalDraft, savedGoal } from '@/features/you/plan/goalDraft'
@@ -8,50 +8,51 @@ import { paceNow } from '@/rules/energy/goal'
 import { planEnergy, planFor } from '@/rules/energy/plan'
 import { goalWith } from '@/rules/energy/ownPace'
 import { splitEnergy } from '@/rules/energy/split'
-import { checkInOf, energyOf, goalOf } from '../../../builders/energy'
+import { checkInOf, energyOf, goalOf } from '../../../plugins/builders/energy'
 
-const cfg = energyConfig()
-const facts = {
-  sex: 'female',
-  calcAs: null,
-  birthYear: 1990,
-  heightCm: 165,
-  lifeStage: 'none',
-  trainingDays: 0,
-} as const
-const body = { ...facts, age: 36, weightKg: 70 }
-const goal = savedGoal({ goal: goalOf() })
-const current = { energy: 1900, protein: 110, carbohydrate: 215, fat: 65 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A check-in that goes only part of the way.
-function halfWay(over: Partial<ReadyEnergy> = {}): ReadyEnergy {
-  const pace = paceNow(goal, body, cfg)
-  const plan = planFor(2150, pace, body, cfg)
-  const energy = Math.round((current.energy + plan.kcal) / 20) * 10
-  const state = energyOf()
-  return energyOf({
-    current,
-    pace,
-    // tissue differs from the weight people know: it must not be used
-    body: { ...state.body, trendKg: 70, tissueKg: 74 },
-    advice: { ...state.advice, verdict: 'eatLess', energy, because: 'step', held: energy - plan.kcal, plan },
-    proposed: { ...current, ...splitEnergy({ energy, current, own: {}, body, kind: 'lose', cfg }) },
-    ...over,
+/**
+ * `facts`, `body`, `goal`: a woman of 70 kg who wants to lose; `cfg`: the settings nobody changed;
+ * `halfWay(over)`: her energy after a check-in that goes only part of the way; `planOf(draft, state)`: a goal for her
+ */
+const it = base
+  .extend('cfg', energyConfig())
+  .extend('goal', savedGoal({ goal: goalOf() }))
+  .extend('facts', {
+    sex: 'female',
+    calcAs: null,
+    birthYear: 1990,
+    heightCm: 165,
+    lifeStage: 'none',
+    trainingDays: 0,
+  } as const)
+  .extend('body', ({ facts }) => ({ ...facts, age: 36, weightKg: 70 }))
+  .extend('halfWay', ({ cfg, goal, body }) => (over: Partial<ReadyEnergy> = {}): ReadyEnergy => {
+    const pace = paceNow(goal, body, cfg)
+    const plan = planFor(2150, pace, body, cfg)
+    const state = energyOf()
+    const { current } = state
+    const energy = Math.round((1900 + plan.kcal) / 20) * 10
+    return energyOf({
+      pace,
+      // tissue differs from the weight people know: it must not be used
+      body: { ...state.body, trendKg: 70, tissueKg: 74 },
+      advice: { ...state.advice, verdict: 'eatLess', energy, because: 'step', held: energy - plan.kcal, plan },
+      proposed: { ...current, ...splitEnergy({ energy, current, own: {}, body, kind: 'lose', cfg }) },
+      ...over,
+    })
   })
-}
+  .extend('planOf', ({ cfg, facts }) => (draft: GoalDraft, state: ReadyEnergy): GoalPlan => {
+    const known = targetBody(facts, state)
+    assert(known, 'a fact is missing')
+    return planGoal(draft, { body: known, state, cfg, own: {} })
+  })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function planOf(draft: GoalDraft, state: ReadyEnergy): GoalPlan {
-  const known = targetBody(facts, state)
-  if (!known) throw new Error('a fact is missing')
-  return planGoal(draft, { body: known, state, cfg, own: {} })
-}
-
-describe('the plan of a goal', () => {
-  it('shows the number of the check-in for the goal as saved', () => {
+describe('planGoal, the plan of a goal', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('shows the number of the check-in for the goal as saved', ({ halfWay, planOf }) => {
     const state = halfWay()
     const plan = planOf(savedGoal(state), state)
     expect(plan.targets).toEqual(state.proposed)
@@ -60,12 +61,17 @@ describe('the plan of a goal', () => {
     expect(plan.targets.energy).toBeGreaterThan(plan.plan.kcal)
   })
 
-  it('uses the weight people know, not the tissue inside the model', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('uses the weight people know, not the tissue inside the model', ({ cfg, goal, body, halfWay, planOf }) => {
     const slower = { ...goal, pctPerWeek: -0.5 }
     expect(planOf(slower, halfWay()).plan).toEqual(planEnergy(2150, paceNow(slower, body, cfg).kgPerWeek, body, cfg))
   })
 
-  it('does not offer a second step on the day of a check-in, nor one in a maintenance week', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('does not offer a second step on the day of a check-in, nor one in a maintenance week', ({ halfWay, planOf }) => {
+    const current = { energy: 1900, protein: 110, carbohydrate: 215, fat: 65 }
     const done = halfWay({ last: checkInOf({ date: '2026-12-28', status: 'accepted' }) })
     const paused = halfWay({ break: { from: '2026-12-27', until: '2027-01-02' } })
     for (const state of [done, paused]) expect(planOf(savedGoal(state), state).targets).toEqual(current)
@@ -73,7 +79,13 @@ describe('the plan of a goal', () => {
     expect(planOf(savedGoal(skipped), skipped).targets.energy).toBe(skipped.advice.energy)
   })
 
-  it('shows the kcal, the kg a week and the day of one plan, and the step that counts from today beside them', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('shows the kcal, the kg a week and the day of one plan, and the step that counts from today beside them', ({
+    goal,
+    halfWay,
+    planOf,
+  }) => {
     // 0.75 % of 70 kg is 0.525 kg a week. 36 % fat is 25.2 kg: 7213 kcal in a kg, so 0.525 x 7213 / 7 / 0.76 = 712 less.
     // At most 30 % of 2150 may go: 645, which leaves 1505 kcal and 0.48 kg a week
     const state = halfWay()
@@ -89,12 +101,16 @@ describe('the plan of a goal', () => {
     expect(plan.stop).toBeNull()
   })
 
-  it('takes the day of a saved goal from the engine', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('takes the day of a saved goal from the engine', ({ goal, halfWay, planOf }) => {
     const forecast = { date: '2027-05-01', stop: null, days: [], asNow: null }
     expect(planOf(goal, halfWay({ forecast })).date).toBe('2027-05-01')
   })
 
-  it('gives a pace that was chosen now in full, and the same one typed by hand the same day', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('gives a pace that was chosen now in full, and the same one typed by hand the same day', ({ halfWay, planOf }) => {
     const state = halfWay()
     const chosen = goalWith('normal', { kind: 'lose', targetKg: 61 }, 70, 'metric')
     const plan = planOf(chosen, state)
@@ -106,8 +122,14 @@ describe('the plan of a goal', () => {
     const typed = planOf({ ...chosen, pace: 'custom' }, state)
     expect(typed).toEqual(plan)
   })
+})
 
-  it('has no body to plan for while a fact is missing', () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('targetBody, the plan of a goal', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has no body to plan for while a fact is missing', ({ facts, halfWay }) => {
     expect(targetBody({ ...facts, heightCm: null }, halfWay())).toBeNull()
   })
 })

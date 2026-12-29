@@ -1,8 +1,9 @@
 import type { Reading } from '@/contracts/readings'
-import type { Forecast, ReadyEnergy } from '@/contracts/energy'
+import type { ReadyEnergy } from '@/contracts/energy'
 import type { Goal } from '@/contracts/goals'
 import { daysBetween, eachDate } from '@/domain/days'
 import { along } from '@/features/progress/along'
+import { type Way, wayAhead } from '@/features/progress/wayAhead'
 import type { Span } from '@/features/progress/range/range'
 
 // The days ahead: a share of those behind, and enough of them to see where the line goes.
@@ -15,13 +16,6 @@ export interface WeightFacts {
   energy: ReadyEnergy | null
   goal: Goal | null
   today: string
-}
-
-export interface Ahead {
-  /** where the plan leads */
-  plan: Forecast['days']
-  /** the kg on the same days if every day went like the last ones; null while that is not known */
-  asNow: (number | null)[] | null
 }
 
 export interface Shown extends Span {
@@ -40,8 +34,8 @@ export interface WeightChart {
   hasTrend: boolean
   /** the trend, or what the scale said */
   line: (number | null)[]
-  /** what is still to come, null without a goal */
-  ahead: Ahead | null
+  /** what is still to come, none without a goal */
+  ahead: Way['days']
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -61,7 +55,7 @@ export function weightChart(facts: WeightFacts, shown: Shown): WeightChart {
     sd: along(past, points, (point) => point.trendSd),
     hasTrend,
     line: hasTrend ? trend : scale,
-    ahead: isUpToNow && hasTrend ? daysAhead(facts, shown, past.length) : null,
+    ahead: isUpToNow && hasTrend ? daysAhead(facts, shown, past.length) : [],
   }
 }
 
@@ -79,13 +73,12 @@ function daysAhead(
   { items, energy, goal }: WeightFacts,
   { from, to, showsGoal }: Shown,
   daysBehind: number,
-): Ahead | null {
-  if (!energy || !goal || !energy.forecast.days.length) return null
-  const { date, days, asNow } = energy.forecast
+): Way['days'] {
+  if (!energy || !goal) return []
+  const { date, days } = wayAhead(energy.forecast)
   // a week shows a week ahead, but the first days show where it all leads
   const isPart = from > items[0].date
   const least = isPart ? Math.min(LEAST_AHEAD_DAYS, daysBetween(from, to) + 1) : LEAST_AHEAD_DAYS
   const some = Math.max(least, Math.round(daysBehind * AHEAD_PER_PAST_DAY))
-  const plan = showsGoal && date ? days : days.slice(0, some)
-  return { plan, asNow: asNow && plan.map((_, i) => asNow.days[i]?.kg ?? null) }
+  return showsGoal && date ? days : days.slice(0, some)
 }

@@ -15,7 +15,7 @@ The evidence, with how much of each paper was read, is in the wiki and its sourc
 ## The first guess
 
 The activity levels are set so that Mifflin × level meets the 2023 Dietary Reference Intakes, and training is in
-them (0.02 a day of the week). `tests/rules/energy/firstGuess.test.ts` holds every kind of day and number of training
+them (0.02 a day of the week). `tests/rules/energy/burn.firstGuess.test.ts` holds every kind of day and number of training
 days against those equations. "Mostly in bed" (1.3) is our own estimate between two measured ones (`palLying` in
 `src/config/energy/burn.ts`), and is not in the DRI. A factor set by hand (`profiles.activity_factor`, 1.1 to 2.5) replaces the
 level and the trainings in the burn; protein still follows the trainings. The estimate could once

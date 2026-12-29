@@ -28,7 +28,7 @@ export function MacroAverages({ days }: MacroAveragesProps): ReactElement {
               {average === null ? '–' : <LeastText text={fmt.num(average, 0)} isLeast={isLeast} />}
               {average !== null && <small> g</small>}
             </b>
-            {(goal !== null || !days.length) && <Bar value={average ?? 0} max={goal} color={color} label={name} />}
+            {goal !== null && <Bar value={average ?? 0} max={goal} color={color} label={name} />}
           </div>
         )
       })}

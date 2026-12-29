@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_ENERGY_CONFIG as C } from '@/config/settings/energy'
 import { macroTargets, ruledTargets } from '@/rules/energy/targets'
-import { MAN, WOMAN } from '../../builders/bodies'
+import { HEAVY_MAN, MAN, WOMAN } from '../../plugins/builders/bodies'
 
-describe('macros', () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('macroTargets', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('add up to the energy, also on small targets', () => {
     for (const kcal of [1200, 1500, 2000, 2600, 3500])
       for (const kind of ['lose', 'maintain', 'gain'] as const)
@@ -16,11 +20,17 @@ describe('macros', () => {
           expect(Math.min(m.protein, m.carbohydrate, m.fat)).toBeGreaterThanOrEqual(0)
         }
   })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('own rates win', () => {
     expect(macroTargets(2500, MAN, 'lose', { ...C, proteinBasis: 'weight', proteinPerKg: 2.2 }).protein).toBe(175)
     expect(macroTargets(2500, MAN, 'lose', { ...C, fatPerKg: 1 }).fat).toBe(80)
     expect(macroTargets(2500, MAN, 'lose', { ...C, fibrePer1000: 20, fibreMost: 100 }).fibre).toBe(50)
   })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('protein by lean mass, goal and training; two sessions a week count', () => {
     const p = { ...MAN, measured: { bodyFatPct: 20 } } // 64 kg lean
     const g = (kind: 'lose' | 'maintain' | 'gain', trainingDays: number): number =>
@@ -29,26 +39,33 @@ describe('macros', () => {
       165, 130, 130, 100, 140,
     ]) // 2.6, 2.0, 2.0, 1.6, 2.2 × 64, to 5 g
   })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('fibre stops at 45 g by itself, saturated fat at a tenth of the energy', () => {
     expect(macroTargets(4000, MAN, 'gain', C)).toMatchObject({ fibre: 45, saturatedFat: 44 }) // 56 asked; 400 ÷ 9
     expect(macroTargets(1500, WOMAN, 'lose', C)).toMatchObject({ fibre: 25, saturatedFat: 17 })
   })
 })
 
-describe('why a target is what it is', () => {
-  const FROM_THE_REVIEW = { sex: 'male', age: 25, heightCm: 184, weightKg: 95, everyday: 'sitting' } as const
-
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('ruledTargets, why a target is what it is', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('names the rate, the kilos it counts and the training: 140 g with one session a week, 180 g with two', () => {
-    const one = ruledTargets(2370, { ...FROM_THE_REVIEW, trainingDays: 1 }, 'lose', C)
-    const two = ruledTargets(2410, { ...FROM_THE_REVIEW, trainingDays: 2 }, 'lose', C)
+    const one = ruledTargets(2370, { ...HEAVY_MAN, trainingDays: 1 }, 'lose', C)
+    const two = ruledTargets(2410, { ...HEAVY_MAN, trainingDays: 2 }, 'lose', C)
     expect([one.targets.protein, two.targets.protein]).toEqual([140, 180])
     expect(one.reasons.protein).toMatchObject({ by: 'rate', perKg: 2, basis: 'lean', trains: false })
     expect(two.reasons.protein).toMatchObject({ by: 'rate', perKg: 2.6, basis: 'lean', trains: true })
     expect(two.reasons.protein.kg).toBeCloseTo(70.1, 1)
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('makes the number again from its figures', () => {
-    const { targets, reasons } = ruledTargets(2410, { ...FROM_THE_REVIEW, trainingDays: 2 }, 'lose', C)
+    const { targets, reasons } = ruledTargets(2410, { ...HEAVY_MAN, trainingDays: 2 }, 'lose', C)
     const near = (amount: number, step: number): number => Math.round(amount / step) * step
     expect(near(reasons.protein.perKg * reasons.protein.kg, 5)).toBe(targets.protein)
     expect(near(reasons.fat.perKg * reasons.fat.kg, 5)).toBe(targets.fat)
@@ -56,6 +73,8 @@ describe('why a target is what it is', () => {
     expect(near(perKg * kg + training + extra, 100)).toBe(targets.water)
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('names the edge that decided instead', () => {
     const of = (kcal: number, body: Parameters<typeof ruledTargets>[1]): Record<string, string> => {
       const { protein, fat, fibre, water } = ruledTargets(kcal, body, 'maintain', C).reasons
@@ -68,6 +87,8 @@ describe('why a target is what it is', () => {
     expect(of(2000, { ...WOMAN, age: 80, trainingDays: 0 })).toMatchObject({ protein: 'least' })
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('counts no training for a rate the person chose', () => {
     const own = ruledTargets(2500, MAN, 'lose', { ...C, proteinPerKg: 2 })
     expect(own.reasons.protein).toMatchObject({ by: 'rate', perKg: 2, trains: false })

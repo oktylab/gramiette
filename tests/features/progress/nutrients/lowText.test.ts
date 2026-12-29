@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { lowText } from '@/features/progress/nutrients/lowText'
 import { translator } from '@/i18n'
-import { nutrientItem } from '../../../builders/nutrientItems'
+import { nutrientItem } from '../../../plugins/builders/nutrientItems'
 
-const t = translator('en')
-
-describe('how many nutrients are low', () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('lowText, how many nutrients are low', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('are those the page lists as low', () => {
+    const t = translator('en')
     const low = nutrientItem({ verdict: 'low', avg: 9 })
     // low over four weeks, and this week over the reference of 10: the page has it under "Covered"
     const covered = nutrientItem({ verdict: 'low', avg: 10 })

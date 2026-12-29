@@ -1,76 +1,94 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it as base, vi } from 'vitest'
 import { toast, toasts } from '@/page/app/toasts'
 
+/** `action`: a button that does nothing */
+const it = base.extend('action', { label: 'Undo', run: (): void => undefined })
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('toasts', () => {
-  const shown = (): string | undefined => toasts.now()?.text
-  const action = { label: 'Undo', run: (): void => undefined }
-
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   beforeEach(() => void vi.useFakeTimers())
-  afterEach(() => {
-    toasts.remove()
-    vi.useRealTimers()
-  })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  afterEach(() => toasts.remove())
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('goes after 3 seconds', () => {
     toast('Copied')
     vi.advanceTimersByTime(2999)
-    expect(shown()).toBe('Copied')
+    expect(toasts.now()?.text).toBe('Copied')
     vi.advanceTimersByTime(1)
-    expect(shown()).toBeUndefined()
+    expect(toasts.now()?.text).toBeUndefined()
   })
 
-  it('stays 6 seconds when it offers something', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('stays 6 seconds when it offers something', ({ action }) => {
     toast('Deleted', { action })
     vi.advanceTimersByTime(5999)
-    expect(shown()).toBe('Deleted')
+    expect(toasts.now()?.text).toBe('Deleted')
     vi.advanceTimersByTime(1)
-    expect(shown()).toBeUndefined()
+    expect(toasts.now()?.text).toBeUndefined()
   })
 
-  it('makes way for the next one, which has its own time', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('makes way for the next one, which has its own time', ({ action }) => {
     toast('Deleted', { about: 'Oats', action })
     vi.advanceTimersByTime(5000)
     toast('Deleted', { about: 'Milk', action })
     vi.advanceTimersByTime(5999)
     expect(toasts.now()?.about).toBe('Milk')
     vi.advanceTimersByTime(1)
-    expect(shown()).toBeUndefined()
+    expect(toasts.now()?.text).toBeUndefined()
   })
 
-  it('stays while a finger rests on it, then has its whole time again', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('stays while a finger rests on it, then has its whole time again', ({ action }) => {
     toast('Deleted', { action })
     vi.advanceTimersByTime(5000)
     toasts.hold()
     vi.advanceTimersByTime(60_000)
-    expect(shown()).toBe('Deleted')
+    expect(toasts.now()?.text).toBe('Deleted')
     toasts.resume()
     vi.advanceTimersByTime(5999)
-    expect(shown()).toBe('Deleted')
+    expect(toasts.now()?.text).toBe('Deleted')
     vi.advanceTimersByTime(1)
-    expect(shown()).toBeUndefined()
+    expect(toasts.now()?.text).toBeUndefined()
   })
 
-  it('does not come back when the finger leaves after the button removed it', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('does not come back when the finger leaves after the button removed it', ({ action }) => {
     toast('Deleted', { action })
     toasts.remove()
     toasts.resume()
-    expect(shown()).toBeUndefined()
+    expect(toasts.now()?.text).toBeUndefined()
     expect(vi.getTimerCount()).toBe(0)
   })
 
-  it('goes when the person moves on, but not with the sheet that closes as it is done', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('goes when the person moves on, but not with the sheet that closes as it is done', ({ action }) => {
     toast('Deleted', { action })
     vi.advanceTimersByTime(300)
     toasts.leaveBehind()
-    expect(shown()).toBe('Deleted')
+    expect(toasts.now()?.text).toBe('Deleted')
     vi.advanceTimersByTime(1000)
     toasts.leaveBehind()
-    expect(shown()).toBeUndefined()
+    expect(toasts.now()?.text).toBeUndefined()
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('tells who listens about each change, until they stop listening', () => {
     const seen: (string | undefined)[] = []
-    const stop = toasts.subscribe(() => seen.push(shown()))
+    const stop = toasts.subscribe(() => seen.push(toasts.now()?.text))
     toast('Copied')
     vi.advanceTimersByTime(3000)
     stop()

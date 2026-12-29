@@ -1,21 +1,38 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect } from 'vitest'
 import { days } from '@/contracts/days'
-import { type NutrientItem, type NutrientReport, nutrients } from '@/contracts/nutrients'
+import { nutrients } from '@/contracts/nutrients'
 import { profile } from '@/contracts/profile'
 import { addDays } from '@/domain/days'
 import type { DriCode } from '@/domain/nutrients'
-import { ateFor, ateOn, END, MAN } from '../../builders/nutrientDays'
-import { person } from '../../builders/pastWeeks'
-import { openApp } from '../../support/openApp'
+import { ateFor, ateOn, END, MAN } from '../../plugins/builders/nutrientDays'
+import { person } from '../../plugins/builders/pastWeeks'
+import { it as base } from '../../plugins/it'
 
-describe('what is said about a nutrient', () => {
-  const app = openApp()
-  const report = (from = addDays(END, -6)): Promise<NutrientReport> =>
-    app.ask(nutrients.report, { query: { from, to: END } })
-  const about = async (code: DriCode): Promise<NutrientItem | undefined> =>
-    (await report()).items.find((item) => item.code === code)
+/** `report(from)`: of the days up to END, a week when nothing is said; `about(code)`: what that week says of a nutrient */
+const it = base
+  .extend(
+    'report',
+    ({ app }) =>
+      (from = addDays(END, -6)) =>
+        app.ask(nutrients.report, { query: { from, to: END } }),
+  )
+  .extend(
+    'about',
+    ({ report }) =>
+      async (code: DriCode) =>
+        (await report()).items.find((item) => item.code === code),
+  )
 
-  it('14 finished days: low under the average requirement, "close" between it and the target', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('report, what is said about a nutrient', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('14 finished days: low under the average requirement, "close" between it and the target', async ({
+    app,
+    report,
+    about,
+  }) => {
     await person(MAN)
     await ateFor(app, { energy: 2200, iron: 3, calcium: 800, vitamin_c: 120, magnesium: 100 }, { days: 14 })
     expect(await report()).toMatchObject({
@@ -42,7 +59,9 @@ describe('what is said about a nutrient', () => {
     expect(await about('magnesium')).toMatchObject({ reference: 350, ar: null, verdict: 'between', neverLow: true })
   })
 
-  it('one logged day says nothing yet, whatever it held', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('one logged day says nothing yet, whatever it held', async ({ app, about }) => {
     await person(MAN)
     await ateFor(app, { energy: 2200, iron: 0, vitamin_c: 500 }, { days: 1 })
     expect(await about('iron')).toMatchObject({
@@ -53,7 +72,9 @@ describe('what is said about a nutrient', () => {
     expect(await about('vitamin_c')).toMatchObject({ avg: 500, verdict: 'collecting' })
   })
 
-  it('foods without the value are not zeros', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('foods without the value are not zeros', async ({ app, about }) => {
     await person(MAN)
     await ateFor(app, { energy: 1700 }, { days: 10, name: 'Scanned pizza' })
     await ateFor(app, { energy: 500, iron: 3 }, { days: 10 })
@@ -62,9 +83,9 @@ describe('what is said about a nutrient', () => {
     expect(await about('zinc')).toMatchObject({ avg: 0, verdict: 'unknown', coverage: 0 })
   })
 
-  it('a day far under your usual is left out until you say it was complete', async () => {
-    const said = (date: string, status: 'complete' | 'partial'): Promise<unknown> =>
-      app.ask(days.save, { params: { date }, body: { status } })
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('a day far under your usual is left out until you say it was complete', async ({ app, report, about }) => {
     const all = addDays(END, -7)
     await person(MAN)
     for (let back = 1; back <= 8; back++) await ateOn(app, addDays(END, -back), { energy: 2200, iron: 12 })
@@ -72,32 +93,38 @@ describe('what is said about a nutrient', () => {
     expect(await report()).toMatchObject({ days: 6, finishedDays: 6, loggedDays: 7 })
     expect(await about('iron')).toMatchObject({ avg: 12, status: 'good', judged: { days: 8 } })
 
-    await said(END, 'complete')
+    await app.ask(days.save, { params: { date: END }, body: { status: 'complete' } })
     const whole = await report(all)
     expect(whole).toMatchObject({ days: 8, finishedDays: 8 })
     // seven days of 12 and one of 0
     expect(whole.items.find((item) => item.code === 'iron')?.avg).toBe(10.5)
 
     // and a normal looking day you called unfinished is out
-    await said(addDays(END, -1), 'partial')
+    await app.ask(days.save, { params: { date: addDays(END, -1) }, body: { status: 'partial' } })
     expect((await report(all)).finishedDays).toBe(7)
   })
 
-  it('an entry without calories leaves its day open', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('an entry without calories leaves its day open', async ({ app, about }) => {
     await person(MAN)
     await ateFor(app, { energy: 2200, iron: 12 }, { days: 7 })
     await ateOn(app, END, { iron: 1 }, 'Soup of the day')
     expect(await about('iron')).toMatchObject({ verdict: 'collecting', judged: { days: 6 } })
   })
 
-  it('nothing logged: an empty report, no claims', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('nothing logged: an empty report, no claims', async ({ report }) => {
     await person(MAN)
     const { days: counted, items } = await report()
     expect(counted).toBe(0)
     expect(new Set(items.map((item) => item.status))).toEqual(new Set(['unknown']))
   })
 
-  it('sodium can be too high, never "covered"', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('sodium can be too high, never "covered"', async ({ app, about }) => {
     await person(MAN)
     await ateFor(app, { energy: 2200, sodium: 2100 }, { days: 7 })
     expect(await about('sodium')).toMatchObject({ limit: true, reference: 2000, status: 'high' })

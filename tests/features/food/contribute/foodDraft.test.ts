@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import {
   draftAsSold,
   draftOf,
@@ -8,9 +8,18 @@ import {
   toFields,
   toInput,
 } from '@/features/food/contribute/foodDraft'
-import { listedFood } from '../../../builders/listedFoods'
+import { listedFood } from '../../../plugins/builders/listedFoods'
 
-describe('a food typed from its packet', () => {
+/** `grams`, `cup`: portions a stored food has */
+const it = base
+  .extend('grams', { id: 'p1', label: '1 slice', quantity: 30, unit: 'g' as const })
+  .extend('cup', { id: 'p2', label: '1 cup', quantity: 240, unit: 'ml' as const })
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('fromFields and toInput, a food typed from its packet', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('stores salt as sodium and kJ as kcal', () => {
     const draft = { ...EMPTY_DRAFT, values: { energy: 418.4, salt: 1 } }
     const stored = fromFields(draft, true)
@@ -20,6 +29,8 @@ describe('a food typed from its packet', () => {
     expect(fromFields(draft, false).energy).toBe(418.4)
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('turns values per portion into values per 100', () => {
     const draft = {
       ...EMPTY_DRAFT,
@@ -32,10 +43,14 @@ describe('a food typed from its packet', () => {
     expect(toInput(draft, false, 'serving').servings).toEqual([{ label: 'serving', quantity: 40, unit: 'g' }])
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('keeps an empty field unknown and a zero a zero', () => {
     expect(fromFields({ ...EMPTY_DRAFT, values: { energy: 0, fat: null } }, false)).toEqual({ energy: 0 })
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('needs a name, the energy, and the weight of a portion when the values are per portion', () => {
     const draft = { ...EMPTY_DRAFT, name: 'Bar', values: { energy: 0 } }
     expect(missingField(draft)).toBeNull()
@@ -44,57 +59,16 @@ describe('a food typed from its packet', () => {
     expect(missingField({ ...draft, isPerPortion: true })).toBe('portion')
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('shows stored values the way a label prints them, and back', () => {
     const values = toFields({ energy: 100, sodium: 400, iron: 1.23 }, true)
     expect(values).toEqual({ energy: 418.4, salt: 1, iron: 1.23 })
     expect(fromFields({ ...EMPTY_DRAFT, values }, true).sodium).toBe(400)
   })
 
-  describe('from a stored food', () => {
-    const grams = { id: 'p1', label: '1 slice', quantity: 30, unit: 'g' as const }
-    const cup = { id: 'p2', label: '1 cup', quantity: 240, unit: 'ml' as const }
-
-    it('shows its usual portion, and never millilitres as grams', () => {
-      const thick = { ...grams, id: 'p3', label: '1 thick slice', quantity: 45 }
-      expect(draftOf(listedFood({ servings: [grams, thick], defaultServingId: 'p3' }), false).portion).toEqual({
-        id: 'p3',
-        label: '1 thick slice',
-        size: 45,
-      })
-      const drink = draftOf(listedFood({ servings: [cup] }), false)
-      expect(drink.portion.size).toBeNull()
-      expect(toInput(drink, false, 'portion').servings).toEqual([cup])
-    })
-
-    it('keeps the other portions when the one it shows is taken away', () => {
-      const draft = draftOf(listedFood({ servings: [grams, cup], defaultServingId: 'p1' }), false)
-      const cleared = { ...draft, portion: { label: '', size: null } }
-      expect(toInput(cleared, false, 'portion').servings).toEqual([cup])
-    })
-
-    it('starts the powder of a drink without the values and portions of the drink', () => {
-      const cocoa = listedFood({
-        name: 'Cocoa',
-        basisUnit: 'ml',
-        servings: [cup],
-        nutrientFlags: { energy: 'derived' },
-      })
-      const draft = draftAsSold(cocoa, false)
-      expect(draft).toMatchObject({ name: 'Cocoa', unit: 'g', values: {}, portion: { size: null } })
-      const typed = toInput({ ...draft, values: { energy: 380 } }, false, 'portion')
-      expect(typed).toMatchObject({ basisUnit: 'g', nutrients: { energy: 380 }, servings: [] })
-      expect(typed.nutrientFlags).toBeUndefined()
-    })
-
-    it('says "estimated" only about values that were not typed over', () => {
-      const flags = { iron: 'estimated', zinc: 'estimated' } as const
-      const draft = draftOf(listedFood({ nutrients: { energy: 100, iron: 2, zinc: 3 }, nutrientFlags: flags }), false)
-      const typed = { ...draft, values: { ...draft.values, iron: 2.4 } }
-      expect(toInput(draft, false, 'portion').nutrientFlags).toEqual(flags)
-      expect(toInput(typed, false, 'portion').nutrientFlags).toEqual({ zinc: 'estimated' })
-    })
-  })
-
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each([
     ['its own photo', 'photo:00000000-0000-4000-8000-000000000001', 'photo:00000000-0000-4000-8000-000000000001'],
     // its licence belongs to it, and a copy says other things
@@ -103,6 +77,8 @@ describe('a food typed from its packet', () => {
     expect(toInput(draftOf(listedFood({ imageUrl }), false), false, 'portion').imageUrl).toBe(kept)
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('leaves out what was not typed', () => {
     expect(toInput({ ...EMPTY_DRAFT, name: ' Bar ', brand: ' ', values: { energy: 90 } }, false, 'portion')).toEqual({
       name: 'Bar',
@@ -114,5 +90,57 @@ describe('a food typed from its packet', () => {
       servings: [],
       packageQuantity: null,
     })
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('draftOf, from a stored food', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('shows its usual portion, and never millilitres as grams', ({ grams, cup }) => {
+    const thick = { ...grams, id: 'p3', label: '1 thick slice', quantity: 45 }
+    expect(draftOf(listedFood({ servings: [grams, thick], defaultServingId: 'p3' }), false).portion).toEqual({
+      id: 'p3',
+      label: '1 thick slice',
+      size: 45,
+    })
+    const drink = draftOf(listedFood({ servings: [cup] }), false)
+    expect(drink.portion.size).toBeNull()
+    expect(toInput(drink, false, 'portion').servings).toEqual([cup])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('keeps the other portions when the one it shows is taken away', ({ grams, cup }) => {
+    const draft = draftOf(listedFood({ servings: [grams, cup], defaultServingId: 'p1' }), false)
+    const cleared = { ...draft, portion: { label: '', size: null } }
+    expect(toInput(cleared, false, 'portion').servings).toEqual([cup])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('starts the powder of a drink without the values and portions of the drink', ({ cup }) => {
+    const cocoa = listedFood({
+      name: 'Cocoa',
+      basisUnit: 'ml',
+      servings: [cup],
+      nutrientFlags: { energy: 'derived' },
+    })
+    const draft = draftAsSold(cocoa, false)
+    expect(draft).toMatchObject({ name: 'Cocoa', unit: 'g', values: {}, portion: { size: null } })
+    const typed = toInput({ ...draft, values: { energy: 380 } }, false, 'portion')
+    expect(typed).toMatchObject({ basisUnit: 'g', nutrients: { energy: 380 }, servings: [] })
+    expect(typed.nutrientFlags).toBeUndefined()
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says "estimated" only about values that were not typed over', () => {
+    const flags = { iron: 'estimated', zinc: 'estimated' } as const
+    const draft = draftOf(listedFood({ nutrients: { energy: 100, iron: 2, zinc: 3 }, nutrientFlags: flags }), false)
+    const typed = { ...draft, values: { ...draft.values, iron: 2.4 } }
+    expect(toInput(draft, false, 'portion').nutrientFlags).toEqual(flags)
+    expect(toInput(typed, false, 'portion').nutrientFlags).toEqual({ zinc: 'estimated' })
   })
 })

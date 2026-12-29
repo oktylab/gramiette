@@ -1,62 +1,76 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import { fromNativeFormat, scanCancelled, scanNative } from '@/page/native/nativeScan'
-import { stubPhone, type StubbedPhone } from '../../stubs/phone'
+import { stubPhone } from '../../plugins/stubs/phone'
 
-const LABELS = { light: 'Lumière', turn: 'Changer de caméra' }
+/** `phone`: one that can scan; `labels`: the names of the buttons */
+const it = base
+  .extend('phone', () => stubPhone('BarcodeScanner'))
+  .extend('labels', { light: 'Lumière', turn: 'Changer de caméra' })
 
-describe('scanning with the app', () => {
-  let phone: StubbedPhone
-
-  beforeEach(() => {
-    phone = stubPhone('BarcodeScanner')
-  })
-  afterEach(() => {
-    vi.unstubAllGlobals()
-  })
-
-  it('asks for the codes on food, with the names of the buttons', async () => {
-    await scanNative(LABELS)
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('scanNative', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('asks for the codes on food, with the names of the buttons', async ({ phone, labels }) => {
+    await scanNative(labels)
     expect(phone.calls).toEqual([
       {
         plugin: 'BarcodeScanner',
         method: 'scan',
-        options: { formats: ['EAN_13', 'EAN_8', 'UPC_A', 'UPC_E'], labels: LABELS },
+        options: { formats: ['EAN_13', 'EAN_8', 'UPC_A', 'UPC_E'], labels },
       },
     ])
   })
 
-  it('answers the first code with something in it', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('answers the first code with something in it', async ({ phone, labels }) => {
     phone.answers(() => ({
       barcodes: [
         { rawValue: '', format: 'EAN_8' },
         { rawValue: '0049000006346', format: 'UPC_A' },
       ],
     }))
-    expect(await scanNative(LABELS)).toEqual({ code: '0049000006346', format: 'upc_a' })
+    expect(await scanNative(labels)).toEqual({ code: '0049000006346', format: 'upc_a' })
   })
 
-  it('answers nothing when nothing was read', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('answers nothing when nothing was read', async ({ phone, labels }) => {
     phone.answers(() => ({ barcodes: [] }))
-    expect(await scanNative(LABELS)).toBeNull()
+    expect(await scanNative(labels)).toBeNull()
   })
 })
 
-it.each([
-  ['EAN_13', 'ean_13'],
-  ['ean_8', 'ean_8'],
-  ['UPC_E', 'upc_e'],
-  ['CODE_128', 'unknown'],
-  [undefined, 'unknown'],
-])('the format %s of the plugin is %s here', (format, ours) => {
-  expect(fromNativeFormat(format)).toBe(ours)
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('fromNativeFormat', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.each([
+    ['EAN_13', 'ean_13'],
+    ['ean_8', 'ean_8'],
+    ['UPC_E', 'upc_e'],
+    ['CODE_128', 'unknown'],
+    [undefined, 'unknown'],
+  ])('the format %s of the plugin is %s here', (format, ours) => {
+    expect(fromNativeFormat(format)).toBe(ours)
+  })
 })
 
-// The messages are the ones of ScanPlugin.java and ScanActivity.java.
-it.each([
-  [new Error('scan canceled'), true],
-  ['Cancelled', true],
-  [new Error('camera permission denied'), false],
-  [new Error('camera not available'), false],
-])('%s: closed by the person %s', (refusal, isClosed) => {
-  expect(scanCancelled(refusal)).toBe(isClosed)
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('scanCancelled', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The messages are the ones of ScanPlugin.java and ScanActivity.java.
+  it.each([
+    [new Error('scan canceled'), true],
+    ['Cancelled', true],
+    [new Error('camera permission denied'), false],
+    [new Error('camera not available'), false],
+  ])('%s: closed by the person %s', (refusal, isClosed) => {
+    expect(scanCancelled(refusal)).toBe(isClosed)
+  })
 })

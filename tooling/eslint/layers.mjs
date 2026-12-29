@@ -1,25 +1,10 @@
+import { readFileSync } from 'node:fs'
+
 const ENGINE = ['entrypoints/api', 'entrypoints/worker', 'services', 'repositories', 'clients', 'models']
 const SCREENS = ['app', 'features', 'components', 'page']
 
-const MAY_IMPORT = {
-  core: [],
-  domain: ['core'],
-  config: ['domain', 'core'],
-  rules: ['config', 'domain', 'core'],
-  contracts: ['config', 'domain', 'core'],
-  // the type of the settings column stands in config
-  models: ['config', 'domain', 'core'],
-  repositories: ['models', 'config', 'domain', 'core'],
-  clients: ['rules', 'config', 'domain', 'core'],
-  services: ['repositories', 'clients', 'models', 'rules', 'contracts', 'i18n', 'config', 'domain', 'core'],
-  'entrypoints/api': ['services', 'contracts', 'config', 'domain', 'core'],
-  'entrypoints/worker': ['entrypoints/api', 'services', 'clients', 'models', 'config', 'domain', 'core'],
-  i18n: ['domain', 'core'],
-  page: ['contracts', 'rules', 'i18n', 'config', 'domain', 'core'],
-  components: ['page', 'contracts', 'rules', 'i18n', 'config', 'domain', 'core'],
-  features: ['components', 'page', 'contracts', 'rules', 'i18n', 'config', 'domain', 'core'],
-  app: ['features', 'components', 'page', 'i18n', 'config', 'domain', 'core'],
-}
+// The tests read the same table. Models may see config, because the type of the settings column stands there.
+const MAY_IMPORT = JSON.parse(readFileSync(new URL('layers.json', import.meta.url), 'utf8'))
 
 const PACKAGES = {
   'drizzle-orm': ['models', 'repositories', 'core', 'entrypoints/worker'],

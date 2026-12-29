@@ -1,11 +1,6 @@
 import comments from '../../../tooling/eslint/comments.mjs'
 import { LINE, ruleTester } from './ruleTester'
 
-const bad = (code: string, messageId: string): { code: string; errors: { messageId: string }[] } => ({
-  code,
-  errors: [{ messageId }],
-})
-
 ruleTester.run('comments', comments, {
   valid: [
     "import a from 'a'\n\n// The new format is young: when it breaks, the old one still knows most products.\na()",
@@ -18,18 +13,21 @@ ruleTester.run('comments', comments, {
     { code: '// one\n// two\n// three\n// four\nconst a = 1', options: [{ most: 6 }] },
   ],
   invalid: [
-    bad("// Body weight, one value a day.\nimport a from 'a'", 'header'),
-    bad("'use client'\n// Log a weight.\nimport a from 'a'", 'header'),
-    bad('// What this file is for.\n\nconst a = 1', 'header'),
-    bad('const a = 1\n// ---- writing\nconst b = 2', 'banner'),
-    bad('const a = 1\n// ======\nconst b = 2', 'banner'),
-    bad('const a = 1\n// see src/lib/energy\nconst b = 2', 'stale'),
-    bad('const a = 1\n// as in model.ts\nconst b = 2', 'stale'),
-    bad('const a = 1\n// the title slid away (#53)\nconst b = 2', 'stale'),
-    bad('const a = 1\n// since 0.3.3 it is gone\nconst b = 2', 'stale'),
-    bad('const a = 1\n// asked by @somebody\nconst b = 2', 'person'),
-    bad('interface A {\n  /** @deprecated icons have no colour */\n  tint: string\n}', 'deprecated'),
-    bad('// one\n// two\n// three\n// four\nconst a = 1', 'long'),
-    bad('/** What it does. */\nfunction a() {}', 'block'),
+    { code: "// Body weight, one value a day.\nimport a from 'a'", errors: [{ messageId: 'header' }] },
+    { code: "'use client'\n// Log a weight.\nimport a from 'a'", errors: [{ messageId: 'header' }] },
+    { code: '// What this file is for.\n\nconst a = 1', errors: [{ messageId: 'header' }] },
+    { code: 'const a = 1\n// ---- writing\nconst b = 2', errors: [{ messageId: 'banner' }] },
+    { code: 'const a = 1\n// ======\nconst b = 2', errors: [{ messageId: 'banner' }] },
+    { code: 'const a = 1\n// see src/lib/energy\nconst b = 2', errors: [{ messageId: 'stale' }] },
+    { code: 'const a = 1\n// as in model.ts\nconst b = 2', errors: [{ messageId: 'stale' }] },
+    { code: 'const a = 1\n// the title slid away (#53)\nconst b = 2', errors: [{ messageId: 'stale' }] },
+    { code: 'const a = 1\n// since 0.3.3 it is gone\nconst b = 2', errors: [{ messageId: 'stale' }] },
+    { code: 'const a = 1\n// asked by @somebody\nconst b = 2', errors: [{ messageId: 'person' }] },
+    {
+      code: 'interface A {\n  /** @deprecated icons have no colour */\n  tint: string\n}',
+      errors: [{ messageId: 'deprecated' }],
+    },
+    { code: '// one\n// two\n// three\n// four\nconst a = 1', errors: [{ messageId: 'long' }] },
+    { code: '/** What it does. */\nfunction a() {}', errors: [{ messageId: 'block' }] },
   ],
 })

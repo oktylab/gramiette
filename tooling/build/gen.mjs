@@ -89,7 +89,7 @@ export const generate = async () => ({
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // What a new migration says is written down once and never again: a changed one is found by its old hash.
 async function record() {
-  const file = 'tests/conventions/migrations.json'
+  const file = 'tests/plugins/conventions/migrations.json'
   const hashes = JSON.parse(await textOf(file))
   for (const name of await filesUnder(MIGRATIONS)) {
     if (!name.endsWith('.sql')) continue

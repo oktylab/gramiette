@@ -25,7 +25,7 @@ Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet t
 - Grids use `minmax(0, 1fr)`; text wraps or clamps (`.clamp`), numbers never break. No fixed widths except icons. Test 320 px, 200 % text, French, landscape 740 x 360, tablet.
 - The bar floats (four places, and the add circle beside them): pages already have the padding for it (`--bar-space`, `--rail-space`). Anything fixed must use those. Add, scan, create food and setup have no bar (`isTask` in `src/page/gestures/tabs.ts`): they are tasks with their own end, and no space is kept for one. The last thing on a page brings no margin of its own.
 - Copy limits (EN / FR characters): page title 18/22, section 22/28, row title 24/30, second line 48/60, button 18/24, toast 32/40, info 220/270. Too long means rewrite, not truncate.
-- Local data draws at once, no skeleton. Empty state: a title and a button.
+- Local data draws at once, no skeleton. Empty state: a title and a button. A card that has nothing to say yet is not there: no drawn stand-in for a chart, no dashes, no sentence on when it fills. What a line or a band means is behind the `Info` of its card.
 
 ## Parts (`src/components/ui`)
 Everything comes from the index, `@/components/ui`, one part per file. Header, DetailHead, Card, Section, Row, SelectRow, Fold, SwipeRow, Segmented (2 to 4 views), Chips (choices), Switch, NumberField, TextField and NoteField (the only three things that are typed into, beside the search; a number has its unit in the field behind it, and an empty field shows a dash, or its name where that does not stand beside it), Stepper and AmountStepper (a NumberField between two buttons), SumKeys (lies on the keyboard while a field that `takesSums` is typed in), IconButton, DatePill, TimePill, FormFoot, Sheet, Menu, Info, Empty, ErrorBox, Bar, Stat, Skeleton, Icon, Flag. `toast()` and `confirm()` come from `src/page/app/`. Missing something? Add it there, not in a screen.
@@ -68,7 +68,7 @@ Haptics (`haptic(kind)`): `done` when something was logged, taken, undone or sca
 
 ### 1. No paragraphs
 
-**Do:** Keep a text that stands on the screen by itself within 60 characters, and put anything longer behind `Info` (its key ends in `.info`) or in the wiki; `tests/i18n/copy.test.ts` measures it.
+**Do:** Keep a text that stands on the screen by itself within 60 characters, and put anything longer behind `Info` (its key ends in `.info`) or in the wiki; `tests/i18n/messages.copy.test.ts` measures it.
 **Why:** The owner threw out a whole version because each block explained itself, and a limit a check holds is one nobody argues with.
 
 ### 2. A screen is a feature folder

@@ -1,14 +1,16 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect } from 'vitest'
 import { days } from '@/contracts/days'
 import { nutrients } from '@/contracts/nutrients'
 import { addDays } from '@/domain/days'
-import { ateOn, END } from '../../builders/nutrientDays'
-import { openApp } from '../../support/openApp'
+import { ateOn, END } from '../../plugins/builders/nutrientDays'
+import { it } from '../../plugins/it'
 
-describe('one nutrient day by day', () => {
-  const app = openApp()
-
-  it('has every day of the range, and tells unknown from none', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('history, one nutrient day by day', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has every day of the range, and tells unknown from none', async ({ app }) => {
     await ateOn(app, '2026-12-01', { energy: 500, iron: 6 })
     await ateOn(app, '2026-12-01', { energy: 300 })
     await ateOn(app, '2026-12-02', { energy: 500 })
@@ -24,7 +26,9 @@ describe('one nutrient day by day', () => {
     })
   })
 
-  it('keeps unknown apart from zero', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('keeps unknown apart from zero', async ({ app }) => {
     const [d0, d1, d2] = [addDays(END, -3), addDays(END, -2), addDays(END, -1)]
     await ateOn(app, d1, { energy: 1500, vitamin_b9: 300 })
     await ateOn(app, d1, { energy: 700 }, 'Scanned pizza')
@@ -41,18 +45,22 @@ describe('one nutrient day by day', () => {
     ])
   })
 
-  it('takes sodium too, which has no list of sources', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('takes sodium too, which has no list of sources', async ({ app }) => {
     const query = { code: 'sodium', from: '2026-12-01', to: '2026-12-01' } as const
     expect((await app.ask(nutrients.history, { query })).code).toBe('sodium')
   })
 
-  it.each([
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for([
     [{}, 'invalid_nutrient'],
     [{ code: 'gold' }, 'invalid_nutrient'],
     [{ code: 'energy' }, 'invalid_nutrient'],
     [{ code: 'iron', from: '2026-12-03', to: '2026-12-01' }, 'invalid_range'],
     [{ code: 'iron', from: 'yesterday', to: '2026-12-01' }, 'invalid_range'],
-  ])('refuses %j', async (asked, code) => {
+  ] as const)('refuses %j', async ([asked, code], { app }) => {
     const query = { from: '2026-12-01', to: '2026-12-03', ...asked }
     expect(await app.refusal(nutrients.history, { query })).toBe(code)
   })

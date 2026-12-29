@@ -1,55 +1,70 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it as base, vi } from 'vitest'
 import { recipes } from '@/contracts/recipes'
 import { translator } from '@/i18n'
 import { answers } from '@/page/api/answers'
 import { makeChange } from '@/page/api/useChange'
 import { toasts } from '@/page/app/toasts'
 
-const t = translator('en')
-
-describe('a change made at once', () => {
-  const outdate = vi.spyOn(answers, 'outdate').mockImplementation(() => undefined)
-  const shown = (): string | undefined => toasts.now()?.text
-
-  beforeEach(() => {
-    vi.useFakeTimers()
-    outdate.mockClear()
-  })
-  afterEach(() => {
-    toasts.remove()
-    vi.useRealTimers()
+/** `t`; `outdated`: gets a line each time answers are asked for again, which goes no further in any test */
+const it = base
+  .extend('t', () => translator('en'))
+  .extend('outdated', { auto: true }, () => {
+    const outdated: string[] = []
+    vi.spyOn(answers, 'outdate').mockImplementation(() => void outdated.push('asked again'))
+    return outdated
   })
 
-  it('says so, and what was worked out from it is asked for again', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('makeChange, a change made at once', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  beforeEach(() => void vi.useFakeTimers())
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  afterEach(() => toasts.remove())
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says so, and what was worked out from it is asked for again', async ({ t, outdated }) => {
     expect(await makeChange({ changed: recipes, work: () => Promise.resolve(), done: 'Deleted' }, t)).toBe(true)
-    expect(shown()).toBe('Deleted')
-    expect(outdate).toHaveBeenCalledOnce()
+    expect(toasts.now()?.text).toBe('Deleted')
+    expect(outdated).toEqual(['asked again'])
   })
 
-  it('says nothing where the screen shows it', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says nothing where the screen shows it', async ({ t }) => {
     await makeChange({ changed: recipes, work: () => Promise.resolve() }, t)
-    expect(shown()).toBeUndefined()
+    expect(toasts.now()?.text).toBeUndefined()
   })
 
-  it('offers no way back when there is none', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('offers no way back when there is none', async ({ t }) => {
     await makeChange({ changed: recipes, work: () => Promise.resolve(), done: 'Deleted' }, t)
     expect(toasts.now()?.action).toBeUndefined()
   })
 
-  it('takes it back with what the change answered', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('takes it back with what the change answered', async ({ t, outdated }) => {
     const undo = vi.fn(() => Promise.resolve())
     const work = (): Promise<string> => Promise.resolve('what it was')
     await makeChange({ changed: recipes, work, done: 'Deleted', about: 'Oats', undo }, t)
     expect(toasts.now()).toMatchObject({ about: 'Oats', action: { label: 'Undo' } })
     toasts.now()?.action?.run()
-    await vi.waitFor(() => expect(outdate).toHaveBeenCalledTimes(2))
+    await vi.waitFor(() => expect(outdated).toEqual(['asked again', 'asked again']))
     expect(undo).toHaveBeenCalledWith('what it was')
   })
 
-  it('says what went wrong, and answers that it did not work', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says what went wrong, and answers that it did not work', async ({ t, outdated }) => {
     const work = (): Promise<never> => Promise.reject(new Error('no'))
     expect(await makeChange({ changed: recipes, work, done: 'Deleted' }, t)).toBe(false)
     expect(toasts.now()?.bad).toBe(true)
-    expect(outdate).not.toHaveBeenCalled()
+    expect(outdated).toEqual([])
   })
 })

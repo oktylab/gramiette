@@ -1,34 +1,59 @@
-import { describe, expect, it } from 'vitest'
-import { type CheckIn, checkIns, type CheckInInput } from '@/contracts/checkIns'
-import { energy, ReadyEnergy } from '@/contracts/energy'
+import { describe, expect } from 'vitest'
+import { checkIns, type CheckInInput } from '@/contracts/checkIns'
 import { goals } from '@/contracts/goals'
-import { type DayTargets, targets } from '@/contracts/targets'
+import { targets } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
-import { lived, person, TODAY } from '../../builders/pastWeeks'
-import { openApp } from '../../support/openApp'
+import { energyToday, lived, person, TODAY } from '../../plugins/builders/pastWeeks'
+import { it as base } from '../../plugins/it'
 
-const query = { date: TODAY }
-
-const SET = { energy: 2500, protein: 150, carbohydrate: 280, fat: 80 }
-
-describe('DecisionService', () => {
-  const app = openApp()
-  const state = async (): Promise<ReadyEnergy> => ReadyEnergy.parse(await app.ask(energy.get, { query }))
-  const decide = async (body: CheckInInput): Promise<CheckIn> => (await app.ask(checkIns.save, { query, body })).checkIn
-  const history = async (): Promise<CheckIn[]> => (await app.ask(checkIns.list, {})).history
-  const targetsNow = (): Promise<DayTargets> => app.ask(targets.get, { query })
-
-  // Two months at 80 kg with as much food as burn, while the goal asks for less.
-  async function eatsTooMuch(goal: { targetKg?: number } = {}): Promise<void> {
+/**
+ * `query`: today; `set`: the targets so far; `eatsTooMuch(goal)`: two months at 80 kg with as much food as burn, while
+ * the goal asks for less; `decide(body)`: the check-in that is kept; `history()`: all of them; `targetsNow()`: the
+ * targets that hold today
+ */
+const it = base
+  .extend('query', { date: TODAY })
+  .extend('set', { energy: 2500, protein: 150, carbohydrate: 280, fat: 80 })
+  .extend('eatsTooMuch', ({ app, query, set }) => async (goal: { targetKg?: number } = {}) => {
     await lived(await person(), { days: 60, burn: 2500, deficit: 0 })
-    await app.ask(targets.save, { body: { effectiveFrom: addDays(TODAY, -200), targets: SET } })
+    await app.ask(targets.save, { body: { effectiveFrom: addDays(TODAY, -200), targets: set } })
     const body = { kind: 'lose', pctPerWeek: -0.6, startedOn: addDays(TODAY, -59), ...goal } as const
     await app.ask(goals.save, { query, body })
-  }
+  })
+  .extend(
+    'decide',
+    ({ app, query }) =>
+      async (body: CheckInInput) =>
+        (await app.ask(checkIns.save, { query, body })).checkIn,
+  )
+  .extend(
+    'history',
+    ({ app }) =>
+      async () =>
+        (await app.ask(checkIns.list, {})).history,
+  )
+  .extend(
+    'targetsNow',
+    ({ app, query }) =>
+      () =>
+        app.ask(targets.get, { query }),
+  )
 
-  it('accepts the proposal: a record of it, and new targets from today', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('save', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('accepts the proposal: a record of it, and new targets from today', async ({
+    app,
+    set,
+    eatsTooMuch,
+    decide,
+    history,
+    targetsNow,
+  }) => {
     await eatsTooMuch()
-    const { proposed, advice, due } = await state()
+    const { proposed, advice, due } = await energyToday(app)
     expect(advice.verdict).toBe('eatLess')
     expect(due).toBe(true)
 
@@ -38,7 +63,7 @@ describe('DecisionService', () => {
       status: 'accepted',
       verdict: 'eatLess',
       modelVersion: 3,
-      previous: SET,
+      previous: set,
       proposed,
       applied: proposed,
     })
@@ -46,10 +71,18 @@ describe('DecisionService', () => {
     const { base, history: versions } = await targetsNow()
     expect(base).toEqual(proposed)
     expect(versions.at(-1)).toMatchObject({ source: 'checkin', effectiveFrom: TODAY })
-    expect(await state()).toMatchObject({ due: false, last: accepted })
+    expect(await energyToday(app)).toMatchObject({ due: false, last: accepted })
   })
 
-  it('takes one decision a day, because each is a step towards the plan', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('takes one decision a day, because each is a step towards the plan', async ({
+    app,
+    query,
+    eatsTooMuch,
+    decide,
+    targetsNow,
+  }) => {
     await eatsTooMuch()
     await decide({ action: 'accept' })
     const before = await targetsNow()
@@ -57,25 +90,37 @@ describe('DecisionService', () => {
     expect(await targetsNow()).toEqual(before)
   })
 
-  it('leaves the targets when skipped, and still takes a decision that day', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('leaves the targets when skipped, and still takes a decision that day', async ({
+    set,
+    eatsTooMuch,
+    decide,
+    history,
+    targetsNow,
+  }) => {
     await eatsTooMuch()
     expect(await decide({ action: 'skip' })).toMatchObject({ status: 'skipped', applied: null })
-    expect((await targetsNow()).base).toEqual(SET)
+    expect((await targetsNow()).base).toEqual(set)
 
     const accepted = await decide({ action: 'accept' })
     expect(await history()).toEqual([accepted])
   })
 
-  it('proposes to hold once the goal weight is there', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('proposes to hold once the goal weight is there', async ({ app, eatsTooMuch, decide }) => {
     await eatsTooMuch({ targetKg: 85 })
-    const { pace, advice, burn } = await state()
+    const { pace, advice, burn } = await energyToday(app)
     expect(pace).toMatchObject({ reached: true, kgPerWeek: 0 })
     expect(advice.verdict).toBe('reached')
     expect(advice.plan.kcal).toBe(burn.maintenance)
     expect(await decide({ action: 'accept' })).toMatchObject({ verdict: 'reached', status: 'accepted' })
   })
 
-  it('refuses what it cannot decide on', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('refuses what it cannot decide on', async ({ app, query, eatsTooMuch, history }) => {
     await person()
     expect(await app.refusal(checkIns.save, { query, body: { action: 'accept' } })).toBe('not_ready')
     expect(await app.refusal(checkIns.save, { query, body: { action: 'later' } })).toBe('invalid_input')

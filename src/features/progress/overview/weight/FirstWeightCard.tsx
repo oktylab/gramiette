@@ -1,7 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { WeighSheet } from '@/components/body/WeighSheet'
-import { GhostChart } from '@/components/charts'
 import { Card } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 
@@ -11,9 +10,7 @@ export function FirstWeightCard(): ReactElement {
   const [isOpen, setOpen] = useState(false)
   return (
     <Card title={t('progress.weight')}>
-      <p className="muted">{t('progress.weight.empty')}</p>
-      <GhostChart kind="line" />
-      <button type="button" className="btn primary mt-5" onClick={() => setOpen(true)}>
+      <button type="button" className="btn primary mt-3" onClick={() => setOpen(true)}>
         {t('progress.weigh')}
       </button>
       {isOpen && <WeighSheet lastKg={null} onClose={() => setOpen(false)} />}

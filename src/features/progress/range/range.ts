@@ -31,7 +31,7 @@ export function rangesFor({ today, first, goalFrom }: RangeFacts): Range[] {
   if (!first) return []
   const known = daysBetween(first, today) + 1
   const last = LAST_DAYS.filter((days) => Number(days) < known)
-  if (!last.length) return goalFrom ? ['goal', 'all'] : []
+  if (!last.length) return []
   return [...last, ...(goalFrom ? ['goal' as const] : []), 'all', 'own']
 }
 

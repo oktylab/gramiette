@@ -35,8 +35,8 @@ A page only opens over https or on localhost: the database, the camera and rando
 
 ### 1. One heavy command at a time
 
-**Do:** Run one build, test run, type check or browser at a time, with vitest at the two workers its config sets, and check free memory first.
-**Why:** Every test file starts a whole Postgres in memory; 25 at once took 9.6 GB and froze the owner's laptop.
+**Do:** Run one build, test run, type check or browser at a time, with vitest at the workers its config sets, and check free memory first.
+**Why:** The whole suite takes 3 to 4 GB with a Postgres in each of its four workers, and two such commands together have frozen the owner's laptop.
 
 ### 2. Slow commands run in the background
 

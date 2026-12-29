@@ -1,24 +1,30 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import type { RingDay } from '@/contracts/rings'
 import { hasData } from '@/features/progress/calendar/hasData'
 
-const day = (facts: Partial<RingDay>): RingDay => ({
+/** `day`: a day nothing is known of */
+const it = base.extend('day', (): RingDay => ({
   date: '2026-10-12',
   logged: false,
   values: {},
   targets: {},
   partial: [],
-  ...facts,
-})
+}))
 
-describe('a day with data', () => {
-  it('has food or a value', () => {
-    expect(hasData(day({ logged: true }))).toBe(true)
-    expect(hasData(day({ values: { water: 0 } }))).toBe(true)
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('hasData, a day with data', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has food or a value', ({ day }) => {
+    expect(hasData({ ...day, logged: true })).toBe(true)
+    expect(hasData({ ...day, values: { water: 0 } })).toBe(true)
   })
 
-  it('is not one with a target only', () => {
-    expect(hasData(day({ targets: { water: 2000 } }))).toBe(false)
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is not one with a target only', ({ day }) => {
+    expect(hasData({ ...day, targets: { water: 2000 } })).toBe(false)
     expect(hasData(undefined)).toBe(false)
   })
 })

@@ -1,38 +1,55 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import { motionOf, PageHistory, pathOf } from '@/page/gestures/PageHistory'
-import { StubbedHistory } from '../../stubs/history'
+import { StubbedHistory } from '../../plugins/stubs/history'
 
-function openedOn(path: string): { pages: PageHistory; stub: StubbedHistory; history: History } {
+/** `openedOn(path)`: the `pages` behind a page opened directly, the browser that moves them and its history */
+const it = base.extend('openedOn', () => (path: string) => {
   const stub = new StubbedHistory(path)
   const pages = new PageHistory()
   pages.follow(stub.browser)
   return { pages, stub, history: stub.browser.history }
-}
-
-it.each([
-  ['a page of a tab', '/library', '/library/recipe', 'push', 'push'],
-  ['a page of another tab', '/', '/checkin', 'push', 'push'],
-  ['the way back out of it', '/library/recipe', '/library', 'pop', 'pop'],
-  ['another tab', '/library', '/', 'push', 'fade'],
-  ['the tab before', '/', '/library', 'pop', 'fade'],
-  ['another page in place of this one', '/library/recipe', '/checkin', 'replace', 'fade'],
-  ['the first page', null, '/library/recipe', 'load', 'fade'],
-  ['the same page', '/checkin', '/checkin', 'push', 'fade'],
-] as const)('%s, from %s to %s by a %s: %s', (_what, from, to, kind, motion) => {
-  expect(motionOf(from, to, kind)).toBe(motion)
 })
 
-it.each([
-  ['/library/recipe?id=4#lines', '/library/recipe'],
-  ['?date=2027-03-01', '/today/'],
-  [new URL('https://app.test/checkin?week=2'), '/checkin'],
-  [undefined, '/today/'],
-])('the path of %s is %s', (address, path) => {
-  expect(pathOf(address, 'https://app.test/today/?date=2027-02-28')).toBe(path)
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('motionOf', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.each([
+    ['a page of a tab', '/library', '/library/recipe', 'push', 'push'],
+    ['a page of another tab', '/', '/checkin', 'push', 'push'],
+    ['the way back out of it', '/library/recipe', '/library', 'pop', 'pop'],
+    ['another tab', '/library', '/', 'push', 'fade'],
+    ['the tab before', '/', '/library', 'pop', 'fade'],
+    ['another page in place of this one', '/library/recipe', '/checkin', 'replace', 'fade'],
+    ['the first page', null, '/library/recipe', 'load', 'fade'],
+    ['the same page', '/checkin', '/checkin', 'push', 'fade'],
+  ] as const)('%s, from %s to %s by a %s: %s', (_what, from, to, kind, motion) => {
+    expect(motionOf(from, to, kind)).toBe(motion)
+  })
 })
 
-describe('the pages behind this one', () => {
-  it('are numbered, and each keeps its path and its scroll', () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('pathOf', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.each([
+    ['/library/recipe?id=4#lines', '/library/recipe'],
+    ['?date=2027-03-01', '/today/'],
+    [new URL('https://app.test/checkin?week=2'), '/checkin'],
+    [undefined, '/today/'],
+  ])('the path of %s is %s', (address, path) => {
+    expect(pathOf(address, 'https://app.test/today/?date=2027-02-28')).toBe(path)
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('PageHistory, the pages behind this one', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('are numbered, and each keeps its path and its scroll', ({ openedOn }) => {
     const { pages, stub, history } = openedOn('/library')
     expect([pages.index, pages.canGoBack(), pages.backPath('/')]).toEqual([0, false, '/'])
     pages.rememberScroll(1260)
@@ -52,7 +69,9 @@ describe('the pages behind this one', () => {
     expect([pages.scrollAt(0), told]).toEqual([1260, 1])
   })
 
-  it('keep their number, and what Next stored, when a page writes its own address', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('keep their number, and what Next stored, when a page writes its own address', ({ openedOn }) => {
     const { pages, history } = openedOn('/')
     history.pushState({ __NA: true }, '', '/progress/weight')
     history.replaceState({ __NA: true, scroll: false }, '', '/progress/weight?range=90')
@@ -61,7 +80,9 @@ describe('the pages behind this one', () => {
     expect(pages.last, 'still the way it was opened').toEqual({ kind: 'push', path: '/progress/weight' })
   })
 
-  it('are right even when Next writes a step back before the browser tells about it', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('are right even when Next writes a step back before the browser tells about it', ({ openedOn }) => {
     const { pages, stub, history } = openedOn('/')
     history.pushState(null, '', '/food/add')
     const steps: string[] = []
@@ -74,7 +95,9 @@ describe('the pages behind this one', () => {
     expect(steps).toEqual(['/'])
   })
 
-  it('may be none: a step back from a page that was opened directly still slides out', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('may be none: a step back from a page that was opened directly still slides out', ({ openedOn }) => {
     const { pages, history } = openedOn('/library/recipe')
     pages.expectBack()
     history.replaceState(null, '', '/library')
@@ -83,7 +106,9 @@ describe('the pages behind this one', () => {
     expect(pages.last.kind, 'only once').toBe('replace')
   })
 
-  it('lose what lay ahead when another page is opened', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('lose what lay ahead when another page is opened', ({ openedOn }) => {
     const { pages, stub, history } = openedOn('/')
     for (const path of ['/library', '/library/meal', '/library/meal/edit']) history.pushState(null, '', path)
     pages.rememberScroll(300)

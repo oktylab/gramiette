@@ -1,28 +1,40 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import { mealShare } from '@/rules/meals/mealShare'
 
-const BREAKFAST = { id: 'breakfast', name: 'Petit-déjeuner' }
-const LUNCH = { id: 'a', name: 'Déjeuner' }
-const DINNER = { id: 'b', name: 'Dîner' }
-const SNACKS = { id: 'snacks', name: 'Snacks' }
-const DAY = [BREAKFAST, LUNCH, DINNER, SNACKS, { id: 'c', name: 'Collation du soir' }]
+/** `day`: three main meals, each known by its id or its name, and two others */
+const it = base.extend('day', () => [
+  { id: 'breakfast', name: 'Petit-déjeuner' },
+  { id: 'a', name: 'Déjeuner' },
+  { id: 'b', name: 'Dîner' },
+  { id: 'snacks', name: 'Snacks' },
+  { id: 'c', name: 'Collation du soir' },
+])
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('mealShare', () => {
-  it('knows the main meals by their id or their name, in both languages', () => {
-    expect(mealShare(BREAKFAST, DAY)).toBe(0.25)
-    expect(mealShare(LUNCH, DAY)).toBe(0.3)
-    expect(mealShare(DINNER, DAY)).toBe(0.3)
-    expect(mealShare({ id: 'x', name: 'Supper' }, DAY)).toBe(0.3)
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('knows the main meals by their id or their name, in both languages', ({ day }) => {
+    expect(mealShare({ id: 'breakfast', name: 'Petit-déjeuner' }, day)).toBe(0.25)
+    expect(mealShare({ id: 'a', name: 'Déjeuner' }, day)).toBe(0.3)
+    expect(mealShare({ id: 'b', name: 'Dîner' }, day)).toBe(0.3)
+    expect(mealShare({ id: 'x', name: 'Supper' }, day)).toBe(0.3)
   })
 
-  it('shares what the main meals leave between the others', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('shares what the main meals leave between the others', ({ day }) => {
+    const snacks = { id: 'snacks', name: 'Snacks' }
     // 1 - 0.25 - 0.3 - 0.3 = 0.15, for two
-    expect(mealShare(SNACKS, DAY)).toBeCloseTo(0.075)
-    expect(mealShare(SNACKS, [SNACKS])).toBe(1)
+    expect(mealShare(snacks, day)).toBeCloseTo(0.075)
+    expect(mealShare(snacks, [snacks])).toBe(1)
   })
 
-  it('gives none less than a twentieth', () => {
-    const snacks = ['one', 'two', 'three', 'four'].map((id) => ({ id, name: id }))
-    expect(mealShare(SNACKS, [...DAY, ...snacks])).toBe(0.05)
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('gives none less than a twentieth', ({ day }) => {
+    const others = ['one', 'two', 'three', 'four'].map((id) => ({ id, name: id }))
+    expect(mealShare({ id: 'snacks', name: 'Snacks' }, [...day, ...others])).toBe(0.05)
   })
 })

@@ -1,10 +1,16 @@
-import { expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { tabOf } from '@/page/gestures/tabs'
 
-it('lights the tab a page is opened from', () => {
-  expect(tabOf('/')).toBe('/')
-  expect(tabOf('/settings/plan')).toBe('/you')
-  expect(tabOf('/nutrients/iron')).toBe('/progress')
-  expect(tabOf('/recipes/12')).toBe('/library')
-  expect(tabOf('/somewhere')).toBeNull()
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('tabOf', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('lights the tab a page is opened from', () => {
+    expect(tabOf('/')).toBe('/')
+    expect(tabOf('/settings/plan')).toBe('/you')
+    expect(tabOf('/nutrients/iron')).toBe('/progress')
+    expect(tabOf('/recipes/12')).toBe('/library')
+    expect(tabOf('/somewhere')).toBeNull()
+  })
 })

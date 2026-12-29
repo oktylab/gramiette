@@ -1,6 +1,7 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Empty, Segmented, Sheet, Skeleton } from '@/components/ui'
+import type { History } from '@/contracts/history'
 import { addDays } from '@/domain/days'
 import { lastDays } from '@/features/progress/range/range'
 import { useHistory } from '@/features/progress/useHistory'
@@ -9,15 +10,18 @@ import { localISO } from '@/page/format/days'
 import { AverageCharts } from './AverageCharts'
 import { AverageList } from './AverageList'
 import { type AveragesBy, fromFirstLogged } from './averages'
+import { FoodFacts } from './FoodFacts'
 
 // Half a year of weeks, or two years of months.
 const DAYS_BACK: Record<AveragesBy, number> = { weeks: 182, months: 730 }
 
 interface AveragesSheetProps {
+  /** of the days that the page shows */
+  history: History
   onClose: () => void
 }
 
-export function AveragesSheet({ onClose }: AveragesSheetProps): ReactElement {
+export function AveragesSheet({ history, onClose }: AveragesSheetProps): ReactElement {
   const { t } = useApp()
   const [by, setBy] = useState<AveragesBy>('weeks')
   const yesterday = addDays(localISO(), -1)
@@ -34,6 +38,7 @@ export function AveragesSheet({ onClose }: AveragesSheetProps): ReactElement {
           { value: 'months', label: t('progress.months') },
         ]}
       />
+      <FoodFacts history={history} />
       {!data && (
         <div className="mt-5">
           <Skeleton height={300} />

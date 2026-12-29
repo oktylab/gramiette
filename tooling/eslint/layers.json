@@ -1,0 +1,104 @@
+{
+  "core": [],
+  "domain": [
+    "core"
+  ],
+  "config": [
+    "domain",
+    "core"
+  ],
+  "rules": [
+    "config",
+    "domain",
+    "core"
+  ],
+  "contracts": [
+    "config",
+    "domain",
+    "core"
+  ],
+  "models": [
+    "config",
+    "domain",
+    "core"
+  ],
+  "repositories": [
+    "models",
+    "config",
+    "domain",
+    "core"
+  ],
+  "clients": [
+    "rules",
+    "config",
+    "domain",
+    "core"
+  ],
+  "services": [
+    "repositories",
+    "clients",
+    "models",
+    "rules",
+    "contracts",
+    "i18n",
+    "config",
+    "domain",
+    "core"
+  ],
+  "entrypoints/api": [
+    "services",
+    "contracts",
+    "config",
+    "domain",
+    "core"
+  ],
+  "entrypoints/worker": [
+    "entrypoints/api",
+    "services",
+    "clients",
+    "models",
+    "config",
+    "domain",
+    "core"
+  ],
+  "i18n": [
+    "domain",
+    "core"
+  ],
+  "page": [
+    "contracts",
+    "rules",
+    "i18n",
+    "config",
+    "domain",
+    "core"
+  ],
+  "components": [
+    "page",
+    "contracts",
+    "rules",
+    "i18n",
+    "config",
+    "domain",
+    "core"
+  ],
+  "features": [
+    "components",
+    "page",
+    "contracts",
+    "rules",
+    "i18n",
+    "config",
+    "domain",
+    "core"
+  ],
+  "app": [
+    "features",
+    "components",
+    "page",
+    "i18n",
+    "config",
+    "domain",
+    "core"
+  ]
+}

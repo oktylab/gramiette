@@ -27,6 +27,39 @@ const isFunction = (node) => {
 
 const isMethod = (node) => node.type === 'MethodDefinition'
 
+// `describe('…', …)`, `it.each(…)('…', …)`: the class and the methods of a test file.
+const GROUPS = ['describe']
+const STEPS = ['it', 'test', 'beforeAll', 'beforeEach', 'afterEach', 'afterAll']
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function isCallOf(names, node) {
+  let callee =
+    node.type === 'ExpressionStatement' && node.expression.type === 'CallExpression' && node.expression.callee
+  while (callee && callee.type !== 'Identifier') callee = callee.object ?? callee.callee ?? callee.tag
+  return Boolean(callee) && names.includes(callee.name)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function membersOf(group) {
+  const { body } = group.expression.arguments.at(-1) ?? {}
+  return body?.type === 'BlockStatement' ? body.body : []
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function unitsOfTests(program) {
+  return program.body
+    .filter((node) => isCallOf(GROUPS, node))
+    .flatMap((group) => {
+      const steps = membersOf(group)
+        .map((node, i) => ({ node, isFirst: i === 0 }))
+        .filter(({ node }) => isCallOf(STEPS, node) || isFunction(node))
+      return [{ node: group, isFirst: false }, ...steps]
+    })
+}
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The start of the comments that touch the node from above.
@@ -46,11 +79,13 @@ export default {
     schema: [],
     messages: {
       missing: 'Put the two separator lines above this (the fixer does it).',
-      extra: 'Separators stand above classes, methods, and functions of a file with several (the fixer does it).',
+      extra:
+        'Separators stand above classes, methods, tests and their groups, and functions of a file with several (the fixer does it).',
     },
   },
   create(context) {
     const source = context.sourceCode
+    const isTest = /\.test\.ts$/.test(context.filename)
     const used = new Set()
 
     const check = (node, first) => {
@@ -90,8 +125,9 @@ export default {
       'Program:exit'(program) {
         const functions = program.body.filter(isFunction)
         const classes = program.body.filter((node) => inner(node).type === 'ClassDeclaration')
-        const units = classes.length || functions.length > 1 ? [...classes, ...functions] : []
+        const units = isTest || classes.length || functions.length > 1 ? [...classes, ...functions] : []
         units.forEach((node) => check(node, false))
+        if (isTest) unitsOfTests(program).forEach(({ node, isFirst }) => check(node, isFirst))
         const extra = source.getAllComments().filter((comment) => isSlashes(comment) && !used.has(comment))
         extra.forEach((comment, i) => {
           const { line } = comment.loc.start

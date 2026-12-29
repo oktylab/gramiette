@@ -12,7 +12,7 @@ interface FoodFactsProps {
 }
 
 export function FoodFacts({ history: { days, bodyWeights } }: FoodFactsProps): ReactElement {
-  const { t, user } = useApp()
+  const { user } = useApp()
   const energy = useReadyEnergy()
   const weightKg = energy?.body.trendKg ?? bodyWeights.at(-1)?.weightKg ?? null
   const meals = proteinMeals(days, weightKg, user.settings.mealSlots.length)
@@ -20,10 +20,6 @@ export function FoodFacts({ history: { days, bodyWeights } }: FoodFactsProps): R
     <dl className="facts">
       {meals && <ProteinMealsFact meals={meals} isByWeight={!!weightKg} />}
       <WeekFact />
-      <div>
-        <dt>{t('progress.why.days')}</dt>
-        <dd className="num">{t('progress.count', { n: days.filter((day) => day.logged).length, of: days.length })}</dd>
-      </div>
     </dl>
   )
 }

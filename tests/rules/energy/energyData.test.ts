@@ -1,32 +1,30 @@
-import { describe, expect, it } from 'vitest'
-import type { DayInfo } from '@/domain/dayInfo'
-import { energyData, type EnergyFacts } from '@/rules/energy/energyData'
+import { describe, expect, it as base } from 'vitest'
+import { type EnergyData, energyData, type EnergyFacts } from '@/rules/energy/energyData'
+import { eatenOn, saidOn } from '../../plugins/builders/energyDays'
 
-const TODAY = '2026-11-10'
-const CFG = { lowDayShare: 0.7, measuredFor: 180 }
+/** `look(facts, target)`: what the energy page knows of a person on 10 November 2026 */
+const it = base.extend(
+  'look',
+  () =>
+    (facts: Partial<EnergyFacts>, target?: number): EnergyData =>
+      energyData({ eaten: [], said: [], weights: [], tape: [], ...facts }, '2026-11-10', () => target, {
+        lowDayShare: 0.7,
+        measuredFor: 180,
+      }),
+)
 
-const look = (facts: Partial<EnergyFacts>, target?: number): ReturnType<typeof energyData> =>
-  energyData({ eaten: [], said: [], weights: [], tape: [], ...facts }, TODAY, () => target, CFG)
-
-const ate = (date: string, kcal: number, unknown = 0): EnergyFacts['eaten'][number] => ({ date, kcal, unknown })
-
-const said = (date: string, info: Partial<DayInfo>): EnergyFacts['said'][number] => ({
-  date,
-  status: null,
-  tags: [],
-  note: null,
-  ...info,
-})
-
-const intakes = (facts: Partial<EnergyFacts>): [string, number | undefined][] =>
-  look(facts).days.map(({ date, intake }) => [date, intake])
-
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('energyData', () => {
-  it('knows nothing without facts', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('knows nothing without facts', ({ look }) => {
     expect(look({})).toEqual({ days: [], lowDays: [], eaten: null, measured: {}, lastWeight: null })
   })
 
-  it('has every day from the first thing known up to today', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has every day from the first thing known up to today', ({ look }) => {
     expect(look({ weights: [{ date: '2026-11-08', weightKg: 80 }] }).days).toEqual([
       { date: '2026-11-08', weightKg: 80 },
       { date: '2026-11-09' },
@@ -34,45 +32,67 @@ describe('energyData', () => {
     ])
   })
 
-  it('counts a day nobody spoke about when every entry states its energy, and never today', () => {
-    expect(intakes({ eaten: [ate('2026-11-08', 2000), ate('2026-11-09', 1900, 1), ate(TODAY, 900)] })).toEqual([
-      ['2026-11-08', 2000],
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('counts a day nobody spoke about when every entry states its energy, and never one of water only, or today', ({
+    look,
+  }) => {
+    const eaten = [
+      eatenOn('2026-11-07', 2000),
+      eatenOn('2026-11-08', 0),
+      eatenOn('2026-11-09', 1900, 1),
+      eatenOn('2026-11-10', 900),
+    ]
+    expect(look({ eaten }).days.map(({ date, intake }) => [date, intake])).toEqual([
+      ['2026-11-07', 2000],
+      ['2026-11-08', undefined],
       ['2026-11-09', undefined],
-      [TODAY, undefined],
+      ['2026-11-10', undefined],
     ])
   })
 
-  it('believes what the person said about a day', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('believes what the person said about a day', ({ look }) => {
     const facts = {
-      eaten: [ate('2026-11-07', 1500, 1), ate('2026-11-08', 1200)],
+      eaten: [eatenOn('2026-11-07', 1500, 1), eatenOn('2026-11-08', 1200)],
       said: [
-        said('2026-11-07', { status: 'complete' }),
-        said('2026-11-08', { status: 'partial' }),
-        said('2026-11-09', { status: 'fast' }),
+        saidOn('2026-11-07', { status: 'complete' }),
+        saidOn('2026-11-08', { status: 'partial' }),
+        saidOn('2026-11-09', { status: 'fast' }),
       ],
     }
     expect(look(facts).days).toEqual([
       { date: '2026-11-07', intake: 1500 },
       { date: '2026-11-08' },
       { date: '2026-11-09', intake: 0, fast: true },
-      { date: TODAY },
+      { date: '2026-11-10' },
     ])
   })
 
-  it('tells a changed life from things that only move the scale', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('tells a changed life from things that only move the scale', ({ look }) => {
     const facts = {
-      said: [said('2026-11-09', { tags: ['salty'] }), said(TODAY, { tags: ['lifeChange'] })],
+      said: [saidOn('2026-11-09', { tags: ['salty'] }), saidOn('2026-11-10', { tags: ['lifeChange'] })],
     }
     expect(look(facts).days).toEqual([
       { date: '2026-11-09', tagged: true },
-      { date: TODAY, lifeChange: true },
+      { date: '2026-11-10', lifeChange: true },
     ])
   })
 
-  it('asks about a low day of the last two weeks, and keeps it out of the mean', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('asks about a low day of the last two weeks, and keeps it out of the mean', ({ look }) => {
     // 0.7 of the target of 2000 is 1400
     const facts = {
-      eaten: [ate('2026-10-26', 1000), ate('2026-10-27', 1000), ate('2026-11-08', 1400), ate('2026-11-09', 1800)],
+      eaten: [
+        eatenOn('2026-10-26', 1000),
+        eatenOn('2026-10-27', 1000),
+        eatenOn('2026-11-08', 1400),
+        eatenOn('2026-11-09', 1800),
+      ],
     }
     const { lowDays, eaten } = look(facts, 2000)
 
@@ -80,7 +100,9 @@ describe('energyData', () => {
     expect(eaten).toEqual({ kcal: 1600, days: 2 })
   })
 
-  it('takes the newest of each measure, unless it is older than 180 days', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('takes the newest of each measure, unless it is older than 180 days', ({ look }) => {
     const tape: EnergyFacts['tape'] = [
       // 180 days before the 10th of November is the 14th of May
       { date: '2026-05-13', kind: 'neck', value: 38 },
@@ -93,7 +115,9 @@ describe('energyData', () => {
     expect(look({ tape }).measured).toEqual({ hipsCm: 99, waistCm: 85, bodyFatPct: 18 })
   })
 
-  it('knows the last weight and its day', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('knows the last weight and its day', ({ look }) => {
     const weights = [
       { date: '2026-11-01', weightKg: 81 },
       { date: '2026-11-05', weightKg: 80 },
