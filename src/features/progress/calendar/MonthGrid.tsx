@@ -1,23 +1,23 @@
 'use client'
 import type { ReactElement } from 'react'
+import type { RingDay } from '@/contracts/rings'
+import type { RingMetric } from '@/domain/rings'
 import { useApp } from '@/page/app/useApp'
 import { dayName } from '@/page/format/dayName'
 import { localISO } from '@/page/format/days'
-import type { MeasureOn } from './metric/measures'
 import { MonthDay } from './MonthDay'
 import { monthCells } from './months'
 
 interface MonthGridProps {
   /** any day of it */
   month: string
-  /** what colours the bars */
-  color: string
-  measure: MeasureOn
+  metric: RingMetric
+  days: Map<string, RingDay>
   selected: string | null
   onSelect: (date: string) => void
 }
 
-export function MonthGrid({ month, color, measure, selected, onSelect }: MonthGridProps): ReactElement {
+export function MonthGrid({ month, metric, days, selected, onSelect }: MonthGridProps): ReactElement {
   const { fmt } = useApp()
   const today = localISO()
   return (
@@ -35,8 +35,8 @@ export function MonthGrid({ month, color, measure, selected, onSelect }: MonthGr
             <MonthDay
               key={date}
               date={date}
-              measured={measure(date)}
-              color={color}
+              day={days.get(date)}
+              metric={metric}
               isToday={date === today}
               isSelected={date === selected}
               isDisabled={date > today}

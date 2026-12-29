@@ -2,6 +2,9 @@
 import { useSearchParams } from 'next/navigation'
 import { type ReactElement, useRef } from 'react'
 import { ErrorBox } from '@/components/ui'
+import { rings } from '@/contracts/rings'
+import { RING_METRICS } from '@/domain/rings'
+import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { useWide } from '@/page/app/useWide'
 import { localISO } from '@/page/format/days'
@@ -13,9 +16,6 @@ import { CalendarDayCard } from './CalendarDayCard'
 import { CalendarHeader } from './CalendarHeader'
 import { CalendarYear } from './CalendarYear'
 import { addressOf, canTurnOn, turned, viewFrom } from './calendarView'
-import { CALENDAR_METRICS } from './metric/measures'
-import { metricColor } from './metric/metricColor'
-import { useMeasured } from './metric/useMeasured'
 import { MonthGrid } from './MonthGrid'
 
 export function CalendarScreen(): ReactElement {
@@ -24,8 +24,9 @@ export function CalendarScreen(): ReactElement {
   const today = localISO()
   const view = viewFrom(useSearchParams(), today)
   const { kind, at, from, to } = view
-  const [metric, setMetric] = useStoredChoice('app-calendar-metric', CALENDAR_METRICS, 'energy')
-  const { byDate, items, measure, isHere, hasFood, error, reload } = useMeasured({ from, to }, metric)
+  const [metric, setMetric] = useStoredChoice('app-calendar-metric', RING_METRICS, 'energy')
+  const { data, error, reload } = useAnswer(rings.list, { query: { from, to } })
+  const byDate = new Map(data?.days.map((day) => [day.date, day]))
   const pager = useRef<HTMLDivElement>(null)
 
   const go = (toKind: typeof kind, date: string, picked?: string): void => setAddress(addressOf(toKind, date, picked))
@@ -45,12 +46,13 @@ export function CalendarScreen(): ReactElement {
         onMetric={setMetric}
         onToday={isNow ? undefined : () => go(kind, today)}
       />
-      {error && <ErrorBox error={error} onRetry={reload} t={t} stale={hasFood} />}
+      {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} stale={!!data} />}
       <div ref={pager}>
         {kind === 'year' ? (
           <CalendarYear
             year={Number(at.slice(0, 4))}
-            measure={isHere ? measure : undefined}
+            days={data?.days}
+            metric={metric}
             onMonth={(d) => go('month', d)}
           />
         ) : (
@@ -58,21 +60,14 @@ export function CalendarScreen(): ReactElement {
             <div className="col">
               <MonthGrid
                 month={at}
-                color={metricColor(metric)}
-                measure={measure}
+                metric={metric}
+                days={byDate}
                 selected={openDay}
                 onSelect={(date) => go('month', at, date)}
               />
             </div>
             <div className="col">
-              {openDay && (
-                <CalendarDayCard
-                  key={openDay}
-                  date={openDay}
-                  day={byDate.get(openDay)}
-                  items={items.filter(({ date }) => date === openDay)}
-                />
-              )}
+              {openDay && <CalendarDayCard key={openDay} date={openDay} day={byDate.get(openDay)} />}
             </div>
           </div>
         )}
