@@ -23,8 +23,7 @@ export function TabBar(): ReactNode {
   const path = usePathname()
   const router = useRouter()
   const isTyping = useTyping()
-  const isOnTask = isTask(path)
-  const isAway = isTyping || isOnTask
+  const isAway = isTyping || isTask(path)
   // A tap moves the light at once, because the page behind it can take a moment.
   const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null)
   if (tapped && tapped.from !== path) setTapped(null)
@@ -44,7 +43,7 @@ export function TabBar(): ReactNode {
   }
 
   return (
-    <div id="bar" className={[isAway && 'away', isOnTask && 'task'].filter(Boolean).join(' ')} inert={isAway}>
+    <div id="bar" className={isAway ? 'away' : undefined} inert={isAway}>
       <nav id="tabbar" aria-label={t('tab.main')} style={{ '--i': Math.max(0, lit) }}>
         {lit >= 0 && <i className="tab-pill" aria-hidden="true" />}
         {TABS.map(({ href, icon, label }, i) => (

@@ -11,7 +11,7 @@ const POP_MS = 340
 // The end of a slide is drawn before its classes go.
 const LAST_FRAME_MS = 20
 const COVER_MOST_MS = 3000
-const FRAMES_TO_GROW = 40
+const GROW_MOST_MS = 1000
 
 interface Cover {
   element: HTMLElement
@@ -213,11 +213,11 @@ class PageLayers {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A page that still loads can be shorter than where it was left, so it gets a few frames to grow.
-  private scrollBack(y: number, frames = FRAMES_TO_GROW): void {
+  // A page that still loads can be shorter than where it was left, so it gets a moment to grow.
+  private scrollBack(y: number, until = performance.now() + GROW_MOST_MS): void {
     const lowest = document.documentElement.scrollHeight - window.innerHeight
-    if (lowest + 2 < y && frames > 0) {
-      requestAnimationFrame(() => this.scrollBack(y, frames - 1))
+    if (lowest + 2 < y && performance.now() < until) {
+      requestAnimationFrame(() => this.scrollBack(y, until))
       return
     }
     window.scrollTo(0, Math.min(y, Math.max(0, lowest)))

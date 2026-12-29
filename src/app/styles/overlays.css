@@ -148,8 +148,8 @@
 .form-foot::before {
   position: absolute;
   z-index: -1;
-  inset: -14px 0 calc(-1 * var(--foot));
-  background: linear-gradient(to top, var(--bg) 82%, transparent);
+  inset: -28px 0 calc(-1 * var(--foot));
+  background: linear-gradient(to top, var(--bg) calc(100% - 28px), transparent);
   content: '';
   pointer-events: none;
 }
@@ -202,8 +202,9 @@
 .sumkeys > .num:not(:disabled) {
   font-size: 1rem;
 }
-/* a field that takes sums comes to rest clear of the button at the end of a page or a sheet */
-[data-sum] {
+/* a field comes to rest clear of the button at the end of a page or a sheet */
+[data-sum],
+.page:has(.form-foot) :is(input, textarea) {
   scroll-margin-block: 80px 136px;
 }
 .sheet [data-sum] {

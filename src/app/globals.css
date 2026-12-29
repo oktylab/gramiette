@@ -306,7 +306,8 @@ body {
 :focus {
   outline: none;
 }
-:focus-visible {
+/* a field has a ring of its own */
+:focus-visible:where(:not(.field)) {
   border-radius: 8px;
   outline: 2px solid var(--label);
   outline-offset: 2px;
@@ -436,9 +437,9 @@ body {
   max-width: none;
   padding: 0;
 }
-/* a task has no bar, so nothing is kept free for one */
+/* a task has no bar and typing sends it away, so nothing is kept free for one */
 .page[data-task],
-:root:has(#bar.task) .toast {
+:root:has(#bar.away) {
   --bar-space: var(--sab);
 }
 /* the last thing on a page brings no space of its own */

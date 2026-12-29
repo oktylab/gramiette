@@ -280,6 +280,10 @@
 .numf > input::placeholder {
   color: var(--label-3);
 }
+/* the caret would stand in the dash */
+.numf > input:focus::placeholder {
+  color: transparent;
+}
 .numf > span {
   font-size: 0.875rem;
   color: var(--label-2);

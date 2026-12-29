@@ -28,6 +28,8 @@ Fewer screens, fewer settings, and every number open to a look.
 - Every field looks and works the same, with the unit in it.
 - Menus that only sorted lists or switched parts of a chart are gone. Foods of this meal come first when you add.
 - Reminders are for meals, weighing and water.
+- Back returns to where a page was scrolled, also when it was opened from Progress.
+- With the keyboard open, Save stands right above it, and the field you type in stays in sight.
 
 **Gone**
 

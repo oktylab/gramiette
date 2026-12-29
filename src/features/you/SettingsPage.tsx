@@ -2,18 +2,19 @@
 import { type ReactElement, type ReactNode, useEffect, useRef } from 'react'
 import { Header } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
+import { pageHistory } from '@/page/gestures/PageHistory'
 import { pageHref, type PageId, PAGES } from './addresses'
 
 const MARKED_MS = 1600
 
-// An address with a # goes to that row and marks it for a moment.
+// An address with a # goes to that row and marks it for a moment. A step back does not: it lands where the page was left.
 export function SettingsPage({ id, children }: { id: PageId; children: ReactNode }): ReactElement {
   const { t } = useApp()
   const page = useRef<HTMLDivElement>(null)
   const { title, up } = PAGES[id]
 
   useEffect(() => {
-    const row = window.location.hash.slice(1)
+    const row = pageHistory.last.kind === 'pop' ? '' : window.location.hash.slice(1)
     const element = row ? page.current?.querySelector(`#${CSS.escape(row)}`) : null
     if (!element) return undefined
     element.scrollIntoView({ block: 'center' })
