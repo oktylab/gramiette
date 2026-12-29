@@ -223,12 +223,6 @@ describe('one person', () => {
     expect(changed).toBeGreaterThan(0.97 * Math.hypot(calm, 250))
     expect(changed).toBeLessThanOrEqual(Math.ceil(Math.hypot(calm, 250)))
   })
-  it('a kilo of creatine water is less often taken for tissue', () => {
-    const gains = (creatine: boolean): ModelResult =>
-      run(steady(60, (i) => (i < 32 ? {} : { weightKg: 80 + 1 - Math.exp(-(i - 32) / 7), creatine })))
-    expect(gains(true).tissueKg).toBeLessThan(gains(false).tissueKg ?? NaN)
-    expect(2500 - gains(true).burn).toBeLessThan(2500 - gains(false).burn)
-  })
   it('looking back changes no number of today', () => {
     const days = live(7, { days: 90 })
     const { points: seen, ...now } = run(days)

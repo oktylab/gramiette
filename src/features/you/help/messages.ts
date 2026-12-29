@@ -5,8 +5,6 @@ export const youHelp = {
   'you.licences': ['Sources and licences', 'Sources et licences'],
   'you.licences.food': ['Food data', "Données d'aliments"],
   'you.licences.app': ['App', 'App'],
-  // the full name of the NIH Dietary Supplement Label Database is wider than a phone
-  'you.licences.dsld': ['NIH DSLD', 'NIH DSLD'],
   'you.licences.icons': ['Icons, Phosphor', 'Icônes, Phosphor'],
   'you.licences.lucide': ['Food icons, Lucide', 'Icônes des aliments, Lucide'],
   'you.licences.tabler': ['Food icons, Tabler', 'Icônes des aliments, Tabler'],
@@ -23,6 +21,4 @@ export const youHelp = {
   'you.privacy.search.v': ['Open Food Facts', 'Open Food Facts'],
   'you.privacy.photos': ['Product photos', 'Photos des produits'],
   'you.privacy.photos.v': ['Open Food Facts', 'Open Food Facts'],
-  'you.privacy.supps': ['Supplement search', 'Compléments'],
-  'you.privacy.supps.v': ['NIH, United States', 'NIH, États-Unis'],
 } as const

@@ -6,7 +6,7 @@ const TODAY = '2026-11-10'
 const CFG = { lowDayShare: 0.7, measuredFor: 180 }
 
 const look = (facts: Partial<EnergyFacts>, target?: number): ReturnType<typeof energyData> =>
-  energyData({ eaten: [], said: [], weights: [], tape: [], creatine: [], ...facts }, TODAY, () => target, CFG)
+  energyData({ eaten: [], said: [], weights: [], tape: [], ...facts }, TODAY, () => target, CFG)
 
 const ate = (date: string, kcal: number, unknown = 0): EnergyFacts['eaten'][number] => ({ date, kcal, unknown })
 
@@ -23,7 +23,7 @@ const intakes = (facts: Partial<EnergyFacts>): [string, number | undefined][] =>
 
 describe('energyData', () => {
   it('knows nothing without facts', () => {
-    expect(look({})).toEqual({ days: [], lowDays: [], eaten: null, creatine: false, measured: {}, lastWeight: null })
+    expect(look({})).toEqual({ days: [], lowDays: [], eaten: null, measured: {}, lastWeight: null })
   })
 
   it('has every day from the first thing known up to today', () => {
@@ -91,12 +91,6 @@ describe('energyData', () => {
       { date: '2026-11-09', kind: 'arm', value: 33 },
     ]
     expect(look({ tape }).measured).toEqual({ hipsCm: 99, waistCm: 85, bodyFatPct: 18 })
-  })
-
-  it('marks the days on which creatine water may move', () => {
-    const { days, creatine } = look({ creatine: ['2026-11-09'], weights: [{ date: '2026-11-08', weightKg: 80 }] })
-    expect(days.map((day) => day.creatine)).toEqual([undefined, true, true])
-    expect(creatine).toBe(true)
   })
 
   it('knows the last weight and its day', () => {

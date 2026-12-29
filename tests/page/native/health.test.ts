@@ -3,7 +3,7 @@ import type { DiaryDay } from '@/contracts/diary'
 import { allowHealth, disableHealth, enableHealth, healthEnabled, syncDayToHealth } from '@/page/native/health'
 import { refuse, stubPhone, type StubbedPhone } from '../../stubs/phone'
 
-type Eaten = DiaryDay['totals']['combined']['totals']
+type Eaten = DiaryDay['totals']['totals']
 
 const EMPTY = { totals: {}, flags: {}, missing: {}, count: 0 }
 
@@ -12,7 +12,7 @@ const EMPTY = { totals: {}, flags: {}, missing: {}, count: 0 }
 function dayWith(date: string, eaten: Eaten, water = 0): Parameters<typeof syncDayToHealth>[0] {
   return {
     date,
-    totals: { food: EMPTY, supplements: EMPTY, combined: { ...EMPTY, totals: eaten } },
+    totals: { ...EMPTY, totals: eaten },
     drinks: { ml: water, mealMl: 0, entries: [], subtotal: EMPTY },
   }
 }

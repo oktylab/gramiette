@@ -54,12 +54,6 @@ export const LICENSES = {
     attribution:
       '衛生福利部食品藥物管理署 2026 食品營養成分資料集 (2026-10-05). 此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。 政府資料開放授權條款：https://data.gov.tw/license',
   },
-  dsld: {
-    id: 'US-PD',
-    name: 'U.S. Government work (public domain)',
-    url: 'https://dsld.od.nih.gov/',
-    attribution: 'NIH Office of Dietary Supplements, Dietary Supplement Label Database (DSLD)',
-  },
   user: {
     id: 'own',
     name: 'Entered by you',

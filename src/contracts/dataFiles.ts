@@ -4,12 +4,10 @@ import { endpoint } from '@/core/endpoint'
 import type { PersonalKind } from '@/domain/dataFile'
 import { FOOD_SOURCES } from '@/domain/food'
 import { FOOD_ICONS } from '@/domain/foodIcons'
-import { SUPPLEMENT_SOURCES } from '@/domain/supplements'
 import { NutrientMap } from './nutrition'
-import { SupplementIngredient } from './supplements'
 import { BasisUnit } from './typed'
 
-export const CsvKind = z.enum(['diary', 'weights', 'intakes', 'measurements', 'days'])
+export const CsvKind = z.enum(['diary', 'weights', 'measurements', 'days'])
 export type CsvKind = z.infer<typeof CsvKind>
 
 const Row = z.record(z.string(), z.unknown())
@@ -25,8 +23,6 @@ export const PersonalRows = z.object({
   diaryEntries: Rows,
   favouriteFoods: Rows,
   userServings: Rows,
-  userSupplements: Rows,
-  supplementIntakes: Rows,
   photos: Rows,
 } satisfies Record<PersonalKind, typeof Rows>)
 
@@ -39,14 +35,6 @@ const FoodIn = z.object({
   snapshot: z.looseObject({ name: z.string(), basisUnit: BasisUnit, nutrients: NutrientMap }),
 })
 
-const SupplementIn = z.looseObject({
-  id: z.guid(),
-  source: z.enum(SUPPLEMENT_SOURCES),
-  sourceId: z.string(),
-  own: z.boolean().default(false),
-  ingredients: z.array(SupplementIngredient).default([]),
-})
-
 const Always = z.object({
   format: z.literal(`${APP.id}-export`),
   exportedAt: z.unknown().optional(),
@@ -55,7 +43,7 @@ const Always = z.object({
     createdAt: z.string().pipe(z.coerce.date()).optional(),
     settings: z.unknown().optional(),
   }),
-  /** the foods and supplements the other rows point to: another phone has them under other ids */
+  /** the foods the other rows point to: another phone has them under other ids */
   foods: z
     .array(
       z.looseObject({
@@ -80,13 +68,12 @@ export const ExportFile = z.object({
   ...Always.shape,
   version: z.literal(2),
   ...PersonalRows.shape,
-  supplements: z.array(SupplementIn).default([]),
   recipes: z.array(z.looseObject({ id: z.guid(), ingredients: z.array(FoodIn).default([]) })).default([]),
   recentSearches: z.array(z.string()).default([]),
 })
 export type ExportFile = z.infer<typeof ExportFile>
 
-// As 1.0.0 wrote it.
+// As 1.0.0 wrote it. Its supplements are passed over.
 export const FirstExportFile = z.object({
   ...Always.shape,
   version: z.literal(1),
@@ -96,13 +83,6 @@ export const FirstExportFile = z.object({
   recipeIngredients: z.array(z.looseObject({ recipeId: z.guid(), ingredientRecipeId: z.guid().nullish() })).default([]),
   savedMeals: Rows,
   recentSearches: Rows,
-  supplements: z
-    .array(
-      SupplementIn.extend({
-        ingredients: z.array(SupplementIngredient.extend({ position: z.number().default(0) })).default([]),
-      }),
-    )
-    .default([]),
 })
 export type FirstExportFile = z.infer<typeof FirstExportFile>
 

@@ -79,5 +79,5 @@ L’agence française a aussi ses valeurs. Nous n’avons pas pu les vérifier, 
 
 - L’Europe est le réglage de départ. Tu peux passer à États-Unis et Canada : tout le tableau change, jamais une seule ligne.
 - L’âge, le sexe, la grossesse et l’allaitement choisissent la ligne.
-- Les limites qui ne visent que les compléments sont comparées à tes seuls compléments. Des carottes ou des amandes ne déclenchent jamais d’alerte.
+- Les limites qui ne visent que les compléments ne sont pas dans l’application, qui connaît tes aliments. Des carottes ou des amandes ne déclenchent jamais d’alerte.
 - Tu peux fixer ton propre objectif pour chaque nutriment, par exemple celui de ton médecin.

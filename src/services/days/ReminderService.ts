@@ -10,23 +10,18 @@ import { intlLocale } from '@/i18n/locales'
 import type { Profile } from '@/models/profiles'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
-import { IntakeRepository } from '@/repositories/supplements/IntakeRepository'
 import { dayOf } from '@/domain/days'
 import { type DayState, planReminders, type ReminderState } from '@/rules/days/planReminders'
 import { DRINKS_SLOT, waterMl } from '@/rules/meals/water'
-import { dueOn } from '@/rules/supplements/dueOn'
 import { TargetService } from '@/services/energy/TargetService'
-import { StackService } from '@/services/supplements/StackService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // What the phone is told to show in the coming days.
 export class ReminderService extends Service {
   private readonly diary = this.scope.use(DiaryStatisticsRepository)
-  private readonly intakes = this.scope.use(IntakeRepository)
   private readonly readings = this.scope.use(ReadingRepository)
   private readonly targets = this.scope.use(TargetService)
-  private readonly stack = this.scope.use(StackService)
 
   private readonly lastDay = '9999-12-31'
 
@@ -37,8 +32,7 @@ export class ReminderService extends Service {
     const now = new Date()
     const today = dayOf(now, settings.dayStartHour)
     const day = await this.dayStates(user, addDays(today, -WEEK_SUMMARY_DAYS))
-    const doses = await this.dosesOf(user, today)
-    return planReminders({ settings, day, doses }, now).map((reminder) => ({
+    return planReminders({ settings, day }, now).map((reminder) => ({
       at: reminder.at.toISOString(),
       kind: reminder.kind,
       ...this.text(user, reminder),
@@ -50,20 +44,14 @@ export class ReminderService extends Service {
   private async dayStates(user: Profile, from: string): Promise<ReminderState['day']> {
     const entries = await this.diary.lightWithLabels(user.id, from, this.lastDay)
     const weights = await this.readings.list(user.id, ['weight'], { from, to: this.lastDay })
-    const intakes = await this.intakes.list(user.id, from, this.lastDay)
     const targetOn = await this.targets.resolver(user)
     const byDate = Map.groupBy(entries, ({ date }) => date)
-    const takenOn = Map.groupBy(
-      intakes.filter(({ countsTowardTotals }) => countsTowardTotals),
-      ({ date }) => date,
-    )
     const weighed = new Set(weights.map(({ date }) => date))
     return (date): DayState => {
       const eaten = byDate.get(date) ?? []
-      const taken = takenOn.get(date) ?? []
       const sumOf = (code: 'energy' | 'protein'): number | null =>
         eaten.some(({ nutrients }) => nutrients[code] !== undefined)
-          ? sum([...eaten, ...taken].map(({ nutrients }) => nutrients[code] ?? 0))
+          ? sum(eaten.map(({ nutrients }) => nutrients[code] ?? 0))
           : null
       return {
         logged: eaten.length > 0,
@@ -80,22 +68,6 @@ export class ReminderService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async dosesOf(user: Profile, today: string): Promise<ReminderState['doses']> {
-    if (!user.settings.supplementReminders) return () => []
-    const stack = await this.stack.list(user.id, today)
-    return (date) =>
-      stack.flatMap(({ active, schedule, supplement, today: { doses } }) => {
-        if (!active || !schedule || !dueOn(schedule, date)) return []
-        return schedule.times.map((time) => ({
-          name: supplement.name,
-          time,
-          taken: date === today && doses.some((dose) => dose.time === time && dose.taken),
-        }))
-      })
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private text(user: Profile, reminder: Reminder): { title: string; body: string } {
     const t = translator(user.locale)
     switch (reminder.kind) {
@@ -106,8 +78,6 @@ export class ReminderService extends Service {
           body: t('push.water.body', { drank, goal: this.volume(user, reminder.goalMl) }),
         }
       }
-      case 'supplements':
-        return { title: t('push.supp.title'), body: reminder.names.join(', ') }
       case 'log':
         return { title: t('push.log.title'), body: t('push.log.body') }
       case 'meal':

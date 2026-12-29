@@ -190,7 +190,7 @@ describe('EntryService', () => {
       await app.ask(diaryEntries.copy, { body: { fromDate: DAY, toDate: NEXT_DAY } })
       expect(await namesOn(NEXT_DAY)).toEqual(await namesOn(DAY))
       const { totals } = await app.ask(diary.day, { params: { date: NEXT_DAY } })
-      expect(totals.food).toMatchObject({ count: 3, totals: { energy: 1140 } })
+      expect(totals).toMatchObject({ count: 3, totals: { energy: 1140 } })
     })
 
     it('has nothing to bring from a day without entries', async () => {

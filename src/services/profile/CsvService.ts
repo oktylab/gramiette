@@ -5,7 +5,6 @@ import { MEASURE_KINDS } from '@/domain/body'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DayRepository } from '@/repositories/days/DayRepository'
 import { EntryRepository } from '@/repositories/diary/EntryRepository'
-import { IntakeRepository } from '@/repositories/supplements/IntakeRepository'
 import { nutrientColumns } from '@/rules/csv/nutrientColumns'
 import { type Cell, toCsv } from '@/rules/csv/toCsv'
 
@@ -15,13 +14,11 @@ import { type Cell, toCsv } from '@/rules/csv/toCsv'
 export class CsvService extends Service {
   private readonly diary = this.scope.use(EntryRepository)
   private readonly readings = this.scope.use(ReadingRepository)
-  private readonly intakes = this.scope.use(IntakeRepository)
   private readonly days = this.scope.use(DayRepository)
 
   private readonly tables: Record<CsvKind, (userId: string) => Promise<Cell[][]>> = {
     diary: (userId) => this.diaryTable(userId),
     weights: (userId) => this.weightTable(userId),
-    intakes: (userId) => this.intakeTable(userId),
     measurements: (userId) => this.measurementTable(userId),
     days: (userId) => this.dayTable(userId),
   }
@@ -68,24 +65,6 @@ export class CsvService extends Service {
     return [
       ['date', 'status', 'tags', 'note'],
       ...rows.map(({ date, status, tags, note }) => [date, status, tags.join(' '), note]),
-    ]
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async intakeTable(userId: string): Promise<Cell[][]> {
-    const rows = await this.intakes.all(userId)
-    const { heads, cells } = nutrientColumns(rows.map(({ nutrients }) => nutrients))
-    return [
-      ['date', 'taken_at', 'supplement', 'servings', 'scheduled_time', ...heads],
-      ...rows.map(({ date, takenAt, snapshot, servings, scheduledTime, nutrients }) => [
-        date,
-        takenAt.toISOString(),
-        snapshot.name,
-        servings,
-        scheduledTime,
-        ...cells(nutrients),
-      ]),
     ]
   }
 

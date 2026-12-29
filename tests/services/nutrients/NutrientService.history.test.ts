@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { days } from '@/contracts/days'
 import { nutrients } from '@/contracts/nutrients'
 import { addDays } from '@/domain/days'
-import { ateOn, END, tookTablets } from '../../builders/nutrientDays'
+import { ateOn, END } from '../../builders/nutrientDays'
 import { openApp } from '../../support/openApp'
 
 describe('one nutrient day by day', () => {
@@ -17,29 +17,27 @@ describe('one nutrient day by day', () => {
       ...query,
       unit: 'mg',
       days: [
-        { date: '2026-12-01', logged: true, food: 6, supplements: 0, partial: true },
-        { date: '2026-12-02', logged: true, food: null, supplements: 0, partial: true },
-        { date: '2026-12-03', logged: false, food: null, supplements: 0, partial: false },
+        { date: '2026-12-01', logged: true, amount: 6, partial: true },
+        { date: '2026-12-02', logged: true, amount: null, partial: true },
+        { date: '2026-12-03', logged: false, amount: null, partial: false },
       ],
     })
   })
 
-  it('keeps unknown apart from zero, and food apart from tablets', async () => {
+  it('keeps unknown apart from zero', async () => {
     const [d0, d1, d2] = [addDays(END, -3), addDays(END, -2), addDays(END, -1)]
     await ateOn(app, d1, { energy: 1500, vitamin_b9: 300 })
     await ateOn(app, d1, { energy: 700 }, 'Scanned pizza')
     await ateOn(app, d2, { energy: 2000 }, 'Scanned pizza')
     await ateOn(app, END, { energy: 100, vitamin_b9: 0 }, 'Sugar')
-    // folic acid counts 1.7 times: 340
-    await tookTablets(app, 'vitamin_b9', 200, { days: 1, unit: 'µg', form: 'folic acid' })
     await app.ask(days.save, { params: { date: END }, body: { status: 'partial' } })
     const answer = await app.ask(nutrients.history, { query: { code: 'vitamin_b9', from: d0, to: END } })
     expect(answer).toMatchObject({ code: 'vitamin_b9', unit: 'µg' })
     expect(answer.days).toEqual([
-      { date: d0, logged: false, finished: false, food: null, supplements: 0, partial: false },
-      { date: d1, logged: true, finished: true, food: 300, supplements: 0, partial: true },
-      { date: d2, logged: true, finished: true, food: null, supplements: 0, partial: true },
-      { date: END, logged: true, finished: false, food: 0, supplements: 340, partial: false },
+      { date: d0, logged: false, finished: false, amount: null, partial: false },
+      { date: d1, logged: true, finished: true, amount: 300, partial: true },
+      { date: d2, logged: true, finished: true, amount: null, partial: true },
+      { date: END, logged: true, finished: false, amount: 0, partial: false },
     ])
   })
 

@@ -54,9 +54,9 @@ Everything stays on the phone. No account, no server, no ads, no tracking.
   A nutrient a label does not give is shown as unknown, never as zero.
 - **Targets that learn.** A check-in compares what you logged with what the scale did, says how sure it is, and
   proposes new calories. Nothing changes until you accept.
-- **Water is not fat.** Salt, training, a new supplement or a cycle move the scale. Portion says how much of a change it
+- **Water is not fat.** Salt, training or a cycle move the scale. Portion says how much of a change it
   can be sure of.
-- **Supplements, drinks, reminders.**
+- **Drinks and reminders.**
 - **A wiki inside the app,** 36 pages in English and French, each claim with its source.
 - **Yours to change.** Meals, targets per day, what each screen shows, and the formulas behind the targets.
 - **Your data is a file.** Backup, restore, and export to JSON or CSV.
@@ -82,7 +82,7 @@ Portion is not a medical device and gives no medical advice.
 ## Privacy
 
 The app contacts the internet for food you search, scan or open and the pictures of products in your lists and on Today
-(Open Food Facts, whose search you can switch off), and for supplements you search.
+(Open Food Facts, whose search you can switch off).
 [The privacy page](docs/privacy.md) lists each case and what is sent.
 
 ## Build it
@@ -117,5 +117,4 @@ scanner, Health Connect, reminders, vibration and the back gesture.
 
 ## Licence
 
-Portion is free software under the [AGPL-3.0-or-later](LICENSE). The food data keeps its own licences: Open Food Facts (ODbL), USDA FoodData Central (public domain), Anses-Ciqual (Licence Ouverte 2.0) and the
-NIH Dietary Supplement Label Database (public domain). Product photos in the pictures above come from Open Food Facts (CC BY-SA 3.0). [NOTICE.md](NOTICE.md) has the full list.
+Portion is free software under the [AGPL-3.0-or-later](LICENSE). The food data keeps its own licences: Open Food Facts (ODbL), USDA FoodData Central (public domain) and Anses-Ciqual (Licence Ouverte 2.0). Product photos in the pictures above come from Open Food Facts (CC BY-SA 3.0). [NOTICE.md](NOTICE.md) has the full list.

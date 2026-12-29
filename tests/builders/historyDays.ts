@@ -11,7 +11,6 @@ export function historyDay(facts: Partial<HistoryDay> = {}): HistoryDay {
     water: 0,
     food: { energy: 2000 },
     mealProtein: [],
-    supplements: {},
     partial: [],
     incomplete: false,
     estimatedShare: 0,

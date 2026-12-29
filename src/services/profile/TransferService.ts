@@ -18,7 +18,7 @@ import { swapIds } from '@/rules/swapIds'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Everything the person put in, as one file that other programs can read, and back in on another phone. That phone has
-// the shared foods and supplements under other ids, so the file brings every one its rows point to.
+// the shared foods under other ids, so the file brings every one its rows point to.
 export class TransferService extends Service {
   private readonly transfer = this.scope.use(TransferRepository)
   private readonly profiles = this.scope.use(ProfileRepository)
@@ -48,8 +48,6 @@ export class TransferService extends Service {
     const inRecipes = recipes.flatMap(({ ingredients }) => ingredients)
     const withFood = [...rows.diaryEntries, ...inRecipes, ...rows.favouriteFoods, ...rows.userServings]
     const foods = await this.transfer.foods(user.id, this.idsIn(withFood, 'foodId'))
-    const withSupplement = [...rows.userSupplements, ...rows.supplementIntakes]
-    const supplements = await this.transfer.supplements(user.id, this.idsIn(withSupplement, 'supplementId'))
 
     const { id: _id, createdAt, updatedAt: _updatedAt, settings, recentSearches, ...profile } = user
     return {
@@ -62,7 +60,6 @@ export class TransferService extends Service {
         own: createdBy === user.id,
         barcodes,
       })),
-      supplements: supplements.map(({ ownerId, ...supplement }) => ({ ...supplement, own: ownerId === user.id })),
       ...rows,
       recipes,
       recentSearches,
@@ -81,15 +78,9 @@ export class TransferService extends Service {
     try {
       return await this.transaction(async (tx) => {
         await tx.transfer.clear(userId)
-        const moved = new Map([
-          ...(await tx.takeFoods(userId, file.foods)),
-          ...(await tx.takeSupplements(userId, file.supplements)),
-        ])
+        const moved = await tx.takeFoods(userId, file.foods)
         const here = (row: Row): Row => swapIds(row, moved)
-        const imported: Imported['imported'] = {
-          foods: file.foods.filter(({ own }) => own).length,
-          supplements: file.supplements.filter(({ own }) => own).length,
-        }
+        const imported: Imported['imported'] = { foods: file.foods.filter(({ own }) => own).length }
         for (const kind of PERSONAL_KINDS) {
           const rows = file[kind].map((row) => ({ ...here(row), userId }))
           await tx.transfer.add(kind, rows)
@@ -127,11 +118,7 @@ export class TransferService extends Service {
   private ofToday(first: FirstExportFile): ExportFile {
     const { bodyReadings, diaryEntries, ...listed } = fromFirstFile(first)
     const lists = this.known(ExportFile.pick({ recipes: true, recentSearches: true }).safeParse(listed))
-    const supplements = first.supplements.map(({ ingredients, ...supplement }) => ({
-      ...supplement,
-      ingredients: ingredients.sort((a, b) => a.position - b.position).map(({ position: _place, ...line }) => line),
-    }))
-    return { ...first, version: 2, supplements, bodyReadings, diaryEntries, ...lists }
+    return { ...first, version: 2, bodyReadings, diaryEntries, ...lists }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -175,20 +162,6 @@ export class TransferService extends Service {
         const icon = food.icon ?? foodIcon(food.name, food.category)
         await this.transfer.add('foods', [{ ...food, icon, importRunId: null, createdBy: own ? userId : null }])
         await this.transfer.addBarcodes(food.id, barcodes)
-      }
-    }
-    return moved
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async takeSupplements(userId: string, supplements: ExportFile['supplements']): Promise<Map<string, string>> {
-    const moved = new Map<string, string>()
-    for (const { own, ...supplement } of supplements) {
-      const there = await this.transfer.supplementId(supplement.source, supplement.sourceId)
-      if (there) moved.set(supplement.id, there)
-      else {
-        await this.transfer.add('supplements', [{ ...supplement, ownerId: own ? userId : null }])
       }
     }
     return moved

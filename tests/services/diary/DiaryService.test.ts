@@ -41,9 +41,9 @@ describe('the diary of a day', () => {
     const names = ['Breakfast', 'Lunch', 'Dinner', 'Snacks']
     expect(meals).toEqual(names.map((name) => ({ id: name.toLowerCase(), name, entries: [], subtotal: zero })))
     expect(drinks).toEqual({ ml: 0, mealMl: 0, entries: [], subtotal: zero })
-    expect(totals).toEqual({ food: zero, supplements: zero, combined: zero })
+    expect(totals).toEqual(zero)
     const day = { note: null, status: null, tags: [] }
-    expect(rest).toEqual({ date: TUESDAY, supplementIntakes: [], possibleDoubleCount: [], day })
+    expect(rest).toEqual({ date: TUESDAY, day })
   })
 
   it('is no day when the calendar does not have it', async () => {
@@ -74,14 +74,13 @@ describe('the diary of a day', () => {
       ['snacks', ['Slice from the bakery']],
     ])
     expect(meals[2]?.subtotal).toMatchObject({ count: 2, totals: dinner, missing: { fibre: 1 } })
-    expect(totals.food).toMatchObject({
+    expect(totals).toMatchObject({
       count: 3,
       totals: { ...dinner, energy: 810 },
       missing: { protein: 1, fat: 1, fibre: 2 },
       flags: { protein: 'partial', fat: 'partial', fibre: 'partial' },
     })
-    expect(totals.food.flags).not.toHaveProperty('energy')
-    expect(totals.combined).toEqual(totals.food)
+    expect(totals.flags).not.toHaveProperty('energy')
   })
 
   it('shows the photo a food has now, else a drawing of its kind', async () => {
@@ -132,7 +131,7 @@ describe('the diary of a day', () => {
       ])
       // 2.5 x 44 + 2 x 80, 2.5 x 8.4, 2 x 10
       expect(drinks.subtotal.totals).toMatchObject({ energy: 270, sugars: 21, alcohol: 20 })
-      expect(totals.food).toEqual(drinks.subtotal)
+      expect(totals).toEqual(drinks.subtotal)
       // the wine is no water
       expect([drinks.ml, drinks.mealMl]).toEqual([550, 0])
     })
@@ -141,9 +140,9 @@ describe('the diary of a day', () => {
       await ateFood('lunch', 100, 'g', CHICKPEAS)
       await ate('drinks', 1, 'l', poured('Tap water', NOTHING_IN_IT))
 
-      const { food } = (await theDay()).totals
-      expect(food.totals).toMatchObject(CHICKPEAS.nutrients)
-      expect(food.flags).toEqual({})
+      const { totals } = await theDay()
+      expect(totals.totals).toMatchObject(CHICKPEAS.nutrients)
+      expect(totals.flags).toEqual({})
     })
 
     it('counts as water with a meal too, where food, alcohol and anything thick do not', async () => {

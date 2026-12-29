@@ -13,7 +13,7 @@ const GROUND = { light: '#f4f4f5', dark: '#000000' }
 export const metadata: Metadata = {
   applicationName: APP.name,
   title: APP.name,
-  description: 'Food, supplement and body-weight diary. Everything stays on your phone.',
+  description: 'Food and body-weight diary. Everything stays on your phone.',
   icons: '/icons/favicon.png',
 }
 

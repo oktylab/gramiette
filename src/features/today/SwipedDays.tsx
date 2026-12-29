@@ -35,9 +35,7 @@ export function SwipedDays({ date, today, shown, onGo, onOpen }: Props): ReactEl
   })
   return (
     <div ref={box} className="day-card">
-      {day && goals && (
-        <Overview eaten={day.totals.combined} targets={goals.current} isPlanned={date > today} onOpen={onOpen} />
-      )}
+      {day && goals && <Overview eaten={day.totals} targets={goals.current} isPlanned={date > today} onOpen={onOpen} />}
       {!(day && goals) && !error && <Skeleton height={226} />}
       {isHeld &&
         beside.map(
@@ -46,7 +44,7 @@ export function SwipedDays({ date, today, shown, onGo, onOpen }: Props): ReactEl
             near.goals && (
               <div key={near.side} className={`beside ${near.side}`} aria-hidden="true" inert>
                 <Overview
-                  eaten={near.day.totals.combined}
+                  eaten={near.day.totals}
                   targets={near.goals.current}
                   isPlanned={near.date > today}
                   onOpen={onOpen}

@@ -3,7 +3,6 @@ import type { EnergyDay, ReadyEnergy } from '@/contracts/energy'
 import { mean as meanOf } from '@/domain/numbers'
 import type { HistoryDay } from '@/features/progress/useHistory'
 import type { Fmt } from '@/page/format/format'
-import { eatenOf } from '@/rules/analytics/eatenOf'
 
 interface Level {
   value: number
@@ -39,7 +38,7 @@ export function energyChart(days: HistoryDay[], energy: ReadyEnergy | null, fmt:
       const point = pointOf.get(date)
       return !energy || (typeof point?.intake === 'number' && !point.low)
     })
-    const eaten = mean((full.length ? full : group).map((day) => eatenOf(day, 'energy')))
+    const eaten = mean((full.length ? full : group).map(({ food }) => food.energy))
     return {
       first: dates[0] ?? '',
       value: eaten === null ? null : fmt.energyValue(eaten),

@@ -8,13 +8,10 @@ import { foods } from '@/contracts/foods'
 import { goals } from '@/contracts/goals'
 import { habits } from '@/contracts/habits'
 import { history } from '@/contracts/history'
-import { intakes } from '@/contracts/intakes'
 import { measurements } from '@/contracts/measurements'
 import { profile } from '@/contracts/profile'
 import { recipes } from '@/contracts/recipes'
 import { servings } from '@/contracts/servings'
-import { stack } from '@/contracts/stack'
-import { supplements } from '@/contracts/supplements'
 import { targets } from '@/contracts/targets'
 import type { TestApp } from '../support/openApp'
 
@@ -27,7 +24,6 @@ type Asking = Pick<TestApp, 'ask'>
 export interface Made {
   bread: string
   recipe: string
-  supplement: string
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -50,19 +46,15 @@ export async function fillDiary({ ask }: Asking): Promise<Made> {
   await ask(bodyWeights.save, { body: { date: DATE, weightKg: 63.4 } })
   await ask(measurements.save, { body: { date: DATE, kind: 'waist', value: 74 } })
   await ask(favourites.save, { params: { foodId: oats } })
-  const supplement = await takeZinc({ ask })
   const made = await eat({ ask }, oats)
   await ask(days.save, { params: { date: DATE }, body: { status: 'complete', tags: ['salty'], note: 'Out' } })
-  return { ...made, supplement }
+  return made
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The answers of every screen, by what they are.
-export async function everything(
-  { ask }: Asking,
-  { bread, recipe, supplement }: Made,
-): Promise<Record<string, unknown>> {
+export async function everything({ ask }: Asking, { bread, recipe }: Made): Promise<Record<string, unknown>> {
   return {
     person: await ask(profile.get, {}),
     day: await ask(diary.day, { params: { date: DATE } }),
@@ -72,9 +64,6 @@ export async function everything(
     servings: await ask(servings.list, {}),
     recipes: await ask(recipes.list, {}),
     recipe: await ask(recipes.get, { params: { id: recipe } }),
-    supplement: await ask(supplements.get, { params: { id: supplement } }),
-    stack: await ask(stack.list, { query: { date: DATE } }),
-    intakes: await ask(intakes.list, { query: THAT_DAY }),
     weights: await ask(bodyWeights.list, { query: { from: '2026-11-01', to: DATE } }),
     measurements: await ask(measurements.list, { query: THAT_DAY }),
     targets: await ask(targets.get, { query: { date: DATE } }),
@@ -85,7 +74,7 @@ export async function everything(
   }
 }
 
-async function eat({ ask }: Asking, oats: string): Promise<Pick<Made, 'bread' | 'recipe'>> {
+async function eat({ ask }: Asking, oats: string): Promise<Made> {
   const own = {
     name: 'My bread',
     barcode: '4006381333931',
@@ -106,19 +95,4 @@ async function eat({ ask }: Asking, oats: string): Promise<Pick<Made, 'bread' | 
   await ask(diaryEntries.add, { body: { date: DATE, mealSlot: 'snacks', ...portion } })
   await ask(recipes.saveEaten, { body: { name: 'Mornings', entryIds: [entry.id] } })
   return { bread, recipe }
-}
-
-async function takeZinc({ ask }: Asking): Promise<string> {
-  const tablet = {
-    name: 'Zinc',
-    category: 'mineral',
-    form: 'tablet',
-    servingQuantity: 1,
-    servingUnit: 'tablet',
-  } as const
-  const { supplement } = await ask(supplements.save, { body: { ...tablet, ingredients: [] } })
-  const schedule = { times: ['08:00'], days: [], servings: 1 }
-  await ask(stack.save, { body: { supplementId: supplement.id, schedule } })
-  await ask(intakes.save, { body: { supplementId: supplement.id, servings: 1, date: DATE } })
-  return supplement.id
 }

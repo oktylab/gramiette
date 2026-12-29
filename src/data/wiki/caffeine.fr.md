@@ -55,6 +55,6 @@ Tu en bois beaucoup ? Diminue sur une ou deux semaines pour éviter les maux de 
 
 ## Dans Portion
 
-Sur un complément, l’application ajoute la caféine de la dose à celle des aliments, des boissons et des autres compléments du jour. Elle t’avertit au-delà de la limite qui te correspond, y compris pendant la grossesse et avant 18 ans, et quand une seule dose dépasse 200 mg.
+L’application additionne la caféine de tes aliments et de tes boissons. La limite à laquelle elle la compare te correspond, y compris pendant la grossesse et avant 18 ans.
 
-Elle ne connaît que ce que tu as noté. Un café oublié, ou un produit sans valeur de caféine, manque au total.
+Elle ne connaît que ce que tu as noté. Un café oublié, un comprimé ou un produit sans valeur de caféine manque au total.

@@ -2,7 +2,7 @@ import { KCAL_PER_G } from '@/domain/macros'
 import { hundredths } from '@/domain/numbers'
 import { type DriCode, isDriCode, type NutrientCode } from '@/domain/nutrients'
 import type { LifeStage } from '@/domain/person'
-import type { LimitKind, LimitScope, ReferenceBasis, ReferenceSystem } from '@/domain/references'
+import type { LimitKind, ReferenceBasis, ReferenceSystem } from '@/domain/references'
 import { KJ_PER_KCAL } from '@/domain/units'
 import { DEFAULT_SYSTEM, LABEL_KCAL, REFERENCES, type Row, type Table } from './referenceData'
 import type { ReferencePerson } from './referencePerson'
@@ -17,12 +17,9 @@ export interface Reference {
   basis: ReferenceBasis | null
   /** the average requirement, the only number that can show a shortage; null = not known */
   ar: number | null
-  ulScope: LimitScope
   ulKind: LimitKind
   system: ReferenceSystem
 }
-
-const SCOPE = { total: 'total', added: 'supplements', added_folic_acid: 'folic_acid', retinol: 'retinol' } as const
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -33,7 +30,7 @@ export function referenceFor(
 ): Reference | null {
   if (!isDriCode(code)) return null
   const { table, system } = tableOf(code, wanted)
-  const base = { ulScope: SCOPE[table.ulScope], ulKind: table.ulKind, system }
+  const base = { ulKind: table.ulKind, system }
   if (REFERENCES[code].kind === 'limit') {
     const limit = limitFor(table, person)
     return limit && { ...base, ...limit, limit: true, ar: null, ul: null }
@@ -45,14 +42,14 @@ export function referenceFor(
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Caffeine has a value from EFSA only, whatever the person chose.
-export function tableOf(code: DriCode, wanted: ReferenceSystem): { table: Table; system: ReferenceSystem } {
+function tableOf(code: DriCode, wanted: ReferenceSystem): { table: Table; system: ReferenceSystem } {
   const table = REFERENCES[code][wanted]
   return table ? { table, system: wanted } : { table: REFERENCES[code].efsa, system: 'efsa' }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function stageOf(stage: LifeStage | null | undefined): 'pregnancy' | 'lactation' | null {
+function stageOf(stage: LifeStage | null | undefined): 'pregnancy' | 'lactation' | null {
   if (stage?.startsWith('pregnant')) return 'pregnancy'
   return stage?.startsWith('lactating') ? 'lactation' : null
 }
@@ -97,7 +94,7 @@ function limitFor(table: Table, person: ReferencePerson): Pick<Reference, 'value
   if (!limit) return null
   const byAge = 'perKg' in limit ? limit.perKg * weightOf(table, person) : limit.value
   const stage = stageOf(person.lifeStage)
-  // sodium has intake rows for the stages next to its limit; only caffeine's stages are limits
+  // sodium has rows for the stages next to its limit; only caffeine's stages are limits
   const byStage = stage && !table.male ? at(table[stage], person.age)?.value : undefined
   return { value: Math.round(Math.min(byAge, byStage ?? Infinity)), basis: limit.basis }
 }

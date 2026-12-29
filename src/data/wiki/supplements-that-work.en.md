@@ -60,6 +60,4 @@ If you take medicine, are pregnant or breastfeeding, are under 18, or have heart
 
 ## In Portion
 
-Each supplement carries a grade: A strong proof, B helps some people, C uncertain, D not worth it. You see the usual dose, the timing, the cautions and a link to its page, where the sources are. It also warns you when a dose would pass a limit, or sits badly with another one: calcium next to iron, for example.
-
-A supplement only counts in your day once you say you took it. The app never tells you to buy one.
+Portion is a diary of food and does not log supplements. What you take is not in its numbers, so a nutrient can look lower there than it is.

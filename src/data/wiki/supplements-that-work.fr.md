@@ -60,6 +60,4 @@ Si tu prends un médicament, es enceinte ou allaites, as moins de 18 ans, ou as 
 
 ## Dans Portion
 
-Chaque complément porte une note : A preuves solides, B aide certaines personnes, C incertain, D n’en vaut pas la peine. Tu vois la dose habituelle, le bon moment, les précautions et un lien vers la page qui donne les sources. L’application avertit aussi quand une dose dépasse une limite ou s’accorde mal avec une autre : du calcium à côté du fer, par exemple.
-
-Un complément ne compte dans ta journée que si tu dis l’avoir pris. L’application ne te pousse jamais à en acheter.
+Portion est un journal de ce que tu manges, et ne note pas les compléments. Ce que tu prends n’est pas dans ses chiffres : un nutriment peut y paraître plus bas qu’il ne l’est.

@@ -7,7 +7,6 @@ import type { ReadyEnergy } from '@/contracts/energy'
 import type { HistoryDay } from '@/features/progress/useHistory'
 import { wholeDays } from '@/features/progress/wholeDays'
 import { useApp } from '@/page/app/useApp'
-import { eatenOf } from '@/rules/analytics/eatenOf'
 import { round10 } from '@/rules/energy/propose'
 
 interface EatAndBurnProps {
@@ -17,7 +16,7 @@ interface EatAndBurnProps {
 
 export function EatAndBurn({ days, energy }: EatAndBurnProps): ReactElement {
   const { t, fmt } = useApp()
-  const eaten = mean(wholeDays(days, energy).map((day) => eatenOf(day, 'energy')))
+  const eaten = mean(wholeDays(days, energy).map(({ food }) => food.energy))
   const kcal = (value: number): string => fmt.energyNum(round10(value))
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] gap-4">

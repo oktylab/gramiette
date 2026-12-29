@@ -60,7 +60,6 @@ describe('CatalogueService', () => {
       ['norway', false],
       ['sweden', false],
       ['tfda', false],
-      ['dsld', true],
     ])
     for (const { id, license } of all) expect(license.name, id).not.toBe('')
   })

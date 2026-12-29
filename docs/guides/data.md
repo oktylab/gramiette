@@ -15,7 +15,6 @@ in the table, and an import stops when two records of one file have the same num
 | Livsmedelsverket (Sweden) | generic foods, English names | CC BY 4.0 | 2026-06-29 (`src/data/foods/`) |
 | Taiwan Food Nutrient Database | generic foods, English names | Open Government Data License 1.0 | 2026-10-05 (`src/data/foods/`) |
 | Open Food Facts | packaged foods, barcodes | data ODbL 1.0, images CC BY-SA 3.0 | test answers only |
-| NIH Dietary Supplement Label Database | supplement labels | US government work, public domain | 14 labels (`src/data/foods/dsld/`) |
 
 The person switches each one on or off (`src/config/foodSources.ts` has the list and what is on at first). A table that
 is off is hidden from the search and nothing else: what was logged or starred keeps its food.
@@ -99,12 +98,6 @@ a person can read their terms there.
 - Values per 100 g are used. Liquids are told by the package unit and stored per 100 ml. Energy worked out
   from kJ and sodium worked out from salt are flagged `derived`.
 
-## NIH DSLD
-
-- Asked only when the person searches for a supplement there.
-- US labels state vitamins and minerals as the amount of the nutrient, so those rows count as declared
-  elemental amounts. Other ingredients keep their amount and add nothing to the nutrient totals.
-
 ## The tables of the app
 
 One file per table in `src/models/`. Where a thing belongs:
@@ -115,11 +108,10 @@ One file per table in `src/models/`. Where a thing belongs:
 | `goals` | a row for each phase; the open one has no `ended_on` |
 | `nutrition_targets` | the daily numbers by the date they start, and where each came from |
 | `days` | what is true of a whole day: how completely it was logged, what moves the scale, a note. No row: nothing was said |
-| `diary_entries`, `supplement_intakes` | what was eaten and taken, each with a copy of the record as it was |
-| `user_supplements` | the plan of each supplement, and in `past` the plans before it: a change today leaves the days before as they were |
+| `diary_entries` | what was eaten, each with a copy of the record as it was |
 | `body_readings` | the weight and what was measured with a tape: one of a kind on a day |
 | `check_ins` | what the energy model said on a day, and what the person decided |
-| `foods`, `supplements`, `recipes` | what can be logged. The lines of a label and the foods of a recipe are a list in the row, each food with its copy. `split` on a recipe: it is logged food by food |
+| `foods`, `recipes` | what can be logged. The foods of a recipe are a list in the row, each with its copy. `split` on a recipe: it is logged food by food |
 | `photos` | the person's own pictures of foods. A food, or the copy of a quick entry, names one as `photo:<id>`; one that nothing names goes at a later start |
 
 - A row of a person has their `user_id` and goes with their profile.
@@ -129,19 +121,10 @@ One file per table in `src/models/`. Where a thing belongs:
 ## Reference values
 
 - What a person needs of a nutrient comes from the EU or the US table, as they chose, for their age, sex and life
-  stage. A number they set themselves wins. The Nutrients page and a supplement label ask the same function.
-- Folic acid and methylfolate count 1.7 times towards the need, as folate equivalents, and once towards the limit. A US
-  label names the same folate in two rows, "Folate 680 mcg DFE" and "Folic acid 400 mcg": the one in DFE is the total, and the
-  other says how much of it counts towards the limit. The factor is from the FDA (https://www.fda.gov/media/129863/download),
-  the limit from EFSA (https://doi.org/10.2903/j.efsa.2023.8353). Folate that names no form counts towards no limit.
-- Only retinol and its esters count towards the vitamin A limit: "ULs apply to preformed vitamin A" (EFSA,
-  https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf), and Health Canada says the same. A row that
-  names retinol and carotene together does not say how much is which, so it counts towards no limit.
-- A share of a day on a label is of the same need the Nutrients page shows, `nutrients.needs`: the person's own number, and
-  for thiamin, niacin and omega-3 ALA in the EU table the energy they burn.
-- Two known gaps. Beta-carotene stated by weight and set to vitamin A by hand counts whole towards the need, though 4,800 µg
-  of it are only 800 µg RE. Two rows with the same form in one product count as the larger one, because most labels that do
-  this repeat a total: 500 mg and 500 mg of nicotinamide read as 500.
+  stage. A number they set themselves wins. The Nutrients page and the sheet of a food ask the same function.
+- For thiamin, niacin and omega-3 ALA in the EU table the need goes with the energy they burn.
+- The app counts food only. So the limits that were set for tablets alone are not in the tables: magnesium, folic acid,
+  niacin and vitamin A as retinol, and in the US table vitamin E. A plate cannot be held against them.
 
 ## Rules
 

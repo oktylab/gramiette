@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Food } from '@/contracts/foods'
-import type { Supplement } from '@/contracts/supplements'
 import { type BarcodeFormat, productCode } from '@/domain/barcode'
 import { ApiError } from '@/page/api/ApiError'
 import { useApp } from '@/page/app/useApp'
@@ -13,7 +12,7 @@ const PATIENCE_MS = 15_000
 export type Lookup =
   | { kind: 'idle' }
   | { kind: 'looking'; code: string }
-  | { kind: 'missing'; code: string; supplement: Supplement | null; isOffline: boolean }
+  | { kind: 'missing'; code: string; isOffline: boolean }
   | { kind: 'unreadable' }
   | { kind: 'failed'; code: string; message: string }
 
@@ -44,7 +43,7 @@ export function useBarcode(onFood: (food: Food) => void): Barcode {
       const patience = new AbortController()
       const timer = window.setTimeout(() => patience.abort(), PATIENCE_MS)
       try {
-        const found = await lookUp({ raw, code, format }, patience.signal)
+        const found = await lookUp({ raw, format }, patience.signal)
         if (found.kind === 'missing') return setState({ ...found, code })
         setState({ kind: 'idle' })
         latest.current(found.food)

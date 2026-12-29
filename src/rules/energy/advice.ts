@@ -19,8 +19,6 @@ export interface Situation {
   phaseDays: number
   /** over the last two weeks */
   eaten?: Eaten | null
-  /** started or stopped within the last weeks */
-  creatine?: boolean
   cfg: EnergyConfig
 }
 
@@ -135,7 +133,7 @@ function floorOf({ pace, body, cfg }: Pick<Situation, 'pace' | 'body' | 'cfg'>):
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function notesOn(now: Situation, plan: EnergyPlan): AdviceNote[] {
-  const { model, pace, body, phaseDays, eaten = null, creatine, cfg } = now
+  const { model, pace, body, phaseDays, eaten = null, cfg } = now
   const { basis, burn, burnSd, points } = model
   const daysKnown = points.filter(({ tissueKg }) => tissueKg !== null).length
   const notes = [
@@ -146,7 +144,6 @@ function notesOn(now: Situation, plan: EnergyPlan): AdviceNote[] {
     eatsTooLittle(body, eaten, cfg) && 'lowEnergy',
     losesMuscleGain(now, plan) && 'bigDeficit',
     cfg.logCheck && logLooksShort(body, burn, burnSd, daysKnown) && 'logShort',
-    creatine && 'creatine',
     pace.kgPerWeek < 0 && phaseDays >= cfg.longDietWeeks * 7 && 'longDiet',
   ] as const
   return notes.filter((note) => typeof note === 'string')

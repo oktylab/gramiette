@@ -1,7 +1,7 @@
 import { NUTRIENT_CODES, type NutrientCode } from '@/domain/nutrients'
 import { known } from './known'
 
-// What the overview can show beside the calories. Water and supplements have cards.
+// What the overview can show beside the calories. Water has a card.
 export const OVERVIEW_TILES = ['fat', 'fibre', 'sugars', 'saturated_fat', 'sodium'] as const
 type Tile = (typeof OVERVIEW_TILES)[number]
 

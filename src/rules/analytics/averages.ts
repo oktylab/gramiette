@@ -1,6 +1,5 @@
 import { mean } from '@/domain/numbers'
 import type { NutrientMap } from '@/domain/nutrients'
-import { eatenOf } from './eatenOf'
 import { type HistoryDay, TRACKED } from './historyDay'
 
 export interface Average {
@@ -32,7 +31,7 @@ export function averagesBy(periodOf: (date: string) => string, days: HistoryDay[
 function averageOf(days: HistoryDay[]): NutrientMap {
   const average: NutrientMap = {}
   for (const code of TRACKED) {
-    const known = days.map((day) => eatenOf(day, code)).filter((value) => value !== undefined)
+    const known = days.map(({ food }) => food[code]).filter((value) => value !== undefined)
     if (known.length) average[code] = mean(known)
   }
   return average

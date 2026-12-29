@@ -15,20 +15,18 @@ describe('the tables that became part of others', () => {
     const [counted] = await read(`select
       (select count(*)::int from recipes) as recipes,
       (select sum(jsonb_array_length(ingredients))::int from recipes where not split) as ingredients,
-      (select sum(jsonb_array_length(ingredients))::int from supplements) as lines,
       (select count(*)::int from body_readings) as readings,
       (select jsonb_array_length(recent_searches) from profiles) as searches,
       (select count(*)::int from diary_entries) as entries`)
     expect(counted).toEqual({
       recipes: rowsOf('recipes').length + rowsOf('saved_meals').length,
       ingredients: rowsOf('recipe_ingredients').length,
-      lines: rowsOf('supplement_ingredients').length,
       readings: rowsOf('body_weights').length + rowsOf('body_measurements').length,
       searches: rowsOf('recent_searches').length,
       entries: rowsOf('diary_entries').length,
     })
     const names = 'select tablename from pg_tables where schemaname = $1'
-    expect((await phone.query(names, ['public'])).rows).toHaveLength(17)
+    expect((await phone.query(names, ['public'])).rows).toHaveLength(14)
   })
 
   it('keep the order, the amounts and the copies of a recipe', async () => {

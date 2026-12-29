@@ -68,11 +68,10 @@ describe('the files a full diary is kept in', () => {
     // 60 g oats, 100 g bread, and half of 200 g oats with 50 g bread
     const energy: unknown = expect.closeTo(379 * 0.6 + 250 + (379 * 2 + 125) / 2)
     expect(before).toMatchObject({
-      day: { totals: { food: { totals: { energy } } } },
+      day: { totals: { totals: { energy } } },
       recipes: { items: [{}, {}] },
       favourites: { items: [{}] },
       measurements: { items: [{}] },
-      intakes: { items: [{}] },
     })
   })
 

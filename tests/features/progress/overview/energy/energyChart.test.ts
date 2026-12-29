@@ -22,11 +22,6 @@ describe('the bars of what was eaten', () => {
     expect(burned).toBeUndefined()
   })
 
-  it('have the supplements of the day in them', () => {
-    const days = [historyDay({ food: { energy: 1800 }, supplements: { energy: 120 } })]
-    expect(energyChart(days, null, fmt).columns[0]?.value).toBe(1920)
-  })
-
   it('are in the unit of the person', () => {
     const inKj = makeFormat({ locale: 'en', energyUnit: 'kj', unitSystem: 'metric' })
     // 1000 kcal are 4184 kJ

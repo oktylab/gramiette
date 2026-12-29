@@ -21,7 +21,6 @@ describe('European values', () => {
       basis: 'PRI',
       ul: 40,
       ulKind: 'safe_level',
-      ulScope: 'total',
       limit: false,
       system: 'efsa',
     })

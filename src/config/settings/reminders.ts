@@ -22,7 +22,6 @@ export const REMINDERS = {
     default: { enabled: false, from: '09:00', to: '21:00', everyMin: 120 },
     check: switched({ from: clock, to: clock, everyMin: whole(30, 360) }),
   }),
-  supplementReminders: { kind: 'toggle', default: false },
   logReminder: dailyAt('20:00'),
   /** by meal; that of a meal which was removed says nothing */
   mealReminders: own<Record<string, AtTime>>({

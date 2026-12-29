@@ -49,7 +49,7 @@ With kidney disease, take neither without your doctor. Both can also block some 
 
 - Calcium and magnesium are judged after 7 finished days.
 - Many labels do not state them, so the app often shows "at least" a value. That is not a shortage.
-- The magnesium limit counts only your supplements. Almonds will never trigger it.
+- Magnesium shows no limit, because the limit is for supplements only.
 - Magnesium is never called "low", because Europe has no average requirement for it. The app only says "under the adequate intake".
 
 See also [vitamin D](wiki:vitamin-d).

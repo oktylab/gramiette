@@ -55,6 +55,6 @@ La chute de cheveux est une peur fréquente. Un essai de 12 semaines sur 38 homm
 
 ## Dans Portion
 
-Quand tu notes de la créatine pour la première fois, l’application s’attend à environ 1 kg d’eau en plus sur les quatre semaines suivantes. Elle ne prend pas ce kilo pour du gras et ne réduit pas tes calories à cause de lui. Elle fait de même quand tu arrêtes.
+L’application ne sait pas quand tu commences ou arrêtes la créatine. Attends-toi à voir la balance bouger d’environ 1 kg sur les quatre semaines suivantes. Si un bilan propose alors de changer tes calories, tu peux les garder telles quelles.
 
 Les autres produits sont triés dans [les compléments qui marchent](wiki:supplements-that-work).

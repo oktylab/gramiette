@@ -7,7 +7,6 @@
 @import '../features/library/library.css';
 @import '../features/progress/progress.css';
 @import '../features/setup/setup.css';
-@import '../features/supplements/supplements.css';
 @import '../features/today/today.css';
 @import '../features/you/you.css';
 @import './styles/wiki.css';
@@ -484,9 +483,6 @@ body {
   }
   .cols.even {
     --split: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .cols > .span {
-    grid-column: 1 / -1;
   }
 }
 /* on a wide screen a control stays as wide as a hand expects, whatever room there is */

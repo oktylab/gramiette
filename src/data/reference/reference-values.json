@@ -40,46 +40,43 @@
    "kind": "target",
    "dri": {
     "male": [
-     { "from": 14, "basis": "RDA", "ar": 630, "value": 900, "ul": 2800 },
-     { "from": 19, "basis": "RDA", "ar": 625, "value": 900, "ul": 3000 }
+     { "from": 14, "basis": "RDA", "ar": 630, "value": 900 },
+     { "from": 19, "basis": "RDA", "ar": 625, "value": 900 }
     ],
     "female": [
-     { "from": 14, "basis": "RDA", "ar": 485, "value": 700, "ul": 2800 },
-     { "from": 19, "basis": "RDA", "ar": 500, "value": 700, "ul": 3000 }
+     { "from": 14, "basis": "RDA", "ar": 485, "value": 700 },
+     { "from": 19, "basis": "RDA", "ar": 500, "value": 700 }
     ],
     "pregnancy": [
-     { "from": 14, "basis": "RDA", "ar": 530, "value": 750, "ul": 2800 },
-     { "from": 19, "basis": "RDA", "ar": 550, "value": 770, "ul": 3000 }
+     { "from": 14, "basis": "RDA", "ar": 530, "value": 750 },
+     { "from": 19, "basis": "RDA", "ar": 550, "value": 770 }
     ],
     "lactation": [
-     { "from": 14, "basis": "RDA", "ar": 885, "value": 1200, "ul": 2800 },
-     { "from": 19, "basis": "RDA", "ar": 900, "value": 1300, "ul": 3000 }
-    ],
-    "ulScope": "retinol"
+     { "from": 14, "basis": "RDA", "ar": 885, "value": 1200 },
+     { "from": 19, "basis": "RDA", "ar": 900, "value": 1300 }
+    ]
    },
    "efsa": {
     "male": [
-     { "from": 14, "basis": "PRI", "ar": 480, "value": 600, "ul": 2000 },
-     { "from": 15, "basis": "PRI", "ar": 580, "value": 750, "ul": 2600 },
-     { "from": 18, "basis": "PRI", "ar": 570, "value": 750, "ul": 3000 }
+     { "from": 14, "basis": "PRI", "ar": 480, "value": 600 },
+     { "from": 15, "basis": "PRI", "ar": 580, "value": 750 },
+     { "from": 18, "basis": "PRI", "ar": 570, "value": 750 }
     ],
     "female": [
-     { "from": 14, "basis": "PRI", "ar": 480, "value": 600, "ul": 2000 },
-     { "from": 15, "basis": "PRI", "ar": 490, "value": 650, "ul": 2600 },
-     { "from": 18, "basis": "PRI", "ar": 490, "value": 650, "ul": 3000 }
+     { "from": 14, "basis": "PRI", "ar": 480, "value": 600 },
+     { "from": 15, "basis": "PRI", "ar": 490, "value": 650 },
+     { "from": 18, "basis": "PRI", "ar": 490, "value": 650 }
     ],
     "pregnancy": [
-     { "from": 14, "basis": "PRI", "ar": 540, "value": 700, "ul": 2000 },
-     { "from": 15, "basis": "PRI", "ar": 540, "value": 700, "ul": 2600 },
-     { "from": 18, "basis": "PRI", "ar": 540, "value": 700, "ul": 3000 }
+     { "from": 14, "basis": "PRI", "ar": 540, "value": 700 },
+     { "from": 15, "basis": "PRI", "ar": 540, "value": 700 },
+     { "from": 18, "basis": "PRI", "ar": 540, "value": 700 }
     ],
     "lactation": [
-     { "from": 14, "basis": "PRI", "ar": 1020, "value": 1300, "ul": 2000 },
-     { "from": 15, "basis": "PRI", "ar": 1020, "value": 1300, "ul": 2600 },
-     { "from": 18, "basis": "PRI", "ar": 1020, "value": 1300, "ul": 3000 }
-    ],
-    "ulKind": "UL",
-    "ulScope": "retinol"
+     { "from": 14, "basis": "PRI", "ar": 1020, "value": 1300 },
+     { "from": 15, "basis": "PRI", "ar": 1020, "value": 1300 },
+     { "from": 18, "basis": "PRI", "ar": 1020, "value": 1300 }
+    ]
    },
    "judge": {
     "minDays": 90,
@@ -88,7 +85,7 @@
     "days30": 210,
     "assumed": false
    },
-   "note": "The UL covers preformed retinol only; the registry value is RAE (retinol + carotenoids), so an excess cannot be called from it alone. EFSA uses RE, where 6 µg beta-carotene = 1 µg; RAE uses 12."
+   "note": "No UL here: it covers preformed retinol only, and the registry value is RAE (retinol + carotenoids). EFSA uses RE, where 6 µg beta-carotene = 1 µg; RAE uses 12."
   },
   "vitamin_d": {
    "unit": "µg",
@@ -140,22 +137,21 @@
    "kind": "target",
    "dri": {
     "male": [
-     { "from": 14, "basis": "RDA", "ar": 12, "value": 15, "ul": 800 },
-     { "from": 19, "basis": "RDA", "ar": 12, "value": 15, "ul": 1000 }
+     { "from": 14, "basis": "RDA", "ar": 12, "value": 15 },
+     { "from": 19, "basis": "RDA", "ar": 12, "value": 15 }
     ],
     "female": [
-     { "from": 14, "basis": "RDA", "ar": 12, "value": 15, "ul": 800 },
-     { "from": 19, "basis": "RDA", "ar": 12, "value": 15, "ul": 1000 }
+     { "from": 14, "basis": "RDA", "ar": 12, "value": 15 },
+     { "from": 19, "basis": "RDA", "ar": 12, "value": 15 }
     ],
     "pregnancy": [
-     { "from": 14, "basis": "RDA", "ar": 12, "value": 15, "ul": 800 },
-     { "from": 19, "basis": "RDA", "ar": 12, "value": 15, "ul": 1000 }
+     { "from": 14, "basis": "RDA", "ar": 12, "value": 15 },
+     { "from": 19, "basis": "RDA", "ar": 12, "value": 15 }
     ],
     "lactation": [
-     { "from": 14, "basis": "RDA", "ar": 16, "value": 19, "ul": 800 },
-     { "from": 19, "basis": "RDA", "ar": 16, "value": 19, "ul": 1000 }
-    ],
-    "ulScope": "added"
+     { "from": 14, "basis": "RDA", "ar": 16, "value": 19 },
+     { "from": 19, "basis": "RDA", "ar": 16, "value": 19 }
+    ]
    },
    "efsa": {
     "male": [
@@ -178,8 +174,7 @@
      { "from": 15, "basis": "AI", "ar": null, "value": 11, "ul": 260 },
      { "from": 18, "basis": "AI", "ar": null, "value": 11, "ul": 300 }
     ],
-    "ulKind": "UL",
-    "ulScope": "total"
+    "ulKind": "UL"
    },
    "judge": {
     "minDays": 7,
@@ -188,7 +183,7 @@
     "days30": 7,
     "assumed": false
    },
-   "note": "DRI UL: supplements and fortified food only. EFSA UL 2024: alpha-tocopherol from all sources."
+   "note": "No DRI UL here: it is for supplements and fortified food only. EFSA UL 2024: alpha-tocopherol from all sources."
   },
   "vitamin_k": {
    "unit": "µg",
@@ -375,22 +370,21 @@
    "kind": "target",
    "dri": {
     "male": [
-     { "from": 14, "basis": "RDA", "ar": 12, "value": 16, "ul": 30 },
-     { "from": 19, "basis": "RDA", "ar": 12, "value": 16, "ul": 35 }
+     { "from": 14, "basis": "RDA", "ar": 12, "value": 16 },
+     { "from": 19, "basis": "RDA", "ar": 12, "value": 16 }
     ],
     "female": [
-     { "from": 14, "basis": "RDA", "ar": 11, "value": 14, "ul": 30 },
-     { "from": 19, "basis": "RDA", "ar": 11, "value": 14, "ul": 35 }
+     { "from": 14, "basis": "RDA", "ar": 11, "value": 14 },
+     { "from": 19, "basis": "RDA", "ar": 11, "value": 14 }
     ],
     "pregnancy": [
-     { "from": 14, "basis": "RDA", "ar": 14, "value": 18, "ul": 30 },
-     { "from": 19, "basis": "RDA", "ar": 14, "value": 18, "ul": 35 }
+     { "from": 14, "basis": "RDA", "ar": 14, "value": 18 },
+     { "from": 19, "basis": "RDA", "ar": 14, "value": 18 }
     ],
     "lactation": [
-     { "from": 14, "basis": "RDA", "ar": 13, "value": 17, "ul": 30 },
-     { "from": 19, "basis": "RDA", "ar": 13, "value": 17, "ul": 35 }
-    ],
-    "ulScope": "added"
+     { "from": 14, "basis": "RDA", "ar": 13, "value": 17 },
+     { "from": 19, "basis": "RDA", "ar": 13, "value": 17 }
+    ]
    },
    "efsa": {
     "formula": {
@@ -400,19 +394,7 @@
      "basis": "PRI",
      "energy": "estimated total energy expenditure, not the energy eaten during a deficit"
     },
-    "equivalents": "mg NE = mg niacin + mg tryptophan / 60",
-    "ulNicotinamide": {
-     "14": 500,
-     "15": 700,
-     "18": 900
-    },
-    "ulNicotinicAcid": {
-     "14": 6,
-     "15": 8,
-     "18": 10
-    },
-    "ulNote": "supplements and fortified food only; no UL set in pregnancy and lactation",
-    "ulScope": "added"
+    "equivalents": "mg NE = mg niacin + mg tryptophan / 60"
    },
    "judge": {
     "minDays": 7,
@@ -485,46 +467,43 @@
    "kind": "target",
    "dri": {
     "male": [
-     { "from": 14, "basis": "RDA", "ar": 330, "value": 400, "ul": 800 },
-     { "from": 19, "basis": "RDA", "ar": 320, "value": 400, "ul": 1000 }
+     { "from": 14, "basis": "RDA", "ar": 330, "value": 400 },
+     { "from": 19, "basis": "RDA", "ar": 320, "value": 400 }
     ],
     "female": [
-     { "from": 14, "basis": "RDA", "ar": 330, "value": 400, "ul": 800 },
-     { "from": 19, "basis": "RDA", "ar": 320, "value": 400, "ul": 1000 }
+     { "from": 14, "basis": "RDA", "ar": 330, "value": 400 },
+     { "from": 19, "basis": "RDA", "ar": 320, "value": 400 }
     ],
     "pregnancy": [
-     { "from": 14, "basis": "RDA", "ar": 520, "value": 600, "ul": 800 },
-     { "from": 19, "basis": "RDA", "ar": 520, "value": 600, "ul": 1000 }
+     { "from": 14, "basis": "RDA", "ar": 520, "value": 600 },
+     { "from": 19, "basis": "RDA", "ar": 520, "value": 600 }
     ],
     "lactation": [
-     { "from": 14, "basis": "RDA", "ar": 450, "value": 500, "ul": 800 },
-     { "from": 19, "basis": "RDA", "ar": 450, "value": 500, "ul": 1000 }
-    ],
-    "ulScope": "added_folic_acid"
+     { "from": 14, "basis": "RDA", "ar": 450, "value": 500 },
+     { "from": 19, "basis": "RDA", "ar": 450, "value": 500 }
+    ]
    },
    "efsa": {
     "male": [
-     { "from": 14, "basis": "PRI", "ar": 210, "value": 270, "ul": 600 },
-     { "from": 15, "basis": "PRI", "ar": 250, "value": 330, "ul": 800 },
-     { "from": 18, "basis": "PRI", "ar": 250, "value": 330, "ul": 1000 }
+     { "from": 14, "basis": "PRI", "ar": 210, "value": 270 },
+     { "from": 15, "basis": "PRI", "ar": 250, "value": 330 },
+     { "from": 18, "basis": "PRI", "ar": 250, "value": 330 }
     ],
     "female": [
-     { "from": 14, "basis": "PRI", "ar": 210, "value": 270, "ul": 600 },
-     { "from": 15, "basis": "PRI", "ar": 250, "value": 330, "ul": 800 },
-     { "from": 18, "basis": "PRI", "ar": 250, "value": 330, "ul": 1000 }
+     { "from": 14, "basis": "PRI", "ar": 210, "value": 270 },
+     { "from": 15, "basis": "PRI", "ar": 250, "value": 330 },
+     { "from": 18, "basis": "PRI", "ar": 250, "value": 330 }
     ],
     "pregnancy": [
-     { "from": 14, "basis": "AI", "ar": null, "value": 600, "ul": 600 },
-     { "from": 15, "basis": "AI", "ar": null, "value": 600, "ul": 800 },
-     { "from": 18, "basis": "AI", "ar": null, "value": 600, "ul": 1000 }
+     { "from": 14, "basis": "AI", "ar": null, "value": 600 },
+     { "from": 15, "basis": "AI", "ar": null, "value": 600 },
+     { "from": 18, "basis": "AI", "ar": null, "value": 600 }
     ],
     "lactation": [
-     { "from": 14, "basis": "PRI", "ar": 380, "value": 500, "ul": 600 },
-     { "from": 15, "basis": "PRI", "ar": 380, "value": 500, "ul": 800 },
-     { "from": 18, "basis": "PRI", "ar": 380, "value": 500, "ul": 1000 }
-    ],
-    "ulKind": "UL",
-    "ulScope": "added_folic_acid"
+     { "from": 14, "basis": "PRI", "ar": 380, "value": 500 },
+     { "from": 15, "basis": "PRI", "ar": 380, "value": 500 },
+     { "from": 18, "basis": "PRI", "ar": 380, "value": 500 }
+    ]
    },
    "judge": {
     "minDays": 14,
@@ -533,8 +512,7 @@
     "days30": 12,
     "assumed": false
    },
-   "note": "DFE: food folate + 1.7 x folic acid. Women who could become pregnant: 400 µg folic acid a day on top of food (DRI note).",
-   "folicAcidFactor": 1.7
+   "note": "DFE: food folate + 1.7 x folic acid. Women who could become pregnant: 400 µg folic acid a day on top of food (DRI note)."
   },
   "vitamin_b12": {
    "unit": "µg",
@@ -683,8 +661,7 @@
     "lactation": [
      { "from": 14, "basis": "AI", "ar": null, "value": 550, "ul": 3000 },
      { "from": 19, "basis": "AI", "ar": null, "value": 550, "ul": 3500 }
-    ],
-    "ulScope": "total"
+    ]
    },
    "efsa": {
     "male": [
@@ -1012,44 +989,41 @@
    "kind": "target",
    "dri": {
     "male": [
-     { "from": 14, "basis": "RDA", "ar": 340, "value": 410, "ul": 350 },
-     { "from": 19, "basis": "RDA", "ar": 330, "value": 400, "ul": 350 },
-     { "from": 31, "basis": "RDA", "ar": 350, "value": 420, "ul": 350 }
+     { "from": 14, "basis": "RDA", "ar": 340, "value": 410 },
+     { "from": 19, "basis": "RDA", "ar": 330, "value": 400 },
+     { "from": 31, "basis": "RDA", "ar": 350, "value": 420 }
     ],
     "female": [
-     { "from": 14, "basis": "RDA", "ar": 300, "value": 360, "ul": 350 },
-     { "from": 19, "basis": "RDA", "ar": 255, "value": 310, "ul": 350 },
-     { "from": 31, "basis": "RDA", "ar": 265, "value": 320, "ul": 350 }
+     { "from": 14, "basis": "RDA", "ar": 300, "value": 360 },
+     { "from": 19, "basis": "RDA", "ar": 255, "value": 310 },
+     { "from": 31, "basis": "RDA", "ar": 265, "value": 320 }
     ],
     "pregnancy": [
-     { "from": 14, "basis": "RDA", "ar": 335, "value": 400, "ul": 350 },
-     { "from": 19, "basis": "RDA", "ar": 290, "value": 350, "ul": 350 },
-     { "from": 31, "basis": "RDA", "ar": 300, "value": 360, "ul": 350 }
+     { "from": 14, "basis": "RDA", "ar": 335, "value": 400 },
+     { "from": 19, "basis": "RDA", "ar": 290, "value": 350 },
+     { "from": 31, "basis": "RDA", "ar": 300, "value": 360 }
     ],
     "lactation": [
-     { "from": 14, "basis": "RDA", "ar": 300, "value": 360, "ul": 350 },
-     { "from": 19, "basis": "RDA", "ar": 255, "value": 310, "ul": 350 },
-     { "from": 31, "basis": "RDA", "ar": 265, "value": 320, "ul": 350 }
-    ],
-    "ulScope": "added"
+     { "from": 14, "basis": "RDA", "ar": 300, "value": 360 },
+     { "from": 19, "basis": "RDA", "ar": 255, "value": 310 },
+     { "from": 31, "basis": "RDA", "ar": 265, "value": 320 }
+    ]
    },
    "efsa": {
     "male": [
-     { "from": 14, "basis": "AI", "ar": null, "value": 300, "ul": 250 },
-     { "from": 18, "basis": "AI", "ar": null, "value": 350, "ul": 250 }
+     { "from": 14, "basis": "AI", "ar": null, "value": 300 },
+     { "from": 18, "basis": "AI", "ar": null, "value": 350 }
     ],
     "female": [
-     { "from": 14, "basis": "AI", "ar": null, "value": 250, "ul": 250 },
-     { "from": 18, "basis": "AI", "ar": null, "value": 300, "ul": 250 }
+     { "from": 14, "basis": "AI", "ar": null, "value": 250 },
+     { "from": 18, "basis": "AI", "ar": null, "value": 300 }
     ],
     "pregnancy": [
-     { "from": 14, "basis": "AI", "ar": null, "value": 300, "ul": 250 }
+     { "from": 14, "basis": "AI", "ar": null, "value": 300 }
     ],
     "lactation": [
-     { "from": 14, "basis": "AI", "ar": null, "value": 300, "ul": 250 }
-    ],
-    "ulKind": "UL",
-    "ulScope": "added"
+     { "from": 14, "basis": "AI", "ar": null, "value": 300 }
+    ]
    },
    "judge": {
     "minDays": 7,
@@ -1058,7 +1032,7 @@
     "days30": 3,
     "assumed": false
    },
-   "note": "The UL is for supplements only (350 DRI, 250 EFSA); food magnesium never counts."
+   "note": "No UL here: both systems set one for supplements only (350 DRI, 250 EFSA)."
   },
   "manganese": {
    "unit": "mg",
@@ -1628,8 +1602,7 @@
     "lactation": [
      { "from": 14, "basis": "AI", "ar": null, "value": 350, "ul": null }
     ],
-    "note": "pregnancy and lactation: 250 mg EPA+DHA plus 100 to 200 mg DHA; 350 is the lower end",
-    "ulSupplementalDHA": 1000
+    "note": "pregnancy and lactation: 250 mg EPA+DHA plus 100 to 200 mg DHA; 350 is the lower end"
    },
    "judge": {
     "minDays": 90,

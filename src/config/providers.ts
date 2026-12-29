@@ -32,12 +32,6 @@ export const PROVIDERS = {
     base: 'https://search.openfoodfacts.org',
     requests: { most: 10, withinMs: MINUTE },
   },
-  dsld: {
-    name: 'NIH DSLD',
-    base: 'https://api.ods.od.nih.gov',
-    timeoutMs: 12_000,
-    requests: { most: 30, withinMs: MINUTE },
-  },
 } as const satisfies Record<string, ProviderConfig>
 
 export const BARCODE_MISS_REMEMBERED_MS = 10 * MINUTE

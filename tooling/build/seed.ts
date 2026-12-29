@@ -1,16 +1,15 @@
 // The foods the app ships with, written into a folder: tsx tooling/build/seed.ts <folder>. The build runs it.
 //  - one bundle for each food table, and the list of their versions: for a table the person switches on, for a backup
 //    that is restored, and for a phone that has an older version
-//  - seed.bundle: a database that is ready to use, with the tables that are on from the start and a small set of labels
-//    of supplements. The phone unpacks it on its first start.
+//  - seed.bundle: a database that is ready to use, with the tables that are on from the start. The
+//    phone unpacks it on its first start.
 import { execFileSync } from 'node:child_process'
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { PGlite } from '@electric-sql/pglite'
 import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm'
-import { DsldLabel, supplementOf } from '../../src/clients/dsld/label'
 import { type ShippedVersions, tableFile, VERSIONS_FILE } from '../../src/clients/foodTables/shippedTable'
 import { FOOD_SOURCE_LIST, type FoodTableId } from '../../src/config/foodSources'
 import { Scope, Shared } from '../../src/core/Scope'
@@ -18,7 +17,6 @@ import type { NormalizedFood } from '../../src/domain/food'
 import { openNodeDb } from '../../src/entrypoints/worker/nodeDb'
 import { ImportRunRepository } from '../../src/repositories/foods/ImportRunRepository'
 import { FoodService } from '../../src/services/foods/FoodService'
-import { SupplementService } from '../../src/services/supplements/SupplementService'
 import { packTable, readTable } from './foodFiles'
 
 interface ShippedTable {
@@ -28,7 +26,6 @@ interface ShippedTable {
   version: string
 }
 
-const LABELS = path.join(import.meta.dirname, '../../src/data/foods/dsld')
 const FOODS_AT_ONCE = 500
 const WAL_FILE = /^[0-9A-F]{24}$/
 
@@ -61,7 +58,6 @@ async function fill(dataDir: string, tables: ShippedTable[]): Promise<void> {
   const { db, close } = await openNodeDb(dataDir)
   const scope = new Scope(db, new Shared())
   for (const table of tables) await fillFoods(scope, table)
-  await fillSupplements(scope)
   await close()
 }
 
@@ -81,22 +77,12 @@ async function fillFoods(scope: Scope, { id, foods, version }: ShippedTable): Pr
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-async function fillSupplements(scope: Scope): Promise<void> {
-  for (const file of await readdir(LABELS)) {
-    if (path.extname(file) !== '.json') continue
-    const label = supplementOf(DsldLabel.parse(JSON.parse(await readFile(path.join(LABELS, file), 'utf8'))))
-    if (label) await scope.use(SupplementService).save(label)
-  }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The database at its smallest. Says how many foods and supplements are in it.
-async function shrink(dataDir: string): Promise<{ foods: number; supplements: number }> {
+// The database at its smallest. Says how many foods are in it.
+async function shrink(dataDir: string): Promise<number> {
   const database = open(dataDir)
   // whatever belongs to a person belongs to a profile, and nobody's data may be shipped
   if (await rowsIn(database, 'profiles')) throw new Error('there is a person in the database that is shipped')
-  const rows = { foods: await rowsIn(database, 'foods'), supplements: await rowsIn(database, 'supplements') }
+  const foods = await rowsIn(database, 'foods')
   // each on its own, because VACUUM refuses to be part of a transaction
   for (const statement of ['VACUUM FULL', 'ANALYZE', 'CHECKPOINT']) await database.query(statement)
   const { rows: names } = await database.query<{ name: string }>('select pg_walfile_name(pg_current_wal_lsn()) as name')
@@ -107,7 +93,7 @@ async function shrink(dataDir: string): Promise<{ foods: number; supplements: nu
   if (!inUse) throw new Error('the database does not say which log file it writes to')
   const wal = path.join(dataDir, 'pg_wal')
   for (const file of await readdir(wal)) if (WAL_FILE.test(file) && file !== inUse) await rm(path.join(wal, file))
-  return rows
+  return foods
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -152,11 +138,11 @@ try {
     database,
     tables.filter(({ isOn }) => isOn),
   )
-  const { foods, supplements } = await shrink(database)
+  const foods = await shrink(database)
   await proveItOpens(database, path.join(work, 'copy'), foods)
   const bundle = path.join(folder, 'seed.bundle')
   pack(database, bundle)
-  console.log(`seed: ${foods} foods and ${supplements} supplements, ${megabytes((await stat(bundle)).size)}`)
+  console.log(`seed: ${foods} foods, ${megabytes((await stat(bundle)).size)}`)
 } finally {
   await rm(work, { recursive: true, force: true })
 }

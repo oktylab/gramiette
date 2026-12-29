@@ -7,7 +7,7 @@ import { addDays } from '@/domain/days'
 import { openScope } from '@/entrypoints/api/database'
 import { bodyReadings } from '@/models/bodyReadings'
 import { days } from '@/models/days'
-import { ate, lived, person, TODAY, took, tookCreatine, weighed } from '../../builders/pastWeeks'
+import { ate, lived, person, TODAY, weighed } from '../../builders/pastWeeks'
 import { openApp } from '../../support/openApp'
 
 const THIS_YEAR = Number(TODAY.slice(0, 4))
@@ -135,27 +135,6 @@ describe('EnergyService', () => {
     ])
   })
 
-  it('counts the supplements that count toward the day, and only on a day with food', async () => {
-    const userId = await person()
-    const first = addDays(TODAY, -3)
-    const second = addDays(TODAY, -2)
-    const third = addDays(TODAY, -1)
-    await weighed(userId, first, 80)
-    await ate(userId, first, [2000, 2000])
-    await took(userId, first, { energy: 120 })
-    await took(userId, first, { energy: 120 })
-    await took(userId, second, { energy: 120 }, false)
-    // a day with nothing but a shake was not logged
-    await took(userId, third, { energy: 120 })
-    const { points } = await ready()
-    expect(points.map(({ date, intake }) => [date, intake])).toEqual([
-      [first, 2240],
-      [second, 2000],
-      [third, null],
-      [TODAY, null],
-    ])
-  })
-
   it('counts a day that looks half logged, doubts it, and asks until the person answers', async () => {
     const userId = await person()
     const { db } = await openScope()
@@ -227,13 +206,5 @@ describe('EnergyService', () => {
     const after = await ready()
     expect(after.burn.sd).toBeGreaterThan(before.burn.sd + 100)
     expect(after.points.at(-1)?.tagged).toBe(false)
-  })
-
-  it('sees creatine in the supplements, and says so', async () => {
-    const userId = await person()
-    await lived(userId, { days: 30, deficit: 0 })
-    expect((await ready()).advice.notes).not.toContain('creatine')
-    await tookCreatine(userId, addDays(TODAY, -3))
-    expect((await ready()).advice.notes).toContain('creatine')
   })
 })

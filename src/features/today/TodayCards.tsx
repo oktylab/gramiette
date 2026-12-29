@@ -10,7 +10,6 @@ import { Fits } from './Fits'
 import { Meals } from './Meals'
 import type { Open } from './opened'
 import { OverviewCard } from './OverviewCard'
-import { SupplementsDue } from './SupplementsDue'
 import type { ShownDay } from './useDay'
 import { WeekStrip } from './WeekStrip'
 
@@ -26,14 +25,13 @@ interface Props {
 export function TodayCards({ date, today, shown, before, onGo, onOpen }: Props): ReactElement {
   const { user } = useApp()
   const columns = columnsOf(user.settings.today, useWide())
-  const { day, goals, supplements, error } = shown
+  const { day, goals, error } = shown
   const targets = goals?.current
   const cards: Record<TodayCard, ReactNode> = {
     week: <WeekStrip date={date} today={today} onPick={onGo} />,
     overview: <OverviewCard date={date} today={today} shown={shown} onGo={onGo} onOpen={onOpen} />,
     meals: (day ?? !error) && <Meals day={day} before={before} energy={targets?.energy} onOpen={onOpen} />,
-    fits: date === today && day && targets && <Fits date={date} totals={day.totals.combined} targets={targets} />,
-    supplements: supplements && <SupplementsDue key={date} date={date} items={supplements} />,
+    fits: date === today && day && targets && <Fits date={date} totals={day.totals} targets={targets} />,
     drinks: <Drinks date={date} drinks={day?.drinks} goal={targets?.water} onOpen={onOpen} />,
     note: day?.day.note && <DayNote note={day.day.note} onOpen={() => onOpen({ is: 'day' })} />,
   }

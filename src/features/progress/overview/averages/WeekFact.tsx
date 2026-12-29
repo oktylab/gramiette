@@ -7,7 +7,6 @@ import { useHistory } from '@/features/progress/useHistory'
 import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
-import { eatenOf } from '@/rules/analytics/eatenOf'
 import { weekBalance } from '@/rules/energy/weekBalance'
 import { round10 } from '@/rules/energy/propose'
 
@@ -25,7 +24,7 @@ export function WeekFact(): ReactElement | null {
   const statusOn = new Map(said.items.map(({ date, status }) => [date, status]))
   const week = data.days.map((day) => ({
     ...day,
-    energy: eatenOf(day, 'energy'),
+    energy: day.food.energy,
     target: day.targets?.energy,
     status: statusOn.get(day.date),
   }))

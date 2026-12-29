@@ -57,5 +57,5 @@ describe('whatever is sent to it', () => {
     }
   })
 
-  it('is tried on every endpoint there is', () => expect(BY_PATH.size).toBeGreaterThan(60))
+  it('is tried on every endpoint there is', () => expect(BY_PATH.size).toBeGreaterThan(50))
 })

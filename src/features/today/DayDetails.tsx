@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
-import { type ReactElement, useState } from 'react'
-import { Segmented, Sheet } from '@/components/ui'
+import type { ReactElement } from 'react'
+import { Sheet } from '@/components/ui'
 import type { DiaryDay } from '@/contracts/diary'
 import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
@@ -19,23 +19,10 @@ interface Props {
 
 export function DayDetails({ isOpen, onClose, day, targets }: Props): ReactElement {
   const { t, user } = useApp()
-  const [scope, setScope] = useState<'combined' | 'food'>('combined')
-  const eaten = day.totals[scope]
+  const eaten = day.totals
   const { overview, showMicronutrients } = user.settings
   return (
     <Sheet open={isOpen} onClose={onClose} title={t('today.details')}>
-      {day.totals.supplements.count > 0 && (
-        <div className="mb-4">
-          <Segmented
-            value={scope}
-            onChange={setScope}
-            options={[
-              { value: 'combined', label: t('today.details.all') },
-              { value: 'food', label: t('today.details.food') },
-            ]}
-          />
-        </div>
-      )}
       <div className="dd">
         {detailRows({ totals: eaten.totals, targets, overview, showMicronutrients }).map((code) => (
           <DetailRow key={code} code={code} eaten={eaten} goal={targetOf(targets, code)} />

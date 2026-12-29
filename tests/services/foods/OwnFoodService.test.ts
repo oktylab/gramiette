@@ -86,7 +86,7 @@ describe('OwnFoodService', () => {
     const { id } = (await app.ask(foods.save, { body: typed() })).food
     const { date } = await eaten(id, { amount: 75 })
     const energyOfTheDay = async (): Promise<number | undefined> =>
-      (await app.ask(diary.day, { params: { date } })).totals.food.totals.energy
+      (await app.ask(diary.day, { params: { date } })).totals.totals.energy
     // three quarters of 320
     expect(await energyOfTheDay()).toBe(240)
 

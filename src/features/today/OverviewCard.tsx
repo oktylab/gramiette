@@ -19,7 +19,7 @@ export function OverviewCard({ date, today, shown, onGo, onOpen }: Props): React
   const { day, goals, error, reload } = shown
   return (
     <>
-      <StatusLine date={date} today={today} day={day} kind={goals?.day} />
+      <StatusLine date={date} today={today} kind={goals?.day} />
       {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} stale={!!day} />}
       <SwipedDays date={date} today={today} shown={shown} onGo={onGo} onOpen={() => onOpen({ is: 'details' })} />
     </>

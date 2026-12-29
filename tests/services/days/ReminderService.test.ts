@@ -3,11 +3,8 @@ import type { UserSettings } from '@/config/settings/app'
 import { bodyWeights } from '@/contracts/bodyWeights'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { type PlannedReminder, reminders } from '@/contracts/reminders'
-import { stack } from '@/contracts/stack'
-import { supplements } from '@/contracts/supplements'
 import { targets } from '@/contracts/targets'
-import { person, took } from '../../builders/pastWeeks'
-import { typedIn } from '../../builders/supplements'
+import { person } from '../../builders/pastWeeks'
 import { openApp } from '../../support/openApp'
 
 const TODAY = '2026-10-19'
@@ -56,18 +53,6 @@ describe('ReminderService', () => {
     expect(items[0]?.body).toContain('80')
     await eat(TODAY, 60)
     expect(await plan()).toEqual([])
-  })
-
-  it('protein: a shake that counts is part of it', async () => {
-    const userId = await set({ proteinNudge: { enabled: true, time: '19:00' } })
-    await aim()
-    await eat(TODAY, 60)
-    await took(userId, TODAY, { protein: 24 }, false)
-    // 140 - 60
-    expect((await plan())[0]?.body).toContain('80')
-    await took(userId, TODAY, { protein: 24 })
-    // 140 - 60 - 24
-    expect((await plan())[0]?.body).toContain('56')
   })
 
   it('protein: silent from 80 % of the target on', async () => {
@@ -144,23 +129,6 @@ describe('ReminderService', () => {
     expect(items.map(local).slice(0, 5)).toEqual(['19 14:00', '19 16:00', '19 18:00', '19 20:00', '20 10:00'])
     expect(new Set(items.map((item) => local(item).split(' ')[0]))).toEqual(new Set(['19', '20', '21']))
     expect(items[0]?.body).toContain(drank)
-  })
-
-  it('supplements: each time of the day once, with every name due then', async () => {
-    for (const [name, supplementTimes] of [
-      ['Zinc', ['21:00']],
-      ['Magnesium', ['08:00', '21:00']],
-    ] as const) {
-      const { supplement } = await app.ask(supplements.save, { body: typedIn(name, []) })
-      const schedule = { times: [...supplementTimes], days: [], servings: 1 }
-      await app.ask(stack.save, { body: { supplementId: supplement.id, schedule } })
-    }
-    await set({ supplementReminders: true })
-    const first = (await plan()).slice(0, 2)
-    expect(first.map((item) => [local(item), item.body.split(', ').sort()])).toEqual([
-      ['19 21:00', ['Magnesium', 'Zinc']],
-      ['20 08:00', ['Magnesium']],
-    ])
   })
 
   it.each([

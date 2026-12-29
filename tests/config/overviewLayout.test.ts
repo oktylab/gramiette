@@ -13,7 +13,7 @@ describe('what the overview shows beside the calories', () => {
   })
 
   it('is not what has a card or no place here, and never more than fits', () => {
-    expect(overviewOf({ tiles: ['water', 'zinc', 'sugars', null, 'supplements'] }).tiles).toEqual(['sugars'])
+    expect(overviewOf({ tiles: ['water', 'zinc', 'sugars', null, 'fasting'] }).tiles).toEqual(['sugars'])
     expect(overviewOf({ tiles: [...OVERVIEW_TILES] }).tiles).toEqual(OVERVIEW_TILES.slice(0, MOST.tiles))
   })
 })

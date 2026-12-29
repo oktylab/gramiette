@@ -18,7 +18,7 @@ const day = (over: Partial<DiaryDay> = {}): DiaryDay =>
       { id: 'breakfast', name: 'Breakfast', entries: [food('Porridge', 310), food('Tea')], subtotal: SUMS },
       { id: 'lunch', name: 'Lunch', entries: [], subtotal: NOTHING },
     ],
-    totals: { food: SUMS, supplements: NOTHING, combined: SUMS },
+    totals: SUMS,
     ...over,
   })
 
@@ -43,7 +43,7 @@ describe('a day as text', () => {
 
   it('says "at least" of a sum in which something does not say', () => {
     const least = { ...SUMS, flags: { energy: 'partial' as const }, missing: { energy: 1 }, count: 2 }
-    const [, sums] = textOf(day({ totals: { food: least, supplements: NOTHING, combined: least } })).split('\n')
+    const [, sums] = textOf(day({ totals: least })).split('\n')
     expect(sums).toBe('at least 310 kcal, Protein 11 g')
   })
 

@@ -6,7 +6,6 @@ import { MACROS } from '@/components/food/macros'
 import { Bar } from '@/components/ui'
 import type { HistoryDay } from '@/features/progress/useHistory'
 import { useApp } from '@/page/app/useApp'
-import { eatenOf } from '@/rules/analytics/eatenOf'
 
 interface MacroAveragesProps {
   days: HistoryDay[]
@@ -17,7 +16,7 @@ export function MacroAverages({ days }: MacroAveragesProps): ReactElement {
   return (
     <div className="trio">
       {MACROS.map(({ code, color }) => {
-        const average = mean(days.map((day) => eatenOf(day, code)))
+        const average = mean(days.map(({ food }) => food[code]))
         const goal = mean(days.map((day) => day.targets?.[code]))
         if (average === null) return null
         const name = t(`nutrient.${code}`)

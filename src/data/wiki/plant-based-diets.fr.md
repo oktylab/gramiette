@@ -59,5 +59,5 @@ Femmes enceintes ou allaitantes, enfants, personnes âgées et personnes avec un
 
 - L’application n’a pas de réglage pour ta façon de manger : ses objectifs sont ceux d’une alimentation mixte.
 - Tu peux fixer ton propre objectif de zinc ou de fer, par exemple celui de ton diététicien.
-- Note ton complément de B12 : l’application l’ajoute à ce que donnent tes aliments.
+- L’application ne compte que les aliments : la B12 prise en comprimé n’est pas dans ses chiffres.
 - Les autres manques ne s’affichent que si ton journal le justifie. Voir [lire ses vitamines et minéraux](wiki:how-to-read-your-micronutrients).

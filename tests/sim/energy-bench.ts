@@ -208,15 +208,6 @@ function marks(): void {
       errors(w, at, (d, i) => (i === 60 ? { ...d, lifeChange: true } : d)),
     )
   }
-  for (const kg of [0, 1, 1.5]) {
-    const w = { name: '', plan: cut, other: (i: number) => (i < 45 ? 0 : kg * (1 - Math.exp(-(i - 45) / 7))) }
-    const at = [50, 55, 60, 66, 73]
-    say(
-      `creatine from day 45, ${kg} kg of water`,
-      errors(w, at, plain),
-      errors(w, at, (d, i) => (i >= 45 && i < 73 ? { ...d, creatine: true } : d)),
-    )
-  }
   const half: World[] = [
     { name: '15 % of days half logged', plan: cut, partial: 0.15 },
     { name: 'true 5:2 eating', plan: cut, fiveTwo: 900 },

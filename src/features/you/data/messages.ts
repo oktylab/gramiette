@@ -38,7 +38,6 @@ export const youData = {
   'you.export.json': ['Everything', 'Tout'],
   'you.export.diary': ['Diary', 'Journal'],
   'you.export.weights': ['Weight', 'Poids'],
-  'you.export.intakes': ['Supplements', 'Compléments'],
   'you.export.measurements': ['Measurements', 'Mesures'],
   'you.export.days': ['Day notes', 'Notes du jour'],
   'you.erase': ['Erase everything', 'Tout effacer'],

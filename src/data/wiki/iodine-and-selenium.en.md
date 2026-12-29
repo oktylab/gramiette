@@ -51,4 +51,3 @@ If you have a thyroid disease, ask your doctor before any iodine product. Pregna
 - The app shows the iodine of foods that state it. Few do.
 - It never calls iodine "low", because salt added at home is almost never logged.
 - Selenium waits for 28 finished days before any judgement. That number is our estimate: we found no measurement for it.
-- Supplements are added up and compared with the European limits.

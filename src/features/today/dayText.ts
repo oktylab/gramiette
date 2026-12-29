@@ -23,7 +23,7 @@ export function dayText({ title, day, targets }: Day, t: T, fmt: Fmt): string {
   const note = day.day.note?.trim()
   const drinks = { name: t('today.drinks'), entries: day.drinks.entries }
   const meals = [...day.meals, drinks].filter(({ entries }) => entries.length > 0)
-  const { totals, flags } = day.totals.combined
+  const { totals, flags } = day.totals
   return [
     title,
     sumsText(totals, t, fmt, flags),

@@ -54,9 +54,7 @@ Demande d’abord à un médecin en cas de calculs rénaux, de maladie rénale, 
 
 ## Dans Portion
 
-- L’application montre la vitamine D mangée et prise, face à 15 µg.
+- L’application montre la vitamine D de tes aliments, face à 15 µg. Celle des compléments n’y est pas.
 - Elle ne dit jamais que tu es « bas » : elle ne voit pas le soleil sur ta peau.
-- Elle additionne tous tes compléments et prévient au-delà de 100 µg par jour, quoi que tu manges.
-- Les étiquettes en UI sont converties : 40 UI font 1 µg.
 
 Voir aussi [calcium et magnésium](wiki:calcium-and-magnesium) pour les os.

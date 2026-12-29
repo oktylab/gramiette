@@ -5,7 +5,6 @@ export const youReminders = {
   'you.remind.allow': ['Allow', 'Autoriser'],
   'you.remind.ask': ['Not allowed yet', 'Pas encore autorisés'],
   'you.remind.browser': ['Only in the Android app', "Seulement dans l'app Android"],
-  'you.remind.supplements': ['Supplements', 'Compléments'],
   'you.remind.weigh': ['Weigh in', 'Pesée'],
   'you.remind.water': ['Water', 'Eau'],
   'you.remind.every': ['Every', 'Toutes les'],

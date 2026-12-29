@@ -10,7 +10,4 @@ export const LETTERS = {
   recipeNotes: 4000,
   mealSlot: 40,
   dayNote: 1000,
-  supplementName: 200,
-  /** one line of a supplement's label */
-  ingredient: 160,
 } as const

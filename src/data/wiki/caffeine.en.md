@@ -55,6 +55,6 @@ Used to a lot? Go down over a week or two to avoid headaches.
 
 ## In Portion
 
-On a supplement, the app adds the caffeine of the dose to what your food, drinks and other supplements gave that day. It warns you past the limit that fits you, including in pregnancy and under 18, and when one dose holds more than 200 mg.
+The app adds up the caffeine of your food and drinks. The limit it is held against fits you, including in pregnancy and under 18.
 
-It only knows what you logged. A coffee you did not enter, or a product without a caffeine value, is not in the sum.
+It only knows what you logged. A coffee you did not enter, a tablet, or a product without a caffeine value is not in the sum.

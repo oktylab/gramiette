@@ -79,7 +79,7 @@ export async function syncWidget({ settings }: User, t: T, fmt: Fmt): Promise<vo
       targetsOn(addDays(today, 1)),
     ])
     const shown = { calories: !todayLayout(settings.today).hidden.includes('calories'), t, fmt }
-    const { energy, protein } = day.totals.combined.totals
+    const { energy, protein } = day.totals.totals
     await callNative('Widget', 'show', {
       until: dayEnds(new Date(), settings.dayStartHour),
       day: widgetFace({ energy, protein, water: day.drinks.ml }, targets, shown),

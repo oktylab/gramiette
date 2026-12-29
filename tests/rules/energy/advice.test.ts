@@ -204,10 +204,6 @@ describe('notes', () => {
       'bigDeficit',
     )
   })
-  it('creatine, for as long as its water moves', () => {
-    expect(ask({}, 2100, { creatine: true }).notes).toContain('creatine')
-    expect(ask({}, 2100).notes).not.toContain('creatine')
-  })
   it('a log that misses food: 28 days, a settled estimate, and a burn this body cannot have', () => {
     const body = { ...man, heightCm: 178 }
     expect(believableBurn(body)).toMatchObject({ usual: 3009, low: 1879 })

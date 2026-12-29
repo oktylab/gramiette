@@ -12,7 +12,7 @@ const License = z.object({
 })
 
 export const Source = z.object({
-  id: z.enum([...FOOD_SOURCE_IDS, 'dsld']),
+  id: z.enum(FOOD_SOURCE_IDS),
   name: z.string(),
   /** asked over the network, not in the app */
   live: z.boolean(),

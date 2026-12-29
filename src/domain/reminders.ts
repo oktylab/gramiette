@@ -1,4 +1,4 @@
-export const REMINDER_KINDS = ['water', 'supplements', 'log', 'meal', 'weigh', 'protein', 'week'] as const
+export const REMINDER_KINDS = ['water', 'log', 'meal', 'weigh', 'protein', 'week'] as const
 
 export interface WeekSummary {
   /** days with something logged */
@@ -14,7 +14,6 @@ export interface WeekSummary {
 
 export type Reminder = { at: Date; date: string } & (
   | { kind: 'water'; drankMl: number; goalMl: number }
-  | { kind: 'supplements'; names: string[] }
   | { kind: 'log' }
   | { kind: 'meal'; meal: string }
   | { kind: 'weigh' }

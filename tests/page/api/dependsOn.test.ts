@@ -6,12 +6,9 @@ import { days } from '@/contracts/days'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { foods } from '@/contracts/foods'
 import { goals } from '@/contracts/goals'
-import { intakes } from '@/contracts/intakes'
 import { measurements } from '@/contracts/measurements'
 import { profile } from '@/contracts/profile'
 import { recipes } from '@/contracts/recipes'
-import { stack } from '@/contracts/stack'
-import { supplements } from '@/contracts/supplements'
 import { targets } from '@/contracts/targets'
 import { isOutdatedBy, type Resource } from '@/page/api/dependsOn'
 
@@ -29,16 +26,11 @@ const QUESTIONS = [
   '/api/v1/foods?q=oats',
   '/api/v1/foods/recent',
   '/api/v1/goals',
-  '/api/v1/intakes?from=2026-03-01&to=2026-03-07',
   '/api/v1/me/targets',
   '/api/v1/measurements',
   '/api/v1/recipes',
-  '/api/v1/stack?date=2026-03-01',
-  '/api/v1/supplements?q=zinc',
-  '/api/v1/supplements/1/guide?date=2026-03-01&servings=1',
 ]
 const ANALYTICS = ['analytics/history', 'analytics/nutrients', 'analytics/rings']
-const SUPPLEMENTS = ['stack', 'supplements', 'supplements/1/guide']
 const PLAN = [...ANALYTICS, 'checkin', 'diary/2026-03-01', 'energy', 'goals', 'me/targets']
 
 const outdatedBy = (changed: Resource): string[] =>
@@ -57,9 +49,6 @@ describe('what a change makes old', () => {
     ['the person and their settings', profile, [...ANALYTICS, 'diary/2026-03-01', 'energy', 'me/targets']],
     ['a food', foods, ['favourites', 'foods', 'foods/recent']],
     ['a recipe', recipes, ['diary/2026-03-01', 'recipes']],
-    ['a dose', intakes, [...ANALYTICS, 'diary/2026-03-01', 'energy', 'intakes', ...SUPPLEMENTS]],
-    ['the stack', stack, [...ANALYTICS, 'diary/2026-03-01', 'intakes', ...SUPPLEMENTS]],
-    ['a supplement', supplements, [...ANALYTICS, 'diary/2026-03-01', 'intakes', ...SUPPLEMENTS]],
   ])('%s', (_, changed, expected) => {
     expect(outdatedBy(changed)).toEqual(expected)
   })

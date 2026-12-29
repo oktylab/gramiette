@@ -17,10 +17,7 @@ import { goals } from '@/models/goals'
 import { nutritionTargets } from '@/models/nutritionTargets'
 import { photos } from '@/models/photos'
 import { recipes } from '@/models/recipes'
-import { supplementIntakes } from '@/models/supplementIntakes'
-import { type Supplement, supplements } from '@/models/supplements'
 import { userServings } from '@/models/userServings'
-import { userSupplements } from '@/models/userSupplements'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -36,15 +33,12 @@ export class TransferRepository extends Repository {
     diaryEntries,
     favouriteFoods,
     userServings,
-    userSupplements,
-    supplementIntakes,
     photos,
   } satisfies Record<PersonalKind, PgTable>
 
   private readonly tables: Record<FileKind, PgTable> = {
     ...this.personal,
     foods,
-    supplements,
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -76,19 +70,11 @@ export class TransferRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  supplements(userId: string, ids: string[]): Promise<Supplement[]> {
-    const taken = or(inArray(supplements.id, ids), eq(supplements.ownerId, userId))
-    return this.db.select().from(supplements).where(taken)
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Everything of this person but the profile; own foods and supplements after the rows that point to them.
+  // Everything of this person but the profile; own foods after the rows that point to them.
   async clear(userId: string): Promise<void> {
     for (const table of PERSONAL_KINDS.map((kind) => this.personal[kind]).reverse())
       await this.db.delete(table).where(rowsOf(userId, table))
     await this.db.delete(foods).where(eq(foods.createdBy, userId))
-    await this.db.delete(supplements).where(eq(supplements.ownerId, userId))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -97,14 +83,6 @@ export class TransferRepository extends Repository {
     const { id, source: from, sourceId: number } = foods
     const same = and(eq(from, source), eq(number, sourceId))
     return (await this.one(this.db.select({ id }).from(foods).where(same)))?.id
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async supplementId(source: Supplement['source'], sourceId: string): Promise<string | undefined> {
-    const { id, source: from, sourceId: number } = supplements
-    const same = and(eq(from, source), eq(number, sourceId))
-    return (await this.one(this.db.select({ id }).from(supplements).where(same)))?.id
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

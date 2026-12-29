@@ -51,4 +51,3 @@ En cas de maladie de la thyroïde, demande à ton médecin avant tout produit io
 - L’application montre l’iode des aliments qui l’indiquent. Ils sont peu nombreux.
 - Elle ne dit jamais que l’iode est « bas », car le sel ajouté à la maison n’est presque jamais noté.
 - Le sélénium attend 28 journées terminées avant tout jugement. Ce nombre est notre estimation : nous n’avons pas trouvé de mesure.
-- Les compléments sont additionnés et comparés aux limites européennes.

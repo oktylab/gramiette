@@ -9,7 +9,7 @@ import { WaistValue } from './WaistValue'
 const LINKS = {
   nutrients: { href: '/nutrients', value: <NutrientsValue /> },
   body: { href: '/body', value: <WaistValue /> },
-  intake: { href: '/progress/intake', value: undefined },
+  intake: { href: '/progress/drinks', value: undefined },
 } as const
 
 export type LinkId = keyof typeof LINKS

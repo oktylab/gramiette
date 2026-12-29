@@ -60,7 +60,6 @@ export function DailyChart({ code, reference, isLimit }: DailyChartProps): React
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function toAmount({ date, food, supplements, partial }: NutrientHistory['days'][number]): AmountDay {
-  const isKnown = food !== null || supplements > 0
-  return { date, value: isKnown ? (food ?? 0) + supplements : null, isLeast: partial }
+function toAmount({ date, amount, partial }: NutrientHistory['days'][number]): AmountDay {
+  return { date, value: amount, isLeast: partial }
 }

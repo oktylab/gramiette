@@ -19,8 +19,6 @@ export const WATER = {
   startWaterDays: 5,
   /** kg of it at most; ours */
   startWaterMost: 2,
-  /** kg starting or stopping creatine may move within four weeks, one sd; deminice2016 */
-  creatineWater: 1,
   /** kg the weight line may move in a day by itself, one sd, more = it follows the scale faster; ours */
   trendFollow: 0.1,
   /** kg a scale is off, one sd; ours */

@@ -59,5 +59,5 @@ Pregnant and breastfeeding women, children, older adults and people with digesti
 
 - The app has no setting for how you eat, so its targets are those of a mixed diet.
 - You can set your own target for zinc or iron, for example one from your dietitian.
-- Log your B12 supplement: the app adds it to what your food gives.
+- The app counts food only: the B12 you take as a pill is not in its numbers.
 - Other gaps are shown only when your diary supports them. See [how to read your micronutrients](wiki:how-to-read-your-micronutrients).

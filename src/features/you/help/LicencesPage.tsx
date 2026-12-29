@@ -24,13 +24,7 @@ export function LicencesPage(): ReactElement {
     <SettingsPage id="licences">
       <Section title={t('you.licences.food')}>
         {data?.sources.map(({ id, name, license }) => (
-          <Row
-            key={id}
-            title={id === 'dsld' ? t('you.licences.dsld') : name}
-            subtitle={license.name}
-            chevron
-            href={license.url}
-          />
+          <Row key={id} title={name} subtitle={license.name} chevron href={license.url} />
         ))}
       </Section>
       <Section title={t('you.licences.app')}>

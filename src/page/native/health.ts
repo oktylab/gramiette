@@ -84,9 +84,9 @@ export async function syncDayToHealth(day: SyncedDay): Promise<'written' | 'remo
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Food together with the supplements that count. A nutrient nobody knows is left out: a zero would be a claim.
+// A nutrient nobody knows is left out: a zero would be a claim.
 function valuesOf({ totals, drinks }: SyncedDay): [string, number][] {
-  const known = totals.combined.totals
+  const known = totals.totals
   return [
     ...Array.from(TAKEN, ([code, name]): [string, number] => [name, Math.round((known[code] ?? 0) * 10) / 10]),
     ['water', Math.round(drinks.ml)] satisfies [string, number],

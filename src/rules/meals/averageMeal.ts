@@ -28,7 +28,7 @@ interface AverageMeal {
 export function averageMeal(eaten: Eaten[], share: number, targets: MacroTargets | null): AverageMeal {
   const meals = [...Map.groupBy(eaten, ({ date }) => date).values()]
     .map((entries) => sumNutrients(entries).totals)
-    // a glass of water or a supplement alone is no meal
+    // a glass of water alone is no meal
     .filter(({ energy }) => energy)
   const days = meals.length
   if (days >= LEAST_DAYS) return { basis: 'own', days, fromTargets: false, share, nutrients: meanOfDays(meals) }

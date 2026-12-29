@@ -14,9 +14,8 @@ const HistoryDay = z.object({
   /** ml */
   water: z.number(),
   food: NutrientMap,
-  /** g of protein from food, a number for each meal of which it is known, in no order */
+  /** g of protein, a number for each meal of which it is known, in no order */
   mealProtein: z.array(z.number()),
-  supplements: NutrientMap,
   /** nutrients some food of the day does not state: the sum is the least it can be */
   partial: z.array(z.enum(NUTRIENT_CODES)),
   /** the energy of some food is not known */
@@ -50,8 +49,6 @@ export const History = z.object({
     currentStreak: z.number(),
     incompleteDays: z.number(),
   }),
-  /** what was taken of each ingredient, as the labels state it */
-  supplements: z.array(z.object({ name: z.string(), unit: z.string(), byDate: z.record(CalendarDay, z.number()) })),
   bodyWeights: z.array(z.object({ date: CalendarDay, weightKg: z.number() })),
   weightGoalKg: z.number().nullable(),
 })

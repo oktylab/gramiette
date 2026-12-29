@@ -60,6 +60,4 @@ Stop any supplement and see a doctor quickly if you get yellow eyes or skin, dar
 
 ## In Portion
 
-These products get grade D, or C when some doubt remains. The app says why in one line, with a link to this page. The dangerous ones carry a warning, and none of the D products gets a suggested dose.
-
-You decide in the end. The app does not hide or delete what you log. For what is worth buying, see [supplements that work](wiki:supplements-that-work).
+Portion is a diary of food and does not log supplements. For what is worth buying, see [supplements that work](wiki:supplements-that-work).

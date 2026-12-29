@@ -4,7 +4,6 @@ import { FOOD_ICONS } from '@/domain/foodIcons'
 import { CalendarDay } from './common'
 import { DayInfo } from './days'
 import { Entry } from './diaryEntries'
-import { Intake } from './intakes'
 import { NutrientMap, Totals } from './nutrition'
 
 // With the picture and the drawing its food has now, which are not part of the copy an entry keeps.
@@ -27,10 +26,7 @@ export const DiaryDay = z.object({
     mealMl: z.number(),
     subtotal: Totals,
   }),
-  supplementIntakes: z.array(Intake),
-  totals: z.object({ food: Totals, supplements: Totals, combined: Totals }),
-  /** the intakes whose product was logged as a food as well */
-  possibleDoubleCount: z.array(z.guid()),
+  totals: Totals,
   day: DayInfo,
 })
 export type DiaryDay = z.infer<typeof DiaryDay>

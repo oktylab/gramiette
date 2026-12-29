@@ -9,12 +9,10 @@ export const PERSONAL_KINDS = [
   'diaryEntries',
   'favouriteFoods',
   'userServings',
-  'userSupplements',
-  'supplementIntakes',
   'photos',
 ] as const
 export type PersonalKind = (typeof PERSONAL_KINDS)[number]
 
-export type FileKind = PersonalKind | 'foods' | 'supplements'
+export type FileKind = PersonalKind | 'foods'
 
 export type Row = Record<string, unknown>

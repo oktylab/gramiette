@@ -1,6 +1,5 @@
 import type { EnergyConfig } from '@/config/settings/energy'
 import { type FirstGuess, kcalPerKg } from './burn'
-import { CREATINE_DAYS } from './creatine'
 import { at, type Estimate, type Mat, observe, predict, type Step, type Vec } from './kalman'
 import type { ModelDay } from './model'
 import { clamp, mean, square } from '@/domain/numbers'
@@ -147,8 +146,7 @@ function overNight({ before, yesterday, today, eaten }: Night, start: Start): { 
       square((eaten === null ? guess.sd : intakeError(yesterday, cfg)) / perKg),
       square(cfg.burnDrift) + (today.lifeChange ? square(cfg.lifeChange) : 0),
       square(cfg.fastWater) * (1 - square(cfg.fastKeep)),
-      square(cfg.slowWater) * (1 - square(cfg.slowKeep)) +
-        (today.creatine ? square(cfg.creatineWater) / CREATINE_DAYS : 0),
+      square(cfg.slowWater) * (1 - square(cfg.slowKeep)),
       square(0.05),
     ],
   }

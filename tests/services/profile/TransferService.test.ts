@@ -8,18 +8,14 @@ import { diaryEntries, type EntryInput } from '@/contracts/diaryEntries'
 import { favourites } from '@/contracts/favourites'
 import { foods, type OwnFoodInput } from '@/contracts/foods'
 import { goals } from '@/contracts/goals'
-import { intakes } from '@/contracts/intakes'
 import { measurements } from '@/contracts/measurements'
 import { photos } from '@/contracts/photos'
 import { profile } from '@/contracts/profile'
 import { type IngredientInput, type Recipe, recipes } from '@/contracts/recipes'
-import { stack } from '@/contracts/stack'
-import { supplements } from '@/contracts/supplements'
 import { targets } from '@/contracts/targets'
 import { PERSONAL_KINDS } from '@/domain/dataFile'
 import { openScope } from '@/entrypoints/api/database'
 import { foods as foodTable } from '@/models/foods'
-import { supplements as supplementTable } from '@/models/supplements'
 import { record } from '../../builders/foods'
 import { openApp } from '../../support/openApp'
 import { stored } from '../../support/person'
@@ -32,11 +28,10 @@ const Row = z.record(z.string(), z.unknown())
 const File = z.looseObject({
   profile: Row,
   foods: z.array(z.looseObject({ id: z.string(), name: z.string() })),
-  supplements: z.array(z.looseObject({ id: z.string(), name: z.string() })),
   recipes: z.array(z.looseObject({ id: z.string(), name: z.string(), ingredients: z.array(Row) })),
   bodyReadings: z.array(Row),
   goals: z.array(Row),
-  supplementIntakes: z.array(Row),
+  diaryEntries: z.array(Row),
 })
 type File = z.infer<typeof File>
 
@@ -61,13 +56,9 @@ describe('TransferService', () => {
 
   // Without what differs from phone to phone: the ids of shared foods, and when the file was written.
   function comparable({ exportedAt: _at, ...all }: File): unknown {
-    const named = [...all.foods, ...all.supplements]
-    const names = {
-      foods: all.foods.map(({ name }) => name).sort(),
-      supplements: all.supplements.map(({ name }) => name),
-    }
+    const foods = all.foods.map(({ name }) => name).sort()
     return JSON.parse(
-      named.reduce((text, { id, name }) => text.replaceAll(id, `<${name}>`), JSON.stringify({ ...all, ...names })),
+      all.foods.reduce((text, { id, name }) => text.replaceAll(id, `<${name}>`), JSON.stringify({ ...all, foods })),
     )
   }
 
@@ -76,7 +67,6 @@ describe('TransferService', () => {
     const { db } = await openScope()
     await app.ask(profile.erase, {})
     await db.delete(foodTable)
-    await db.delete(supplementTable)
     await stored(record({ sourceId: '1', name: 'Milk' }), OATS)
   }
 
@@ -114,17 +104,6 @@ describe('TransferService', () => {
     await app.ask(days.save, { params: { date: D }, body: { status: 'complete', tags: ['salty'], note: 'Resto' } })
     await app.ask(bodyWeights.save, { body: { date: D, weightKg: 63.4 } })
     await app.ask(measurements.save, { body: { date: D, kind: 'waist', value: 74 } })
-    const zinc = {
-      name: 'Zinc',
-      category: 'mineral',
-      form: 'tablet',
-      servingQuantity: 1,
-      servingUnit: 'tablet',
-    } as const
-    const { supplement } = await app.ask(supplements.save, { body: { ...zinc, ingredients: [] } })
-    const schedule = { times: ['08:00'], days: [], servings: 1 }
-    await app.ask(stack.save, { body: { supplementId: supplement.id, schedule } })
-    await app.ask(intakes.save, { body: { supplementId: supplement.id, servings: 1, date: D } })
     file = await exported()
   })
 
@@ -134,7 +113,7 @@ describe('TransferService', () => {
       version: 2,
       profile: { displayName: 'Mina', sex: 'female', settings: { weeklySummary: true } },
     })
-    const empty = [...PERSONAL_KINDS, 'foods', 'supplements', 'recentSearches'].filter(
+    const empty = [...PERSONAL_KINDS, 'foods', 'recentSearches'].filter(
       (kind) => z.array(z.unknown()).parse(file[kind]).length === 0,
     )
     expect(empty).toEqual(['checkIns', 'userServings', 'photos', 'recentSearches'])
@@ -151,7 +130,7 @@ describe('TransferService', () => {
     const { user } = await app.ask(profile.get, {})
     expect(user).toMatchObject({ displayName: 'Mina', locale: 'fr', heightCm: 168 })
     const { totals, day } = await app.ask(diary.day, { params: { date: D } })
-    expect(totals.food.totals.energy).toBeGreaterThan(0)
+    expect(totals.totals.energy).toBeGreaterThan(0)
     expect(day).toEqual({ status: 'complete', tags: ['salty'], note: 'Resto' })
     const { recipe } = await app.ask(recipes.get, { params: { id: granola } })
     expect(recipe.nutrition.total.energy).toBeCloseTo(379 * 2 + 125)
@@ -202,10 +181,10 @@ describe('TransferService', () => {
     ],
     ['has a date that is none', (whole) => ({ ...whole, profile: { ...whole.profile, createdAt: 'long ago' } })],
     ['has two goals that run', (whole) => ({ ...whole, goals: [...whole.goals, { ...whole.goals[0], id: ID }] })],
-    // the last rows to come in, when everything else has already been replaced
+    // late, when most has already been replaced
     [
-      'breaks at its very end',
-      (whole) => ({ ...whole, supplementIntakes: [{ ...whole.supplementIntakes[0], servings: null }] }),
+      'has an entry without a name',
+      (whole) => ({ ...whole, diaryEntries: [{ ...whole.diaryEntries[0], name: null }] }),
     ],
     ['has an ingredient without an amount', (whole) => withIngredient(whole, { amount: null })],
     ['has an ingredient without its copy', (whole) => withIngredient(whole, { snapshot: undefined })],

@@ -27,7 +27,7 @@ const RecipeNutrition = z.object({
   flags: NutrientFlags,
   /** by nutrient, the number of ingredients that do not state it */
   missing: Totals.shape.missing,
-  // grams; null when an ingredient has no weight, as a pill
+  // grams; null when an ingredient has no weight, as one piece of something
   rawWeightG: z.number().nullable(),
   /** as it was weighed when done, else the raw one */
   weightG: z.number().nullable(),

@@ -9,9 +9,9 @@ const Amounts = z.partialRecord(Metric, z.number())
 export const RingDay = z.object({
   date: CalendarDay,
   logged: z.boolean(),
-  /** food and the supplements that count towards totals; what is not there is unknown. Of supplements the doses taken */
+  /** what is not there is unknown */
   values: Amounts,
-  /** what counted on that day; of supplements the doses due */
+  /** what counted on that day */
   targets: Amounts,
   /** the values that are at least this much, because some food does not state them */
   partial: z.array(Metric),

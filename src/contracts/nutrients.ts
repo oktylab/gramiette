@@ -3,14 +3,7 @@ import { endpoint } from '@/core/endpoint'
 import { FACTS } from '@/domain/energy'
 import { DRI_CODES, NUTRIENT_UNITS, SOURCE_PORTIONS } from '@/domain/nutrients'
 import { LIFE_STAGES, SEXES } from '@/domain/person'
-import {
-  INTAKE_STATUSES,
-  INTAKE_VERDICTS,
-  LIMIT_KINDS,
-  LIMIT_SCOPES,
-  REFERENCE_BASES,
-  REFERENCE_SYSTEMS,
-} from '@/domain/references'
+import { INTAKE_STATUSES, INTAKE_VERDICTS, LIMIT_KINDS, REFERENCE_BASES, REFERENCE_SYSTEMS } from '@/domain/references'
 import { CalendarDay, DayRange, Today } from './common'
 
 const Code = z.enum(DRI_CODES)
@@ -27,8 +20,7 @@ export const NutrientHistory = z.object({
       logged: z.boolean(),
       finished: z.boolean(),
       /** null when no food of the day states it: unknown, not zero */
-      food: z.number().nullable(),
-      supplements: z.number(),
+      amount: z.number().nullable(),
       /** some of the day's food does not state it, so the day is a minimum */
       partial: z.boolean(),
     }),
@@ -39,10 +31,8 @@ export type NutrientHistory = z.infer<typeof NutrientHistory>
 export const NutrientItem = z.object({
   code: Code,
   unit: Unit,
-  /** a day, over the days shown; the two after it are its parts */
+  /** a day, over the days shown */
   avg: z.number(),
-  avgFood: z.number(),
-  avgSupp: z.number(),
   /** what the average is held against: the person's own number, or the table's */
   reference: z.number(),
   /** the table's */
@@ -61,7 +51,6 @@ export const NutrientItem = z.object({
   basis: z.enum(REFERENCE_BASES).nullable(),
   /** the average requirement */
   ar: z.number().nullable(),
-  ulScope: z.enum(LIMIT_SCOPES),
   ulKind: z.enum(LIMIT_KINDS),
   /** the table the numbers come from: caffeine is always EFSA */
   system: z.enum(REFERENCE_SYSTEMS),
@@ -74,8 +63,6 @@ export const NutrientItem = z.object({
     assumed: z.boolean(),
     avg: z.number(),
     coverage: z.number(),
-    /** the average held against the upper limit, when there is one */
-    towardsUl: z.number().nullable(),
   }),
   /** a shortage of it cannot be shown */
   neverLow: z.boolean(),

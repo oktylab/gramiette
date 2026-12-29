@@ -234,7 +234,7 @@ describe('RecipeService', () => {
       await change(sauce.id, 'Sauce', [grams(pasta, 500)])
       expect(await energy(dish.id)).toBeCloseTo(1750)
       const { totals } = await app.ask(diary.day, { params: { date } })
-      expect(totals.food.totals.energy).toBeCloseTo(100)
+      expect(totals.totals.energy).toBeCloseTo(100)
     })
 
     it('keeps the share when the inner recipe no longer has a weight', async () => {

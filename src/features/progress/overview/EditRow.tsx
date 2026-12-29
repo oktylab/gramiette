@@ -36,8 +36,7 @@ export function EditRow({ card, isFirst, isLast, isShown, onMove, onShow }: Edit
       >
         <Icon name="arrowDown" />
       </button>
-      {/* beside two arrows and a switch the longest name needs a shorter one */}
-      <span className="min-w-0 flex-1">{card === 'intake' ? t('progress.intake.short') : name}</span>
+      <span className="min-w-0 flex-1">{name}</span>
       <Switch checked={isShown} label={name} onChange={onShow} />
     </div>
   )

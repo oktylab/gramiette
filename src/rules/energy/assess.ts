@@ -58,8 +58,7 @@ export function assess({ person, data, goal, current, pausedUntil, today, cfg }:
   const plan = goal ? goalOn(goal, today) : HOLD
   const pace = paceNow(plan, body, cfg)
   const phaseDays = goal ? daysBetween(goal.startedOn, today) : NO_PHASE_DAYS
-  const { eaten, creatine } = data
-  const advice = advise({ model, pace, body, current: current?.energy, phaseDays, eaten, creatine, cfg })
+  const advice = advise({ model, pace, body, current: current?.energy, phaseDays, eaten: data.eaten, cfg })
   const targetsFor = (energy: number): MacroTargets =>
     current?.energy === energy
       ? current

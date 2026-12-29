@@ -45,7 +45,6 @@ export function PlanSettings(): ReactElement {
         chevron
         href="/settings/meals"
       />
-      <Row icon="pill" title={t('supplements.title')} chevron href="/supplements" />
       <Row
         icon="bell"
         title={t('you.remind')}

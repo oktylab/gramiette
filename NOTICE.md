@@ -4,11 +4,11 @@ Copyright (C) 2026 oktylab
 
 Portion is licensed under the **GNU AGPL v3.0 or later** (see [LICENSE](LICENSE)).
 
-## Food and supplement data
+## Food data
 
 The data keeps its own licence. Every record in the catalogue stores its source and attribution, and
-the app shows them (About, and on each product). Seven national food tables travel with the app; products and supplement
-labels are asked for online.
+the app shows them (About, and on each product). Seven national food tables travel with the app; products
+are asked for online.
 
 | Source | Licence |
 |---|---|
@@ -20,7 +20,6 @@ labels are asked for online.
 | [Matvaretabellen 2026](https://www.matvaretabellen.no/en/) | CC BY 4.0. Norwegian Food Safety Authority. Bundled in `src/data/foods/`, repacked with the values unchanged. |
 | [Livsmedelsverket's food composition database](https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/) | CC BY 4.0. The Swedish Food Agency, version of 2026-06-29. Bundled in `src/data/foods/`, repacked with the values unchanged. |
 | [Taiwan Food Nutrient Database](https://data.gov.tw/dataset/8543) | [Open Government Data License 1.0](https://data.gov.tw/license). Food and Drug Administration, Ministry of Health and Welfare, 2026, version of 2026-10-05. Bundled in `src/data/foods/`, repacked with the values unchanged, "raw" or "cooked" added to names that lack it. |
-| [NIH Dietary Supplement Label Database](https://dsld.od.nih.gov) | US government work, public domain. Bundled in `src/data/foods/dsld/`. |
 
 Details per source: [docs/guides/data.md](docs/guides/data.md).
 

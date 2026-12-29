@@ -3,7 +3,6 @@ import type { MeasureKind } from '@/domain/body'
 import { addDays } from '@/domain/days'
 import { countedDays, type EatenDay, type SaidDay } from '@/rules/days/countedDays'
 import type { Body } from './body'
-import { creatineMoves } from './creatine'
 import { type LowDay, lowDays } from './lowDays'
 import { type Eaten, LOW_ENERGY_DAYS } from './lowEnergy'
 import type { ModelDay } from './model'
@@ -24,8 +23,6 @@ export interface EnergyFacts {
   weights: { date: string; weightKg: number }[]
   /** oldest first, however old */
   tape: { date: string; kind: MeasureKind; value: number }[]
-  /** the days creatine was taken, oldest first */
-  creatine: string[]
 }
 
 export interface EnergyData {
@@ -35,8 +32,6 @@ export interface EnergyData {
   lowDays: LowDay[]
   /** the mean of the fully logged days of the last two weeks */
   eaten: Eaten | null
-  /** started or stopped within the last weeks */
-  creatine: boolean
   /** the newest of each kind, unless it is too old */
   measured: Measured
   lastWeight: { date: string; kg: number } | null
@@ -54,13 +49,11 @@ export function energyData(
   const saidBefore = facts.said.filter(({ date }) => date < today)
   const { counted, unsaid } = countedDays(facts.eaten, saidBefore, today)
   const low = lowDays(counted, unsaid, cfg.lowDayShare, targetOn)
-  const creatine = creatineMoves(facts.creatine, today)
   const last = facts.weights.at(-1)
   return {
-    days: everyDay(seenDays(facts, counted, low, today), creatine, today),
+    days: everyDay(seenDays(facts, counted, low, today), today),
     lowDays: low.filter(({ date }) => date >= addDays(today, -ASK_DAYS)),
     eaten: lately(counted, low, today),
-    creatine: creatine.has(today),
     measured: newestMeasured(facts.tape, addDays(today, -cfg.measuredFor)),
     lastWeight: last ? { date: last.date, kg: last.weightKg } : null,
   }
@@ -92,12 +85,11 @@ function seenDays(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function everyDay(seen: Map<string, Seen>, creatine: Set<string>, today: string): ModelDay[] {
+function everyDay(seen: Map<string, Seen>, today: string): ModelDay[] {
   const [first] = [...seen.keys()].sort()
   const days: ModelDay[] = []
   if (first === undefined) return days
-  for (let date = first; date <= today; date = addDays(date, 1))
-    days.push({ date, ...seen.get(date), ...(creatine.has(date) ? { creatine: true } : {}) })
+  for (let date = first; date <= today; date = addDays(date, 1)) days.push({ date, ...seen.get(date) })
   return days
 }
 

@@ -60,6 +60,4 @@ Arrête tout complément et consulte vite si la peau ou les yeux jaunissent, si 
 
 ## Dans Portion
 
-Ces produits reçoivent la note D, ou C quand un doute subsiste. L’application dit pourquoi en une ligne, avec un lien vers cette page. Les dangereux portent un avertissement, et aucun produit noté D ne reçoit de dose conseillée.
-
-C’est toi qui décides. L’application ne cache ni n’efface ce que tu notes. Pour ce qui vaut l’achat, vois [les compléments qui marchent](wiki:supplements-that-work).
+Portion est un journal de ce que tu manges, et ne note pas les compléments. Pour ce qui vaut l’achat, vois [les compléments qui marchent](wiki:supplements-that-work).

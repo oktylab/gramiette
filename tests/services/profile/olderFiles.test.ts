@@ -8,8 +8,6 @@ import { goals } from '@/contracts/goals'
 import { profile } from '@/contracts/profile'
 import { recentSearches } from '@/contracts/recentSearches'
 import { recipes } from '@/contracts/recipes'
-import { rings } from '@/contracts/rings'
-import { stack } from '@/contracts/stack'
 import fileOf1 from '../../stubs/older/file-1.0.0.json'
 import { PHONE_1_0_0 } from '../../support/olderPhone'
 import { openApp } from '../../support/openApp'
@@ -38,21 +36,6 @@ describe('a file with the data from an earlier version', () => {
     await takeIn({ goals: older })
     const { current } = await app.ask(goals.list, {})
     expect(current).toMatchObject({ kind: 'lose', pctPerWeek: -0.5, targetKg: 58, pace: null, kgPerWeek: null })
-  })
-
-  it('that kept no past with a plan, which still can be paused from today on', async () => {
-    const older = file.userSupplements.map(({ past: _past, ...plan }) => ({
-      ...plan,
-      createdAt: '2026-12-01T12:00:00Z',
-    }))
-    await takeIn({ userSupplements: older })
-    const { items } = await app.ask(stack.list, { query: { date: DATE } })
-    const line = items.find(({ supplement }) => supplement.name === 'Zinc')
-    expect(line).toMatchObject({ schedule: { times: ['08:00'] }, active: true, past: [] })
-    await app.ask(stack.update, { params: { id: line?.id ?? '' }, body: { active: false } })
-    const { days } = await app.ask(rings.list, { query: { from: DATE, to: DATE } })
-    // the zinc of every day, and the fish oil of Mondays
-    expect(days[0]?.targets.supplements).toBe(2)
   })
 
   it('that had the AI, imports, plans and fasting', async () => {
@@ -87,7 +70,7 @@ describe('a file with the data from an earlier version', () => {
     const { meals, totals } = await app.ask(diary.day, day)
     const kinds = meals.flatMap(({ entries: eaten }) => eaten.map(({ sourceKind }) => sourceKind))
     expect(kinds.sort()).toEqual(['ai_photo', 'import', 'import', 'import', 'import', 'import'])
-    expect(totals.food.count).toBe(6)
+    expect(totals.count).toBe(6)
     const { items } = await app.ask(bodyWeights.list, { query: { from: DATE, to: DATE } })
     expect(items.map(({ weightKg }) => weightKg)).toEqual([63.4])
     // and what reads the settings and the entries has an answer

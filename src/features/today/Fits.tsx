@@ -12,7 +12,7 @@ import { whatFits } from './whatFits'
 
 interface Props {
   date: string
-  totals: DiaryDay['totals']['combined']
+  totals: DiaryDay['totals']
   targets: MacroTargets
 }
 

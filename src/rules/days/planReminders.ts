@@ -34,7 +34,6 @@ export interface ReminderState {
   settings: UserSettings
   /** days ahead are empty, but have their targets */
   day: (date: string) => DayState
-  doses: (date: string) => { name: string; time: string; taken: boolean }[]
 }
 
 interface Moment {
@@ -55,7 +54,6 @@ export function planReminders(state: ReminderState, now: Date): Reminder[] {
   return midnights
     .flatMap((midnight, i) => [
       ...(i < WATER_DAYS_AHEAD ? water(state, midnight) : []),
-      ...supplements(state, midnight),
       ...meals(state, midnight),
       ...once(state, midnight),
     ])
@@ -88,21 +86,6 @@ function water(state: ReminderState, midnight: Date): Reminder[] {
       reminders.push({ kind: 'water', ...when, drankMl, goalMl })
   }
   return reminders
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Every time of the day once, with every name due then.
-function supplements(state: ReminderState, midnight: Date): Reminder[] {
-  if (!state.settings.supplementReminders) return []
-  const date = dayOf(midnight)
-  const open = state.doses(date).filter(({ taken }) => !taken)
-  return [...Map.groupBy(open, ({ time }) => time)].map(([time, doses]) => ({
-    kind: 'supplements',
-    at: moment(state, midnight, minutesOf(time)).at,
-    date,
-    names: [...new Set(doses.map(({ name }) => name))],
-  }))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

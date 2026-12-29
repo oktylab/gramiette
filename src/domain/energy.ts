@@ -80,8 +80,6 @@ export const ADVICE_NOTES = [
   'bigDeficit',
   // the burn that comes out of the log is lower than this body can have, so the log misses food
   'logShort',
-  // started or stopped lately, which moves about a kg of water
-  'creatine',
   'fewDays',
   'fewWeighIns',
   'longDiet',

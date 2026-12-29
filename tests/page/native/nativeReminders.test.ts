@@ -4,7 +4,7 @@ import { type PhoneCall, stubPhone, type StubbedPhone } from '../../stubs/phone'
 import { stubWorker, type StubbedWorker } from '../../support/stubWorker'
 
 const PLAN = [
-  { at: '2026-10-20T08:00:00.000Z', title: 'Supplements', body: 'Creatine' },
+  { at: '2026-10-20T08:00:00.000Z', title: 'Weigh in', body: 'Before breakfast' },
   { at: '2026-10-20T20:30:00.000Z', title: 'Water', body: '750 ml of 2 l' },
 ]
 const FIRST_ID = 4_200_000
@@ -40,8 +40,8 @@ it('gives every planned one an id of our own and its exact time', async () => {
   expect(toNotifications(PLAN, true)).toEqual([
     {
       id: FIRST_ID,
-      title: 'Supplements',
-      body: 'Creatine',
+      title: 'Weigh in',
+      body: 'Before breakfast',
       schedule: { at: '2026-10-20T08:00:00.000Z', allowWhileIdle: true },
     },
     {

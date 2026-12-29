@@ -12,7 +12,6 @@ export const today = {
   'today.edit.overview': ['Overview', 'Résumé'],
   'today.edit.meals': ['Meals', 'Repas'],
   'today.edit.fits': ['What fits', 'Ce qui rentre'],
-  'today.edit.supplements': ['Supplements', 'Compléments'],
   'today.edit.drinks': ['Drinks', 'Boissons'],
   'today.edit.note': ['Day note', 'Note du jour'],
   'today.edit.calories': ['Show calories', 'Afficher les calories'],
@@ -51,7 +50,6 @@ export const today = {
   'today.added': ['Added', 'Ajouté'],
   'today.copied': ['Copied', 'Copié'],
   'today.wholeDay': ['The whole day', 'Toute la journée'],
-  'today.taken': ['{n} supplements taken', '{n} compléments pris'],
   'today.delete': ['Delete', 'Supprimer'],
   'today.duplicate': ['Duplicate', 'Dupliquer'],
   'today.meal.copyTo': ['Copy to other days', "Copier à d'autres jours"],
@@ -60,11 +58,6 @@ export const today = {
   'today.meal.saveGo': ['Save', 'Enregistrer'],
   'today.meal.name': ['Name', 'Nom'],
   'today.saved': ['Saved in your library', 'Ajouté au catalogue'],
-
-  'today.supplements': ['Supplements', 'Compléments'],
-  'today.takeAll': ['Take all', 'Tout prendre'],
-  'today.take.aria': ['Take {name}', 'Prendre {name}'],
-  'today.untake.aria': ['{name} is taken, undo', '{name} est pris, annuler'],
 
   'today.drinks': ['Drinks', 'Boissons'],
   'today.drinks.other': ['Add a drink', 'Ajouter une boisson'],

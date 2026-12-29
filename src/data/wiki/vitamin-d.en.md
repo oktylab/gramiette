@@ -54,9 +54,7 @@ Ask a doctor first if you have kidney stones, kidney disease, sarcoidosis or hig
 
 ## In Portion
 
-- The app shows the vitamin D you eat and take, against 15 µg.
+- The app shows the vitamin D of your food, against 15 µg. What you take is not in it.
 - It never says you are "low", because it cannot see the sun on your skin.
-- It adds up all your supplements and warns above 100 µg a day, whatever you eat.
-- Labels in IU are converted: 40 IU is 1 µg.
 
 See also [calcium and magnesium](wiki:calcium-and-magnesium) for bones.

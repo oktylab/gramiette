@@ -18,8 +18,6 @@ export interface ModelDay {
   low?: boolean
   /** "my life changed that day": the burn may be another one from here */
   lifeChange?: boolean
-  /** in the weeks after creatine was started or stopped */
-  creatine?: boolean
   waistCm?: number
 }
 

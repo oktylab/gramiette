@@ -4,7 +4,6 @@ import { library } from '@/features/library/messages'
 import { checkin } from '@/features/progress/checkin/messages'
 import { progress } from '@/features/progress/messages'
 import { setup } from '@/features/setup/messages'
-import { supplements } from '@/features/supplements/messages'
 import { today } from '@/features/today/messages'
 import { youBody } from '@/features/you/body/messages'
 import { youData } from '@/features/you/data/messages'
@@ -28,7 +27,6 @@ export const messages = {
   ...checkin,
   ...progress,
   ...setup,
-  ...supplements,
   ...today,
   ...youBody,
   ...youData,

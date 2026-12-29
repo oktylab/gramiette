@@ -208,7 +208,6 @@ export const common = {
     'Your body may take the rest from muscle. The figure comes from one old calculation, so it is rough.',
     "Ton corps peut prendre le reste sur le muscle. Le chiffre vient d'un seul vieux calcul, il est donc approximatif.",
   ],
-  'push.supp.title': ['Time for your supplements', "C'est l'heure de tes compléments"],
   'push.water.title': ['Time for a glass of water', "C'est l'heure d'un verre d'eau"],
   'push.log.title': ['Nothing logged today', "Rien d'enregistré aujourd'hui"],
   'push.log.body': ['Tap to add a meal', 'Touche pour ajouter un repas'],

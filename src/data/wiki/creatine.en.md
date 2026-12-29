@@ -55,6 +55,6 @@ Hair loss is a common fear. A 12-week trial in 38 men found no effect on hair or
 
 ## In Portion
 
-When you log creatine for the first time, the app expects about 1 kg of extra water over the next four weeks. It does not read that kilo as fat, and it does not cut your calories for it. It does the same when you stop.
+The app does not know when you start or stop creatine. Expect the scale to move by about 1 kg over the next four weeks. If a check-in then wants to change your calories, you can keep them as they are.
 
 The other products are sorted in [supplements that work](wiki:supplements-that-work).

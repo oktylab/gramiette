@@ -21,9 +21,6 @@ const Limit = z.union([
   z.object({ from: z.number(), perKg: z.number(), basis }),
 ])
 
-const ByAge = z.record(z.string(), z.number())
-export type ByAge = z.infer<typeof ByAge>
-
 const Table = z.object({
   male: z.array(Row).optional(),
   female: z.array(Row).optional(),
@@ -33,14 +30,9 @@ const Table = z.object({
   formula: z
     .object({ per: z.enum(['MJ', 'percent_energy']), value: z.number(), ar: z.number().optional(), basis })
     .optional(),
-  ulScope: z.enum(['total', 'added', 'added_folic_acid', 'retinol']).default('total'),
   ulKind: z.enum(LIMIT_KINDS).default('UL'),
-  // niacin (EFSA): the two forms have limits of their own
-  ulNicotinamide: ByAge.optional(),
-  ulNicotinicAcid: ByAge.optional(),
   /** the body weight EFSA uses for an age when a limit is per kg */
   referenceKg: z.array(z.object({ from: z.number(), value: z.number() })).optional(),
-  singleDose: z.object({ adult: z.number() }).optional(),
 })
 export type Table = z.infer<typeof Table>
 
@@ -56,7 +48,7 @@ const JudgeRule = z.object({
 })
 export type JudgeRule = z.infer<typeof JudgeRule>
 
-// The file also holds nutrients the app does not judge.
+// The file also holds nutrients the app does not judge, and has no upper limit that only pills can reach.
 const judged = Object.fromEntries(DRI_CODES.map((code) => [code, file.nutrients[code]]))
 
 export const REFERENCES = z
@@ -70,5 +62,3 @@ export const DEFAULT_SYSTEM = z.enum(REFERENCE_SYSTEMS).parse(file.defaults.syst
 // The energy of the EU label, for a person whose burn is not known.
 export const LABEL_KCAL = file.defaults.energyKcal
 export const JUDGING = file.defaults
-// What 1 µg of folic acid counts for in dietary folate equivalents.
-export const FOLIC_ACID_FACTOR = file.nutrients.vitamin_b9.folicAcidFactor

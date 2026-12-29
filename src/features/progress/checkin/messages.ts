@@ -96,10 +96,6 @@ export const checkin = {
     'The log may be missing food: the burn looks too low.',
     'Il manque peut-être des repas : dépense étonnamment basse.',
   ],
-  'progress.note.creatine.why': [
-    'Creatine adds water, so the scale reads higher for a while.',
-    "La créatine retient de l'eau : la balance monte un moment.",
-  ],
   'progress.note.least.why': [
     'Held at the least food a diet can have without a doctor.',
     "Limité au minimum qu'un régime peut avoir sans médecin.",

@@ -4,8 +4,8 @@
 
 **Source:** the owner's requests, and `docs/decisions/`.
 
-Portion is a nutrition diary that lives entirely on one Android phone: food, body weight, supplements, and the energy
-model that turns them into targets. There is no server, no account and no sync. The screens are a static site, the
+Portion is a nutrition diary that lives entirely on one Android phone: food, body weight, and the energy model that
+turns them into targets. There is no server, no account and no sync. The screens are a static site, the
 engine is a Web Worker with a Postgres database (PGlite) in the phone's private storage, and Capacitor makes both an
 app. It covers nutrition only: no gym, running or step tracking.
 

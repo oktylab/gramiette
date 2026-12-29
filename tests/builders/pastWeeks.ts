@@ -2,13 +2,10 @@
 import { eq } from 'drizzle-orm'
 import { addDays } from '@/domain/days'
 import type { FoodSnapshot } from '@/domain/food'
-import type { NutrientMap } from '@/domain/nutrients'
-import type { SupplementSnapshot } from '@/domain/supplements'
 import { openScope } from '@/entrypoints/api/database'
 import { bodyReadings } from '@/models/bodyReadings'
 import { diaryEntries } from '@/models/diaryEntries'
 import { profiles } from '@/models/profiles'
-import { supplementIntakes } from '@/models/supplementIntakes'
 import { ProfileService } from '@/services/profile/ProfileService'
 import { type Life, live } from './people'
 
@@ -101,35 +98,4 @@ export async function lived(userId: string, life: Life & { days: number }): Prom
   for (const [i, { weightKg }] of all.entries())
     if (weightKg !== undefined) await weighed(userId, addDays(from, i), weightKg)
   return all.at(-1)?.trueBurn ?? 0
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function tookCreatine(userId: string, date: string): Promise<void> {
-  return took(userId, date, { creatine: 5 })
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export async function took(
-  userId: string,
-  date: string,
-  nutrients: NutrientMap,
-  countsTowardTotals = true,
-): Promise<void> {
-  const snapshot: SupplementSnapshot = {
-    supplementId: '00000000-0000-4000-8000-000000000001',
-    brand: null,
-    name: 'Powder',
-    category: 'other',
-    servingQuantity: 1,
-    servingUnit: 'scoop',
-    servingWeightG: 5,
-    barcode: null,
-    source: 'user',
-    license: '',
-    ingredients: [],
-  }
-  const intake = { userId, date, servings: 1, countsTowardTotals, nutrients, snapshot }
-  await (await openScope()).db.insert(supplementIntakes).values(intake)
 }

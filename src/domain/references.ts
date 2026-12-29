@@ -6,16 +6,9 @@ export type ReferenceSystem = (typeof REFERENCE_SYSTEMS)[number]
 export const REFERENCE_BASES = ['RDA', 'PRI', 'AI', 'SAFE_ADEQUATE', 'CDRR'] as const
 export type ReferenceBasis = (typeof REFERENCE_BASES)[number]
 
-// What counts towards an upper limit: everything, supplements only, or one form of the vitamin from supplements.
-export const LIMIT_SCOPES = ['total', 'supplements', 'folic_acid', 'retinol'] as const
-export type LimitScope = (typeof LIMIT_SCOPES)[number]
-
 // A safe level stands where no upper limit could be set: the most that is known to do no harm.
 export const LIMIT_KINDS = ['UL', 'safe_level'] as const
 export type LimitKind = (typeof LIMIT_KINDS)[number]
-
-export const NIACIN_FORMS = ['nicotinamide', 'nicotinic_acid'] as const
-export type NiacinForm = (typeof NIACIN_FORMS)[number]
 
 // What can be said about an average. Collecting: fewer finished days than this nutrient needs. Low: below the average
 // requirement, margin of error included. Between: under the target, not proven short. Unknown: too few foods state it.

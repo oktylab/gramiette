@@ -79,5 +79,5 @@ The French agency has its own values too. We could not check them, so they are n
 
 - Europe is the default. You can switch to US and Canada, and the whole table changes, never one line.
 - Your age, sex, pregnancy and breastfeeding choose the row.
-- Limits that count only supplements are compared only with your supplements. Carrots or almonds never raise an alarm.
+- Limits that count only supplements are not in the app, which knows your food. Carrots or almonds never raise an alarm.
 - You can set your own target for any nutrient, for example one from your doctor.

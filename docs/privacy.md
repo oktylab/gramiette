@@ -11,7 +11,6 @@ who could look at it, the makers of the app included.
   - the picture of a product, asked of Open Food Facts wherever the product stands in a list, Today included. Its server
     sees the address of your phone and which picture was asked for, so it could tell what is in your meals. With Open
     Food Facts switched off, Today asks for no picture; lists of foods you used and a product you open still do.
-  - a supplement search, to the NIH label database.
 - **A photo** you take or choose for a food or an entry stays in the app, made small, and without the place and time
   the camera wrote into it. It is part of your backups and exports.
 - **Health Connect** stays on your phone, and has two switches, both off. One writes what a day adds up to and the

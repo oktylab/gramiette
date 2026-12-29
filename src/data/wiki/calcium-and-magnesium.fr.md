@@ -49,7 +49,7 @@ En cas de maladie rénale, ne prends ni l’un ni l’autre sans ton médecin. L
 
 - Calcium et magnésium sont jugés après 7 journées terminées.
 - Beaucoup d’étiquettes ne les indiquent pas : l’application affiche souvent « au moins » une valeur. Ce n’est pas un manque.
-- La limite du magnésium ne compte que tes compléments. Des amandes ne la déclencheront jamais.
+- Le magnésium n’affiche pas de limite, car elle ne vise que les compléments.
 - Le magnésium n’est jamais dit « bas », car l’Europe n’a pas de besoin moyen pour lui. L’application dit seulement « sous l’apport satisfaisant ».
 
 Voir aussi [vitamine D](wiki:vitamin-d).

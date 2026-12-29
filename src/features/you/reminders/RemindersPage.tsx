@@ -13,17 +13,11 @@ import { WaterReminder } from './WaterReminder'
 export function RemindersPage(): ReactElement {
   const { t, user } = useApp()
   const { state, allow, toggle, test } = usePhoneReminders()
-  const { supplementReminders, weeklySummary } = user.settings
+  const { weeklySummary } = user.settings
   return (
     <SettingsPage id="notifications">
       {state !== 'granted' && state !== 'checking' && <NotAllowed state={state} onAllow={() => void allow()} />}
       <Section>
-        <SwitchRow
-          id="supplements"
-          title={t('you.remind.supplements')}
-          checked={supplementReminders}
-          onChange={(on) => toggle(on, { supplementReminders: on })}
-        />
         <TimedReminder id="weigh" setting="weighInReminder" toggle={toggle} />
         <TimedReminder id="log" setting="logReminder" toggle={toggle} />
         <TimedReminder id="protein" setting="proteinNudge" toggle={toggle} />

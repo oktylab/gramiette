@@ -6,10 +6,7 @@ import type { Profile } from '@/models/profiles'
 import { DayRepository } from '@/repositories/days/DayRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
 import { TargetRepository } from '@/repositories/energy/TargetRepository'
-import { IntakeRepository } from '@/repositories/supplements/IntakeRepository'
-import { withDoses } from '@/rules/days/countedDays'
 import { targetsOn } from '@/rules/energy/targetsOn'
-import type { Logged } from '@/rules/nutrients/amounts'
 import { finishedDays, type Range, withRunUp } from '@/rules/nutrients/finishedDays'
 import { nutrientDays } from '@/rules/nutrients/nutrientDays'
 import { judgedFrom, nutrientItem } from '@/rules/nutrients/nutrientItem'
@@ -20,14 +17,16 @@ import { ReferencePersonService } from './ReferencePersonService'
 export class NutrientService extends Service {
   private readonly days = this.scope.use(DayRepository)
   private readonly diary = this.scope.use(DiaryStatisticsRepository)
-  private readonly intakes = this.scope.use(IntakeRepository)
   private readonly people = this.scope.use(ReferencePersonService)
   private readonly targets = this.scope.use(TargetRepository)
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async history(user: Profile, code: DriCode, range: Range, today: string): Promise<NutrientHistory> {
-    const [logged, finished] = await Promise.all([this.logged(user.id, range), this.finished(user, range, today)])
+    const [logged, finished] = await Promise.all([
+      this.diary.light(user.id, range.from, range.to),
+      this.finished(user, range, today),
+    ])
     return {
       code,
       unit: unitOf(code),
@@ -43,10 +42,10 @@ export class NutrientService extends Service {
     const judged = { from: starts.reduce((a, b) => (a < b ? a : b)), to }
     const [{ standard, missing }, logged, finished] = await Promise.all([
       this.people.on(user, to),
-      this.logged(user.id, judged),
+      this.diary.light(user.id, judged.from, judged.to),
       this.finished(user, judged, today),
     ])
-    const loggedDays = new Set(logged.foods.filter(({ date }) => date >= from).map(({ date }) => date))
+    const loggedDays = new Set(logged.filter(({ date }) => date >= from).map(({ date }) => date))
     const finishedInRange = new Set([...finished].filter((date) => date >= from))
     // no finished day in the range: the days there are, still better than an empty screen
     const shown = finishedInRange.size ? finishedInRange : loggedDays
@@ -71,25 +70,13 @@ export class NutrientService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async finished(user: Profile, range: Range, today: string): Promise<Set<string>> {
     const { from, to } = withRunUp(range)
-    const [food, doses, said, targets] = await Promise.all([
+    const [eaten, said, targets] = await Promise.all([
       this.diary.energyByDay(user.id, from, to),
-      this.intakes.energyByDay(user.id, from, to),
       this.days.list(user.id, from, to),
       this.targets.list(user.id),
     ])
     const { lowDayShare } = energyConfig(user.settings.energyModel)
     const targetOn = (date: string): number | undefined => targetsOn(targets, date)?.energy
-    const eaten = withDoses(food, doses)
     return finishedDays({ eaten, said }, { from: range.from, today }, lowDayShare, targetOn)
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async logged(userId: string, { from, to }: Range): Promise<Logged> {
-    const [foods, intakes] = await Promise.all([
-      this.diary.light(userId, from, to),
-      this.intakes.list(userId, from, to),
-    ])
-    return { foods, doses: intakes.filter(({ countsTowardTotals }) => countsTowardTotals) }
   }
 }

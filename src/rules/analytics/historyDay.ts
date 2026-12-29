@@ -12,12 +12,6 @@ export interface HistoryEntry extends Drink {
   estimated: boolean
 }
 
-export interface HistoryDose {
-  date: string
-  countsTowardTotals: boolean
-  nutrients: NutrientMap
-}
-
 export interface HistoryDay {
   date: string
   logged: boolean
@@ -26,7 +20,6 @@ export interface HistoryDay {
   water: number
   food: NutrientMap
   mealProtein: number[]
-  supplements: NutrientMap
   partial: NutrientCode[]
   incomplete: boolean
   estimatedShare: number
@@ -56,16 +49,8 @@ export const TRACKED: NutrientCode[] = [
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function historyDay(
-  date: string,
-  entries: HistoryEntry[],
-  doses: HistoryDose[],
-  targets: MacroTargets | null,
-): HistoryDay {
+export function historyDay(date: string, entries: HistoryEntry[], targets: MacroTargets | null): HistoryDay {
   const food = sumNutrients(entries)
-  const taken = sumNutrients(
-    doses.filter(({ countsTowardTotals }) => countsTowardTotals).map(({ nutrients }) => ({ nutrients })),
-  )
   const logged = entries.length > 0
   const partial = NUTRIENT_CODES.filter((code) => TRACKED.includes(code) && food.flags[code] === 'partial')
   const meals = entries.filter(({ mealSlot }) => mealSlot !== DRINKS_SLOT).map(({ mealSlot }) => mealSlot)
@@ -77,7 +62,6 @@ export function historyDay(
     water: Math.round(sum(entries.map(waterMl))),
     food: tracked(food.totals),
     mealProtein: proteinByMeal(entries),
-    supplements: tracked(taken.totals),
     partial,
     incomplete: logged && (food.totals.energy === undefined || partial.includes('energy')),
     estimatedShare: logged ? entries.filter(({ estimated }) => estimated).length / entries.length : 0,

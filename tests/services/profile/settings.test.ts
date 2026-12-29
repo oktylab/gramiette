@@ -20,7 +20,6 @@ const OTHER: { [Key in keyof UserSettings]: UserSettings[Key] } = {
   nutrientSystem: 'dri',
   nutrientRefs: { iron: 20 },
   waterReminders: { enabled: true, from: '08:00', to: '20:00', everyMin: 60 },
-  supplementReminders: true,
   logReminder: { enabled: true, time: '21:00' },
   mealReminders: { lunch: { enabled: true, time: '12:00' } },
   weighInReminder: { enabled: true, time: '06:30' },
