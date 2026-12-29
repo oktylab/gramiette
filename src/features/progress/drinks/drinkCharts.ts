@@ -1,6 +1,6 @@
 import { VOLUME_UNITS } from '@/domain/units'
 import type { AmountDay } from '@/features/progress/amountColumns'
-import type { HistoryDay } from '@/features/progress/useHistory'
+import type { HistoryDay } from '@/features/progress/data/useHistory'
 
 type DrinkId = 'water' | 'caffeine' | 'alcohol'
 

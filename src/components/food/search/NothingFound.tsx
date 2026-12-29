@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Empty } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 
-export function NothingFound({ words, children }: { words: string; children: ReactNode }): ReactNode {
+export function NothingFound({ words, children }: { words: string; children: ReactNode }): ReactElement {
   const { t } = useApp()
   return (
     <Empty

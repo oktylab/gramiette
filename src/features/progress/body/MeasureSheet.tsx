@@ -1,14 +1,15 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { PastDayPill } from '@/components/body/PastDayPill'
-import { Fold, NumberField, Sheet, SheetFoot } from '@/components/ui'
+import { Fold, Sheet, SheetFoot } from '@/components/ui'
 import { readings } from '@/contracts/readings'
 import { MEASURE_KINDS, type MeasureKind } from '@/domain/body'
-import type { Measurements } from '@/features/progress/useMeasurements'
+import type { Measurements } from '@/features/progress/data/useMeasurements'
 import { ask, invalidate } from '@/page/api/ask'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
+import { MeasureField, type MeasureFieldProps } from './MeasureField'
 
 interface MeasureSheetProps {
   measured: Measurements
@@ -16,7 +17,7 @@ interface MeasureSheetProps {
 }
 
 export function MeasureSheet({ measured, onClose }: MeasureSheetProps): ReactElement {
-  const { t, fmt } = useApp()
+  const { t } = useApp()
   const { saving, save } = useSave()
   const [date, setDate] = useState(localISO())
   const [typed, setTyped] = useState<Partial<Record<MeasureKind, number | null>>>({})
@@ -37,22 +38,12 @@ export function MeasureSheet({ measured, onClose }: MeasureSheetProps): ReactEle
     onClose()
   }
 
-  const field = (kind: MeasureKind): ReactElement => {
-    const last = measured.latest(kind)
-    const name = t(`progress.kind.${kind}`)
-    return (
-      <div key={kind} className="flex min-h-[56px] items-center justify-between gap-3">
-        <span className="min-w-0">{name}</span>
-        <NumberField
-          label={name}
-          unit={measured.unit(kind)}
-          value={typed[kind] ?? null}
-          placeholder={last && fmt.num(measured.toShown(kind, last.value), 1)}
-          onChange={(value) => setTyped({ ...typed, [kind]: value })}
-        />
-      </div>
-    )
-  }
+  const fieldOf = (kind: MeasureKind): MeasureFieldProps => ({
+    kind,
+    measured,
+    value: typed[kind] ?? null,
+    onChange: (value) => setTyped({ ...typed, [kind]: value }),
+  })
   const isEmpty = !Object.values(typed).some(Boolean)
   return (
     <Sheet
@@ -61,11 +52,17 @@ export function MeasureSheet({ measured, onClose }: MeasureSheetProps): ReactEle
       title={t('progress.measure')}
       action={<PastDayPill day={date} label={t('common.date')} onChange={setDate} />}
     >
-      {first.map(field)}
+      {first.map((kind) => (
+        <MeasureField key={kind} {...fieldOf(kind)} />
+      ))}
       {rest.length > 0 && (
         <div className="mt-3">
           <Fold title={t('progress.morePlaces')}>
-            <div className="px-[18px] pb-2">{rest.map(field)}</div>
+            <div className="px-[18px] pb-2">
+              {rest.map((kind) => (
+                <MeasureField key={kind} {...fieldOf(kind)} />
+              ))}
+            </div>
           </Fold>
         </div>
       )}

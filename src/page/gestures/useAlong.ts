@@ -1,7 +1,6 @@
 import { type PointerEvent, useRef } from 'react'
 import { capturePointer } from './capturePointer'
-
-const SLOP_PX = 6
+import { SLOP_PX } from './useAlong.const'
 
 type Handler = (event: PointerEvent<HTMLElement>) => void
 

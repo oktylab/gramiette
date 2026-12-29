@@ -6,7 +6,7 @@ import {
   MercatorCoordinate,
 } from 'maplibre-gl'
 import { MAP_INK, MAP_LIGHT, MAP_ZOOM, SUN } from '@/config/map'
-import { reducedMotion } from '@/page/app/LessMotion'
+import { reducedMotion } from '@/page/app/look/LessMotion'
 import { type Body, HouseStock, type Ready } from './HouseStock'
 import { houseInks } from './houseInks'
 import { FOOT_FRAGMENT, FOOT_VERTEX, HOUSE_FRAGMENT, HOUSE_VERTEX } from './houseShaders'

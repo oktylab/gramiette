@@ -10,7 +10,9 @@ import { ROOT } from '../root.mjs'
 
 const FEATURES = readdirSync(path.join(ROOT, 'src/features'))
 // Where a colour has to be written out: the browser's own bar, and the logo.
-const PAINTED = ['src/app/layout.tsx', 'src/components/**/Logo.tsx']
+const PAINTED = ['src/app/layout.tsx', 'src/components/**/Mark.tsx']
+// being rebuilt; the list goes once they are done
+const LATER = ['src/features/activity/**', 'src/features/progress/calendar/**']
 const SCREENS = ['src/{app,features,components}/**/*.tsx']
 
 const CLASSES = {
@@ -48,6 +50,7 @@ export default [
   { files: ['{src,tests}/**/*.{ts,tsx}', 'tooling/**/*.{ts,mjs}'], rules: { 'own/separators': 'error' } },
   { files: ['src/services/**/*.ts'], rules: { 'own/transaction-scope': 'error' } },
   { files: SCREENS, rules: { 'own/written-text': 'error' } },
+  { files: ['src/{app,components,features,page}/**/*.{ts,tsx}'], ignores: LATER, rules: { 'own/one-thing': 'error' } },
   // a sum is read as people type it, with any dash for a minus
   { files: ['src/**/*.{ts,tsx}'], ignores: ['src/rules/sum.ts'], rules: { 'own/no-dash': 'error' } },
   { files: ['src/app/**/page.tsx'], rules: { 'max-lines': ['error', { max: 15 }] } },

@@ -7,7 +7,7 @@ import {
   type SheetFood,
   sheetFoodFromRecipe,
 } from '@/components/food'
-import { withLast } from '@/features/food/sheet/withLast'
+import { withLast } from '@/features/food/sheet/amount/withLast'
 import { useApp } from '@/page/app/useApp'
 
 interface Opened {

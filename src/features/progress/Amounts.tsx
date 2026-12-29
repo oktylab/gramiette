@@ -26,7 +26,7 @@ export function Amounts({ label, days, unit, goal, isLimit, height = 150 }: Amou
       columns={columns}
       goal={goal ? { value: goal, name: t(isLimit ? 'progress.limit' : 'progress.target') } : null}
       format={(value) => nutrientAmount(value, unit, fmt)}
-      axis={(value) => fmt.num(value, value < 10 ? 1 : 0)}
+      axis={fmt.amount}
       readout={(i) => {
         const column = columns[i]
         return column?.text ? { when: column.name, rows: [{ value: column.text }] } : null

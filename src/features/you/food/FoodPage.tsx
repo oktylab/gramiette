@@ -5,7 +5,7 @@ import { sourcesOn } from '@/config/foodSources'
 import { APP_SETTINGS } from '@/config/settings/app'
 import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { countriesIn } from './countriesIn'
 import { GlassRow } from './GlassRow'
 

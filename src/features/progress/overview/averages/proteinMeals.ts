@@ -1,4 +1,4 @@
-import type { HistoryDay } from '@/features/progress/useHistory'
+import type { HistoryDay } from '@/features/progress/data/useHistory'
 import { proteinFeedings } from '@/rules/energy/training'
 
 // kcal. Below this a day was hardly written down, whatever it says.

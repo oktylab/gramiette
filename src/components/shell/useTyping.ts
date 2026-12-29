@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
-import { isTextField } from '@/page/app/textField'
-
-// The next field has the focus by then.
-const NEXT_FIELD_MS = 60
+import { isTextField } from '@/page/app/keyboard/textField'
+import { NEXT_FIELD_MS } from './useTyping.const'
 
 // Whether a text field of a touch screen has the focus, so that the keyboard is there or on its way.
 export function useTyping(): boolean {

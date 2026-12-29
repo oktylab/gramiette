@@ -1,5 +1,5 @@
 'use client'
-import { type ReactNode, useState } from 'react'
+import { type ReactElement, useState } from 'react'
 import { SearchField } from '@/components/food'
 import { Empty, Header, Section, Skeleton } from '@/components/ui'
 import { useWiki } from '@/components/wiki/useWiki'
@@ -9,7 +9,7 @@ import { PageRow } from './PageRow'
 import { Subjects } from './Subjects'
 
 // Every article by subject, and a search through their text.
-export function WikiScreen(): ReactNode {
+export function WikiScreen(): ReactElement {
   const { t } = useApp()
   const wiki = useWiki()
   const [words, setWords] = useState('')

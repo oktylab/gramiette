@@ -1,5 +1,5 @@
 import type { MapInk } from '@/config/map'
-import { reducedMotion } from '@/page/app/LessMotion'
+import { reducedMotion } from '@/page/app/look/LessMotion'
 
 export const WAY = { width: 5, halo: 9, gap: 3, dash: [3, 7] }
 // One soft blink of what is not sure yet, and how faint it gets.

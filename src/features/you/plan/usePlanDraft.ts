@@ -5,10 +5,11 @@ import { NO_OWN_PACE } from '@/domain/goals'
 import type { MacroTargets, OwnTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
 import type { TargetBody } from '@/rules/energy/targets'
-import { type GoalPlan, planGoal, type PlanNow } from './goalPlan'
-import { automaticOf, isSameOwn, numbersOf, type OwnTarget, typedIn, withoutKcal } from './planNumbers'
-import { MAIN_TARGETS, MORE_TARGETS, type TargetField } from './targetFields'
-import { type GoalDraftForm, useGoalDraft } from './useGoalDraft'
+import { type GoalPlan, planGoal, type PlanNow } from './goal/goalPlan'
+import { automaticOf, isSameOwn, numbersOf, type OwnTarget, typedIn, withoutKcal } from './numbers/planNumbers'
+import type { TargetField } from './numbers/targetFields'
+import { type GoalDraftForm, useGoalDraft } from './goal/useGoalDraft'
+import { isSamePlan } from './isSamePlan'
 
 export interface PlanDraft extends Pick<PlanNow, 'own'> {
   goal: GoalDraftForm
@@ -24,8 +25,6 @@ export interface PlanDraft extends Pick<PlanNow, 'own'> {
   setOther: (field: TargetField, value: number | undefined) => void
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The whole page: the goal, and the daily numbers with what was typed over them.
 export function usePlanDraft(state: ReadyEnergy, body: TargetBody, isTypedRow: boolean): PlanDraft {
   const { user } = useApp()
@@ -57,7 +56,7 @@ export function usePlanDraft(state: ReadyEnergy, body: TargetBody, isTypedRow: b
     own,
     plan,
     numbers,
-    isChanged: !state.goal || !plan.saved || !isSameOwn(own, was) || !isSame(numbers, state.current),
+    isChanged: !state.goal || !plan.saved || !isSameOwn(own, was) || !isSamePlan(numbers, state.current),
     isTyped: (field) => (field === 'energy' ? typeof kcalPerDay === 'number' || isTypedDay : own[field] !== undefined),
     automatic: (field) =>
       field === 'energy'
@@ -66,10 +65,4 @@ export function usePlanDraft(state: ReadyEnergy, body: TargetBody, isTypedRow: b
     type,
     setOther: (field, value) => setOthers({ ...others, [field]: value }),
   }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function isSame(numbers: MacroTargets, current: MacroTargets | null): boolean {
-  return [...MAIN_TARGETS, ...MORE_TARGETS].every((field) => numbers[field] === current?.[field])
 }

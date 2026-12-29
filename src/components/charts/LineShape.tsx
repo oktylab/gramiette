@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
-import type { Geometry } from './geometry'
+import type { ReactElement } from 'react'
+import type { Geometry } from './plot/geometry'
 import { linePath, type Values } from './paths'
+import { DOT_PX } from './LineShape.const'
 
 export interface Line {
   values: Values
@@ -10,10 +11,8 @@ export interface Line {
   isAhead?: boolean
 }
 
-const DOT_PX = 4
-
 // A single value makes no line, so it is a dot.
-export function LineShape({ line: { values, color, isAhead }, g }: { line: Line; g: Geometry }): ReactNode {
+export function LineShape({ line: { values, color, isAhead }, g }: { line: Line; g: Geometry }): ReactElement {
   const known = values.flatMap((value, i) => (value === null ? [] : [{ value, i }]))
   const [only] = known
   if (only && known.length === 1) {

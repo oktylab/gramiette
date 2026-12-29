@@ -5,7 +5,7 @@ import { foodRef } from '@/features/food/lines/lineCall'
 import { useLogTo } from '@/features/food/useLogTo'
 import { ask, invalidate } from '@/page/api/ask'
 import { useSave } from '@/page/api/useSave'
-import { type FoodAmount, useFoodAmount } from './useFoodAmount'
+import { type FoodAmount, useFoodAmount } from './amount/useFoodAmount'
 import { tidyName } from '@/page/format/foodName'
 
 interface Asked {

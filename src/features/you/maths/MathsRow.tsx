@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { SettingRow } from '@/components/settings/SettingRow'
+import { SettingRow } from '@/features/you/setting/SettingRow'
 import { ENERGY, type EnergySettings } from '@/config/settings/energy'
 import { goals } from '@/contracts/goals'
 import { useEnergyToday } from '@/features/you/useEnergyToday'

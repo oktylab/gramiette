@@ -4,7 +4,7 @@ import { ErrorBox, Skeleton } from '@/components/ui'
 import { readings } from '@/contracts/readings'
 import { goals } from '@/contracts/goals'
 import { addDays } from '@/domain/days'
-import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
+import { useReadyEnergy } from '@/features/progress/data/useReadyEnergy'
 import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
@@ -12,9 +12,7 @@ import type { Span } from '@/features/progress/range/range'
 import { FirstWeightCard } from './FirstWeightCard'
 import type { WeightFacts } from './weightChart'
 import { WeightHistoryCard } from './WeightHistoryCard'
-
-// The model never looks further back.
-const DAYS_BACK = 730
+import { WEIGHTS_DAYS_BACK } from '@/config/body'
 
 interface WeightCardProps {
   days: Span
@@ -26,7 +24,7 @@ export function WeightCard({ days, showsGoal }: WeightCardProps): ReactElement {
   const { t } = useApp()
   const today = localISO()
   const { data, error, reload } = useAnswer(readings.list, {
-    query: { from: addDays(today, -DAYS_BACK), to: today, kind: 'weight' },
+    query: { from: addDays(today, -WEIGHTS_DAYS_BACK), to: today, kind: 'weight' },
   })
   const energy = useReadyEnergy()
   const goal = useAnswer(goals.list, {}).data?.current ?? null

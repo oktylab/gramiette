@@ -1,6 +1,6 @@
 import { useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
-import { setAddress } from '@/page/gestures/address'
+import { setAddress } from '@/page/gestures/pages/address'
 import type { Open } from './opened'
 
 // The search in the settings leads here: /?edit=cards.

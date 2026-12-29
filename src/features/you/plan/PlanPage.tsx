@@ -7,7 +7,7 @@ import { useTargetsToday } from '@/features/you/useTargetsToday'
 import { useApp } from '@/page/app/useApp'
 import { targetBody } from '@/rules/energy/targetBody'
 import { targetRowOn } from '@/rules/energy/targetsOn'
-import { NumbersByHand } from './NumbersByHand'
+import { NumbersByHand } from './numbers/NumbersByHand'
 import { PlanForm } from './PlanForm'
 
 // Where the person wants to go, what that asks for a day, and what the check-in says of it.

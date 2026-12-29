@@ -1,4 +1,4 @@
-import { MACROS } from '@/components/food/macros'
+import { MACROS } from '@/components/food/item/macros'
 import type { CalendarMetric } from './measures'
 
 // The three macros have a colour of their own, everything else is ink.

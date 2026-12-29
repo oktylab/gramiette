@@ -1,10 +1,11 @@
 'use client'
 import Link from 'next/link'
 import type { ReactElement, Ref } from 'react'
-import { type FoodSearch, SearchField, SearchFilters, type Where } from '@/components/food'
+import { type FoodSearch, SearchField, type Where } from '@/components/food'
 import { Icon } from '@/components/ui'
 import { whereQuery } from '@/features/food/whereQuery'
 import { useApp } from '@/page/app/useApp'
+import { SearchFilters } from './filter/SearchFilters'
 
 interface AddFieldProps {
   at: Where

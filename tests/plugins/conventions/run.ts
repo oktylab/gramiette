@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import * as clientEdge from './clientEdge'
 import * as docs from './docs'
 import * as expected from './expected'
+import * as folders from './folders'
 import * as helpers from './helpers'
 import * as kinds from './kinds'
 import * as layout from './layout'
@@ -20,6 +21,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const CONVENTIONS: Record<string, { problems: (root: string) => string[] }> = {
   'AGENTS.md and docs/': docs,
   'What layouts and pages import': clientEdge,
+  'Folders of screens': folders,
   'src/models/migrations/': migrations,
   'NOTICE.md and the origin of code': origins,
   'tests/': suite,

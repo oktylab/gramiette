@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { useDebounced } from '@/page/app/useDebounced'
-
-const TYPING_MS = 180
-export const FEWEST_LETTERS = 2
+import { FEWEST_LETTERS, TYPING_MS } from './useSearchWords.const'
 
 interface SearchWords {
   /** the field as it stands */

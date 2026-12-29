@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { openThings } from '@/page/gestures/openThings'
-
-const STEPS = ['language', 'body', 'activity', 'goal', 'result'] as const
+import { openThings } from '@/page/gestures/pages/openThings'
+import { STEPS } from './useSteps.const'
 
 export type Step = (typeof STEPS)[number]
 

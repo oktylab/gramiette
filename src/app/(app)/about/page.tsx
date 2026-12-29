@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { SettingsScreen } from '@/features/you/SettingsScreen'
 
-export default function Page(): ReactNode {
+export default function Page(): ReactElement {
   return <SettingsScreen page="help" />
 }

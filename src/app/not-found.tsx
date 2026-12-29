@@ -1,9 +1,9 @@
 'use client'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { useBrowserT } from '@/page/app/useBrowserT'
 
-export default function NotFound(): ReactNode {
+export default function NotFound(): ReactElement {
   const t = useBrowserT()
   return (
     <main className="app">

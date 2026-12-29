@@ -1,6 +1,6 @@
 import { toast, undoAction } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { usualStarts } from '@/rules/meals/mealTimes'
 import { type MealSlot, type MealSlots, movedMeal, withMeal } from './mealSlots'
 

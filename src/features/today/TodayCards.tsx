@@ -3,16 +3,16 @@ import type { TodayCard } from '@/config/todayLayout'
 import { useApp } from '@/page/app/useApp'
 import { useWide } from '@/page/app/useWide'
 import { columnsOf } from './columnsOf'
-import { DayActivities } from './DayActivities'
-import { DayNote } from './DayNote'
-import { Drinks } from './Drinks'
-import { Fits } from './Fits'
-import { Meals } from './Meals'
+import { DayActivities } from './day/DayActivities'
+import { DayNote } from './day/DayNote'
+import { Drinks } from './water/Drinks'
+import { Fits } from './fits/Fits'
+import { Meals } from './meals/Meals'
 import type { Open } from './opened'
-import { OverviewCard } from './OverviewCard'
-import type { ShownDay } from './useDay'
+import { OverviewCard } from './overview/OverviewCard'
+import type { ShownDay } from './data/useDay'
 
-interface Props {
+interface TodayCardsProps {
   date: string
   today: string
   shown: ShownDay
@@ -22,7 +22,7 @@ interface Props {
   days: ReactNode
 }
 
-export function TodayCards({ date, today, shown, onGo, onOpen, days }: Props): ReactElement {
+export function TodayCards({ date, today, shown, onGo, onOpen, days }: TodayCardsProps): ReactElement {
   const { user } = useApp()
   const columns = columnsOf(user.settings.today, useWide())
   const { day, goals, error } = shown

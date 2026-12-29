@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
 import { NumberField } from '@/components/ui'
 import { RESTING_KCAL } from '@/config/body'
-import { NumberFieldRow } from '@/features/you/NumberFieldRow'
+import { NumberFieldRow } from '@/features/you/setting/NumberFieldRow'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 
 // Measured in a lab. Stored in kcal, typed in the person's unit.
 export function RestingEnergy(): ReactElement {

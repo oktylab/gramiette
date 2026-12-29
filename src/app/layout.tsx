@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import type { ReactNode } from 'react'
-import { BootGate } from '@/components/shell/BootGate'
-import { DisplayBoot } from '@/components/shell/DisplayBoot'
+import type { ReactElement, ReactNode } from 'react'
+import { BootGate } from '@/components/shell/boot/BootGate'
+import { DisplayBoot } from '@/components/shell/boot/DisplayBoot'
 import { APP } from '@/config/app'
-import { BOOT_CSS, BOOT_MARKUP } from '@/page/app/bootScreen'
-import { BOOT_SCRIPT } from '@/page/app/bootScript'
+import { BOOT_CSS, BOOT_MARKUP } from '@/page/app/start/bootScreen'
+import { BOOT_SCRIPT } from '@/page/app/start/bootScript'
 import './globals.css'
-
-// The ground of the page, which a browser also shows around it
-const GROUND = { light: '#f4f4f5', dark: '#000000' }
+import { GROUND } from './layout.const'
 
 export const metadata: Metadata = {
   applicationName: APP.name,
@@ -29,7 +27,7 @@ export const viewport: Viewport = {
 
 // Around every page. The script in the head sets theme, text size and motion before anything is drawn, and changes
 // <html> by that, which React must not undo. The boot screen covers the page until the engine answers.
-export default function RootLayout({ children }: { children: ReactNode }): ReactNode {
+export default function RootLayout({ children }: { children: ReactNode }): ReactElement {
   return (
     <html suppressHydrationWarning lang="en">
       <head>

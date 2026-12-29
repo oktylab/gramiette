@@ -4,12 +4,10 @@ import { LineChart } from '@/components/charts'
 import type { MeasureKind } from '@/domain/body'
 import { addDays, eachDate } from '@/domain/days'
 import { along } from '@/features/progress/along'
-import type { Measurements } from '@/features/progress/useMeasurements'
+import type { Measurements } from '@/features/progress/data/useMeasurements'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
-
-const MOST_DOTS = 30
-const DAYS = 30
+import { DAYS, MOST_DOTS } from './KindChart.const'
 
 interface KindChartProps {
   kind: MeasureKind

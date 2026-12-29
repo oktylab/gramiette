@@ -3,7 +3,7 @@ import { Bar } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import type { Eaten } from './useEatenOf'
 
-interface Props extends Eaten {
+interface WeekDayProps extends Eaten {
   date: string
   /** its place in the line */
   i: number
@@ -12,7 +12,7 @@ interface Props extends Eaten {
   onPick: (date: string) => void
 }
 
-export function WeekDay({ date, i, isShown, isToday = false, eaten, goal, onPick }: Props): ReactElement {
+export function WeekDay({ date, i, isShown, isToday = false, eaten, goal, onPick }: WeekDayProps): ReactElement {
   const { t, fmt } = useApp()
   const isFirstOfMonth = date.endsWith('-01')
   const name = isToday

@@ -5,9 +5,9 @@ import { sources } from '@/contracts/sources'
 import { ask, invalidate } from '@/page/api/ask'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 
-interface FoodSources {
+export interface FoodSources {
   isOn: (source: SourceInfo) => boolean
   turn: (source: SourceInfo, on: boolean) => Promise<void>
 }

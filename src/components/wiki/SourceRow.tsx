@@ -1,15 +1,15 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { Row } from '@/components/ui'
 import type { WikiRef } from '@/contracts/wiki'
 
-interface Props {
+interface SourceRowProps {
   source: WikiRef
   /** its number on the page that cites it */
   number?: number
   onOpen: (source: WikiRef) => void
 }
 
-export function SourceRow({ source, number, onOpen }: Props): ReactNode {
+export function SourceRow({ source, number, onOpen }: SourceRowProps): ReactElement {
   const [firstAuthor] = source.authors.split(',')
   const about = `${firstAuthor}, ${source.year}`
   return (

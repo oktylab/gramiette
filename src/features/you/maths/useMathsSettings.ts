@@ -1,6 +1,6 @@
 import { ENERGY, type EnergyConfig, energyConfig, type EnergySettings } from '@/config/settings/energy'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 
 interface MathsSettings {
   values: EnergyConfig

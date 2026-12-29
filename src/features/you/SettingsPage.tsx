@@ -2,10 +2,9 @@
 import { type ReactElement, type ReactNode, useEffect, useRef } from 'react'
 import { Header } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { pageHistory } from '@/page/gestures/PageHistory'
+import { pageHistory } from '@/page/gestures/pages/PageHistory'
 import { pageHref, type PageId, PAGES } from './addresses'
-
-const MARKED_MS = 1600
+import { MARKED_MS } from './SettingsPage.const'
 
 // An address with a # goes to that row and marks it for a moment. A step back does not: it lands where the page was left.
 export function SettingsPage({ id, children }: { id: PageId; children: ReactNode }): ReactElement {

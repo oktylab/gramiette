@@ -1,6 +1,6 @@
 import { phoneStorage } from '@/page/storage/phoneStorage'
-import { autoBackupAvailable, runAutoBackup, setBackupEvery } from './autoBackup'
-import { disableHealthRead, syncReadings } from './healthRead'
+import { autoBackupAvailable, runAutoBackup, setBackupEvery } from './files/autoBackup'
+import { disableHealthRead, syncReadings } from './health/healthRead'
 import { isNativeApp } from './native'
 
 // The first screens come first.

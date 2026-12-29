@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import type { History } from '@/contracts/history'
-import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
+import { useReadyEnergy } from '@/features/progress/data/useReadyEnergy'
 import { useApp } from '@/page/app/useApp'
 import { ProteinMealsFact } from './ProteinMealsFact'
 import { proteinMeals } from './proteinMeals'

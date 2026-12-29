@@ -1,4 +1,4 @@
-import type { Browser } from '@/page/app/textSize'
+import type { Browser } from '@/page/app/look/textSize'
 
 const APPLE_BODY = '-apple-system-body'
 

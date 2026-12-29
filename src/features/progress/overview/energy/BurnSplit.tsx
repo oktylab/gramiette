@@ -3,8 +3,7 @@ import type { ReadyEnergy } from '@/contracts/energy'
 import { useApp } from '@/page/app/useApp'
 import { burnParts } from '@/rules/energy/burnParts'
 import { round10 } from '@/rules/energy/propose'
-
-const PARTS = ['resting', 'activities', 'day'] as const
+import { PARTS } from './BurnSplit.const'
 
 // Where a day's burn goes, once activities were recorded.
 export function BurnSplit({ energy }: { energy: ReadyEnergy }): ReactElement | null {

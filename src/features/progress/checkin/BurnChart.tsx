@@ -4,10 +4,7 @@ import { LineChart } from '@/components/charts'
 import type { EnergyDay } from '@/contracts/energy'
 import { useApp } from '@/page/app/useApp'
 import { round10 } from '@/rules/energy/propose'
-
-const DAYS = 90
-// kcal. A calm month does not look like a storm.
-const LEAST_HEIGHT = 300
+import { DAYS, LEAST_HEIGHT } from './BurnChart.const'
 
 interface BurnChartProps {
   points: EnergyDay[]

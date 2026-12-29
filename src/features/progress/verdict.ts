@@ -4,7 +4,7 @@ import type { Verdict } from '@/domain/energy'
 import type { T } from '@/i18n'
 import type { User } from '@/contracts/profile'
 import type { Fmt } from '@/page/format/format'
-import { isAnsweredToday } from './checkInDays'
+import { isAnsweredToday } from './data/checkInDays'
 
 // kg a week
 const HOLDS = 0.05

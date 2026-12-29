@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { DRI_CODES } from '@/domain/nutrients'
-import { NutrientScreen } from '@/features/progress/nutrients/NutrientScreen'
+import { NutrientScreen } from '@/features/progress/nutrients/detail/NutrientScreen'
 
 interface Code {
   code: string

@@ -6,16 +6,10 @@ import { weekdaysFrom } from '@/domain/days'
 import { LOCALES } from '@/i18n'
 import { isLocale } from '@/i18n/locales'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { cap } from '@/page/format/cap'
 import { dayName } from '@/page/format/dayName'
-
-const UNITS = ['metric', 'imperial'] as const
-const ENERGY_UNITS = [
-  { value: 'kcal', label: 'kcal' },
-  { value: 'kj', label: 'kJ' },
-] as const
-const DAY_STARTS = [0, 1, 2, 3, 4, 5, 6]
+import { DAY_STARTS, ENERGY_UNITS, UNITS } from './LanguageAndUnits.const'
 
 export function LanguageAndUnits(): ReactElement {
   const { t, fmt, user } = useApp()

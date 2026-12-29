@@ -4,15 +4,13 @@ import { energyConfig } from '@/config/settings/energy'
 import { days } from '@/contracts/days'
 import { addDays, DAYS_A_WEEK } from '@/domain/days'
 import { lastDays } from '@/features/progress/range/range'
-import { useHistory } from '@/features/progress/useHistory'
+import { useHistory } from '@/features/progress/data/useHistory'
 import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import { weekBalance } from '@/rules/energy/weekBalance'
 import { round10 } from '@/rules/energy/propose'
-
-// kcal over the whole week: closer than this to the target is on it.
-const ON_TARGET = 50
+import { ON_TARGET } from './WeekFact.const'
 
 // Each day against its own target: a training day has another one than a rest day.
 export function WeekFact(): ReactElement | null {

@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
 import { ACCENT_IDS, type AccentId, accentId, ACCENTS } from '@/config/accent'
-import { applyAccent } from '@/page/app/appearance'
+import { applyAccent } from '@/page/app/look/appearance'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 
 export function AccentChips(): ReactElement {
   const { t, user } = useApp()

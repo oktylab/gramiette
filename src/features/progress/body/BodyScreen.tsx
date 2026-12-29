@@ -2,7 +2,7 @@
 import { type ReactElement, useState } from 'react'
 import { ErrorBox, Header, Skeleton } from '@/components/ui'
 import type { MeasureKind } from '@/domain/body'
-import { useMeasurements } from '@/features/progress/useMeasurements'
+import { useMeasurements } from '@/features/progress/data/useMeasurements'
 import { useApp } from '@/page/app/useApp'
 import { useWide } from '@/page/app/useWide'
 import { KindSheet } from './KindSheet'

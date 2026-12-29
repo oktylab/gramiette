@@ -2,8 +2,8 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { type LogCall, logCalls, type Where } from '@/components/food'
 import { useApp } from '@/page/app/useApp'
-import { goHome } from '@/page/gestures/goHome'
-import { isTask } from '@/page/gestures/tabs'
+import { goHome } from '@/page/gestures/pages/goHome'
+import { isTask } from '@/page/gestures/pages/tabs'
 import { mealName } from '@/page/format/mealName'
 
 interface LogTo {

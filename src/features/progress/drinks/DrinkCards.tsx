@@ -2,7 +2,7 @@
 import type { ReactElement } from 'react'
 import { ErrorBox, Skeleton } from '@/components/ui'
 import type { Span } from '@/features/progress/range/range'
-import { useHistory } from '@/features/progress/useHistory'
+import { useHistory } from '@/features/progress/data/useHistory'
 import { useApp } from '@/page/app/useApp'
 import { DrinkCard } from './DrinkCard'
 import { drinkCharts } from './drinkCharts'

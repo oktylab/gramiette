@@ -5,11 +5,11 @@ import type { MacroTargets } from '@/domain/targets'
 import { FoodSheet } from '@/features/food'
 import { useApp } from '@/page/app/useApp'
 import { mealAt } from '@/rules/meals/mealTimes'
-import { DayDetails } from './DayDetails'
+import { DayDetails } from './details/DayDetails'
 import type { Opened } from './opened'
 import { OpenedSheet } from './OpenedSheet'
 
-interface Props {
+interface TodaySheetsProps {
   date: string
   day: DiaryDay | undefined
   targets: MacroTargets | null
@@ -17,7 +17,7 @@ interface Props {
   onClose: () => void
 }
 
-export function TodaySheets({ date, day, targets, opened, onClose }: Props): ReactElement {
+export function TodaySheets({ date, day, targets, opened, onClose }: TodaySheetsProps): ReactElement {
   const { user } = useApp()
   const entry = opened?.is === 'entry' ? opened.entry : null
   return (

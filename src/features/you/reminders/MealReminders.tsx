@@ -3,13 +3,10 @@ import { Section } from '@/components/ui'
 import type { UserSettings } from '@/config/settings/app'
 import type { AtTime } from '@/config/settings/reminders'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { ReminderRow } from './ReminderRow'
 import type { ToggleReminder } from './usePhoneReminders'
-
-const USUAL: Partial<Record<string, string>> = { breakfast: '08:00', dinner: '19:30', snacks: '16:00' }
-// The usual time of lunch, and of a meal the person named.
-const MIDDLE_OF_THE_DAY = '12:30'
+import { MIDDLE_OF_THE_DAY, USUAL } from './MealReminders.const'
 
 // One for each meal, at its own time, when nothing was logged in it.
 export function MealReminders({ toggle }: { toggle: ToggleReminder }): ReactElement {

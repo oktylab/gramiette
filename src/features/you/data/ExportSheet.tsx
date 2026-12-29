@@ -5,7 +5,7 @@ import { CsvKind, dataFiles } from '@/contracts/dataFiles'
 import { pathTo } from '@/core/endpoint'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
-import { saveFromApi } from '@/page/native/saveFile'
+import { saveFromApi } from '@/page/native/files/saveFile'
 
 // The diary as files for other programs: everything in one, or a table of one thing.
 export function ExportSheet({ onClose }: { onClose: () => void }): ReactElement {

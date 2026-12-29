@@ -1,4 +1,4 @@
-import type { PageHistory } from '@/page/gestures/PageHistory'
+import type { PageHistory } from '@/page/gestures/pages/PageHistory'
 
 type Browser = Parameters<PageHistory['follow']>[0]
 

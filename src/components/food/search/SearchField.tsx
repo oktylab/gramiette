@@ -1,8 +1,8 @@
-import type { ReactNode, Ref } from 'react'
+import type { ReactElement, ReactNode, Ref } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 
-interface Props {
+interface SearchFieldProps {
   value: string
   onChange: (value: string) => void
   placeholder?: string
@@ -16,7 +16,16 @@ interface Props {
   ref?: Ref<HTMLInputElement>
 }
 
-export function SearchField({ value, onChange, placeholder, onOpen, autoFocus, still, end, ref }: Props): ReactNode {
+export function SearchField({
+  value,
+  onChange,
+  placeholder,
+  onOpen,
+  autoFocus,
+  still,
+  end,
+  ref,
+}: SearchFieldProps): ReactElement {
   const { t } = useApp()
   const label = placeholder ?? t('food.search')
   return (

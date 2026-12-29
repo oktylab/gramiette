@@ -1,7 +1,7 @@
 import { buckets, type Level, mean } from '@/components/charts'
 import type { EnergyDay, ReadyEnergy } from '@/contracts/energy'
 import { mean as meanOf } from '@/domain/numbers'
-import type { HistoryDay } from '@/features/progress/useHistory'
+import type { HistoryDay } from '@/features/progress/data/useHistory'
 import type { Fmt } from '@/page/format/format'
 
 export interface EnergyColumn {

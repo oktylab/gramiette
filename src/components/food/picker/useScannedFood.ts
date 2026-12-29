@@ -6,8 +6,7 @@ import { ask } from '@/page/api/ask'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { errorText } from '@/page/format/errorText'
-
-const AGAIN_MS = 1500
+import { AGAIN_MS } from './useScannedFood.const'
 
 interface ScannedFood {
   find: (code: string, format?: BarcodeFormat) => Promise<void>

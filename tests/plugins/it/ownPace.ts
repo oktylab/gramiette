@@ -1,7 +1,7 @@
 // The owner's own case: a man of 25, 184 cm and 95 kg, mostly sitting. 1980 kcal at rest x 1.5 = 2970. To 80 kg.
 import { energy, ReadyEnergy } from '@/contracts/energy'
 import type { OwnPace } from '@/domain/goals'
-import type { Draft } from '@/features/setup/draft'
+import type { Draft } from '@/features/setup/draft/draft'
 import { setupDraft } from '../builders/setupDrafts'
 import { it as base } from '../it'
 import { pageOnEngine } from '../pageOnEngine'

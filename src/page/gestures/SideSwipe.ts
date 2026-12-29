@@ -1,6 +1,6 @@
 import { capturePointer } from './capturePointer'
 import { FingerSpeed } from './FingerSpeed'
-import { SLOP_PX, turnOf } from './pageTurn'
+import { SLOP_PX, turnOf } from './pages/pageTurn'
 import { type Moving, spring } from './spring'
 
 // The space between two neighbours: the page's own margin, so the next one starts at the screen's edge.

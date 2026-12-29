@@ -1,9 +1,9 @@
-import { type ReactNode, useState } from 'react'
-import type { Item, RecipeDto } from '@/components/food/items'
+import { type ReactElement, useState } from 'react'
+import type { Item, RecipeDto } from '@/components/food/item/items'
 import { SearchField } from '@/components/food/search/SearchField'
 import { SearchResults } from '@/components/food/search/SearchResults'
 import { useFoodSearch } from '@/components/food/search/useFoodSearch'
-import { useItems } from '@/components/food/useItems'
+import { useItems } from '@/components/food/item/useItems'
 import type { Food } from '@/contracts/foods'
 import { LastEaten } from './LastEaten'
 import { ScanButton } from './ScanButton'
@@ -20,7 +20,7 @@ export interface Picking {
   scan?: boolean
 }
 
-export function PickerBody({ initialQuery = '', onPick, onRecipe, without, scan }: Picking): ReactNode {
+export function PickerBody({ initialQuery = '', onPick, onRecipe, without, scan }: Picking): ReactElement {
   const found = useFoodSearch({ initial: initialQuery, own: Boolean(onRecipe) })
   const items = useItems()
   const [isScanning, setIsScanning] = useState(false)

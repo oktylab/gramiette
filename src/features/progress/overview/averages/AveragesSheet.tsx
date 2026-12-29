@@ -4,16 +4,14 @@ import { Empty, Segmented, Sheet, Skeleton } from '@/components/ui'
 import type { History } from '@/contracts/history'
 import { addDays } from '@/domain/days'
 import { lastDays } from '@/features/progress/range/range'
-import { useHistory } from '@/features/progress/useHistory'
+import { useHistory } from '@/features/progress/data/useHistory'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import { AverageCharts } from './AverageCharts'
 import { AverageList } from './AverageList'
 import { type AveragesBy, fromFirstLogged } from './averages'
 import { FoodFacts } from './FoodFacts'
-
-// Half a year of weeks, or two years of months.
-const DAYS_BACK: Record<AveragesBy, number> = { weeks: 182, months: 730 }
+import { DAYS_BACK } from './AveragesSheet.const'
 
 interface AveragesSheetProps {
   /** of the days that the page shows */

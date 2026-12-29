@@ -1,18 +1,14 @@
 import { type Dispatch, type SetStateAction, useState } from 'react'
-import { foods } from '@/contracts/foods'
-import { recentSearches } from '@/contracts/recentSearches'
 import type { ApiError } from '@/page/api/ApiError'
-import { ask, invalidate } from '@/page/api/ask'
-import { foodItem, type Item, withoutTwins } from '@/components/food/items'
-import { type FoodFilters, NO_FILTERS } from './foodFilters'
-import { FOOD_LISTS, type FoodList, likelyList } from './foodLists'
+import { foodItem, type Item, withoutTwins } from '@/components/food/item/items'
+import { type FoodFilters, NO_FILTERS } from './filter/foodFilters'
+import { FOOD_LISTS, type FoodList, likelyList } from './filter/foodLists'
 import { useFoundFoods } from './useFoundFoods'
-import type { OnlineFoods } from './useOnlineFoods'
-import { useMoreFoods } from './useMoreFoods'
-import { useOpenList } from './useOpenList'
-import { FEWEST_LETTERS, useSearchWords } from './useSearchWords'
-
-type Online = FoodSearch['online']
+import { useMoreFoods } from './online/useMoreFoods'
+import { useOpenList } from './filter/useOpenList'
+import { useSearchWords } from './useSearchWords'
+import { onlineOf } from './onlineOf'
+import { rememberWords } from './rememberWords'
 
 interface Options {
   /** text to start with */
@@ -48,8 +44,6 @@ export interface FoodSearch {
   remember: () => void
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Searching for food, for every screen that does it.
 export function useFoodSearch({ initial = '', own = true, filters: first }: Options = {}): FoodSearch {
   const { q, setQ, typed, text, words } = useSearchWords(initial)
@@ -85,18 +79,4 @@ export function useFoodSearch({ initial = '', own = true, filters: first }: Opti
     online: onlineOf(tab, online),
     remember: () => rememberWords(text),
   }
-}
-
-const onlineOf = (tab: FoodList, { isAsking, error, retry }: OnlineFoods): Online =>
-  tab === 'products' ? { busy: isAsking, error, retry } : { busy: false, error: null, retry }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function rememberWords(words: string): void {
-  if (words.length < FEWEST_LETTERS) return
-  ask(foods.list, { query: { q: words, pageSize: 1, remember: '1' } }).then(
-    () => invalidate(recentSearches),
-    // Nobody waits for it, and the search itself went well.
-    () => undefined,
-  )
 }

@@ -2,7 +2,7 @@
 import type { ReactElement } from 'react'
 import { FoodPic } from '@/components/food'
 import { Icon, Menu } from '@/components/ui'
-import { usePickFile } from '@/components/ui/usePickFile'
+import { usePickFile } from '@/components/ui/field/usePickFile'
 import { useApp } from '@/page/app/useApp'
 import { PhotoSheet } from './PhotoSheet'
 import { usePhoto } from './usePhoto'

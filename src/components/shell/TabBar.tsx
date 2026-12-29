@@ -1,26 +1,20 @@
 'use client'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { type MouseEvent, type ReactNode, useState } from 'react'
+import { type MouseEvent, type ReactElement, useState } from 'react'
 import { Icon } from '@/components/ui'
-import { reducedMotion } from '@/page/app/LessMotion'
+import { reducedMotion } from '@/page/app/look/LessMotion'
 import { useApp } from '@/page/app/useApp'
-import { setAddress } from '@/page/gestures/address'
-import { isTask, tabOf, tabViews } from '@/page/gestures/tabs'
+import { setAddress } from '@/page/gestures/pages/address'
+import { isTask, tabOf, tabViews } from '@/page/gestures/pages/tabs'
 import { AddButton } from './AddButton'
 import { RunningPill } from './RunningPill'
 import { useTyping } from './useTyping'
-
-const TABS = [
-  { href: '/', icon: 'house', label: 'tab.today' },
-  { href: '/activity', icon: 'run', label: 'tab.activity' },
-  { href: '/progress', icon: 'chartLine', label: 'tab.progress' },
-  { href: '/you', icon: 'person', label: 'tab.you' },
-] as const
+import { TABS } from './TabBar.const'
 
 // Four places, and adding beside them, because that is an action. It steps aside for the keyboard, and on a page that is
 // one task with an end of its own.
-export function TabBar(): ReactNode {
+export function TabBar(): ReactElement {
   const { t } = useApp()
   const path = usePathname()
   const router = useRouter()

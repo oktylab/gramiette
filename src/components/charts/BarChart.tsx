@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { type Goal, GoalLine } from './GoalLine'
 import { bandPath, barPath, linePath } from './paths'
-import { Plot, type PlotProps } from './Plot'
-import { valueAxis } from './valueAxis'
+import { Plot, type PlotProps } from './plot/Plot'
+import { valueAxis } from './plot/valueAxis'
+import { barWidth } from './barWidth'
 
 export interface Column {
   /** null: nothing is known, nothing is drawn */
@@ -16,7 +17,7 @@ export interface Level {
   sd: number
 }
 
-interface Props extends PlotProps {
+interface BarChartProps extends PlotProps {
   /** one for each date */
   columns: Column[]
   /** another amount to hold the columns against, with how sure it is; null where it is not known */
@@ -28,18 +29,8 @@ interface Props extends PlotProps {
   axis?: ((value: number) => string) | undefined
 }
 
-const WIDEST_PX = 24
-const GAP_PX = 2
-// Of a column's place, for wide and for thin columns.
-const GAP = 0.35
-const THIN_GAP = 0.3
-const WIDE_PX = 8
-const THIN_PX = 3
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Amounts per day, week or month, from zero.
-export function BarChart({ columns, level, goal, format, axis: short = format, ...plot }: Props): ReactNode {
+export function BarChart({ columns, level, goal, format, axis: short = format, ...plot }: BarChartProps): ReactElement {
   const low = level?.map((one) => one && one.value - one.sd) ?? []
   const high = level?.map((one) => one && one.value + one.sd) ?? []
   const axis = valueAxis([...columns.map(({ value }) => value), ...high, goal?.value], { zero: true })
@@ -71,17 +62,4 @@ export function BarChart({ columns, level, goal, format, axis: short = format, .
       )}
     </Plot>
   )
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function barWidth(slot: number): number {
-  return Math.min(WIDEST_PX, Math.max(1, slot - gapOf(slot)))
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function gapOf(slot: number): number {
-  if (slot > WIDE_PX) return Math.max(GAP_PX, slot * GAP)
-  return slot > THIN_PX ? GAP_PX : slot * THIN_GAP
 }

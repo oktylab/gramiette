@@ -3,11 +3,10 @@ import { Item } from '@/components/settings/Item'
 import { SelectRow } from '@/components/ui'
 import { energyConfig } from '@/config/settings/energy'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { firstGuess, type Person } from '@/rules/energy/burn'
 import { round10 } from '@/rules/energy/propose'
-
-const DAYS = [0, 1, 2, 3, 4, 5, 6, 7]
+import { DAYS } from './TrainingRow.const'
 
 // How often; what each adds to a day stands in the sheet.
 export function TrainingRow({ person }: { person: Person | null }): ReactElement {

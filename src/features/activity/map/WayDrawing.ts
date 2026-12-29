@@ -1,7 +1,7 @@
 import { type Map as Canvas, MercatorCoordinate } from 'maplibre-gl'
 import { MAP_INK, SURE_M } from '@/config/map'
 import type { Track } from '@/domain/activity'
-import { reducedMotion } from '@/page/app/LessMotion'
+import { reducedMotion } from '@/page/app/look/LessMotion'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
 import { drawBeam, drawDot, drawDoubt } from './dot'

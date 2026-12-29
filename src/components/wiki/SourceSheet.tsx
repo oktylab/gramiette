@@ -1,16 +1,16 @@
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { Icon, Sheet } from '@/components/ui'
 import type { WikiRef } from '@/contracts/wiki'
 import { useApp } from '@/page/app/useApp'
 
-interface Props {
+interface SourceSheetProps {
   /** null while it is closed */
   source: WikiRef | null
   onClose: () => void
 }
 
 // One study: what it found, and the way to it.
-export function SourceSheet({ source, onClose }: Props): ReactNode {
+export function SourceSheet({ source, onClose }: SourceSheetProps): ReactElement {
   const { t } = useApp()
   return (
     <Sheet open={source !== null} onClose={onClose} title={source?.title}>

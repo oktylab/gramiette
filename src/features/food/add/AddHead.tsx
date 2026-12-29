@@ -4,7 +4,7 @@ import type { ReactElement } from 'react'
 import type { Where } from '@/components/food'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { goBack } from '@/page/gestures/goBack'
+import { goBack } from '@/page/gestures/pages/goBack'
 import { AddWhere } from './AddWhere'
 
 interface AddHeadProps {

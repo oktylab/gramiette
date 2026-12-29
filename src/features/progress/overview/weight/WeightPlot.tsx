@@ -5,11 +5,7 @@ import { useApp } from '@/page/app/useApp'
 import type { WeightChart } from './weightChart'
 import { weightDrawing } from './weightDrawing'
 import { weightReadout, weightTable } from './weightWords'
-
-// Beyond three months single weigh-ins are noise.
-const MOST_DAYS_WITH_DOTS = 92
-// kg. A calm week does not look like a storm.
-const LEAST_HEIGHT = 1.5
+import { LEAST_HEIGHT, MOST_DAYS_WITH_DOTS } from './WeightPlot.const'
 
 interface WeightPlotProps {
   chart: WeightChart

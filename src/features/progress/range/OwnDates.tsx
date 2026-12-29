@@ -13,21 +13,32 @@ interface OwnDatesProps extends Span {
 export function OwnDates({ from, to, earliest, latest, onChange }: OwnDatesProps): ReactElement {
   const { t, fmt } = useApp()
   const words = (date: string): string => fmt.date(date, { day: 'numeric', month: 'short', year: 'numeric' })
-  const pill = (label: string, value: string, change: (date: string) => Span): ReactElement => (
-    <DatePill
-      label={label}
-      value={value}
-      min={earliest}
-      max={latest}
-      format={words}
-      onChange={(date) => onChange(change(date))}
-    />
-  )
+  const limits = { min: earliest, max: latest, format: words }
   const [first, last] = [t('progress.from'), t('progress.to')]
   return (
     <div className="sect-b mt-4">
-      <Row title={first} value={pill(first, from, (date) => ({ from: date, to: date > to ? date : to }))} />
-      <Row title={last} value={pill(last, to, (date) => ({ from: date < from ? date : from, to: date }))} />
+      <Row
+        title={first}
+        value={
+          <DatePill
+            {...limits}
+            label={first}
+            value={from}
+            onChange={(date) => onChange({ from: date, to: date > to ? date : to })}
+          />
+        }
+      />
+      <Row
+        title={last}
+        value={
+          <DatePill
+            {...limits}
+            label={last}
+            value={to}
+            onChange={(date) => onChange({ from: date < from ? date : from, to: date })}
+          />
+        }
+      />
     </div>
   )
 }

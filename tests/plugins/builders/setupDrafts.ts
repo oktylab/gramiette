@@ -1,5 +1,5 @@
 import { APP_SETTINGS } from '@/config/settings/app'
-import type { Draft, Known } from '@/features/setup/draft'
+import type { Draft, Known } from '@/features/setup/draft/draft'
 
 // What the settings know of somebody who changed none.
 export const NEW_USER: Known = { measuredRestingKcal: null, lifeStage: 'none', settings: APP_SETTINGS.defaults }

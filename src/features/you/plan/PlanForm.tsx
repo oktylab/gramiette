@@ -4,13 +4,13 @@ import { FormFoot, leaveField, Row, Section } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { deficitBlock, isMoving, isTooLightToLose } from '@/rules/energy/goal'
 import type { TargetBody } from '@/rules/energy/targets'
-import { DailyNumbers } from './DailyNumbers'
-import { GoalFields } from './GoalFields'
-import { GoalPace } from './GoalPace'
-import { paceProblem } from './goalPlan'
+import { DailyNumbers } from './numbers/DailyNumbers'
+import { GoalFields } from './goal/GoalFields'
+import { GoalPace } from './goal/GoalPace'
+import { paceProblem } from './goal/goalPlan'
 import { usePlanDraft } from './usePlanDraft'
 import { useSavePlan } from './useSavePlan'
-import { Weekdays } from './Weekdays'
+import { Weekdays } from './numbers/Weekdays'
 
 interface PlanFormProps {
   state: ReadyEnergy

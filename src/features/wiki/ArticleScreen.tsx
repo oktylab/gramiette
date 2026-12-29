@@ -1,11 +1,11 @@
 'use client'
-import type { ReactNode } from 'react'
+import type { ReactElement } from 'react'
 import { Empty, Header, Skeleton } from '@/components/ui'
-import { Article } from '@/components/wiki/Article'
+import { Article } from './article/Article'
 import { useWiki } from '@/components/wiki/useWiki'
 import { useApp } from '@/page/app/useApp'
 
-export function ArticleScreen({ slug }: { slug: string }): ReactNode {
+export function ArticleScreen({ slug }: { slug: string }): ReactElement {
   const { t, fmt } = useApp()
   const wiki = useWiki()
   const page = wiki?.pages.find((one) => one.slug === slug)

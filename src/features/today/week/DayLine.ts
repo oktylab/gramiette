@@ -1,4 +1,4 @@
-import { reducedMotion } from '@/page/app/LessMotion'
+import { reducedMotion } from '@/page/app/look/LessMotion'
 import { haptic } from '@/page/native/haptics'
 
 // As many as fit beside each other. An odd number, so that one is the middle.

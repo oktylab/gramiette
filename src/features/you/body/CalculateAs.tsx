@@ -2,15 +2,8 @@ import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
 import { SelectRow } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/usePrefs'
-
-const CHOICES = [
-  { id: 'male', sex: 'male', calcAs: null },
-  { id: 'female', sex: 'female', calcAs: null },
-  { id: 'other', sex: 'other', calcAs: null },
-  { id: 'otherMale', sex: 'other', calcAs: 'male' },
-  { id: 'otherFemale', sex: 'other', calcAs: 'female' },
-] as const
+import { usePrefs } from '@/page/app/prefs/usePrefs'
+import { CHOICES } from './CalculateAs.const'
 
 // Two facts in one choice: whose equations count matters only for who is neither.
 export function CalculateAs(): ReactElement {
