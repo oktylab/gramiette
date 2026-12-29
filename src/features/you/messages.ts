@@ -16,6 +16,7 @@ export const you = {
   'you.search.none': ['Nothing found', 'Rien trouvé'],
   'you.plan': ['Plan', 'Plan'],
   'you.app': ['App', 'App'],
+  'you.library': ['Foods and recipes', 'Aliments et recettes'],
   'you.learn': ['Learn', 'Apprendre'],
   'you.wiki': ['Wiki', 'Wiki'],
   'you.wiki.pages': ['{n} pages', '{n} pages'],

@@ -20,6 +20,18 @@ describe('the person the sums are made for', () => {
     expect([trainings(2), trainings(null)]).toEqual([2, 0])
   })
 
+  it('trains as often as was recorded, once that is enough', () => {
+    const recorded = { kcal: 150, walkedKcal: 60, trainingDays: 4, isEnough: true }
+    const trains = (facts: Partial<PersonFacts>, isEnough = true): unknown => {
+      const { person } = personOf({ ...FACTS, ...facts }, 80, '2026-12-28', { recorded: { ...recorded, isEnough } })
+      return [person?.trainingDays, person?.recordedKcal]
+    }
+    expect(trains({})).toEqual([4, 150])
+    // a day on the feet has its walks in it already
+    expect(trains({ everyday: 'active' })).toEqual([4, 90])
+    expect(trains({}, false)).toEqual([2, undefined])
+  })
+
   it('is nobody without a weight', () => {
     expect(personOf(FACTS, null, '2026-12-28')).toEqual({ person: null, missing: ['weight'] })
   })

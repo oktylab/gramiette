@@ -10,6 +10,7 @@ export const today = {
 
   'today.edit.week': ['Week', 'Semaine'],
   'today.edit.overview': ['Overview', 'Résumé'],
+  'today.edit.activities': ['Activities', 'Activités'],
   'today.edit.meals': ['Meals', 'Repas'],
   'today.edit.fits': ['What fits', 'Ce qui rentre'],
   'today.edit.drinks': ['Drinks', 'Boissons'],

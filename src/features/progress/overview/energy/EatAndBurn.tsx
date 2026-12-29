@@ -9,6 +9,7 @@ import { wholeDays } from '@/features/progress/wholeDays'
 import { useApp } from '@/page/app/useApp'
 import { burnBasis } from '@/rules/energy/burnBasis'
 import { round10 } from '@/rules/energy/propose'
+import { BurnSplit } from './BurnSplit'
 
 const NOTHING = '–'
 
@@ -38,6 +39,7 @@ export function EatAndBurn({ days, energy }: EatAndBurnProps): ReactElement {
           unit={energy ? fmt.energyUnit : ''}
         />
       </div>
+      {energy && <BurnSplit energy={energy} />}
       {energy && (
         <p className="small muted mt-2">
           {t(isLearnt ? 'progress.burn.learnt' : 'progress.burn.guess', { sd: kcal(energy.burn.doubt) })}

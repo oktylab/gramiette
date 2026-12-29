@@ -11,6 +11,13 @@ who could look at it, the makers of the app included.
   - the picture of a product, asked of Open Food Facts wherever the product stands in a list, Today included. Its server
     sees the address of your phone and which picture was asked for, so it could tell what is in your meals. With Open
     Food Facts switched off, Today asks for no picture; lists of foods you used and a product you open still do.
+  - which part of a map is shown, to OpenFreeMap (streets) and Mapterhorn (hills), when a route is on the screen or about to be
+    recorded. They see the address of your phone and the squares of map it asked for, so they could tell roughly
+    where you are or were. Your line is drawn on the phone and never sent. A square that was seen once is kept on the
+    phone and not asked for again. Recordings without a route, such as the gym, ask for no map.
+- **Your location** is followed only while a route is being recorded, also with the screen off, and a notice stands on the
+  phone as long as it is. Once you allowed it, the Activity tab also opens its map at the last place the phone knows. It stops with Pause and Finish. The route stays in the app, and is part of your backups and exports.
+  Refuse the permission, and Portion counts the time alone.
 - **A photo** you take or choose for a food or an entry stays in the app, made small, and without the place and time
   the camera wrote into it. It is part of your backups and exports.
 - **Health Connect** stays on your phone, and has two switches, both off. One writes what a day adds up to and the
@@ -20,5 +27,5 @@ who could look at it, the makers of the app included.
   file you make and put where you want. If you switch on automatic backups, the app writes one into the folder you
   picked, daily or weekly, while it is open, and deletes only old ones it wrote there itself. If another app sends
   that folder to a cloud, the backups go along. A backup is not encrypted, so whoever has the file can read it.
-- **Deleting:** You, Backup and data, Erase everything, deletes all of it. The backups in your folder stay. Uninstalling the app
+- **Deleting:** You, Backup and data, Erase everything, deletes all of it, the kept map included. The backups in your folder stay. Uninstalling the app
   deletes what is on the phone.

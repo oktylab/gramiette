@@ -37,7 +37,7 @@ describe('DecisionService', () => {
       date: TODAY,
       status: 'accepted',
       verdict: 'eatLess',
-      modelVersion: 3,
+      modelVersion: 4,
       previous: SET,
       proposed,
       applied: proposed,

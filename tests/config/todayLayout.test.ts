@@ -4,7 +4,7 @@ import { TODAY_FIXED, todayLayout } from '@/config/todayLayout'
 it('Today begins with everything but what fits, and with the calories', () => {
   const { hidden, shown } = todayLayout(null)
   expect(hidden).toEqual(['fits'])
-  expect(shown).toEqual(['week', 'overview', 'meals', 'drinks', 'note'])
+  expect(shown).toEqual(['week', 'overview', 'activities', 'meals', 'drinks', 'note'])
 })
 
 it('Today always has its overview and its meals, and can be without the calories', () => {
@@ -18,5 +18,5 @@ it('Today forgets the card for fasting, which an earlier version had', () => {
     order: ['fasting', 'supplements', 'week', 'overview', 'meals', 'fits'],
     hidden: ['fasting'],
   })
-  expect(order).toEqual(['week', 'overview', 'meals', 'fits', 'drinks', 'note'])
+  expect(order).toEqual(['week', 'overview', 'activities', 'meals', 'fits', 'drinks', 'note'])
 })

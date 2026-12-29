@@ -1,5 +1,5 @@
 // Going from one tab to another is a fade, never a push or a pop.
-const TAB_ROOTS = ['/', '/library', '/progress', '/you']
+const TAB_ROOTS = ['/', '/activity', '/progress', '/you']
 
 // One task with an end of its own: no bar, and no space kept for it.
 const TASKS = ['/add', '/scan', '/contribute', '/welcome']
@@ -9,8 +9,9 @@ const OPENED_FROM: [string, string][] = [
   ['/calendar', '/'],
   ['/add', '/'],
   ['/scan', '/'],
-  ['/recipes', '/library'],
-  ['/contribute', '/library'],
+  ['/library', '/you'],
+  ['/recipes', '/you'],
+  ['/contribute', '/you'],
   ['/checkin', '/progress'],
   ['/nutrients', '/progress'],
   ['/body', '/progress'],

@@ -7,11 +7,12 @@ import { reducedMotion } from '@/page/app/LessMotion'
 import { useApp } from '@/page/app/useApp'
 import { isTask, tabOf, tabViews } from '@/page/gestures/tabs'
 import { AddButton } from './AddButton'
+import { RunningTime } from './RunningTime'
 import { useTyping } from './useTyping'
 
 const TABS = [
   { href: '/', icon: 'house', label: 'tab.today' },
-  { href: '/library', icon: 'books', label: 'tab.library' },
+  { href: '/activity', icon: 'run', label: 'tab.activity' },
   { href: '/progress', icon: 'chartLine', label: 'tab.progress' },
   { href: '/you', icon: 'person', label: 'tab.you' },
 ] as const
@@ -57,7 +58,7 @@ export function TabBar(): ReactNode {
             onClick={(event) => open(event, href)}
           >
             <Icon name={icon} fill={i === lit} />
-            <span>{t(label)}</span>
+            {href === '/activity' ? <RunningTime name={t(label)} /> : <span>{t(label)}</span>}
           </Link>
         ))}
       </nav>

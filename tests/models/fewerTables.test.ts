@@ -27,7 +27,7 @@ describe('the tables that became part of others', () => {
       entries: rowsOf('diary_entries').length,
     })
     const names = 'select tablename from pg_tables where schemaname = $1'
-    expect((await phone.query(names, ['public'])).rows).toHaveLength(11)
+    expect((await phone.query(names, ['public'])).rows).toHaveLength(12)
   })
 
   it('keep the order, the amounts and the copies of a recipe', async () => {

@@ -40,6 +40,14 @@ export async function placeFlags() {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The map reads its tiles beside the page, in a file it loads by its address.
+export async function placeMapWorker() {
+  const worker = path.join(ROOT, 'node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs')
+  await cp(worker, path.join(ROOT, 'public/map/worker.mjs'))
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 async function buildApp() {
   const missing = ['worker.js', 'seed.bundle'].filter((name) => !existsSync(path.join(ENGINE, name)))
   if (missing.length) throw new Error(`${missing.join(' and ')} missing: run "node tooling/build/build.mjs" once`)
@@ -48,6 +56,7 @@ async function buildApp() {
   console.log(`wiki: ${pages.en.length} pages, ${Object.keys(refs).length} sources`)
   if (problems.length) throw new Error(`the wiki has problems:\n  ${problems.join('\n  ')}`)
   await placeFlags()
+  await placeMapWorker()
   run('next', 'build')
   await mkdir(path.dirname(APP), { recursive: true })
   await rm(APP, { recursive: true, force: true })

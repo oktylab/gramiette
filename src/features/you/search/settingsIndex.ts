@@ -63,6 +63,11 @@ export const SETTINGS_INDEX: FoundSetting[] = [
     ['water', 'you.remind.water', 'drink hydration boire'],
     ['meals', 'you.remind.meals', 'breakfast lunch dinner petit déjeuner dîner'],
   ]),
+  ...pageWith('activity', 'gps location walk run route map position marche course trajet carte', [
+    ['speaks', 'you.activity.speaks', 'voice speak audio voix parler'],
+    ['screen', 'you.activity.screen', 'awake sleep veille'],
+    ['intervals', 'you.activity.intervals', 'interval training fractionné'],
+  ]),
   ...pageWith('general', 'appearance design style look apparence affichage', [
     ['theme', 'you.theme', 'dark mode light night mode sombre clair nuit'],
     ['accent', 'you.accent', 'colour color couleur'],

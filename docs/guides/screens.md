@@ -11,7 +11,7 @@ Quiet, black and white, one thing at a time. If a screen needs explaining, it is
 - The accent is ink unless the person picks iris or orchid: it fills the primary button, the add circle, switches and chosen chips. Never a number, a chart or an icon.
 
 ## Type
-Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet title), 24 to 52 (`.fig`, `.big`, the one number that matters), 16 (everything), 15 (chips, segments), 14 (second lines). 11 only under the tabs. Weights 400, 550, 600, 650. No capitals for emphasis, no text below 14 except tab names, and none below 11.
+Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet title), 24 to 52 (`.fig`, `.big`, the one number that matters), 76 for the one number of a running activity, which is read at arm's length, 16 (everything), 15 (chips, segments), 14 (second lines). 11 only under the tabs. Weights 400, 550, 600, 650. No capitals for emphasis, no text below 14 except tab names, and none below 11.
 
 ## Words
 - Labels: 1 to 3 words. Second line: at most 60 characters, and only when it changes what someone does.

@@ -28,7 +28,7 @@ public class MainActivity extends BridgeActivity {
     static final String EXTRA_PATH = "path";
     private static final String OFF_ACCOUNT = "off_account";
     /** Any app may start this activity, so only these pages open from outside. */
-    private static final List<String> PATHS = Arrays.asList("/add", "/scan");
+    private static final List<String> PATHS = Arrays.asList("/add", "/scan", "/activity");
     /** The launch screen goes after this, even if the page never says that it is there. */
     private static final long LAUNCH_MOST_MS = 3000;
     private static String path;
@@ -63,6 +63,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WidgetPlugin.class);
         registerPlugin(BackupPlugin.class);
         registerPlugin(TouchPlugin.class);
+        registerPlugin(RecorderPlugin.class);
         // not when Android brings the app back after it was cleared: that button was pressed long ago
         if (savedInstanceState == null) keepPath(getIntent());
         super.onCreate(savedInstanceState);

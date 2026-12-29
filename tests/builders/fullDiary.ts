@@ -1,3 +1,4 @@
+import { activities } from '@/contracts/activities'
 import { readings } from '@/contracts/readings'
 import { days } from '@/contracts/days'
 import { diary } from '@/contracts/diary'
@@ -44,6 +45,7 @@ export async function fillDiary({ ask }: Asking): Promise<Made> {
   await ask(readings.save, { body: { date: '2026-12-01', kind: 'weight', value: 64 } })
   await ask(readings.save, { body: { date: DATE, kind: 'weight', value: 63.4 } })
   await ask(readings.save, { body: { date: DATE, kind: 'waist', value: 74 } })
+  await jump({ ask })
   await ask(favourites.save, { params: { foodId: oats } })
   const made = await eat({ ask }, oats)
   await ask(days.save, { params: { date: DATE }, body: { status: 'complete', tags: ['salty'], note: 'Out' } })
@@ -67,10 +69,19 @@ export async function everything({ ask }: Asking, { bread, recipe }: Made): Prom
     measurements: await ask(readings.list, { query: { ...THAT_DAY, kind: 'waist' } }),
     targets: await ask(targets.get, { query: { date: DATE } }),
     goals: await ask(goals.list, { query: { date: DATE } }),
+    activities: await ask(activities.list, { query: THAT_DAY }),
     days: await ask(days.list, { query: THAT_DAY }),
     energy: await ask(energy.get, { query: { date: DATE } }),
     history: await ask(history.get, { query: { from: '2026-12-01', to: DATE } }),
   }
+}
+
+// Two rounds of rope, ten minutes with the rests.
+async function jump({ ask }: Asking): Promise<void> {
+  const start = { kind: 'rope', date: DATE, at: `${DATE}T08:00:00.000Z` } as const
+  const { id } = (await ask(activities.start, { body: start })).item
+  await ask(activities.change, { params: { id }, body: { detail: { way: 'rounds', v: 1, rounds: [90, 80] } } })
+  await ask(activities.finish, { params: { id }, body: { at: `${DATE}T08:10:00.000Z` } })
 }
 
 async function eat({ ask }: Asking, oats: string): Promise<Made> {

@@ -5,6 +5,7 @@ import { AppError } from '@/core/errors'
 import { Repository } from '@/core/Repository'
 import { type FileKind, PERSONAL_KINDS, type PersonalKind, type Row } from '@/domain/dataFile'
 import type { FoodSource } from '@/domain/food'
+import { activities } from '@/models/activities'
 import { bodyReadings } from '@/models/bodyReadings'
 import { rowsOf } from '@/models/conditions'
 import { days } from '@/models/days'
@@ -29,6 +30,7 @@ export class TransferRepository extends Repository {
     diaryEntries,
     keptFoods,
     photos,
+    activities,
   } satisfies Record<PersonalKind, PgTable>
 
   private readonly tables: Record<FileKind, PgTable> = {

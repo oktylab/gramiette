@@ -1,4 +1,5 @@
 export const DAYS_A_WEEK = 7
+export const SECOND_MS = 1000
 export const HOUR_MS = 3_600_000
 const DAY = 24 * HOUR_MS
 

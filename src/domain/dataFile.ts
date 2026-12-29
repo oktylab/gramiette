@@ -8,6 +8,7 @@ export const PERSONAL_KINDS = [
   'diaryEntries',
   'keptFoods',
   'photos',
+  'activities',
 ] as const
 export type PersonalKind = (typeof PERSONAL_KINDS)[number]
 

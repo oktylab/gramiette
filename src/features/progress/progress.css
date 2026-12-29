@@ -165,6 +165,56 @@
   font-weight: 600;
 }
 
+/* a day's burn in three inks, each with its word */
+.burn-split {
+  margin-top: 16px;
+}
+.burn-split > div {
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 99px;
+}
+.burn-split i {
+  background: var(--label-4);
+}
+.burn-split i:nth-child(2) {
+  background: var(--label);
+}
+.burn-split i:nth-child(3) {
+  background: var(--label-3);
+}
+.burn-split dl {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+.burn-split dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.burn-split dt {
+  color: var(--label-2);
+}
+.burn-split dt::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 8px;
+  border-radius: 4px;
+  background: var(--label-4);
+  content: '';
+}
+.burn-split dl > :nth-child(2) dt::before {
+  background: var(--label);
+}
+.burn-split dl > :nth-child(3) dt::before {
+  background: var(--label-3);
+}
+
 /* -------------------------------------------------------------------------------------------- charts */
 .plot-w {
   min-width: 0;

@@ -21,12 +21,14 @@ type Kind = Exclude<StepId, 'learned'>
 
 const FORMULA: Record<Kind, (asked: Asked) => string | null> = {
   resting,
-  activity: ({ state: { burn }, trainingDays, cfg, fmt }) => {
-    const level = burn.training > 0 ? burn.pal - cfg.palTraining * trainingDays : burn.pal
+  activity: ({ state: { burn }, fmt }) => {
+    const level = burn.pal - burn.training / burn.resting.kcal
     return `${fmt.num(burn.resting.kcal, 0)} × (${fmt.num(level, 2)} − 1)`
   },
-  training: ({ state: { burn }, trainingDays, cfg, fmt }) =>
-    `${fmt.num(burn.resting.kcal, 0)} × ${fmt.num(cfg.palTraining, 2)} × ${trainingDays}`,
+  training: ({ state: { burn }, trainingDays, cfg, t, fmt }) =>
+    burn.recorded?.isEnough
+      ? t('you.how.training.recorded', { kcal: fmt.energy(burn.training) })
+      : `${fmt.num(burn.resting.kcal, 0)} × ${fmt.num(cfg.palTraining, 2)} × ${trainingDays}`,
   follow: ({ cfg, t, fmt }) => t('you.how.follow.formula', { pct: fmt.num(cfg.intakeFollow * 100, 0) }),
   pace,
   protein: ({ ruled, fmt }) => {

@@ -1,5 +1,27 @@
 # Changelog
 
+## Not released yet
+
+**Activity**
+
+- A new tab records what you do: walks, runs, rides and hikes with their route, the gym with its sets, push-ups and the like,
+  rounds, lengths in a pool, and a treadmill. One tap starts it, and it goes on with the screen off.
+- The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills. A place you saw once is there
+  without a connection.
+- Afterwards one page shows the picture, the numbers, how it compares with last time, and each kilometre. The start or
+  the end can be cut, sets corrected, and a route saved as a GPX file.
+- Today shows what you did in one line. Your food for the day stays the same: the burn learned from your diary has it in.
+- After four weeks, what you recorded takes the place of the trainings a week you had typed.
+- Spoken kilometres, a screen that stays on and intervals wait under You, Activity, and are off at first.
+
+**Library**
+
+- Your foods and recipes stand in Add, beside the recent ones. The page to tidy them up is under You.
+
+**Fixed**
+
+- When something is refused, Portion says why. Often it had only said that something went wrong.
+
 ## 1.0.1
 
 Fewer screens, fewer settings, and every number open to a look.

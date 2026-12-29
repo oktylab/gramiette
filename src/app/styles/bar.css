@@ -91,6 +91,31 @@
   font-size: 1.5rem;
   transition: transform var(--med) var(--ease);
 }
+/* beside a main button there is only one */
+#bar > .add-dot.quiet {
+  background: var(--surface-3);
+  color: var(--label);
+}
+/* something is being recorded */
+#tabbar .tab-going {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--label);
+}
+#tabbar .tab-going::before {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+  animation: breathe 1.6s ease-in-out infinite alternate;
+  content: '';
+}
+#tabbar .tab-going.still::before {
+  animation: none;
+  opacity: 0.45;
+}
 /* typing: it steps aside for the keyboard */
 #bar.away {
   visibility: hidden;

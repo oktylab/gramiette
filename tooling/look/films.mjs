@@ -5,7 +5,7 @@ import { fillBreakfast } from './samples.mjs'
 const FILM_MS = 1300
 const REST_MS = 1200
 const COPY_OVER = /leaving|slide-in/
-const VISITED = ['/settings/plan', '/settings/meals', '/nutrients', '/add', '/progress', '/you', '/library']
+const VISITED = ['/settings/plan', '/settings/meals', '/nutrients', '/add', '/progress', '/you', '/activity']
 
 // Run it against `next dev`: React sets a page up twice there, which the built app never does, and that once left the
 // old page lying over the new one.
@@ -65,7 +65,7 @@ async function comesBackToItsPlace() {
 async function tapsFasterThanTheSlide() {
   await tab(4)
   await page.waitForTimeout(REST_MS)
-  await film('open, then a tab at once', '/library', async () => {
+  await film('open, then a tab at once', '/activity', async () => {
     await link('/settings/plan')
     await page.waitForTimeout(140)
     await tab(2)

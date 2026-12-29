@@ -1,3 +1,5 @@
+import { fillActivities } from './activities.mjs'
+
 // The person in the pictures and films, and what they ate.
 const DAY_MS = 86_400_000
 const MINUTE_MS = 60_000
@@ -44,6 +46,7 @@ export async function fillMonth(app, looks) {
     for (const slot of mealsOn(ago)) await eat(app, { ago, slot, ids })
   }
   await cook(app, ids)
+  await fillActivities(app)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

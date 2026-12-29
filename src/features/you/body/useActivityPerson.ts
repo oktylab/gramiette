@@ -9,6 +9,6 @@ export function useActivityPerson(): Person | null {
   const { user } = useApp()
   const { data } = useEnergyToday()
   if (!data?.ready) return null
-  const { person } = personOf(user, data.body.trendKg, data.today)
+  const { person } = personOf(user, data.body.trendKg, data.today, { recorded: data.burn.recorded })
   return person && { ...person, measuredRestingKcal: data.burn.resting.kcal }
 }

@@ -1,0 +1,53 @@
+import { FASTEST_KMH, TRACK } from '@/config/activity'
+import { type ActivityClock, isRoute } from '@/domain/activity'
+import { callNative } from '@/page/native/native'
+import type { Place } from '@/rules/activity/distance'
+import type { Allowed, Places, Read, Run } from './places'
+
+const PLUGIN = 'Recorder'
+
+interface Answer {
+  text: string
+  clock?: ActivityClock
+  isOff: boolean
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// RecorderPlugin.java: it goes on with the screen off and without this page.
+export class PhonePlaces implements Places {
+  readonly allowed = async (): Promise<Allowed> => (await callNative<{ allowed: Allowed }>(PLUGIN, 'allowed')).allowed
+
+  readonly ask = async (): Promise<boolean> => (await callNative<{ allowed: Allowed }>(PLUGIN, 'ask')).allowed === 'yes'
+
+  readonly here = async (): Promise<Place | null> =>
+    (await callNative<{ place: Place | null }>(PLUGIN, 'here')).place ?? null
+
+  readonly openSettings = async (): Promise<void> => {
+    await callNative(PLUGIN, 'openSettings')
+  }
+
+  // With the numbers a way is read by, so that the notice counts as the page does.
+  readonly start = async ({ notice, startedAt, id, kind, seconds }: Run): Promise<void> => {
+    if (!isRoute(kind)) return
+    const rules = { ...TRACK, fastestKmh: FASTEST_KMH[kind] }
+    await callNative(PLUGIN, 'start', { ...rules, ...notice, id, seconds, startedAt: Date.parse(startedAt) })
+  }
+
+  readonly pause = async (): Promise<void> => {
+    await callNative(PLUGIN, 'pause')
+  }
+
+  readonly resume = async (): Promise<void> => {
+    await callNative(PLUGIN, 'resume')
+  }
+
+  readonly stop = async (): Promise<void> => {
+    await callNative(PLUGIN, 'stop')
+  }
+
+  readonly read = async (id: string, known: number): Promise<Read> => {
+    const { text, clock, isOff } = await callNative<Answer>(PLUGIN, 'read', { id, known })
+    return { lines: text.split('\n').filter(Boolean), clock: clock ?? null, isOff }
+  }
+}

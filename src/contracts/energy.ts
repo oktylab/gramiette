@@ -40,6 +40,18 @@ export const Burn = z.object({
   pal: z.number(),
   /** kcal of `guess` that training adds */
   training: z.number(),
+  /** what the activities of the last four weeks add to a day, above rest; null without any */
+  recorded: z
+    .object({
+      kcal: z.number(),
+      /** the walks in it */
+      walkedKcal: z.number(),
+      /** days a week with something other than a walk */
+      trainingDays: z.number(),
+      /** it stands in for the training days of the profile */
+      isEnough: z.boolean(),
+    })
+    .nullable(),
   /** 0 to 1: how much of the first guess's doubt the person's own data has removed */
   certainty: z.number(),
   /** how much of a change of the first guess still reaches `maintenance`, 1 without a diary */

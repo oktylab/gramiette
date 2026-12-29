@@ -15,7 +15,12 @@ export function AddButton({ path }: { path: string }): ReactNode {
     router.push(`/add?date=${date}`)
   }
   return (
-    <Link href="/add" className="add-dot" aria-label={t('tab.add')} onClick={addToShownDay}>
+    <Link
+      href="/add"
+      className={path === '/activity' ? 'add-dot quiet' : 'add-dot'}
+      aria-label={t('tab.add')}
+      onClick={addToShownDay}
+    >
       <Icon name="plus" />
     </Link>
   )

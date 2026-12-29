@@ -44,9 +44,8 @@ export class TransferService extends Service {
     // every kind, still empty
     const rows = PersonalRows.parse({})
     for (const kind of PERSONAL_KINDS) rows[kind] = await this.transfer.rows(kind, user.id)
-    const { recipes, planDays, keptFoods } = ExportFile.pick({ recipes: true, planDays: true, keptFoods: true }).parse(
-      rows,
-    )
+    const checked = { recipes: true, planDays: true, keptFoods: true, activities: true } as const
+    const { recipes, planDays, keptFoods, activities } = ExportFile.pick(checked).parse(rows)
     const inRecipes = recipes.flatMap(({ ingredients }) => ingredients)
     const withFood = [...rows.diaryEntries, ...inRecipes, ...rows.keptFoods]
     const foods = await this.transfer.foods(user.id, this.idsIn(withFood, 'foodId'))
@@ -62,6 +61,7 @@ export class TransferService extends Service {
       recipes,
       planDays,
       keptFoods,
+      activities,
       recentSearches,
     }
   }
@@ -119,7 +119,7 @@ export class TransferService extends Service {
     const lists = this.known(
       ExportFile.pick({ recipes: true, planDays: true, keptFoods: true, recentSearches: true }).safeParse(listed),
     )
-    return { ...first, version: 2, bodyReadings, diaryEntries, ...lists }
+    return { ...first, version: 2, bodyReadings, diaryEntries, activities: [], ...lists }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

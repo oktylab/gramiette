@@ -18,7 +18,10 @@ export interface ActivityLevel {
 // Every level without training, which stands beside them.
 export function activityLevels(person: Person, cfg: EnergyConfig): ActivityLevel[] {
   return EVERYDAY.map((everyday) => {
-    const { pal, kcal } = firstGuess({ ...person, everyday, trainingDays: 0, activityFactor: null }, cfg)
+    const { pal, kcal } = firstGuess(
+      { ...person, everyday, trainingDays: 0, recordedKcal: null, activityFactor: null },
+      cfg,
+    )
     return { everyday, factor: pal, kcal }
   })
 }

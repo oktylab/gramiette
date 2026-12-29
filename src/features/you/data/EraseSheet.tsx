@@ -4,6 +4,7 @@ import { profile } from '@/contracts/profile'
 import { ask } from '@/page/api/ask'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
+import { tileStore } from '@/page/map/tileStore'
 import { forgetPhone } from '@/page/native/phoneJobs'
 
 // Nothing brings this back, so a word has to be typed.
@@ -18,6 +19,7 @@ export function EraseSheet({ onClose }: { onClose: () => void }): ReactElement {
     await ask(profile.erase, {})
     // automatic backups of an empty app would push the good ones out of the folder
     await forgetPhone().catch(() => null)
+    await tileStore.forget().catch(() => null)
     window.location.replace('/')
   }
 

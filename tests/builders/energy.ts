@@ -72,6 +72,7 @@ export const energyOf = (over: Partial<ReadyEnergy> = {}): ReadyEnergy => ({
     },
     pal: 1.5,
     training: 0,
+    recorded: null,
     certainty: 0.5,
     guessShare: 0.5,
   },

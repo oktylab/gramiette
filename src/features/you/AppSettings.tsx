@@ -18,6 +18,8 @@ export function AppSettings(): ReactElement {
         href="/settings/general"
       />
       <Row icon="apple" title={t('you.food')} chevron href="/settings/food" />
+      <Row icon="run" title={t('you.activity')} chevron href="/settings/activity" />
+      <Row icon="books" title={t('you.library')} chevron href="/library" />
       <Row
         icon="database"
         title={t('you.data')}

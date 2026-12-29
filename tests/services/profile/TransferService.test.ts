@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
+import { activities } from '@/contracts/activities'
 import { readings } from '@/contracts/readings'
 import { dataFiles, type Imported } from '@/contracts/dataFiles'
 import { days } from '@/contracts/days'
@@ -15,6 +16,7 @@ import { targets } from '@/contracts/targets'
 import { PERSONAL_KINDS } from '@/domain/dataFile'
 import { openScope } from '@/entrypoints/api/database'
 import { foods as foodTable } from '@/models/foods'
+import { fixesOf } from '../../builders/fixes'
 import { record } from '../../builders/foods'
 import { openApp } from '../../support/openApp'
 import { stored } from '../../support/person'
@@ -103,6 +105,10 @@ describe('TransferService', () => {
     await app.ask(days.save, { params: { date: D }, body: { status: 'complete', tags: ['salty'], note: 'Resto' } })
     await app.ask(readings.save, { body: { date: D, kind: 'weight', value: 63.4 } })
     await app.ask(readings.save, { body: { date: D, kind: 'waist', value: 74 } })
+    const { item: walk } = await app.ask(activities.start, { body: { kind: 'walk', date: D, at: `${D}T17:00:00.000Z` } })
+    // 300 seconds with 1.4 m each
+    const fixes = fixesOf(301, (t) => ({ north: 1.4 * t }))
+    await app.ask(activities.finish, { params: { id: walk.id }, body: { at: `${D}T17:05:00.000Z`, fixes } })
     file = await exported()
   })
 
@@ -122,7 +128,7 @@ describe('TransferService', () => {
     await anotherPhone()
     // something of an earlier start, which goes
     await app.ask(readings.save, { body: { date: '2025-01-01', kind: 'weight', value: 99 } })
-    expect((await takeIn(file)).imported).toMatchObject({ diaryEntries: 3, bodyReadings: 2, foods: 1, recipes: 3 })
+    expect((await takeIn(file)).imported).toMatchObject({ diaryEntries: 3, bodyReadings: 2, foods: 1, recipes: 3, activities: 1 })
     expect(comparable(await exported())).toEqual(comparable(file))
 
     // and it works, not only looks the same

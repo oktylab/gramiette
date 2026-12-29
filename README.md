@@ -31,7 +31,7 @@ The maths comes from published research, not from a rule of thumb like "7,700 kc
 | Your burn drops when you eat less and weigh less | [Hall 2011](https://doi.org/10.1016/S0140-6736(11)60812-X), [Polidori 2016](https://doi.org/10.1002/oby.21653) |
 | Food logs that cannot be complete | [Bajunaid 2025](https://doi.org/10.1038/s43016-024-01089-5) |
 
-The app has a wiki with **312 sources**, and says how much of each one was read. Where no study gives a number, Portion
+The app has a wiki with **318 sources**, and says how much of each one was read. Where no study gives a number, Portion
 uses its own estimate and says so.
 
 | Today | Add food | Progress |
@@ -56,8 +56,10 @@ Everything stays on the phone. No account, no server, no ads, no tracking.
   proposes new calories. Nothing changes until you accept.
 - **Water is not fat.** Salt, training or a cycle move the scale. Portion says how much of a change it
   can be sure of.
+- **What you do, too.** Walks and rides on a map with houses and hills, the gym with its sets, lengths, rounds. It goes on
+  with the screen off, and never adds to your food for the day.
 - **Drinks and reminders.**
-- **A wiki inside the app,** 36 pages in English and French, each claim with its source.
+- **A wiki inside the app,** 38 pages in English and French, each claim with its source.
 - **The whole sum, open.** Every step from resting energy to grams, with its formula, its studies and what you can change.
 - **Yours to change.** Meals, the numbers of the day, each weekday, what Today shows, and the choices studies leave open.
 - **Your data is a file.** Backup, restore, and export to JSON or CSV.
@@ -83,7 +85,7 @@ Portion is not a medical device and gives no medical advice.
 ## Privacy
 
 The app contacts the internet for food you search, scan or open and the pictures of products in your lists and on Today
-(Open Food Facts, whose search you can switch off).
+(Open Food Facts, whose search you can switch off), and for the map under a route (OpenFreeMap and Mapterhorn).
 [The privacy page](docs/privacy.md) lists each case and what is sent.
 
 ## Build it

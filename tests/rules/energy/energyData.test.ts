@@ -6,7 +6,7 @@ const TODAY = '2026-11-10'
 const CFG = { lowDayShare: 0.7, measuredFor: 180 }
 
 const look = (facts: Partial<EnergyFacts>, target?: number): ReturnType<typeof energyData> =>
-  energyData({ eaten: [], said: [], weights: [], tape: [], ...facts }, TODAY, () => target, CFG)
+  energyData({ eaten: [], said: [], weights: [], tape: [], done: [], ...facts }, TODAY, () => target, CFG)
 
 const ate = (date: string, kcal: number, unknown = 0): EnergyFacts['eaten'][number] => ({ date, kcal, unknown })
 
@@ -23,7 +23,7 @@ const intakes = (facts: Partial<EnergyFacts>): [string, number | undefined][] =>
 
 describe('energyData', () => {
   it('knows nothing without facts', () => {
-    expect(look({})).toEqual({ days: [], lowDays: [], eaten: null, measured: {}, lastWeight: null })
+    expect(look({})).toEqual({ days: [], lowDays: [], eaten: null, measured: {}, lastWeight: null, recorded: null })
   })
 
   it('has every day from the first thing known up to today', () => {

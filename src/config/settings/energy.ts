@@ -9,7 +9,7 @@ import { RESTING_FORMULAS } from '@/domain/energy'
 import { defineSettings, type Values } from './define'
 
 // Raised whenever the estimate changes meaning; stored with every check-in.
-export const MODEL_VERSION = 3
+export const MODEL_VERSION = 4
 
 // The choices behind the maths that a person makes. The numbers nobody sets are the constants below, and the formulas get
 // both as one config.

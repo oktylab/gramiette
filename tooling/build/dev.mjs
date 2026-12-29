@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, statSync, watch } from 'node:fs'
 import path from 'node:path'
 import { ROOT } from '../root.mjs'
-import { buildSeed, placeFlags } from './build.mjs'
+import { buildSeed, placeFlags, placeMapWorker } from './build.mjs'
 import { buildWiki } from './wiki.mjs'
 
 // What these folders of src hold, Next builds again by itself.
@@ -53,6 +53,7 @@ function isSeedOld() {
 await buildWorker()
 await buildWiki()
 await placeFlags()
+await placeMapWorker()
 if (isSeedOld()) await buildSeed()
 
 watch(path.join(ROOT, 'src'), { recursive: true }, (_event, file) => {

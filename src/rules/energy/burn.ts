@@ -8,6 +8,8 @@ import { clamp, sum } from '@/domain/numbers'
 export interface Person extends Body {
   everyday: Everyday
   trainingDays: number
+  /** kcal a day that activities add, from what was recorded; it wins over the training days */
+  recordedKcal?: number | null
   /** activity level set by hand, it wins over the two above */
   activityFactor?: number | null
   /** from a lab, it wins over every equation */
@@ -128,13 +130,21 @@ export function activityLevel(
 // What a person burns, before their own data takes over.
 export function firstGuess(person: Person, cfg: EnergyConfig): FirstGuess {
   const resting = restingEnergy(person, cfg.resting)
-  const pal = activityLevel(person, cfg)
-  const base = resting.kcal * pal
+  const still = resting.kcal * activityLevel({ ...person, trainingDays: 0 }, cfg)
+  const most = resting.kcal * OWN_FACTOR.max
+  const base = isRecorded(person)
+    ? Math.min(most, still + person.recordedKcal)
+    : resting.kcal * activityLevel(person, cfg)
+  const pal = base / resting.kcal
   const kcal = Math.round(base + LIFE_STAGE_KCAL[person.lifeStage ?? 'none'])
   const sd = Math.round(kcal * Math.hypot(cfg.guessError, cfg.logHabit))
-  const training = Math.round(base - resting.kcal * activityLevel({ ...person, trainingDays: 0 }, cfg))
+  const training = Math.round(base - still)
   return { kcal, sd, resting, pal, training }
 }
+
+// A factor set by hand has all of the day in it already.
+const isRecorded = (person: Person): person is Person & { recordedKcal: number } =>
+  !person.activityFactor && typeof person.recordedKcal === 'number'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

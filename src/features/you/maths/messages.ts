@@ -13,6 +13,7 @@ export const youMaths = {
     'La dépense au repos multipliée par le facteur de ta journée type.',
   ],
   'you.how.training': ['Training', 'Entraînement'],
+  'you.how.training.recorded': ['{kcal} a day in the last 4 weeks', '{kcal} par jour en 4 semaines'],
   'you.how.training.info': [
     'A little per weekly training, spread over all seven days.',
     'Un peu par entraînement, réparti sur les sept jours.',

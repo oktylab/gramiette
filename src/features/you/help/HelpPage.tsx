@@ -5,7 +5,7 @@ import { APP } from '@/config/app'
 import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
 
-const PRIVACY = ['where', 'account', 'track', 'search', 'photos'] as const
+const PRIVACY = ['where', 'routes', 'account', 'track', 'search', 'photos', 'map'] as const
 
 export function HelpPage(): ReactElement {
   const { t } = useApp()

@@ -16,6 +16,16 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
+    <!-- Recording a route, with the screen off too. Never without the notice, so the location in the background
+         is not asked for. A phone without a satellite receiver counts the time. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.barometer" android:required="false" />
+
     <!-- Health Connect: a day's food and water go in, weight and body fat come out. -->
     <uses-permission android:name="android.permission.health.WRITE_NUTRITION" />
     <uses-permission android:name="android.permission.health.WRITE_HYDRATION" />
@@ -28,6 +38,10 @@
     <!-- Android hides other apps from this one. Seen are Health Connect, up to Android 13 an app, and the apps
          that write there, whose names stand beside a weight. -->
     <queries>
+        <!-- the voice that says each kilometre -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
         <package android:name="com.google.android.apps.healthdata" />
         <intent>
             <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
@@ -67,6 +81,9 @@
         </activity>
 
         <activity android:name=".ScanActivity" android:exported="false" android:theme="@style/ScannerTheme" />
+
+        <!-- Records a route from Start to the end of the activity. -->
+        <service android:name=".RecorderService" android:exported="false" android:foregroundServiceType="location" />
 
         <!-- "Why does this app want that?" in Android's list of permissions, and up to Android 13 in Health
              Connect: both open the app. -->

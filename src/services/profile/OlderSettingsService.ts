@@ -58,7 +58,7 @@ export class OlderSettingsService extends Service {
     const data = await this.energyDays.read(user.id, today, () => undefined, cfg)
     // the model starts at the first weight it knows
     const first = data.days.find((day) => day.weightKg !== undefined)?.weightKg ?? data.lastWeight?.kg ?? null
-    const { person } = personOf(user, first, today, data.measured)
+    const { person } = personOf(user, first, today, data)
     return person && driFactor(person, cfg)
   }
 }

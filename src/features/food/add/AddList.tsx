@@ -4,7 +4,7 @@ import { type EntrySource, type FoodSearch, type Item, type Items, SearchResults
 import { foods } from '@/contracts/foods'
 import { ask } from '@/page/api/ask'
 import { useSave } from '@/page/api/useSave'
-import { FavouriteList } from './FavouriteList'
+import { KeptList } from './KeptList'
 import { ListHead } from './ListHead'
 import { NothingFound } from './NothingFound'
 import { QuickRow } from './QuickRow'
@@ -39,23 +39,13 @@ export function AddList({ at, search, items, choosing, onOpen, onQuick }: AddLis
     const none = <NothingFound at={at} words={search.text} onQuick={onQuick} />
     return <SearchResults search={search} items={items} row={rowsOf('search')} none={none} />
   }
-  const hasFavourites = items.favourites.ids.size > 0
-  const quick = !choosing.isOn && <QuickRow onQuick={onQuick} />
+  const { isOn: isChoosing } = choosing
+  const quick = !isChoosing && <QuickRow onQuick={onQuick} />
+  const recent = { at, items, isChoosing, row: rowsOf('recent'), first: quick, onFood: openFood }
   return (
     <>
-      <ListHead view={view} onView={setView} date={at.date} hasFavourites={hasFavourites} />
-      {hasFavourites && view === 'favourites' ? (
-        <FavouriteList items={items} row={rowsOf('favourite')} first={quick} />
-      ) : (
-        <RecentList
-          at={at}
-          items={items}
-          row={rowsOf('recent')}
-          isChoosing={choosing.isOn}
-          first={quick}
-          onFood={openFood}
-        />
-      )}
+      <ListHead view={view} onView={setView} date={at.date} />
+      {view === 'library' ? <KeptList {...{ items, rowsOf, isChoosing }} /> : <RecentList {...recent} />}
     </>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 import type { ComponentType, ReactElement } from 'react'
 import { type PageId, pageOf } from './addresses'
+import { ActivityPage } from './activity/ActivityPage'
 import { BodyPage } from './body/BodyPage'
 import { DataPage } from './data/DataPage'
 import { AllergensPage } from './food/AllergensPage'
@@ -22,6 +23,7 @@ const SCREENS: Record<PageId, ComponentType> = {
   body: BodyPage,
   meals: MealsPage,
   notifications: RemindersPage,
+  activity: ActivityPage,
   general: GeneralPage,
   food: FoodPage,
   allergens: AllergensPage,

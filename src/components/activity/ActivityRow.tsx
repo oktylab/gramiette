@@ -1,0 +1,27 @@
+import type { ReactElement } from 'react'
+import { RowText } from '@/components/ui'
+import type { ActivityLine } from '@/contracts/activities'
+import { useApp } from '@/page/app/useApp'
+import { resultText } from './resultText'
+import { SmallPicture } from './SmallPicture'
+import { titleOf } from './titleOf'
+import { useWay } from './useWay'
+
+interface ActivityRowProps {
+  item: ActivityLine
+  about: string
+  onOpen: () => void
+}
+
+// One activity in a list: its drawing, its name, and the number that says how much.
+export function ActivityRow({ item, about, onOpen }: ActivityRowProps): ReactElement {
+  const { t, fmt } = useApp()
+  const way = useWay()
+  return (
+    <button type="button" className="act-row" onClick={onOpen}>
+      <SmallPicture item={item} />
+      <RowText title={titleOf(item, t)} subtitle={about} />
+      <b className="num">{resultText(item, { t, num: fmt.num, way })}</b>
+    </button>
+  )
+}

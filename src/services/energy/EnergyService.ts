@@ -11,6 +11,7 @@ import { burnDoubt } from '@/rules/energy/burnDoubt'
 import type { EnergyData } from '@/rules/energy/energyData'
 import type { ModelDay, ModelPoint } from '@/rules/energy/model'
 import { personOf } from '@/rules/energy/person'
+import type { Recorded } from '@/rules/energy/recordedBurn'
 import { hundredths } from '@/domain/numbers'
 import { breakAt, targetsOn } from '@/rules/energy/targetsOn'
 import { ruledTargets } from '@/rules/energy/targets'
@@ -36,7 +37,7 @@ export class EnergyService extends Service {
       this.checkIns.latest(user.id),
     ])
     const current = targetsOn(history, today)
-    const { person, missing } = personOf(user, data.lastWeight?.kg ?? null, today, data.measured)
+    const { person, missing } = personOf(user, data.lastWeight?.kg ?? null, today, data)
     const known = { today, missing, goal, current, break: breakAt(history, today), last }
     if (!person) return { ready: false, ...known }
     const own = user.settings.ownTargets
@@ -63,7 +64,7 @@ export class EnergyService extends Service {
       ...known,
       phaseDays: goal ? phaseDays : null,
       due: cfg.checkInEvery > 0 && !known.break && advice.verdict !== 'learning' && sinceLast >= cfg.checkInEvery,
-      burn: this.toBurn(assessment, cfg),
+      burn: this.toBurn(assessment, data.recorded, cfg),
       body: this.toBody(assessment, data.lastWeight),
       rate: this.toRate(assessment),
       pace: { kgPerWeek: pace.kgPerWeek, reached: pace.reached, ease: pace.ease, block: pace.block },
@@ -83,7 +84,7 @@ export class EnergyService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private toBurn({ guess, model, guessShare }: Assessment, cfg: EnergyConfig): Burn {
+  private toBurn({ guess, model, guessShare }: Assessment, recorded: Recorded | null, cfg: EnergyConfig): Burn {
     return {
       kcal: model.burn,
       maintenance: model.maintenance,
@@ -93,6 +94,7 @@ export class EnergyService extends Service {
       resting: guess.resting,
       pal: hundredths(guess.pal),
       training: guess.training,
+      recorded,
       certainty: model.certainty,
       guessShare,
     }

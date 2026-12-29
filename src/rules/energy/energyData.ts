@@ -6,6 +6,7 @@ import type { Body } from './body'
 import { type LowDay, lowDays } from './lowDays'
 import { type Eaten, LOW_ENERGY_DAYS } from './lowEnergy'
 import type { ModelDay } from './model'
+import { type Recorded, recordedBurn, type RecordedDay } from './recordedBurn'
 
 // Older days no longer change today's answer.
 export const HISTORY_DAYS = 400
@@ -23,6 +24,7 @@ export interface EnergyFacts {
   weights: { date: string; weightKg: number }[]
   /** oldest first, however old */
   tape: { date: string; kind: MeasureKind; value: number }[]
+  done: RecordedDay[]
 }
 
 export interface EnergyData {
@@ -35,6 +37,8 @@ export interface EnergyData {
   /** the newest of each kind, unless it is too old */
   measured: Measured
   lastWeight: { date: string; kg: number } | null
+  /** null while no activity was recorded */
+  recorded: Recorded | null
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -56,6 +60,7 @@ export function energyData(
     eaten: lately(counted, low, today),
     measured: newestMeasured(facts.tape, addDays(today, -cfg.measuredFor)),
     lastWeight: last ? { date: last.date, kg: last.weightKg } : null,
+    recorded: recordedBurn(facts.done, today),
   }
 }
 

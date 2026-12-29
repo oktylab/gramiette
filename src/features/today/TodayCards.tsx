@@ -4,6 +4,7 @@ import type { DiaryDay } from '@/contracts/diary'
 import { useApp } from '@/page/app/useApp'
 import { useWide } from '@/page/app/useWide'
 import { columnsOf } from './columnsOf'
+import { DayActivities } from './DayActivities'
 import { DayNote } from './DayNote'
 import { Drinks } from './Drinks'
 import { Fits } from './Fits'
@@ -30,6 +31,7 @@ export function TodayCards({ date, today, shown, before, onGo, onOpen }: Props):
   const cards: Record<TodayCard, ReactNode> = {
     week: <WeekStrip date={date} today={today} onPick={onGo} />,
     overview: <OverviewCard date={date} today={today} shown={shown} onGo={onGo} onOpen={onOpen} />,
+    activities: <DayActivities date={date} />,
     meals: (day ?? !error) && <Meals day={day} before={before} onOpen={onOpen} />,
     fits: date === today && day && targets && <Fits date={date} totals={day.totals} targets={targets} />,
     drinks: <Drinks date={date} drinks={day?.drinks} goal={targets?.water} onOpen={onOpen} />,

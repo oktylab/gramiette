@@ -67,6 +67,14 @@ describe('the first guess against measured people', () => {
       for (let trainingDays = 0; trainingDays <= 7; trainingDays++)
         expect(Math.abs(off({ ...man, everyday, trainingDays })), `${everyday} ${trainingDays}`).toBeLessThan(0.05)
   })
+  it('takes what was recorded in place of the training days, but not of a factor set by hand', () => {
+    // 1802 at rest, a whole number, × 1.6 = 2883
+    const recorded = firstGuess({ ...man, recordedKcal: 150 }, C)
+    expect(recorded).toMatchObject({ kcal: 3033, training: 150 })
+    expect(firstGuess({ ...man, recordedKcal: 0 }, C)).toMatchObject({ kcal: 2883, training: 0 })
+    const byHand = { ...man, activityFactor: 1.7 }
+    expect(firstGuess({ ...byHand, recordedKcal: 150 }, C)).toEqual(firstGuess(byHand, C))
+  })
   it.each(DAYS)('%s: right on average within 3 percent, for every number of training days', (everyday) => {
     const all = adults(everyday)
     for (let t = 0; t <= 7; t++)

@@ -1,5 +1,5 @@
 export const library = {
-  'library.title': ['Library', 'Catalogue'],
+  'library.title': ['Foods and recipes', 'Aliments et recettes'],
   'library.nowMakes': ['Now makes {n} portions', 'Donne maintenant {n} portions'],
   'library.copied': ['Copied', 'Copié'],
   'library.copy.error': ['It could not be copied', "La copie n'a pas marché"],
@@ -7,9 +7,6 @@ export const library = {
   'library.nothing': ['Nothing found', 'Rien trouvé'],
 
   // the list
-  'library.recipes': ['Recipes', 'Recettes'],
-  'library.foods': ['Foods', 'Aliments'],
-  'library.all': ['All {n}', 'Les {n}'],
   'library.food.new': ['New food', 'Nouvel aliment'],
   'library.find': ['Search', 'Chercher'],
   'library.empty': ['Nothing here yet', "Rien pour l'instant"],

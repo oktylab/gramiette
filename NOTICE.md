@@ -23,6 +23,17 @@ are asked for online.
 
 Details per source: [docs/guides/data.md](docs/guides/data.md).
 
+## Map
+
+Asked for online while a route is on the screen, and named in the corner of the map and in the app under Sources and licences.
+
+| Source | Licence |
+|---|---|
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Database: Open Database License (ODbL) 1.0, © OpenStreetMap contributors. The sample route in `tooling/look/sampleWay.mjs` comes from it too. |
+| [OpenMapTiles](https://openmaptiles.org/) | The schema of the map tiles: CC BY 4.0. |
+| [OpenFreeMap](https://openfreemap.org) | Serves the tiles, free and without a key. |
+| [Mapterhorn](https://mapterhorn.com/attribution) | The height of the ground, from open data of many countries; its page names each with its licence. |
+
 ## Third-party software
 
 The typeface is Hanken Grotesk (SIL Open Font License, `src/data/brand/HANKEN-GROTESK-OFL.txt`).
@@ -38,6 +49,6 @@ Each file that holds something from another project says so in a note that start
 | openGym | AGPL-3.0 | Parts of the interface. |
 | [PGlite](https://pglite.dev) | Apache-2.0 | The layout of the database's files on the phone. |
 
-The app is built on open-source packages (Next.js, React, Drizzle, PGlite, Capacitor and others),
+The app is built on open-source packages (Next.js, React, Drizzle, PGlite, MapLibre GL JS, Capacitor and others),
 each under its own licence; the full list is in `package.json` and `mobile/package.json`, and each
 package's licence ships with it in `node_modules`.

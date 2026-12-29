@@ -13,6 +13,7 @@ export type PageId =
   | 'body'
   | 'meals'
   | 'notifications'
+  | 'activity'
   | 'general'
   | 'food'
   | 'allergens'
@@ -29,6 +30,7 @@ export const PAGES: Record<PageId, Page> = {
   body: { title: 'you.body' },
   meals: { title: 'you.meals' },
   notifications: { title: 'you.remind' },
+  activity: { title: 'you.activity' },
   general: { title: 'you.general' },
   food: { title: 'you.food' },
   allergens: { title: 'you.allergens', up: 'food' },

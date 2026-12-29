@@ -4,6 +4,7 @@ import { endpoint } from '@/core/endpoint'
 import type { PersonalKind } from '@/domain/dataFile'
 import { FOOD_SOURCES } from '@/domain/food'
 import { FOOD_ICONS } from '@/domain/foodIcons'
+import { ActivityDetail, Track } from './activities'
 import { CheckIn } from './checkIns'
 import { NutrientMap } from './nutrition'
 import { MyServing } from './servings'
@@ -24,6 +25,7 @@ export const PersonalRows = z.object({
   diaryEntries: Rows,
   keptFoods: Rows,
   photos: Rows,
+  activities: Rows,
 } satisfies Record<PersonalKind, typeof Rows>)
 
 // What stands in a list inside a row is checked here, because its table cannot.
@@ -41,6 +43,8 @@ const KeptFoodIn = z.looseObject({
   foodId: z.guid(),
   servings: z.array(MyServing.omit({ foodId: true }).extend({ id: z.guid() })).default([]),
 })
+
+const ActivityIn = z.looseObject({ detail: ActivityDetail, track: Track.nullish() })
 
 const Always = z.object({
   format: z.literal(`${APP.id}-export`),
@@ -77,6 +81,7 @@ export const ExportFile = z.object({
   ...PersonalRows.shape,
   planDays: z.array(PlanDayIn).default([]),
   keptFoods: z.array(KeptFoodIn).default([]),
+  activities: z.array(ActivityIn).default([]),
   recipes: z.array(z.looseObject({ id: z.guid(), ingredients: z.array(FoodIn).default([]) })).default([]),
   recentSearches: z.array(z.string()).default([]),
 })
@@ -86,7 +91,7 @@ export type ExportFile = z.infer<typeof ExportFile>
 export const FirstExportFile = z.object({
   ...Always.shape,
   version: z.literal(1),
-  ...PersonalRows.omit({ bodyReadings: true, planDays: true, keptFoods: true }).shape,
+  ...PersonalRows.omit({ bodyReadings: true, planDays: true, keptFoods: true, activities: true }).shape,
   bodyWeights: Rows,
   bodyMeasurements: Rows,
   recipeIngredients: z.array(z.looseObject({ recipeId: z.guid(), ingredientRecipeId: z.guid().nullish() })).default([]),

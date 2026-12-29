@@ -24,6 +24,11 @@ when the database is opened or an old export is taken in. Until 7 logged days an
 screen calls the burn a first estimate (`burnBasis.ts`). A resting equation that already contains training, such as ten
 Haaf, counts it twice.
 
+Once activities were recorded for four weeks, in three of them at least, what they add takes the place of the trainings
+somebody said (`recordedBurn.ts`): their energy above rest, a day, less the 28 % the body saves elsewhere. Walks count only for
+who lies or sits most of the day, because the other levels have walking in them. Targets do not follow by themselves: the
+next check-in proposes. No activity raises the food of its day.
+
 ## Burn and maintenance are two numbers
 
 Burn falls by about a quarter of what is cut, within days, and comes back with the food. So someone on a diet

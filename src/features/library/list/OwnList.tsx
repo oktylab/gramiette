@@ -1,13 +1,10 @@
 'use client'
 import type { ReactElement } from 'react'
-import { type Item, useItems } from '@/components/food'
+import { type Item, itemId, ItemRow, ownItems, useItems, useOwn } from '@/components/food'
 import { Empty, ErrorBox } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { DeletedRow } from './DeletedRow'
 import { NewTiles } from './NewTiles'
-import { ownItems } from './ownItems'
-import { OwnSection } from './OwnSection'
-import { useOwn } from './useOwn'
 
 interface OwnListProps {
   query: string
@@ -16,23 +13,29 @@ interface OwnListProps {
   onOpen: (item: Item) => void
 }
 
-// The recipes, then the foods. With words typed, only what they find.
+// The list of Add without the plus: what can be done with one of them is behind it, so a row only opens it.
 export function OwnList({ query, chosenId, onOpen }: OwnListProps): ReactElement | null {
   const { t } = useApp()
   const items = useItems()
   const { own, error, retry } = useOwn()
-  if (error) return <ErrorBox error={error} onRetry={retry} t={t} />
-  if (!own) return null
+  if (!own) return error && <ErrorBox error={error} onRetry={retry} t={t} />
 
-  const { recipes, foods } = ownItems(own, query)
-  const isEmpty = !recipes.length && !foods.length
-  const section = { items, isWhole: !!query, chosenId, onOpen }
+  const list = ownItems(own, query)
   return (
     <>
       {!query && <NewTiles />}
-      {isEmpty && <Empty icon={query ? 'magnifier' : 'books'} title={t(query ? 'library.nothing' : 'library.empty')} />}
-      <OwnSection title={t('library.recipes')} list={recipes} {...section} />
-      <OwnSection title={t('library.foods')} list={foods} {...section} />
+      {!list.length && (
+        <Empty icon={query ? 'magnifier' : 'books'} title={t(query ? 'library.nothing' : 'library.empty')} />
+      )}
+      {!!list.length && (
+        <div className="sect-b">
+          {list.map((item) => (
+            <div key={itemId(item)} className={itemId(item) === chosenId ? 'lib-row lib-chosen' : 'lib-row'}>
+              <ItemRow item={item} items={items} onOpen={() => onOpen(item)} />
+            </div>
+          ))}
+        </div>
+      )}
       {!query && <DeletedRow />}
     </>
   )

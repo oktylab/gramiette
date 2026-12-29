@@ -10,7 +10,7 @@ import { mealAt } from '@/rules/meals/mealTimes'
 import { OwnList } from './OwnList'
 import { RecipePane } from './RecipePane'
 
-// What the person made. Any other food is found where food is added.
+// What the person made or keeps, to tidy it up. To log one of them there is the same list where food is added.
 export function LibraryScreen(): ReactElement {
   const { t, user } = useApp()
   const [query, setQuery] = useState('')
@@ -21,7 +21,7 @@ export function LibraryScreen(): ReactElement {
     item.kind === 'recipe' ? pane.open(item.recipe.id) : setFood(sheetFoodFromFood(item.food))
   return (
     <>
-      <Header title={t('library.title')} />
+      <Header title={t('library.title')} back={{ label: t('tab.you'), to: '/you' }} />
       <div className={pane.id ? 'lib-split' : undefined}>
         <div className="min-w-0">
           <SearchField still value={query} onChange={setQuery} placeholder={t('library.find')} />

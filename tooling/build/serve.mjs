@@ -5,7 +5,14 @@ import { ROOT } from '../root.mjs'
 
 const APP = path.join(ROOT, '.build/app')
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 3330)
-const TEXT = { html: 'text/html', js: 'text/javascript', css: 'text/css', txt: 'text/plain', json: 'application/json' }
+const TEXT = {
+  html: 'text/html',
+  js: 'text/javascript',
+  mjs: 'text/javascript',
+  css: 'text/css',
+  txt: 'text/plain',
+  json: 'application/json',
+}
 const BINARY = {
   wasm: 'application/wasm',
   png: 'image/png',

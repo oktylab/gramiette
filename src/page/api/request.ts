@@ -12,7 +12,7 @@ interface Asked {
 // Some old answers give the reason as `status`.
 const Refusal = z.object({
   error: z
-    .object({ code: z.string().optional(), message: z.string().optional(), details: z.unknown() })
+    .object({ code: z.string().optional(), message: z.string().optional(), details: z.unknown().optional() })
     .optional()
     .catch(undefined),
   status: z.string().optional().catch(undefined),
