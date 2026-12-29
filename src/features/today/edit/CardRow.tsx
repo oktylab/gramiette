@@ -2,7 +2,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 
-interface Props {
+interface CardRowProps {
   name: string
   isFirst: boolean
   isLast: boolean
@@ -11,7 +11,7 @@ interface Props {
   children: ReactNode
 }
 
-export function CardRow({ name, isFirst, isLast, onMove, children }: Props): ReactElement {
+export function CardRow({ name, isFirst, isLast, onMove, children }: CardRowProps): ReactElement {
   const { t } = useApp()
   return (
     <div className="edit-r">

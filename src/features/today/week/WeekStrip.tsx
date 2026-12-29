@@ -2,26 +2,22 @@
 import { type ReactElement, useRef, useState } from 'react'
 import { addDays, DAYS_A_WEEK, daysBetween } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
-import { lastDay } from '@/features/today/shownDay'
+import { lastDay } from '@/features/today/data/shownDay'
 import { SEEN } from './DayLine'
 import { useDayLine } from './useDayLine'
 import { useEatenOf } from './useEatenOf'
 import { WeekDay } from './WeekDay'
 import { WeekDays } from './WeekDays'
+import { BESIDE, DAYS_BACK } from './WeekStrip.const'
 
-// How far back the line goes; a day before that makes it longer.
-const DAYS_BACK = 3650
-// Weeks that are drawn on each side of the middle one, for a finger that is quick.
-const BESIDE = [-2, -1, 0, 1, 2]
-
-interface Props {
+interface WeekStripProps {
   date: string
   today: string
   onPick: (date: string) => void
 }
 
 // All days as one line. The one in the middle is the one that is shown.
-export function WeekStrip({ date, today, onPick }: Props): ReactElement {
+export function WeekStrip({ date, today, onPick }: WeekStripProps): ReactElement {
   const { fmt } = useApp()
   const box = useRef<HTMLDivElement>(null)
   const oldest = addDays(today, -DAYS_BACK)

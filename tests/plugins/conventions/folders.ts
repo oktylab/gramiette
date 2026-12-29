@@ -9,8 +9,8 @@ const NO_PART = /(\/(index|messages)|\.const|\.gen|\.d)\.tsx?$/
 const ALWAYS_SHARED = /^src\/components\/(ui|charts|shell)\//
 // Named after the kind of file and not after a topic, so that everything ends up in them.
 const NO_TOPIC = /\/(hooks|utils|helpers|constants|types|common|misc)\//
-// Being rebuilt; the line goes once they are done.
-const LATER = /^src\/features\/(activity|today)(\/|$)/
+// Being rebuilt; the line goes once it is done.
+const LATER = /^src\/features\/activity(\/|$)/
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

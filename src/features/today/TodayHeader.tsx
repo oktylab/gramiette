@@ -2,16 +2,16 @@ import Link from 'next/link'
 import type { ReactElement, ReactNode } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { nearDay } from './shownDay'
+import { nearDay } from './data/shownDay'
 
-interface Props {
+interface TodayHeaderProps {
   date: string
   today: string
   /** the menu at the end */
   children: ReactNode
 }
 
-export function TodayHeader({ date, today, children }: Props): ReactElement {
+export function TodayHeader({ date, today, children }: TodayHeaderProps): ReactElement {
   const { t, fmt } = useApp()
   const near = nearDay(date, today)
   const title = near ? t(`today.day.${near}`) : fmt.date(date, { weekday: 'long' })

@@ -12,7 +12,7 @@ const FEATURES = readdirSync(path.join(ROOT, 'src/features'))
 // Where a colour has to be written out: the browser's own bar, and the logo.
 const PAINTED = ['src/app/layout.tsx', 'src/components/**/Mark.tsx']
 // being rebuilt; the list goes once they are done
-const LATER = ['src/features/{activity,today}/**', 'src/features/progress/calendar/**']
+const LATER = ['src/features/activity/**', 'src/features/progress/calendar/**']
 const SCREENS = ['src/{app,features,components}/**/*.tsx']
 
 const CLASSES = {

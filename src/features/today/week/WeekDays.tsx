@@ -3,7 +3,7 @@ import { addDays, DAYS_A_WEEK, eachDate } from '@/domain/days'
 import { useEatenOf } from './useEatenOf'
 import { WeekDay } from './WeekDay'
 
-interface Props {
+interface WeekDaysProps {
   /** the first day of the week */
   from: string
   /** the place of that day in the line */
@@ -15,7 +15,7 @@ interface Props {
   onPick: (date: string) => void
 }
 
-export function WeekDays({ from, i, date, today, last, onPick }: Props): ReactElement {
+export function WeekDays({ from, i, date, today, last, onPick }: WeekDaysProps): ReactElement {
   const eatenOf = useEatenOf(from)
   const end = addDays(from, DAYS_A_WEEK - 1)
   return (
