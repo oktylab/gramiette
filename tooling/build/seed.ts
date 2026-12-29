@@ -28,7 +28,7 @@ interface ShippedTable {
   version: string
 }
 
-const LABELS = path.join(import.meta.dirname, '../../data/foods/dsld')
+const LABELS = path.join(import.meta.dirname, '../../src/data/foods/dsld')
 const FOODS_AT_ONCE = 500
 const WAL_FILE = /^[0-9A-F]{24}$/
 

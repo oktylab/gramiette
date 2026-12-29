@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { MOST_AMOUNT, MOST_RECIPE_SERVINGS } from '@/config/amounts'
+import { LETTERS } from '@/config/letters'
 import { endpoint } from '@/core/endpoint'
 import { AMOUNT_ERRORS } from './amountErrors'
 import { ById, CalendarDay } from './common'
@@ -7,7 +9,7 @@ import { FoodSnapshot } from './foodSnapshot'
 import { NutrientFlags, NutrientMap, Totals } from './nutrition'
 import { above0, MealSlot, named, text, word } from './typed'
 
-const MOST = { amount: 100_000, servings: 100, ingredients: 60, usedIn: 1000 }
+const MOST = { ingredients: 60, usedIn: 1000 }
 
 const Ingredient = z.object({
   id: z.guid(),
@@ -54,7 +56,7 @@ const IngredientInput = z
   .object({
     foodId: z.uuid().nullish(),
     ingredientRecipeId: z.uuid().nullish(),
-    amount: above0(MOST.amount),
+    amount: above0(MOST_AMOUNT),
     unit: word(40),
     /** of a line that is there already; a new one copies the food as it is today */
     kept: FoodSnapshot.nullish(),
@@ -66,10 +68,10 @@ const IngredientInput = z
 export type IngredientInput = z.infer<typeof IngredientInput>
 
 export const RecipeInput = z.object({
-  name: named(120),
-  notes: text(4000).nullish(),
-  servings: above0(MOST.servings),
-  cookedWeightG: above0(MOST.amount).nullish(),
+  name: named(LETTERS.recipeName),
+  notes: text(LETTERS.recipeNotes).nullish(),
+  servings: above0(MOST_RECIPE_SERVINGS),
+  cookedWeightG: above0(MOST_AMOUNT).nullish(),
   ingredients: z.array(IngredientInput).min(1).max(MOST.ingredients),
 })
 export type RecipeInput = z.infer<typeof RecipeInput>

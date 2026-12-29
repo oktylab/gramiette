@@ -1,5 +1,7 @@
 import { z } from 'zod'
+import { RESTING_KCAL } from '@/config/body'
 import { OWN_FACTOR } from '@/config/energy/burn'
+import { LETTERS } from '@/config/letters'
 import { APP_SETTINGS } from '@/config/settings/app'
 import { endpoint } from '@/core/endpoint'
 import { LOCALE_IDS } from '@/domain/locales'
@@ -9,7 +11,7 @@ import { TargetsInput } from './targets'
 import { typed } from './typed'
 
 const Facts = z.object({
-  displayName: typed(60),
+  displayName: typed(LETTERS.displayName),
   locale: z.enum(LOCALE_IDS),
   unitSystem: z.enum(['metric', 'imperial']),
   energyUnit: z.enum(['kcal', 'kj']),
@@ -24,7 +26,7 @@ const Facts = z.object({
   /** × resting energy, set by hand; replaces the level and the training days */
   activityFactor: z.number().min(OWN_FACTOR.min).max(OWN_FACTOR.max).nullable(),
   /** measured in a lab, a day; replaces every equation */
-  measuredRestingKcal: z.number().int().min(600).max(5000).nullable(),
+  measuredRestingKcal: z.number().int().min(RESTING_KCAL.least).max(RESTING_KCAL.most).nullable(),
   lifeStage: z.enum(LIFE_STAGES),
 })
 

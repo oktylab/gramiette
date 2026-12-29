@@ -2,6 +2,7 @@ import type { UserSettings } from '@/config/settings/app'
 import { energyConfig } from '@/config/settings/energy'
 import type { Verdict } from '@/domain/energy'
 import type { GoalKind } from '@/domain/goals'
+import { MACRO_CODES } from '@/domain/macros'
 import type { MacroTargets } from '@/domain/targets'
 import { type BodyFacts, type BodyNow, targetBody } from './targetBody'
 import { macroTargets } from './targets'
@@ -17,7 +18,6 @@ export interface Standing {
   }
 }
 
-const MACROS = ['protein', 'carbohydrate', 'fat'] as const
 const OTHERS = ['fibre', 'saturatedFat', 'water'] as const
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -31,13 +31,13 @@ export function correctedTargets(current: MacroTargets, before: Standing, after:
   const was = ruledFor(before, current.energy)
   const now = ruledFor(after, current.energy)
   const next = ruledFor(after, energy)
-  const hasNewRules = MACROS.some((key) => was[key] !== now[key])
+  const hasNewRules = MACRO_CODES.some((key) => was[key] !== now[key])
   const kept = energy === current.energy ? current : after.state.planned
   const macros = hasNewRules ? next : kept
   // the ones that the person set to another number stay
   const others = OTHERS.filter((key) => current[key] !== undefined && current[key] === was[key])
-  const targets = { ...current, energy, ...only(macros, MACROS), ...only(next, others) }
-  return [...MACROS, ...OTHERS, 'energy' as const].some((key) => targets[key] !== current[key]) ? targets : null
+  const targets = { ...current, energy, ...only(macros, MACRO_CODES), ...only(next, others) }
+  return [...MACRO_CODES, ...OTHERS, 'energy' as const].some((key) => targets[key] !== current[key]) ? targets : null
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

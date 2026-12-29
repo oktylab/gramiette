@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
 import { Row } from '@/components/ui'
+import { MOST_KCAL_OFF } from '@/config/settings/dayTargets'
 import { useApp } from '@/page/app/useApp'
 import { sum } from '@/domain/numbers'
 import { cap } from '@/page/format/cap'
@@ -9,7 +10,6 @@ import { balanceWeek, weekDeltas } from '@/rules/energy/dayTargets'
 import { EnergyStep } from './EnergyStep'
 import { useTrainingDays } from './useTrainingDays'
 
-const MOST_KCAL = 1500
 const EVEN = [0, 0, 0, 0, 0, 0, 0]
 
 // More or less than the target, for each day of the week by itself.
@@ -27,8 +27,8 @@ export function OwnWeek({ energy }: { energy: number }): ReactElement {
             title={cap(dayName(fmt, day, 'long'))}
             aside={fmt.energy(energy + (deltas[day] ?? 0))}
             kcal={perDay[day] ?? 0}
-            least={-MOST_KCAL}
-            most={MOST_KCAL}
+            least={-MOST_KCAL_OFF}
+            most={MOST_KCAL_OFF}
             onChange={(kcal) => set({ perDay: perDay.map((was, index) => (index === day ? (kcal ?? 0) : was)) })}
           />
         ))}

@@ -1,8 +1,8 @@
 'use client'
 import type { ReactElement } from 'react'
+import { MACROS } from '@/components/food/macros'
 import { Icon } from '@/components/ui'
 import type { ReadyEnergy } from '@/contracts/energy'
-import { MACROS } from '@/features/progress/macros'
 import { useApp } from '@/page/app/useApp'
 
 interface NewTargetsProps {

@@ -14,6 +14,10 @@ export interface DaySchedule {
   perDay?: number[]
 }
 
+// In kcal: what a training day has more, and how far a day of one's own may be from the target.
+export const EXTRA_KCAL = { least: 50, most: 1000 }
+export const MOST_KCAL_OFF = 1500
+
 export const DEFAULT_SCHEDULE: DaySchedule = { enabled: false, source: 'weekdays', weekdays: [1, 3, 5], extraKcal: 200 }
 
 // By date: what a day was when it was not what the schedule says.

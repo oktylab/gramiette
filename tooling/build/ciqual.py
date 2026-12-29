@@ -1,4 +1,4 @@
-# Makes data/foods/ciqual-<date>.json.gz from the XML files of the CIQUAL table (docs/guides/data.md has the
+# Makes src/data/foods/ciqual-<date>.json.gz from the XML files of the CIQUAL table (docs/guides/data.md has the
 # address): python3 -I tooling/build/ciqual.py <folder with alim_, alim_grp_, const_ and compo_ files> <out file>
 # Values stay as the table writes them ("traces", "< 0.5"); src/clients/foodTables/ciqual.ts reads them.
 import gzip, html, json, re, sys

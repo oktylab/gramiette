@@ -1,7 +1,7 @@
 import { FOOD_ICONS, type FoodIcon } from '@/domain/foodIcons'
 import { FOOD_GROUPS, type FoodGroup } from '@/domain/foodGroups'
 import { plainText } from '@/domain/plainText'
-import file from '../../../data/reference/food-words.json'
+import file from '@/data/reference/food-words.json'
 
 const BY_GROUP: Record<FoodGroup, FoodIcon> = {
   vegetables: 'vegetable',

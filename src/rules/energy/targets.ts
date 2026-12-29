@@ -1,5 +1,6 @@
 import type { EnergyConfig } from '@/config/settings/energy'
 import type { GoalKind } from '@/domain/goals'
+import { KCAL_PER_G } from '@/domain/macros'
 import type { TargetReasons } from '@/domain/targetReasons'
 import type { MacroTargets } from '@/domain/targets'
 import { type Body, composition, referenceWeight } from './body'
@@ -118,7 +119,10 @@ export function ruledTargets(
       energy,
       ...fit,
       saturatedFat: saturatedGrams(energy, cfg),
-      carbohydrate: roundTo(Math.max(0, energy - fit.protein * 4 - fit.fat * 9) / 4, 5),
+      carbohydrate: roundTo(
+        Math.max(0, energy - fit.protein * KCAL_PER_G.protein - fit.fat * KCAL_PER_G.fat) / KCAL_PER_G.carbohydrate,
+        5,
+      ),
       fibre: fibre.amount,
       water: water.amount,
     },
@@ -153,8 +157,8 @@ function fatOf(energy: number, body: TargetBody, cfg: EnergyConfig): Ruled<'fat'
   const perKg = cfg.fatPerKg ?? cfg.fatAuto
   const asked = perKg * kg
   if (cfg.fatPerKg) return { amount: roundTo(asked, 5), reason: { by: 'rate', perKg, kg } }
-  const least = (energy * cfg.fatLeast) / 9
-  const most = (energy * Math.max(cfg.fatLeast, cfg.fatMost)) / 9
+  const least = (energy * cfg.fatLeast) / KCAL_PER_G.fat
+  const most = (energy * Math.max(cfg.fatLeast, cfg.fatMost)) / KCAL_PER_G.fat
   if (asked < least) return { amount: roundTo(least, 5), reason: { by: 'least', perKg, kg } }
   if (asked > most) return { amount: roundTo(most, 5), reason: { by: 'most', perKg, kg } }
   return { amount: roundTo(asked, 5), reason: { by: 'rate', perKg, kg } }
@@ -164,11 +168,14 @@ function fatOf(energy: number, body: TargetBody, cfg: EnergyConfig): Ruled<'fat'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // In a small target the two still have to fit: fat gives way down to 0.5 g/kg, then protein.
 function fitted(energy: number, protein: number, fat: number, body: TargetBody): { protein: number; fat: number } {
-  if (protein * 4 + fat * 9 <= energy) return { protein, fat }
+  if (protein * KCAL_PER_G.protein + fat * KCAL_PER_G.fat <= energy) return { protein, fat }
   const leastFat = Math.min(fat, roundTo(0.5 * referenceWeight(body), 5))
-  const lessFat = Math.max(leastFat, Math.floor((energy - protein * 4) / 45) * 5)
-  if (protein * 4 + lessFat * 9 <= energy) return { protein, fat: lessFat }
-  return { protein: Math.max(0, Math.floor((energy - lessFat * 9) / 20) * 5), fat: lessFat }
+  const lessFat = Math.max(leastFat, Math.floor((energy - protein * KCAL_PER_G.protein) / (KCAL_PER_G.fat * 5)) * 5)
+  if (protein * KCAL_PER_G.protein + lessFat * KCAL_PER_G.fat <= energy) return { protein, fat: lessFat }
+  return {
+    protein: Math.max(0, Math.floor((energy - lessFat * KCAL_PER_G.fat) / (KCAL_PER_G.protein * 5)) * 5),
+    fat: lessFat,
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { itemId, type ListedFood } from '@/components/food'
-import { type Order, quickItems } from '@/features/food/add/quickItems'
+import type { Order } from '@/config/settings/food'
+import { quickItems } from '@/features/food/add/quickItems'
 import { listedFood } from '../../../builders/listedFoods'
 import { listedMeal, listedRecipe } from '../../../builders/recipes'
 

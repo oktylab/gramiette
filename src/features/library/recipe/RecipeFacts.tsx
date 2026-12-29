@@ -1,6 +1,8 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Info, NumField, Row, Stepper } from '@/components/ui'
+import { MOST_RECIPE_SERVINGS } from '@/config/amounts'
+import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
 import type { Draft } from './recipeDraft'
 
@@ -22,7 +24,7 @@ export function RecipeFacts({ draft, onChange }: RecipeFactsProps): ReactElement
       <input
         className="field"
         value={draft.name}
-        maxLength={120}
+        maxLength={LETTERS.recipeName}
         onChange={(event) => onChange({ name: event.target.value })}
         placeholder={t('library.name')}
         aria-label={t('library.name')}
@@ -34,7 +36,7 @@ export function RecipeFacts({ draft, onChange }: RecipeFactsProps): ReactElement
               value={draft.servings}
               onChange={(servings) => onChange({ servings })}
               min={0.5}
-              max={100}
+              max={MOST_RECIPE_SERVINGS}
               ariaLabel={t('library.portionsLabel')}
             />
           </span>

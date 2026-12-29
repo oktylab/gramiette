@@ -1,11 +1,10 @@
 import { type FormEvent, type ReactElement, useState } from 'react'
 import { Menu, Row, Sheet, TimePill } from '@/components/ui'
+import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
 import { mealStarts } from '@/rules/meals/mealTimes'
 import type { MealSlot } from './mealSlots'
 import { useMeal } from './useMeal'
-
-const MOST_LETTERS = 40
 
 export function MealSheet({ meal, onClose }: { meal: MealSlot; onClose: () => void }): ReactElement {
   const { t, user } = useApp()
@@ -43,7 +42,7 @@ export function MealSheet({ meal, onClose }: { meal: MealSlot; onClose: () => vo
         <input
           className="field"
           value={typed}
-          maxLength={MOST_LETTERS}
+          maxLength={LETTERS.mealSlot}
           autoComplete="off"
           aria-label={t('you.name')}
           onChange={({ target }) => setTyped(target.value)}

@@ -2,6 +2,7 @@
 import { type ReactElement, useState } from 'react'
 import { PastDayPill } from '@/components/body/PastDayPill'
 import { Sheet, SheetFoot, Stepper } from '@/components/ui'
+import { MOST_DOSE_SERVINGS } from '@/config/amounts'
 import type { Supplement } from '@/contracts/supplements'
 import { doseText } from '@/features/supplements/doseText'
 import { useGuide } from '@/features/supplements/guide/useGuide'
@@ -41,7 +42,7 @@ export function DoseSheet({ open, onClose, supplement, usual, date, onTake }: Do
         onChange={setServings}
         step={1}
         min={0.5}
-        max={50}
+        max={MOST_DOSE_SERVINGS}
         ariaLabel={t('supplements.servings')}
       />
       <p className="small muted mt-2 text-center">{servings ? doseText(supplement, servings, t, fmt) : ''}</p>

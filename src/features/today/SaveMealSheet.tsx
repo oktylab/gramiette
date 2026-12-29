@@ -1,6 +1,7 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Field, Sheet, SheetFoot } from '@/components/ui'
+import { LETTERS } from '@/config/letters'
 import { savedMeals } from '@/contracts/savedMeals'
 import { ask } from '@/page/api/ask'
 import { useChange } from '@/page/api/useChange'
@@ -13,7 +14,6 @@ interface Props {
 }
 
 // The contract takes no longer one.
-const MAX_NAME = 80
 
 export function SaveMealSheet({ meal, onClose }: Props): ReactElement {
   const { t } = useApp()
@@ -41,7 +41,7 @@ export function SaveMealSheet({ meal, onClose }: Props): ReactElement {
             id={id}
             className="field"
             value={name}
-            maxLength={MAX_NAME}
+            maxLength={LETTERS.savedMeal}
             placeholder={meal.name}
             onChange={(e) => setName(e.target.value)}
           />

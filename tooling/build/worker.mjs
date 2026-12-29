@@ -1,5 +1,5 @@
 import { build } from 'esbuild'
-import { copyFile } from 'node:fs/promises'
+import { copyFile, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ROOT } from '../root.mjs'
 
@@ -32,6 +32,7 @@ const withoutNodeFolders = {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function bundleWorker(folder) {
+  const { version } = JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8'))
   const { metafile } = await build({
     entryPoints: [path.join(ROOT, 'src/entrypoints/worker/worker.ts')],
     outfile: path.join(folder, 'worker.js'),
@@ -42,7 +43,7 @@ export async function bundleWorker(folder) {
     plugins: [withoutNodeFolders],
     define: {
       'process.env.NODE_ENV': '"production"',
-      'process.env.NEXT_PUBLIC_APP_VERSION': JSON.stringify(process.env.npm_package_version ?? '1.0.0'),
+      'process.env.NEXT_PUBLIC_APP_VERSION': JSON.stringify(version),
     },
   })
   const refused = nodeImports(metafile)

@@ -20,3 +20,6 @@ export const CATALOGUE_UPDATE = {
 
 // OpenNutriTracker keeps them 90 days; here every pause while typing is a search, so they are more.
 export const UNUSED_PRODUCT_DAYS = 30
+
+// g per ml of what people eat; outside of it a table has a slip.
+export const DENSITY = { least: 0.2, most: 2.5 } as const

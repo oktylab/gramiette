@@ -1,5 +1,6 @@
 import type { EnergyConfig } from '@/config/settings/energy'
 import type { GoalKind } from '@/domain/goals'
+import { KCAL_PER_G } from '@/domain/macros'
 import type { MacroTargets } from '@/domain/targets'
 import { roundTo } from '@/domain/numbers'
 import { macroTargets, saturatedGrams, type TargetBody } from './targets'
@@ -32,7 +33,7 @@ function mainMacros({ energy, current, body, kind, cfg }: EnergyToSplit): MacroT
     // fibre and water stay the person's own once they are set
     return { ...macros, fibre: current?.fibre ?? macros.fibre, water: current?.water ?? water }
   }
-  const carbs = (energy - protein * 4 - fat * 9) / 4
+  const carbs = (energy - protein * KCAL_PER_G.protein - fat * KCAL_PER_G.fat) / KCAL_PER_G.carbohydrate
   if (cfg.onChange === 'carbs' && carbs >= 0) return { energy, protein, fat, carbohydrate: roundTo(carbs, 5) }
   const scale = energy / before
   return {

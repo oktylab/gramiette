@@ -1,6 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Section } from '@/components/ui'
+import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
 import { AmountRow } from './AmountRow'
 import { FieldRow } from './FieldRow'
@@ -17,7 +18,7 @@ export function ExtraFields({ draft, onChange }: DraftProps): ReactElement {
           className="field fval words"
           enterKeyHint="next"
           value={portion.label}
-          maxLength={40}
+          maxLength={LETTERS.portion}
           onChange={({ target }) => onChange({ portion: { ...portion, label: target.value } })}
           placeholder={t('food.portionExample')}
         />
@@ -36,7 +37,7 @@ export function ExtraFields({ draft, onChange }: DraftProps): ReactElement {
           className="field fval words"
           enterKeyHint="next"
           value={brand}
-          maxLength={120}
+          maxLength={LETTERS.brand}
           onChange={({ target }) => onChange({ brand: target.value })}
         />
       </FieldRow>
@@ -46,7 +47,7 @@ export function ExtraFields({ draft, onChange }: DraftProps): ReactElement {
           inputMode="numeric"
           enterKeyHint="done"
           value={barcode}
-          maxLength={20}
+          maxLength={LETTERS.barcode}
           onChange={({ target }) => onChange({ barcode: target.value.replace(/\D/g, '') })}
         />
       </FieldRow>

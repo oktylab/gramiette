@@ -2,7 +2,7 @@
 
 What the numbers in `src/rules/energy/` and the energy service rest on. What a person chooses is a setting in
 `src/config/settings/energy.ts`; every other number is a constant in `src/config/energy/`, one file per subject.
-The evidence, with how much of each paper was read, is in the wiki and its sources, `data/wiki/refs/`.
+The evidence, with how much of each paper was read, is in the wiki and its sources, `src/data/wiki/refs/`.
 
 ## What is measured and what is ours
 

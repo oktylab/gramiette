@@ -1,8 +1,8 @@
 'use client'
 import type { ReactElement } from 'react'
 import { AmountField } from '@/components/ui'
+import { MACRO_CODES, type MacroCode } from '@/domain/macros'
 import { useApp } from '@/page/app/useApp'
-import { type MacroCode, MACROS } from './macros'
 
 type Code = MacroCode | 'energy'
 
@@ -33,14 +33,14 @@ export function MacroFields(props: MacroFieldsProps): ReactElement {
         <span className="muted">{fmt.energyUnit}</span>
       </label>
       <div className="fthree">
-        {MACROS.map(({ key }) => (
-          <label key={key} className="grid min-w-0 gap-1.5">
-            <span className="small muted truncate">{t(`nutrient.${key}`)}, g</span>
+        {MACRO_CODES.map((code) => (
+          <label key={code} className="grid min-w-0 gap-1.5">
+            <span className="small muted truncate">{t(`nutrient.${code}`)}, g</span>
             <AmountField
               className="field num"
-              value={values[key] ?? null}
-              onChange={(value) => onChange(key, value)}
-              ariaLabel={t(`nutrient.${key}`)}
+              value={values[code] ?? null}
+              onChange={(value) => onChange(code, value)}
+              ariaLabel={t(`nutrient.${code}`)}
             />
           </label>
         ))}

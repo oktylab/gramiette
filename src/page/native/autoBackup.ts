@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { APP } from '@/config/app'
+import { HOUR_MS } from '@/domain/days'
 import { engine } from '@/page/api/engine'
 import { localISO } from '@/page/format/days'
 import { StoredValue } from '@/page/storage/StoredValue'
@@ -9,10 +10,14 @@ import { callNative, codeOf, hasPlugin } from './native'
 import { OneAtATime } from './OneAtATime'
 import { base64, fileNameIn } from './saveFile'
 
-const HOUR = 3_600_000
+export const BACKUP_EVERY = ['off', 'daily', 'weekly'] as const
 // A little under a day and a week, so that it does not move later each time.
-const EVERY = { off: Infinity, daily: 22 * HOUR, weekly: 7 * 24 * HOUR - 2 * HOUR }
-const RETRY_AFTER = HOUR
+const WAITS: Record<(typeof BACKUP_EVERY)[number], number> = {
+  off: Infinity,
+  daily: 22 * HOUR_MS,
+  weekly: 7 * 24 * HOUR_MS - 2 * HOUR_MS,
+}
+const RETRY_AFTER = HOUR_MS
 // Bytes, a multiple of 3, so that the pieces together are one base64 text.
 const PIECE = 3 * 256 * 1024
 // folder_gone: deleted, on a card that is out, or no longer allowed. full: no space. failed: anything else.
@@ -21,7 +26,7 @@ const CODES = ['folder_gone', 'full', 'failed'] as const
 export const KEEP_CHOICES = [3, 7, 14, 30]
 
 const AutoBackup = z.object({
-  every: z.enum(['off', 'daily', 'weekly']).default('off'),
+  every: z.enum(BACKUP_EVERY).default('off'),
   /** how many stay in the folder */
   keep: z.number().int().min(1).max(365).default(7),
   folder: z.string().nullable().default(null),
@@ -56,7 +61,7 @@ export function backupDue({ every, folder, lastAt, error }: AutoBackup, now = Da
   // a clock that was set back must not stop the backups until it catches up
   const since = (at: number): number => (at > now ? Infinity : now - at)
   if (error && since(error.at) < RETRY_AFTER) return false
-  return lastAt === null || since(lastAt) >= EVERY[every]
+  return lastAt === null || since(lastAt) >= WAITS[every]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

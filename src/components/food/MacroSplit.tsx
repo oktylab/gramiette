@@ -1,12 +1,8 @@
 import type { ReactNode } from 'react'
+import { KCAL_PER_G } from '@/domain/macros'
 import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
-
-const MACROS = [
-  { code: 'protein', kcalPerG: 4, color: 'var(--protein)' },
-  { code: 'carbohydrate', kcalPerG: 4, color: 'var(--carbs)' },
-  { code: 'fat', kcalPerG: 9, color: 'var(--fat)' },
-] as const
+import { MACROS } from './macros'
 
 // Protein, carbs and fat as one bar by their share of the energy, with the grams under it.
 export function MacroSplit({ targets }: { targets: MacroTargets }): ReactNode {
@@ -15,11 +11,11 @@ export function MacroSplit({ targets }: { targets: MacroTargets }): ReactNode {
   return (
     <>
       <div className="flex h-1.5 gap-[2px] overflow-hidden rounded-full" aria-hidden="true">
-        {MACROS.map(({ code, kcalPerG, color }) => (
+        {MACROS.map(({ code, color }) => (
           <i
             key={code}
             className="min-w-0 rounded-[2px]"
-            style={{ background: color, flexGrow: (targets[code] ?? 0) * kcalPerG, flexBasis: 0 }}
+            style={{ background: color, flexGrow: (targets[code] ?? 0) * KCAL_PER_G[code], flexBasis: 0 }}
           />
         ))}
       </div>

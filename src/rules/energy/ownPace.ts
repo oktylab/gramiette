@@ -1,10 +1,8 @@
-import { daysBetween } from '@/domain/days'
+import { DAYS_A_WEEK, daysBetween } from '@/domain/days'
 import { type GoalKind, NO_OWN_PACE, type OwnPace, type Pace, type PaceChoice } from '@/domain/goals'
 import { hundredths } from '@/domain/numbers'
 import { kgToLb, lbToKg, type UnitSystem } from '@/domain/units'
 import { defaultPct, type GoalState, hasOwnPace, isMoving, paceOf, PACES } from './goal'
-
-const WEEK = 7
 
 export interface SavedGoal extends Partial<OwnPace> {
   kind: GoalKind
@@ -70,7 +68,7 @@ export function goalOn({ reachOn, ...goal }: SavedGoal, today: string): GoalStat
 // A day to be there, and the kg a week it asks for from here.
 export function paceTowards(reachOn: string, leftKg: number, today: string): OwnPace {
   const days = Math.max(1, daysBetween(today, reachOn))
-  return { kgPerWeek: (leftKg * WEEK) / days, reachOn, kcalPerDay: null }
+  return { kgPerWeek: (leftKg * DAYS_A_WEEK) / days, reachOn, kcalPerDay: null }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

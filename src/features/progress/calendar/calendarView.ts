@@ -1,8 +1,6 @@
-import { addDays } from '@/domain/days'
+import { addDays, isDay } from '@/domain/days'
 import { DAYS_AHEAD } from '@/page/format/days'
 import { addMonths, monthStart } from './months'
-
-const DATE = /^\d{4}-\d{2}-\d{2}$/
 
 export interface CalendarView {
   kind: 'month' | 'year'
@@ -22,7 +20,7 @@ type Query = Pick<URLSearchParams, 'get'>
 export function viewFrom(query: Query, today: string): CalendarView {
   const kind = query.get('view') === 'year' ? 'year' : 'month'
   const asked = query.get('d')
-  const at = asked && DATE.test(asked) ? asked : today
+  const at = asked && isDay(asked) ? asked : today
   const year = at.slice(0, 4)
   const span =
     kind === 'year'

@@ -1,10 +1,11 @@
 import { type ReactElement, useState } from 'react'
 import { Item } from '@/components/settings/Item'
 import { Row } from '@/components/ui'
+import { MACRO_CODES } from '@/domain/macros'
 import type { MacroTargets } from '@/domain/targets'
 import { useMathsSettings } from '@/features/you/maths/useMathsSettings'
 import { useApp } from '@/page/app/useApp'
-import { MACROS, type Macros, type PerKg, sharesOf } from './macroMaths'
+import { type Macros, type PerKg, sharesOf } from './macroMaths'
 import { SplitSheet } from './SplitSheet'
 
 export function SplitRow({ draft, onSplit }: { draft: MacroTargets; onSplit: (macros: Macros) => void }): ReactElement {
@@ -16,7 +17,7 @@ export function SplitRow({ draft, onSplit }: { draft: MacroTargets; onSplit: (ma
   const byWeight = values.proteinBasis === 'weight'
   const perKg =
     byWeight && values.proteinPerKg ? { protein: values.proteinPerKg, fat: values.fatPerKg ?? values.fatAuto } : null
-  const percents = shares ? `${MACROS.map((macro) => shares[macro]).join(', ')} %` : t('you.none')
+  const percents = shares ? `${MACRO_CODES.map((macro) => shares[macro]).join(', ')} %` : t('you.none')
 
   // grams per kg are kept by the check-in as the weight moves; any other split lets go of them
   function split(macros: Macros, rates?: PerKg): void {

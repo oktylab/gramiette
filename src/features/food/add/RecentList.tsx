@@ -2,6 +2,7 @@
 import { type ReactElement, type ReactNode, useMemo } from 'react'
 import { itemId, ItemRow, type Items, type Where } from '@/components/food'
 import { Empty, ErrorBox } from '@/components/ui'
+import type { Order } from '@/config/settings/food'
 import { habits } from '@/contracts/habits'
 import { recipes } from '@/contracts/recipes'
 import { savedMeals } from '@/contracts/savedMeals'
@@ -9,7 +10,7 @@ import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import { Companions } from './Companions'
-import { type Order, quickItems } from './quickItems'
+import { quickItems } from './quickItems'
 import type { AddRow } from './addRow'
 
 interface RecentListProps {

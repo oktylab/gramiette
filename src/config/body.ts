@@ -2,3 +2,13 @@
 export const WEIGHT_KG = { least: 20, most: 400 }
 export const BODY_FAT_PERCENT = { least: 2, most: 75 }
 export const LONGEST_MEASUREMENT_CM = 400
+
+// What the screens ask of a person; the contracts take a little more. In years, cm and kg.
+export const ASKED = {
+  age: { least: 13, most: 100 },
+  heightCm: { least: 100, most: 250 },
+  weightKg: { least: 30, most: 300 },
+}
+
+// Measured in a lab, a day.
+export const RESTING_KCAL = { least: 600, most: 5000 }

@@ -1,3 +1,4 @@
+import { KCAL_PER_G } from '@/domain/macros'
 import { hundredths } from '@/domain/numbers'
 import { type DriCode, isDriCode, type NutrientCode } from '@/domain/nutrients'
 import type { LifeStage } from '@/domain/person'
@@ -22,8 +23,6 @@ export interface Reference {
 }
 
 const SCOPE = { total: 'total', added: 'supplements', added_folic_acid: 'folic_acid', retinol: 'retinol' } as const
-
-const KCAL_PER_G_FAT = 9
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -81,7 +80,7 @@ function rowFor(table: Table, person: ReferencePerson): Omit<Row, 'from'> | null
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Per MJ, or a share of the energy in grams of fat.
 function byEnergy(formula: NonNullable<Table['formula']>, kcal: number): Omit<Row, 'from'> {
-  const units = formula.per === 'MJ' ? (kcal * KJ_PER_KCAL) / 1000 : kcal / 100 / KCAL_PER_G_FAT
+  const units = formula.per === 'MJ' ? (kcal * KJ_PER_KCAL) / 1000 : kcal / 100 / KCAL_PER_G.fat
   return {
     basis: formula.basis,
     value: hundredths(formula.value * units),

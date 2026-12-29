@@ -1,6 +1,7 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Chips, Field, Info, Segmented, Sheet } from '@/components/ui'
+import { LETTERS } from '@/config/letters'
 import { type DayInput, days } from '@/contracts/days'
 import { DAY_STATUSES, DAY_TAGS, type DayInfo, type DayTag } from '@/domain/dayInfo'
 import { filled } from '@/domain/typedText'
@@ -14,8 +15,6 @@ interface Props {
   info: DayInfo
   onClose: () => void
 }
-
-const MAX_NOTE = 1000
 
 export function DaySheet({ date, info, onClose }: Props): ReactElement {
   const { t, user } = useApp()
@@ -63,7 +62,7 @@ export function DaySheet({ date, info, onClose }: Props): ReactElement {
               id={id}
               className="field"
               rows={3}
-              maxLength={MAX_NOTE}
+              maxLength={LETTERS.dayNote}
               value={note}
               onChange={(e) => setNote(e.target.value)}
             />

@@ -1,4 +1,9 @@
-const DAY = 86_400_000
+export const DAYS_A_WEEK = 7
+export const HOUR_MS = 3_600_000
+const DAY = 24 * HOUR_MS
+
+// Whether a text, such as one out of an address, is written like a day.
+export const isDay = (text: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(text)
 
 // Noon, so that no clock change ever skips or doubles a day.
 const at = (iso: string): number => Date.parse(iso + 'T12:00:00Z')
@@ -27,9 +32,10 @@ export const weekdayOf = (iso: string): number => new Date(at(iso)).getUTCDay()
 const FIRST = { monday: 1, saturday: 6, sunday: 0 } as const
 export type WeekStart = keyof typeof FIRST
 
-export const weekdaysFrom = (start: WeekStart): number[] => Array.from({ length: 7 }, (_, i) => (FIRST[start] + i) % 7)
+export const weekdaysFrom = (start: WeekStart): number[] =>
+  Array.from({ length: DAYS_A_WEEK }, (_, i) => (FIRST[start] + i) % DAYS_A_WEEK)
 export const weekOf = (iso: string, start: WeekStart): string =>
-  addDays(iso, -((weekdayOf(iso) - FIRST[start] + 7) % 7))
+  addDays(iso, -((weekdayOf(iso) - FIRST[start] + DAYS_A_WEEK) % DAYS_A_WEEK))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

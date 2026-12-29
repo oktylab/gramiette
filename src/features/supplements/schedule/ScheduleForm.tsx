@@ -1,6 +1,7 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { DayPicker, SheetFoot, Stepper } from '@/components/ui'
+import { MOST_DOSE_SERVINGS } from '@/config/amounts'
 import type { Supplement } from '@/contracts/supplements'
 import type { SupplementSchedule } from '@/domain/supplements'
 import { doseText } from '@/features/supplements/doseText'
@@ -40,7 +41,7 @@ export function ScheduleForm({ supplement, schedule, saveLabel, onSave, onDone }
             onChange={setServings}
             step={1}
             min={0.5}
-            max={50}
+            max={MOST_DOSE_SERVINGS}
             ariaLabel={t('supplements.servings')}
           />
           <p className="small muted mt-2 text-center">{servings ? doseText(supplement, servings, t, fmt) : ''}</p>

@@ -2,8 +2,8 @@
 import { useSearchParams } from 'next/navigation'
 import type { ReactElement } from 'react'
 import { Menu } from '@/components/ui'
+import { type Order, ORDERS } from '@/config/settings/food'
 import { useApp } from '@/page/app/useApp'
-import { type Order, ORDERS } from './quickItems'
 import type { AddSettings } from './useAddSettings'
 
 interface AddMenuProps {

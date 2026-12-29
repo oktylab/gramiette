@@ -10,7 +10,7 @@ type Line = SupplementInput['ingredients'][number]
 
 // One of the labels the app ships with.
 export function shippedLabel(id: string): NormalizedSupplement {
-  const file = new URL(`../../data/foods/dsld/${id}.json`, import.meta.url)
+  const file = new URL(`../../src/data/foods/dsld/${id}.json`, import.meta.url)
   const label = supplementOf(DsldLabel.parse(JSON.parse(readFileSync(file, 'utf8'))))
   if (!label) throw new Error(`${file.pathname} is no label`)
   return label

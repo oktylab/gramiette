@@ -1,10 +1,10 @@
 import type { ReactElement } from 'react'
+import { MACROS } from '@/components/food/macros'
 import { Bar } from '@/components/ui'
 import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
 import type { Eaten } from './eaten'
 import { EatenAmount } from './EatenAmount'
-import { MACRO_COLOR, MACROS } from './macros'
 
 interface Props {
   eaten: Eaten
@@ -15,7 +15,7 @@ export function OverviewMacros({ eaten, targets }: Props): ReactElement {
   const { t, fmt } = useApp()
   return (
     <span className="ov-macros">
-      {MACROS.map((code) => {
+      {MACROS.map(({ code, color }) => {
         const grams = eaten.totals[code] ?? 0
         const goal = targets?.[code]
         return (
@@ -27,7 +27,7 @@ export function OverviewMacros({ eaten, targets }: Props): ReactElement {
             </b>
             {goal !== undefined && (
               <>
-                <Bar value={grams} max={goal} color={MACRO_COLOR[code]} />
+                <Bar value={grams} max={goal} color={color} />
                 <span className="ov-g num">{t('today.of', { goal: fmt.num(goal, 0) })}</span>
               </>
             )}

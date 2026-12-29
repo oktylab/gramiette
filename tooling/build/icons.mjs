@@ -2,18 +2,19 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
 import { ROOT } from '../root.mjs'
+import { exportsOf } from './exportsOf.mjs'
 
 const RES = 'mobile/android/app/src/main/res'
-const LOGO = 'data/brand/logo'
+const LOGO = 'src/data/brand/logo'
 
 const INK = '#f5f5f5'
 const GROUND = '#0b0b0b'
 const WHITE = '#FFFFFFFF'
 
-// The mark on a grid of 1024: 560 wide, with its middle at 522, 512. The hole runs the other way round, which keeps it
-// open.
+const { MARK: drawn } = await exportsOf('src/components/shell/Logo.tsx')
+// The mark on a grid of 1024: 560 wide, with its middle at 522, 512.
 const MARK = {
-  path: 'M326 450A196 196 0 1 1 522 646H446V710A60 60 0 0 1 326 710ZM592 450A70 70 0 1 0 452 450A70 70 0 1 0 592 450Z',
+  path: drawn,
   width: 560,
   x: 522,
   y: 512,
@@ -84,7 +85,7 @@ await write(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="232 222 580 580"><path d="${MARK.path}"/></svg>`,
 )
 await picture(`${LOGO}/portion-icon-512.png`, tile(CORNER), 512)
-await picture('fastlane/metadata/android/en-US/images/icon.png', tile(CORNER), 512)
+await picture('mobile/android/app/fastlane/metadata/android/en-US/images/icon.png', tile(CORNER), 512)
 await picture('public/icons/icon-192.png', tile(CORNER), 192)
 // larger, because the tab of a browser shows it 16 px wide
 await picture('public/icons/favicon.png', tile(CORNER, 1.3), 64)

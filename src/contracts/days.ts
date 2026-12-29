@@ -1,9 +1,8 @@
 import { z } from 'zod'
+import { LETTERS } from '@/config/letters'
 import { endpoint } from '@/core/endpoint'
 import { DAY_STATUSES, DAY_TAGS } from '@/domain/dayInfo'
 import { CalendarDay, DayRange } from './common'
-
-const MOST_LETTERS = 1000
 
 const ByDate = z.object({ date: CalendarDay })
 
@@ -27,7 +26,7 @@ export const DayInput = z
       .max(DAY_TAGS.length)
       .transform((sent) => DAY_TAGS.filter((tag) => sent.includes(tag))),
     /** an empty text removes the note */
-    note: z.string().trim().max(MOST_LETTERS).nullable(),
+    note: z.string().trim().max(LETTERS.dayNote).nullable(),
   })
   .partial()
   .strict()

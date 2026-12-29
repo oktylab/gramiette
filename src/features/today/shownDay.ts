@@ -1,7 +1,5 @@
-import { addDays } from '@/domain/days'
+import { addDays, isDay } from '@/domain/days'
 import { DAYS_AHEAD } from '@/page/format/days'
-
-const DAY = /^\d{4}-\d{2}-\d{2}$/
 
 export const lastDay = (today: string): string => addDays(today, DAYS_AHEAD)
 
@@ -9,7 +7,7 @@ export const lastDay = (today: string): string => addDays(today, DAYS_AHEAD)
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Anything else in the address, or a day too far ahead, shows today.
 export function shownDay(asked: string | null, today: string): string {
-  return asked && DAY.test(asked) && asked <= lastDay(today) ? asked : today
+  return asked && isDay(asked) && asked <= lastDay(today) ? asked : today
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

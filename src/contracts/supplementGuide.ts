@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MOST_DOSE_SERVINGS } from '@/config/amounts'
 import { endpoint } from '@/core/endpoint'
 import { NUTRIENT_CODES } from '@/domain/nutrients'
 import { CAUTION_LEVELS, PROOF_GRADES } from '@/domain/supplementGuide'
@@ -44,7 +45,7 @@ export type SupplementWarning = z.infer<typeof SupplementWarning>
 
 export const DoseQuery = z.object({
   date: CalendarDay,
-  servings: z.coerce.number().positive().max(50).default(1),
+  servings: z.coerce.number().positive().max(MOST_DOSE_SERVINGS).default(1),
   /** when it would be taken; any time that day when left out */
   at: z.iso.datetime({ offset: true }).optional(),
 })

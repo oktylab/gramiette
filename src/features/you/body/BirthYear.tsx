@@ -1,17 +1,15 @@
 import type { ReactElement } from 'react'
 import { NumField } from '@/components/ui'
+import { ASKED } from '@/config/body'
 import { NumberFieldRow } from '@/features/you/NumberFieldRow'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/usePrefs'
-
-const YOUNGEST = 13
-const OLDEST = 100
 
 export function BirthYear(): ReactElement {
   const { t, user } = useApp()
   const save = usePrefs()
   const year = new Date().getFullYear()
-  const [min, max] = [year - OLDEST, year - YOUNGEST]
+  const [min, max] = [year - ASKED.age.most, year - ASKED.age.least]
   return (
     <NumberFieldRow
       id="birthYear"

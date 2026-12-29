@@ -1,10 +1,11 @@
 import type { ReactElement } from 'react'
+import { MACRO_COLOR } from '@/components/food/macros'
 import { Bar } from '@/components/ui'
+import { MACRO_CODES } from '@/domain/macros'
 import type { NutrientCode } from '@/domain/nutrients'
 import { useApp } from '@/page/app/useApp'
 import type { Eaten } from './eaten'
 import { EatenAmount } from './EatenAmount'
-import { MACRO_COLOR, MACROS } from './macros'
 
 interface Props {
   code: NutrientCode
@@ -14,7 +15,7 @@ interface Props {
 
 export function DetailRow({ code, eaten, goal }: Props): ReactElement {
   const { t, fmt } = useApp()
-  const macro = MACROS.find((other) => other === code)
+  const macro = MACRO_CODES.find((other) => other === code)
   return (
     <div className="dd-r">
       <span>{t(`nutrient.${code}`)}</span>

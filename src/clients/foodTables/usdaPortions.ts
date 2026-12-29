@@ -1,9 +1,9 @@
 import { z } from 'zod'
+import { DENSITY } from '@/config/foods'
 import type { Serving } from '@/domain/food'
 import { VOLUME_UNITS } from '@/domain/units'
 
 const LONGEST_LABEL = 80
-const DENSITY = { least: 0.2, most: 2.5 } as const
 const USUAL = /^1 (cup|medium|slice|piece)\b/i
 
 export const Portion = z.object({

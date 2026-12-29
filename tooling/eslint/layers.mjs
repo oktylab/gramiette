@@ -48,7 +48,7 @@ export function layerImports(layer) {
       message: `src/${layer} may not know src/${other}. ${wayOut}`,
     })),
     {
-      regex: '^\\.\\./(?!\\.\\./\\.\\./data/)',
+      regex: '^\\.\\./',
       message: 'Write @/ for another folder; ./ is for a file beside this one.',
     },
     ...packages.map((name) => ({

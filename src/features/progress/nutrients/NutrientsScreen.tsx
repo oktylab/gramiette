@@ -2,7 +2,7 @@
 import { useSearchParams } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
 import { ErrorBox, Header, Skeleton } from '@/components/ui'
-import { addDays } from '@/domain/days'
+import { addDays, isDay } from '@/domain/days'
 import type { DriCode } from '@/domain/nutrients'
 import { useNutrients } from '@/features/progress/useNutrients'
 import { useApp } from '@/page/app/useApp'
@@ -11,12 +11,10 @@ import { NutrientReportView } from './NutrientReportView'
 import { NutrientsControls, type Range } from './NutrientsControls'
 import { NutrientsEmpty } from './NutrientsEmpty'
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/
-
 export function NutrientsScreen(): ReactElement {
   const { t } = useApp()
   const asked = useSearchParams().get('date')
-  const day = asked && DATE.test(asked) ? asked : null
+  const day = asked && isDay(asked) ? asked : null
   const [range, setRange] = useState<Range>(day ? '1' : '7')
   const [picked, setPicked] = useState<DriCode | null>(null)
   // Today is not over yet, so an average stops at yesterday.

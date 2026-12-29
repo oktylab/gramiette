@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { WIKI_SLUGS } from '@/components/wiki/slugs.gen'
 import { GUIDE, GuideData } from '@/rules/supplements/guideData'
-import file from '../../../data/reference/supplements.json'
+import file from '@/data/reference/supplements.json'
 
-const REFS = 'data/wiki/refs'
+const REFS = 'src/data/wiki/refs'
 const References = z.record(z.string(), z.unknown())
 
 describe('the supplement guide', () => {

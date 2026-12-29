@@ -12,7 +12,7 @@ const OTHER_BLOCK = /^(#{1,4}\s|[-*]\s|\d+[.)]\s|\||>)/
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The little Markdown the wiki is written in: data/wiki/README.md.
+// The little Markdown the wiki is written in; the README beside its pages lists what it may hold.
 export function parseBlocks(markdown: string): Block[] {
   const lines = new Lines(markdown)
   const blocks: Block[] = []

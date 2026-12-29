@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MOST_AMOUNT } from '@/config/amounts'
 import { endpoint } from '@/core/endpoint'
 import { ENTRY_SOURCES } from '@/domain/entries'
 import { AMOUNT_ERRORS } from './amountErrors'
@@ -8,7 +9,6 @@ import { NutrientFlags, NutrientMap } from './nutrition'
 import { PhotoAddress } from './photos'
 import { above0, BasisUnit, MealSlot, MeasuredUnit, named, text, word } from './typed'
 
-const MOST_AMOUNT = 100_000
 const MOST_UNPACKED = 60
 
 const Amount = above0(MOST_AMOUNT)

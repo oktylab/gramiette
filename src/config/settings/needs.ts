@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { DRI_CODES, type NutrientCode } from '@/domain/nutrients'
 import { switched, whole } from './checks'
-import { DAY_KINDS, type DaySchedule, type DaySwaps, DEFAULT_SCHEDULE } from './dayTargets'
+import { DAY_KINDS, type DaySchedule, type DaySwaps, DEFAULT_SCHEDULE, EXTRA_KCAL, MOST_KCAL_OFF } from './dayTargets'
 import { own, type Specs } from './define'
 import { ENERGY, energyConfigSchema, type EnergySettings } from './energy'
 
@@ -16,8 +16,8 @@ export const NEEDS = {
         .array(whole(0, 6))
         .max(7)
         .transform((days) => [...new Set(days)]),
-      extraKcal: whole(50, 1000),
-      perDay: z.array(whole(-1500, 1500)).length(7).optional(),
+      extraKcal: whole(EXTRA_KCAL.least, EXTRA_KCAL.most),
+      perDay: z.array(whole(-MOST_KCAL_OFF, MOST_KCAL_OFF)).length(7).optional(),
     }),
   }),
   /** single days made training or rest by hand, whatever the schedule says */

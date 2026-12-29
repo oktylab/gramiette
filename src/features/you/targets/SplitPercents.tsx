@@ -1,8 +1,9 @@
 import type { ReactElement } from 'react'
 import { Stepper } from '@/components/ui'
+import { MACRO_CODES } from '@/domain/macros'
 import { sum } from '@/domain/numbers'
 import { useApp } from '@/page/app/useApp'
-import { gramsOf, MACROS, type Macros } from './macroMaths'
+import { gramsOf, type Macros } from './macroMaths'
 
 interface SplitPercentsProps {
   energy: number
@@ -13,11 +14,11 @@ interface SplitPercentsProps {
 
 export function SplitPercents({ energy, percents, onChange, onSplit }: SplitPercentsProps): ReactElement {
   const { t, fmt } = useApp()
-  const total = sum(MACROS.map((macro) => percents[macro]))
+  const total = sum(MACRO_CODES.map((macro) => percents[macro]))
   return (
     <>
       <div className="grid gap-3">
-        {MACROS.map((macro) => (
+        {MACRO_CODES.map((macro) => (
           <Stepper
             key={macro}
             label={t(`nutrient.${macro}`)}

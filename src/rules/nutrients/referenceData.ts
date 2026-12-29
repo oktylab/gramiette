@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { DRI_CODES } from '@/domain/nutrients'
 import { LIMIT_KINDS, REFERENCE_BASES, REFERENCE_SYSTEMS } from '@/domain/references'
-import file from '../../../data/reference/reference-values.json'
+import file from '@/data/reference/reference-values.json'
 
 const basis = z.enum(REFERENCE_BASES).nullable().default(null)
 

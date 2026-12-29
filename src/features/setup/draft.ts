@@ -1,3 +1,4 @@
+import { ASKED } from '@/config/body'
 import type { User } from '@/contracts/profile'
 import type { DeficitBlock } from '@/domain/energy'
 import type { GoalKind, OwnPace, PaceChoice } from '@/domain/goals'
@@ -54,8 +55,6 @@ interface Range {
   max: number
 }
 
-const OLDEST = 100
-const YOUNGEST = 13
 const TRAINING_DAYS = 3
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -63,10 +62,11 @@ const TRAINING_DAYS = 3
 // What a person can be, in years, cm and kg.
 export function bodyRanges(): Record<'birthYear' | 'heightCm' | 'weightKg', Range> {
   const year = new Date().getFullYear()
+  const { age, heightCm, weightKg } = ASKED
   return {
-    birthYear: { min: year - OLDEST, max: year - YOUNGEST },
-    heightCm: { min: 100, max: 250 },
-    weightKg: { min: 30, max: 300 },
+    birthYear: { min: year - age.most, max: year - age.least },
+    heightCm: { min: heightCm.least, max: heightCm.most },
+    weightKg: { min: weightKg.least, max: weightKg.most },
   }
 }
 

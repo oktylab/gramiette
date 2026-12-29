@@ -4,11 +4,12 @@ import { ALLERGENS } from '@/domain/allergens'
 import { offCountryTag } from '@/domain/countries'
 import { own, type Specs } from './define'
 
-const ORDERS = ['meal', 'latest', 'often'] as const
+export const ORDERS = ['meal', 'latest', 'often'] as const
+export type Order = (typeof ORDERS)[number]
 
 interface Adding {
   /** which foods come first: those of this meal, the latest, or the most frequent */
-  order: (typeof ORDERS)[number]
+  order: Order
   /** whether the keyboard is up at once */
   keyboard: boolean
 }

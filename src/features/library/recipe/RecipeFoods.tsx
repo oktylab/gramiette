@@ -1,6 +1,7 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Row, Stepper } from '@/components/ui'
+import { MOST_RECIPE_SERVINGS } from '@/config/amounts'
 import { type Recipe, recipes } from '@/contracts/recipes'
 import { nutrientsOf } from '@/features/library/nutrientsOf'
 import { scaleAmount } from '@/features/library/scaleAmount'
@@ -34,7 +35,13 @@ export function RecipeFoods({ recipe }: { recipe: Recipe }): ReactElement {
     <div className="sect-b">
       <Row title={t('library.makeFor')}>
         <span className="lib-step">
-          <Stepper value={cookedFor} onChange={setCookedFor} min={0.5} max={100} ariaLabel={t('library.makeFor')} />
+          <Stepper
+            value={cookedFor}
+            onChange={setCookedFor}
+            min={0.5}
+            max={MOST_RECIPE_SERVINGS}
+            ariaLabel={t('library.makeFor')}
+          />
         </span>
       </Row>
       {!!cookedFor && factor !== 1 && canRestore(recipe) && (

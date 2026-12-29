@@ -1,4 +1,5 @@
 import type { EnergyConfig } from '@/config/settings/energy'
+import { DAYS_A_WEEK } from '@/domain/days'
 import type { DeficitBlock, PlanLimit } from '@/domain/energy'
 import { type Body, composition } from './body'
 import { kcalPerKg } from './burn'
@@ -6,7 +7,6 @@ import { type GoalState, hasOwnPace, paceNow } from './goal'
 import { planFor } from './plan'
 
 export const FIVE_YEARS = 365 * 5
-const WEEK = 7
 
 export interface Course {
   body: Body
@@ -46,7 +46,7 @@ interface Tissue {
 // Day by day under the plan of that day, with the pace, the landing and the limits as they are at that weight. What the
 // person set is followed to the kcal, else a kilo a week would not stay one.
 export function forecast({ body, goal, maintenance, burnSd, eats, nextCheckIn, cfg }: Course): Forecast {
-  const every = cfg.checkInEvery || WEEK
+  const every = cfg.checkInEvery || DAYS_A_WEEK
   const first = nextCheckIn ?? every
   const smallestStep = hasOwnPace(goal) ? 0 : cfg.smallestStep
   const now = { kg: body.weightKg, fatKg: composition(body).fatKg }

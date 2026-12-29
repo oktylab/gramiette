@@ -1,11 +1,10 @@
 import type { EnergyConfig } from '@/config/settings/energy'
+import { DAYS_A_WEEK } from '@/domain/days'
 import type { PlanLimit, PlanWarning } from '@/domain/energy'
 import { roundTo } from '@/domain/numbers'
 import { type Body, bySex, composition } from './body'
 import { kcalPerKg } from './burn'
 import type { PaceNow } from './goal'
-
-const WEEK = 7
 
 // The least kcal a day that something allows.
 interface Limit {
@@ -64,7 +63,7 @@ export function planEnergy(maintenance: number, kgPerWeek: number, body: Body, c
 // The food for a pace. Burn drops a little with less food, so the cut has to be larger than the gap that is wanted.
 function kcalFor(maintenance: number, kgPerWeek: number, body: Body, cfg: EnergyConfig): number {
   const perKg = kcalPerKg(composition(body).fatKg, kgPerWeek > 0, cfg)
-  return maintenance + (kgPerWeek * perKg) / WEEK / (1 - cfg.intakeFollow)
+  return maintenance + (kgPerWeek * perKg) / DAYS_A_WEEK / (1 - cfg.intakeFollow)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -116,7 +115,7 @@ function planOn(
 // kg a week that so many kcal a day come to.
 export function paceOn(kcal: number, maintenance: number, body: Body, cfg: EnergyConfig): number {
   const perKg = kcalPerKg(composition(body).fatKg, kcal > maintenance, cfg)
-  return ((kcal - maintenance) * (1 - cfg.intakeFollow) * WEEK) / perKg
+  return ((kcal - maintenance) * (1 - cfg.intakeFollow) * DAYS_A_WEEK) / perKg
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

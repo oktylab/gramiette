@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LETTERS } from '@/config/letters'
 import { endpoint } from '@/core/endpoint'
 import { NUTRIENT_CODES } from '@/domain/nutrients'
 import { SUPPLEMENT_CATEGORIES } from '@/domain/supplementCategories'
@@ -60,7 +61,7 @@ export const SupplementPage = z.object({ items: z.array(Supplement), hasMore: z.
 export type SupplementPage = z.infer<typeof SupplementPage>
 
 const RowInput = z.object({
-  name: named(160),
+  name: named(LETTERS.ingredient),
   form: text(160).nullish(),
   amount: z.number().min(0).max(1_000_000).nullable(),
   unit: text(20).nullable(),
@@ -74,11 +75,11 @@ const RowInput = z.object({
 })
 
 export const SupplementInput = z.object({
-  name: named(200),
-  brand: typed(120).nullish(),
+  name: named(LETTERS.supplementName),
+  brand: typed(LETTERS.brand).nullish(),
   form: z.enum(SUPPLEMENT_FORMS),
   category: z.enum(SUPPLEMENT_CATEGORIES),
-  barcode: text(20).nullish(),
+  barcode: text(LETTERS.barcode).nullish(),
   servingQuantity: above0(1000),
   servingUnit: named(20),
   servingWeightG: above0(1000).nullish(),

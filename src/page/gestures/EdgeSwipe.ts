@@ -3,13 +3,12 @@ import { detectPlatform } from '@/page/app/platform'
 import { isNativeApp } from '@/page/native/native'
 import { goesBack, isBackSwipe, startsAtEdge, swipesBack, towardBack } from './backSwipe'
 import { FingerSpeed } from './FingerSpeed'
+import { SHOWN_PAGE } from './pageCopy'
 import { SlidingPages } from './SlidingPages'
 import { followSystemBack, type HeldBack } from './systemBack'
 
 // Held to the end, Android's own gesture has moved the page this much of the width; the rest follows on release.
 const HELD = 0.4
-
-const PAGE = '.app-stack > .page[data-shown]'
 
 export interface Pages {
   /** the page a step back from here lands on (`otherwise`: the button's own parent) */
@@ -186,13 +185,13 @@ function hasEdgeSwipe(): boolean {
   return swipesBack(detectPlatform(navigator), isApp)
 }
 
-const shownPage = (): HTMLElement | null => document.querySelector(PAGE)
+const shownPage = (): HTMLElement | null => document.querySelector(SHOWN_PAGE)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Not behind an open sheet, and not while the button is off.
 function backButton(): HTMLElement | null {
   if (document.querySelector('.sheet[role=dialog]')) return null
-  const button = document.querySelector<HTMLElement>(`${PAGE} [data-back]`)
+  const button = document.querySelector<HTMLElement>(`${SHOWN_PAGE} [data-back]`)
   return button?.matches(':disabled') ? null : button
 }

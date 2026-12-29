@@ -1,10 +1,11 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { isStarted, ROOT } from '../root.mjs'
+import { exportsOf } from './exportsOf.mjs'
 
-const SRC = path.join(ROOT, 'data/wiki')
+const SRC = path.join(ROOT, 'src/data/wiki')
 const LANGS = ['en', 'fr']
-const GROUPS = ['energy', 'food', 'micros', 'supplements', 'body', 'app']
+const { WIKI_GROUPS: GROUPS } = await exportsOf('src/contracts/wiki.ts')
 const cited = (s) =>
   [...s.matchAll(/\[(@[\w-]+(?:\s*[;,]\s*@[\w-]+)*)\]/g)].flatMap((m) =>
     m[1].split(/[;,]/).map((k) => k.trim().slice(1)),

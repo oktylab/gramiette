@@ -1,13 +1,12 @@
 import { type ReactElement, useState } from 'react'
 import { Icon, Row, Section } from '@/components/ui'
+import { MOST_MEALS } from '@/config/settings/meals'
 import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/usePrefs'
 import { MealHours } from './MealHours'
 import { MealSheet } from './MealSheet'
 import { mealSpans } from './mealSpans'
-
-const MOST_MEALS = 10
 
 export function MealsPage(): ReactElement {
   const { t, user } = useApp()

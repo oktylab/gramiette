@@ -7,7 +7,7 @@ import { openApp } from '../../support/openApp'
 
 const NIH = 'api.ods.od.nih.gov'
 const OMEGA: unknown = JSON.parse(
-  readFileSync(new URL('../../../data/foods/dsld/178317.json', import.meta.url), 'utf8'),
+  readFileSync(new URL('../../../src/data/foods/dsld/178317.json', import.meta.url), 'utf8'),
 )
 
 describe('SupplementLabelService', () => {

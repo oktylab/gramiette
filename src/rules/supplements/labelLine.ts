@@ -1,4 +1,5 @@
 import { type Compound, COMPOUNDS } from '@/config/compounds'
+import { LETTERS } from '@/config/letters'
 import { isNutrientCode, type NutrientCode, unitOf } from '@/domain/nutrients'
 import type { AmountBasis, LabelLine } from '@/domain/supplements'
 import { convertNutrientMass, parseNutrientUnit } from '@/domain/units'
@@ -21,7 +22,6 @@ export interface ToldLine {
 
 type Elemental = Pick<LabelLine, 'elementalAmount' | 'elementalSource'>
 
-const LONGEST_NAME = 160
 const UNKNOWN: Elemental = { elementalAmount: null, elementalSource: null }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -32,7 +32,7 @@ export function labelLine(told: ToldLine): LabelLine {
   const stated = told.nutrientCode && isNutrientCode(told.nutrientCode) ? told.nutrientCode : null
   const nutrientCode = told.amountBasis === 'compound' && compound ? compound.nutrient : stated
   return {
-    name: told.name.trim().slice(0, LONGEST_NAME),
+    name: told.name.trim().slice(0, LETTERS.ingredient),
     amount: told.amount,
     unit: told.unit,
     form: told.form?.trim() || (compound?.name ?? null),

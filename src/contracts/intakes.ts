@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MOST_DOSE_SERVINGS } from '@/config/amounts'
 import { endpoint } from '@/core/endpoint'
 import { ById, CalendarDay, Done } from './common'
 import { NutrientFlags, NutrientMap } from './nutrition'
@@ -46,7 +47,7 @@ export const IntakeInput = z.object({
   /** without one, now */
   takenAt: z.iso.datetime({ offset: true }).optional(),
   scheduledTime: ClockTime.nullish(),
-  servings: above0(50),
+  servings: above0(MOST_DOSE_SERVINGS),
   notes: text(500).nullish(),
   /** without one, as the plan says */
   countsTowardTotals: z.boolean().optional(),

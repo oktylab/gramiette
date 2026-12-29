@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LETTERS } from '@/config/letters'
 import { LICENSES } from '@/config/licenses'
 import { productCode } from '@/domain/barcode'
 import type { NutrientCode } from '@/domain/nutrients'
@@ -7,7 +8,7 @@ import { categoryOfName } from '@/rules/supplements/categoryOfName'
 import { labelLine } from '@/rules/supplements/labelLine'
 import { nutrientOfName } from '@/rules/supplements/nutrientOfName'
 
-const LONGEST = { name: 200, brand: 120, notes: 500 } as const
+const LONGEST = { name: LETTERS.supplementName, brand: LETTERS.brand, notes: 500 } as const
 const NOT_PRESENT = 'NP'
 
 const Text = z.union([z.string(), z.number().transform(String)]).catch('')

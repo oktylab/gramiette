@@ -1,7 +1,7 @@
+import type { Order } from '@/config/settings/food'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/usePrefs'
 import { useStoredChoice } from '@/page/storage/useStoredChoice'
-import type { Order } from './quickItems'
 
 export const VIEWS = ['recent', 'favourites'] as const
 type View = (typeof VIEWS)[number]

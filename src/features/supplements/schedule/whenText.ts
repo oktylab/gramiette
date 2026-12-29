@@ -1,10 +1,10 @@
+import { DAYS_A_WEEK } from '@/domain/days'
 import type { SupplementSchedule } from '@/domain/supplements'
 import type { T } from '@/i18n'
 import { dayName } from '@/page/format/dayName'
 import type { Fmt } from '@/page/format/format'
 import { nameOf } from './times'
 
-const DAYS_A_WEEK = 7
 const WORKDAYS = 5
 const WEEKEND = [0, 6]
 

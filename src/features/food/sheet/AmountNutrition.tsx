@@ -1,9 +1,9 @@
 'use client'
 import type { ReactElement } from 'react'
 import { LeastText } from '@/components/food'
+import { MACROS } from '@/components/food/macros'
 import { Bar } from '@/components/ui'
 import type { NutrientFlags, NutrientMap } from '@/domain/nutrients'
-import { MACROS } from '@/features/food/macros'
 import { useLeft } from '@/features/food/useLeft'
 import { useApp } from '@/page/app/useApp'
 import type { Measured } from '@/rules/foods/portionSize'
@@ -39,20 +39,20 @@ export function AmountNutrition(props: AmountNutritionProps): ReactElement {
         {weight && <span className="muted num">{fmt.grams(weight.quantity, weight.unit)}</span>}
       </div>
       <div className="fthree">
-        {MACROS.map(({ key, color }) => {
-          const grams = nutrients[key]
-          const free = left(key)
-          const room = free === null ? null : Math.max(free + (already?.[key] ?? 0), 0)
+        {MACROS.map(({ code, color }) => {
+          const grams = nutrients[code]
+          const free = left(code)
+          const room = free === null ? null : Math.max(free + (already?.[code] ?? 0), 0)
           // No room left at all: any of it fills the bar.
           const [value, max] = room === 0 ? [grams ? 1 : 0, 1] : [grams ?? 0, room]
           const text = grams === undefined ? '?' : `${fmt.num(grams, grams < TENTHS_BELOW ? 1 : 0)}\u00a0g`
           return (
-            <div key={key} className="grid min-w-0 content-start gap-1.5">
-              <Bar size="thin" color={color} value={value} max={max} label={t(`nutrient.${key}`)} />
+            <div key={code} className="grid min-w-0 content-start gap-1.5">
+              <Bar size="thin" color={color} value={value} max={max} label={t(`nutrient.${code}`)} />
               <span className="num font-[550]">
-                <LeastText text={text} isLeast={flags[key] === 'partial'} />
+                <LeastText text={text} isLeast={flags[code] === 'partial'} />
               </span>
-              <span className="small muted -mt-1 truncate">{t(`nutrient.${key}`)}</span>
+              <span className="small muted -mt-1 truncate">{t(`nutrient.${code}`)}</span>
             </div>
           )
         })}

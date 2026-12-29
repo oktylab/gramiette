@@ -1,13 +1,11 @@
+import { KCAL_PER_G, type MacroCode } from '@/domain/macros'
 import type { NutrientMap } from '@/domain/nutrients'
 import { kjToKcal } from '@/domain/units'
-import type { MacroCode } from '@/features/food/macros'
 
 // What was typed off a menu; null: left empty.
 export type QuickNumbers = Record<'energy' | MacroCode, number | null>
 
 export const NO_NUMBERS: QuickNumbers = { energy: null, protein: null, carbohydrate: null, fat: null }
-
-const KCAL_PER_G = { protein: 4, carbohydrate: 4, fat: 9 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

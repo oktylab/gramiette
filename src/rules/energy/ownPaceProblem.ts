@@ -1,5 +1,5 @@
 import { OWN_PACE } from '@/config/goals'
-import { addDays, daysBetween } from '@/domain/days'
+import { addDays, DAYS_A_WEEK, daysBetween } from '@/domain/days'
 import type { OwnPace } from '@/domain/goals'
 import { type Course, FIVE_YEARS, forecast } from './forecast'
 import { type GoalState, paceNow } from './goal'
@@ -13,8 +13,6 @@ export type OwnPaceProblem =
   | { field: 'kgPerWeek'; side: 'least' | 'most'; nearest: number }
   | { field: 'reachOn'; side: 'least'; nearest: string }
   | { field: 'kcalPerDay'; side: 'least' | 'most'; nearest: number }
-
-const WEEK = 7
 
 // kg a week, the smallest number that the field shows.
 const LEAST_KG = 0.01
@@ -68,7 +66,7 @@ export function mostKgPerWeek({ goal, body, maintenance, cfg }: Way): number {
 // less food the lighter somebody gets. Null when it cannot be reached at all.
 export function earliestDays(way: Way, today: string): number | null {
   const left = Math.abs((way.goal.targetKg ?? way.body.weightKg) - way.body.weightKg)
-  let tooSoon = Math.floor((left * WEEK) / Math.max(LEAST_KG, mostKgPerWeek(way))) - 1
+  let tooSoon = Math.floor((left * DAYS_A_WEEK) / Math.max(LEAST_KG, mostKgPerWeek(way))) - 1
   let inTime = FIVE_YEARS - 1
   if (!arrives(way, inTime, today)) return null
   while (inTime - tooSoon > 1) {

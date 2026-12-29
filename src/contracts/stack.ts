@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MOST_DOSE_SERVINGS } from '@/config/amounts'
 import { endpoint } from '@/core/endpoint'
 import { ById, CalendarDay, Done } from './common'
 import { ClockTime, StackLine } from './stackLine'
@@ -20,7 +21,7 @@ const Weekday = z.number().int().min(0).max(6)
 
 const Choices = z.object({
   schedule: z
-    .object({ times: z.array(ClockTime).max(6), days: z.array(Weekday).max(7), servings: above0(50) })
+    .object({ times: z.array(ClockTime).max(6), days: z.array(Weekday).max(7), servings: above0(MOST_DOSE_SERVINGS) })
     .nullish(),
   notes: text(500).nullish(),
   favourite: z.boolean(),

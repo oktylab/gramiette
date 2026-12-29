@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LETTERS } from '@/config/letters'
 import { endpoint } from '@/core/endpoint'
 import { ById, CalendarDay, Done } from './common'
 import { Entry, LastUse } from './diaryEntries'
@@ -35,7 +36,7 @@ export const ListedMeal = z.object({
 export type ListedMeal = z.infer<typeof ListedMeal>
 
 export const SavedMealInput = z.object({
-  name: named(80),
+  name: named(LETTERS.savedMeal),
   entryIds: z.array(z.uuid()).min(1).max(MOST_FOODS),
 })
 export type SavedMealInput = z.infer<typeof SavedMealInput>

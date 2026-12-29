@@ -7,15 +7,15 @@ in the table, and an import stops when two records of one file have the same num
 
 | Source | Use | Licence | In this repository |
 | --- | --- | --- | --- |
-| USDA FoodData Central | generic foods, detailed nutrients | public domain, CC0 1.0 | Foundation Foods 2026-04, SR Legacy 2018-04, FNDDS 2021-2023 (`data/foods/`) |
-| Anses-Ciqual | generic foods, names in French and English | Licence Ouverte 2.0 (Etalab), CC BY 4.0 | table of 2025-11-03 (`data/foods/`) |
-| Swiss Food Composition Database | generic foods, names in French and English | free use, source named | 7.1 of 2026-07-01 (`data/foods/`) |
-| BLS (Germany) | generic foods, English names | CC BY 4.0 | 4.0 (`data/foods/`) |
-| Matvaretabellen (Norway) | generic foods, English names | CC BY 4.0 | 2026 (`data/foods/`) |
-| Livsmedelsverket (Sweden) | generic foods, English names | CC BY 4.0 | 2026-06-29 (`data/foods/`) |
-| Taiwan Food Nutrient Database | generic foods, English names | Open Government Data License 1.0 | 2026-10-05 (`data/foods/`) |
+| USDA FoodData Central | generic foods, detailed nutrients | public domain, CC0 1.0 | Foundation Foods 2026-04, SR Legacy 2018-04, FNDDS 2021-2023 (`src/data/foods/`) |
+| Anses-Ciqual | generic foods, names in French and English | Licence Ouverte 2.0 (Etalab), CC BY 4.0 | table of 2025-11-03 (`src/data/foods/`) |
+| Swiss Food Composition Database | generic foods, names in French and English | free use, source named | 7.1 of 2026-07-01 (`src/data/foods/`) |
+| BLS (Germany) | generic foods, English names | CC BY 4.0 | 4.0 (`src/data/foods/`) |
+| Matvaretabellen (Norway) | generic foods, English names | CC BY 4.0 | 2026 (`src/data/foods/`) |
+| Livsmedelsverket (Sweden) | generic foods, English names | CC BY 4.0 | 2026-06-29 (`src/data/foods/`) |
+| Taiwan Food Nutrient Database | generic foods, English names | Open Government Data License 1.0 | 2026-10-05 (`src/data/foods/`) |
 | Open Food Facts | packaged foods, barcodes | data ODbL 1.0, images CC BY-SA 3.0 | test answers only |
-| NIH Dietary Supplement Label Database | supplement labels | US government work, public domain | 14 labels (`data/foods/dsld/`) |
+| NIH Dietary Supplement Label Database | supplement labels | US government work, public domain | 14 labels (`src/data/foods/dsld/`) |
 
 The person switches each one on or off (`src/config/foodSources.ts` has the list and what is on at first). A table that
 is off is hidden from the search and nothing else: what was logged or starred keeps its food.
@@ -38,13 +38,13 @@ a person can read their terms there.
   change the date in `src/config/licenses.ts`, in `NOTICE.md` and in the table's reader in `src/clients/foodTables/`, and run
   `node tooling/build/build.mjs seed`. A group of foods the table did not have before stops the build until its reader says
   where it belongs.
-- The words that decide an icon are in `data/reference/food-words.json`. After a change there, `--again` gives every food its
+- The words that decide an icon are in `src/data/reference/food-words.json`. After a change there, `--again` gives every food its
   icon anew. One set by hand in a table is lost by that, so correct the words instead.
 - A product that a search brought goes after 30 days when nothing of the person's points to it.
 
 ## USDA FoodData Central
 
-- `python3 -I tooling/build/fdc.py` packs the JSON downloads of https://fdc.nal.usda.gov/download-datasets for `data/foods/`.
+- `python3 -I tooling/build/fdc.py` packs the JSON downloads of https://fdc.nal.usda.gov/download-datasets for `src/data/foods/`.
 - Nutrient ids are mapped in `src/clients/foodTables/usda.ts`. Energy prefers 1008, then the Atwater values.
   Densities come only from measured volume portions ("1 cup = 244 g").
 - The key of a food is its NDB number, not its FDC ID. USDA's help page (http://fdc.nal.usda.gov/help/) says "Each
@@ -69,7 +69,7 @@ a person can read their terms there.
   licences. The documentation in it (page 4) says: "Data may be used under the terms and conditions of the
   Open License", if the source ("Anses. 2025. Ciqual French food composition table") and the date of the
   version are named and the sense is not changed.
-- `python3 -I tooling/build/ciqual.py <folder with the XML files> data/foods/ciqual-<date>.json.gz` packs the components the
+- `python3 -I tooling/build/ciqual.py <folder with the XML files> src/data/foods/ciqual-<date>.json.gz` packs the components the
   app knows. `src/clients/foodTables/ciqual.ts` maps them. With a new version, change the date there and in
   `licenses.ts` and `NOTICE.md`.
 - "traces" is stored as 0 with the flag `trace`. "< 0.5" is stored as unknown with the flag `below_limit`, and

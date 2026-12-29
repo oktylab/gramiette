@@ -1,4 +1,4 @@
-# Makes data/foods/<table>-<version>.json.gz from the publisher's own download (docs/guides/data.md has the addresses):
+# Makes src/data/foods/<table>-<version>.json.gz from the publisher's own download (docs/guides/data.md has the addresses):
 #   python3 -I tooling/build/tables.py <swiss|tfda|bls|norway|sweden> <folder with the download> <out file>
 # One row per food: its number, its names, its group, portions in grams, and the values as text by the table's own
 # column name. "traces" and "<0.5" stay words and "~3" is the publisher's estimate; src/clients/foodTables reads them.

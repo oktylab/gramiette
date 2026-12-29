@@ -1,7 +1,7 @@
 import { diary } from '@/contracts/diary'
 import { targets } from '@/contracts/targets'
+import type { MacroCode } from '@/domain/macros'
 import { useAnswer } from '@/page/api/useAnswer'
-import type { MacroCode } from './macros'
 
 // What the day still has room for: its targets minus everything in it, supplements too. null without a target.
 export function useLeft(date: string): (code: MacroCode | 'energy') => number | null {

@@ -2,7 +2,7 @@
 import { reducedMotion } from '@/page/app/LessMotion'
 import { EdgeSwipe } from './EdgeSwipe'
 import { type Kind, motionOf, pageHistory } from './PageHistory'
-import { copyOf, layerOf } from './pageCopy'
+import { copyOf, layerOf, SHOWN_PAGE } from './pageCopy'
 import { snapshots } from './Snapshots'
 import { isRoot } from './tabs'
 
@@ -12,8 +12,6 @@ const POP_MS = 340
 const LAST_FRAME_MS = 20
 const COVER_MOST_MS = 3000
 const FRAMES_TO_GROW = 40
-
-const PAGE = '.app-stack > .page[data-shown]'
 
 interface Cover {
   element: HTMLElement
@@ -121,7 +119,7 @@ class PageLayers {
     const copy = this.addKept('cover', path, y)
     if (!copy) return
     this.coverWith({ element: copy, path, since: performance.now() })
-    const page = document.querySelector<HTMLElement>(PAGE)
+    const page = document.querySelector<HTMLElement>(SHOWN_PAGE)
     if (!isAnimated || !page) return
     copy.classList.add('slide-in')
     const leaving = this.add('leaving', this.shownPath ?? '', { node: copyOf(page), y: window.scrollY })

@@ -1,5 +1,5 @@
 import { clamp } from '@/domain/numbers'
-import { MOST_AMOUNT } from './sumField'
+import { MOST_AMOUNT } from '@/config/amounts'
 
 // 0.3 / 0.1 is a hair under 3: that much is not yet a step of its own.
 const ROUNDING = 1e-6

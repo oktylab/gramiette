@@ -1,4 +1,5 @@
 import type { EnergyConfig } from '@/config/settings/energy'
+import { DAYS_A_WEEK } from '@/domain/days'
 import type { DeficitBlock } from '@/domain/energy'
 import { type GoalKind, type Pace, PACE_NAMES } from '@/domain/goals'
 import { bmiOf, type Body } from './body'
@@ -9,8 +10,6 @@ export const PACES: Record<'lose' | 'gain', Record<Pace, number>> = {
   lose: { easy: -0.25, normal: -0.5, fast: -0.75 },
   gain: { easy: 0.1, normal: 0.15, fast: 0.25 },
 }
-
-const WEEK = 7
 
 // kg; a goal closer than this is the weight of now.
 export const SAME_WEIGHT = 0.5
@@ -137,8 +136,8 @@ export function hasOwnPace({ kgPerWeek, kcalPerDay }: Pick<GoalState, 'kgPerWeek
 // hundred grams of water would turn it around, and after that day it is the pace the day was set with.
 function fullPace({ pctPerWeek, kgPerWeek, daysLeft, targetKg }: GoalState, weightKg: number): number {
   if (typeof kgPerWeek !== 'number') return (pctPerWeek * weightKg) / 100
-  if (!daysLeft || !targetKg || daysLeft < WEEK) return kgPerWeek
-  return ((targetKg - weightKg) * WEEK) / daysLeft
+  if (!daysLeft || !targetKg || daysLeft < DAYS_A_WEEK) return kgPerWeek
+  return ((targetKg - weightKg) * DAYS_A_WEEK) / daysLeft
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { addDays, daysBetween, eachDate, monthOf } from '@/domain/days'
+import { addDays, DAYS_A_WEEK, daysBetween, eachDate, monthOf } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
 import type { Ink } from './ink'
 
@@ -12,13 +12,12 @@ interface Props {
 }
 
 const LONGEST = 31
-const WEEK = 7
 const ROWS = 6
 // In units of the drawing: a square with a gap around it.
 const CELL = 10
 const GAP = 0.75
 const SQUARE = CELL - 2 * GAP
-const VIEW = `0 0 ${WEEK * CELL} ${ROWS * CELL}`
+const VIEW = `0 0 ${DAYS_A_WEEK * CELL} ${ROWS * CELL}`
 
 export function MonthInk({ first, ink, summary, onMonth }: Props): ReactNode {
   const { fmt } = useApp()
@@ -38,8 +37,8 @@ export function MonthInk({ first, ink, summary, onMonth }: Props): ReactNode {
         {days.map((day, i) => (
           <rect
             key={day}
-            x={((before + i) % WEEK) * CELL + GAP}
-            y={Math.floor((before + i) / WEEK) * CELL + GAP}
+            x={((before + i) % DAYS_A_WEEK) * CELL + GAP}
+            y={Math.floor((before + i) / DAYS_A_WEEK) * CELL + GAP}
             width={SQUARE}
             height={SQUARE}
             rx={2}

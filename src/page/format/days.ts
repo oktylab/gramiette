@@ -1,10 +1,9 @@
-import { addDays } from '@/domain/days'
+import { addDays, HOUR_MS } from '@/domain/days'
 import type { T } from '@/i18n'
 
 // How far ahead food can be logged.
 export const DAYS_AHEAD = 7
 
-const HOUR_MS = 3_600_000
 const LATEST_START = 6
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

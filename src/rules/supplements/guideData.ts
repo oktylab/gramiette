@@ -3,7 +3,7 @@ import { LOCALE_IDS } from '@/domain/locales'
 import { NUTRIENT_CODES } from '@/domain/nutrients'
 import { SUPPLEMENT_CATEGORIES } from '@/domain/supplementCategories'
 import { CAUTION_LEVELS, PROOF_GRADES } from '@/domain/supplementGuide'
-import file from '../../../data/reference/supplements.json'
+import file from '@/data/reference/supplements.json'
 
 // So long a line still fits on a phone; the rest is on the wiki page.
 const LONGEST_LINE = 60

@@ -8,7 +8,7 @@ import { linesOf } from '../../src/clients/foodTables/shippedTable'
 import type { FoodTableId } from '../../src/config/foodSources'
 import type { NormalizedFood } from '../../src/domain/food'
 
-const FOLDER = path.resolve(import.meta.dirname, '../../data/foods')
+export const FOLDER = path.resolve(import.meta.dirname, '../../src/data/foods')
 
 // The sets of the USDA, the best one first: a number two of them share is the first one's.
 const FILES: Partial<Record<FoodTableId, string[]>> = { usda: ['usda-foundation-', 'usda-sr-legacy-', 'usda-survey-'] }
@@ -33,7 +33,7 @@ export function readTable(table: FoodTableId): NormalizedFood[] {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function readFile(table: FoodTableId, prefix: string): NormalizedFood[] {
   const [file, ...others] = readdirSync(FOLDER).filter((name) => name.startsWith(prefix) && name.endsWith('.json.gz'))
-  if (!file || others.length) throw new Error(`data/foods/ needs exactly one file ${prefix}*.json.gz`)
+  if (!file || others.length) throw new Error(`src/data/foods/ needs exactly one file ${prefix}*.json.gz`)
   const records = Records.parse(JSON.parse(gunzipSync(readFileSync(path.join(FOLDER, file))).toString('utf8')))
   const foods = records.map(TABLE_READERS[table]).filter((food) => food !== null)
   oneFoodPerKey(file, foods)

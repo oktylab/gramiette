@@ -1,6 +1,7 @@
 import type { UserSettings } from '@/config/settings/app'
 import { type DayKind, type DaySchedule, type DaySwaps, SWAPS_KEPT } from '@/config/settings/dayTargets'
 import { weekdayOf } from '@/domain/days'
+import { KCAL_PER_G } from '@/domain/macros'
 import { sum } from '@/domain/numbers'
 import type { MacroTargets } from '@/domain/targets'
 
@@ -17,7 +18,6 @@ interface TargetsOfDay {
 }
 
 const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6]
-const KCAL_PER_G_CARBOHYDRATE = 4
 // However much the other days take, this share of the base is left: on a rest day, and on a day somebody typed.
 const LEAST = { rest: 0.75, custom: 0.6 } as const
 
@@ -41,7 +41,7 @@ export function targetsOfDay({ dayTargets, daySwaps }: Week, base: MacroTargets 
 // Carbohydrate carries the difference; protein and fat do not move.
 function withEnergy(base: MacroTargets, energy: number, delta: number): MacroTargets {
   if (base.carbohydrate === undefined) return { ...base, energy }
-  const carbohydrate = Math.round(base.carbohydrate + delta / KCAL_PER_G_CARBOHYDRATE)
+  const carbohydrate = Math.round(base.carbohydrate + delta / KCAL_PER_G.carbohydrate)
   return { ...base, energy, carbohydrate: Math.max(0, carbohydrate) }
 }
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/brand/logo/portion-icon-512.png" width="96" alt="">
+<img src="src/data/brand/logo/portion-icon-512.png" width="96" alt="">
 
 # Portion
 
@@ -36,11 +36,11 @@ uses its own estimate and says so.
 
 | Today | Add food | Progress |
 | :-: | :-: | :-: |
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1-today.png" width="250" alt="Today"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2-add.png" width="250" alt="Add food"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3-progress.png" width="250" alt="Progress"> |
+| <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/1-today.png" width="250" alt="Today"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/2-add.png" width="250" alt="Add food"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/3-progress.png" width="250" alt="Progress"> |
 
 | Check-in | Goal | Nutrients |
 | :-: | :-: | :-: |
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4-checkin.png" width="250" alt="Check-in"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5-goal.png" width="250" alt="Goal"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6-nutrients.png" width="250" alt="Nutrients"> |
+| <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/4-checkin.png" width="250" alt="Check-in"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/5-goal.png" width="250" alt="Goal"> | <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/6-nutrients.png" width="250" alt="Nutrients"> |
 
 Everything stays on the phone. No account, no server, no ads, no tracking.
 
@@ -75,7 +75,7 @@ You, Backup and data.
 
 The first estimate is resting energy times your activity. After 7 logged days and 4 weigh-ins, your own data starts to
 correct it, only as far as that data supports. [The energy guide](docs/guides/energy.md) has every step, with what is
-measured and what is our own estimate. The [list of sources](data/wiki/refs) is in the repository too.
+measured and what is our own estimate. The [list of sources](src/data/wiki/refs) is in the repository too.
 
 Portion is not a medical device and gives no medical advice.
 

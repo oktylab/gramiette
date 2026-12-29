@@ -1,5 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
+import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
 import type { Label } from './label'
 
@@ -14,7 +15,7 @@ export function NameFields({ label, onChange }: LabelFieldsProps): ReactElement 
     <div className="col">
       <input
         className="field"
-        maxLength={200}
+        maxLength={LETTERS.supplementName}
         value={label.name}
         onChange={({ target }) => onChange({ name: target.value })}
         placeholder={t('supplements.name')}
@@ -22,7 +23,7 @@ export function NameFields({ label, onChange }: LabelFieldsProps): ReactElement 
       />
       <input
         className="field"
-        maxLength={120}
+        maxLength={LETTERS.brand}
         value={label.brand}
         onChange={({ target }) => onChange({ brand: target.value })}
         placeholder={t('supplements.brand')}

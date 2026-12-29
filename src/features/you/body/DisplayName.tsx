@@ -1,10 +1,9 @@
 import { type ReactElement, useState } from 'react'
 import { Item } from '@/components/settings/Item'
 import { Row } from '@/components/ui'
+import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/usePrefs'
-
-const MOST_LETTERS = 60
 
 export function DisplayName(): ReactElement {
   const { t, user } = useApp()
@@ -16,7 +15,7 @@ export function DisplayName(): ReactElement {
         <input
           className="field !min-h-[44px] !py-2.5 !w-[min(48%,14rem)] !bg-surface-2 text-end"
           value={name}
-          maxLength={MOST_LETTERS}
+          maxLength={LETTERS.displayName}
           autoComplete="off"
           aria-label={t('you.name')}
           onChange={({ target }) => setName(target.value)}

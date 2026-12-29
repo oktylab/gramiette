@@ -1,4 +1,4 @@
-# Makes data/foods/usda-<set>-<version>.json.gz from a JSON download of USDA FoodData Central, which is far too large for
+# Makes src/data/foods/usda-<set>-<version>.json.gz from a JSON download of USDA FoodData Central, which is far too large for
 # this repository: python3 -I tooling/build/fdc.py <the .json file> <out file>. The records keep the USDA's own shape, with
 # only the fields src/clients/foodTables/usda.ts reads.
 import gzip, json, sys

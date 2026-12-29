@@ -4,6 +4,7 @@ import { Row, Section, SelectRow } from '@/components/ui'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
 import {
+  BACKUP_EVERY,
   type AutoBackup as AutoBackupState,
   KEEP_CHOICES,
   pickBackupFolder,
@@ -12,8 +13,6 @@ import {
   useAutoBackup,
 } from '@/page/native/autoBackup'
 import { useHasPlugin } from '@/page/native/native'
-
-const EVERY = ['off', 'daily', 'weekly'] as const
 
 // Written by the app itself, into a folder the person chose. Only on the phone.
 export function AutoBackup(): ReactElement | null {
@@ -35,7 +34,10 @@ export function AutoBackup(): ReactElement | null {
         <SelectRow
           title={t('you.auto')}
           value={every}
-          options={EVERY.map((value) => ({ value, label: value === 'off' ? t('you.off') : t(`you.auto.${value}`) }))}
+          options={BACKUP_EVERY.map((value) => ({
+            value,
+            label: value === 'off' ? t('you.off') : t(`you.auto.${value}`),
+          }))}
           onChange={(next) => void save(() => choose(next))}
         />
       </Item>

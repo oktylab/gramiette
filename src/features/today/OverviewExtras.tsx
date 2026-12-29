@@ -1,10 +1,10 @@
 import type { ReactElement } from 'react'
 import { overviewOf } from '@/config/overviewLayout'
+import { MACRO_CODES } from '@/domain/macros'
 import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
 import type { Eaten } from './eaten'
 import { EatenAmount } from './EatenAmount'
-import { MACROS } from './macros'
 import { targetOf } from './targetOf'
 
 interface Props {
@@ -16,7 +16,7 @@ interface Props {
 export function OverviewExtras({ eaten, targets }: Props): ReactElement | null {
   const { t, fmt, user } = useApp()
   // fat can be chosen here, and is one of the three
-  const codes = overviewOf(user.settings.overview).tiles.filter((code) => !MACROS.some((macro) => macro === code))
+  const codes = overviewOf(user.settings.overview).tiles.filter((code) => !MACRO_CODES.some((macro) => macro === code))
   if (!codes.length) return null
   return (
     <span className="ov-extra">

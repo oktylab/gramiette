@@ -1,11 +1,9 @@
 import type { ReactElement } from 'react'
 import { NumField } from '@/components/ui'
+import { RESTING_KCAL } from '@/config/body'
 import { NumberFieldRow } from '@/features/you/NumberFieldRow'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/usePrefs'
-
-const LEAST_KCAL = 600
-const MOST_KCAL = 5000
 
 // Measured in a lab. Stored in kcal, typed in the person's unit.
 export function RestingEnergy(): ReactElement {
@@ -17,9 +15,9 @@ export function RestingEnergy(): ReactElement {
       title={t('you.restingKcal')}
       optional
       value={user.measuredRestingKcal}
-      min={LEAST_KCAL}
-      max={MOST_KCAL}
-      limits={[fmt.energy(LEAST_KCAL), fmt.energy(MOST_KCAL)]}
+      min={RESTING_KCAL.least}
+      max={RESTING_KCAL.most}
+      limits={[fmt.energy(RESTING_KCAL.least), fmt.energy(RESTING_KCAL.most)]}
       onSave={(kcal) => void save({ measuredRestingKcal: kcal === null ? null : Math.round(kcal) })}
       field={(kcal, type) => (
         <NumField

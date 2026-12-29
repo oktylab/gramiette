@@ -1,5 +1,6 @@
 import type { TargetCorrection } from '@/contracts/profile'
 import { targets, type TargetsInput } from '@/contracts/targets'
+import { MACRO_CODES } from '@/domain/macros'
 import type { MacroTargets } from '@/domain/targets'
 import { ask, invalidate } from '@/page/api/ask'
 import { errorText } from '@/page/format/errorText'
@@ -7,8 +8,6 @@ import { toast, undoAction } from './toasts'
 import type { App } from './useApp'
 
 type Words = Pick<App, 't' | 'fmt'>
-
-const MACROS = ['protein', 'carbohydrate', 'fat'] as const
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -55,7 +54,7 @@ function newsOf(
     const v = fmt.energy(after.energy)
     return { about: t('target.aDay', { v }), text: t('target.new'), v }
   }
-  const key = MACROS.find((name) => after[name] !== before[name])
+  const key = MACRO_CODES.find((name) => after[name] !== before[name])
   if (!key) return { text: t('target.changed'), v: '' }
   const v = fmt.grams(after[key] ?? 0)
   return { about: t('target.macro.aDay', { name: t(`nutrient.${key}`), v }), text: t('target.new'), v }

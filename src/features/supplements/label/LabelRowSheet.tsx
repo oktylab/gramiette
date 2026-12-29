@@ -1,6 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { AmountStepper, Chips, Info, Menu, Sheet, SheetFoot } from '@/components/ui'
+import { LETTERS } from '@/config/letters'
 import type { Compound } from '@/contracts/supplements'
 import { useApp } from '@/page/app/useApp'
 import { amountUnits, amountUnitWord } from './amountUnits'
@@ -39,7 +40,7 @@ export function LabelRowSheet({ row, compounds, onChange, onRemove, onClose }: L
         <input
           className="field"
           autoFocus={!name}
-          maxLength={200}
+          maxLength={LETTERS.ingredient}
           value={name}
           onChange={({ target }) => onChange(renamed(row, target.value, compounds, t))}
           placeholder={t('supplements.ingredientName')}

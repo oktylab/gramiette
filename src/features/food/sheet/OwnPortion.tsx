@@ -1,6 +1,7 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Row } from '@/components/ui'
+import { LETTERS } from '@/config/letters'
 import { servings } from '@/contracts/servings'
 import { tenths } from '@/domain/numbers'
 import type { Amount } from '@/features/food/amount'
@@ -65,7 +66,7 @@ export function OwnPortion({ foodId, basis, unit, weight, onAmount }: OwnPortion
           <input
             className="field flex-1"
             autoFocus
-            maxLength={40}
+            maxLength={LETTERS.portion}
             value={name}
             onChange={({ target }) => setName(target.value)}
             placeholder={t('food.portionName')}

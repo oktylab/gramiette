@@ -3,6 +3,7 @@ import { WeightField } from '@/components/body/WeightField'
 import { leastWeight } from '@/components/goal/leastWeight'
 import { Item } from '@/components/settings/Item'
 import { Section, SelectRow } from '@/components/ui'
+import { ASKED } from '@/config/body'
 import type { DeficitBlock } from '@/domain/energy'
 import { GOAL_KINDS } from '@/domain/goals'
 import { NumberFieldRow } from '@/features/you/NumberFieldRow'
@@ -11,8 +12,7 @@ import { isTooLightToLose } from '@/rules/energy/goal'
 import { HoldRange } from './HoldRange'
 import type { GoalDraftForm } from './useGoalDraft'
 
-const LEAST_KG = 30
-const MOST_KG = 300
+const { least, most } = ASKED.weightKg
 
 interface GoalFieldsProps {
   draft: GoalDraftForm
@@ -41,9 +41,9 @@ export function GoalFields({ draft, heightCm, block }: GoalFieldsProps): ReactEl
         title={t('goal.weight')}
         optional
         value={goal.targetKg}
-        min={LEAST_KG}
-        max={MOST_KG}
-        limits={[whole(LEAST_KG), whole(MOST_KG)]}
+        min={least}
+        max={most}
+        limits={[whole(least), whole(most)]}
         live
         note={
           isTooLightToLose(goal, heightCm) ? t('goal.weight.least.error', { v: leastWeight(heightCm, fmt) }) : undefined

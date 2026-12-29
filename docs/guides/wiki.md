@@ -2,9 +2,9 @@
 
 ## Pages
 
-**Source:** `tooling/build/wiki.mjs`, `data/wiki/README.md`.
+**Source:** `tooling/build/wiki.mjs`, `src/data/wiki/README.md`.
 
-A page is two files in `data/wiki/`, `name.en.md` and `name.fr.md`, and its sources are in `data/wiki/refs/`.
+A page is two files in `src/data/wiki/`, `name.en.md` and `name.fr.md`, and its sources are in `src/data/wiki/refs/`.
 `node tooling/build/wiki.mjs --check` says what is missing.
 
 ## Rules

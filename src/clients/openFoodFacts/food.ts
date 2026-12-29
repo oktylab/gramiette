@@ -1,3 +1,4 @@
+import { LETTERS } from '@/config/letters'
 import { LICENSES } from '@/config/licenses'
 import { allergensFromTags } from '@/domain/allergens'
 import { productCode } from '@/domain/barcode'
@@ -13,7 +14,7 @@ import type { OffProduct } from './product'
 import { preparedPerMl, servingAmount, servingsOf, unitOfPack } from './serving'
 
 const COUNTRIES = countriesByOffTag()
-const LONGEST = { name: 200, brand: 120, ingredients: 4000 } as const
+const LONGEST = { name: LETTERS.foodName, brand: LETTERS.brand, ingredients: 4000 } as const
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

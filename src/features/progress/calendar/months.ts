@@ -1,6 +1,4 @@
-import { addDays, daysBetween } from '@/domain/days'
-
-const DAYS_PER_WEEK = 7
+import { addDays, DAYS_A_WEEK, daysBetween } from '@/domain/days'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -24,7 +22,7 @@ export function monthCells(date: string, weekOf: (date: string) => string): (str
   const first = monthStart(date)
   const days = daysBetween(first, addMonths(date, 1))
   const before = daysBetween(weekOf(first), first)
-  const cells = Math.ceil((before + days) / DAYS_PER_WEEK) * DAYS_PER_WEEK
+  const cells = Math.ceil((before + days) / DAYS_A_WEEK) * DAYS_A_WEEK
   return Array.from({ length: cells }, (_, i) => {
     const day = i - before
     return day >= 0 && day < days ? addDays(first, day) : null

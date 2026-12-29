@@ -1,8 +1,7 @@
+import { HOUR_MS } from '@/domain/days'
 import { GUIDE, type GuideInteraction, type Side } from './guideData'
 import { guidesFor } from './guidesFor'
 import type { Dose } from './overLimits'
-
-const HOUR_MS = 3_600_000
 
 export interface Interaction {
   rule: GuideInteraction

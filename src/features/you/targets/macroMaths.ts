@@ -1,11 +1,10 @@
+import { KCAL_PER_G, MACRO_CODES, type MacroCode } from '@/domain/macros'
 import { roundTo } from '@/domain/numbers'
 import type { MacroTargets } from '@/domain/targets'
 import { splitMacros } from '@/rules/energy/targets'
 
-export const MACROS = ['protein', 'carbohydrate', 'fat'] as const
-
 // One number per macro: grams, or percent of the energy.
-export type Macros = Record<(typeof MACROS)[number], number>
+export type Macros = Record<MacroCode, number>
 
 // g per kg of body weight
 export interface PerKg {
@@ -26,7 +25,7 @@ export const SPLITS: Record<SplitId, Macros> = {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function macroKcal({ protein = 0, carbohydrate = 0, fat = 0 }: MacroTargets): number {
-  return protein * 4 + carbohydrate * 4 + fat * 9
+  return protein * KCAL_PER_G.protein + carbohydrate * KCAL_PER_G.carbohydrate + fat * KCAL_PER_G.fat
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -35,14 +34,18 @@ export function macroKcal({ protein = 0, carbohydrate = 0, fat = 0 }: MacroTarge
 export function sharesOf({ energy, protein, carbohydrate, fat }: MacroTargets): Macros | null {
   if (!energy || protein === undefined || carbohydrate === undefined || fat === undefined) return null
   const percent = (kcal: number): number => Math.round((kcal / energy) * 100)
-  return { protein: percent(protein * 4), carbohydrate: percent(carbohydrate * 4), fat: percent(fat * 9) }
+  return {
+    protein: percent(protein * KCAL_PER_G.protein),
+    carbohydrate: percent(carbohydrate * KCAL_PER_G.carbohydrate),
+    fat: percent(fat * KCAL_PER_G.fat),
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Grams of whole numbers make shares a little beside the round ones.
 export function splitOf(shares: Macros): SplitId | undefined {
-  return SPLIT_IDS.find((id) => MACROS.every((macro) => Math.abs(SPLITS[id][macro] - shares[macro]) <= 1))
+  return SPLIT_IDS.find((id) => MACRO_CODES.every((macro) => Math.abs(SPLITS[id][macro] - shares[macro]) <= 1))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -58,7 +61,14 @@ export function gramsOf(energy: number, percent: Macros): Macros {
 export function gramsPerKg(energy: number, kg: number, rates: PerKg): Macros {
   const protein = roundTo(rates.protein * kg, 5)
   const fat = roundTo(rates.fat * kg, 5)
-  return { protein, fat, carbohydrate: roundTo(Math.max(0, energy - protein * 4 - fat * 9) / 4, 5) }
+  return {
+    protein,
+    fat,
+    carbohydrate: roundTo(
+      Math.max(0, energy - protein * KCAL_PER_G.protein - fat * KCAL_PER_G.fat) / KCAL_PER_G.carbohydrate,
+      5,
+    ),
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

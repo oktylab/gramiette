@@ -1,7 +1,7 @@
 import type { Readout, TableData } from '@/components/charts'
+import { MACROS } from '@/components/food/macros'
 import type { History } from '@/contracts/history'
 import { periodName } from '@/features/progress/dateWords'
-import { MACROS } from '@/features/progress/macros'
 import { shownEnergy } from '@/features/progress/overview/shownEnergy'
 import type { T } from '@/i18n'
 import type { Fmt } from '@/page/format/format'

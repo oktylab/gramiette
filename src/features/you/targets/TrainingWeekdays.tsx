@@ -1,14 +1,12 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
 import { DayPicker, Row } from '@/components/ui'
+import { EXTRA_KCAL } from '@/config/settings/dayTargets'
 import { sum } from '@/domain/numbers'
 import { useApp } from '@/page/app/useApp'
 import { weekDeltas } from '@/rules/energy/dayTargets'
 import { EnergyStep } from './EnergyStep'
 import { useTrainingDays } from './useTrainingDays'
-
-const LEAST_KCAL = 50
-const MOST_KCAL = 1000
 
 // The rows are the targets as the days get them, and what that changes over the week.
 export function TrainingWeekdays({ energy }: { energy: number }): ReactElement {
@@ -32,8 +30,8 @@ export function TrainingWeekdays({ energy }: { energy: number }): ReactElement {
       <EnergyStep
         title={t('you.training.extra')}
         kcal={extraKcal}
-        least={LEAST_KCAL}
-        most={MOST_KCAL}
+        least={EXTRA_KCAL.least}
+        most={EXTRA_KCAL.most}
         onChange={(kcal) => kcal !== null && set({ extraKcal: kcal })}
       />
       {training !== undefined && (

@@ -1,8 +1,7 @@
-import { monthOf } from '@/domain/days'
+import { DAYS_A_WEEK, monthOf } from '@/domain/days'
 
 // More columns than this are too thin for a phone.
 const MOST_COLUMNS = 92
-const WEEK = 7
 
 export type Bucket = 'day' | 'week' | 'month'
 
@@ -10,7 +9,7 @@ export type Bucket = 'day' | 'week' | 'month'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function bucketOf(days: number): Bucket {
   if (days <= MOST_COLUMNS) return 'day'
-  return days > MOST_COLUMNS * WEEK ? 'month' : 'week'
+  return days > MOST_COLUMNS * DAYS_A_WEEK ? 'month' : 'week'
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

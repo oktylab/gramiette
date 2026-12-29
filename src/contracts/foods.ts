@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { MOST_AMOUNT } from '@/config/amounts'
+import { LETTERS } from '@/config/letters'
 import { endpoint } from '@/core/endpoint'
 import { FOOD_SOURCES } from '@/domain/food'
 import { FOOD_ICONS } from '@/domain/foodIcons'
@@ -99,18 +101,18 @@ const ServingInput = z.object({
   /** kept from the food it had before, because what was logged in it says so */
   id: word(40).optional(),
   label: named(80),
-  quantity: above0(100_000),
+  quantity: above0(MOST_AMOUNT),
   unit: MeasuredUnit,
 })
 
 export const OwnFoodInput = z.object({
-  name: named(200),
-  brand: typed(120).nullish(),
+  name: named(LETTERS.foodName),
+  brand: typed(LETTERS.brand).nullish(),
   category: typed(120).nullish(),
-  barcode: typed(20).nullish(),
+  barcode: typed(LETTERS.barcode).nullish(),
   basisUnit: MeasuredUnit,
   /** in 100 g or 100 ml. What the label does not say is not there */
-  nutrients: z.record(z.string(), z.number().min(0).max(100_000)),
+  nutrients: z.record(z.string(), z.number().min(0).max(MOST_AMOUNT)),
   nutrientFlags: NutrientFlags.optional(),
   density: above0(5).nullish(),
   servings: z.array(ServingInput).max(10).default([]),

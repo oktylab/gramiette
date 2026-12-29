@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LETTERS } from '@/config/letters'
 import { endpoint } from '@/core/endpoint'
 import { Done } from './common'
 import { above0, MeasuredUnit, named } from './typed'
@@ -15,7 +16,7 @@ export type MyServing = z.infer<typeof MyServing>
 
 export const ServingInput = z.object({
   foodId: z.uuid(),
-  label: named(40),
+  label: named(LETTERS.portion),
   quantity: above0(10_000),
   unit: MeasuredUnit,
 })

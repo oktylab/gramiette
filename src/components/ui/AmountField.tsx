@@ -1,9 +1,10 @@
 'use client'
 import { type ReactElement, useState } from 'react'
+import { MOST_AMOUNT } from '@/config/amounts'
 import { clamp } from '@/domain/numbers'
 import { isSumText, readSum } from '@/rules/sum'
 import { selectUntouched } from './selectUntouched'
-import { MOST_AMOUNT, writtenAmount } from './sumField'
+import { writtenAmount } from './sumField'
 
 interface AmountFieldProps {
   value: number | null

@@ -2,13 +2,12 @@ import type { ReactNode } from 'react'
 import { ActivityLevels } from '@/components/activity/ActivityLevels'
 import { Stepper } from '@/components/ui'
 import { energyConfig } from '@/config/settings/energy'
+import { DAYS_A_WEEK } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
 import { firstGuess } from '@/rules/energy/burn'
 import { round10 } from '@/rules/energy/propose'
 import { type Draft, personOf, type SetDraft } from './draft'
 import { StepView } from './StepView'
-
-const WEEK = 7
 
 export function ActivityStep({ draft, set }: { draft: Draft; set: SetDraft }): ReactNode {
   const { t, fmt, user } = useApp()
@@ -34,8 +33,8 @@ export function ActivityStep({ draft, set }: { draft: Draft; set: SetDraft }): R
         <Stepper
           value={draft.trainingDays}
           min={0}
-          max={WEEK}
-          onChange={(days) => set({ trainingDays: Math.min(WEEK, Math.round(days ?? 0)) })}
+          max={DAYS_A_WEEK}
+          onChange={(days) => set({ trainingDays: Math.min(DAYS_A_WEEK, Math.round(days ?? 0)) })}
           ariaLabel={t('setup.training')}
         />
       </div>

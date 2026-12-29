@@ -1,9 +1,7 @@
 import { foodItem, type Item, type ListedFood } from '@/components/food'
+import type { Order } from '@/config/settings/food'
 import type { ListedRecipe } from '@/contracts/recipes'
 import type { ListedMeal } from '@/contracts/savedMeals'
-
-export const ORDERS = ['meal', 'latest', 'often'] as const
-export type Order = (typeof ORDERS)[number]
 
 const LENGTH = 30
 // The person's own recipes and meals start here when nothing says how often they are used.

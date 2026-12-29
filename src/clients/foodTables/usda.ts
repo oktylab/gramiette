@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LETTERS } from '@/config/letters'
 import { LICENSES } from '@/config/licenses'
 import { FOOD_ICONS } from '@/domain/foodIcons'
 import { isNutrientCode, type NutrientCode, type NutrientFlags, type NutrientMap, unitOf } from '@/domain/nutrients'
@@ -10,7 +11,6 @@ import type { ReadFood } from './packedTable'
 import { tableFood } from './tableFood'
 import { densityOf, Portion, servingsFrom } from './usdaPortions'
 
-const LONGEST_NAME = 200
 const ENERGY_IN_KJ = 1062
 
 // The numbers of the USDA for a nutrient, the preferred one first.
@@ -114,7 +114,7 @@ export const readUsda: ReadFood = (raw) => {
   const { nutrients } = values
   return tableFood('usda', values, {
     sourceId: keyOf(food),
-    name: food.description.slice(0, LONGEST_NAME),
+    name: food.description.slice(0, LETTERS.foodName),
     category: groupIn('usda', GROUPS, food.foodCategory?.description),
     icon: food.icon,
     ...servingsFrom(food.foodPortions),

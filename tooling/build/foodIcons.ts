@@ -1,4 +1,4 @@
-// Gives every food in data/foods the kind of drawing it is shown with (src/domain/foodIcons.ts), after a new version of a
+// Gives every food in src/data/foods the kind of drawing it is shown with (src/domain/foodIcons.ts), after a new version of a
 // table was packed:
 //   npx tsx tooling/build/foodIcons.ts           those that have none
 //   npx tsx tooling/build/foodIcons.ts --again   all of them, which also takes back what was corrected by hand
@@ -10,8 +10,8 @@ import { TABLE_READERS } from '../../src/clients/foodTables/readers'
 import { FOOD_TABLE_IDS } from '../../src/config/foodSources'
 import { FOOD_ICONS } from '../../src/domain/foodIcons'
 import { foodIcon } from '../../src/rules/foods/foodIcon'
+import { FOLDER } from './foodFiles'
 
-const FOLDER = path.resolve(import.meta.dirname, '../../data/foods')
 const all = process.argv.includes('--again')
 
 const Named = z.looseObject({
