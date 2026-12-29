@@ -1,11 +1,11 @@
 'use client'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { type ReactElement, useEffect, useRef, useState } from 'react'
+import { type ReactElement, useState } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { MapSheet } from './MapSheet'
-import { heldMap } from './HeldMap'
-import type { MapView, WayMap } from './WayMap'
+import { useHeldMap } from './useHeldMap'
+import type { MapView } from './WayMap'
 
 interface MapCanvasProps {
   view: MapView
@@ -13,21 +13,8 @@ interface MapCanvasProps {
 
 export function MapCanvas({ view }: MapCanvasProps): ReactElement {
   const { t } = useApp()
-  const box = useRef<HTMLDivElement>(null)
-  const map = useRef<WayMap | null>(null)
-  const first = useRef(view)
-  const [isMoved, setMoved] = useState(false)
+  const { box, isMoved, comeBack } = useHeldMap(view)
   const [isChoosing, setChoosing] = useState(false)
-
-  useEffect(() => {
-    if (!box.current) return
-    map.current = heldMap.hold(box.current, first.current, setMoved)
-    return () => {
-      map.current = null
-      heldMap.leave()
-    }
-  }, [])
-  useEffect(() => map.current?.show(view))
 
   return (
     <>
@@ -48,7 +35,7 @@ export function MapCanvas({ view }: MapCanvasProps): ReactElement {
             className="iconbtn"
             aria-pressed={view.isLive ? !isMoved : undefined}
             aria-label={t(view.isLive ? 'act.map.here' : 'act.map.whole')}
-            onClick={() => map.current?.comeBack()}
+            onClick={comeBack}
           >
             <Icon name="crosshair" />
           </button>

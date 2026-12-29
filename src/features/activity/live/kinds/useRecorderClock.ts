@@ -3,7 +3,7 @@ import { activities } from '@/contracts/activities'
 import { ask, invalidate } from '@/page/api/ask'
 import { type Recorded, recorder } from '@/page/recording/Recorder'
 import { lostClock } from '@/rules/activity/lostClock'
-import type { Going } from './useGoing'
+import type { Going } from '@/features/activity/live/useGoing'
 
 // The notice of the phone can pause too, and the phone can end the app. What the recorder says then counts.
 export function useRecorderClock({ item }: Going, { id: recordedId, clock }: Recorded): void {

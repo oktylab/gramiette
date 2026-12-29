@@ -1,6 +1,5 @@
 import { type RefObject, useLayoutEffect, useState } from 'react'
-
-const USUAL = 844
+import { USUAL } from './useScreenHeight.const'
 
 // The height of the page, which changes when the phone is turned.
 export function useScreenHeight(ref: RefObject<HTMLElement | null>): number {

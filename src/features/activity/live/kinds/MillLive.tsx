@@ -11,9 +11,9 @@ import { Stage } from '@/features/activity/picture/Stage'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import { changeLeg, measureMill } from '@/rules/activity/mill'
-import { LiveFoot } from './LiveFoot'
-import type { LiveProps } from './liveProps'
-import { Numbers } from './Numbers'
+import { LiveFoot } from '@/features/activity/live/LiveFoot'
+import type { LiveProps } from '@/features/activity/live/liveProps'
+import { Numbers } from '@/features/activity/live/Numbers'
 
 export function MillLive({ going, last }: LiveProps): ReactElement | null {
   const { t } = useApp()

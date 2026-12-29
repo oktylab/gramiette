@@ -1,27 +1,20 @@
 'use client'
-import dynamic from 'next/dynamic'
 import { type ReactElement, type ReactNode, useMemo, useSyncExternalStore } from 'react'
 import { MAP_CREDITS } from '@/config/map'
 import type { Track } from '@/domain/activity'
 import type { Room } from '@/features/activity/panel/Layout'
+import { neverChanges } from '@/page/app/neverChanges'
 import { useWide } from '@/page/app/useWide'
 import { mapChoices } from '@/page/map/choices'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import { useStoredValue } from '@/page/storage/useStoredValue'
 import type { Place } from '@/rules/activity/distance'
+import { LazyMapCanvas } from './LazyMapCanvas'
 import { useMapTheme } from './useMapTheme'
-import type { Unsure } from './WayDrawing'
-import type { Stretch } from './wayLines'
-
-// A megabyte that only somebody who opens a map needs.
-const MapCanvas = dynamic(async () => (await import('./MapCanvas')).MapCanvas, { ssr: false })
-
-// px at the top for the status bar and a button.
-const TOP = 60
-const PANEL_WIDE = 420
-
-const hasPlace = (): boolean => !!whereabouts.now().place
-const never = (): (() => void) => () => undefined
+import type { Unsure } from './way/WayDrawing'
+import type { Stretch } from './way/wayLines'
+import { PANEL_WIDE, TOP } from './RoutePicture.const'
+import { hasPlace } from './hasPlace'
 
 interface RoutePictureProps {
   room: Room
@@ -41,7 +34,7 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
   const { is3d, hasNames, turns, ink } = useStoredValue(mapChoices)
   const theme = useMapTheme(ink)
   const isWide = useWide()
-  const isPlaced = useSyncExternalStore(isLive ? whereabouts.subscribe : never, hasPlace, () => false)
+  const isPlaced = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, hasPlace, () => false)
   const { covered } = room
   // An object that stays the same while nothing changed, so that the map is not moved for nothing.
   const view = useMemo(
@@ -63,7 +56,7 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
   if (!isKnown) return <>{empty}</>
   return (
     <>
-      <MapCanvas view={view} />
+      <LazyMapCanvas view={view} />
       <p className="act-credit">
         {MAP_CREDITS.map(({ text, href }) => (
           <a key={href} href={href} target="_blank" rel="noreferrer">

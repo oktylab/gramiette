@@ -2,9 +2,6 @@
 import { useSearchParams } from 'next/navigation'
 import { type ReactElement, useRef } from 'react'
 import { ErrorBox } from '@/components/ui'
-import { activities } from '@/contracts/activities'
-import { rings } from '@/contracts/rings'
-import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { useWide } from '@/page/app/useWide'
 import { localISO } from '@/page/format/days'
@@ -16,8 +13,9 @@ import { CalendarDayCard } from './CalendarDayCard'
 import { CalendarHeader } from './CalendarHeader'
 import { CalendarYear } from './CalendarYear'
 import { addressOf, canTurnOn, turned, viewFrom } from './calendarView'
-import { CALENDAR_METRICS, measureOn } from './measures'
-import { metricColor } from './metricColor'
+import { CALENDAR_METRICS } from './metric/measures'
+import { metricColor } from './metric/metricColor'
+import { useMeasured } from './metric/useMeasured'
 import { MonthGrid } from './MonthGrid'
 
 export function CalendarScreen(): ReactElement {
@@ -27,12 +25,7 @@ export function CalendarScreen(): ReactElement {
   const view = viewFrom(useSearchParams(), today)
   const { kind, at, from, to } = view
   const [metric, setMetric] = useStoredChoice('app-calendar-metric', CALENDAR_METRICS, 'energy')
-  const { data, error, reload } = useAnswer(rings.list, { query: { from, to } })
-  const byDate = new Map(data?.days.map((day) => [day.date, day]))
-  const done = useAnswer(activities.list, { query: { from, to } })
-  const items = done.data?.items ?? []
-  const measure = measureOn(metric, byDate, items)
-  const isHere = metric === 'activity' ? !!done.data : !!data
+  const { byDate, items, measure, isHere, hasFood, error, reload } = useMeasured({ from, to }, metric)
   const pager = useRef<HTMLDivElement>(null)
 
   const go = (toKind: typeof kind, date: string, picked?: string): void => setAddress(addressOf(toKind, date, picked))
@@ -52,7 +45,7 @@ export function CalendarScreen(): ReactElement {
         onMetric={setMetric}
         onToday={isNow ? undefined : () => go(kind, today)}
       />
-      {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} stale={!!data} />}
+      {error && <ErrorBox error={error} onRetry={reload} t={t} stale={hasFood} />}
       <div ref={pager}>
         {kind === 'year' ? (
           <CalendarYear

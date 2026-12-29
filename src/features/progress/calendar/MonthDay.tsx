@@ -2,7 +2,7 @@
 import type { ReactElement } from 'react'
 import { Bar } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import type { Measured } from './measures'
+import type { Measured } from './metric/measures'
 
 interface MonthDayProps {
   date: string

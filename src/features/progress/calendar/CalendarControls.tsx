@@ -3,8 +3,8 @@ import type { ReactElement } from 'react'
 import { Icon, Menu, Segmented } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import type { CalendarView } from './calendarView'
-import { CALENDAR_METRICS, type CalendarMetric } from './measures'
-import { metricName } from './metricName'
+import { CALENDAR_METRICS, type CalendarMetric } from './metric/measures'
+import { metricName } from './metric/metricName'
 
 type Kind = CalendarView['kind']
 

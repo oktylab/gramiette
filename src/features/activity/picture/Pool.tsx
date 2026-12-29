@@ -1,10 +1,7 @@
 import type { ReactElement } from 'react'
 import { lanes } from './lanes'
 import { useDrawing } from './useDrawing'
-
-const EDGE = 14
-// px between two lines, or they run into one
-const LEAST_STEP = 5
+import { EDGE, LEAST_STEP } from './Pool.const'
 
 interface PoolProps {
   lengths: number

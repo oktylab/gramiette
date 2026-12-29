@@ -6,9 +6,7 @@ import type { GymSet } from '@/domain/activity'
 import { tenths } from '@/domain/numbers'
 import { lbToKg } from '@/domain/units'
 import { useApp } from '@/page/app/useApp'
-
-// The smallest pair of plates most gyms have.
-const STEP = { kg: 2.5, lb: 5 }
+import { STEP } from './SetSteppers.const'
 
 interface SetSteppersProps {
   set: GymSet

@@ -1,7 +1,7 @@
 import { MAP_HOUSES } from '@/config/map'
 import { clamp } from '@/domain/numbers'
 import { TINTS } from '@/page/map/tints'
-import type { MapTheme } from './mapStyle'
+import type { MapTheme } from '@/features/activity/map/mapStyle'
 
 // Zooms, and the share of the colour that is left at the farther one.
 const [FAR, NEAR] = [14.5, 17]

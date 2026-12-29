@@ -11,8 +11,8 @@ import { type Body, HouseStock, type Ready } from './HouseStock'
 import { houseInks } from './houseInks'
 import { FOOT_FRAGMENT, FOOT_VERTEX, HOUSE_FRAGMENT, HOUSE_VERTEX } from './houseShaders'
 import { seenOf } from './houseView'
-import { sharpen } from './groundSharpness'
-import type { MapTheme } from './mapStyle'
+import { sharpen } from '@/features/activity/map/groundSharpness'
+import type { MapTheme } from '@/features/activity/map/mapStyle'
 import { Program } from './Program'
 
 // Further away than this the houses would be dust.

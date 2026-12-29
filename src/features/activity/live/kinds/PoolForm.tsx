@@ -1,11 +1,8 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Chips, NumberField, SheetFoot } from '@/components/ui'
-import { ACTIVITY_LIMITS } from '@/config/activity'
 import { useApp } from '@/page/app/useApp'
-
-const USUAL = ['20', '25', '50'] as const
-const { least, most } = ACTIVITY_LIMITS.poolM
+import { USUAL, least, most } from './PoolForm.const'
 
 export interface PoolFormProps {
   poolM: number

@@ -2,10 +2,7 @@ import type { ReactElement } from 'react'
 import type { MillLeg } from '@/domain/activity'
 import { type Hill, hill } from './hill'
 import { useDrawing } from './useDrawing'
-
-// Seconds the picture shows at least, so that the first minute does not fill it.
-const LEAST_WIDE = 600
-const LEAST_KMH = 12
+import { LEAST_KMH, LEAST_WIDE } from './Belt.const'
 
 interface Belted {
   legs: MillLeg[]

@@ -1,6 +1,5 @@
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
-
-const NONE = { width: 0, height: 0 }
+import { NONE } from './useDrawing.const'
 
 // The room a drawing really has: large text above it leaves less.
 export function useDrawing(): [ref: RefObject<HTMLDivElement | null>, room: typeof NONE] {

@@ -1,35 +1,11 @@
 import { useSyncExternalStore } from 'react'
 import type { MapChoices } from '@/page/map/choices'
 import type { MapTheme } from './mapStyle'
+import { onThemeChange } from './onThemeChange'
+import { shownTheme } from './shownTheme'
 
-const LIGHT = '(prefers-color-scheme: light)'
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The one chosen for the map, else that of the app.
 export function useMapTheme(ink: MapChoices['ink']): MapTheme {
-  const ofApp = useSyncExternalStore<MapTheme>(subscribe, theme, () => 'dark')
+  const ofApp = useSyncExternalStore<MapTheme>(onThemeChange, shownTheme, () => 'dark')
   return ink === 'auto' ? ofApp : ink
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The one the person chose, else that of the phone.
-function theme(): MapTheme {
-  const chosen = document.documentElement.dataset.theme
-  if (chosen === 'dark' || chosen === 'light') return chosen
-  return window.matchMedia(LIGHT).matches ? 'light' : 'dark'
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function subscribe(changed: () => void): () => void {
-  const phone = window.matchMedia(LIGHT)
-  const page = new MutationObserver(changed)
-  phone.addEventListener('change', changed)
-  page.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-  return () => {
-    phone.removeEventListener('change', changed)
-    page.disconnect()
-  }
 }

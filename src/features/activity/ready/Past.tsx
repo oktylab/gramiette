@@ -6,8 +6,7 @@ import { Records } from '@/features/activity/trends/Records'
 import { Trends } from '@/features/activity/trends/Trends'
 import { useApp } from '@/page/app/useApp'
 import { PastList } from './PastList'
-
-const VIEWS = ['all', 'trends', 'records'] as const
+import { VIEWS } from './Past.const'
 
 interface PastProps {
   list: ActivityLine[]

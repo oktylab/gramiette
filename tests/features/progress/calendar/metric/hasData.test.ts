@@ -1,6 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import type { RingDay } from '@/contracts/rings'
-import { hasData } from '@/features/progress/calendar/hasData'
+import { hasData } from '@/features/progress/calendar/metric/hasData'
 
 /** `day`: a day nothing is known of */
 const it = base.extend('day', (): RingDay => ({

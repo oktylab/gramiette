@@ -3,9 +3,7 @@ import { useWay } from '@/components/activity'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import type { Kilometre } from '@/rules/activity/kilometres'
-
-// The pace of the whole says it already for one.
-const LEAST_ROWS = 2
+import { LEAST_ROWS } from './KilometreRows.const'
 
 interface KilometreRowsProps {
   rows: Kilometre[]

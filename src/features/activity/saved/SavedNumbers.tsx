@@ -5,6 +5,7 @@ import { sum } from '@/domain/numbers'
 import { Numbers } from '@/features/activity/live/Numbers'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
+import { metresOf } from './metresOf'
 
 // The number that matters for this kind, and the time beside it. What was only timed has its time alone.
 export function SavedNumbers({ item }: { item: Activity }): ReactElement {
@@ -43,6 +44,3 @@ export function SavedNumbers({ item }: { item: Activity }): ReactElement {
   }
   return <Numbers main={time} />
 }
-
-// Somebody whose place is known went 0 metres; without a place nothing is known.
-const metresOf = ({ distanceM, track }: Activity): number | null => distanceM || (track ? 0 : null)

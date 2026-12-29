@@ -4,11 +4,7 @@ import { useBox } from '@/components/charts'
 import { clamp } from '@/domain/numbers'
 import { useAlong } from '@/page/gestures/useAlong'
 import { drawnPlaces, type GraphLine, nearestTo } from './graphLine'
-
-const HEIGHT = 112
-const EDGE = 8
-// Of a long line one key press goes over several places.
-const STEPS = 60
+import { EDGE, HEIGHT, STEPS } from './Graph.const'
 
 interface GraphProps {
   line: GraphLine

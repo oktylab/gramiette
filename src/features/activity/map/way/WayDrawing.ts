@@ -6,7 +6,7 @@ import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
 import { drawBeam, drawDot, drawDoubt } from './dot'
 import { Glide } from './Glide'
-import type { MapTheme } from './mapStyle'
+import type { MapTheme } from '@/features/activity/map/mapStyle'
 import { blink, drawEnd, stroke, WAY } from './strokes'
 import { type Stretch, thinned, type WayLine, wayLines } from './wayLines'
 

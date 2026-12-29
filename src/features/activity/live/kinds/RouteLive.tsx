@@ -11,14 +11,12 @@ import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import { kilometres } from '@/rules/activity/kilometres'
 import { profileOf } from '@/rules/activity/profile'
-import { LiveFoot } from './LiveFoot'
-import type { LiveProps } from './liveProps'
-import { Numbers } from './Numbers'
+import { LiveFoot } from '@/features/activity/live/LiveFoot'
+import type { LiveProps } from '@/features/activity/live/liveProps'
+import { Numbers } from '@/features/activity/live/Numbers'
 import { Three } from './Three'
 import { useRoute } from './useRoute'
-
-// The pace stays 0 until this far: the first steps would swing it wildly.
-const LEAST_PACE_M = 40
+import { LEAST_PACE_M } from './RouteLive.const'
 
 export function RouteLive({ going }: LiveProps): ReactElement {
   const { t } = useApp()

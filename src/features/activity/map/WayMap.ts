@@ -5,10 +5,10 @@ import { tileStore } from '@/page/map/tileStore'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
 import { drawFiner } from './groundSharpness'
-import { HouseLayer } from './HouseLayer'
+import { HouseLayer } from './houses/HouseLayer'
 import { FIRST_NAME, KEPT, mapStyle } from './mapStyle'
-import { type Drawn, WayDrawing } from './WayDrawing'
-import { boundsOf } from './wayLines'
+import { type Drawn, WayDrawing } from './way/WayDrawing'
+import { boundsOf } from './way/wayLines'
 
 const MOVE_MS = 700
 const PANEL_MS = 380

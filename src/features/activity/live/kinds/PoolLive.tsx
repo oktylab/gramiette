@@ -5,17 +5,15 @@ import type { DetailOf } from '@/domain/activity'
 import { Layout } from '@/features/activity/panel/Layout'
 import { Pool } from '@/features/activity/picture/Pool'
 import { Stage } from '@/features/activity/picture/Stage'
-import { PoolSheet } from '@/features/activity/live/PoolSheet'
+import { PoolSheet } from './PoolSheet'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import { haptic } from '@/page/native/haptics'
-import { LiveFoot } from './LiveFoot'
-import type { LiveProps } from './liveProps'
-import { Numbers } from './Numbers'
+import { LiveFoot } from '@/features/activity/live/LiveFoot'
+import type { LiveProps } from '@/features/activity/live/liveProps'
+import { Numbers } from '@/features/activity/live/Numbers'
 import { TakeBack } from './TakeBack'
-
-// There and back, so that the phone lies at one end only.
-const BOTH_WAYS = 2
+import { BOTH_WAYS } from './PoolLive.const'
 
 export function PoolLive({ going, last }: LiveProps): ReactElement | null {
   const { t, fmt } = useApp()

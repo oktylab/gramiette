@@ -1,8 +1,7 @@
 import type { ActivityLine } from '@/contracts/activities'
 import { ACTIVITY_KINDS, type ActivityKind } from '@/domain/activity'
 import { useStoredChoice } from '@/page/storage/useStoredChoice'
-
-const FIRST: ActivityKind[] = ['walk', 'run', 'gym']
+import { FIRST } from './useKinds.const'
 
 interface Kinds {
   kind: ActivityKind

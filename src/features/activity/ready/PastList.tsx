@@ -5,9 +5,7 @@ import { ActivityRow } from '@/components/activity'
 import type { ActivityLine } from '@/contracts/activities'
 import { useApp } from '@/page/app/useApp'
 import { relDay } from '@/page/format/days'
-
-// More than these are asked for by nobody, and each has a drawing.
-const MOST = 100
+import { MOST } from './PastList.const'
 
 // Every activity, the newest first.
 export function PastList({ list }: { list: ActivityLine[] }): ReactElement {

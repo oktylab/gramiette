@@ -4,8 +4,8 @@ import { useWay } from '@/components/activity'
 import { ErrorBox } from '@/components/ui'
 import { lineOf } from '@/domain/activity'
 import { activities, type ActivityLine } from '@/contracts/activities'
-import { Layout, type Room } from '@/features/activity/panel/Layout'
-import { lastOf } from '@/features/activity/useActivities'
+import { Layout } from '@/features/activity/panel/Layout'
+import { lastOf } from '@/features/activity/lastOf'
 import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { kilometres } from '@/rules/activity/kilometres'
@@ -29,11 +29,14 @@ export function SavedView({ id, list }: { id: string; list: ActivityLine[] }): R
   if (!data) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : null
   const { item } = data
   const last = lastOf(list, item.kind, item.startedAt)
-  const picture = (room: Room): ReactElement => (
-    <SavedPicture room={room} item={item} last={last} look={look} kms={kms} />
-  )
   return (
-    <Layout size="saved" isUp={isUp} onUp={setUp} picture={picture} over={<BackOver />}>
+    <Layout
+      size="saved"
+      isUp={isUp}
+      onUp={setUp}
+      picture={(room) => <SavedPicture room={room} item={item} last={last} look={look} kms={kms} />}
+      over={<BackOver />}
+    >
       <SavedPanel item={item} list={list} last={last} profile={profile} kms={kms} look={look} />
     </Layout>
   )

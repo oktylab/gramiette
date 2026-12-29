@@ -1,11 +1,10 @@
 'use client'
-import { type ReactElement, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { useApp } from '@/page/app/useApp'
 import { useWide } from '@/page/app/useWide'
-import { heightsIn, OVERLAP, type PanelSize } from './heights'
-import { PanelMotion } from './PanelMotion'
-import { useNeeded } from './useNeeded'
-import { useScreenHeight } from './useScreenHeight'
+import { OVERLAP, type PanelSize } from './heights'
+import { usePanelMotion } from './usePanelMotion'
+import { usePanelSize } from './usePanelSize'
 
 export interface Room {
   /** px from the top that the panel leaves free when it is down */
@@ -33,34 +32,10 @@ export function Layout(props: LayoutProps): ReactElement {
   const { size, isUp = false, onUp, picture, over, foot, children } = props
   const { t } = useApp()
   const isWide = useWide()
-  const page = useRef<HTMLDivElement>(null)
-  const panel = useRef<HTMLElement>(null)
-  const bottom = useRef<HTMLDivElement>(null)
-  const motion = useRef<PanelMotion | null>(null)
-  const latest = useRef(onUp)
-  const screen = useScreenHeight(page)
-  const { low, high } = heightsIn(screen, size, useNeeded(panel, bottom))
+  const { page, panel, bottom, screen, low, high } = usePanelSize(size)
   const shown = isUp ? high : low
   const covered = isWide ? 0 : shown
-
-  useEffect(() => {
-    latest.current = onUp
-    if (motion.current) motion.current.canPull = !!onUp
-  })
-  useLayoutEffect(() => {
-    if (!page.current || !panel.current || isWide) return
-    motion.current = new PanelMotion(page.current, panel.current, (up) => latest.current?.(up))
-    const unfollow = motion.current.follow()
-    return () => {
-      unfollow()
-      motion.current = null
-    }
-  }, [isWide])
-  const placed = useRef(false)
-  useLayoutEffect(() => {
-    motion.current?.place(isUp, high - low, !placed.current)
-    placed.current = true
-  }, [isUp, high, low, isWide])
+  usePanelMotion({ page, panel, isUp, onUp, high, low })
 
   // a drawing gets the room over the lower panel and is moved from there, a map is told what is covered
   const rest = { height: screen - (isWide ? 0 : low - OVERLAP), covered }

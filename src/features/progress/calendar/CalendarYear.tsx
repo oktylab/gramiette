@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { inkOf, YearGrid } from '@/components/charts'
 import { eachDate } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
-import type { MeasureOn } from './measures'
+import type { MeasureOn } from './metric/measures'
 
 interface CalendarYearProps {
   year: number

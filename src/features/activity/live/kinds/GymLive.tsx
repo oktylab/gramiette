@@ -12,8 +12,8 @@ import { type BarGroup, gymGroups, keyOf, setsOfLast } from '@/features/activity
 import { Stage } from '@/features/activity/picture/Stage'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
-import { LiveFoot } from './LiveFoot'
-import type { LiveProps } from './liveProps'
+import { LiveFoot } from '@/features/activity/live/LiveFoot'
+import type { LiveProps } from '@/features/activity/live/liveProps'
 import { TakeBack } from './TakeBack'
 
 // The others are in the panel under the weight, and the name over the picture pulls it up.

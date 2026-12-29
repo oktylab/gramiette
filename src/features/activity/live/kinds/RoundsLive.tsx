@@ -9,13 +9,11 @@ import { Stage } from '@/features/activity/picture/Stage'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import { haptic } from '@/page/native/haptics'
-import { LiveFoot } from './LiveFoot'
-import type { LiveProps } from './liveProps'
-import { Numbers } from './Numbers'
+import { LiveFoot } from '@/features/activity/live/LiveFoot'
+import type { LiveProps } from '@/features/activity/live/liveProps'
+import { Numbers } from '@/features/activity/live/Numbers'
 import { TakeBack } from './TakeBack'
-
-// Seconds that make a round; less was a tap too many.
-const LEAST_ROUND = 3
+import { LEAST_ROUND } from './RoundsLive.const'
 
 interface Phase {
   isRest: boolean

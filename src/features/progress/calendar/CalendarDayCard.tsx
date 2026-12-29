@@ -10,7 +10,7 @@ import { cap } from '@/page/format/cap'
 import { localISO } from '@/page/format/days'
 import { DayDone } from './DayDone'
 import { DayNotes } from './DayNotes'
-import { hasData } from './hasData'
+import { hasData } from './metric/hasData'
 
 interface CalendarDayCardProps {
   date: string

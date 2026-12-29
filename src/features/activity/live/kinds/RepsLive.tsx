@@ -9,10 +9,11 @@ import { Stage } from '@/features/activity/picture/Stage'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import { haptic } from '@/page/native/haptics'
-import { LiveFoot } from './LiveFoot'
-import type { LiveProps } from './liveProps'
-import { Numbers } from './Numbers'
+import { LiveFoot } from '@/features/activity/live/LiveFoot'
+import type { LiveProps } from '@/features/activity/live/liveProps'
+import { Numbers } from '@/features/activity/live/Numbers'
 import { TakeBack } from './TakeBack'
+import { detailOf } from './detailOf'
 
 // Push-ups and pull-ups: the whole picture counts one with each tap, by hand, nose or chin.
 export function RepsLive({ going, last }: LiveProps): ReactElement {
@@ -76,6 +77,3 @@ export function RepsLive({ going, last }: LiveProps): ReactElement {
     </Layout>
   )
 }
-
-const detailOf = ({ item: { detail } }: LiveProps['going']): DetailOf<'reps'> =>
-  detail.way === 'reps' ? detail : { way: 'reps', v: 1, sets: [] }

@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { useApp } from '@/page/app/useApp'
 import { dayName } from '@/page/format/dayName'
 import { localISO } from '@/page/format/days'
-import type { MeasureOn } from './measures'
+import type { MeasureOn } from './metric/measures'
 import { MonthDay } from './MonthDay'
 import { monthCells } from './months'
 
