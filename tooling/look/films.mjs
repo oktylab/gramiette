@@ -55,7 +55,7 @@ async function comesBackToItsPlace() {
   await page.evaluate(() => scrollTo(0, 260))
   await page.waitForTimeout(400)
   const y = await page.evaluate(() => Math.round(scrollY))
-  await film('today to the calendar', '/calendar', () => page.locator('.hdr-m').evaluate((el) => el.click()), 'push')
+  await film('today to the calendar', '/calendar', () => on('.hdr-m').evaluate((el) => el.click()), 'push')
   const today = await film('back to Today', '/', () => on('[data-back]').tap(), 'pop')
   check('Today is where it was', Math.abs(today.y - y) < 3, `${y} ${today.y}`)
 }
