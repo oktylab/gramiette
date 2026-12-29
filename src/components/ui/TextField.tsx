@@ -9,7 +9,7 @@ interface TextFieldProps extends Given {
   label: string
   value: string
   onChange: (text: string) => void
-  /** in the empty field; without it the name of the field, or a dash where the name stands beside it */
+  /** in the empty field; without it the name of the field, unless that stands beside it */
   placeholder?: string
   /** beside its name */
   isInRow?: boolean
@@ -17,7 +17,7 @@ interface TextFieldProps extends Given {
 
 // Every line of words that is typed anywhere in the app.
 export function TextField(props: TextFieldProps): ReactElement {
-  const { label, value, onChange, isInRow = false, placeholder = isInRow ? '–' : label, ...given } = props
+  const { label, value, onChange, isInRow = false, placeholder = isInRow ? '' : label, ...given } = props
   return (
     <input
       {...given}

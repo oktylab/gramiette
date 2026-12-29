@@ -48,6 +48,8 @@ export default [
   { files: ['{src,tests}/**/*.{ts,tsx}', 'tooling/**/*.{ts,mjs}'], rules: { 'own/separators': 'error' } },
   { files: ['src/services/**/*.ts'], rules: { 'own/transaction-scope': 'error' } },
   { files: SCREENS, rules: { 'own/written-text': 'error' } },
+  // a sum is read as people type it, with any dash for a minus
+  { files: ['src/**/*.{ts,tsx}'], ignores: ['src/rules/sum.ts'], rules: { 'own/no-dash': 'error' } },
   { files: ['src/app/**/page.tsx'], rules: { 'max-lines': ['error', { max: 15 }] } },
   { files: ['src/components/**/*.{ts,tsx}'], rules: imports(sharedImports) },
   ...TESTS,

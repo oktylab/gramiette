@@ -17,7 +17,7 @@ import { Numbers } from './Numbers'
 import { Three } from './Three'
 import { useRoute } from './useRoute'
 
-// Less than this has no pace to speak of.
+// The pace stays 0 until this far: the first steps would swing it wildly.
 const LEAST_PACE_M = 40
 
 export function RouteLive({ going }: LiveProps): ReactElement {
@@ -30,7 +30,7 @@ export function RouteLive({ going }: LiveProps): ReactElement {
   const rows = track ? kilometres(track, way.unitM) : []
   const about = going.isPaused && t('act.paused')
   const isTimeOnly = isOff && !metres
-  const pace = metres > LEAST_PACE_M ? clockText((movingSeconds / metres) * way.unitM) : '–'
+  const pace = metres > LEAST_PACE_M ? (movingSeconds / metres) * way.unitM : 0
 
   return (
     <Layout
@@ -59,8 +59,8 @@ export function RouteLive({ going }: LiveProps): ReactElement {
           <Numbers main={way.distance(metres, 2)} unit={way.unit} about={about} second={clockText(going.seconds)} />
           <Three
             facts={[
-              { value: pace, name: t('act.pace', { unit: way.unit }) },
-              { value: climb === null ? '–' : way.height(climb), name: t('act.climbed') },
+              { value: clockText(pace), name: t('act.pace', { unit: way.unit }) },
+              { value: way.height(climb ?? 0), name: t('act.climbed') },
             ]}
           />
         </>

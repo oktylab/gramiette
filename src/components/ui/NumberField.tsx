@@ -17,7 +17,7 @@ export interface NumberFieldProps {
   /** always in the field, after the number */
   unit?: string | undefined
   look?: keyof typeof LOOKS
-  /** in the empty field: what counts as long as nothing is typed */
+  /** in the empty field: what counts as long as nothing is typed, 0 without it */
   placeholder?: string | null | undefined
   /** "145+20" is taken, and the signs for it lie over the keyboard */
   takesSums?: boolean
@@ -76,7 +76,7 @@ export function NumberField({
         name={name}
         enterKeyHint={enterKeyHint}
         autoComplete="off"
-        placeholder={placeholder ?? '–'}
+        placeholder={placeholder ?? '0'}
         aria-label={label}
         autoFocus={autoFocus}
         value={text}

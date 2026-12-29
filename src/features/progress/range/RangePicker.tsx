@@ -19,7 +19,11 @@ export function RangePicker({ range }: { range: ChosenRange | null }): ReactElem
     range.choose(one)
     if (one !== 'own') setOpen(false)
   }
-  const now = range.range === 'own' ? spanWords(days, fmt) : t(`progress.range.${range.range}`)
+  const words = (span: Span): string => {
+    const [from, to] = spanDates(span, fmt)
+    return from === to ? to : t('progress.range.span', { from, to })
+  }
+  const now = range.range === 'own' ? words(days) : t(`progress.range.${range.range}`)
   return (
     <>
       <button type="button" className="chip" aria-haspopup="dialog" onClick={() => setOpen(true)}>
@@ -32,7 +36,7 @@ export function RangePicker({ range }: { range: ChosenRange | null }): ReactElem
             <CheckRow
               key={one}
               title={t(`progress.range.${one}`)}
-              subtitle={spanWords(range.shownOf(one), fmt)}
+              subtitle={words(range.shownOf(one))}
               isChosen={one === range.range}
               onChoose={() => choose(one)}
             />
@@ -48,10 +52,10 @@ export function RangePicker({ range }: { range: ChosenRange | null }): ReactElem
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// "3 Nov – 29 Dec", with the years when there are two.
-function spanWords({ from, to }: Span, fmt: Fmt): string {
+// Its first and last day, with the years when there are two.
+function spanDates({ from, to }: Span, fmt: Fmt): [from: string, to: string] {
   const isOneYear = from.slice(0, 4) === to.slice(0, 4)
   const day = (date: string): string =>
     fmt.date(date, { day: 'numeric', month: 'short', ...(isOneYear ? {} : { year: 'numeric' }) })
-  return from === to ? day(to) : `${day(from)} – ${day(to)}`
+  return [day(from), day(to)]
 }

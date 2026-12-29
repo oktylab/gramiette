@@ -18,6 +18,7 @@ export const progress = {
   'progress.last.7': ['7 days', '7 jours'],
   'progress.last.30': ['30 days', '30 jours'],
   'progress.range': ['Show', 'Afficher'],
+  'progress.range.span': ['{from} to {to}', '{from} au {to}'],
   'progress.range.7': ['7 days', '7 jours'],
   'progress.range.30': ['30 days', '30 jours'],
   'progress.range.90': ['3 months', '3 mois'],

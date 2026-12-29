@@ -19,7 +19,7 @@ export function BirthYear(): ReactElement {
       max={max}
       limits={[String(min), String(max)]}
       onSave={(birthYear) => void save({ birthYear })}
-      field={(value, type) => <NumberField label={t('you.birthYear')} value={value} onChange={type} />}
+      field={(value, type) => <NumberField label={t('you.birthYear')} placeholder="" value={value} onChange={type} />}
     />
   )
 }

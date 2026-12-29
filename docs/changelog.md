@@ -24,6 +24,7 @@
 - The days are one line that a finger rolls. The one in the middle is chosen, and today keeps its own mark: rolled out of
   sight it waits at the edge, one tap away.
 - Once a food is added you are back on Today, on the day it went to.
+- What has no value yet says 0, or is not there. No dash stands for it any more, in fields either.
 - Gone: "Same as yesterday", and choosing several foods at once.
 
 **Library**

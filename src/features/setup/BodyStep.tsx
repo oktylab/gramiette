@@ -53,6 +53,7 @@ export function BodyStep({ draft, set, problem }: Props): ReactNode {
       <FactLine field="birthYear" label={t('setup.birthYear')} error={error('birthYear')}>
         <NumberField
           label={t('setup.birthYear')}
+          placeholder=""
           value={draft.birthYear}
           onChange={(birthYear) => set({ birthYear })}
         />
