@@ -24,6 +24,6 @@ export function WeightCard(): ReactElement {
   const goal = useAnswer(goals.list, {}).data?.current ?? null
   if (!data) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : <Skeleton height={380} />
   const [first, ...rest] = data.items
-  if (!first) return <FirstWeightCard />
+  if (!first) return <FirstWeightCard today={today} goalKg={goal?.targetKg ?? null} />
   return <WeightHistoryCard items={[first, ...rest]} energy={energy} goal={goal} today={today} />
 }

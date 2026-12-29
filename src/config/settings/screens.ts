@@ -2,7 +2,6 @@ import { z } from 'zod'
 import { ACCENT_IDS, DEFAULT_ACCENT } from '@/config/accent'
 import type { Layout, SavedLayout } from '@/config/cardLayout'
 import { type Overview, overviewToKeep } from '@/config/overviewLayout'
-import { progressLayout } from '@/config/progressLayout'
 import { todayLayout } from '@/config/todayLayout'
 import { listOf } from './checks'
 import { own, type OwnSpec, type Specs } from './define'
@@ -25,7 +24,6 @@ const arranged = (cleaned: (saved: SavedLayout) => Layout<string>): OwnSpec<Save
 export const SCREENS = {
   accent: { kind: 'choice', options: ACCENT_IDS, default: DEFAULT_ACCENT },
   today: arranged(todayLayout),
-  stats: arranged(progressLayout),
   overview: own<Overview | null>({
     default: null,
     check: z

@@ -18,7 +18,6 @@ export function MacroAverages({ days }: MacroAveragesProps): ReactElement {
       {MACROS.map(({ code, color }) => {
         const average = mean(days.map(({ food }) => food[code]))
         const goal = mean(days.map((day) => day.targets?.[code]))
-        if (average === null) return null
         const name = t(`nutrient.${code}`)
         // One food that does not say makes the average a lower bound.
         const isLeast = days.some((day) => day.partial.includes(code))
@@ -26,10 +25,10 @@ export function MacroAverages({ days }: MacroAveragesProps): ReactElement {
           <div key={code}>
             <span className="small muted">{name}</span>
             <b className="num">
-              <LeastText text={fmt.num(average, 0)} isLeast={isLeast} />
+              <LeastText text={fmt.num(average ?? 0, 0)} isLeast={isLeast} />
               <small> g</small>
             </b>
-            {goal !== null && <Bar value={average} max={goal} color={color} label={name} />}
+            {(goal !== null || !days.length) && <Bar value={average ?? 0} max={goal} color={color} label={name} />}
           </div>
         )
       })}

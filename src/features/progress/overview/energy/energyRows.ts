@@ -24,7 +24,7 @@ export function energyRows({ columns, burned }: EnergyChart, days: number, t: T,
     return {
       when: columnName(first, days, t, fmt),
       eaten: shownEnergy(value, fmt),
-      burned: level && `~${shownEnergy(round10(level.value), fmt)}`,
+      burned: level ? `~${shownEnergy(round10(level.value), fmt)}` : undefined,
       target: target === null ? '' : fmt.energy(target),
     }
   })
@@ -51,7 +51,7 @@ export function energyTable(rows: (EnergyRow | null)[], hasBurned: boolean, t: T
       t('progress.target'),
     ],
     rows: rows
-      .flatMap((row) => (row ? [[row.when, row.eaten, ...(row.burned ? [row.burned] : []), row.target]] : []))
+      .flatMap((row) => (row ? [[row.when, row.eaten, ...(hasBurned ? [row.burned ?? ''] : []), row.target]] : []))
       .reverse(),
   }
 }

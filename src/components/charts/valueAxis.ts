@@ -4,6 +4,8 @@ export interface ValueAxis {
   min: number
   max: number
   ticks: number[]
+  /** nothing to measure yet: the lines are there without their values */
+  isBlank?: boolean
 }
 
 interface Options {
@@ -20,7 +22,7 @@ const FLAT = 0.1
 
 export function valueAxis(values: (number | null | undefined)[], { zero = false, least = 0 }: Options = {}): ValueAxis {
   const known = values.filter((value): value is number => Number.isFinite(value))
-  if (!known.length) return { min: 0, max: 1, ticks: [0, 1] }
+  if (!known.length) return { min: 0, max: 1, ticks: [0, 1 / 2, 1], isBlank: true }
   const lowest = zero ? Math.min(0, ...known) : Math.min(...known)
   const highest = Math.max(...known)
   const needed = Math.max(least, highest === lowest ? Math.abs(highest) * FLAT || 1 : 0)

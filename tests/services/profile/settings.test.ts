@@ -32,7 +32,6 @@ const OTHER: { [Key in keyof UserSettings]: UserSettings[Key] } = {
   allergens: ['milk'],
   accent: 'iris',
   today: { order: ['meals'], hidden: ['week'] },
-  stats: { order: ['energy'], hidden: ['weight'] },
   overview: { tiles: ['fibre'], more: ['iron'], compact: false },
   showMicronutrients: ['iron'],
   onboarded: true,

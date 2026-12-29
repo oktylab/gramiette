@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement, ReactNode } from 'react'
 import { Row } from '@/components/ui'
-import type { MeasureKind } from '@/domain/body'
+import { MEASURE_KINDS, type MeasureKind } from '@/domain/body'
 import type { Measurements } from '@/features/progress/useMeasurements'
 import { useApp } from '@/page/app/useApp'
 import { useWide } from '@/page/app/useWide'
@@ -9,40 +9,46 @@ import { BodyFatRow } from './BodyFatRow'
 import { changeText } from './changeText'
 import { KindCard } from './KindCard'
 
+const LENGTHS = MEASURE_KINDS.filter((kind) => kind !== 'bodyFat')
+
 interface MeasuredKindsProps {
   measured: Measurements
-  /** those with at least one measurement */
-  kinds: MeasureKind[]
   picked: MeasureKind | null
   onPick: (kind: MeasureKind) => void
+  onMeasure: () => void
   /** below the list */
   button: ReactNode
 }
 
-export function MeasuredKinds({ measured, kinds, picked, onPick, button }: MeasuredKindsProps): ReactElement {
+export function MeasuredKinds({ measured, picked, onPick, onMeasure, button }: MeasuredKindsProps): ReactElement {
   const { t, fmt, user } = useApp()
   const isWide = useWide()
-  // The waist first: it shows fat loss when the scale does not.
-  const first = kinds.find((kind) => kind === 'waist') ?? kinds[0]
-  // On a phone the first card is always the same one; beside a list it follows the tap.
-  const shown = isWide && picked && measured.of(picked).length ? picked : first
-  const card = shown && <KindCard key={shown} kind={shown} measured={measured} />
-  const listed = kinds.filter((kind) => isWide || kind !== shown)
+  // On a phone the first card is always the waist, which shows fat loss when the scale does not; beside a list the card
+  // follows the tap.
+  const shown = (isWide && picked) || 'waist'
+  const card = <KindCard key={shown} kind={shown} measured={measured} />
+  const row = (kind: MeasureKind): ReactElement => {
+    const last = measured.latest(kind)
+    const title = t(`progress.kind.${kind}`)
+    if (!last) return <Row key={kind} title={title} value={t('progress.kind.none')} onClick={onMeasure} />
+    return (
+      <Row
+        key={kind}
+        title={title}
+        subtitle={changeText(measured.of(kind), measured, t, { fmt, locale: user.locale })}
+        value={measured.text(kind, last.value)}
+        chevron
+        onClick={() => onPick(kind)}
+      />
+    )
+  }
+  const listed = LENGTHS.filter((kind) => isWide || kind !== shown)
   return (
     <div className="cols">
       <div className="col">
         {!isWide && card}
         <div className="sect-b">
-          {listed.map((kind) => (
-            <Row
-              key={kind}
-              title={t(`progress.kind.${kind}`)}
-              subtitle={changeText(measured.of(kind), measured, t, { fmt, locale: user.locale })}
-              value={measured.text(kind, measured.latest(kind)?.value ?? 0)}
-              chevron
-              onClick={() => onPick(kind)}
-            />
-          ))}
+          {listed.map(row)}
           <BodyFatRow measured={measured} onHistory={() => onPick('bodyFat')} />
         </div>
         {button}

@@ -9,7 +9,6 @@ import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import { NutrientReportView } from './NutrientReportView'
 import { NutrientsControls, type Range } from './NutrientsControls'
-import { NutrientsEmpty } from './NutrientsEmpty'
 
 export function NutrientsScreen(): ReactElement {
   const { t } = useApp()
@@ -27,8 +26,7 @@ export function NutrientsScreen(): ReactElement {
       <NutrientsControls day={day} range={range} onRange={setRange} />
       {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} stale={!!data} />}
       {!data && !error && <Skeleton height={320} />}
-      {data?.loggedDays === 0 && <NutrientsEmpty />}
-      {!!data?.loggedDays && <NutrientReportView report={data} picked={picked} onPick={setPicked} />}
+      {data && <NutrientReportView report={data} picked={picked} onPick={setPicked} />}
     </>
   )
 }

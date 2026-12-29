@@ -1,4 +1,4 @@
-export { BarChart } from './BarChart'
+export { BarChart, type Level } from './BarChart'
 export { bucketOf, buckets } from './buckets'
 export { ChartTable, type TableData } from './ChartTable'
 export { inkOf } from './ink'

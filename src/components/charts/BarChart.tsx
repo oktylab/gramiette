@@ -11,11 +11,16 @@ export interface Column {
   quiet?: boolean
 }
 
+export interface Level {
+  value: number
+  sd: number
+}
+
 interface Props extends PlotProps {
   /** one for each date */
   columns: Column[]
-  /** another amount to hold the columns against, with how sure it is */
-  level?: { value: number; sd: number }[] | undefined
+  /** another amount to hold the columns against, with how sure it is; null where it is not known */
+  level?: (Level | null)[] | undefined
   goal?: Goal | null | undefined
   /** a value in words */
   format: (value: number) => string
@@ -35,8 +40,8 @@ const THIN_PX = 3
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Amounts per day, week or month, from zero.
 export function BarChart({ columns, level, goal, format, axis: short = format, ...plot }: Props): ReactNode {
-  const low = level?.map(({ value, sd }) => value - sd) ?? []
-  const high = level?.map(({ value, sd }) => value + sd) ?? []
+  const low = level?.map((one) => one && one.value - one.sd) ?? []
+  const high = level?.map((one) => one && one.value + one.sd) ?? []
   const axis = valueAxis([...columns.map(({ value }) => value), ...high, goal?.value], { zero: true })
   return (
     <Plot {...plot} axis={axis} format={short}>
@@ -53,7 +58,7 @@ export function BarChart({ columns, level, goal, format, axis: short = format, .
               <path d={bandPath(low, high, g.x, g.y)} className="plot-band over" />
               <path
                 d={linePath(
-                  level.map(({ value }) => value),
+                  level.map((one) => one && one.value),
                   g.x,
                   g.y,
                 )}

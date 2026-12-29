@@ -5,12 +5,10 @@ import { historyDay } from '../../../builders/historyDays'
 const ids = (...args: Parameters<typeof drinkCharts>): string[] => drinkCharts(...args).map((chart) => chart.id)
 
 describe('the drinks of the days', () => {
-  it('leave out what nobody ever logged', () => {
-    expect(ids([historyDay()], 'metric')).toEqual([])
-    expect(ids([historyDay({ water: 500 }), historyDay({ food: { caffeine: 200 } })], 'metric')).toEqual([
-      'water',
-      'caffeine',
-    ])
+  it('are always the same three, also before anything is logged', () => {
+    const three = ['water', 'caffeine', 'alcohol']
+    expect(ids([historyDay({ logged: false })], 'metric')).toEqual(three)
+    expect(ids([historyDay({ water: 500 })], 'metric')).toEqual(three)
   })
 
   it('are litres with the last goal: a day logged without water is 0, one without a log unknown', () => {
@@ -19,19 +17,17 @@ describe('the drinks of the days', () => {
       historyDay({ date: '2026-10-13', targets: { energy: 2000, water: 2500 } }),
       historyDay({ date: '2026-10-14', targets: null, logged: false }),
     ]
-    expect(drinkCharts(days, 'metric')).toEqual([
-      {
-        id: 'water',
-        unit: 'l',
-        digits: 1,
-        goal: 2.5,
-        days: [
-          { date: '2026-10-12', value: 1.5 },
-          { date: '2026-10-13', value: 0 },
-          { date: '2026-10-14', value: null },
-        ],
-      },
-    ])
+    expect(drinkCharts(days, 'metric')[0]).toEqual({
+      id: 'water',
+      unit: 'l',
+      digits: 1,
+      goal: 2.5,
+      days: [
+        { date: '2026-10-12', value: 1.5 },
+        { date: '2026-10-13', value: 0 },
+        { date: '2026-10-14', value: null },
+      ],
+    })
   })
 
   it('are fluid ounces for who measures so', () => {
@@ -47,6 +43,6 @@ describe('the drinks of the days', () => {
       historyDay({ food: {} }),
       historyDay({ logged: false, food: {} }),
     ]
-    expect(drinkCharts(days, 'metric')[0]?.days.map((day) => day.value)).toEqual([80, 0, null])
+    expect(drinkCharts(days, 'metric')[1]?.days.map((day) => day.value)).toEqual([80, 0, null])
   })
 })

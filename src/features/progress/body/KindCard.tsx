@@ -13,23 +13,24 @@ interface KindCardProps {
   measured: Measurements
 }
 
-export function KindCard({ kind, measured }: KindCardProps): ReactElement | null {
+export function KindCard({ kind, measured }: KindCardProps): ReactElement {
   const { t, fmt, user } = useApp()
   const [showsAll, setShowsAll] = useState(false)
   const last = measured.latest(kind)
-  if (!last) return null
-  const ratio = kind === 'waist' ? waistToHeight(last.value, user.heightCm) : null
-  const all = (
+  const ratio = last && kind === 'waist' ? waistToHeight(last.value, user.heightCm) : null
+  const all = last && (
     <button type="button" className="btn plain xs -me-[12px]" onClick={() => setShowsAll(true)}>
       {t('progress.all')}
     </button>
   )
   return (
     <Card title={t(`progress.kind.${kind}`)} action={all}>
-      <div className="big">
-        {fmt.num(measured.toShown(kind, last.value), 1)}
-        <small>{measured.unit(kind)}</small>
-      </div>
+      {last && (
+        <div className="big">
+          {fmt.num(measured.toShown(kind, last.value), 1)}
+          <small>{measured.unit(kind)}</small>
+        </div>
+      )}
       {ratio !== null && (
         <p className="muted mt-2 flex items-center gap-1.5">
           {t('progress.whtr', { v: fmt.num(ratio, 2) })}

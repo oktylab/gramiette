@@ -1,13 +1,8 @@
-import { buckets, mean } from '@/components/charts'
+import { buckets, type Level, mean } from '@/components/charts'
 import type { EnergyDay, ReadyEnergy } from '@/contracts/energy'
 import { mean as meanOf } from '@/domain/numbers'
 import type { HistoryDay } from '@/features/progress/useHistory'
 import type { Fmt } from '@/page/format/format'
-
-interface Level {
-  value: number
-  sd: number
-}
 
 export interface EnergyColumn {
   /** its first day */
@@ -22,8 +17,8 @@ export interface EnergyColumn {
 
 export interface EnergyChart {
   columns: EnergyColumn[]
-  /** burned a day, in the person's unit: only when it is known for every column */
-  burned?: Level[]
+  /** burned a day, in the person's unit; null before it was known */
+  burned?: (Level | null)[]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -51,13 +46,14 @@ export function energyChart(days: HistoryDay[], energy: ReadyEnergy | null, fmt:
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function burnedBy(groups: string[][], pointOf: Map<string, EnergyDay>, fmt: Fmt): Level[] | undefined {
-  const levels = groups.flatMap((dates) => {
+function burnedBy(groups: string[][], pointOf: Map<string, EnergyDay>, fmt: Fmt): EnergyChart['burned'] {
+  const levels = groups.map((dates) => {
     const points = dates.flatMap((date) => pointOf.get(date) ?? [])
-    if (!points.length) return []
+    if (!points.length) return null
     const kcal = meanOf(points.map((point) => point.burn))
     const sd = meanOf(points.map((point) => point.burnDoubt))
-    return [{ value: fmt.energyValue(kcal), sd: fmt.energyValue(sd) }]
+    return { value: fmt.energyValue(kcal), sd: fmt.energyValue(sd) }
   })
-  return levels.length > 1 && levels.length === groups.length ? levels : undefined
+  // one place makes no line
+  return levels.filter(Boolean).length > 1 ? levels : undefined
 }

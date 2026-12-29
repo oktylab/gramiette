@@ -20,7 +20,12 @@ export function EatAndBurn({ days, energy }: EatAndBurnProps): ReactElement {
   const kcal = (value: number): string => fmt.energyNum(round10(value))
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] gap-4">
-      <Stat label={t('progress.eat')} value={eaten === null ? '' : kcal(eaten)} unit={fmt.energyUnit} />
+      <Stat
+        label={t('progress.eat')}
+        value={kcal(eaten ?? 0)}
+        unit={fmt.energyUnit}
+        note={eaten === null && t('progress.finished')}
+      />
       {energy && (
         <Stat
           label={t('progress.burn')}

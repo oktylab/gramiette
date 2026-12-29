@@ -34,7 +34,7 @@ const HEIGHT_PX = 180
 export function Plot({ label, dates, readout, table, height = HEIGHT_PX, axis, format, children }: Props): ReactNode {
   const [plot, { width, font }] = useBox()
   const count = dates.length
-  const names = axis.ticks.map(format)
+  const names = axis.ticks.map((tick) => (axis.isBlank ? '' : format(tick)))
   const g = geometryOf({ width, height, font, count, axis, names })
   const { held, handlers } = usePick({ plot, g, count, isKnown: (i) => readout(i) !== null })
   const shown = held === null ? null : readout(held)

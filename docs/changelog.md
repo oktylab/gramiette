@@ -2,6 +2,8 @@
 
 ## Not released yet
 
+- Progress shows every card and every chart from the first day, also before there is anything in them. It can no longer be
+  arranged; Today can.
 - The library is one list of your own foods and recipes. A tap opens one, and what can be done with it is there.
 - A saved meal is a recipe now. A switch in the recipe says whether it is logged as one line or food by food.
 - Supplements are gone, with what was logged of them. Portion counts food and drinks, and nothing else.

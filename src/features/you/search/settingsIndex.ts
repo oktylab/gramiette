@@ -132,12 +132,6 @@ export const SETTINGS_INDEX: FoundSetting[] = [
     also: 'hide numbers kcal masquer cacher chiffres',
   },
   {
-    href: '/progress?edit=1',
-    key: 'progress.edit',
-    page: 'tab.progress',
-    also: 'layout order hide cards disposition ordre cartes',
-  },
-  {
     href: '/add?menu=order',
     key: 'you.search.order',
     page: 'tab.add',

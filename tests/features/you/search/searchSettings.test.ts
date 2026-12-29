@@ -36,9 +36,7 @@ describe('search in settings', () => {
   it('finds what is set on the screen it changes', () => {
     expect(searchSettings('show calories', en)[0]?.href).toBe('/?edit=calories')
     expect(searchSettings('clavier', fr)[0]?.href).toBe('/add?menu=keyboard')
-    expect(searchSettings('disposition', fr).map(({ href }) => href)).toEqual(
-      expect.arrayContaining(['/?edit=cards', '/progress?edit=1']),
-    )
+    expect(searchSettings('disposition', fr).map(({ href }) => href)).toEqual(['/?edit=cards'])
   })
 
   it('works in the language of the person and ignores case and accents', () => {

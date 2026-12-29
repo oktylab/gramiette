@@ -32,6 +32,8 @@ export function NutrientRow({ item, onPick }: NutrientRowProps): ReactElement {
 function valueOf(item: NutrientItem, { t, fmt }: Pick<App, 't' | 'fmt'>): ReactNode {
   const { avg, reference, unit } = item
   const known = knownOf(item)
+  // Before anything is logged it says what a day asks for.
+  if (!item.judged.days) return t('progress.of', { goal: nutrientAmount(reference, unit, fmt) })
   if (known === 'unknown') return t('progress.unknown')
   if (known === 'atLeast') return <LeastText text={nutrientAmount(avg, unit, fmt)} isLeast />
   const amount = (value: number): string => fmt.num(value, value < 10 ? 1 : 0)

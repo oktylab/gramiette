@@ -29,6 +29,18 @@ describe('the bars of what was eaten', () => {
     expect(energyChart(days, null, inKj).columns[0]?.value).toBeCloseTo(4184)
   })
 
+  it('have the burn beside them from the day it is known', () => {
+    const days = ['2026-10-12', '2026-10-13', '2026-10-14'].map((date) => historyDay({ date }))
+    const point = { scaleKg: 70, tissueKg: 70, trendKg: 70, trendSd: 0, sd: 0, waterKg: 0, intake: null }
+    const known = { ...point, burn: 2000, burnDoubt: 100, tagged: false, low: false }
+    const from = (...dates: string[]): unknown =>
+      energyChart(days, energyOf({ points: dates.map((date) => ({ ...known, date })) }), fmt).burned
+    const level = { value: 2000, sd: 100 }
+    expect(from('2026-10-13', '2026-10-14')).toEqual([null, level, level])
+    // one place makes no line
+    expect(from('2026-10-14')).toBeUndefined()
+  })
+
   it('are light, and out of a week, when little was logged and nobody has said that this was all', () => {
     const point = {
       scaleKg: null,

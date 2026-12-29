@@ -21,5 +21,7 @@ describe('the value axis', () => {
   it('needs no more than one value, and none at all', () => {
     expect(valueAxis([70]).max).toBeGreaterThan(70)
     expect(valueAxis([null, undefined]).ticks.length).toBeGreaterThan(0)
+    expect(valueAxis([null, undefined]).isBlank).toBe(true)
+    expect(valueAxis([0], { zero: true }).isBlank).toBeUndefined()
   })
 })

@@ -19,7 +19,6 @@ interface AmountsProps {
 export function Amounts({ label, days, unit, goal, isLimit, height = 150 }: AmountsProps): ReactElement {
   const { t, fmt } = useApp()
   const columns = amountColumns(days, unit, t, fmt)
-  if (columns.every((column) => column.value === null)) return <p className="muted">{t('progress.notYet')}</p>
   return (
     <BarChart
       label={label}
