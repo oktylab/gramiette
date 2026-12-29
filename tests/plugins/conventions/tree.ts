@@ -106,7 +106,8 @@ function importIn(node: ts.Node): { name: string; type: boolean } | null {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function placeOf(name: string, from: string): string {
+// `src/…` without its ending, for what a file calls `@/…` or `../…`.
+export function placeOf(name: string, from: string): string {
   const place = (): string => {
     if (name.startsWith('@/')) return `src/${name.slice(2)}`
     return name.startsWith('.') ? path.posix.join(path.posix.dirname(from), name) : `node_modules/${name}`

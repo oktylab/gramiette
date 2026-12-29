@@ -48,6 +48,8 @@ export const TESTS = [
       'vitest/no-duplicate-hooks': 'error',
       'vitest/expect-expect': ['error', { assertFunctionNames: ['expect*', 'assert*', 'refuses'] }],
       'vitest/require-to-throw-message': 'error',
+      // an expect without its matcher checks nothing
+      'vitest/valid-expect': ['error', { maxArgs: 2 }],
       'vitest/no-conditional-in-test': 'error',
       'vitest/no-conditional-expect': 'error',
       'no-restricted-syntax': ['error', ...SYNTAX],

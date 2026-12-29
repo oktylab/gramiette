@@ -99,10 +99,11 @@ in `tooling/ownWorker.json`, and each loads the app again.
 | `tests/plugins/conventions/kinds.ts` | an import that the kind of test has no business with, SQL included |
 | `tests/plugins/conventions/names.ts` | a test not named after the file it tests, a file that never runs because of its name |
 | `tests/plugins/conventions/layout.ts` | a constant, a function or a variable in a test file, anything but tests and their fixtures in a group |
-| `tests/plugins/conventions/expected.ts` | an expected value made with the app's own code or constants |
+| `tests/plugins/conventions/expected.ts` | an expected value made with the app's own code or constants, a check that passes whatever the app does |
 | `tests/plugins/conventions/helpers.ts` | two helpers of one name, one that nobody uses, one that checks or decides |
 | `tests/plugins/conventions/fixtures.ts` | a fixture that stands twice, that checks something, or that lives too far from its tests or too near |
 | `tests/plugins/conventions/ownEndpoint.ts` | a test of a service that asks nothing this service answers |
+| `tests/plugins/conventions/untested.ts` | a calculation in `src/rules/` that only a screen calls and no test |
 | `tests/plugins/conventions/shape.ts` | a test over 30 lines, a file over 150 |
 | `tests/plugins/conventions/suite.ts` | a mock or a spy on our own code, a stubbed `fetch`, a worker of its own without a reason |
 | `tests/plugins/conventions/asked.ts` | an endpoint nobody asks, an error code nobody sees; only after a whole run |

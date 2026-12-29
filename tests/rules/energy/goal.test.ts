@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_ENERGY_CONFIG as C } from '@/config/settings/energy'
 import type { Body } from '@/rules/energy/body'
-import { deficitBlock, paceNow } from '@/rules/energy/goal'
+import { deficitBlock, leastHealthyKg, paceNow } from '@/rules/energy/goal'
 import { type EnergyPlan, planEnergy, planFor } from '@/rules/energy/plan'
 import { MAN, MEASURED_MAN, WOMAN } from '../../plugins/builders/bodies'
 
@@ -98,5 +98,16 @@ describe('planEnergy, the calories of a pace and their limits', () => {
     const warned = (cfg: Partial<typeof C>): unknown => planEnergy(1700, -0.2, MEASURED_MAN, { ...C, ...cfg }).warnings
     expect(warned({ floorMale: 1400 })).toEqual([])
     expect(warned({ floorMale: 1400, maxDeficit: 0.1 })).toEqual([{ by: 'share', at: 0.1 }])
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('leastHealthyKg', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is a BMI of 18.5', () => {
+    // 18.5 x 1.8 x 1.8
+    expect(leastHealthyKg(180)).toBeCloseTo(59.94, 2)
   })
 })

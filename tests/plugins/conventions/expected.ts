@@ -20,9 +20,16 @@ export function problems(root: string): string[] {
       (name) => ours.has(name.text) && !isShadowed(name, local),
     )
     const found = new Map(taken.map((name) => [`${file}:${lineOf(source, name)}: ${name.text}`, name.text]))
-    return [...found].map(
-      ([at, name]) => `${at} of the app is what this test expects: write the value of ${name} out, worked out by hand`,
-    )
+    return [
+      ...[...found].map(
+        ([at, name]) =>
+          `${at} of the app is what this test expects: write the value of ${name} out, worked out by hand`,
+      ),
+      ...nodesOf(source)
+        .filter(ts.isCallExpression)
+        .filter(saysNothing)
+        .map((call) => `${file}:${lineOf(source, call)}: passes whatever the app does: check what the app answers`),
+    ]
   })
 }
 
@@ -35,6 +42,19 @@ function isExpected(name: ts.Node): boolean {
     if (ts.isPropertyAccessExpression(call.expression) && COMPARES.test(call.expression.name.text)) return true
   }
   return false
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// `expect(1).toBe(1)` and `expect(x).toBe(x)`: the test wrote both sides. `expect(get()).toBe(get())` asks twice.
+function saysNothing({ expression, arguments: wanted }: ts.CallExpression): boolean {
+  if (!ts.isPropertyAccessExpression(expression)) return false
+  const given = expression.expression
+  if (!ts.isCallExpression(given) || given.expression.getText() !== 'expect') return false
+  const parts = [...given.arguments, ...wanted].flatMap(nodesOf)
+  if (parts.some(ts.isCallExpression)) return false
+  const isSame = given.arguments[0]?.getText() === wanted[0]?.getText()
+  return isSame || !parts.some((node) => ts.isIdentifier(node))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

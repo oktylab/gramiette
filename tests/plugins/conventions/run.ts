@@ -13,6 +13,7 @@ import * as shape from './shape'
 import * as suite from './suite'
 import * as fixtures from './fixtures'
 import * as ownEndpoint from './ownEndpoint'
+import * as untested from './untested'
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -27,6 +28,7 @@ export const CONVENTIONS: Record<string, { problems: (root: string) => string[] 
   'Layout of tests': layout,
   'What tests share': fixtures,
   'What a test of a service asks': ownEndpoint,
+  'Calculations no test reaches': untested,
   'What a test expects': expected,
   'Helpers of tests': helpers,
   'Length of tests': shape,
