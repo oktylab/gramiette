@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { type History, history } from '@/contracts/history'
 import { profile } from '@/contracts/profile'
+import { readings } from '@/contracts/readings'
 import { targets } from '@/contracts/targets'
 import type { NutrientMap } from '@/domain/nutrients'
 import { openApp } from '../../support/openApp'
@@ -17,6 +18,16 @@ describe('the history', () => {
     const custom = { name: 'Plate', nutrients }
     await app.ask(diaryEntries.add, { body: { date, mealSlot, custom, amount: 1, unit: 'serving' } })
   }
+
+  it('knows the first day of food and of the scale, and that there is none yet', async () => {
+    expect(await app.ask(history.start, {})).toEqual({ food: null, weight: null })
+    await ate('2026-03-05', 'lunch', { energy: 800 })
+    await ate('2026-03-03', 'lunch', { energy: 800 })
+    await app.ask(readings.save, { body: { date: '2026-02-20', kind: 'waist', value: 90 } })
+    expect(await app.ask(history.start, {})).toEqual({ food: '2026-03-03', weight: null })
+    await app.ask(readings.save, { body: { date: '2026-03-04', kind: 'weight', value: 80 } })
+    expect(await app.ask(history.start, {})).toEqual({ food: '2026-03-03', weight: '2026-03-04' })
+  })
 
   describe('of a week with a Tuesday, a Wednesday and a Thursday in it', () => {
     // Monday is the 2nd. The snack of Thursday does not say what energy it has, so 800 kcal is the least that day can be.

@@ -8,7 +8,7 @@ import { type Composition, composition } from './body'
 import { type FirstGuess, firstGuess, type Person } from './burn'
 import type { EnergyData } from './energyData'
 import { goalOn, type SavedGoal } from './ownPace'
-import { type Forecast, forecast } from './forecast'
+import { type Forecast, forecast, type Steady, steadily } from './forecast'
 import { type GoalState, type PaceNow, paceNow } from './goal'
 import { type ModelResult, runModel } from './model'
 import { splitEnergy } from './split'
@@ -49,6 +49,8 @@ export interface Assessment {
   /** the targets of the plan in full */
   planned: MacroTargets
   forecast: Forecast
+  /** what is eaten lately, kept up; null until the diary has taught the burn */
+  asNow: Steady | null
   phaseDays: number
 }
 
@@ -62,6 +64,9 @@ export function assess({ person, data, goal, current, own, pausedUntil, today, c
   const pace = paceNow(plan, body, cfg)
   const phaseDays = goal ? daysBetween(goal.startedOn, today) : NO_PHASE_DAYS
   const advice = advise({ model, pace, body, current: current?.energy, phaseDays, eaten: data.eaten, cfg })
+  const { loggedDays, weighIns } = model.basis
+  const isLearnt = loggedDays >= cfg.needDays && weighIns >= cfg.needWeighIns
+  const { maintenance } = model
   const targetsFor = (energy: number): MacroTargets =>
     current?.energy === energy
       ? current
@@ -79,12 +84,17 @@ export function assess({ person, data, goal, current, own, pausedUntil, today, c
     forecast: forecast({
       body,
       goal: plan,
-      maintenance: model.maintenance,
+      maintenance,
       burnSd: model.burnSd,
-      eats: (pausedUntil && current?.energy) || advice.energy,
+      // a proposal counts once it is taken
+      eats: current?.energy ?? advice.energy,
       nextCheckIn: pausedUntil ? daysBetween(today, pausedUntil) + 1 : undefined,
       cfg,
     }),
+    asNow:
+      isLearnt && data.eaten
+        ? steadily({ body, maintenance, eats: data.eaten.kcal, targetKg: plan.targetKg ?? null, cfg })
+        : null,
     phaseDays,
   }
 }

@@ -1,4 +1,4 @@
-import { and, eq, gte, lt, sql } from 'drizzle-orm'
+import { and, eq, gte, lt, min, sql } from 'drizzle-orm'
 import { Repository } from '@/core/Repository'
 import type { LightEntry } from '@/domain/entries'
 import type { NutrientMap } from '@/domain/nutrients'
@@ -41,6 +41,13 @@ export class DiaryStatisticsRepository extends Repository {
       .select({ ...this.lightColumns, servingLabels })
       .from(diaryEntries)
       .where(daysOf(userId, diaryEntries, from, to))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async firstDay(userId: string): Promise<string | null> {
+    const first = this.db.select({ date: min(diaryEntries.date) }).from(diaryEntries)
+    return (await this.one(first.where(rowsOf(userId, diaryEntries))))?.date ?? null
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

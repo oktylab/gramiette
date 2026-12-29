@@ -4,6 +4,11 @@
 
 - Progress shows every card and every chart from the first day, also before there is anything in them. It can no longer be
   arranged; Today can.
+- One choice of days for all charts, in words: the last days, this goal, everything, or dates of your own. Only what would
+  show something else is offered.
+- The weight chart looks ahead twice: where your plan leads, and where the way you eat now leads, each with its day. A
+  target you kept counts as kept.
+- An empty card shows the place of its chart and says what fills it. Nothing logged is never shown as zero.
 - The library is one list of your own foods and recipes. A tap opens one, and what can be done with it is there.
 - A saved meal is a recipe now. A switch in the recipe says whether it is logged as one line or food by food.
 - Supplements are gone, with what was logged of them. Portion counts food and drinks, and nothing else.

@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, lte, type SQL, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, lte, min, type SQL, sql } from 'drizzle-orm'
 import { Repository } from '@/core/Repository'
 import type { BodyKind } from '@/domain/body'
 import { type BodyReading, bodyReadings, type NewBodyReading, type ReadingOf } from '@/models/bodyReadings'
@@ -25,6 +25,13 @@ export class ReadingRepository extends Repository {
       .where(and(inDays, this.among(kinds)))
       .orderBy(date, kind)
     return rows.filter((row): row is ReadingOf<K> => kinds.some((one) => one === row.kind))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async firstWeighIn(userId: string): Promise<string | null> {
+    const first = this.db.select({ date: min(bodyReadings.date) }).from(bodyReadings)
+    return (await this.one(first.where(and(rowsOf(userId, bodyReadings), this.among(['weight'])))))?.date ?? null
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

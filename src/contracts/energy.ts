@@ -75,8 +75,12 @@ export const Forecast = z.object({
   date: CalendarDay.nullable(),
   /** where the plan ends without reaching it, and why */
   stop: z.object({ by: z.enum([...DEFICIT_BLOCKS, ...PLAN_LIMITS]), kg: z.number() }).nullable(),
-  /** the next half year, from tomorrow to the goal or to where the plan stops; low and high are the doubt of the burn */
+  /** the next two years at most, from tomorrow to the goal or to where the plan stops; low and high are the doubt of the burn */
   days: z.array(z.object({ date: CalendarDay, kg: z.number(), low: z.number(), high: z.number() })),
+  /** the same if every day went like the last two weeks; null until the diary has taught the burn */
+  asNow: z
+    .object({ date: CalendarDay.nullable(), days: z.array(z.object({ date: CalendarDay, kg: z.number() })) })
+    .nullable(),
 })
 export type Forecast = z.infer<typeof Forecast>
 

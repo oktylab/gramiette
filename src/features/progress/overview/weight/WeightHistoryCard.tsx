@@ -1,12 +1,14 @@
 'use client'
 import { type ReactElement, useState } from 'react'
+import { GhostChart } from '@/components/charts'
 import { Card } from '@/components/ui'
-import { Periods } from '@/features/progress/Periods'
+import type { Span } from '@/features/progress/range/range'
 import { useApp } from '@/page/app/useApp'
+import { AheadRows } from './AheadRows'
 import { GoalWeightRow } from './GoalWeightRow'
 import { TrendInfo } from './TrendInfo'
-import { useWeightChoices, WEIGHT_PERIODS } from './useWeightChoices'
-import { goalStart, weightChart, type WeightFacts } from './weightChart'
+import { useWeightChoices } from './useWeightChoices'
+import { weightChart, type WeightFacts } from './weightChart'
 import { heldKg } from './weightDrawing'
 import { WeightFigure } from './WeightFigure'
 import { WeightMenu } from './WeightMenu'
@@ -14,15 +16,20 @@ import { WeightPlot } from './WeightPlot'
 import { type WeightSheet, WeightSheets } from './WeightSheets'
 import { weightTable } from './weightWords'
 
-export function WeightHistoryCard(facts: WeightFacts): ReactElement {
+interface WeightHistoryCardProps {
+  facts: WeightFacts
+  days: Span
+  showsGoal: boolean
+}
+
+export function WeightHistoryCard({ facts, days, showsGoal }: WeightHistoryCardProps): ReactElement {
   const { t, fmt } = useApp()
   const choices = useWeightChoices()
   const [sheet, setSheet] = useState<WeightSheet | null>(null)
   const { items, energy, goal, today } = facts
   const last = items.at(-1) ?? items[0]
-  const canShowGoal = goalStart(facts) !== null
-  const period = choices.period === 'goal' && !canShowGoal ? 'all' : choices.period
-  const chart = weightChart(facts, period, choices.forecast.isOn)
+  const chart = weightChart(facts, { ...days, showsGoal, wantsForecast: choices.forecast.isOn })
+  const isFirst = items.length === 1
   const table = weightTable(chart, t, fmt)
   const held = { kg: heldKg(goal), margin: choices.margin }
   return (
@@ -31,17 +38,18 @@ export function WeightHistoryCard(facts: WeightFacts): ReactElement {
       info={chart.hasTrend && <TrendInfo energy={energy} />}
       action={<WeightMenu choices={choices} hasTrend={chart.hasTrend} onOpen={setSheet} />}
     >
-      <div className="mb-4">
-        <Periods
-          value={period}
-          onChange={choices.setPeriod}
-          options={WEIGHT_PERIODS.filter((option) => option !== 'goal' || canShowGoal)}
-        />
-      </div>
-      <WeightFigure chart={chart} held={held} last={last} today={today} leadsWithTrend={choices.leadsWithTrend.isOn} />
-      <div className="mt-4">
+      <WeightFigure
+        chart={chart}
+        isFirst={isFirst}
+        held={held}
+        last={last}
+        today={today}
+        leadsWithTrend={choices.leadsWithTrend.isOn}
+      />
+      {isFirst && !chart.ahead && <GhostChart kind="line" />}
+      <div className="mt-4" hidden={isFirst && !chart.ahead}>
         <WeightPlot
-          key={period}
+          key={`${days.from}${days.to}`}
           chart={chart}
           held={held}
           goalKg={held.kg ? null : (goal?.targetKg ?? null)}
@@ -49,12 +57,9 @@ export function WeightHistoryCard(facts: WeightFacts): ReactElement {
           table={table}
         />
       </div>
+      {chart.ahead && energy && <AheadRows forecast={energy.forecast} goalKg={goal?.targetKg ?? null} today={today} />}
       <div className="-mx-[18px] mt-2">
-        <GoalWeightRow
-          goalKg={goal?.targetKg ?? null}
-          on={chart.ahead && (energy?.forecast.date ?? null)}
-          today={today}
-        />
+        <GoalWeightRow goalKg={goal?.targetKg ?? null} />
       </div>
       <button type="button" className="btn mt-2" onClick={() => setSheet('log')}>
         {t('progress.weigh')}

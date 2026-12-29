@@ -57,6 +57,31 @@ describe('EnergyService', () => {
     expect(proposed).toMatchObject({ fibre: 41, water: 2800, saturatedFat: Math.round((proposed.energy ?? 0) / 90) })
   })
 
+  it('looks ahead from the target that holds, and from what is eaten', async () => {
+    await lived(await person(), { days: 60, burn: 2900, deficit: 300 })
+    const keep = { energy: 2900, protein: 160, carbohydrate: 350, fat: 90 }
+    await app.ask(targets.save, { body: { effectiveFrom: addDays(TODAY, -200), targets: keep } })
+    await lose(-0.6, { targetKg: 72, startedOn: addDays(TODAY, -59) })
+
+    const { advice, body, burn, forecast } = await ready()
+    // less is proposed, but until it is taken the weight goes the way of the 2900: about 7000 kcal in a kg
+    expect(advice.energy).toBeLessThan(2900)
+    const inSixDays = ((2900 - burn.maintenance) * 0.76 * 6) / 7000
+    expect(Math.abs((forecast.days[5]?.kg ?? NaN) - body.trendKg - inSixDays)).toBeLessThan(0.05)
+    // 300 kcal a day less than what is burned, kept up
+    const { days = [], date } = forecast.asNow ?? {}
+    expect(days[27]?.kg).toBeLessThan(days[0]?.kg ?? NaN)
+    expect(date && date > TODAY).toBe(true)
+  })
+
+  it('looks ahead from the plan alone while it is still learning', async () => {
+    await weighed(await person(), TODAY, 80)
+    await lose(-0.6, { targetKg: 72 })
+    const { forecast } = await ready()
+    expect(forecast.days.length).toBeGreaterThan(0)
+    expect(forecast.asNow).toBeNull()
+  })
+
   it('says how the numbers of the targets came about', async () => {
     await weighed(await person({ trainingDays: 3 }), TODAY, 80)
     await lose(-0.5)

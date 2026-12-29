@@ -131,17 +131,23 @@ export class EnergyService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private toForecast({ forecast }: Assessment, today: string): Forecast {
+  private toForecast({ forecast, asNow }: Assessment, today: string): Forecast {
     const { days, daysToGoal, stop } = forecast
+    const dayIn = (count: number | null): string | null => (count === null ? null : addDays(today, count))
+    const shown = <D>(all: D[]): D[] => all.slice(1, FORECAST_DAYS_SHOWN + 1)
     return {
-      date: daysToGoal === null ? null : addDays(today, daysToGoal),
+      date: dayIn(daysToGoal),
       stop: stop && { ...stop, kg: hundredths(stop.kg) },
-      days: days.slice(1, FORECAST_DAYS_SHOWN + 1).map(({ kg, low, high }, i) => ({
+      days: shown(days).map(({ kg, low, high }, i) => ({
         date: addDays(today, i + 1),
         kg: hundredths(kg),
         low: hundredths(low),
         high: hundredths(high),
       })),
+      asNow: asNow && {
+        date: dayIn(asNow.daysToGoal),
+        days: shown(asNow.days).map((kg, i) => ({ date: addDays(today, i + 1), kg: hundredths(kg) })),
+      },
     }
   }
 

@@ -21,6 +21,19 @@ export interface Course {
   cfg: EnergyConfig
 }
 
+export interface Habit extends Pick<Course, 'body' | 'maintenance' | 'cfg'> {
+  /** kcal a day, every day */
+  eats: number
+  targetKg: number | null
+}
+
+export interface Steady {
+  /** kg; the first is today */
+  days: number[]
+  /** null as in a forecast */
+  daysToGoal: number | null
+}
+
 export interface ForecastDay {
   kg: number
   low: number
@@ -49,9 +62,8 @@ export function forecast({ body, goal, maintenance, burnSd, eats, nextCheckIn, c
   const every = cfg.checkInEvery || DAYS_A_WEEK
   const first = nextCheckIn ?? every
   const smallestStep = hasOwnPace(goal) ? 0 : cfg.smallestStep
-  const now = { kg: body.weightKg, fatKg: composition(body).fatKg }
-  // A lighter body burns less, and less food lowers the burn once more, so the food that holds it falls faster.
-  const holds = (kg: number): number => maintenance + (cfg.burnPerKg * (kg - now.kg)) / (1 - cfg.intakeFollow)
+  const now = tissueOf(body)
+  const holds = (kg: number): number => heldBy(kg, { body, maintenance, cfg })
   const days = [{ kg: now.kg, low: now.kg, high: now.kg }]
   let [likely, low, high] = [now, now, now]
   let kcal = eats
@@ -78,6 +90,35 @@ export function forecast({ body, goal, maintenance, burnSd, eats, nextCheckIn, c
     days.push({ kg: likely.kg, low: low.kg, high: high.kg })
   }
   return never(limit)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The same food every day, whatever the plan says: where the days of now lead. Ends at the goal weight.
+export function steadily({ body, maintenance, eats, targetKg, cfg }: Habit): Steady {
+  const isThere = (kg: number): boolean =>
+    targetKg !== null && (body.weightKg <= targetKg ? kg >= targetKg : kg <= targetKg)
+  let now = tissueOf(body)
+  const days = [now.kg]
+  for (let day = 0; day < FIVE_YEARS; day++) {
+    if (isThere(now.kg)) return { days, daysToGoal: day }
+    now = dayLater(now, eats - heldBy(now.kg, { body, maintenance, cfg }), cfg)
+    days.push(now.kg)
+  }
+  return { days, daysToGoal: null }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function tissueOf(body: Body): Tissue {
+  return { kg: body.weightKg, fatKg: composition(body).fatKg }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The food that holds this weight. A lighter body burns less, and less food lowers the burn once more, so it falls faster.
+function heldBy(kg: number, { body, maintenance, cfg }: Pick<Habit, 'body' | 'maintenance' | 'cfg'>): number {
+  return maintenance + (cfg.burnPerKg * (kg - body.weightKg)) / (1 - cfg.intakeFollow)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

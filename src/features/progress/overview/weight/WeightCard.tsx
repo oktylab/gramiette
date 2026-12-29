@@ -8,13 +8,21 @@ import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
 import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
+import type { Span } from '@/features/progress/range/range'
 import { FirstWeightCard } from './FirstWeightCard'
+import type { WeightFacts } from './weightChart'
 import { WeightHistoryCard } from './WeightHistoryCard'
 
-// As far back as one question to the engine may go.
+// The model never looks further back.
 const DAYS_BACK = 730
 
-export function WeightCard(): ReactElement {
+interface WeightCardProps {
+  days: Span
+  /** up to the day the goal is reached */
+  showsGoal: boolean
+}
+
+export function WeightCard({ days, showsGoal }: WeightCardProps): ReactElement {
   const { t } = useApp()
   const today = localISO()
   const { data, error, reload } = useAnswer(readings.list, {
@@ -24,6 +32,7 @@ export function WeightCard(): ReactElement {
   const goal = useAnswer(goals.list, {}).data?.current ?? null
   if (!data) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : <Skeleton height={380} />
   const [first, ...rest] = data.items
-  if (!first) return <FirstWeightCard today={today} goalKg={goal?.targetKg ?? null} />
-  return <WeightHistoryCard items={[first, ...rest]} energy={energy} goal={goal} today={today} />
+  if (!first) return <FirstWeightCard />
+  const facts: WeightFacts = { items: [first, ...rest], energy, goal, today }
+  return <WeightHistoryCard facts={facts} days={days} showsGoal={showsGoal} />
 }

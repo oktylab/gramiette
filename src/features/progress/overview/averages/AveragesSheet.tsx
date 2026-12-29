@@ -1,8 +1,11 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Empty, Segmented, Sheet, Skeleton } from '@/components/ui'
+import { addDays } from '@/domain/days'
+import { lastDays } from '@/features/progress/range/range'
 import { useHistory } from '@/features/progress/useHistory'
 import { useApp } from '@/page/app/useApp'
+import { localISO } from '@/page/format/days'
 import { AverageCharts } from './AverageCharts'
 import { AverageList } from './AverageList'
 import { type AveragesBy, fromFirstLogged } from './averages'
@@ -17,7 +20,8 @@ interface AveragesSheetProps {
 export function AveragesSheet({ onClose }: AveragesSheetProps): ReactElement {
   const { t } = useApp()
   const [by, setBy] = useState<AveragesBy>('weeks')
-  const { data } = useHistory(DAYS_BACK[by])
+  const yesterday = addDays(localISO(), -1)
+  const { data } = useHistory(lastDays(DAYS_BACK[by], yesterday))
   const averages = fromFirstLogged(data?.[by] ?? [])
   return (
     <Sheet open onClose={onClose} title={t('progress.link.averages')} full>

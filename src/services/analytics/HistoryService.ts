@@ -1,4 +1,4 @@
-import type { History } from '@/contracts/history'
+import type { FirstDays, History } from '@/contracts/history'
 import { Service } from '@/core/Service'
 import { eachDate, monthOf, weekOf } from '@/domain/days'
 import type { Profile } from '@/models/profiles'
@@ -17,6 +17,13 @@ export class HistoryService extends Service {
   private readonly goals = this.scope.use(GoalRepository)
   private readonly targets = this.scope.use(TargetService)
   private readonly readings = this.scope.use(ReadingRepository)
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async start(user: Profile): Promise<FirstDays> {
+    const [food, weight] = await Promise.all([this.diary.firstDay(user.id), this.readings.firstWeighIn(user.id)])
+    return { food, weight }
+  }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -90,7 +90,7 @@ describe('the plan of a goal', () => {
   })
 
   it('takes the day of a saved goal from the engine', () => {
-    const forecast = { date: '2027-05-01', stop: null, days: [] }
+    const forecast = { date: '2027-05-01', stop: null, days: [], asNow: null }
     expect(planOf(goal, halfWay({ forecast })).date).toBe('2027-05-01')
   })
 

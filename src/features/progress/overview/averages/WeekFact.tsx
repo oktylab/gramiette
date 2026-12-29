@@ -3,6 +3,7 @@ import type { ReactElement } from 'react'
 import { energyConfig } from '@/config/settings/energy'
 import { days } from '@/contracts/days'
 import { addDays, DAYS_A_WEEK } from '@/domain/days'
+import { lastDays } from '@/features/progress/range/range'
 import { useHistory } from '@/features/progress/useHistory'
 import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
@@ -17,8 +18,8 @@ const ON_TARGET = 50
 export function WeekFact(): ReactElement | null {
   const { t, fmt, user } = useApp()
   // From the first day of the week to yesterday is never more than seven days.
-  const { data } = useHistory(DAYS_A_WEEK)
   const today = localISO()
+  const { data } = useHistory(lastDays(DAYS_A_WEEK, addDays(today, -1)))
   const said = useAnswer(days.list, { query: { from: addDays(today, -DAYS_A_WEEK), to: today } }).data
   if (!data || !said) return null
   const statusOn = new Map(said.items.map(({ date, status }) => [date, status]))

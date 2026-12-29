@@ -1,13 +1,15 @@
+import { useState } from 'react'
 import { history, type History } from '@/contracts/history'
-import { addDays } from '@/domain/days'
 import { useAnswer } from '@/page/api/useAnswer'
 import type { AnswerState } from '@/page/api/useAnswerAt'
-import { localISO } from '@/page/format/days'
+import type { Span } from './range/range'
 
 export type HistoryDay = History['days'][number]
 
-// The last `days` finished days: today is not over yet, it would pull every average down.
-export function useHistory(days: number): AnswerState<History> {
-  const yesterday = addDays(localISO(), -1)
-  return useAnswer(history.get, { query: { from: addDays(yesterday, 1 - days), to: yesterday } })
+// The last answer stays on screen while the next one is worked out.
+export function useHistory(days: Span): AnswerState<History> {
+  const { data, ...state } = useAnswer(history.get, { query: days })
+  const [last, setLast] = useState(data)
+  if (data && data !== last) setLast(data)
+  return { ...state, data: data ?? last }
 }

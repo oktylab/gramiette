@@ -6,8 +6,8 @@ interface DatePillProps {
   value: string
   onChange: (date: string) => void
   label: string
-  min?: string
-  max?: string
+  min?: string | undefined
+  max?: string | undefined
   format: (date: string) => string
 }
 

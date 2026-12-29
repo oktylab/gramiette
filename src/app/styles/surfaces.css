@@ -58,6 +58,10 @@
 :is(.card-h, .sect-t, .card h2) > :last-child > .iconbtn.bare:last-child {
   margin-inline-end: -10px;
 }
+/* and it makes the line no higher than one without a button */
+.card-h .iconbtn.bare {
+  margin-block: -12px;
+}
 
 .sect {
   min-width: 0;

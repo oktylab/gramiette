@@ -3,8 +3,11 @@ import type { ReactElement } from 'react'
 import { BurnBasis } from '@/components/energy/BurnBasis'
 import { energyConfig } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
+import { addDays } from '@/domain/days'
+import { lastDays } from '@/features/progress/range/range'
 import { useHistory } from '@/features/progress/useHistory'
 import { useApp } from '@/page/app/useApp'
+import { localISO } from '@/page/format/days'
 import { round10 } from '@/rules/energy/propose'
 import { BasisRows } from './BasisRows'
 import { BurnChart } from './BurnChart'
@@ -18,7 +21,7 @@ interface WhyProps {
 export function Why({ energy }: WhyProps): ReactElement {
   const { t, fmt, user } = useApp()
   const { window } = energyConfig(user.settings.energyModel)
-  const { data: history } = useHistory(window)
+  const { data: history } = useHistory(lastDays(window, addDays(localISO(), -1)))
   const { kcal, doubt } = energy.burn
   return (
     <>

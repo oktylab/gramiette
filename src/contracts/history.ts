@@ -54,7 +54,15 @@ export const History = z.object({
 })
 export type History = z.infer<typeof History>
 
+const FirstDays = z.object({
+  /** null when nothing was ever logged */
+  food: CalendarDay.nullable(),
+  weight: CalendarDay.nullable(),
+})
+export type FirstDays = z.infer<typeof FirstDays>
+
 export const history = {
+  start: endpoint({ method: 'GET', path: '/api/v1/analytics/start', answer: FirstDays, errors: [] }),
   get: endpoint({
     method: 'GET',
     path: '/api/v1/analytics/history',

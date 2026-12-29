@@ -104,7 +104,7 @@ export const energyOf = (over: Partial<ReadyEnergy> = {}): ReadyEnergy => ({
   basis: { days: 27, loggedDays: 27, weighIns: 27, waists: 0, meanIntake: 1900 },
   lowDays: [],
   needs: { loggedDays: 0, weighIns: 0 },
-  forecast: { date: null, stop: null, days: [] },
+  forecast: { date: null, stop: null, days: [], asNow: null },
   points: [],
   ...over,
 })
