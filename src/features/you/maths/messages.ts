@@ -7,6 +7,10 @@ export const youMaths = {
     'What the body uses lying still for a day, from your height, weight, age and body fat. Real people differ from any formula by about 10 %.',
     "Ce que le corps dépense allongé une journée, selon ta taille, ton poids, ton âge et ta masse grasse. Chacun s'écarte des formules d'environ 10 %.",
   ],
+  'you.how.resting.first.info': [
+    'It starts from your first weight, {v}. What changed since is in "From your diary".',
+    'Le calcul part de ton premier poids, {v}. La suite est dans « Selon ton journal ».',
+  ],
   'you.how.activity': ['Activity', 'Activité'],
   'you.how.activity.info': [
     'Resting energy times the factor of your normal day.',
@@ -41,7 +45,23 @@ export const youMaths = {
   'you.how.perKg': ['kcal/kg', 'kcal/kg'],
   'you.how.ours': ['A number in here is our own estimate', 'Un chiffre ici est notre estimation'],
   'you.how.papers': ['Studies', 'Études'],
-  'you.how.plan': ['To eat', 'À manger'],
+  'you.how.eat': ['To eat', 'À manger'],
+  'you.how.plan': ['Your plan', 'Ton plan'],
+  'you.how.eatNow': ['To eat now', 'À manger maintenant'],
+  'you.how.held': ['Held back for now', 'Gardé pour plus tard'],
+  'you.how.held.step.info': [
+    'Your burn is not certain yet, so a check-in goes only part of the way to the plan. The surer it is, the larger the step.',
+    "Ta dépense n'est pas encore certaine, alors un bilan ne fait qu'une partie du chemin. Plus elle est sûre, plus le pas est grand.",
+  ],
+  'you.how.held.keep.info': [
+    'Your target stays as it is: the plan is too close to it, or it is too early to change anything.',
+    'Ton objectif reste le même : le plan en est trop proche, ou il est trop tôt pour changer.',
+  ],
+  'you.how.held.pause.info': [
+    'During a pause you eat what holds your weight. The plan goes on after it.',
+    'Pendant une pause, tu manges ce qui tient ton poids. Le plan reprend après.',
+  ],
+  'you.how.yours': ['Your target: {v}', 'Ton objectif : {v}'],
   'you.set.resting': ['Burn at rest', 'Dépense au repos'],
   'you.set.resting.auto': ['Automatic', 'Automatique'],
   'you.set.resting.mifflin': ['Mifflin St Jeor', 'Mifflin St Jeor'],

@@ -78,12 +78,21 @@ export function sumsOf(draft: Draft): RecipeSums | null {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Null while it cannot be saved: it needs a name, portions and one ingredient.
+// What it still needs to be saved, in the order of the page.
+export function missingOf(draft: Draft): 'name' | 'servings' | 'lines' | null {
+  if (!draft.name.trim()) return 'name'
+  if (!draft.servings) return 'servings'
+  return decidedLines(draft).length ? null : 'lines'
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Null while something is missing.
 export function draftInput(draft: Draft): RecipeInput | null {
   const { servings } = draft
   const name = draft.name.trim()
   const lines = decidedLines(draft)
-  if (!name || !servings || !lines.length) return null
+  if (missingOf(draft) || !servings) return null
   return {
     name,
     servings,

@@ -4,17 +4,19 @@ import type { ReactElement, ReactNode } from 'react'
 interface StatProps {
   label: ReactNode
   value: ReactNode
-  unit: string
+  unit?: string
+  /** beside a larger number of its card */
+  minor?: boolean
   /** an estimate, marked with a "~" */
   about?: boolean
   note?: ReactNode
 }
 
-export function Stat({ label, value, unit, about, note }: StatProps): ReactElement {
+export function Stat({ label, value, unit, minor, about, note }: StatProps): ReactElement {
   return (
     <div className="min-w-0">
       <div className="small muted">{label}</div>
-      <div className="fig mt-0.5">
+      <div className={minor ? 'num mt-0.5 font-semibold' : 'fig mt-0.5'}>
         {about && <span className="text-label-3">~</span>}
         {value}
         {unit && <small>{unit}</small>}

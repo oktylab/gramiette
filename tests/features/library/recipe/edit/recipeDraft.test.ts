@@ -2,7 +2,7 @@ import { describe, expect, it as base } from 'vitest'
 import type { Recipe } from '@/contracts/recipes'
 import { draftOf, draftOfCopy } from '@/features/library/recipe/edit/draftStart'
 import { lineOfFood } from '@/features/library/recipe/edit/lineOfFood'
-import { draftInput, EMPTY_DRAFT, isOpen, sumsOf } from '@/features/library/recipe/edit/recipeDraft'
+import { draftInput, EMPTY_DRAFT, isOpen, missingOf, sumsOf } from '@/features/library/recipe/edit/recipeDraft'
 import { translator } from '@/i18n'
 import { ingredient, listedRecipe } from '../../../../plugins/builders/recipes'
 import { sheetFood } from '../../../../plugins/builders/sheetFoods'
@@ -25,6 +25,17 @@ describe('recipeDraft, a recipe being written', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('adds up to a portion as the engine will', ({ ragu }) => {
     expect(sumsOf(draftOf(ragu()))?.perServing.energy).toBeCloseTo(160)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says what it still needs, in the order of the page', ({ ragu }) => {
+    const draft = draftOf(ragu())
+    expect(missingOf(EMPTY_DRAFT)).toBe('name')
+    expect(missingOf({ ...draft, name: ' ' })).toBe('name')
+    expect(missingOf({ ...draft, servings: null })).toBe('servings')
+    expect(missingOf({ ...draft, lines: [] })).toBe('lines')
+    expect(missingOf(draft)).toBeNull()
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

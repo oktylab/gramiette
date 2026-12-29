@@ -21,7 +21,7 @@ export function MacroSplit({ targets }: { targets: MacroTargets }): ReactElement
       </div>
       <dl className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(4.75rem,1fr))] gap-2">
         {MACROS.map(({ code }) => (
-          <div key={code} className="flex min-w-0 flex-col-reverse justify-end">
+          <div key={code} className="min-w-0">
             <dt className="small muted">{t(`nutrient.${code}`)}</dt>
             <dd className="num text-[1.125rem] font-[600] tracking-[-.02em]">{inGrams(targets[code])}</dd>
           </div>

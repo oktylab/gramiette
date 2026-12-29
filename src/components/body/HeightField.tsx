@@ -7,22 +7,38 @@ import { cmToFeet, feetToCm } from './feet'
 interface HeightFieldProps {
   label: string
   cm: number | null
+  look?: 'row' | 'large'
   onChange: (cm: number | null) => void
 }
 
 // In the units of the person, handed over in cm.
-export function HeightField({ label, cm, onChange }: HeightFieldProps): ReactElement {
+export function HeightField({ label, cm, look, onChange }: HeightFieldProps): ReactElement {
   const { user } = useApp()
   if (user.unitSystem !== 'imperial') {
-    return <NumberField label={label} unit="cm" value={cm === null ? null : tenths(cm)} onChange={onChange} />
+    return (
+      <NumberField
+        look={look}
+        autoFocus={look === 'large'}
+        label={label}
+        unit="cm"
+        value={cm === null ? null : tenths(cm)}
+        onChange={onChange}
+      />
+    )
   }
   const { feet, inches } = cm === null ? { feet: null, inches: null } : cmToFeet(cm)
   const change = (ft: number | null, inch: number | null): void =>
     onChange(ft === null && inch === null ? null : feetToCm({ feet: ft ?? 0, inches: inch ?? 0 }))
   return (
     <span className="flex gap-2 numf-pair">
-      <NumberField label={`${label}, ft`} unit="ft" value={feet} onChange={(ft) => change(ft, inches)} />
-      <NumberField label={`${label}, in`} unit="in" value={inches} onChange={(inch) => change(feet, inch)} />
+      <NumberField look={look} label={`${label}, ft`} unit="ft" value={feet} onChange={(ft) => change(ft, inches)} />
+      <NumberField
+        look={look}
+        label={`${label}, in`}
+        unit="in"
+        value={inches}
+        onChange={(inch) => change(feet, inch)}
+      />
     </span>
   )
 }

@@ -15,22 +15,6 @@
     background: transparent;
   }
 }
-.you-seg {
-  padding: 12px 18px 14px;
-  display: grid;
-  gap: 10px;
-  position: relative;
-}
-.lrow + .you-seg::before,
-.lrow-w + .lrow-w .you-seg::before {
-  content: '';
-  position: absolute;
-  inset-inline: 18px 0;
-  top: 0;
-  height: 1px;
-  background: var(--sep);
-  transform: scaleY(0.5);
-}
 /* the accents as they look in this theme; the chosen chip is filled with it already, so it gets a ring */
 .you-dot {
   width: 14px;

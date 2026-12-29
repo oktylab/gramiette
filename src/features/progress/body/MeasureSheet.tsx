@@ -4,7 +4,7 @@ import { PastDayPill } from '@/components/body/PastDayPill'
 import { Fold, Sheet, SheetFoot } from '@/components/ui'
 import { readings } from '@/contracts/readings'
 import { MEASURE_KINDS, type MeasureKind } from '@/domain/body'
-import type { Measurements } from '@/features/progress/data/useMeasurements'
+import { useMeasurements } from '@/features/progress/data/useMeasurements'
 import { ask, invalidate } from '@/page/api/ask'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
@@ -12,18 +12,21 @@ import { localISO } from '@/page/format/days'
 import { MeasureField, type MeasureFieldProps } from './MeasureField'
 
 interface MeasureSheetProps {
-  measured: Measurements
+  /** the only one that is asked for; without it those measured before, and the others below */
+  start?: MeasureKind
   onClose: () => void
 }
 
-export function MeasureSheet({ measured, onClose }: MeasureSheetProps): ReactElement {
+export function MeasureSheet({ start, onClose }: MeasureSheetProps): ReactElement {
   const { t } = useApp()
+  const measured = useMeasurements()
   const { saving, save } = useSave()
   const [date, setDate] = useState(localISO())
   const [typed, setTyped] = useState<Partial<Record<MeasureKind, number | null>>>({})
   const used = MEASURE_KINDS.filter((kind) => measured.of(kind).length)
-  const first: readonly MeasureKind[] = used.length ? used : ['waist']
-  const rest = MEASURE_KINDS.filter((kind) => !first.includes(kind))
+  const usual: readonly MeasureKind[] = used.length ? used : ['waist']
+  const first = start ? [start] : usual
+  const rest = start ? [] : MEASURE_KINDS.filter((kind) => !first.includes(kind))
 
   async function log(): Promise<void> {
     try {

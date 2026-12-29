@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { MacroSplit } from './MacroSplit'
 import { PacePicker } from '@/components/goal/PacePicker'
-import { Card } from '@/components/ui'
+import { Card, Section } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { isMoving } from '@/rules/energy/goal'
 import type { SavedGoal } from '@/rules/energy/ownPace'
@@ -39,7 +39,7 @@ export function ResultStep({ draft, set, result, goal, problem, today }: ResultS
         <MacroSplit targets={targets} />
       </Card>
       {goal && isMoving(goal.kind) && (
-        <div className="mt-4">
+        <Section className="mt-4">
           <PacePicker
             goal={goal}
             way={wayOf(result, today)}
@@ -49,7 +49,7 @@ export function ResultStep({ draft, set, result, goal, problem, today }: ResultS
             onChoose={(pace) => set(withPace(draft, pace, result.plan.kgPerWeek))}
             onSet={(own) => set({ pace: 'custom', own, typed: own })}
           />
-        </div>
+        </Section>
       )}
     </StepView>
   )

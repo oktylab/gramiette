@@ -3,32 +3,38 @@ import { Icon, Row, Section } from '@/components/ui'
 import { MOST_MEALS } from '@/config/settings/meals'
 import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/prefs/usePrefs'
+import { type MealDraft, draftOf } from './mealDraft'
 import { MealHours } from './MealHours'
 import { MealSheet } from './MealSheet'
 import { mealSpans } from './mealSpans'
 
+// Each meal with its hours, and with its reminder where it has one.
 export function MealsPage(): ReactElement {
-  const { t, user } = useApp()
-  const save = usePrefs()
-  const [openId, setOpenId] = useState<string | null>(null)
-  const { mealSlots } = user.settings
-  const opened = mealSlots.find(({ id }) => id === openId)
-  const spans = mealSpans(user.settings)
-
-  async function add(): Promise<void> {
-    const id = `meal_${Date.now().toString(36)}`
-    if (await save({ settings: { mealSlots: [...mealSlots, { id, name: t('you.meals.new') }] } })) setOpenId(id)
+  const { t, fmt, user } = useApp()
+  const { settings } = user
+  const { mealSlots } = settings
+  const [opened, setOpened] = useState<MealDraft | null>(null)
+  const spans = mealSpans(settings)
+  const open = (id: string): void => setOpened(draftOf(settings, id))
+  function reminderOf(id: string): string | undefined {
+    const { reminder } = draftOf(settings, id)
+    return reminder.enabled ? t('you.meals.remind.at', { time: fmt.time(`2026-01-01T${reminder.time}:00`) }) : undefined
   }
-
   return (
     <SettingsPage id="meals">
       <Section>
         {mealSlots.map(({ id, name }) => (
-          <Row key={id} title={name} value={<MealHours span={spans[id]} />} chevron onClick={() => setOpenId(id)} />
+          <Row
+            key={id}
+            title={name}
+            subtitle={reminderOf(id)}
+            value={<MealHours span={spans[id]} />}
+            chevron
+            onClick={() => open(id)}
+          />
         ))}
         {mealSlots.length < MOST_MEALS && (
-          <button type="button" className="lrow tap has-i" onClick={() => void add()}>
+          <button type="button" className="lrow tap has-i" onClick={() => open(`meal_${Date.now().toString(36)}`)}>
             <span className="lrow-i">
               <Icon name="plus" />
             </span>
@@ -36,7 +42,7 @@ export function MealsPage(): ReactElement {
           </button>
         )}
       </Section>
-      {opened && <MealSheet key={opened.id} meal={opened} onClose={() => setOpenId(null)} />}
+      {opened && <MealSheet key={opened.id} meal={opened} onClose={() => setOpened(null)} />}
     </SettingsPage>
   )
 }

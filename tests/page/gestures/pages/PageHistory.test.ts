@@ -17,13 +17,13 @@ describe('motionOf', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each([
     ['a page of a tab', '/library', '/library/recipe', 'push', 'push'],
-    ['a page of another tab', '/', '/checkin', 'push', 'push'],
+    ['a page of another tab', '/', '/body', 'push', 'push'],
     ['the way back out of it', '/library/recipe', '/library', 'pop', 'pop'],
     ['another tab', '/progress', '/', 'push', 'fade'],
     ['the tab before', '/', '/progress', 'pop', 'fade'],
-    ['another page in place of this one', '/library/recipe', '/checkin', 'replace', 'fade'],
+    ['another page in place of this one', '/library/recipe', '/body', 'replace', 'fade'],
     ['the first page', null, '/library/recipe', 'load', 'fade'],
-    ['the same page', '/checkin', '/checkin', 'push', 'fade'],
+    ['the same page', '/body', '/body', 'push', 'fade'],
   ] as const)('%s, from %s to %s by a %s: %s', (_what, from, to, kind, motion) => {
     expect(motionOf(from, to, kind)).toBe(motion)
   })
@@ -37,7 +37,7 @@ describe('pathOf', () => {
   it.each([
     ['/library/recipe?id=4#lines', '/library/recipe'],
     ['?date=2027-03-01', '/today/'],
-    [new URL('https://app.test/checkin?week=2'), '/checkin'],
+    [new URL('https://app.test/body?week=2'), '/body'],
     [undefined, '/today/'],
   ])('the path of %s is %s', (address, path) => {
     expect(pathOf(address, 'https://app.test/today/?date=2027-02-28')).toBe(path)
@@ -47,6 +47,19 @@ describe('pathOf', () => {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('PageHistory, the pages behind this one', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('lie on the tab they were opened from, and on none when the app was opened there', ({ openedOn }) => {
+    const { pages, history } = openedOn('/settings/data')
+    expect(pages.rootBehind()).toBeNull()
+    history.pushState(null, '', '/progress')
+    history.pushState(null, '', '/settings/plan')
+    history.pushState(null, '', '/settings/how')
+    expect(pages.rootBehind()).toBe('/progress')
+    history.replaceState(null, '', '/you')
+    expect(pages.rootBehind()).toBe('/you')
+  })
+
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('are numbered, and each keeps its path and its scroll', ({ openedOn }) => {
@@ -102,7 +115,7 @@ describe('PageHistory, the pages behind this one', () => {
     pages.expectBack()
     history.replaceState(null, '', '/library')
     expect(pages.last).toEqual({ kind: 'pop', path: '/library' })
-    history.replaceState(null, '', '/checkin')
+    history.replaceState(null, '', '/body')
     expect(pages.last.kind, 'only once').toBe('replace')
   })
 
@@ -113,8 +126,8 @@ describe('PageHistory, the pages behind this one', () => {
     for (const path of ['/library', '/library/meal', '/library/meal/edit']) history.pushState(null, '', path)
     pages.rememberScroll(300)
     stub.step(-2)
-    history.pushState(null, '', '/checkin')
-    expect([0, 1, 2, 3].map((index) => pages.pathAt(index))).toEqual(['/', '/library', '/checkin', undefined])
+    history.pushState(null, '', '/body')
+    expect([0, 1, 2, 3].map((index) => pages.pathAt(index))).toEqual(['/', '/library', '/body', undefined])
     expect(pages.scrollAt(pages.index)).toBe(0)
   })
 })

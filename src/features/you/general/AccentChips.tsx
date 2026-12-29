@@ -17,7 +17,7 @@ export function AccentChips(): ReactElement {
 
   return (
     <Item id="accent">
-      <div className="you-seg">
+      <div className="seg-row">
         <span className="lrow-t">{t('you.accent')}</span>
         <div className="chips wrap" role="radiogroup" aria-label={t('you.accent')}>
           {ACCENT_IDS.map((id) => (

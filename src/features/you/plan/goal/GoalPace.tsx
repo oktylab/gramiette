@@ -18,17 +18,15 @@ interface GoalPaceProps {
 export function GoalPace({ draft, plan, problem, leftKg, today }: GoalPaceProps): ReactElement | null {
   if (!isMoving(draft.goal.kind)) return null
   return (
-    <div id="pace">
-      <PacePicker
-        goal={draft.goal}
-        way={wayOf(plan)}
-        problem={problem}
-        leftKg={leftKg}
-        today={today}
-        hasKcal={false}
-        onChoose={(pace) => draft.choosePace(pace, plan.plan.kgPerWeek)}
-        onSet={draft.setPace}
-      />
-    </div>
+    <PacePicker
+      goal={draft.goal}
+      way={wayOf(plan)}
+      problem={problem}
+      leftKg={leftKg}
+      today={today}
+      hasKcal={false}
+      onChoose={(pace) => draft.choosePace(pace, plan.plan.kgPerWeek)}
+      onSet={draft.setPace}
+    />
   )
 }

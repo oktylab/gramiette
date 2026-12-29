@@ -48,8 +48,28 @@
   inset: 0;
   touch-action: none;
 }
-.scrim {
+.scrim,
+.sheet {
+  /* the same for all of them: the one that opened last covers what was there, with its shade between */
+  z-index: 62;
+}
+/* that of the bar and its shade lie under the bar, and whatever opens on it over the bar */
+.sheet.has-bar,
+.scrim:has(+ .sheet.has-bar) {
   z-index: 60;
+}
+:root:has(.sheet.has-bar) #bar {
+  z-index: 61;
+}
+/* a sheet on a sheet: the one behind steps back further than a page does, and the upper edge stands out from it */
+.sheet:not(.closing) ~ .scrim:not(.beside) {
+  background: var(--shade-deep);
+}
+.sheet:not(.closing) ~ .sheet {
+  --sheet: var(--sheet-up);
+  box-shadow: var(--shadow-up);
+}
+.scrim {
   overscroll-behavior: none;
   background: var(--shade);
   animation: appear var(--med) var(--ease);
@@ -68,7 +88,6 @@
   --end: calc(22px + var(--sab));
   --room: calc(var(--vvh, 100dvh) - var(--keys, 0px) - var(--sat) - 8px);
   position: fixed;
-  z-index: 61;
   inset-inline: 0;
   bottom: calc(var(--kb, 0px) + var(--keys, 0px));
   max-width: 600px;
@@ -85,12 +104,9 @@
 .sheet.full {
   height: min(94dvh, var(--room));
 }
-/* the bar stays over its end, unless another sheet lies on it */
+/* the bar stays over its end */
 .sheet.has-bar {
   --end: calc(var(--bar-space) + 20px);
-}
-:root:has(.sheet.has-bar):not(:has(.sheet:not(.has-bar, .closing))) #bar {
-  z-index: 62;
 }
 /* the keyboard covers the edge that is kept free, and little room is left with the keys for sums */
 .sheet.kb,

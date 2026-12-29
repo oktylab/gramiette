@@ -13,13 +13,13 @@ describe('remindersOn, how many reminders are on', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('counts each one, but not that of a meal that was removed', () => {
+  it('counts those of its page: a meal has its own with it', () => {
     const on = { enabled: true, time: '08:00' }
     const settings = {
       ...APP_SETTINGS.defaults,
       weighInReminder: on,
-      mealReminders: { breakfast: on, lunch: { ...on, enabled: false }, gone: on },
+      mealReminders: { breakfast: on },
     }
-    expect(remindersOn(settings)).toBe(2)
+    expect(remindersOn(settings)).toBe(1)
   })
 })

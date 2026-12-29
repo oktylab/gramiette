@@ -15,6 +15,7 @@ import { formatOf } from '../../../plugins/builders/formats'
 /**
  * `state`, `ruled`: the energy and the targets of a woman of 70 kg who trains three times a week;
  * `formula(id, shown)`: a step as a sum of her figures; `value(id)`: what it comes to;
+ * `step`: her energy when a check-in goes half of the way;
  * `maths`: the keys of the settings of the engine that a page shows
  */
 const it = base
@@ -44,6 +45,8 @@ const it = base
       (id: keyof typeof STEPS): string =>
         stepValue(id, state, ruled.targets, formatOf()),
   )
+  // half sure of the burn, so half of the way from 1900 to 1700
+  .extend('step', ({ state }) => ({ ...state, advice: { ...state.advice, energy: 1800, trust: 0.5 } }))
   .extend('maths', [...Object.values(STEPS).flatMap(({ settings }) => settings), 'checkInEvery' as const])
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -78,6 +81,22 @@ describe('stepFormula and stepValue, with the figures of the person', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('names the part of the way that waits', ({ step, formula, ruled }) => {
+    expect(formula('held', step)).toBe('50 % × (1,900 − 1,700)')
+    expect(stepValue('held', step, ruled.targets, formatOf())).toBe('+100 kcal')
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says which weight the equation took, once it is another one', ({ state, ruled }) => {
+    const words = { t: translator('en'), fmt: formatOf() }
+    const now = { ...state, body: { ...state.body, trendKg: 68 } }
+    expect(stepInfo('resting', now, ruled.reasons, words)).toContain('your first weight, 70.0 kg')
+    expect(stepInfo('resting', state, ruled.reasons, words)).not.toContain('first weight')
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('and to grams and water', ({ ruled, formula, value }) => {
     // 70 % of 70 kg is 49 kg lean: 2.6 x 49 = 127
     expect([formula('protein'), value('protein')]).toEqual(['2.6 g × 49 kg', '125 g'])
@@ -98,7 +117,7 @@ describe('the steps', () => {
     const t = translator('en')
     for (const id of [...BURN_STEPS, ...EAT_STEPS, ...FOOD_STEPS]) {
       expect(stepTitle(id, t)).not.toMatch(/^you\./)
-      expect(stepInfo(id, state.burn, ruled.reasons, { t, fmt: formatOf() })).toMatch(/\w/)
+      expect(stepInfo(id, state, ruled.reasons, { t, fmt: formatOf() })).toMatch(/\w/)
     }
   })
 

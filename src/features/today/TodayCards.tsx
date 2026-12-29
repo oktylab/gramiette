@@ -21,7 +21,7 @@ export function TodayCards({ date, chosen, today, onOpen }: TodayCardsProps): Re
   const box = useRef<HTMLDivElement>(null)
   const { pages, onRoll } = useDayPages(box, date, today)
   const isWide = useWide()
-  const shared = { pages, today, onOpen }
+  const shared = { pages, onOpen }
   return (
     <div ref={box} className="today">
       <div>

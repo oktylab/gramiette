@@ -2,19 +2,20 @@ import type { ReactElement } from 'react'
 import { Row, Section } from '@/components/ui'
 import { WIKI_SLUGS } from '@/components/wiki/slugs.gen'
 import { useApp } from '@/page/app/useApp'
-import { AppSettings } from './AppSettings'
-import { PlanSettings } from './PlanSettings'
+import { AppRows } from './AppRows'
+import { MyRows } from './MyRows'
 
+// Three cards, told apart by what is in them: the person's own things, how the app behaves, and what there is to read.
 export function SettingGroups(): ReactElement {
   const { t } = useApp()
   return (
     <div className="cols even">
       <div className="col you-groups">
-        <PlanSettings />
+        <MyRows />
       </div>
       <div className="col you-groups">
-        <AppSettings />
-        <Section title={t('you.learn')}>
+        <AppRows />
+        <Section>
           <Row
             icon="book"
             title={t('you.wiki')}

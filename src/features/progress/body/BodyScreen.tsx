@@ -26,17 +26,9 @@ export function BodyScreen(): ReactElement {
       <Header title={t('progress.link.body')} back={{ label: t('tab.progress'), to: '/progress' }} />
       {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} stale={loaded} />}
       {!loaded && !error && <Skeleton height={320} />}
-      {loaded && (
-        <MeasuredKinds
-          measured={measured}
-          picked={picked}
-          onPick={setPicked}
-          onMeasure={() => setMeasuring(true)}
-          button={button}
-        />
-      )}
+      {loaded && <MeasuredKinds measured={measured} picked={picked} onPick={setPicked} button={button} />}
       {!isWide && picked && <KindSheet kind={picked} measured={measured} onClose={() => setPicked(null)} />}
-      {isMeasuring && <MeasureSheet measured={measured} onClose={() => setMeasuring(false)} />}
+      {isMeasuring && <MeasureSheet onClose={() => setMeasuring(false)} />}
     </>
   )
 }

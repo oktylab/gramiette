@@ -22,7 +22,7 @@ describe('goBack', () => {
     // in the place of the page, and it slides as a step back does
     expect([pageHistory.index, pageHistory.last]).toEqual([0, { kind: 'pop', path: '/library' }])
 
-    history.pushState(null, '', '/checkin')
+    history.pushState(null, '', '/body')
     goBack(router)
     expect([pageHistory.index, pageHistory.last]).toEqual([0, { kind: 'pop', path: '/library' }])
   })

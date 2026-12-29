@@ -29,6 +29,8 @@ export const today = {
   'today.details.protein': ['Protein per meal', 'Protéines par repas'],
   'today.details.more': ['Nutrients of this day', 'Nutriments du jour'],
 
+  'today.weight': ['Weight', 'Poids'],
+  'today.weight.add': ['Log weight', 'Noter le poids'],
   'today.activity.add': ['Add an activity', 'Ajouter une activité'],
   'today.add.aria': ['Add to {meal}', 'Ajouter à {meal}'],
   'today.added': ['Added', 'Ajouté'],
@@ -45,8 +47,6 @@ export const today = {
   'today.drinks': ['Drinks', 'Boissons'],
   'today.drinks.other': ['Add a drink', 'Ajouter une boisson'],
   'today.drinks.glass': ['Glass, {ml}', 'Verre, {ml}'],
-
-  'today.fits': ['Fits what is left', 'Rentre dans le reste'],
 
   'today.note': ['Day note', 'Note du jour'],
   'today.day.logged': ['Logged', 'Suivi'],

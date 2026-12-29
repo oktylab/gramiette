@@ -2,6 +2,7 @@
 import { type ReactElement, useState } from 'react'
 import { type SheetFood, sheetFoodFromFood, sheetFoodFromRecipe } from '@/components/food'
 import { FoodPicker } from '@/components/food/picker/FoodPicker'
+import { Item } from '@/components/settings/Item'
 import { Row } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { IngredientRow } from './IngredientRow'
@@ -48,7 +49,11 @@ export function RecipeIngredients({ recipeId, lines, onPut, onRemove }: RecipeIn
             onRemove={() => onRemove(line)}
           />
         ))}
-        <Row icon="plus" title={t('library.addIngredient')} onClick={() => setPicking({})} />
+        <Item>
+          <div data-needs="lines">
+            <Row icon="plus" title={t('library.addIngredient')} onClick={() => setPicking({})} />
+          </div>
+        </Item>
       </div>
       {opened && (
         <IngredientSheet

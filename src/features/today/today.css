@@ -162,9 +162,22 @@
   text-align: start;
 }
 
-.card.today-acts {
+.card.today-facts {
   overflow: hidden;
-  padding: 4px 0;
+  padding: 0;
+}
+.today-facts > * {
+  position: relative;
+  padding-block: 4px;
+}
+.today-facts > * + *::before {
+  position: absolute;
+  top: 0;
+  inset-inline: 18px 0;
+  height: 1px;
+  background: var(--sep);
+  transform: scaleY(0.5);
+  content: '';
 }
 .today-acts > .meal-h:not(:has(> .iconbtn)) {
   padding-inline-end: 18px;

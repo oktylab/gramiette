@@ -13,21 +13,20 @@ interface DayActivitiesProps {
   onOpen: Open
 }
 
-// What was done that day. The card is there on every day, so that nothing under it moves. No calories: the food of the day
-// stays the same.
+// What was done that day. No calories: the food of the day stays the same.
 export function DayActivities({ date, onOpen }: DayActivitiesProps): ReactElement {
   const { t, fmt } = useApp()
   const router = useRouter()
   const done = useAnswer(activities.list, { query: { from: date, to: date } }).data?.items ?? []
   const seconds = done.reduce((sum, item) => sum + item.seconds, 0)
   return (
-    <section className="card today-acts act-rows" aria-label={t('tab.activity')}>
+    <section className="today-acts act-rows" aria-label={t('tab.activity')}>
       <div className="meal-h">
         <div className="meal-m">
           <span className="meal-n">{t('tab.activity')}</span>
           <span className="meal-v num">{seconds ? durationText(seconds, t) : t('act.minutes', { n: 0 })}</span>
         </div>
-        <IconButton icon="plus" label={t('today.activity.add')} onClick={() => onOpen({ is: 'addActivity' })} />
+        <IconButton isSmall icon="plus" label={t('today.activity.add')} onClick={() => onOpen({ is: 'addActivity' })} />
       </div>
       {done.toReversed().map((item) => (
         <ActivityRow

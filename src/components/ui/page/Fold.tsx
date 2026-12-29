@@ -8,13 +8,15 @@ interface FoldProps {
   value?: ReactNode
   /** how it stands at first */
   open?: boolean
+  /** a row of a card that is there already */
+  isInCard?: boolean
   children: ReactNode
 }
 
-export function Fold({ title, value = null, open = false, children }: FoldProps): ReactElement {
+export function Fold({ title, value = null, open = false, isInCard = false, children }: FoldProps): ReactElement {
   const [isOpen, setIsOpen] = useState(open)
   return (
-    <section className="sect-b">
+    <section className={isInCard ? undefined : 'sect-b'}>
       <button type="button" className="lrow tap" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
         <span className="lrow-b">
           <RowText title={title} />

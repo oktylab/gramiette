@@ -8,7 +8,6 @@ export const youReminders = {
   'you.remind.weigh': ['Weigh in', 'Pesée'],
   'you.remind.water': ['Water', 'Eau'],
   'you.remind.every': ['Every', 'Toutes les'],
-  'you.remind.meals': ['Meals', 'Repas'],
   'you.remind.from': ['From', 'De'],
   'you.remind.to': ['To', 'À'],
   'you.remind.time': ['{name}, time', '{name}, heure'],

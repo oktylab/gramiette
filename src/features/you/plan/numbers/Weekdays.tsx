@@ -1,7 +1,7 @@
 import { type ReactElement, useState } from 'react'
 import { Item } from '@/components/settings/Item'
 import { SwitchRow } from '@/components/settings/SwitchRow'
-import { Row, Section } from '@/components/ui'
+import { Row } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { WeekSheet } from './WeekSheet'
@@ -21,7 +21,7 @@ export function Weekdays({ energy }: { energy: number | undefined }): ReactEleme
   }
 
   return (
-    <Section>
+    <>
       <SwitchRow
         id="weekdays"
         title={t('you.plan.week')}
@@ -37,6 +37,6 @@ export function Weekdays({ energy }: { energy: number | undefined }): ReactEleme
           )}
         </Item>
       )}
-    </Section>
+    </>
   )
 }

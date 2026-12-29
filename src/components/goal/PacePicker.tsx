@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { Section, Segmented } from '@/components/ui'
+import { SegRow } from '@/components/settings/SegRow'
 import { PACE_CHOICES, type PaceChoice } from '@/domain/goals'
 import { useApp } from '@/page/app/useApp'
 import { choiceOf } from '@/rules/energy/ownPace'
@@ -14,17 +14,16 @@ interface PacePickerProps extends PaceFieldsProps {
 export function PacePicker({ onChoose, ...fields }: PacePickerProps): ReactElement {
   const { t } = useApp()
   return (
-    <Section title={t('goal.pace')}>
-      <div className="pace-picks">
-        <Segmented
-          label={t('goal.pace')}
-          value={choiceOf(fields.goal)}
-          options={PACE_CHOICES.map((value) => ({ value, label: t(`goal.pace.${value}`) }))}
-          onChange={onChoose}
-          canRepeat
-        />
-      </div>
+    <>
+      <SegRow
+        id="pace"
+        title={t('goal.pace')}
+        value={choiceOf(fields.goal)}
+        options={PACE_CHOICES.map((value) => ({ value, label: t(`goal.pace.${value}`) }))}
+        onChange={onChoose}
+        canRepeat
+      />
       <PaceFields {...fields} />
-    </Section>
+    </>
   )
 }

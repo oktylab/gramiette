@@ -3,11 +3,10 @@ import { timeSpan } from '@/features/progress/dateWords'
 import type { T } from '@/i18n'
 import { cap } from '@/page/format/cap'
 import type { Fmt } from '@/page/format/format'
+import { signed } from '@/page/format/signed'
+import { tenths } from '@/domain/numbers'
 import { change } from './change'
 import type { WeightChart } from './weightChart'
-
-// kg. Less than this is no change.
-const SAME = 0.1
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -43,10 +42,10 @@ export function weightTable({ past, scale, trend, hasTrend }: WeightChart, t: T,
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function changeSentence({ past, line }: WeightChart, t: T, fmt: Fmt, locale: string): string | null {
+// How far the line went, and over how long.
+export function changeFact({ past, line }: WeightChart, fmt: Fmt, locale: string): { time: string; by: string } | null {
   const moved = change(past, line)
   if (!moved) return null
-  const time = timeSpan(moved.days, locale)
-  if (Math.abs(moved.by) < SAME) return t('progress.weight.flat', { time })
-  return t(moved.by < 0 ? 'progress.weight.down' : 'progress.weight.up', { v: fmt.weight(Math.abs(moved.by)), time })
+  const by = tenths(fmt.weightValue(moved.by))
+  return { time: timeSpan(moved.days, locale), by: signed(by, (size) => `${fmt.num(size, 1)} ${fmt.weightUnit}`) }
 }

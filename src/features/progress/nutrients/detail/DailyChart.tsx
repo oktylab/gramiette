@@ -4,7 +4,6 @@ import { ErrorBox, Skeleton } from '@/components/ui'
 import { nutrients } from '@/contracts/nutrients'
 import type { DriCode } from '@/domain/nutrients'
 import { Amounts } from '@/features/progress/Amounts'
-import { RangePicker } from '@/features/progress/range/RangePicker'
 import { useRange } from '@/features/progress/range/useRange'
 import { useAnswer } from '@/page/api/useAnswer'
 import { useApp } from '@/page/app/useApp'
@@ -37,9 +36,6 @@ export function DailyChart({ code, reference, isLimit }: DailyChartProps): React
         />
       )}
       {!data && !error && <Skeleton height={160} />}
-      <div className="mt-3">
-        <RangePicker range={range} />
-      </div>
     </div>
   )
 }

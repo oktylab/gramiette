@@ -17,23 +17,22 @@ export function AverageFigure({ item }: AverageFigureProps): ReactElement {
   const { t, fmt } = useApp()
   const { avg, reference, unit } = item
   const known = knownOf(item)
-  const amount = nutrientAmount(avg, unit, fmt)
+  const goal = nutrientAmount(reference, unit, fmt)
   const doubt = doubtText(item, t)
   return (
     <>
       <div className="fig">
-        {known === 'unknown' ? t('progress.unknown') : <LeastText text={amount} isLeast={known === 'atLeast'} />}
+        {known === 'unknown' ? goal : <LeastText text={nutrientAmount(avg, unit, fmt)} isLeast={known === 'atLeast'} />}
       </div>
-      <div className="mt-3">{known !== 'unknown' && <Bar value={avg} max={reference} />}</div>
-      <p className="small muted num mt-2">
-        {t(referenceKey(item), { goal: nutrientAmount(reference, unit, fmt) })}
-        {doubt && (
-          <>
-            <br />
-            {doubt}
-          </>
-        )}
-      </p>
+      {known !== 'unknown' && (
+        <>
+          <div className="mt-3">
+            <Bar value={avg} max={reference} />
+          </div>
+          <p className="small muted num mt-2">{t(referenceKey(item), { goal })}</p>
+        </>
+      )}
+      {doubt && <p className="small muted num mt-1">{doubt}</p>}
     </>
   )
 }

@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
 import { Row, Section, SelectRow, Switch } from '@/components/ui'
-import { SegRow } from '@/features/you/setting/SegRow'
+import { SegRow } from '@/components/settings/SegRow'
 import { changeDisplay, display } from '@/page/app/look/display'
 import { followsSystemText, TEXT_ORDER } from '@/page/app/look/textSize'
 import { useApp } from '@/page/app/useApp'

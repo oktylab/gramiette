@@ -15,15 +15,17 @@ export function RecipeFacts({ draft, onChange }: RecipeFactsProps): ReactElement
   const { t } = useApp()
   return (
     <div className="col">
-      <TextField
-        label={t('library.name')}
-        value={draft.name}
-        maxLength={LETTERS.recipeName}
-        onChange={(name) => onChange({ name })}
-      />
+      <div data-needs="name">
+        <TextField
+          label={t('library.name')}
+          value={draft.name}
+          maxLength={LETTERS.recipeName}
+          onChange={(name) => onChange({ name })}
+        />
+      </div>
       <div className="sect-b">
         <Row title={t('library.portionsLabel')}>
-          <span className="lib-step">
+          <span className="lib-step" data-needs="servings">
             <Stepper
               value={draft.servings}
               onChange={(servings) => onChange({ servings })}

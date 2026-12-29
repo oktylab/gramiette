@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react'
 import { Skeleton } from '@/components/ui'
-import { CheckinAsk } from '@/features/progress'
 import { SettingsPage } from '@/features/you/SettingsPage'
 import { useEnergyToday } from '@/features/you/useEnergyToday'
 import { useTargetsToday } from '@/features/you/useTargetsToday'
@@ -10,7 +9,7 @@ import { targetRowOn } from '@/rules/energy/targetsOn'
 import { NumbersByHand } from './numbers/NumbersByHand'
 import { PlanForm } from './PlanForm'
 
-// Where the person wants to go, what that asks for a day, and what the check-in says of it.
+// Where the person wants to go, and what that asks for a day.
 export function PlanPage(): ReactElement {
   const { user } = useApp()
   const { data: state } = useEnergyToday()
@@ -27,7 +26,6 @@ export function PlanPage(): ReactElement {
       )}
       {isKnown && state.ready && body && (
         <>
-          <CheckinAsk energy={state} />
           <PlanForm
             key={JSON.stringify([state.goal, state.current, user.settings.ownTargets])}
             state={state}

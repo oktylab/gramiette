@@ -10,8 +10,8 @@ import { isAnsweredToday } from './data/checkInDays'
 const HOLDS = 0.05
 const AS_PLANNED = 0.1
 
-// They ask for something that is already answered after a check-in.
-const ASKS: readonly Verdict[] = ['eatLess', 'eatMore', 'tooFast']
+// They ask for something that is already answered after a check-in, or say that it is too early for the next one.
+const ANSWERED: readonly Verdict[] = ['eatLess', 'eatMore', 'tooFast', 'settling']
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -19,7 +19,7 @@ const ASKS: readonly Verdict[] = ['eatLess', 'eatMore', 'tooFast']
 export function verdictTitle(energy: ReadyEnergy, t: T): string {
   const { verdict } = energy.advice
   if (energy.break) return t('progress.verdict.break')
-  if (isAnsweredToday(energy) && ASKS.includes(verdict)) return t('progress.verdict.done')
+  if (isAnsweredToday(energy) && ANSWERED.includes(verdict)) return t('progress.verdict.done')
   return t(`progress.verdict.${verdict}`)
 }
 

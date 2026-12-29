@@ -22,6 +22,7 @@ export function CalculateAs(): ReactElement {
       <SelectRow<string>
         title={t('you.sex')}
         value={chosen?.id ?? ''}
+        none={t('you.none')}
         options={CHOICES.map(({ id }) => ({ value: id, label: t(`you.sex.${id}`) }))}
         onChange={choose}
       />

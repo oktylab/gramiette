@@ -111,7 +111,7 @@
 :is(.card, .sheet) .iconbtn:not(.bare, .primary) {
   background: var(--surface-2);
 }
-.sheet .sect-b .iconbtn:not(.bare, .primary) {
+.sheet .sect-b :is(.iconbtn:not(.bare, .primary), .btn.xs:not(.plain, .primary)) {
   background: var(--surface-3);
 }
 .iconbtn:disabled {
@@ -392,13 +392,29 @@ textarea.field {
 .seg > button.on {
   color: var(--label);
 }
-/* the four paces: beside each other, or two by two when their words need more room */
-.pace-picks {
+/* a choice under its name, in a card with rows */
+.seg-row {
+  padding: 12px 18px 14px;
+  display: grid;
+  gap: 10px;
+  position: relative;
+}
+.lrow + .seg-row::before,
+.lrow-w + .lrow-w .seg-row::before {
+  content: '';
+  position: absolute;
+  inset-inline: 18px 0;
+  top: 0;
+  height: 1px;
+  background: var(--sep);
+  transform: scaleY(0.5);
+}
+/* four beside each other, or two by two when their words need more room */
+.seg-fit {
   container-type: inline-size;
-  padding: 10px 12px 4px;
 }
 @container (width < 16rem) {
-  .pace-picks > .seg {
+  .seg-fit > .seg:has(> :nth-child(4)) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     border-radius: 26px;

@@ -1,11 +1,9 @@
 import type { UserSettings } from '@/config/settings/app'
 
+// Those of the page of reminders; a meal has its own with it.
 export function remindersOn({
   waterReminders,
   weighInReminder,
-  mealReminders,
-  mealSlots,
-}: Pick<UserSettings, 'waterReminders' | 'weighInReminder' | 'mealReminders' | 'mealSlots'>): number {
-  const ofMeals = mealSlots.map(({ id }) => mealReminders[id]?.enabled)
-  return [waterReminders.enabled, weighInReminder.enabled, ...ofMeals].filter(Boolean).length
+}: Pick<UserSettings, 'waterReminders' | 'weighInReminder'>): number {
+  return [waterReminders, weighInReminder].filter(({ enabled }) => enabled).length
 }

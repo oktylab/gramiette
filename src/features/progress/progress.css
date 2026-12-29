@@ -104,65 +104,90 @@
 }
 
 /* -------------------------------------------------------------------------------------------- check-in */
-.decision {
-  padding: 24px 20px 20px;
-}
-.card.decision > h2 {
-  margin: 0;
-  font-size: 1.875rem;
-  line-height: 1.15;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-}
-.decision > p {
-  margin-top: 8px;
+.checkin-why {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 18px;
   color: var(--label-2);
+  text-wrap: pretty;
 }
-.decision-to {
-  margin-top: 24px;
+/* bars on one scale, each under its name and number */
+.levels {
+  display: grid;
+  gap: 16px;
+}
+/* what is asked below them is a part of its own */
+.sheet .card:has(.levels) + .sect {
+  margin-top: var(--gap-sec);
+}
+.level-h {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 12px;
+}
+.level-b {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin-top: 8px;
+}
+.level-b i {
+  border-radius: 2px;
+  background: var(--label-3);
+}
+.level-b i:first-child {
+  border-start-start-radius: 8px;
+  border-end-start-radius: 8px;
+}
+.level-b i:last-child {
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
+}
+.level-target {
   container-type: inline-size;
+  padding-top: 14px;
+  border-top: 1px solid var(--sep);
 }
 /* from, arrow and to stay on one line: the figures shrink with the card */
-.decision-to > .num {
-  display: block;
+.level-to {
   white-space: nowrap;
-  font-size: min(1.75rem, 9.5cqi);
+  font-size: min(1.5rem, 7.5cqi);
   font-weight: 640;
   letter-spacing: -0.03em;
-  line-height: 1.2;
 }
-.decision-to .icn {
+.level-to b {
+  font-weight: inherit;
+}
+.level-to .icn {
   display: inline-block;
   vertical-align: -0.1em;
   font-size: 0.65em;
   color: var(--label-3);
-  margin-inline: 0.2em;
+  margin-inline: 0.1em;
 }
-.decision-to small {
-  font-size: 0.6em;
+.level-to small {
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--label-2);
   letter-spacing: 0;
 }
-.decision-m {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-top: 10px;
-  font-size: 0.9375rem;
-  color: var(--label-2);
+.level-m {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(4.2rem, 27%), 1fr));
+  gap: 8px;
+  margin-top: 14px;
 }
-.decision-m i,
+.level-m > div > span {
+  display: block;
+}
 .legend i {
   display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 4px;
   margin-inline-end: 6px;
-}
-.decision-m b {
-  color: var(--label);
-  font-weight: 600;
 }
 
 /* a day's burn in three inks, each with its word */

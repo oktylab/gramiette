@@ -492,6 +492,35 @@ img.srcmark {
   padding-inline: 4px;
   font-weight: 550;
 }
+/* three of one width under the search; without room for all of it, the word is enough */
+.fadd-other {
+  container-type: inline-size;
+  margin-bottom: 4px;
+}
+.fadd-other > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fadd-other button {
+  flex: 1 1 0;
+  min-width: max-content;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 99px;
+  background: var(--on-sheet);
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+@container (width < 19rem) {
+  .fadd-other .icn {
+    display: none;
+  }
+}
 .fadd-v {
   display: flex;
   flex-wrap: wrap;

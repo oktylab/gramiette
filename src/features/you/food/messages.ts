@@ -1,5 +1,5 @@
 export const youFood = {
-  'you.food': ['Food', 'Aliments'],
+  'you.food': ['Food search', "Recherche d'aliments"],
   'you.country': ['Products from', 'Produits de'],
   'you.country.all': ['Everywhere', 'Partout'],
   'you.country.search': ['Search', 'Chercher'],

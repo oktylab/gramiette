@@ -12,31 +12,31 @@ interface MeasuredKindsProps {
   measured: Measurements
   picked: MeasureKind | null
   onPick: (kind: MeasureKind) => void
-  onMeasure: () => void
   /** below the list */
   button: ReactNode
 }
 
-export function MeasuredKinds({ measured, picked, onPick, onMeasure, button }: MeasuredKindsProps): ReactElement {
+export function MeasuredKinds({ measured, picked, onPick, button }: MeasuredKindsProps): ReactElement {
   const isWide = useWide()
-  // On a phone the first card is always the waist, which shows fat loss when the scale does not; beside a list the card
-  // follows the tap.
-  const shown = (isWide && picked) || 'waist'
-  const card = <KindCard key={shown} kind={shown} measured={measured} />
-  const listed = LENGTHS.filter((kind) => isWide || kind !== shown)
+  const known = LENGTHS.filter((kind) => measured.latest(kind))
+  // On a phone the first card is the waist, which shows fat loss when the scale does not, or the first place there is;
+  // beside a list the card follows the tap.
+  const shown = (isWide && picked) || known[0]
+  const card = shown && <KindCard key={shown} kind={shown} measured={measured} />
+  const listed = known.filter((kind) => isWide || kind !== shown)
   return (
     <div className="cols">
       <div className="col">
         {!isWide && card}
         <div className="sect-b">
           {listed.map((kind) => (
-            <KindRow key={kind} {...{ kind, measured, onMeasure }} onPick={() => onPick(kind)} />
+            <KindRow key={kind} {...{ kind, measured }} onPick={() => onPick(kind)} />
           ))}
           <BodyFatRow measured={measured} onHistory={() => onPick('bodyFat')} />
         </div>
         {button}
       </div>
-      {isWide && <div className="col">{card}</div>}
+      {isWide && card && <div className="col">{card}</div>}
     </div>
   )
 }

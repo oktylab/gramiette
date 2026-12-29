@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { PaceLines } from '@/components/goal/PaceLines'
+import { Item } from '@/components/settings/Item'
 import { Fold, Row, Section } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import type { OwnPaceProblem } from '@/rules/energy/ownPaceProblem'
@@ -31,23 +32,16 @@ export function DailyNumbers({ draft, problem, hasPace }: DailyNumbersProps): Re
   const sum = macroKcal(numbers)
   const notes = plan.saved ? [] : goalNotes(plan, state, app)
   return (
-    <>
-      <Section title={t('you.plan.numbers')}>
-        {MAIN_TARGETS.map((field) => (
-          <DailyNumber key={field} field={field} draft={draft} reasons={reasons} />
-        ))}
-        {Math.abs(sum - energy) >= ROUNDING && (
-          <Row title={t('you.plan.sum')} value={<span className="num">{fmt.energy(sum)}</span>} />
-        )}
-        {!hasPace && <PaceLines way={wayOf(plan)} problem={problem} today={state.today} />}
-        {notes.map((note) => (
-          <div key={note} className="lrow">
-            <span className="lrow-m small muted">{note}</span>
-          </div>
-        ))}
-      </Section>
-      <div id="more" className="mb-7">
-        <Fold title={t('you.plan.more')}>
+    <Section title={t('you.plan.numbers')}>
+      {MAIN_TARGETS.map((field) => (
+        <DailyNumber key={field} field={field} draft={draft} reasons={reasons} />
+      ))}
+      {Math.abs(sum - energy) >= ROUNDING && (
+        <Row title={t('you.plan.sum')} value={<span className="num">{fmt.energy(sum)}</span>} />
+      )}
+      {!hasPace && <PaceLines way={wayOf(plan)} problem={problem} today={state.today} />}
+      <Item id="more">
+        <Fold isInCard title={t('you.plan.more')}>
           {MORE_TARGETS.map((field) => (
             <TargetRow
               key={field}
@@ -57,7 +51,12 @@ export function DailyNumbers({ draft, problem, hasPace }: DailyNumbersProps): Re
             />
           ))}
         </Fold>
-      </div>
-    </>
+      </Item>
+      {notes.map((note) => (
+        <div key={note} className="lrow">
+          <span className="lrow-m small muted">{note}</span>
+        </div>
+      ))}
+    </Section>
   )
 }

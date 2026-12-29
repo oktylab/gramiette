@@ -21,6 +21,8 @@ interface SelectRowProps<T> {
   value: T
   options: Option<T>[]
   onChange: (value: T) => void
+  /** what stands there while nothing is chosen */
+  none?: string
   sheetTitle?: string
   /** gives a long list a search */
   searchPlaceholder?: string
@@ -32,6 +34,7 @@ export function SelectRow<T extends string | number>({
   value,
   options,
   onChange,
+  none,
   sheetTitle = typeof title === 'string' ? title : undefined,
   searchPlaceholder,
 }: SelectRowProps<T>): ReactElement {
@@ -47,7 +50,7 @@ export function SelectRow<T extends string | number>({
       {chosen.label}
     </span>
   ) : (
-    (chosen?.label ?? String(value))
+    (chosen?.label ?? none ?? String(value))
   )
   const open = (): void => {
     setQuery('')

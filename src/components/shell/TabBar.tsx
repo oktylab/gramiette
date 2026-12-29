@@ -8,7 +8,8 @@ import { addFood } from '@/page/app/add/addFood'
 import { useAddFood } from '@/page/app/add/useAddFood'
 import { useApp } from '@/page/app/useApp'
 import { toRoot } from '@/page/gestures/pages/goBack'
-import { isTask, tabOf } from '@/page/gestures/pages/tabs'
+import { pageHistory } from '@/page/gestures/pages/PageHistory'
+import { isRoot, isTask, tabOf } from '@/page/gestures/pages/tabs'
 import { AddButton } from './AddButton'
 import { RunningPill } from './RunningPill'
 import { useTyping } from './useTyping'
@@ -26,7 +27,9 @@ export function TabBar(): ReactElement {
   const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null)
   if (tapped && tapped.from !== path) setTapped(null)
   const isAdding = useAddFood() !== null
-  const lit = isAdding || isTask(path) ? -1 : TABS.findIndex(({ href }) => href === (tapped?.href ?? tabOf(path)))
+  // a page that several places lead to belongs to the one somebody came from
+  const home = isRoot(path) ? path : (pageHistory.rootBehind() ?? tabOf(path))
+  const lit = isAdding || isTask(path) ? -1 : TABS.findIndex(({ href }) => href === (tapped?.href ?? home))
 
   function open(event: MouseEvent, href: string): void {
     addFood.close()

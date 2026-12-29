@@ -44,7 +44,11 @@ export function DailyNumber({ field, draft, reasons }: DailyNumberProps): ReactE
       {isOpen && (
         <NumberSheet
           title={title}
-          why={automatic === undefined ? why : t('you.plan.auto.why', { v: text(automatic), why: why ?? '' }).trim()}
+          why={
+            automatic === undefined || !isTyped
+              ? why
+              : t('you.plan.auto.why', { v: text(automatic), why: why ?? '' }).trim()
+          }
           spec={specOf(field, fmt)}
           value={isTyped ? (value ?? null) : null}
           automatic={automatic}

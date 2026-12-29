@@ -31,7 +31,8 @@ export function StepSheet({
       <div className="grid gap-3 pb-5 leading-relaxed text-label-2">
         {formula && (
           <p className="num text-label">
-            {formula} <b className="font-semibold whitespace-nowrap">{`${isFood(id) ? '≈' : '='} ${value}`}</b>
+            {formula}{' '}
+            <b className="font-semibold whitespace-nowrap">{`${isFood(id) || id === 'held' ? '≈' : '='} ${value}`}</b>
           </p>
         )}
         {info && <p>{info}</p>}

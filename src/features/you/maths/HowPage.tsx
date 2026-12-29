@@ -7,6 +7,7 @@ import { useEnergyToday } from '@/features/you/useEnergyToday'
 import { toast, undoAction } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { targetBody } from '@/rules/energy/targetBody'
+import { NoFacts } from '@/features/you/NoFacts'
 import { HowSum } from './HowSum'
 import { MathsRow } from './MathsRow'
 import { useMathsSettings } from './useMathsSettings'
@@ -28,6 +29,7 @@ export function HowPage(): ReactElement {
     <SettingsPage id="how">
       {!data && <Skeleton height={330} gap={28} />}
       {data?.ready && body && <HowSum state={data} body={body} />}
+      {data && !body && <NoFacts />}
       <Section>
         <MathsRow id="checkInEvery" />
       </Section>

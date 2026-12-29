@@ -57,17 +57,20 @@ export const SETTINGS_INDEX: FoundSetting[] = [
     ['restingKcal', 'you.restingKcal', 'bmr rmr metabolism métabolisme'],
     ['life', 'you.life', 'pregnant breastfeeding nursing enceinte allaitement'],
   ]),
-  ...pageWith('meals', 'breakfast lunch dinner snacks start hour petit déjeuner dîner collation début heure'),
+  ...pageWith(
+    'meals',
+    'breakfast lunch dinner snacks start hour reminder petit déjeuner dîner collation début heure rappel',
+  ),
   ...pageWith('notifications', 'notifications alerts alarm push alertes', [
     ['weigh', 'you.remind.weigh', 'scale weight balance poids'],
     ['water', 'you.remind.water', 'drink hydration boire'],
-    ['meals', 'you.remind.meals', 'breakfast lunch dinner petit déjeuner dîner'],
   ]),
-  ...pageWith('activity', 'gps location walk run route map position marche course trajet carte', [
+  ...pageWith('activity', 'activity gps location walk run route map activité position marche course trajet carte', [
     ['speaks', 'you.activity.speaks', 'voice speak audio voix parler'],
     ['screen', 'you.activity.screen', 'awake sleep veille'],
     ['intervals', 'you.activity.intervals', 'interval training fractionné'],
   ]),
+  { href: '/library', key: 'you.library', also: 'library recipes products mine bibliothèque produits' },
   ...pageWith('general', 'appearance design style look apparence affichage', [
     ['theme', 'you.theme', 'dark mode light night mode sombre clair nuit'],
     ['accent', 'you.accent', 'colour color couleur'],
@@ -84,7 +87,7 @@ export const SETTINGS_INDEX: FoundSetting[] = [
       'first day monday sunday saturday calendar premier jour lundi dimanche samedi calendrier',
     ],
   ]),
-  ...pageWith('food', 'search recherche', [
+  ...pageWith('food', 'databases aliments', [
     ['glassSmall', 'you.set.glassSmall', 'water drink cup size eau boisson taille'],
     ['glassLarge', 'you.set.glassLarge', 'water drink cup bottle size eau boisson bouteille taille'],
     ['country', 'you.country', 'open food facts search recherche pays country'],

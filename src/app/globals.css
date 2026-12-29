@@ -55,10 +55,13 @@
   --sep-op: rgba(255, 255, 255, 0.09);
   --glass: rgba(28, 28, 30, 0.88);
   --shade: rgba(0, 0, 0, 0.55);
+  --shade-deep: rgba(0, 0, 0, 0.7);
+  --shadow-up: 0 -6px 40px rgba(0, 0, 0, 0.7);
   --shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
   --btn: #1e1e20;
   /* a sheet, what lies on it, and the pill that slides between some to choose from */
   --sheet: var(--bg-el);
+  --sheet-up: #161618;
   --on-sheet: var(--surface-2);
   --thumb: var(--surface-3);
   --thumb-shadow: none;
@@ -127,9 +130,12 @@
   --sep-op: rgba(0, 0, 0, 0.08);
   --glass: rgba(255, 255, 255, 0.9);
   --shade: rgba(0, 0, 0, 0.32);
+  --shade-deep: rgba(0, 0, 0, 0.36);
+  --shadow-up: 0 -6px 36px rgba(0, 0, 0, 0.2);
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
   --btn: #e4e4e7;
   --sheet: var(--bg);
+  --sheet-up: var(--bg);
   --on-sheet: var(--surface);
   --thumb: var(--bg-el);
   --thumb-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
@@ -164,9 +170,12 @@
     --sep-op: rgba(0, 0, 0, 0.08);
     --glass: rgba(255, 255, 255, 0.9);
     --shade: rgba(0, 0, 0, 0.32);
+    --shade-deep: rgba(0, 0, 0, 0.36);
+    --shadow-up: 0 -6px 36px rgba(0, 0, 0, 0.2);
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
     --btn: #e4e4e7;
     --sheet: var(--bg);
+    --sheet-up: var(--bg);
     --on-sheet: var(--surface);
     --thumb: var(--bg-el);
     --thumb-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
@@ -507,12 +516,13 @@ body {
   }
 }
 
-/* The head of a page: a large title on the four main screens; a back button, small title and actions elsewhere. There
-   the buttons go below a title whose longest word does not fit beside them when the phone's text is large. */
+/* The head of a page: a large title on the four main screens; a back button, small title and actions elsewhere. The
+   buttons go below a title whose longest word does not fit beside them when the phone's text is large. */
 .hdr {
   position: relative;
   z-index: var(--z-above-search);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
@@ -520,23 +530,17 @@ body {
   margin: 6px 0 18px;
 }
 .hdr.in {
-  flex-wrap: wrap;
   gap: 8px;
 }
 .hdr > .hdr-m {
-  flex: 1;
-  min-width: 0;
-}
-.hdr.in > .hdr-m {
   flex: 1 1 min-content;
+  min-width: 0;
 }
 .hdr .hdr-r {
   flex: none;
   display: flex;
   align-items: center;
   gap: 8px;
-}
-.hdr.in > .hdr-r {
   margin-inline-start: auto;
 }
 .hdr.in .hdr-back {
@@ -580,7 +584,7 @@ body {
 }
 .fsearch.still {
   position: static;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   padding-block: 0;
 }
 .sheet .fsearch {

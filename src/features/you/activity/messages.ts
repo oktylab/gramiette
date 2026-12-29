@@ -1,5 +1,5 @@
 export const youActivity = {
-  'you.activity': ['Activity', 'Activité'],
+  'you.activity': ['Recording', 'Enregistrement'],
   'you.activity.place.on': ['Allowed', 'Autorisée'],
   'you.activity.place.off': ['Not allowed', 'Non autorisée'],
   'you.activity.speaks': ['Say each kilometre', 'Dire chaque kilomètre'],

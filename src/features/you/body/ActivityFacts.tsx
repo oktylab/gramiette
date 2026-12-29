@@ -13,19 +13,22 @@ export function ActivityFacts(): ReactElement {
   const { t, user } = useApp()
   const save = usePrefs()
   const person = useActivityPerson()
+  const canCarry = user.sex !== 'male' || user.lifeStage !== 'none'
   return (
     <Section>
       <EverydayRow person={person} />
       <TrainingRow person={person} />
       <RestingEnergy />
-      <Item id="life">
-        <SelectRow
-          title={t('you.life')}
-          value={user.lifeStage}
-          options={LIFE_STAGES.map((value) => ({ value, label: t(`you.life.${value}`) }))}
-          onChange={(lifeStage) => void save({ lifeStage })}
-        />
-      </Item>
+      {canCarry && (
+        <Item id="life">
+          <SelectRow
+            title={t('you.life')}
+            value={user.lifeStage}
+            options={LIFE_STAGES.map((value) => ({ value, label: t(`you.life.${value}`) }))}
+            onChange={(lifeStage) => void save({ lifeStage })}
+          />
+        </Item>
+      )}
     </Section>
   )
 }

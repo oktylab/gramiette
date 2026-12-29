@@ -2,7 +2,7 @@
 const TAB_ROOTS = ['/', '/activity', '/progress', '/you']
 
 // One task with an end of its own: no bar, and no space kept for it.
-const TASKS = ['/scan', '/contribute', '/welcome']
+const TASKS = ['/scan', '/contribute', '/recipes/new', '/welcome']
 
 // Screens without a tab of their own, by the tab they are opened from.
 const OPENED_FROM: [string, string][] = [
@@ -12,7 +12,6 @@ const OPENED_FROM: [string, string][] = [
   ['/library', '/you'],
   ['/recipes', '/you'],
   ['/contribute', '/you'],
-  ['/checkin', '/progress'],
   ['/nutrients', '/progress'],
   ['/body', '/progress'],
   ['/settings', '/you'],

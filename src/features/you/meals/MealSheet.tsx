@@ -1,61 +1,58 @@
-import { type FormEvent, type ReactElement, useState } from 'react'
-import { Menu, Row, Sheet, TextField, TimePill } from '@/components/ui'
+import { type ReactElement, useState } from 'react'
+import { Menu, Sheet, SheetFoot, TextField } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
 import { useApp } from '@/page/app/useApp'
-import { mealStarts } from '@/rules/meals/mealTimes'
-import type { MealSlot } from './mealSlots'
-import { useMeal } from './useMeal'
+import type { MealDraft } from './mealDraft'
+import { MealTimes } from './MealTimes'
+import { useMeals } from './useMeals'
 
-export function MealSheet({ meal, onClose }: { meal: MealSlot; onClose: () => void }): ReactElement {
+interface MealSheetProps {
+  meal: MealDraft
+  onClose: () => void
+}
+
+// Its name, its hours and its reminder. What was changed of a meal is kept however the sheet is closed; a new one is there
+// only once it was added.
+export function MealSheet({ meal, onClose }: MealSheetProps): ReactElement {
   const { t, user } = useApp()
-  const [typed, setTyped] = useState(meal.name)
-  const { rename, setStart, move, remove } = useMeal(meal)
   const { mealSlots } = user.settings
+  const { keep, move, remove } = useMeals()
+  const [draft, setDraft] = useState(meal)
   const at = mealSlots.findIndex(({ id }) => id === meal.id)
-  // an empty name is not taken over
-  const name = typed.trim() || meal.name
-
-  function close(event?: FormEvent): void {
-    event?.preventDefault()
-    if (name !== meal.name) rename(name)
+  const isNew = at < 0
+  function done(): void {
+    if (draft !== meal) keep(draft)
     onClose()
   }
-
   function takeOut(): void {
     onClose()
-    void remove()
+    void remove(meal)
   }
-
-  const menu = mealSlots.length > 1 && (
+  const menu = !isNew && mealSlots.length > 1 && (
     <Menu
       label={t('common.more')}
       items={[
-        at > 0 && { label: t('you.meals.up'), icon: 'arrowUp', onClick: () => move(-1, name) },
-        at < mealSlots.length - 1 && { label: t('you.meals.down'), icon: 'arrowDown', onClick: () => move(1, name) },
+        at > 0 && { label: t('you.meals.up'), icon: 'arrowUp', onClick: () => move(draft, -1) },
+        at < mealSlots.length - 1 && {
+          label: t('you.meals.down'),
+          icon: 'arrowDown',
+          onClick: () => move(draft, 1),
+        },
         { label: t('you.meals.remove'), icon: 'trash', danger: true, onClick: takeOut },
       ]}
     />
   )
   return (
-    <Sheet open onClose={() => close()} title={t('you.meals.list')} action={menu}>
-      <form onSubmit={close}>
-        <TextField label={t('you.name')} value={typed} maxLength={LETTERS.mealSlot} onChange={setTyped} />
-        <div className="sect-b mt-3">
-          <Row title={t('you.meals.from')}>
-            <TimePill
-              value={mealStarts(user.settings)[meal.id] ?? ''}
-              none={t('you.meals.never')}
-              label={t('you.meals.from')}
-              onChange={setStart}
-            />
-          </Row>
-        </div>
-        <div className="sheet-foot">
-          <button type="submit" className="btn primary" disabled={!typed.trim()}>
-            {t('you.done')}
-          </button>
-        </div>
-      </form>
+    <Sheet open onClose={isNew ? onClose : done} title={t(isNew ? 'you.meals.add' : 'you.meals.list')} action={menu}>
+      <TextField
+        label={t('you.name')}
+        value={draft.name}
+        maxLength={LETTERS.mealSlot}
+        autoFocus={isNew}
+        onChange={(name) => setDraft({ ...draft, name })}
+      />
+      <MealTimes draft={draft} onChange={setDraft} />
+      <SheetFoot label={t(isNew ? 'you.meals.add' : 'you.done')} isOff={!draft.name.trim()} onGo={done} />
     </Sheet>
   )
 }

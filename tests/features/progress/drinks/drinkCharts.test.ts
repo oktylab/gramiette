@@ -7,10 +7,10 @@ import { historyDay } from '../../../plugins/builders/historyDays'
 describe('drinkCharts, the drinks of the days', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('are always the same three, also before anything is logged', () => {
-    const three = ['water', 'caffeine', 'alcohol']
-    expect(drinkCharts([historyDay({ logged: false })], 'metric').map(({ id }) => id)).toEqual(three)
-    expect(drinkCharts([historyDay({ water: 500 })], 'metric').map(({ id }) => id)).toEqual(three)
+  it('are only those that somebody drank of', () => {
+    expect(drinkCharts([historyDay({ logged: false }), historyDay()], 'metric')).toEqual([])
+    const days = [historyDay({ water: 500 }), historyDay({ food: { alcohol: 12 } })]
+    expect(drinkCharts(days, 'metric').map(({ id }) => id)).toEqual(['water', 'alcohol'])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -51,6 +51,6 @@ describe('drinkCharts, the drinks of the days', () => {
       historyDay({ food: {} }),
       historyDay({ logged: false, food: {} }),
     ]
-    expect(drinkCharts(days, 'metric')[1]?.days.map((day) => day.value)).toEqual([80, 0, null])
+    expect(drinkCharts(days, 'metric')[0]?.days.map((day) => day.value)).toEqual([80, 0, null])
   })
 })

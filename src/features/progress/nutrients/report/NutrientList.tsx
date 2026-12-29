@@ -6,14 +6,21 @@ import { NutrientRow } from './NutrientRow'
 export interface NutrientListProps {
   items: NutrientItem[]
   isWide: boolean
+  /** under each name the foods that bring it */
+  withFoods?: boolean
   onPick: (code: DriCode) => void
 }
 
-export function NutrientList({ items, isWide, onPick }: NutrientListProps): ReactElement {
+export function NutrientList({ items, isWide, withFoods, onPick }: NutrientListProps): ReactElement {
   return (
     <div className="nlist">
       {items.map((item) => (
-        <NutrientRow key={item.code} item={item} onPick={isWide ? () => onPick(item.code) : undefined} />
+        <NutrientRow
+          key={item.code}
+          item={item}
+          withFoods={withFoods}
+          onPick={isWide ? () => onPick(item.code) : undefined}
+        />
       ))}
     </div>
   )

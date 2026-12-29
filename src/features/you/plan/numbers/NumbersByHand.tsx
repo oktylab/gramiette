@@ -1,8 +1,8 @@
-import Link from 'next/link'
 import { type ReactElement, useState } from 'react'
-import { Empty, FormFoot, Section } from '@/components/ui'
+import { FormFoot, Section } from '@/components/ui'
 import { targets } from '@/contracts/targets'
 import type { MacroTargets } from '@/domain/targets'
+import { NoFacts } from '@/features/you/NoFacts'
 import { ask } from '@/page/api/ask'
 import { useChange } from '@/page/api/useChange'
 import { useSave } from '@/page/api/useSave'
@@ -26,15 +26,7 @@ export function NumbersByHand({ base }: { base: MacroTargets }): ReactElement {
     })
   return (
     <>
-      <Empty
-        icon="target"
-        title={t('you.goal.facts')}
-        action={
-          <Link href="/welcome?from=settings" className="btn primary">
-            {t('you.goal.setup')}
-          </Link>
-        }
-      />
+      <NoFacts />
       <Section title={t('you.plan.numbers')}>
         {[...MAIN_TARGETS, ...MORE_TARGETS].map((field) => (
           <TargetRow

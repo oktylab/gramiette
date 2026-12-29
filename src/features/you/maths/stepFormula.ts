@@ -5,6 +5,7 @@ import { KCAL_PER_G } from '@/domain/macros'
 import type { T } from '@/i18n'
 import type { Fmt } from '@/page/format/format'
 import { kcalPerKg } from '@/rules/energy/burn'
+import { eatNow } from './eatNow'
 import type { StepId } from './steps'
 
 interface Asked {
@@ -31,6 +32,7 @@ const FORMULA: Record<Kind, (asked: Asked) => string | null> = {
       : `${fmt.num(burn.resting.kcal, 0)} × ${fmt.num(cfg.palTraining, 2)} × ${trainingDays}`,
   follow: ({ cfg, t, fmt }) => t('you.how.follow.formula', { pct: fmt.num(cfg.intakeFollow * 100, 0) }),
   pace,
+  held,
   protein: ({ ruled, fmt }) => {
     const { perKg, kg, extra } = ruled.reasons.protein
     return `${fmt.num(perKg, 2)} g × ${fmt.num(kg, 1)} kg${extra ? ` + ${extra} g` : ''}`
@@ -84,4 +86,14 @@ function pace({ state: { advice, body }, cfg, t, fmt }: Asked): string | null {
   const inKg = kcalPerKg(body.fatKg, kgPerWeek > 0, cfg)
   const share = fmt.num(1 - cfg.intakeFollow, 2)
   return `${fmt.num(Math.abs(kgPerWeek), 2)} kg × ${fmt.num(inKg, 0)} ${t('you.how.perKg')} ÷ ${DAYS_A_WEEK} ÷ ${share}`
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The part of the way that waits for the next check-in.
+function held({ state, fmt }: Asked): string | null {
+  const { from } = eatNow(state)
+  if (from === null) return null
+  const { trust, plan } = state.advice
+  return `${fmt.num((1 - trust) * 100, 0)} % × (${fmt.num(from, 0)} − ${fmt.num(plan.kcal, 0)})`
 }

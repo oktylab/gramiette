@@ -32,6 +32,9 @@ export const library = {
   'library.keepSize': ['Keep this size', 'Garder cette taille'],
 
   // writing a recipe
+  'library.missing.name': ['Add a name', 'Ajoute un nom'],
+  'library.missing.servings': ['Add the portions', 'Ajoute les portions'],
+  'library.missing.lines': ['Add an ingredient', 'Ajoute un ingrédient'],
   'library.recipe.new': ['New recipe', 'Nouvelle recette'],
   'library.recipe.edit': ['Edit recipe', 'Modifier la recette'],
   'library.name': ['Name', 'Nom'],

@@ -9,18 +9,15 @@ interface KindRowProps {
   kind: MeasureKind
   measured: Measurements
   onPick: () => void
-  /** where nothing was measured yet */
-  onMeasure: () => void
 }
 
-export function KindRow({ kind, measured, onPick, onMeasure }: KindRowProps): ReactElement {
+export function KindRow({ kind, measured, onPick }: KindRowProps): ReactElement | null {
   const { t, fmt, user } = useApp()
   const last = measured.latest(kind)
-  const title = t(`progress.kind.${kind}`)
-  if (!last) return <Row title={title} value={t('progress.kind.none')} onClick={onMeasure} />
+  if (!last) return null
   return (
     <Row
-      title={title}
+      title={t(`progress.kind.${kind}`)}
       subtitle={changeText(measured.of(kind), measured, t, { fmt, locale: user.locale })}
       value={measured.text(kind, last.value)}
       chevron

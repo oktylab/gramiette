@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { SegRow } from '@/features/you/setting/SegRow'
+import { SegRow } from '@/components/settings/SegRow'
 import { useApp } from '@/page/app/useApp'
 import { useStoredChoice } from '@/page/storage/useStoredChoice'
 import { PERCENTS } from './HoldRange.const'

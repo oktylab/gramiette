@@ -5,6 +5,7 @@ import { FoodSheet } from '@/features/food/sheet/FoodSheet'
 import { AddField } from './AddField'
 import { LastSearches } from './LastSearches'
 import { AddList } from './list/AddList'
+import { OtherLogs } from './other/OtherLogs'
 import { QuickSheet } from './quick/QuickSheet'
 import { useOpened } from './useOpened'
 import { useSearching } from './useSearching'
@@ -17,6 +18,7 @@ export function AddFoods({ at, words }: { at: Where; words: string }): ReactElem
   return (
     <div className="fadd">
       <AddField ref={field} at={at} search={search} isSearching={isSearching} onOpen={begin} onLeave={leave} />
+      {!isSearching && !search.active && <OtherLogs date={at.date} />}
       {isSearching && !search.active ? (
         <LastSearches onSearch={search.setQ} />
       ) : (

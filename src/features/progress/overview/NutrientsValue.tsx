@@ -1,13 +1,12 @@
 'use client'
-import { addDays } from '@/domain/days'
-import { lowText } from '@/features/progress/nutrients/report/lowText'
 import { useNutrients } from '@/features/progress/data/useNutrients'
+import { lowText } from '@/features/progress/nutrients/report/lowText'
+import { useRange } from '@/features/progress/range/useRange'
 import { useApp } from '@/page/app/useApp'
-import { localISO } from '@/page/format/days'
 
 export function NutrientsValue(): string | null {
   const { t } = useApp()
-  const yesterday = addDays(localISO(), -1)
-  const { data } = useNutrients(addDays(yesterday, -6), yesterday)
+  const range = useRange()
+  const { data } = useNutrients(range && range.finished)
   return data ? lowText(data.items, t) : null
 }

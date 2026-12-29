@@ -15,12 +15,14 @@ export interface DrinkChart {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Only what somebody drank of: an empty chart says nothing.
 export function drinkCharts(days: HistoryDay[], unitSystem: 'metric' | 'imperial'): DrinkChart[] {
-  return [
+  const charts: DrinkChart[] = [
     waterChart(days, unitSystem),
     { id: 'caffeine', unit: 'mg', digits: 0, days: days.map((day) => amountOn(day, 'caffeine')) },
     { id: 'alcohol', unit: 'g', digits: 0, days: days.map((day) => amountOn(day, 'alcohol')) },
   ]
+  return charts.filter((chart) => chart.days.some(({ value }) => !!value))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

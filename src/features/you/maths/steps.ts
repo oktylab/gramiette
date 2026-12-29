@@ -6,7 +6,8 @@ export const BURN_STEPS = ['resting', 'activity', 'training', 'learned'] as cons
 export const EAT_STEPS = ['follow', 'pace'] as const
 export const FOOD_STEPS = ['protein', 'fat', 'carbohydrate', 'fibre', 'water'] as const
 
-export type StepId = (typeof BURN_STEPS | typeof EAT_STEPS | typeof FOOD_STEPS)[number]
+// `held` is there only while the target is not the plan yet.
+export type StepId = (typeof BURN_STEPS | typeof EAT_STEPS | typeof FOOD_STEPS)[number] | 'held'
 
 interface Step {
   wiki: WikiSlug
@@ -25,6 +26,7 @@ export const STEPS: Record<StepId, Step> = {
   learned: { wiki: 'how-burn-is-estimated', papers: ['sanghvi2015', 'hallchow2011'], isOurs: true, settings: [] },
   follow: { wiki: 'adaptation-and-plateaus', papers: ['hall2011', 'polidori2016'], isOurs: false, settings: [] },
   pace: { wiki: 'energy-balance', papers: ['hall2008', 'hall2011'], isOurs: false, settings: [] },
+  held: { wiki: 'how-burn-is-estimated', papers: [], isOurs: true, settings: [] },
   protein: {
     wiki: 'protein',
     papers: ['helms2014', 'morton2018', 'refalo2025'],

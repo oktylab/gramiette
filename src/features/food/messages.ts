@@ -1,5 +1,5 @@
 export const food = {
-  'food.search': ['Search foods', 'Chercher un aliment'],
+  'food.search': ['Search foods', 'Chercher'],
   'food.clear': ['Clear', 'Effacer'],
   'food.add': ['Add {name}', 'Ajouter {name}'],
   'food.log': ['Add', 'Ajouter'],
@@ -95,6 +95,9 @@ export const food = {
   'food.weigh.type': ['Type them in', 'Les saisir'],
   'food.weigh.missing': ['Values are missing', 'Valeurs manquantes'],
 
+  'food.other.drink': ['Drink', 'Boisson'],
+  'food.other.weight': ['Weight', 'Poids'],
+  'food.other.activity': ['Activity', 'Activité'],
   'food.drink': ['Drink', 'Boisson'],
   'food.drinkAdded': ['{name}, {ml}', '{name}, {ml}'],
   'food.scan': ['Scan', 'Scanner'],

@@ -35,7 +35,7 @@
 - What you did stands on Today. The plus on that card adds what you did not record, on any day: what it was, when and how
   long. The day, the time and the name of each can be changed afterwards. Your food for the day stays the same: the burn learned from your diary has it in.
 - After four weeks, what you recorded takes the place of the trainings a week you had typed.
-- Spoken kilometres, a screen that stays on and intervals wait under You, Activity, and are off at first.
+- Spoken kilometres, a screen that stays on and intervals wait under You, Recording, and are off at first.
 
 **Today**
 
@@ -44,17 +44,39 @@
 - Days lie side by side as pages. A finger on any card pulls the whole day along, food and activities too, and a day chosen
   in the line comes in from its side.
 - While a finger rolls the line, the page leans a little that way, and goes on from there when it is let go.
-- "Edit this screen" is gone: the cards have one order, and what fits is there for everybody. Showing the calories is a
-  switch under You, General.
-- The plus opens a sheet over the page you are on, and the page stays as it was. A pull, Back or the plus again closes it.
+- "Edit this screen" is gone: the cards have one order. Showing the calories is a switch under You, General.
+- The plus logs everything: food first, and one tap further a drink, your weight or an activity. It opens a sheet over the
+  page you are on, and the page stays as it was. A pull, Back or the plus again closes it.
 - Menus, the buttons on the map, the keys for sums and the note on a chart look like the message with Undo: solid, a soft
   shadow and no line around them.
 - The activity tab opens on activity itself, and not on the last one that was looked at.
 - A page with a map keeps the map in view while it slides away and comes back.
-- Once a food is added you are back on Today, on the day it went to.
+- Once something is added you are back on Today, on the day it went to.
+- Your weight of the day stands on Today, with a plus of its own.
+- A sheet that opens on another one stands out from it: what is behind steps back.
 - What has no value yet says 0, or is not there. No dash stands for it any more, in fields either.
 - The line ends with today: pulled further it comes back, and nothing is planned for a day that has not come yet.
-- Gone: "Same as yesterday", choosing several foods at once, and food for days ahead.
+- Gone: "Fits what is left", which named again what the plus lists first. "Same as yesterday", choosing several foods at
+  once, and food for days ahead are gone too.
+
+**Progress**
+
+- The check-in is a sheet: what you ate and what you burned as two bars, your target under them, and the answer in one tap.
+  It opens from Progress and from Today.
+- One choice of days counts for every page of Progress. Each nutrient has it too, and so has its average.
+- The weight says how far it went, over how long, and when the goal is reached.
+- What is low names two foods that help, from your own food first. Until there are enough full days, one bar says how many
+  are left.
+- Drinks and measurements show what you logged, and nothing that is empty.
+
+**You**
+
+- Three cards: what is yours, how the app behaves, and what there is to read.
+- The math ends at the number you are asked to eat now, with what is held back for later as a step of its own.
+- My plan is three cards: the goal with its pace, every day, and the rest for who wants more.
+- A meal has its name, its hours and its reminder in one sheet.
+- Every row of About me looks and works the same.
+- A tab stays lit while you are on a page you opened from it.
 
 **Library**
 

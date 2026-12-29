@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import type { ReadyEnergy } from '@/contracts/energy'
+import { Item } from '@/components/settings/Item'
 import { FormFoot, leaveField, Row, Section } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { deficitBlock, isMoving, isTooLightToLose } from '@/rules/energy/goal'
@@ -35,14 +36,19 @@ export function PlanForm({ state, body, isTypedRow }: PlanFormProps): ReactEleme
 
   return (
     <>
-      <GoalFields draft={form} heightCm={body.heightCm} block={block} />
-      {hasPace && <GoalPace draft={form} plan={plan} problem={problem} leftKg={leftKg} today={state.today} />}
+      <GoalFields draft={form} heightCm={body.heightCm} block={block}>
+        {hasPace && <GoalPace draft={form} plan={plan} problem={problem} leftKg={leftKg} today={state.today} />}
+      </GoalFields>
       {block && <p className="muted small -mt-4 mb-6">{t(`you.goal.block.${block}.why`)}</p>}
       <DailyNumbers draft={draft} problem={problem} hasPace={hasPace} />
-      <Weekdays energy={state.current?.energy} />
       <Section>
-        <Row title={t('you.how')} chevron href="/settings/how" />
-        <Row title={t('you.history')} chevron href="/settings/history" />
+        <Weekdays energy={state.current?.energy} />
+        <Item>
+          <Row title={t('you.how')} chevron href="/settings/how" />
+        </Item>
+        <Item>
+          <Row title={t('you.history')} chevron href="/settings/history" />
+        </Item>
       </Section>
       {draft.isChanged && (
         <FormFoot>

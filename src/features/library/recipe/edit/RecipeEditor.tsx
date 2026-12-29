@@ -1,6 +1,6 @@
 'use client'
 import { useRouter } from 'next/navigation'
-import { type ReactElement, useMemo } from 'react'
+import { type ReactElement, useMemo, useRef } from 'react'
 import { FormFoot, Header } from '@/components/ui'
 import { type RecipeInput, recipes } from '@/contracts/recipes'
 import { ApiError } from '@/page/api/ApiError'
@@ -11,8 +11,9 @@ import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { goBack } from '@/page/gestures/pages/goBack'
 import { PortionEnergy } from '@/features/library/recipe/view/PortionEnergy'
-import { type Draft, draftInput, isOpen, sumsOf } from './recipeDraft'
+import { type Draft, draftInput, isOpen, missingOf, sumsOf } from './recipeDraft'
 import { RecipeFacts } from '@/features/library/recipe/view/RecipeFacts'
+import { goToMissing } from './goToMissing'
 import { RecipeIngredients } from './RecipeIngredients'
 import { RecipeMore } from './RecipeMore'
 import { useRecipeDraft } from './useRecipeDraft'
@@ -26,10 +27,12 @@ interface RecipeEditorProps {
 export function RecipeEditor({ id, start }: RecipeEditorProps): ReactElement {
   const { t } = useApp()
   const router = useRouter()
+  const form = useRef<HTMLDivElement>(null)
   const { saving, save } = useSave()
   const { draft, change, putLine, removeLine } = useRecipeDraft(start)
   const sums = useMemo(() => sumsOf(draft), [draft])
   const input = draftInput(draft)
+  const missing = missingOf(draft)
   const open = draft.lines.filter(isOpen).length
 
   async function store(body: RecipeInput): Promise<void> {
@@ -61,7 +64,7 @@ export function RecipeEditor({ id, start }: RecipeEditorProps): ReactElement {
         sub={open > 0 && t('library.toCheck', { n: open })}
         back={{ label: t('common.back'), to: '/library' }}
       />
-      <div className="cols even !gap-[var(--gap-sec)]">
+      <div ref={form} className="cols even !gap-[var(--gap-sec)]">
         <RecipeFacts draft={draft} onChange={change} />
         <div className="col !gap-[var(--gap-sec)]">
           <RecipeIngredients recipeId={id} lines={draft.lines} onPut={putLine} onRemove={removeLine} />
@@ -71,11 +74,11 @@ export function RecipeEditor({ id, start }: RecipeEditorProps): ReactElement {
           <PortionEnergy sums={sums} />
           <button
             type="button"
-            className="btn primary"
-            disabled={saving || !input}
-            onClick={() => input && void finish(input)}
+            className={missing ? 'btn' : 'btn primary'}
+            disabled={saving}
+            onClick={() => (input ? void finish(input) : goToMissing(form.current, missing))}
           >
-            {t('common.save')}
+            {t(missing ? `library.missing.${missing}` : 'common.save')}
           </button>
         </FormFoot>
       </div>

@@ -5,7 +5,8 @@ export interface News {
   id: string
   icon: string
   text: string
-  href: string
+  /** where it is answered; the check-in opens over the page instead */
+  href: string | null
 }
 
 export interface Facts {
@@ -26,7 +27,7 @@ export function newsOf({ today, backup, isCheckInDue }: Facts, t: T): News[] {
       id: `checkin:${today}`,
       icon: 'calendarCheck',
       text: t('today.status.checkin'),
-      href: '/settings/plan',
+      href: null,
     })
   }
   return news

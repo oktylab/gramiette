@@ -1,9 +1,10 @@
 import { useRouter } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
-import { Menu, Segmented, Sheet, SheetFoot, Stepper } from '@/components/ui'
+import { Menu, Sheet, SheetFoot, Stepper } from '@/components/ui'
 import { wikiPage } from '@/components/wiki/page'
 import type { AutoSpec, NumberSpec } from '@/config/settings/define'
 import { useApp } from '@/page/app/useApp'
+import { AutoOrOwn } from './AutoOrOwn'
 import { shown, stored } from './registry'
 import { useNumberText } from './useNumberText'
 
@@ -49,17 +50,12 @@ export function NumberSheet({ title, why, spec, value, automatic, onDone }: Numb
     <Sheet open onClose={done} title={title} action={menu}>
       {why && <p className="mb-4 text-label-2">{why}</p>}
       {spec.kind === 'auto' && (
-        <div className="mb-3">
-          <Segmented
-            label={title}
-            value={isOwn ? 'own' : 'auto'}
-            onChange={(choice) => setDraft(choice === 'own' ? stored(spec, shown(spec, start)) : null)}
-            options={[
-              { value: 'auto', label: t('you.set.auto') },
-              { value: 'own', label: t('you.set.own') },
-            ]}
-          />
-        </div>
+        <AutoOrOwn
+          title={title}
+          isOwn={isOwn}
+          automatic={automatic === undefined ? null : text(spec, automatic)}
+          onOwn={(own) => setDraft(own ? stored(spec, shown(spec, start)) : null)}
+        />
       )}
       {isOwn && (
         <Stepper

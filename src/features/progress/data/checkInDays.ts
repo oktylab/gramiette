@@ -13,7 +13,7 @@ export function isAnsweredToday(energy: EnergyState): boolean {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Null when check-ins are switched off, today or earlier when it is time.
-export function nextCheckIn(energy: EnergyState, user: User): string | null {
+export function nextCheckIn(energy: EnergyState, user: Pick<User, 'settings'>): string | null {
   const { checkInEvery } = energyConfig(user.settings.energyModel)
   if (!checkInEvery) return null
   const from = energy.last?.date ?? energy.goal?.startedOn
