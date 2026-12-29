@@ -4,6 +4,7 @@ import { ask, invalidate } from '@/page/api/ask'
 import { type Saving, useSave } from '@/page/api/useSave'
 import { localISO } from '@/page/format/days'
 import { haptic } from '@/page/native/haptics'
+import { askForPlace } from '@/page/recording/askForPlace'
 import { recorder } from '@/page/recording/Recorder'
 import { useNotice } from './useNotice'
 
@@ -18,9 +19,8 @@ export function useStart(): Start {
 
   function start(kind: ActivityKind): void {
     void save(async () => {
-      // the phone asks by itself; refused, the time is counted all the same
-      if (isRoute(kind) && (await recorder.places.allowed().catch(() => 'no')) === 'unasked')
-        await recorder.places.ask()
+      // refused, the time is counted all the same
+      if (isRoute(kind)) await askForPlace().catch(() => null)
       const at = new Date().toISOString()
       const { item } = await ask(activities.start, { body: { kind, date: localISO(), at } })
       haptic('on')

@@ -85,7 +85,7 @@ Portion is not a medical device and gives no medical advice.
 ## Privacy
 
 The app contacts the internet for food you search, scan or open and the pictures of products in your lists and on Today
-(Open Food Facts, whose search you can switch off), and for the map under a route (OpenFreeMap and Mapterhorn).
+(Open Food Facts, whose search you can switch off), and for the maps you download and the view of the world from far away (OpenFreeMap and Mapterhorn).
 [The privacy page](docs/privacy.md) lists each case and what is sent.
 
 ## Build it

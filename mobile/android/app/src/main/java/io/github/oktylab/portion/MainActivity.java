@@ -58,6 +58,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         keepLaunchScreen();
         registerPlugin(ScanPlugin.class);
+        registerPlugin(DownloadPlugin.class);
         registerPlugin(FilesPlugin.class);
         registerPlugin(HealthPlugin.class);
         registerPlugin(WidgetPlugin.class);

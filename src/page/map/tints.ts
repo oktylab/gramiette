@@ -1,4 +1,4 @@
-import type { Point } from './outline'
+import { type Point, WALL } from './building/outline'
 
 // So many colours a house can have, one after the other around the circle of hues.
 export const TINTS = 12
@@ -6,13 +6,23 @@ export const TINTS = 12
 const NEAR_M = 9
 // Metres that a square of the search is wide.
 const SQUARE_M = 40
-// Neighbours are this many colours apart, or as far as there is one left.
+// More squares than any column has.
+const ROW = 65_536
+// Neighbours are so many colours apart, or as far as there is one left.
 const APART = [3, 2, 1]
+// For each of those, and each colour, the ones that are closer to it: one bit for each colour.
+const CLOSER = APART.map((apart) =>
+  Array.from({ length: TINTS }, (_, tint) =>
+    Array.from({ length: 2 * apart - 1 }, (_step, i) => 1 << ((tint + TINTS + i + 1 - apart) % TINTS)).reduce(
+      (all, bit) => all | bit,
+    ),
+  ),
+)
 // Two tiles draw the two halves of a house on their line, and tell it by where it crosses, to so many metres.
 const SAME_M = 8
 
 export interface Placed {
-  rings: Point[][]
+  rings: number[][]
   middle: Point
 }
 
@@ -28,54 +38,57 @@ interface Box {
 // A colour for each house, by chance but always the same one, and never that of a neighbour.
 export function tintsOf(houses: Placed[], across: number): number[] {
   const boxes = houses.map(({ rings }) => boxOf(rings[0] ?? []))
-  const tints: (number | null)[] = houses.map(({ rings }) => crossing(rings[0] ?? [], across))
-  const squares = new Map<string, number[]>()
+  const tints = houses.map(({ rings }) => crossing(rings[0] ?? [], across))
+  const squares = new Map<number, number[]>()
   for (const [i, box] of boxes.entries())
-    for (const key of squaresOf(box, 0)) squares.set(key, [...(squares.get(key) ?? []), i])
+    eachSquare(box, 0, (key) => {
+      const square = squares.get(key)
+      if (square) square.push(i)
+      else squares.set(key, [i])
+    })
 
   for (const [i, box] of boxes.entries()) {
     if (tints[i] !== null) continue
-    const near = new Set(squaresOf(box, NEAR_M).flatMap((key) => squares.get(key) ?? []))
-    const taken = [...near].flatMap((other) => {
-      const [tint, there] = [tints[other], boxes[other]]
-      return typeof tint === 'number' && there && isNear(box, there) ? [tint] : []
+    const middle = houses[i]?.middle
+    const near: number[] = []
+    eachSquare(box, NEAR_M, (key) => {
+      for (const other of squares.get(key) ?? []) {
+        const [tint, there] = [tints[other], boxes[other]]
+        if (typeof tint === 'number' && there && isNear(box, there)) near.push(tint)
+      }
     })
-    tints[i] = freeOf(taken, chanceOf(houses[i]?.middle ?? { x: i, y: i }))
+    tints[i] = freeOf(near, middle ? chanceOf(middle.x, middle.y) : 0)
   }
   return tints.map((tint) => tint ?? 0)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function freeOf(taken: number[], first: number): number {
-  const all = Array.from({ length: TINTS }, (_, i) => (first + i * 5) % TINTS)
-  for (const apart of APART) {
-    const free = all.find((tint) => taken.every((other) => between(tint, other) >= apart))
-    if (free !== undefined) return free
+function freeOf(near: number[], first: number): number {
+  for (const closer of CLOSER) {
+    let taken = 0
+    for (const tint of near) taken |= closer[tint] ?? 0
+    for (let i = 0; i < TINTS; i++) {
+      const tint = (first + i * 5) % TINTS
+      if (!(taken & (1 << tint))) return tint
+    }
   }
   return first
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// How far two colours are from each other around the circle.
-function between(one: number, other: number): number {
-  const steps = Math.abs(one - other)
-  return Math.min(steps, TINTS - steps)
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The colour of a house on the line between two tiles, null for every other one.
-function crossing(ring: Point[], across: number): number | null {
-  for (const [i, to] of ring.entries()) {
-    const from = ring.at(i - 1) ?? to
-    for (const line of [0, across]) {
-      if (from.x < line !== to.x < line)
-        return chanceOf({ x: 0, y: from.y + ((to.y - from.y) * (line - from.x)) / (to.x - from.x) })
-      if (from.y < line !== to.y < line)
-        return chanceOf({ x: from.x + ((to.x - from.x) * (line - from.y)) / (to.y - from.y), y: 0 })
+function crossing(ring: number[], across: number): number | null {
+  let [x, y] = [ring[ring.length - WALL] ?? 0, ring[ring.length - WALL + 1] ?? 0]
+  for (let i = 0; i < ring.length; i += WALL) {
+    const [toX, toY] = [ring[i] ?? 0, ring[i + 1] ?? 0]
+    for (let line = 0; line <= across; line += across) {
+      if (x < line !== toX < line) return chanceOf(0, y + ((toY - y) * (line - x)) / (toX - x))
+      if (y < line !== toY < line) return chanceOf(x + ((toX - x) * (line - y)) / (toY - y), 0)
     }
+    x = toX
+    y = toY
   }
   return null
 }
@@ -83,7 +96,7 @@ function crossing(ring: Point[], across: number): number | null {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The same number for the same place.
-function chanceOf({ x, y }: Point): number {
+function chanceOf(x: number, y: number): number {
   const mixed =
     Math.imul(Math.round(x / SAME_M) + 7919, 0x9e3779b1) ^ Math.imul(Math.round(y / SAME_M) + 104729, 0x85ebca6b)
   return ((mixed ^ (mixed >>> 15)) >>> 0) % TINTS
@@ -91,9 +104,10 @@ function chanceOf({ x, y }: Point): number {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function boxOf(ring: Point[]): Box {
+function boxOf(ring: number[]): Box {
   const box = { west: Infinity, east: -Infinity, north: Infinity, south: -Infinity }
-  for (const { x, y } of ring) {
+  for (let i = 0; i < ring.length; i += WALL) {
+    const [x, y] = [ring[i] ?? 0, ring[i + 1] ?? 0]
     box.west = Math.min(box.west, x)
     box.east = Math.max(box.east, x)
     box.north = Math.min(box.north, y)
@@ -110,10 +124,9 @@ const isNear = (one: Box, other: Box): boolean =>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function squaresOf({ west, east, north, south }: Box, more: number): string[] {
-  const steps = (from: number, to: number): number[] => {
-    const first = Math.floor((from - more) / SQUARE_M)
-    return Array.from({ length: Math.floor((to + more) / SQUARE_M) - first + 1 }, (_, i) => first + i)
-  }
-  return steps(west, east).flatMap((x) => steps(north, south).map((y) => `${x}/${y}`))
+function eachSquare({ west, east, north, south }: Box, more: number, found: (key: number) => void): void {
+  const [top, bottom] = [Math.floor((north - more) / SQUARE_M), Math.floor((south + more) / SQUARE_M)]
+  const right = Math.floor((east + more) / SQUARE_M)
+  for (let x = Math.floor((west - more) / SQUARE_M); x <= right; x++)
+    for (let y = top; y <= bottom; y++) found(x * ROW + y)
 }

@@ -44,9 +44,10 @@ export class BrowserPlaces implements Places {
     const turn = ({ alpha }: DeviceOrientationEvent): void => {
       if (alpha !== null) onNoticed({ heading: (360 - alpha + screen.orientation.angle) % 360 })
     }
+    onNoticed({ isOff: false })
     const watching = navigator.geolocation.watchPosition(
       ({ coords }) => onNoticed({ lat: coords.latitude, lon: coords.longitude, acc: coords.accuracy }),
-      () => undefined,
+      ({ code, PERMISSION_DENIED }) => code === PERMISSION_DENIED && onNoticed({ isOff: true }),
       { enableHighAccuracy: true, maximumAge: 5 * SECOND_MS },
     )
     window.addEventListener('deviceorientationabsolute', turn)
@@ -94,6 +95,8 @@ export class BrowserPlaces implements Places {
 
   // A browser has no page of its own for it that a site could open.
   readonly openSettings = async (): Promise<void> => undefined
+  // Nor can it switch anything on.
+  readonly turnOn = async (): Promise<boolean> => true
 
   private readonly fail = ({ code, PERMISSION_DENIED }: GeolocationPositionError): void => {
     this.isRefused = code === PERMISSION_DENIED

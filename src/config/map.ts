@@ -1,4 +1,4 @@
-// The map of a route: where it comes from, how much of it stays on the phone, and its ink.
+// The map of a route: where it comes from, how much of the view from far stays on the phone, and its ink.
 export const MAP_SOURCES = {
   /** says where the newest tiles are */
   ways: 'https://tiles.openfreemap.org/planet',
@@ -11,12 +11,14 @@ export const MAP_CREDITS = [
   { text: '© OpenStreetMap', href: 'https://www.openstreetmap.org/copyright' },
 ]
 
-// About 200 MB at 40 kB each: a large city with the country around it.
+// The view from far that was seen: about 60 MB. Closer, the map comes from what was downloaded.
 export const MAP_STORE = {
-  name: 'portion-map',
-  tiles: 5000,
+  name: 'portion-map-far',
+  /** what a version before this kept, closer tiles too */
+  before: 'portion-map',
+  tiles: 600,
   /** new ones until the oldest are looked for again */
-  dropped: 500,
+  dropped: 100,
   /** how long the list of the tiles counts as new */
   listMs: 24 * 3_600_000,
 }

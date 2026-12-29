@@ -12,6 +12,7 @@ import { youData } from '@/features/you/data/messages'
 import { youFood } from '@/features/you/food/messages'
 import { youGeneral } from '@/features/you/general/messages'
 import { youHelp } from '@/features/you/help/messages'
+import { youMaps } from '@/features/you/maps/messages'
 import { youMaths } from '@/features/you/maths/messages'
 import { youMeals } from '@/features/you/meals/messages'
 import { you } from '@/features/you/messages'
@@ -36,6 +37,7 @@ export const messages = {
   ...youFood,
   ...youGeneral,
   ...youHelp,
+  ...youMaps,
   ...youMaths,
   ...youMeals,
   ...you,

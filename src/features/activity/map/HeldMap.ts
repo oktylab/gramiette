@@ -1,4 +1,5 @@
-import { type MapView, WayMap } from './WayMap'
+import type { MapNews, MapView } from './mapView'
+import { WayMap } from './WayMap'
 
 // How long the map of a screen that closed waits for the next one.
 const WAITS_MS = 2500
@@ -15,18 +16,18 @@ class HeldMap {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  hold(box: HTMLElement, view: MapView, moved: (isMoved: boolean) => void): WayMap {
+  hold(box: HTMLElement, view: MapView, news: MapNews): WayMap {
     if (this.leaving) clearTimeout(this.leaving)
     this.leaving = null
     if (this.map && this.sheet) {
       box.append(this.sheet)
-      this.map.goOn(view, moved)
+      this.map.goOn(view, news)
       return this.map
     }
     this.sheet = document.createElement('div')
     this.sheet.className = 'act-map'
     box.append(this.sheet)
-    this.map = new WayMap(this.sheet, view, moved)
+    this.map = new WayMap(this.sheet, view, news)
     return this.map
   }
 

@@ -25,7 +25,7 @@ Details per source: [docs/guides/data.md](docs/guides/data.md).
 
 ## Map
 
-Asked for online while a route is on the screen, and named in the corner of the map and in the app under Sources and licences.
+Downloaded once for each place, asked for online only from far away, and named in the corner of the map and in the app under Sources and licences.
 
 | Source | Licence |
 |---|---|

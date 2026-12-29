@@ -10,6 +10,7 @@ import { GeneralPage } from './general/GeneralPage'
 import { HelpPage } from './help/HelpPage'
 import { LicencesPage } from './help/LicencesPage'
 import { HowPage } from './maths/HowPage'
+import { MapsPage } from './maps/MapsPage'
 import { MealsPage } from './meals/MealsPage'
 import { RemindersPage } from './reminders/RemindersPage'
 import { HistoryPage } from './plan/HistoryPage'
@@ -28,6 +29,7 @@ export const SCREENS: Record<PageId, ComponentType> = {
   allergens: AllergensPage,
   sources: SourcesPage,
   data: DataPage,
+  maps: MapsPage,
   help: HelpPage,
   licences: LicencesPage,
 }

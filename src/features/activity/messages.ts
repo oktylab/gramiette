@@ -61,6 +61,19 @@ export const act = {
   'act.map.ink.light': ['Light', 'Clair'],
   'act.map.ink.dark': ['Dark', 'Sombre'],
 
+  // a place whose map is not on the phone
+  'act.area.get': ['Download map', 'Télécharger la carte'],
+  'act.area.getSize': ['Download ~{n} MB', 'Télécharger ~{n} Mo'],
+  'act.area.about': ['~{n} MB', '~{n} Mo'],
+  'act.area.percent': ['Map {n}%', 'Carte {n} %'],
+  'act.area.stop': ['Stop', 'Arrêter'],
+  'act.area.offline': ['No connection', 'Pas de connexion'],
+  'act.area.going': ['Downloading map', 'Carte en téléchargement'],
+  'act.area.done': ['Map downloaded', 'Carte téléchargée'],
+  'act.area.streets': ['Streets', 'Rues'],
+  'act.area.houses': ['Houses', 'Maisons'],
+  'act.area.hills': ['Hills', 'Relief'],
+
   // while it goes on
   'act.pause': ['Pause', 'Pause'],
   'act.paused': ['Paused', 'En pause'],

@@ -41,7 +41,7 @@ export interface Read {
   isOff: boolean
 }
 
-// One thing the phone noticed: where it is, or which way it points.
+// One thing the phone noticed: where it is, which way it points, or that location is switched off or on.
 export interface Noticed {
   lat?: number
   lon?: number
@@ -51,6 +51,7 @@ export interface Noticed {
   isOld?: boolean
   /** degrees from north */
   heading?: number
+  isOff?: boolean
 }
 
 export type Allowed = 'yes' | 'no' | 'unasked'
@@ -64,6 +65,8 @@ export interface Places {
   watch: (onNoticed: (noticed: Noticed) => void) => () => void
   /** where a refusal can be taken back */
   openSettings: () => Promise<void>
+  /** when location is off, the phone asks to switch it on; answers whether it is on then */
+  turnOn: () => Promise<boolean>
   start: (run: Run) => Promise<void>
   pause: () => Promise<void>
   resume: () => Promise<void>

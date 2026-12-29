@@ -28,6 +28,8 @@ export class PhonePlaces implements Places {
     await callNative(PLUGIN, 'openSettings')
   }
 
+  readonly turnOn = async (): Promise<boolean> => (await callNative<{ isOn: boolean }>(PLUGIN, 'turnOn')).isOn
+
   // With the numbers a way is read by, so that the notice counts as the page does.
   readonly start = async ({ notice, startedAt, id, kind, seconds }: Run): Promise<void> => {
     if (!isRoute(kind)) return

@@ -27,8 +27,141 @@
   min-height: calc(var(--covered) - 95px - var(--sab));
   align-content: start;
 }
+/* floats over a place that is not on the phone, and its edge fills while it is loaded */
+.act-area {
+  /* down past its place and back, as something with weight */
+  --drop: 460ms linear(0, 0.45 22%, 1.12 42%, 1.04 54%, 0.97 68%, 1.01 84%, 1);
+  display: grid;
+  justify-items: center;
+  color: var(--label);
+  font-family: 'Hanken', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.act-area-name {
+  max-width: 220px;
+  margin-bottom: 5px;
+  overflow: hidden;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  text-shadow:
+    0 0 3px var(--bg),
+    0 0 8px var(--bg),
+    0 0 14px var(--bg);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--med);
+}
+.act-area-name.is-known {
+  opacity: 1;
+}
+.act-area-pin {
+  position: relative;
+  width: 46px;
+  height: 55px;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.42));
+  transition: transform var(--drop);
+}
+.act-area-pin > svg:first-child {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.act-area-pin > :last-child {
+  position: absolute;
+  top: 22px;
+  left: 23px;
+  transform: translate(-50%, -50%);
+}
+.act-area-pin > .icn {
+  width: 19px;
+  height: 19px;
+  color: var(--on-acc);
+}
+.act-area-pin > svg:first-child > path {
+  fill: var(--surface-raised);
+}
+.act-area-pin circle {
+  fill: var(--acc);
+}
+.act-area-pin .is {
+  fill: none;
+  stroke-width: 4.5;
+}
+.act-area.is-loading circle:not(.is) {
+  r: 23px;
+  fill: none;
+  stroke: var(--surface-3);
+  stroke-width: 4.5;
+}
+.act-area.is-loading .is {
+  stroke: var(--acc);
+  stroke-linecap: round;
+  stroke-dasharray: var(--share) 1;
+  transition: stroke-dasharray var(--med) linear;
+}
+/* from the tip down to the ground, where it throws a small flat shade */
+.act-area-line {
+  position: relative;
+  width: 1.5px;
+  height: 20px;
+  margin-top: -2px;
+  background: linear-gradient(var(--surface-raised), var(--label) 40%);
+  transform-origin: bottom;
+  transition: transform var(--drop);
+}
+.act-area-line::after {
+  position: absolute;
+  bottom: -2.5px;
+  left: -3.75px;
+  width: 9px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--label);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--label) 16%, transparent);
+  content: '';
+}
+/* the map moves under it */
+.is-going-by .act-area-name {
+  opacity: 0;
+}
+.is-going-by .act-area-pin {
+  transform: translateY(-9px);
+  transition: transform var(--med);
+}
+.is-going-by .act-area-line {
+  transform: scaleY(1.45);
+  transition: transform var(--med);
+}
+.act-layers {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.act-layer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+}
+.act-layer > .bar {
+  grid-column: 1 / -1;
+}
 .act-map canvas:focus-visible {
   outline-offset: -4px;
+}
+/* the map as it was, until the new one is there */
+.act-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.act-cover.is-gone {
+  opacity: 0;
 }
 .act-way {
   position: absolute;
@@ -676,6 +809,15 @@
   right: calc(14px + var(--sar));
   display: grid;
   gap: 10px;
+}
+/* until the phone knows where it is */
+.act-finding > svg {
+  animation: act-finding 1.1s ease-in-out infinite alternate;
+}
+@keyframes act-finding {
+  to {
+    opacity: 0.25;
+  }
 }
 /* the buttons of the map stand under what belongs to the whole page */
 :has(> .act-corner.more) .act-corner:not(.more) {

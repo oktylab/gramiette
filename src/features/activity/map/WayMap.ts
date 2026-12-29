@@ -1,14 +1,21 @@
-import { addProtocol, type LngLatLike, Map as Canvas, type PaddingOptions, setWorkerUrl } from 'maplibre-gl'
-import { HILLS, MAP_SOURCES, MAP_ZOOM } from '@/config/map'
+import { Map as Canvas, type PaddingOptions, setWorkerUrl } from 'maplibre-gl'
+import { MAP_ZOOM } from '@/config/map'
 import { reducedMotion } from '@/page/app/look/LessMotion'
-import { tileStore } from '@/page/map/tileStore'
+import { offlineMaps } from '@/page/map/offline/OfflineMaps'
 import { COPYING } from '@/page/gestures/pages/pageCopy'
 import { whereabouts } from '@/page/recording/Whereabouts'
-import type { Place } from '@/rules/activity/distance'
+import { type AreaMark, AreaMarks } from './area/AreaMarks'
+import { zoomAt } from './area/areaZoom'
+import { noteError } from './area/noteError'
+import { onMapsChange } from './area/onMapsChange'
 import { drawFiner } from './groundSharpness'
 import { HouseLayer } from './houses/HouseLayer'
-import { FIRST_NAME, KEPT, mapStyle } from './mapStyle'
-import { type Drawn, WayDrawing } from './way/WayDrawing'
+import { addKeptTiles } from './keptProtocol'
+import { FIRST_NAME, mapStyle } from './mapStyle'
+import { leanOf, type MapNews, type MapView, pointOf } from './mapView'
+import { firstLook } from './firstLook'
+import { Cover } from './over/Cover'
+import { WayDrawing } from './way/WayDrawing'
 import { boundsOf } from './way/wayLines'
 
 const MOVE_MS = 700
@@ -16,19 +23,10 @@ const PANEL_MS = 380
 const EDGE = 44
 // The map goes to its place again when one of these changed.
 const KEEPS = ['track', 'at', 'is3d'] as const
+// It is drawn in another way when one of these changed.
+const LOOKS = ['theme', 'is3d', 'hasNames'] as const
 // The map follows the dot once it is this many px away: moving for each step would keep it busy all the way.
 const FOLLOWS_PX = 28
-
-// What the map shows, all of it, each time.
-export interface MapView extends Drawn {
-  /** px that something else lies on */
-  covered: { top: number; bottom: number; right: number }
-  /** stays with the dot instead of showing the whole way */
-  isLive: boolean
-  /** houses and hills stand up, and the map leans */
-  is3d: boolean
-  hasNames: boolean
-}
 
 // What a finger did to the map: nothing, turned or leaned it over, or moved it away from the dot.
 type Hand = 'off' | 'turned' | 'away'
@@ -36,56 +34,47 @@ type Hand = 'off' | 'turned' | 'away'
 type Touched = { originalEvent?: Event }
 
 setWorkerUrl('/map/worker.mjs')
-addProtocol(KEPT, async ({ url }) => ({ data: await tileStore.load(url.slice(KEPT.length + 3)) }))
+addKeptTiles()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The map under a way. It gets everything it shows at once and works out what changed.
 export class WayMap {
   private readonly canvas: Canvas
-  private moved: (isMoved: boolean) => void
+  private news: MapNews
+  private marks: AreaMark[] = []
   private view: MapView
-  private tiles: string[] | null = null
   private hand: Hand = 'off'
   private isHeld = false
   private isPlaced = false
+  private readonly cover: Cover
   private readonly drawing: WayDrawing
   private readonly houses: HouseLayer
+  private readonly areas: AreaMarks
   private unfollow: (() => void) | null = null
+  private readonly unlisten: () => void
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // `moved`: somebody moved the map by hand, or it is back.
-  constructor(container: HTMLElement, view: MapView, moved: (isMoved: boolean) => void) {
+  constructor(container: HTMLElement, view: MapView, news: MapNews) {
     this.view = view
-    this.moved = moved
-    const start = view.isLive ? whereabouts.now().place : null
-    this.canvas = new Canvas({
-      container,
-      style: mapStyle(view, null),
-      center: start ? pointOf(start) : [0, 25],
-      zoom: start ? MAP_ZOOM.here : 1,
-      attributionControl: false,
-      pitch: leanOf(view),
-      maxPitch: 70,
-      fadeDuration: 0,
-      // finer than this nobody sees it, and it costs twice the battery
-      pixelRatio: Math.min(2, window.devicePixelRatio),
-      // soft edges on the houses
-      canvasContextAttributes: { antialias: true },
-    })
+    this.news = news
+    this.canvas = new Canvas({ container, ...firstLook(view) })
+    this.cover = new Cover(this.canvas)
     this.drawing = new WayDrawing(this.canvas, view)
     this.houses = new HouseLayer(this.canvas)
-    this.canvas.on('style.load', this.addHouses)
+    this.areas = new AreaMarks(this.canvas, (marks) => {
+      this.marks = marks
+      this.news.marked(marks)
+    })
+    this.canvas.on('style.load', this.addOurs)
+    this.canvas.on('error', noteError)
     this.canvas.on('dragstart', this.drag)
-    this.canvas.on('rotatestart', this.turn)
-    this.canvas.on('pitchstart', this.turn)
-    this.canvas.on('touchstart', this.hold)
-    this.canvas.on('touchend', this.hold)
-    this.canvas.on('touchcancel', this.hold)
+    for (const name of ['rotatestart', 'pitchstart'] as const) this.canvas.on(name, this.turn)
+    for (const name of ['touchstart', 'touchend', 'touchcancel'] as const) this.canvas.on(name, this.hold)
     this.canvas.getCanvas().addEventListener(COPYING, () => this.canvas.redraw())
+    this.unlisten = onMapsChange(this.noteMaps)
     this.listen(view.isLive)
-    void this.loadTiles()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -95,7 +84,7 @@ export class WayMap {
     this.view = view
     this.listen(view.isLive)
     if (view.isLive !== before.isLive) this.setHand('off')
-    if (view.theme !== before.theme || view.is3d !== before.is3d || view.hasNames !== before.hasNames) this.restyle()
+    if (LOOKS.some((key) => view[key] !== before[key])) this.restyle()
     this.drawing.show(view)
     // another line, or the map set another way: what a finger did before is over
     if ((view.track !== before.track && !view.isLive) || view.is3d !== before.is3d) this.setHand('off')
@@ -108,9 +97,10 @@ export class WayMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // On the next screen.
-  goOn(view: MapView, moved: (isMoved: boolean) => void): void {
-    this.moved = moved
-    moved(this.hand !== 'off')
+  goOn(view: MapView, news: MapNews): void {
+    this.news = news
+    news.moved(this.hand !== 'off')
+    news.marked(this.marks)
     this.show(view)
   }
 
@@ -123,15 +113,20 @@ export class WayMap {
 
   // Back to the dot and as near as at first, or to the whole way. North is up again.
   readonly comeBack = (): void => {
+    const { place } = whereabouts.now()
+    const zoom = this.canvas.getZoom()
     this.setHand('off')
-    this.place(MOVE_MS, Math.max(MAP_ZOOM.here, this.canvas.getZoom()))
+    const near = place ? zoomAt(place) : MAP_ZOOM.here
+    this.place(MOVE_MS, place && !offlineMaps.has(place) ? near : Math.max(near, zoom))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   remove(): void {
     this.listen(false)
+    this.unlisten()
     this.drawing.remove()
+    this.areas.remove()
     this.canvas.remove()
   }
 
@@ -174,30 +169,23 @@ export class WayMap {
   private setHand(hand: Hand): void {
     const was = this.hand
     this.hand = hand
-    if ((was === 'off') !== (hand === 'off')) this.moved(hand !== 'off')
+    if ((was === 'off') !== (hand === 'off')) this.news.moved(hand !== 'off')
   }
 
-  private readonly addHouses = (): void => {
+  private readonly addOurs = (): void => {
     const { is3d, hasNames, theme } = this.view
-    const [ways] = this.tiles ?? []
-    if (!is3d || !ways) return
+    const names = hasNames ? FIRST_NAME : undefined
+    this.areas.draw(theme, names)
+    if (!is3d) return
     drawFiner(this.canvas)
     this.houses.theme = theme
-    this.houses.stock.ways = ways
-    for (const layer of [this.houses.shade, this.houses]) this.canvas.addLayer(layer, hasNames ? FIRST_NAME : undefined)
+    for (const layer of [this.houses.shade, this.houses]) this.canvas.addLayer(layer, names)
   }
 
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Without a network and without a known map the way is drawn on plain ground.
-  private async loadTiles(): Promise<void> {
-    try {
-      const { tiles } = tileListOf(await tileStore.newest(MAP_SOURCES.ways))
-      this.tiles = tiles
-      this.restyle()
-    } catch {
-      this.tiles = null
-    }
+  // One is there now, or gone: what could not be drawn is asked for again, and somebody who waited is brought close.
+  private readonly noteMaps = (): void => {
+    this.restyle()
+    if (this.view.isLive && this.hand === 'off') void this.canvas.once('style.load').then(this.comeBack)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -211,7 +199,7 @@ export class WayMap {
     if (isLive) {
       const { place } = whereabouts.now()
       if (!place || this.hand === 'away' || this.isHeld) return
-      const zoom = near ?? (this.isPlaced ? this.canvas.getZoom() : MAP_ZOOM.here)
+      const zoom = near ?? (this.isPlaced ? this.canvas.getZoom() : zoomAt(place))
       this.isPlaced = true
       const turned = isFree && { pitch: leanOf(this.view), bearing: 0 }
       this.canvas.easeTo({ center: pointOf(place), zoom, padding, duration, ...turned })
@@ -227,19 +215,10 @@ export class WayMap {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Behind a picture of how it was.
   private restyle(): void {
-    this.canvas.setStyle(mapStyle(this.view, this.tiles), { diff: false })
+    const { canvas } = this
+    this.cover.hold(() => !!canvas.isStyleLoaded() && canvas.areTilesLoaded())
+    canvas.setStyle(mapStyle(this.view), { diff: false })
   }
-}
-
-const leanOf = ({ is3d }: MapView): number => (is3d ? HILLS.tilt : 0)
-const pointOf = ({ lat, lon }: Place): [number, number] & LngLatLike => [lon, lat]
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function tileListOf(answer: unknown): { tiles: string[] } {
-  const tiles = typeof answer === 'object' && answer && 'tiles' in answer ? answer.tiles : null
-  const known = Array.isArray(tiles) ? tiles.filter((tile) => typeof tile === 'string') : []
-  if (!known.length) throw new Error('the map says no tiles')
-  return { tiles: known }
 }

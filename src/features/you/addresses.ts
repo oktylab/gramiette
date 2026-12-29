@@ -19,6 +19,7 @@ export type PageId =
   | 'allergens'
   | 'sources'
   | 'data'
+  | 'maps'
   | 'help'
   | 'licences'
 
@@ -36,6 +37,7 @@ export const PAGES: Record<PageId, Page> = {
   allergens: { title: 'you.allergens', up: 'food' },
   sources: { title: 'you.sources', up: 'food' },
   data: { title: 'you.data' },
+  maps: { title: 'you.maps', up: 'data' },
   help: { title: 'you.help' },
   licences: { title: 'you.licences', up: 'help' },
 }

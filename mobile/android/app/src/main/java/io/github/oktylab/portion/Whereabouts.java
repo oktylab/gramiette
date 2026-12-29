@@ -23,6 +23,9 @@ import androidx.annotation.NonNull;
 final class Whereabouts implements LocationListener, SensorEventListener {
 
     interface Taker {
+        /** location is switched off on the phone, or on again */
+        void off(boolean isOff);
+
         void place(Location place, boolean isOld);
 
         /** degrees from true north, clockwise */
@@ -57,7 +60,9 @@ final class Whereabouts implements LocationListener, SensorEventListener {
     @SuppressLint("MissingPermission")
     void start() {
         said = Double.NaN;
-        Location last = RoutePlaces.last(context);
+        boolean isOn = RoutePlaces.isOn(context);
+        taker.off(!isOn);
+        Location last = isOn ? RoutePlaces.last(context) : null;
         if (last != null) take(last);
         for (String provider : new String[] { LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER }) {
             if (locations.getAllProviders().contains(provider)) {
@@ -106,13 +111,17 @@ final class Whereabouts implements LocationListener, SensorEventListener {
     @Override
     public void onAccuracyChanged(Sensor sensor, int accuracy) {}
 
-    // Up to Android 10 the phone calls these three, and a listener without them breaks there.
+    @Override
+    public void onProviderEnabled(@NonNull String provider) {
+        taker.off(!RoutePlaces.isOn(context));
+    }
+
+    @Override
+    public void onProviderDisabled(@NonNull String provider) {
+        taker.off(!RoutePlaces.isOn(context));
+    }
+
+    // Up to Android 10 the phone calls it, and a listener without it breaks there.
     @Override
     public void onStatusChanged(String provider, int status, Bundle extras) {}
-
-    @Override
-    public void onProviderEnabled(@NonNull String provider) {}
-
-    @Override
-    public void onProviderDisabled(@NonNull String provider) {}
 }

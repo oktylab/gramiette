@@ -1,8 +1,9 @@
-import { type Block, PARTS } from './blocks'
-import type { Rim } from './outline'
-import { roofAt } from './roof'
-import { shapeOf } from './shape'
-import type { Site } from './site'
+import { type Block, cornersOf } from './building/blocks'
+import type { Site } from './groundHeights'
+import { MeshPile } from './building/MeshPile'
+import { RIM, WALL } from './building/outline'
+import { roofAt } from './building/roof'
+import { isAgain, shapeOf } from './building/shape'
 
 // Metres that a wall goes on below the ground, so that none ends above it where a hill bends under a long house.
 const BELOW_M = 12
@@ -45,117 +46,141 @@ export interface MeshSite extends Site {
   base: number
 }
 
+// The corners above one place of the outline, from below the ground up to the roof.
+interface Row {
+  /** how much of it faces outwards, and how much upwards */
+  out: number
+  up: number
+  isBelow: boolean
+}
+
+// What all corners of one house share.
+interface Built {
+  block: Block
+  edge: number
+  /** its middle as it is written */
+  east: number
+  south: number
+}
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Those that lie in the tile beside are drawn there.
 export function meshOf(blocks: Block[], level: number, site: MeshSite): Mesh {
-  const mesh = new HouseMesh(site)
-  for (const block of blocks) mesh.add(block, level)
-  return mesh.done()
+  const mesh = new HouseMesh(site, level, cornersOf(blocks))
+  for (const block of blocks) if (!block.isBeside) mesh.add(block)
+  return mesh.pile.done()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The whole tile as it looks from far, part by part.
-export function farMeshOf(blocks: Block[], site: MeshSite): Mesh & { parts: Part[] } {
-  const mesh = new HouseMesh(site)
-  const parts = Array.from({ length: PARTS * PARTS }, (_, part) => {
-    const first = mesh.count
-    const here = blocks.filter((block) => block.part === part)
-    for (const block of here) if (!block.isBeside) mesh.add(block, 0)
-    return { part, first, count: mesh.count - first, box: boxOf(here, site) }
+export function farMeshOf(blocks: Block[][], site: MeshSite): Mesh & { parts: Part[] } {
+  const mesh = new HouseMesh(site, 0, cornersOf(blocks.flat()))
+  const parts = blocks.flatMap((here, part): Part[] => {
+    const first = mesh.pile.count
+    for (const block of here) if (!block.isBeside) mesh.add(block)
+    const count = mesh.pile.count - first
+    return count ? [{ part, first, count, box: boxOf(here, site) }] : []
   })
-  return { ...mesh.done(), parts: parts.filter(({ count }) => count) }
+  return { ...mesh.pile.done(), parts }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 class HouseMesh {
+  readonly pile: MeshPile
   private readonly site: MeshSite
-  private readonly numbers: number[] = []
-  private readonly order: number[] = []
-  private block = { middle: [0, 0], tint: 0 }
+  private readonly pieces: number
+  private readonly rows: Row[]
+  // Walls that stand above each other; a roof with a hard edge has corners of its own above them.
+  private readonly walls: number
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  constructor(site: MeshSite) {
-    this.site = site
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  get count(): number {
-    return this.order.length
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  done(): Mesh {
-    return { corners: new Int16Array(this.numbers), order: new Uint32Array(this.order) }
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  add(block: Block, level: number): void {
+  constructor(site: MeshSite, level: number, corners: number) {
     const { pieces, rows } = DETAILS[level] ?? DETAILS[0]
-    const { middle, tint } = block
-    this.block = { middle: [this.placed(middle.x), this.placed(middle.y)], tint }
-    const { rims, order, edge } = shapeOf(block, pieces, this.site.across)
-    this.build(rims, order, { block, edge, rows })
+    this.site = site
+    this.pieces = pieces
+    this.walls = rows + 1
+    const leans = Array.from({ length: rows + 1 }, (_, row) => (rows ? (Math.PI / 2) * (row / rows) : 0))
+    this.rows = [0, ...leans, ...(rows ? [] : [Math.PI / 2])].map((lean, i) => ({
+      out: Math.cos(lean),
+      up: Math.sin(lean),
+      isBelow: i === 0,
+    }))
+    // a sharp corner is two places, a round one all of its pieces
+    this.pile = new MeshPile(WRITTEN.numbers, corners * Math.max(2, pieces + 1) * this.rows.length)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private build(
-    rims: Rim[][],
-    roof: number[],
-    { block, edge, rows }: { block: Block; edge: number; rows: number },
-  ): void {
+  add(block: Block): void {
+    const { pile, rows, walls } = this
+    const { rims, ends, order, edge } = shapeOf(block, this.pieces)
+    const count = rims.length / RIM
+    pile.room(count * rows.length, count * walls * 6 + order.length)
+    const built = { block, edge, east: this.placed(block.middle.x), south: this.placed(block.middle.y) }
     const lids: number[] = []
-    for (const ring of rims) {
-      const columns = ring.map((rim) => {
-        const ground = this.site.groundAt({ x: rim.x / this.site.across, y: rim.y / this.site.across })
-        const top = roofAt(block.roof, block.middle, rim)
-        const column = [this.corner(rim, 0, ground - BELOW_M, ground)]
-        for (let row = 0; row <= rows; row++) {
-          const lean = rows ? (Math.PI / 2) * (row / rows) : 0
-          column.push(this.corner(rim, lean, top - edge * (1 - Math.sin(lean)), ground))
-        }
-        // a roof with a hard edge has corners of its own
-        lids.push(rows ? (column.at(-1) ?? 0) : this.corner(rim, Math.PI / 2, top, ground))
-        return column
-      })
-      for (const [i, from] of columns.entries()) this.wall(from, columns[(i + 1) % columns.length] ?? from)
+    let first = 0
+    for (const end of ends) {
+      this.stand(rims, { first, end }, built, lids)
+      first = end
     }
-    for (const i of roof) this.order.push(lids[i] ?? 0)
+    for (const lid of order) pile.order[pile.count++] = lids[lid] ?? 0
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private wall(from: number[], to: number[]): void {
-    for (let row = 0; row + 1 < from.length; row++) {
-      const [a = 0, d = 0] = from.slice(row, row + 2)
-      const [b = 0, c = 0] = to.slice(row, row + 2)
-      this.order.push(a, b, c, a, c, d)
+  // The walls along one outline. `lids` are the corners that the roof lies on.
+  private stand(rims: number[], { first, end }: { first: number; end: number }, built: Built, lids: number[]): void {
+    const { pile, rows } = this
+    const begin = pile.corner
+    let before = begin
+    for (let rim = first; rim < end; rim++) {
+      const at = pile.corner
+      this.column(rims, rim * RIM, built)
+      // between the two rims of a sharp corner is no wall, and the roof has one corner there
+      if (rim === first || !isAgain(rims, rim)) {
+        lids.push(at + rows.length - 1)
+        if (rim > first) this.wall(before, at)
+      }
+      before = at
     }
+    this.wall(before, begin)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // `lean`: 0 stands on the wall, and a quarter turn on the roof.
-  private corner(rim: Rim, lean: number, height: number, ground: number): number {
-    const back = rim.back * (1 - Math.cos(lean))
-    const [flat, up] = [FACING * Math.cos(lean), FACING * Math.sin(lean)]
-    const { middle, tint } = this.block
-    this.numbers.push(
-      this.placed(rim.x - rim.east * back),
-      this.placed(rim.y - rim.south * back),
-      this.raised(height),
-      this.raised(ground),
-      pair(rim.east * flat, rim.south * flat),
-      pair(up, tint),
-      ...middle,
-    )
-    return this.numbers.length / WRITTEN.numbers - 1
+  // From one column of corners to the next.
+  private wall(from: number, to: number): void {
+    const { pile, walls } = this
+    for (let row = 0; row < walls; row++) pile.quad(from + row, to + row, to + row + 1, from + row + 1)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private column(rims: number[], i: number, { block, edge, east, south }: Built): void {
+    const { site, pile, rows } = this
+    const [x, y, back] = [rims[i] ?? 0, rims[i + 1] ?? 0, rims[i + 4] ?? 0]
+    const [facingEast, facingSouth] = [rims[i + 2] ?? 0, rims[i + 3] ?? 0]
+    const ground = site.groundAt(x / site.across, y / site.across)
+    const top = roofAt(block.roof, block.middle, x, y)
+    const under = this.raised(ground)
+    const [wallX, wallY] = [this.placed(x), this.placed(y)]
+    const { corners } = pile
+    for (const { out, up, isBelow } of rows) {
+      const [less, flat, at] = [back * (1 - out), FACING * out, pile.numbers]
+      corners[at] = less ? this.placed(x - facingEast * less) : wallX
+      corners[at + 1] = less ? this.placed(y - facingSouth * less) : wallY
+      corners[at + 2] = this.raised(isBelow ? ground - BELOW_M : top - edge * (1 - up))
+      corners[at + 3] = under
+      corners[at + 4] = pair(facingEast * flat, facingSouth * flat)
+      corners[at + 5] = pair(FACING * up, block.tint)
+      corners[at + 6] = east
+      corners[at + 7] = south
+      pile.numbers += WRITTEN.numbers
+    }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -181,18 +206,17 @@ export const pair = (low: number, high: number): number =>
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function boxOf(blocks: Block[], { across, groundAt }: Site): Part['box'] {
-  const corners = blocks.flatMap(({ rings }) => rings[0] ?? [])
-  const [x, y] = [corners.map((corner) => corner.x / across), corners.map((corner) => corner.y / across)]
-  const grounds = corners.map((_, i) => groundAt({ x: x[i] ?? 0, y: y[i] ?? 0 }))
-  return {
-    west: least(x),
-    east: most(x),
-    north: least(y),
-    south: most(y),
-    low: least(grounds),
-    high: most(blocks.flatMap(({ roof, middle, rings }) => (rings[0] ?? []).map((at) => roofAt(roof, middle, at)))),
-  }
+  const box = { west: Infinity, east: -Infinity, north: Infinity, south: -Infinity, low: Infinity, high: -Infinity }
+  for (const { rings, roof, middle } of blocks)
+    for (let i = 0; i < (rings[0]?.length ?? 0); i += WALL) {
+      const [cornerX, cornerY] = [rings[0]?.[i] ?? 0, rings[0]?.[i + 1] ?? 0]
+      const [x, y] = [cornerX / across, cornerY / across]
+      box.west = Math.min(box.west, x)
+      box.east = Math.max(box.east, x)
+      box.north = Math.min(box.north, y)
+      box.south = Math.max(box.south, y)
+      box.low = Math.min(box.low, groundAt(x, y))
+      box.high = Math.max(box.high, roofAt(roof, middle, cornerX, cornerY))
+    }
+  return box
 }
-
-const least = (values: number[]): number => values.reduce((one, other) => Math.min(one, other), Infinity)
-const most = (values: number[]): number => values.reduce((one, other) => Math.max(one, other), -Infinity)

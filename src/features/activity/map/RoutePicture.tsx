@@ -14,7 +14,7 @@ import { useMapTheme } from './useMapTheme'
 import type { Unsure } from './way/WayDrawing'
 import type { Stretch } from './way/wayLines'
 import { PANEL_WIDE, TOP } from './RoutePicture.const'
-import { hasPlace } from './hasPlace'
+import { hasPlace } from './here/hasPlace'
 
 interface RoutePictureProps {
   room: Room

@@ -4,15 +4,9 @@ import { PbfReader } from 'pbf'
 // Of a house whose height nobody wrote down.
 const USUAL_M = 6
 
-export interface Corner {
-  /** shares of the tile */
-  x: number
-  y: number
-}
-
 export interface House {
-  /** the outer wall first, then those of its yards, which turn the other way */
-  rings: Corner[][]
+  /** the outer wall first, then those of its yards, which turn the other way: x and y of each corner as shares of the tile */
+  rings: number[][]
   /** metres above its ground */
   top: number
 }
@@ -28,7 +22,7 @@ export function housesOf(tile: ArrayBuffer): House[] {
     const top = typeof height === 'number' && height > 0 ? height : USUAL_M
     return classifyRings(feature.loadGeometry()).map((rings) => ({
       top,
-      rings: rings.map((ring) => ring.map(({ x, y }) => ({ x: x / extent, y: y / extent }))),
+      rings: rings.map((ring) => ring.flatMap(({ x, y }) => [x / extent, y / extent])),
     }))
   })
 }

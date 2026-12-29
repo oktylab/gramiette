@@ -7,11 +7,13 @@ import android.location.Location;
 import android.net.Uri;
 import android.provider.Settings;
 import android.view.WindowManager;
+import androidx.activity.result.ActivityResult;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
@@ -26,9 +28,11 @@ import org.json.JSONObject;
  * The page's side of the recorder of routes (src/page/recording/PhonePlaces.ts).
  *
  *   allowed()             { allowed }: yes, no or unasked
- *   watch()               answers again and again until unwatch(): { lat, lon, acc, isOld } and { heading }
+ *   watch()               answers again and again until unwatch(): { isOff } first, { lat, lon, acc, isOld } and
+ *                         { heading }
  *   ask()                 { allowed }, after the person has answered
  *   openSettings()        where a refusal can be taken back
+ *   turnOn()              { isOn }: the phone's own page to switch location on, and answers when the person is back
  *   start({ ... })        see RouteRun; also to go on with one that was paused or ended
  *   pause(), resume()
  *   stop()                what was written stays until another route starts
@@ -72,6 +76,17 @@ public class RecorderPlugin extends Plugin {
         call.resolve();
     }
 
+    @PluginMethod
+    public void turnOn(PluginCall call) {
+        if (RoutePlaces.isOn(getContext())) call.resolve(new JSObject().put("isOn", true));
+        else startActivityForResult(call, new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS), "turned");
+    }
+
+    @ActivityCallback
+    private void turned(PluginCall call, ActivityResult result) {
+        if (call != null) call.resolve(new JSObject().put("isOn", RoutePlaces.isOn(getContext())));
+    }
+
     @PluginMethod(returnType = PluginMethod.RETURN_CALLBACK)
     public void watch(PluginCall call) {
         if (!allowed().equals("yes")) {
@@ -83,6 +98,11 @@ public class RecorderPlugin extends Plugin {
             forget();
             watcher = call;
             whereabouts = new Whereabouts(getContext(), new Whereabouts.Taker() {
+                @Override
+                public void off(boolean isOff) {
+                    call.resolve(new JSObject().put("isOff", isOff));
+                }
+
                 @Override
                 public void place(Location at, boolean isOld) {
                     call.resolve(new JSObject()

@@ -1,5 +1,6 @@
 import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl'
-import { HILLS, MAP_INK, MAP_SOURCES, MAP_ZOOM, type MapInk, SUN } from '@/config/map'
+import { HILLS, MAP_INK, MAP_ZOOM, type MapInk, SUN } from '@/config/map'
+import type { MapSource } from '@/config/offlineMap'
 
 export type MapTheme = keyof typeof MAP_INK
 
@@ -9,8 +10,9 @@ export interface MapLook {
   hasNames: boolean
 }
 
-// The protocol of what the phone keeps.
+// The protocol of what the phone keeps, and a tile in it.
 export const KEPT = 'kept'
+const kept = (source: MapSource): string => `${KEPT}://${source}/{z}/{x}/{y}`
 
 const FONT = ['Hanken']
 const BIG = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary']
@@ -26,42 +28,36 @@ const byZoom = (...stops: number[]): ExpressionSpecification => [
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The map in the ink of the app: ground, water, roads, houses and names, and nothing else. `tiles` is null without a
-// network and nothing kept: then only the way is drawn.
-export function mapStyle({ theme, is3d, hasNames }: MapLook, tiles: string[] | null): StyleSpecification {
+// The map in the ink of the app: ground, water, roads, houses and names, and nothing else.
+export function mapStyle({ theme, is3d, hasNames }: MapLook): StyleSpecification {
   const ink = MAP_INK[theme]
-  const kept = (url: string): string => `${KEPT}://${url}`
   return {
     version: 8,
     sources: {
-      ...(tiles && { ways: { type: 'vector', tiles: tiles.map(kept), maxzoom: MAP_ZOOM.ways } }),
+      ways: { type: 'vector', tiles: [kept('ways')], maxzoom: MAP_ZOOM.ways },
       // half as large as they are: the ground is drawn in twice as many pictures
-      ...(tiles && is3d && { ground: groundSource(kept, 256) }),
+      ...(is3d && { ground: groundSource(256) }),
       // drawing the shade and raising the ground from one source makes both blurred
-      ...(tiles && { shade: groundSource(kept, 512) }),
+      shade: groundSource(512),
     },
-    ...(tiles && is3d && { terrain: { source: 'ground', exaggeration: HILLS.raised } }),
+    ...(is3d && { terrain: { source: 'ground', exaggeration: HILLS.raised } }),
     layers: [
       { id: 'ground', type: 'background', paint: { 'background-color': ink.ground } },
-      ...(tiles
-        ? [
-            ...land(ink),
-            ...roads(ink),
-            // standing up they are a layer of their own (HouseLayer)
-            ...(is3d ? [] : [flatHouses(ink)]),
-            ...(hasNames ? names(ink) : []),
-          ]
-        : []),
+      ...land(ink),
+      ...roads(ink),
+      // standing up they are a layer of their own (HouseLayer)
+      ...(is3d ? [] : [flatHouses(ink)]),
+      ...(hasNames ? names(ink) : []),
     ],
   }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function groundSource(kept: (url: string) => string, tileSize: number): StyleSpecification['sources'][string] {
+function groundSource(tileSize: number): StyleSpecification['sources'][string] {
   return {
     type: 'raster-dem',
-    tiles: [kept(MAP_SOURCES.ground)],
+    tiles: [kept('ground')],
     encoding: 'terrarium',
     tileSize,
     maxzoom: MAP_ZOOM.ground,

@@ -23,6 +23,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Downloading the map of a place, which goes on behind other apps with its notice. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.barometer" android:required="false" />
 
@@ -84,6 +87,9 @@
 
         <!-- Records a route from Start to the end of the activity. -->
         <service android:name=".RecorderService" android:exported="false" android:foregroundServiceType="location" />
+
+        <!-- Shows how far the download of a map is. -->
+        <service android:name=".DownloadService" android:exported="false" android:foregroundServiceType="dataSync" />
 
         <!-- "Why does this app want that?" in Android's list of permissions, and up to Android 13 in Health
              Connect: both open the app. -->

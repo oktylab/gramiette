@@ -2,21 +2,24 @@ import { z } from 'zod'
 import { Listeners } from '@/page/Listeners'
 import { StoredValue } from '@/page/storage/StoredValue'
 import type { Place } from '@/rules/activity/distance'
+import { askForPlace } from './askForPlace'
 import type { Noticed } from './places'
 import { recorder } from './Recorder'
 
 export interface Whereabout {
-  /** null until the phone said it for the first time ever */
+  /** the last one that is known; null until the phone said one for the first time ever */
   place: Place | null
-  /** metres it may be off; null for a place from before */
+  /** metres it may be off; null for a place from before, where the phone may not be any more */
   acc: number | null
   /** degrees from north that the phone points to; null when it does not know */
   heading: number | null
+  /** the phone does not say where it is: refused, or switched off. Null until that is known */
+  isOff: boolean | null
 }
 
 const Known = z.object({ place: z.object({ lat: z.number(), lon: z.number() }).nullable().default(null) })
 const stored = new StoredValue('portion.lastPlace', Known)
-const NOWHERE: Whereabout = { place: null, acc: null, heading: null }
+const NOWHERE: Whereabout = { place: null, acc: null, heading: null, isOff: null }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -50,8 +53,18 @@ class Whereabouts {
   // Also after the person allowed it.
   look(): void {
     void recorder.places.allowed().then((allowed) => {
-      if (allowed === 'yes' && this.open && !this.leave) this.leave = recorder.places.watch(this.notice)
+      if (allowed !== 'yes') this.notice({ isOff: true })
+      else if (this.open && !this.leave) this.leave = recorder.places.watch(this.notice)
     })
+  }
+
+  // Somebody wants to know where they are, and the phone may not say it or is told not to: the phone asks them.
+  readonly wake = async (): Promise<void> => {
+    if (!this.now().isOff) return
+    const { places } = recorder
+    if ((await places.allowed()) === 'no') return places.openSettings()
+    await askForPlace()
+    this.look()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -59,17 +72,20 @@ class Whereabouts {
   private rest(): void {
     this.leave?.()
     this.leave = null
-    const { place } = this.now()
+    this.known = { ...this.now(), acc: null }
+    const { place } = this.known
     if (place) stored.change({ place })
   }
 
-  private readonly notice = ({ lat, lon, acc, isOld, heading }: Noticed): void => {
+  private readonly notice = ({ lat, lon, acc, isOld, heading, isOff }: Noticed): void => {
     const before = this.now()
     const isPlace = lat !== undefined && lon !== undefined
     this.known = {
       ...before,
       ...(isPlace && { place: { lat, lon }, acc: isOld ? null : (acc ?? null) }),
       ...(heading !== undefined && { heading }),
+      ...(isOff !== undefined && { isOff }),
+      ...(isOff && { acc: null }),
     }
     this.listeners.tell()
   }

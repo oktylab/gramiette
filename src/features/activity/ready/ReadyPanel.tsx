@@ -5,6 +5,7 @@ import type { ActivityKind } from '@/domain/activity'
 import { useStart } from '@/features/activity/live/useStart'
 import { Layout } from '@/features/activity/panel/Layout'
 import { lastOf } from '@/features/activity/lastOf'
+import { useMapFirst } from '@/features/activity/map/area/useMapFirst'
 import { useApp } from '@/page/app/useApp'
 import { KindGrid } from './KindGrid'
 import { KindPicker } from './KindPicker'
@@ -20,6 +21,7 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
   const { t } = useApp()
   const { kind, choose, near } = useKinds(list)
   const { start, saving } = useStart()
+  const mapFirst = useMapFirst(kind)
   const [shown, setShown] = useState<Shown>('start')
   const hasPast = list.length > 0
   const isKinds = shown === 'kinds'
@@ -39,8 +41,8 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
       foot={
         <>
           {!isKinds && <KindPicker kind={kind} near={near} onChoose={choose} onMore={() => setShown('kinds')} />}
-          <button type="button" className="act-main" disabled={saving} onClick={() => start(kind)}>
-            {label}
+          <button type="button" className="act-main" disabled={saving} onClick={mapFirst?.open ?? (() => start(kind))}>
+            {mapFirst?.label ?? label}
           </button>
         </>
       }

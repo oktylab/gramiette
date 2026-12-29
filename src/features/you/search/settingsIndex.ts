@@ -103,6 +103,7 @@ export const SETTINGS_INDEX: FoundSetting[] = [
     ['export', 'you.export', 'csv json table'],
     ['erase', 'you.erase', 'delete reset wipe supprimer'],
   ]),
+  ...pageWith('maps', 'offline download map storage hors ligne télécharger carte stockage'),
   ...pageWith('help', 'version update info mise à jour', [
     ['setup', 'you.help.setup', 'welcome onboarding bienvenue'],
     ['privacy', 'you.privacy', 'data tracking données suivi'],
