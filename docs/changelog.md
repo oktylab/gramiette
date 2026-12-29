@@ -8,7 +8,9 @@
   rounds, lengths in a pool, and a treadmill. One tap starts it, and it goes on with the screen off.
 - While it goes on, a pill above the bar shows its time on every other page, and one tap brings you back to it.
 - The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills. A place you saw once is there
-  without a connection. Two fingers turn and lean it, and 3D, names and colours are yours to choose.
+  without a connection. Two fingers turn and lean it, and 3D, names and colours are yours to
+  choose while the map stays in your hands.
+- The houses look like soft clay: round corners, light that fades into the streets, and they come into view out of a blur.
 - A dot shows where you are and which way you face. While the signal is still finding you, it and the line behind it are
   faint, and nothing of it counts yet. Height and speed grow as graphs while you walk.
 - However short it was, it keeps the place where it was on the map. Graphs are read by a finger that goes along them, and one

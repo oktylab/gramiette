@@ -10,7 +10,7 @@ interface SheetRefs {
   scrimRef: RefObject<HTMLDivElement | null>
 }
 
-export function useOpenSheet(open: boolean, onClose: () => void): SheetRefs {
+export function useOpenSheet(open: boolean, onClose: () => void, isBeside: boolean): SheetRefs {
   const sheetRef = useRef<HTMLDivElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
   const motionRef = useRef<SheetMotion | null>(null)
@@ -49,8 +49,7 @@ export function useOpenSheet(open: boolean, onClose: () => void): SheetRefs {
     const before = document.activeElement
     const undo = [
       openThings.add(close),
-      keepFocusIn(sheet, close),
-      holdPage(),
+      ...(isBeside ? [] : [keepFocusIn(sheet, close), holdPage()]),
       stayAboveKeyboard(sheet),
       motion.followFinger(),
     ]
@@ -59,7 +58,7 @@ export function useOpenSheet(open: boolean, onClose: () => void): SheetRefs {
       motion.leave()
       if (before instanceof HTMLElement) before.focus({ preventScroll: true })
     }
-  }, [open])
+  }, [open, isBeside])
 
   return { sheetRef, scrimRef }
 }

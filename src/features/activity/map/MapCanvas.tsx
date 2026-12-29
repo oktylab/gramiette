@@ -33,7 +33,13 @@ export function MapCanvas({ view }: MapCanvasProps): ReactElement {
     <>
       <div ref={box} className="act-box" />
       <div className="act-corner">
-        <button type="button" className="iconbtn" aria-label={t('act.map')} onClick={() => setChoosing(true)}>
+        <button
+          type="button"
+          className="iconbtn"
+          aria-label={t('act.map')}
+          aria-expanded={isChoosing}
+          onClick={() => setChoosing(!isChoosing)}
+        >
           <Icon name="layers" />
         </button>
         {(view.isLive || isMoved) && (
@@ -48,7 +54,7 @@ export function MapCanvas({ view }: MapCanvasProps): ReactElement {
           </button>
         )}
       </div>
-      <MapSheet open={isChoosing} onClose={() => setChoosing(false)} />
+      <MapSheet open={isChoosing} covered={view.covered.bottom} onClose={() => setChoosing(false)} />
     </>
   )
 }

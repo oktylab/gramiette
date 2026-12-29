@@ -183,7 +183,7 @@ export class WayMap {
     const [ways] = this.tiles ?? []
     if (!is3d || !ways) return
     this.houses.theme = theme
-    this.houses.ways = ways
+    this.houses.stock.ways = ways
     for (const layer of [this.houses.shade, this.houses]) this.canvas.addLayer(layer, hasNames ? FIRST_NAME : undefined)
   }
 

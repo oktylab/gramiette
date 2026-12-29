@@ -22,9 +22,10 @@
   position: absolute;
   inset: 0;
 }
-/* each tap shows on the map behind it */
-.scrim:has(+ .sheet .act-choices) {
-  background: none;
+/* as high as the panel it covers, whose handle would look out above it: less the head and the foot of the sheet */
+.act-choices {
+  min-height: calc(var(--covered) - 95px - var(--sab));
+  align-content: start;
 }
 .act-map canvas:focus-visible {
   outline-offset: -4px;

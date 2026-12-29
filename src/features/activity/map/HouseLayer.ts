@@ -1,27 +1,25 @@
-import type {
-  CustomLayerInterface,
-  CustomRenderMethodInput,
-  CustomTerrainRenderInput,
-  Map as Canvas,
+import {
+  type CustomLayerInterface,
+  type CustomRenderMethodInput,
+  type CustomTerrainRenderInput,
+  type Map as Canvas,
+  MercatorCoordinate,
 } from 'maplibre-gl'
-import { MAP_INK, MAP_ZOOM, SUN } from '@/config/map'
+import { MAP_INK, MAP_LIGHT, MAP_ZOOM, SUN } from '@/config/map'
 import { reducedMotion } from '@/page/app/LessMotion'
-import { LIGHT } from '@/page/map/houseLight'
-import { CORNER_BYTES } from '@/page/map/houseMesh'
-import type { HouseTile } from '@/page/map/houses.worker'
-import { houseTiles } from '@/page/map/houseTiles'
-import type { Square } from '@/page/map/square'
+import { type Body, HouseStock, type Ready } from './HouseStock'
 import { GROUND_FRAGMENT, GROUND_VERTEX, HOUSE_FRAGMENT, HOUSE_VERTEX } from './houseShaders'
+import { seenOf } from './houseView'
 import type { MapTheme } from './mapStyle'
 import { Program } from './Program'
 
 // Further away than this the houses would be dust.
 const FROM_ZOOM = 13.6
-// How long new houses take to come out of the ground.
-const RISE_MS = 450
-// Tiles that stay ready although they are out of sight.
-const SPARE = 6
-const RETRY_MS = 4000
+// From so many px for each metre on, a house has rounded corners, and then finely rounded ones.
+const FINER = [0.55, 1.7]
+// The seconds until everything of a tile has settled, and how long the wave from the middle takes over one.
+const SETTLED_S = 1.4
+const WAVE_S = 1.1
 const DEGREE = Math.PI / 180
 const TO_SUN = [
   Math.sin(SUN.from * DEGREE) * Math.sin(SUN.down * DEGREE),
@@ -29,15 +27,11 @@ const TO_SUN = [
   Math.cos(SUN.down * DEGREE),
 ]
 
-interface Ready {
-  square: Square
-  body: WebGLVertexArrayObject
-  buffers: WebGLBuffer[]
-  light: WebGLTexture
+interface Drawn {
+  body: Body
+  first: number
   count: number
-  across: number
-  /** when it was there first */
-  since: number
+  far: number
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -57,22 +51,20 @@ export class HouseLayer implements CustomLayerInterface {
       this.drawShade(gl, input),
   }
   theme: MapTheme = 'dark'
-  // The address of the tiles with the houses.
-  ways = ''
+  readonly stock = new HouseStock((thing) => this.redraw(thing))
   private readonly map: Canvas
   private isNear = false
   private programs: { house: Program; ground: Program } | null = null
-  // The ones asked for are null until they are there.
-  private readonly tiles = new Map<string, Ready | null>()
+  // Where the first houses came from: the middle of the screen, in tiles.
+  private wave: { x: number; y: number; at: number } | null = null
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   constructor(map: Canvas) {
     this.map = map
-    // all that was on the graphics chip is gone with it
     map.on('webglcontextlost', () => {
       this.programs = null
-      this.tiles.clear()
+      this.stock.forget()
     })
   }
 
@@ -93,30 +85,36 @@ export class HouseLayer implements CustomLayerInterface {
     if (isNear !== this.isNear) this.redrawGround()
     this.isNear = isNear
     if (!this.programs || !isNear) return
-    const seen = this.seen(gl)
-    const ink = MAP_INK[this.theme]
     gl.disable(gl.BLEND)
     gl.enable(gl.CULL_FACE)
     gl.cullFace(gl.BACK)
     gl.frontFace(gl.CW)
-    for (const tile of seen) {
+    gl.activeTexture(gl.TEXTURE0)
+    const tiles = this.inSight(gl)
+    const ink = MAP_INK[this.theme]
+    let parts = 0
+    for (const tile of tiles) {
       const { mainMatrix } = getProjectionData({ tileID: { wrap: 0, canonical: tile.square } })
+      const drawn = this.drawnOf(gl, tile, mainMatrix)
+      parts += drawn.length
       this.programs.house.use({
+        ...this.lightFor(tile),
         u_matrix: new Float32Array(mainMatrix),
-        u_grown: grown(tile),
+        u_base: tile.base,
         u_house: rgb(ink.house),
         u_ground: rgb(ink.ground),
-        u_sun: TO_SUN,
-        u_shadow: ink.shadow,
         u_across: tile.across,
+        u_near: drawn.some(({ body }) => body !== tile) ? 1 : 0,
       })
-      gl.activeTexture(gl.TEXTURE0)
       gl.bindTexture(gl.TEXTURE_2D, tile.light)
-      gl.bindVertexArray(tile.body)
-      gl.drawElements(gl.TRIANGLES, tile.count, gl.UNSIGNED_INT, 0)
+      for (const { body, first, count } of drawn) {
+        gl.bindVertexArray(body.body)
+        gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, first * Uint32Array.BYTES_PER_ELEMENT)
+      }
     }
     gl.bindVertexArray(null)
-    if (seen.some((tile) => grown(tile) < 1)) this.redrawGround()
+    this.stock.tidy(gl, { tiles: tiles.length, parts })
+    if (tiles.some((tile) => ageOf(tile) < SETTLED_S)) this.redrawGround()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -124,17 +122,12 @@ export class HouseLayer implements CustomLayerInterface {
   // For one tile of the map, which may be larger or smaller than ours.
   private drawShade(gl: WebGL2RenderingContext, { tileID }: CustomTerrainRenderInput): void {
     const { z, x, y } = tileID.canonical
-    for (const tile of this.tiles.values()) {
-      if (!tile || !this.programs || !this.isNear) continue
+    if (!this.programs || !this.isNear) return
+    for (const tile of this.stock.all) {
       const size = 2 ** (z - tile.square.z)
       const part = [tile.square.x * size - x, tile.square.y * size - y, size]
       if (part.some((at, i) => i < 2 && (at >= 1 || at + size <= 0))) continue
-      this.programs.ground.use({
-        u_part: part,
-        u_sun: TO_SUN,
-        u_shadow: MAP_INK[this.theme].shadow,
-        u_grown: grown(tile),
-      })
+      this.programs.ground.use({ ...this.lightFor(tile), u_part: part })
       gl.activeTexture(gl.TEXTURE0)
       gl.bindTexture(gl.TEXTURE_2D, tile.light)
       gl.bindVertexArray(null)
@@ -145,42 +138,55 @@ export class HouseLayer implements CustomLayerInterface {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The tiles in sight that are ready. The others are asked for, and those long out of sight are let go.
-  private seen(gl: WebGL2RenderingContext): Ready[] {
+  private lightFor(tile: Ready): Record<string, number | number[]> {
+    const { sky, key, clay } = MAP_LIGHT[this.theme]
+    const { wave } = this
+    // only what comes with the first houses comes as a wave
+    const isFirst = !!wave && tile.since - wave.at < 1000 * WAVE_S
+    const from = isFirst ? [wave.x - tile.square.x, wave.y - tile.square.y, WAVE_S] : [0, 0, 0]
+    return { u_sun: TO_SUN, u_sky: sky, u_key: key, u_clay: clay, u_age: ageOf(tile), u_wave: from }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The tiles in sight that are ready.
+  private inSight(gl: WebGL2RenderingContext): Ready[] {
     const { ways } = MAP_ZOOM
     const wanted = this.map
       .coveringTiles({ tileSize: 512, minzoom: ways, maxzoom: ways })
       .map(({ canonical: { z, x, y } }) => ({ z, x, y }))
       .filter(({ z }) => z === ways)
-    const ready = wanted.flatMap((square) => {
-      const key = keyOf(square)
-      const tile = this.tiles.get(key)
-      if (tile === undefined) void this.ask(gl, square)
-      if (!tile) return []
-      // the last one used stands last
-      this.tiles.delete(key)
-      this.tiles.set(key, tile)
-      return [tile]
-    })
-    for (const [key, tile] of this.tiles) {
-      if (this.tiles.size <= wanted.length + SPARE) break
-      if (!tile) continue
-      drop(gl, tile)
-      this.tiles.delete(key)
+    const ready = wanted.flatMap((square) => this.stock.tile(gl, square) ?? [])
+    if (ready.length && !this.wave) {
+      const { x, y } = MercatorCoordinate.fromLngLat(this.map.getCenter())
+      this.wave = { x: x * 2 ** ways, y: y * 2 ** ways, at: performance.now() }
     }
     return ready
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async ask(gl: WebGL2RenderingContext, square: Square): Promise<void> {
-    const key = keyOf(square)
-    this.tiles.set(key, null)
-    const tile = await houseTiles.load(square, this.ways)
-    if (!this.tiles.has(key)) return
-    if (tile) this.tiles.set(key, uploaded(gl, square, tile))
-    else setTimeout(() => this.tiles.delete(key), RETRY_MS)
-    this.redrawGround()
+  // The parts of a tile on the screen, each as fine as it is near. The nearest first, so that what they hide costs nothing.
+  private drawnOf(gl: WebGL2RenderingContext, tile: Ready, matrix: ArrayLike<number>): Drawn[] {
+    const screen = { across: tile.across, width: this.map.getCanvas().clientWidth }
+    return tile.parts
+      .flatMap((part): Drawn[] => {
+        const { isSeen, far, perMetre } = seenOf(matrix, part, screen)
+        if (!isSeen) return []
+        const body = this.stock.part(gl, tile, part.part, FINER.filter((from) => perMetre >= from).length)
+        return [
+          body ? { body, first: 0, count: body.count, far } : { body: tile, first: part.first, count: part.count, far },
+        ]
+      })
+      .toSorted((a, b) => a.far - b.far)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // A part from near changes no shade, and drawing the ground anew is the dearest of all.
+  private redraw(thing: 'tile' | 'part'): void {
+    if (thing === 'tile') this.redrawGround()
+    else this.map.triggerRepaint()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -191,51 +197,7 @@ export class HouseLayer implements CustomLayerInterface {
   }
 }
 
-const keyOf = ({ x, y }: Square): string => `${x}/${y}`
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function grown({ since }: Ready): number {
-  if (reducedMotion()) return 1
-  const left = 1 - Math.min(1, (performance.now() - since) / RISE_MS)
-  return 1 - left ** 3
-}
+// In seconds since the tile was there.
+const ageOf = ({ since }: Ready): number => (reducedMotion() ? SETTLED_S : (performance.now() - since) / 1000)
 
 const rgb = (hex: string): number[] => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function uploaded(gl: WebGL2RenderingContext, square: Square, tile: HouseTile): Ready {
-  const body = gl.createVertexArray()
-  const buffers = [gl.createBuffer(), gl.createBuffer()]
-  const [corners = null, order = null] = buffers
-  gl.bindVertexArray(body)
-  gl.bindBuffer(gl.ARRAY_BUFFER, corners)
-  gl.bufferData(gl.ARRAY_BUFFER, tile.corners, gl.STATIC_DRAW)
-  gl.enableVertexAttribArray(0)
-  gl.vertexAttribPointer(0, 4, gl.FLOAT, false, CORNER_BYTES, 0)
-  gl.enableVertexAttribArray(1)
-  gl.vertexAttribPointer(1, 4, gl.BYTE, true, CORNER_BYTES, 16)
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, order)
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, tile.order, gl.STATIC_DRAW)
-  gl.bindVertexArray(null)
-
-  const light = gl.createTexture()
-  gl.activeTexture(gl.TEXTURE0)
-  gl.bindTexture(gl.TEXTURE_2D, light)
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false)
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, LIGHT.px, LIGHT.px, 0, gl.RGBA, gl.UNSIGNED_BYTE, tile.light)
-  gl.generateMipmap(gl.TEXTURE_2D)
-  for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.CLAMP_TO_EDGE)
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
-  return { square, body, buffers, light, count: tile.order.length, across: tile.across, since: performance.now() }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function drop(gl: WebGL2RenderingContext, { body, buffers, light }: Ready): void {
-  gl.deleteVertexArray(body)
-  for (const buffer of buffers) gl.deleteBuffer(buffer)
-  gl.deleteTexture(light)
-}

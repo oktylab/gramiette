@@ -54,10 +54,23 @@ export interface MapInk {
   halo: string
   shade: string
   light: string
-  /** 0 to 1: how much the light of the sun and the sky counts */
-  shadow: number
   way: string
   wayQuiet: string
+}
+
+export interface MapLight {
+  /** from above, from below, and back from what the sun hits */
+  sky: [number, number, number]
+  /** of the sun, how far it wraps around, and how much an edge catches */
+  key: [number, number, number]
+  /** 0 to 1: how much the clay throws back into its own corners */
+  clay: number
+}
+
+// Dark clay needs a stronger sun and brighter edges, pale clay lives from the shade in its corners.
+export const MAP_LIGHT: Record<'dark' | 'light', MapLight> = {
+  dark: { sky: [0.34, 0.14, 0.05], key: [0.62, 0.45, 0.1], clay: 0.35 },
+  light: { sky: [0.62, 0.34, 0.07], key: [0.5, 0.35, 0.03], clay: 0.84 },
 }
 
 // The greys of the app, so that only the way is ink.
@@ -74,7 +87,6 @@ export const MAP_INK: Record<'dark' | 'light', MapInk> = {
     halo: '#1f1f22',
     shade: '#0f0f11',
     light: '#5a5a60',
-    shadow: 0.85,
     way: '#ffffff',
     wayQuiet: '#8f8f98',
   },
@@ -90,7 +102,6 @@ export const MAP_INK: Record<'dark' | 'light', MapInk> = {
     halo: '#f4f4f5',
     shade: '#a2a2ab',
     light: '#ffffff',
-    shadow: 0.6,
     way: '#0f0f10',
     wayQuiet: '#96969e',
   },

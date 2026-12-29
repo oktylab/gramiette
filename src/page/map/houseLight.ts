@@ -1,38 +1,49 @@
-import { SUN } from '@/config/map'
+import { distancesOf } from './houseDistances'
 import type { Corner, House } from './houses'
+import { shadowsOf } from './houseShadows'
 
-// The light among the houses of one tile, as a small picture. At each place it says up to which height it is in shadow, and
-// how high the houses close by and further around it are. The ground, a wall and a roof all read their light from it.
+// The light among the houses of one tile, as a small picture that the ground, the walls and the roofs all read. At each
+// place it says up to which height it lies in shadow and how unsure that is, how far the nearest wall is, and how high
+// the house behind it.
 export const LIGHT = {
   px: 1024,
   /** share of the tile that it goes on beyond each edge, so that two tiles meet without a line */
   beyond: 1 / 64,
-  /** steps of the picture for each metre; what is higher counts as 63 m */
+  /** steps of the picture for each metre of height; what is higher counts as 63 m */
   perMetre: 4,
+  /** metres below the ground that a shadow is counted from, so that a place it just misses differs from one far away */
+  below: 6,
+  /** metres that the unsureness of a shadow goes up to */
+  unsure: 16,
+  /** metres from a wall: inside the house and outside it */
+  inside: 2,
+  outside: 11,
 }
+const FULL = 255
 
-// Metres over which the houses close by and further around darken a place, and over which a shadow is softened.
-const NEAR_M = 3.5
-const AROUND_M = 11
-const SOFT_M = 1.6
-const DEGREE = Math.PI / 180
+// What both halves of the light are worked out from.
+export interface Plan {
+  /** metres above the ground, 0 without a house */
+  heights: Float32Array
+  /** metres of a point */
+  perPx: number
+}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function lightOf(houses: House[], across: number): Uint8Array {
-  const { px } = LIGHT
-  const perPx = (across * (1 + 2 * LIGHT.beyond)) / px
-  const heights = heightsOf(houses)
-  const layers = [
-    softened(shadowsOf(heights, perPx), SOFT_M / perPx),
-    softened(heights, NEAR_M / perPx),
-    softened(heights, AROUND_M / perPx),
-  ]
-  const light = new Uint8Array(4 * px * px)
-  for (const [at, layer] of layers.entries()) {
-    for (let i = 0; i < layer.length; i++) light[4 * i + at] = layer[i] ?? 0
+  const { px, beyond, perMetre, below, unsure, inside, outside } = LIGHT
+  const plan = { heights: heightsOf(houses), perPx: (across * (1 + 2 * beyond)) / px }
+  const { mean, spread } = shadowsOf(plan)
+  const { distance, height } = distancesOf(houses, plan)
+  const light = new Uint8ClampedArray(4 * px * px)
+  for (let i = 0; i < px * px; i++) {
+    light[4 * i] = ((mean[i] ?? 0) + below) * perMetre
+    light[4 * i + 1] = ((spread[i] ?? 0) / unsure) * FULL
+    light[4 * i + 2] = (((distance[i] ?? 0) + inside) / (inside + outside)) * FULL
+    light[4 * i + 3] = (height[i] ?? 0) * perMetre
   }
-  return light
+  return new Uint8Array(light.buffer)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -46,13 +57,15 @@ function heightsOf(houses: House[]): Float32Array {
   const size = px / (1 + 2 * beyond)
   pen.setTransform(size, 0, 0, size, beyond * size, beyond * size)
   for (const { rings, top } of houses.toSorted((a, b) => a.top - b.top)) {
-    pen.fillStyle = `rgb(${Math.min(255, Math.round(top * perMetre))} 0 0)`
+    pen.fillStyle = `rgb(${Math.min(FULL, Math.round(top * perMetre))} 0 0)`
     pen.beginPath()
     for (const ring of rings) wall(pen, ring)
     pen.fill()
   }
   const { data } = pen.getImageData(0, 0, px, px)
-  for (let i = 0; i < heights.length; i++) heights[i] = ((data[4 * i] ?? 0) * (data[4 * i + 3] ?? 0)) / 255
+  for (let i = 0; i < heights.length; i++) {
+    heights[i] = ((data[4 * i] ?? 0) * (data[4 * i + 3] ?? 0)) / FULL / perMetre
+  }
   return heights
 }
 
@@ -64,58 +77,4 @@ function wall(pen: OffscreenCanvasRenderingContext2D, ring: Corner[]): void {
     else pen.moveTo(x, y)
   }
   pen.closePath()
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Up to which height each place lies in the shadow of others. The sun stands in the north, so each row only asks the one
-// above it, a little towards the sun, and a shadow gets lower and softer the further it falls.
-function shadowsOf(heights: Float32Array, perPx: number): Float32Array {
-  const { px, perMetre } = LIGHT
-  const aside = Math.tan(SUN.from * DEGREE)
-  const lower = (Math.hypot(1, aside) * perPx * perMetre) / Math.tan(SUN.down * DEGREE)
-  const shadows = new Float32Array(px * px)
-  const left = Math.floor(aside)
-  const share = aside - left
-  for (let y = 1; y < px; y++) {
-    for (let x = 0; x < px; x++) {
-      const from = (y - 1) * px + Math.min(px - 1, Math.max(0, x + left))
-      const to = (y - 1) * px + Math.min(px - 1, Math.max(0, x + left + 1))
-      const one = Math.max(heights[from] ?? 0, shadows[from] ?? 0)
-      const two = Math.max(heights[to] ?? 0, shadows[to] ?? 0)
-      shadows[y * px + x] = Math.max(0, one * (1 - share) + two * share - lower)
-    }
-  }
-  return shadows
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Two even blurs each way look like a round one.
-function softened(from: Float32Array, reach: number): Float32Array {
-  const { px } = LIGHT
-  const half = Math.max(1, Math.round(reach / 1.4))
-  let layer = from
-  for (const [step, line] of [[1, px], [px, 1], [1, px], [px, 1]] as const) layer = blurred(layer, step, line, half) // prettier-ignore
-  return layer
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `step` leads to the next place of a line, `line` to the next line.
-function blurred(from: Float32Array, step: number, line: number, half: number): Float32Array {
-  const { px } = LIGHT
-  const into = new Float32Array(from.length)
-  const wide = 2 * half + 1
-  for (let l = 0; l < px; l++) {
-    const start = l * line
-    const at = (i: number): number => from[start + Math.min(px - 1, Math.max(0, i)) * step] ?? 0
-    let sum = 0
-    for (let i = -half; i <= half; i++) sum += at(i)
-    for (let i = 0; i < px; i++) {
-      into[start + i * step] = sum / wide
-      sum += at(i + half + 1) - at(i - half)
-    }
-  }
-  return into
 }

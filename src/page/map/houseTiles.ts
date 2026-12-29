@@ -1,22 +1,38 @@
+import type { Mesh } from './houseMesh'
 import type { HouseAnswer, HouseOrder, HouseTile } from './houses.worker'
-import type { Square } from './square'
+
+type Asked = Omit<HouseOrder, 'id' | 'near'>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The houses of the map with their light, made beside the page so that a finger never waits for them.
 class HouseTiles {
   private worker: Worker | null = null
-  private readonly waiting = new Map<number, (tile: HouseTile | null) => void>()
+  private readonly waiting = new Map<number, (made: HouseAnswer['made']) => void>()
   private asked = 0
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  load(square: Square, ways: string): Promise<HouseTile | null> {
+  // The whole tile as it looks from far.
+  async load(asked: Asked): Promise<HouseTile | null> {
+    const made = await this.ask({ ...asked, near: null })
+    return made && 'light' in made ? made : null
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  loadPart(asked: Asked, near: { part: number; level: number }): Promise<Mesh | null> {
+    return this.ask({ ...asked, near })
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private ask(order: Omit<HouseOrder, 'id'>): Promise<HouseAnswer['made']> {
     const id = ++this.asked
     return new Promise((resolve) => {
       this.waiting.set(id, resolve)
-      const order: HouseOrder = { id, square, ways }
-      this.open().postMessage(order)
+      const message: HouseOrder = { id, ...order }
+      this.open().postMessage(message)
     })
   }
 
@@ -26,7 +42,7 @@ class HouseTiles {
     if (this.worker) return this.worker
     this.worker = new Worker(new URL('./houses.worker.ts', import.meta.url), { type: 'module' })
     this.worker.onmessage = ({ data }: MessageEvent<HouseAnswer>) => {
-      this.waiting.get(data.id)?.(data.tile)
+      this.waiting.get(data.id)?.(data.made)
       this.waiting.delete(data.id)
     }
     return this.worker

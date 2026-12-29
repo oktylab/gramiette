@@ -1,145 +1,240 @@
-import earcut from 'earcut'
-import type { Corner, House } from './houses'
+import earcut, { deviation } from 'earcut'
+import { type Block, PARTS } from './blocks'
+import { type Point, type Rim, rounded, type Roundness } from './outline'
+import type { Site } from './site'
 
-// Metres that a roof is rounded at its edge, and that a wall goes on below the ground.
-const ROUND_M = 0.9
+// Metres that a wall goes on below the ground.
 const BELOW_M = 3
-// A roof stays at least this far above the highest ground at its walls.
-const CLEAR_M = 2.5
-// Bytes of one corner: four numbers and a direction.
-export const CORNER_BYTES = 20
+// How soft a house is, in metres and as shares of it, so that a shed does not become a ball.
+const CORNER = { most: 1.6, ofWide: 0.4 }
+const EDGE = { most: 1.1, ofWide: 0.28, ofTop: 0.22 }
+// From far to near: the pieces of a corner and the rows of the edge of a roof. The first has hard edges.
+const DETAILS = [
+  { pieces: 0, rows: 0 },
+  { pieces: 1, rows: 1 },
+  { pieces: 3, rows: 3 },
+] as const
+// An outline that crosses itself when it is made round is tried again with less.
+const TRIES = [1, 0.5, 0.25, 0.1, 0]
+// A roof may miss this share of its place.
+const MISSED = 0.01
+
+// A corner is eight whole numbers of 16 bits: its place, its height and that of the ground under it, which way it faces
+// with a number by chance, and the middle of its house.
+export const WRITTEN = {
+  numbers: 8,
+  /** shares of the tile for each step, from its middle */
+  place: 1.2 / 65_534,
+  /** metres for each step, from the base of the tile */
+  height: 0.03,
+}
+const MOST = 32_767
+const FACING = 127
 
 export interface Mesh {
-  /** x, y as shares of the tile, metres above the sea, metres of the ground there, and which way it faces */
-  corners: ArrayBuffer
+  corners: Int16Array
   order: Uint32Array
 }
 
-export interface Site {
-  /** metres that the tile is wide */
-  across: number
-  /** metres above the sea, already raised as the hills are */
-  groundAt: (corner: Corner) => number
+// Where the houses of one part of the tile stand in its mesh, and the box they fill.
+export interface Part {
+  part: number
+  first: number
+  count: number
+  /** as shares of the tile, the heights in metres above the sea */
+  box: { west: number; east: number; north: number; south: number; low: number; high: number }
 }
 
-interface Facing {
-  east: number
-  south: number
+export interface MeshSite extends Site {
+  /** metres above the sea that the heights are counted from */
+  base: number
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// All houses of a tile as one body: walls that go down into the ground, a round edge, and a roof.
-export function meshOf(houses: House[], site: Site): Mesh {
-  const mesh = new MeshBuilder()
-  for (const house of houses) addHouse(mesh, house, site)
+export function meshOf(blocks: Block[], level: number, site: MeshSite): Mesh {
+  const mesh = new HouseMesh(site)
+  for (const block of blocks) mesh.add(block, level)
   return mesh.done()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-class MeshBuilder {
+// The whole tile as it looks from far, part by part.
+export function farMeshOf(blocks: Block[], site: MeshSite): Mesh & { parts: Part[] } {
+  const mesh = new HouseMesh(site)
+  const parts = Array.from({ length: PARTS * PARTS }, (_, part) => {
+    const first = mesh.count
+    const here = blocks.filter((block) => block.part === part)
+    for (const block of here) mesh.add(block, 0)
+    return { part, first, count: mesh.count - first, box: boxOf(here, site) }
+  })
+  return { ...mesh.done(), parts: parts.filter(({ count }) => count) }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+class HouseMesh {
+  private readonly site: MeshSite
   private readonly numbers: number[] = []
-  private readonly facing: number[] = []
   private readonly order: number[] = []
+  private block = { middle: [0, 0], chance: 0 }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // `up`: 0 for a wall, 1 for a roof.
-  corner({ x, y }: Corner, height: number, ground: number, { east, south, up }: Facing & { up: number }): number {
-    this.numbers.push(x, y, height, ground)
-    this.facing.push(127 * east, 127 * south, 127 * up)
-    return this.numbers.length / 4 - 1
+  constructor(site: MeshSite) {
+    this.site = site
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  triangles(...corners: number[]): void {
-    for (const corner of corners) this.order.push(corner)
+  get count(): number {
+    return this.order.length
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   done(): Mesh {
-    const count = this.numbers.length / 4
-    const corners = new ArrayBuffer(count * CORNER_BYTES)
-    const [floats, bytes] = [new Float32Array(corners), new Int8Array(corners)]
-    for (let i = 0; i < count; i++) {
-      floats.set(this.numbers.slice(4 * i, 4 * i + 4), 5 * i)
-      bytes.set(this.facing.slice(3 * i, 3 * i + 3), CORNER_BYTES * i + 16)
-    }
-    return { corners, order: new Uint32Array(this.order) }
+    return { corners: new Int16Array(this.numbers), order: new Uint32Array(this.order) }
   }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  add(block: Block, level: number): void {
+    const { pieces, rows } = DETAILS[level] ?? DETAILS[0]
+    const { middle } = block
+    this.block = {
+      middle: [this.placed(middle.x), this.placed(middle.y)],
+      chance: Math.abs(middle.x * 7 + middle.y * 13) % 1,
+    }
+    for (const share of TRIES) {
+      const soft = softnessOf(block, pieces, share)
+      const rims = block.rings.map((ring) => rounded(ring, soft, (from, to) => this.isCut(from, to)))
+      const roof = roofOf(rims)
+      if (!roof.isWhole && share) continue
+      // the edge stays a little soft in the light even where the outline allows no more
+      this.build(rims, roof.order, { roof: block.roof, edge: soft.edge, rows })
+      return
+    }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private build(
+    rims: Rim[][],
+    roof: number[],
+    { roof: top, edge, rows }: { roof: number; edge: number; rows: number },
+  ): void {
+    const lids: number[] = []
+    for (const ring of rims) {
+      const columns = ring.map((rim) => {
+        const ground = this.site.groundAt({ x: rim.x / this.site.across, y: rim.y / this.site.across })
+        const column = [this.corner(rim, 0, ground - BELOW_M, ground)]
+        for (let row = 0; row <= rows; row++) {
+          const lean = rows ? (Math.PI / 2) * (row / rows) : 0
+          column.push(this.corner(rim, lean, top - edge * (1 - Math.sin(lean)), ground))
+        }
+        // a roof with a hard edge has corners of its own
+        lids.push(rows ? (column.at(-1) ?? 0) : this.corner(rim, Math.PI / 2, top, ground))
+        return column
+      })
+      for (const [i, from] of columns.entries()) this.wall(from, columns[(i + 1) % columns.length] ?? from)
+    }
+    for (const i of roof) this.order.push(lids[i] ?? 0)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private wall(from: number[], to: number[]): void {
+    for (let row = 0; row + 1 < from.length; row++) {
+      const [a = 0, d = 0] = from.slice(row, row + 2)
+      const [b = 0, c = 0] = to.slice(row, row + 2)
+      this.order.push(a, b, c, a, c, d)
+    }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // `lean`: 0 stands on the wall, and a quarter turn on the roof.
+  private corner(rim: Rim, lean: number, height: number, ground: number): number {
+    const back = rim.back * (1 - Math.cos(lean))
+    const [flat, up] = [FACING * Math.cos(lean), FACING * Math.sin(lean)]
+    const { middle, chance } = this.block
+    this.numbers.push(
+      this.placed(rim.x - rim.east * back),
+      this.placed(rim.y - rim.south * back),
+      this.raised(height),
+      this.raised(ground),
+      pair(rim.east * flat, rim.south * flat),
+      pair(up, chance * FACING),
+      ...middle,
+    )
+    return this.numbers.length / WRITTEN.numbers - 1
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private placed(metres: number): number {
+    return within((metres / this.site.across - 0.5) / WRITTEN.place)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private raised(metres: number): number {
+    return within((metres - this.site.base) / WRITTEN.height)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The tile ends here and the house does not.
+  private isCut(from: Point, to: Point): boolean {
+    const { across } = this.site
+    const isEnd = (a: number, b: number): boolean => Math.abs(a - b) < 0.01 && (a < 0 || a > across)
+    return isEnd(from.x, to.x) || isEnd(from.y, to.y)
+  }
+}
+
+const within = (steps: number): number => Math.round(Math.min(MOST, Math.max(-MOST, steps)))
+
+// Two numbers of 8 bits as one of 16.
+const pair = (low: number, high: number): number => (((Math.round(high) & 255) << 24) >> 16) | (Math.round(low) & 255)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function softnessOf({ wide, top }: Block, pieces: number, share: number): Roundness {
+  if (!pieces || !share) return { corner: 0, edge: 0, pieces: 0 }
+  const edge = share * Math.min(EDGE.most, EDGE.ofWide * wide, EDGE.ofTop * top)
+  return { edge, corner: Math.max(edge, share * Math.min(CORNER.most, CORNER.ofWide * wide)), pieces }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function addHouse(mesh: MeshBuilder, { rings, top }: House, site: Site): void {
-  const walls = rings.map((ring) => cleaned(ring, site.across)).filter((ring) => ring.length > 2)
-  const [outer] = walls
-  if (!outer) return
-  const grounds = outer.map(site.groundAt)
-  const ground = grounds.reduce((sum, metres) => sum + metres, 0) / grounds.length
-  const roof = Math.max(ground + top, Math.max(...grounds) + CLEAR_M)
-  const round = Math.min(ROUND_M, top / 4)
-
+function roofOf(rims: Rim[][]): { order: number[]; isWhole: boolean } {
   const flat: number[] = []
   const holes: number[] = []
-  const roofCorners: number[] = []
-  for (const ring of walls) {
+  for (const ring of rims) {
     if (flat.length) holes.push(flat.length / 2)
-    const facings = ring.map((corner, i) => facingOf(corner, after(ring, i)))
-    const inner = ring.map((_, i) => inset(ring, facings, i, round / site.across))
-    for (const [i, corner] of ring.entries()) {
-      const next = (i + 1) % ring.length
-      const facing = facings[i]
-      const [to, innerFrom, innerTo] = [ring[next], inner[i], inner[next]]
-      if (!facing || !to || !innerFrom || !innerTo) continue
-      const [groundFrom, groundTo] = [site.groundAt(corner), site.groundAt(to)]
-      const wall = { ...facing, up: 0 }
-      const lid = { east: 0, south: 0, up: 1 }
-      const a = mesh.corner(corner, groundFrom - BELOW_M, groundFrom, wall)
-      const b = mesh.corner(to, groundTo - BELOW_M, groundTo, wall)
-      const c = mesh.corner(to, roof - round, groundTo, wall)
-      const d = mesh.corner(corner, roof - round, groundFrom, wall)
-      const e = mesh.corner(innerTo, roof, ground, lid)
-      const f = mesh.corner(innerFrom, roof, ground, lid)
-      mesh.triangles(a, b, c, a, c, d, d, c, e, d, e, f)
-      flat.push(innerFrom.x, innerFrom.y)
-      roofCorners.push(f)
-    }
+    for (const { x, y, east, south, back } of ring) flat.push(x - east * back, y - south * back)
   }
-  mesh.triangles(...earcut(flat, holes).map((i) => roofCorners[i] ?? 0))
-}
-
-const after = (ring: Corner[], i: number): Corner => ring[(i + 1) % ring.length] ?? { x: 0, y: 0 }
-
-// Without the corners that lie on the one before.
-const cleaned = (ring: Corner[], across: number): Corner[] =>
-  ring.filter((corner, i) => {
-    const next = after(ring, i)
-    return Math.hypot(next.x - corner.x, next.y - corner.y) * across > 0.2
-  })
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function facingOf(from: Corner, to: Corner): Facing {
-  const long = Math.hypot(to.x - from.x, to.y - from.y)
-  return { east: (to.y - from.y) / long, south: (from.x - to.x) / long }
+  const order = earcut(flat, holes)
+  return { order, isWhole: order.length > 0 && deviation(flat, holes, 2, order) < MISSED }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A corner moved inwards from both of its walls, and never over a short wall beside it.
-function inset(ring: Corner[], facings: Facing[], i: number, by: number): Corner {
-  const [corner, before, next] = [ring[i], ring.at(i - 1), after(ring, i)]
-  const [one, two] = [facings.at(i - 1), facings[i]]
-  if (!corner || !before || !one || !two) return { x: 0, y: 0 }
-  const shortest = Math.min(
-    Math.hypot(corner.x - before.x, corner.y - before.y),
-    Math.hypot(next.x - corner.x, next.y - corner.y),
-  )
-  const sharp = Math.max(0.4, 1 + one.east * two.east + one.south * two.south)
-  const far = Math.min(by, 0.35 * shortest) / sharp
-  return { x: corner.x - (one.east + two.east) * far, y: corner.y - (one.south + two.south) * far }
+function boxOf(blocks: Block[], { across, groundAt }: Site): Part['box'] {
+  const corners = blocks.flatMap(({ rings }) => rings[0] ?? [])
+  const [x, y] = [corners.map((corner) => corner.x / across), corners.map((corner) => corner.y / across)]
+  const grounds = corners.map((_, i) => groundAt({ x: x[i] ?? 0, y: y[i] ?? 0 }))
+  return {
+    west: least(x),
+    east: most(x),
+    north: least(y),
+    south: most(y),
+    low: least(grounds),
+    high: most(blocks.map(({ roof }) => roof)),
+  }
 }
+
+const least = (values: number[]): number => values.reduce((one, other) => Math.min(one, other), Infinity)
+const most = (values: number[]): number => values.reduce((one, other) => Math.max(one, other), -Infinity)
