@@ -1,62 +1,83 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import { Taps } from '@/page/api/Taps'
 
-describe('taps that are saved behind the screen', () => {
-  let made: string[]
-  let finish: (() => void)[]
-  let reload: (() => void)[]
-  let taps: Taps
-  const onRest = vi.fn()
-
-  beforeEach(() => {
-    made = []
-    finish = []
-    reload = []
-    onRest.mockClear()
-    taps = new Taps({ arrived: () => new Promise((resolve) => reload.push(resolve)), onRest })
+/**
+ * `tap(about, name)`: a tap that is to be saved; `saved`: the names that went out; `rests`: how often all was at rest;
+ * `finish` and `reload`: what ends each save and each reload, in order; `done(steps, which)` ends one
+ */
+const it = base
+  .extend('saved', (): string[] => [])
+  .extend('finish', (): (() => void)[] => [])
+  .extend('reload', (): (() => void)[] => [])
+  .extend('rests', (): string[] => [])
+  .extend(
+    'taps',
+    ({ reload, rests }) =>
+      new Taps({ arrived: () => new Promise((resolve) => reload.push(resolve)), onRest: () => rests.push('rest') }),
+  )
+  .extend('tap', ({ taps, saved, finish }) => (about: string, name: string): void => {
+    taps.add(about, () => {
+      saved.push(name)
+      return new Promise<void>((resolve) => finish.push(resolve))
+    })
   })
-
-  const save = (name: string) => (): Promise<void> => {
-    made.push(name)
-    return new Promise((resolve) => finish.push(resolve))
-  }
-
-  async function done(steps: (() => void)[], which: number): Promise<void> {
+  .extend('done', () => async (steps: (() => void)[], which: number): Promise<void> => {
     steps[which]?.()
     await new Promise((resolve) => setTimeout(resolve, 0))
-  }
+  })
 
-  it('saves one after the other, and of the same thing only the last that waits', async () => {
-    taps.add('tags', save('salty'))
-    taps.add('tags', save('salty, sick'))
-    taps.add('status', save('fast day'))
-    taps.add('tags', save('salty, sick, travel'))
-    expect(made).toEqual(['salty'])
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('Taps, saved behind the screen', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('saves one after the other, and of the same thing only the last that waits', async ({
+    tap,
+    saved,
+    finish,
+    done,
+  }) => {
+    tap('tags', 'salty')
+    tap('tags', 'salty, sick')
+    tap('status', 'fast day')
+    tap('tags', 'salty, sick, travel')
+    expect(saved).toEqual(['salty'])
 
     await done(finish, 0)
-    expect(made).toEqual(['salty', 'fast day'])
+    expect(saved).toEqual(['salty', 'fast day'])
     await done(finish, 1)
-    expect(made).toEqual(['salty', 'fast day', 'salty, sick, travel'])
+    expect(saved).toEqual(['salty', 'fast day', 'salty, sick, travel'])
   })
 
-  it('goes back to what is stored only when the screen has it', async () => {
-    taps.add('tags', save('salty'))
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('goes back to what is stored only when the screen has it', async ({ tap, finish, reload, rests, done }) => {
+    tap('tags', 'salty')
     await done(finish, 0)
-    expect(onRest).not.toHaveBeenCalled()
+    expect(rests).toEqual([])
     await done(reload, 0)
-    expect(onRest).toHaveBeenCalledOnce()
+    expect(rests).toEqual(['rest'])
   })
 
-  it('saves a tap at once that comes while the screen reloads, and keeps showing it', async () => {
-    taps.add('tags', save('salty'))
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('saves a tap at once that comes while the screen reloads, and keeps showing it', async ({
+    tap,
+    saved,
+    finish,
+    reload,
+    rests,
+    done,
+  }) => {
+    tap('tags', 'salty')
     await done(finish, 0)
-    taps.add('tags', save('none'))
-    expect(made).toEqual(['salty', 'none'])
+    tap('tags', 'none')
+    expect(saved).toEqual(['salty', 'none'])
 
     await done(reload, 0)
-    expect(onRest).not.toHaveBeenCalled()
+    expect(rests).toEqual([])
     await done(finish, 1)
     await done(reload, 1)
-    expect(onRest).toHaveBeenCalledOnce()
+    expect(rests).toEqual(['rest'])
   })
 })

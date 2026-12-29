@@ -1,49 +1,76 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect } from 'vitest'
 import { z } from 'zod'
 import { foods } from '@/contracts/foods'
-import { type FoodCheck, foodUpdates } from '@/contracts/foodUpdates'
-import type { NutrientMap } from '@/domain/nutrients'
+import { foodUpdates } from '@/contracts/foodUpdates'
 import { openScope } from '@/entrypoints/api/database'
 import { diaryEntries } from '@/models/diaryEntries'
-import { plain } from '../../builders/foods'
-import { offFood, recordedProduct, type Told } from '../../builders/offProducts'
-import { type Asked, network } from '../../stubs/network'
-import { openApp } from '../../support/openApp'
-import { eaten, stored } from '../../support/person'
+import { plain } from '../../plugins/builders/foods'
+import { offFood, recordedProduct, type Told } from '../../plugins/builders/offProducts'
+import { it as base } from '../../plugins/it'
+import { eaten, stored } from '../../plugins/person'
+import { network } from '../../plugins/stubs/network'
 
-const NOBODY = '00000000-0000-4000-8000-000000000000'
-const CODE = '3017620422003'
-const NUTELLA = recordedProduct('off-3017620422003.json')
-
-// Open Food Facts answers with this product, changed as told; null: it has no such product.
-function offSays(change: Told | null, values: Told = {}): Asked[] {
-  const product = { ...NUTELLA, ...change, nutriments: { ...z.looseObject({}).parse(NUTELLA.nutriments), ...values } }
-  return network({ '/product/': change ? { body: { status: 1, product } } : { status: 404, body: { status: 0 } } })
-}
-
-describe('FoodUpdateService', () => {
-  const app = openApp()
-
-  async function spread(): Promise<string> {
-    const [id = ''] = await stored(offFood({ ...NUTELLA, code: CODE }))
+/**
+ * `nutella`: the product as it was recorded; `id`: the food made of it, on the phone; `offSays(change, values)`: Open Food
+ * Facts answers with the product, changed as told; `check()`: what is new about it; `nutrients()`: what the phone has
+ */
+const it = base
+  .extend('nutella', () => recordedProduct('off-3017620422003.json'))
+  .extend('id', async ({ app: _app, nutella }) => {
+    const [id = ''] = await stored(offFood({ ...nutella, code: '3017620422003' }))
     return id
-  }
-  const check = (id: string): Promise<FoodCheck> => app.ask(foodUpdates.check, { params: { id } })
-  const nutrients = async (id: string): Promise<NutrientMap> =>
-    (await app.ask(foods.get, { params: { id } })).food.nutrients
+  })
+  .extend('offSays', ({ nutella }) => (change: Told, values: Told = {}) => {
+    const nutriments = { ...z.looseObject({}).parse(nutella.nutriments), ...values }
+    return network({ '/product/': { body: { status: 1, product: { ...nutella, ...change, nutriments } } } })
+  })
+  .extend(
+    'check',
+    ({ app, id }) =>
+      () =>
+        app.ask(foodUpdates.check, { params: { id } }),
+  )
+  .extend(
+    'nutrients',
+    ({ app, id }) =>
+      async () =>
+        (await app.ask(foods.get, { params: { id } })).food.nutrients,
+  )
 
-  it('says nothing changed when nothing did', async () => {
-    const id = await spread()
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('check', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says nothing changed when nothing did', async ({ offSays, check }) => {
     offSays({})
-    expect(await check(id)).toEqual({ status: 'same', changes: [] })
+    expect(await check()).toEqual({ status: 'same', changes: [] })
   })
 
-  it('shows what changed without saving it, and saving it leaves the logged days alone', async () => {
-    const id = await spread()
-    const before = await nutrients(id)
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says so when the values are now per another unit', async ({ offSays, check }) => {
+    offSays({ product_quantity_unit: 'ml' }, { 'energy-kcal_100g': 500 })
+    expect((await check()).status).toBe('units')
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('check, then save', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('shows what changed without saving it, and saving it leaves the logged days alone', async ({
+    app,
+    id,
+    offSays,
+    check,
+    nutrients,
+  }) => {
+    const before = await nutrients()
     await eaten(id, { amount: 100 })
     offSays({}, { 'energy-kcal_100g': 500, 'saturated-fat_100g': null, 'saturated-fat_serving': null })
-    const { status, changes } = await check(id)
+    const { status, changes } = await check()
     expect(status).toBe('changed')
     expect(changes).toHaveLength(2)
     expect(changes).toEqual(
@@ -52,54 +79,54 @@ describe('FoodUpdateService', () => {
         { code: 'saturated_fat', before: before.saturated_fat, after: null },
       ]),
     )
-    expect(await nutrients(id)).toEqual(before)
+    expect(await nutrients()).toEqual(before)
 
     const { food } = await app.ask(foodUpdates.save, { params: { id } })
     expect(food).toMatchObject({ id, nutrients: { energy: 500 } })
-    expect((await check(id)).status).toBe('same')
+    expect((await check()).status).toBe('same')
     const logged = await (await openScope()).db.select().from(diaryEntries)
     expect(logged.map((entry) => entry.nutrients.energy)).toEqual([before.energy])
   })
 
-  it('says so when the values are now per another unit', async () => {
-    const id = await spread()
-    offSays({ product_quantity_unit: 'ml' }, { 'energy-kcal_100g': 500 })
-    expect((await check(id)).status).toBe('units')
-  })
-
-  it('takes nothing from a record that lost its energy', async () => {
-    const id = await spread()
-    const { energy } = await nutrients(id)
-    network({ '/product/': { body: { status: 1, product: { ...NUTELLA, nutriments: { proteins_100g: 1 } } } } })
-    expect(await check(id)).toEqual({ status: 'same', changes: [] })
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('takes nothing from a record that lost its energy', async ({ app, nutella, id, check, nutrients }) => {
+    const { energy } = await nutrients()
+    network({ '/product/': { body: { status: 1, product: { ...nutella, nutriments: { proteins_100g: 1 } } } } })
+    expect(await check()).toEqual({ status: 'same', changes: [] })
     expect((await app.ask(foodUpdates.save, { params: { id } })).food.nutrients.energy).toBe(energy)
   })
 
-  it('keeps a product that is gone there', async () => {
-    const id = await spread()
-    offSays(null)
-    expect(await check(id)).toEqual({ status: 'gone', changes: [] })
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('keeps a product that is gone there', async ({ app, id, check, nutrients }) => {
+    network({ '/product/': { status: 404, body: { status: 0 } } })
+    expect(await check()).toEqual({ status: 'gone', changes: [] })
     expect(await app.refusal(foodUpdates.save, { params: { id } })).toBe('gone')
-    expect(await nutrients(id)).not.toEqual({})
+    expect(await nutrients()).not.toEqual({})
   })
 
-  it('fails offline and changes nothing', async () => {
-    const id = await spread()
-    const before = await nutrients(id)
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('fails offline and changes nothing', async ({ app, id, nutrients }) => {
+    const before = await nutrients()
     network({ '/product/': 'offline' })
     for (const endpoint of [foodUpdates.check, foodUpdates.save])
       expect(await app.refusal(endpoint, { params: { id } })).toBe('provider_network')
-    expect(await nutrients(id)).toEqual(before)
+    expect(await nutrients()).toEqual(before)
   })
 
-  it('asks nobody about a food that did not come from there', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('asks nobody about a food that did not come from there', async ({ app, offSays }) => {
     const asked = offSays({})
     const [oats = ''] = await stored(plain('1', 'Oats, rolled', 379))
     const own = await app.ask(foods.save, { body: { name: 'Mine', basisUnit: 'g', nutrients: { energy: 100 } } })
     for (const id of [oats, own.food.id])
       for (const endpoint of [foodUpdates.check, foodUpdates.save])
         expect(await app.refusal(endpoint, { params: { id } })).toBe('not_refreshable')
-    expect(await app.refusal(foodUpdates.check, { params: { id: NOBODY } })).toBe('not_found')
+    const nobodys = '00000000-0000-4000-8000-000000000000'
+    expect(await app.refusal(foodUpdates.check, { params: { id: nobodys } })).toBe('not_found')
     expect(asked).toEqual([])
   })
 })

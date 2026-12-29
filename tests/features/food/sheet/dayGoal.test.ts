@@ -1,15 +1,17 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect } from 'vitest'
 import { nutrients } from '@/contracts/nutrients'
 import { addDays } from '@/domain/days'
 import { dayGoal } from '@/features/food/sheet/dayGoal'
-import { END, MAN } from '../../../builders/nutrientDays'
-import { person, weighed } from '../../../builders/pastWeeks'
-import { openApp } from '../../../support/openApp'
+import { END, MAN } from '../../../plugins/builders/nutrientDays'
+import { person, weighed } from '../../../plugins/builders/pastWeeks'
+import { it } from '../../../plugins/it'
 
-describe('what an amount of a food is a share of', () => {
-  const app = openApp()
-
-  it('is the need of the Nutrients page, also with heavy work', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('dayGoal, what an amount of a food is a share of', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is the need of the Nutrients page, also with heavy work', async ({ app }) => {
     const id = await person({ ...MAN, heightCm: 180, everyday: 'heavy', trainingDays: 5 })
     await weighed(id, '2026-10-01', 90)
     const { needs } = await app.ask(nutrients.needs, { query: { date: END } })
@@ -22,6 +24,8 @@ describe('what an amount of a food is a share of', () => {
     expect(niacin).toBeGreaterThan(20)
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is the target of the day where the person has one, and nothing until it is known', () => {
     const needs = { sodium: 2000, iron: 11 }
     expect(dayGoal('sodium', { targets: { sodium: 1500 }, needs })).toBe(1500)

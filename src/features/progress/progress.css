@@ -263,11 +263,6 @@
   stroke: var(--label-3);
   stroke-dasharray: 2 5;
 }
-/* as it goes now: closer to what is measured than a plan is */
-.plot-line.ahead.now {
-  stroke: var(--label);
-  stroke-dasharray: 0.1 5;
-}
 .plot-line.level {
   stroke: var(--label-2);
   stroke-width: 1.5;
@@ -335,45 +330,6 @@
 .plot-tip .plot-when {
   font-size: 0.875rem;
   color: var(--label-2);
-}
-/* a chart that is still to come */
-.ghost {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  width: 100%;
-  height: 104px;
-  margin-top: 20px;
-}
-.ghost i {
-  flex: 1;
-  border-radius: 5px;
-  background: var(--surface-2);
-}
-.ghost path {
-  fill: none;
-  stroke: var(--surface-3);
-  stroke-width: 3;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.ahead-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9375rem;
-}
-.ahead-row svg {
-  flex: none;
-  width: 22px;
-  height: 4px;
-}
-.ahead-row dt {
-  color: var(--label-2);
-}
-.ahead-row dd {
-  margin-inline-start: auto;
-  text-align: end;
 }
 .legend {
   display: flex;

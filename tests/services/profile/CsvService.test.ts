@@ -1,28 +1,30 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, vi } from 'vitest'
 import { readings } from '@/contracts/readings'
 import { dataFiles } from '@/contracts/dataFiles'
 import { days } from '@/contracts/days'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import type { Sent } from '@/core/endpoint'
-import { record } from '../../builders/foods'
-import { openApp } from '../../support/openApp'
-import { stored } from '../../support/person'
+import { record } from '../../plugins/builders/foods'
+import { it as base } from '../../plugins/it'
+import { stored } from '../../plugins/person'
 
-const BOM = '\uFEFF'
+/** `date`; `linesOf(kind)`: the lines of that table, without the mark that tells a spreadsheet how it is written */
+const it = base.extend('date', '2026-02-03').extend('linesOf', ({ app }) => async (kind: string): Promise<string[]> => {
+  const { text } = await app.file(dataFiles.export, { query: { format: 'csv', kind } })
+  expect(text.startsWith('\uFEFF')).toBe(true)
+  return text.slice(1).split('\r\n').slice(0, -1)
+})
 
-describe('CsvService', () => {
-  const app = openApp()
-
-  // without the mark that tells a spreadsheet how the file is written
-  async function linesOf(kind: string): Promise<string[]> {
-    const { text } = await app.file(dataFiles.export, { query: { format: 'csv', kind } })
-    expect(text.startsWith(BOM)).toBe(true)
-    return text.slice(BOM.length).split('\r\n').slice(0, -1)
-  }
-
-  afterEach(() => void vi.useRealTimers())
-
-  it('writes the diary with a column for each nutrient that is in it, and nothing where it is not known', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('export, as a table', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('writes the diary with a column for each nutrient that is in it, and nothing where it is not known', async ({
+    app,
+    date,
+    linesOf,
+  }) => {
     const [curry = ''] = await stored(
       record({
         name: 'Curry',
@@ -33,16 +35,11 @@ describe('CsvService', () => {
     )
     const eat = (entry: Partial<Sent<typeof diaryEntries.add>['body']>): Promise<unknown> =>
       app.ask(diaryEntries.add, {
-        body: { date: '2026-02-03', mealSlot: 'dinner', amount: 0.5, unit: 'serving:tub', ...entry },
+        body: { date, mealSlot: 'dinner', amount: 0.5, unit: 'serving:tub', ...entry },
       })
     await eat({ foodId: curry })
-    await eat({
-      mealSlot: 'snacks',
-      amount: 1,
-      unit: 'serving',
-      estimated: true,
-      custom: { name: '+1 "energy" ball', nutrients: { energy: 96, iron: 0.75 } },
-    })
+    const custom = { name: '+1 "energy" ball', nutrients: { energy: 96, iron: 0.75 } }
+    await eat({ mealSlot: 'snacks', amount: 1, unit: 'serving', estimated: true, custom })
 
     // 200 g of the curry
     expect(await linesOf('diary')).toEqual([
@@ -52,8 +49,9 @@ describe('CsvService', () => {
     ])
   })
 
-  it('writes the body and the days', async () => {
-    const date = '2026-02-03'
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('writes the body and the days', async ({ app, date, linesOf }) => {
     await app.ask(readings.save, { body: { date, kind: 'weight', value: 58.35, note: 'after a run; dry' } })
     await app.ask(readings.save, { body: { date, kind: 'thigh', value: 54.5 } })
     await app.ask(readings.save, { body: { date, kind: 'bodyFat', value: 23 } })
@@ -70,18 +68,28 @@ describe('CsvService', () => {
     expect(await linesOf('days')).toEqual(['date,status,tags,note', `${date},complete,period poorSleep,`])
   })
 
-  it('refuses a kind there is none of', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('refuses a kind there is none of', async ({ app }) => {
     for (const kind of ['passwords', '', 'toString'])
       expect(await app.refusal(dataFiles.export, { query: { format: 'csv', kind } })).toBe('bad_kind')
   })
+})
 
-  it('is a file with a name of its own', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('export, the name of the file', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is a file with a name of its own', async ({ app }) => {
     const { name, type } = await app.file(dataFiles.export, { query: { format: 'csv' } })
     expect(type).toBe('text/csv; charset=utf-8')
     expect(name).toMatch(/^portion-diary-\d{4}-\d{2}-\d{2}\.csv$/)
   })
 
-  it('is saved under the day of the phone, also just after midnight', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is saved under the day of the phone, also just after midnight', async ({ app }) => {
     vi.useFakeTimers({ now: new Date(2026, 9, 15, 0, 30), toFake: ['Date'] })
     const { name, type } = await app.file(dataFiles.export, { query: { format: 'csv' } })
     expect([name, type]).toEqual(['portion-diary-2026-10-15.csv', 'text/csv; charset=utf-8'])

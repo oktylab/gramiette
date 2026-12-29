@@ -1,11 +1,11 @@
 import { readdirSync } from 'node:fs'
 import path from 'node:path'
-import vitest from '@vitest/eslint-plugin'
 import vitals from 'eslint-config-next/core-web-vitals'
 import next from 'eslint-config-next/typescript'
 import { featureImports, layerImports, LAYERS, sharedImports } from './layers.mjs'
 import own from './own.mjs'
 import { STRICT, STRICT_TYPED, syntax } from './strict.mjs'
+import { TESTS } from './tests.mjs'
 import { ROOT } from '../root.mjs'
 
 const FEATURES = readdirSync(path.join(ROOT, 'src/features'))
@@ -45,22 +45,12 @@ export default [
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
-  { files: ['src/**/*.{ts,tsx}', 'tooling/**/*.{ts,mjs}'], rules: { 'own/separators': 'error' } },
+  { files: ['{src,tests}/**/*.{ts,tsx}', 'tooling/**/*.{ts,mjs}'], rules: { 'own/separators': 'error' } },
   { files: ['src/services/**/*.ts'], rules: { 'own/transaction-scope': 'error' } },
   { files: SCREENS, rules: { 'own/written-text': 'error' } },
   { files: ['src/app/**/page.tsx'], rules: { 'max-lines': ['error', { max: 15 }] } },
   { files: ['src/components/**/*.{ts,tsx}'], rules: imports(sharedImports) },
-  {
-    files: ['tests/**/*.test.ts'],
-    plugins: { vitest },
-    rules: {
-      'vitest/no-disabled-tests': 'error',
-      'vitest/no-focused-tests': 'error',
-      'vitest/warn-todo': 'error',
-      'vitest/no-identical-title': 'error',
-      'vitest/expect-expect': ['error', { assertFunctionNames: ['expect*', 'assert*', 'refuses'] }],
-    },
-  },
+  ...TESTS,
   { files: ['src/**/*.{ts,tsx}', 'tooling/**/*.mjs'], rules: STRICT },
   {
     files: ['src/**/*.{ts,tsx}', 'tests/**/*.ts'],

@@ -10,7 +10,7 @@ import { EnergyCard } from './energy/EnergyCard'
 import { Links } from './Links'
 import { WeightCard } from './weight/WeightCard'
 
-// The answer of the week first, then the numbers, then the ways to other pages. Each is there from the first day on.
+// The answer of the week first, then the numbers, then the ways to other pages. A card stands there once it can say something.
 export function ProgressScreen(): ReactElement {
   const { t } = useApp()
   const range = useRange()
@@ -21,10 +21,10 @@ export function ProgressScreen(): ReactElement {
         <div className="col">
           <CheckinCard />
           {range ? <WeightCard days={range.days} showsGoal={range.range === 'goal'} /> : <Skeleton height={380} />}
-          {range ? <EnergyCard days={range.finished} /> : <Skeleton height={320} />}
+          {range?.hasFood && <EnergyCard days={range.finished} />}
         </div>
         <div className="col">
-          {range && <AveragesCard days={range.finished} />}
+          {range?.hasFood && <AveragesCard days={range.finished} />}
           <Links />
         </div>
       </div>

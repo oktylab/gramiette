@@ -1,85 +1,101 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import type * as NativeReminders from '@/page/native/nativeReminders'
-import { type PhoneCall, stubPhone, type StubbedPhone } from '../../stubs/phone'
-import { stubWorker, type StubbedWorker } from '../../support/stubWorker'
+import { describe, expect, it as base, vi } from 'vitest'
+import { type PhoneCall, stubPhone } from '../../plugins/stubs/phone'
+import { stubWorker } from '../../plugins/stubWorker'
 
-const PLAN = [
-  { at: '2026-10-20T08:00:00.000Z', title: 'Weigh in', body: 'Before breakfast' },
-  { at: '2026-10-20T20:30:00.000Z', title: 'Water', body: '750 ml of 2 l' },
-]
-const FIRST_ID = 4_200_000
-const NOT_OURS = 7
-
-const ALLOWED: Record<string, unknown> = {
-  getPending: { notifications: [{ id: NOT_OURS }, { id: FIRST_ID + 3 }] },
-  checkPermissions: { display: 'granted' },
-  checkExactNotificationSetting: { exact_alarm: 'granted' },
-}
-
-let phone: StubbedPhone
-let worker: StubbedWorker
-
-const load = (): Promise<typeof NativeReminders> => import('@/page/native/nativeReminders')
-const answering =
-  (changed: Record<string, unknown> = {}) =>
-  ({ method }: PhoneCall): unknown =>
-    ({ ...ALLOWED, ...changed })[method] ?? {}
-const optionsOf = (method: string): object | undefined => phone.calls.find((call) => call.method === method)?.options
-
-beforeEach(() => {
-  vi.resetModules()
-  worker = stubWorker()
-  worker.answers(Response.json({ items: PLAN }))
-  phone = stubPhone('LocalNotifications')
-  phone.answers(answering())
-})
-afterEach(() => vi.unstubAllGlobals())
-
-it('gives every planned one an id of our own and its exact time', async () => {
-  const { isOurReminder, toNotifications } = await load()
-  expect(toNotifications(PLAN, true)).toEqual([
-    {
-      id: FIRST_ID,
-      title: 'Weigh in',
-      body: 'Before breakfast',
-      schedule: { at: '2026-10-20T08:00:00.000Z', allowWhileIdle: true },
-    },
-    {
-      id: FIRST_ID + 1,
-      title: 'Water',
-      body: '750 ml of 2 l',
-      schedule: { at: '2026-10-20T20:30:00.000Z', allowWhileIdle: true },
-    },
+/**
+ * `plan`: what the engine wants to be said; `worker`: the engine; `answering(changed)`: how a phone answers that allows
+ * all and holds a notification of its own and an old one of ours; `phone`: such a one; `reminders`: the module as it is
+ * after a start of the app; `optionsOf(method)`: what the phone was asked with
+ */
+const it = base
+  .extend('plan', [
+    { at: '2026-10-20T08:00:00.000Z', title: 'Weigh in', body: 'Before breakfast' },
+    { at: '2026-10-20T20:30:00.000Z', title: 'Water', body: '750 ml of 2 l' },
   ])
-  expect([FIRST_ID, FIRST_ID + 1, NOT_OURS].map(isOurReminder)).toEqual([true, true, false])
-})
+  .extend('worker', { auto: true }, ({ plan }) => {
+    const worker = stubWorker()
+    worker.answers(Response.json({ items: plan }))
+    return worker
+  })
+  .extend('answering', () => (changed: Record<string, unknown> = {}) => {
+    const answers: Record<string, unknown> = {
+      getPending: { notifications: [{ id: 7 }, { id: 4_200_003 }] },
+      checkPermissions: { display: 'granted' },
+      checkExactNotificationSetting: { exact_alarm: 'granted' },
+      ...changed,
+    }
+    return ({ method }: PhoneCall): unknown => answers[method] ?? {}
+  })
+  .extend('phone', { auto: true }, ({ answering }) => {
+    const phone = stubPhone('LocalNotifications')
+    phone.answers(answering())
+    return phone
+  })
+  .extend('reminders', () => {
+    vi.resetModules()
+    return import('@/page/native/nativeReminders')
+  })
+  .extend(
+    'optionsOf',
+    ({ phone }) =>
+      (method: string): object | undefined =>
+        phone.calls.find((call) => call.method === method)?.options,
+  )
 
-it('replaces only its own notifications', async () => {
-  const { syncReminders, toNotifications } = await load()
-  await syncReminders()
-  expect(optionsOf('cancel')).toEqual({ notifications: [{ id: FIRST_ID + 3 }] })
-  expect(optionsOf('schedule')).toEqual({ notifications: toNotifications(PLAN, true) })
-})
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('nativeReminders', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('gives every planned one an id of our own and its exact time', ({ plan, reminders }) => {
+    expect(reminders.toNotifications(plan, true)).toEqual([
+      {
+        id: 4_200_000,
+        title: 'Weigh in',
+        body: 'Before breakfast',
+        schedule: { at: '2026-10-20T08:00:00.000Z', allowWhileIdle: true },
+      },
+      {
+        id: 4_200_001,
+        title: 'Water',
+        body: '750 ml of 2 l',
+        schedule: { at: '2026-10-20T20:30:00.000Z', allowWhileIdle: true },
+      },
+    ])
+    expect([4_200_000, 4_200_001, 7].map(reminders.isOurReminder)).toEqual([true, true, false])
+  })
 
-it('schedules nothing while notifications are blocked', async () => {
-  phone.answers(answering({ checkPermissions: { display: 'denied' } }))
-  const { syncReminders } = await load()
-  await syncReminders()
-  expect(phone.methods()).not.toContain('schedule')
-})
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('replaces only its own notifications', async ({ plan, reminders, optionsOf }) => {
+    await reminders.syncReminders()
+    expect(optionsOf('cancel')).toEqual({ notifications: [{ id: 4_200_003 }] })
+    expect(optionsOf('schedule')).toEqual({ notifications: reminders.toNotifications(plan, true) })
+  })
 
-it('only takes the old ones away when nothing is planned', async () => {
-  worker.answers(Response.json({ items: [] }))
-  const { syncReminders } = await load()
-  await syncReminders()
-  expect(phone.methods()).toEqual(['getPending', 'cancel'])
-})
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('schedules nothing while notifications are blocked', async ({ answering, phone, reminders }) => {
+    phone.answers(answering({ checkPermissions: { display: 'denied' } }))
+    await reminders.syncReminders()
+    expect(phone.methods()).not.toContain('schedule')
+  })
 
-it('asks for no exact alarm where Android does not allow one', async () => {
-  phone.answers(answering({ checkExactNotificationSetting: { exact_alarm: 'denied' } }))
-  const { syncReminders } = await load()
-  await syncReminders()
-  expect(optionsOf('schedule')).toMatchObject({
-    notifications: [{ isExactNotification: false }, { isExactNotification: false }],
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('only takes the old ones away when nothing is planned', async ({ worker, phone, reminders }) => {
+    worker.answers(Response.json({ items: [] }))
+    await reminders.syncReminders()
+    expect(phone.methods()).toEqual(['getPending', 'cancel'])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('asks for no exact alarm where Android does not allow one', async ({ answering, phone, reminders, optionsOf }) => {
+    phone.answers(answering({ checkExactNotificationSetting: { exact_alarm: 'denied' } }))
+    await reminders.syncReminders()
+    expect(optionsOf('schedule')).toMatchObject({
+      notifications: [{ isExactNotification: false }, { isExactNotification: false }],
+    })
   })
 })

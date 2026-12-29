@@ -1,63 +1,57 @@
 'use client'
 import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { ErrorBox, Skeleton } from '@/components/ui'
+import { ErrorBox, Row } from '@/components/ui'
 import { energyConfig } from '@/config/settings/energy'
-import type { EnergyState } from '@/contracts/energy'
+import type { ReadyEnergy } from '@/contracts/energy'
+import type { User } from '@/contracts/profile'
 import { nextCheckIn } from '@/features/progress/checkInDays'
 import { dayAhead } from '@/features/progress/dateWords'
 import { useEnergy } from '@/features/progress/useEnergy'
 import { verdictTitle } from '@/features/progress/verdict'
 import type { T } from '@/i18n'
-import type { User } from '@/contracts/profile'
 import { useApp } from '@/page/app/useApp'
-import { cap } from '@/page/format/cap'
 import type { Fmt } from '@/page/format/format'
 import { burnBasis } from '@/rules/energy/burnBasis'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function CheckinCard(): ReactElement {
+// Not there while the diary is too young for an answer.
+export function CheckinCard(): ReactElement | null {
   const { t, fmt, user } = useApp()
   const { data: energy, error, reload } = useEnergy()
-  if (!energy) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : <Skeleton height={96} />
-  const line = lineUnder(energy, t, fmt, user)
-  const answer = (
-    <>
-      <h2 className="verdict">{energy.ready ? verdictTitle(energy, t) : t('progress.facts')}</h2>
-      {line && <p className="muted mt-1">{line}</p>}
-    </>
-  )
+  if (!energy) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : null
+  if (!energy.ready)
+    return (
+      <div className="sect-b">
+        <Row href="/welcome?from=settings" title={t('progress.facts')} chevron />
+      </div>
+    )
   // The button is filled only when a decision is waiting.
-  if (energy.ready && energy.due)
+  if (energy.due)
     return (
       <section className="card">
-        {answer}
+        <h2 className="verdict">{verdictTitle(energy, t)}</h2>
         <Link href="/settings/plan" className="btn primary mt-4">
           {t('progress.checkin.open')}
         </Link>
       </section>
     )
+  const { isLearnt } = burnBasis(energy, energyConfig(user.settings.energyModel))
+  if (energy.advice.verdict === 'learning' && !isLearnt && !energy.break) return null
   return (
-    <Link href={energy.ready ? '/settings/plan' : '/welcome?from=settings'} className="card tap">
-      {answer}
-    </Link>
+    <div className="sect-b">
+      <Row href="/settings/plan" title={verdictTitle(energy, t)} subtitle={nextWords(energy, t, fmt, user)} chevron />
+    </div>
   )
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The facts to add, how far the first estimate is, or the day of the next check-in.
-function lineUnder(energy: EnergyState, t: T, fmt: Fmt, user: User): string | null {
-  if (!energy.ready) return cap(energy.missing.map((fact) => t(`progress.fact.${fact}`)).join(', '))
+// The day the pause ends, or that of the next check-in.
+function nextWords(energy: ReadyEnergy, t: T, fmt: Fmt, user: User): string | null {
   if (energy.break) return t('progress.pause.until', { date: dayAhead(energy.break.until, energy.today, fmt) })
-  const { needDays, needWeighIns } = energyConfig(user.settings.energyModel)
-  const { isLearnt, loggedDays, weighIns } = burnBasis(energy, { needDays, needWeighIns })
-  if (energy.advice.verdict === 'learning' && !isLearnt) {
-    const days = t('burn.missing.days', { n: loggedDays, of: needDays })
-    return `${days}, ${t('burn.missing.weighIns', { n: weighIns, of: needWeighIns })}`
-  }
   const next = nextCheckIn(energy, user)
-  if (energy.due || !next || next <= energy.today) return null
+  if (!next || next <= energy.today) return null
   return t('progress.next', { date: dayAhead(next, energy.today, fmt) })
 }

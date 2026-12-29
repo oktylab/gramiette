@@ -7,10 +7,10 @@ import { useReadyEnergy } from '@/features/progress/useReadyEnergy'
 import { wholeDays } from '@/features/progress/wholeDays'
 import { useApp } from '@/page/app/useApp'
 import { AveragesSheet } from './AveragesSheet'
-import { FoodFacts } from './FoodFacts'
 import { MacroAverages } from './MacroAverages'
 
-export function AveragesCard({ days }: { days: Span }): ReactElement {
+// Not there while no whole day of the range has food.
+export function AveragesCard({ days }: { days: Span }): ReactElement | null {
   const { t } = useApp()
   const [isOpen, setOpen] = useState(false)
   const { data: history, error, reload } = useHistory(days)
@@ -19,15 +19,16 @@ export function AveragesCard({ days }: { days: Span }): ReactElement {
     return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : <Skeleton height={260} />
 
   const title = t('progress.link.averages')
-  const logged = history.days.filter((day) => day.logged)
-  const more = logged.length > 0 && (
-    <IconButton icon="chart" label={t('progress.overTime')} onClick={() => setOpen(true)} />
+  const whole = wholeDays(
+    history.days.filter((day) => day.logged),
+    energy,
   )
+  if (!whole.length) return null
+  const more = <IconButton icon="chart" label={t('progress.overTime')} onClick={() => setOpen(true)} />
   return (
     <Card title={title} action={more}>
-      <MacroAverages days={wholeDays(logged, energy)} />
-      {logged.length > 0 && <FoodFacts history={history} />}
-      {isOpen && <AveragesSheet onClose={() => setOpen(false)} />}
+      <MacroAverages days={whole} />
+      {isOpen && <AveragesSheet history={history} onClose={() => setOpen(false)} />}
     </Card>
   )
 }

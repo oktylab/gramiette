@@ -1,44 +1,80 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import type { RecipeUse } from '@/domain/recipes'
 import { hasLoop, reaches, upwards } from '@/rules/meals/recipeTree'
 
-const pair = (outer: string, inner: string): RecipeUse => ({ outer, inner })
+/** `uses`: a lasagne uses a sauce and a béchamel, both use a stock */
+const it = base.extend('uses', (): RecipeUse[] => [
+  { outer: 'lasagne', inner: 'sauce' },
+  { outer: 'lasagne', inner: 'bechamel' },
+  { outer: 'sauce', inner: 'stock' },
+  { outer: 'bechamel', inner: 'stock' },
+])
 
-// a lasagne uses a sauce and a béchamel, both use a stock
-const USES = [pair('lasagne', 'sauce'), pair('lasagne', 'bechamel'), pair('sauce', 'stock'), pair('bechamel', 'stock')]
-
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('reaches', () => {
-  it('finds a recipe at any depth below, and itself', () => {
-    expect(reaches(USES, ['lasagne'], 'stock')).toBe(true)
-    expect(reaches(USES, ['stock'], 'stock')).toBe(true)
-    expect(reaches(USES, ['stock'], 'lasagne')).toBe(false)
-    expect(reaches(USES, [], 'stock')).toBe(false)
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('finds a recipe at any depth below, and itself', ({ uses }) => {
+    expect(reaches(uses, ['lasagne'], 'stock')).toBe(true)
+    expect(reaches(uses, ['stock'], 'stock')).toBe(true)
+    expect(reaches(uses, ['stock'], 'lasagne')).toBe(false)
+    expect(reaches(uses, [], 'stock')).toBe(false)
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('ends on a loop that is already there', () => {
-    expect(reaches([pair('a', 'b'), pair('b', 'a')], ['a'], 'c')).toBe(false)
+    expect(
+      reaches(
+        [
+          { outer: 'a', inner: 'b' },
+          { outer: 'b', inner: 'a' },
+        ],
+        ['a'],
+        'c',
+      ),
+    ).toBe(false)
   })
 })
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('hasLoop', () => {
-  it('tells a loop from a recipe used twice', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('tells a loop from a recipe used twice', ({ uses }) => {
     expect(hasLoop([])).toBe(false)
-    expect(hasLoop(USES)).toBe(false)
-    expect(hasLoop([pair('a', 'a')])).toBe(true)
-    expect(hasLoop([...USES, pair('stock', 'lasagne')])).toBe(true)
+    expect(hasLoop(uses)).toBe(false)
+    expect(hasLoop([{ outer: 'a', inner: 'a' }])).toBe(true)
+    expect(hasLoop([...uses, { outer: 'stock', inner: 'lasagne' }])).toBe(true)
   })
 })
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('upwards', () => {
-  it('puts nothing before what it uses', () => {
-    const order = upwards(USES, 'stock')
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('puts nothing before what it uses', ({ uses }) => {
+    const order = upwards(uses, 'stock')
     expect(order[0]).toBe('stock')
     expect(order.at(-1)).toBe('lasagne')
     expect([...order].sort()).toEqual(['bechamel', 'lasagne', 'sauce', 'stock'])
-    expect(upwards(USES, 'lasagne')).toEqual(['lasagne'])
+    expect(upwards(uses, 'lasagne')).toEqual(['lasagne'])
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('ends on a loop that is already there', () => {
-    expect(upwards([pair('a', 'b'), pair('b', 'a')], 'a').sort()).toEqual(['a', 'b'])
+    expect(
+      upwards(
+        [
+          { outer: 'a', inner: 'b' },
+          { outer: 'b', inner: 'a' },
+        ],
+        'a',
+      ).sort(),
+    ).toEqual(['a', 'b'])
   })
 })

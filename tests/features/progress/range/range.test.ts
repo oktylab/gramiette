@@ -1,27 +1,41 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import { chosenOf, type RangeFacts, rangesFor, spanOf } from '@/features/progress/range/range'
 
-const TODAY = '2026-12-28'
-const YESTERDAY = '2026-12-27'
-const facts = (first: string | null, goalFrom: string | null = null): RangeFacts => ({ today: TODAY, first, goalFrom })
+/** `facts(first, goalFrom)`: what 2026-12-28 knows of the first day with data and of the goal; `known`: of one with both */
+const it = base
+  .extend('facts', () => (first: string | null, goalFrom: string | null = null): RangeFacts => ({
+    today: '2026-12-28',
+    first,
+    goalFrom,
+  }))
+  .extend('known', ({ facts }) => facts('2026-10-01', '2026-12-10'))
 
-describe('the ranges to choose from', () => {
-  it('are none while there is nothing, or no more than a week', () => {
-    expect(rangesFor(facts(null, TODAY))).toEqual([])
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('rangesFor, the ranges to choose from', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('are none while there is nothing, or no more than a week', ({ facts }) => {
+    expect(rangesFor(facts(null, '2026-12-28'))).toEqual([])
     expect(rangesFor(facts('2026-12-22'))).toEqual([])
+    expect(rangesFor(facts('2026-12-28', '2026-12-28'))).toEqual([])
   })
 
-  it('are the way to the goal beside what there is, from the first day of a goal on', () => {
-    expect(rangesFor(facts(TODAY, TODAY))).toEqual(['goal', 'all'])
-  })
-
-  it('leave out those that would show no more than everything', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('leave out those that would show no more than everything', ({ facts }) => {
     // eight days
     expect(rangesFor(facts('2026-12-21'))).toEqual(['7', 'all', 'own'])
     expect(rangesFor(facts('2026-11-01', '2026-12-01'))).toEqual(['7', '30', 'goal', 'all', 'own'])
     expect(rangesFor(facts('2025-01-01'))).toEqual(['7', '30', '90', '365', 'all', 'own'])
   })
+})
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('chosenOf, the ranges to choose from', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('fall back to everything when the wanted one is not there', () => {
     expect(chosenOf('30', ['7', 'all', 'own'])).toBe('all')
     expect(chosenOf('7', ['7', 'all', 'own'])).toBe('7')
@@ -29,31 +43,45 @@ describe('the ranges to choose from', () => {
   })
 })
 
-describe('the days of a range', () => {
-  const known = facts('2026-10-01', '2026-12-10')
-
-  it('are counted back from the last one', () => {
-    expect(spanOf('7', known, null, TODAY)).toEqual({ from: '2026-12-22', to: TODAY })
-    expect(spanOf('7', known, null, YESTERDAY)).toEqual({ from: '2026-12-21', to: YESTERDAY })
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('spanOf, the days of a range', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('are counted back from the last one', ({ known }) => {
+    expect(spanOf('7', known, null, '2026-12-28')).toEqual({ from: '2026-12-22', to: '2026-12-28' })
+    expect(spanOf('7', known, null, '2026-12-27')).toEqual({ from: '2026-12-21', to: '2026-12-27' })
   })
 
-  it('begin with the goal, or with the first thing known', () => {
-    expect(spanOf('goal', known, null, TODAY)).toEqual({ from: '2026-12-10', to: TODAY })
-    expect(spanOf('all', known, null, TODAY)).toEqual({ from: '2026-10-01', to: TODAY })
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('begin with the goal, or with the first thing known', ({ facts, known }) => {
+    expect(spanOf('goal', known, null, '2026-12-28')).toEqual({ from: '2026-12-10', to: '2026-12-28' })
+    expect(spanOf('all', known, null, '2026-12-28')).toEqual({ from: '2026-10-01', to: '2026-12-28' })
     // began today, and only finished days count
-    expect(spanOf('goal', facts(TODAY, TODAY), null, YESTERDAY)).toEqual({ from: YESTERDAY, to: YESTERDAY })
+    expect(spanOf('goal', facts('2026-12-28', '2026-12-28'), null, '2026-12-27')).toEqual({
+      from: '2026-12-27',
+      to: '2026-12-27',
+    })
   })
 
-  it('go back two years at most', () => {
-    expect(spanOf('all', facts('2020-01-01'), null, TODAY)).toEqual({ from: '2024-12-29', to: TODAY })
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('go back two years at most', ({ facts }) => {
+    expect(spanOf('all', facts('2020-01-01'), null, '2026-12-28')).toEqual({ from: '2024-12-29', to: '2026-12-28' })
   })
 
-  it('are those the person picked, and never later than the last one', () => {
-    expect(spanOf('own', known, { from: '2026-11-01', to: '2026-11-30' }, TODAY)).toEqual({
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('are those the person picked, and never later than the last one', ({ known }) => {
+    expect(spanOf('own', known, { from: '2026-11-01', to: '2026-11-30' }, '2026-12-28')).toEqual({
       from: '2026-11-01',
       to: '2026-11-30',
     })
-    expect(spanOf('own', known, { from: TODAY, to: TODAY }, YESTERDAY)).toEqual({ from: YESTERDAY, to: YESTERDAY })
-    expect(spanOf('own', known, null, TODAY)).toEqual({ from: '2026-11-29', to: TODAY })
+    expect(spanOf('own', known, { from: '2026-12-28', to: '2026-12-28' }, '2026-12-27')).toEqual({
+      from: '2026-12-27',
+      to: '2026-12-27',
+    })
+    expect(spanOf('own', known, null, '2026-12-28')).toEqual({ from: '2026-11-29', to: '2026-12-28' })
   })
 })

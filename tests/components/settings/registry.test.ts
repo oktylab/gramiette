@@ -1,16 +1,21 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import { digitsOf, inUnits, shown, stored } from '@/components/settings/registry'
 import { APP_SETTINGS } from '@/config/settings/app'
 import { defineSettings, type NumberSpec } from '@/config/settings/define'
 import { ENERGY } from '@/config/settings/energy'
 import { STEPS } from '@/features/you/maths/steps'
 import { messages } from '@/i18n/messages'
-import { makeFormat } from '@/page/format/format'
+import { formatOf } from '../../plugins/builders/formats'
 
+/** `maths`: the keys of the settings of the engine that a page shows */
+const it = base.extend('maths', [...Object.values(STEPS).flatMap(({ settings }) => settings), 'checkInEvery' as const])
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('the settings of the engine', () => {
-  const maths = [...Object.values(STEPS).flatMap(({ settings }) => settings), 'checkInEvery' as const]
-
-  it('that a person can change have a name, and so have their options', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('that a person can change have a name, and so have their options', ({ maths }) => {
     const wanted = maths.flatMap((key) => {
       const spec = ENERGY.specs[key]
       const options = spec.kind === 'choice' ? spec.options.map((option) => `you.set.${key}.${option}`) : []
@@ -19,22 +24,27 @@ describe('the settings of the engine', () => {
     expect(wanted.filter((key) => !Object.hasOwn(messages, key))).toEqual([])
   })
 
-  it('that are not on the page are not settings any more', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('that are not on the page are not settings any more', ({ maths }) => {
     expect([...maths].sort()).toEqual([...ENERGY.keys].sort())
   })
 })
 
-describe('a number in the units of the person', () => {
-  const metric = makeFormat({ locale: 'en', energyUnit: 'kcal', unitSystem: 'metric' })
-  const imperial = makeFormat({ locale: 'en', energyUnit: 'kcal', unitSystem: 'imperial' })
-  const { glassSmall, glassLarge, dayStartHour } = APP_SETTINGS.specs
-
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('inUnits, a number in the units of the person', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('stays as it is in ml', () => {
-    for (const spec of [glassSmall, glassLarge, dayStartHour]) expect(inUnits(spec, metric)).toBe(spec)
+    const { glassSmall, glassLarge, dayStartHour } = APP_SETTINGS.specs
+    for (const spec of [glassSmall, glassLarge, dayStartHour]) expect(inUnits(spec, formatOf())).toBe(spec)
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is typed in whole fluid ounces and kept in ml', () => {
-    const glass = inUnits(glassSmall, imperial)
+    const glass = inUnits(APP_SETTINGS.specs.glassSmall, formatOf({ unitSystem: 'imperial' }))
     expect([glass.unit, shown(glass, glass.step), digitsOf(glass), shown(glass, 237)]).toEqual(['fl oz', 1, 0, 8])
     // 12 x 29.5735
     expect(stored(glass, 12)).toBeCloseTo(354.88, 1)
@@ -44,12 +54,20 @@ describe('a number in the units of the person', () => {
     }
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('keeps a whole number whole, or the engine would refuse it', () => {
     const whole: NumberSpec = { kind: 'number', default: 250, min: 50, max: 1500, step: 50, unit: 'ml', whole: true }
-    expect(stored(inUnits(whole, imperial), 10)).toBe(296)
+    expect(stored(inUnits(whole, formatOf({ unitSystem: 'imperial' })), 10)).toBe(296)
   })
 })
 
-it('a table of settings with a default outside its own limits does not load', () => {
-  expect(() => defineSettings({ x: { kind: 'number', default: 9, min: 1, max: 5, step: 1 } })).toThrow(/x/)
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('defineSettings', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('a table of settings with a default outside its own limits does not load', () => {
+    expect(() => defineSettings({ x: { kind: 'number', default: 9, min: 1, max: 5, step: 1 } })).toThrow(/x/)
+  })
 })

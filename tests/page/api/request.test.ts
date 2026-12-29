@@ -1,30 +1,38 @@
-import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it as base, onTestFinished } from 'vitest'
 import { ApiError } from '@/page/api/ApiError'
 import { request, writes } from '@/page/api/request'
-import { stubWorker } from '../../support/stubWorker'
+import { stubWorker } from '../../plugins/stubWorker'
 
-describe('request', () => {
-  const worker = stubWorker()
-  const stops: (() => void)[] = []
-  afterEach(() => stops.splice(0).forEach((stop) => stop()))
-  afterAll(() => vi.unstubAllGlobals())
-
-  const answers = (status: number, body: string): void => worker.answers(new Response(body, { status }))
-
-  async function refusal(): Promise<Pick<ApiError, 'status' | 'code' | 'message' | 'details'>> {
+/**
+ * `worker`: one for the file, because the page starts it once; `answers(status, body)`: what it says from now on;
+ * `refusal()`: how the next question is refused
+ */
+const it = base
+  .extend('worker', { scope: 'file' }, () => stubWorker())
+  .extend('answers', ({ worker }) => (status: number, body: string): void => {
+    worker.answers(new Response(body, { status }))
+  })
+  .extend('refusal', () => async (): Promise<Pick<ApiError, 'status' | 'code' | 'message' | 'details'>> => {
     const error: unknown = await request('/api/v1/x').catch((e: unknown) => e)
     if (!(error instanceof ApiError)) throw new Error('not refused')
     return { status: error.status, code: error.code, message: error.message, details: error.details }
-  }
+  })
 
-  it('gives the JSON of the answer, and null when there is none', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('request', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('gives the JSON of the answer, and null when there is none', async ({ answers }) => {
     answers(200, '{"ok":true}')
     expect(await request('/api/v1/x')).toEqual({ ok: true })
     answers(200, '')
     expect(await request('/api/v1/x')).toBeNull()
   })
 
-  it('sends a body as JSON, and none for a question', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('sends a body as JSON, and none for a question', async ({ worker, answers }) => {
     answers(200, '{}')
     await request('/api/v1/x?a=1', { method: 'POST', body: { b: 2 } })
     expect(worker.asked.at(-1)).toEqual({
@@ -37,7 +45,9 @@ describe('request', () => {
     expect(worker.asked.at(-1)).toEqual({ path: '/api/v1/x', method: 'GET', headers: {}, body: null })
   })
 
-  it('reads why it was refused', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('reads why it was refused', async ({ answers, refusal }) => {
     answers(409, '{"error":{"code":"taken","message":"There is one","details":{"id":"7"}}}')
     expect(await refusal()).toEqual({ status: 409, code: 'taken', message: 'There is one', details: { id: '7' } })
     const short = { code: 'nothing_done', message: 'Too short to keep' }
@@ -54,22 +64,27 @@ describe('request', () => {
     expect(await refusal()).toEqual({ status: 500, code: 'http_500', message: '', details: null })
   })
 
-  it('says when the engine broke off, but passes on that the screen gave up', async () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says when the engine broke off, but passes on that the screen gave up', async ({ worker, refusal }) => {
     worker.answers(new Error('out of memory'))
     expect(await refusal()).toMatchObject({ status: 0, code: 'unreachable' })
     await expect(request('/api/v1/x', { signal: AbortSignal.abort() })).rejects.toMatchObject({ name: 'AbortError' })
   })
 
-  it('tells who follows the diary about each change that was saved', async () => {
-    const changed = vi.fn()
-    stops.push(writes.subscribe(changed))
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('tells who follows the diary about each change that was saved', async ({ answers }) => {
+    const saved: string[] = []
+    let now = 'a question'
+    onTestFinished(writes.subscribe(() => saved.push(now)))
     answers(200, '{}')
     await request('/api/v1/x')
-    expect(changed).not.toHaveBeenCalled()
+    now = 'a change'
     await request('/api/v1/x', { method: 'DELETE' })
-    expect(changed).toHaveBeenCalledTimes(1)
+    now = 'a refused change'
     answers(400, '{}')
     await request('/api/v1/x', { method: 'DELETE' }).catch(() => null)
-    expect(changed).toHaveBeenCalledTimes(1)
+    expect(saved).toEqual(['a change'])
   })
 })

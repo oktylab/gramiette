@@ -1,39 +1,32 @@
-import { describe, expect, it } from 'vitest'
-import { diaryEntries } from '@/contracts/diaryEntries'
-import { type RingDay, rings } from '@/contracts/rings'
+import { describe, expect } from 'vitest'
+import { rings } from '@/contracts/rings'
 import { targets } from '@/contracts/targets'
-import { openApp } from '../../support/openApp'
+import { ateOn } from '../../plugins/builders/nutrientDays'
+import { it } from '../../plugins/it'
 
-describe('the rings', () => {
-  const app = openApp()
-
-  async function ate(date: string, nutrients: Record<string, number>): Promise<void> {
-    const custom = { name: 'Meal', nutrients }
-    await app.ask(diaryEntries.add, {
-      body: { date, mealSlot: 'lunch', custom, amount: 1, unit: 'serving', sourceKind: 'custom' },
-    })
-  }
-
-  const between = async (from: string, to: string): Promise<RingDay[]> =>
-    (await app.ask(rings.list, { query: { from, to } })).days
-
-  it('fills them with what was eaten, against the targets of that day', async () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('list', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('fills them with what was eaten, against the targets of that day', async ({ app }) => {
     const [first, second] = [
       { energy: 1900, protein: 110 },
       { energy: 2100, protein: 125 },
     ]
-    await app.ask(targets.save, { body: { effectiveFrom: '2026-03-03', targets: first } })
+    await app.ask(targets.save, { body: { effectiveFrom: '2026-03-03', targets: { ...first, sugars: 50 } } })
     await app.ask(targets.save, { body: { effectiveFrom: '2026-03-05', targets: second } })
-    await ate('2026-03-04', { energy: 640, protein: 31, carbohydrate: 70, fat: 22 })
-    await ate('2026-03-04', { energy: 1010, protein: 54, carbohydrate: 95, fat: 41 })
-    await ate('2026-03-05', { energy: 1220, protein: 66 })
-    await ate('2026-03-05', { protein: 18 })
+    await ateOn(app, '2026-03-04', { energy: 640, protein: 31, carbohydrate: 70, fat: 22 })
+    await ateOn(app, '2026-03-04', { energy: 1010, protein: 54, carbohydrate: 95, fat: 41 })
+    await ateOn(app, '2026-03-05', { energy: 1220, protein: 66 })
+    await ateOn(app, '2026-03-05', { protein: 18 })
 
-    // nothing was set yet on the 2nd: it is measured by what was set first
-    const days = await between('2026-03-02', '2026-03-05')
-    expect(days).toMatchObject([
-      { date: '2026-03-02', logged: false, values: {}, targets: first },
-      { date: '2026-03-03', logged: false, values: {}, targets: first },
+    // nothing was set yet on the 2nd: it is measured by what was set first; sugars have no ring
+    const { days } = await app.ask(rings.list, { query: { from: '2026-03-02', to: '2026-03-05' } })
+    const empty = { logged: false, values: {}, targets: first, partial: [] }
+    expect(days).toEqual([
+      { date: '2026-03-02', ...empty },
+      { date: '2026-03-03', ...empty },
       {
         date: '2026-03-04',
         logged: true,
@@ -41,9 +34,14 @@ describe('the rings', () => {
         partial: [],
         targets: first,
       },
-      { date: '2026-03-05', logged: true, values: { energy: 1220, protein: 84 }, targets: second },
+      // one of the two does not say its energy, so there was at least this much
+      {
+        date: '2026-03-05',
+        logged: true,
+        values: { energy: 1220, protein: 84 },
+        partial: ['energy'],
+        targets: second,
+      },
     ])
-    // one of the two does not say its energy, so there was at least this much
-    expect(days.at(-1)?.partial).toContain('energy')
   })
 })

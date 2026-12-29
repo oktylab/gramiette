@@ -20,8 +20,8 @@ export const checkin = {
     '{rate}. The plan is {plan}, too close to change anything.',
     '{rate}. Prévu : {plan}. Trop proche pour changer.',
   ],
-  'progress.verdict.eatLess': ['A little less', 'Un peu moins'],
-  'progress.verdict.eatMore': ['A little more', 'Un peu plus'],
+  'progress.verdict.eatLess': ['Eat a little less', 'Mange un peu moins'],
+  'progress.verdict.eatMore': ['Eat a little more', 'Mange un peu plus'],
   'progress.verdict.change.why': ['{rate}. The plan is {plan}.', '{rate}. Prévu : {plan}.'],
   'progress.verdict.tooFast': ['Too fast', 'Trop rapide'],
   'progress.verdict.tooFast.why': [

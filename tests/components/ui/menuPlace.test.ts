@@ -1,26 +1,35 @@
-import { describe, expect, it } from 'vitest'
-import { type Anchor, menuPlace } from '@/components/ui/menuPlace'
+import { describe, expect, it as base } from 'vitest'
+import { menuPlace } from '@/components/ui/menuPlace'
 
-const SCREEN = { width: 390, height: 844 }
-const MENU = { width: 200, height: 240 }
+/** `placeAt(left, top, height)`: where the menu of a button there opens, 200 wide, on a screen of 390 x 844 */
+const it = base.extend('placeAt', () => (left: number, top: number, height = 240): ReturnType<typeof menuPlace> => {
+  const button = { left, top, width: 44, right: left + 44, bottom: top + 44 }
+  return menuPlace(button, { width: 200, height }, { width: 390, height: 844 })
+})
 
-const button = (left: number, top: number): Anchor => ({ left, top, width: 44, right: left + 44, bottom: top + 44 })
-
-describe('where a menu opens', () => {
-  it('under its button, from the side the button is on', () => {
-    expect(menuPlace(button(330, 20), MENU, SCREEN)).toEqual({ left: 174, top: 70, transformOrigin: 'top right' })
-    expect(menuPlace(button(20, 20), MENU, SCREEN)).toEqual({ left: 20, top: 70, transformOrigin: 'top left' })
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('menuPlace, where a menu opens', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('under its button, from the side the button is on', ({ placeAt }) => {
+    expect(placeAt(330, 20)).toEqual({ left: 174, top: 70, transformOrigin: 'top right' })
+    expect(placeAt(20, 20)).toEqual({ left: 20, top: 70, transformOrigin: 'top left' })
   })
 
-  it('above it where there is no room below', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('above it where there is no room below', ({ placeAt }) => {
     // 542 + 44 + 6 + 240 ends at 832, 12 above the end of the screen: the last place that fits
-    expect(menuPlace(button(330, 542), MENU, SCREEN)).toMatchObject({ top: 592, transformOrigin: 'top right' })
-    expect(menuPlace(button(330, 543), MENU, SCREEN)).toMatchObject({ top: 297, transformOrigin: 'bottom right' })
+    expect(placeAt(330, 542)).toMatchObject({ top: 592, transformOrigin: 'top right' })
+    expect(placeAt(330, 543)).toMatchObject({ top: 297, transformOrigin: 'bottom right' })
   })
 
-  it('never nearer to the edge of the screen than 12', () => {
-    expect(menuPlace(button(2, 20), MENU, SCREEN).left).toBe(12)
-    expect(menuPlace(button(344, 20), MENU, SCREEN).left).toBe(178)
-    expect(menuPlace(button(330, 100), { width: 200, height: 800 }, SCREEN).top).toBe(12)
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('never nearer to the edge of the screen than 12', ({ placeAt }) => {
+    expect(placeAt(2, 20).left).toBe(12)
+    expect(placeAt(344, 20).left).toBe(178)
+    expect(placeAt(330, 100, 800).top).toBe(12)
   })
 })

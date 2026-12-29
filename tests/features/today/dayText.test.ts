@@ -1,37 +1,35 @@
-import { describe, expect, it } from 'vitest'
-import type { DayEntry, DiaryDay } from '@/contracts/diary'
+import { describe, expect, it as base } from 'vitest'
+import type { DiaryDay } from '@/contracts/diary'
 import type { MacroTargets } from '@/domain/targets'
 import { dayText } from '@/features/today/dayText'
 import { translator } from '@/i18n'
-import { makeFormat } from '@/page/format/format'
-import { dayEntryOf, dayOf } from '../../builders/diary'
+import { dayEntryOf, dayOf } from '../../plugins/builders/diary'
+import { formatOf } from '../../plugins/builders/formats'
 
-const NOTHING = { totals: {}, flags: {}, missing: {}, count: 0 }
-const SUMS = { ...NOTHING, totals: { energy: 310, protein: 11 } }
-
-const food = (name: string, energy?: number): DayEntry =>
-  dayEntryOf({ name, amount: 60, nutrients: energy === undefined ? {} : { energy } })
-
-const day = (over: Partial<DiaryDay> = {}): DiaryDay =>
-  dayOf({
-    meals: [
-      { id: 'breakfast', name: 'Breakfast', entries: [food('Porridge', 310), food('Tea')], subtotal: SUMS },
-      { id: 'lunch', name: 'Lunch', entries: [], subtotal: NOTHING },
-    ],
-    totals: SUMS,
-    ...over,
+/** `sums`: what the day adds up to; `textOf(over, targets)`: the text of a Monday with porridge and tea for breakfast */
+const it = base
+  .extend('sums', { totals: { energy: 310, protein: 11 }, flags: {}, missing: {}, count: 0 })
+  .extend('textOf', ({ sums }) => (over: Partial<DiaryDay> = {}, targets: MacroTargets | null = null): string => {
+    const entries = [
+      dayEntryOf({ name: 'Porridge', amount: 60, nutrients: { energy: 310 } }),
+      dayEntryOf({ name: 'Tea', amount: 60 }),
+    ]
+    const nothing = { totals: {}, flags: {}, missing: {}, count: 0 }
+    const meals = [
+      { id: 'breakfast', name: 'Breakfast', entries, subtotal: sums },
+      { id: 'lunch', name: 'Lunch', entries: [], subtotal: nothing },
+    ]
+    const day = dayOf({ meals, totals: sums, ...over })
+    return dayText({ title: 'Monday', day, targets }, translator('en'), formatOf())
   })
 
-const textOf = (shown: DiaryDay, targets: MacroTargets | null = null): string =>
-  dayText(
-    { title: 'Monday', day: shown, targets },
-    translator('en'),
-    makeFormat({ locale: 'en', unitSystem: 'metric', energyUnit: 'kcal' }),
-  )
-
-describe('a day as text', () => {
-  it('lists the meals that have food, with what is known only', () => {
-    expect(textOf(day()).split('\n')).toEqual([
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('dayText, a day as text', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('lists the meals that have food, with what is known only', ({ textOf }) => {
+    expect(textOf().split('\n')).toEqual([
       'Monday',
       '310 kcal, Protein 11 g',
       '',
@@ -41,15 +39,19 @@ describe('a day as text', () => {
     ])
   })
 
-  it('says "at least" of a sum in which something does not say', () => {
-    const least = { ...SUMS, flags: { energy: 'partial' as const }, missing: { energy: 1 }, count: 2 }
-    const [, sums] = textOf(day({ totals: least })).split('\n')
-    expect(sums).toBe('at least 310 kcal, Protein 11 g')
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says "at least" of a sum in which something does not say', ({ sums, textOf }) => {
+    const least = { ...sums, flags: { energy: 'partial' as const }, missing: { energy: 1 }, count: 2 }
+    const [, said] = textOf({ totals: least }).split('\n')
+    expect(said).toBe('at least 310 kcal, Protein 11 g')
   })
 
-  it('says the target and the note when there are some', () => {
-    const noted = day({ day: { status: null, tags: [], note: ' Long walk ' } })
-    const text = textOf(noted, { energy: 2000, protein: 120 })
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says the target and the note when there are some', ({ textOf }) => {
+    const noted = { status: null, tags: [], note: ' Long walk ' }
+    const text = textOf({ day: noted }, { energy: 2000, protein: 120 })
     expect(text).toContain('Target: 2,000 kcal, Protein 120 g')
     expect(text.endsWith('\n\nLong walk')).toBe(true)
   })

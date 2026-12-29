@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { foodItem, withNews } from '@/components/food/items'
-import { listedFood } from '../../builders/listedFoods'
+import { listedFood } from '../../plugins/builders/listedFoods'
 
-const last = { amount: 30, unit: 'g', mealSlot: 'lunch' }
-
-describe('products on the phone and what was just told of them', () => {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('withNews, products on the phone and what was just told of them', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('shows the news of a product, in its old place and with its last amount', () => {
+    const last = { amount: 30, unit: 'g', mealSlot: 'lunch' }
     const here = [listedFood({ id: 'old', last }), listedFood({ id: 'other' })].map(foodItem)
     const { last: _, ...told } = listedFood({ id: 'old', countries: ['US'] })
 
@@ -15,6 +18,8 @@ describe('products on the phone and what was just told of them', () => {
     ])
   })
 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('puts new ones after them, once', () => {
     const here = [foodItem(listedFood({ id: 'old' }))]
     const told = [listedFood({ id: 'new' }), listedFood({ id: 'old' }), listedFood({ id: 'new' })]

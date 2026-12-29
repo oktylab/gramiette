@@ -1,12 +1,20 @@
-import { describe, expect, it } from 'vitest'
-import { contrast, css, hex } from '../support/stylesheet'
+import { describe, expect, it as base } from 'vitest'
+import { contrast, css, hex } from '../plugins/stylesheet'
 
+/** `tokens`: the status colours used as text; `values(name, value)`: each such value one of them has, in order */
+const it = base.extend('tokens', [...new Set([...css.matchAll(/(--[a-z]+-t):/g)].map(([, name = '']) => name))]).extend(
+  'values',
+  () =>
+    (name: string, value: string): string[] =>
+      [...css.matchAll(new RegExp(`${name}:\\s*(${value});`, 'gi'))].map(([, found = '']) => found.trim()),
+)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('status colours used as text', () => {
-  const tokens = [...new Set([...css.matchAll(/(--[a-z]+-t):/g)].map(([, name = '']) => name))]
-  const values = (name: string, value: string): string[] =>
-    [...css.matchAll(new RegExp(`${name}:\\s*(${value});`, 'gi'))].map(([, found = '']) => found.trim())
-
-  it('are defined for dark and for both ways of getting light mode', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('are defined for dark and for both ways of getting light mode', ({ tokens, values }) => {
     expect(tokens).toContain('--red-t')
     for (const name of tokens) {
       const defined = values(name, '[^;]+')
@@ -15,7 +23,9 @@ describe('status colours used as text', () => {
     }
   })
 
-  it('reach 4.5:1 on the light surfaces', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('reach 4.5:1 on the light surfaces', ({ tokens, values }) => {
     for (const name of tokens) {
       const colour = values(name, '#[0-9a-f]{6}')[1] ?? ''
       for (const ground of ['#ffffff', '#f2f2f7', '#f7f7fa'])

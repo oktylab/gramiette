@@ -35,9 +35,10 @@ Fewer screens, fewer settings, and every number open to a look.
 
 **Progress**
 
-- Every card shows from the first day, and says what fills it. Nothing logged is never shown as zero.
+- Less on the page: a card stands there once it can say something, and what a number means is behind its (i).
+- One list holds every weigh-in, and the plus beside it logs a new one. The goal weight is changed in My plan.
 - One choice of days for all charts: the last days, this goal, everything, or dates of your own.
-- The weight chart looks ahead twice: where your plan leads, and where the way you eat now leads, each with its day.
+- The weight chart looks ahead to where the way you eat now leads, with the day you reach your goal.
 
 **My plan and the maths**
 
