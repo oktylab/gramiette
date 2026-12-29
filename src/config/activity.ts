@@ -54,7 +54,7 @@ export const TRACK = {
   standsAfter: 15,
   /** seconds without a place until the way between is not known */
   lostAfter: 30,
-  /** places in a row that seem impossible until the ones before them were the wrong ones */
+  /** places in a row that seem impossible, but not from one another, until the ones before them were the wrong ones */
   believedAfter: 5,
   /** metres of height that count as a climb: less is the noise of the air */
   climbBand: 2,
@@ -62,6 +62,8 @@ export const TRACK = {
   climbBandSatellite: 6,
   /** metres to each side over which the height is evened out */
   heightOver: 25,
+  /** the same for a height from satellites */
+  heightOverSatellite: 50,
   /** points of the small drawing */
   outlinePoints: 28,
 }

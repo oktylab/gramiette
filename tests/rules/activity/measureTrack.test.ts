@@ -46,8 +46,8 @@ describe('measureTrack, up and down', () => {
     expect(bySlope).toHaveLength(19)
     const [level = 0, five = 0, ten = 0] = bySlope.slice(9, 12)
     expect([level >= 200, level + five + ten]).toEqual([true, 400])
-    // evening out over 25 m takes a metre off the top and one off the bottom
-    expect(climb).toBeCloseTo(18, 5)
+    // evening out over 25 m takes half a metre off the top and half a one off the bottom
+    expect(climb).toBeCloseTo(19, 5)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -49,17 +49,18 @@ export function movingSeconds({ t, after }: Pick<Track, 't' | 'after'>, along: n
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The mean of the heights some metres before and after; a gap takes the height of what is around it. Null without any.
-export function evenHeights({ h }: Pick<Track, 'h'>, along: number[]): number[] | null {
+export function evenHeights({ h, air }: Pick<Track, 'h' | 'air'>, along: number[]): number[] | null {
   const known = h.flatMap((height, i) => (height === null ? [] : [{ height, at: along[i] ?? 0 }]))
   const [first] = known
   if (!first) return null
+  const over = air ? TRACK.heightOver : TRACK.heightOverSatellite
   let from = 0
   let to = 0
   let total = 0
   let last = first.height
   return along.map((at) => {
-    for (; to < known.length && (known[to]?.at ?? 0) <= at + TRACK.heightOver; to++) total += known[to]?.height ?? 0
-    for (; from < to && (known[from]?.at ?? 0) < at - TRACK.heightOver; from++) total -= known[from]?.height ?? 0
+    for (; to < known.length && (known[to]?.at ?? 0) <= at + over; to++) total += known[to]?.height ?? 0
+    for (; from < to && (known[from]?.at ?? 0) < at - over; from++) total -= known[from]?.height ?? 0
     if (to > from) last = total / (to - from)
     return last
   })
@@ -67,17 +68,24 @@ export function evenHeights({ h }: Pick<Track, 'h'>, along: number[]): number[] 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// All that goes up. A rise counts once it is higher than the band, and then in full.
+// All that goes up. A rise counts once it is higher than the band, and then from its foot to its top, which is where the
+// height falls by as much again.
 function climbOf(heights: number[], band: number): number {
   let up = 0
   let low = heights[0] ?? 0
+  let top = low
   for (const height of heights) {
-    low = Math.min(low, height)
-    if (height - low < band) continue
-    up += height - low
-    low = height
+    const isRise = top - low >= band
+    if (isRise && top - height >= band) {
+      up += top - low
+      low = top = height
+    } else if (!isRise && height < low) {
+      low = top = height
+    } else {
+      top = Math.max(top, height)
+    }
   }
-  return up
+  return top - low >= band ? up + top - low : up
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

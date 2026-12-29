@@ -84,22 +84,24 @@ function heightsOf({ h, air }: Fixes): { heights: (number | null)[]; isAir: bool
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The line between two breaks. One jump is left out. When the places stay there, the ones before were wrong, and a new
-// piece begins.
+// piece begins. When they go on as fast, somebody was driven, and nothing of it counts.
 function piecesOf(fixes: Fix[], fastest: number): Fix[][] {
   const pieces: Fix[][] = []
   let doubted: Fix[] = []
+  const isPossible = (from: Fix, to: Fix): boolean => metresBetween(from, to) <= fastest * Math.max(1, to.t - from.t)
   for (const fix of fixes) {
     const piece = pieces.at(-1)
     const last = piece?.at(-1)
     if (!piece || !last || fix.isAfterBreak) {
       pieces.push([fix])
       doubted = []
-    } else if (metresBetween(last, fix) <= fastest * Math.max(1, fix.t - last.t)) {
+    } else if (isPossible(last, fix)) {
       piece.push(fix)
       doubted = []
     } else {
-      doubted.push(fix)
-      if (doubted.length < TRACK.believedAfter) continue
+      doubted = [...doubted, fix].slice(-TRACK.believedAfter)
+      const [first = fix] = doubted
+      if (doubted.length < TRACK.believedAfter || !isPossible(first, fix)) continue
       pieces.push(doubted.map((one, i) => ({ ...one, isAfterBreak: i === 0 })))
       doubted = []
     }
