@@ -40,7 +40,6 @@ export class DatabaseFiles {
   private readonly opened = new Map<string, SyncFile>()
   private readonly unsaved = new Set<SyncFile>()
   private readonly unsavedData = new Set<SyncFile>()
-  private named = 0
   private listedAt = 0
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -96,7 +95,8 @@ export class DatabaseFiles {
     let made = 0
     await Promise.all(
       Array.from({ length: missing }, async () => {
-        const name = `${Date.now().toString(16)}-${(++this.named).toString(16).padStart(8, '0')}`
+        // not from the clock: one that was set back would name a file that is in use
+        const name = crypto.randomUUID()
         this.opened.set(name, await openFile(this.data, name, { create: true, until }))
         this.log({ opp: 'createPoolFile', args: [name] })
         this.pool.push(name)

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import type { PGlite } from '@electric-sql/pglite'
 import { OpfsAhpFS } from '@electric-sql/pglite/opfs-ahp'
-import { describe, expect } from 'vitest'
+import { describe, expect, vi } from 'vitest'
 import { z } from 'zod'
 import { DatabaseBusy, DatabaseDamaged } from '@/entrypoints/worker/databaseErrors'
 import { fileOf, TODAYS_TABLES } from '../../plugins/database'
@@ -102,6 +102,7 @@ describe('the pool of files', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('waits for a page on its way out, says so when it stays, and never starts with a file missing', async ({
     left,
+    own,
     open,
     mealsOn,
   }) => {
@@ -114,12 +115,33 @@ describe('the pool of files', () => {
       expect(await mealsOn(slow)).toBe(500)
       const stuck = left.copy()
       stuck.hold('db/data', name)
-      await expect(open(stuck)).rejects.toThrow(DatabaseBusy)
+      await expect(open(stuck, own(0))).rejects.toThrow(DatabaseBusy)
     }
     const [, used = ''] = /"backingFilename":"([^"]+)"/.exec(left.text('db', 'state.txt')) ?? []
     expect(files.has(used)).toBe(true)
     files.delete(used)
     await expect(open(left)).rejects.toThrow(DatabaseDamaged)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('never gives a new file the name of another, also when the clock was set back', async ({
+    left,
+    own,
+    open,
+    many,
+    sum,
+  }) => {
+    vi.setSystemTime('2026-12-28T12:00:00Z')
+    const before = await open(left, own(-1))
+    await many(before, 'before')
+    const killed = left.copy()
+    await before.close()
+    const after = await open(killed, own(-1))
+    await many(after, 'after')
+    expect(await sum(after, 'before')).toBe(3160)
+    expect(await sum(after, 'after')).toBe(3160)
+    await after.close()
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
