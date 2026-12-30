@@ -10,6 +10,8 @@ import { answers } from '../../../src/page/api/cache/answers'
 import { AppContext } from '../../../src/page/app/AppContext'
 import type { App } from '../../../src/page/app/useApp'
 import { makeFormat } from '../../../src/page/format/format'
+import { areaNames } from '../../../src/page/map/offline/known/areaNames'
+import { areaSizes } from '../../../src/page/map/offline/known/areaSizes'
 
 const nothing = (): void => undefined
 const ROUTER = {
@@ -74,10 +76,14 @@ export class Drawing {
     const { get, ask } = answers
     const never = new Promise<void>(nothing)
     Object.assign(answers, { get: () => ({ error: null }), ask: () => never })
+    const kept = [areaNames, areaSizes]
+    for (const one of kept) Object.assign(one, { get: () => undefined, load: () => never })
     try {
       return renderToString(this.around(page, address))
     } finally {
       Object.assign(answers, { get, ask })
+      // what the class does is there again
+      for (const one of kept) for (const name of ['get', 'load']) Reflect.deleteProperty(one, name)
     }
   }
 

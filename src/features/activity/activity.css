@@ -432,6 +432,22 @@
   /* the main button and the bar stand over its end */
   padding: 0 20px calc(var(--bar-space) + 112px);
 }
+/* Pulled out of the way of the map it keeps its first lines, and before a walk only the button. The rest is gone before the
+   bar would cut through it. */
+.act-body > * + *,
+[data-size='ready'] > .act-body > * {
+  opacity: calc(1 - 1.6 * var(--low, 0));
+  transition: opacity var(--med) var(--ease);
+}
+/* the wave around the first picture goes out over it, and is not cut there */
+[data-size='going'] > .act-grab + .act-body {
+  margin-top: -14px;
+  padding-top: 14px;
+}
+.act-panel > .act-grab {
+  position: relative;
+  z-index: 1;
+}
 /* a panel of one height has no handle */
 .act-body:first-child {
   padding-top: 28px;
@@ -849,6 +865,10 @@
   }
   .act-body:first-child {
     padding-top: 0;
+  }
+  [data-size='going'] > .act-body:first-child {
+    margin-top: -14px;
+    padding-top: 14px;
   }
   .act-under {
     left: auto;

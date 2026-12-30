@@ -52,7 +52,7 @@ export function Layout(props: LayoutProps): ReactElement {
         {picture(rest)}
       </div>
       {over}
-      <section ref={panel} className={isUp || isWide ? 'act-panel up' : 'act-panel'}>
+      <section ref={panel} className={isUp || isWide ? 'act-panel up' : 'act-panel'} data-size={size}>
         {!isWide && stops.length > 1 && (
           <button
             type="button"

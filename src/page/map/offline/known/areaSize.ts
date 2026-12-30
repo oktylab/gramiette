@@ -1,9 +1,9 @@
 import { AREA_GUESS, AREA_LIMITS, type MapLayerId } from '@/config/offlineMap'
 import { tileAddress } from '@/page/map/tiles/tileAddress'
-import { type Area, blocksOf } from './area'
+import { type Area, blocksOf } from '@/page/map/offline/area'
 import { placeIn } from '@/page/map/square'
-import { inTurns } from './inTurns'
-import { offlineMaps } from './OfflineMaps'
+import { inTurns } from '@/page/map/offline/inTurns'
+import { offlineMaps } from '@/page/map/offline/OfflineMaps'
 
 // The tiles with the houses are so much closer than a square, and so many lie across one.
 const CLOSER = 2

@@ -7,7 +7,7 @@ import { StoredValue } from '@/page/storage/StoredValue'
 import type { Place } from '@/rules/activity/distance'
 import { type Area, isInArea, packsAt, packsOf } from './area'
 import { AreaLoad, type AreaProgress } from './AreaLoad'
-import { nameOfArea } from './nameOfArea'
+import { nameOfArea } from './known/nameOfArea'
 import { packStore } from './PackStore'
 
 const Kept = z.object({

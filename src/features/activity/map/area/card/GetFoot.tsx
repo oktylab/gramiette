@@ -4,10 +4,10 @@ import { SheetFoot } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { useOffline } from '@/page/app/useOffline'
 import type { Area } from '@/page/map/offline/area'
-import type { Sizes } from '@/page/map/offline/areaSize'
+import type { Sizes } from '@/page/map/offline/known/areaSize'
 import { megabytes } from '@/page/map/offline/megabytes'
 import { offlineMaps } from '@/page/map/offline/OfflineMaps'
-import { useDownloadWords } from './useDownloadWords'
+import { useDownloadWords } from '@/features/activity/map/area/useDownloadWords'
 
 interface GetFootProps {
   area: Area

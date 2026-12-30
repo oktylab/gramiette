@@ -3,6 +3,7 @@ import { FingerSpeed } from '@/page/gestures/FingerSpeed'
 import { capturePointer } from '@/page/gestures/capturePointer'
 import { type Moving, spring } from '@/page/gestures/spring'
 import type { PanelStop } from './heights'
+import { howLow } from './howLow'
 import { type StopAt, stopAfter } from './stopAfter'
 
 const SLOP_PX = 6
@@ -72,6 +73,7 @@ export class PanelMotion {
     return () => {
       this.moving?.stop()
       over.abort()
+      this.page.style.removeProperty('--low')
     }
   }
 
@@ -154,9 +156,10 @@ export class PanelMotion {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One that comes later finds its place by this.
+  // One that comes later finds its place by this, and what would be cut off at the bottom fades by it.
   private tell(at: number): void {
     this.page.style.setProperty('--at', `${at}px`)
+    this.page.style.setProperty('--low', String(howLow(this.stops, at)))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
