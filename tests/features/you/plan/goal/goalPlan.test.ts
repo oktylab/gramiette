@@ -73,11 +73,10 @@ describe('planGoal, the plan of a goal', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('does not offer a second step on the day of a check-in, nor one in a maintenance week', ({ halfWay, planOf }) => {
+  it('does not offer a second step on the day of a check-in', ({ halfWay, planOf }) => {
     const current = { energy: 1900, protein: 110, carbohydrate: 215, fat: 65 }
     const done = halfWay({ last: checkInOf({ date: '2026-12-28', status: 'accepted' }) })
-    const paused = halfWay({ break: { from: '2026-12-27', until: '2027-01-02' } })
-    for (const state of [done, paused]) expect(planOf(savedGoal(state), state).targets).toEqual(current)
+    expect(planOf(savedGoal(done), done).targets).toEqual(current)
     const skipped = halfWay({ last: checkInOf({ date: '2026-12-28', status: 'skipped' }) })
     expect(planOf(savedGoal(skipped), skipped).targets.energy).toBe(skipped.advice.energy)
   })

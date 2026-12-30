@@ -21,7 +21,7 @@ export const TARGET_SOURCES = [
   // worked out for the goal, or taken from there; in an older database the goal page wrote 'manual'
   'plan',
   'checkin',
-  // a stretch at maintenance: the next row ends it
+  // a stretch at maintenance, up to 2.0.1: days behind somebody still have it
   'break',
 ] as const
 export type TargetSource = (typeof TARGET_SOURCES)[number]

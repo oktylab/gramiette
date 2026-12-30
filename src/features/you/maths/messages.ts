@@ -57,10 +57,6 @@ export const youMaths = {
     'Your target stays as it is: the plan is too close to it, or it is too early to change anything.',
     'Ton objectif reste le même : le plan en est trop proche, ou il est trop tôt pour changer.',
   ],
-  'you.how.held.pause.info': [
-    'During a pause you eat what holds your weight. The plan goes on after it.',
-    'Pendant une pause, tu manges ce qui tient ton poids. Le plan reprend après.',
-  ],
   'you.how.yours': ['Your target: {v}', 'Ton objectif : {v}'],
   'you.set.resting': ['Burn at rest', 'Dépense au repos'],
   'you.set.resting.auto': ['Automatic', 'Automatique'],

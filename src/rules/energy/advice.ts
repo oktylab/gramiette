@@ -133,7 +133,7 @@ function floorOf({ pace, body, cfg }: Pick<Situation, 'pace' | 'body' | 'cfg'>):
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function notesOn(now: Situation, plan: EnergyPlan): AdviceNote[] {
-  const { model, pace, body, phaseDays, eaten = null, cfg } = now
+  const { model, pace, body, eaten = null, cfg } = now
   const { basis, burn, burnSd, points } = model
   const daysKnown = points.filter(({ tissueKg }) => tissueKg !== null).length
   const notes = [
@@ -144,7 +144,6 @@ function notesOn(now: Situation, plan: EnergyPlan): AdviceNote[] {
     eatsTooLittle(body, eaten, cfg) && 'lowEnergy',
     losesMuscleGain(now, plan) && 'bigDeficit',
     logLooksShort(body, burn, burnSd, daysKnown) && 'logShort',
-    pace.kgPerWeek < 0 && phaseDays >= cfg.longDietWeeks * 7 && 'longDiet',
   ] as const
   return notes.filter((note) => typeof note === 'string')
 }

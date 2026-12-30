@@ -53,5 +53,3 @@ Si tu ne manges que la nuit pendant quelques semaines, quelle que soit la raison
 ## Dans Gramiette
 
 Tu peux marquer un jour comme jeûné : il compte pour zéro, pas pour un oubli. L’objectif se juge sur la semaine : tu peux manger moins certains jours et plus d’autres.
-
-Après 12 semaines de régime, l’application propose une pause à l’équilibre. Aucun essai ne fixe ce chiffre ; c’est un bon moment pour faire le point. L’application ne dit jamais qu’une pause accélère la dépense.

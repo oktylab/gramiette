@@ -20,7 +20,6 @@ const it = base
           maintenance: 2600,
           burnSd: 150,
           eats: 2086,
-          nextCheckIn: 7,
           cfg: C,
           ...over,
         }),
@@ -144,19 +143,9 @@ describe('forecast, what is eaten until the next check-in', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('holds the weight through a maintenance week', ({ way, kgOn }) => {
-    const paused = { eats: 2600, nextCheckIn: 10 }
-    expect(kgOn(10, paused)).toBeCloseTo(80, 5)
-    expect(kgOn(11, paused)).toBeLessThan(79.95)
-    // ten days later, give or take the day on which a check-in follows the plan
-    expect(Math.abs((way(paused).daysToGoal ?? 0) - (way().daysToGoal ?? 0) - 10)).toBeLessThan(3)
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('goes on alone for as long as the plan is less than the smallest step away', ({ way }) => {
     // 59 kcal over the plan for a week; at the first check-in the plan is 5 lower, and the target follows
-    const near = way({ eats: 2145, nextCheckIn: 7, cfg: { ...C, smallestStep: 1000 } })
+    const near = way({ eats: 2145, cfg: { ...C, smallestStep: 1000 } })
     const followed = way({ eats: 2145 })
     expect(near.days[7]?.kg).toBe(followed.days[7]?.kg)
     expect(near.days[60]?.kg).toBeGreaterThan(followed.days[60]?.kg ?? NaN)

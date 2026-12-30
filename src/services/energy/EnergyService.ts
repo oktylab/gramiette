@@ -13,7 +13,7 @@ import type { ModelDay, ModelPoint } from '@/rules/energy/model'
 import { personOf } from '@/rules/energy/person'
 import type { Recorded } from '@/rules/energy/recordedBurn'
 import { hundredths } from '@/domain/numbers'
-import { breakAt, targetsOn } from '@/rules/energy/targetsOn'
+import { targetsOn } from '@/rules/energy/targetsOn'
 import { ruledTargets } from '@/rules/energy/targets'
 import { EnergyDayService } from './EnergyDayService'
 import { GoalService } from './GoalService'
@@ -38,10 +38,10 @@ export class EnergyService extends Service {
     ])
     const current = targetsOn(history, today)
     const { person, missing } = personOf(user, data.lastWeight?.kg ?? null, today, data)
-    const known = { today, missing, goal, current, break: breakAt(history, today), last }
+    const known = { today, missing, goal, current, last }
     if (!person) return { ready: false, ...known }
     const own = user.settings.ownTargets
-    const assessment = assess({ person, data, goal, current, own, pausedUntil: known.break?.until ?? null, today, cfg })
+    const assessment = assess({ person, data, goal, current, own, today, cfg })
     const body = { ...person, weightKg: assessment.trendKg }
     const kcal = current?.energy ?? assessment.advice.energy
     const ruled = ruledTargets(kcal, body, goal?.kind ?? 'maintain', cfg)
@@ -51,7 +51,7 @@ export class EnergyService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private ready(
-    known: Pick<ReadyEnergy, 'today' | 'missing' | 'goal' | 'current' | 'break' | 'last'>,
+    known: Pick<ReadyEnergy, 'today' | 'missing' | 'goal' | 'current' | 'last'>,
     data: EnergyData,
     assessment: Assessment,
     cfg: EnergyConfig,
@@ -63,7 +63,7 @@ export class EnergyService extends Service {
       ready: true,
       ...known,
       phaseDays: goal ? phaseDays : null,
-      due: cfg.checkInEvery > 0 && !known.break && advice.verdict !== 'learning' && sinceLast >= cfg.checkInEvery,
+      due: cfg.checkInEvery > 0 && advice.verdict !== 'learning' && sinceLast >= cfg.checkInEvery,
       burn: this.toBurn(assessment, data.recorded, cfg),
       body: this.toBody(assessment, data.lastWeight),
       rate: this.toRate(assessment),

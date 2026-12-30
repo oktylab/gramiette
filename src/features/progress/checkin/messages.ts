@@ -31,7 +31,6 @@ export const checkin = {
   'progress.verdict.done': ['Check-in done', 'Bilan fait'],
   'progress.verdict.reached': ['You are there', 'Tu y es'],
   'progress.verdict.reached.why': ['Your trend is at {v}.', 'Ta tendance est à {v}.'],
-  'progress.verdict.break': ['On a pause', 'En pause'],
   'progress.rate.lose': ['You lose {v} a week', 'Tu perds {v} par semaine'],
   'progress.rate.gain': ['You gain {v} a week', 'Tu prends {v} par semaine'],
   'progress.rate.hold': ['Your weight holds', 'Ton poids est stable'],
@@ -57,19 +56,6 @@ export const checkin = {
   'progress.status.accepted': ['Accepted', 'Accepté'],
   'progress.status.edited': ['Edited', 'Modifié'],
   'progress.status.skipped': ['Kept', 'Gardé'],
-
-  'progress.pause': ['Time for a pause', "C'est le moment d'une pause"],
-  'progress.pause.info': [
-    'A week or two of eating what you burn. It refills the muscles and makes the next weeks easier to keep.',
-    'Une ou deux semaines à manger ce que tu dépenses. Tes muscles se rechargent et la suite est plus facile à tenir.',
-  ],
-  'progress.pause.until': ['Until {date}', "Jusqu'au {date}"],
-  'progress.pause.plan.line': ['{kcal} a day until {date}', "{kcal} par jour jusqu'au {date}"],
-  'progress.pause.plan': ['Plan it', 'Planifier'],
-  'progress.pause.title': ['Pause', 'Pause'],
-  'progress.pause.later': ['Not now', 'Pas maintenant'],
-  'progress.pause.start': ['Start', 'Commencer'],
-  'progress.pause.end': ['End the pause', 'Finir la pause'],
 
   'progress.why': ['Why this number', 'Pourquoi ce chiffre'],
   'progress.why.days': ['Logged days', 'Jours notés'],

@@ -34,8 +34,6 @@ export function CheckinFoot({ energy, actions, onClose }: CheckinFootProps): Rea
     return t('progress.do.keep', { v: fmt.energyNum(next) })
   }
 
-  if (energy.break)
-    return <SheetFoot label={t('progress.pause.end')} isOff={isBusy} onGo={() => act(actions.endPause)} />
   if (verdict === 'learning') return <LearningFoot energy={energy} onClose={onClose} />
   if (!isOpen) return null
   return (

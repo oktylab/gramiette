@@ -37,7 +37,6 @@ function fromToday({ energy, planned, because }: GoalPlan, { t, fmt }: Words): s
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function reasonOf({ because, plan, reached, saved }: GoalPlan, state: ReadyEnergy, words: Words): string | null {
   const { t, fmt, user } = words
-  if (state.break && saved) return null
   switch (because) {
     case 'step':
       return null

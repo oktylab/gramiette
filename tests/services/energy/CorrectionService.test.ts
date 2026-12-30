@@ -1,5 +1,4 @@
 import { assert, describe, expect } from 'vitest'
-import { breaks } from '@/contracts/breaks'
 import { goals } from '@/contracts/goals'
 import { profile, type ProfileInput, type TargetCorrection } from '@/contracts/profile'
 import { targets } from '@/contracts/targets'
@@ -12,7 +11,7 @@ import { it as base } from './CorrectionService.it'
 /** `undo(facts, target)`: puts both back */
 const it = base.extend('undo', ({ app }) => async (facts: ProfileInput, target: TargetCorrection) => {
   await app.ask(profile.change, { body: facts })
-  for (const body of target.from) await app.ask(targets.save, { body })
+  await app.ask(targets.save, { body: target.from })
 })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -25,7 +24,7 @@ describe('correct, a target that follows', () => {
     // 3762 - 636 = 3126, and 2970 - 636 = 2334
     expect(before.current?.energy).toBe(3130)
     const target = await correct({ everyday: 'sitting' })
-    expect(target).toMatchObject({ isOwn: false, to: [{ targets: { energy: 2330 } }] })
+    expect(target).toMatchObject({ isOwn: false, to: { targets: { energy: 2330 } } })
     const after = await energyToday(app)
     expect(after).toMatchObject({ burn: { kcal: 2970 }, current: { energy: 2330 } })
     expect(after.advice).toMatchObject({ energy: 2330, because: 'plan', plan: { target: 2330 } })
@@ -65,7 +64,7 @@ describe('correct, a target that follows', () => {
     const target = await correct({ settings: { energyModel: { proteinPerKg: 1.2, proteinBasis: 'weight' } } })
     // a quarter of what is over a BMI of 25 counts: 84.6 + 2.6 = 87.2 kg, x 1.2 = 105; the rest becomes carbohydrate
     expect((await energyToday(app)).current).toMatchObject({ energy: 3130, protein: 105, fat: before.current?.fat })
-    expect(target?.to).toHaveLength(1)
+    expect(target).toMatchObject({ isOwn: false })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -92,29 +91,9 @@ describe('correct, a target that follows', () => {
     await app.ask(goals.save, { query, body: { ...custom, kcalPerDay: 2400 } })
     await save((await energyToday(app)).planned, 'plan')
     const early = (await energyToday(app)).forecast.date
-    expect((await correct({ everyday: 'sitting' }))?.to[0]?.targets.energy ?? 2400).toBe(2400)
+    expect((await correct({ everyday: 'sitting' }))?.to.targets.energy ?? 2400).toBe(2400)
     const late = await energyToday(app)
     expect(late.current?.energy).toBe(2400)
     expect(early && late.forecast.date && late.forecast.date > early).toBe(true)
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('takes a maintenance week along, and the target that comes back after it', async ({
-    app,
-    query,
-    correct,
-    undo,
-  }) => {
-    await heavyWorker(app)
-    const { break: week } = await app.ask(breaks.start, { query, body: { days: 7 } })
-    const target = await correct({ everyday: 'sitting' })
-    expect(target?.to).toHaveLength(2)
-    expect(await energyToday(app)).toMatchObject({ current: { energy: 2970 }, break: week })
-    const { base } = await app.ask(targets.get, { query: { date: addDays(TODAY, 7) } })
-    expect(base?.energy).toBe(2330)
-    assert(target, 'nothing to correct')
-    await undo({ everyday: 'heavy' }, target)
-    expect(await energyToday(app)).toMatchObject({ current: { energy: 3760 }, break: week })
   })
 })

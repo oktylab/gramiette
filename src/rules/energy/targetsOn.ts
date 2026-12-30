@@ -1,5 +1,4 @@
-import { addDays } from '@/domain/days'
-import type { MacroTargets, TargetSource } from '@/domain/targets'
+import type { MacroTargets } from '@/domain/targets'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -16,19 +15,4 @@ export function targetsOn(
   date: string,
 ): MacroTargets | null {
   return targetRowOn(history, date)?.targets ?? null
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The stretch at maintenance that holds on this day: its targets start on `from`, and the old ones are back on the day after
-// `until`.
-export function breakAt(
-  history: { effectiveFrom: string; source: TargetSource }[],
-  today: string,
-): { from: string; until: string } | null {
-  const index = history.findLastIndex(({ effectiveFrom }) => effectiveFrom <= today)
-  const now = history[index]
-  const next = history[index + 1]
-  if (now?.source !== 'break' || !next) return null
-  return { from: now.effectiveFrom, until: addDays(next.effectiveFrom, -1) }
 }

@@ -11,8 +11,6 @@ export const CHECK_IN = {
   smallestStep: 60,
   /** kcal a day of error that is taken to matter, more = changes come faster; ours */
   boldness: 300,
-  /** weeks of losing after which a break is offered; ours, no trial sets it */
-  longDietWeeks: 12,
 }
 
 // The newest ones, more than a year of weeks.

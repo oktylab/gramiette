@@ -16,8 +16,6 @@ export interface Course {
   burnSd: number
   /** kcal a day until the next check-in */
   eats: number
-  /** in so many days, usually those of the setting; from then on the target follows the plan */
-  nextCheckIn?: number | undefined
   cfg: EnergyConfig
 }
 
@@ -58,9 +56,8 @@ interface Tissue {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Day by day under the plan of that day, with the pace, the landing and the limits as they are at that weight. What the
 // person set is followed to the kcal, else a kilo a week would not stay one.
-export function forecast({ body, goal, maintenance, burnSd, eats, nextCheckIn, cfg }: Course): Forecast {
+export function forecast({ body, goal, maintenance, burnSd, eats, cfg }: Course): Forecast {
   const every = cfg.checkInEvery || DAYS_A_WEEK
-  const first = nextCheckIn ?? every
   const smallestStep = hasOwnPace(goal) ? 0 : cfg.smallestStep
   const now = tissueOf(body)
   const holds = (kg: number): number => heldBy(kg, { body, maintenance, cfg })
@@ -82,7 +79,7 @@ export function forecast({ body, goal, maintenance, burnSd, eats, nextCheckIn, c
     limit = plan.limit
     // the burn is no higher than the limit: nothing comes off
     if (limit && plan.kgPerWeek >= 0) return never(limit)
-    const isCheckIn = day >= first && (day - first) % every === 0
+    const isCheckIn = day > 0 && day % every === 0
     if (isCheckIn && Math.abs(plan.kcal - kcal) >= smallestStep) kcal = plan.target
     likely = dayLater(likely, kcal - holds(likely.kg), cfg)
     low = dayLater(low, kcal - holds(low.kg) - burnSd, cfg)

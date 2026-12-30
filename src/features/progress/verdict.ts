@@ -18,16 +18,13 @@ const ANSWERED: readonly Verdict[] = ['eatLess', 'eatMore', 'tooFast', 'settling
 // The answer of the check-in in a few words. All of these state what happened; they never praise and never blame.
 export function verdictTitle(energy: ReadyEnergy, t: T): string {
   const { verdict } = energy.advice
-  if (energy.break) return t('progress.verdict.break')
   if (isAnsweredToday(energy) && ANSWERED.includes(verdict)) return t('progress.verdict.done')
   return t(`progress.verdict.${verdict}`)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Null while a pause runs.
 export function verdictReason(energy: ReadyEnergy, t: T, fmt: Fmt, user: Pick<User, 'settings'>): string | null {
-  if (energy.break) return null
   const now = paceNow(energy.rate.trendKgPerWeek, t, fmt)
   switch (energy.advice.verdict) {
     case 'learning':

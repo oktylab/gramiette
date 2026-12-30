@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { breaks } from '@/contracts/breaks'
 import { checkIns } from '@/contracts/checkIns'
 import { days } from '@/contracts/days'
 import { diaryEntries } from '@/contracts/diaryEntries'
@@ -27,11 +26,6 @@ describe('isOutdatedBy, what a change makes old', () => {
     [
       'a check-in',
       checkIns,
-      'analytics/history analytics/nutrients analytics/rings checkin diary/2026-03-01 energy goals me/targets',
-    ],
-    [
-      'a break',
-      breaks,
       'analytics/history analytics/nutrients analytics/rings checkin diary/2026-03-01 energy goals me/targets',
     ],
     [

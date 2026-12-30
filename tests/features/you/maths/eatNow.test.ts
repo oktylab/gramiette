@@ -48,11 +48,4 @@ describe('eatNow, where the sum ends', () => {
     const kept = checkInOf({ status: 'skipped' })
     expect(now({ energy: 1700 }, { last: kept })).toMatchObject({ kcal: 1900, held: { by: 'keep' } })
   })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('is what holds the weight during a pause', ({ now }) => {
-    const more = { break: { from: '2026-12-20', until: '2027-01-02' }, current: { energy: 2150 } }
-    expect(now({ energy: 1700 }, more)).toEqual({ kcal: 2150, held: { by: 'pause', kcal: 650 }, from: null })
-  })
 })

@@ -38,7 +38,7 @@ downhill gives back what uphill took, until nobody has to pedal.
 
 Burn falls by about a quarter of what is cut, within days, and comes back with the food. So someone on a diet
 burns less than the intake that would hold their weight. `burn` is what is burned now, for showing.
-`maintenance` is what holds the weight: plans, forecasts and the maintenance week start from it.
+`maintenance` is what holds the weight: plans and forecasts start from it.
 
 ## What the screens may say
 

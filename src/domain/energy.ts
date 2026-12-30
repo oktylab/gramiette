@@ -84,7 +84,6 @@ export const ADVICE_NOTES = [
   'logShort',
   'fewDays',
   'fewWeighIns',
-  'longDiet',
 ] as const
 export type AdviceNote = (typeof ADVICE_NOTES)[number]
 

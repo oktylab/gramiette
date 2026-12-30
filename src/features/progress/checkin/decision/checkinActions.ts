@@ -1,4 +1,3 @@
-import { breaks } from '@/contracts/breaks'
 import { type CheckInInput, checkIns } from '@/contracts/checkIns'
 import { days } from '@/contracts/days'
 import { type Goal, goals } from '@/contracts/goals'
@@ -16,8 +15,6 @@ export interface CheckinActions {
   skip: () => Promise<boolean>
   /** the goal is reached: from now on it is to stay there */
   hold: (goal: Goal | null) => Promise<boolean>
-  pause: (length: number) => Promise<boolean>
-  endPause: () => Promise<boolean>
   markDay: (date: string, status: DayStatus) => Promise<boolean>
 }
 
@@ -33,8 +30,6 @@ export function checkinActions(t: T): CheckinActions {
     accept: () => attempt(checkIns, () => decide({ action: 'accept' }), t('progress.saved')),
     skip: () => attempt(checkIns, () => decide({ action: 'skip' }), t('progress.kept')),
     hold: (goal) => attempt(checkIns, () => holdWeight(decide, query, goal), t('progress.saved')),
-    pause: (length) => attempt(breaks, () => ask(breaks.start, { query, body: { days: length } })),
-    endPause: () => attempt(breaks, () => ask(breaks.end, { query })),
     markDay: (date, status) => attempt(days, () => ask(days.save, { params: { date }, body: { status } })),
   }
 }

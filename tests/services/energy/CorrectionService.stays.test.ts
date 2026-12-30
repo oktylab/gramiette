@@ -1,4 +1,4 @@
-import { describe, expect } from 'vitest'
+import { assert, describe, expect } from 'vitest'
 import { checkIns } from '@/contracts/checkIns'
 import { goals } from '@/contracts/goals'
 import { targets } from '@/contracts/targets'
@@ -27,8 +27,9 @@ describe('correct, a target that stays', () => {
     await save(typed)
     const target = await correct({ everyday: 'sitting' })
     expect((await energyToday(app)).current).toEqual(typed)
-    expect(target).toMatchObject({ isOwn: true, to: [{ targets: { energy: 2330 }, source: 'plan' }] })
-    for (const body of target?.to ?? []) await app.ask(targets.save, { body })
+    expect(target).toMatchObject({ isOwn: true, to: { targets: { energy: 2330 }, source: 'plan' } })
+    assert(target, 'nothing to offer')
+    await app.ask(targets.save, { body: target.to })
     expect(await energyToday(app)).toMatchObject({ current: { energy: 2330 } })
   })
 

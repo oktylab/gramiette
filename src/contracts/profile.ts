@@ -51,8 +51,8 @@ export type User = z.infer<typeof User>
 export const TargetCorrection = z.object({
   /** typed by hand, so nothing was changed: `to` is an offer */
   isOwn: z.boolean(),
-  to: z.array(TargetsInput),
-  from: z.array(TargetsInput),
+  to: TargetsInput,
+  from: TargetsInput,
 })
 export type TargetCorrection = z.infer<typeof TargetCorrection>
 

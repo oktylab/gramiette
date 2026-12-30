@@ -12,7 +12,6 @@ import {
   RESTING_FORMULAS,
   VERDICTS,
 } from '@/domain/energy'
-import { Break } from './breaks'
 import { CheckIn } from './checkIns'
 import { CalendarDay, Today } from './common'
 import { Goal } from './goals'
@@ -152,7 +151,6 @@ const Always = z.object({
   missing: z.array(z.enum(FACTS)),
   goal: Goal.nullable(),
   current: MacroTargets.nullable(),
-  break: Break.nullable(),
   last: CheckIn.nullable(),
 })
 

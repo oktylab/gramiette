@@ -5,7 +5,6 @@ import { Service } from '@/core/Service'
 import type { TargetRow } from '@/models/planDays'
 import type { Profile } from '@/models/profiles'
 import { TargetRepository } from '@/repositories/energy/TargetRepository'
-import { breakTargets } from '@/rules/energy/breakTargets'
 import { correctedTargets } from '@/rules/energy/correctedTargets'
 import { isOwnTarget, isSameFood } from '@/rules/energy/ownTarget'
 import { targetRowOn } from '@/rules/energy/targetsOn'
@@ -38,7 +37,6 @@ export class CorrectionService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // In a maintenance week the target that comes back after it is the one that follows, and the week goes with it.
   private async follow(
     user: Profile,
     before: ReadyEnergy,
@@ -46,25 +44,16 @@ export class CorrectionService extends Service {
     after: ReadyEnergy,
   ): Promise<TargetCorrection | null> {
     const { today } = before
-    const history = await this.targets.list(user.id)
-    const now = targetRowOn(history, today)
-    const row = before.break ? history.find(({ effectiveFrom }) => effectiveFrom > today) : now
+    const row = targetRowOn(await this.targets.list(user.id), today)
     const targets = row && correctedTargets(row.targets, { user, state: before }, { user: corrected, state: after })
-    if (!now || !row || !targets) return null
+    if (!row || !targets) return null
 
     const isOwn = isOwnTarget(row, await this.checkIns.list(user.id), before.planned)
     if (isOwn && isSameFood(row.targets, targets)) return null
-    const from = [this.standingOf(row, today)]
-    const to: TargetsInput[] = [{ ...this.standingOf(row, today), targets, source: isOwn ? 'plan' : row.source }]
-    if (row !== now && targets.energy) {
-      from.push(this.standingOf(now, today))
-      const during = breakTargets(targets, targets.energy, after.burn.maintenance)
-      to.push({ effectiveFrom: today, targets: during, source: 'break' })
-    }
-    if (!isOwn)
-      for (const { effectiveFrom, targets: next, source = 'plan' } of to)
-        await this.targets.put(user.id, effectiveFrom, next, source)
-    return { isOwn, to, from }
+    const from = this.standingOf(row, today)
+    const source = isOwn ? 'plan' : row.source
+    if (!isOwn) await this.targets.put(user.id, from.effectiveFrom, targets, source)
+    return { isOwn, from, to: { ...from, targets, source } }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

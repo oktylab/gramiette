@@ -1,5 +1,4 @@
 import { activities } from '@/contracts/activities'
-import { breaks } from '@/contracts/breaks'
 import { checkIns } from '@/contracts/checkIns'
 import { days } from '@/contracts/days'
 import { diary } from '@/contracts/diary'
@@ -32,7 +31,6 @@ const PLAN = [checkIns, energy, goals, targets, diary, ...ANALYTICS]
 // What is worked out from a resource, beside its own answers. One that is not here is used by nothing else.
 const ROWS: readonly Row[] = [
   { changed: activities, outdates: [energy, ...ANALYTICS] },
-  { changed: breaks, outdates: PLAN },
   { changed: checkIns, outdates: PLAN },
   { changed: days, outdates: [energy, diary, ...ANALYTICS] },
   { changed: diaryEntries, outdates: [energy, diary, habits, ...ANALYTICS] },

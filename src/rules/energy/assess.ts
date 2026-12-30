@@ -29,8 +29,6 @@ export interface Known {
   current: MacroTargets | null
   /** the macros the person typed */
   own: OwnTargets
-  /** the last day of the maintenance week that runs */
-  pausedUntil: string | null
   today: string
   cfg: EnergyConfig
 }
@@ -57,7 +55,7 @@ export interface Assessment {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // From what is known about a person to what they burn, what that means for their goal, and the targets that would follow.
-export function assess({ person, data, goal, current, own, pausedUntil, today, cfg }: Known): Assessment {
+export function assess({ person, data, goal, current, own, today, cfg }: Known): Assessment {
   const { guess, model, guessShare } = estimate(person, data, cfg)
   const body = { ...person, weightKg: model.trendKg ?? person.weightKg }
   const plan = goal ? goalOn(goal, today) : HOLD
@@ -88,7 +86,6 @@ export function assess({ person, data, goal, current, own, pausedUntil, today, c
       burnSd: model.burnSd,
       // a proposal counts once it is taken
       eats: current?.energy ?? advice.energy,
-      nextCheckIn: pausedUntil ? daysBetween(today, pausedUntil) + 1 : undefined,
       cfg,
     }),
     asNow:

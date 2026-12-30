@@ -61,7 +61,6 @@ export const energyOf = (over: Partial<ReadyEnergy> = {}): ReadyEnergy => ({
   missing: [],
   goal: goalOf(),
   current: TARGETS,
-  break: null,
   last: null,
   phaseDays: 27,
   due: false,

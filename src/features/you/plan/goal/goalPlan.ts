@@ -83,11 +83,11 @@ export function paceProblem(goal: GoalDraft, { body, state, cfg }: PlanNow): Own
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One step a day, and none in a maintenance week: until the next one the target stays what it is.
+// One step a day: until the next one the target stays what it is.
 function savedPlan(now: PlanNow): GoalPlan {
   const { state } = now
   const { advice, forecast: way, goal, pace, current, proposed, last, today } = state
-  const isDecided = !!state.break || (last?.date === today && last.status !== 'skipped')
+  const isDecided = last?.date === today && last.status !== 'skipped'
   const known = {
     saved: true,
     reached: pace.reached,

@@ -13,8 +13,7 @@ import { decisionOf } from './decision/decisionOf'
 import { MathsLink } from './MathsLink'
 import { LearningProgress } from './learning/LearningProgress'
 import { Levels } from './levels/Levels'
-import { LowDays } from './pause/LowDays'
-import { Pause } from './pause/Pause'
+import { LowDays } from './LowDays'
 import { reasons } from './reasons'
 
 // The same once there is an estimate.
@@ -23,7 +22,7 @@ export function CheckinView({ energy }: { energy: ReadyEnergy }): ReactElement {
   const { window } = energyConfig(user.settings.energyModel)
   const { days } = useHistory(lastDays(window, addDays(energy.today, -1)))
   const actions = checkinActions(t)
-  const isLearning = energy.advice.verdict === 'learning' && !energy.break
+  const isLearning = energy.advice.verdict === 'learning'
   // the day of the next one only once this one asks nothing
   const next = decisionOf(energy).isOpen ? null : nextWords(energy, t, fmt, user)
   return (
@@ -37,7 +36,6 @@ export function CheckinView({ energy }: { energy: ReadyEnergy }): ReactElement {
       </div>
       {!isLearning && <Levels energy={energy} />}
       <LowDays days={energy.lowDays} onMark={actions.markDay} />
-      <Pause energy={energy} onStart={actions.pause} />
       <MathsLink />
       <CheckinFoot energy={energy} actions={actions} onClose={() => goBack('/progress')} />
     </>

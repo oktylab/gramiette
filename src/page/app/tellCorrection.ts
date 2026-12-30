@@ -19,10 +19,7 @@ export function tellCorrection(
   undoFacts: () => Promise<boolean>,
 ): void {
   const { t } = words
-  const before = from[0]?.targets
-  const after = to[0]?.targets
-  if (!before || !after) return
-  const news = newsOf(before, after, words)
+  const news = newsOf(from.targets, to.targets, words)
   if (isOwn)
     return toast(t('target.stays'), { action: { label: t('target.use', { v: news.v }), run: () => void put(to, t) } })
   const undo = async (): Promise<void> => {
@@ -33,9 +30,9 @@ export function tellCorrection(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-async function put(rows: TargetsInput[], t: App['t']): Promise<void> {
+async function put(body: TargetsInput, t: App['t']): Promise<void> {
   try {
-    for (const body of rows) await ask(targets.save, { body })
+    await ask(targets.save, { body })
   } catch (error) {
     toast(errorText(error, t), { bad: true })
   }

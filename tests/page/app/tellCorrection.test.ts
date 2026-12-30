@@ -8,7 +8,7 @@ import { makeFormat } from '@/page/format/format'
 const it = base.extend('said', () => (targets: object, isOwn = false): Toast | null => {
   const before = { energy: 3130, protein: 140, fat: 70 }
   const row = { effectiveFrom: '2026-12-28' }
-  const news = { isOwn, from: [{ ...row, targets: before }], to: [{ ...row, targets: { ...before, ...targets } }] }
+  const news = { isOwn, from: { ...row, targets: before }, to: { ...row, targets: { ...before, ...targets } } }
   const fmt = makeFormat({ locale: 'en', energyUnit: 'kcal', unitSystem: 'metric' })
   tellCorrection(news, { t: translator('en'), fmt }, () => Promise.resolve(true))
   return toasts.now()

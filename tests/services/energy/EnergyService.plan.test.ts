@@ -1,5 +1,4 @@
 import { describe, expect } from 'vitest'
-import { breaks } from '@/contracts/breaks'
 import { goals } from '@/contracts/goals'
 import { targets } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
@@ -105,20 +104,6 @@ describe('get, the way ahead', () => {
     // the way ends on the day of the date, at the goal weight
     expect(forecast.days.at(-1)?.date).toBe(forecast.date)
     expect(forecast.days.at(-1)?.kg).toBeCloseTo(76, 1)
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('keeps the weight where it is until a maintenance week ends', async ({ app, lose }) => {
-    await weighed(await person(), TODAY, 80)
-    await lose(-0.5, { targetKg: 76 })
-    await app.ask(targets.save, { body: { effectiveFrom: TODAY, targets: { energy: 2200, protein: 130, fat: 70 } } })
-    const before = await energyToday(app)
-    await app.ask(breaks.start, { query: { date: TODAY }, body: { days: 7 } })
-    const { forecast } = await energyToday(app)
-    expect(forecast.days[6]?.kg).toBe(80)
-    expect(forecast.days[8]?.kg).toBeLessThan(80)
-    expect(forecast.date && before.forecast.date && forecast.date > before.forecast.date).toBe(true)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -19,7 +19,7 @@ export function decisionOf(energy: ReadyEnergy): DecisionToMake {
   const now = energy.current?.energy
   const next = energy.proposed.energy ?? energy.advice.energy
   const isChange = now !== next
-  const canAnswer = !energy.break && !isAnsweredToday(energy) && verdict !== 'learning'
+  const canAnswer = !isAnsweredToday(energy) && verdict !== 'learning'
   return {
     now,
     next,

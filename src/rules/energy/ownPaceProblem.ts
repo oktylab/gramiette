@@ -6,7 +6,7 @@ import { type GoalState, paceNow } from './goal'
 import { paceOn, planFor } from './plan'
 import { paceTowards } from './ownPace'
 
-export type Way = Omit<Course, 'eats' | 'nextCheckIn'>
+export type Way = Omit<Course, 'eats'>
 
 // What cannot be, and the nearest that can.
 export type OwnPaceProblem =

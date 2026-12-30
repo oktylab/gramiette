@@ -53,5 +53,3 @@ If you eat only at night for some weeks, for any reason, keep the same weekly fo
 ## In Gramiette
 
 Any day can be marked as a fast, and it counts as zero food, not as a forgotten day. The target is judged over the week, so you can eat less on some days and more on others.
-
-After 12 weeks of dieting the app offers a break at maintenance. No trial sets that number; it is a reasonable moment to ask how you feel. The app never says a break will speed up your burn.

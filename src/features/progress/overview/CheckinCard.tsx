@@ -20,7 +20,7 @@ export function CheckinCard(): ReactElement {
       </section>
     )
   const line = checkinLine(energy, t, fmt, user)
-  const isYoung = energy.advice.verdict === 'learning' && !energy.due && !energy.break && !energy.lowDays.length
+  const isYoung = energy.advice.verdict === 'learning' && !energy.due && !energy.lowDays.length
   const words = (
     <>
       <h2>{verdictTitle(energy, t)}</h2>

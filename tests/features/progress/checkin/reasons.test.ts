@@ -65,7 +65,7 @@ describe('reasons, what stands behind a verdict', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('keeps other notes, and leaves a long diet to the pause it asks for', ({ said }) => {
-    expect(said({ notes: ['longDiet', 'fewDays'] })).toEqual(['More logged days make this surer.'])
+  it('keeps other notes', ({ said }) => {
+    expect(said({ notes: ['fewDays'] })).toEqual(['More logged days make this surer.'])
   })
 })

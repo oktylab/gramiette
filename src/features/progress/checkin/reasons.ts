@@ -41,7 +41,7 @@ function sideReason({ advice, burn, current, pace }: ReadyEnergy, t: T): string 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function gapReason(energy: ReadyEnergy, days: HistoryDay[], { t, fmt, user }: Reader): string | null {
-  if (energy.break || TOO_EARLY.includes(energy.advice.verdict)) return null
+  if (TOO_EARLY.includes(energy.advice.verdict)) return null
   const gap = intakeGap(energy, days, energyConfig(user.settings.energyModel).window)
   if (gap === null) return null
   return t(gap > 0 ? 'progress.gap.over.why' : 'progress.gap.under.why', { v: fmt.energy(Math.abs(gap)) })
@@ -52,7 +52,6 @@ function gapReason(energy: ReadyEnergy, days: HistoryDay[], { t, fmt, user }: Re
 // A safety limit is only the reason when it decided the number.
 function noteReasons({ advice }: ReadyEnergy, t: T): string[] {
   return advice.notes
-    .filter((note) => note !== 'longDiet')
     .filter((note) => note !== advice.plan.limit || advice.because === 'limit')
     .map((note) => t(`progress.note.${note}.why`))
 }

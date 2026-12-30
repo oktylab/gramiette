@@ -13,6 +13,8 @@
 - Stopping a download before anything has come leaves nothing behind, and a phone without room for a map says so.
 - An activity from another app or another phone whose map is not on your phone offers the map: tap the pin on its page. The
   map then comes close to the route by itself.
+- The pause from a diet is gone, with its page and its questions. One that still runs ends with the update, and your target
+  of before counts again.
 
 ## 2.0.1
 
