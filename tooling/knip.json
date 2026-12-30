@@ -3,6 +3,7 @@
   "entry": [
     "src/app/**/{page,layout,error,not-found,loading,template,manifest}.{ts,tsx}",
     "src/entrypoints/worker/worker.ts",
+    "src/entrypoints/mark/mark.ts",
     "tooling/*.mjs",
     "tooling/{build,look}/*.{ts,mjs}",
     "tooling/look/measure/index.mjs",
@@ -24,6 +25,9 @@
   "ignoreExportsUsedInFile": {
     "interface": true,
     "type": true
+  },
+  "ignoreIssues": {
+    "src/config/mark.ts": ["exports"]
   },
   "ignoreDependencies": [
     "country-flag-icons"

@@ -1,6 +1,13 @@
-// What the app tells from the way somebody went. Another kind, one that is no way, gets a table and a screen of its own.
-export const ACTIVITY_KINDS = ['walk', 'run', 'cycle'] as const
+// What the app tells from the way somebody went. Another kind, one that is no way, gets a table and a screen of its own. How
+// fast somebody was on foot is no kind: every stretch counts by its own speed.
+export const ACTIVITY_KINDS = ['foot', 'bike'] as const
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number]
+
+// What 2.0.0 and those before it called them, in the files people kept.
+export const OLDER_KINDS: Record<string, ActivityKind> = { walk: 'foot', run: 'foot', cycle: 'bike' }
+
+// About a hundred metres of a way: how far, how many seconds on the move, and how many metres higher at its end.
+export type Stretch = [metres: number, seconds: number, rise: number]
 
 // The line that was gone, one list for each figure: far smaller than one object for each place.
 export interface Track {
@@ -37,6 +44,8 @@ export interface Fixes {
   after: number[]
   /** only the line of it was kept, as versions up to 1.1 did, and this is where its heights are from */
   line?: 'air' | 'satellites' | undefined
+  /** so many places at either end that the phone never said: they are there while somebody edits, for what they add */
+  room?: number | undefined
 }
 
 // What the person can say a stretch of the way was: gone as the phone says, one place, a straight line between its ends, or
@@ -44,16 +53,33 @@ export interface Fixes {
 export const STRETCH_IS = ['gone', 'stop', 'straight', 'break'] as const
 export type StretchIs = (typeof STRETCH_IS)[number]
 
-// The person knows better. The places stay as the phone gave them; this lies over them, and a later one over an earlier.
-export interface Correction {
-  /** places of the phone, both included */
+interface Over {
+  /** places of the phone, both included. Those of a part that was added are below 0, or after the last */
   from: number
   to: number
+}
+
+// What a stretch was. A later one lies over an earlier.
+export interface Told extends Over {
   /** `recorded`: as the app read it, whatever was said before */
   is: StretchIs | 'recorded'
   /** on a straight line: the one place it goes through, which the person put there */
   put?: { at: number; lat: number; lon: number } | undefined
+  /** the person knows: it goes on over a pause, and a line they drew is as sure as a measured one */
+  sure?: true | undefined
 }
+
+// How long a stretch took. What lies before it was so much earlier, or what comes after it so much later.
+export interface Timed extends Over {
+  is: 'took'
+  seconds: number
+  moves: 'before' | 'after'
+  /** somebody was on the move all that time */
+  sure?: true | undefined
+}
+
+// The person knows better. The places stay as the phone gave them, and this lies over them.
+export type Correction = Told | Timed
 
 // A clock that can stand still: what is counted so far, and since when it runs again.
 export interface ActivityClock {

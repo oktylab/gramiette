@@ -2,6 +2,7 @@ import { APP } from '@/config/app'
 import { engine } from '@/page/api/engine'
 import { refusedFrom } from '@/page/api/request'
 import { phoneStorage } from '@/page/storage/phoneStorage'
+import { fileJob } from './FileJob'
 import { saveFromApi } from './saveFile'
 
 const LAST_KEY = 'app-backup-at'
@@ -17,7 +18,7 @@ export const noteBackup = (today: string): void => phoneStorage.set(LAST_KEY, to
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function saveBackup(today: string): Promise<void> {
-  await saveFromApi('/api/v1/backup', `${APP.file}-backup.tar.gz`)
+  await fileJob.run('backup', () => saveFromApi('/api/v1/backup', `${APP.file}-backup.tar.gz`))
   noteBackup(today)
 }
 
@@ -26,7 +27,9 @@ export async function saveBackup(today: string): Promise<void> {
 // Replaces everything on this phone. Any other file is refused with `not_a_backup`.
 export async function restoreBackup(file: File): Promise<void> {
   const headers = { 'content-type': 'application/gzip' }
-  const answer = await engine.fetch('/api/v1/backup', { method: 'POST', body: file, headers })
+  const answer = await fileJob.run('restore', () =>
+    engine.fetch('/api/v1/backup', { method: 'POST', body: file, headers }),
+  )
   if (!answer.ok) throw await refusedFrom(answer)
 }
 

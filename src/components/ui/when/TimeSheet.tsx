@@ -2,6 +2,7 @@
 import { type ReactElement, useState } from 'react'
 import { PACE } from '@/components/ui/amount/AmountStepper.const'
 import { Ruler } from '@/components/ui/amount/Ruler'
+import { Counter } from '@/components/ui/counter/Counter'
 import { StepButtons } from '@/components/ui/amount/StepButtons'
 import { Sheet } from '@/components/ui/sheet/Sheet'
 import { SheetFoot } from '@/components/ui/sheet/SheetFoot'
@@ -44,18 +45,20 @@ export function TimeSheet({ value, label, between, onChange, onClose }: TimeShee
           pace={PACE}
           onStep={(direction) => setAt(step(direction))}
         >
-          <output className="when-now num" aria-live="polite">
-            {said(at)}
+          <output className="when-now">
+            <span className="sr-only">{said(at)}</span>
+            <Counter text={said(at)} value={at} />
           </output>
         </StepButtons>
         <Ruler
           value={at}
-          min={between?.from ?? 0}
-          max={between?.to ?? DAY_MINUTES - LINE}
+          // its lines are whole hours and the fives between them, wherever the time has to stay in
+          min={between ? Math.floor(between.from / LINE) * LINE : 0}
+          max={between ? Math.ceil(between.to / LINE) * LINE : DAY_MINUTES - LINE}
           step={LINE}
           ten={HOUR / LINE}
           show={said}
-          onChange={setAt}
+          onChange={(minute) => setAt(between ? clamp(minute, between.from, between.to) : minute)}
         />
       </div>
       <SheetFoot label={t('common.done')} onGo={done} />

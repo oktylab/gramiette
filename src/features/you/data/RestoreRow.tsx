@@ -1,18 +1,20 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
-import { Row } from '@/components/ui'
+import { Row, RunningRow } from '@/components/ui'
 import { usePickFile } from '@/components/ui/field/usePickFile'
 import { useSave } from '@/page/api/useSave'
 import { confirm } from '@/page/app/confirm'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { BACKUP_TYPES, restart } from '@/page/native/files/backup'
+import { useFileJob } from '@/page/native/files/FileJob'
 import { isWrongFile, restoreFile } from './restoreFile'
 
 // Everything is as it was in the file, so it asks first.
 export function RestoreRow(): ReactElement {
   const { t } = useApp()
   const { save } = useSave()
+  const job = useFileJob()
 
   async function restore(file: File): Promise<void> {
     try {
@@ -41,7 +43,11 @@ export function RestoreRow(): ReactElement {
   return (
     <Item id="restore">
       {input}
-      <Row title={t('you.backup.restore')} chevron onClick={() => void askThenPick()} />
+      {job?.kind === 'restore' ? (
+        <RunningRow title={t('you.backup.restoring')} done={job.done} />
+      ) : (
+        <Row title={t('you.backup.restore')} chevron onClick={() => void (job || askThenPick())} />
+      )}
     </Item>
   )
 }

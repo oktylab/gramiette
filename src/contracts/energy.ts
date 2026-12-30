@@ -44,9 +44,9 @@ export const Burn = z.object({
   recorded: z
     .object({
       kcal: z.number(),
-      /** the walks in it */
-      walkedKcal: z.number(),
-      /** days a week with something other than a walk */
+      /** the part of it on foot no faster than people walk */
+      easyKcal: z.number(),
+      /** days a week with enough of anything faster */
       trainingDays: z.number(),
       /** it stands in for the training days of the profile */
       isEnough: z.boolean(),

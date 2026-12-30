@@ -17,6 +17,9 @@ screen (src/app, src/features)
 The files ending in `.gen.ts` are written by `tooling/build/gen.mjs`; adding a handler file is enough to add
 its addresses. `src/page` is what every screen needs and only the page has; the engine never imports it.
 
+A second worker, `src/entrypoints/mark`, moves the logo wherever somebody waits, so the picture goes on while the page is
+busy: on the first screen, and in `MovingMark` of `@/components/ui` everywhere else. A new move is a file in `src/entrypoints/mark/moves` with its name in `src/config/markMoves.ts`, and has to begin and end as the logo.
+
 ## Storage
 
 PGlite keeps its files in the web view's private folder (OPFS), or in IndexedDB where that is missing. The store under it

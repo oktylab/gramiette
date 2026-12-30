@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { APP } from '@/config/app'
 import { endpoint } from '@/core/endpoint'
+import { OLDER_KINDS } from '@/domain/activity'
 import type { PersonalKind } from '@/domain/dataFile'
 import { FOOD_SOURCES } from '@/domain/food'
 import { FOOD_ICONS } from '@/domain/foodIcons'
@@ -44,15 +45,19 @@ const KeptFoodIn = z.looseObject({
   servings: z.array(MyServing.omit({ foodId: true }).extend({ id: z.guid() })).default([]),
 })
 
-const { kind, distanceM, outline, bySlope, track, fixes, corrections } = ActivityInput.shape
+const { distanceM, outline, track, fixes, corrections, fromApp } = ActivityInput.shape
 const ActivityIn = z.looseObject({
-  kind,
+  // what 2.0.0 called it is known by today's name
+  kind: z
+    .string()
+    .transform((kind) => OLDER_KINDS[kind] ?? kind)
+    .pipe(ActivityInput.shape.kind),
   distanceM,
   outline,
-  bySlope,
   track,
   fixes: fixes.catch(null),
   corrections: corrections.catch([]),
+  fromApp: fromApp.catch(null),
 })
 
 // One this version cannot read is left out: nobody should lose a diary of food for a walk.

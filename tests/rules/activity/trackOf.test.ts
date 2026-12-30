@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { measureTrack } from '@/rules/activity/measureTrack'
-import { trackOf } from '@/rules/activity/trackOf'
+import { readPlaces } from '@/rules/activity/trackOf'
 import { fixesOf, wandering } from '../../plugins/builders/fixes'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('trackOf, the length of a way', () => {
+describe('readPlaces, the length of a way', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is right for a straight one to the north', () => {
     // 1.4 m a second for 1,000 seconds; a few metres at both ends are evened out
-    const track = trackOf(
+    const track = readPlaces(
       fixesOf(1001, (t) => ({ north: 1.4 * t })),
-      'walk',
-    )
+      15,
+    ).track
     const { metres, seconds, climb } = measureTrack(track)
     expect(metres).toBeGreaterThan(1393)
     expect(metres).toBeLessThanOrEqual(1401)
@@ -24,10 +24,10 @@ describe('trackOf, the length of a way', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each([
-    ['walk', 1.4],
-    ['run', 3],
-    ['cycle', 7],
-  ] as const)('is right within 3 %% for a %s through a town, with places off by 5 m', (kind, speed) => {
+    { speed: 1.4, fastest: 15 },
+    { speed: 3, fastest: 40 },
+    { speed: 7, fastest: 110 },
+  ])('is right within 3 % at $speed m/s through a town, with places off by 5 m', ({ speed, fastest }) => {
     const wander = wandering(5)
     // 120 m to the north, 120 m to the east, and so on
     const fixes = fixesOf(2400, (t) => {
@@ -39,7 +39,7 @@ describe('trackOf, the length of a way', () => {
         east: Math.floor(corners / 2) * 120 + isEast * rest + off.east,
       }
     })
-    const share = measureTrack(trackOf(fixes, kind)).metres / (speed * 2399)
+    const share = measureTrack(readPlaces(fixes, fastest).track).metres / (speed * 2399)
     expect(share).toBeGreaterThan(0.97)
     expect(share).toBeLessThan(1.03)
   })
@@ -54,7 +54,7 @@ describe('trackOf, the length of a way', () => {
       const off = wander()
       return { north: north + off.north, east: off.east }
     })
-    const { metres, seconds } = measureTrack(trackOf(fixes, 'walk'))
+    const { metres, seconds } = measureTrack(readPlaces(fixes, 15).track)
     expect(metres).toBeGreaterThan(820)
     expect(metres).toBeLessThan(890)
     expect(seconds).toBeGreaterThan(590)
@@ -66,29 +66,29 @@ describe('trackOf, the length of a way', () => {
   it('is nothing for a phone that lies still, while its places wander by 2 m', () => {
     const wander = wandering(2)
     const fixes = fixesOf(600, () => ({ ...wander(), speed: 0 }))
-    expect(measureTrack(trackOf(fixes, 'walk'))).toMatchObject({ metres: 0, seconds: 0 })
+    expect(measureTrack(readPlaces(fixes, 15).track)).toMatchObject({ metres: 0, seconds: 0 })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is nothing without a place', () => {
-    const track = trackOf(
+    const track = readPlaces(
       fixesOf(0, () => ({ north: 0 })),
-      'walk',
-    )
-    expect(measureTrack(track)).toEqual({ metres: 0, seconds: 0, climb: null, bySlope: [] })
+      15,
+    ).track
+    expect(measureTrack(track)).toEqual({ metres: 0, seconds: 0, climb: null, stretches: [] })
   })
 })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('trackOf, the height', () => {
+describe('readPlaces, the height', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('comes from the air when the phone measures it, and its level from the satellites', () => {
     // near the sea 1 hPa is about 8.3 m: 1010 to 1000 hPa are 83 m; the satellites say 300 to 324 m all along
     const fixes = fixesOf(500, (t) => ({ north: 1.4 * t, h: 300 + (t % 7) * 4, air: 1010 - t / 50 }))
-    const track = trackOf(fixes, 'walk')
+    const track = readPlaces(fixes, 15).track
     const { climb } = measureTrack(track)
     expect(track.air).toBe(true)
     expect(climb).toBeGreaterThan(78)
@@ -102,17 +102,17 @@ describe('trackOf, the height', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('comes from the satellites when the air is missing once', () => {
     const fixes = fixesOf(100, (t) => ({ north: 2 * t, h: 120, ...(t === 50 ? {} : { air: 1000 }) }))
-    const track = trackOf(fixes, 'walk')
+    const track = readPlaces(fixes, 15).track
     expect([track.air, track.h[0]]).toEqual([false, 120])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is not known when the phone never said one', () => {
-    const track = trackOf(
+    const track = readPlaces(
       fixesOf(200, (t) => ({ north: t * 2, h: null })),
-      'run',
-    )
+      40,
+    ).track
     expect(measureTrack(track).climb).toBeNull()
   })
 })

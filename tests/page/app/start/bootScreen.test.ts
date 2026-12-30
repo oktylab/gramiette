@@ -18,17 +18,16 @@ describe('bootScreen', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // the needle, and three pairs of marks beside it
-  it('is the mark and a bar, without words', () => {
+  it('is the mark, without a bar and without words', () => {
     expect(BOOT_MARKUP.match(/<path /g)).toHaveLength(4)
-    expect(BOOT_MARKUP).toContain('id="boot-bar"')
-    expect(BOOT_MARKUP.replace(/<[^>]*>/g, '')).toBe('')
+    expect(BOOT_MARKUP.replace(/<script>.*<\/script>/, '').replace(/<[^>]*>/g, '')).toBe('')
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('stands still from the first moment, the bar too', () => {
+  // what moves is drawn over it by a worker: the page may be busy, or the phone too old
+  it('has a mark that stands still by itself', () => {
     expect(BOOT_CSS).not.toMatch(/animation|keyframes/)
-    expect(BOOT_CSS).not.toMatch(/#boot svg\{[^}]*(opacity|transition)/)
   })
 })
 
@@ -39,18 +38,13 @@ describe("bootScreen, Android's launch screen before it", () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('has the mark in the same size', ({ launch, numbers }) => {
     const [scale] = numbers(launch, /scaleX="([\d.]+)"/)
-    expect(numbers(BOOT_CSS, /#boot svg\{[^}]*;width:(\d+)px/)).toEqual([232 * (scale ?? 0)])
+    expect(numbers(BOOT_MARKUP, /--mark:(\d+)px/)).toEqual([232 * (scale ?? 0)])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('has the empty bar in the same place', ({ launch, numbers }) => {
-    const [fromMiddle, width, height] = numbers(BOOT_CSS, /50% \+ (\d+)px\);width:(\d+)px;height:(\d+)px/)
-    const [x, y, straight, thick] = numbers(launch, /M(\d+) (\d+)h(\d+)a2 2 0 0 1 0 (\d+)h/)
-    const middle = 288 / 2
-    expect([y, thick]).toEqual([middle + (fromMiddle ?? 0), height])
-    // its round ends reach 2 further on both sides
-    expect([(x ?? 0) - 2, (straight ?? 0) + 4]).toEqual([middle - (width ?? 0) / 2, width])
+  it('has no bar either', ({ launch }) => {
+    expect(launch.match(/<path /g)).toHaveLength(4)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

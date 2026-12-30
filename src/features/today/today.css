@@ -5,18 +5,13 @@
   gap: 8px;
   min-width: 0;
 }
-/* the longest word still fits beside the menu when the phone's text is twice as large */
+/* the longest word still fits beside the button when the phone's text is twice as large */
 .hdr .today-t {
   font-size: min(2.125rem, 12.5vw);
 }
 /* French writes its days small, and this is a title */
 .today-t > span::first-letter {
   text-transform: uppercase;
-}
-.today-t > .icn {
-  flex: none;
-  font-size: 1rem;
-  color: var(--label-3);
 }
 .today > * > :not(.day-pages),
 .day-page > * {
@@ -178,9 +173,8 @@
   gap: 14px;
   min-height: 64px;
 }
-.today-acts > .swrow {
-  margin-inline: calc(-1 * var(--pad));
-  border-radius: 0;
+.today-acts {
+  --bleed: var(--pad);
 }
 .today-acts .act-row::before {
   content: none;
@@ -197,8 +191,6 @@
 .today-acts .act-row {
   gap: 14px;
   min-height: 64px;
-  padding-inline: var(--pad);
-  border-radius: 0;
 }
 
 /* The answer: the only coloured ground of the page. */
@@ -376,6 +368,65 @@
   flex-basis: 100%;
   margin-top: -4px;
 }
+/* what somebody says about a day: each question near its answers and far from the next one */
+.day-ask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+.day-tags + .day-ask {
+  margin-top: 32px;
+}
+.day-tags {
+  display: grid;
+  /* two beside each other, and one where the text of the phone is large */
+  grid-template-columns: repeat(auto-fit, minmax(max(8.25rem, 34%), 1fr));
+  gap: 8px;
+}
+.day-tags > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-radius: var(--r-in);
+  background: var(--soft);
+  color: var(--on-soft);
+  text-align: start;
+  font-weight: 550;
+  line-height: 1.2;
+}
+.day-tags > button[aria-pressed='true'] {
+  background: var(--label);
+  color: var(--bg);
+}
+.day-tags .icn {
+  flex: none;
+  font-size: 1.375rem;
+}
+/* the ninth has no neighbour */
+.day-tags > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+@media (max-width: 350px) {
+  .day-tags > button {
+    gap: 8px;
+    padding-inline: 12px;
+    font-size: 0.875rem;
+  }
+}
+.day-words {
+  margin-top: 32px;
+}
+/* one line, which grows with what is written */
+.day-words .field textarea {
+  min-height: 1.4em;
+}
+
 .day-note {
   white-space: pre-line;
   color: var(--label-2);

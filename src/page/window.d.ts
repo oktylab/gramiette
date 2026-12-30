@@ -1,3 +1,4 @@
+import type { MarkMove } from '@/config/markMoves'
 import type { engine } from './api/engine'
 import type { Bridge } from './native/native'
 
@@ -13,6 +14,8 @@ declare global {
     __appOpened?: () => void
     __engineFetch?: typeof engine.fetch
     Capacitor?: Bridge
+    /** a script of the page itself; answers what ends it, or nothing where it stands still */
+    __moveMark?: (host: HTMLElement, move?: MarkMove) => (() => void) | undefined
     /** Chrome on Android and Safari 17 have it; the DOM types do not know it */
     BarcodeDetector?: {
       new (options: { formats: string[] }): Detector

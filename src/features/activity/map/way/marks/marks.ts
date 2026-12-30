@@ -32,7 +32,6 @@ export interface Shown {
   hasWords: boolean
   isLoud: (mark: Mark) => boolean
   at: (place: Place) => { x: number; y: number } | null
-  hasDots: boolean
   /** px of the way, which words keep off */
   line: { x: number; y: number }[]
 }
@@ -55,7 +54,7 @@ export function drawMarks(pen: CanvasRenderingContext2D, marks: Mark[], shown: S
     const { radius, color } = lookOf(mark, shown)
     const box = { id: mark.id, ...at, width: 2 * radius, height: 2 * radius }
     boxes.push(box)
-    if (shown.hasDots) drawDot(pen, at, isLoud ? color : ink.wayQuiet, radius)
+    drawDot(pen, at, isLoud ? color : ink.wayQuiet, radius)
     if (mark.text && isLoud && shown.hasWords) words.push({ ...box, text: mark.text })
   }
   // the longest first, so that it is the one that keeps its words where there is little room

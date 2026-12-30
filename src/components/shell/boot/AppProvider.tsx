@@ -3,7 +3,7 @@ import { type ReactElement, type ReactNode, useEffect, useMemo } from 'react'
 import { translator } from '@/i18n'
 import { engine } from '@/page/api/engine'
 import { applyAccent, applyTheme } from '@/page/app/look/appearance'
-import { bootBar } from '@/page/app/start/bootBar'
+import { bootCover } from '@/page/app/start/bootCover'
 import { AppContext } from '@/page/app/AppContext'
 import { makeFormat } from '@/page/format/format'
 import { ReminderSync } from '@/components/shell/jobs/ReminderSync'
@@ -36,7 +36,7 @@ export function AppProvider({ children }: { children: ReactNode }): ReactElement
   }, [user, setUser])
 
   useEffect(() => {
-    if (app || failed) bootBar.leave()
+    if (app || failed) bootCover.leave()
   }, [app, failed])
 
   if (!app) return failed ? <StartFailed error={failed} /> : <Starting />

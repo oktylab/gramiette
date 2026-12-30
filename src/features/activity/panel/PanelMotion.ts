@@ -47,6 +47,8 @@ export class PanelMotion {
   // `low`: how far the lower height is below the higher one.
   place(isUp: boolean, low: number, isFirst: boolean): void {
     this.low = low
+    // down, nothing can be scrolled, and its beginning is what is seen
+    if (!isUp) this.panel.querySelector('.act-body')?.scrollTo(0, 0)
     if (isFirst) this.moveTo(isUp ? 0 : low)
     else this.goTo(isUp ? 0 : low, 0)
   }
@@ -130,7 +132,11 @@ export class PanelMotion {
     this.at = to
     if (from === to) return this.moveTo(to)
     const drawing = this.drawing()
-    const parts = [{ el: this.panel, draw: slide }, ...(drawing ? [{ el: drawing, draw: this.lift }] : [])]
+    const parts = [
+      ...[this.panel, ...this.riders()].map((el) => ({ el, draw: slide })),
+      ...(drawing ? [{ el: drawing, draw: this.lift }] : []),
+    ]
+    this.tell(to)
     this.moving = spring(parts, { from, to, speed }, () => {
       this.moving = null
     })
@@ -140,9 +146,24 @@ export class PanelMotion {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private moveTo(at: number): void {
     this.at = at
-    this.panel.style.transform = slide(at).transform
+    for (const el of [this.panel, ...this.riders()]) el.style.transform = slide(at).transform
+    this.tell(at)
     const drawing = this.drawing()
     if (drawing) drawing.style.marginBottom = this.lift(at).marginBottom
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // What stands on the edge of the panel and moves with it: the scale of the line, and who made the map.
+  private riders(): HTMLElement[] {
+    return [...this.page.querySelectorAll<HTMLElement>('.act-line, .act-credit')]
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // One that comes later finds its place by this.
+  private tell(at: number): void {
+    this.page.style.setProperty('--at', `${at}px`)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

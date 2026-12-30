@@ -30,98 +30,158 @@
   :root:has(.sheet:not(.closing) .act-tune) :is(.act-panel, .act-foot, .act-under) {
     translate: 0 110%;
   }
+  /* the sheet lies over them, and would let them through while something is tuned */
+  :root:has(.sheet:not(.closing) .fine) :is(#bar, .act-line) {
+    opacity: 0;
+  }
   :root:has(.sheet:not(.closing) .act-tune) .act-credit {
     bottom: calc(var(--sheet-high, 330px) + 2px);
+    /* it stands on the sheet now, and not on the panel under it */
+    translate: 0 calc(-1 * var(--at, 0px));
   }
 }
-/* The number stands over the needle, so the head has it in its middle and what can be done on both sides. */
-.sheet:has(.fine) .sheet-hd {
-  padding-bottom: 0;
+/* Fine tuning: a row for each amount, its name on the left, its value on the right and its ruler between them, so that all
+   names, all needles and all values stand under each other. */
+.fine-list {
+  container-type: inline-size;
+  height: clamp(220px, 40dvh, 360px);
+  margin: 6px calc(-1 * var(--side)) calc(-1 * var(--end));
+  padding: 0 var(--side) var(--end);
+  overflow: clip auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
-.sheet:has(.fine) .sheet-t {
-  position: relative;
+.fine-list h4 {
+  padding: 18px 0 4px;
+  color: var(--label-2);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
-.sheet:has(.fine) .sheet-t > h3 {
-  margin-inline-start: 13px;
-  font-size: 2rem;
-  line-height: 40px;
-  text-align: center;
-}
-.sheet:has(.fine) .sheet-t > .iconbtn:has(+ .sheet-slot) {
-  position: absolute;
-  inset-inline-end: calc(50% - 104px);
-}
-.fine {
+.fine-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 7rem minmax(0, 1fr) 5rem;
+  align-items: center;
+  column-gap: 8px;
+  min-height: 52px;
+  line-height: 1.25;
 }
-.fine .ruler {
-  --short: 16px;
-  --long: 26px;
+.fine-row > button {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  white-space: nowrap;
 }
-.fine .ruler::after {
+.fine-row > button:disabled {
+  opacity: 1;
+}
+.fine-row output {
+  color: var(--label-2);
+}
+.fine-row > button:not(:disabled) output {
+  color: var(--label);
+}
+.fine-row > button > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--label-2);
+}
+.fine-row > button > i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+/* a small phone or large text: the ruler under both */
+@container (width < 20.5rem) {
+  .fine-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-bottom: 8px;
+  }
+  .fine-list .fine-row > [role='slider'] {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-inline: -0.75rem;
+  }
+  .fine-row:not(.is-held) .ruler {
+    scale: 0.92 1;
+  }
+}
+.fine-row .ruler {
+  --short: 14px;
+  --long: 22px;
+  margin: 0;
+}
+.fine-row .ruler::after {
+  top: 1px;
   width: 3px;
+  height: calc(var(--long) + 10px);
   margin-left: -1.5px;
   background: var(--label);
 }
-.fine .ruler-lines {
-  height: calc(var(--long) + 16px);
+.fine-row .ruler-strip {
+  overscroll-behavior-y: auto;
+  touch-action: pan-x pan-y;
 }
-.fine-names {
-  display: flex;
-  margin-inline: calc(-1 * var(--side));
-  padding-inline: 50%;
-  overflow: auto hidden;
-  overscroll-behavior: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  touch-action: pan-x;
-  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+.fine-row .ruler-lines {
+  height: calc(var(--long) + 12px);
 }
-.fine-names > button {
-  flex: none;
-  min-height: 48px;
-  padding-inline: 14px;
-  scroll-snap-align: center;
-  color: var(--label-2);
-  white-space: nowrap;
-  transition: color var(--fast) var(--ease);
+/* While one of them is moved, the map shows a little through the sheet, and its own row stays as it is. */
+.sheet:has(.fine) {
+  transition:
+    background var(--med) var(--ease),
+    translate var(--slow) var(--ease),
+    visibility 0s linear;
 }
-/* bolder without getting wider, or the others would move away under the finger */
-.fine-names > button[aria-pressed='true'] {
-  color: var(--label);
-  -webkit-text-stroke: 0.5px currentColor;
+.sheet:has(.fine-row.is-held) {
+  background: color-mix(in srgb, var(--bg-el) 86%, transparent);
 }
-/* the way above, the map it lies on below */
-.fine-groups {
-  display: grid;
-  grid-template-columns: repeat(var(--many), max-content);
-  justify-content: space-between;
-  margin: 6px calc(8px - var(--side)) -10px;
-  /* only with large words is it wider than the sheet */
-  overflow: auto hidden;
-  scrollbar-width: none;
+/* The ruler that is moved grows to every side, as under a lens: what is beside it is pushed away, and the further away, the
+   smaller and the closer together. The needle stays where it is, and the lines stay under the finger. */
+.sheet:has(.fine) .sheet-hd,
+.fine :is(.seg, h4, .fine-row) {
+  transition:
+    opacity var(--med) var(--ease),
+    scale var(--med) var(--ease),
+    translate var(--med) var(--ease);
 }
-.fine-groups > button {
-  display: grid;
-  flex: none;
-  justify-items: center;
-  align-content: center;
-  gap: 4px;
-  min-width: 44px;
-  min-height: 58px;
-  padding-inline: 2px;
-  color: var(--label-2);
-  font-size: 0.875rem;
-  line-height: 1.2;
+.sheet:has(.fine-row.is-held) .sheet-hd,
+.fine:has(.is-held) :is(.seg, h4, .fine-row:not(.is-held)) {
+  opacity: 0.75;
+  scale: var(--shrink, 1);
+  translate: 0 var(--push, 0);
 }
-.fine-groups svg {
-  width: 24px;
-  height: 24px;
+.fine-row > :is(span, button) {
+  transition: scale var(--med) var(--ease);
 }
-.fine-groups > button[aria-pressed='true'] {
-  color: var(--label);
-  font-weight: 600;
+.fine-row > span {
+  transform-origin: left;
+}
+.fine-row > button {
+  transform-origin: right;
+}
+.fine-row.is-held > :is(span, button) {
+  scale: 0.84;
+}
+/* it always has the room it grows into, and lies in it a little narrower */
+.fine-row > [role='slider'] {
+  margin-inline: -1.25rem;
+}
+.fine-row .ruler {
+  scale: 0.8 1;
+  transition: scale var(--med) var(--ease);
+}
+.fine-row.is-held .ruler {
+  scale: 1 1.5;
+}
+/* the dot stays round */
+.fine-row.is-held .ruler-lines > b::before {
+  scale: 1 0.667;
+}
+/* its own ground would be seen as it gets smaller */
+.sheet:has(.fine) .sheet-hd {
+  background: none;
 }
 /* floats over a place that is not on the phone, and its edge fills while it is loaded */
 .act-area {
@@ -269,23 +329,42 @@
 .act-credit {
   position: absolute;
   z-index: 1;
-  right: calc(12px + var(--sar));
-  bottom: calc(var(--shown) + 2px);
+  right: calc(14px + var(--sar));
+  bottom: calc(var(--over) + 14px);
   display: flex;
+  gap: 4px;
+  transform: translateY(var(--at, 0));
   color: var(--label-2);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
+  /* as high as the scale beside it, so that both stand on one line */
+  line-height: 1.3125rem;
+  animation: creditgoes var(--slow) 7s var(--ease) forwards;
   /* a name on the map may lie under it */
   text-shadow:
     0 0 3px var(--bg),
     0 0 3px var(--bg),
     0 0 6px var(--bg);
 }
-.act-credit > a {
-  padding: 4px 6px;
+@keyframes creditgoes {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+/* beside the button that chooses the line, which is higher */
+.act-line:has(> .iconbtn) ~ .act-credit {
+  bottom: calc(var(--over) + 14px + (var(--size-l) - 1.3125rem) / 2);
+}
+/* no room beside the scale: over it */
+@media (width < 350px) {
+  .act-credit {
+    margin-bottom: 26px;
+  }
 }
 
 /* --------------------------------------------------------------- panel -- */
 .act-panel {
+  --ground: var(--bg-el);
   z-index: 2;
   position: absolute;
   bottom: 0;
@@ -413,6 +492,10 @@
   font-weight: 640;
   letter-spacing: -0.015em;
 }
+.act-head p {
+  color: var(--label-2);
+  font-size: 0.9375rem;
+}
 .act-aside {
   color: var(--label-2);
 }
@@ -472,69 +555,67 @@
   background: var(--surface-3);
 }
 /* --------------------------------------------------------- the numbers -- */
-.act-nums {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 0 16px;
-  line-height: 1;
+/* each under its name, all in the same three columns; the first line matters most */
+.act-facts {
+  display: grid;
+  /* two with large text on a small phone */
+  grid-template-columns: repeat(auto-fit, minmax(max(5.4rem, (100% - 24px) / 3), 1fr));
+  gap: 16px 12px;
+  margin-top: 14px;
 }
-.act-nums b {
-  font-size: 4.75rem;
-  font-weight: 640;
-  letter-spacing: -0.03em;
+.act-facts > div {
+  display: grid;
+  align-content: end;
+  gap: 3px;
 }
-.act-nums span > small {
-  margin-inline-start: 6px;
+.act-facts dt {
   color: var(--label-2);
-  font-size: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.2;
 }
-/* as far as the end of the line on the map, and not counted yet */
-.act-nums i {
-  margin-inline-start: 10px;
-  color: var(--label-2);
-  font-size: 1.25rem;
+/* what lies as far as the end of the line on the map, and does not count yet */
+.act-facts i {
+  margin-inline-start: 8px;
   font-style: normal;
   white-space: nowrap;
 }
-.act-figures :is(b, em, dd) {
+.act-facts dd {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  white-space: nowrap;
   transition: color var(--med);
 }
-/* nothing grows now */
-.act-figures.quiet :is(b, em, dd) {
+.act-facts > :nth-child(-n + 3) dd {
+  font-size: 1.75rem;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+}
+.act-facts small {
+  margin-inline-start: 3px;
   color: var(--label-2);
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: 0;
 }
-.act-nums em {
-  display: grid;
-  justify-items: end;
-  gap: 6px;
-  padding-bottom: 8px;
-  font-size: 2.125rem;
-  font-style: normal;
-  font-weight: 560;
-  letter-spacing: -0.02em;
-}
-.act-three {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: 12px;
-  margin-top: 16px;
-}
-.act-three > div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-.act-three dd {
-  font-size: 1.5625rem;
+/* on the way it is read at arm's length, and the other line is of one size */
+.act-facts.live > :nth-child(3) dd {
+  font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
-.act-three dt {
+.act-facts.live > :first-child {
+  grid-column: span 2;
+}
+.act-facts.live > :first-child dd {
+  margin-bottom: -4px;
+  font-size: min(4.75rem, 21vw);
+  line-height: 0.95;
+}
+/* nothing grows now */
+.act-facts.quiet dd {
   color: var(--label-2);
-  font-size: 0.875rem;
 }
 /* ---------------------------------------------------------------- rows -- */
 .act-row {
@@ -544,10 +625,14 @@
   position: relative;
   width: 100%;
   min-height: 62px;
-  padding: 9px 12px;
-  border-radius: 18px;
+  padding: 9px var(--bleed);
   font-size: 1rem;
   text-align: start;
+}
+/* how far, in one piece: the name breaks before it does */
+.act-row > .num {
+  flex: none;
+  white-space: nowrap;
 }
 /* it opens */
 .act-row > .icn {
@@ -556,25 +641,33 @@
   color: var(--label-3);
   font-size: 1rem;
 }
-/* what a finger lights up or pushes aside is a little wider than the words, and round */
-.act-rows > :is(.swrow, .act-row) {
-  margin-inline: -12px;
-  border-radius: 18px;
-}
-.act-rows > .act-row {
-  width: calc(100% + 24px);
-}
-.act-panel .swfront {
-  background: var(--bg-el);
+/* what a finger lights up or pushes aside goes from edge to edge, as every row does; --bleed is how far that is */
+.act-rows {
+  --bleed: 20px;
+  margin-inline: calc(-1 * var(--bleed));
 }
 :is(.swrow + .swrow .act-row, .act-rows > .act-row + .act-row)::before {
   position: absolute;
   top: 0;
-  inset-inline: 68px 12px;
+  inset-inline: calc(var(--bleed) + 56px) var(--bleed);
   height: 1px;
   transform: scaleY(0.5);
   background: var(--sep);
   content: '';
+}
+/* out of a file, to choose from: there can be years of them, and only what is seen is drawn */
+.found-rows > .act-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 62px;
+}
+.found-rows > .act-row:disabled > * {
+  opacity: 0.5;
+}
+.found-wait {
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 60dvh;
 }
 .act-small {
   position: relative;
@@ -587,6 +680,14 @@
   background: var(--surface-2);
   font-size: 1.375rem;
 }
+/* cut out of the ground, so it reads on any line behind it */
+.act-small > .applogo {
+  --logo: 18px;
+  position: absolute;
+  inset-inline-end: -5px;
+  bottom: -5px;
+  box-shadow: 0 0 0 2px var(--ground, var(--bg));
+}
 .act-small svg:not(.icn) {
   width: 32px;
   height: 32px;
@@ -597,7 +698,7 @@
   stroke-width: 2.2;
 }
 .act-past {
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .act-looking {
   position: absolute;
@@ -651,28 +752,17 @@
     opacity: 0.25;
   }
 }
-/* the buttons of the map stand under what belongs to the whole page */
-:has(> .act-corner.more) .act-corner:not(.more) {
-  top: calc(var(--sat) + 12px + 48px + 10px);
-}
 .act-back {
   left: calc(14px + var(--sal) + var(--rail-space));
 }
 .act-hill {
-  margin-top: 18px;
-}
-.act-hill > h2 {
-  float: left;
-  font-weight: 600;
-  font-size: 0.9375rem;
-}
-.act-hill > .act-read {
-  text-align: end;
+  margin-top: 22px;
 }
 .act-read {
   display: block;
-  color: var(--label-2);
-  font-size: 0.875rem;
+  margin-top: 16px;
+  font-size: 1.0625rem;
+  font-weight: 600;
 }
 .act-graph {
   height: 112px;
@@ -682,21 +772,36 @@
   display: block;
   overflow: visible;
 }
-.act-graph path {
+.act-graph .line {
   fill: none;
-  stroke: var(--label);
   stroke-linejoin: round;
-  stroke-width: 2.5;
+  stroke-width: 3;
 }
 .act-graph .hill {
-  fill: color-mix(in srgb, var(--label) 10%, transparent);
-  stroke: none;
+  opacity: 0.16;
+}
+.act-graph .guess {
+  fill: none;
+  stroke-width: 1.25;
 }
 .act-graph line {
   stroke: var(--label-3);
 }
 .act-graph circle {
   fill: var(--label);
+}
+.act-changes {
+  --bleed: 20px;
+  margin-top: 18px;
+}
+/* what is read stays named while the rest scrolls under it */
+.act-panel.up .act-head:has(h1) {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin-inline: -20px;
+  padding-inline: 20px;
+  background: linear-gradient(var(--bg-el) calc(100% - 8px), transparent);
 }
 /* The panel stands beside the picture (page/app/useWide.ts). */
 @media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {

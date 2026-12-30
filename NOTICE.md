@@ -45,6 +45,7 @@ Each file that holds something from another project says so in a note that start
 | [Phosphor](https://phosphoricons.com) | MIT | The icons (`src/data/brand/icons/PHOSPHOR-LICENSE`). |
 | [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) | MIT | The drawings of foods (`public/foods`, `src/data/brand/icons/FLUENT-EMOJI-LICENSE`). |
 | [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker) | GPL-3.0 | Rules it found for ordering foods and judging the data of a product. None of its files was copied. |
+| [FitoTrack](https://codeberg.org/jannis/FitoTrack) | GPL-3.0 | Its logo, beside what was imported from it (`public/apps/fitotrack.webp`). |
 | openGym | AGPL-3.0 | Parts of the interface. |
 | [PGlite](https://pglite.dev) | Apache-2.0 | The layout of the database's files on the phone. |
 

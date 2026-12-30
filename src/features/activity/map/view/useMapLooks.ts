@@ -14,10 +14,10 @@ interface MapLooks extends MapChoices {
   right: number
 }
 
-// How somebody wants to see the map.
-export function useMapLooks(): MapLooks {
+// How somebody wants to see the map. While a way is edited nothing stands beside it.
+export function useMapLooks(isEdited: boolean): MapLooks {
   const choices = useStoredValue(mapChoices)
   const theme = useMapTheme(choices.ink)
   const isWide = useWide()
-  return { ...choices, theme, fine: useStoredValue(fineMap), right: isWide ? PANEL_WIDE : 0 }
+  return { ...choices, theme, fine: useStoredValue(fineMap), right: isWide && !isEdited ? PANEL_WIDE : 0 }
 }

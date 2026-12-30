@@ -8,7 +8,9 @@ import { useStoredValue } from '@/page/storage/useStoredValue'
 import { noteBackup } from './backup'
 import { callNative, codeOf, hasPlugin } from '@/page/native/native'
 import { OneAtATime } from '@/page/native/OneAtATime'
-import { base64, fileNameIn } from './saveFile'
+import { fileJob } from './FileJob'
+import { inPieces } from './inPieces'
+import { fileNameIn } from './saveFile'
 
 export const BACKUP_EVERY = ['off', 'daily', 'weekly'] as const
 // A little under a day and a week, so that it does not move later each time.
@@ -18,8 +20,6 @@ const WAITS: Record<(typeof BACKUP_EVERY)[number], number> = {
   weekly: 7 * 24 * HOUR_MS - 2 * HOUR_MS,
 }
 const RETRY_AFTER = HOUR_MS
-// Bytes, a multiple of 3, so that the pieces together are one base64 text.
-const PIECE = 3 * 256 * 1024
 // folder_gone: deleted, on a card that is out, or no longer allowed. full: no space. failed: anything else.
 const CODES = ['folder_gone', 'full', 'failed'] as const
 
@@ -94,7 +94,7 @@ export async function runAutoBackup(now = false): Promise<boolean> {
   if (!autoBackupAvailable() || !(now ? folder : backupDue(kept.get()))) return false
   return backups.run(async () => {
     try {
-      await write(keep)
+      await fileJob.run('backup', () => write(keep))
       return true
     } catch (error) {
       const code = codeOf(error)
@@ -114,10 +114,7 @@ async function write(keep: number): Promise<void> {
   const answer = await engine.fetch('/api/v1/backup')
   if (!answer.ok) throw new Error(`backup ${answer.status}`)
   const bytes = new Uint8Array(await answer.arrayBuffer())
-  await callNative('Backup', 'begin')
-  for (let at = 0; at < bytes.length; at += PIECE) {
-    await callNative('Backup', 'append', { data: base64(bytes.subarray(at, at + PIECE)) })
-  }
+  await inPieces('Backup', bytes)
   const name = fileNameIn(answer) ?? `${APP.file}-backup.tar.gz`
   const written = await callNative<{ bytes: number }>('Backup', 'finish', { name })
   if (written.bytes !== bytes.length) throw new Error('not whole')

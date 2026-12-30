@@ -1,19 +1,10 @@
 import { ApiError } from '@/page/api/ApiError'
 import { engine } from '@/page/api/engine'
 import { callNative, hasPlugin } from '@/page/native/native'
+import { inPieces } from './inPieces'
 
-// As many bytes as one call takes as single arguments.
-const CHUNK = 0x8000
 // A browser reads the file after the click, so its address has to live a little longer.
 const ADDRESS_LIVES_MS = 10_000
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function base64(bytes: Uint8Array): string {
-  let text = ''
-  for (let at = 0; at < bytes.length; at += CHUNK) text += String.fromCharCode(...bytes.subarray(at, at + CHUNK))
-  return btoa(text)
-}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -28,10 +19,16 @@ export function fileNameIn(answer: Response): string | undefined {
 export async function saveFromApi(path: string, otherwiseName: string): Promise<void> {
   const answer = await engine.fetch(path)
   if (!answer.ok) throw new ApiError(answer.status, `http_${answer.status}`, answer.statusText)
-  const name = fileNameIn(answer) ?? otherwiseName
-  if (!hasPlugin('Files')) return download(name, await answer.blob())
-  const [mime] = (answer.headers.get('content-type') ?? 'application/octet-stream').split(';')
-  await callNative('Files', 'save', { name, mime, data: base64(new Uint8Array(await answer.arrayBuffer())) })
+  await saveFile(fileNameIn(answer) ?? otherwiseName, await answer.blob())
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export async function saveFile(name: string, file: Blob): Promise<void> {
+  if (!hasPlugin('Files')) return download(name, file)
+  const [mime] = (file.type || 'application/octet-stream').split(';')
+  await inPieces('Files', new Uint8Array(await file.arrayBuffer()))
+  await callNative('Files', 'save', { name, mime })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

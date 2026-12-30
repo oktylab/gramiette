@@ -1,0 +1,373 @@
+/* The way is put right: two thin rows under the map, and the way out over it. A task has no bar. */
+:root:has(.page[data-shown] .edit) {
+  --bar-space: var(--sab);
+  --rail-space: 0px;
+}
+:root:has(.page[data-shown] .edit) #bar {
+  visibility: hidden;
+  opacity: 0;
+}
+.act:has(.edit) {
+  --low: max(10px, var(--sab));
+}
+.act-body.free:first-child:has(.edit) {
+  padding: 12px calc(20px + var(--sar)) var(--low) calc(20px + var(--sal));
+}
+.act-panel:has(.edit) {
+  border-radius: 22px 22px 0 0;
+}
+.act:has(.edit) .act-under {
+  height: var(--low);
+  background: none;
+}
+/* there the panel stands beside every other picture */
+@media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
+  .act-panel:has(.edit) {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: var(--high);
+    padding-top: 0;
+  }
+  .act:has(.edit) .act-under {
+    left: 0;
+    width: auto;
+  }
+  .act:has(.edit) :is(.act-corner, .act-credit) {
+    right: calc(14px + var(--sar));
+  }
+}
+.edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+/* a phone on its side has width and no height: both rows are one */
+@media (min-width: 640px) and (max-height: 480px) {
+  .edit {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: end;
+  }
+  .edit-row > .edit-choices {
+    flex: none;
+  }
+}
+
+/* nothing here has the colour of the app: the line and the strip have colours of their own */
+:root:has(.page[data-shown] .edit) .sheet {
+  --acc: var(--label);
+  --on-acc: var(--bg);
+}
+
+/* ---- over the map ---- */
+.edit-over {
+  z-index: 1;
+  position: absolute;
+  top: calc(var(--sat) + 12px);
+  inset-inline: calc(20px + var(--sal)) calc(14px + var(--sar));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+.edit-over > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 0;
+  font-size: 1.25rem;
+  /* a name on the map may lie under it */
+  text-shadow:
+    0 0 3px var(--bg),
+    0 0 3px var(--bg),
+    0 0 6px var(--bg);
+}
+.edit-over b {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.edit-over > .btn {
+  background: var(--label);
+  color: var(--bg);
+  pointer-events: auto;
+}
+.act:has(.edit) .act-corner {
+  top: calc(var(--sat) + 66px);
+}
+
+/* ---- the strip ---- */
+/* room beside it: a finger that begins at the edge of the screen goes back */
+.edit-strip {
+  margin-inline: -20px;
+  margin-top: -12px;
+  padding: calc(1.75rem + 12px) 46px 0;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.edit-strip::-webkit-scrollbar {
+  display: none;
+}
+/* beside it are words there, and the plus at its end is none of them */
+@media (min-width: 640px) and (max-height: 480px) {
+  .edit-strip {
+    margin-right: 0;
+  }
+}
+/* what is seen is thinner than what a finger takes */
+.edit-strip > div {
+  --air: 8px;
+  position: relative;
+  height: max(44px, calc(1.75rem + 2 * var(--air)));
+}
+.edit-tile {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  container-type: inline-size;
+  color: #17130a;
+  font-size: 0.875rem;
+  transition:
+    left var(--med) var(--ease),
+    width var(--med) var(--ease);
+}
+.edit-tile::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--air) 0;
+  border-radius: 6px;
+  background: var(--ground, var(--surface-2));
+  content: '';
+}
+.edit-tile:not(.edit-tile + .edit-tile)::before {
+  border-start-start-radius: 10px;
+  border-end-start-radius: 10px;
+}
+.edit-tile:not(:has(+ .edit-tile))::before {
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+}
+.edit-tile > * {
+  font-size: inherit;
+  font-weight: 620;
+  white-space: nowrap;
+}
+.edit-tile[data-is='guess'] {
+  padding-inline: 5px;
+  color: var(--label);
+}
+.edit-tile[data-is='guess']::before {
+  background: color-mix(in srgb, var(--edge) 24%, transparent);
+}
+/* the line as the map has it there: dots where it may have been, dashes where the phone heard nothing */
+.edit-tile > i {
+  flex: 1;
+  height: 4px;
+  background: radial-gradient(circle, var(--edge) 1.9px, transparent 2.3px) center / 8px 4px round;
+}
+.edit-tile[data-name='lost'] > i {
+  background: linear-gradient(90deg, var(--edge) 60%, transparent 0) center / 10px 4px round;
+}
+.edit-tile[data-is='out'] {
+  color: var(--label-2);
+}
+.edit-tile[data-name='cut'] > small {
+  text-decoration: line-through;
+}
+/* where the time would be cut, the sign says enough */
+@container (max-width: 1.8rem) {
+  .edit-tile > small {
+    display: none;
+  }
+}
+@container (max-width: 2.75rem) {
+  .edit-tile > small[data-long] {
+    display: none;
+  }
+}
+@container (max-width: 4.5rem) {
+  .edit-tile > * + small,
+  .edit-tile > small + i {
+    display: none;
+  }
+}
+/* the ends of the chosen part lie over the ones beside it, and never over their time */
+.edit-tile:has(+ [aria-pressed='true']) {
+  padding-inline-end: 12px;
+}
+[aria-pressed='true'] + .edit-tile {
+  padding-inline-start: 12px;
+}
+.edit-tile[aria-pressed='true'] {
+  padding-inline: 4px;
+}
+/* the chosen part, held between its two ends */
+.edit-frame {
+  position: absolute;
+  inset-block: calc(var(--air) - 3px);
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0 0 3px var(--label),
+    0 0 0 2px var(--bg-el);
+  pointer-events: none;
+  transition:
+    left var(--med) var(--ease),
+    width var(--med) var(--ease);
+}
+.edit-end {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  width: 44px;
+  margin-left: -22px;
+  cursor: ew-resize;
+  touch-action: none;
+  transition: left var(--med) var(--ease);
+}
+.edit-end::before {
+  position: absolute;
+  inset-block: calc(var(--air) - 3px);
+  left: 10px;
+  width: 13px;
+  border-radius: 9px 3px 3px 9px;
+  background: var(--label);
+  content: '';
+}
+.edit-end[data-side='to']::before {
+  left: 21px;
+  border-radius: 3px 9px 9px 3px;
+}
+/* the grip */
+.edit-end::after {
+  position: absolute;
+  top: 50%;
+  left: 16.5px;
+  width: 2px;
+  height: 14px;
+  translate: -50% -50%;
+  border-radius: 1px;
+  background: var(--bg-el);
+  content: '';
+}
+.edit-end[data-side='to']::after {
+  left: 27.5px;
+}
+/* a part that was never recorded comes beside the strip, where nothing else is to be hit */
+.edit-add {
+  position: absolute;
+  inset-block: 0;
+  right: calc(100% + 2px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  /* clear of the end of the first part, which reaches out of the strip */
+  padding-right: 10px;
+  color: var(--label);
+  /* the room beside the strip stays as it is for larger text */
+  font-size: min(1.25rem, 22px);
+}
+.edit-add[data-side='to'] {
+  right: auto;
+  padding: 0 0 0 10px;
+  left: calc(100% + 2px);
+}
+/* from when to when, over the chosen part, with its name where none of the words is chosen, and never beyond the ends of the strip */
+.edit-when {
+  z-index: 2;
+  position: absolute;
+  bottom: calc(100% - 3px);
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  left: var(--at);
+  translate: calc(-1 * var(--at));
+  font-size: 0.875rem;
+  font-weight: 620;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  transition:
+    left var(--med) var(--ease),
+    translate var(--med) var(--ease);
+}
+.edit-when > b {
+  margin-inline-end: 0.2em;
+  font-weight: inherit;
+}
+/* a time that can be another one: written, with a line under it */
+.edit-when > .val {
+  --reach: -20px -8px -4px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline 1.5px var(--label-3);
+  text-underline-offset: 3px;
+}
+/* under a finger nothing lags behind it */
+.edit-strip [data-held] > * {
+  transition: none;
+}
+
+/* ---- what the chosen part was ---- */
+.edit-row {
+  display: flex;
+  /* the first word stands under the edge of the strip */
+  margin-left: 16px;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+}
+.edit-choices {
+  flex: 0 1 25rem;
+  min-width: 0;
+  /* the place of Undo is free from the start, so that no word moves when it comes */
+  margin-inline-end: 44px;
+}
+/* words, and a line under the one it was */
+.edit-choices > .seg {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0 clamp(14px, 5vw, 32px);
+  overflow: visible;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+}
+.edit-choices > .seg::before {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--label);
+  box-shadow: none;
+  transform: translate(var(--x, 0), calc(var(--y, 0px) + var(--h, 0px) - 8px));
+}
+.edit-choices > .seg > button {
+  flex: 0 1 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1rem;
+}
+/* the room between two words belongs to them */
+.edit-choices > .seg > button::after {
+  position: absolute;
+  inset: 0 -8px;
+  content: '';
+}
+.edit-row > .iconbtn {
+  flex: none;
+  margin-inline-start: -44px;
+  background: none;
+}

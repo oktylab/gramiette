@@ -32,15 +32,17 @@ export function MapCanvas({ view, offersMaps }: MapCanvasProps): ReactElement {
     <>
       <div ref={box} className="act-box" />
       <div className="act-corner">
-        <button
-          type="button"
-          className="iconbtn"
-          aria-label={t('act.map')}
-          aria-expanded={isChoosing}
-          onClick={() => setChoosing(!isChoosing)}
-        >
-          <Icon name="layers" />
-        </button>
+        {!view.isEdited && (
+          <button
+            type="button"
+            className="iconbtn"
+            aria-label={t('act.map')}
+            aria-expanded={isChoosing}
+            onClick={() => setChoosing(!isChoosing)}
+          >
+            <Icon name="layers" />
+          </button>
+        )}
         {(view.isLive || isMoved) && (
           <button
             type="button"

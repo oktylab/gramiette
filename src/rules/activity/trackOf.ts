@@ -1,8 +1,10 @@
-import { FASTEST_KMH, TRACK } from '@/config/activity'
-import type { ActivityKind, Correction, Fixes, Track } from '@/domain/activity'
+import { TRACK } from '@/config/activity'
+import type { Correction, Fixes, Track } from '@/domain/activity'
 import { median, tenths } from '@/domain/numbers'
 import { metresBetween, type Place } from './distance'
 import { NOT_SAID, type Said, saidOf } from './saidOf'
+import { isBridged, isDrawnAt, isMoved } from './sure'
+import { timed } from './timed'
 
 interface Fix extends Place {
   /** its number among the places of the phone */
@@ -18,6 +20,8 @@ interface Fix extends Place {
   isSaid: boolean
   /** it stands exactly here: put there by hand, or one end of a stop that was said */
   isFixed: boolean
+  /** the person drew the line through here, and nobody knows when they passed */
+  isDrawn: boolean
   /** the first or the last place of what somebody said was gone: it is on the line, however short that was */
   isEdge: boolean
 }
@@ -41,15 +45,17 @@ const DEGREES = 1e7
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The line somebody went, out of what the phone says each second: places that cannot be are left out, the wandering of the
 // others is evened out, and only steps that are longer than what is left of it count. What the person said goes before that.
-export function readPlaces(fixes: Fixes, kind: ActivityKind, corrections: Correction[] = []): Reading {
+export function readPlaces(fixes: Fixes, fastestKmh: number, corrections: Correction[] = []): Reading {
   const { heights, isAir } = heightsOf(fixes)
   const said = saidOf(fixes, corrections)
   const sure = believed(fixes, heights, said)
-  const fastest = fixes.line ? Infinity : FASTEST_KMH[kind] * MS_PER_KMH
+  const fastest = fixes.line ? Infinity : fastestKmh * MS_PER_KMH
   const { pieces, jumps } = piecesOf(sure, fastest)
   // a line that was read before is not read again
-  const steps = pieces.flatMap((piece) => (fixes.line ? piece : stepsOf(evened(piece))))
-  const moved = steps.flatMap(({ i, isAfterBreak }, step) => (said.is[i] === 'gone' && !isAfterBreak ? [step] : []))
+  const steps = pieces.flatMap((piece) => (fixes.line ? timed(piece) : stepsOf(evened(timed(piece)))))
+  const moved = steps.flatMap(({ i, isAfterBreak }, step) =>
+    !isAfterBreak && isMoved(said, steps[step - 1]?.i ?? i, i) ? [step] : [],
+  )
   return {
     track: {
       v: 1,
@@ -66,35 +72,17 @@ export function readPlaces(fixes: Fixes, kind: ActivityKind, corrections: Correc
   }
 }
 
-export const trackOf = (fixes: Fixes, kind: ActivityKind): Track => readPlaces(fixes, kind).track
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The places that are read at all, each where the person or else the phone says it is.
-function believed(fixes: Fixes, heights: (number | null)[], { is, stands }: Said): Fix[] {
+function believed(fixes: Fixes, heights: (number | null)[], said: Said): Fix[] {
   const breaks = new Set(fixes.after)
-  const isSure = fixes.line ? fixes.t.map(() => true) : surePlaces(fixes)
+  const isSure = surePlaces(fixes)
   let isAfterBreak = false
-  return fixes.t.flatMap((t, i) => {
-    const what = is[i] ?? NOT_SAID
-    isAfterBreak ||= breaks.has(i) || what === 'break'
-    const put = stands.get(i)
-    if (!put && (what === NOT_SAID ? !isSure[i] : what !== 'gone')) return []
-    const [lat = 0, lon = 0, acc = 0] = [fixes.lat[i], fixes.lon[i], fixes.acc[i]]
-    const fix = {
-      i,
-      t,
-      lat,
-      lon,
-      acc,
-      h: heights[i] ?? null,
-      speed: fixes.speed[i] ?? null,
-      isAfterBreak,
-      isSaid: what !== NOT_SAID,
-      isFixed: !!put,
-      isEdge: what === 'gone' && (is[i - 1] !== 'gone' || is[i + 1] !== 'gone'),
-      ...put,
-    }
+  return said.is.flatMap((what, i) => {
+    isAfterBreak ||= what === 'break' || (breaks.has(i) && !isBridged(said, i))
+    if (!said.stands.has(i) && (what === NOT_SAID ? !isSure[i] : what !== 'gone')) return []
+    const fix = { ...fixAt(fixes, said, i), h: heights[i] ?? null, isAfterBreak }
     isAfterBreak = false
     return [fix]
   })
@@ -102,14 +90,38 @@ function believed(fixes: Fixes, heights: (number | null)[], { is, stands }: Said
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function fixAt({ t, lat, lon, acc, speed, room }: Fixes, said: Said, i: number): Omit<Fix, 'h' | 'isAfterBreak'> {
+  const { is, stands } = said
+  const put = stands.get(i)
+  // when a part that was added began is known as well as where
+  const isAdded = !!room && (i === 0 || i === t.length - 1)
+  const isSaid = is[i] !== NOT_SAID
+  return {
+    i,
+    t: t[i] ?? 0,
+    lat: put?.lat ?? lat[i] ?? 0,
+    lon: put?.lon ?? lon[i] ?? 0,
+    acc: acc[i] ?? 0,
+    speed: speed[i] ?? null,
+    isSaid,
+    isFixed: !!put,
+    isDrawn: isDrawnAt(said, i) && !isAdded,
+    isEdge: is[i] === 'gone' && (is[i - 1] !== 'gone' || is[i + 1] !== 'gone'),
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Which places are believed at all. At a start the first ones are often far off, and each is better than the one before: they
-// are left out until they are nearly as good as they get.
-export function surePlaces({ t, acc, after }: Pick<Fixes, 't' | 'acc' | 'after'>): boolean[] {
-  const isSure = acc.map((metres) => metres <= TRACK.worstAccuracy)
-  for (const start of [0, ...after]) {
+// are left out until they are nearly as good as they get. What a line was read from is not known any more, and all of it counts.
+export function surePlaces({ t, acc, after, line, room = 0 }: Fixes): boolean[] {
+  const last = t.length - room
+  const isSure = acc.map((metres, i) => i >= room && i < last && (!!line || metres <= TRACK.worstAccuracy))
+  if (line) return isSure
+  for (const start of [room, ...after]) {
     const until = (t[start] ?? 0) + TRACK.settles
     const end = t.findIndex((at, i) => i > start && at > until)
-    const first = acc.slice(start, end < 0 ? undefined : end)
+    const first = acc.slice(start, end < 0 ? last : Math.min(end, last))
     const good = Math.max(TRACK.leastStep, Math.min(...first) * TRACK.settledWithin)
     for (const [i, metres] of first.entries()) {
       if (metres <= good) break

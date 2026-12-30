@@ -372,6 +372,9 @@
 :root:has(.app-stack > .page[data-shown] :is(.form-foot, .act-foot .act-duo)) .toast {
   --above: calc(var(--bar-space) + 76px);
 }
+:root:has(.app-stack > .page[data-shown] .edit) .toast {
+  --above: calc(var(--bar-space) + 124px);
+}
 :root:has(.sheet:not(.closing)) .toast {
   --above: var(--sab);
 }

@@ -31,7 +31,8 @@ interface LayoutProps {
 export function Layout(props: LayoutProps): ReactElement {
   const { size, isUp = false, onUp, picture, over, foot, children } = props
   const { t } = useApp()
-  const isWide = useWide()
+  // a way that is edited needs the width, and little height: there the panel is under the map on every screen
+  const isWide = useWide() && size !== 'editing'
   const { page, panel, bottom, screen, low, high } = usePanelSize(size)
   const shown = isUp ? high : low
   const covered = isWide ? 0 : shown
@@ -40,7 +41,12 @@ export function Layout(props: LayoutProps): ReactElement {
   // a drawing gets the room over the lower panel and is moved from there, a map is told what is covered
   const rest = { height: screen - (isWide ? 0 : low - OVERLAP), covered }
   return (
-    <div ref={page} className="act" style={{ '--high': `${high}px`, '--shown': `${covered}px` }}>
+    <div
+      ref={page}
+      className="act"
+      style={{ '--high': `${high}px`, '--shown': `${covered}px`, '--over': `${isWide ? 0 : high}px` }}
+    >
+      {/* what is written on the picture stands on the panel and moves with it */}
       <div className="act-picture">{picture(rest)}</div>
       {over}
       <section ref={panel} className={isUp || isWide ? 'act-panel up' : 'act-panel'}>

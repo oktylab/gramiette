@@ -33,7 +33,7 @@ describe('personOf, the person the sums are made for', () => {
     ['has the walks of a day on the feet in that day already', 'active', true, 4, 90],
     ['trains as often as they said while it is not enough', 'sitting', false, 2, undefined],
   ] as const)('%s', ([, everyday, isEnough, trainingDays, kcal], { facts }) => {
-    const recorded = { kcal: 150, walkedKcal: 60, trainingDays: 4, isEnough }
+    const recorded = { kcal: 150, easyKcal: 60, trainingDays: 4, isEnough }
     const { person } = personOf({ ...facts, everyday }, 80, TODAY, { recorded })
     expect([person?.trainingDays, person?.recordedKcal]).toEqual([trainingDays, kcal])
   })

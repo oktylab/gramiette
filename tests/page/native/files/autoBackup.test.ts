@@ -1,15 +1,14 @@
-import { beforeEach, describe, expect, it as base, vi } from 'vitest'
+import { beforeEach, describe, expect, vi } from 'vitest'
+import { it as base } from '../../../plugins/it/handedOver'
 import { type PhoneCall, refuse, stubPhone } from '../../../plugins/stubs/phone'
 import { stubWorker } from '../../../plugins/stubWorker'
 
 /**
- * `bytes`: the file the engine hands over; `whole(call)`: how a phone answers that keeps all of it; `phone`: such a one;
+ * `whole(call)`: how a phone answers that keeps all of it; `phone`: such a one;
  * `backup`: the module as it is after a start of the app; `chooseDaily()`: a folder and a backup each day, and nothing
  * asked yet; `later(hours)`: moves the clock
  */
 const it = base
-  // more than two of the pieces it is written in
-  .extend('bytes', () => new Uint8Array(2_000_000).map((_, index) => index % 251))
   .extend('whole', ({ bytes }) => ({ method }: PhoneCall): unknown => {
     if (method === 'pick' || method === 'folder') return { name: 'Backups' }
     return method === 'finish' ? { bytes: bytes.length } : {}

@@ -1,4 +1,4 @@
-/* Progress, check-in, nutrients, body, calendar */
+/* Progress, check-in, nutrients, body */
 /* the answer of the page */
 .ans {
   padding: 22px 20px 20px;
@@ -407,88 +407,4 @@
 .ctable thead th {
   color: var(--label-2);
   font-size: 0.875rem;
-}
-
-/* -------------------------------------------------------------------------------------------- calendar */
-.month {
-  padding: 14px 4px 10px;
-}
-.month-r {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-}
-.month-w {
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--label-2);
-  padding-bottom: 6px;
-}
-.month-d {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 52px;
-  font-size: min(1rem, 6.4vw);
-  border-radius: var(--r-in);
-  transition: background var(--fast);
-}
-.month-d .bar {
-  width: 56%;
-}
-.month-d > i {
-  height: 3px;
-}
-.month-d[aria-current] .num {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.month-d[aria-pressed='true'] {
-  background: var(--surface-3);
-}
-.month-d:disabled {
-  color: var(--label-3);
-}
-.ygrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(84px, 100% / 6 - 16px), 1fr));
-  gap: 20px 16px;
-}
-.ygrid-m {
-  text-align: start;
-}
-.ygrid-m span {
-  display: block;
-  font-size: 0.9375rem;
-  font-weight: 550;
-  margin-bottom: 6px;
-  text-transform: capitalize;
-}
-.ygrid-m svg {
-  display: block;
-  width: 100%;
-}
-.ink-0 {
-  fill: none;
-  stroke: var(--sep);
-  stroke-width: 1;
-}
-.ink-1 {
-  fill: color-mix(in oklab, var(--acc-line) 22%, var(--bg));
-}
-.ink-2 {
-  fill: color-mix(in oklab, var(--acc-line) 45%, var(--bg));
-}
-.ink-3 {
-  fill: color-mix(in oklab, var(--acc-line) 72%, var(--bg));
-}
-.ink-4 {
-  fill: var(--acc-line);
-}
-
-/* the name of the month beside both arrows, also when the phone's text is twice as large */
-.hdr.in h1:has(> .cal-title) {
-  font-size: min(1.25rem, 10vw);
 }

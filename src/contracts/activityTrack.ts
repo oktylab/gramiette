@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ACTIVITY_LIMITS } from '@/config/activity'
+import { ACTIVITY_LIMITS, ADDED } from '@/config/activity'
 import { STRETCH_IS } from '@/domain/activity'
 
 const { places, corrections } = ACTIVITY_LIMITS
@@ -44,15 +44,18 @@ export const Fixes = z
     'Each place needs all of its figures',
   )
 
-const PlaceNumber = z.number().int().min(0).max(places)
+const PlaceNumber = z
+  .number()
+  .int()
+  .min(-ADDED.places)
+  .max(places + ADDED.places)
+const over = { from: PlaceNumber, to: PlaceNumber, sure: z.literal(true).optional() }
 
-export const Corrections = z
-  .array(
-    z.object({
-      from: PlaceNumber,
-      to: PlaceNumber,
-      is: z.enum([...STRETCH_IS, 'recorded']),
-      put: z.object({ at: PlaceNumber, lat: Lat, lon: Lon }).optional(),
-    }),
-  )
-  .max(corrections)
+const Told = z.object({
+  ...over,
+  is: z.enum([...STRETCH_IS, 'recorded']),
+  put: z.object({ at: PlaceNumber, lat: Lat, lon: Lon }).optional(),
+})
+const Timed = z.object({ ...over, is: z.literal('took'), seconds: Seconds, moves: z.enum(['before', 'after']) })
+
+export const Corrections = z.array(z.discriminatedUnion('is', [Told, Timed])).max(corrections)

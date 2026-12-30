@@ -24,5 +24,7 @@ export type FromWorker =
   // done is the share of the whole start, 0 to 1
   | { type: 'boot'; step: BootStep; done: number }
   | { type: 'boot-error'; code: BootFailure; message: string }
+  // how much of a backup is packed, or of one that is taken back in, 0 to 1
+  | { type: 'packing'; done: number }
 
 export type ToWorker = { type: 'request'; req: EngineRequest } | { type: 'abort'; id: number }

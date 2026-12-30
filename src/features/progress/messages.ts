@@ -150,13 +150,6 @@ export const progress = {
   'progress.caffeine': ['Caffeine', 'Caféine'],
   'progress.alcohol': ['Alcohol', 'Alcool'],
 
-  'progress.cal.prev': ['Previous', 'Précédent'],
-  'progress.cal.next': ['Next', 'Suivant'],
-  'progress.cal.view': ['View', 'Vue'],
-  'progress.cal.metric': ['What the bars show', 'Ce que montrent les barres'],
-  'progress.cal.nothing': ['Nothing logged', 'Rien de noté'],
-  'progress.cal.partial': ['Not everything was logged', "Tout n'a pas été noté"],
-  'progress.cal.open': ['Open day', 'Ouvrir la journée'],
   'progress.logged.days': ['{n} days logged', '{n} jours notés'],
   'progress.logged.one': ['1 day logged', '1 jour noté'],
 } as const

@@ -1,7 +1,7 @@
 'use client'
 import { type ReactElement, useState, useSyncExternalStore } from 'react'
 import type { ActivityLine } from '@/contracts/activities'
-import { Figures } from '@/features/activity/card/Figures'
+import { Facts } from '@/features/activity/card/Facts'
 import { useStart } from '@/features/activity/live/useStart'
 import { useMapFirst } from '@/features/activity/map/area/useMapFirst'
 import { isPlaceOff } from '@/features/activity/map/here/isPlaceOff'
@@ -20,7 +20,7 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
   // the button that turns it on is on the map
   const isOff = useSyncExternalStore(whereabouts.subscribe, isPlaceOff, () => false)
   const mapFirst = useMapFirst()
-  const week = useWeek(list)
+  const { about, facts } = useWeek(list)
   const [isUp, setUp] = useState(false)
   const onUp = list.length ? setUp : undefined
   return (
@@ -37,8 +37,8 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
         )
       }
     >
-      <WeekHead isOpen={isUp} onOpen={onUp} />
-      <Figures {...week} />
+      <WeekHead about={about} isOpen={isUp} onOpen={onUp} />
+      <Facts facts={facts} />
       <PastList list={list} isOpen={isUp} />
     </Layout>
   )

@@ -25,7 +25,7 @@ export function useLiveWay({ item, isPaused }: Going): LiveWay {
   return {
     motion,
     live,
-    kind: way.kind ?? 'walk',
+    kind: way.kind ?? 'foot',
     way: useMemo(() => {
       const { track, at } = way
       if (!track) return null

@@ -1,81 +1,91 @@
-import { describe, expect, it as base } from 'vitest'
-import type { ActivityKind } from '@/domain/activity'
-import { activityKcal, type Gone } from '@/rules/activity/activityKcal'
-
-/** `sloped(metres, percent)`: the metres of a way by slope, all on this one; `gone(kind, over)`: an hour of it */
-const it = base
-  // the slopes are -45 to 45 % by fives: the level is the tenth of 19
-  .extend(
-    'sloped',
-    () =>
-      (metres: number, percent = 0): number[] =>
-        Array.from({ length: 19 }, (_, i) => (i === 9 + percent / 5 ? metres : 0)),
-  )
-  .extend('gone', () => (kind: ActivityKind, over: Partial<Gone>): Gone => ({
-    kind,
-    seconds: 3600,
-    distanceM: 0,
-    climbM: 0,
-    bySlope: [],
-    ...over,
-  }))
+import { describe, expect, it } from 'vitest'
+import type { Stretch } from '@/domain/activity'
+import { activityKcal, burnedOn } from '@/rules/activity/activityKcal'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('activityKcal, on foot', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // J for each kg and metre, x metres x kg / 4184
+  // W for each kg, less the 1.162 of rest, x kg x seconds / 4184
   it.for([
-    // 3.6 x 10,000 x 70
-    { what: 'a run on the level', kind: 'run', metres: 10_000, percent: 0, kg: 70, kcal: 602.3 },
-    // 2.5 x 5,000 x 80
-    { what: 'a walk on the level', kind: 'walk', metres: 5000, percent: 0, kg: 80, kcal: 239 },
-    // at 0.1: 0.0028 - 0.0059 - 0.0768 + 0.519 + 1.96 + 2.5 = 4.899 J
-    { what: 'a walk uphill', kind: 'walk', metres: 1000, percent: 10, kg: 80, kcal: 93.7 },
-    // at -0.1: -0.0028 - 0.0059 + 0.0768 + 0.519 - 1.96 + 2.5 = 1.127 J
-    { what: 'a walk downhill', kind: 'walk', metres: 1000, percent: -10, kg: 80, kcal: 21.55 },
-  ] as const)('counts $what by its metres', ({ kind, metres, percent, kg, kcal }, { gone, sloped }) => {
-    expect(activityKcal(gone(kind, { bySlope: sloped(metres, percent) }), kg)).toBeCloseTo(kcal, 1)
+    // 1.44 + 1.94 x 1.156 + 0.24 x 3.842 = 4.604
+    { what: 'a walk', stretch: [1400, 1000, 0], kcal: 65.8 },
+    // 1.44 + 1.94 x 0.9085 + 0.24 x 0.4096 = 3.301: less an hour, and more for each metre
+    { what: 'a slow walk', stretch: [1400, 1750, 0], kcal: 71.6 },
+    // 4.43 + 1.51 x 3 + 0.37 x 9 = 12.290
+    { what: 'a run', stretch: [3000, 1000, 0], kcal: 212.8 },
+    // on the level 3.953, and 34 x 1.2 x 0.1 x (1 - 1.05 ^ (1 - 1.11 ^ 42)) = 4.080 x 0.9991 on top
+    { what: 'a walk uphill', stretch: [1200, 1000, 120], kcal: 131.3 },
+    // 34 x 1.2 x -0.1 x (1 - 1.05 ^ (1 - 1.11 ^ 22)) = -4.080 x 0.3333 less
+    { what: 'a walk downhill', stretch: [1200, 1000, -120], kcal: 27.4 },
+    // 10.518 less 30.43 x 3 x 0.05 x (1 - 1.133 ^ (1 - 1.056 ^ 38)) = 4.565 x 0.5786
+    { what: 'a run downhill', stretch: [3000, 1000, -150], kcal: 161.9 },
+  ] satisfies { what: string; stretch: Stretch; kcal: number }[])(
+    'counts $what by its speed and its slope',
+    ({ stretch, kcal }) => {
+      expect(activityKcal({ kind: 'foot', stretches: [stretch] }, 80)).toBeCloseTo(kcal, 0)
+    },
+  )
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('does not jump where people begin to run, uphill neither', () => {
+    // from 6 to 10 km/h, by a hundredth of one
+    for (const slope of [0, 0.1, -0.1]) {
+      const kcals = Array.from({ length: 401 }, (_, i) => {
+        const metres = 6000 + i * 10
+        return activityKcal({ kind: 'foot', stretches: [[metres, 3600, metres * slope]] }, 80)
+      })
+      const steps = kcals.slice(1).map((kcal, i) => kcal - (kcals[i] ?? 0))
+      expect(Math.min(...steps)).toBeGreaterThan(0)
+      expect(Math.max(...steps)).toBeLessThan(3)
+    }
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('takes the same for a way that took twice as long', ({ gone, sloped }) => {
-    const [fast, slow] = [3600, 7200].map((seconds) =>
-      activityKcal(gone('walk', { seconds, bySlope: sloped(5000) }), 80),
+  it('counts a way with both in it as its two halves', () => {
+    const walk: Stretch = [1400, 1000, 0]
+    const run: Stretch = [3000, 1000, 0]
+    const [both, easy, hard] = [[walk, run], [walk], [run]].map((stretches) =>
+      burnedOn({ kind: 'foot', stretches }, 80),
     )
-    expect(fast).toBe(slow)
+    expect(both?.kcal).toBeCloseTo((easy?.kcal ?? 0) + (hard?.kcal ?? 0), 6)
+    // only the walk is as fast as people walk
+    expect(both?.easyKcal).toBeCloseTo(easy?.kcal ?? 0, 6)
+    expect(both?.hardSeconds).toBe(1000)
   })
 })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('activityKcal, by the speed', () => {
+describe('activityKcal, by bike', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([
-    // 6.8 + 2.3 / 3.1 x 1.2 = 7.690, less 1
-    ['a ride between two speeds of the table', 'cycle', 20_000, 535.2],
-    ['a ride slower than all of them', 'cycle', 10_000, 240],
-    ['a ride faster than all of them', 'cycle', 40_000, 1264],
-  ] as const)('counts %s', ([, kind, distanceM, kcal], { gone }) => {
-    expect(activityKcal(gone(kind, { distanceM }), 80)).toBeCloseTo(kcal, 1)
+    // 6.8 + 2.3 / 3.1 x 1.2 = 7.690, less 1, x 80
+    { what: 'a ride between two speeds of the table', stretch: [20_000, 3600, 0], kcal: 535.2 },
+    // 3 x 80 at 15 km/h, and as much for each metre
+    { what: 'a ride slower than all of them', stretch: [10_000, 3600, 0], kcal: 160 },
+    { what: 'a ride faster than all of them', stretch: [40_000, 3600, 0], kcal: 1264 },
+    // 535.2 and 92 kg x 9.81 x 200 m / 4184 / 0.22
+    { what: 'a ride uphill', stretch: [20_000, 3600, 200], kcal: 731.3 },
+    // the same less
+    { what: 'a ride down a gentle slope', stretch: [20_000, 3600, -200], kcal: 339.1 },
+    { what: 'a ride that rolls down by itself', stretch: [20_000, 3600, -1000], kcal: 0 },
+  ] satisfies { what: string; stretch: Stretch; kcal: number }[])('counts $what', ({ stretch, kcal }) => {
+    expect(activityKcal({ kind: 'bike', stretches: [stretch] }, 80)).toBeCloseTo(kcal, 0)
   })
+})
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('activityKcal, of nothing', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('adds what a ride climbed, and the bicycle goes up too', ({ gone }) => {
-    const [level = 0, uphill = 0] = [0, 100].map((climbM) =>
-      activityKcal(gone('cycle', { distanceM: 20_000, climbM }), 80),
-    )
-    // 92 kg x 9.81 x 100 m / 4184 / 0.22
-    expect(uphill - level).toBeCloseTo(98, 0)
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('is nothing for no time', ({ gone }) => {
-    expect(activityKcal(gone('cycle', { seconds: 0, distanceM: 5000 }), 80)).toBe(0)
+  it('is nothing without a way, and for a stretch without a second', () => {
+    expect(activityKcal({ kind: 'foot', stretches: [] }, 80)).toBe(0)
+    expect(activityKcal({ kind: 'bike', stretches: [[100, 0, 5]] }, 80)).toBe(0)
   })
 })

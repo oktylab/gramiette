@@ -439,6 +439,43 @@ form:has(> .wrong) :is(.field, .val) {
   font-size: 1.125rem;
 }
 
+/* A number whose figures are wheels: one goes, the next comes, and both fade at the edges of the line. Tapped, it is typed. */
+.counter {
+  display: inline-flex;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  mask-image: linear-gradient(transparent, #000 0.2em, #000 calc(100% - 0.2em), transparent);
+  white-space: pre;
+}
+.reel {
+  position: relative;
+  width: 1ch;
+}
+/* it has the height of the line and the foot of its letters */
+.reel::before {
+  content: '0';
+  visibility: hidden;
+}
+.reel > b {
+  position: absolute;
+  inset: 0;
+  font-weight: inherit;
+  text-align: center;
+  will-change: transform;
+}
+.numf-n > .counter {
+  z-index: 1;
+  grid-area: 1 / 1;
+  justify-self: center;
+  pointer-events: none;
+}
+.numf-n:has(> .counter) > input:not(:focus) {
+  color: transparent;
+}
+.numf-n > input:focus + .counter {
+  visibility: hidden;
+}
+
 /* The one number a sheet is about: less, the number, more; what it is counted in; and its ruler. */
 .amt {
   display: grid;
@@ -538,6 +575,35 @@ form:has(> .wrong) :is(.field, .val) {
   margin-bottom: 6px;
   background: var(--label-3);
   content: '';
+}
+/* over the lines: how far it is from what it usually is, which has a dot */
+.ruler-lines > :is(i, b) {
+  position: absolute;
+  top: 7px;
+  left: calc(50cqw - 1px + var(--x));
+  height: var(--short);
+}
+.ruler-off {
+  background: repeating-linear-gradient(90deg, var(--acc-line) 0 2px, transparent 2px 11px);
+}
+.ruler-lines > b::before {
+  position: absolute;
+  top: -7px;
+  left: -1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--label-2);
+  content: '';
+}
+.ruler-band {
+  border-radius: 99px;
+}
+.ruler-lines.has-band:is(*, ::before) {
+  background: none;
+}
+.ruler-lines.has-band > span::before {
+  visibility: hidden;
 }
 /* the keyboard is there: the number is typed */
 :root:has(.sumkeys) .ruler {

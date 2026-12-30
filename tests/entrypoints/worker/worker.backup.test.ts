@@ -19,7 +19,7 @@ vi.mock('@electric-sql/pglite', async () => (await import('../../plugins/stubs/p
 
 /**
  * `storage`: the phone; `send(request)`: asks the worker that runs on it; `app`: does so by endpoint; `made`: ids of what
- * is in the diary; `kept`: every answer `before` anything was erased, and the two files it was then kept in;
+ * is in the diary; `told`: how far the worker said it was; `kept`: every answer `before` anything was erased, and the two files it was then kept in;
  * `post(path, body)`: gives the worker a file; `erase()`: erases all, and says what is left
  */
 const it = base
@@ -29,14 +29,15 @@ const it = base
     storage.marks.set('keys/ai.json', new Uint8Array([1])).set('meal-photos/1.jpg', new Uint8Array([1]))
     return storage
   })
-  .extend('send', { scope: 'file' }, async ({ storage }) => {
+  .extend('told', { scope: 'file' }, (): number[] => [])
+  .extend('send', { scope: 'file' }, async ({ storage, told }) => {
     const shipped = await shippedWith(
       record({ sourceId: '1', name: 'Oats', nutrients: { energy: 379, protein: 13 } }),
       record({ sourceId: '2', name: 'Milk', nutrients: { energy: 60, protein: 3.4 } }),
     )
     stubStorage(storage)
     network({ 'seed.bundle': () => new Response(shipped), 'catalogue.json': { status: 404 } })
-    return startWorker()
+    return startWorker((done) => told.push(done))
   })
   .extend('app', { scope: 'file' }, ({ send }) => asking(send))
   .extend('made', { scope: 'file' }, ({ app }) => fillDiary(app))
@@ -160,6 +161,16 @@ describe('the files a full diary is kept in', () => {
     const now = await everything(app, made)
     for (const [what, file] of Object.entries(files)) expect((await post('me/import', file)).status, what).toBe(400)
     expect(await everything(app, made)).toEqual(now)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('say how far they are while they are made and taken back in', async ({ send, post, kept, told }) => {
+    for (const work of [() => send(new Request('http://localhost/api/v1/backup')), () => post('backup', kept.backup)]) {
+      told.length = 0
+      await work()
+      expect([told.length > 2, Math.max(...told)]).toEqual([true, 1])
+    }
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

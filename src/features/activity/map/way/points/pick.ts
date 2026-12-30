@@ -1,5 +1,4 @@
 import type { MarkBox } from '@/features/activity/map/way/marks/marks'
-import type { HandleDot } from './pointHandles'
 import type { Dot, ScreenLine } from '@/features/activity/map/way/lines/screenLines'
 
 interface Point {
@@ -7,14 +6,7 @@ interface Point {
   y: number
 }
 
-export interface Picked {
-  /** the number of a place of the phone; null beside the way */
-  id: number | null
-  isPoint: boolean
-}
-
 interface OnScreen {
-  points: HandleDot[]
   boxes: MarkBox[]
   lines: ScreenLine[]
 }
@@ -24,16 +16,14 @@ const REACH = 26
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What a finger means: a point, else a mark, else the nearest place of the way.
-export function pick({ points, boxes, lines }: OnScreen, at: Point): Picked {
-  const point = nearestOf(points, at)
-  if (point) return { id: point.id, isPoint: true }
+// The number of the place of the phone a finger means: a mark, else the nearest place of the way; null beside it.
+export function pick({ boxes, lines }: OnScreen, at: Point): number | null {
   const box = boxes.find(({ x, y, width, height }) => {
     const [aside, down] = [Math.max(width / 2, REACH), Math.max(height / 2, REACH)]
     return Math.abs(x - at.x) <= aside && Math.abs(y - at.y) <= down
   })
   const dots = lines.flatMap(({ pieces }) => pieces.flatMap(filled))
-  return { id: (box ?? nearestOf(dots, at))?.id ?? null, isPoint: false }
+  return (box ?? nearestOf(dots, at))?.id ?? null
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

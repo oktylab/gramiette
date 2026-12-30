@@ -1,7 +1,7 @@
 import { describe, expect } from 'vitest'
 import { activities } from '@/contracts/activities'
 import { readings } from '@/contracts/readings'
-import { it } from './ActivityService.it'
+import { it } from '../../plugins/it/activity'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -34,9 +34,10 @@ describe('change', () => {
   it('takes what the person says it was, and counts it anew', async ({ app, walked }) => {
     await app.ask(readings.save, { body: { date: '2026-11-01', kind: 'weight', value: 80 } })
     const { id, kcal, ...walk } = await walked()
-    const { item } = await app.ask(activities.change, { params: { id }, body: { kind: 'run' } })
-    expect(item).toMatchObject({ ...walk, kind: 'run' })
-    expect(item.kcal).toBeGreaterThan(kcal ?? 0)
+    const { item } = await app.ask(activities.change, { params: { id }, body: { kind: 'bike' } })
+    expect(item).toMatchObject({ ...walk, kind: 'bike' })
+    // on wheels a metre takes less than half of it
+    expect(item.kcal).toBeLessThan((kcal ?? 0) / 2)
   })
 })
 
@@ -107,7 +108,7 @@ describe('clock, finish, reopen and change, asked wrongly', () => {
       [activities.clock, { seconds: 1, goingSince: null }],
       [activities.finish, { at: at(1), fixes: straight(60) }],
       [activities.reopen, { seconds: 1, at: at(1) }],
-      [activities.change, { kind: 'run' }],
+      [activities.change, { kind: 'bike' }],
     ] as const
     for (const [endpoint, body] of rights) {
       expect(await app.refusal(endpoint, { params: nobody, body })).toBe('not_found')

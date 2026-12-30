@@ -12,6 +12,7 @@ import { hasFoods } from './packedDatabase'
 import { prepare, START_PARAMS } from './postgres'
 import { SafeOpfsFS } from './SafeOpfsFS'
 import { pg_trgm } from './searchExtension'
+import { zipped } from './zipped'
 
 const PATIENCE_MS = 30_000
 
@@ -51,10 +52,11 @@ export class PhoneDatabase {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Everything on this phone as one file: the database's data directory, packed.
-  async backup(): Promise<Blob> {
+  async backup(tell: (done: number) => void): Promise<Blob> {
     if (!this.current) throw new Error('the database is not open')
     await this.current.exec('CHECKPOINT')
-    return this.current.dumpDataDir('gzip')
+    // PGlite would make it smaller in one go, and every screen would wait for that
+    return zipped(await this.current.dumpDataDir('none'), tell)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

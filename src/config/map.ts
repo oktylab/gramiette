@@ -5,10 +5,10 @@ export const MAP_SOURCES = {
   ground: 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp',
 }
 
-// Both ask to be named in the corner of the map itself.
+// Both ask to be named in the corner of the map itself, for five seconds at least; then the page of the licences does it.
 export const MAP_CREDITS = [
-  { text: '© OpenMapTiles', href: 'https://openmaptiles.org/' },
-  { text: '© OpenStreetMap', href: 'https://www.openstreetmap.org/copyright' },
+  { text: 'OpenMapTiles', href: 'https://openmaptiles.org/' },
+  { text: 'OpenStreetMap', href: 'https://www.openstreetmap.org/copyright' },
 ]
 
 // The view from far that was seen: about 60 MB. Closer, the map comes from what was downloaded.
@@ -26,8 +26,8 @@ export const MAP_STORE = {
 export const MAP_ZOOM = {
   /** while recording: the next few corners */
   here: 15.8,
-  /** of a short walk, so that it does not fill the screen with two houses */
-  closest: 16.5,
+  /** of a short walk: near enough that its start and its end stand apart */
+  closest: 17.5,
   /** what the servers have; closer than that the last one is made larger */
   ways: 14,
   ground: 12,

@@ -20,7 +20,7 @@ export function OpenedSheet({ date, day, opened, onClose }: OpenedSheetProps): R
   const weights = useWeights().data?.items ?? []
   switch (opened.is) {
     case 'day':
-      return day ? <DaySheet date={date} info={day.day} onClose={onClose} /> : null
+      return day ? <DaySheet day={day} onClose={onClose} /> : null
     case 'weigh':
       return <WeighSheet lastKg={weightBefore(weights, date)} day={date} onClose={onClose} />
     case 'copyMeal':

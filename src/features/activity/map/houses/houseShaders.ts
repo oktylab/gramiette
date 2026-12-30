@@ -1,5 +1,4 @@
 import { FOOT } from '@/page/map/footShade'
-import { XRAY } from '@/features/activity/map/xray/xrayShaders'
 import { WRITTEN } from '@/page/map/houseMesh'
 import { TINTS } from '@/page/map/tints'
 
@@ -56,8 +55,6 @@ void main() {
 // The light on a surface that faces some way, told against open flat ground, which is 1 and keeps the colour of the map.
 export const HOUSE_FRAGMENT = `${HEAD}
 ${SHADE}
-${XRAY}
-uniform float u_xray; // 1 leaves out what stands before the way, and 2 draws only that, as glass
 uniform vec3 u_sun;
 uniform vec3 u_sky;   // light from above, from below, and back from what the sun hits
 uniform vec3 u_key;   // light of the sun, how far it wraps around, and how much an edge catches
@@ -87,13 +84,6 @@ void main() {
   float foot = 1.0 - steep * (u_foot.x * exp(-height / 0.35) + u_foot.y * exp(-height / 1.5) + u_foot.z * exp(-height / 7.0));
   // out of the blur: first only a soft place in the colour of the ground
   color = vec4(mix(u_ground, v_ink * tone * edge * max(0.0, foot), v_there) + grain(), 1.0);
-  if (u_xray < 0.5) return;
-  vec2 at = gl_FragCoord.xy / u_screen.xy;
-  vec2 open = texture(u_window, at).rg;
-  bool isFront = open.r > 0.01 && isBefore(gl_FragCoord.z, texture(u_way, at).r);
-  if (isFront != (u_xray > 1.5)) discard;
-  if (isFront) color *= mix(1.0, u_glass.x, open.r);
-  if (isBefore(texture(u_hill, at).r, gl_FragCoord.z)) color *= u_glass.y * open.g;
 }`
 
 // The band around each house, drawn flat into the picture of the ground. It begins a little inside the wall.

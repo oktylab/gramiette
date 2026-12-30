@@ -8,13 +8,15 @@ import { BackupNow } from './BackupNow'
 import { EraseSheet } from './EraseSheet'
 import { ExportSheet } from './ExportSheet'
 import { HealthSection } from './HealthSection'
+import { ImportRow } from './import/ImportRow'
+import { ImportSheet } from './import/ImportSheet'
 import { MapsRow } from './MapsRow'
 import { RestoreRow } from './RestoreRow'
 
 // There is no other copy of the diary anywhere.
 export function DataPage(): ReactElement {
   const { t } = useApp()
-  const [sheet, setSheet] = useState<'export' | 'erase' | null>(null)
+  const [sheet, setSheet] = useState<'import' | 'export' | 'erase' | null>(null)
   return (
     <SettingsPage id="data">
       <Section>
@@ -24,6 +26,7 @@ export function DataPage(): ReactElement {
       </Section>
       <HealthSection />
       <Section title={t('you.data.yours')}>
+        <ImportRow onOpen={() => setSheet('import')} />
         <Item id="export">
           <Row title={t('you.export')} chevron onClick={() => setSheet('export')} />
         </Item>
@@ -32,6 +35,7 @@ export function DataPage(): ReactElement {
           <Row title={t('you.erase')} danger onClick={() => setSheet('erase')} />
         </Item>
       </Section>
+      {sheet === 'import' && <ImportSheet onClose={() => setSheet(null)} />}
       {sheet === 'export' && <ExportSheet onClose={() => setSheet(null)} />}
       {sheet === 'erase' && <EraseSheet onClose={() => setSheet(null)} />}
     </SettingsPage>

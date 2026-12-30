@@ -1,9 +1,10 @@
 'use client'
 import type { ReactElement } from 'react'
-import { IS_COUNTED } from '@/components/activity/motion/MotionMark.const'
+import { LOOKS } from '@/components/activity/motion/MotionMark.const'
 import { useWeights } from '@/components/body/useWeights'
 import type { GoingActivity } from '@/contracts/activities'
-import { Figures } from '@/features/activity/card/Figures'
+import { useWay } from '@/components/activity'
+import { Facts } from '@/features/activity/card/Facts'
 import { useFacts } from '@/features/activity/card/useFacts'
 import { RoutePicture } from '@/features/activity/map/RoutePicture'
 import { Layout } from '@/features/activity/panel/Layout'
@@ -22,10 +23,16 @@ export function LiveView({ item }: { item: GoingActivity }): ReactElement {
   const going = useGoing(item)
   const { motion, live, way, unsure, kind } = useLiveWay(going)
   const factsOf = useFacts()
+  const units = useWay()
   const kg = weightOn(useWeights().data?.items ?? [], item.date)
-  const { metres, seconds, climb: climbM, bySlope } = live
-  const kcal = kg === null ? null : activityKcal({ kind, seconds, distanceM: metres, climbM, bySlope }, kg)
-  const isCounted = IS_COUNTED[motion]
+  const { metres, seconds, climb: climbM, stretches } = live
+  const kcal = kg === null ? null : activityKcal({ kind, stretches }, kg)
+  const isCounted = !!LOOKS[motion].isCounted
+  const { far, time, burned, fast, climb } = factsOf({ kind, metres, seconds, climbM: climbM ?? 0, kcal })
+  // a few metres come and go with every step
+  const unsureM = isCounted || motion === 'unsure' ? live.unsureM : 0
+  const { value, unit } = units.far(unsureM)
+  const more = unsureM >= 10 ? `+${value} ${unit}` : undefined
   return (
     <Layout
       size="going"
@@ -40,12 +47,11 @@ export function LiveView({ item }: { item: GoingActivity }): ReactElement {
         )}
       </Motion>
       <Strip bars={live.bars} />
-      <Figures
-        metres={metres}
-        seconds={seconds}
-        unsureM={isCounted || motion === 'unsure' ? live.unsureM : 0}
+      <Facts
+        // the pace comes last: it is not known at first, and nothing moves aside for it
+        facts={[{ ...far, more }, time, burned, climb, fast]}
+        isLive
         isQuiet={!isCounted}
-        facts={factsOf({ kind, metres, seconds, climbM, kcal })}
       />
     </Layout>
   )

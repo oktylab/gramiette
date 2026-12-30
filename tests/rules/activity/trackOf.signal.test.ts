@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { measureTrack } from '@/rules/activity/measureTrack'
-import { trackOf } from '@/rules/activity/trackOf'
+import { readPlaces } from '@/rules/activity/trackOf'
 import { fixesOf } from '../../plugins/builders/fixes'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('trackOf, with a signal that errs', () => {
+describe('readPlaces, with a signal that errs', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('leaves out one jump', () => {
     const fixes = fixesOf(300, (t) => ({ north: 1.4 * t, east: t === 150 ? 900 : 0 }))
-    const track = trackOf(fixes, 'walk')
+    const track = readPlaces(fixes, 15).track
     // 299 seconds x 1.4 m
     expect(measureTrack(track).metres).toBeLessThan(425)
     expect(track.after).toEqual([])
@@ -20,7 +20,7 @@ describe('trackOf, with a signal that errs', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('begins a new piece when the places stay where they jumped to', () => {
     const fixes = fixesOf(300, (t) => ({ north: 1.4 * t, east: t >= 150 ? 900 : 0 }))
-    const track = trackOf(fixes, 'walk')
+    const track = readPlaces(fixes, 15).track
     expect(track.after).toHaveLength(1)
     expect(measureTrack(track).metres).toBeLessThan(425)
   })
@@ -30,21 +30,21 @@ describe('trackOf, with a signal that errs', () => {
   it('believes the speed of a fast ride', () => {
     // 20 m a second are 72 km/h
     const fixes = fixesOf(100, (t) => ({ north: 20 * t }))
-    expect(measureTrack(trackOf(fixes, 'cycle')).metres).toBeGreaterThan(1950)
+    expect(measureTrack(readPlaces(fixes, 110).track).metres).toBeGreaterThan(1950)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('leaves out places that may be more than 30 m off', () => {
     const fixes = fixesOf(300, (t) => ({ north: 1.4 * t, acc: t < 100 ? 31 : 30 }))
-    expect(trackOf(fixes, 'walk').t[0]).toBe(100)
+    expect(readPlaces(fixes, 15).track.t[0]).toBe(100)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('leaves out the first places while they are still finding themselves, after a break too', () => {
     const fixes = fixesOf(400, (t) => ({ north: 1.4 * t, acc: t % 200 < 10 ? 25 : 5 }))
-    const { t, after } = trackOf({ ...fixes, after: [200] }, 'walk')
+    const { t, after } = readPlaces({ ...fixes, after: [200] }, 15).track
     expect(t[0]).toBe(10)
     expect(after.map((i) => t[i])).toEqual([210])
   })
@@ -53,7 +53,7 @@ describe('trackOf, with a signal that errs', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('counts nothing between a break and the place after it', () => {
     const fixes = fixesOf(400, (t) => ({ north: t < 200 ? t : t + 500 }))
-    const track = trackOf({ ...fixes, after: [200] }, 'walk')
+    const track = readPlaces({ ...fixes, after: [200] }, 15).track
     // twice 199 m
     const { metres } = measureTrack(track)
     expect(metres).toBeGreaterThan(375)
@@ -76,7 +76,7 @@ describe('trackOf, with a signal that errs', () => {
       air: lost(all.air),
       speed: lost(all.speed),
     }
-    const { metres, seconds } = measureTrack(trackOf(fixes, 'walk'))
+    const { metres, seconds } = measureTrack(readPlaces(fixes, 15).track)
     // 399 seconds x 1.4 m
     expect(metres).toBeGreaterThan(545)
     expect(seconds).toBeGreaterThan(388)

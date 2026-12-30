@@ -3,11 +3,13 @@ import { ApiError } from '@/page/api/ApiError'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { errorText } from '@/page/format/errorText'
+import { useFileJob } from '@/page/native/files/FileJob'
 import { BACKUP_TYPES, restart, restoreBackup } from '@/page/native/files/backup'
 
 // For who comes from another phone.
 export function RestoreButton(): ReactElement {
-  const { t } = useApp()
+  const { t, fmt } = useApp()
+  const job = useFileJob()
   const input = useRef<HTMLInputElement>(null)
   // It stays after a success, because then the app starts over.
   const [isBusy, setIsBusy] = useState(false)
@@ -35,7 +37,7 @@ export function RestoreButton(): ReactElement {
   return (
     <>
       <button type="button" className="btn plain dim" disabled={isBusy} onClick={() => input.current?.click()}>
-        {t('setup.backup')}
+        {job ? `${t('setup.restoring')}, ${fmt.num(Math.round(job.done * 100), 0)} %` : t('setup.backup')}
       </button>
       <input ref={input} type="file" accept={BACKUP_TYPES} aria-label={t('setup.backup')} hidden onChange={take} />
     </>

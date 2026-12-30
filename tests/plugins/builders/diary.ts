@@ -1,9 +1,7 @@
-import type { DayEntry, DiaryDay } from '@/contracts/diary'
 import type { Entry } from '@/contracts/diaryEntries'
 
 const ID = '00000000-0000-4000-8000-000000000001'
 const AT = '2026-03-02T12:00:00.000Z'
-const NOTHING: DiaryDay['totals'] = { totals: {}, flags: {}, missing: {}, count: 0 }
 
 export const entryOf = (over: Partial<Entry> = {}): Entry => ({
   id: ID,
@@ -30,14 +28,6 @@ export const entryOf = (over: Partial<Entry> = {}): Entry => ({
   ...over,
 })
 
-export const dayEntryOf = (over: Partial<DayEntry> = {}): DayEntry => ({
-  ...entryOf(),
-  imageUrl: null,
-  imageLicense: null,
-  icon: 'dish',
-  ...over,
-})
-
 export const snapshotOf = (over: Partial<Entry['snapshot']> = {}): Entry['snapshot'] => ({
   foodId: null,
   source: 'user',
@@ -54,14 +44,5 @@ export const snapshotOf = (over: Partial<Entry['snapshot']> = {}): Entry['snapsh
   license: null,
   attribution: null,
   capturedFrom: null,
-  ...over,
-})
-
-export const dayOf = (over: Partial<DiaryDay> = {}): DiaryDay => ({
-  date: '2026-03-02',
-  meals: [],
-  drinks: { entries: [], ml: 0, mealMl: 0, subtotal: NOTHING },
-  totals: NOTHING,
-  day: { status: null, tags: [], note: null },
   ...over,
 })

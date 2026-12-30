@@ -3,8 +3,8 @@ import type { EngineResponse, FromWorker, ToWorker } from '@/core/protocol'
 
 const ORIGIN = 'http://localhost'
 
-// Starts the real worker, and answers what takes a question to it.
-export async function startWorker(): Promise<(request: Request) => Promise<Response>> {
+// Starts the real worker, and answers what takes a question to it. `packing` hears how far a backup is.
+export async function startWorker(packing?: (done: number) => void): Promise<(request: Request) => Promise<Response>> {
   const waiting = new Map<number, (answer: EngineResponse) => void>()
   let asked = 0
 
@@ -15,6 +15,7 @@ export async function startWorker(): Promise<(request: Request) => Promise<Respo
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     postMessage(message: FromWorker): void {
       if (message.type === 'response') waiting.get(message.res.id)?.(message.res)
+      if (message.type === 'packing') packing?.(message.done)
     }
   }
   const scope = new WorkerScope()

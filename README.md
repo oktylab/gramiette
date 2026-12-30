@@ -28,8 +28,9 @@ your calories should change, and you decide.
   with the app, more than 31,000 foods in all, and packaged products come from Open Food Facts.
 - **Set a goal weight and a pace,** and see your daily calories and the date you should get there.
 - **See what your food is made of:** protein, carbs, fat, fibre, vitamins and minerals, next to how much you need.
-- **Record a walk, run or ride** on a map that works offline once you have downloaded the area. The line shows what was
-  estimated, and you can correct it.
+- **Record where you go, on foot or by bike,** on a map that works offline once you have downloaded the area. The line shows what was
+  estimated, and you can correct it, times included.
+- **Bring your activities along** from FitoTrack or as GPX, and take them out again as GPX.
 - **Look things up** in a built-in wiki on food, weight and energy, with its sources.
 
 The app is in English and French.

@@ -13,6 +13,8 @@ import { isBackup } from './packedDatabase'
 import { PhoneDatabase } from './PhoneDatabase'
 
 const BACKUP = '/api/v1/backup'
+// the share of taking a backup back in that goes into looking whether it is one
+const CHECKED = 0.4
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -21,12 +23,19 @@ export class Engine {
   private readonly running = new Map<number, AbortController>()
   private updating: AbortController | null = null
   private opened: Promise<DbHandle>
+  private isRestoring = false
+  private readonly tellPacking: (done: number) => void
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Opens the database right away, so that the first screen does not wait for the first question.
-  constructor(tell: TellStep) {
-    this.database = new PhoneDatabase(tell)
+  constructor(tell: TellStep, tellPacking: (done: number) => void) {
+    this.tellPacking = tellPacking
+    this.database = new PhoneDatabase((step, done) => {
+      // the other database starts up as the first one did
+      if (this.isRestoring) tellPacking(CHECKED + (1 - CHECKED) * done)
+      else tell(step, done)
+    })
     this.opened = this.database.open()
     setDb(this.opened)
     this.updateCatalogue()
@@ -76,7 +85,7 @@ export class Engine {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Not with the other endpoints, because this and `restore` replace the database the handlers use.
   private async backup(): Promise<Response> {
-    return new Response(await this.database.backup(), {
+    return new Response(await this.database.backup(this.tellPacking), {
       headers: {
         'content-type': 'application/gzip',
         'content-disposition': `attachment; filename="${APP.file}-backup-${dayOf(new Date())}.tar.gz"`,
@@ -88,7 +97,10 @@ export class Engine {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async restore(body: ArrayBuffer | null): Promise<Response> {
     const file = new Blob(body ? [body] : [])
-    if (!(await isBackup(file))) throw new AppError('not_a_backup', `That file is not a ${APP.name} backup`)
+    if (!(await isBackup(file, (done) => this.tellPacking(CHECKED * done))))
+      throw new AppError('not_a_backup', `That file is not a ${APP.name} backup`)
+    this.tellPacking(CHECKED)
+    this.isRestoring = true
     const old = this.opened
     // it must not go on in the database that is about to close
     this.updating?.abort()
@@ -101,6 +113,7 @@ export class Engine {
       this.opened = old
       throw error
     } finally {
+      this.isRestoring = false
       this.updateCatalogue()
     }
     return json({ ok: true })

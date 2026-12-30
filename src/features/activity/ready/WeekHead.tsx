@@ -4,15 +4,16 @@ import { CardHead } from '@/features/activity/card/CardHead'
 import { useApp } from '@/page/app/useApp'
 
 interface WeekHeadProps {
+  about: string
   isOpen: boolean
   /** left out while there is nothing to open */
   onOpen: ((isOpen: boolean) => void) | undefined
 }
 
 // It opens every way that was gone.
-export function WeekHead({ isOpen, onOpen }: WeekHeadProps): ReactElement {
+export function WeekHead({ about, isOpen, onOpen }: WeekHeadProps): ReactElement {
   const { t } = useApp()
-  if (!onOpen) return <CardHead title={<h1>{t('act.thisWeek')}</h1>} />
+  if (!onOpen) return <CardHead title={<h1>{t('act.thisWeek')}</h1>} about={about} />
   return (
     <CardHead
       title={
@@ -23,6 +24,7 @@ export function WeekHead({ isOpen, onOpen }: WeekHeadProps): ReactElement {
           </button>
         </h1>
       }
+      about={about}
     />
   )
 }

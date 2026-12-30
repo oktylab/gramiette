@@ -16,19 +16,19 @@ const PERSON = {
   settings: { onboarded: true },
 }
 
-const TARGETS = { energy: 2100, protein: 150, carbohydrate: 215, fat: 70 }
+const TARGETS = { energy: 1850, protein: 130, carbohydrate: 230, fat: 45 }
 
 const MENU = {
-  breakfast: [food('Oats, dry', 60, [379, 13.2, 67.7, 6.5, 10.1]), food('Milk, half fat', 200, [47, 3.4, 4.8, 1.6, 0])],
+  breakfast: [food('Oats, dry', 80, [379, 13.2, 67.7, 6.5, 10.1]), food('Milk, half fat', 300, [47, 3.4, 4.8, 1.6, 0])],
   lunch: [
-    food('Chicken breast, grilled', 150, [165, 31, 0, 3.6, 0]),
-    food('Rice, cooked', 180, [130, 2.7, 28, 0.3, 0.4]),
+    food('Chicken breast, grilled', 180, [165, 31, 0, 3.6, 0]),
+    food('Rice, cooked', 250, [130, 2.7, 28, 0.3, 0.4]),
   ],
   dinner: [
-    food('Lentil soup with vegetables and olive oil', 350, [78, 4.6, 10.8, 2, 3.1]),
-    food('Bread, wholemeal', 80, [247, 13, 41, 3.4, 7]),
+    food('Lentil soup with vegetables and olive oil', 450, [78, 4.6, 10.8, 2, 3.1]),
+    food('Bread, wholemeal', 120, [247, 13, 41, 3.4, 7]),
   ],
-  snacks: [food('Yoghurt, plain', 150, [61, 3.5, 4.7, 3.3, 0])],
+  snacks: [food('Yoghurt, plain', 200, [61, 3.5, 4.7, 3.3, 0])],
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

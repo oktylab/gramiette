@@ -1,7 +1,6 @@
 import type { Map as Canvas } from 'maplibre-gl'
 import type { MapInk } from '@/config/map'
 import type { MapFine } from '@/config/mapFine'
-import type { Xray } from '@/features/activity/map/xray/Xray'
 import { reducedMotion } from '@/page/app/look/LessMotion'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
@@ -15,8 +14,8 @@ import type { Part } from '@/rules/activity/partsOf'
 import { drawHaze } from './haze'
 import { KeptFree } from './marks/KeptFree'
 import type { Mark, MarkBox } from './marks/marks'
-import { pick, type Picked } from './points/pick'
-import { drawTaken, type HandleDot, type Handles } from './points/pointHandles'
+import { pick } from './points/pick'
+import { type Bendable, Handles, type Shaped } from './points/Handles'
 import { wayOf } from './lines/strokes'
 import { tunedInk } from './ink/tunedInk'
 import type { Stretch } from './lines/wayLines'
@@ -33,16 +32,15 @@ export interface Drawn {
   levels: ReadonlyMap<number, number> | null
   /** the part in full ink; the rest is quiet. Without one all of it is ink */
   marked: Stretch | null
-  /** while something is put right */
-  handles: Handles | null
+  /** it is put right: seen from above, and nothing lies beside its place */
+  isEdited: boolean
+  /** the line whose dots can be pulled, while it is put right */
+  bendable: Bendable | null
   /** the dot of a way that was gone; a live map has the one of the phone */
   at: Place | null
   unsure: Unsure | null
   isLive: boolean
 }
-
-// px from a point that is taken at which a finger means it
-const GRAB = 30
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -57,17 +55,14 @@ export class WayDrawing {
   private frame = 0
   // What a finger can mean, as it was drawn last.
   private boxes: MarkBox[] = []
-  private points: HandleDot[] = []
-  private taken: HandleDot | null = null
-  // Where a finger holds the point that is taken.
-  private held: Place | null = null
+  private readonly handles = new Handles()
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  constructor(map: Canvas, xray: Xray, drawn: Drawn) {
+  constructor(map: Canvas, drawn: Drawn) {
     this.map = map
     this.drawn = drawn
-    this.way = new WayOnScreen(map, xray, drawn)
+    this.way = new WayOnScreen(map, drawn)
     this.free = new KeptFree(map)
     this.free.show(drawn.marks)
     this.sheet = document.createElement('canvas')
@@ -81,7 +76,8 @@ export class WayDrawing {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   show(drawn: Drawn): void {
     this.drawn = drawn
-    this.held = null
+    this.handles.drop()
+    this.way.bend(null)
     this.way.show(drawn)
     this.free.show(drawn.marks)
     this.notice()
@@ -107,23 +103,55 @@ export class WayDrawing {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What a finger means, as it was drawn last.
-  pick(at: { x: number; y: number }): Picked {
-    return pick({ points: this.drawn.handles ? this.points : [], boxes: this.boxes, lines: this.way.onScreen }, at)
+  // The number of the place of the way a finger means, as it was drawn last; null beside it.
+  pick(at: { x: number; y: number }): number | null {
+    return pick({ boxes: this.boxes, lines: this.way.onScreen }, at)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  isOnTaken({ x, y }: { x: number; y: number }): boolean {
-    return !!this.drawn.handles && !!this.taken && Math.hypot(this.taken.x - x, this.taken.y - y) <= GRAB
+  // True when a finger that begins here means one of the dots.
+  take(at: { x: number; y: number }): boolean {
+    const isTaken = !!this.drawn.bendable && this.handles.take(at)
+    if (isTaken) this.next()
+    return isTaken
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The point follows the finger, before anything is saved.
-  drag(place: Place): void {
-    this.held = place
+  // The line goes with the finger, before anything is saved.
+  pull({ x, y }: { x: number; y: number }): void {
+    const { off } = this.handles
+    const { lat, lng } = this.map.unproject([x + off.x, y + off.y])
+    this.handles.pull({ lat, lon: lng })
+    this.way.bend(this.handles.bent)
     this.next()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // What the finger did; null when the line stays as it was.
+  letGo(): Shaped | null {
+    const pulled = this.handles.letGo()
+    this.way.bend(null)
+    this.next()
+    return pulled
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The finger meant the map after all.
+  drop(): void {
+    this.handles.drop()
+    this.way.bend(null)
+    this.next()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // A tap beside the dots.
+  forget(): void {
+    if (this.handles.forget()) this.next()
   }
 
   private readonly redraw = (): void => {
@@ -153,17 +181,18 @@ export class WayDrawing {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The points that can be taken, and the place that is read on a graph.
+  // The dots that can be pulled, and the place that is read on a graph.
   private drawPoints(pen: CanvasRenderingContext2D, ink: MapInk): void {
-    const { at, isLive, fine, handles } = this.drawn
+    const { at, isLive, fine, bendable } = this.drawn
     const { projected: project } = this.way
-    const { points, taken } = handles
-      ? drawTaken(pen, handles, { ink, held: this.held, way: wayOf(fine), project })
-      : { points: [], taken: null }
-    this.points = points
-    this.taken = taken
+    const { clientWidth, clientHeight } = this.map.getCanvas()
+    const { top = 0, right = 0, bottom = 0 } = this.map.getPadding()
+    const room = { top, right: clientWidth - right, bottom: clientHeight - bottom }
+    this.handles.place(bendable, { project, room })
+    this.handles.draw(pen, { ink, way: wayOf(fine) })
     const dot = at && !isLive && project(at)
-    if (dot) drawDot(pen, dot, ink.along[2], (DOT * fine.markerSize) / 100)
+    // as on the graph, and no colour of the way: that would be one more end of it
+    if (dot) drawDot(pen, dot, ink.way, (DOT * fine.markerSize) / 100)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

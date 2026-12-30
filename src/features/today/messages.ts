@@ -2,9 +2,7 @@ export const today = {
   'today.day.today': ['Today', "Aujourd'hui"],
   'today.day.yesterday': ['Yesterday', 'Hier'],
   'today.week.today': ['Today', 'Auj.'],
-  'today.menu': ['More', 'Plus'],
   'today.menu.day': ['About this day', 'Cette journée'],
-  'today.menu.share': ['Share as text', 'Partager en texte'],
   'today.share.target': ['Target: {sums}', 'Objectif : {sums}'],
 
   'today.status.checkin': ['Weekly check-in ready', 'Bilan de la semaine prêt'],
@@ -52,11 +50,11 @@ export const today = {
   'today.drinks.glass': ['Glass, {ml}', 'Verre, {ml}'],
 
   'today.note': ['Day note', 'Note du jour'],
-  'today.day.logged': ['Logged', 'Suivi'],
-  'today.day.complete': ['Everything', 'Tout noté'],
-  'today.day.partial': ['Not all of it', 'Pas tout'],
-  'today.day.fast': ['Fast day', 'Jour de jeûne'],
-  'today.day.different': ['What was different?', "Qu'est-ce qui a changé ?"],
+  'today.day.logged': ['Did you log everything?', 'Tu as tout noté ?'],
+  'today.day.complete': ['Yes', 'Oui'],
+  'today.day.partial': ['Not all', 'Pas tout'],
+  'today.day.fast': ['I fasted', "J'ai jeûné"],
+  'today.day.different': ['Anything unusual?', "Quelque chose d'inhabituel ?"],
   'today.day.different.info': [
     'These things move water, not fat. The app trusts the scale less on such days. A day that is not fully logged is left out when it works out your burn.',
     "Ces choses font bouger l'eau, pas la graisse. L'app fait moins confiance à la balance ces jours-là. Un jour mal noté ne compte pas dans le calcul de ta dépense.",

@@ -140,6 +140,17 @@
 .lrow.has-i + .lrow.has-i::before {
   inset-inline-start: calc(var(--bleed) + 38px);
 }
+/* how far the work of a row is */
+.lrow-run {
+  position: absolute;
+  bottom: 0;
+  inset-inline: var(--bleed);
+  height: 3px;
+  border-radius: 99px;
+  background: var(--acc);
+  transform-origin: left;
+  transition: transform var(--slow) linear;
+}
 .lrow-i {
   flex: none;
   display: flex;
@@ -351,10 +362,29 @@
 img.flag {
   box-shadow: 0 0 0 1px var(--sep);
 }
+/* an app that something comes from */
+.applogo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--logo, 24px);
+  height: var(--logo, 24px);
+  border-radius: 50%;
+}
+span.applogo {
+  background: var(--label);
+  color: var(--bg);
+  font-size: calc(var(--logo, 24px) * 0.66);
+}
 .signed {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+.signed::before {
+  /* its line is that of the words, and not the lower edge of the sign */
+  margin-inline-end: -8px;
+  content: '\200b';
 }
 .signed > .icn,
 .sect-b .lrow > .icn.flag {
@@ -445,4 +475,26 @@ img.flag {
   position: absolute;
   width: 1px;
   height: 1px;
+}
+
+/* somebody waits: the logo moves, and under it stands what for, in one line however long the name of a file is */
+.waits {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  color: var(--label-2);
+}
+.waits > p {
+  display: flex;
+  gap: 0.3em;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.waits b {
+  overflow: hidden;
+  color: var(--label);
+  font-weight: 650;
+  text-overflow: ellipsis;
 }

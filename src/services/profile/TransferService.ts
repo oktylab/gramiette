@@ -13,6 +13,7 @@ import { foodIcon } from '@/rules/foods/foodIcon'
 import { fromFirstFile } from '@/rules/firstFile'
 import { hasLoop, usesIn } from '@/rules/meals/recipeTree'
 import { swapIds } from '@/rules/swapIds'
+import { OlderActivityService } from '@/services/activity/OlderActivityService'
 import { OlderSettingsService } from './OlderSettingsService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -23,6 +24,7 @@ export class TransferService extends Service {
   private readonly transfer = this.scope.use(TransferRepository)
   private readonly profiles = this.scope.use(ProfileRepository)
   private readonly older = this.scope.use(OlderSettingsService)
+  private readonly olderActivities = this.scope.use(OlderActivityService)
 
   // What the file does not say about the person is not known: what this phone has does not stand in.
   private readonly noFacts = {
@@ -89,6 +91,7 @@ export class TransferService extends Service {
         }
         const user = await tx.profiles.update(userId, { ...profile, recentSearches: file.recentSearches })
         await tx.older.keep(user, file.profile.settings)
+        await tx.olderActivities.convert()
         return { imported, ignored }
       })
     } catch (error) {

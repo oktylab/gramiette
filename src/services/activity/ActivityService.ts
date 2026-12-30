@@ -10,15 +10,15 @@ import type {
 } from '@/contracts/activities'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
-import type { ActivityKind, Correction, Fixes } from '@/domain/activity'
-import { type ActivityLineRow, type ActivityRow, type DoneRow, isDone, type NewActivityRow } from '@/models/activities'
+import type { ActivityKind, Correction } from '@/domain/activity'
+import { addDays, dayOf, daysBetween, SECOND_MS } from '@/domain/days'
+import { type ActivityLineRow, type ActivityRow, type DoneRow, isDone } from '@/models/activities'
 import { ActivityRepository } from '@/repositories/activity/ActivityRepository'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { activityKcal } from '@/rules/activity/activityKcal'
+import { cameTo } from '@/rules/activity/cameTo'
 import { fixesOfLine } from '@/rules/activity/fixesOfLine'
 import { measureTrack } from '@/rules/activity/measureTrack'
-import { outline } from '@/rules/activity/outline'
-import { wayOf } from '@/rules/activity/wayOf'
 import { type Weighed, weightOn } from '@/rules/activity/weightOn'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -73,14 +73,14 @@ export class ActivityService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Everything it came to follows from its places, which are kept as well. Null when nobody moved: there is nothing to keep.
   async finish(userId: string, id: string, { at, fixes }: ActivityFinish): Promise<Activity | null> {
-    const { corrections } = await this.row(userId, id)
-    const come = this.comesTo(fixes, corrections)
+    const { corrections, startedAt } = await this.row(userId, id)
+    const come = cameTo(fixes, corrections, { startedAt, finishedAt: new Date(at) })
     if (!come) {
       await this.remove(userId, id)
       return null
     }
-    const end = { finishedAt: new Date(at), goingSince: null }
-    return this.toActivity(await this.activities.update(userId, id, { ...come, kind: come.kind ?? 'walk', ...end }))
+    const values = { ...come, kind: come.kind ?? 'foot', goingSince: null, fixes }
+    return this.toActivity(await this.activities.update(userId, id, values))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -104,14 +104,17 @@ export class ActivityService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // What the phone said stays as it was, so that any of it can be taken back later.
   async correct(userId: string, id: string, corrections: Correction[]): Promise<Activity> {
-    const { fixes, track } = await this.row(userId, id)
+    const { fixes, track, date, startedAt, finishedAt, startMoved, endMoved } = await this.row(userId, id)
     const places = fixes ?? (track && fixesOfLine(track))
-    if (!places) throw this.notFound()
-    const come = this.comesTo(places, corrections)
+    if (!places || !finishedAt) throw this.notFound()
+    const recorded = { startedAt: this.later(startedAt, -startMoved), finishedAt: this.later(finishedAt, -endMoved) }
+    const come = cameTo(places, corrections, recorded)
     if (!come) throw new AppError('invalid_input', 'nothing of the way would be left')
     // what it was is what the person said last
     const { kind: _kind, ...figures } = come
-    return this.toActivity(await this.activities.update(userId, id, { ...figures, corrections }))
+    const days = daysBetween(dayOf(startedAt), dayOf(come.startedAt))
+    const values = { ...figures, date: addDays(date, days), fixes: places, corrections }
+    return this.toActivity(await this.activities.update(userId, id, values))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -122,6 +125,7 @@ export class ActivityService extends Service {
       await tx.activities.remove(userId, activity.id)
       await tx.activities.add({
         ...activity,
+        stretches: measureTrack(activity.track).stretches,
         userId,
         startedAt: new Date(startedAt),
         finishedAt: new Date(finishedAt),
@@ -161,20 +165,8 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private comesTo(fixes: Fixes, corrections: Correction[]): Partial<NewActivityRow> | null {
-    const { kind, track } = wayOf(fixes, corrections)
-    if (!track) return null
-    const { metres, seconds, climb, bySlope } = measureTrack(track)
-    return {
-      kind,
-      seconds: Math.round(seconds),
-      distanceM: metres,
-      climbM: climb,
-      outline: outline(track),
-      bySlope,
-      track,
-      fixes,
-    }
+  private later(moment: Date, seconds: number): Date {
+    return new Date(moment.getTime() + seconds * SECOND_MS)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -185,15 +177,34 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async toActivity({ track, fixes, corrections, ...row }: ActivityRow): Promise<Activity> {
+  private async toActivity({
+    track,
+    fixes,
+    corrections,
+    startMoved,
+    endMoved,
+    ...row
+  }: ActivityRow): Promise<Activity> {
     if (!track || !isDone(row)) throw this.notFound()
-    return { ...this.toLine(row, await this.weights(row.userId)), track, fixes, corrections }
+    return { ...this.toLine(row, await this.weights(row.userId)), track, fixes, corrections, startMoved, endMoved }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private toLine(row: DoneRow, weights: Weighed[]): ActivityLine {
-    const { id, kind, date, startedAt, finishedAt, seconds, distanceM, climbM, outline: drawing, bySlope } = row
+    const {
+      id,
+      kind,
+      date,
+      startedAt,
+      finishedAt,
+      seconds,
+      distanceM,
+      climbM,
+      outline: drawing,
+      stretches,
+      fromApp,
+    } = row
     const kg = weightOn(weights, date)
     return {
       id,
@@ -205,8 +216,8 @@ export class ActivityService extends Service {
       distanceM,
       climbM,
       outline: drawing,
-      bySlope,
-      kcal: kg === null ? null : Math.round(activityKcal(row, kg)),
+      kcal: kg === null || !stretches ? null : Math.round(activityKcal({ kind, stretches }, kg)),
+      fromApp,
     }
   }
 

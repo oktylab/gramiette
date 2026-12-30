@@ -5,9 +5,10 @@ const post = (message: FromWorker, transfer: Transferable[] = []): void => {
   self.postMessage(message, { transfer })
 }
 
-const engine = new Engine((step, done) => {
-  post({ type: 'boot', step, done })
-})
+const engine = new Engine(
+  (step, done) => post({ type: 'boot', step, done }),
+  (done) => post({ type: 'packing', done }),
+)
 
 self.addEventListener('message', ({ data }: MessageEvent<ToWorker>) => {
   if (data.type === 'abort') {

@@ -9,14 +9,13 @@ import { lastBackup, saveBackup } from '@/page/native/files/backup'
 interface Backup {
   /** the day of the newest one, by hand or by itself */
   last: string | null
-  busy: boolean
   backUp: () => Promise<void>
 }
 
 export function useBackup(): Backup {
   const { t } = useApp()
   const { lastAt, folder } = useAutoBackup()
-  const { saving, save } = useSave()
+  const { save } = useSave()
   const [byHand, setByHand] = useState(lastBackup)
   const byItself = lastAt ? localISO(new Date(lastAt)) : null
 
@@ -29,7 +28,6 @@ export function useBackup(): Backup {
 
   return {
     last: byItself && (!byHand || byItself > byHand) ? byItself : byHand,
-    busy: saving,
     backUp: () => save(backUp),
   }
 }

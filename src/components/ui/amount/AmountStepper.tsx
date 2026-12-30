@@ -2,7 +2,7 @@
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { MOST_AMOUNT } from '@/config/amounts'
 import { NumberField } from '@/components/ui/field/NumberField'
-import { clamp } from '@/domain/numbers'
+import { clamp, decimalsIn } from '@/domain/numbers'
 import { useApp } from '@/page/app/useApp'
 import { haptic } from '@/page/native/haptics'
 import { nextStep } from './nextStep'
@@ -29,6 +29,7 @@ interface AmountStepperProps {
 export function AmountStepper(props: AmountStepperProps): ReactElement {
   const { value, onChange, step, lines, min = 0, max = MOST_AMOUNT, unit, ariaLabel, children } = props
   const { fmt } = useApp()
+  const line = lines?.step ?? step
   // while the field is empty the ruler stays where it was
   const [known, setKnown] = useState(value ?? min)
   if (value !== null && value !== known) setKnown(value)
@@ -43,15 +44,21 @@ export function AmountStepper(props: AmountStepperProps): ReactElement {
           if (count && count % STEPS_PER_TICK === 0) haptic('step')
         }}
       >
-        <NumberField look="large" takesSums {...{ value, onChange, max, unit }} label={ariaLabel} />
+        <NumberField
+          look="large"
+          takesSums
+          decimals={decimalsIn(line)}
+          {...{ value, onChange, max, unit }}
+          label={ariaLabel}
+        />
       </StepButtons>
       {children}
       <Ruler
-        key={lines?.step ?? step}
+        key={line}
         value={known}
         min={min}
         max={max}
-        step={lines?.step ?? step}
+        step={line}
         ten={lines?.ten}
         show={(at) => fmt.num(at)}
         onChange={onChange}

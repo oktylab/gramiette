@@ -25,9 +25,14 @@ screen calls the burn a first estimate (`burnBasis.ts`). A resting equation that
 Haaf, counts it twice.
 
 Once activities were recorded for four weeks, in three of them at least, what they add takes the place of the trainings
-somebody said (`recordedBurn.ts`): their energy above rest, a day, less the 28 % the body saves elsewhere. Walks count only for
-who lies or sits most of the day, because the other levels have walking in them. Targets do not follow by themselves: the
+somebody said (`recordedBurn.ts`): their energy above rest, a day, less the 28 % the body saves elsewhere. What was no faster than people walk counts
+only for who lies or sits most of the day, because the other levels have walking in them. Targets do not follow by themselves: the
 next check-in proposes. No activity raises the food of its day.
+
+What an activity takes is worked out for every hundred metres by their own speed and slope (`activityKcal.ts`). On foot there is
+an equation for walking and one for running, and the lower of the two counts: people change to a run where it takes less,
+so nobody has to say which it was, and no number jumps. By bike it is a table by speed on the level, and the hill on top:
+downhill gives back what uphill took, until nobody has to pedal.
 
 ## Burn and maintenance are two numbers
 

@@ -1,5 +1,4 @@
 import type { Map as Canvas } from 'maplibre-gl'
-import type { Xray } from '@/features/activity/map/xray/Xray'
 import type { Whereabout } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
 import { alongOf } from './lines/alongOf'
@@ -7,7 +6,6 @@ import { beforeTheEye } from './beforeTheEye'
 import { flatOf } from './dot'
 import { drawGround } from './ground/drawGround'
 import { groundHere, muchOf, type Unsure } from './drawHere'
-import { freshSheet } from './freshSheet'
 import { type Ground, groundOf } from './ground/groundOf'
 import { drawMarks, type Mark, type MarkBox } from './marks/marks'
 import { type Painted, paintWay } from './paintWay'
@@ -24,29 +22,27 @@ const isIn = (marked: Stretch | null, from: number, to: number): boolean =>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The way as it lies on the screen: its lines, its dots, and the ground where the phone was not sure. It is drawn on the sheet
-// over the map, or, while something stands before it, on one of its own that the map puts under that.
+// The way as it lies on the screen: its lines, its dots, and the ground where the phone was not sure. It follows the hills,
+// and nothing that stands on them hides it.
 export class WayOnScreen {
   // The map wraps the grounds over its hills and houses.
   isWrapped = false
   private readonly map: Canvas
-  private readonly xray: Xray
-  private readonly sheet = document.createElement('canvas')
   private drawn: Drawn
   private lines: { quiet: WayLine[]; ink: WayLine[] } = { quiet: [], ink: [] }
   // The way on the screen, the quiet part first. It stays while only the dot moves.
   private painted: Painted | null = null
-  private isFresh = false
   private known: Ground[] = []
   private live: { now: Whereabout; unsure: Unsure | null; grounds: Ground[] } | null = null
+  // What a finger just puts somewhere else.
+  private bent: Stretch | null = null
   // How far along each place is, for the ink of the line.
   private along: ReadonlyMap<number, number> = new Map()
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  constructor(map: Canvas, xray: Xray, drawn: Drawn) {
+  constructor(map: Canvas, drawn: Drawn) {
     this.map = map
-    this.xray = xray
     this.drawn = drawn
     this.along = alongOf(drawn.parts)
     this.sort()
@@ -56,13 +52,11 @@ export class WayOnScreen {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   show(drawn: Drawn): void {
     const { parts, marked, fine } = this.drawn
-    const isOther = (['levels', 'theme', 'fine', 'handles'] as const).some((key) => drawn[key] !== this.drawn[key])
+    const isOther = (['levels', 'theme', 'fine', 'isEdited'] as const).some((key) => drawn[key] !== this.drawn[key])
     this.drawn = drawn
-    this.xray.fine = drawn.fine
     if (drawn.parts !== parts) this.along = alongOf(drawn.parts)
     if (drawn.parts !== parts || drawn.marked !== marked || drawn.fine.areaMelt !== fine.areaMelt) this.sort()
     if (isOther) this.painted = null
-    if (this.xray.frame) this.map.triggerRepaint()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -73,15 +67,23 @@ export class WayOnScreen {
     const { live } = this
     if (!isLive || (live?.now.place === now.place && live.now.isOff === now.isOff && live.unsure === unsure)) return
     this.live = { now, unsure, grounds: groundHere(now, unsure, this.drawn.fine) }
-    this.watch()
+    this.map.triggerRepaint()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Where it went until now stays there, but quiet.
+  bend(bent: Stretch | null): void {
+    if (bent?.from === this.bent?.from && bent?.to === this.bent?.to) return
+    this.bent = bent
+    this.sort()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The map moved under the way.
   move(): void {
-    if (!this.isFresh) this.painted = null
-    this.isFresh = false
+    this.painted = null
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -105,27 +107,13 @@ export class WayOnScreen {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // As a picture for the map, while it draws itself.
-  picture(): HTMLCanvasElement | null {
-    const pen = freshSheet(this.map, this.sheet)
-    if (!pen) return null
-    this.painted = null
-    this.drawLine(pen)
-    this.drawMarks(pen, this.projected, 'dots')
-    this.isFresh = true
-    return this.sheet
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Over the map, all that is not in it already. Answers where the marks lie.
+  // Over the map and all that stands on it. Answers where the marks lie.
   draw(pen: CanvasRenderingContext2D): MarkBox[] {
     const { theme, fine } = this.drawn
     const project = this.projected
-    const isInMap = !!this.xray.frame
     if (!this.isWrapped) drawGround(pen, this.grounds, { ink: tunedInk(theme, fine), much: muchOf(fine), project })
-    if (!isInMap) this.drawLine(pen)
-    return this.drawMarks(pen, project, isInMap ? 'words' : 'all')
+    this.drawLine(pen)
+    return this.drawMarks(pen, project)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -140,20 +128,12 @@ export class WayOnScreen {
   private sort(): void {
     this.painted = null
     const { parts, marked, fine } = this.drawn
-    this.lines = wayLines(parts, marked)
+    this.lines = wayLines(parts, marked, this.bent)
     this.known = groundOf(
       parts.filter(({ is, from, to }) => is === 'unsure' && isIn(marked, from, to)),
       fine,
     )
-    this.watch()
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private watch(): void {
-    const { now, unsure } = this.live ?? {}
-    const here = this.drawn.isLive && now?.place ? [[...(unsure?.places ?? []), now.place]] : []
-    this.xray.watch([...[...this.lines.quiet, ...this.lines.ink].map(({ places }) => places), ...here])
+    this.map.triggerRepaint()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -170,7 +150,7 @@ export class WayOnScreen {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private drawMarks(pen: CanvasRenderingContext2D, project: Projected, draws: 'all' | 'dots' | 'words'): MarkBox[] {
+  private drawMarks(pen: CanvasRenderingContext2D, project: Projected): MarkBox[] {
     const { fine, marked, marks, levels, theme } = this.drawn
     const isLoud = ({ id }: Mark): boolean => !marked || (id >= marked.from && id <= marked.to)
     return drawMarks(pen, marks, {
@@ -178,8 +158,7 @@ export class WayOnScreen {
       fine,
       width: wayOf(fine).width,
       // one thing at a time: no words while the line tells something else, or a part of it is looked at
-      hasWords: !levels && !marked && draws !== 'dots',
-      hasDots: draws !== 'words',
+      hasWords: !levels && !marked,
       isLoud,
       at: project,
       line: this.onScreen.flatMap(({ pieces }) => pieces.flat()),

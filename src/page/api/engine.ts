@@ -1,6 +1,7 @@
 import { APP } from '@/config/app'
 import type { BootFailure, BootStep, EngineRequest, FromWorker, ToWorker } from '@/core/protocol'
 import { Listeners } from '@/page/Listeners'
+import { fileJob } from '@/page/native/files/FileJob'
 
 interface Boot {
   step: BootStep | 'error'
@@ -68,6 +69,7 @@ class Engine {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private hear(message: FromWorker): void {
     if (message.type === 'boot') return this.tell({ step: message.step, done: message.done, error: null, code: null })
+    if (message.type === 'packing') return fileJob.packed(message.done)
     if (message.type === 'boot-error') {
       return this.tell({ step: 'error', done: 0, error: message.message, code: message.code })
     }

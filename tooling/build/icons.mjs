@@ -39,7 +39,7 @@ ${drawing}
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // A drawing `size` dp wide with the mark `width` dp wide in its middle; without a colour in its own ones.
-function vector({ size, width, color, more = [] }) {
+function vector({ size, width, color }) {
   const scale = width / MARK.width
   const short = (value) => Math.round(value * 1000) / 1000
   const group = {
@@ -58,7 +58,6 @@ function vector({ size, width, color, more = [] }) {
         return `        <path ${attributes({ ...look, pathData: path })}/>`
       }),
       '    </group>',
-      ...more.map((path) => `    <path ${attributes(path)}/>`),
       '</vector>',
     ].join('\n'),
   )
@@ -95,10 +94,8 @@ await picture('public/icons/favicon.png', CORNER, 64, 1.1)
 await write(`${RES}/drawable/ic_launcher_foreground.xml`, vector({ size: 108, width: 58.8 }))
 await write(`${RES}/drawable/ic_launcher_monochrome.xml`, vector({ size: 108, width: 58.8, color: WHITE }))
 await write(`${RES}/drawable/ic_stat_on.xml`, vector({ size: 24, width: 22, color: WHITE }))
-// The launch screen follows the theme of the phone: ink on the ground of the page. The bar is the empty one of the boot
-// screen, and stays inside the circle of 192 dp that Android shows of this picture.
-const bar = { fillColor: '@color/ink', fillAlpha: '0.16', pathData: 'M96 210h96a2 2 0 0 1 0 4h-96a2 2 0 0 1 0-4Z' }
-await write(`${RES}/drawable/splash_icon.xml`, vector({ size: 288, width: 110, color: '@color/ink', more: [bar] }))
+// The launch screen follows the theme of the phone: ink on the ground of the page. It is the first picture of the boot screen.
+await write(`${RES}/drawable/splash_icon.xml`, vector({ size: 288, width: 110, color: '@color/ink' }))
 
 const adaptive = ofAndroid(`<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background"/>

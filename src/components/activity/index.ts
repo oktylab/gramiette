@@ -1,3 +1,4 @@
+export * from './ActivityFace'
 export * from './ActivityRow'
 export * from './durationText'
 export * from './resultText'

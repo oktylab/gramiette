@@ -6,7 +6,7 @@ import { ActivityRepository } from '@/repositories/activity/ActivityRepository'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DayRepository } from '@/repositories/days/DayRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
-import { activityKcal } from '@/rules/activity/activityKcal'
+import { burnedOn } from '@/rules/activity/activityKcal'
 import { weightOn } from '@/rules/activity/weightOn'
 import { type EnergyData, energyData, HISTORY_DAYS } from '@/rules/energy/energyData'
 
@@ -35,9 +35,9 @@ export class EnergyDayService extends Service {
       this.activities.list(userId, { from, to: today }),
     ])
     const weights = weighed.map(({ date, value }) => ({ date, weightKg: value }))
-    const done = lines.flatMap((line) => {
-      const kg = weightOn(weighed, line.date)
-      return kg === null ? [] : [{ date: line.date, kind: line.kind, kcal: activityKcal(line, kg) }]
+    const done = lines.flatMap(({ date, kind, stretches }) => {
+      const kg = weightOn(weighed, date)
+      return kg === null || !stretches ? [] : [{ date, ...burnedOn({ kind, stretches }, kg) }]
     })
     return energyData({ eaten, said, weights, tape, done }, today, targetOn, cfg)
   }

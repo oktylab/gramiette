@@ -48,3 +48,10 @@ export function median(values: number[]): number {
 export function sum(values: number[]): number {
   return values.reduce((total, value) => total + value, 0)
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// How many figures a number has after the point, three at most.
+export function decimalsIn(value: number): number {
+  return String(Math.round(value * 1000) / 1000).split('.')[1]?.length ?? 0
+}

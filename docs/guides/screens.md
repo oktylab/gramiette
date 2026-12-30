@@ -8,7 +8,6 @@ Every colour stands in `src/app/styles/colours.css`, by what it is for, and nowh
 - One colour of the app, picked by the person under Appearance; the yellow of the icon until then. `--acc` fills the one thing to do, a switch and what is chosen, under words in `--on-acc`. A line, a dot or a bar is `--acc-line`, a word `--acc-ink`: yellow is too light for those on a white page and is ink there. A new colour is a hue and a strength; check its words and lines in both themes.
 - Three colours carry data: `--protein`, `--carbs`, `--fat`, always in that order and with their word beside them. The word takes `--protein-ink` and the like only where its colour is all that ties it to its part. A chart with one series is `--acc-line`; a second series is `--label-3` or dashed, never a new hue.
 - Red (`--red-t`) only for deleting, a failure, and an allergen the person listed, with a word or icon beside it. No amber: what needs a decision says so and has a button. "Over target" is not a mistake: the part is full with a gap where the target was, the number stays ink.
-- How much (calendar): steps of `--acc-line` into the ground. Nothing logged = empty.
 - No coloured icon tiles, no coloured icons, no gradients, no glossy balls, no pills or dots as decoration. A flag (`Flag`), the picture of a food and the map have colours of their own.
 
 ## Type
@@ -44,7 +43,7 @@ Everything comes from the index, `@/components/ui`, one part per file. Header, D
 | open a sheet on a sheet | nothing to do: `overlays.css` shades the one behind and gives the new one a shadow |
 | choose the days | one choice for all of Progress (`useRange`), in the head of each page that counts days |
 | look through | the answer first (a sentence or a number), then the chart or list behind it |
-| delete | the last row of the three dots of the page or sheet it opens, never on a row of a list or a form, but for a row that opens nothing; at once, with Undo in the toast. `confirm()` only when it cannot be undone |
+| delete | the last row of the three dots of the page or sheet it opens, never on a row of a list or a form, but for a row that opens nothing. A page that is a picture with a card (an activity) has no dots: what changes it stands at the end of its card, delete last. At once, with Undo in the toast. `confirm()` only when it cannot be undone |
 | add | the round add button from anywhere, for the day that is shown: it opens on food, and a drink, the weight and an activity are one tap further. The plus on a meal or card is for that place. Both open the one sheet over the page (`addFood` in `src/page/app/add/`), with the bar still there; the button closes it again, and there is no cross |
 | make one more | a tile for each kind over the list, naming what it makes; no menu that asks first |
 | find a food | three lists, never mixed: Foods, Products, Mine. Typing is enough: no button asks a source, and each row has the small sign of its own (`SourceMark`) |
@@ -64,7 +63,7 @@ Every touch target is 44 px or more, every swipe has a button that does the same
 | save with a tap (a chip, a tab, a switch) | `useAtOnce(stored)`: it shows at once and is saved behind that, so quick taps are never lost. The settings do the same by `usePrefs()` |
 
 ## Motion
-What a finger moved goes on as a spring from `src/page/gestures/spring.ts`, with the finger's speed, and can be caught again: sheets, row swipes, days, going back. What a tap started runs on one set in globals.css: `--fast` 140 ms (colour, fades), `--med` 240 ms (menus, folds, bars that move, everything that leaves), `--slow` 360 ms (pages that arrive), all on `--ease`. `--spring` only for a switch thumb, a pill, a check mark. Tabs are simply there (they stay open, `PageStack.tsx`), pages push, sheets rise, menus grow from their button, and each leaves the way it came, faster. Only `transform` and `opacity` move. Nothing loops, nothing staggers, numbers swap at once, input is never blocked. Less motion turns movement into a 120 ms fade.
+What a finger moved goes on as a spring from `src/page/gestures/spring.ts`, with the finger's speed, and can be caught again: sheets, row swipes, days, going back. What a tap started runs on one set in globals.css: `--fast` 140 ms (colour, fades), `--med` 240 ms (menus, folds, bars that move, everything that leaves), `--slow` 360 ms (pages that arrive), all on `--ease`. `--spring` only for a switch thumb, a pill, a check mark. Tabs are simply there (they stay open, `PageStack.tsx`), pages push, sheets rise, menus grow from their button, and each leaves the way it came, faster. Only `transform` and `opacity` move. Nothing loops, nothing staggers, a number that a finger or a button changes rolls to the next one (`Counter`), every other swaps at once, input is never blocked. Less motion turns movement into a 120 ms fade.
 Pressed: `src/page/gestures/Press.ts` does it for every button, link and row; a screen writes no `:active`. A thing with a shape gets a thin layer in that shape, a row across its card gets it edge to edge, bare words dim, and a segment or a tab takes the colour it is about to have.
 Haptics (`haptic(kind)`): `done` when something was logged, taken, undone or scanned, `failed` when it was not, `on` and `off` for a switch, `passed` when a swipe is far enough to act, `step` for a held plus and for each day that rolls by. Nothing for pages, tabs, sheets and menus.
 
@@ -109,3 +108,8 @@ Haptics (`haptic(kind)`): `done` when something was logged, taken, undone or sca
 
 **Do:** Show 0 where nothing happened yet, an estimate with "~" where there is one, and leave the number out where 0 would be untrue; an empty field shows what counts without it. `tooling/eslint/no-dash.mjs` refuses a dash in any text of `src/`.
 **Why:** A dash says neither "nothing" nor "not known", and the owner found it on half the screens.
+
+### 9. Who waits sees what for
+
+**Do:** Show `MovingMark` of `@/components/ui` in place of what comes, with one line under it, a word and, in bold, what it is about: the name of the file, or how many of how many are done. Which of its moves goes round is left to chance. Only the first screen of the app has no word.
+**Why:** The logo alone in an empty sheet did not say whether a file was read or something was being saved.

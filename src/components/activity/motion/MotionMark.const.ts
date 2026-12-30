@@ -1,26 +1,21 @@
+import type { MessageKey } from '@/i18n'
 import type { Motion } from '@/rules/activity/liveWay'
 
 export type Shown = Motion | 'paused'
 
-export const ICONS: Record<Shown, string> = {
-  finding: 'crosshair',
-  unsure: 'crosshair',
-  lost: 'gpsOff',
-  still: 'stand',
-  paused: 'pause',
-  walk: 'walk',
-  run: 'run',
-  cycle: 'cycle',
+interface Look {
+  icon: string
+  name: MessageKey
+  /** metres and time grow now */
+  isCounted?: true
 }
 
-// Metres and time grow now.
-export const IS_COUNTED: Record<Shown, boolean> = {
-  finding: false,
-  unsure: false,
-  lost: false,
-  still: false,
-  paused: false,
-  walk: true,
-  run: true,
-  cycle: true,
+export const LOOKS: Record<Shown, Look> = {
+  finding: { icon: 'crosshair', name: 'act.live.finding' },
+  unsure: { icon: 'crosshair', name: 'act.live.unsure' },
+  lost: { icon: 'gpsOff', name: 'act.live.lost' },
+  still: { icon: 'stand', name: 'act.live.still' },
+  paused: { icon: 'pause', name: 'act.live.paused' },
+  foot: { icon: 'foot', name: 'act.kind.foot', isCounted: true },
+  bike: { icon: 'bike', name: 'act.kind.bike', isCounted: true },
 }

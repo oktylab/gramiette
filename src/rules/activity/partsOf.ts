@@ -2,8 +2,12 @@ import { LIVE, PARTS, TRACK } from '@/config/activity'
 import type { Correction, Fixes, StretchIs, Track } from '@/domain/activity'
 import { median } from '@/domain/numbers'
 import { metresBetween, type Place } from './distance'
+import { farJumps } from './farJumps'
+import { endsOf } from './endsOf'
 import { joined } from './joined'
-import { NOT_SAID, saidOf } from './saidOf'
+import { momentsOf } from './momentsOf'
+import { NOT_SAID, type Said, saidOf } from './saidOf'
+import { isDrawnOver, isInto, sureGap } from './sure'
 import { surePlaces } from './trackOf'
 import type { Way } from './wayOf'
 
@@ -37,6 +41,8 @@ export interface Part {
 
 type Piece = Pick<Part, 'is' | 'from' | 'to'> & Partial<Part>
 
+const NOTHING = { isSaid: false, isJump: false, places: [], ids: [], strays: [], doubtM: 0, doubts: [], steps: null }
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The way from its first second to its last, one part after the other: what was gone, where somebody stood, and what is only
@@ -48,28 +54,18 @@ export function partsOf(
 ): Part[] {
   const { track, at } = way
   const jumps = track ? farJumps(fixes, track, way) : []
-  const last = fixes.t.length - 1
-  if (!track || last < 1) return []
-  const judge = new Judge(fixes, { track, jumps }, corrections)
-  const [first = 0, end = last] = [at[0], at.at(-1)]
+  const said = saidOf(fixes, corrections)
+  const [begin, last] = endsOf(fixes, said)
+  if (!track || last <= begin) return []
+  const judge = new Judge(fixes, { track, jumps }, said)
+  const moments = momentsOf(fixes, corrections)
+  const [first = begin, end = last] = [at[0], at.at(-1)]
   const inner = at.flatMap((to, step) => (step ? judge.between(at[step - 1] ?? 0, to, step) : []))
   const placeOf = (i: number): Place => ({ lat: fixes.lat[i] ?? 0, lon: fixes.lon[i] ?? 0 })
-  const pieces = [...judge.loose(0, first, null), ...inner, ...judge.loose(end, last, at.length - 1)]
+  const pieces = [...judge.loose(begin, first, null), ...inner, ...judge.loose(end, last, at.length - 1)]
   const parts = pieces.map((piece): Part => {
-    const [began = 0, ended = 0] = [fixes.t[piece.from], fixes.t[piece.to]]
-    return {
-      began,
-      ended,
-      isSaid: false,
-      isJump: false,
-      places: [],
-      ids: [],
-      strays: [],
-      doubtM: 0,
-      doubts: [],
-      steps: null,
-      ...piece,
-    }
+    const [began = 0, ended = 0] = [moments[piece.from], moments[piece.to]]
+    return { ...NOTHING, began, ended, ...piece }
   })
   return joined(parts).map((part) => ({
     ...part,
@@ -79,35 +75,25 @@ export function partsOf(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A place a few metres too far for one second is only wandering, and tells nobody anything.
-function farJumps(fixes: Fixes, track: Track, { at, jumps }: Pick<Way, 'at' | 'jumps'>): number[] {
-  let step = 0
-  return jumps.filter((i) => {
-    while ((at[step + 1] ?? Infinity) <= i) step++
-    const line = { lat: track.lat[step] ?? 0, lon: track.lon[step] ?? 0 }
-    return metresBetween(line, { lat: fixes.lat[i] ?? 0, lon: fixes.lon[i] ?? 0 }) > TRACK.worstAccuracy
-  })
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 class Judge {
   private readonly fixes: Fixes
   private readonly track: Track
-  private readonly said: ReturnType<typeof saidOf>['is']
+  private readonly all: Said
+  private readonly said: Said['is']
   private readonly isVague: boolean[]
   private readonly jumps: Set<number>
   private readonly breaks: Set<number>
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  constructor(fixes: Fixes, { track, jumps }: Pick<Way, 'track' | 'jumps'>, corrections: Correction[]) {
+  constructor(fixes: Fixes, { track, jumps }: Pick<Way, 'track' | 'jumps'>, said: Said) {
     if (!track) throw new Error('a way without a line has no parts')
     this.fixes = fixes
     this.track = track
-    this.said = saidOf(fixes, corrections).is
+    this.all = said
+    this.said = this.all.is
     this.breaks = new Set(track.after)
-    this.isVague = fixes.line ? fixes.t.map(() => false) : surePlaces(fixes).map((isSure) => !isSure)
+    this.isVague = surePlaces(fixes).map((isSure) => !isSure)
     this.jumps = new Set(jumps)
   }
 
@@ -120,9 +106,10 @@ class Judge {
     const ends = { from, to, steps, places: steps.map((i) => this.stepAt(i)), ids: [from, to] }
     const inside = this.said.slice(from + 1, to)
     const [before, after] = [this.said[from], this.said[to]]
-    if ([before, after, ...inside].includes('straight')) return [{ ...ends, is: 'straight', isSaid: true }]
+    if ([before, after, ...inside].includes('straight'))
+      return [{ ...ends, is: isDrawnOver(this.all, from, to) ? 'gone' : 'straight', isSaid: true }]
     if (before === 'stop' && after === 'stop') return [{ ...ends, is: 'stop', isSaid: true }]
-    if (after === 'gone') return [{ ...ends, is: 'gone', isSaid: true }]
+    if (after === 'gone' && !isInto(this.all, to)) return [{ ...ends, is: 'gone', isSaid: true }]
 
     const took = this.secondsTo(from, to)
     const metres = metresBetween(this.stepAt(step - 1), this.stepAt(step))
@@ -139,6 +126,12 @@ class Judge {
   // Before the line begins, after it ends, and beside a break: `step` is the place of the line it hangs on.
   loose(from: number, to: number, step: number | null, isBefore = false): Piece[] {
     if (to <= from) return []
+    const gap = sureGap(this.all, from, to)
+    if (gap) {
+      const [first, last] = gap
+      const cut = { is: 'break' as const, from: first, to: last, ...this.trace(first, last, []), isSaid: true }
+      return [...this.loose(from, first, step, isBefore), cut, ...this.loose(last, to, step, isBefore)]
+    }
     if (this.said.slice(from, to + 1).some((is) => is === 'break' || is === 'straight'))
       return [{ is: 'break', from, to, ...this.trace(from, to, []), isSaid: true }]
     const vague = this.vagueIn(from - 1, to + 1)
@@ -156,6 +149,19 @@ class Judge {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The clock stood, the signal jumped, or the person took this out. What the phone still said on either side is told too.
   private over(from: number, to: number, steps: [number, number]): Piece[] {
+    const gap = sureGap(this.all, from, to)
+    if (gap) {
+      const [first, last] = gap
+      const cut = {
+        is: 'break' as const,
+        from: first,
+        to: last,
+        steps,
+        ...this.trace(first, last, steps),
+        isSaid: true,
+      }
+      return [...this.loose(from, first, steps[0]), cut, ...this.loose(last, to, steps[1], true)]
+    }
     const paused = this.fixes.after.filter((i) => i > from && i <= to)
     const [first, last] = [paused[0], paused.at(-1)]
     const ends = { steps, places: steps.map((i) => this.stepAt(i)), ids: [from, to] }

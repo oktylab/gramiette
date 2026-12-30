@@ -1,21 +1,31 @@
-// One thing that can be looked at in a saved activity: a line, and what it says at each place.
+import type { Bar } from '@/rules/activity/liveWay'
+
+export interface GraphBar extends Pick<Bar, 'is' | 'kmh'> {
+  /** how much of the way was behind somebody, from 0 to 1 */
+  share: number
+}
+
+// One thing that can be looked at in a saved activity, and what it says at each place.
 export interface GraphLine {
-  key: string
-  name: string
-  values: number[]
-  /** where each value stands, in metres, seconds or weeks */
+  /** where each place of the way stands, in metres or in seconds */
   xs: number[]
-  /** filled down to the ground, as a hill */
-  isFilled?: boolean
-  /** the lowest and the highest value are drawn as if they were at least this far apart */
-  least?: number
-  /** the ground is 0, and not the lowest value */
-  fromZero?: boolean
-  /** a dot at each value: they are single days, and no line between them was measured */
-  hasDots?: boolean
+  /** a hill, as high as what was measured at each place */
+  hill?: Hill
+  /** or the strip it had while it was recorded */
+  bars?: GraphBar[]
   say: (i: number) => string
   /** while no place is chosen */
   sayAll: string
+}
+
+export interface Hill {
+  values: number[]
+  /** the lowest and the highest value are drawn as if they were at least this far apart */
+  least: number
+  /** the ground is 0, and not the lowest value */
+  fromZero: boolean
+  /** the values with the first and the last ink of the line on the map */
+  ends: [number, number]
 }
 
 // More points than px are drawn for nobody.

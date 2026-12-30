@@ -1,5 +1,51 @@
 # Changelog
 
+## 2.0.1
+
+- Editing a route is new, and is one screen with nearly all of it map. Your route is a thin bar of its time. Tap a part,
+  then say what it was: on foot, standing, or remove it. Pull its ends to make it longer or shorter. On the map, drag a dot
+  to move the line, tap a plus to add a dot, and tap a dot to take it away. Each change is there at once, and Undo takes it
+  back. Routes you corrected before stay as they are.
+- The time of a route can be put right too. Tap when a part began or ended and choose another time: the rest of the route
+  moves with it. A plus at each end of the bar adds a part that was never recorded, because you started late or stopped too
+  early. You then draw it on the map. Pace, calories, start, end and day follow.
+- An activity is on foot or by bike, and nothing else. The app still tells which by itself, and you can change it. Walks and
+  runs you have are now on foot. The title still calls it a walk, a run or a ride, by its pace.
+- What an activity burns is worked out anew, for every 100 m by their own speed and slope, with equations from newer
+  studies. A route with walking and running in it is right in both. Old routes show the new number too: slow walks and runs
+  change by a few percent, fast walks and routes with both by up to a quarter more, rides on the flat by about a tenth
+  less, and hilly rides that were taken for a run by about half less. The days behind you, their targets and what you wrote
+  down do not change.
+- Your line lies over everything on the map, so no house or hill hides where you went. Nothing on the map is see-through any
+  more, and its settings are gone.
+- Fine tuning of the map is new: four subjects, a ruler beside each name, and colours to choose from instead of numbers.
+  While you move a ruler it grows, and all the rest of the sheet gets smaller and lets the map through a little.
+- The page of a route is only for looking. A tap on the map no longer starts to edit it, and the pencil and the bin are off
+  the map: kind, edit and delete stand at the end of the card.
+- Under the numbers of a route is one graph with three views: route, speed and height. The line on the map takes the same
+  colours, and your finger on the graph shows the place on the map.
+- A route too short for a pace shows none, not 0:00.
+- Every number of an activity stands under its name, in the same columns: distance, time, burned, pace and climb.
+- The page of Activity shows your last one under the week.
+- The scale of the line is there for the route, the speed and the height, and moves with the card.
+- A very short route is shown from nearer.
+- While the app starts, its logo moves: it whips round, swings, somersaults, drips, and more. There are eleven of them, and
+  chance picks one each time. The bar is gone.
+- Backing up says how far it is from the moment you tap, and the app goes on working meanwhile. Restoring says it too.
+- Import, in Backup and data: activities out of a FitoTrack file, or routes as GPX. All that is in the file is shown like the
+  activities of a day, to take one, some or all of them, and it can be taken back. Each shows the sign of the app it came
+  from. Export has the activities too, each route as a GPX file.
+- A row of an activity is pushed aside from edge to edge, as every other row.
+- The page of the calendar is gone: Today has the same ring for every day, and its week line and a swipe go from one day to
+  the next. Beside the date is one button for what you want to say about the day. Sharing a day as text is gone.
+- The sheet about a day begins with what was unusual, as tiles with a picture each, and shows how the app takes the day
+  until you say otherwise: food whose calories are known is all you ate.
+- A number that you move with the ruler or a button rolls to the next one, each figure on its own wheel, and keeps its width
+  while it does.
+- The names of who made the map stand on one line with the scale, and go after some seconds. They are always under
+  Licences.
+- A change of the target no longer names the same pace twice as its reason.
+
 ## 2.0.0
 
 Portion is called **Gramiette** from now on, with a new icon and a new design. It installs over the old app, and your diary,

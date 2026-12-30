@@ -3,12 +3,12 @@ import { addDays } from '@/domain/days'
 import { recordedBurn, type RecordedDay } from '@/rules/energy/recordedBurn'
 import { TODAY } from '../../plugins/clock'
 
-/** `done(daysAgo, kcal, kind)`: an activity on each of these days */
+/** `done(daysAgo, kcal, over)`: an activity on each of these days, half an hour of it faster than people walk */
 const it = base.extend(
   'done',
   () =>
-    (daysAgo: number[], kcal: number, kind: RecordedDay['kind'] = 'run'): RecordedDay[] =>
-      daysAgo.map((days) => ({ date: addDays(TODAY, -days), kind, kcal })),
+    (daysAgo: number[], kcal: number, over: Partial<RecordedDay> = {}): RecordedDay[] =>
+      daysAgo.map((days) => ({ date: addDays(TODAY, -days), kcal, easyKcal: 0, hardSeconds: 1800, ...over })),
 )
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -27,21 +27,29 @@ describe('recordedBurn, what activities add to a day', () => {
   it('is the mean of four weeks, less what the body saves elsewhere', ({ done }) => {
     // three times a week for five weeks, 12 times in the last four: 12 x 200 x 0.72 / 28 = 61.7
     const runs = done([1, 3, 5, 8, 10, 12, 15, 17, 19, 22, 24, 26, 29, 31, 33], 200)
-    expect(recordedBurn(runs, TODAY)).toEqual({ kcal: 60, walkedKcal: 0, trainingDays: 3, isEnough: true })
+    expect(recordedBurn(runs, TODAY)).toEqual({ kcal: 60, easyKcal: 0, trainingDays: 3, isEnough: true })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('tells walks apart, and counts no training day for them', ({ done }) => {
+  it('tells apart what was no faster than people walk, and counts no training day for it', ({ done }) => {
     // 10 walks of 100 and 4 rides of 400: 1000 and 1600; x 0.72 / 28 = 25.7 and 41.1, together 66.9
-    const walks = done([1, 3, 5, 8, 10, 12, 15, 17, 19, 27], 100, 'walk')
-    const rides = done([2, 9, 16, 23, 30], 400, 'cycle')
+    const walks = done([1, 3, 5, 8, 10, 12, 15, 17, 19, 27], 100, { easyKcal: 100, hardSeconds: 0 })
+    const rides = done([2, 9, 16, 23, 30], 400)
     expect(recordedBurn([...walks, ...rides], TODAY)).toEqual({
       kcal: 70,
-      walkedKcal: 30,
+      easyKcal: 30,
       trainingDays: 1,
       isEnough: true,
     })
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('takes ten minutes of a day for training, and no run for the bus', ({ done }) => {
+    expect(recordedBurn(done([1, 3], 200, { hardSeconds: 599 }), TODAY)).toMatchObject({ trainingDays: 0 })
+    // two of 5 minutes on one day
+    expect(recordedBurn(done([1, 1], 200, { hardSeconds: 300 }), TODAY)).toMatchObject({ trainingDays: 1 })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

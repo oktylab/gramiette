@@ -61,7 +61,7 @@ export function personOf(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What was recorded in place of what was said, as soon as it is enough. A day on the feet has its walks in it already, so
+// What was recorded in place of what was said, as soon as it is enough. A day on the feet has its walking in it already, so
 // only who sits or lies most of the day gets them on top.
 function trainingOf(
   everyday: Everyday,
@@ -70,6 +70,6 @@ function trainingOf(
 ): Pick<Person, 'trainingDays' | 'recordedKcal'> {
   if (!recorded?.isEnough) return { trainingDays }
   const isStill = everyday === 'lying' || everyday === 'sitting'
-  const kcal = isStill ? recorded.kcal : recorded.kcal - recorded.walkedKcal
+  const kcal = isStill ? recorded.kcal : recorded.kcal - recorded.easyKcal
   return { trainingDays: recorded.trainingDays, recordedKcal: kcal }
 }

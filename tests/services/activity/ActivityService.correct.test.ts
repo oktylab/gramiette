@@ -1,6 +1,6 @@
 import { describe, expect } from 'vitest'
 import { activities } from '@/contracts/activities'
-import { it } from './ActivityService.it'
+import { it } from '../../plugins/it/activity'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -26,9 +26,9 @@ describe('correct', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('leaves what it was called as the person said it', async ({ app, walked }) => {
     const params = { id: (await walked()).id }
-    await app.ask(activities.change, { params, body: { kind: 'run' } })
+    await app.ask(activities.change, { params, body: { kind: 'bike' } })
     const body = { corrections: [{ from: 100, to: 200, is: 'stop' as const }] }
-    expect((await app.ask(activities.correct, { params, body })).item.kind).toBe('run')
+    expect((await app.ask(activities.correct, { params, body })).item.kind).toBe('bike')
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

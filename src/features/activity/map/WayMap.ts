@@ -22,8 +22,7 @@ import { firstLook } from './firstLook'
 import { Cover } from './over/Cover'
 import { WayDrawing } from './way/WayDrawing'
 import { WayFinger } from './way/points/WayFinger'
-import { layersOf } from './xray/layersOf'
-import { Xray } from './xray/Xray'
+import { GroundLayer } from './way/ground/GroundLayer'
 import { isElsewhere } from './view/isElsewhere'
 import { showWay } from './view/showWay'
 import { FOLLOWS_PX, LOOKS, MOVE_MS, PANEL_MS } from './WayMap.const'
@@ -47,7 +46,7 @@ export class WayMap {
   private readonly cover: Cover
   private readonly drawing: WayDrawing
   private readonly houses: HouseLayer
-  private readonly layers: ReturnType<typeof layersOf>
+  private readonly ground: GroundLayer
   private readonly areas: AreaMarks
   private readonly finger: WayFinger
   private unfollow: (() => void) | null = null
@@ -62,10 +61,9 @@ export class WayMap {
     setLens(this.canvas, view)
     this.tuning = new Tuning(this.canvas, view)
     this.cover = new Cover(this.canvas)
-    const xray = new Xray(this.canvas)
-    this.drawing = new WayDrawing(this.canvas, xray, view)
-    this.houses = new HouseLayer(this.canvas, xray)
-    this.layers = layersOf(this.canvas, xray, { way: this.drawing.way, houses: this.houses })
+    this.drawing = new WayDrawing(this.canvas, view)
+    this.houses = new HouseLayer(this.canvas)
+    this.ground = new GroundLayer(this.canvas, this.drawing.way)
     this.houses.tune(view.fine)
     this.areas = new AreaMarks(this.canvas, (marks) => {
       this.marks = marks
@@ -199,7 +197,8 @@ export class WayMap {
     if (!is3d) return
     drawFiner(this.canvas, fine.groundSharpness)
     this.houses.theme = theme
-    for (const layer of this.layers(hasHouses)) this.canvas.addLayer(layer, names)
+    const { houses, ground } = this
+    for (const layer of hasHouses ? [houses.shade, houses, ground] : [ground]) this.canvas.addLayer(layer, names)
   }
 
   // One is there now, or gone: what could not be drawn is asked for again, and somebody who waited is brought close.

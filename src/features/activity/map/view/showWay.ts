@@ -4,10 +4,13 @@ import type { Place } from '@/rules/activity/distance'
 import { leanOf, type MapView, pointOf } from '@/features/activity/map/mapView'
 import { boundsOf, placesOf } from '@/features/activity/map/way/lines/wayLines'
 
-// What is looked at closely is at least this many px long, or the map goes nearer, up to the zoom.
-const LEAST_PX = 70
+// What is looked at closely is at least this many px long, or the map goes nearer, up to the zoom. One place is seen anyway.
+const LEAST_PX = 46
 const CLOSEST = 18
 const EDGE = { seen: 22, placed: 44 }
+// With the card pulled up there is little room over it, and the way would shrink to a crumb in that.
+const LOW_ROOM_PX = 300
+const LEAST_ROOM_PX = 110
 
 interface Going {
   duration: number
@@ -29,14 +32,20 @@ export function showWay(canvas: Canvas, view: MapView, { duration, isAsked }: Go
   canvas.setPadding({ ...covered, left: 0 })
   const north = { pitch: leanOf(view), bearing: 0 }
   const maxZoom = focus ? CLOSEST : MAP_ZOOM.closest
-  canvas.fitBounds(bounds, { ...north, padding: EDGE.placed, maxZoom, duration })
+  const room = canvas.getContainer().clientHeight - covered.top - covered.bottom
+  // in a crack nothing fits, and the map would fly away to show half the country
+  if (room < LEAST_ROOM_PX) return true
+  const padding = room < LOW_ROOM_PX ? EDGE.seen : EDGE.placed
+  canvas.fitBounds(bounds, { ...north, padding, maxZoom, duration })
   return true
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // All that is looked at stands free on the map, and large enough: then the map stays where a finger left it.
-function isSeen(canvas: Canvas, { focus, covered }: Pick<MapView, 'focus' | 'covered'>): boolean {
+function isSeen(canvas: Canvas, view: MapView): boolean {
+  const { focus, covered } = view
+  if (Math.abs(canvas.getPitch() - leanOf(view)) > 1) return false
   const { clientWidth, clientHeight } = canvas.getCanvas()
   const dots = (focus ?? []).map((place) => canvas.project(pointOf(place)))
   const [xs, ys] = [dots.map(({ x }) => x), dots.map(({ y }) => y)]
@@ -46,7 +55,8 @@ function isSeen(canvas: Canvas, { focus, covered }: Pick<MapView, 'focus' | 'cov
     east < clientWidth - covered.right - EDGE.seen &&
     north > covered.top &&
     south < clientHeight - covered.bottom - EDGE.seen
-  return isFree && (Math.max(east - west, south - north) >= LEAST_PX || canvas.getZoom() >= CLOSEST - 0.5)
+  const isLarge = dots.length < 2 || Math.max(east - west, south - north) >= LEAST_PX
+  return isFree && (isLarge || canvas.getZoom() >= CLOSEST - 0.5)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

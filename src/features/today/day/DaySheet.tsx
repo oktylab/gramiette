@@ -1,23 +1,26 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Chips, Info, NoteField, Segmented, Sheet } from '@/components/ui'
+import { Info, NoteField, Segmented, Sheet } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
 import { type DayInput, days } from '@/contracts/days'
-import { DAY_STATUSES, DAY_TAGS, type DayInfo, type DayTag } from '@/domain/dayInfo'
+import type { DiaryDay } from '@/contracts/diary'
+import { DAY_STATUSES, DAY_TAGS, type DayTag } from '@/domain/dayInfo'
 import { filled } from '@/domain/typedText'
 import { ask } from '@/page/api/ask'
 import { useAtOnce } from '@/page/api/useAtOnce'
 import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
+import { countsAs } from '@/rules/days/countsAs'
+import { DayTags } from './DayTags'
 
 interface DaySheetProps {
-  date: string
-  info: DayInfo
+  day: DiaryDay
   onClose: () => void
 }
 
-export function DaySheet({ date, info, onClose }: DaySheetProps): ReactElement {
+export function DaySheet({ day, onClose }: DaySheetProps): ReactElement {
   const { t, user } = useApp()
+  const { date, day: info } = day
   const change = useChange()
   const [{ status, tags: chosen }, tap] = useAtOnce({ status: info.status, tags: info.tags })
   const save = (body: DayInput): Promise<boolean> =>
@@ -35,27 +38,21 @@ export function DaySheet({ date, info, onClose }: DaySheetProps): ReactElement {
   }
   return (
     <Sheet open onClose={close} title={t('today.menu.day')}>
-      <div className="lbl">{t('today.day.logged')}</div>
-      <Segmented
-        value={status}
-        label={t('today.day.logged')}
-        onChange={(next) => tap({ status: next, tags: chosen }, 'status', () => save({ status: next }))}
-        options={DAY_STATUSES.map((value) => ({ value, label: t(`today.day.${value}`) }))}
-      />
-      <div className="lbl !mt-6 !flex items-center gap-2">
+      <div className="day-ask">
         {t('today.day.different')}
         <Info title={t('today.day.different')} wiki="water-weight" more={t('today.day.wiki')}>
           {t('today.day.different.info')}
         </Info>
       </div>
-      <Chips
-        wrap
-        value={chosen}
-        label={t('today.day.different')}
-        onChange={toggle}
-        options={tags.map((value) => ({ value, label: t(`today.tag.${value}`) }))}
+      <DayTags label={t('today.day.different')} tags={tags} chosen={chosen} onToggle={toggle} />
+      <div className="day-ask">{t('today.day.logged')}</div>
+      <Segmented
+        value={countsAs({ status }, day.totals)}
+        label={t('today.day.logged')}
+        onChange={(next) => tap({ status: next, tags: chosen }, 'status', () => save({ status: next }))}
+        options={DAY_STATUSES.map((value) => ({ value, label: t(`today.day.${value}`) }))}
       />
-      <div className="mt-6">
+      <div className="day-words">
         <NoteField label={t('today.note')} maxLength={LETTERS.dayNote} value={note} onChange={setNote} />
       </div>
     </Sheet>

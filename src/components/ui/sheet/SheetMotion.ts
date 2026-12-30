@@ -10,7 +10,7 @@ const LEAVING_MS = 300
 const STILL_OPEN_MS = 80
 // These are moved with a finger themselves. A sheet that has one is moved by its head alone, so that a finger that slips
 // on it, or misses it, changes nothing else.
-const OWN_DRAG = '.ruler, .fine-names, input[type=range]'
+const OWN_DRAG = '.ruler, input[type=range]'
 
 const slide = (at: number): { transform: string } => ({ transform: `translateY(${at}px)` })
 

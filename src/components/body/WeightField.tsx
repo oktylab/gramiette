@@ -20,6 +20,7 @@ export function WeightField({ label, kg, look, onChange }: WeightFieldProps): Re
   return (
     <NumberField
       look={look}
+      decimals={1}
       label={label}
       unit={isImperial ? 'lb' : 'kg'}
       value={kg === null ? null : shown(kg)}

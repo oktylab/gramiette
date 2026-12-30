@@ -6,7 +6,7 @@ import { outline } from '@/rules/activity/outline'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The ways somebody recorded with 1.1, which had kinds that are gone and kept no drawing of the way.
+// The ways somebody recorded with an earlier version, with the figures that are worked out from their line today.
 export class OlderActivityService extends Service {
   private readonly older = this.scope.use(OlderActivityRepository)
 
@@ -16,9 +16,10 @@ export class OlderActivityService extends Service {
   async convert(): Promise<void> {
     await this.transaction(async (tx) => {
       for (const { id, track } of await tx.older.ways()) {
-        const { bySlope } = measureTrack(track)
-        await tx.older.take(id, { kind: kindOf(track) ?? 'walk', outline: outline(track), bySlope })
+        const row = { kind: kindOf(track) ?? 'foot', outline: outline(track) }
+        await tx.older.take(id, row, measureTrack(track).stretches)
       }
+      for (const { id, track } of await tx.older.unmeasured()) await tx.older.measure(id, measureTrack(track).stretches)
     })
   }
 }

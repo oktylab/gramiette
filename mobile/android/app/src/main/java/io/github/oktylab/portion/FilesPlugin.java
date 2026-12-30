@@ -18,26 +18,47 @@ import java.io.OutputStream;
  * Hands something to Android's share sheet, from where the person sends or stores it
  * (src/page/native/saveFile.ts, shareText.ts).
  *
- *   save({ name, mime, data })   a file, its bytes as base64
- *   text({ title, text })        plain text
+ *   begin()                 a new file, first in the app's own cache
+ *   append({ data })        a piece of it, base64
+ *   save({ name, mime })    shares the file those pieces made
+ *   text({ title, text })   plain text
  *
- * Both answer { shared: true } once the sheet is open.
+ * The last two answer { shared: true } once the sheet is open.
  */
 @CapacitorPlugin(name = "Files")
 public class FilesPlugin extends Plugin {
 
     private static final String NAMELESS = "gramiette-export";
 
+    private File draft() {
+        return new File(getContext().getCacheDir(), "export.part");
+    }
+
+    @PluginMethod
+    public void begin(PluginCall call) {
+        try {
+            new FileOutputStream(draft()).close();
+            call.resolve();
+        } catch (IOException e) {
+            call.reject("The file could not be saved", "failed", e);
+        }
+    }
+
+    @PluginMethod
+    public void append(PluginCall call) {
+        try (OutputStream out = new FileOutputStream(draft(), true)) {
+            out.write(Base64.decode(call.getString("data", ""), Base64.DEFAULT));
+            call.resolve();
+        } catch (IOException | RuntimeException e) {
+            call.reject("The file could not be saved", "failed", e);
+        }
+    }
+
     @PluginMethod
     public void save(PluginCall call) {
-        String data = call.getString("data");
-        if (data == null) {
-            call.reject("no data", "invalid");
-            return;
-        }
         String name = fileName(call.getString("name", ""));
         try {
-            Uri file = keepOnly(name, Base64.decode(data, Base64.DEFAULT));
+            Uri file = keepOnly(name);
             open(new ShareCompat.IntentBuilder(getActivity())
                 .setType(call.getString("mime", "application/octet-stream"))
                 .setStream(file)
@@ -74,17 +95,15 @@ public class FilesPlugin extends Plugin {
         getActivity().startActivity(sheet.createChooserIntent());
     }
 
-    /** Puts the file where other apps may read it (res/xml/file_paths.xml). The one shared before it goes. */
-    private Uri keepOnly(String name, byte[] bytes) throws IOException {
+    /** Puts the finished file where other apps may read it (res/xml/file_paths.xml). The one shared before it goes. */
+    private Uri keepOnly(String name) throws IOException {
         File folder = new File(getContext().getCacheDir(), "exports");
         folder.mkdirs();
         File[] earlier = folder.listFiles();
         if (earlier == null) throw new IOException("no folder for exports");
         for (File file : earlier) file.delete();
         File file = new File(folder, name);
-        try (OutputStream out = new FileOutputStream(file)) {
-            out.write(bytes);
-        }
+        if (!draft().renameTo(file)) throw new IOException("nothing to export");
         return FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", file);
     }
 

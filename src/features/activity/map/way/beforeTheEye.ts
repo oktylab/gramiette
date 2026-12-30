@@ -3,7 +3,6 @@ import type { Place } from '@/rules/activity/distance'
 
 // px of the whole world at zoom 0
 const WORLD = 512
-const AROUND_M = 40_075_016
 const DEGREE = Math.PI / 180
 // Nearer to the eye than this share of the way to the middle, a place is beside the camera or behind it.
 const NEAREST = 0.1
@@ -22,6 +21,3 @@ export function beforeTheEye(map: Canvas): (place: Place) => boolean {
     return far + ahead * Math.sin(pitch) > far * NEAREST
   }
 }
-
-export const metresPerPx = (map: Canvas, { lat }: Place): number =>
-  (AROUND_M * Math.cos(lat * DEGREE)) / (WORLD * 2 ** map.getZoom())

@@ -46,8 +46,22 @@ export function verdictReason(energy: ReadyEnergy, t: T, fmt: Fmt, user: Pick<Us
       return now && onTrackReason(energy, now, t, fmt)
     case 'eatLess':
     case 'eatMore':
-      return now && t('progress.verdict.change.why', { rate: now, plan: pacePlanned(energy.rate.wanted, t, fmt) })
+      return now && changeReason(energy.rate, t, fmt)
   }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Two paces that would read the same are written with one more figure: otherwise nothing seems to ask for a change.
+function changeReason({ trendKgPerWeek, wanted }: ReadyEnergy['rate'], t: T, fmt: Fmt): string {
+  const written = [trendKgPerWeek ?? 0, wanted].map((kg) => fmt.weight(Math.abs(kg)))
+  const isClose = written[0] === written[1]
+  const weight = (kg: number): string => `${fmt.num(fmt.weightValue(kg), 2)} ${fmt.weightUnit}`
+  const as = isClose ? { ...fmt, weight } : fmt
+  return t('progress.verdict.change.why', {
+    rate: paceNow(trendKgPerWeek, t, as) ?? '',
+    plan: pacePlanned(wanted, t, as),
+  })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

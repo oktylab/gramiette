@@ -1,4 +1,4 @@
-import { and, desc, isNotNull, isNull } from 'drizzle-orm'
+import { and, asc, desc, isNotNull, isNull } from 'drizzle-orm'
 import { Repository } from '@/core/Repository'
 import {
   activities,
@@ -22,6 +22,19 @@ export class ActivityRepository extends Repository {
     const inDays = and(daysOf(userId, activities, days.from, days.to), isNotNull(finishedAt))
     const rows = await this.db.select(activityLine).from(activities).where(inDays).orderBy(desc(date), desc(startedAt))
     return rows.filter(isDone)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Of all that are finished, the oldest first.
+  async times(userId: string): Promise<Pick<DoneRow, 'id' | 'startedAt' | 'finishedAt'>[]> {
+    const { id, startedAt, finishedAt } = activities
+    const rows = await this.db
+      .select({ id, startedAt, finishedAt })
+      .from(activities)
+      .where(and(rowsOf(userId, activities), isNotNull(finishedAt)))
+      .orderBy(asc(startedAt))
+    return rows.flatMap((row) => (row.finishedAt ? [{ ...row, finishedAt: row.finishedAt }] : []))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

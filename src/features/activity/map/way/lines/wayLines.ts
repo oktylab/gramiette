@@ -20,19 +20,31 @@ export interface WayLine {
 const MOST_PLACES = 1500
 const LEAST_APART_M = 3
 // The ground under a line is asked for at least this often.
-export const FILLED_M = 12
+const FILLED_M = 12
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The parts of a way in two voices: the stretch that is marked, and what lies outside of it. Without a stretch all is marked.
-export function wayLines(parts: Part[], marked: Stretch | null): { quiet: WayLine[]; ink: WayLine[] } {
+// `without`: what of it is just being put somewhere else.
+export function wayLines(
+  parts: Part[],
+  marked: Stretch | null,
+  without: Stretch | null = null,
+): { quiet: WayLine[]; ink: WayLine[] } {
   if (!marked) return { quiet: [], ink: thinned(parts) }
-  const { from, to } = marked
-  const isIn = (part: Part): boolean => part.from >= from && part.to <= to
-  const ink = parts
-    .filter((part) => part.from < to && part.to > from)
-    .map((part) => (isIn(part) ? part : cut(part, marked)))
-  return { quiet: thinned(parts.filter((part) => !isIn(part))), ink: thinned(ink) }
+  const loud = without
+    ? [
+        { from: marked.from, to: without.from },
+        { from: without.to, to: marked.to },
+      ]
+    : [marked]
+  const isWhole = (part: Part): boolean => loud.some(({ from, to }) => part.from >= from && part.to <= to)
+  const ink = loud.flatMap(({ from, to }) =>
+    parts
+      .filter((part) => part.from < to && part.to > from)
+      .map((part) => (part.from >= from && part.to <= to ? part : cut(part, { from, to }))),
+  )
+  return { quiet: thinned(parts.filter((part) => !isWhole(part))), ink: thinned(ink) }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

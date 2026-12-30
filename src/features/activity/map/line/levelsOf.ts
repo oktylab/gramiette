@@ -7,6 +7,8 @@ export interface Levels {
   /** km/h or metres above the sea at the faintest and at the fullest ink */
   low: number
   high: number
+  /** the values that have the first and the last ink */
+  ends: [number, number]
 }
 
 // Ground that is flatter than this stays one ink, and so does somebody who always goes the same.
@@ -26,5 +28,5 @@ export function levelsOf({ track, at }: ShownWay, shows: 'speed' | 'height'): Le
   const middle = (low + high) / 2
   const wide = Math.max(high - low, LEAST[shows])
   const levels = new Map(at.map((id, i) => [id, clamp(0.5 + ((values[i] ?? 0) - middle) / wide, 0, 1)]))
-  return { levels, low, high: sorted.at(-1) ?? high }
+  return { levels, low, high: sorted.at(-1) ?? high, ends: [middle - wide / 2, middle + wide / 2] }
 }

@@ -1,11 +1,13 @@
 import { z } from 'zod'
-import { ACTIVITY_LIMITS, SLOPES, TRACK } from '@/config/activity'
+import { ACTIVITY_LIMITS, TRACK } from '@/config/activity'
+import { IMPORT_APPS } from '@/config/importApps'
 import { endpoint } from '@/core/endpoint'
 import { ACTIVITY_KINDS } from '@/domain/activity'
 import { Corrections, Fixes, Seconds, Track } from './activityTrack'
 import { ById, CalendarDay, DayRange, Done } from './common'
 
 const Kind = z.enum(ACTIVITY_KINDS)
+const FromApp = z.enum(IMPORT_APPS)
 const Share = z.number().min(0).max(1)
 
 // The one that goes on: a clock. What it comes to follows from the places the phone keeps, once it is finished.
@@ -33,9 +35,10 @@ export const ActivityLine = z.object({
   /** null when the phone never knew the height */
   climbM: z.number().min(0).max(ACTIVITY_LIMITS.climbM).nullable(),
   outline: z.array(z.tuple([Share, Share])).max(TRACK.outlinePoints),
-  bySlope: z.array(z.number().min(0)).max((2 * SLOPES.most) / SLOPES.step + 1),
   /** above rest; null as long as no weight is known */
   kcal: z.number().nullable(),
+  /** which app it was brought from; null for one of its own */
+  fromApp: FromApp.nullable().default(null),
 })
 export type ActivityLine = z.infer<typeof ActivityLine>
 
@@ -44,6 +47,9 @@ export const Activity = ActivityLine.extend({
   track: Track,
   fixes: Fixes.nullable().default(null),
   corrections: Corrections.default([]),
+  /** seconds the person moved the start and the end by, against the clock of the phone */
+  startMoved: z.number().int().default(0),
+  endMoved: z.number().int().default(0),
 })
 export type Activity = z.infer<typeof Activity>
 
@@ -63,6 +69,22 @@ export type ActivityFinish = z.infer<typeof ActivityFinish>
 const ActivityReopen = z.object({ seconds: Seconds.int(), at: z.iso.datetime() })
 export type ActivityReopen = z.infer<typeof ActivityReopen>
 
+// Out of a file of another app: only its places, and what it was called there.
+const ActivityFromFile = z.object({
+  id: z.guid(),
+  date: CalendarDay,
+  startedAt: z.iso.datetime(),
+  finishedAt: z.iso.datetime(),
+  /** null where the file does not say: then its speed tells */
+  kind: Kind.nullable(),
+  fromApp: FromApp,
+  fixes: Fixes,
+})
+export type ActivityFromFile = z.infer<typeof ActivityFromFile>
+
+const ActivityTime = z.object({ id: z.guid(), startedAt: z.iso.datetime(), finishedAt: z.iso.datetime() })
+export type ActivityTime = z.infer<typeof ActivityTime>
+
 const ActivityId = ById('activity')
 const Going = z.object({ item: GoingActivity })
 
@@ -81,6 +103,21 @@ export const activities = {
     path: '/api/v1/activities/going',
     answer: z.object({ item: GoingActivity.nullable() }),
     errors: [],
+  }),
+  /** when each of those that are finished was, whatever the day, the oldest first */
+  times: endpoint({
+    method: 'GET',
+    path: '/api/v1/activities/times',
+    answer: z.object({ items: z.array(ActivityTime) }),
+    errors: [],
+  }),
+  /** not added when it is there already, or when nobody moved in it */
+  takeIn: endpoint({
+    method: 'POST',
+    path: '/api/v1/activities/import',
+    body: ActivityFromFile,
+    answer: z.object({ isAdded: z.boolean() }),
+    errors: ['invalid_json', 'invalid_input'],
   }),
   /** one that was finished */
   get: endpoint({

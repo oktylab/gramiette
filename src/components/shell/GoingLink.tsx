@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import type { ReactElement } from 'react'
+import { LOOKS } from '@/components/activity/motion/MotionMark.const'
 import { MotionMark } from '@/components/activity/motion/MotionMark'
 import { useMotion } from '@/components/activity/motion/useMotion'
 import { Icon } from '@/components/ui'
@@ -15,7 +16,7 @@ export function GoingLink({ item }: { item: GoingActivity }): ReactElement {
   return (
     <Link href="/activity" replace className="going">
       <MotionMark motion={motion} />
-      <span className="truncate">{t(`act.live.${motion}`)}</span>
+      <span className="truncate">{t(LOOKS[motion].name)}</span>
       <Icon name="chevronRight" />
     </Link>
   )

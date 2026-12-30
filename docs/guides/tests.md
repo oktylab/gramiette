@@ -4,8 +4,8 @@
 
 **Source:** `tooling/vitest.config.ts`, `tests/plugins/conventions/setup.ts`.
 
-`npm test` runs everything, after the checks of the code's own rules (`npm run conventions`), which stop it before its
-first test. `npm test tests/services/diary/EntryService.test.ts` runs one file, a folder in its place runs that folder,
+`npm test` runs everything, the checks of the code's own rules (`npm run conventions`) with it. Nothing stops it: what the
+rules found stands at the end, after every test that failed. `npm test tests/services/diary/EntryService.test.ts` runs one file, a folder in its place runs that folder,
 and both go without those checks. `npx vitest related src/rules/meals/water.ts --run --config tooling/vitest.config.ts`
 runs what a file you changed can break.
 No test opens a browser. How a screen looks is seen in pictures: `tooling/look/shots.mjs` takes them, and with `--check`
@@ -22,7 +22,7 @@ is often one more row of a table. There are three kinds, and the folder says whi
 | Kind | Folders of `tests/` | How | Copy from |
 | --- | --- | --- | --- |
 | the app | `services` | take `app`, then `ask` an endpoint, or its `refusal` | `tests/services/days/DayService.test.ts` |
-| one function | `rules`, `domain`, `config`, `core`, `i18n`, `features`, `components`, `page`, `app`, `tests/entrypoints/api/` | call it with values, a table of cases with `it.each` | `tests/rules/nutrients/energyLooksInconsistent.test.ts` |
+| one function | `rules`, `domain`, `config`, `core`, `i18n`, `features`, `components`, `page`, `app`, `tests/entrypoints/api/`, `tests/entrypoints/mark/` | call it with values, a table of cases with `it.each` | `tests/rules/nutrients/energyLooksInconsistent.test.ts` |
 | the boundary | `clients`, `models`, `tooling`, `tests/page/native/`, `tests/entrypoints/worker/` | a recorded answer, a stand-in of the phone, an older phone's data | `tests/page/native/nativeScan.test.ts` |
 
 A test file is laid out like this, and holds nothing else: imports and types, what its tests ask for by name, and one

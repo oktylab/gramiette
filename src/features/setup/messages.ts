@@ -8,6 +8,7 @@ export const setup = {
   'setup.finish': ['Open my diary', 'Ouvrir mon journal'],
   'setup.save': ['Use these targets', 'Utiliser ces objectifs'],
   'setup.backup': ['I have a backup', "J'ai une sauvegarde"],
+  'setup.restoring': ['Restoring', 'Restauration en cours'],
   'setup.restored': ['Backup restored', 'Sauvegarde restaurée'],
   'setup.backup.error': ['That file is not a backup.', "Ce fichier n'est pas une sauvegarde."],
 

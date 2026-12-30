@@ -14,7 +14,7 @@ const BESIDE = {
 }
 // What a branch of PGlite imports that no worker takes. Any other module of Node is an error of the build.
 const OF_NODE = ['fs', 'fs/promises', 'path', 'module', 'url', 'crypto']
-export const WORKER_FILES = [...Object.keys(BESIDE), 'worker.js']
+export const WORKER_FILES = [...Object.keys(BESIDE), 'worker.js', 'mark.js']
 
 // PGlite's store for folders is only for Node. It is loaded on demand there, but in one file its imports move to the
 // top, where a browser refuses the whole worker.
@@ -48,9 +48,23 @@ export async function bundleWorker(folder) {
   })
   const refused = nodeImports(metafile)
   if (refused.length) throw new Error(`a browser cannot start this worker:\n  ${refused.join('\n  ')}`)
+  await bundleMark(folder)
   await Promise.all(
     Object.entries(BESIDE).map(([name, theirs]) => copyFile(path.join(PGLITE, theirs), path.join(folder, name))),
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// What moves on the first screen, before anything else is there: small, and an old kind of worker, which starts sooner.
+function bundleMark(folder) {
+  return build({
+    entryPoints: [path.join(ROOT, 'src/entrypoints/mark/mark.ts')],
+    outfile: path.join(folder, 'mark.js'),
+    tsconfig: path.join(ROOT, 'tsconfig.json'),
+    ...{ platform: 'browser', format: 'iife', target: 'chrome117' },
+    ...{ bundle: true, minify: true, legalComments: 'none', logLevel: 'info' },
+  })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

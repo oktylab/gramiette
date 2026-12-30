@@ -9,7 +9,7 @@ interface Look {
   project: (place: Place) => { x: number; y: number } | null
 }
 
-// The ground the phone may have been on, on a flat map. On hills and houses `WayLayer` wraps it.
+// The ground the phone may have been on, on a flat map. On hills and houses `GroundLayer` wraps it.
 export function drawGround(pen: CanvasRenderingContext2D, grounds: Ground[], look: Look): void {
   const { ink, much, project } = look
   pen.save()

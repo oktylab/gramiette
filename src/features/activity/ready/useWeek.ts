@@ -1,13 +1,13 @@
-import { useWay } from '@/components/activity'
+import { durationText, useWay } from '@/components/activity'
 import type { ActivityLine } from '@/contracts/activities'
 import { sum } from '@/domain/numbers'
-import type { Fact } from '@/features/activity/card/Figures'
+import type { Fact } from '@/features/activity/card/Facts'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 
 interface Week {
-  metres: number
-  seconds: number
+  /** how many there were */
+  about: string
   facts: Fact[]
 }
 
@@ -18,13 +18,19 @@ export function useWeek(list: ActivityLine[]): Week {
   const from = fmt.weekOf(localISO())
   const items = list.filter(({ date }) => date >= from)
   const all = (of: (item: ActivityLine) => number | null): number => sum(items.map((item) => of(item) ?? 0))
+  const burned = fmt.energyNum(all(({ kcal }) => kcal))
   return {
-    metres: all(({ distanceM }) => distanceM),
-    seconds: all(({ seconds }) => seconds),
+    about: `${fmt.num(items.length, 0)} ${t(items.length === 1 ? 'act.count.one' : 'act.count')}`,
     facts: [
-      { name: fmt.energyUnit, value: fmt.energyNum(all(({ kcal }) => kcal)) },
-      { name: t(items.length === 1 ? 'act.count.one' : 'act.count'), value: fmt.num(items.length, 0) },
-      { name: t('act.climbed'), value: way.height(all(({ climbM }) => climbM)) },
+      { name: t('act.fact.far'), ...way.far(all(({ distanceM }) => distanceM)) },
+      {
+        name: t('act.fact.time'),
+        value: durationText(
+          all(({ seconds }) => seconds),
+          t,
+        ),
+      },
+      { name: t('act.fact.burned'), value: burned, unit: fmt.energyUnit },
     ],
   }
 }

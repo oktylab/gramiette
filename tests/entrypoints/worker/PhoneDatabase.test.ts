@@ -29,7 +29,7 @@ const it = base
     const { db, close } = await database.open()
     await scopeOn(db).use(ProfileService).get()
     await db.update(profiles).set({ displayName: name })
-    const backup = await database.backup()
+    const backup = await database.backup(() => undefined)
     await close()
     return { phone, backup }
   })

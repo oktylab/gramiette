@@ -1,5 +1,6 @@
 import { activities } from '@/contracts/activities'
 import { DONE } from '@/contracts/common'
+import { ActivityFileService } from '@/services/activity/ActivityFileService'
 import { ActivityService } from '@/services/activity/ActivityService'
 import { routes } from './routes'
 
@@ -10,6 +11,14 @@ export default routes(activities, {
 
   going: async ({ scope, user }) => ({
     item: await scope.use(ActivityService).going(user.id),
+  }),
+
+  times: async ({ scope, user }) => ({
+    items: await scope.use(ActivityFileService).times(user.id),
+  }),
+
+  takeIn: async ({ scope, user, body }) => ({
+    isAdded: await scope.use(ActivityFileService).takeIn(user.id, body),
   }),
 
   get: async ({ scope, user, params }) => ({

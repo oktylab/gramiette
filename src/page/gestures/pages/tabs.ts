@@ -6,7 +6,6 @@ const TASKS = ['/scan', '/contribute', '/recipes/new', '/welcome']
 
 // Screens without a tab of their own, by the tab they are opened from.
 const OPENED_FROM: [string, string][] = [
-  ['/calendar', '/'],
   ['/add', '/'],
   ['/scan', '/'],
   ['/library', '/you'],

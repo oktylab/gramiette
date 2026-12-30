@@ -18,6 +18,7 @@ interface Option<T> {
 
 interface SelectRowProps<T> {
   title: ReactNode
+  icon?: string
   /** what is chosen here, said in the sheet */
   about?: string | null | undefined
   value: T
@@ -32,6 +33,7 @@ interface SelectRowProps<T> {
 
 export function SelectRow<T extends string | number>({
   title,
+  icon,
   about,
   value,
   options,
@@ -64,7 +66,7 @@ export function SelectRow<T extends string | number>({
   }
   return (
     <>
-      <Row title={title} value={now} chevron onClick={open} />
+      <Row {...(icon && { icon })} title={title} value={now} chevron onClick={open} />
       <Sheet open={isOpen} onClose={() => setIsOpen(false)} title={sheetTitle} full={hasSearch}>
         {about && <p className="mb-4 text-label-2">{about}</p>}
         {hasSearch && <SearchField still value={query} onChange={setQuery} placeholder={searchPlaceholder} />}

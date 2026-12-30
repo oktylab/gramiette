@@ -36,8 +36,8 @@ export function paintWay(map: Canvas, drawn: Drawn, { lines, along, isBefore }: 
     all
       .filter(({ is }) => is === 'unsure')
       .flatMap((line) => line.pieces.map((dots) => ({ dots, color: isQuiet ? ink.wayQuiet : colorIn(line, levels) })))
-  // a point that is moved lies on its line
-  const aside = drawn.handles ? 0 : (way.width + 1) / 2
+  // a dot that is pulled lies on its line
+  const aside = drawn.isEdited ? 0 : (way.width + 1) / 2
   const beside = (all: ScreenLine[]): ScreenLine[] =>
     all.map(({ is, pieces }) => ({ is, pieces: pieces.map((piece) => toTheRight(piece, aside)) }))
   return {

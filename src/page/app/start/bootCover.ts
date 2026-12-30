@@ -1,0 +1,42 @@
+const LEAVES_IN_MS = 220
+
+const screen = (): HTMLElement | null => document.getElementById('boot')
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Takes the boot screen away once the first real one can draw.
+class BootCover {
+  private done = 0
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // While the app unpacks its tables the screen stays, past the usual limit.
+  get isHeld(): boolean {
+    return screen()?.dataset.hold !== undefined
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // From 0 to 1, for those who hear the screen. It never goes back.
+  show(done: number): void {
+    const boot = screen()
+    if (!boot || boot.dataset.leaving) return
+    this.done = Math.max(this.done, Math.min(1, done))
+    boot.dataset.hold = '1'
+    boot.setAttribute('aria-valuenow', String(Math.round(this.done * 100)))
+  }
+
+  readonly leave = (): void => {
+    const boot = screen()
+    if (!boot || boot.dataset.leaving) return
+    this.show(1)
+    boot.dataset.leaving = '1'
+    boot.classList.add('out')
+    setTimeout(() => {
+      boot.dispatchEvent(new Event('gone'))
+      boot.remove()
+    }, LEAVES_IN_MS)
+  }
+}
+
+export const bootCover = new BootCover()

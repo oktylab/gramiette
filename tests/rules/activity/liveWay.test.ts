@@ -27,7 +27,7 @@ describe('liveWay, what the card says while somebody goes', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('knows the walk, its speed and the time', ({ walk, live }) => {
     const card = live(walk(301), 300)
-    expect(card).toMatchObject({ motion: 'walk', seconds: 300 })
+    expect(card).toMatchObject({ motion: 'foot', seconds: 300 })
     // 1.4 m/s
     expect(card.kmh).toBeCloseTo(5.04, 1)
     // the last step is counted once it is long enough

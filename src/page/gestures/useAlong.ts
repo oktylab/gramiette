@@ -18,8 +18,9 @@ interface Held {
   isAlong: boolean
 }
 
-// A graph is read by a finger that goes along it, or taps it. One that goes up or down only scrolls past.
-export function useAlong(read: Handler): Along {
+// A graph is read by a finger that goes along it, or taps it. One that goes up or down only scrolls past. `done`: the finger
+// that went along it let go.
+export function useAlong(read: Handler, done?: () => void): Along {
   const held = useRef<Held | null>(null)
 
   function begin(event: PointerEvent<HTMLElement>): void {
@@ -44,10 +45,12 @@ export function useAlong(read: Handler): Along {
       else held.current = null
     },
     onPointerUp: (event) => {
-      if (held.current && !held.current.isAlong) read(event)
+      if (held.current?.isAlong) done?.()
+      else if (held.current) read(event)
       held.current = null
     },
     onPointerCancel: () => {
+      if (held.current?.isAlong) done?.()
       held.current = null
     },
   }

@@ -1,5 +1,3 @@
-import type { ActivityKind } from '@/domain/activity'
-
 export const ACTIVITY_LIMITS = {
   /** a week: a forgotten clock and no activity */
   seconds: 7 * 86_400,
@@ -72,20 +70,29 @@ export const PARTS = {
   sameStop: { metres: 20, seconds: 30 },
 }
 
-// km/h: a faster step is a jump of the signal, or somebody was driven.
-export const FASTEST_KMH: Record<ActivityKind, number> = { walk: 15, run: 40, cycle: 110 }
+// A part that the phone never recorded, as it is added: how long it is at first, and by how many places it can be shaped. Ours.
+export const ADDED = { seconds: 300, places: 30 }
 
-// How the app tells what somebody does, from how fast they go most of the time. The speeds are km/h.
-export const KIND_BY_SPEED = {
+// km/h: a faster step is a jump of the signal, or somebody was driven. `slow` is for who never got faster than people walk:
+// the wandering of the signal is as large for them, and easier to see.
+export const FASTEST_KMH = { slow: 15, foot: 40, bike: 110 }
+
+// How the app tells what somebody does, from how fast they go. The speeds are km/h.
+export const BY_SPEED = {
   /** seconds on the move that are read together: long enough for the signal, short enough for a red light */
   over: 60,
-  /** where people begin to run by themselves, about 2 m/s; rotstein2005 */
-  runsFrom: 7.2,
+  /** where people no longer walk by themselves, about 2 m/s; rotstein2005 */
+  walksBelow: 7.2,
+  /** ours: how many of the minutes are quicker than those that tell how fast somebody gets: one alone may be a jump */
+  quickest: 0.1,
   /** ours: between runners, 10 with a spread of 1.3, and riders in a town, 17 with a spread of 3.2 */
   ridesFrom: 13,
+  /** ours: nobody on foot is this fast in their quickest minutes, but a rider is who took most of them to get up a hill */
+  outruns: 22,
   /** ours: nobody keeps this up by themselves for a minute on the level, so they are driven */
   drivenFrom: 45,
 }
 
-// The metres of a way are kept by slope, in steps of so many percent up to the steepest that was measured in a laboratory.
-export const SLOPES = { step: 5, most: 45 }
+// Metres of a way that are read together for their speed and their slope: over one step the noise of both is larger than they
+// are. Ours.
+export const STRETCH_M = 100

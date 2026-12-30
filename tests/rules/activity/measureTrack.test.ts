@@ -30,7 +30,33 @@ describe('measureTrack, the way and its time', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each([0, 1])('is nothing with %i places', (places) => {
-    expect(measureTrack(trackOfPlaces({ places }))).toMatchObject({ metres: 0, seconds: 0, bySlope: [] })
+    expect(measureTrack(trackOfPlaces({ places }))).toMatchObject({ metres: 0, seconds: 0, stretches: [] })
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('measureTrack, the speed of every hundred metres', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('tells a run in a walk', () => {
+    // 10 m in 7 s, and then in 3
+    const { stretches } = measureTrack(trackOfPlaces({ places: 21, took: (i) => (i > 10 ? 3 : 7) }))
+    expect(stretches).toEqual([
+      [100, 70, 0],
+      [100, 30, 0],
+    ])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('begins anew after a break, and takes no hill from it', () => {
+    // 60 m, a break in which somebody got 50 m higher, and 60 m more
+    const track = trackOfPlaces({ places: 14, after: [7], height: (i) => (i < 7 ? 0 : 50) })
+    expect(measureTrack(track).stretches).toEqual([
+      [60, 30, 0],
+      [60, 30, 0],
+    ])
   })
 })
 
@@ -39,13 +65,16 @@ describe('measureTrack, the way and its time', () => {
 describe('measureTrack, up and down', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('shares the metres out by slope', () => {
+  it('tells the rise of every hundred metres', () => {
     // 200 m on the level, then 200 m with 10 m up for each 100
-    const { bySlope, climb } = measureTrack(trackOfPlaces({ places: 41, height: (i) => Math.max(0, i - 20) }))
-    // from -45 to 45 % by fives: the level is the tenth, 10 % the twelfth
-    expect(bySlope).toHaveLength(19)
-    const [level = 0, five = 0, ten = 0] = bySlope.slice(9, 12)
-    expect([level >= 200, level + five + ten]).toEqual([true, 400])
+    const { stretches, climb } = measureTrack(trackOfPlaces({ places: 41, height: (i) => Math.max(0, i - 20) }))
+    // evened out over 25 m to each side: where the hill begins half a metre is on the level, and the top is half a metre lower
+    expect(stretches).toEqual([
+      [100, 50, 0],
+      [100, 50, 0.6],
+      [100, 50, 9.4],
+      [100, 50, 9],
+    ])
     // evening out over 25 m takes half a metre off the top and half a one off the bottom
     expect(climb).toBeCloseTo(19, 5)
   })
@@ -53,10 +82,9 @@ describe('measureTrack, up and down', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('counts no climb for a way down', () => {
-    const { bySlope, climb } = measureTrack(trackOfPlaces({ places: 41, height: (i) => 100 - i }))
+    const { stretches, climb } = measureTrack(trackOfPlaces({ places: 41, height: (i) => 100 - i }))
     expect(climb).toBe(0)
-    // -10 % is the eighth
-    expect(bySlope[7]).toBe(400)
+    expect(stretches[1]).toEqual([100, 50, -10])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -72,7 +100,11 @@ describe('measureTrack, up and down', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('has no climb without heights, and all of the way on the level', () => {
-    const { climb, bySlope } = measureTrack(trackOfPlaces({ places: 41, height: () => null }))
-    expect([climb, bySlope[9]]).toEqual([null, 400])
+    const { climb, stretches } = measureTrack(trackOfPlaces({ places: 21, height: () => null }))
+    expect(climb).toBeNull()
+    expect(stretches).toEqual([
+      [100, 50, 0],
+      [100, 50, 0],
+    ])
   })
 })

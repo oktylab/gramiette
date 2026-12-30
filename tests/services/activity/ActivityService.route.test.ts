@@ -2,7 +2,7 @@ import { describe, expect } from 'vitest'
 import { activities } from '@/contracts/activities'
 import { readings } from '@/contracts/readings'
 import { fixesOf } from '../../plugins/builders/fixes'
-import { it } from './ActivityService.it'
+import { it } from '../../plugins/it/activity'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -17,11 +17,11 @@ describe('finish', () => {
     expect(done.distanceM).toBeLessThanOrEqual(701)
     expect(done.seconds).toBeGreaterThan(490)
     expect(done.climbM).toBe(0)
-    // 2.5 J × 700 m × 80 kg ÷ 4184 = 33.5
-    expect(done.kcal).toBeGreaterThanOrEqual(33)
-    expect(done.kcal).toBeLessThanOrEqual(34)
+    // 4.604 W less 1.162 of rest, × 80 kg × 500 s ÷ 4184 = 32.9
+    expect(done.kcal).toBeGreaterThanOrEqual(32)
+    expect(done.kcal).toBeLessThanOrEqual(33)
 
-    const { track, fixes: _fixes, corrections: _corrections, ...line } = done
+    const { track, fixes: _fixes, corrections: _corrections, startMoved: _start, endMoved: _end, ...line } = done
     expect(track.t.length).toBeGreaterThan(50)
     expect(await app.ask(activities.list, { query: { from: date, to: date } })).toEqual({ items: [line] })
     expect(await app.ask(activities.get, { params: { id: done.id } })).toEqual({ item: done })
@@ -48,9 +48,9 @@ describe('finish', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([
-    ['a walk', 'walk', 1.4],
-    ['a run', 'run', 3],
-    ['a ride', 'cycle', 6],
+    ['a walk', 'foot', 1.4],
+    ['a run', 'foot', 3],
+    ['a ride', 'bike', 6],
   ] as const)('sees %s by its speed', async ([, kind, speed], { at, straight, start, finish }) => {
     const { id } = await start()
     expect(await finish(id, at(10), straight(600, speed))).toMatchObject({ kind })

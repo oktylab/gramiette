@@ -1,10 +1,7 @@
-import { SLOPES, TRACK } from '@/config/activity'
-import type { Track } from '@/domain/activity'
-import { clamp, sum } from '@/domain/numbers'
+import { STRETCH_M, TRACK } from '@/config/activity'
+import type { Stretch, Track } from '@/domain/activity'
+import { tenths } from '@/domain/numbers'
 import { metresAlong } from './distance'
-
-// Slopes are taken over so many metres, because over one step the noise of the height is steeper than the hill.
-const SLOPE_OVER = 100
 
 export interface TrackFigures {
   metres: number
@@ -12,20 +9,21 @@ export interface TrackFigures {
   seconds: number
   /** null when the phone never knew the height */
   climb: number | null
-  /** metres on each slope, from the steepest down to the steepest up */
-  bySlope: number[]
+  /** all of it, a piece after the other: what it took follows from the speed and the slope of each */
+  stretches: Stretch[]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function measureTrack(track: Track): TrackFigures {
   const along = metresAlong(track)
+  const moving = movingSeconds(track, along)
   const heights = evenHeights(track, along)
   return {
     metres: along.at(-1) ?? 0,
-    seconds: movingSeconds(track, along).at(-1) ?? 0,
+    seconds: moving.at(-1) ?? 0,
     climb: heights && climbOf(heights, track.air ? TRACK.climbBand : TRACK.climbBandSatellite),
-    bySlope: bySlope(along, heights),
+    stretches: stretchesOf(track, along, moving),
   }
 }
 
@@ -91,20 +89,29 @@ function climbOf(heights: number[], band: number): number {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function bySlope(along: number[], heights: number[] | null): number[] {
-  const flat = SLOPES.most / SLOPES.step
-  const metres = Array.from({ length: 2 * flat + 1 }, () => 0)
+// A break ends one, because nothing was gone over it, however much higher its other side is.
+function stretchesOf(track: Track, along: number[], moving: number[]): Stretch[] {
+  const heights = pieceHeights(track, along)
+  const breaks = new Set(track.after)
+  const stretches: Stretch[] = []
   let from = 0
   for (const [i, at] of along.entries()) {
-    const gone = at - (along[from] ?? 0)
-    const isLast = i === along.length - 1
-    if (gone < SLOPE_OVER && !isLast) continue
-    const rise = heights ? (heights[i] ?? 0) - (heights[from] ?? 0) : 0
-    // the rest at the end is too short for a slope of its own
-    const percent = gone < SLOPE_OVER / 2 ? 0 : (rise / gone) * 100
-    const place = clamp(Math.round(percent / SLOPES.step), -flat, flat) + flat
-    metres[place] = (metres[place] ?? 0) + gone
-    from = i
+    const metres = at - (along[from] ?? 0)
+    if (metres < STRETCH_M && i < along.length - 1 && !breaks.has(i + 1)) continue
+    // the rest at an end is too short for a slope of its own
+    const rise = metres >= STRETCH_M / 2 ? (heights[i] ?? 0) - (heights[from] ?? 0) : 0
+    if (metres > 0) stretches.push([tenths(metres), tenths((moving[i] ?? 0) - (moving[from] ?? 0)), tenths(rise)])
+    from = breaks.has(i + 1) ? i + 1 : i
   }
-  return sum(metres) > 0 ? metres.map(Math.round) : []
+  return stretches
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Evened out between two breaks, and never over one.
+function pieceHeights({ h, air, after }: Track, along: number[]): number[] {
+  return [0, ...after].flatMap((start, piece) => {
+    const metres = along.slice(start, after[piece])
+    return evenHeights({ h: h.slice(start, after[piece]), air }, metres) ?? metres.map(() => 0)
+  })
 }

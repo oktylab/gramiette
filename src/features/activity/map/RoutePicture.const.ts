@@ -9,8 +9,9 @@ export const NOTHING = {
   unsure: null,
   marked: null,
   focus: null,
-  handles: null,
+  bendable: null,
   touch: null,
   isLive: false,
+  began: null,
   offersMaps: false,
 }

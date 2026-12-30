@@ -32,7 +32,7 @@ export class PhonePlaces implements Places {
 
   // With the numbers a way is read by, so that the notice counts as the page does. What it is, only the whole way tells.
   readonly start = async ({ notice, startedAt, id, seconds }: Run): Promise<void> => {
-    const rules = { ...TRACK, fastestKmh: FASTEST_KMH.cycle }
+    const rules = { ...TRACK, fastestKmh: FASTEST_KMH.bike }
     await callNative(PLUGIN, 'start', { ...rules, ...notice, id, seconds, startedAt: Date.parse(startedAt) })
   }
 

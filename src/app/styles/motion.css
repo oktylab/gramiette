@@ -14,7 +14,7 @@
     background var(--med),
     color var(--med);
 }
-.act-motion:is([data-motion='walk'], [data-motion='run'], [data-motion='cycle']) > .act-sees {
+.act-motion[data-counted] > .act-sees {
   background: var(--label);
   color: var(--bg-el);
 }

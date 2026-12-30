@@ -1,12 +1,14 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { MOST_AMOUNT } from '@/config/amounts'
+import { Counter } from '@/components/ui/counter/Counter'
 import { clamp } from '@/domain/numbers'
 import { FieldBox } from './FieldBox'
 import { typedNumber, writtenNumber } from './typedNumber'
 import { useDecimalPoint } from './useDecimalPoint'
 import { useSelectOnTap } from './useSelectOnTap'
 import { LOOKS } from './NumberField.const'
+import { countedText } from './countedText'
 
 export interface NumberFieldProps {
   /** said by a screen reader */
@@ -16,6 +18,8 @@ export interface NumberFieldProps {
   /** always in the field, after the number */
   unit?: string | undefined
   look?: keyof typeof LOOKS
+  /** figures after the point at least, so that a number that is rolled keeps its width */
+  decimals?: number | undefined
   /** in the empty field: what counts as long as nothing is typed, 0 without it */
   placeholder?: string | null | undefined
   /** "145+20" is taken, and the signs for it lie over the keyboard */
@@ -37,6 +41,7 @@ export function NumberField({
   onChange,
   unit,
   look = 'row',
+  decimals,
   placeholder,
   takesSums = false,
   max = MOST_AMOUNT,
@@ -69,10 +74,13 @@ export function NumberField({
     setText(writtenNumber(value, point))
   }
 
+  // between the taps the number is a counter, and the field lies unseen under it
+  const counted = countedText(look, value, { point, decimals })
+  const hint = placeholder ?? '0'
   const Box = look === 'wide' ? 'span' : 'label'
   const number = (
     <Box className={LOOKS[look]}>
-      <span className="numf-n num" data-text={text || (placeholder ?? '0')}>
+      <span className="numf-n num" data-text={counted || text || hint}>
         <input
           className="num"
           data-sum={takesSums ? '' : undefined}
@@ -80,7 +88,7 @@ export function NumberField({
           name={name}
           enterKeyHint={enterKeyHint}
           autoComplete="off"
-          placeholder={placeholder ?? '0'}
+          placeholder={hint}
           aria-label={label}
           autoFocus={autoFocus}
           value={text}
@@ -89,6 +97,7 @@ export function NumberField({
           onKeyDown={({ key, currentTarget }) => key === 'Enter' && currentTarget.blur()}
           onChange={({ target }) => type(target.value)}
         />
+        {counted && <Counter text={counted} value={Number(value)} />}
       </span>
       {unit && <span>{unit}</span>}
     </Box>

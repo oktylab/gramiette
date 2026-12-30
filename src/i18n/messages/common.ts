@@ -219,5 +219,4 @@ export const common = {
   'push.water.body': ['{drank} of {goal} so far today.', "{drank} sur {goal} aujourd'hui."],
   'common.undo': ['Undo', 'Annuler'],
   'weekday.short': ['Sun,Mon,Tue,Wed,Thu,Fri,Sat', 'dim,lun,mar,mer,jeu,ven,sam'],
-  'common.copyFailed': ['Could not copy here.', 'Impossible de copier ici.'],
 } as const
