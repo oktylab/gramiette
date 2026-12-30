@@ -19,7 +19,7 @@ interface MapSheetProps {
 // The map over it changes with each tap, and can be moved and turned all the while.
 export function MapSheet({ open, onClose }: MapSheetProps): ReactElement {
   const { t } = useApp()
-  const { is3d, hasNames, hasHouses, hasFog, ink } = useStoredValue(mapChoices)
+  const { is3d, hasNames, hasHouses, isFoggy, ink } = useStoredValue(mapChoices)
   const [isTuning, setTuning] = useState(false)
   const fine = useStoredValue(fineMap)
   // as it was tuned before all of it was put back
@@ -40,10 +40,10 @@ export function MapSheet({ open, onClose }: MapSheetProps): ReactElement {
         <div className="sect-b">
           <SwitchRow
             title={t('act.map.fog')}
-            checked={hasFog}
-            onChange={(next) => mapChoices.change({ hasFog: next })}
+            checked={isFoggy}
+            onChange={(next) => mapChoices.change({ isFoggy: next })}
           />
-          {hasFog && <FogChoice />}
+          {isFoggy && <FogChoice />}
           <SwitchRow title={t('act.map.3d')} checked={is3d} onChange={(next) => mapChoices.change({ is3d: next })} />
           <SwitchRow
             title={t('act.map.houses')}

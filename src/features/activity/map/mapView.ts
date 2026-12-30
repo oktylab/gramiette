@@ -33,7 +33,7 @@ export interface MapView extends Drawn {
   hasNames: boolean
   hasHouses: boolean
   /** over all that is not on the phone */
-  hasFog: boolean
+  isFoggy: boolean
   fog: FogStyle
 }
 

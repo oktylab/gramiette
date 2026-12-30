@@ -11,15 +11,15 @@ describe('how somebody wants to see the map', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('begins with the fog of paper, also when it was saved before there was any', () => {
+  it('begins without fog, also when it was saved before there was any', () => {
     localStorage.setItem('portion.map', JSON.stringify({ is3d: false, ink: 'dark' }))
-    expect(mapChoices.get()).toMatchObject({ is3d: false, ink: 'dark', hasFog: true, fog: 'paper' })
+    expect(mapChoices.get()).toMatchObject({ is3d: false, ink: 'dark', isFoggy: false, fog: 'paper' })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('goes back to paper when it does not know the fog that was saved', () => {
-    localStorage.setItem('portion.map', JSON.stringify({ hasFog: false, fog: 'smoke' }))
-    expect(mapChoices.get()).toMatchObject({ hasFog: false, fog: 'paper' })
+    localStorage.setItem('portion.map', JSON.stringify({ isFoggy: true, fog: 'smoke' }))
+    expect(mapChoices.get()).toMatchObject({ isFoggy: true, fog: 'paper' })
   })
 })

@@ -6,14 +6,13 @@ import type { MapView } from '@/features/activity/map/mapView'
 import type { MapTheme } from '@/features/activity/map/style/mapStyle'
 import { placesOf } from '@/features/activity/map/way/lines/wayLines'
 import { reducedMotion } from '@/page/app/look/LessMotion'
-import type { FogStyle } from '@/page/map/choices'
 import { type Area, areaAround, isInArea } from '@/page/map/offline/area'
 import { type OfflineMap, offlineMaps } from '@/page/map/offline/OfflineMaps'
 import { shownArea } from '@/page/map/offline/shownArea'
 import { haptic } from '@/page/native/haptics'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
-import { AreaEdges, type Edged } from './AreaEdges'
+import { AreaDim } from './AreaDim'
 import { type AreaPin, AreaPins } from './AreaPins'
 import { MapTap } from './MapTap'
 import { missingOnWay } from './missingOnWay'
@@ -26,7 +25,7 @@ const FROM_ZOOM = 7
 const PIN_HIGH = 110
 const GOES_MS = 900
 
-export type AreaLook = Pick<MapView, 'hasFog' | 'fog' | 'isEdited' | 'isLive' | 'track' | 'covered'>
+export type AreaLook = Pick<MapView, 'isFoggy' | 'fog' | 'fine' | 'isEdited' | 'isLive' | 'track' | 'covered'>
 
 interface AreaNews {
   pinned: (pins: AreaPin[]) => void
@@ -36,14 +35,14 @@ interface AreaNews {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What of the map is on the phone, and the way to the rest: pins on the towns in the fog, and the fog itself, which can be
-// touched wherever somebody wants to go.
+// What of the map is on the phone, and the way to the rest: pins on the towns that are not, and the fog or the dimmed land
+// around them, which can be touched wherever somebody wants to go.
 export class AreasOnMap {
   readonly fog: FogLayer
   private readonly canvas: Canvas
   private readonly news: AreaNews
   private readonly pins: AreaPins
-  private readonly edges: AreaEdges
+  private readonly dim: AreaDim
   private readonly tap: MapTap
   private readonly unlisten: (() => void)[]
   private look: AreaLook
@@ -58,9 +57,9 @@ export class AreasOnMap {
     this.look = look
     this.news = news
     this.pins = new AreaPins(canvas, news.pinned)
-    this.edges = new AreaEdges(canvas)
+    this.dim = new AreaDim(canvas)
     this.fog = new FogLayer(canvas)
-    this.fog.show(this.style)
+    this.showFog()
     this.tap = new MapTap(canvas, this.touch)
     this.unlisten = [
       offlineMaps.subscribe(this.update),
@@ -80,7 +79,7 @@ export class AreasOnMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   show(look: AreaLook): void {
     this.look = look
-    this.fog.show(this.style)
+    this.showFog()
     this.update()
   }
 
@@ -88,7 +87,7 @@ export class AreasOnMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Into a new style, under the names.
   draw(theme: MapTheme, before: string | undefined): void {
-    this.edges.draw(theme, before)
+    this.dim.draw(theme, before)
     this.fog.theme = theme
     this.update()
   }
@@ -105,9 +104,9 @@ export class AreasOnMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // While a way is put right nothing lies over the ground.
-  private get style(): FogStyle | null {
-    const { hasFog, fog, isEdited } = this.look
-    return hasFog && !isEdited ? fog : null
+  private showFog(): void {
+    const { isFoggy, fog, fine, isEdited } = this.look
+    this.fog.show(isFoggy && !isEdited ? fog : null, fine.fogMuch / 100)
   }
 
   private readonly settle = (): void => {
@@ -124,7 +123,8 @@ export class AreasOnMap {
     const { towns } = this
     const shown = shownArea.now()
     this.pins.show(this.look.isEdited ? [] : this.pinsNow({ begun, next, towns }), towns)
-    this.edges.show(this.look.hasFog ? NO_EDGES : { shown: shown ? [shown] : [], whole, begun, next })
+    const isDim = !this.look.isFoggy && !this.look.isEdited
+    this.dim.show(isDim ? { shown: shown ? [shown] : [], whole, begun, next } : null)
     this.clear(whole, [...begun, ...next])
   }
 
@@ -199,6 +199,3 @@ export class AreasOnMap {
     this.fog.clear({ whole, begun })
   }
 }
-
-// The fog tells it better than a line.
-const NO_EDGES: Edged = { shown: [], whole: [], begun: [], next: [] }

@@ -142,3 +142,9 @@ export const MAP_FOG: Record<'dark' | 'light', MapFog> = {
   dark: { inks: ['#18191c', '#2d2c30', '#494746', '#77716a'], shadow: 0.5 },
   light: { inks: ['#bac8d4', '#d8e0e8', '#f0f3f6', '#fffefb'], shadow: 0.2 },
 }
+
+// Without the fog, what is not on the phone is dimmed, and a place that was chosen less than the rest.
+export const MAP_DIM: Record<'dark' | 'light', { ink: string; rest: number; chosen: number }> = {
+  dark: { ink: '#050505', rest: 0.46, chosen: 0.18 },
+  light: { ink: '#3b3a38', rest: 0.42, chosen: 0.16 },
+}

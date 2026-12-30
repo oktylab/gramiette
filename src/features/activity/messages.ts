@@ -31,6 +31,7 @@ export const act = {
   'act.map.fog.paper': ['Paper', 'Papier'],
   'act.map.fog.mist': ['Mist', 'Brume'],
   'act.map.fog.paint': ['Paint', 'Peinture'],
+  'act.map.fine.fogMuch': ['Opacity', 'Opacité'],
   'act.map.fine': ['Fine tuning', 'Réglages fins'],
   'act.map.fine.all': ['All', 'Tout'],
   'act.map.fine.back': ['Back to normal', 'Comme au départ'],

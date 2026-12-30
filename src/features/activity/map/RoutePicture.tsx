@@ -41,7 +41,7 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
   const { room, way, at, unsure, marked, focus, bendable, touch, isLive, began } = { ...NOTHING, ...props }
   // whoever edits a way sees it as its strip in the card is drawn, and from above, so that a finger is where it seems to be
   const isEdited = !!touch
-  const { line: chosen, right, theme, is3d, hasNames, hasHouses, hasFog, fog, fine } = useMapLooks(isEdited)
+  const { line: chosen, right, theme, is3d, hasNames, hasHouses, isFoggy, fog, fine } = useMapLooks(isEdited)
   const isPlaced = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, hasPlace, () => false)
   const isOff = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, isPlaceOff, isPlaceOff)
   const line = isEdited ? 'plain' : chosen
@@ -68,7 +68,7 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
       is3d: is3d && !isEdited,
       hasNames,
       hasHouses,
-      hasFog,
+      isFoggy,
       fog,
       fine,
     }),
@@ -91,7 +91,7 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
       is3d,
       hasNames,
       hasHouses,
-      hasFog,
+      isFoggy,
       fog,
       fine,
     ],

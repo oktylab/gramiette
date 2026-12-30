@@ -16,8 +16,8 @@ const Choices = z.object({
   is3d: z.boolean().catch(true),
   hasNames: z.boolean().catch(true),
   hasHouses: z.boolean().catch(true),
-  /** over all that is not on the phone */
-  hasFog: z.boolean().catch(true),
+  /** fog lies over all that is not on the phone, which is only dimmed without it */
+  isFoggy: z.boolean().catch(false),
   fog: z.enum(FOG_STYLES).catch('paper'),
   ink: z.enum(MAP_INKS).catch('auto'),
   line: z.enum(LINE_SHOWS).catch('plain'),

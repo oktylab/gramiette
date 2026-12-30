@@ -3,6 +3,15 @@ import { placeIn, type Square } from '@/page/map/square'
 // How much of the side of a square a corner is round for, and in how many pieces.
 const ROUND = 0.14
 const PIECES = 5
+// As far up and down as a square map goes.
+const POLE = 85.0511
+const WORLD = [
+  [-180, POLE],
+  [180, POLE],
+  [180, -POLE],
+  [-180, -POLE],
+  [-180, POLE],
+]
 
 type Point = readonly [x: number, y: number]
 type Side = { from: Point; to: Point }
@@ -25,6 +34,20 @@ export function shapeOf(blocks: Square[]): GeoJSON.MultiPolygon {
     coordinates: rings
       .filter((ring) => areaOf(ring) > 0)
       .map((ring) => [drawn(ring), ...holes.filter((hole) => isHoleOf(hole, ring, rings)).map(drawn)]),
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// All of the world but these squares.
+export function restOf(blocks: Square[]): GeoJSON.MultiPolygon {
+  const { coordinates } = shapeOf(blocks)
+  return {
+    type: 'MultiPolygon',
+    coordinates: [
+      [WORLD, ...coordinates.flatMap((rings) => rings.slice(0, 1))],
+      ...coordinates.flatMap((rings) => rings.slice(1).map((hole) => [hole])),
+    ],
   }
 }
 

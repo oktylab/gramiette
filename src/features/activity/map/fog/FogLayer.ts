@@ -42,9 +42,10 @@ export class FogLayer implements CustomLayerInterface {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Null for none.
-  show(style: FogStyle | null): void {
-    this.much.go(style ? 1 : 0, this.isNew || reducedMotion() ? 0 : COMES_MS, performance.now())
+  // Null for none. `much`: 0 to 1, how little of the land is seen through it. It follows a finger that moves it at once.
+  show(style: FogStyle | null, much: number): void {
+    const isThere = !!style && this.much.goal > 0
+    this.much.go(style ? much : 0, this.isNew || isThere || reducedMotion() ? 0 : COMES_MS, performance.now())
     this.style = style ?? this.style
     this.map.triggerRepaint()
   }
