@@ -43,9 +43,9 @@ describe('subjectsIn', () => {
 describe('isAnyTuned', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('counts every amount but that of the fog, which has a way back of its own', () => {
+  it('says whether anything is not as it was at first', () => {
     const first = fineMap.atStart()
+    expect(isAnyTuned(first)).toBe(false)
     expect(isAnyTuned({ ...first, wayWidth: 8 })).toBe(true)
-    expect(isAnyTuned({ ...first, fogMuch: 30 })).toBe(false)
   })
 })

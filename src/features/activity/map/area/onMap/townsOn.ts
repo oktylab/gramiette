@@ -4,6 +4,8 @@ import type { Place } from '@/rules/activity/distance'
 
 export interface Town extends Place {
   name: string
+  /** the lower, the larger */
+  rank: number
 }
 
 // px around a finger in which it still means a name
@@ -18,12 +20,13 @@ export function townsOn(canvas: Canvas, finger?: { x: number; y: number }): Town
   ]
   return canvas
     .queryRenderedFeatures(box, { layers: [TOWN_NAMES] })
-    .toSorted((a, b) => rankOf(a) - rankOf(b))
-    .flatMap(({ geometry, properties }) => {
+    .flatMap((feature) => {
+      const { geometry, properties } = feature
       if (geometry.type !== 'Point') return []
       const [lon = 0, lat = 0] = geometry.coordinates
-      return [{ lat, lon, name: String(properties['name:latin'] ?? properties.name ?? '') }]
+      return [{ lat, lon, name: String(properties['name:latin'] ?? properties.name ?? ''), rank: rankOf(feature) }]
     })
+    .toSorted((a, b) => a.rank - b.rank)
 }
 
 const rankOf = ({ properties }: MapGeoJSONFeature): number =>

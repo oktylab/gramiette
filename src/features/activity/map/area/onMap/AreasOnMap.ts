@@ -1,31 +1,27 @@
 import type { Map as Canvas, MapMouseEvent } from 'maplibre-gl'
 import { chosenArea } from '@/features/activity/map/area/chosenArea'
 import { showArea } from '@/features/activity/map/area/showArea'
-import { FogLayer } from '@/features/activity/map/fog/FogLayer'
 import type { MapView } from '@/features/activity/map/mapView'
 import type { MapTheme } from '@/features/activity/map/style/mapStyle'
 import { placesOf } from '@/features/activity/map/way/lines/wayLines'
 import { reducedMotion } from '@/page/app/look/LessMotion'
 import { type Area, areaAround, isInArea } from '@/page/map/offline/area'
-import { type OfflineMap, offlineMaps } from '@/page/map/offline/OfflineMaps'
+import { offlineMaps } from '@/page/map/offline/OfflineMaps'
 import { shownArea } from '@/page/map/offline/shownArea'
 import { haptic } from '@/page/native/haptics'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
 import { AreaDim } from './AreaDim'
 import { type AreaPin, AreaPins } from './AreaPins'
+import { KnownTowns } from './KnownTowns'
 import { MapTap } from './MapTap'
 import { missingOnWay } from './missingOnWay'
 import { pinsOnMap } from './pinsOnMap'
-import { type Town, townsOn } from './townsOn'
+import { townsOn } from './townsOn'
 
-// From farther away the middle of the map is no place that somebody means.
-const FROM_ZOOM = 7
-// px that a pin and its name are high
-const PIN_HIGH = 110
 const GOES_MS = 900
 
-export type AreaLook = Pick<MapView, 'isFoggy' | 'fog' | 'fine' | 'isEdited' | 'isLive' | 'track' | 'covered'>
+export type AreaLook = Pick<MapView, 'isEdited' | 'isLive' | 'track' | 'covered'>
 
 interface AreaNews {
   pinned: (pins: AreaPin[]) => void
@@ -35,10 +31,9 @@ interface AreaNews {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What of the map is on the phone, and the way to the rest: pins on the towns that are not, and the fog or the dimmed land
-// around them, which can be touched wherever somebody wants to go.
+// What of the map is on the phone, and the way to the rest: pins on the towns that are not, and the dimmed land around
+// them, which can be touched wherever somebody wants to go.
 export class AreasOnMap {
-  readonly fog: FogLayer
   private readonly canvas: Canvas
   private readonly news: AreaNews
   private readonly pins: AreaPins
@@ -46,9 +41,9 @@ export class AreasOnMap {
   private readonly tap: MapTap
   private readonly unlisten: (() => void)[]
   private look: AreaLook
-  private cleared = ''
-  // While the map is drawn anew its names cannot be read, and the pins would blink.
-  private towns: Town[] = []
+  private readonly towns = new KnownTowns()
+  // The names that the map shows.
+  private written: string[] = []
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -58,8 +53,6 @@ export class AreasOnMap {
     this.news = news
     this.pins = new AreaPins(canvas, news.pinned)
     this.dim = new AreaDim(canvas)
-    this.fog = new FogLayer(canvas)
-    this.showFog()
     this.tap = new MapTap(canvas, this.touch)
     this.unlisten = [
       offlineMaps.subscribe(this.update),
@@ -79,7 +72,6 @@ export class AreasOnMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   show(look: AreaLook): void {
     this.look = look
-    this.showFog()
     this.update()
   }
 
@@ -88,7 +80,6 @@ export class AreasOnMap {
   // Into a new style, under the names.
   draw(theme: MapTheme, before: string | undefined): void {
     this.dim.draw(theme, before)
-    this.fog.theme = theme
     this.update()
   }
 
@@ -101,16 +92,15 @@ export class AreasOnMap {
     this.pins.remove()
   }
 
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // While a way is put right nothing lies over the ground.
-  private showFog(): void {
-    const { isFoggy, fog, fine, isEdited } = this.look
-    this.fog.show(isFoggy && !isEdited ? fog : null, fine.fogMuch / 100)
-  }
-
+  // Only once it stands still: while it is drawn, its names come and go.
   private readonly settle = (): void => {
-    this.towns = townsOn(this.canvas)
+    const read = townsOn(this.canvas)
+    const bounds = this.canvas.getBounds()
+    this.written = read.map(({ name }) => name)
+    this.towns.see(read, {
+      zoom: this.canvas.getZoom(),
+      edges: [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()],
+    })
     this.update()
   }
 
@@ -120,51 +110,36 @@ export class AreasOnMap {
     const begun = maps.filter(({ isWhole }) => !isWhole)
     const chosen = chosenArea.now()
     const next = chosen && !maps.some(({ id }) => id === chosen.id) ? [chosen] : []
-    const { towns } = this
+    const towns = this.towns.toPin(this.hasPin)
     const shown = shownArea.now()
-    this.pins.show(this.look.isEdited ? [] : this.pinsNow({ begun, next, towns }), towns)
-    const isDim = !this.look.isFoggy && !this.look.isEdited
-    this.dim.show(isDim ? { shown: shown ? [shown] : [], whole, begun, next } : null)
-    this.clear(whole, [...begun, ...next])
+    const { has, hasPin, at } = this
+    const { isEdited } = this.look
+    // while a way is put right nothing lies over the ground
+    const pins = isEdited ? [] : pinsOnMap({ begun, meant: [...next, ...this.meant], towns, has, hasPin, at })
+    this.pins.show(pins, towns, this.written)
+    this.dim.show(isEdited ? null : { shown: shown ? [shown] : [], whole, begun, next })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private pinsNow({ begun, next, towns }: { begun: OfflineMap[]; next: Area[]; towns: Place[] }): Area[] {
-    const { lng: lon, lat } = this.canvas.getCenter().wrap()
-    const middle = { lat, lon }
+  // Where somebody is, or what their way leads over.
+  private get meant(): Area[] {
     const { isLive, track } = this.look
     const { place } = whereabouts.now()
-    const has = (one: Place): boolean => offlineMaps.has(one)
-    return pinsOnMap({
-      // somebody who is close sees the one they are in, and not its middle
-      begun: begun.map((area) => (isInArea(area, middle) && !this.isSeen(area) ? { ...area, ...middle } : area)),
-      meant: [
-        ...next,
-        ...(isLive && place ? [areaAround(place)] : []),
-        ...(track ? missingOnWay(placesOf(track), has) : []),
-      ],
-      towns,
-      middle: this.canvas.getZoom() >= FROM_ZOOM ? middle : null,
-      has,
-      at: this.at,
-      isSeen: this.isSeen,
-    })
+    return [...(isLive && place ? [areaAround(place)] : []), ...(track ? missingOnWay(placesOf(track), this.has) : [])]
   }
+
+  private readonly has = (place: Place): boolean => offlineMaps.has(place)
+
+  private readonly hasPin = (place: Place): boolean => this.pins.has(areaAround(place).id)
 
   private readonly at = ({ lat, lon }: Place): { x: number; y: number } => this.canvas.project([lon, lat])
-
-  private readonly isSeen = (place: Place): boolean => {
-    const { x, y } = this.at(place)
-    const { clientWidth, clientHeight } = this.canvas.getCanvas()
-    const { bottom, right } = this.look.covered
-    return x > 0 && x < clientWidth - right && y > PIN_HIGH && y < clientHeight - bottom
-  }
 
   // A finger on a name means the town, and anywhere else the very place.
   private readonly touch = ({ lngLat, point }: MapMouseEvent): void => {
     const { lng: lon, lat } = lngLat.wrap()
-    const place = townsOn(this.canvas, point)[0] ?? { lat, lon }
+    const [town] = townsOn(this.canvas, point)
+    const place = town ? this.towns.asKnown(town) : { lat, lon }
     const begun = offlineMaps.begunAt(place)
     if (this.look.isEdited || (offlineMaps.has(place) && !begun)) return
     haptic('step')
@@ -188,14 +163,5 @@ export class AreasOnMap {
     const { place } = whereabouts.now()
     if (isLive && place) return [place]
     return track ? placesOf(track) : []
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private clear(whole: Area[], begun: Area[]): void {
-    const cleared = [...whole, null, ...begun].map((area) => area?.id).join()
-    if (cleared === this.cleared) return
-    this.cleared = cleared
-    this.fog.clear({ whole, begun })
   }
 }

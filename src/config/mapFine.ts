@@ -13,8 +13,7 @@ export type FineSubject = keyof typeof FINE_SUBJECTS
 export type FineGroup = (typeof FINE_SUBJECTS)[FineSubject][number]
 
 export interface FineAmount {
-  /** the fog has its own place, beside its switch */
-  group: FineGroup | 'fog'
+  group: FineGroup
   /** shown only while this is on: houses that stand up, the third dimension, the names */
   needs?: 'solid' | '3d' | 'names'
   first: number
@@ -32,8 +31,6 @@ const share = { ...percent, max: 100 } as const
 const hue = { unit: 'hue', min: 0, max: 355, step: 5 } as const
 
 export const MAP_FINE = {
-  fogMuch: { group: 'fog', ...percent, min: 20, max: 100, first: 70 },
-
   wayWidth: { group: 'line', unit: 'px', min: 2, max: 14, step: 0.5, first: 5 },
   wayEdge: { group: 'line', ...percent, max: 100, first: 35 },
 

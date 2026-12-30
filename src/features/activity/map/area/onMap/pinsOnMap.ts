@@ -11,30 +11,31 @@ interface Lying {
   begun: Area[]
   /** what somebody means already: the place they touched, where they are, and what their way leads over */
   meant: Area[]
-  /** those whose names can be read, the largest first */
+  /** the largest first */
   towns: Place[]
-  /** of what is seen; null from so far away that nobody means a place with it */
-  middle: Place | null
   has: (place: Place) => boolean
+  /** there is a pin on it already */
+  hasPin: (place: Place) => boolean
   /** where a place is on the screen */
   at: (place: Place) => Point
-  isSeen: (place: Place) => boolean
 }
 
-// px between two pins, so that a finger hits the one it means
-const APART = 128
+// px that a new pin keeps from the others, so that few of them stand there
+const NEW_APART = 190
+// One that stands there already only goes when a finger could take it for another, or it would come and go with every zoom.
+const KEPT_APART = 110
 
-// Where the pins stand: on what is meant, and on the towns that can be read in the fog. None on a place that comes with
-// another one. Whoever sees nothing but fog finds one in the middle.
-export function pinsOnMap({ begun, meant, towns, middle, has, at, isSeen }: Lying): Area[] {
+// Where the pins stand: on what is meant, and on the towns that are not on the phone. None on a place that comes with
+// another one.
+export function pinsOnMap({ begun, meant, towns, has, hasPin, at }: Lying): Area[] {
   const pins = [...begun]
   const isNew = (place: Place): boolean => !has(place) && !pins.some((pin) => isInArea(pin, place))
-  const isNear = (place: Place): boolean => {
+  const hasRoom = (place: Place): boolean => {
     const here = at(place)
-    return pins.map(at).some(({ x, y }) => Math.hypot(x - here.x, y - here.y) < APART)
+    const apart = hasPin(place) ? KEPT_APART : NEW_APART
+    return pins.map(at).every(({ x, y }) => Math.hypot(x - here.x, y - here.y) >= apart)
   }
   for (const area of meant) if (isNew(area)) pins.push(area)
-  for (const town of towns) if (isNew(town) && !isNear(town)) pins.push(areaAround(town))
-  if (middle && isNew(middle) && !pins.some(isSeen)) pins.push(areaAround(middle))
+  for (const town of towns) if (isNew(town) && hasRoom(town)) pins.push(areaAround(town))
   return pins
 }

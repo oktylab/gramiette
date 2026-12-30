@@ -2,10 +2,10 @@ import { clamp } from '@/domain/numbers'
 import { FingerSpeed } from '@/page/gestures/FingerSpeed'
 import { capturePointer } from '@/page/gestures/capturePointer'
 import { type Moving, spring } from '@/page/gestures/spring'
+import type { PanelStop } from './heights'
+import { type StopAt, stopAfter } from './stopAfter'
 
 const SLOP_PX = 6
-// px a second: let go faster than this, and it goes where the finger went
-const FLICK = 500
 
 const slide = (at: number): { transform: string } => ({ transform: `translateY(${at}px)` })
 
@@ -19,24 +19,23 @@ interface Drag {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The panel under the picture has two heights. `at` is how far it is below the higher one, in px.
+// The panel under the picture and the heights it stands at. `at` is how far it is below the highest one, in px.
 export class PanelMotion {
   private readonly panel: HTMLElement
   private readonly page: HTMLElement
   // The button under the panel, which moves it as well.
   private foot: HTMLElement | null = null
-  private readonly settled: (isUp: boolean) => void
+  private readonly settled: (stop: PanelStop) => void
   private moving: Moving | null = null
   private drag: Drag | null = null
   private at = 0
-  private low = 0
+  // The highest first. With only one it stays where it is.
+  private stops: StopAt[] = []
   private wasDragged = false
-  // without anything more to show it stays where it is
-  canPull = true
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  constructor(page: HTMLElement, panel: HTMLElement, settled: (isUp: boolean) => void) {
+  constructor(page: HTMLElement, panel: HTMLElement, settled: (stop: PanelStop) => void) {
     this.page = page
     this.panel = panel
     this.settled = settled
@@ -44,13 +43,12 @@ export class PanelMotion {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // `low`: how far the lower height is below the higher one.
-  place(isUp: boolean, low: number, isFirst: boolean): void {
-    this.low = low
-    // down, nothing can be scrolled, and its beginning is what is seen
-    if (!isUp) this.panel.querySelector('.act-body')?.scrollTo(0, 0)
-    if (isFirst) this.moveTo(isUp ? 0 : low)
-    else this.goTo(isUp ? 0 : low, 0)
+  place(at: number, stops: StopAt[], isFirst: boolean): void {
+    this.stops = stops
+    // lower, nothing can be scrolled, and its beginning is what is seen
+    if (at > 0) this.panel.querySelector('.act-body')?.scrollTo(0, 0)
+    if (isFirst) this.moveTo(at)
+    else this.goTo(at, 0)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -79,7 +77,7 @@ export class PanelMotion {
 
   private readonly start = ({ clientX, clientY, target, isPrimary }: PointerEvent): void => {
     this.wasDragged = false
-    if (!this.canPull || !isPrimary || (this.at <= 0 && this.isScrolled(target))) return
+    if (this.stops.length < 2 || !isPrimary || (this.at <= 0 && this.isScrolled(target))) return
     this.at = this.moving?.stop() ?? this.at
     this.moving = null
     this.drag = { x: clientX, y: clientY, from: this.at, isMoving: false, speed: new FingerSpeed() }
@@ -102,7 +100,7 @@ export class PanelMotion {
       drag.y = clientY
       if (currentTarget instanceof HTMLElement) capturePointer(currentTarget, pointerId)
     }
-    this.moveTo(clamp(drag.from + clientY - drag.y, 0, this.low))
+    this.moveTo(clamp(drag.from + clientY - drag.y, this.stops[0]?.at ?? 0, this.stops.at(-1)?.at ?? 0))
   }
 
   private readonly end = (): void => {
@@ -110,11 +108,12 @@ export class PanelMotion {
     this.drag = null
     if (!drag) return
     const speed = drag.isMoving ? drag.speed.read() : 0
-    const isUp = Math.abs(speed) > FLICK ? speed < 0 : this.at < this.low / 2
     if (!drag.isMoving) return
     this.wasDragged = true
-    this.goTo(isUp ? 0 : this.low, speed)
-    this.settled(isUp)
+    const next = stopAfter(this.stops, this.at, speed)
+    if (!next) return
+    this.goTo(next.at, speed)
+    this.settled(next.stop)
   }
 
   // The click that ends a drag means nothing.
@@ -131,11 +130,7 @@ export class PanelMotion {
     const from = this.moving?.stop() ?? this.at
     this.at = to
     if (from === to) return this.moveTo(to)
-    const drawing = this.drawing()
-    const parts = [
-      ...[this.panel, ...this.riders()].map((el) => ({ el, draw: slide })),
-      ...(drawing ? [{ el: drawing, draw: this.lift }] : []),
-    ]
+    const parts = [this.panel, ...this.riders()].map((el) => ({ el, draw: slide }))
     this.tell(to)
     this.moving = spring(parts, { from, to, speed }, () => {
       this.moving = null
@@ -148,8 +143,6 @@ export class PanelMotion {
     this.at = at
     for (const el of [this.panel, ...this.riders()]) el.style.transform = slide(at).transform
     this.tell(at)
-    const drawing = this.drawing()
-    if (drawing) drawing.style.marginBottom = this.lift(at).marginBottom
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -165,15 +158,6 @@ export class PanelMotion {
   private tell(at: number): void {
     this.page.style.setProperty('--at', `${at}px`)
   }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private drawing(): HTMLElement | null {
-    return this.page.querySelector('.act-drawing')
-  }
-
-  // The drawing over the panel stays as wide as it is and gets lower by what is covered. A map lies still.
-  private readonly lift = (at: number): { marginBottom: string } => ({ marginBottom: `${this.low - at}px` })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

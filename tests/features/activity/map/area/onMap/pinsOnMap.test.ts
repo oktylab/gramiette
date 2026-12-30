@@ -16,10 +16,9 @@ describe('the pins on the map', () => {
       begun: [],
       meant: [],
       towns: [lisbon, porto],
-      middle: null,
       has: (place) => place === lisbon,
+      hasPin: () => false,
       at: ({ lat, lon }) => ({ x: lon * 1000, y: -lat * 1000 }),
-      isSeen: () => true,
     })
     expect(pins.map(({ id }) => id)).toEqual(['1948-1531-4'])
   })
@@ -35,10 +34,9 @@ describe('the pins on the map', () => {
       begun: [],
       meant: [],
       towns: [lisbon, almada],
-      middle: null,
       has: () => false,
+      hasPin: () => false,
       at: ({ lat, lon }) => ({ x: lon * 1000, y: -lat * 1000 }),
-      isSeen: () => true,
     })
     expect(pins.map(({ id }) => id)).toEqual(['1942-1568-4'])
   })
@@ -54,10 +52,9 @@ describe('the pins on the map', () => {
       begun: [],
       meant: [],
       towns: [lisbon, porto],
-      middle: null,
       has: () => false,
+      hasPin: () => false,
       at: ({ lat, lon }) => ({ x: lon * 20, y: -lat * 20 }),
-      isSeen: () => true,
     })
     expect(pins.map(({ id }) => id)).toEqual(['1942-1568-4'])
   })
@@ -70,43 +67,30 @@ describe('the pins on the map', () => {
       begun: [],
       meant: [touched],
       towns: [lisbon],
-      middle: null,
       has: () => false,
+      hasPin: () => false,
       at: ({ lat, lon }) => ({ x: lon * 1000, y: -lat * 1000 }),
-      isSeen: () => true,
     })
     expect(pins.map(({ id }) => id)).toEqual(['1941-1567-4'])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('stand in the middle when there is nothing but fog', () => {
+  it('stay where they are when a new one would have no room there', () => {
+    const [lisbon, setubal, cascais] = [
+      { lat: 38.7139, lon: -9.1395 },
+      { lat: 38.5244, lon: -8.8882 },
+      { lat: 38.6979, lon: -9.4215 },
+    ]
     const pins = pinsOnMap({
       begun: [],
       meant: [],
-      towns: [],
-      middle: { lat: 39.42, lon: -8.33 },
+      towns: [lisbon, setubal, cascais],
       has: () => false,
-      at: ({ lat, lon }) => ({ x: lon * 1000, y: -lat * 1000 }),
-      isSeen: () => true,
+      hasPin: (place) => place === setubal,
+      at: ({ lat, lon }) => ({ x: lon * 500, y: -lat * 500 }),
     })
-    expect(pins.map(({ id }) => id)).toEqual(['1951-1557-4'])
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('stand in the middle too when no other can be seen', () => {
-    const porto = { lat: 41.1496, lon: -8.611 }
-    const pins = pinsOnMap({
-      begun: [],
-      meant: [],
-      towns: [porto],
-      middle: { lat: 39.42, lon: -8.33 },
-      has: () => false,
-      at: ({ lat, lon }) => ({ x: lon * 1000, y: -lat * 1000 }),
-      isSeen: () => false,
-    })
-    expect(pins.map(({ id }) => id)).toEqual(['1948-1531-4', '1951-1557-4'])
+    expect(pins.map(({ lat }) => lat)).toEqual([lisbon.lat, setubal.lat])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -115,11 +99,10 @@ describe('the pins on the map', () => {
     const pins = pinsOnMap({
       begun: [],
       meant: [],
-      towns: [],
-      middle: { lat: 39.42, lon: -8.33 },
+      towns: [{ lat: 39.42, lon: -8.33 }],
       has: () => true,
+      hasPin: () => false,
       at: ({ lat, lon }) => ({ x: lon * 1000, y: -lat * 1000 }),
-      isSeen: () => true,
     })
     expect(pins).toEqual([])
   })

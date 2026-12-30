@@ -109,7 +109,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     padding-bottom: 8px;
   }
-  :is(.fine-list, .fog-much) .fine-row > [role='slider'] {
+  .fine-list .fine-row > [role='slider'] {
     grid-row: 2;
     grid-column: 1 / -1;
     margin-inline: -0.75rem;
@@ -195,8 +195,6 @@
 }
 /* floats over a place that is not on the phone, and its edge fills while it is loaded */
 .act-area {
-  /* down past its place and back, as something with weight */
-  --drop: 460ms linear(0, 0.45 22%, 1.12 42%, 1.04 54%, 0.97 68%, 1.01 84%, 1);
   display: grid;
   justify-items: center;
   color: var(--label);
@@ -204,10 +202,16 @@
   font-size: 0.875rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  transition: opacity var(--med);
+  transition: opacity var(--slow);
+  animation: area-comes var(--slow) backwards;
+}
+/* it goes as quietly as it came */
+.is-going > .act-area {
+  opacity: 0;
+  pointer-events: none;
 }
 /* one of them is chosen: the others step back */
-.act-map:has(.act-area[aria-pressed='true']) .act-area[aria-pressed='false'] {
+.act-map:has(.act-area[aria-pressed='true']) :not(.is-going) > .act-area[aria-pressed='false'] {
   opacity: 0.45;
 }
 .act-area-name {
@@ -293,23 +297,9 @@
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--label) 16%, transparent);
   content: '';
 }
-/* it comes down on its place when it is new there */
-.act-area-pin {
-  animation: area-lands var(--drop) backwards;
-}
-.act-area-line {
-  animation: area-reaches var(--drop) backwards;
-}
-@keyframes area-lands {
+@keyframes area-comes {
   from {
     opacity: 0;
-    transform: translateY(-16px);
-  }
-}
-@keyframes area-reaches {
-  from {
-    opacity: 0;
-    transform: scaleY(1.8);
   }
 }
 .act-layers {

@@ -1,6 +1,5 @@
 import type { AreaPin } from './area/onMap/AreaPins'
 import type { Track } from '@/domain/activity'
-import type { FogStyle } from '@/page/map/choices'
 import type { Place } from '@/rules/activity/distance'
 import type { Shaped } from './way/points/Handles'
 import type { Drawn } from './way/WayDrawing'
@@ -32,9 +31,6 @@ export interface MapView extends Drawn {
   is3d: boolean
   hasNames: boolean
   hasHouses: boolean
-  /** over all that is not on the phone */
-  isFoggy: boolean
-  fog: FogStyle
 }
 
 // What the map tells the screen it is on.

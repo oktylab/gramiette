@@ -1,5 +1,6 @@
 import { type Map as Canvas, Marker } from 'maplibre-gl'
 import type { Area } from '@/page/map/offline/area'
+import { FADES_MS } from './AreaPins.const'
 import type { Town } from './townsOn'
 
 // A place to download, or one that is on its way, and the box that floats over it on the map.
@@ -12,6 +13,12 @@ export interface AreaPin {
   written: string[]
 }
 
+interface Standing extends AreaPin {
+  marker: Marker
+  /** it fades, and is taken away after that */
+  going: ReturnType<typeof setTimeout> | null
+}
+
 // px between a pin and the middle of the name it stands on
 const OVER_NAME = 11
 
@@ -21,7 +28,7 @@ const OVER_NAME = 11
 export class AreaPins {
   private readonly canvas: Canvas
   private readonly told: (pins: AreaPin[]) => void
-  private readonly all = new Map<string, { area: Area; box: HTMLElement; marker: Marker }>()
+  private readonly all = new Map<string, Standing>()
   private said = ''
   private pins: AreaPin[] = []
 
@@ -34,42 +41,64 @@ export class AreaPins {
 
   readonly now = (): AreaPin[] => this.pins
 
+  readonly has = (id: string): boolean => this.all.get(id)?.going === null
+
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  show(areas: Area[], towns: Town[]): void {
+  show(areas: Area[], towns: Town[], written: string[]): void {
     const ids = new Set(areas.map(({ id }) => id))
-    for (const [id, { marker }] of this.all) {
-      if (ids.has(id)) continue
-      marker.remove()
-      this.all.delete(id)
+    for (const [id, pin] of this.all) if (!ids.has(id)) this.fade(pin)
+    for (const area of areas) {
+      const town = towns.find(({ lat, lon }) => lat === area.lat && lon === area.lon)?.name ?? null
+      this.stand({ area, town, written })
     }
-    const townAt = ({ lat, lon }: Area): string | null =>
-      towns.find((town) => town.lat === lat && town.lon === lon)?.name ?? null
-    for (const area of areas) this.stand(area, townAt(area) === null ? 0 : OVER_NAME)
-    const written = towns.map(({ name }) => name)
-    const said = JSON.stringify([...areas.map(({ id, lat, lon }) => [id, lat, lon]), written])
-    if (said === this.said) return
-    this.said = said
-    this.pins = [...this.all.values()].map(({ area, box }) => ({ area, box, town: townAt(area), written }))
-    this.told(this.pins)
+    this.tell()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   remove(): void {
-    for (const { marker } of this.all.values()) marker.remove()
+    for (const { marker, going } of this.all.values()) {
+      if (going) clearTimeout(going)
+      marker.remove()
+    }
     this.all.clear()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private stand(area: Area, high: number): void {
+  private stand(pin: Omit<AreaPin, 'box'>): void {
+    const { area, town } = pin
     const known = this.all.get(area.id)
     const { box, marker } = known ?? this.newOne()
-    marker.setOffset([0, -high]).setLngLat([area.lon, area.lat])
+    if (known?.going) clearTimeout(known.going)
+    box.classList.remove('is-going')
+    marker.setOffset([0, town === null ? 0 : -OVER_NAME]).setLngLat([area.lon, area.lat])
     if (!known) marker.addTo(this.canvas)
-    const isMoved = known?.area.lat !== area.lat || known.area.lon !== area.lon
-    if (isMoved) this.all.set(area.id, { area, box, marker })
+    this.all.set(area.id, { ...pin, box, marker, going: null })
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private fade(pin: Standing): void {
+    if (pin.going) return
+    pin.box.classList.add('is-going')
+    pin.going = setTimeout(() => {
+      pin.marker.remove()
+      this.all.delete(pin.area.id)
+      this.tell()
+    }, FADES_MS)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private tell(): void {
+    const pins = [...this.all.values()].map(({ area, box, town, written }) => ({ area, box, town, written }))
+    const said = JSON.stringify(pins.map(({ area: { id, lat, lon }, town, written }) => [id, lat, lon, town, written]))
+    if (said === this.said) return
+    this.said = said
+    this.pins = pins
+    this.told(pins)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

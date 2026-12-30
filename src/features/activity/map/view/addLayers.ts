@@ -17,9 +17,9 @@ export function addLayers(canvas: Canvas, view: MapView, { areas, houses, ground
   const { is3d, hasNames, hasHouses, theme, fine } = view
   const names = hasNames ? FIRST_NAME : undefined
   areas.draw(theme, names)
-  if (!is3d) return void canvas.addLayer(areas.fog, names)
+  if (!is3d) return
   drawFiner(canvas, fine.groundSharpness)
   houses.theme = theme
-  const layers = [...(hasHouses ? [houses.shade, houses] : []), areas.fog, ground]
+  const layers = [...(hasHouses ? [houses.shade, houses] : []), ground]
   for (const layer of layers) canvas.addLayer(layer, names)
 }

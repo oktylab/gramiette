@@ -11,15 +11,15 @@ describe('how somebody wants to see the map', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('begins without fog, also when it was saved before there was any', () => {
-    localStorage.setItem('portion.map', JSON.stringify({ is3d: false, ink: 'dark' }))
-    expect(mapChoices.get()).toMatchObject({ is3d: false, ink: 'dark', isFoggy: false, fog: 'paper' })
+  it('keeps what was chosen, and knows nothing any more of the fog that could be chosen once', () => {
+    localStorage.setItem('portion.map', JSON.stringify({ is3d: false, ink: 'dark', isFoggy: true, fog: 'mist' }))
+    expect(mapChoices.get()).toEqual({ is3d: false, hasNames: true, hasHouses: true, ink: 'dark', line: 'plain' })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('goes back to paper when it does not know the fog that was saved', () => {
-    localStorage.setItem('portion.map', JSON.stringify({ isFoggy: true, fog: 'smoke' }))
-    expect(mapChoices.get()).toMatchObject({ isFoggy: true, fog: 'paper' })
+  it('goes back to the first ink when it does not know the one that was saved', () => {
+    localStorage.setItem('portion.map', JSON.stringify({ is3d: false, ink: 'sepia' }))
+    expect(mapChoices.get()).toMatchObject({ is3d: false, ink: 'auto' })
   })
 })

@@ -8,7 +8,6 @@ import { fineMap } from '@/page/map/fineMap'
 import { useStoredValue } from '@/page/storage/useStoredValue'
 import { isAnyTuned } from './fine/fineShown'
 import { FineSheet } from './fine/FineSheet'
-import { FogChoice } from './fog/FogChoice'
 import { sayHeight } from './fine/sayHeight'
 
 interface MapSheetProps {
@@ -19,14 +18,14 @@ interface MapSheetProps {
 // The map over it changes with each tap, and can be moved and turned all the while.
 export function MapSheet({ open, onClose }: MapSheetProps): ReactElement {
   const { t } = useApp()
-  const { is3d, hasNames, hasHouses, isFoggy, ink } = useStoredValue(mapChoices)
+  const { is3d, hasNames, hasHouses, ink } = useStoredValue(mapChoices)
   const [isTuning, setTuning] = useState(false)
   const fine = useStoredValue(fineMap)
   // as it was tuned before all of it was put back
   const [before, setBefore] = useState<MapFine | null>(null)
   function putBack(): void {
     setBefore(before ? null : fine)
-    fineMap.change({ ...(before ?? fineMap.atStart()), fogMuch: fine.fogMuch })
+    fineMap.change(before ?? fineMap.atStart())
   }
   function close(): void {
     setBefore(null)
@@ -38,12 +37,6 @@ export function MapSheet({ open, onClose }: MapSheetProps): ReactElement {
     <Sheet open={open} onClose={close} title={t('act.map')} isBeside>
       <div ref={sayHeight} className="act-tune grid gap-4">
         <div className="sect-b">
-          <SwitchRow
-            title={t('act.map.fog')}
-            checked={isFoggy}
-            onChange={(next) => mapChoices.change({ isFoggy: next })}
-          />
-          {isFoggy && <FogChoice />}
           <SwitchRow title={t('act.map.3d')} checked={is3d} onChange={(next) => mapChoices.change({ is3d: next })} />
           <SwitchRow
             title={t('act.map.houses')}

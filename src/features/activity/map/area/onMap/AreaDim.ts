@@ -12,7 +12,7 @@ type Shown = Record<'shown' | 'whole' | 'begun' | 'next', Area[]>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Without the fog: all that is not on the phone is dimmed, a place that was chosen only a little, and what is there is clear.
+// All that is not on the phone is dimmed, a place that was chosen only a little, and what is there is clear.
 export class AreaDim {
   private readonly canvas: Canvas
   private drawn = ''

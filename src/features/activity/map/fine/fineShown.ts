@@ -25,6 +25,4 @@ export const subjectsIn = (choices: MapChoices): FineSubject[] =>
     .filter(isSubject)
     .filter((subject) => groupsIn(subject, choices).length > 0)
 
-// The fog is not one of them: its amount stands beside its switch, with its own way back.
-export const isAnyTuned = (fine: MapFine): boolean =>
-  FINE_KEYS.some((key) => MAP_FINE[key].group !== 'fog' && fine[key] !== MAP_FINE[key].first)
+export const isAnyTuned = (fine: MapFine): boolean => FINE_KEYS.some((key) => fine[key] !== MAP_FINE[key].first)
