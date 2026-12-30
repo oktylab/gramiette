@@ -1,4 +1,4 @@
-import type { Body } from './HouseStock'
+import type { Body } from './houseBody'
 import type { Program } from './Program'
 
 export interface Drawn {

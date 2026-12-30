@@ -1,7 +1,7 @@
-import { FOOT } from '@/page/map/footShade'
-import { type Mesh, type Part, WRITTEN } from '@/page/map/houseMesh'
+import type { Part } from '@/page/map/houseMesh'
 import { houseTiles } from '@/page/map/houseTiles'
 import type { Square } from '@/page/map/square'
+import { AS_FOOT, AS_HOUSE, type Body, bodyOf, bytesOf, drop } from './houseBody'
 
 // Tiles, and parts of them from near, that stay ready although they are out of sight.
 const SPARE_TILES = 12
@@ -10,35 +10,6 @@ const SPARE_PARTS = 120
 const AT_ONCE = 3_000_000
 const TILES_FIRST = 1_000_000
 const RETRY_MS = 4000
-const BYTES = 2
-
-// How the numbers of a corner reach the graphics chip: small ones of 8 bits as shares of one.
-interface Written {
-  numbers: number
-  parts: { size: number; isSmall: boolean; from: number }[]
-}
-const AS_HOUSE: Written = {
-  numbers: WRITTEN.numbers,
-  parts: [
-    { size: 4, isSmall: false, from: 0 },
-    { size: 4, isSmall: true, from: 8 },
-    { size: 2, isSmall: false, from: 12 },
-  ],
-}
-const AS_FOOT: Written = {
-  numbers: FOOT.numbers,
-  parts: [
-    { size: 2, isSmall: false, from: 0 },
-    { size: 4, isSmall: true, from: 4 },
-    { size: 2, isSmall: false, from: 8 },
-  ],
-}
-
-export interface Body {
-  body: WebGLVertexArrayObject
-  buffers: WebGLBuffer[]
-  count: number
-}
 
 interface Arrival {
   bytes: number
@@ -72,6 +43,8 @@ export class HouseStock {
   // The ones asked for are null until they are there. The last one used stands last.
   private readonly tiles = new Map<string, Ready | null>()
   private readonly parts = new Map<string, Body | null>()
+  // When a tile could not be made, by its key.
+  private readonly failedAt = new Map<string, number>()
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -96,12 +69,20 @@ export class HouseStock {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // What could not be made may be there now.
+  askAgain(): void {
+    this.failedAt.clear()
+    this.came()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   tile(square: Square): Ready | null {
     const key = `${square.x}/${square.y}`
     const tile = this.tiles.get(key)
     // whole tiles come before any part, in the order they are asked for
     if (!tile) this.wanted.set(key, this.wanted.size - TILES_FIRST)
-    if (tile === undefined) void this.ask(key, square)
+    if (tile === undefined && !this.isResting(key)) void this.ask(key, square)
     if (!tile) return null
     this.tiles.delete(key)
     this.tiles.set(key, tile)
@@ -161,7 +142,7 @@ export class HouseStock {
     this.tiles.set(key, null)
     const made = await houseTiles.load(square, () => this.wanted.get(key) ?? null)
     if (this.tiles.get(key) !== null) return
-    if (!made) return this.retry(key)
+    if (!made) return this.giveUp(key)
     const { across, base, parts } = made
     // the two go one after the other, for together they are the most that ever goes to the chip
     let feet: Body | null = null
@@ -184,9 +165,15 @@ export class HouseStock {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // One that nobody wanted any longer may be asked for again at once. One that failed waits.
-  private retry(key: string): void {
-    if (this.wanted.has(key)) setTimeout(() => this.tiles.delete(key), RETRY_MS)
-    else this.tiles.delete(key)
+  private giveUp(key: string): void {
+    this.tiles.delete(key)
+    if (this.wanted.has(key)) this.failedAt.set(key, performance.now())
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private isResting(key: string): boolean {
+    return performance.now() - (this.failedAt.get(key) ?? -RETRY_MS) < RETRY_MS
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -205,38 +192,10 @@ export class HouseStock {
   }
 }
 
-const bytesOf = ({ corners, order }: Mesh): number => corners.byteLength + order.byteLength
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function bodyOf(gl: WebGL2RenderingContext, { corners, order }: Mesh, { numbers, parts }: Written): Body {
-  const body = gl.createVertexArray()
-  const buffers = [gl.createBuffer(), gl.createBuffer()]
-  const [places = null, triangles = null] = buffers
-  gl.bindVertexArray(body)
-  gl.bindBuffer(gl.ARRAY_BUFFER, places)
-  gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW)
-  for (const [at, { size, isSmall, from }] of parts.entries()) {
-    gl.enableVertexAttribArray(at)
-    gl.vertexAttribPointer(at, size, isSmall ? gl.BYTE : gl.SHORT, isSmall, numbers * BYTES, from)
-  }
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, triangles)
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, order, gl.STATIC_DRAW)
-  gl.bindVertexArray(null)
-  return { body, buffers, count: order.length }
-}
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Those beyond `most`, the ones used longest ago first. What is still on its way does not count.
 function oldestOf<Thing>(things: Map<string, Thing | null>, most: number): [string, Thing][] {
   const ready = [...things].flatMap(([key, thing]): [string, Thing][] => (thing ? [[key, thing]] : []))
   return ready.slice(0, Math.max(0, ready.length - most))
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function drop(gl: WebGL2RenderingContext, { body, buffers }: Body): void {
-  gl.deleteVertexArray(body)
-  for (const buffer of buffers) gl.deleteBuffer(buffer)
 }

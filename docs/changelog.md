@@ -1,5 +1,10 @@
 # Changelog
 
+## Next
+
+- An activity from another app or another phone whose map is not on your phone offers the map: tap the pin on its page. The
+  map then comes close to the route by itself.
+
 ## 2.0.1
 
 - Editing a route is new, and is one screen with nearly all of it map. Your route is a thin bar of its time. Tap a part,

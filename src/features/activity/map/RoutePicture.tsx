@@ -35,7 +35,7 @@ interface RoutePictureProps {
   isLive?: boolean
   /** when it was recorded, in milliseconds, once it is over */
   began?: number | null
-  /** offers the maps of the places around: before somebody goes, and not over their way */
+  /** offers the maps of the places around: before somebody goes, and on a way whose map is missing */
   offersMaps?: boolean
 }
 

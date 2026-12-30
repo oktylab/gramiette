@@ -203,8 +203,9 @@ export class WayMap {
 
   // One is there now, or gone: what could not be drawn is asked for again, and somebody who waited is brought close.
   private readonly noteMaps = (): void => {
+    this.houses.stock.askAgain()
     this.restyle()
-    if (this.view.isLive && this.hand === 'off') void this.canvas.once('style.load').then(this.comeBack)
+    if (this.hand === 'off' && !this.view.isEdited) void this.canvas.once('style.load').then(this.comeBack)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

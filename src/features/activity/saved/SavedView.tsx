@@ -16,6 +16,7 @@ import { BackOver } from './BackOver'
 import { SavedChanges } from './SavedChanges'
 import { SavedFacts } from './SavedFacts'
 import { SavedHead } from './SavedHead'
+import { useOffersMap } from './useOffersMap'
 
 // One that is over: its way first, the same card under it, and how it went on further down. What changes it
 // stands at the very end, and the map is only looked at until somebody asks to edit.
@@ -24,6 +25,7 @@ export function SavedView({ id }: { id: string }): ReactElement | null {
   const router = useRouter()
   const removeOne = useRemoveActivity()
   const { item, way, profile, editing, error, reload } = useSavedWay(id)
+  const offersMaps = useOffersMap(way?.track ?? null)
   const [isUp, setUp] = useState(false)
   // the place on the way that a finger reads on a graph
   const [at, setAt] = useState<number | null>(null)
@@ -57,6 +59,7 @@ export function SavedView({ id }: { id: string }): ReactElement | null {
           focus={focus}
           bendable={bendable}
           touch={isOpen ? touch : null}
+          offersMaps={offersMaps && !isOpen}
         />
       )}
       over={isOpen ? <EditOver item={item} onDone={close} /> : <BackOver />}
