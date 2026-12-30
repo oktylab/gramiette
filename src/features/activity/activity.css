@@ -17,6 +17,16 @@
   position: absolute;
   inset: 0;
 }
+/* where the map is made before its page is opened: as large as there, and never seen */
+.act-ahead {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  inset-inline: 0;
+  visibility: hidden;
+  height: 100dvh;
+  pointer-events: none;
+}
 /* the map gives its own box a place in the text */
 .act-map.maplibregl-map {
   position: absolute;

@@ -26,7 +26,7 @@ export function MapSheet({ open, onClose }: MapSheetProps): ReactElement {
   const [before, setBefore] = useState<MapFine | null>(null)
   function putBack(): void {
     setBefore(before ? null : fine)
-    fineMap.change(before ?? fineMap.atStart())
+    fineMap.change({ ...(before ?? fineMap.atStart()), fogMuch: fine.fogMuch })
   }
   function close(): void {
     setBefore(null)

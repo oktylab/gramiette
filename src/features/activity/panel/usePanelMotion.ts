@@ -30,10 +30,13 @@ export function usePanelMotion({ page, panel, isUp, onUp, high, low }: MovedPane
     return () => {
       unfollow()
       motion.current = null
+      // when the page is shown again it stands there at once
+      placed.current = false
     }
   }, [page, panel, isWide])
   useLayoutEffect(() => {
     motion.current?.place(isUp, high - low, !placed.current)
-    placed.current = true
+    // until it knows its height there is nothing to glide from
+    placed.current = low > 0
   }, [isUp, high, low, isWide])
 }

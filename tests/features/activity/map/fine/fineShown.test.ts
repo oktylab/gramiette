@@ -1,6 +1,7 @@
 import { describe, expect, it as base } from 'vitest'
-import { groupsIn, subjectsIn } from '@/features/activity/map/fine/fineShown'
+import { groupsIn, isAnyTuned, subjectsIn } from '@/features/activity/map/fine/fineShown'
 import { type MapChoices, mapChoices } from '@/page/map/choices'
+import { fineMap } from '@/page/map/fineMap'
 
 /** `keysWith(choices)`: every amount the sheet has with a map set that way, in its order */
 const it = base.extend('keysWith', () => (choices: Partial<MapChoices>): string[] => {
@@ -34,5 +35,17 @@ describe('subjectsIn', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('has no buildings while none stand up', () => {
     expect(subjectsIn({ ...mapChoices.atStart(), is3d: true, hasHouses: false })).toEqual(['way', 'land', 'view'])
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('isAnyTuned', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('counts every amount but that of the fog, which has a way back of its own', () => {
+    const first = fineMap.atStart()
+    expect(isAnyTuned({ ...first, wayWidth: 8 })).toBe(true)
+    expect(isAnyTuned({ ...first, fogMuch: 30 })).toBe(false)
   })
 })

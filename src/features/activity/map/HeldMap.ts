@@ -1,29 +1,70 @@
 import type { MapNews, MapView } from './mapView'
 import { WayMap } from './WayMap'
 
-// How long the map of a screen that closed waits for the next one. Making it takes seconds, and keeping it only memory.
+// Making the map takes seconds, and keeping it only memory, which the phone wants back once the app lies in the background
+// for so long.
 const WAITS_MS = 5 * 60_000
+const NOBODY: MapNews = { moved: () => undefined, pinned: () => undefined }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The next screen goes on with the map of the last one: from Start to the walk and on to its page nothing blinks, and no
-// street is loaded twice.
+// The one map of the app. It is made while nobody waits for it, and the next screen goes on with that of the last one: from
+// Start to the walk and on to its page nothing blinks, and no street is loaded twice.
 class HeldMap {
   private map: WayMap | null = null
   private sheet: HTMLElement | null = null
-  // Set while no screen shows it.
-  private leaving: ReturnType<typeof setTimeout> | null = null
+  // Where it lies until the first screen takes it: as large as that one, and never seen.
+  private outside: HTMLElement | null = null
+  private isShown = false
+  private leaving: ReturnType<typeof setTimeout> | undefined
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  makeAhead(view: MapView): void {
+    if (this.map) return
+    this.outside = document.createElement('div')
+    this.outside.className = 'act-ahead'
+    document.body.append(this.outside)
+    this.make(this.outside, view, NOBODY).waitAhead()
+  }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   hold(box: HTMLElement, view: MapView, news: MapNews): WayMap {
-    if (this.leaving) clearTimeout(this.leaving)
-    this.leaving = null
-    if (this.map && this.sheet) {
-      box.append(this.sheet)
-      this.map.goOn(view, news)
-      return this.map
+    this.isShown = true
+    if (!this.map || !this.sheet) return this.make(box, view, news)
+    box.append(this.sheet)
+    this.outside?.remove()
+    this.outside = null
+    this.map.goOn(view, news)
+    return this.map
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  leave(): void {
+    this.isShown = false
+    this.map?.rest()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Answers what stops it.
+  watchApp(): () => void {
+    const look = (): void => {
+      clearTimeout(this.leaving)
+      if (document.hidden) this.leaving = setTimeout(() => this.drop(), WAITS_MS)
     }
+    document.addEventListener('visibilitychange', look)
+    return () => {
+      clearTimeout(this.leaving)
+      document.removeEventListener('visibilitychange', look)
+    }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private make(box: HTMLElement, view: MapView, news: MapNews): WayMap {
     this.sheet = document.createElement('div')
     this.sheet.className = 'act-map'
     box.append(this.sheet)
@@ -33,13 +74,11 @@ class HeldMap {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  leave(): void {
-    this.map?.rest()
-    this.leaving = setTimeout(() => {
-      this.map?.remove()
-      this.map = null
-      this.sheet = null
-    }, WAITS_MS)
+  private drop(): void {
+    if (this.isShown || !document.hidden) return
+    this.map?.remove()
+    this.outside?.remove()
+    this.map = this.sheet = this.outside = null
   }
 }
 

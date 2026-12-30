@@ -59,17 +59,13 @@ export class FogLayer implements CustomLayerInterface {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  onAdd(_map: Canvas, gl: WebGL2RenderingContext): void {
-    this.chip ??= new CloudChip(gl)
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   prerender(gl: WebGL2RenderingContext, input: CustomRenderMethodInput): void {
     const now = performance.now()
     this.take(now)
-    const { map, chip, theme } = this
-    if (!chip || !this.much.at(now)) return
+    if (!this.much.at(now)) return
+    // its picture takes long to work out, which is nothing for a map without fog
+    const chip = (this.chip ??= new CloudChip(gl))
+    const { map, theme } = this
     if (chip.isReady(this.style, () => map.triggerRepaint())) this.drawn = this.style
     const style = this.drawn
     if (!style) return

@@ -7,7 +7,7 @@ import type { MapTheme } from '@/features/activity/map/style/mapStyle'
 import { PANEL_WIDE } from './useMapLooks.const'
 import { useMapTheme } from '@/features/activity/map/style/useMapTheme'
 
-interface MapLooks extends MapChoices {
+export interface MapLooks extends MapChoices {
   theme: MapTheme
   fine: MapFine
   /** px on the right that the panel covers */

@@ -10,9 +10,13 @@ export function useNeeded(panel: RefObject<HTMLElement | null>, foot: RefObject<
     if (!top || !bottom) return
     const seen = [...top.querySelectorAll<HTMLElement>('[data-seen]')]
     const measure = (): void => {
+      // on a page that is hidden nothing has a height, and the last one stays
+      if (!top.getClientRects().length) return
       const lowest = Math.max(0, ...seen.map((element) => element.offsetTop + element.offsetHeight))
       setNeeded(lowest + bottom.offsetHeight)
     }
+    // before the first picture, or the panel would come up from nothing
+    if (!needed) measure()
     const observer = new ResizeObserver(measure)
     for (const element of [bottom, ...seen]) observer.observe(element)
     return () => observer.disconnect()

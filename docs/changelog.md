@@ -4,6 +4,7 @@
 
 - Every tap on the bar, on a link or on Back shows the next page at once, also while the map is loading. The map stays ready
   for some minutes after you leave it, and stands still while you are elsewhere.
+- The map is made ready before you open it: Activity shows it at once, and its panel stands still from the first moment.
 - While a screen reads its data, its cards stand there in grey, in their place and size, and the real ones fade in. No page
   is empty for a moment any more, and nothing jumps. The title and the buttons of a page are there at once.
 - The map shows what is on your phone: that is clear, the rest is dimmed, and a place you chose is dimmed less. When a map

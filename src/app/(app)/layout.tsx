@@ -5,6 +5,7 @@ import { DocTitle } from '@/components/shell/DocTitle'
 import { OnboardGate } from '@/components/shell/boot/OnboardGate'
 import { PhoneJobs } from '@/components/shell/jobs/PhoneJobs'
 import { TabBar } from '@/components/shell/TabBar'
+import { MapAhead } from '@/features/activity/map/ahead/MapAhead'
 import { AddSheet } from '@/features/food'
 import { ConfirmHost, SumKeys, Toaster } from '@/components/ui'
 import { Screens } from './Screens'
@@ -19,6 +20,7 @@ export default function AppLayout({ children }: { children: ReactNode }): ReactE
             <AddSheet />
             <TabBar />
             <PhoneJobs />
+            <MapAhead />
           </OnboardGate>
           <SumKeys />
           <Toaster />

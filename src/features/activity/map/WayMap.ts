@@ -12,9 +12,7 @@ import { onMapsChange } from './area/onMapsChange'
 import { showArea } from './area/showArea'
 import { isChanged, setLens } from './fine/tuneMap'
 import { Tuning } from './fine/Tuning'
-import { drawFiner } from '@/features/activity/map/style/groundSharpness'
 import { HouseLayer } from './houses/HouseLayer'
-import { FIRST_NAME } from '@/features/activity/map/style/mapNames'
 import { mapStyle } from '@/features/activity/map/style/mapStyle'
 import { type Hand, leanOf, type MapNews, type MapView, pointOf, type Touched } from './mapView'
 import { firstLook } from './firstLook'
@@ -22,6 +20,7 @@ import { Cover } from './over/Cover'
 import { WayDrawing } from './way/WayDrawing'
 import { WayFinger } from './way/points/WayFinger'
 import { GroundLayer } from './way/ground/GroundLayer'
+import { addLayers } from './view/addLayers'
 import { isElsewhere } from './view/isElsewhere'
 import { PageHold } from './view/PageHold'
 import { showWay } from './view/showWay'
@@ -100,11 +99,21 @@ export class WayMap {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Made before anybody asked for it. Where the phone is, nobody asks yet.
+  waitAhead(): void {
+    this.listen(false)
+    this.place(0)
+    this.page.closeOnceDrawn()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // On the next screen.
   goOn(view: MapView, news: MapNews): void {
-    this.page.open()
+    const wasSeen = this.page.open()
+    // one that nobody has seen goes to its place at once
+    this.isPlaced &&= wasSeen && !shownArea.now()
     this.news = news
-    this.isPlaced &&= !shownArea.now()
     news.moved(this.hand !== 'off')
     news.pinned(this.areas.pinned)
     this.show(view)
@@ -185,22 +194,9 @@ export class WayMap {
   }
 
   private readonly addOurs = (): void => {
-    this.addLayers()
+    const { areas, houses, ground } = this
+    addLayers(this.canvas, this.view, { areas, houses, ground })
     this.tuning.end(this.view)
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private addLayers(): void {
-    const { is3d, hasNames, hasHouses, theme, fine } = this.view
-    const names = hasNames ? FIRST_NAME : undefined
-    this.areas.draw(theme, names)
-    const { houses, ground } = this
-    const { fog } = this.areas
-    if (!is3d) return void this.canvas.addLayer(fog, names)
-    drawFiner(this.canvas, fine.groundSharpness)
-    this.houses.theme = theme
-    for (const layer of [...(hasHouses ? [houses.shade, houses] : []), fog, ground]) this.canvas.addLayer(layer, names)
   }
 
   // One is there now, or gone: what could not be drawn is asked for again, and somebody who waited is brought close.
@@ -214,6 +210,9 @@ export class WayMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // The place that was asked for, the dot while something goes on, or else the whole way. How a finger turned it stays.
   private place(ms: number, near?: number): void {
+    const { bottom, right } = this.view.covered
+    // the panel was not measured yet, and the map would slide as soon as it is
+    if (!bottom && !right) return
     const duration = reducedMotion() || !this.isPlaced ? 0 : ms
     const padding: PaddingOptions = { ...this.view.covered, left: 0 }
     const isAsked = this.isComing || !this.isPlaced
