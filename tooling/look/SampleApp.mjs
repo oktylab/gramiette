@@ -3,6 +3,7 @@ import { cp, mkdir, readdir, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { ROOT } from '../root.mjs'
 import { App, reportErrors } from './browser.mjs'
+import { answersOf, backupOf } from './ownData.mjs'
 import { Finger } from './Finger.mjs'
 import { WAY } from './sampleWay.mjs'
 import { fillMonth } from './samples.mjs'
@@ -10,6 +11,7 @@ import { fillMonth } from './samples.mjs'
 // Always the same one: what the app keeps belongs to its address.
 const PORT = 3477
 const KEPT = path.join(ROOT, '.build/look')
+const UPDATED = path.join(ROOT, '.build/look-updated')
 const PLACE = 'portion.lastPlace'
 const REST_MS = 2500
 const MAP_S = 180
@@ -44,9 +46,30 @@ export class SampleApp {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  constructor(app, server) {
+  // The same month, written by an older release in the folder `older`, and then the app of this code over it, as after an
+  // update. `before` is what the older one answered, and the backup it made.
+  static async updated(older) {
+    await mustBeNew()
+    await rm(UPDATED, { recursive: true, force: true })
+    const before = await written(older)
+    const server = await serve()
+    try {
+      const app = await launch(UPDATED)
+      await app.open('/')
+      await app.page.waitForTimeout(REST_MS)
+      return new SampleApp(app, server, before)
+    } catch (error) {
+      server.kill()
+      throw error
+    }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  constructor(app, server, before = null) {
     this.app = app
     this.server = server
+    this.before = before
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -69,6 +92,22 @@ async function launch(profile) {
   app.base = `http://127.0.0.1:${PORT}`
   reportErrors(app.page)
   return app
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+async function written(older) {
+  console.log(`a month of data, written by ${older}`)
+  const server = await serve(path.resolve(older))
+  const app = await launch(UPDATED)
+  try {
+    await app.open('/')
+    await fillMonth(app, {})
+    return { answers: await answersOf(app), backup: await backupOf(app) }
+  } finally {
+    await app.close()
+    server.kill()
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -126,8 +165,8 @@ async function mustBeNew() {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-async function serve() {
-  const child = spawn(process.execPath, [path.join(ROOT, 'tooling/build/serve.mjs'), String(PORT)])
+async function serve(folder = '.build/app') {
+  const child = spawn(process.execPath, [path.join(ROOT, 'tooling/build/serve.mjs'), String(PORT), folder])
   await new Promise((resolve, reject) => {
     child.stdout.once('data', resolve)
     child.once('exit', () => reject(new Error(`port ${PORT} is taken: another run is still going`)))

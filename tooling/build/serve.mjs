@@ -3,7 +3,8 @@ import { createServer } from 'node:http'
 import path from 'node:path'
 import { ROOT } from '../root.mjs'
 
-const APP = path.join(ROOT, '.build/app')
+// another one can be named: an older release
+const APP = path.resolve(ROOT, process.argv[3] ?? '.build/app')
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 3330)
 const TEXT = {
   html: 'text/html',

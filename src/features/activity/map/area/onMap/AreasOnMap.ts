@@ -1,4 +1,4 @@
-import type { Map as Canvas, MapMouseEvent } from 'maplibre-gl'
+import type { Map as Canvas, MapLibreEvent, MapMouseEvent } from 'maplibre-gl'
 import { chosenArea } from '@/features/activity/map/area/chosenArea'
 import { showArea } from '@/features/activity/map/area/showArea'
 import type { MapView } from '@/features/activity/map/mapView'
@@ -40,6 +40,8 @@ export class AreasOnMap {
   private readonly tap: MapTap
   private readonly unlisten: (() => void)[]
   private look: AreaLook
+  // A finger moved the map since it went to the chosen place, which holds the pin only on the way there.
+  private isByHand = false
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -55,7 +57,7 @@ export class AreasOnMap {
       shownArea.subscribe(this.update),
       chosenArea.subscribe(this.goThere),
     ]
-    for (const name of ['move', 'moveend'] as const) canvas.on(name, this.update)
+    for (const name of ['move', 'moveend'] as const) canvas.on(name, this.moved)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -83,9 +85,14 @@ export class AreasOnMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   remove(): void {
     for (const stop of this.unlisten) stop()
-    for (const name of ['move', 'moveend'] as const) this.canvas.off(name, this.update)
+    for (const name of ['move', 'moveend'] as const) this.canvas.off(name, this.moved)
     this.tap.remove()
     this.pins.remove()
+  }
+
+  private readonly moved = ({ originalEvent }: MapLibreEvent): void => {
+    if (originalEvent) this.isByHand = true
+    this.update()
   }
 
   private readonly update = (): void => {
@@ -98,12 +105,13 @@ export class AreasOnMap {
       this.pins.show(new Map())
       return this.dim.show(null)
     }
+    const chosen = chosenArea.now()
     const { lng: lon, lat } = this.canvas.getCenter().wrap()
     const middle = { lat, lon }
     const under = areaUnder({
       middle,
       zoom: this.canvas.getZoom(),
-      chosen: chosenArea.now(),
+      chosen: this.isByHand ? null : chosen,
       begun,
       has: (place) => offlineMaps.has(place),
     })
@@ -111,7 +119,8 @@ export class AreasOnMap {
     const pinned = new Map<string, Pinned>(others.map((area) => [area.id, { area, at: area }]))
     if (under) pinned.set(MIDDLE, { area: under, at: middle })
     this.pins.show(pinned)
-    const next = under && !maps.some(({ id }) => id === under.id) ? [under] : []
+    // the one whose card is open stays lit, wherever the pin goes
+    const next = [chosen, under].filter((area) => area !== null).filter(({ id }) => !maps.some((map) => map.id === id))
     this.dim.show({ shown: shown ? [shown] : [], whole, begun, next })
   }
 
@@ -126,6 +135,7 @@ export class AreasOnMap {
 
   // So near that all of it is seen that would come.
   private readonly goThere = (): void => {
+    this.isByHand = false
     const area = chosenArea.now()
     this.update()
     if (!area) return

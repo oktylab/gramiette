@@ -2,6 +2,7 @@ import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { Camera } from './Camera.mjs'
 import { Finger } from './Finger.mjs'
+import { answersOf, differences, restore } from './ownData.mjs'
 import { SampleApp } from './SampleApp.mjs'
 import { WAY } from './sampleWay.mjs'
 
@@ -21,7 +22,11 @@ const USAGE = `usage: node tooling/look/drive.mjs <out folder> <step> [step ...]
   shot:name                 a picture
   where:.act-panel          x, y, width and height of each one that is seen
   read:.act-body            what is written there
-  list                      everything a finger can touch, as tap wants it`
+  list                      everything a finger can touch, as tap wants it
+
+  With OLDER=<folder of an older built app> the month is written by that one, and this one is opened over it.
+  same                      stops unless the diary, the weight, the plan and the activities are what the older one said
+  restore                   erases all, and takes in the backup the older one made`
 const REST_MS = 2500
 const FILM_MS = 3000
 const STEP_M = 1.4
@@ -62,6 +67,13 @@ const STEPS = {
   where: (selector) => page.evaluate(whereIs, selector),
   read: (selector) => page.evaluate(readSeen, selector),
   list: async () => (await finger.reach()).join('\n  '),
+  same: async () => {
+    const { answers } = sample.before ?? wrong('OLDER=<folder>, and then same')
+    const other = differences(answers, await answersOf(app))
+    if (other.length) throw new Error(`not what the older app said:\n  ${other.join('\n  ')}`)
+    return `${Object.keys(answers).length} answers as before`
+  },
+  restore: () => restore(app, (sample.before ?? wrong('OLDER=<folder>, and then restore')).backup),
 }
 for (const step of steps) {
   const [name] = step.split(':')
@@ -69,14 +81,16 @@ for (const step of steps) {
 }
 
 await mkdir(out, { recursive: true })
-const sample = await SampleApp.start()
+const sample = await (process.env.OLDER ? SampleApp.updated(process.env.OLDER) : SampleApp.start())
 const { app } = sample
 const { page } = app
 const finger = await Finger.on(app)
 const session = await app.context.newCDPSession(page)
 try {
   await page.evaluate(watchFreezes)
-  console.log('ready: a month of sample data, and the map of Lisbon')
+  console.log(
+    sample.before ? 'ready: updated over the older data' : 'ready: a month of sample data, and the map of Lisbon',
+  )
   await go()
 } catch (error) {
   console.log(`STOPPED: ${error.message}`)

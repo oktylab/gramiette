@@ -19,7 +19,8 @@
 
 ### 4. A new version opens old data
 
-**Do:** Before a release, open a database written by the last one, and restore a backup made with it.
+**Do:** Before a release, open a database written by the last one, and restore a backup made with it: unpack the web files
+of its APK, and run `tooling/look/drive.mjs` with `OLDER=` that folder and the steps `same restore: same`.
 **Why:** The phone holds the only copy of the diary.
 
 ### 5. The source stays offered
