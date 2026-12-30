@@ -47,20 +47,24 @@ export async function heightsOf(bytes: ArrayBuffer): Promise<Heights> {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// How high the ground is inside one tile, raised as the hills on the map are. Without its heights all is flat.
-export function groundOf(square: Square, { metres, width, height }: Heights): Site['groundAt'] {
-  if (!metres.length) return () => 0
-  const [parts, of] = [partsOf(square), groundSquareOf(square)]
+// Metres above the sea at a place in shares of the tile of the heights, between the four that are nearest. Null without any.
+export function metresAt({ metres, width, height }: Heights, x: number, y: number): number | null {
+  if (!metres.length) return null
   const [right, below] = [width - 1, height - 1]
-  return (x, y) => {
-    const across = ((square.x + x) / parts - of.x) * width - 0.5
-    const down = ((square.y + y) / parts - of.y) * height - 0.5
-    const [left, top] = [Math.floor(across), Math.floor(down)]
-    const [east, south] = [across - left, down - top]
-    const [x0, x1] = [Math.min(right, Math.max(0, left)), Math.min(right, Math.max(0, left + 1))]
-    const [y0, y1] = [width * Math.min(below, Math.max(0, top)), width * Math.min(below, Math.max(0, top + 1))]
-    const upper = (metres[y0 + x0] ?? 0) * (1 - east) + (metres[y0 + x1] ?? 0) * east
-    const lower = (metres[y1 + x0] ?? 0) * (1 - east) + (metres[y1 + x1] ?? 0) * east
-    return (upper * (1 - south) + lower * south) * HILLS.raised
-  }
+  const [across, down] = [x * width - 0.5, y * height - 0.5]
+  const [left, top] = [Math.floor(across), Math.floor(down)]
+  const [east, south] = [across - left, down - top]
+  const [x0, x1] = [Math.min(right, Math.max(0, left)), Math.min(right, Math.max(0, left + 1))]
+  const [y0, y1] = [width * Math.min(below, Math.max(0, top)), width * Math.min(below, Math.max(0, top + 1))]
+  const upper = (metres[y0 + x0] ?? 0) * (1 - east) + (metres[y0 + x1] ?? 0) * east
+  const lower = (metres[y1 + x0] ?? 0) * (1 - east) + (metres[y1 + x1] ?? 0) * east
+  return upper * (1 - south) + lower * south
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// How high the ground is inside one tile, raised as the hills on the map are. Without its heights all is flat.
+export function groundOf(square: Square, heights: Heights): Site['groundAt'] {
+  const [parts, of] = [partsOf(square), groundSquareOf(square)]
+  return (x, y) => (metresAt(heights, (square.x + x) / parts - of.x, (square.y + y) / parts - of.y) ?? 0) * HILLS.raised
 }

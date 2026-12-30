@@ -25,7 +25,7 @@ const it = base
     const parts = partsOf(fixes, { track, at, jumps }, corrections)
     const moments = momentsOf(fixes, corrections)
     return {
-      way: { kind: 'foot', recordedAt: 0, moments, fixes, track, at, parts },
+      way: { kind: 'foot', recordedAt: 0, moments, fixes, track, at, parts, raw: [] },
       tiles: tilesOf(parts, bordersOf(parts, own), moments),
     }
   })

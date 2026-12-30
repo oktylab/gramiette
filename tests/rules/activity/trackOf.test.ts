@@ -100,10 +100,28 @@ describe('readPlaces, the height', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('comes from the satellites when the air is missing once', () => {
-    const fixes = fixesOf(100, (t) => ({ north: 2 * t, h: 120, ...(t === 50 ? {} : { air: 1000 }) }))
-    const track = readPlaces(fixes, 15).track
-    expect([track.air, track.h[0]]).toEqual([false, 120])
+  it('is still that of the air when that is missing for a while', () => {
+    // 50 m up in 500 seconds by the air, which says nothing for 100 of them; satellites stay where they are
+    const fixes = fixesOf(500, (t) => ({
+      north: 1.4 * t,
+      h: 120,
+      ...((t < 200 || t > 300) && { air: 1000 - t * 0.0122 }),
+    }))
+    const { climb } = measureTrack(readPlaces(fixes, 15).track)
+    expect(climb).toBeGreaterThan(46)
+    expect(climb).toBeLessThan(54)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is that of the map under the way, when satellites jump about', () => {
+    const fixes = fixesOf(600, (t) => ({ north: 1.4 * t, h: 90 + (t % 50), ground: 100 + t / 20 }))
+    const { track } = readPlaces(fixes, 15)
+    expect(track.air).toBe(false)
+    expect(track.h[0]).toBeGreaterThan(98)
+    expect(track.h[0]).toBeLessThan(103)
+    expect(measureTrack(track).climb).toBeGreaterThan(27)
+    expect(measureTrack(track).climb).toBeLessThan(32)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

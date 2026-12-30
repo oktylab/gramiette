@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { Camera } from './Camera.mjs'
 import { Finger } from './Finger.mjs'
@@ -16,7 +16,9 @@ const USAGE = `usage: node tooling/look/drive.mjs <out folder> <step> [step ...]
   pull:0,200:.act-grab      px to the right and down
   pinch:200,220,260,120     two fingers around x,y from one px apart to another; closer together is farther out
   wait:1000                 ms
+  import:export.json        instead of the sample data an export of the app, as Export makes it
   walk:20                   somebody goes on along the sample way for so many seconds
+  face:90                   the phone points so many degrees from north; face:0,90,9 turns from one to the other in 9 steps
   slow:5                    a processor so many times slower, from here on
   film:name                 films the next step: pictures in a folder of that name
   shot:name                 a picture
@@ -59,6 +61,11 @@ const STEPS = {
   },
   wait: (ms) => page.waitForTimeout(Number(ms)),
   walk,
+  face,
+  import: async (file) => {
+    const { imported } = await app.call('/me/import', 'POST', JSON.parse(await readFile(file, 'utf8')))
+    return `${imported.activities ?? 0} activities are in it`
+  },
   slow: (rate) => session.send('Emulation.setCPUThrottlingRate', { rate: Number(rate) }),
   shot: async (name) => {
     await page.screenshot({ path: path.join(out, `${name}.png`) })
@@ -129,6 +136,21 @@ async function filmed(name, act) {
   const camera = await Camera.on(app, out)
   await camera.film(name, FILM_MS, act)
   return path.join(out, name)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Ten times a second, as the compass of a phone says it.
+async function face(said) {
+  const [from, to = from, turns = 0] = said.split(',').map(Number)
+  if (![from, to, turns].every(Number.isFinite)) wrong('face:90')
+  for (let turn = 0; turn <= turns; turn++) {
+    const heading = from + ((to - from) * turn) / (turns || 1)
+    await page.evaluate((alpha) => {
+      window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { alpha, absolute: true }))
+    }, 360 - heading)
+    await page.waitForTimeout(100)
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

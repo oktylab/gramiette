@@ -2,9 +2,11 @@ import { useMemo } from 'react'
 import type { Activity } from '@/contracts/activities'
 import type { ActivityKind, Correction, Fixes, Track } from '@/domain/activity'
 import { SECOND_MS } from '@/domain/days'
+import type { Place } from '@/rules/activity/distance'
 import { fixesOfLine } from '@/rules/activity/fixesOfLine'
 import { momentsOf } from '@/rules/activity/momentsOf'
 import { type Part, partsOf } from '@/rules/activity/partsOf'
+import { rawOf } from '@/rules/activity/rawOf'
 import { wayOf } from '@/rules/activity/wayOf'
 import { withRoom } from '@/rules/activity/withRoom'
 
@@ -20,6 +22,8 @@ export interface SavedWay {
   /** for each place of the line, its number among those of the phone */
   at: number[]
   parts: Part[]
+  /** where the phone said it was, each time */
+  raw: Place[]
 }
 
 // The way as it was recorded, read by the same rules as while it was.
@@ -32,7 +36,8 @@ export function useParts(item: Activity | null, corrections: Correction[]): Save
       const fixes = withRoom(recorded ?? fixesOfLine(line), said)
       const { track, at, jumps } = wayOf(fixes, said)
       if (!track) return null
-      return { fixes, moments: momentsOf(fixes, said), track, at, parts: partsOf(fixes, { track, at, jumps }, said) }
+      const parts = partsOf(fixes, { track, at, jumps }, said)
+      return { fixes, moments: momentsOf(fixes, said), track, at, parts, raw: rawOf(fixes) }
     }
     // the last one may take all of it away: that is refused, and nothing changes meanwhile
     return readAs(corrections) ?? readAs(corrections.slice(0, -1))

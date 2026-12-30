@@ -29,6 +29,18 @@ describe('finish', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('climbs by the ground of the map, and keeps it with the places', async ({ app, at, start, finish }) => {
+    const { id } = await start()
+    // 25 m up, while satellites jump 40 m up and down
+    const fixes = fixesOf(501, (t) => ({ north: 1.4 * t, h: 100 + (t % 40), ground: 200 + t / 20 }))
+    const done = await finish(id, at(9), fixes)
+    expect(done?.climbM).toBeGreaterThanOrEqual(22)
+    expect(done?.climbM).toBeLessThanOrEqual(27)
+    expect((await app.ask(activities.get, { params: { id } })).item.fixes?.ground).toEqual(fixes.ground)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([
     ['somebody whose places were never known', 0],
     ['somebody who stayed in one place', 600],

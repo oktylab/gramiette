@@ -1,0 +1,46 @@
+/* A way that goes again: its scale lies on the card, over the map, and beside it how fast it goes and the way out. */
+.act-line.replay {
+  right: calc(14px + var(--sar));
+  gap: 8px;
+}
+.replay > .iconbtn {
+  flex: none;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.replay-scale {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 16px 6px;
+  border-radius: 20px;
+  background: var(--surface-raised);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  touch-action: none;
+}
+.replay-scale svg {
+  display: block;
+}
+.replay-needle {
+  fill: var(--label);
+}
+.replay-scale > p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  color: var(--label-2);
+  font-size: 0.875rem;
+}
+.replay-scale b {
+  color: var(--label);
+  font-weight: 650;
+}
+.act-line.replay ~ .act-credit {
+  bottom: calc(var(--over) + 86px);
+}
+/* the panel stands beside the picture (page/app/useWide.ts) */
+@media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
+  .act-line.replay {
+    right: 432px;
+  }
+}

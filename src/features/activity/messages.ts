@@ -22,10 +22,13 @@ export const act = {
   'act.panel.less': ['Show less', 'Afficher moins'],
   'act.map': ['Map', 'Carte'],
   'act.map.here': ['Back to me', 'Revenir à moi'],
+  'act.map.ahead': ['Turn with me', 'Tourner avec moi'],
+  'act.map.north': ['North up', 'Nord en haut'],
   'act.map.whole': ['Whole route', 'Tout le trajet'],
   'act.map.3d': ['3D', '3D'],
   'act.map.names': ['Names', 'Noms'],
   'act.map.houses': ['Buildings', 'Bâtiments'],
+  'act.map.raw': ['GPS points', 'Points GPS'],
   'act.map.fine': ['Fine tuning', 'Réglages fins'],
   'act.map.fine.all': ['All', 'Tout'],
   'act.map.fine.back': ['Back to normal', 'Comme au départ'],
@@ -145,6 +148,10 @@ export const act = {
   'act.saved': ['Saved', 'Enregistré'],
   'act.goOn': ['Keep going', 'Continuer'],
   'act.nothing': ['Nothing saved, you did not move', "Rien d'enregistré, tu n'as pas bougé"],
+
+  // one that is over, gone again
+  'act.replay': ['Replay', 'Revoir'],
+  'act.replay.speed': ['Replay speed', 'Vitesse de lecture'],
 
   // what the line on the map shows
   'act.line': ['What the line shows', 'Ce que montre la ligne'],

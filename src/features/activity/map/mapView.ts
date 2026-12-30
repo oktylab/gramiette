@@ -4,8 +4,9 @@ import type { Place } from '@/rules/activity/distance'
 import type { Shaped } from './way/points/Handles'
 import type { Drawn } from './way/WayDrawing'
 
-// What a finger did to the map: nothing, turned or leaned it over, or moved it away from the dot.
-export type Hand = 'off' | 'turned' | 'away' | 'sent'
+// What a finger did to the map: nothing, asked it to turn with the phone, turned or leaned it over, or moved it away from the
+// dot.
+export type Hand = 'off' | 'ahead' | 'turned' | 'away' | 'sent'
 
 export type Touched = { originalEvent?: Event }
 
@@ -36,7 +37,7 @@ export interface MapView extends Drawn {
 // What the map tells the screen it is on.
 export interface MapNews {
   /** somebody moved it by hand, or it is back */
-  moved: (isMoved: boolean) => void
+  moved: (hand: Hand) => void
   /** the places over which a button floats */
   pinned: (pins: AreaPin[]) => void
 }

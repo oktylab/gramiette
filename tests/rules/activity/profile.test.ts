@@ -16,11 +16,9 @@ describe('profileOf, the graph along a way', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('takes the height around a gap, and has none that the phone never knew', () => {
-    const heights = (height: (place: number) => number | null): number[] | null =>
-      profileOf(trackOfPlaces({ places: 5, height })).heights
-    expect(heights((i) => (i === 2 ? null : 50))).toEqual([50, 50, 50, 50, 50])
-    expect(heights(() => null)).toBeNull()
+  it('has the height of each place, and none that the phone never knew', () => {
+    expect(profileOf(trackOfPlaces({ places: 3, height: (i) => 50 + i })).heights).toEqual([50, 51, 52])
+    expect(profileOf(trackOfPlaces({ places: 3, height: () => null })).heights).toBeNull()
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

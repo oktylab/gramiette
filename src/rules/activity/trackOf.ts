@@ -1,16 +1,20 @@
 import { TRACK } from '@/config/activity'
+import { SMOOTH } from '@/config/smooth'
 import type { Correction, Fixes, Track } from '@/domain/activity'
-import { median, tenths } from '@/domain/numbers'
+import { tenths } from '@/domain/numbers'
 import { metresBetween, type Place } from './distance'
+import { heightsOf } from './height/heightsOf'
+import { saidAlong } from './height/saidAlong'
 import { NOT_SAID, type Said, saidOf } from './saidOf'
+import type { HeldLine } from './smooth/HeldLine'
 import { isBridged, isDrawnAt, isMoved } from './sure'
 import { timed } from './timed'
+import { groundOf, walked } from './walked'
 
 interface Fix extends Place {
   /** its number among the places of the phone */
   i: number
   t: number
-  h: number | null
   /** metres it may be off */
   acc: number
   /** m/s */
@@ -32,10 +36,11 @@ export interface Reading {
   at: number[]
   /** the numbers of the places that cannot be, because nobody is that fast */
   jumps: number[]
+  /** m/s of the fastest step between two places that count */
+  fastest: number
+  /** somebody stands at its end */
+  isStanding: boolean
 }
-
-// At sea level, in hPa. The height it gives is off by what the weather does, which `airHeights` takes out.
-const SEA_LEVEL = 1013.25
 
 const MS_PER_KMH = 1 / 3.6
 // about a millimetre
@@ -43,16 +48,26 @@ const DEGREES = 1e7
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The line somebody went, out of what the phone says each second: places that cannot be are left out, the wandering of the
-// others is evened out, and only steps that are longer than what is left of it count. What the person said goes before that.
-export function readPlaces(fixes: Fixes, fastestKmh: number, corrections: Correction[] = []): Reading {
-  const { heights, isAir } = heightsOf(fixes)
+// The line somebody went, out of what the phone says each second: places that cannot be are left out, and the others give the
+// line together, with the streets of the map where they are known. What the person said goes before that.
+// `held` is what is drawn already while somebody goes.
+export function readPlaces(
+  fixes: Fixes,
+  fastestKmh: number,
+  corrections: Correction[] = [],
+  held: HeldLine | null = null,
+): Reading {
   const said = saidOf(fixes, corrections)
-  const sure = believed(fixes, heights, said)
+  const sure = believed(fixes, said)
   const fastest = fixes.line ? Infinity : fastestKmh * MS_PER_KMH
   const { pieces, jumps } = piecesOf(sure, fastest)
+  held?.again()
+  const ground = groundOf(fixes, held)
   // a line that was read before is not read again
-  const steps = pieces.flatMap((piece) => (fixes.line ? timed(piece) : stepsOf(evened(timed(piece)))))
+  const read = pieces.map((piece) =>
+    fixes.line ? { steps: timed(piece), isStanding: false } : walked(timed(piece), ground),
+  )
+  const steps = read.flatMap((piece) => piece.steps)
   const moved = steps.flatMap(({ i, isAfterBreak }, step) =>
     !isAfterBreak && isMoved(said, steps[step - 1]?.i ?? i, i) ? [step] : [],
   )
@@ -62,27 +77,29 @@ export function readPlaces(fixes: Fixes, fastestKmh: number, corrections: Correc
       t: steps.map(({ t }) => tenths(t)),
       lat: steps.map(({ lat }) => Math.round(lat * DEGREES) / DEGREES),
       lon: steps.map(({ lon }) => Math.round(lon * DEGREES) / DEGREES),
-      h: steps.map(({ h }) => (h === null ? null : tenths(h))),
+      h: heightsOn(steps, fixes, { pieces, said }),
       after: steps.flatMap((step, i) => (step.isAfterBreak && i > 0 ? [i] : [])),
-      air: isAir,
+      air: fixes.line ? fixes.line === 'air' : fixes.air.some((pressure) => pressure !== null),
       ...(moved.length > 0 && { moved }),
     },
     at: steps.map(({ i }) => i),
     jumps,
+    fastest: Math.max(0, ...pieces.map(fastestIn)),
+    isStanding: !!read.at(-1)?.isStanding,
   }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The places that are read at all, each where the person or else the phone says it is.
-function believed(fixes: Fixes, heights: (number | null)[], said: Said): Fix[] {
+function believed(fixes: Fixes, said: Said): Fix[] {
   const breaks = new Set(fixes.after)
   const isSure = surePlaces(fixes)
   let isAfterBreak = false
   return said.is.flatMap((what, i) => {
     isAfterBreak ||= what === 'break' || (breaks.has(i) && !isBridged(said, i))
     if (!said.stands.has(i) && (what === NOT_SAID ? !isSure[i] : what !== 'gone')) return []
-    const fix = { ...fixAt(fixes, said, i), h: heights[i] ?? null, isAfterBreak }
+    const fix = { ...fixAt(fixes, said, i), isAfterBreak }
     isAfterBreak = false
     return [fix]
   })
@@ -90,7 +107,7 @@ function believed(fixes: Fixes, heights: (number | null)[], said: Said): Fix[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function fixAt({ t, lat, lon, acc, speed, room }: Fixes, said: Said, i: number): Omit<Fix, 'h' | 'isAfterBreak'> {
+function fixAt({ t, lat, lon, acc, speed, room }: Fixes, said: Said, i: number): Omit<Fix, 'isAfterBreak'> {
   const { is, stands } = said
   const put = stands.get(i)
   // when a part that was added began is known as well as where
@@ -112,17 +129,18 @@ function fixAt({ t, lat, lon, acc, speed, room }: Fixes, said: Said, i: number):
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Which places are believed at all. At a start the first ones are often far off, and each is better than the one before: they
-// are left out until they are nearly as good as they get. What a line was read from is not known any more, and all of it counts.
+// Which places are believed at all. At a start, and when the signal is back, the first ones are often far off, and each is
+// better than the one before: they are left out until they are nearly as good as they get. What a line was read from is not known any more, and all of it counts.
 export function surePlaces({ t, acc, after, line, room = 0 }: Fixes): boolean[] {
   const last = t.length - room
   const isSure = acc.map((metres, i) => i >= room && i < last && (!!line || metres <= TRACK.worstAccuracy))
   if (line) return isSure
-  for (const start of [room, ...after]) {
+  const found = t.flatMap((at, i) => (i > room && at - (t[i - 1] ?? at) > SMOOTH.lostAfter ? [i] : []))
+  for (const start of [room, ...after, ...found]) {
     const until = (t[start] ?? 0) + TRACK.settles
     const end = t.findIndex((at, i) => i > start && at > until)
     const first = acc.slice(start, end < 0 ? last : Math.min(end, last))
-    const good = Math.max(TRACK.leastStep, Math.min(...first) * TRACK.settledWithin)
+    const good = Math.max(TRACK.settled, Math.min(...first) * TRACK.settledWithin)
     for (const [i, metres] of first.entries()) {
       if (metres <= good) break
       isSure[start + i] = false
@@ -133,17 +151,19 @@ export function surePlaces({ t, acc, after, line, room = 0 }: Fixes): boolean[] 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// From the air where the phone measures it all along: it feels a metre, and satellites are off by many. How high the whole
-// line lies is still taken from them.
-function heightsOf({ h, air, line }: Fixes): { heights: (number | null)[]; isAir: boolean } {
-  if (line) return { heights: h, isAir: line === 'air' }
-  const isAir = air.length > 0 && air.every((pressure) => pressure !== null)
-  if (!isAir) return { heights: h, isAir }
-  const byAir = air.map((pressure) => 44_330 * (1 - (pressure / SEA_LEVEL) ** 0.190295))
-  const apart = h.flatMap((height, i) => (height === null ? [] : [height - (byAir[i] ?? 0)]))
-  const lift = apart.length ? median(apart) : 0
-  return { heights: byAir.map((height) => height + lift), isAir }
+// At each place of the line, by all that was said between them too. Where the person drew the line, the map had another place.
+function heightsOn(steps: Fix[], fixes: Fixes, { pieces, said }: { pieces: Fix[][]; said: Said }): (number | null)[] {
+  const read = new Set(pieces.flatMap((piece) => piece.map(({ i }) => i)))
+  const all = saidAlong(fixes, steps, {
+    isRead: (i) => read.has(i),
+    isElsewhere: (i) => said.is[i] === 'straight',
+  })
+  const heights = heightsOf(all)
+  const by = new Map(all.map(({ i }, k) => [i, heights[k] ?? null]))
+  return steps.map(({ i }) => tenthsOrNull(by.get(i) ?? null))
 }
+
+const tenthsOrNull = (value: number | null): number | null => (value === null ? null : tenths(value))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -179,67 +199,10 @@ function piecesOf(fixes: Fix[], fastest: number): { pieces: Fix[][]; jumps: numb
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Each place as the mean of the ones around it, over the same few metres of the way for a walker and for a rider.
-function evened(piece: Fix[]): Fix[] {
-  return piece.map((fix, i) => {
-    if (fix.isFixed) return fix
-    const before = piece[Math.max(0, i - 10)] ?? fix
-    const later = piece[Math.min(piece.length - 1, i + 10)] ?? fix
-    const speed = metresBetween(before, later) / Math.max(1, later.t - before.t)
-    const seconds = Math.min(6, TRACK.evenOver / Math.max(speed, 0.1))
-    return meanAround(piece, i, seconds)
-  })
+function fastestIn(piece: Fix[]): number {
+  return piece.reduce((most, fix, i) => {
+    const before = piece[i - 1]
+    if (!before || fix.isSaid || before.isSaid) return most
+    return Math.max(most, metresBetween(before, fix) / Math.max(1, fix.t - before.t))
+  }, 0)
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function meanAround(piece: Fix[], i: number, seconds: number): Fix {
-  const middle = piece[i]
-  if (!middle) throw new Error('a place outside of the line')
-  let weights = 0
-  let lat = 0
-  let lon = 0
-  let speed = 0
-  const add = (fix: Fix | undefined): boolean => {
-    if (!fix || fix.isFixed || Math.abs(fix.t - middle.t) > 3 * seconds) return false
-    const weight = Math.exp(-((fix.t - middle.t) ** 2) / (2 * seconds * seconds))
-    weights += weight
-    lat += weight * fix.lat
-    lon += weight * fix.lon
-    speed += weight * (fix.speed ?? 0)
-    return true
-  }
-  add(middle)
-  for (let back = i - 1; add(piece[back]); back--);
-  for (let on = i + 1; add(piece[on]); on++);
-  return {
-    ...middle,
-    lat: lat / weights,
-    lon: lon / weights,
-    speed: middle.speed === null ? null : speed / weights,
-  }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Only what cannot be wandering is a step. The last place ends the line, also when it is less than a whole step away.
-function stepsOf(piece: Fix[]): Fix[] {
-  const steps: Fix[] = []
-  for (const fix of piece) {
-    const last = steps.at(-1)
-    const isEnd = fix === piece.at(-1) && !isStill(fix)
-    const least = last ? leastStep(last, fix) * (isEnd ? 0.5 : 1) : 0
-    if (!last || fix.isFixed || fix.isEdge || metresBetween(last, fix) >= least) steps.push(fix)
-  }
-  return steps
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function leastStep(from: Fix, to: Fix): number {
-  if (to.isSaid) return TRACK.leastStep
-  const doubt = Math.max(from.acc, to.acc)
-  return Math.max(TRACK.leastStep, doubt * (isStill(to) ? TRACK.stillReach : TRACK.stepPerDoubt))
-}
-
-const isStill = ({ speed, isSaid }: Fix): boolean => !isSaid && speed !== null && speed < TRACK.stillBelow

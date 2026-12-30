@@ -18,7 +18,7 @@ interface MapSheetProps {
 // The map over it changes with each tap, and can be moved and turned all the while.
 export function MapSheet({ open, onClose }: MapSheetProps): ReactElement {
   const { t } = useApp()
-  const { is3d, hasNames, hasHouses, ink } = useStoredValue(mapChoices)
+  const { is3d, hasNames, hasHouses, hasRaw, ink } = useStoredValue(mapChoices)
   const [isTuning, setTuning] = useState(false)
   const fine = useStoredValue(fineMap)
   // as it was tuned before all of it was put back
@@ -47,6 +47,11 @@ export function MapSheet({ open, onClose }: MapSheetProps): ReactElement {
             title={t('act.map.names')}
             checked={hasNames}
             onChange={(next) => mapChoices.change({ hasNames: next })}
+          />
+          <SwitchRow
+            title={t('act.map.raw')}
+            checked={hasRaw}
+            onChange={(next) => mapChoices.change({ hasRaw: next })}
           />
         </div>
         <Segmented

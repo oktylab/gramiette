@@ -159,11 +159,11 @@ public class RecorderService extends Service {
         super.onDestroy();
     }
 
-    private void place(Location at, long time, Double height, Float pressure) {
+    private void place(Location at, long time, Double height, Float pressure, Double heading) {
         double t = Math.max(0, (time - run.startedAt) / 1000.0);
         String line = String.format(
             Locale.ROOT,
-            "%.1f,%.7f,%.7f,%s,%.1f,%s,%d,%s",
+            "%.1f,%.7f,%.7f,%s,%.1f,%s,%d,%s,%s",
             t,
             at.getLatitude(),
             at.getLongitude(),
@@ -171,7 +171,8 @@ public class RecorderService extends Service {
             at.hasAccuracy() ? at.getAccuracy() : 999f,
             pressure == null ? "" : String.format(Locale.ROOT, "%.3f", pressure),
             isBreak ? 1 : 0,
-            at.hasSpeed() ? String.format(Locale.ROOT, "%.2f", at.getSpeed()) : ""
+            at.hasSpeed() ? String.format(Locale.ROOT, "%.2f", at.getSpeed()) : "",
+            heading == null ? "" : String.format(Locale.ROOT, "%.0f", heading)
         );
         try {
             log.add(line);
@@ -187,7 +188,8 @@ public class RecorderService extends Service {
     /** From the line, so that one that was read again counts like one that has just come. */
     private void measure(String line) {
         String[] fields = line.split(",", -1);
-        if (fields.length != 8) return;
+        // 2.0.2 and those before it did not write which way the phone pointed
+        if (fields.length != 8 && fields.length != 9) return;
         try {
             meter.add(
                 Double.parseDouble(fields[0]),

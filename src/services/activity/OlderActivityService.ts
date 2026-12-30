@@ -1,8 +1,8 @@
 import { Service } from '@/core/Service'
 import { OlderActivityRepository } from '@/repositories/activity/OlderActivityRepository'
 import { kindOf } from '@/rules/activity/kindOf'
-import { measureTrack } from '@/rules/activity/measureTrack'
 import { outline } from '@/rules/activity/outline'
+import { stretchesOfLine } from '@/rules/activity/stretchesOfLine'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -17,9 +17,9 @@ export class OlderActivityService extends Service {
     await this.transaction(async (tx) => {
       for (const { id, track } of await tx.older.ways()) {
         const row = { kind: kindOf(track) ?? 'foot', outline: outline(track) }
-        await tx.older.take(id, row, measureTrack(track).stretches)
+        await tx.older.take(id, row, stretchesOfLine(track))
       }
-      for (const { id, track } of await tx.older.unmeasured()) await tx.older.measure(id, measureTrack(track).stretches)
+      for (const { id, track } of await tx.older.unmeasured()) await tx.older.measure(id, stretchesOfLine(track))
     })
   }
 }

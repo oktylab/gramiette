@@ -15,8 +15,15 @@ describe('measureTrack, the way and its time', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('takes a long step for standing still, but for its first 15 seconds', () => {
-    expect(measureTrack(trackOfPlaces({ places: 3, took: (i) => (i === 2 ? 60 : 7) })).seconds).toBe(22)
+  it('takes a long step for standing still, but for its first 6 seconds', () => {
+    expect(measureTrack(trackOfPlaces({ places: 3, took: (i) => (i === 2 ? 60 : 7) })).seconds).toBe(13)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('counts no time for a stop, which begins and ends in the same place', () => {
+    const lat = [0, 10 / 111_195, 10 / 111_195]
+    expect(measureTrack(trackOfPlaces({ places: 3, took: (i) => (i === 2 ? 60 : 7), lat })).seconds).toBe(7)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -68,15 +75,13 @@ describe('measureTrack, up and down', () => {
   it('tells the rise of every hundred metres', () => {
     // 200 m on the level, then 200 m with 10 m up for each 100
     const { stretches, climb } = measureTrack(trackOfPlaces({ places: 41, height: (i) => Math.max(0, i - 20) }))
-    // evened out over 25 m to each side: where the hill begins half a metre is on the level, and the top is half a metre lower
     expect(stretches).toEqual([
       [100, 50, 0],
-      [100, 50, 0.6],
-      [100, 50, 9.4],
-      [100, 50, 9],
+      [100, 50, 0],
+      [100, 50, 10],
+      [100, 50, 10],
     ])
-    // evening out over 25 m takes half a metre off the top and half a one off the bottom
-    expect(climb).toBeCloseTo(19, 5)
+    expect(climb).toBe(20)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -89,12 +94,20 @@ describe('measureTrack, up and down', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('takes a small rise for noise, a larger one when the height comes from satellites', () => {
-    const climb = (metres: number, air: boolean): number | null =>
-      measureTrack(trackOfPlaces({ places: 61, air, height: (i) => (i > 20 && i <= 40 ? metres : 0) })).climb
-    expect([climb(1.5, true), climb(5, false)]).toEqual([0, 0])
-    expect(climb(5, true)).toBeGreaterThan(3)
-    expect(climb(5, true)).toBeLessThanOrEqual(5)
+  it.each([
+    [1.5, 0],
+    [5, 5],
+  ])('counts a rise of %f m as %i m', (metres, counted) => {
+    const height = (i: number): number => (i > 20 && i <= 40 ? metres : 0)
+    expect(measureTrack(trackOfPlaces({ places: 61, height })).climb).toBe(counted)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('counts no climb over a break, and what rises on both sides of it', () => {
+    // 5 m up, 50 m in a break, and 5 m more
+    const height = (i: number): number => (i < 10 ? Math.min(i, 5) : 55 + Math.min(i - 10, 5))
+    expect(measureTrack(trackOfPlaces({ places: 20, after: [10], height })).climb).toBe(10)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

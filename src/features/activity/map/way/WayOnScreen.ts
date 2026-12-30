@@ -1,4 +1,6 @@
 import type { Map as Canvas } from 'maplibre-gl'
+import type { MapInk } from '@/config/map'
+import { inkAlong } from '@/features/activity/map/line/levelInks'
 import type { Whereabout } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
 import { alongOf } from './lines/alongOf'
@@ -8,8 +10,10 @@ import { drawGround } from './ground/drawGround'
 import { groundHere, muchOf, type Unsure } from './drawHere'
 import { type Ground, groundOf } from './ground/groundOf'
 import { drawMarks, type Mark, type MarkBox } from './marks/marks'
-import { type Painted, paintWay } from './paintWay'
+import { asideOf, type Painted, paintWay } from './paintWay'
+import { RawPoints } from './ground/RawPoints'
 import { drawScatter } from './ground/scatter'
+import { endOf } from './lines/endOf'
 import { stroke, wayOf } from './lines/strokes'
 import type { Drawn } from './WayDrawing'
 import { tunedInk } from './ink/tunedInk'
@@ -32,6 +36,7 @@ export class WayOnScreen {
   private lines: { quiet: WayLine[]; ink: WayLine[] } = { quiet: [], ink: [] }
   // The way on the screen, the quiet part first. It stays while only the dot moves.
   private painted: Painted | null = null
+  private readonly raw = new RawPoints()
   private known: Ground[] = []
   private live: { now: Whereabout; unsure: Unsure | null; grounds: Ground[] } | null = null
   // What a finger just puts somewhere else.
@@ -44,7 +49,8 @@ export class WayOnScreen {
   constructor(map: Canvas, drawn: Drawn) {
     this.map = map
     this.drawn = drawn
-    this.along = alongOf(drawn.parts)
+    this.along = drawn.again?.along ?? alongOf(drawn.parts)
+    this.raw.show(drawn.raw)
     this.sort()
   }
 
@@ -54,7 +60,8 @@ export class WayOnScreen {
     const { parts, marked, fine } = this.drawn
     const isOther = (['levels', 'theme', 'fine', 'isEdited'] as const).some((key) => drawn[key] !== this.drawn[key])
     this.drawn = drawn
-    if (drawn.parts !== parts) this.along = alongOf(drawn.parts)
+    this.raw.show(drawn.raw)
+    if (drawn.parts !== parts) this.along = drawn.again?.along ?? alongOf(drawn.parts)
     if (drawn.parts !== parts || drawn.marked !== marked || drawn.fine.areaMelt !== fine.areaMelt) this.sort()
     if (isOther) this.painted = null
   }
@@ -84,6 +91,7 @@ export class WayOnScreen {
   // The map moved under the way.
   move(): void {
     this.painted = null
+    this.raw.move()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -107,13 +115,32 @@ export class WayOnScreen {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Over the map and all that stands on it. Answers where the marks lie.
-  draw(pen: CanvasRenderingContext2D): MarkBox[] {
+  // Over the map and all that stands on it. `end` goes on where the line stops, up to the dot. Answers where the marks lie.
+  draw(pen: CanvasRenderingContext2D, end: Place[]): MarkBox[] {
     const { theme, fine } = this.drawn
     const project = this.projected
     if (!this.isWrapped) drawGround(pen, this.grounds, { ink: tunedInk(theme, fine), much: muchOf(fine), project })
+    const isBefore = beforeTheEye(this.map)
+    const [ink, way] = [tunedInk(theme, fine), wayOf(fine)]
+    this.raw.draw(pen, this.map, { color: ink.words, flat: flatOf(this.map.getPitch()), isBefore })
+    const path = endOf(
+      end.filter(isBefore).map(({ lat, lon }) => this.map.project([lon, lat])),
+      asideOf(this.drawn),
+    )
+    // the edge of one goes under the ink of the other, or they would be seen as two
+    stroke(pen, path, { color: ink.halo, width: way.halo, alpha: way.haloAlpha })
     this.drawLine(pen)
+    stroke(pen, path, { color: this.endInk(ink), width: way.width })
     return this.drawMarks(pen, project)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Of a way that goes again the end has the ink of its place, and else the last one.
+  endInk(ink: MapInk): string {
+    const { again, levels, parts } = this.drawn
+    const last = parts.at(-1)?.ids.at(-1) ?? 0
+    return again ? inkAlong(ink, levels?.get(last) ?? this.along.get(last) ?? 0) : ink.along[2]
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

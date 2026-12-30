@@ -27,9 +27,11 @@ export function withRoom(fixes: Fixes, corrections: Correction[]): Fixes {
     lat: around(fixes.lat),
     lon: around(fixes.lon),
     acc: around(fixes.acc),
-    air: around(fixes.air),
     h: [...unknown, ...fixes.h, ...unknown],
+    air: [...unknown, ...fixes.air, ...unknown],
     speed: [...unknown, ...fixes.speed, ...unknown],
+    ground: fixes.ground && [...unknown, ...fixes.ground, ...unknown],
+    heading: fixes.heading && [...unknown, ...fixes.heading, ...unknown],
     after: fixes.after.map((i) => i + room),
     room,
   }

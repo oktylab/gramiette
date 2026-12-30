@@ -18,14 +18,14 @@ import androidx.annotation.NonNull;
 import java.util.Locale;
 
 /**
- * Where the phone is, once a second, from its own satellite receiver, and the pressure of the air where it
- * can be measured. Nothing is asked of a service of Google's.
+ * Where the phone is, once a second, from its own satellite receiver, and the pressure of the air and the way the
+ * phone points where they can be measured. Nothing is asked of a service of Google's.
  */
 final class RoutePlaces implements LocationListener, SensorEventListener, OnNmeaMessageListener {
 
     interface Taker {
-        /** `height` over the sea and `pressure` in hPa are null where the phone does not know them */
-        void take(Location place, long at, Double height, Float pressure);
+        /** `height` over the sea, `pressure` in hPa and `heading` in degrees are null where the phone does not know them */
+        void take(Location place, long at, Double height, Float pressure, Double heading);
     }
 
     private static final long EVERY_MS = 1000;
@@ -37,9 +37,11 @@ final class RoutePlaces implements LocationListener, SensorEventListener, OnNmea
     private final LocationManager locations;
     private final SensorManager sensors;
     private final Taker taker;
+    private final Compass compass;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private long since;
     private float pressure;
+    private Double heading;
     private Double seaApart;
     private int waited;
 
@@ -47,6 +49,7 @@ final class RoutePlaces implements LocationListener, SensorEventListener, OnNmea
         locations = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
         sensors = (SensorManager) context.getSystemService(Context.SENSOR_SERVICE);
         this.taker = taker;
+        compass = new Compass(context, degrees -> heading = degrees);
     }
 
     static boolean isOn(Context context) {
@@ -72,6 +75,9 @@ final class RoutePlaces implements LocationListener, SensorEventListener, OnNmea
     void start() {
         since = SystemClock.elapsedRealtime();
         pressure = 0;
+        heading = null;
+        // once a second is enough of it, and a slow one takes less of the battery
+        compass.start(SensorManager.SENSOR_DELAY_NORMAL);
         Sensor air = sensors.getDefaultSensor(Sensor.TYPE_PRESSURE);
         if (air != null) sensors.registerListener(this, air, SensorManager.SENSOR_DELAY_NORMAL, handler);
         if (!locations.getAllProviders().contains(LocationManager.GPS_PROVIDER)) return;
@@ -83,16 +89,18 @@ final class RoutePlaces implements LocationListener, SensorEventListener, OnNmea
         locations.removeUpdates(this);
         locations.removeNmeaListener(this);
         sensors.unregisterListener(this);
+        compass.stop();
     }
 
     @Override
     public void onLocationChanged(@NonNull Location place) {
+        compass.isAt(place);
         long now = SystemClock.elapsedRealtime();
         boolean hasAir = pressure > 0;
         if (!hasAir && sensors.getDefaultSensor(Sensor.TYPE_PRESSURE) != null && now - since < AIR_WAIT_MS) return;
         // the clock of the satellites and that of the phone can be apart
         long at = System.currentTimeMillis() - (now - place.getElapsedRealtimeNanos() / 1_000_000);
-        taker.take(place, at, heightOf(place), hasAir ? pressure : null);
+        taker.take(place, at, heightOf(place), hasAir ? pressure : null, heading);
     }
 
     /**

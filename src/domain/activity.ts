@@ -20,10 +20,18 @@ export interface Track {
   h: (number | null)[]
   /** where it begins again after a break: nothing was gone between these places and the ones before them */
   after: number[]
-  /** the height comes from the pressure of the air, which feels a flight of stairs */
+  /** the phone felt the pressure of the air, which tells a flight of stairs */
   air: boolean
   /** steps that the person said were gone all the time, however slow they look */
   moved?: number[] | undefined
+}
+
+// One street of the map, or a piece of one. Two that meet have a corner in common.
+export interface StreetLine {
+  /** what the map calls it: primary, minor, path */
+  kind: string
+  lat: number[]
+  lon: number[]
 }
 
 // As the phone gives them, before anything is judged.
@@ -40,10 +48,16 @@ export interface Fixes {
   air: (number | null)[]
   /** m/s as the satellites feel it, which wanders less than the places do; null where the phone does not say */
   speed: (number | null)[]
+  /** degrees from north that the phone pointed to; not there where nobody kept them */
+  heading?: (number | null)[] | undefined
+  /** metres above the sea of the ground under each place, as the map had it then; not there without a map */
+  ground?: (number | null)[] | undefined
   /** the places that came first after a break */
   after: number[]
   /** only the line of it was kept, as versions up to 1.1 did, and this is where its heights are from */
   line?: 'air' | 'satellites' | undefined
+  /** the streets of the map around the way, as they were then: the line leans on them */
+  streets?: StreetLine[] | undefined
   /** so many places at either end that the phone never said: they are there while somebody edits, for what they add */
   room?: number | undefined
 }

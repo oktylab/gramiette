@@ -2,13 +2,14 @@ import type { Map as Canvas } from 'maplibre-gl'
 import type { MapInk } from '@/config/map'
 import type { MapFine } from '@/config/mapFine'
 import { reducedMotion } from '@/page/app/look/LessMotion'
-import { whereabouts } from '@/page/recording/Whereabouts'
+import type { Whereabout } from '@/page/recording/Whereabouts'
+import { phoneOn } from '@/features/activity/map/here/hereOn'
 import type { Place } from '@/rules/activity/distance'
 import { beforeTheEye } from './beforeTheEye'
 import { freshSheet } from './freshSheet'
 import { DOT, drawDot } from './dot'
 import { drawHere, drawLoose, type Unsure } from './drawHere'
-import { Glide } from './Glide'
+import { Glide, type Shown } from './Glide'
 import type { MapTheme } from '@/features/activity/map/style/mapStyle'
 import type { Part } from '@/rules/activity/partsOf'
 import { drawHaze } from './haze'
@@ -21,12 +22,24 @@ import { tunedInk } from './ink/tunedInk'
 import type { Stretch } from './lines/wayLines'
 import { WayOnScreen } from './WayOnScreen'
 
+// A way that is over and goes again, as it was seen while it was gone.
+export interface Again {
+  /** where the phone was */
+  here: Whereabout
+  /** how often it was put to another second: the dot does not walk there */
+  leaps: number
+  /** how far along all of it each place is, so that its ink is there from the first moment */
+  along: ReadonlyMap<number, number>
+}
+
 export interface Drawn {
   theme: MapTheme
   /** hills and houses stand up, and the map leans */
   is3d: boolean
   fine: MapFine
   parts: Part[]
+  /** where the phone said it was, each time; none when nobody wants to see it */
+  raw: Place[]
   marks: Mark[]
   /** how fast or how high each place is, from 0 to 1, by its number; null while the line only says where it goes */
   levels: ReadonlyMap<number, number> | null
@@ -38,6 +51,7 @@ export interface Drawn {
   bendable: Bendable | null
   /** the dot of a way that was gone; a live map has the one of the phone */
   at: Place | null
+  again: Again | null
   unsure: Unsure | null
   isLive: boolean
 }
@@ -51,7 +65,8 @@ export class WayDrawing {
   private readonly map: Canvas
   private readonly sheet: HTMLCanvasElement
   private drawn: Drawn
-  private readonly glide = new Glide()
+  private readonly goAlong: (dot: Shown) => boolean
+  private glide = new Glide()
   private frame = 0
   // What a finger can mean, as it was drawn last.
   private boxes: MarkBox[] = []
@@ -59,8 +74,10 @@ export class WayDrawing {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  constructor(map: Canvas, drawn: Drawn) {
+  // `goAlong`: takes the map to where the dot is and points, and answers whether it had to move.
+  constructor(map: Canvas, drawn: Drawn, goAlong: (dot: Shown) => boolean) {
     this.map = map
+    this.goAlong = goAlong
     this.drawn = drawn
     this.way = new WayOnScreen(map, drawn)
     this.free = new KeptFree(map)
@@ -75,6 +92,7 @@ export class WayDrawing {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   show(drawn: Drawn): void {
+    if (drawn.again?.leaps !== this.drawn.again?.leaps) this.glide = new Glide()
     this.drawn = drawn
     this.handles.drop()
     this.way.bend(null)
@@ -88,8 +106,9 @@ export class WayDrawing {
   // The dot moved, or turned: only this sheet is drawn again, not the map under it.
   notice(): void {
     if (this.drawn.isLive) {
-      this.glide.to(whereabouts.now())
-      this.way.noteHere(whereabouts.now())
+      const now = phoneOn(this.drawn)
+      this.glide.to(now, this.drawn.unsure?.tail ?? [])
+      this.way.noteHere(now)
     }
     this.next()
   }
@@ -169,11 +188,19 @@ export class WayDrawing {
     if (is3d && fine.haze) drawHaze(pen, this.map, ink.ground, fine.haze / 100)
     pen.lineCap = 'round'
     pen.lineJoin = 'round'
-    this.boxes = this.way.draw(pen)
+    const shown = this.glide.now()
+    this.boxes = this.way.draw(pen, isLive && unsure ? shown.end : [])
     this.drawPoints(pen, ink)
     if (!isLive) return
-    const isBefore = beforeTheEye(this.map)
-    const here = { map: this.map, ink, fine, shown: this.glide.now(), now: whereabouts.now(), unsure, isBefore }
+    const here = {
+      map: this.map,
+      fine,
+      shown,
+      color: this.way.endInk(ink),
+      now: phoneOn(this.drawn),
+      unsure,
+      isBefore: beforeTheEye(this.map),
+    }
     drawLoose(pen, here)
     const isBlinking = drawHere(pen, here)
     if (here.shown.isGliding || (isBlinking && !reducedMotion())) this.next()
@@ -200,7 +227,9 @@ export class WayDrawing {
   private next(): void {
     this.frame ||= requestAnimationFrame(() => {
       this.frame = 0
-      this.draw()
+      // the map that moved is drawn again, and this sheet with it
+      if (this.goAlong(this.glide.now())) this.next()
+      else this.draw()
     })
   }
 }

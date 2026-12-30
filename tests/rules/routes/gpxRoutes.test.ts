@@ -1,6 +1,8 @@
 import { describe, expect, it as base } from 'vitest'
 import { gpxOf } from '@/rules/routes/gpxOf'
 import { gpxRoutes } from '@/rules/routes/gpxRoutes'
+import { fixesOf } from '../../plugins/builders/fixes'
+import { trackOfPlaces } from '../../plugins/builders/tracks'
 
 /** `file(tracks)`: a .gpx file with them */
 const it = base.extend(
@@ -60,11 +62,40 @@ describe('gpxRoutes', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('reads what this app writes', () => {
-    const track = { v: 1, t: [0, 10, 60], lat: [38.7, 38.71, 38.72], lon: [-9.1, -9.1, -9.2], h: [1, null, 3] } as const
-    const lists = { t: [...track.t], lat: [...track.lat], lon: [...track.lon], h: [...track.h], after: [2], air: false }
-    const text = gpxOf({ kind: 'bike', startedAt: '2026-03-10T09:00:00.000Z', track: { v: 1, ...lists } }, 'x')
-    const { air: _air, ...places } = lists
-    expect(gpxRoutes(text)?.[0]).toMatchObject({ kind: 'bike', start: Date.UTC(2026, 2, 10, 9), fixes: places })
+  it('reads what this app writes: every place as the phone said it', () => {
+    const said = fixesOf(20, (second) => ({
+      north: 10 + 1.4 * second,
+      acc: 5 + second / 10,
+      air: 1013.2,
+      speed: 1.4,
+      heading: second * 9,
+      ground: second === 7 ? null : 40.5 + second,
+    }))
+    const fixes = { ...said, after: [12], speed: said.speed.map((speed, i) => (i === 3 ? null : speed)) }
+    const track = trackOfPlaces({ places: 2 })
+    const text = gpxOf({ kind: 'bike', startedAt: '2026-03-10T09:00:00.000Z', track, fixes, corrections: [] }, 'x')
+    expect(gpxRoutes(text)).toMatchObject([{ kind: 'bike', start: Date.UTC(2026, 2, 10, 9), fixes }])
+    expect(gpxRoutes(text)?.[0]?.fixes.line).toBeUndefined()
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has the line of one that somebody put right, without what they took away', () => {
+    const fixes = fixesOf(20, (second) => ({ north: 1.4 * second }))
+    const track = trackOfPlaces({ places: 3, after: [2], lat: [38.7, 38.71, 38.72] })
+    const corrections = [{ is: 'break' as const, from: 4, to: 9 }]
+    const text = gpxOf({ kind: 'foot', startedAt: '2026-03-10T09:00:00.000Z', track, fixes, corrections }, 'x')
+    const { t, lat, lon, after } = track
+    expect(gpxRoutes(text)?.[0]?.fixes).toMatchObject({ t, lat, lon, after, line: 'satellites' })
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('leaves out a speed and a pressure that cannot be', ({ file }) => {
+    const place = (second: string, extra: string): string =>
+      `<trkpt lat="38.7" lon="-9.1"><time>2026-03-10T09:00:${second}Z</time><accuracy>5</accuracy>${extra}</trkpt>`
+    const odd = place('00', '<speed>-1</speed><pressure>101320</pressure>') + place('10', '<speed>1.5</speed>')
+    const [route] = gpxRoutes(file(`<trk><trkseg>${odd}</trkseg></trk>`)) ?? []
+    expect(route?.fixes).toMatchObject({ speed: [null, 1.5], air: [null, null] })
   })
 })

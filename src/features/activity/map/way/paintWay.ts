@@ -25,6 +25,10 @@ interface Way {
   isBefore: (place: Place) => boolean
 }
 
+// px to the right; a dot that is pulled lies on its line.
+export const asideOf = ({ isEdited, fine }: Pick<Drawn, 'isEdited' | 'fine'>): number =>
+  isEdited ? 0 : (wayOf(fine).width + 1) / 2
+
 // The way as it lies on the map now, the quiet part of it under the rest.
 export function paintWay(map: Canvas, drawn: Drawn, { lines, along, isBefore }: Way): Painted {
   const ink = tunedInk(drawn.theme, drawn.fine)
@@ -36,8 +40,7 @@ export function paintWay(map: Canvas, drawn: Drawn, { lines, along, isBefore }: 
     all
       .filter(({ is }) => is === 'unsure')
       .flatMap((line) => line.pieces.map((dots) => ({ dots, color: isQuiet ? ink.wayQuiet : colorIn(line, levels) })))
-  // a dot that is pulled lies on its line
-  const aside = drawn.isEdited ? 0 : (way.width + 1) / 2
+  const aside = asideOf(drawn)
   const beside = (all: ScreenLine[]): ScreenLine[] =>
     all.map(({ is, pieces }) => ({ is, pieces: pieces.map((piece) => toTheRight(piece, aside)) }))
   return {

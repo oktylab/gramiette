@@ -20,6 +20,7 @@ export class BrowserPlaces implements Places {
   private watching: number | null = null
   private isBreak = false
   private isRefused = false
+  private heading: number | null = null
 
   readonly allowed = async (): Promise<Allowed> => {
     if (!('geolocation' in navigator)) return 'no'
@@ -41,8 +42,9 @@ export class BrowserPlaces implements Places {
     })
 
   readonly watch = (onNoticed: (noticed: Noticed) => void): (() => void) => {
-    const turn = ({ alpha }: DeviceOrientationEvent): void => {
-      if (alpha !== null) onNoticed({ heading: (360 - alpha + screen.orientation.angle) % 360 })
+    const turn = (event: DeviceOrientationEvent): void => {
+      const heading = headingOf(event)
+      if (heading !== null) onNoticed({ heading })
     }
     onNoticed({ isOff: false })
     const watching = navigator.geolocation.watchPosition(
@@ -68,6 +70,7 @@ export class BrowserPlaces implements Places {
   readonly pause = async (): Promise<void> => {
     if (this.watching !== null) navigator.geolocation.clearWatch(this.watching)
     this.watching = null
+    window.removeEventListener('deviceorientationabsolute', this.turn)
     if (this.clock) this.clock = stopped(this.clock, new Date())
     this.write()
   }
@@ -76,6 +79,8 @@ export class BrowserPlaces implements Places {
     if (!this.clock || this.watching !== null) return
     this.isBreak = true
     this.isRefused = false
+    this.heading = null
+    window.addEventListener('deviceorientationabsolute', this.turn)
     this.clock = { ...this.clock, goingSince: new Date().toISOString() }
     this.watching = navigator.geolocation.watchPosition(this.add, this.fail, {
       enableHighAccuracy: true,
@@ -102,10 +107,24 @@ export class BrowserPlaces implements Places {
     this.isRefused = code === PERMISSION_DENIED
   }
 
+  private readonly turn = (event: DeviceOrientationEvent): void => {
+    this.heading = headingOf(event) ?? this.heading
+  }
+
   private readonly add = ({ coords, timestamp }: GeolocationPosition): void => {
     const { latitude, longitude, altitude, accuracy, speed } = coords
     const t = Math.max(0, Math.round((timestamp - this.startedAt) / SECOND_MS))
-    const place = [t, latitude, longitude, altitude ?? '', accuracy, '', this.isBreak ? 1 : 0, speed ?? '']
+    const place = [
+      t,
+      latitude,
+      longitude,
+      altitude ?? '',
+      accuracy,
+      '',
+      this.isBreak ? 1 : 0,
+      speed ?? '',
+      this.heading ?? '',
+    ]
     this.lines.push(place.join(','))
     this.isBreak = false
     if (this.lines.length % WRITE_EVERY === 0) this.write()
@@ -124,3 +143,6 @@ export class BrowserPlaces implements Places {
     return of === id ? lines : []
   }
 }
+
+const headingOf = ({ alpha }: DeviceOrientationEvent): number | null =>
+  alpha === null ? null : (360 - alpha + screen.orientation.angle) % 360

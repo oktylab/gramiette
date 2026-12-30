@@ -6,20 +6,18 @@ import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { AreaButton } from './area/AreaButton'
 import { AreaSheet } from './area/card/AreaSheet'
-import { whereabouts } from '@/page/recording/Whereabouts'
 import { chosenArea } from './area/chosenArea'
 import { useGoOn } from './area/useGoOn'
-import { isFinding } from './here/isFinding'
+import { HereButton } from './here/HereButton'
 import { MapSheet } from './MapSheet'
 import { useHeldMap } from './useHeldMap'
 import type { MapView } from './mapView'
 
 export function MapCanvas({ view }: { view: MapView }): ReactElement {
   const { t } = useApp()
-  const { box, isMoved, pins, comeBack } = useHeldMap(view)
+  const { box, hand, pins, tap } = useHeldMap(view)
   const [isChoosing, setChoosing] = useState(false)
   const chosen = useSyncExternalStore(chosenArea.subscribe, chosenArea.now, () => null)
-  const isSearching = useSyncExternalStore(whereabouts.subscribe, isFinding, () => false)
   useGoOn()
 
   return (
@@ -37,20 +35,7 @@ export function MapCanvas({ view }: { view: MapView }): ReactElement {
             <Icon name="layers" />
           </button>
         )}
-        {(view.isLive || isMoved) && (
-          <button
-            type="button"
-            className={view.isLive && isSearching ? 'iconbtn act-finding' : 'iconbtn'}
-            aria-pressed={view.isLive ? !isMoved : undefined}
-            aria-label={t(view.isLive ? 'act.map.here' : 'act.map.whole')}
-            onClick={() => {
-              comeBack()
-              if (view.isLive) void whereabouts.wake()
-            }}
-          >
-            <Icon name={view.isLive ? 'gps' : 'frame'} fill={!isMoved} />
-          </button>
-        )}
+        <HereButton {...{ view, hand }} onTap={tap} />
       </div>
       {pins.map((pin) => createPortal(<AreaButton pin={pin} />, pin.box, pin.key))}
       {chosen && <AreaSheet area={chosen} onClose={() => chosenArea.choose(null)} />}

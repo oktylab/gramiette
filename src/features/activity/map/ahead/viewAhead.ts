@@ -1,4 +1,4 @@
-import { NO_PARTS, NOTHING, TOP } from '@/features/activity/map/RoutePicture.const'
+import { NO_PARTS, NO_RAW, NOTHING, TOP } from '@/features/activity/map/useMapView.const'
 import type { MapView } from '@/features/activity/map/mapView'
 import type { MapLooks } from '@/features/activity/map/view/useMapLooks'
 
@@ -13,6 +13,7 @@ export function viewAhead({ right, ...looks }: MapLooks, high: number): MapView 
     covered: { top: TOP, bottom: right ? 0 : Math.round(high * PANEL), right },
     track: null,
     parts: NO_PARTS,
+    raw: NO_RAW,
     marks: [],
     levels: null,
     isLive: true,

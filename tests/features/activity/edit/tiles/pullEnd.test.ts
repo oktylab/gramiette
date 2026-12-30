@@ -12,8 +12,8 @@ describe('pullEnd, an end of a part pulled', () => {
     const row = tiles()
     const stop = row[1]
     expect(stop && pullEnd(row, { tile: stop, side: 'to', id: 650 }, all)).toEqual({
-      stretch: { from: 296, to: 650 },
-      said: { from: 296, to: 650, is: 'stop', sure: true },
+      stretch: { from: 299, to: 650 },
+      said: { from: 299, to: 650, is: 'stop', sure: true },
     })
   })
 
@@ -24,7 +24,7 @@ describe('pullEnd, an end of a part pulled', () => {
     const stop = row[1]
     expect(stop && pullEnd(row, { tile: stop, side: 'to', id: 500 }, all).said).toEqual({
       from: 500,
-      to: 600,
+      to: 601,
       is: 'gone',
       sure: true,
     })
@@ -62,15 +62,15 @@ describe('reachOf, how far an end can be pulled', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('goes over all of the next part, and in until little is left', ({ tiles, all: own }) => {
     const all = tiles()
-    expect(all[1] && reachOf(all, all[1], { side: 'to', own })).toEqual([302, 746])
+    expect(all[1] && reachOf(all, all[1], { side: 'to', own })).toEqual([305, 749])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('takes nothing of a walk for what was not known', ({ tiles, all: own }) => {
     const all = tiles()
-    expect(all[4] && reachOf(all, all[4], { side: 'to', own })).toEqual([896, 999])
-    expect(all[5] && reachOf(all, all[5], { side: 'from', own })).toEqual([896, 993])
+    expect(all[4] && reachOf(all, all[4], { side: 'to', own })).toEqual([899, 999])
+    expect(all[5] && reachOf(all, all[5], { side: 'from', own })).toEqual([899, 993])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

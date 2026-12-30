@@ -1,6 +1,6 @@
 import type { Track } from '@/domain/activity'
 import { metresAlong } from './distance'
-import { evenHeights, movingSeconds } from './measureTrack'
+import { movingSeconds } from './measureTrack'
 
 // Places to each side over which the speed is evened out: from one to the next it is mostly the noise of the signal.
 const EVEN_PLACES = 4
@@ -24,5 +24,9 @@ export function profileOf(track: Track): Profile {
     const took = (moving[to] ?? 0) - (moving[from] ?? 0)
     return took > 0 ? (((along[to] ?? 0) - (along[from] ?? 0)) / took) * 3.6 : 0
   })
-  return { along, heights: evenHeights(track, along), speeds }
+  return {
+    along,
+    heights: track.h.some((height) => height !== null) ? track.h.map((height) => height ?? 0) : null,
+    speeds,
+  }
 }

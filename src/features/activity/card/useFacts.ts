@@ -5,7 +5,7 @@ import { clockText } from '@/page/format/clockText'
 import type { Fact } from './Facts'
 import { LEAST_PACE_M } from './useFacts.const'
 
-interface Gone {
+export interface Gone {
   kind: ActivityKind
   metres: number
   seconds: number

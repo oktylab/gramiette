@@ -69,7 +69,7 @@ describe('firstOf, the tile the editor opens with', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is the longest where the phone knew all of it', ({ tiles }) => {
     const known = tiles().filter(({ is }) => is !== 'guess')
-    expect(firstOf(known)).toMatchObject({ name: 'stop', began: 296 })
+    expect(firstOf(known)).toMatchObject({ name: 'stop', began: 299 })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

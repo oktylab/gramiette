@@ -4,8 +4,10 @@ import type { ShownWay } from './way/shownWay'
 export const TOP = 60
 // The same each time, because React compares.
 export const NO_PARTS: ShownWay['parts'] = []
+export const NO_RAW: ShownWay['raw'] = []
 export const NOTHING = {
   at: null,
+  again: null,
   unsure: null,
   marked: null,
   focus: null,

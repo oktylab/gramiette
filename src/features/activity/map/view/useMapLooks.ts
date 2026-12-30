@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import type { MapFine } from '@/config/mapFine'
 import { useWide } from '@/page/app/useWide'
 import { type MapChoices, mapChoices } from '@/page/map/choices'
@@ -19,5 +20,8 @@ export function useMapLooks(isEdited: boolean): MapLooks {
   const choices = useStoredValue(mapChoices)
   const theme = useMapTheme(choices.ink)
   const isWide = useWide()
-  return { ...choices, theme, fine: useStoredValue(fineMap), right: isWide && !isEdited ? PANEL_WIDE : 0 }
+  const fine = useStoredValue(fineMap)
+  const right = isWide && !isEdited ? PANEL_WIDE : 0
+  // the same one while nothing changed
+  return useMemo(() => ({ ...choices, theme, fine, right }), [choices, theme, fine, right])
 }

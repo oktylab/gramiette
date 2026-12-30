@@ -1,4 +1,3 @@
-import type { MapInk } from '@/config/map'
 import type { MapFine } from '@/config/mapFine'
 import { reducedMotion } from '@/page/app/look/LessMotion'
 
@@ -55,17 +54,6 @@ export function stroke(
   pen.stroke(path)
   pen.setLineDash([])
   pen.globalAlpha /= alpha
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function drawEnd(
-  pen: CanvasRenderingContext2D,
-  path: Path2D,
-  { ink, way }: { ink: MapInk; way: WayLook },
-): void {
-  stroke(pen, path, { color: ink.halo, width: way.halo, alpha: way.haloAlpha })
-  stroke(pen, path, { color: ink.way, width: way.width })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

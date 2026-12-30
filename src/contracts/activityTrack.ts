@@ -27,6 +27,10 @@ export const Track = z
   })
   .refine(({ t, lat, lon, h }) => isEven(t, lat, lon, h), 'Each place needs all of its figures')
 
+const Street = z
+  .object({ kind: z.string().max(20), lat: z.array(Lat), lon: z.array(Lon) })
+  .refine(({ lat, lon }) => isEven(lat, lon), 'Each corner needs both of its figures')
+
 export const Fixes = z
   .object({
     t: z.array(Seconds).max(places),
@@ -36,11 +40,15 @@ export const Fixes = z
     acc: z.array(z.number().min(0)),
     air: z.array(z.number().min(200).max(1200).nullable()),
     speed: z.array(z.number().min(0).nullable()),
+    heading: z.array(z.number().min(0).max(360).nullable()).optional(),
+    ground: z.array(Height).optional(),
     after: Places,
     line: z.enum(['air', 'satellites']).optional(),
+    streets: z.array(Street).max(places).optional(),
   })
   .refine(
-    ({ t, lat, lon, h, acc, air, speed }) => isEven(t, lat, lon, h, acc, air, speed),
+    ({ t, lat, lon, h, acc, air, speed, heading = t, ground = t }) =>
+      isEven(t, lat, lon, h, acc, air, speed, heading, ground),
     'Each place needs all of its figures',
   )
 

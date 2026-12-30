@@ -23,6 +23,7 @@ const it = base.extend('shown', ({ gone }) => (corrections: Correction[] = []): 
       track: read.track,
       at: read.at,
       parts,
+      raw: [],
     },
     tiles: tilesOf(parts, bordersOf(parts, ownOf(gone)), momentsOf(gone, corrections)),
   }

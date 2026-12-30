@@ -12,6 +12,8 @@ const Choices = z.object({
   is3d: z.boolean().catch(true),
   hasNames: z.boolean().catch(true),
   hasHouses: z.boolean().catch(true),
+  /** the places as the phone said them, under the line */
+  hasRaw: z.boolean().catch(true),
   ink: z.enum(MAP_INKS).catch('auto'),
   line: z.enum(LINE_SHOWS).catch('plain'),
 })

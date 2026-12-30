@@ -13,7 +13,14 @@ describe('how somebody wants to see the map', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('keeps what was chosen, and knows nothing any more of the fog that could be chosen once', () => {
     localStorage.setItem('portion.map', JSON.stringify({ is3d: false, ink: 'dark', isFoggy: true, fog: 'mist' }))
-    expect(mapChoices.get()).toEqual({ is3d: false, hasNames: true, hasHouses: true, ink: 'dark', line: 'plain' })
+    expect(mapChoices.get()).toEqual({
+      is3d: false,
+      hasNames: true,
+      hasHouses: true,
+      hasRaw: true,
+      ink: 'dark',
+      line: 'plain',
+    })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

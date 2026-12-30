@@ -26,6 +26,8 @@ shows this page instead.
 | how does it look | `shot:name` |
 | what does somebody see who is quick | `start:` with an address, then `film:name` and the tap |
 | does anything jump | `film:name`, right before the step that is filmed |
+| how does it look with the owner's own data | `import:` with their export, which stays in `.build/`, then `tap:=Activity`, `tap:.act-row` and `tap:=Replay` to see a recorded way go again |
+| what does it do when the phone turns | `face:90` while a live map is open |
 | is it slow | `slow:5` first; every step says how long the screen stood still |
 | does an update keep what somebody has | `OLDER=` the folder of an older app before the command, then `same restore: same` |
 | where is it, what does it say | `where:.act-panel`, `read:.act-body` |

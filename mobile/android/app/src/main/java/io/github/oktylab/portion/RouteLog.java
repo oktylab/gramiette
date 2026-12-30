@@ -13,8 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The places of one route, one a line, in the app's private storage: "seconds,lat,lon,height,accuracy,pressure,break",
- * with nothing between two commas for what is not known. Each line is written as it comes, so that a phone that
+ * The places of one route, one a line, in the app's private storage: 
+ * "seconds,lat,lon,height,accuracy,pressure,break,speed,heading", with nothing between two commas for what is not known. Each line is written as it comes, so that a phone that
  * ends the app takes none of them along. The first line is the id of the activity.
  */
 final class RouteLog {

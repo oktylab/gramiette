@@ -1,6 +1,7 @@
 import { LIVE, TRACK } from '@/config/activity'
 import type { ActivityKind, Fixes, Track } from '@/domain/activity'
 import { mean } from '@/domain/numbers'
+import { alongAt } from './alongAt'
 import { metresAlong, metresBetween } from './distance'
 import { kindAt, kindOf } from './kindOf'
 import { measureTrack, type TrackFigures } from './measureTrack'
@@ -20,7 +21,7 @@ export interface Live extends TrackFigures {
   motion: Motion
   /** now */
   kmh: number
-  /** metres from the last place that counts to the newest one: the end of the line on the map. Not in `metres` */
+  /** metres from the last place that counts to the newest one, while the phone is not sure of it. Not in `metres` */
   unsureM: number
   /** metres the newest place may be off */
   acc: number | null
@@ -34,13 +35,18 @@ const NOTHING: TrackFigures = { metres: 0, seconds: 0, climb: null, stretches: [
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // What the card says of the places so far, `now` seconds after the start. The time stands when somebody does, as it will
 // in the end.
-export function liveWay(fixes: Fixes, { track }: Pick<Way, 'track'>, now: number, isPaused: boolean): Live {
+export function liveWay(
+  fixes: Fixes,
+  { track, isStanding }: Pick<Way, 'track' | 'isStanding'>,
+  now: number,
+  isPaused: boolean,
+): Live {
   const isSure = surePlaces(fixes)
   const counted = track ? measureTrack(track) : NOTHING
   const lastStep = track?.t.at(-1) ?? fixes.t[isSure.indexOf(true)] ?? now
   const since = isPaused ? 0 : Math.max(0, now - lastStep)
   const kmh = speedNow(fixes)
-  const motion = motionOf({ fixes, track, isSure, now, since, kmh })
+  const motion = motionOf({ fixes, track, isSure, isStanding, now, kmh })
   const isStill = motion === 'still'
   return {
     ...counted,
@@ -57,21 +63,20 @@ interface Seen {
   fixes: Fixes
   track: Track | null
   isSure: boolean[]
+  isStanding: boolean
   now: number
-  /** seconds since the last step that counts */
-  since: number
   kmh: number
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function motionOf({ fixes, track, isSure, now, since, kmh }: Seen): Motion {
+function motionOf({ fixes, track, isSure, isStanding, now, kmh }: Seen): Motion {
   const last = fixes.t.at(-1)
   const known = isSure.slice(fixes.after.at(-1) ?? 0)
   if (last === undefined) return 'finding'
   if (now - last > LIVE.lostAfter) return 'lost'
   if (!known.at(-1)) return known.includes(true) ? 'unsure' : 'finding'
-  if (since > TRACK.standsAfter || kmh < TRACK.stillBelow * KMH) return 'still'
+  if (isStanding) return 'still'
   return (track && kindOf(lately(track, now - LIVE.kindOver))) ?? kindAt(kmh)
 }
 
@@ -110,8 +115,9 @@ function speedNow(fixes: Fixes, until = fixes.t.length): number {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Before the first step that counts, from the first sure place.
+// The line reaches every place the phone is sure of. Before the first one that counts, from the first sure place.
 function sinceLast(fixes: Fixes, track: Track | null, isSure: boolean[]): number {
+  if (isSure.at(-1)) return 0
   const last = fixes.t.length - 1
   const first = isSure.indexOf(true)
   const [lat, lon] = track ? [track.lat.at(-1), track.lon.at(-1)] : [fixes.lat[first], fixes.lon[first]]
@@ -145,15 +151,4 @@ function barsOf(fixes: Fixes, track: Track | null, now: number): Bar[] {
     if (kmh < barStill) return { is: 'still', kmh: 0 }
     return { is: isCounted ? 'gone' : 'unsure', kmh }
   })
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The metres gone at a moment between two steps.
-function alongAt(t: number[], along: number[], at: number): number {
-  const next = t.findIndex((moment) => moment >= at)
-  if (next <= 0) return next ? (along.at(-1) ?? 0) : 0
-  const [before = 0, after = 0] = [t[next - 1], t[next]]
-  const [from = 0, to = 0] = [along[next - 1], along[next]]
-  return from + (after > before ? (at - before) / (after - before) : 0) * (to - from)
 }

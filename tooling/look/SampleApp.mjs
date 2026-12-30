@@ -15,8 +15,13 @@ const UPDATED = path.join(ROOT, '.build/look-updated')
 const PLACE = 'portion.lastPlace'
 const REST_MS = 2500
 const MAP_S = 180
-// the map needs the graphics chip
-const GRAPHICS = ['--use-angle=vulkan', '--enable-gpu', '--enable-features=Vulkan', '--ignore-gpu-blocklist']
+// The map needs the graphics chip. GRAPHICS=software draws without it, slower, where the browser does not get at the chip.
+const GRAPHICS =
+  process.env.GRAPHICS === 'software'
+    ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+    : ['--use-angle=vulkan', '--enable-gpu', '--enable-features=Vulkan', '--ignore-gpu-blocklist']
+// SIZE=900x900 for a page that is wider than a phone.
+const [width, height] = (process.env.SIZE ?? '390x844').split('x').map(Number)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -86,6 +91,7 @@ async function launch(profile) {
   const app = await App.launch({
     profile,
     args: GRAPHICS,
+    viewport: { width, height },
     geolocation: { latitude: WAY[0][0], longitude: WAY[0][1], accuracy: 5 },
     permissions: ['geolocation'],
   })

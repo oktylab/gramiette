@@ -9,7 +9,7 @@ import { areaAround, isInArea } from '@/page/map/offline/area'
 import { offlineMaps } from '@/page/map/offline/OfflineMaps'
 import { shownArea } from '@/page/map/offline/shownArea'
 import { haptic } from '@/page/native/haptics'
-import { whereabouts } from '@/page/recording/Whereabouts'
+import { phoneOn } from '@/features/activity/map/here/hereOn'
 import type { Place } from '@/rules/activity/distance'
 import { AreaDim } from './AreaDim'
 import { type AreaPin, AreaPins, type Pinned } from './AreaPins'
@@ -20,7 +20,7 @@ const GOES_MS = 900
 // The pin in the middle stays the same one while the map moves under it.
 const MIDDLE = 'middle'
 
-export type AreaLook = Pick<MapView, 'isEdited' | 'isLive' | 'track' | 'covered'>
+export type AreaLook = Pick<MapView, 'isEdited' | 'isLive' | 'again' | 'track' | 'covered'>
 
 interface AreaNews {
   pinned: (pins: AreaPin[]) => void
@@ -148,7 +148,7 @@ export class AreasOnMap {
   // What the map keeps in sight by itself: somebody on their way, or a saved one.
   private get own(): Place[] {
     const { isLive, track } = this.look
-    const { place } = whereabouts.now()
+    const { place } = phoneOn(this.look)
     if (isLive && place) return [place]
     return track ? placesOf(track) : []
   }

@@ -190,7 +190,7 @@ class Judge {
   private isWandering(from: number, vague: number[], to: number): boolean {
     if (vague.length < PARTS.vagueFrom || vague.length < (to - from) / 2) return false
     const felt = vague.flatMap((i) => this.fixes.speed[i] ?? [])
-    return felt.length > 0 && median(felt) >= TRACK.stillBelow
+    return felt.length > 0 && median(felt) >= PARTS.movesFrom
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

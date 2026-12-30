@@ -1,6 +1,7 @@
 import { LIVE } from '@/config/activity'
 import type { Track } from '@/domain/activity'
 import type { Bar } from '@/rules/activity/liveWay'
+import { alongAt } from '@/rules/activity/alongAt'
 import type { Part, PartIs } from '@/rules/activity/partsOf'
 
 const KMH = 3.6
@@ -23,8 +24,6 @@ interface Way {
   parts: Part[]
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The strip of the card while it was recorded, for any time of the way: a full bar was gone, a hollow one is a guess, a dot
 // stood still.
 export function barsOver({ track, along, parts }: Way, from: number, to: number, count: number): WayBar[] {
@@ -39,20 +38,4 @@ export function barsOver({ track, along, parts }: Way, from: number, to: number,
     const metres = alongAt(track.t, along, end) - alongAt(track.t, along, begin)
     return { is, share, kmh: Math.max(LIVE.barStill, (metres / long) * KMH) }
   })
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function alongAt(t: number[], along: number[], at: number): number {
-  let [low, high] = [0, t.length - 1]
-  if (at <= (t[low] ?? 0)) return 0
-  if (at >= (t[high] ?? 0)) return along[high] ?? 0
-  while (high - low > 1) {
-    const middle = (low + high) >> 1
-    if ((t[middle] ?? 0) <= at) low = middle
-    else high = middle
-  }
-  const [began = 0, ended = 0] = [t[low], t[high]]
-  const [before = 0, after = 0] = [along[low], along[high]]
-  return before + (ended > began ? (at - began) / (ended - began) : 0) * (after - before)
 }

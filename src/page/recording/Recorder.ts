@@ -1,5 +1,6 @@
 import type { ActivityClock, Fixes } from '@/domain/activity'
 import { Listeners } from '@/page/Listeners'
+import { MapAlong } from '@/page/map/MapAlong'
 import { hasPlugin } from '@/page/native/native'
 import { BrowserPlaces } from './BrowserPlaces'
 import { PhonePlaces } from './PhonePlaces'
@@ -27,6 +28,7 @@ class Recorder {
   private recorded = NOTHING
   private reading: Promise<Recorded> = Promise.resolve(NOTHING)
   private switching: Promise<void> = Promise.resolve()
+  private readonly map = new MapAlong()
   private readonly listeners = new Listeners()
   readonly subscribe = this.listeners.subscribe
 
@@ -81,7 +83,7 @@ class Recorder {
     const isOff = isSilent || (!clock && (await this.places.allowed()) !== 'yes')
     const isSame = isOff === before.isOff && JSON.stringify(clock) === JSON.stringify(before.clock)
     if (before === this.recorded && !lines.length && isSame) return before
-    const fixes = lines.length ? withLines(before.fixes, lines) : before.fixes
+    const fixes = lines.length ? await this.map.of(id, withLines(before.fixes, lines)) : before.fixes
     this.recorded = { id, clock, isOff, fixes, lines: before.lines + lines.length }
     this.listeners.tell()
     return this.recorded

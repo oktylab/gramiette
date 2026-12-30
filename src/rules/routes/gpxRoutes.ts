@@ -42,11 +42,13 @@ function placeOf(where: string, what: string): FilePlace | null {
   )
   const at = Date.parse(inside(what, 'time')[0]?.trim() ?? '')
   if (lat === undefined || lon === undefined || Number.isNaN(lat + lon + at)) return null
-  const [h, acc] = ['ele', 'accuracy'].map((name) => Number.parseFloat(inside(what, name)[0] ?? ''))
-  return { at, lat, lon, h: known(h) ?? null, acc: known(acc) }
+  const [h, acc, speed, air, heading, ground] = ['ele', 'accuracy', 'speed', 'pressure', 'heading', 'ground'].map(
+    (name) => known(Number.parseFloat(inside(what, name)[0] ?? '')),
+  )
+  return { at, lat, lon, h: h ?? null, acc, speed, air, heading, ground }
 }
 
-const known = (value: number | undefined): number | undefined => (Number.isNaN(value) ? undefined : value)
+const known = (value: number): number | undefined => (Number.isNaN(value) ? undefined : value)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
