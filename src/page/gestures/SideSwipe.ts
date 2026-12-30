@@ -3,19 +3,15 @@ import { capturePointer } from './capturePointer'
 import { FingerSpeed } from './FingerSpeed'
 import { leanOf } from './leanOf'
 import { SLOP_PX, turnOf } from './pages/pageTurn'
+import type { SideDrag } from './SideDrag'
 import { sideCopy } from './sideCopy'
+import { GAP, MIDDLE, RESISTANCE } from './SideSwipe.const'
 import { type Moving, spring } from './spring'
-
-// The space between two neighbours: the page's own margin, so the next one starts at the screen's edge.
-const GAP = 20
-// Toward a side where nothing is, it goes at a quarter of the pace.
-const RESISTANCE = 0.25
-// Less of a step than this is the middle.
-const MIDDLE = 0.02
 
 export interface Turns {
   onPrev: () => void
   onNext: () => void
+  canPrev?: boolean
   canNext?: boolean
   /** the element draws its neighbours itself, one GAP to each side, in every `.day-pages` in it; else a copy of what was
       there leaves */
@@ -24,15 +20,6 @@ export interface Turns {
     shown: string
     onRest: () => void
   }
-}
-
-interface Drag {
-  pointer: number
-  x: number
-  y: number
-  from: number
-  isSideways: boolean
-  speed: FingerSpeed
 }
 
 const draw = (at: number): { transform: string } => ({ transform: `translateX(${at}px)` })
@@ -46,7 +33,7 @@ export class SideSwipe {
 
   private readonly el: HTMLElement
   private readonly listening = new AbortController()
-  private drag: Drag | null = null
+  private drag: SideDrag | null = null
   private at = 0
   private moving: Moving | null = null
   private left: HTMLElement | null = null
@@ -161,7 +148,7 @@ export class SideSwipe {
     }
     drag.speed.add(e.clientX, e.timeStamp)
     const at = drag.from + dx
-    this.put(at < 0 && this.turns.canNext === false ? at * RESISTANCE : at)
+    this.put(this.isEnd(at) ? at * RESISTANCE : at)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -172,12 +159,20 @@ export class SideSwipe {
     this.drag = null
     if (!drag.isSideways || e.type === 'pointercancel') return this.goHome(0)
     const speed = drag.speed.read(e.timeStamp)
-    const to = turnOf(this.at, this.el.offsetWidth, speed, this.turns.canNext)
+    const { canPrev = true, canNext } = this.turns
+    const wanted = turnOf(this.at, this.el.offsetWidth, speed, canNext)
+    const to = wanted === -1 && !canPrev ? 0 : wanted
     if (to && this.turns.beside) this.goTo(to, speed)
     else {
       if (to) this.replace(to)
       this.goHome(speed)
     }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private isEnd(at: number): boolean {
+    return (at < 0 ? this.turns.canNext : this.turns.canPrev) === false
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

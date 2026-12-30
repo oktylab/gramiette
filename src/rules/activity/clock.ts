@@ -4,7 +4,7 @@ import type { ActivityClock } from '@/domain/activity'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // How many seconds the clock shows at a moment.
-export function secondsOn({ seconds, goingSince }: ActivityClock, now: Date): number {
+function secondsOn({ seconds, goingSince }: ActivityClock, now: Date): number {
   if (!goingSince) return seconds
   return seconds + Math.max(0, (now.getTime() - Date.parse(goingSince)) / SECOND_MS)
 }

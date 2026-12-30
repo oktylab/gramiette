@@ -6,7 +6,7 @@ import type { ScannerProps } from './BarcodeScanner'
 import { CameraView } from './CameraView'
 
 // The scanner of a browser.
-export function WebScanner({ onDetected, paused, rearm = 0, children }: ScannerProps): ReactElement {
+export function WebScanner({ onDetected, paused, rearm = 0, isPart, children }: ScannerProps): ReactElement {
   const { t } = useApp()
   const video = useRef<HTMLVideoElement>(null)
   const lastCode = useRef('')
@@ -23,13 +23,11 @@ export function WebScanner({ onDetected, paused, rearm = 0, children }: ScannerP
   }
 
   return (
-    <CameraView label={t('food.scan')} video={video} onCode={tell} note={children}>
-      <i aria-hidden="true" />
-      {children && (
-        <div className="scan-n" role="status">
-          {children}
-        </div>
-      )}
-    </CameraView>
+    <>
+      <CameraView label={t('food.scan')} video={video} onCode={tell}>
+        <i aria-hidden="true" />
+      </CameraView>
+      {isPart && children}
+    </>
   )
 }

@@ -1,5 +1,6 @@
 import type { CustomLayerInterface, CustomTerrainRenderInput, Map as Canvas } from 'maplibre-gl'
-import { sharpen } from '@/features/activity/map/groundSharpness'
+import { sharpen } from '@/features/activity/map/style/groundSharpness'
+import type { Part } from '@/page/map/houseMesh'
 import type { Square } from '@/page/map/square'
 import { ageOf } from './houseAge'
 import type { HouseStock, Ready } from './HouseStock'
@@ -30,6 +31,9 @@ export class HouseShade implements CustomLayerInterface {
   private readonly lightFor: (tile: Ready) => Record<string, number | number[]>
   private program: Program | null = null
   private isShown = false
+  private wide = 1
+  // the parts whose houses are too far away to be drawn
+  private gone = new Set<Part>()
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -70,6 +74,25 @@ export class HouseShade implements CustomLayerInterface {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The light changed, or how wide the shade is: all of the ground is painted anew.
+  tune(wide: number): void {
+    this.wide = wide
+    this.terrainTileRevision++
+    this.map.triggerRepaint()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Houses that are not drawn throw no shade.
+  leaveOut(gone: Set<Part>): void {
+    if (gone.size === this.gone.size && gone.isSubsetOf(this.gone)) return
+    this.gone = gone
+    this.terrainTileRevision++
+    this.map.triggerRepaint()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // For one tile of the map, which may be larger or smaller than ours. Where the shade of two houses meets, only that of
   // the nearer wall counts: the first round finds out which it is, the second one draws it.
   renderToTerrainTile(gl: WebGL2RenderingContext, { tileID, width }: CustomTerrainRenderInput): void {
@@ -83,14 +106,14 @@ export class HouseShade implements CustomLayerInterface {
     gl.clear(gl.DEPTH_BUFFER_BIT)
     for (const tile of this.stock.all.filter(({ since }) => since !== null)) {
       const at = placeIn(tile.square, tileID.canonical)
-      const parts = feetIn(tile, at)
+      const parts = feetIn(tile, at, this.wide, this.gone)
       if (!parts.length) continue
       const perPx = tile.across / at.size / width
       program.use({
         ...this.lightFor(tile),
         u_part: [at.x, at.y, at.size],
         u_across: tile.across,
-        u_reach: [Math.max(LINE.metres, LINE.px * perPx), Math.max(SOFT.metres, SOFT.px * perPx), 0],
+        u_reach: [Math.max(LINE.metres, LINE.px * perPx), Math.max(SOFT.metres, SOFT.px * perPx), this.wide],
       })
       gl.bindVertexArray(tile.foot.body)
       for (const isDrawn of [false, true]) {
@@ -122,7 +145,7 @@ export class HouseShade implements CustomLayerInterface {
     const { terrain, painter } = this.map
     for (const ground of terrain.tileManager.getRenderableTiles()) {
       const at = placeIn(tile.square, ground.tileID.canonical)
-      if (feetIn(tile, at).length) ground.releaseRTT(painter)
+      if (feetIn(tile, at, this.wide, this.gone).length) ground.releaseRTT(painter)
     }
     this.map.triggerRepaint()
   }
@@ -139,12 +162,19 @@ function placeIn(square: Square, { z, x, y }: Square): { x: number; y: number; s
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The parts of a tile whose shade falls on one tile of the ground, of which `at` says where ours begins and how large it is.
-function feetIn({ parts, foot, across }: Ready, at: { x: number; y: number; size: number }): Ready['foot']['parts'] {
-  const reach = REACH / across
+function feetIn(
+  { parts, foot, across }: Ready,
+  at: { x: number; y: number; size: number },
+  wide: number,
+  gone: Set<Part>,
+): Ready['foot']['parts'] {
+  const reach = (REACH * wide) / across
   const isIn = (from: number, to: number, start: number): boolean =>
     start + (to + reach) * at.size > 0 && start + (from - reach) * at.size < 1
   return foot.parts.filter((_, i) => {
-    const box = parts[i]?.box
-    return !!box && isIn(box.west, box.east, at.x) && isIn(box.north, box.south, at.y)
+    const part = parts[i]
+    if (!part || gone.has(part)) return false
+    const { box } = part
+    return isIn(box.west, box.east, at.x) && isIn(box.north, box.south, at.y)
   })
 }

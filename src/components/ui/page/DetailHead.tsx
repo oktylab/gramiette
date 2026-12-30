@@ -16,7 +16,7 @@ interface DetailHeadProps {
 
 export function DetailHead({ title, sub, menu, back, pane }: DetailHeadProps): ReactElement {
   const { t } = useApp()
-  const more = menu && <Menu items={menu} label={t('common.more')} className="iconbtn" />
+  const more = menu && <Menu items={menu} label={t('common.more')} className="iconbtn bare" />
   if (!pane)
     return (
       <Header

@@ -17,8 +17,8 @@ export function FoodRowButton({
 }: FoodRowProps): ReactElement {
   const { t, fmt } = useApp()
   const reason = note ?? (kcal === undefined ? t('library.noEnergy') : null)
-  return (
-    <button type="button" className="frow-b" onClick={onOpen}>
+  const inner = (
+    <>
       <FoodPic key={pic} src={pic} icon={icon} />
       <span className="lrow-m">
         <span className="lrow-t clamp">{name}</span>
@@ -29,6 +29,12 @@ export function FoodRowButton({
         {about && kcal !== undefined && <i>~</i>}
         {kcal === undefined ? <i>?</i> : <LeastText text={fmt.energyNum(kcal)} isLeast={least} />}
       </span>
+    </>
+  )
+  if (!onOpen) return <div className="frow-b">{inner}</div>
+  return (
+    <button type="button" className="frow-b" onClick={onOpen}>
+      {inner}
     </button>
   )
 }

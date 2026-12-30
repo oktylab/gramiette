@@ -7,7 +7,7 @@ import { TODAY } from '../../plugins/clock'
 const it = base.extend(
   'done',
   () =>
-    (daysAgo: number[], kcal: number, kind: RecordedDay['kind'] = 'gym'): RecordedDay[] =>
+    (daysAgo: number[], kcal: number, kind: RecordedDay['kind'] = 'run'): RecordedDay[] =>
       daysAgo.map((days) => ({ date: addDays(TODAY, -days), kind, kcal })),
 )
 
@@ -26,8 +26,8 @@ describe('recordedBurn, what activities add to a day', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is the mean of four weeks, less what the body saves elsewhere', ({ done }) => {
     // three times a week for five weeks, 12 times in the last four: 12 x 200 x 0.72 / 28 = 61.7
-    const gym = done([1, 3, 5, 8, 10, 12, 15, 17, 19, 22, 24, 26, 29, 31, 33], 200)
-    expect(recordedBurn(gym, TODAY)).toEqual({ kcal: 60, walkedKcal: 0, trainingDays: 3, isEnough: true })
+    const runs = done([1, 3, 5, 8, 10, 12, 15, 17, 19, 22, 24, 26, 29, 31, 33], 200)
+    expect(recordedBurn(runs, TODAY)).toEqual({ kcal: 60, walkedKcal: 0, trainingDays: 3, isEnough: true })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

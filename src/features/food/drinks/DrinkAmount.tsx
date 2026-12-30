@@ -20,6 +20,7 @@ export function DrinkAmount({ ml, sizes: [smallest = 0, ...larger], onChange }: 
         value={ml === null ? null : fmt.fromMl(ml)}
         onChange={(typed) => onChange(typed === null ? null : Math.round(fmt.toMl(typed)))}
         step={fmt.volumeUnit === 'ml' ? stepMl : 1}
+        lines={fmt.volumeUnit === 'ml' ? { step: 10, ten: 10 } : { step: 0.25, ten: 4 }}
         max={fmt.fromMl(MOST_ML)}
         ariaLabel={t('food.amount')}
         unit={fmt.volumeUnit}

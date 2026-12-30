@@ -1,5 +1,6 @@
 'use client'
 import { useEffect } from 'react'
+import { followPhoneTheme } from '@/page/app/look/appearance'
 import { applyDisplay, display } from '@/page/app/look/display'
 import { stopIosFocusZoom } from '@/page/app/keyboard/focusZoom'
 import { leaveWithKeyboard } from '@/page/app/keyboard/leaveWithKeyboard'
@@ -17,6 +18,7 @@ export function DisplayBoot(): null {
     return () => press.stop()
   }, [])
   useEffect(() => leaveWithKeyboard(), [])
+  useEffect(() => followPhoneTheme(), [])
   useEffect(() => {
     // The text size of the phone can change while the app is in the background.
     const applyAgain = (): void => {

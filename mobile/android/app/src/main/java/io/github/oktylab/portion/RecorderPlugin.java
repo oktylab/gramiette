@@ -6,7 +6,6 @@ import android.content.pm.PackageManager;
 import android.location.Location;
 import android.net.Uri;
 import android.provider.Settings;
-import android.view.WindowManager;
 import androidx.activity.result.ActivityResult;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
@@ -38,7 +37,6 @@ import org.json.JSONObject;
  *   stop()                what was written stays until another route starts
  *   read({ id, known })   { text, isOff, clock? }: the lines after the ones that are known, and the clock
  *                         { seconds, goingSince } while this activity is recorded
- *   keepScreen({ on })
  */
 @CapacitorPlugin(
     name = "Recorder",
@@ -192,15 +190,6 @@ public class RecorderPlugin extends Plugin {
             }
             if (running != null) answer.put("clock", clockOf(running));
             call.resolve(answer);
-        });
-    }
-
-    @PluginMethod
-    public void keepScreen(PluginCall call) {
-        boolean isOn = Boolean.TRUE.equals(call.getBoolean("on", false));
-        onMain(call, () -> {
-            if (isOn) getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-            else getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         });
     }
 

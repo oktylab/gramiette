@@ -12,14 +12,17 @@ export const today = {
   'today.status.backup.folder_gone': ['Backup folder is gone', 'Dossier de sauvegarde introuvable'],
   'today.status.backup.full': ['No room for the backup', 'Pas de place pour la sauvegarde'],
   'today.status.backup.failed': ['The backup failed', 'La sauvegarde a échoué'],
-  'today.status.high': ['Higher day', 'Jour plus haut'],
-  'today.status.low': ['Lower day', 'Jour plus bas'],
+  'today.status.high': ['Higher day', 'Jour haut'],
+  'today.status.low': ['Lower day', 'Jour bas'],
 
   'today.left': ['{unit} left', '{unit} restantes'],
   'today.over': ['{unit} over', '{unit} en plus'],
   'today.eaten': ['{unit} eaten', '{unit} mangées'],
   'today.onTarget': ['On target', 'Dans la cible'],
   'today.of': ['of {goal}', 'sur {goal}'],
+  'today.ofDay': ['of the day', 'de la journée'],
+  'today.ofGrams': ['of {goal} g', 'sur {goal} g'],
+  'today.also': ['Also today', 'Et aussi'],
   'today.vOf': ['{v} of {goal}', '{v} sur {goal}'],
   'today.setTarget': ['Set a target', 'Fixer un objectif'],
 
@@ -31,7 +34,6 @@ export const today = {
 
   'today.weight': ['Weight', 'Poids'],
   'today.weight.add': ['Log weight', 'Noter le poids'],
-  'today.activity.add': ['Add an activity', 'Ajouter une activité'],
   'today.add.aria': ['Add to {meal}', 'Ajouter à {meal}'],
   'today.added': ['Added', 'Ajouté'],
   'today.copied': ['Copied', 'Copié'],

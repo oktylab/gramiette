@@ -11,50 +11,27 @@ describe('start and going', () => {
     app,
     date,
     at,
+    straight,
     start,
     finish,
   }) => {
-    const gym = await start('gym')
-    expect(gym).toMatchObject({ kind: 'gym', date, startedAt: at(0), goingSince: at(0), seconds: 0, track: null })
-    expect(gym).toMatchObject({ finishedAt: null, name: null, distanceM: null, kcal: null })
-    const { track: _track, ...line } = gym
-    expect(await app.ask(activities.going, {})).toEqual({ item: line })
-    expect(await app.refusal(activities.start, { body: { kind: 'walk', date, at: at(1) } })).toBe('activity_going')
+    const item = await start()
+    expect(item).toEqual({ id: item.id, date, startedAt: at(0), goingSince: at(0), seconds: 0 })
+    expect(await app.ask(activities.going, {})).toEqual({ item })
+    expect(await app.refusal(activities.start, { body: { date, at: at(1) } })).toBe('activity_going')
 
-    await finish(gym.id, { at: at(1) })
+    await finish(item.id, at(5), straight(300))
     expect(await app.ask(activities.going, {})).toEqual({ item: null })
-    expect((await start('walk', 2)).kind).toBe('walk')
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('begins the next time with the same exercises, but for those without a set', async ({
-    at,
-    start,
-    change,
-    finish,
-  }) => {
-    const { id } = await start('gym')
-    const squat = { id: 'squat' as const, sets: [{ kg: 82.5, times: 8 }] }
-    const climb = { id: 'own' as const, name: 'Rope climb', sets: [{ kg: 0, times: 3 }] }
-    await change(id, { detail: { way: 'gym', v: 1, exercises: [squat, climb, { id: 'dips', sets: [] }] } })
-    await finish(id, { at: at(40) })
-    const exercises = [
-      { id: 'squat', sets: [] },
-      { id: 'own', name: 'Rope climb', sets: [] },
-    ]
-    expect((await start('gym', 60)).detail).toEqual({ way: 'gym', v: 1, exercises })
+    expect((await start(6)).startedAt).toBe(at(6))
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([
-    ['a kind nobody knows', { kind: 'chess' }],
     ['a day that does not exist', { date: '2026-02-30' }],
     ['a start in words', { at: 'this morning' }],
   ] as const)('refuses %s', async ([, wrong], { app, date, at }) => {
-    const body = { kind: 'gym', date, at: at(0), ...wrong }
-    expect(await app.refusal(activities.start, { body })).toBe('invalid_input')
+    expect(await app.refusal(activities.start, { body: { date, at: at(0), ...wrong } })).toBe('invalid_input')
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -69,15 +46,15 @@ describe('start and going', () => {
 describe('list', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('has the finished ones of its days, the newest first', async ({ app, at, start, finish }) => {
-    const gym = await start('gym')
-    await finish(gym.id, { at: at(10) })
-    const swim = await start('swim', 20)
-    await finish(swim.id, { at: at(30) })
-    await start('walk', 40)
+  it('has the finished ones of its days, the newest first', async ({ app, at, straight, start, finish }) => {
+    const first = await start()
+    await finish(first.id, at(10), straight(500))
+    const second = await start(20)
+    await finish(second.id, at(30), straight(500))
+    await start(40)
     const idsIn = async (from: string, to: string): Promise<string[]> =>
       (await app.ask(activities.list, { query: { from, to } })).items.map(({ id }) => id)
-    expect(await idsIn('2026-11-02', '2026-11-02')).toEqual([swim.id, gym.id])
+    expect(await idsIn('2026-11-02', '2026-11-02')).toEqual([second.id, first.id])
     expect(await idsIn('2026-11-03', '2026-11-30')).toEqual([])
   })
 
@@ -94,8 +71,8 @@ describe('list', () => {
 describe('get and remove', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('answers not found once it is deleted', async ({ app, start }) => {
-    const { id } = await start('gym')
+  it('answers not found once it is deleted', async ({ app, walked }) => {
+    const { id } = await walked()
     await app.ask(activities.remove, { params: { id } })
     expect(await app.refusal(activities.get, { params: { id } })).toBe('not_found')
     expect(await app.refusal(activities.remove, { params: { id } })).toBe('not_found')

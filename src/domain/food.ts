@@ -66,6 +66,8 @@ export interface FoodSnapshot extends Composition {
   capturedFrom: string | null
   /** the photo of a quick entry. That of a food is not copied, because it may be replaced */
   imageUrl?: string | null
+  /** what it was drawn as; a copy of an early version does not say it */
+  icon?: FoodIcon | null
 }
 
 export interface FoodScores {

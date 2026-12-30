@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes, ReactElement } from 'react'
+import { FieldBox } from './FieldBox'
 
 type Given = Pick<
   InputHTMLAttributes<HTMLInputElement>,
@@ -9,24 +10,25 @@ interface TextFieldProps extends Given {
   label: string
   value: string
   onChange: (text: string) => void
-  /** in the empty field; without it the name of the field, unless that stands beside it */
+  /** an example in the empty field, never its name */
   placeholder?: string
-  /** beside its name */
+  /** in a row, where its name stands already */
   isInRow?: boolean
 }
 
 // Every line of words that is typed anywhere in the app.
 export function TextField(props: TextFieldProps): ReactElement {
-  const { label, value, onChange, isInRow = false, placeholder = isInRow ? '' : label, ...given } = props
-  return (
+  const { label, value, onChange, isInRow = false, placeholder = isInRow ? undefined : ' ', ...given } = props
+  const input = (
     <input
       {...given}
-      className={isInRow ? 'field in-row words' : 'field'}
-      autoComplete="off"
       placeholder={placeholder}
+      className={isInRow ? 'val words' : undefined}
+      autoComplete="off"
       aria-label={label}
       value={value}
       onChange={({ target }) => onChange(target.value)}
     />
   )
+  return isInRow ? input : <FieldBox name={label}>{input}</FieldBox>
 }

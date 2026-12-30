@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import { FieldBox } from './FieldBox'
 
 interface NoteFieldProps {
   label: string
@@ -10,14 +11,15 @@ interface NoteFieldProps {
 // Words over more than one line.
 export function NoteField({ label, value, maxLength, onChange }: NoteFieldProps): ReactElement {
   return (
-    <textarea
-      className="field"
-      rows={3}
-      maxLength={maxLength}
-      placeholder={label}
-      aria-label={label}
-      value={value}
-      onChange={({ target }) => onChange(target.value)}
-    />
+    <FieldBox name={label}>
+      <textarea
+        rows={1}
+        placeholder=" "
+        maxLength={maxLength}
+        aria-label={label}
+        value={value}
+        onChange={({ target }) => onChange(target.value)}
+      />
+    </FieldBox>
   )
 }

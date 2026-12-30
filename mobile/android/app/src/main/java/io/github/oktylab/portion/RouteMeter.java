@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * How far somebody has gone, for the notice and the voice while the page sleeps. It reads the places by the
+ * How far somebody has gone, for the notice while the page sleeps. It reads the places by the
  * same rules as the page (src/rules/activity/trackOf.ts) and with the numbers the page hands over, a few
  * places behind, because each is evened out with the ones after it.
  */

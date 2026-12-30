@@ -1,13 +1,16 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { entryCall, type NewEntry, type Where } from '@/components/food'
-import { MacroFields } from '@/features/food/MacroFields'
-import { Sheet, TextField } from '@/components/ui'
+import { Sheet, TextField, WriteTable } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
-import { PhotoTile } from '@/features/food/photo/PhotoTile'
+import { AmountRow } from '@/features/food/contribute/AmountRow'
+import { PictureTile } from '@/features/food/picture/PictureTile'
 import { useLogTo } from '@/features/food/useLogTo'
 import { useApp } from '@/page/app/useApp'
 import { AverageMeal } from '@/features/food/add/list/AverageMeal'
+import type { FoodIcon } from '@/domain/foodIcons'
+import { foodIcon } from '@/rules/foods/foodIcon'
+import { FIELDS } from './QuickForm.const'
 import { NO_NUMBERS, quickEnergy, quickNutrients } from './quickEntry'
 
 interface QuickFormProps {
@@ -21,7 +24,10 @@ export function QuickForm({ at, onClose, firstName }: QuickFormProps): ReactElem
   const { t, fmt, user } = useApp()
   const { label, isBusy, log } = useLogTo(at, onClose)
   const [name, setName] = useState(firstName)
-  const [imageUrl, setImageUrl] = useState<string | null>(null)
+  const [picture, setPicture] = useState<{ imageUrl: string | null; icon: FoodIcon | null }>({
+    imageUrl: null,
+    icon: null,
+  })
   const [typed, setTyped] = useState(NO_NUMBERS)
   const inKj = user.energyUnit === 'kj'
   const nutrients = quickNutrients(typed, inKj)
@@ -37,30 +43,42 @@ export function QuickForm({ at, onClose, firstName }: QuickFormProps): ReactElem
     <AverageMeal
       at={at}
       isBusy={isBusy}
-      onAdd={(snapshot) => void add({ snapshot: { ...snapshot, imageUrl } }, snapshot.name)}
+      onAdd={(snapshot) => void add({ snapshot: { ...snapshot, ...picture } }, snapshot.name)}
     />
   )
   return (
     <Sheet open onClose={onClose} title={t('food.quickEntry')} action={average}>
       <div className="fform">
         <div className="fnamed">
-          <PhotoTile value={imageUrl} onChange={setImageUrl} />
+          <PictureTile
+            icon={picture.icon}
+            usual={foodIcon(name)}
+            photo={picture.imageUrl}
+            onIcon={(icon) => setPicture({ icon, imageUrl: null })}
+            onPhoto={(imageUrl) => setPicture({ ...picture, imageUrl })}
+          />
           <TextField label={t('food.name')} value={name} maxLength={LETTERS.foodName} onChange={setName} />
         </div>
-        <div className="fquick">
-          <MacroFields
-            autoFocus
-            values={typed}
-            onChange={(code, value) => setTyped((numbers) => ({ ...numbers, [code]: value }))}
-            energyHint={energy === null ? null : `~${fmt.energyNum(energy)}`}
-          />
-        </div>
+        <WriteTable>
+          {FIELDS.map(({ code, color }) => (
+            <AmountRow
+              key={code}
+              autoFocus={code === 'energy'}
+              label={t(`nutrient.${code}`)}
+              color={color}
+              unit={code === 'energy' ? fmt.energyUnit : 'g'}
+              placeholder={code === 'energy' && energy !== null ? `~${fmt.energyNum(energy)}` : undefined}
+              value={typed[code] ?? null}
+              onChange={(value) => setTyped((numbers) => ({ ...numbers, [code]: value }))}
+            />
+          ))}
+        </WriteTable>
         <div className="sheet-foot">
           <button
             type="button"
             className="btn primary"
             disabled={isBusy || !Object.keys(nutrients).length}
-            onClick={() => void add({ custom: { name: called, nutrients, imageUrl } })}
+            onClick={() => void add({ custom: { name: called, nutrients, ...picture } })}
           >
             {label}
           </button>

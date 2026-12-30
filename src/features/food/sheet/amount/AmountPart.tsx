@@ -9,12 +9,13 @@ import { useApp } from '@/page/app/useApp'
 import { amountText } from '@/page/format/amountText'
 import { unitOptions } from '@/page/format/unitOptions'
 import { convertAmount } from '@/rules/foods/convertAmount'
+import { linesFor } from '@/rules/foods/linesFor'
 import { stepFor } from '@/rules/foods/stepFor'
 import type { NutritionBasis } from '@/rules/nutrients/toBasis'
 import { amountChoices } from './amountChoices'
 
 interface AmountPartProps {
-  food: SheetFood
+  food: Pick<SheetFood, 'foodId' | 'last'>
   /** with the person's own portions in it */
   basis: NutritionBasis
   value: Amount
@@ -40,24 +41,26 @@ export function AmountPart({ food: { foodId, last }, basis, value, onChange }: A
         value={amount}
         onChange={(next) => onChange({ amount: next, unit })}
         step={stepFor(unit)}
+        lines={linesFor(unit)}
         ariaLabel={t('food.amount')}
-      />
-      <Menu
-        label={t('food.unit')}
-        className="famt-u"
-        items={units.map((option) => ({
-          label: option.label,
-          checked: option.value === unit,
-          onClick: () =>
-            onChange({
-              unit: option.value,
-              amount: convertAmount(basis, { amount, from: unit, to: option.value, imperial }),
-            }),
-        }))}
       >
-        <span className="truncate">{label}</span>
-        <Icon name="chevronDown" />
-      </Menu>
+        <Menu
+          label={t('food.unit')}
+          className="val"
+          items={units.map((option) => ({
+            label: option.label,
+            checked: option.value === unit,
+            onClick: () =>
+              onChange({
+                unit: option.value,
+                amount: convertAmount(basis, { amount, from: unit, to: option.value, imperial }),
+              }),
+          }))}
+        >
+          <span className="truncate">{label}</span>
+          <Icon name="chevronDown" />
+        </Menu>
+      </AmountStepper>
       <div className="chips famt-c" role="group" aria-label={t('food.amounts')}>
         {choices.map((choice) => {
           const isChosen = choice.amount === amount && choice.unit === unit

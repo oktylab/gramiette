@@ -10,7 +10,7 @@ export function NewTiles(): ReactElement {
   return (
     <div className="lib-new">
       {NEW.map(({ href, icon, name }) => (
-        <Link key={href} href={href} className="card tap">
+        <Link key={href} href={href} className="btn">
           <Icon name={icon} />
           {t(name)}
         </Link>

@@ -5,7 +5,7 @@ interface ItemProps {
   children: ReactNode
 }
 
-// A row that the settings search can point at (/settings/general#accent). The rows of one card are all Items.
+// A row that the settings search can point at (/settings/look#text). The rows of one card are all Items.
 export function Item({ id, children }: ItemProps): ReactElement {
   return (
     <div className="lrow-w" id={id}>

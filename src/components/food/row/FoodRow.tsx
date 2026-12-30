@@ -31,6 +31,8 @@ export interface FoodRowProps {
   onOpen?: () => void
   /** the round plus. Answers false when it did not work */
   onAdd?: Add
+  /** for lists to choose from: it is chosen, and the plus takes it back */
+  isIn?: boolean
   /** to the left; to the right does what the plus does */
   swipe?: SwipeAction
   /** at the end of the row instead of the plus: a menu */
@@ -40,11 +42,11 @@ export interface FoodRowProps {
 // One food in a list, wherever it is: name, amount, energy, and a round plus that logs it at once.
 export function FoodRow(props: FoodRowProps): ReactElement {
   const { t } = useApp()
-  const { name, onAdd, swipe, end } = props
+  const { name, onAdd, isIn, swipe, end } = props
   const row = (
     <div className="frow">
       <FoodRowButton {...props} />
-      {end ?? (onAdd && <AddDot onAdd={onAdd} label={t('food.add', { name })} />)}
+      {end ?? (onAdd && <AddDot onAdd={onAdd} label={t('food.add', { name })} isIn={isIn} />)}
     </div>
   )
   if (!onAdd && !swipe) return row

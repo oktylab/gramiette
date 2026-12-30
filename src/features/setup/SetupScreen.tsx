@@ -3,44 +3,50 @@ import { useSearchParams } from 'next/navigation'
 import { type FormEvent, type ReactElement, useRef, useState } from 'react'
 import { leaveField } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { ActivityStep } from './steps/ActivityStep'
-import { BodyStep } from './steps/BodyStep'
+import { isMoving } from '@/rules/energy/goal'
 import type { Problem, SetDraft } from './draft/draft'
-import { GoalStep } from './steps/GoalStep'
-import { LanguageStep } from './steps/LanguageStep'
-import { ResultStep } from './steps/ResultStep'
+import { startOf } from './draft/startOf'
+import { usePhonePrefs } from './draft/usePhonePrefs'
 import { SetupFoot } from './SetupFoot'
 import { SetupHead } from './SetupHead'
-import { usePhonePrefs } from './draft/usePhonePrefs'
+import { isOpen } from './isOpen'
+import { problemOf } from './problemOf'
+import { SetupStep } from './SetupStep'
 import { useSetup } from './useSetup'
 import { useSteps } from './useSteps'
-import { problemOf } from './SetupScreen.const'
 
-// Five short steps to the first target of a day. Opened again from the settings it leaves out the language.
+// One question on each screen, up to the first target of a day. An answer that is one tap goes on by itself. Opened again
+// from the settings it leaves out the welcome.
 export function SetupScreen(): ReactElement {
   const { user } = useApp()
   const isAgain = useSearchParams().get('from') === 'settings'
   usePhonePrefs(!isAgain && !user.settings.onboarded)
-  const { draft, set, block, result, goal, paceProblem, today, saving, leave, finish } = useSetup(isAgain)
-  const { step, at, count, isFirst, way, go } = useSteps(isAgain ? 1 : 0)
+  const setup = useSetup(isAgain)
+  const { draft, set, result, paceProblem, saving, leave, finish } = setup
+  const { step, at, count, isFirst, way, go } = useSteps(isAgain ? 1 : 0, !draft.goal || isMoving(draft.goal))
   const [problem, setProblem] = useState<Problem | null>(null)
   const body = useRef<HTMLDivElement>(null)
 
   function next(event: FormEvent): void {
     event.preventDefault()
     if (step === 'result') return paceProblem ? leaveField() : void finish()
-    const found = problemOf[step]?.(draft) ?? null
+    const start = startOf(step, draft)
+    const found = problemOf(step, { ...draft, ...start })
     setProblem(found)
-    if (!found) return go(1)
-    body.current?.querySelector<HTMLElement>(`[data-field=${found.field}] :is(input, button)`)?.focus()
+    if (found) return body.current?.querySelector<HTMLElement>('input')?.focus()
+    set(start)
+    go(1)
   }
 
   const change: SetDraft = (part) => {
     setProblem(null)
     set(part)
   }
+  const pick: SetDraft = (part) => {
+    change(part)
+    go(1)
+  }
 
-  const missing = { language: false, body: false, activity: !draft.everyday, goal: !draft.goal, result: !result }
   return (
     <form className="su" onSubmit={next} noValidate>
       <SetupHead
@@ -51,15 +57,14 @@ export function SetupScreen(): ReactElement {
         onSkip={isAgain ? undefined : () => void leave()}
       />
       <div key={step} ref={body} className="su-body" style={{ '--dir': way }}>
-        {step === 'language' && <LanguageStep />}
-        {step === 'body' && <BodyStep draft={draft} set={change} problem={problem} />}
-        {step === 'activity' && <ActivityStep draft={draft} set={set} />}
-        {step === 'goal' && <GoalStep draft={draft} set={change} block={block} problem={problem} />}
-        {step === 'result' && result && (
-          <ResultStep draft={draft} set={set} result={result} goal={goal} problem={paceProblem} today={today} />
-        )}
+        <SetupStep step={step} draft={draft} problem={problem} set={change} onPick={pick} setup={setup} />
       </div>
-      <SetupFoot step={step} isAgain={isAgain} isDisabled={missing[step] || saving} />
+      <SetupFoot
+        step={step}
+        isAgain={isAgain}
+        isDisabled={saving || (step === 'result' && !result)}
+        isHidden={isOpen(step, draft)}
+      />
     </form>
   )
 }

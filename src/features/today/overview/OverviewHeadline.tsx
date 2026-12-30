@@ -9,7 +9,7 @@ export function OverviewHeadline({ headline, eaten }: { headline: Headline; eate
   const { t, fmt } = useApp()
   const { shows, kcal, isOnTarget } = headline
   const isSum = shows === 'eaten'
-  if (isOnTarget) return <span className="ov-n">{t('today.onTarget')}</span>
+  if (isOnTarget) return <span className="ov-n said">{t('today.onTarget')}</span>
   return (
     <span className="ov-n num">
       {isSum ? <EatenAmount eaten={eaten} code="energy" show={fmt.energyNum} /> : fmt.energyNum(kcal)}

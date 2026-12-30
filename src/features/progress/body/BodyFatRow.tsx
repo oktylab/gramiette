@@ -31,7 +31,7 @@ export function BodyFatRow({ measured, onHistory }: BodyFatRowProps): ReactEleme
       value={`${fat.source === 'measured' ? '' : '~'}${fmt.num(fat.pct, 0)} %`}
     >
       {measured.of('bodyFat').length > 0 && (
-        <button type="button" className="btn plain xs -me-[12px]" onClick={onHistory}>
+        <button type="button" className="btn plain sm at-end" onClick={onHistory}>
           {t('progress.all')}
         </button>
       )}

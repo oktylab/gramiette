@@ -31,7 +31,7 @@ export function AverageMeal({ at, isBusy, onAdd }: AverageMealProps): ReactEleme
       defaultServingId: 'entry',
     })
   return (
-    <button type="button" className="btn xs" disabled={isBusy} onClick={() => add(nutrients)}>
+    <button type="button" className="btn sm" disabled={isBusy} onClick={() => add(nutrients)}>
       <Icon name="plus" />
       {t('food.averageMeal', { v: fmt.energyNum(nutrients.energy) })}
     </button>

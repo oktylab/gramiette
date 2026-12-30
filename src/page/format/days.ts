@@ -18,20 +18,9 @@ class Calendar {
     const two = (value: number): string => String(value).padStart(2, '0')
     return `${moment.getFullYear()}-${two(moment.getMonth() + 1)}-${two(moment.getDate())}`
   }
-
-  // The moment of a time (HH:MM) on a day of theirs: before their day starts, it is the night after it.
-  readonly momentOn = (day: string, time: string): Date =>
-    new Date(`${Number(time.slice(0, 2)) < this.startHour ? addDays(day, 1) : day}T${time}:00`)
 }
 
-export const { localISO, momentOn, setDayStart } = new Calendar()
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// HH:MM on the wall.
-export function timeOf(moment: Date): string {
-  return moment.toTimeString().slice(0, 5)
-}
+export const { localISO, setDayStart } = new Calendar()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -44,5 +33,7 @@ export function relDay(
   const today = localISO()
   if (date === today) return t('common.today')
   if (date === addDays(today, -1)) return t('common.yesterday')
-  return dateText(date, { day: 'numeric', month: 'short', year: 'numeric' })
+  // the year only when it is another one
+  const isThisYear = date.slice(0, 4) === today.slice(0, 4)
+  return dateText(date, { day: 'numeric', month: 'short', ...(!isThisYear && { year: 'numeric' }) })
 }

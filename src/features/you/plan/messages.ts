@@ -19,6 +19,8 @@ export const youPlan = {
   'you.plan.changed': ['Plan changed', 'Plan modifié'],
   'you.goal.facts': ['Some facts are missing', 'Il manque des informations'],
   'you.goal.setup': ['Set up', 'Configurer'],
+  'you.plan.none': ['No plan yet', 'Pas encore de plan'],
+  'you.plan.perDay': ['{unit} a day', '{unit} par jour'],
   'you.plan.mine': ['My plan', 'Mon plan'],
   'you.plan.numbers': ['Every day', 'Chaque jour'],
   'you.plan.typed': ['Your own', 'Choisi par toi'],

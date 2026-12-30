@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { type SheetFood, FoodPic, SourceMark, useFavourites } from '@/components/food'
-import { Icon, Menu } from '@/components/ui'
+import { Icon, Menu, SheetActions } from '@/components/ui'
 import { sourceOf } from '@/config/foodSources'
 import type { Entry } from '@/contracts/diaryEntries'
 import { useApp } from '@/page/app/useApp'
@@ -41,7 +41,7 @@ export function FoodHead({ food, entry, onClose, headingId }: FoodHeadProps): Re
             </div>
           )}
         </div>
-        <div className="-me-2 -mt-1 flex flex-none">
+        <SheetActions>
           {foodId && (
             <button
               type="button"
@@ -54,7 +54,7 @@ export function FoodHead({ food, entry, onClose, headingId }: FoodHeadProps): Re
             </button>
           )}
           {items.some(Boolean) && <Menu items={items} label={t('food.more')} />}
-        </div>
+        </SheetActions>
       </div>
       <AllergenNote food={food} />
     </div>

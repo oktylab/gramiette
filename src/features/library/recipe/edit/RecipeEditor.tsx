@@ -10,12 +10,13 @@ import { confirm } from '@/page/app/confirm'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { goBack } from '@/page/gestures/pages/goBack'
-import { PortionEnergy } from '@/features/library/recipe/view/PortionEnergy'
 import { type Draft, draftInput, isOpen, missingOf, sumsOf } from './recipeDraft'
-import { RecipeFacts } from '@/features/library/recipe/view/RecipeFacts'
 import { goToMissing } from './goToMissing'
-import { RecipeIngredients } from './RecipeIngredients'
-import { RecipeMore } from './RecipeMore'
+import { RecipeIngredients } from '@/features/library/recipe/edit/lines/RecipeIngredients'
+import { RecipeName } from './RecipeName'
+import { RecipeOptions } from './RecipeOptions'
+import { RecipeResult } from './RecipeResult'
+import { suggestedName } from './suggestedName'
 import { useRecipeDraft } from './useRecipeDraft'
 
 interface RecipeEditorProps {
@@ -30,9 +31,13 @@ export function RecipeEditor({ id, start }: RecipeEditorProps): ReactElement {
   const form = useRef<HTMLDivElement>(null)
   const { saving, save } = useSave()
   const { draft, change, putLine, removeLine } = useRecipeDraft(start)
-  const sums = useMemo(() => sumsOf(draft), [draft])
-  const input = draftInput(draft)
-  const missing = missingOf(draft)
+  // without portions there is still the whole dish
+  const sums = useMemo(() => sumsOf({ ...draft, servings: draft.servings || 1 }), [draft])
+  const suggested = useMemo(() => suggestedName(draft.lines, t), [draft.lines, t])
+  const isEmpty = !draft.lines.length
+  const named = draft.name.trim() ? draft : { ...draft, name: suggested }
+  const input = draftInput(named)
+  const missing = isEmpty ? 'lines' : missingOf(named)
   const open = draft.lines.filter(isOpen).length
 
   async function store(body: RecipeInput): Promise<void> {
@@ -64,14 +69,24 @@ export function RecipeEditor({ id, start }: RecipeEditorProps): ReactElement {
         sub={open > 0 && t('library.toCheck', { n: open })}
         back={{ label: t('common.back'), to: '/library' }}
       />
-      <div ref={form} className="cols even !gap-[var(--gap-sec)]">
-        <RecipeFacts draft={draft} onChange={change} />
-        <div className="col !gap-[var(--gap-sec)]">
-          <RecipeIngredients recipeId={id} lines={draft.lines} onPut={putLine} onRemove={removeLine} />
-          <RecipeMore draft={draft} onChange={change} />
+      <div ref={form} className="cols even">
+        <div className="col form-col">
+          <RecipeName draft={draft} suggested={suggested} onChange={change} />
+          <RecipeIngredients
+            recipeId={id}
+            lines={draft.lines}
+            isNew={!id && isEmpty}
+            onPut={putLine}
+            onRemove={removeLine}
+          />
         </div>
+        {!isEmpty && (
+          <div className="col form-col">
+            <RecipeResult draft={draft} sums={sums} onChange={change} />
+            <RecipeOptions draft={draft} onChange={change} />
+          </div>
+        )}
         <FormFoot>
-          <PortionEnergy sums={sums} />
           <button
             type="button"
             className={missing ? 'btn' : 'btn primary'}

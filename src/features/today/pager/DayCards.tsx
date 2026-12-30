@@ -7,7 +7,7 @@ import type { Open } from '@/features/today/opened'
 import { DayOverview } from '@/features/today/overview/DayOverview'
 import { Drinks } from '@/features/today/water/Drinks'
 
-export type TodayCard = 'overview' | 'facts' | 'meals' | 'drinks' | 'note'
+export type TodayCard = 'overview' | 'facts' | 'meals' | 'note'
 
 interface DayCardsProps {
   ids: TodayCard[]
@@ -22,9 +22,12 @@ export function DayCards({ ids, date, onOpen }: DayCardsProps): ReactElement {
   const targets = goals?.current
   const cards: Record<TodayCard, ReactNode> = {
     overview: <DayOverview shown={shown} onOpen={onOpen} />,
-    facts: <DayFacts date={date} onOpen={onOpen} />,
+    facts: (
+      <DayFacts date={date} onOpen={onOpen}>
+        <Drinks date={date} drinks={day?.drinks} goal={targets?.water} onOpen={onOpen} />
+      </DayFacts>
+    ),
     meals: (day ?? !error) && <Meals day={day} onOpen={onOpen} />,
-    drinks: <Drinks date={date} drinks={day?.drinks} goal={targets?.water} onOpen={onOpen} />,
     note: day?.day.note && <DayNote note={day.day.note} onOpen={() => onOpen({ is: 'day' })} />,
   }
   return (

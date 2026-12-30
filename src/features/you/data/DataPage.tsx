@@ -19,8 +19,8 @@ export function DataPage(): ReactElement {
       <BackupNow />
       <AutoBackup />
       <HealthSection />
-      <MapsRow />
       <Section>
+        <MapsRow />
         <Item id="export">
           <Row title={t('you.export')} chevron onClick={() => setSheet('export')} />
         </Item>

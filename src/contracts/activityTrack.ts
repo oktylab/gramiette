@@ -1,0 +1,42 @@
+import { z } from 'zod'
+import { ACTIVITY_LIMITS } from '@/config/activity'
+
+const { places } = ACTIVITY_LIMITS
+
+export const Seconds = z.number().min(0).max(ACTIVITY_LIMITS.seconds)
+const Version = z.literal(1)
+const Lat = z.number().min(-90).max(90)
+const Lon = z.number().min(-180).max(180)
+const Height = z.number().min(-1000).max(20_000).nullable()
+const Places = z.array(z.number().int().min(0)).max(places)
+
+const isEven = (...lists: unknown[][]): boolean => lists.every(({ length }) => length === lists[0]?.length)
+
+export const Track = z
+  .object({
+    v: Version,
+    /** a way has two places at least */
+    t: z.array(Seconds).min(2).max(places),
+    lat: z.array(Lat),
+    lon: z.array(Lon),
+    h: z.array(Height),
+    after: Places,
+    air: z.boolean(),
+  })
+  .refine(({ t, lat, lon, h }) => isEven(t, lat, lon, h), 'Each place needs all of its figures')
+
+export const Fixes = z
+  .object({
+    t: z.array(Seconds).max(places),
+    lat: z.array(Lat),
+    lon: z.array(Lon),
+    h: z.array(Height),
+    acc: z.array(z.number().min(0)),
+    air: z.array(z.number().min(200).max(1200).nullable()),
+    speed: z.array(z.number().min(0).nullable()),
+    after: Places,
+  })
+  .refine(
+    ({ t, lat, lon, h, acc, air, speed }) => isEven(t, lat, lon, h, acc, air, speed),
+    'Each place needs all of its figures',
+  )

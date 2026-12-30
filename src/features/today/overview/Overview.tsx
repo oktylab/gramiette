@@ -1,57 +1,42 @@
-import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { Bar } from '@/components/ui'
 import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
+import { DayShare } from './DayShare'
 import type { Eaten } from './eaten'
-import { EatenAmount } from './EatenAmount'
 import { headlineOf } from './headline'
 import { OverviewHeadline } from './OverviewHeadline'
 import { OverviewMacros } from './OverviewMacros'
+import { Plate } from './Plate'
+import { arcsOf } from './ring/arcsOf'
 
 interface OverviewProps {
-  eaten: Eaten
+  /** nothing while it is still being read: the card is as high then as it is later */
+  eaten: Eaten | null
   targets: MacroTargets | null
   /** kcal that this weekday has over the target or under it */
   delta: number
   onOpen: () => void
 }
 
+// The answer of the day. It is equally high on every day and while it is read, for the line of days stands right under it:
+// what only some days have, a button above all, does not belong here.
 export function Overview({ eaten, targets, delta, onOpen }: OverviewProps): ReactElement {
-  const { t, fmt, user } = useApp()
-  const kcal = eaten.totals.energy ?? 0
+  const { t, user } = useApp()
+  const kcal = eaten?.totals.energy ?? 0
   const goal = targets?.energy
-  const hasCalories = user.settings.showCalories
   return (
-    <section className="card ov">
+    <section className="field-in ov">
       <button type="button" className="ov-b" onClick={onOpen}>
         <span className="sr-only">{t('today.details')}</span>
-        {hasCalories && (
-          <span className="ov-main">
-            <OverviewHeadline headline={headlineOf(kcal, goal)} eaten={eaten} />
-          </span>
-        )}
-        {hasCalories && goal !== undefined && (
-          <>
-            <Bar size="big" value={kcal} max={goal} label={t('nutrient.energy')} />
-            <span className="ov-of num">
-              <EatenAmount
-                eaten={eaten}
-                code="energy"
-                show={fmt.energyNum}
-                within={(v) => t('today.vOf', { v, goal: fmt.energyNum(goal) })}
-              />
-              {delta !== 0 && <span>{t(delta > 0 ? 'today.status.high' : 'today.status.low')}</span>}
-            </span>
-          </>
-        )}
+        <Plate arcs={arcsOf(eaten, targets)}>
+          {eaten && user.settings.showCalories && <OverviewHeadline headline={headlineOf(kcal, goal)} eaten={eaten} />}
+          {eaten && !user.settings.showCalories && !!goal && <DayShare share={kcal / goal} />}
+          {delta !== 0 && goal !== undefined && (
+            <span className="ov-day">{t(delta > 0 ? 'today.status.high' : 'today.status.low')}</span>
+          )}
+        </Plate>
         <OverviewMacros eaten={eaten} targets={targets} />
       </button>
-      {!targets && (
-        <Link href="/settings/plan" className="btn">
-          {t('today.setTarget')}
-        </Link>
-      )}
     </section>
   )
 }

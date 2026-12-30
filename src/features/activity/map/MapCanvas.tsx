@@ -16,9 +16,11 @@ import type { MapView } from './mapView'
 
 interface MapCanvasProps {
   view: MapView
+  /** a pin over each place whose map is not on the phone */
+  offersMaps: boolean
 }
 
-export function MapCanvas({ view }: MapCanvasProps): ReactElement {
+export function MapCanvas({ view, offersMaps }: MapCanvasProps): ReactElement {
   const { t } = useApp()
   const { box, isMoved, marks, comeBack } = useHeldMap(view)
   const [isChoosing, setChoosing] = useState(false)
@@ -54,9 +56,9 @@ export function MapCanvas({ view }: MapCanvasProps): ReactElement {
           </button>
         )}
       </div>
-      {marks.map((mark) => createPortal(<AreaButton area={mark.area} />, mark.box, mark.key))}
+      {offersMaps && marks.map((mark) => createPortal(<AreaButton area={mark.area} />, mark.box, mark.key))}
       {chosen && <AreaSheet area={chosen} onClose={() => chosenArea.choose(null)} />}
-      <MapSheet open={isChoosing} covered={view.covered.bottom} onClose={() => setChoosing(false)} />
+      <MapSheet open={isChoosing} onClose={() => setChoosing(false)} />
     </>
   )
 }

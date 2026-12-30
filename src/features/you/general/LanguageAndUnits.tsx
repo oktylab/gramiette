@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
-import { Section, SelectRow } from '@/components/ui'
+import { Row, Section, SelectRow, Switch } from '@/components/ui'
 import { APP_SETTINGS } from '@/config/settings/app'
 import { weekdaysFrom } from '@/domain/days'
 import { LOCALES } from '@/i18n'
@@ -17,6 +17,15 @@ export function LanguageAndUnits(): ReactElement {
   const { dayStartHour, weekStart } = user.settings
   return (
     <Section>
+      <Item id="showCalories">
+        <Row title={t('you.showCalories')}>
+          <Switch
+            checked={user.settings.showCalories}
+            label={t('you.showCalories')}
+            onChange={(showCalories) => void save({ settings: { showCalories } })}
+          />
+        </Row>
+      </Item>
       <Item id="language">
         <SelectRow
           title={t('you.language')}

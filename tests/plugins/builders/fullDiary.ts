@@ -14,6 +14,7 @@ import { recipes } from '@/contracts/recipes'
 import { servings } from '@/contracts/servings'
 import { targets } from '@/contracts/targets'
 import type { TestApp } from '../app'
+import { fixesOf } from './fixes'
 
 const DATE = '2026-12-07'
 const THAT_DAY = { from: DATE, to: DATE }
@@ -46,9 +47,12 @@ export async function fillDiary({ ask }: Asking): Promise<Made> {
   await ask(readings.save, { body: { date: DATE, kind: 'weight', value: 63.4 } })
   await ask(readings.save, { body: { date: DATE, kind: 'waist', value: 74 } })
   await ask(favourites.save, { params: { foodId: oats } })
-  const walk = { kind: 'walk', date: DATE, at: `${DATE}T17:00:00.000Z` } as const
+  const walk = { date: DATE, at: `${DATE}T17:00:00.000Z` }
   const { id } = (await ask(activities.start, { body: walk })).item
-  await ask(activities.finish, { params: { id }, body: { at: `${DATE}T17:40:00.000Z` } })
+  await ask(activities.finish, {
+    params: { id },
+    body: { at: `${DATE}T17:40:00.000Z`, fixes: fixesOf(600, (t) => ({ north: 1.4 * t })) },
+  })
   const made = await eat({ ask }, oats)
   await ask(days.save, { params: { date: DATE }, body: { status: 'complete', tags: ['salty'], note: 'Out' } })
   return made

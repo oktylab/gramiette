@@ -1,6 +1,6 @@
 ---
 title: Ce que brûle une activité
-summary: D’où viennent les kcal d’une marche ou d’une séance, et pourquoi tes repas ne changent pas.
+summary: D’où viennent les kcal d’une marche, d’une course ou d’une sortie à vélo, et pourquoi tes repas ne changent pas.
 group: energy
 icon: run
 order: 35
@@ -20,9 +20,9 @@ Dix coureurs ont été mesurés sur un tapis, de 45 % en descente à 45 % en mon
 
 Une côte compte donc bien plus qu’un pas plus rapide. Selon la formule de Portion, un chemin qui monte à 10 % demande environ deux fois plus par mètre qu’un chemin plat.
 
-## Tout le reste
+## À vélo
 
-Pour la musculation, la natation, la rame et les autres, il existe des tables. La plus grande décrit 1 114 activités, 912 mesurées et 202 estimées, chacune en multiple du repos [@herrmann2024]. Ses auteurs disent clairement qu’elle ne montre pas ce que brûle une personne précise.
+Pour une sortie à vélo, il existe des tables selon la vitesse. La plus grande décrit 1 114 activités, 912 mesurées et 202 estimées, chacune en multiple du repos [@herrmann2024]. Ses auteurs disent clairement qu’elle ne montre pas ce que brûle une personne précise.
 
 La montée à vélo se calcule par la physique. Chez quinze cyclistes entraînés, 21 à 24 % de l’énergie en plus arrivait aux pédales [@sidossis1992]. Le reste part en chaleur.
 
@@ -31,8 +31,6 @@ La montée à vélo se calcule par la physique. Chez quinze cyclistes entraîné
 | Marche, 5 km, à plat | 210 kcal |
 | Course, 10 km, à plat | 600 kcal |
 | Vélo, 20 km en une heure, à plat | 470 kcal |
-| Musculation, une heure avec les pauses | 180 kcal |
-| Corde, 10 minutes | 130 kcal |
 
 Ce sont les résultats de Portion. Ce que tu aurais brûlé au repos pendant ce temps n’y est pas : ta dépense au repos le contient déjà.
 
@@ -47,6 +45,8 @@ Il y a une raison plus forte. Portion compare ce que tu manges avec ce que fait 
 Les pentes ont été mesurées chez dix coureurs entraînés. Avec une poussette, un sac lourd, du sable, de la neige ou une marche difficile, tu brûles plus que ce que dit Portion. À la même vitesse de marche, des femmes obèses dépensaient 8 à 15 % de plus que des femmes qui ne le sont pas, selon une étude citée par les auteurs des tables [@herrmann2024].
 
 ## Dans Portion
+
+L’app voit à la vitesse si tu marches, cours ou roules. Si elle se trompe, touche le nom et choisis le bon.
 
 Chaque activité montre ses kcal avec un « ~ », calculées avec ton poids de ce jour. Elle n’augmente jamais ton objectif de repas.
 

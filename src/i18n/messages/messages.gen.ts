@@ -6,12 +6,12 @@ import { checkin } from '@/features/progress/checkin/messages'
 import { progress } from '@/features/progress/messages'
 import { setup } from '@/features/setup/messages'
 import { today } from '@/features/today/messages'
-import { youActivity } from '@/features/you/activity/messages'
 import { youBody } from '@/features/you/body/messages'
 import { youData } from '@/features/you/data/messages'
 import { youFood } from '@/features/you/food/messages'
 import { youGeneral } from '@/features/you/general/messages'
 import { youHelp } from '@/features/you/help/messages'
+import { youLook } from '@/features/you/look/messages'
 import { youMaps } from '@/features/you/maps/messages'
 import { youMaths } from '@/features/you/maths/messages'
 import { youMeals } from '@/features/you/meals/messages'
@@ -31,12 +31,12 @@ export const messages = {
   ...progress,
   ...setup,
   ...today,
-  ...youActivity,
   ...youBody,
   ...youData,
   ...youFood,
   ...youGeneral,
   ...youHelp,
+  ...youLook,
   ...youMaps,
   ...youMaths,
   ...youMeals,

@@ -12,7 +12,7 @@ export function SearchFilters({ search }: { search: FoodSearch }): ReactElement 
   const { filters, setFilters } = search
   const active = FILTER_SWITCHES.filter((name) => filters[name]).length + (filters.category ? 1 : 0)
   const clear = (
-    <button type="button" className="btn plain xs" onClick={() => setFilters({ ...NO_FILTERS, mine: filters.mine })}>
+    <button type="button" className="btn plain sm" onClick={() => setFilters({ ...NO_FILTERS, mine: filters.mine })}>
       {t('food.clear')}
     </button>
   )

@@ -13,11 +13,11 @@ export function NewRow(): ReactElement {
     { label: t('food.createRecipe'), icon: 'bowl', onClick: () => router.push('/recipes/new') },
   ]
   return (
-    <Menu className="lrow tap" label={t('food.createAny')} items={items}>
-      <RowText title={t('food.createAny')} />
-      <span className="fadd-bolt">
-        <Icon name="plus" />
+    <Menu className="lrow tap fadd-new" label={t('food.createAny')} items={items}>
+      <span className="fpic">
+        <Icon name="plus" className="solid" />
       </span>
+      <RowText title={t('food.createAny')} />
     </Menu>
   )
 }

@@ -1,6 +1,6 @@
 import { type ExpressionSpecification, type GeoJSONSource, type Map as Canvas, Marker } from 'maplibre-gl'
 import { MAP_INK } from '@/config/map'
-import type { MapTheme } from '@/features/activity/map/mapStyle'
+import type { MapTheme } from '@/features/activity/map/style/mapStyle'
 import { type Area, areaAround, blocksOf, isInArea } from '@/page/map/offline/area'
 import { shapeOf } from '@/page/map/offline/blockShape'
 import { type OfflineMap, offlineMaps } from '@/page/map/offline/OfflineMaps'
@@ -50,7 +50,13 @@ export class AreaMarks {
     const ink = MAP_INK[theme]
     this.canvas.addSource(OURS, { type: 'geojson', data: collectionOf({ kept: [], begun: [], next: [] }) })
     this.canvas.addLayer(
-      { id: 'area-next', type: 'fill', source: OURS, filter: ['!=', ['get', 'kind'], 'kept'], paint: fillOf(ink.way) },
+      {
+        id: 'area-next',
+        type: 'fill',
+        source: OURS,
+        filter: ['!=', ['get', 'kind'], 'kept'],
+        paint: fillOf(ink.words),
+      },
       before,
     )
     this.canvas.addLayer(
@@ -60,7 +66,7 @@ export class AreaMarks {
         source: OURS,
         layout: { 'line-join': 'round' },
         paint: {
-          'line-color': ink.way,
+          'line-color': ink.words,
           'line-width': ['match', ['get', 'kind'], 'next', 2, 1.2],
           // somebody who is close enough to see the houses is in it, and needs no edge
           'line-opacity': ['interpolate', ['linear'], ['zoom'], 11, SEEN, 13, 0],

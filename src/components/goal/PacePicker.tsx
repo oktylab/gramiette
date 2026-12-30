@@ -7,11 +7,13 @@ import { PaceFields, type PaceFieldsProps } from './PaceFields'
 
 interface PacePickerProps extends PaceFieldsProps {
   onChoose: (pace: PaceChoice) => void
+  /** the numbers only once a pace of one's own is chosen */
+  isShort?: boolean
 }
 
 // Three paces that fill the fields in, and the fields themselves: to change one is a pace of one's own. A tap on the pace
 // that is lit fills them in again, and lets go of the limits that hold an older goal.
-export function PacePicker({ onChoose, ...fields }: PacePickerProps): ReactElement {
+export function PacePicker({ onChoose, isShort = false, ...fields }: PacePickerProps): ReactElement {
   const { t } = useApp()
   return (
     <>
@@ -23,7 +25,7 @@ export function PacePicker({ onChoose, ...fields }: PacePickerProps): ReactEleme
         onChange={onChoose}
         canRepeat
       />
-      <PaceFields {...fields} />
+      {(!isShort || choiceOf(fields.goal) === 'custom') && <PaceFields {...fields} />}
     </>
   )
 }

@@ -16,9 +16,9 @@ describe('applyAccent, the page', () => {
     }
     vi.stubGlobal('document', { documentElement })
 
-    applyAccent('orchid')
-    expect([page.get('data-accent'), phone.get('app-accent')]).toEqual(['orchid', 'orchid'])
-    applyAccent('turquoise')
-    expect([page.has('data-accent'), phone.get('app-accent')]).toEqual([false, 'ink'])
+    applyAccent('ink')
+    expect([page.get('data-accent'), phone.get('app-accent')]).toEqual(['ink', 'ink'])
+    applyAccent('sepia')
+    expect([page.has('data-accent'), phone.get('app-accent')]).toEqual([false, 'yellow'])
   })
 })

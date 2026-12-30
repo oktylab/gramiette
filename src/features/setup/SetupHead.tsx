@@ -14,7 +14,7 @@ interface SetupHeadProps {
   onSkip: (() => void) | undefined
 }
 
-// A step back or the way out, how far one is, and Skip. What is missing keeps its place, so that the dots stay in the
+// A step back or the way out, how far one is, and Skip. What is missing keeps its place, so that the line stays in the
 // middle.
 export function SetupHead({ at, count, onBack, onClose, onSkip }: SetupHeadProps): ReactElement {
   const { t } = useApp()
@@ -33,10 +33,12 @@ export function SetupHead({ at, count, onBack, onClose, onSkip }: SetupHeadProps
       ) : (
         <span />
       )}
-      <div className="su-dots" role="img" aria-label={t('setup.progress.aria', { n: at + 1, of: count })}>
-        {Array.from({ length: count }, (_, i) => (
-          <i key={i} className={i <= at ? 'on' : ''} />
-        ))}
+      <div
+        className={at === 0 ? 'su-way none' : 'su-way'}
+        role="img"
+        aria-label={t('setup.progress.aria', { n: at + 1, of: count })}
+      >
+        <i style={{ '--v': at / (count - 1) }} />
       </div>
       {onSkip ? (
         <button type="button" className="btn plain dim sm" onClick={onSkip}>

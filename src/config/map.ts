@@ -39,16 +39,6 @@ export const SURE_M = 20
 export const HILLS = {
   /** a hill looks flat from above without it */
   raised: 1.6,
-  /** degrees the map leans over */
-  tilt: 50,
-}
-
-// One sun for the hills and the houses. It stays where it is when the map is turned.
-export const SUN = {
-  /** degrees from north it shines from */
-  from: 320,
-  /** degrees down from straight above */
-  down: 56,
 }
 
 export interface MapInk {
@@ -85,40 +75,41 @@ export const MAP_LIGHT: Record<'dark' | 'light', MapLight> = {
 // Each house has a colour of its own, and its neighbours another. In OKLCH: how bright and how colourful all of them are,
 // and the hue the circle begins with. Deep and dusty by night, pale as paper by day.
 export const MAP_HOUSES: Record<'dark' | 'light', { bright: number; colourful: number; from: number }> = {
-  dark: { bright: 0.46, colourful: 0.045, from: 20 },
-  light: { bright: 0.9, colourful: 0.036, from: 20 },
+  dark: { bright: 0.46, colourful: 0.026, from: 20 },
+  light: { bright: 0.9, colourful: 0.02, from: 20 },
 }
 
-// The greys of the app, so that only the way is ink.
+// The greys of the app, with a breath of green in the parks and of blue in the water, so that the way is all
+// ink: the lightest thing at night, the darkest by day.
 export const MAP_INK: Record<'dark' | 'light', MapInk> = {
   dark: {
-    ground: '#2e2e31',
-    green: '#2a2c2c',
-    water: '#17171a',
-    house: '#5e5e64',
-    smallRoad: '#49494d',
-    bigRoad: '#6e6e74',
-    roadEdge: '#2e2e31',
-    words: '#c4c4cb',
-    halo: '#1f1f22',
-    shade: '#0f0f11',
-    light: '#5a5a60',
+    ground: '#2b2a28',
+    green: '#283029',
+    water: '#151c1f',
+    house: '#5c5b58',
+    smallRoad: '#484746',
+    bigRoad: '#62605e',
+    roadEdge: '#2b2a28',
+    words: '#bfbdbb',
+    halo: '#171614',
+    shade: '#0c0b0a',
+    light: '#5c5b58',
     way: '#ffffff',
-    wayQuiet: '#8f8f98',
+    wayQuiet: '#878683',
   },
   light: {
-    ground: '#ececef',
-    green: '#e2e8e2',
-    water: '#cdd5dc',
-    house: '#f4f4f6',
+    ground: '#eeedea',
+    green: '#daecdd',
+    water: '#c3dae7',
+    house: '#f6f5f4',
     smallRoad: '#ffffff',
     bigRoad: '#ffffff',
-    roadEdge: '#d9d9de',
-    words: '#5c5c64',
-    halo: '#f4f4f5',
-    shade: '#a2a2ab',
+    roadEdge: '#dad9d6',
+    words: '#5c5b58',
+    halo: '#fbfaf9',
+    shade: '#a6a4a1',
     light: '#ffffff',
-    way: '#0f0f10',
-    wayQuiet: '#96969e',
+    way: '#1c1b19',
+    wayQuiet: '#94928f',
   },
 }

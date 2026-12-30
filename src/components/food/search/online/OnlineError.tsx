@@ -10,7 +10,7 @@ export function OnlineError({ online: { error, retry } }: Pick<FoodSearch, 'onli
   return (
     <div className="sect-b ferr">
       <Row icon="cloudSlash" title={errorText(error, t, user.locale)}>
-        <button type="button" className="btn xs" onClick={retry}>
+        <button type="button" className="btn sm" onClick={retry}>
           {t('food.retry')}
         </button>
       </Row>

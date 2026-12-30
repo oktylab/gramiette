@@ -15,14 +15,6 @@ final class RouteRun {
     final String unit;
     final double unitM;
     final String language;
-    /** "{n} kilometres in {min} minutes"; empty when nothing is said */
-    final String say;
-    final String sayFirst;
-    /** seconds of a fast and of a slow part; 0 without intervals */
-    final int fast;
-    final int slow;
-    final String sayFast;
-    final String saySlow;
     final RouteMeter.Rules rules = new RouteMeter.Rules();
 
     RouteRun(JSObject from) {
@@ -36,12 +28,6 @@ final class RouteRun {
         unit = from.getString("unit", "km");
         unitM = from.optDouble("unitM", 1000);
         language = from.getString("language", "en");
-        say = from.getString("say", "");
-        sayFirst = from.getString("sayFirst", "");
-        fast = from.optInt("fast", 0);
-        slow = from.optInt("slow", 0);
-        sayFast = from.getString("sayFast", "");
-        saySlow = from.getString("saySlow", "");
         rules.worstAccuracy = from.optDouble("worstAccuracy", 30);
         rules.evenOver = from.optDouble("evenOver", 3);
         rules.leastStep = from.optDouble("leastStep", 8);
@@ -52,9 +38,5 @@ final class RouteRun {
         rules.settledWithin = from.optDouble("settledWithin", 1.5);
         rules.believedAfter = from.optInt("believedAfter", 5);
         rules.fastestKmh = from.optDouble("fastestKmh", 110);
-    }
-
-    boolean hasIntervals() {
-        return fast > 0 && slow > 0;
     }
 }

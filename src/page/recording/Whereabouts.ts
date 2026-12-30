@@ -30,6 +30,8 @@ class Whereabouts {
   private readonly listeners = new Listeners()
   private open = 0
   private leave: (() => void) | null = null
+  // Sent to the settings of the phone for the permission: what is still missing is asked for when they are back.
+  private isSent = false
 
   readonly now = (): Whereabout => (this.known ??= { ...NOWHERE, place: stored.get().place })
 
@@ -39,7 +41,10 @@ class Whereabouts {
   readonly subscribe = (listener: () => void): (() => void) => {
     const unlisten = this.listeners.subscribe(listener)
     this.open++
-    if (this.open === 1) this.look()
+    if (this.open === 1) {
+      this.look()
+      document.addEventListener('visibilitychange', this.back)
+    }
     return () => {
       unlisten()
       this.open--
@@ -62,14 +67,29 @@ class Whereabouts {
   readonly wake = async (): Promise<void> => {
     if (!this.now().isOff) return
     const { places } = recorder
-    if ((await places.allowed()) === 'no') return places.openSettings()
+    if ((await places.allowed()) === 'no') {
+      this.isSent = true
+      return places.openSettings()
+    }
     await askForPlace()
     this.look()
+  }
+
+  private readonly back = (): void => {
+    if (document.hidden || !this.now().isOff) return
+    const wasSent = this.isSent
+    this.isSent = false
+    void recorder.places.allowed().then(async (allowed) => {
+      if (allowed !== 'yes') return
+      if (wasSent) await askForPlace()
+      this.look()
+    })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private rest(): void {
+    document.removeEventListener('visibilitychange', this.back)
     this.leave?.()
     this.leave = null
     this.known = { ...this.now(), acc: null }

@@ -1,4 +1,5 @@
 import type { Food, OwnFoodInput } from '@/contracts/foods'
+import type { FoodIcon } from '@/domain/foodIcons'
 import {
   isNutrientCode,
   NUTRIENT_CODES,
@@ -10,6 +11,7 @@ import {
 import { photoIdIn } from '@/domain/photos'
 import { filled } from '@/domain/typedText'
 import { kcalToKj, SODIUM_TO_SALT } from '@/domain/units'
+import { foodIcon } from '@/rules/foods/foodIcon'
 
 // Labels in Europe state salt; stored is sodium.
 export type FieldCode = Exclude<NutrientCode, 'sodium'> | 'salt'
@@ -36,6 +38,8 @@ export interface Draft {
   barcode: string
   /** a photo of one's own; that of a product stays with the product */
   imageUrl: string | null
+  /** null as long as the name says which */
+  icon: FoodIcon | null
   unit: 'g' | 'ml'
   /** the values are for one portion instead of 100 g */
   isPerPortion: boolean
@@ -50,6 +54,7 @@ export const EMPTY_DRAFT: Draft = {
   brand: '',
   barcode: '',
   imageUrl: null,
+  icon: null,
   unit: 'g',
   isPerPortion: false,
   values: {},
@@ -80,6 +85,7 @@ export function draftOf(food: Food, inKj: boolean): Draft {
     brand: food.brand ?? '',
     barcode: food.barcode ?? '',
     imageUrl: photoIdIn(food.imageUrl) ? food.imageUrl : null,
+    icon: food.icon === foodIcon(food.name, food.category) ? null : food.icon,
     unit,
     isPerPortion: false,
     values,
@@ -152,14 +158,14 @@ export function missingField({ name, values, isPerPortion, portion }: Draft): 'n
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function toInput(draft: Draft, inKj: boolean, portionLabel: string): OwnFoodInput {
-  const { name, brand, barcode, imageUrl, unit, portion, pack, unseen } = draft
+  const { name, brand, barcode, imageUrl, icon, unit, portion, pack, unseen } = draft
   const { servings: others = [], nutrientFlags = {}, nutrients: before = {}, ...rest } = unseen ?? {}
   const nutrients = fromFields(draft, inKj)
   const first = { id: portion.id, label: filled(portion.label) ?? portionLabel, unit }
   const servings = portion.size ? [{ ...first, quantity: portion.size }, ...others] : others
   return {
     ...rest,
-    ...{ name: name.trim(), brand: filled(brand), barcode: filled(barcode), imageUrl },
+    ...{ name: name.trim(), brand: filled(brand), barcode: filled(barcode), imageUrl, icon },
     ...{ basisUnit: unit, nutrients, nutrientFlags: flagsLeft(nutrientFlags, before, nutrients) },
     ...{ servings: servings.slice(0, MOST.servings), packageQuantity: pack || null },
   }

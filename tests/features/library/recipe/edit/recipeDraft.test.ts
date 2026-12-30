@@ -1,7 +1,7 @@
 import { describe, expect, it as base } from 'vitest'
 import type { Recipe } from '@/contracts/recipes'
 import { draftOf, draftOfCopy } from '@/features/library/recipe/edit/draftStart'
-import { lineOfFood } from '@/features/library/recipe/edit/lineOfFood'
+import { lineOfFood } from '@/features/library/recipe/edit/lines/lineOfFood'
 import { draftInput, EMPTY_DRAFT, isOpen, missingOf, sumsOf } from '@/features/library/recipe/edit/recipeDraft'
 import { translator } from '@/i18n'
 import { ingredient, listedRecipe } from '../../../../plugins/builders/recipes'
@@ -63,6 +63,7 @@ describe('recipeDraft, a recipe being written', () => {
     expect(lines.map(isOpen)).toEqual([false, true])
     expect(draftInput({ ...draft, lines, name: ' Ragu ', notes: ' ', cookedWeightG: 0 })).toEqual({
       name: 'Ragu',
+      icon: null,
       servings: 4,
       cookedWeightG: null,
       split: false,

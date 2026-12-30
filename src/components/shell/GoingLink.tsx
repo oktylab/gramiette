@@ -1,19 +1,17 @@
 import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { useSeconds } from '@/components/activity'
 import { Icon } from '@/components/ui'
-import type { ActivityLine } from '@/contracts/activities'
+import type { GoingActivity } from '@/contracts/activities'
 import { useApp } from '@/page/app/useApp'
-import { clockText } from '@/page/format/clockText'
 
-export function GoingLink({ item }: { item: ActivityLine }): ReactElement {
+export function GoingLink({ item }: { item: GoingActivity }): ReactElement {
   const { t } = useApp()
-  const seconds = useSeconds(item)
+  const isPaused = item.goingSince === null
   return (
     <Link href="/activity" replace className="going">
-      <Icon name={item.kind} fill />
-      <span className="truncate">{item.goingSince ? t(`act.kind.${item.kind}`) : t('act.paused')}</span>
-      <b className="num">{clockText(seconds)}</b>
+      {isPaused ? <Icon name="pause" fill /> : <i className="going-dot" />}
+      <span className="truncate">{t(isPaused ? 'act.live.paused' : 'act.recording')}</span>
+      <Icon name="chevronRight" />
     </Link>
   )
 }

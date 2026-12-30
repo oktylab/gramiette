@@ -1,0 +1,55 @@
+/* You, Appearance: the colours lie in a row under a finger, and the one in the middle is taken. */
+.hues {
+  display: grid;
+  gap: 14px;
+  margin-inline: calc(-1 * var(--pad));
+  padding-block: 14px 0;
+}
+.hues-n {
+  color: var(--acc-ink);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.hues-s {
+  display: flex;
+  align-items: center;
+  height: 84px;
+  padding-inline: calc(50% - 29px);
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.hues-s::-webkit-scrollbar {
+  display: none;
+}
+/* a colour is 58 wide with the air around it, and all of that can be tapped */
+.hues-s > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 58px;
+  height: 100%;
+  scroll-snap-align: center;
+}
+.hues-s > button::before {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--acc);
+  content: '';
+  transition: scale var(--med) var(--spring);
+}
+.hues-s > [aria-checked='true']::before {
+  scale: 1.5;
+}
+/* its neighbours make room */
+.hues-s > :has(+ [aria-checked='true'])::before {
+  translate: -7px;
+}
+.hues-s > [aria-checked='true'] + *::before {
+  translate: 7px;
+}

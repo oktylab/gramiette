@@ -13,7 +13,8 @@ export interface Prefs {
 
 // Stored are kcal, g, mg, µg, ml and kg. These turn them into what the person reads.
 export interface Fmt {
-  num: (value: number, digits?: number) => string
+  /** at most so many digits, and at least `least` */
+  num: (value: number, digits?: number, least?: number) => string
   /** with a tenth below 10, whole from there on */
   amount: (value: number) => string
   energyUnit: 'kJ' | 'kcal'
@@ -76,7 +77,7 @@ const numberFormats = new NumberFormats()
 export function makeFormat(prefs: Prefs): Fmt {
   const { locale, energyUnit, unitSystem } = prefs
   const isImperial = unitSystem === 'imperial'
-  const num: Num = (value, digits) => numberFormats.of(locale, digits ?? digitsFor(value)).format(value)
+  const num: Num = (value, digits, least) => numberFormats.of(locale, digits ?? digitsFor(value), least).format(value)
   const energy = energyFormat(energyUnit, num)
   return {
     num,

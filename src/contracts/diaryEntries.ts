@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { MOST_AMOUNT } from '@/config/amounts'
 import { endpoint } from '@/core/endpoint'
+import { FOOD_ICONS } from '@/domain/foodIcons'
 import { ENTRY_SOURCES } from '@/domain/entries'
 import { AMOUNT_ERRORS } from './amountErrors'
 import { ById, CalendarDay, Done } from './common'
@@ -53,6 +54,7 @@ const QuickFood = z.object({
   name: named(200),
   nutrients: z.record(z.string(), z.number().min(0).max(MOST_AMOUNT)),
   imageUrl: PhotoAddress.nullish(),
+  icon: z.enum(FOOD_ICONS).nullish(),
 })
 
 const LooseServing = z.object({ id: text(40), label: text(80), quantity: z.number().positive(), unit: BasisUnit })
@@ -70,6 +72,7 @@ const LooseFood = z.object({
   license: text(80).nullish(),
   attribution: text(300).nullish(),
   imageUrl: PhotoAddress.nullish(),
+  icon: z.enum(FOOD_ICONS).nullish(),
 })
 
 const Place = z.object({ date: CalendarDay, mealSlot: MealSlot })
@@ -103,6 +106,10 @@ const Meal = text(32).optional()
 // From one day to another: one meal, or without `fromMeal` all of them.
 export const CopyInput = z.object({ fromDate: CalendarDay, toDate: CalendarDay, fromMeal: Meal, toMeal: Meal })
 export type CopyInput = z.infer<typeof CopyInput>
+
+// Where a finger let go of it: the meal, and how many others of that meal stand before it.
+export const NewPlace = z.object({ mealSlot: text(32), place: z.number().int().min(0) })
+export type NewPlace = z.infer<typeof NewPlace>
 
 // Without them, the day and the meal of the original.
 export const TwinPlace = z.object({ date: CalendarDay.optional(), mealSlot: Meal })
@@ -166,6 +173,14 @@ export const diaryEntries = {
     params: ById('entry'),
     answer: Done,
     errors: ['not_found'],
+  }),
+  move: endpoint({
+    method: 'POST',
+    path: '/api/v1/diary/entries/[id]/move',
+    params: ById('entry'),
+    body: NewPlace,
+    answer: Done,
+    errors: ['invalid_json', 'invalid_input', 'not_found', 'unknown_meal'],
   }),
   duplicate: endpoint({
     method: 'POST',

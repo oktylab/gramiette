@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { ErrorBox, Skeleton } from '@/components/ui'
+import { ErrorBox } from '@/components/ui'
 import type { ShownDay } from '@/features/today/data/useDay'
 import type { Open } from '@/features/today/opened'
 import { useApp } from '@/page/app/useApp'
@@ -11,15 +11,14 @@ export function DayOverview({ shown, onOpen }: { shown: ShownDay; onOpen: Open }
   return (
     <>
       {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} stale={!!day} />}
-      {day && goals && (
+      {(!error || (day && goals)) && (
         <Overview
-          eaten={day.totals}
-          targets={goals.current}
-          delta={goals.delta}
+          eaten={day && goals ? day.totals : null}
+          targets={goals?.current ?? null}
+          delta={goals?.delta ?? 0}
           onOpen={() => onOpen({ is: 'details' })}
         />
       )}
-      {!(day && goals) && !error && <Skeleton height={243} />}
     </>
   )
 }

@@ -32,13 +32,13 @@ describe('searchSettings', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('finds a setting by its own words and opens its row', ({ en }) => {
     expect(searchSettings('water reminders', en)[0]).toMatchObject({ href: '/settings/notifications#water' })
-    expect(searchSettings('accent', en)[0]?.href).toBe('/settings/general#accent')
+    expect(searchSettings('colour', en)[0]?.href).toBe('/settings/look#accent')
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('finds a setting by what else people call it', ({ en, fr }) => {
-    expect(searchSettings('dark mode', en)[0]?.href).toBe('/settings/general#theme')
+    expect(searchSettings('dark mode', en)[0]?.href).toBe('/settings/look#theme')
     expect(searchSettings('kilojoules', fr)[0]?.href).toBe('/settings/general#energyUnit')
     expect(searchSettings('health connect', en)[0]?.href).toBe('/settings/data#health')
     expect(searchSettings('forbes', en)).toEqual([])
@@ -54,7 +54,7 @@ describe('searchSettings', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('works in the language of the person and ignores case and accents', ({ en, fr }) => {
     expect(searchSettings('LANGUE', fr)[0]?.href).toBe('/settings/general#language')
-    expect(searchSettings('theme', fr)[0]?.href).toBe('/settings/general#theme')
+    expect(searchSettings('theme', fr)[0]?.href).toBe('/settings/look#theme')
     expect(searchSettings('zzzz', en)).toEqual([])
     expect(searchSettings('  ', en)).toEqual([])
   })

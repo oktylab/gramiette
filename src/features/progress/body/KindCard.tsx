@@ -19,7 +19,7 @@ export function KindCard({ kind, measured }: KindCardProps): ReactElement {
   const last = measured.latest(kind)
   const ratio = last && kind === 'waist' ? waistToHeight(last.value, user.heightCm) : null
   const all = last && (
-    <button type="button" className="btn plain xs -me-[12px]" onClick={() => setShowsAll(true)}>
+    <button type="button" className="btn plain sm at-end" onClick={() => setShowsAll(true)}>
       {t('progress.all')}
     </button>
   )

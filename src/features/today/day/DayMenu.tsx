@@ -25,7 +25,7 @@ export function DayMenu({ day, targets, onOpen }: DayMenuProps): ReactElement {
   }
   return (
     <Menu
-      className="iconbtn"
+      className="iconbtn bare"
       label={t('today.menu')}
       items={[
         { icon: 'note', label: t('today.menu.day'), onClick: () => onOpen({ is: 'day' }) },

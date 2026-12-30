@@ -1,36 +1,13 @@
-import type { RouteKind } from '@/domain/activity'
+import type { ActivityKind } from '@/domain/activity'
 
 export const ACTIVITY_LIMITS = {
   /** a week: a forgotten clock and no activity */
   seconds: 7 * 86_400,
   distanceM: 1_000_000,
   climbM: 20_000,
-  nameLength: 80,
-  exercises: 40,
-  /** of one exercise, of push-ups, of rounds */
-  sets: 200,
-  kg: 1000,
-  times: 1000,
-  poolM: { least: 5, most: 100 },
-  lengths: 4000,
-  kmh: 40,
-  slope: 40,
-  legs: 2000,
   /** a place a second for two days */
   places: 172_800,
 }
-
-// Of an activity that is entered afterwards, while none of its kind was done before.
-export const FIRST_MINUTES = 30
-
-// What a kind starts with that was never done before.
-export const FIRST_VALUES = {
-  poolM: 25,
-  mill: { kmh: 5, slope: 0 },
-  set: { kg: 20, times: 8 },
-  reps: 10,
-  exercises: ['squat', 'benchPress', 'barbellRow'],
-} as const
 
 // How a route is read from the places of the phone. All ours. The first three were chosen with a made-up walk, run and ride
 // through a town with a corner every 120 m, with places off by 3 to 8 m: read as they come, a walk came out 8 to 44 % too
@@ -52,8 +29,6 @@ export const TRACK = {
   settledWithin: 1.5,
   /** seconds a step may take; the rest of a longer one is standing still */
   standsAfter: 15,
-  /** seconds without a place until the way between is not known */
-  lostAfter: 30,
   /** places in a row that seem impossible, but not from one another, until the ones before them were the wrong ones */
   believedAfter: 5,
   /** metres of height that count as a climb: less is the noise of the air */
@@ -68,8 +43,38 @@ export const TRACK = {
   outlinePoints: 28,
 }
 
-// km/h: a faster step is a jump of the signal.
-export const FASTEST_KMH: Record<RouteKind, number> = { walk: 15, hike: 20, run: 40, row: 30, skate: 70, cycle: 110 }
+// What the card shows while somebody goes. All ours.
+export const LIVE = {
+  /** seconds the speed of now is read over, as the satellites feel it */
+  speedOver: 5,
+  /** places on each side, where the phone does not say how fast it is */
+  placesOver: 6,
+  /** seconds that tell what somebody does now: a rider who waits at a light still rides */
+  kindOver: 180,
+  /** seconds without a place, which comes every second, until the signal is gone */
+  lostAfter: 10,
+  /** the strip of the last minutes: seconds of one bar, and how many there are */
+  barSeconds: 5,
+  bars: 40,
+  /** km/h: a slower bar stands still, and one of the fast walker fills the strip */
+  barStill: 1,
+  barFull: 6,
+}
 
-// The metres of a route are kept by slope, in steps of so many percent up to the steepest that was measured in a laboratory.
+// km/h: a faster step is a jump of the signal, or somebody was driven.
+export const FASTEST_KMH: Record<ActivityKind, number> = { walk: 15, run: 40, cycle: 110 }
+
+// How the app tells what somebody does, from how fast they go most of the time. The speeds are km/h.
+export const KIND_BY_SPEED = {
+  /** seconds on the move that are read together: long enough for the signal, short enough for a red light */
+  over: 60,
+  /** where people begin to run by themselves, about 2 m/s; rotstein2005 */
+  runsFrom: 7.2,
+  /** ours: between runners, 10 with a spread of 1.3, and riders in a town, 17 with a spread of 3.2 */
+  ridesFrom: 13,
+  /** ours: nobody keeps this up by themselves for a minute on the level, so they are driven */
+  drivenFrom: 45,
+}
+
+// The metres of a way are kept by slope, in steps of so many percent up to the steepest that was measured in a laboratory.
 export const SLOPES = { step: 5, most: 45 }

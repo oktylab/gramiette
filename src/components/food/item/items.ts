@@ -3,7 +3,7 @@ import type { ListedRecipe } from '@/contracts/recipes'
 
 // With the amount it was logged with last, where the list tells it.
 export type ListedFood = Food & Partial<Pick<LoggedFood, 'last'>>
-export type RecipeDto = Pick<ListedRecipe, 'id' | 'name' | 'servings' | 'split' | 'ingredients' | 'nutrition'>
+export type RecipeDto = Pick<ListedRecipe, 'id' | 'name' | 'icon' | 'servings' | 'split' | 'ingredients' | 'nutrition'>
 
 // What a list of foods holds.
 export type Item = { kind: 'food'; food: ListedFood } | { kind: 'recipe'; recipe: RecipeDto }

@@ -41,7 +41,11 @@ export function TypedRow<V>({ id, title, text, value, problemOf, onSave, field }
               setProblem(null)
               setDraft({ value: next })
             })}
-            {problem && <p className="small mt-3 text-center text-(--red-t)">{problem}</p>}
+            {problem && (
+              <p className="wrong" role="alert">
+                {problem}
+              </p>
+            )}
             <div className="sheet-foot">
               <button type="submit" className="btn primary">
                 {t('you.done')}

@@ -27,7 +27,7 @@ export function LowDays({ days, onMark }: LowDaysProps): ReactElement | null {
               <button
                 key={status}
                 type="button"
-                className="btn xs"
+                className="btn sm"
                 aria-label={`${day}, ${t(word)}`}
                 onClick={() => void onMark(date, status)}
               >

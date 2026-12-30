@@ -4,8 +4,13 @@ import {
   type Map as Canvas,
   MercatorCoordinate,
 } from 'maplibre-gl'
-import { MAP_INK, MAP_LIGHT, MAP_ZOOM, SUN } from '@/config/map'
-import type { MapTheme } from '@/features/activity/map/mapStyle'
+import { MAP_INK, MAP_LIGHT, MAP_ZOOM } from '@/config/map'
+import { HILLS } from '@/config/map'
+import { MAP_FINE, type MapFine } from '@/config/mapFine'
+import { fineMap } from '@/page/map/fineMap'
+import type { MapTheme } from '@/features/activity/map/style/mapStyle'
+import type { Part } from '@/page/map/houseMesh'
+import { eyeOf } from '@/features/activity/map/eyeOf'
 import { ageOf, SETTLED_S } from './houseAge'
 import { type Body, HouseStock, type Ready } from './HouseStock'
 import { houseInks } from './houseInks'
@@ -14,8 +19,6 @@ import { HOUSE_FRAGMENT, HOUSE_VERTEX } from './houseShaders'
 import { seenOf } from './houseView'
 import { Program } from './Program'
 
-// Further away than this the houses would be dust.
-const FROM_ZOOM = 13.6
 // From so many px for each metre on, a house has rounded corners, and then ever finer ones.
 const FINER = [0.55, 1.7, 5]
 // How long the wave from the middle takes over a tile.
@@ -23,11 +26,6 @@ const WAVE_S = 1.1
 // The longest that houses wait for the ground under them.
 const WAITS_MS = 1500
 const DEGREE = Math.PI / 180
-const TO_SUN = [
-  Math.sin(SUN.from * DEGREE) * Math.sin(SUN.down * DEGREE),
-  -Math.cos(SUN.from * DEGREE) * Math.sin(SUN.down * DEGREE),
-  Math.cos(SUN.down * DEGREE),
-]
 
 interface Drawn {
   body: Body
@@ -44,6 +42,7 @@ export class HouseLayer implements CustomLayerInterface {
   readonly type = 'custom'
   readonly renderingMode = '3d'
   theme: MapTheme = 'dark'
+  private fine: MapFine = fineMap.get()
   readonly stock = new HouseStock(() => this.map.triggerRepaint())
   readonly shade: HouseShade
   private readonly map: Canvas
@@ -65,6 +64,13 @@ export class HouseLayer implements CustomLayerInterface {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  tune(fine: MapFine): void {
+    this.fine = fine
+    this.shade.tune(fine.shadeWidth / 100)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   onAdd(_map: Canvas, gl: WebGL2RenderingContext): void {
     this.program ??= new Program(gl, HOUSE_VERTEX, HOUSE_FRAGMENT)
   }
@@ -72,7 +78,7 @@ export class HouseLayer implements CustomLayerInterface {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   render(gl: WebGL2RenderingContext, { getProjectionData }: CustomRenderMethodInput): void {
-    const isNear = this.map.getZoom() >= FROM_ZOOM
+    const isNear = this.map.getZoom() >= this.fine.houseFrom
     this.shade.show(isNear)
     if (!this.program || !isNear) return
     gl.disable(gl.BLEND)
@@ -82,16 +88,19 @@ export class HouseLayer implements CustomLayerInterface {
     this.stock.take(gl)
     const tiles = this.inSight()
     const ink = MAP_INK[this.theme]
+    const inks = houseInks(this.theme, this.map.getZoom(), this.fine)
+    const gone = new Set<Part>()
     let parts = 0
     for (const tile of tiles) {
       const { mainMatrix } = getProjectionData({ tileID: { wrap: 0, canonical: tile.square } })
-      const drawn = this.drawnOf(tile, mainMatrix)
+      const drawn = this.drawnOf(tile, mainMatrix, gone)
       parts += drawn.length
       this.program.use({
         ...this.lightFor(tile),
         u_matrix: new Float32Array(mainMatrix),
         u_base: tile.base,
-        u_inks: houseInks(this.theme, this.map.getZoom()),
+        u_relief: this.relief,
+        u_inks: inks,
         u_ground: rgb(ink.ground),
       })
       for (const { body, first, count } of drawn) {
@@ -100,6 +109,7 @@ export class HouseLayer implements CustomLayerInterface {
       }
     }
     gl.bindVertexArray(null)
+    this.shade.leaveOut(gone)
     this.stock.tidy(gl, { tiles: tiles.length, parts })
     for (const tile of tiles) this.shade.settle(tile, this.isFirst(tile))
     if (tiles.some((tile) => ageOf(tile) < SETTLED_S)) this.map.triggerRepaint()
@@ -109,9 +119,26 @@ export class HouseLayer implements CustomLayerInterface {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private lightFor(tile: Ready): Record<string, number | number[]> {
     const { sky, key, foot } = MAP_LIGHT[this.theme]
+    const { fine } = this
+    const [sun, wrap, edge] = key
     const { wave } = this
     const from = wave && this.isFirst(tile) ? [wave.x - tile.square.x, wave.y - tile.square.y, WAVE_S] : [0, 0, 0]
-    return { u_sun: TO_SUN, u_sky: sky, u_key: key, u_foot: foot, u_age: ageOf(tile), u_wave: from }
+    return {
+      u_sun: toSun(fine),
+      u_sky: sky,
+      u_key: [(sun * fine.sunPower) / 100, wrap, (edge * fine.edgeLight) / 100],
+      u_foot: foot.map((dark) => (dark * fine.wallShade) / 100),
+      u_tall: fine.houseHeight / 100,
+      u_age: ageOf(tile),
+      u_wave: from,
+    }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The heights in a mesh are raised already as the hills usually are.
+  private get relief(): number {
+    return this.fine.relief / HILLS.raised
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -140,14 +167,18 @@ export class HouseLayer implements CustomLayerInterface {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The parts of a tile on the screen, each as fine as it is near. The nearest first, so that what they hide costs nothing.
-  private drawnOf(tile: Ready, matrix: ArrayLike<number>): Drawn[] {
+  // The parts of a tile on the screen, each as fine as it is near; `gone` gets the ones that are too far away. The nearest first, so that what they hide costs nothing.
+  private drawnOf(tile: Ready, matrix: ArrayLike<number>, gone: Set<Part>): Drawn[] {
     const screen = { across: tile.across, width: this.map.getCanvas().clientWidth }
+    const { fine, relief } = this
+    const tall = Math.max(relief, fine.houseHeight / 100)
+    const most = fine.houseFar < MAP_FINE.houseFar.max ? (eyeOf(this.map) * fine.houseFar) / 100 : Infinity
     return tile.parts
       .flatMap((part): Drawn[] => {
-        const { isSeen, far, perMetre } = seenOf(matrix, part, screen)
-        if (!isSeen) return []
-        const level = FINER.filter((from) => perMetre >= from).length
+        const { isSeen, far, perMetre } = seenOf(matrix, raisedBox(part, relief, tall), screen)
+        if (isSeen && far > most) gone.add(part)
+        if (!isSeen || far > most) return []
+        const level = FINER.filter((from) => (perMetre * fine.houseDetail) / 100 >= from).length
         const body = this.stock.part(tile, part.part, level, far)
         return [
           body ? { body, first: 0, count: body.count, far } : { body: tile, first: part.first, count: part.count, far },
@@ -172,3 +203,18 @@ export class HouseLayer implements CustomLayerInterface {
 }
 
 const rgb = (hex: string): number[] => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function toSun({ sunFrom, sunHeight }: MapFine): number[] {
+  const [from, down] = [sunFrom * DEGREE, (90 - sunHeight) * DEGREE]
+  return [Math.sin(from) * Math.sin(down), -Math.cos(from) * Math.sin(down), Math.cos(down)]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The box around a part, as high as its hills and its houses are drawn.
+function raisedBox({ box, ...part }: Part, relief: number, tall: number): Part {
+  const low = box.low * relief
+  return { ...part, box: { ...box, low, high: low + (box.high - box.low) * tall } }
+}

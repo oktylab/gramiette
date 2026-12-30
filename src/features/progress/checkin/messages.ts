@@ -1,5 +1,5 @@
 export const checkin = {
-  'progress.verdict.learning': ['Still learning', "J'apprends encore"],
+  'progress.verdict.learning': ['Getting to know you', "J'apprends à te connaître"],
   'progress.learning': [
     '{d} of {days} days, {w} of {weighIns} weigh-ins',
     'Jours : {d} sur {days}, pesées : {w} sur {weighIns}',

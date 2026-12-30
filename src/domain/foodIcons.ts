@@ -1,3 +1,4 @@
+// Origin: Fluent Emoji, MIT. Copyright (c) Microsoft Corporation (github.com/microsoft/fluentui-emoji).
 // The kinds of food that have a drawing of their own. Every food is one of them.
 export const FOOD_ICONS = [
   // fruit

@@ -22,6 +22,8 @@ export const HOUSE_VERTEX = `${HEAD}
 ${COMING}
 uniform mat4 u_matrix;
 uniform float u_base;
+uniform float u_relief; // how much steeper the hills are than the heights in the mesh
+uniform float u_tall;
 uniform vec3 u_inks[${TINTS}];
 layout(location = 0) in vec4 a_corner;
 layout(location = 1) in vec4 a_facing;
@@ -35,8 +37,9 @@ const float HEIGHT = ${WRITTEN.height};
 void main() {
   vec2 place = 0.5 + a_corner.xy * PLACE;
   vec2 middle = 0.5 + a_middle * PLACE;
-  float ground = u_base + a_corner.w * HEIGHT;
+  float ground = (u_base + a_corner.w * HEIGHT) * u_relief;
   v_height = (a_corner.z - a_corner.w) * HEIGHT;
+  v_height *= v_height > 0.0 ? u_tall : 1.0;
   int tint = int(a_facing.w * 127.0 + 0.5);
   v_ink = u_inks[tint];
   float age = ageAt(middle) - 0.12 * fract(float(tint) * 0.618);
@@ -80,7 +83,7 @@ void main() {
   // the wall gets dark towards the line where it stands, as the ground does from the other side
   float foot = 1.0 - steep * (u_foot.x * exp(-height / 0.35) + u_foot.y * exp(-height / 1.5) + u_foot.z * exp(-height / 7.0));
   // out of the blur: first only a soft place in the colour of the ground
-  color = vec4(mix(u_ground, v_ink * tone * edge * foot, v_there) + grain(), 1.0);
+  color = vec4(mix(u_ground, v_ink * tone * edge * max(0.0, foot), v_there) + grain(), 1.0);
 }`
 
 // The band around each house, drawn flat into the picture of the ground. It begins a little inside the wall.
@@ -90,7 +93,8 @@ uniform vec3 u_sun;
 // the first corner of the houses' tile inside the one that is drawn, and its size there
 uniform vec3 u_part;
 uniform float u_across;
-uniform vec3 u_reach; // metres: of the line, and the least of the soft end
+uniform vec3 u_reach; // metres: of the line, and the least of the soft end; then how wide all of it is
+uniform float u_tall;
 layout(location = 0) in vec2 a_place;
 layout(location = 1) in vec4 a_wall;
 layout(location = 2) in vec2 a_middle;
@@ -100,10 +104,10 @@ out float v_wide;
 out float v_there;
 const float INSIDE = 0.6;
 void main() {
-  float high = a_wall.w * ${FOOT.highest.toFixed(1)};
+  float high = a_wall.w * u_tall * ${FOOT.highest.toFixed(1)};
   // a high house shades more, and more on the side away from the sun
   float away = max(0.0, -dot(a_wall.xy, normalize(u_sun.xy)));
-  v_wide = max(u_reach.y, min(1.4 + 0.22 * high, 5.0) * (0.75 + 0.85 * away));
+  v_wide = max(u_reach.y, min(1.4 + 0.22 * high, 5.0) * (0.75 + 0.85 * away) * u_reach.z);
   v_off = a_wall.z > 0.5 ? v_wide : -INSIDE;
   v_place = 0.5 + a_place * PLACE + a_wall.xy * v_off / u_across;
   v_there = smoothstep(0.0, 0.45, ageAt(0.5 + a_middle * PLACE));

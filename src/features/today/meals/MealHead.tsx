@@ -24,7 +24,7 @@ export function MealHead({ date, meal, onOpen }: MealHeadProps): ReactElement {
     { icon: 'bowl', label: t('today.meal.save'), onClick: () => onOpen({ is: 'saveMeal', meal }) },
   ]
   return (
-    <div className="meal-h">
+    <div className={entries.length ? 'meal-h' : 'meal-h none'}>
       <div className="meal-m">
         {entries.length > 0 ? (
           <Menu items={menu} label={name} className="meal-n">
@@ -42,7 +42,7 @@ export function MealHead({ date, meal, onOpen }: MealHeadProps): ReactElement {
       </div>
       <button
         type="button"
-        className="iconbtn bare sm"
+        className="iconbtn plus"
         onClick={() => addFood.open({ date, meal: id })}
         aria-label={t('today.add.aria', { meal: name })}
       >

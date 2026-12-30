@@ -1,39 +1,37 @@
 import { getTableColumns, sql } from 'drizzle-orm'
 import { check, index, integer, jsonb, pgTable, real, text, uniqueIndex } from 'drizzle-orm/pg-core'
-import { ACTIVITY_KINDS, type ActivityDetail, type Track } from '@/domain/activity'
+import { ACTIVITY_KINDS, type Track } from '@/domain/activity'
 import { added, changed, day, moment, oneOf, rowId } from './columns'
 import { personId } from './personId'
 
-// Whether every set of the gym has a weight and a count. A value that is missing or a word is found too.
-const WRONG_SET = '$.exercises[*].sets[*] ? (!(@.kg.type() == "number") || !(@.times.type() == "number"))'
-const BELOW_ZERO = '$.** ? (@.type() == "number" && @ < 0)'
-
-// What somebody did: a walk, the gym, lengths in a pool. The row is there from the start and ends when they finish.
+// A way somebody went. The row is there from the start; what it came to follows from its line once it is finished.
 export const activities = pgTable(
   'activities',
   {
     id: rowId(),
     userId: personId(),
     date: day('date').notNull(),
-    kind: text('kind', { enum: ACTIVITY_KINDS }).notNull(),
-    /** given by the person; without one the app names it */
-    name: text('name'),
     startedAt: moment('started_at').notNull(),
     /** null while it goes on; only one does at a time */
     finishedAt: moment('finished_at'),
-    /** that count: without breaks, and on a route without standing still */
+    /** on the clock without breaks, and once it is finished without standing still */
     seconds: integer('seconds').default(0).notNull(),
     /** null while the clock stands, and once it is finished */
     goingSince: moment('going_since'),
+    kind: text('kind', { enum: ACTIVITY_KINDS }),
     distanceM: real('distance_m'),
+    /** null when the phone never knew the height */
     climbM: real('climb_m'),
-    detail: jsonb('detail').$type<ActivityDetail>().notNull(),
+    /** the way as a drawing, x and y from 0 to 1, y down */
+    outline: jsonb('outline').$type<[number, number][]>(),
+    /** metres gone on each slope, from the steepest down to the steepest up (SLOPES in the numbers) */
+    bySlope: jsonb('by_slope').$type<number[]>(),
     /** large: a list never asks for it */
     track: jsonb('track').$type<Track>(),
     ...added(),
     ...changed(),
   },
-  ({ userId, date, kind, seconds, finishedAt, goingSince, distanceM, climbM, detail, track }) => [
+  ({ userId, date, kind, seconds, finishedAt, goingSince, distanceM, climbM, outline, bySlope, track }) => [
     index('activities_user_date_idx').on(userId, date),
     uniqueIndex('activities_going_uq')
       .on(userId)
@@ -42,10 +40,9 @@ export const activities = pgTable(
     check('activities_clock_ck', sql`${finishedAt} is null or ${goingSince} is null`),
     check('activities_figures_ck', sql`${seconds} >= 0 and ${distanceM} >= 0 and ${climbM} >= 0`),
     check(
-      'activities_detail_ck',
-      sql`jsonb_typeof(${detail} -> 'v') is not distinct from 'number' and ${detail} ->> 'way' is not null
-        and not jsonb_path_exists(${detail}, ${sql.raw(`'${WRONG_SET}'`)})
-        and not jsonb_path_exists(${detail}, ${sql.raw(`'${BELOW_ZERO}'`)})`,
+      'activities_finished_ck',
+      sql`${finishedAt} is null or (${kind} is not null and ${distanceM} is not null and ${outline} is not null
+        and ${bySlope} is not null and ${track} is not null)`,
     ),
     check(
       'activities_track_ck',
@@ -60,6 +57,12 @@ export type ActivityRow = typeof activities.$inferSelect
 export type NewActivityRow = typeof activities.$inferInsert
 export type ActivityLineRow = Omit<ActivityRow, 'track'>
 
-// What a list reads: the line of one route is as large as a hundred rows.
+type Figure = 'finishedAt' | 'kind' | 'distanceM' | 'outline' | 'bySlope'
+export type DoneRow = ActivityLineRow & { [K in Figure]: NonNullable<ActivityLineRow[K]> }
+
+// The database holds the rest of it: `activities_finished_ck`.
+export const isDone = (row: ActivityLineRow): row is DoneRow => row.finishedAt !== null
+
+// What a list reads: the line of one way is as large as a hundred rows.
 const { track: _track, ...withoutTrack } = getTableColumns(activities)
 export const activityLine = withoutTrack

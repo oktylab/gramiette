@@ -1,7 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { SearchField } from '@/components/food'
-import { Empty, Header, Section, Skeleton } from '@/components/ui'
+import { Empty, Header, SearchField, Section, Skeleton } from '@/components/ui'
 import { useWiki } from '@/components/wiki/useWiki'
 import { useApp } from '@/page/app/useApp'
 import { findPages } from './findPages'

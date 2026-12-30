@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { FOOD_ICONS } from '@/domain/foodIcons'
 import { NutrientFlags, NutrientMap } from './nutrition'
 import { PhotoAddress } from './photos'
 import { BasisUnit, MeasuredUnit } from './typed'
@@ -31,4 +32,5 @@ export const FoodSnapshot = z.object({
   capturedFrom: z.string().nullable(),
   /** of what is no food: of a food it is not part of the copy */
   imageUrl: PhotoAddress.nullish(),
+  icon: z.enum(FOOD_ICONS).nullish().catch(undefined),
 })

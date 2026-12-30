@@ -1,7 +1,8 @@
 import type { ReactElement } from 'react'
+import { arrivalDay } from '@/components/goal/arrivalDay'
 import { MacroSplit } from './MacroSplit'
 import { PacePicker } from '@/components/goal/PacePicker'
-import { Card, Section } from '@/components/ui'
+import { Section } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { isMoving } from '@/rules/energy/goal'
 import type { SavedGoal } from '@/rules/energy/ownPace'
@@ -26,9 +27,10 @@ export function ResultStep({ draft, set, result, goal, problem, today }: ResultS
   const { t, fmt } = useApp()
   const { targets } = result
   const { targetKg, weightKg } = draft
+  const way = wayOf(result, today)
   return (
     <StepView title={t('setup.result')}>
-      <Card>
+      <section className="field-in su-result">
         <div className="mb-6 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="big">{fmt.energyNum(targets.energy)}</div>
@@ -37,12 +39,18 @@ export function ResultStep({ draft, set, result, goal, problem, today }: ResultS
           <WhyInfo result={result} />
         </div>
         <MacroSplit targets={targets} />
-      </Card>
+        {way.date && targetKg && (
+          <p className="su-by num">
+            {t('setup.result.by', { v: fmt.weight(targetKg), date: arrivalDay(way.date, today, fmt) })}
+          </p>
+        )}
+      </section>
       {goal && isMoving(goal.kind) && (
         <Section className="mt-4">
           <PacePicker
+            isShort
             goal={goal}
-            way={wayOf(result, today)}
+            way={way}
             problem={problem}
             leftKg={targetKg && weightKg && targetKg - weightKg}
             today={today}

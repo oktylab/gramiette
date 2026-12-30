@@ -7,7 +7,7 @@ const it = base.extend(
   'news',
   () =>
     (facts: Partial<Facts> = {}): News[] =>
-      newsOf({ today: '2026-03-02', backup: null, isCheckInDue: false, ...facts }, translator('en')),
+      newsOf({ today: '2026-03-02', backup: null, isCheckInDue: false, hasTarget: true, ...facts }, translator('en')),
 )
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -61,22 +61,22 @@ type Logged = Pick<RecipeDto['ingredients'][number], 'foodId' | 'recipeId' | 'sn
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // From the copy of the food that an entry or a recipe keeps.
 export function sheetFoodFromEntry(logged: Logged): SheetFood {
-  const { foodId, recipeId, name, brand = null, imageLicense, icon = foodIcon(name), snapshot } = logged
+  const { foodId, recipeId, name, brand = null, imageLicense, snapshot } = logged
   const { source, license, attribution } = snapshot
-  const { imageUrl = snapshot.imageUrl } = logged
+  const { imageUrl = snapshot.imageUrl, icon = snapshot.icon ?? foodIcon(name) } = logged
   return { foodId, recipeId, name, brand, source, basis: snapshot, license, attribution, imageUrl, imageLicense, icon }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Only for the numbers on the sheet: the engine works the entry out from the recipe itself.
-export function sheetFoodFromRecipe({ id, name, servings, nutrition }: RecipeDto, t: T): SheetFood {
+export function sheetFoodFromRecipe({ id, name, icon, servings, nutrition }: RecipeDto, t: T): SheetFood {
   return {
     foodId: null,
     recipeId: id,
     name,
     brand: null,
-    icon: foodIcon(name),
+    icon: icon ?? foodIcon(name),
     source: 'recipe',
     basis: recipeBasis(nutrition, servings, t('food.portion')),
     license: null,

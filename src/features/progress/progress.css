@@ -1,4 +1,43 @@
 /* Progress, check-in, nutrients, body, calendar */
+/* the answer of the page */
+.ans {
+  padding: 22px 20px 20px;
+}
+.ans > h2 {
+  font-size: 1.75rem;
+  font-weight: 750;
+  letter-spacing: -0.034em;
+  line-height: 1.14;
+}
+.ans > p {
+  margin-top: 6px;
+  color: var(--on-field-2);
+}
+.ans > p:empty {
+  display: none;
+}
+.ans > .ans-line {
+  color: var(--on-field);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+.ans.more {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-inline-end: 52px;
+  text-align: start;
+}
+.ans.more > .icn {
+  position: absolute;
+  inset-inline-end: 18px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--label-2);
+}
+.ans > .btn {
+  margin-top: 18px;
+}
 .card .verdict {
   margin: 0;
   font-size: 1.25rem;
@@ -117,7 +156,7 @@
   gap: 16px;
 }
 /* what is asked below them is a part of its own */
-.sheet .card:has(.levels) + .sect {
+.card:has(.levels) + .sect {
   margin-top: var(--gap-sec);
 }
 .level-h {
@@ -205,7 +244,7 @@
   background: var(--label-4);
 }
 .burn-split i:nth-child(2) {
-  background: var(--label);
+  background: var(--acc-line);
 }
 .burn-split i:nth-child(3) {
   background: var(--label-3);
@@ -234,7 +273,7 @@
   content: '';
 }
 .burn-split dl > :nth-child(2) dt::before {
-  background: var(--label);
+  background: var(--acc-line);
 }
 .burn-split dl > :nth-child(3) dt::before {
   background: var(--label-3);
@@ -273,19 +312,20 @@
 }
 .plot-t.halo {
   paint-order: stroke;
-  stroke: var(--surface);
+  stroke: var(--bg);
   stroke-width: 4px;
   stroke-linejoin: round;
 }
 .plot-line {
   fill: none;
-  stroke: var(--label);
-  stroke-width: 2;
+  stroke: var(--line, var(--acc-line));
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .plot-line.ahead {
-  stroke: var(--label-3);
+  stroke: var(--line, var(--acc-line));
+  opacity: 0.6;
   stroke-dasharray: 2 5;
 }
 .plot-line.level {
@@ -293,10 +333,11 @@
   stroke-width: 1.5;
 }
 .plot-one {
-  fill: var(--label);
+  fill: var(--line, var(--acc-line));
 }
 .plot-dot {
   fill: var(--label-3);
+  opacity: 0.7;
 }
 .plot-band {
   fill: var(--surface-3);
@@ -309,7 +350,7 @@
   stroke-width: 1.5;
 }
 .plot-bar {
-  fill: var(--label);
+  fill: var(--acc-line);
 }
 .plot-bar.quiet {
   fill: var(--label-4);
@@ -417,7 +458,7 @@
   gap: 6px;
   min-height: 52px;
   font-size: min(1rem, 6.4vw);
-  border-radius: 14px;
+  border-radius: var(--r-in);
   transition: background var(--fast);
 }
 .month-d .bar {
@@ -462,16 +503,16 @@
   stroke-width: 1;
 }
 .ink-1 {
-  fill: var(--surface-3);
+  fill: color-mix(in oklab, var(--acc-line) 22%, var(--bg));
 }
 .ink-2 {
-  fill: var(--label-4);
+  fill: color-mix(in oklab, var(--acc-line) 45%, var(--bg));
 }
 .ink-3 {
-  fill: var(--label-3);
+  fill: color-mix(in oklab, var(--acc-line) 72%, var(--bg));
 }
 .ink-4 {
-  fill: var(--label);
+  fill: var(--acc-line);
 }
 
 /* the name of the month beside both arrows, also when the phone's text is twice as large */

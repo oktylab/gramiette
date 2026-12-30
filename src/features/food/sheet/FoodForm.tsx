@@ -37,7 +37,7 @@ export function FoodForm(props: FoodFormProps): ReactElement {
   const missing = form.asks ? missingWords(form.weighed, basis, t) : null
   const action = placed ? form.label : t(entry ? 'food.save' : 'food.log')
   const typeIn = food.foodId && (
-    <Link className="btn xs" href={`/contribute?sold=${food.foodId}&${whereQuery(at)}`}>
+    <Link className="btn sm" href={`/contribute?sold=${food.foodId}&${whereQuery(at)}`}>
       {t('food.weigh.type')}
     </Link>
   )

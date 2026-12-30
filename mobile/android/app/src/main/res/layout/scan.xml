@@ -1,57 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The barcode scanner and the camera for photos (ScanActivity). The page names the three buttons below. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The barcode scanner and the camera for photos (ScanActivity): the picture, and under it a panel with everything there
+     is to press, within reach of a thumb. The page names the buttons below. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <androidx.camera.view.PreviewView
-        android:id="@+id/scan_picture"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-    <io.github.oktylab.portion.ScanFrame
-        android:id="@+id/scan_frame"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:importantForAccessibility="no" />
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:orientation="vertical">
 
     <FrameLayout
-        android:id="@+id/scan_controls"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <ImageButton
-            android:id="@+id/scan_close"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_margin="8dp"
-            android:background="@null"
-            android:contentDescription="@android:string/cancel"
-            android:src="@drawable/scan_close" />
+        <androidx.camera.view.PreviewView
+            android:id="@+id/scan_picture"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
-        <ImageButton
-            android:id="@+id/scan_light"
-            style="@style/ScanButton"
-            android:layout_gravity="bottom|start"
-            android:src="@drawable/scan_light"
-            tools:ignore="ContentDescription" />
+        <io.github.oktylab.portion.ScanFrame
+            android:id="@+id/scan_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
 
-        <ImageButton
-            android:id="@+id/scan_shutter"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:layout_gravity="bottom|center_horizontal"
-            android:layout_margin="16dp"
-            android:background="@drawable/scan_shutter"
-            android:visibility="gone"
-            tools:ignore="ContentDescription" />
+        <FrameLayout
+            android:id="@+id/scan_top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-        <ImageButton
-            android:id="@+id/scan_turn"
-            style="@style/ScanButton"
-            android:layout_gravity="bottom|end"
-            android:src="@drawable/scan_flip"
-            tools:ignore="ContentDescription" />
+            <ImageButton
+                android:id="@+id/scan_close"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="@null"
+                android:contentDescription="@android:string/cancel"
+                android:src="@drawable/scan_close" />
+        </FrameLayout>
     </FrameLayout>
-</FrameLayout>
+
+    <!-- over the end of the picture, so that its round corners have the picture behind them -->
+    <FrameLayout
+        android:id="@+id/scan_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-28dp"
+        android:background="@drawable/scan_panel">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="20dp">
+
+            <ImageButton
+                android:id="@+id/scan_light"
+                style="@style/ScanButton"
+                android:src="@drawable/scan_light"
+                tools:ignore="ContentDescription" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_weight="1">
+
+                <!-- looks like the field that it leads to -->
+                <Button
+                    android:id="@+id/scan_type"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@drawable/scan_button"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical|start"
+                    android:maxLines="1"
+                    android:paddingHorizontal="18dp"
+                    android:textAllCaps="false"
+                    android:textColor="#B8B7B2"
+                    android:textSize="17sp"
+                    android:visibility="gone" />
+
+                <!-- in its place when a photo is taken -->
+                <ImageButton
+                    android:id="@+id/scan_shutter"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/scan_shutter"
+                    android:visibility="gone"
+                    tools:ignore="ContentDescription" />
+            </FrameLayout>
+
+            <ImageButton
+                android:id="@+id/scan_turn"
+                style="@style/ScanButton"
+                android:src="@drawable/scan_flip"
+                tools:ignore="ContentDescription" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

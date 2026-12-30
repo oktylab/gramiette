@@ -1,6 +1,7 @@
 import { CM_PER_IN } from '@/domain/units'
 
-const IN_PER_FT = 12
+export const INCHES = 12
+const IN_PER_FT = INCHES
 const MOST_INCHES = IN_PER_FT - 1
 
 export interface Feet {

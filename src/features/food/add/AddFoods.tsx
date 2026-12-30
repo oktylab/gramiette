@@ -19,11 +19,8 @@ export function AddFoods({ at, words }: { at: Where; words: string }): ReactElem
     <div className="fadd">
       <AddField ref={field} at={at} search={search} isSearching={isSearching} onOpen={begin} onLeave={leave} />
       {!isSearching && !search.active && <OtherLogs date={at.date} />}
-      {isSearching && !search.active ? (
-        <LastSearches onSearch={search.setQ} />
-      ) : (
-        <AddList {...{ at, search, items }} onOpen={open} onQuick={() => setQuick(true)} />
-      )}
+      {isSearching && !search.active && <LastSearches onSearch={search.setQ} />}
+      <AddList {...{ at, search, items }} onOpen={open} onQuick={() => setQuick(true)} />
       <FoodSheet open={!!food} placed food={food} date={at.date} meal={at.meal} sourceKind={foundBy} onClose={close} />
       <SplitSheet recipe={split} at={at} onClose={close} />
       <QuickSheet open={isQuick} onClose={() => setQuick(false)} at={at} name={search.text} />

@@ -4,12 +4,13 @@ import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { toast, undoAction } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { type MealDraft, withDraft } from './mealDraft'
-import { movedMeal } from './mealSlots'
+import { bandsOf, type MealBand, slotsOf } from './mealBands'
 
 interface MealActions {
   /** asks the phone when its first reminder is switched on */
-  keep: (draft: MealDraft) => void
-  move: (draft: MealDraft, by: -1 | 1) => void
+  keep: (draft: MealDraft, bands: MealBand[]) => void
+  /** the same meals at other hours */
+  arrange: (bands: MealBand[]) => Promise<boolean>
   remove: (draft: MealDraft) => Promise<void>
 }
 
@@ -20,22 +21,26 @@ export function useMeals(): MealActions {
   const { toggle } = usePhoneReminders()
   const put = (mealSlots: UserSettings['mealSlots']): Promise<boolean> => save({ settings: { mealSlots } })
 
-  function keep(draft: MealDraft): void {
-    const wasOn = settings.mealReminders[draft.id]?.enabled ?? false
-    toggle(draft.reminder.enabled && !wasOn, withDraft(settings, draft))
-  }
+  const { dayStartHour } = settings
+  const arrange = (bands: MealBand[]): Promise<boolean> => put(slotsOf(bands, settings))
 
-  // in one change with what was typed: two at once would undo each other
-  function move(draft: MealDraft, by: -1 | 1): void {
+  function keep(draft: MealDraft, bands: MealBand[]): void {
+    const wasOn = settings.mealReminders[draft.id]?.enabled ?? false
     const { mealSlots, mealReminders } = withDraft(settings, draft)
-    void save({ settings: { mealSlots: movedMeal(mealSlots, draft.id, by), mealReminders } })
+    toggle(draft.reminder.enabled && !wasOn, {
+      mealSlots: slotsOf(bands, { mealSlots, dayStartHour }),
+      mealReminders,
+    })
   }
 
   async function remove({ id, name }: MealDraft): Promise<void> {
     const { mealSlots } = settings
-    if (!(await put(mealSlots.filter((slot) => slot.id !== id)))) return
+    // the one before it goes on to where this one ended
+    const bands = bandsOf(settings).filter((band) => band.id !== id)
+    const others = mealSlots.filter((slot) => slot.id !== id)
+    if (!(await put(slotsOf(bands, { mealSlots: others, dayStartHour })))) return
     toast(t('common.removed'), { about: name, icon: 'trash', action: undoAction(t, () => void put(mealSlots)) })
   }
 
-  return { keep, move, remove }
+  return { keep, arrange, remove }
 }

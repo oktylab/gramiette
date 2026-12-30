@@ -1,24 +1,25 @@
-/* What a page is made of: cards, titled groups, rows, and rows that swipe. A card, a group and a sheet say which
-   greys their controls take (controls.css), so that a control is always one step off what it stands on. */
-.card,
-.sect-b,
+/* What a page is made of: parts, titled groups, rows, and rows that swipe. None of them is a box. What is to be read lies
+   on the page itself, held together by its title and by the room around it, so that a shape with a ground is always
+   something to tap. A row runs from edge to edge (`--bleed`), and its words stand where all words of the page do. */
+:root {
+  --bleed: var(--pad);
+}
 .sheet {
-  --low: var(--surface-2);
-  --tile: var(--surface-2);
+  --bleed: var(--side);
 }
-.sheet :is(.card, .sect-b) {
-  --tile: var(--surface-3);
+.sheet {
+  --ground: var(--sheet);
 }
-.card,
-.sect-b,
 .banner {
   border-radius: var(--r-card);
-  background: var(--surface);
+  background: var(--soft);
 }
 .card {
   min-width: 0;
   margin-bottom: var(--gap);
-  padding: 18px;
+}
+.sect-b {
+  margin-inline: calc(-1 * var(--bleed));
 }
 .card.tap {
   display: block;
@@ -37,13 +38,14 @@
   justify-content: space-between;
   align-items: center;
   color: var(--label);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.014em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.25;
 }
 .sect-t {
   gap: 8px;
-  padding: 0 0 10px;
+  padding: 0 0 6px;
 }
 .card-h,
 .card h2 {
@@ -86,16 +88,27 @@
 
 .banner {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
   margin-bottom: var(--gap);
-  padding: 14px 18px;
+  padding: 14px 14px 14px 18px;
   font-size: 0.9375rem;
   line-height: 1.4;
 }
-.banner .icn {
+.banner > .icn {
   flex: none;
   font-size: 1.25rem;
+}
+.banner > p {
+  flex: 1 1 10rem;
+}
+.banner > .btn {
+  background: var(--surface-3);
+}
+/* the one thing to do with a group, under its rows */
+.sect-go {
+  padding: 12px var(--bleed) 0;
 }
 
 /* a row: icon, title, value. Its texts grow with the phone's, but only so far that the longest word still fits beside
@@ -108,7 +121,7 @@
   width: 100%;
   min-width: 0;
   min-height: 54px;
-  padding: 13px 18px;
+  padding: 13px var(--bleed);
   color: var(--label);
   text-align: start;
 }
@@ -122,22 +135,22 @@
 .swrow + .lrow::before {
   position: absolute;
   top: 0;
-  inset-inline: 18px 0;
+  inset-inline: var(--bleed);
   height: 1px;
   transform: scaleY(0.5);
   background: var(--sep);
   content: '';
 }
 .lrow.has-i + .lrow.has-i::before {
-  inset-inline-start: 54px;
+  inset-inline-start: calc(var(--bleed) + 38px);
 }
 .lrow-i {
   flex: none;
   display: flex;
   justify-content: center;
-  width: 22px;
-  color: var(--label);
-  font-size: 1.375rem;
+  width: 24px;
+  color: var(--label-2);
+  font-size: 1.5rem;
 }
 .lrow-m {
   display: flex;
@@ -178,6 +191,9 @@
   font-size: 0.875rem;
   color: var(--label-3);
 }
+.lrow[aria-expanded] > .lrow-c {
+  margin-inline-end: 0;
+}
 .lrow.danger,
 .lrow.danger :is(.lrow-t, .lrow-i) {
   color: var(--red-t);
@@ -188,16 +204,103 @@
   padding-block: 12px;
 }
 /* and with large text a wide one goes under the name, never into it */
-.lrow:has(.field, .pill-date, .stp) {
+.lrow:has(.val, .stp) {
   flex-wrap: wrap;
   row-gap: 4px;
   padding-block: 5px;
 }
-.lrow:has(.field, .pill-date, .stp) > :last-child {
+.lrow:has(.val, .stp) > :last-child {
   margin-inline-start: auto;
 }
-.lrow:has(.field) > .lrow-m {
+.lrow:has(.numf, .words) > .lrow-m {
   min-width: min-content;
+}
+
+/* many things to fill in: one table, like the label of a packet */
+/* what does not fit beside the title goes below it */
+.wtable > .sect-t {
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+}
+.wtable > .sect-t > .val {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.wtable > .sect-b {
+  --bleed: 16px;
+  margin-inline: 0;
+  border-radius: var(--r-card);
+  background: var(--soft);
+}
+.wtable .lrow {
+  min-height: 50px;
+  padding-block: 4px;
+}
+.wtable > .sect-b > section + section > .lrow::before {
+  position: absolute;
+  top: 0;
+  inset-inline: var(--bleed);
+  height: 1px;
+  transform: scaleY(0.5);
+  background: var(--sep);
+  content: '';
+}
+/* the caret stands after the grey number here, not in it */
+.wtable .numf input:focus::placeholder {
+  color: var(--label-3);
+}
+.wtable .lrow > :is(.val.numf, .val.words) {
+  position: static;
+  flex: 1 1 5rem;
+  justify-content: end;
+  min-height: 42px;
+  padding-inline: 0;
+  background: none;
+  box-shadow: none;
+}
+.wtable .lrow > .numf {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wtable .lrow > .numf::after {
+  inset: 0;
+}
+.wtable .lrow .val:is(:focus, :focus-within) {
+  box-shadow: none;
+}
+.wtable .lrow:has(> .val:is(:focus, :focus-within)) {
+  border-radius: var(--r-card);
+  box-shadow: inset 0 0 0 2px var(--label);
+}
+.wtable .lrow:has(.lrow-s) {
+  padding-block: 10px;
+}
+.wtable .lrow:has(> .switch, > .stp, > * > .stp) {
+  padding-block: 8px;
+}
+.wtable .field {
+  position: relative;
+  padding-block: 10px;
+  border-radius: var(--r-card);
+}
+.wtable .field::before {
+  position: absolute;
+  top: 0;
+  inset-inline: var(--bleed);
+  height: 1px;
+  transform: scaleY(0.5);
+  background: var(--sep);
+  content: '';
+}
+.wtable .field textarea {
+  min-height: 1.4em;
+}
+/* the colour of a macro, after its name */
+.mdot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: 8px;
+  border-radius: 3px;
 }
 
 /* a name and a value that go below each other when they do not fit in one line */
@@ -266,13 +369,18 @@ img.flag {
   -webkit-user-select: none;
   user-select: none;
 }
+/* rests under a finger that may take it along */
+.swrow[data-entry] {
+  -webkit-user-select: none;
+  user-select: none;
+}
 /* a pixel more, or a row of 58.4 px shows its pane as a line */
 .swfront {
   z-index: 1;
   position: relative;
   margin-bottom: -1px;
   padding-bottom: 1px;
-  background: var(--surface);
+  background: var(--ground, var(--bg));
 }
 .swrow:is(.dragging, .go-del, .go-cp) .swfront {
   will-change: transform;
@@ -286,7 +394,7 @@ img.flag {
   --says: var(--label);
   z-index: 0;
   visibility: hidden;
-  background: var(--surface-3);
+  background: var(--soft);
 }
 .swpane.del {
   --says: var(--on-red);

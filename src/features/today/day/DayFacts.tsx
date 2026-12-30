@@ -1,14 +1,25 @@
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import type { Open } from '@/features/today/opened'
+import { useApp } from '@/page/app/useApp'
 import { DayActivities } from './DayActivities'
 import { DayWeight } from './DayWeight'
 
-// What a day has beside its food. The card is there on every day, so that nothing under it moves.
-export function DayFacts({ date, onOpen }: { date: string; onOpen: Open }): ReactElement {
+interface DayFactsProps {
+  date: string
+  onOpen: Open
+  /** what was drunk */
+  children: ReactNode
+}
+
+// What a day has beside its food.
+export function DayFacts({ date, onOpen, children }: DayFactsProps): ReactElement {
+  const { t } = useApp()
   return (
-    <div className="card today-facts">
+    <section className="today-facts">
+      <h2>{t('today.also')}</h2>
+      {children}
       <DayWeight date={date} onOpen={onOpen} />
-      <DayActivities date={date} onOpen={onOpen} />
-    </div>
+      <DayActivities date={date} />
+    </section>
   )
 }

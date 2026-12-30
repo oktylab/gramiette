@@ -1,4 +1,3 @@
-export { CheckinSheet } from './checkin/CheckinSheet'
 export { PastCheckins } from './checkin/past/PastCheckins'
 export { BurnFound } from './checkin/BurnFound'
 export { MeasureSheet } from './body/MeasureSheet'

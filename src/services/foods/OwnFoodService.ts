@@ -144,7 +144,7 @@ export class OwnFoodService extends Service {
       // a photo of one's own has no licence
       imageUrl,
       imageLicense: null,
-      icon: foodIcon(name, category),
+      icon: input.icon ?? foodIcon(name, category),
       searchText: searchKey(name, brand),
       completeness: completeness(nutrients),
       qualityFlags: energyLooksInconsistent(nutrients) ? ['energy_inconsistent'] : [],

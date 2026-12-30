@@ -1,5 +1,5 @@
 import { FASTEST_KMH, TRACK } from '@/config/activity'
-import { type ActivityClock, isRoute } from '@/domain/activity'
+import type { ActivityClock } from '@/domain/activity'
 import { callNative, listenNative } from '@/page/native/native'
 import type { Allowed, Noticed, Places, Read, Run } from './places'
 
@@ -30,10 +30,9 @@ export class PhonePlaces implements Places {
 
   readonly turnOn = async (): Promise<boolean> => (await callNative<{ isOn: boolean }>(PLUGIN, 'turnOn')).isOn
 
-  // With the numbers a way is read by, so that the notice counts as the page does.
-  readonly start = async ({ notice, startedAt, id, kind, seconds }: Run): Promise<void> => {
-    if (!isRoute(kind)) return
-    const rules = { ...TRACK, fastestKmh: FASTEST_KMH[kind] }
+  // With the numbers a way is read by, so that the notice counts as the page does. What it is, only the whole way tells.
+  readonly start = async ({ notice, startedAt, id, seconds }: Run): Promise<void> => {
+    const rules = { ...TRACK, fastestKmh: FASTEST_KMH.cycle }
     await callNative(PLUGIN, 'start', { ...rules, ...notice, id, seconds, startedAt: Date.parse(startedAt) })
   }
 

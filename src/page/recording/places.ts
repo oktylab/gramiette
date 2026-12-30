@@ -1,4 +1,4 @@
-import type { ActivityClock, ActivityKind, Fixes } from '@/domain/activity'
+import type { ActivityClock, Fixes } from '@/domain/activity'
 
 // What the notice of the phone says while it records, in the language of the person.
 export interface Notice {
@@ -10,22 +10,12 @@ export interface Notice {
   /** metres in one of `unit` */
   unitM: number
   unit: string
-  /** of the words, for the voice */
+  /** the distance is written as it is there */
   language: string
-  /** "{n} kilometres in {min} minutes"; empty when nothing is said */
-  say: string
-  /** the same for one */
-  sayFirst: string
-  /** seconds of a fast and of a slow part, 0 without intervals */
-  fast: number
-  slow: number
-  sayFast: string
-  saySlow: string
 }
 
 export interface Run {
   id: string
-  kind: ActivityKind
   startedAt: string
   /** when it was paused before it is recorded again, what the clock had counted */
   seconds: number

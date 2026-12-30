@@ -7,6 +7,7 @@ const Choices = z.object({
   /** houses and hills stand up, and the map leans */
   is3d: z.boolean().catch(true),
   hasNames: z.boolean().catch(true),
+  hasHouses: z.boolean().catch(true),
   ink: z.enum(MAP_INKS).catch('auto'),
 })
 

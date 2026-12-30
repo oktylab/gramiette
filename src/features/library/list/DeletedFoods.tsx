@@ -26,7 +26,7 @@ export function DeletedFoods(): ReactElement | null {
     <div className="sect-b">
       {data.items.map(({ id, name, brand }) => (
         <Row key={id} title={<span className="clamp">{name}</span>} subtitle={brand}>
-          <button type="button" className="btn xs" onClick={() => void restore(id, name)}>
+          <button type="button" className="btn sm" onClick={() => void restore(id, name)}>
             {t('library.restore')}
           </button>
         </Row>

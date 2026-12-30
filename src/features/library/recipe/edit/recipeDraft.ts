@@ -1,5 +1,6 @@
 import type { RecipeInput } from '@/contracts/recipes'
 import type { FoodSnapshot } from '@/domain/food'
+import type { FoodIcon } from '@/domain/foodIcons'
 import { filled } from '@/domain/typedText'
 import { computeRecipe, type RecipeSums } from '@/rules/meals/computeRecipe'
 import type { NutritionBasis } from '@/rules/nutrients/toBasis'
@@ -10,6 +11,9 @@ export interface DraftFood {
   /** another recipe as the ingredient */
   isRecipe: boolean
   brand: string | null
+  icon: FoodIcon
+  /** of the product, in the place of the drawing */
+  imageUrl: string | null
   basis: NutritionBasis
   /** the copy the ingredient has already; none for a food that was just chosen */
   kept?: FoodSnapshot | undefined
@@ -27,6 +31,8 @@ export interface DraftLine {
 
 export interface Draft {
   name: string
+  /** null as long as the name says which */
+  icon: FoodIcon | null
   servings: number | null
   cookedWeightG: number | null
   /** goes into the diary food by food */
@@ -35,7 +41,10 @@ export interface Draft {
   lines: DraftLine[]
 }
 
-export const EMPTY_DRAFT: Draft = { name: '', servings: 2, cookedWeightG: null, split: false, notes: '', lines: [] }
+export const EMPTY_DRAFT: Draft = {
+  ...{ name: '', icon: null, servings: 2, cookedWeightG: null },
+  ...{ split: false, notes: '', lines: [] },
+}
 
 interface DecidedLine {
   food: DraftFood
@@ -95,6 +104,7 @@ export function draftInput(draft: Draft): RecipeInput | null {
   if (missingOf(draft) || !servings) return null
   return {
     name,
+    icon: draft.icon,
     servings,
     cookedWeightG: draft.cookedWeightG || null,
     split: draft.split,

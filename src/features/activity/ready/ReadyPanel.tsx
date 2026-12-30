@@ -1,63 +1,45 @@
 'use client'
-import { type ReactElement, useState } from 'react'
+import { type ReactElement, useState, useSyncExternalStore } from 'react'
 import type { ActivityLine } from '@/contracts/activities'
-import type { ActivityKind } from '@/domain/activity'
+import { Figures } from '@/features/activity/card/Figures'
 import { useStart } from '@/features/activity/live/useStart'
-import { Layout } from '@/features/activity/panel/Layout'
-import { lastOf } from '@/features/activity/lastOf'
 import { useMapFirst } from '@/features/activity/map/area/useMapFirst'
+import { isPlaceOff } from '@/features/activity/map/here/isPlaceOff'
+import { RoutePicture } from '@/features/activity/map/RoutePicture'
+import { Layout } from '@/features/activity/panel/Layout'
 import { useApp } from '@/page/app/useApp'
-import { KindGrid } from './KindGrid'
-import { KindPicker } from './KindPicker'
-import { Past } from './Past'
-import { ReadyPicture } from './ReadyPicture'
-import { useKinds } from './useKinds'
-import { WeekLine } from './WeekLine'
+import { whereabouts } from '@/page/recording/Whereabouts'
+import { PastList } from './PastList'
+import { useWeek } from './useWeek'
+import { WeekHead } from './WeekHead'
 
-type Shown = 'start' | 'past' | 'kinds'
-
-// The start: one kind is chosen, and one button begins. What was done, and every other kind, are in the same panel.
+// Before somebody goes: where they are, what this week came to, and one button. The app finds out by itself what they do.
 export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
   const { t } = useApp()
-  const { kind, choose, near } = useKinds(list)
   const { start, saving } = useStart()
-  const mapFirst = useMapFirst(kind)
-  const [shown, setShown] = useState<Shown>('start')
-  const hasPast = list.length > 0
-  const isKinds = shown === 'kinds'
-
-  function pick(next: ActivityKind): void {
-    choose(next)
-    setShown('start')
-  }
-
-  const label = kind === 'other' ? t('act.start') : t('act.startKind', { kind: t(`act.kind.${kind}`).toLowerCase() })
+  // the button that turns it on is on the map
+  const isOff = useSyncExternalStore(whereabouts.subscribe, isPlaceOff, () => false)
+  const mapFirst = useMapFirst()
+  const week = useWeek(list)
+  const [isUp, setUp] = useState(false)
+  const onUp = list.length ? setUp : undefined
   return (
     <Layout
       size="ready"
-      isUp={shown !== 'start'}
-      onUp={hasPast || isKinds ? (isUp) => setShown(isUp ? 'past' : 'start') : undefined}
-      picture={(room) => <ReadyPicture room={room} kind={kind} last={lastOf(list, kind)} />}
+      isUp={isUp}
+      onUp={onUp}
+      picture={(room) => <RoutePicture room={room} track={null} isLive offersMaps />}
       foot={
-        <>
-          {!isKinds && <KindPicker kind={kind} near={near} onChoose={choose} onMore={() => setShown('kinds')} />}
-          <button type="button" className="act-main" disabled={saving} onClick={mapFirst?.open ?? (() => start(kind))}>
-            {mapFirst?.label ?? label}
+        !isOff && (
+          <button type="button" className="act-main" disabled={saving} onClick={mapFirst?.open ?? start}>
+            {mapFirst?.label ?? t('act.start')}
           </button>
-        </>
+        )
       }
     >
-      {isKinds && <KindGrid kind={kind} onChoose={pick} />}
-      {hasPast && !isKinds && (
-        <>
-          <WeekLine
-            list={list}
-            isOpen={shown === 'past'}
-            onOpen={() => setShown(shown === 'past' ? 'start' : 'past')}
-          />
-          <Past list={list} kind={kind} isOpen={shown === 'past'} />
-        </>
-      )}
+      <WeekHead isOpen={isUp} onOpen={onUp} />
+      <Figures {...week} />
+      <PastList list={list} isOpen={isUp} />
     </Layout>
   )
 }

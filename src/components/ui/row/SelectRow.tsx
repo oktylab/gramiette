@@ -3,7 +3,7 @@ import { type ReactElement, type ReactNode, useState } from 'react'
 import { CheckRow } from './CheckRow'
 import { Row } from './Row'
 import { Sheet } from '@/components/ui/sheet/Sheet'
-import { TextField } from '@/components/ui/field/TextField'
+import { SearchField } from '@/components/ui/field/SearchField'
 import { MANY } from './SelectRow.const'
 
 interface Option<T> {
@@ -12,6 +12,8 @@ interface Option<T> {
   subtitle?: string | undefined
   /** a flag or an icon in front */
   sign?: ReactNode
+  /** how large its name is written, for a choice of sizes */
+  px?: number
 }
 
 interface SelectRowProps<T> {
@@ -65,17 +67,13 @@ export function SelectRow<T extends string | number>({
       <Row title={title} value={now} chevron onClick={open} />
       <Sheet open={isOpen} onClose={() => setIsOpen(false)} title={sheetTitle} full={hasSearch}>
         {about && <p className="mb-4 text-label-2">{about}</p>}
-        {hasSearch && (
-          <div className="mb-3">
-            <TextField type="search" label={searchPlaceholder} value={query} onChange={setQuery} />
-          </div>
-        )}
+        {hasSearch && <SearchField still value={query} onChange={setQuery} placeholder={searchPlaceholder} />}
         <div className="sect-b">
           {shown.map((option) => (
             <CheckRow
               key={String(option.value)}
               sign={option.sign}
-              title={option.label}
+              title={option.px ? <span style={{ fontSize: option.px }}>{option.label}</span> : option.label}
               subtitle={option.subtitle}
               isChosen={option.value === value}
               onChoose={() => choose(option.value)}

@@ -8,17 +8,19 @@ interface HeightFieldProps {
   label: string
   cm: number | null
   look?: 'row' | 'large'
+  /** the keyboard stays away until the number is tapped */
+  isQuiet?: boolean
   onChange: (cm: number | null) => void
 }
 
 // In the units of the person, handed over in cm.
-export function HeightField({ label, cm, look, onChange }: HeightFieldProps): ReactElement {
+export function HeightField({ label, cm, look, isQuiet, onChange }: HeightFieldProps): ReactElement {
   const { user } = useApp()
   if (user.unitSystem !== 'imperial') {
     return (
       <NumberField
         look={look}
-        autoFocus={look === 'large'}
+        autoFocus={look === 'large' && !isQuiet}
         label={label}
         unit="cm"
         value={cm === null ? null : tenths(cm)}

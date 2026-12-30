@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { MOST_AMOUNT, MOST_RECIPE_SERVINGS } from '@/config/amounts'
 import { LETTERS } from '@/config/letters'
 import { endpoint } from '@/core/endpoint'
+import { FOOD_ICONS } from '@/domain/foodIcons'
 import { AMOUNT_ERRORS } from './amountErrors'
 import { ById, CalendarDay, Done } from './common'
 import { Entry, LastUse } from './diaryEntries'
@@ -36,6 +37,8 @@ const RecipeNutrition = z.object({
 const KeptRecipe = z.object({
   id: z.guid(),
   name: z.string(),
+  /** the one that was chosen; null when its name says it */
+  icon: z.enum(FOOD_ICONS).nullable(),
   notes: z.string().nullable(),
   servings: z.number(),
   cookedWeightG: z.number().nullable(),
@@ -67,6 +70,7 @@ export type IngredientInput = z.infer<typeof IngredientInput>
 
 export const RecipeInput = z.object({
   name: named(LETTERS.recipeName),
+  icon: z.enum(FOOD_ICONS).nullish(),
   notes: text(LETTERS.recipeNotes).nullish(),
   servings: above0(MOST_RECIPE_SERVINGS),
   cookedWeightG: above0(MOST_AMOUNT).nullish(),

@@ -11,8 +11,9 @@ interface IconButtonProps {
 
 // The one other thing to do with a card or a row. Only more than one thing asks for a menu.
 export function IconButton({ icon, label, isSmall = false, onClick }: IconButtonProps): ReactElement {
+  const look = ['iconbtn bare', icon === 'plus' && 'plus', isSmall && 'sm'].filter(Boolean).join(' ')
   return (
-    <button type="button" className={isSmall ? 'iconbtn bare sm' : 'iconbtn bare'} aria-label={label} onClick={onClick}>
+    <button type="button" className={look} aria-label={label} onClick={onClick}>
       <Icon name={icon} />
     </button>
   )

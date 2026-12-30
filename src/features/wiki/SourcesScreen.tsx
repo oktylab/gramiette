@@ -1,7 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { SearchField } from '@/components/food'
-import { Header, Section } from '@/components/ui'
+import { Header, SearchField, Section } from '@/components/ui'
 import { SourceRow } from '@/components/wiki/SourceRow'
 import { SourceSheet } from '@/components/wiki/SourceSheet'
 import { useWiki } from '@/components/wiki/useWiki'

@@ -4,6 +4,7 @@ import { Bar, Menu } from '@/components/ui'
 import type { DiaryDay } from '@/contracts/diary'
 import { DrinkSheet } from '@/features/food'
 import { useApp } from '@/page/app/useApp'
+import { FactPic } from '@/features/today/day/FactPic'
 import { DrinkList } from './DrinkList'
 import type { Open } from '@/features/today/opened'
 import { useWater } from './useWater'
@@ -30,17 +31,18 @@ export function Drinks({ date, drinks, goal, onOpen }: DrinksProps): ReactElemen
   }))
   const other = { icon: 'cup', label: t('today.drinks.other'), onClick: () => setSheet('add') }
   return (
-    <section className="card drinks">
-      <div className="drinks-h">
+    <section className="drinks">
+      <div className="fact-h">
+        <FactPic name="drop" />
         <button type="button" className="drinks-b" disabled={!entries.length} onClick={() => setSheet('list')}>
           <span className="meal-n">{t('today.drinks')}</span>
           <span className="meal-v num">
             {goal ? t('today.vOf', { v: fmt.litres(ml), goal: fmt.litres(goal) }) : fmt.litres(ml)}
           </span>
+          {!!goal && <Bar value={ml} max={goal} label={t('today.drinks')} />}
         </button>
-        <Menu className="iconbtn bare sm" icon="plus" label={t('today.drinks.other')} items={[...glasses, other]} />
+        <Menu className="iconbtn plus" icon="plus" label={t('today.drinks.other')} items={[...glasses, other]} />
       </div>
-      {!!goal && <Bar value={ml} max={goal} label={t('today.drinks')} />}
       <DrinkSheet open={sheet === 'add'} onClose={close} date={date} />
       <DrinkList isOpen={sheet === 'list' && entries.length > 0} onClose={close} entries={entries} onOpen={onOpen} />
     </section>

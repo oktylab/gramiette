@@ -8,24 +8,22 @@ interface SetupFootProps {
   /** opened from the settings: the diary is there already */
   isAgain: boolean
   isDisabled: boolean
+  /** the answers go on by themselves, and none is chosen yet */
+  isHidden: boolean
 }
 
-export function SetupFoot({ step, isAgain, isDisabled }: SetupFootProps): ReactElement {
+export function SetupFoot({ step, isAgain, isDisabled, isHidden }: SetupFootProps): ReactElement {
   const { t } = useApp()
-  const next = t('setup.next')
-  const words: Record<Step, string> = {
-    language: t('setup.start'),
-    body: next,
-    activity: next,
-    goal: next,
+  const words: Partial<Record<Step, string>> = {
+    welcome: t('setup.start'),
     result: isAgain ? t('setup.save') : t('setup.finish'),
   }
   return (
     <footer className="su-foot">
-      <button type="submit" className="btn primary" disabled={isDisabled}>
-        {words[step]}
+      <button type="submit" className="btn primary" disabled={isDisabled} hidden={isHidden}>
+        {words[step] ?? t('setup.next')}
       </button>
-      {step === 'language' && <RestoreButton />}
+      {step === 'welcome' && <RestoreButton />}
     </footer>
   )
 }

@@ -1,8 +1,7 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { CheckRow, Icon, Sheet } from '@/components/ui'
+import { CheckRow, Icon, Sheet, SpanSheet } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { OwnDates } from './OwnDates'
 import type { Range, Span } from './range'
 import type { ChosenRange } from './useRange'
 import { spanDates } from './spanDates'
@@ -17,12 +16,14 @@ interface RangePickerProps {
 export function RangePicker({ range, day }: RangePickerProps): ReactElement | null {
   const { t, fmt } = useApp()
   const [isOpen, setOpen] = useState(false)
+  const [asksDates, setAsksDates] = useState(false)
   if (!range?.offered.length) return null
   const { offered, facts, days } = range
   const choose = (one: Range): void => {
+    if (one === 'own') return setAsksDates(true)
     range.choose(one)
     day?.show(false)
-    if (one !== 'own') setOpen(false)
+    setOpen(false)
   }
   const words = (span: Span): string => {
     const [from, to] = spanDates(span, fmt)
@@ -37,9 +38,9 @@ export function RangePicker({ range, day }: RangePickerProps): ReactElement | nu
   }
   return (
     <>
-      <button type="button" className="chip" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <button type="button" className="val" aria-haspopup="dialog" onClick={() => setOpen(true)}>
         {now ?? single}
-        <Icon name="chevronDown" className="text-label-2" />
+        <Icon name="chevronDown" />
       </button>
       <Sheet open={isOpen} onClose={() => setOpen(false)} title={t('progress.range')}>
         <div className="sect-b">
@@ -54,8 +55,20 @@ export function RangePicker({ range, day }: RangePickerProps): ReactElement | nu
             />
           ))}
         </div>
-        {chosen === 'own' && (
-          <OwnDates {...days} earliest={facts.first ?? undefined} latest={facts.today} onChange={range.chooseDates} />
+        {asksDates && (
+          <SpanSheet
+            value={days}
+            label={t('progress.range.own')}
+            min={facts.first ?? undefined}
+            max={facts.today}
+            onClose={() => setAsksDates(false)}
+            onChange={(span) => {
+              range.chooseDates(span)
+              range.choose('own')
+              day?.show(false)
+              setOpen(false)
+            }}
+          />
         )}
       </Sheet>
     </>

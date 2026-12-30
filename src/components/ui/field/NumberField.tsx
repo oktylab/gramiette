@@ -2,6 +2,7 @@
 import { type ReactElement, useState } from 'react'
 import { MOST_AMOUNT } from '@/config/amounts'
 import { clamp } from '@/domain/numbers'
+import { FieldBox } from './FieldBox'
 import { typedNumber, writtenNumber } from './typedNumber'
 import { useDecimalPoint } from './useDecimalPoint'
 import { useSelectOnTap } from './useSelectOnTap'
@@ -25,6 +26,8 @@ export interface NumberFieldProps {
   /** what the Enter key of the phone says */
   enterKeyHint?: 'done' | 'next'
   autoFocus?: boolean | undefined
+  /** of a macro, before the name of a wide one */
+  color?: string | undefined
 }
 
 // Every number that is typed anywhere in the app.
@@ -40,6 +43,7 @@ export function NumberField({
   name,
   enterKeyHint = 'done',
   autoFocus,
+  color,
 }: NumberFieldProps): ReactElement {
   const point = useDecimalPoint()
   const [text, setText] = useState(() => writtenNumber(value, point))
@@ -65,25 +69,35 @@ export function NumberField({
     setText(writtenNumber(value, point))
   }
 
-  return (
-    <label className={LOOKS[look]}>
-      <input
-        className="num"
-        data-sum={takesSums ? '' : undefined}
-        inputMode="decimal"
-        name={name}
-        enterKeyHint={enterKeyHint}
-        autoComplete="off"
-        placeholder={placeholder ?? '0'}
-        aria-label={label}
-        autoFocus={autoFocus}
-        value={text}
-        {...selectOnTap}
-        onBlur={leave}
-        onKeyDown={({ key, currentTarget }) => key === 'Enter' && currentTarget.blur()}
-        onChange={({ target }) => type(target.value)}
-      />
+  const Box = look === 'wide' ? 'span' : 'label'
+  const number = (
+    <Box className={LOOKS[look]}>
+      <span className="numf-n num" data-text={text || (placeholder ?? '0')}>
+        <input
+          className="num"
+          data-sum={takesSums ? '' : undefined}
+          inputMode="decimal"
+          name={name}
+          enterKeyHint={enterKeyHint}
+          autoComplete="off"
+          placeholder={placeholder ?? '0'}
+          aria-label={label}
+          autoFocus={autoFocus}
+          value={text}
+          {...selectOnTap}
+          onBlur={leave}
+          onKeyDown={({ key, currentTarget }) => key === 'Enter' && currentTarget.blur()}
+          onChange={({ target }) => type(target.value)}
+        />
+      </span>
       {unit && <span>{unit}</span>}
-    </label>
+    </Box>
+  )
+  return look === 'wide' ? (
+    <FieldBox name={label} color={color}>
+      {number}
+    </FieldBox>
+  ) : (
+    number
   )
 }

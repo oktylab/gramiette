@@ -179,9 +179,10 @@ export class RecipeService extends Service {
     servings,
     split,
     cookedWeightG = null,
+    icon = null,
     notes = null,
-  }: RecipeInput): Pick<RecipeRow, 'name' | 'servings' | 'split' | 'cookedWeightG' | 'notes'> {
-    return { name, servings, split, cookedWeightG, notes }
+  }: RecipeInput): Pick<RecipeRow, 'name' | 'servings' | 'split' | 'cookedWeightG' | 'icon' | 'notes'> {
+    return { name, servings, split, cookedWeightG, icon, notes }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

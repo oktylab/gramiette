@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.0.0
+
+A new design and a new icon. It installs over the old app, and your diary, your foods and the ways you recorded stay.
+
+**The look**
+
+- One card on Today says how the day stands: a ring with a room for protein, carbs and fat, which fill as you eat, and the
+  calories in the middle. It has the same height on every day.
+- One colour runs through the app, yellow like the icon at first. Under Appearance you swipe to another one.
+- The bar floats and shows pictures alone. Sheets, calendars, times and numbers are the app's own: a ruler under the finger
+  in the place of grids of buttons.
+- The first questions come one at a time, with a usual answer to start from.
+
+**Food**
+
+- A long press takes a food from one meal to another.
+- The hours of your meals are one day you pull with a finger, and their order changes the same way.
+- A food, a recipe and a meal can have a picture of its own from a set of icons.
+- New screens to scan a product, to make a recipe and to write a food down.
+
+**Activity**
+
+- One tap records a walk, a run or a ride. Which of them it was, the app tells from your speed.
+- The gym, push-ups, rounds, lengths and the treadmill are gone, and so is their page. What you recorded of them is not
+  shown any more, but stays in your backups.
+
 ## 1.1.1
 
 Maps are downloaded once and then work without a connection.

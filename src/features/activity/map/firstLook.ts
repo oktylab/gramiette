@@ -1,7 +1,8 @@
 import type { MapOptions } from 'maplibre-gl'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import { zoomAt } from './area/areaZoom'
-import { mapStyle } from './mapStyle'
+import { mapStyle } from '@/features/activity/map/style/mapStyle'
+import { sharpnessOf } from './fine/tuneMap'
 import { leanOf, type MapView, pointOf } from './mapView'
 
 // How a new map begins: where somebody is, or far away until there is a way to show.
@@ -15,8 +16,7 @@ export function firstLook(view: MapView): Omit<MapOptions, 'container'> {
     pitch: leanOf(view),
     maxPitch: 70,
     fadeDuration: 0,
-    // finer than this nobody sees it, and it costs twice the battery
-    pixelRatio: Math.min(2, window.devicePixelRatio),
+    pixelRatio: sharpnessOf(view),
     // soft edges on the houses
     canvasContextAttributes: { antialias: true },
   }

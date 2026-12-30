@@ -5,18 +5,19 @@ export interface News {
   id: string
   icon: string
   text: string
-  /** where it is answered; the check-in opens over the page instead */
-  href: string | null
+  /** where it is answered */
+  href: string
 }
 
 export interface Facts {
   today: string
   backup: ReturnType<typeof useBackupProblem>
   isCheckInDue: boolean
+  hasTarget: boolean
 }
 
 // The first is the one that is shown; a closed one makes room for the next.
-export function newsOf({ today, backup, isCheckInDue }: Facts, t: T): News[] {
+export function newsOf({ today, backup, isCheckInDue, hasTarget }: Facts, t: T): News[] {
   const news: News[] = []
   if (backup) {
     const text = t(`today.status.backup.${backup}`)
@@ -27,8 +28,9 @@ export function newsOf({ today, backup, isCheckInDue }: Facts, t: T): News[] {
       id: `checkin:${today}`,
       icon: 'calendarCheck',
       text: t('today.status.checkin'),
-      href: null,
+      href: '/progress/checkin',
     })
   }
+  if (!hasTarget) news.push({ id: 'target', icon: 'target', text: t('today.setTarget'), href: '/settings/plan' })
   return news
 }

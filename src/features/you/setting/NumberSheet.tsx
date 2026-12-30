@@ -1,6 +1,6 @@
 import { useRouter } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
-import { Menu, Sheet, SheetFoot, Stepper } from '@/components/ui'
+import { AmountStepper, Menu, Sheet, SheetFoot } from '@/components/ui'
 import { wikiPage } from '@/components/wiki/page'
 import type { AutoSpec, NumberSpec } from '@/config/settings/define'
 import { useApp } from '@/page/app/useApp'
@@ -58,7 +58,7 @@ export function NumberSheet({ title, why, spec, value, automatic, onDone }: Numb
         />
       )}
       {isOwn && (
-        <Stepper
+        <AmountStepper
           value={draft === null ? null : shown(spec, draft)}
           step={shown(spec, spec.step)}
           min={shown(spec, spec.min)}

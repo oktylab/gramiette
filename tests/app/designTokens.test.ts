@@ -1,34 +1,34 @@
 import { globSync, readFileSync } from 'node:fs'
 import { describe, expect, it as base } from 'vitest'
-import { contrast, css, dark, hex, light, lightAuto, painted, token } from '../plugins/stylesheet'
+import { colourIn, contrast, css, LOOKS, type Theme, THEMES } from '../plugins/stylesheet'
 
-/** `ratio(block, name, on)`: the contrast of one variable on another, both as this block of the stylesheet has them */
-const it = base.extend('ratio', () => (block: string, name: string, on: string): number => {
-  const ground = hex(token(block, on))
-  return contrast(painted(token(block, name), ground), ground)
+/** `ratio(theme, accent, name, on)`: the contrast of one variable on another */
+const it = base.extend('ratio', () => (theme: Theme, accent: string, name: string, on: string): number => {
+  const colour = colourIn(theme, accent)
+  return contrast(colour(name, colour(on)), colour(on))
 })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('greys that carry words', () => {
+describe('what is read, in every theme and colour of the app', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it.for([
-    ['dark', dark],
-    ['light', light],
-    ['light (system)', lightAuto],
-  ] as const)('--label-2 and --label-dim reach 4.5:1 on page and card in %s', ([, block], { ratio }) => {
-    for (const name of ['--label-2', '--label-dim'])
-      for (const ground of ['--bg', '--surface'])
-        expect(ratio(block, name, ground), `${name} on ${ground}`).toBeGreaterThanOrEqual(4.5)
+  it.for(THEMES)('the greys reach 4.5:1 on page and card in %s', (theme, { ratio }) => {
+    for (const name of ['--label', '--label-2', '--label-dim', '--red-t', '--protein-ink', '--carbs-ink', '--fat-ink'])
+      for (const ground of ['--bg', '--surface', '--bg-el'])
+        expect(ratio(theme, 'yellow', name, ground), `${name} on ${ground}`).toBeGreaterThanOrEqual(4.5)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('the two light blocks agree', () => {
-    for (const name of ['--label-2', '--label-dim', '--surface-raised'])
-      expect(token(lightAuto, name), name).toBe(token(light, name))
-  })
+  it.for(LOOKS)(
+    'words on the filled button and in the colour reach 4.5:1, a line 3:1: %s, %s',
+    ([theme, accent], { ratio }) => {
+      expect(ratio(theme, accent, '--on-acc', '--acc'), 'on the button').toBeGreaterThanOrEqual(4.5)
+      expect(ratio(theme, accent, '--acc-ink', '--bg'), 'words').toBeGreaterThanOrEqual(4.5)
+      expect(ratio(theme, accent, '--acc-line', '--bg'), 'lines').toBeGreaterThanOrEqual(3)
+    },
+  )
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -42,18 +42,10 @@ describe('greys that carry words', () => {
 describe('shared component rules', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('has the raised surface', () => {
-    expect(dark).toContain('--surface-raised:')
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('a press can be seen on every surface, in both themes', ({ ratio }) => {
-    for (const block of [dark, light, lightAuto]) {
-      for (const surface of ['--bg', '--surface', '--surface-2', '--surface-3'])
-        expect(ratio(block, '--ink', surface), surface).toBeGreaterThanOrEqual(1.2)
-      expect(ratio(block, '--ink-on', '--acc'), 'filled').toBeGreaterThanOrEqual(1.2)
-    }
+  it.for(LOOKS)('a press can be seen on every surface: %s, %s', ([theme, accent], { ratio }) => {
+    for (const surface of ['--bg', '--surface', '--surface-2', '--surface-3'])
+      expect(ratio(theme, accent, '--ink', surface), surface).toBeGreaterThanOrEqual(1.2)
+    expect(ratio(theme, accent, '--ink-on', '--acc'), 'filled').toBeGreaterThanOrEqual(1.2)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -3,8 +3,7 @@ export const SOURCE = 'https://github.com/oktylab/portion'
 // Work of others inside the app, with the licence each asks to be named by.
 export const PARTS = [
   { key: 'you.licences.icons', licence: 'MIT', href: 'https://github.com/phosphor-icons/core' },
-  { key: 'you.licences.lucide', licence: 'ISC', href: 'https://github.com/lucide-icons/lucide' },
-  { key: 'you.licences.tabler', licence: 'MIT', href: 'https://github.com/tabler/tabler-icons' },
+  { key: 'you.licences.foods', licence: 'MIT', href: 'https://github.com/microsoft/fluentui-emoji' },
   { key: 'you.licences.flags', licence: 'MIT', href: 'https://gitlab.com/catamphetamine/country-flag-icons' },
   { key: 'you.licences.font', licence: 'OFL 1.1', href: 'https://github.com/marcologous/hanken-grotesk' },
 ] as const

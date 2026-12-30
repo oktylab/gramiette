@@ -6,7 +6,6 @@ const NO_TEST = /^tests\/(plugins\/|sim\/|setup\.ts$|tooling\/eslint\/(ruleTeste
 // Tests of something that no file of ours is named after. The list is closed: most tests have a place beside others.
 const NAMED_BY_WHAT_THEY_SAY: Record<string, string> = {
   'tests/app/designTokens.test.ts': 'reads the stylesheets, which are several files',
-  'tests/app/textContrast.test.ts': 'reads the stylesheets, which are several files',
   'tests/services/analytics/yearOfEntries.test.ts': 'opens every screen on a year of entries, to time them',
 }
 

@@ -1,0 +1,227 @@
+/* Every colour of the app, in one place. A screen asks for what a thing is (--acc, --label-2, --surface) and never writes a
+   colour itself. An element with data-theme or data-accent has the colours of that theme or accent in it, as the small
+   pictures on the Appearance page do. */
+
+/* ------------------------------------------------------------ the one colour --
+   What the person picked: a hue and how strong it is, nothing else. Its shades are made from the two below, dark and light.
+   Kept apart from protein, carbs and fat, and readable in each shade: a new one has to be checked for both. */
+:root,
+[data-accent] {
+  --hue: 91;
+  --vivid: 0.173;
+}
+[data-accent='basil'] {
+  --hue: 152;
+  --vivid: 0.125;
+}
+[data-accent='sand'] {
+  --hue: 75;
+  --vivid: 0.06;
+}
+[data-accent='coral'] {
+  --hue: 30;
+  --vivid: 0.106;
+}
+[data-accent='olive'] {
+  --hue: 112;
+  --vivid: 0.1;
+}
+[data-accent='sage'] {
+  --hue: 145;
+  --vivid: 0.055;
+}
+[data-accent='turquoise'] {
+  --hue: 190;
+  --vivid: 0.09;
+}
+[data-accent='sky'] {
+  --hue: 232;
+  --vivid: 0.098;
+}
+[data-accent='slate'] {
+  --hue: 250;
+  --vivid: 0.045;
+}
+[data-accent='indigo'] {
+  --hue: 278;
+  --vivid: 0.093;
+}
+[data-accent='violet'] {
+  --hue: 305;
+  --vivid: 0.116;
+}
+[data-accent='mauve'] {
+  --hue: 332;
+  --vivid: 0.065;
+}
+
+/* ------------------------------------------------------------------- dark -- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  /* how strong and which hue the greys are */
+  --grey: 0.002 80;
+
+  /* how light a shade of the one colour is, and how much of its strength it keeps */
+  --as-fill: 0.8;
+  --as-fill-c: 1;
+  --as-pressed: 0.73;
+  --as-pressed-c: 0.96;
+  --as-on: 0.21;
+  --as-on-c: 0.36;
+  --as-words: 0.85;
+  --as-words-c: 0.88;
+  --yellow-line: #ffd21f;
+
+  --bg: oklch(0.17 var(--grey));
+  --bg-el: oklch(0.205 var(--grey));
+  --surface: oklch(0.215 var(--grey));
+  --surface-2: oklch(0.255 var(--grey));
+  --surface-3: oklch(0.315 var(--grey));
+  /* what floats over all else: solid, lighter than whatever may lie under it, a shadow and no line around it */
+  --surface-raised: oklch(0.29 var(--grey));
+  --label: oklch(0.965 var(--grey));
+  --label-2: oklch(0.77 var(--grey));
+  --label-3: oklch(0.67 var(--grey));
+  --label-4: oklch(0.42 var(--grey));
+  --label-dim: oklch(0.77 var(--grey));
+  --sep: rgba(255, 255, 255, 0.09);
+  --sep-op: rgba(255, 255, 255, 0.09);
+  --glass: rgba(28, 28, 30, 0.88);
+  --shade: rgba(0, 0, 0, 0.55);
+  --shade-deep: rgba(0, 0, 0, 0.7);
+  --shadow-up: 0 -6px 40px rgba(0, 0, 0, 0.7);
+  --shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+  /* a sheet, what lies on it, and the pill that slides between some to choose from */
+  --sheet: var(--bg-el);
+  --sheet-up: oklch(0.23 var(--grey));
+  --on-sheet: var(--surface-2);
+  --thumb: oklch(0.4 var(--grey));
+  --thumb-shadow: none;
+  /* The ground of the one thing a screen answers, and what stands on it. Nothing else is coloured in. */
+  --field: oklch(0.225 var(--grey));
+  --rim: oklch(0.33 var(--grey));
+  /* what can be tapped but is not the one thing to do: a grey ground under words in ink */
+  --soft: oklch(0.275 var(--grey));
+  /* the line around a field that is typed into */
+  --edge-line: oklch(0.5 var(--grey));
+  /* The macros, everywhere the same. Equally bright: checked together for colour-blind eyes, so do not change one alone. */
+  --protein: oklch(0.68 0.14 355);
+  --carbs: oklch(0.68 0.14 78);
+  --fat: oklch(0.68 0.14 258);
+  /* their names, where the colour is all that ties a name to its part */
+  --protein-ink: oklch(0.77 0.12 355);
+  --carbs-ink: oklch(0.79 0.13 78);
+  --fat-ink: oklch(0.77 0.11 258);
+  /* deleting, erasing, a failure, an allergen: with a word or an icon, never in a chart */
+  --red-t: #ff8278;
+  --on-red: #0b0b0c;
+  /* what a press lays over a thing; over one filled with ink, the other way round */
+  --ink: rgba(244, 244, 245, 0.11);
+  --ink-on: rgba(11, 11, 12, 0.14);
+}
+
+/* ------------------------------------------------------------------ light -- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --as-fill: 0.54;
+  --as-fill-c: 1.3;
+  --as-pressed: 0.48;
+  --as-pressed-c: 1.2;
+  --as-on: 1;
+  --as-on-c: 0;
+  --as-words: 0.48;
+  --as-words-c: 1.2;
+  --yellow-line: var(--label);
+
+  --bg: oklch(0.988 var(--grey));
+  --bg-el: #ffffff;
+  --surface: #ffffff;
+  --surface-2: oklch(0.955 var(--grey));
+  --surface-3: oklch(0.905 var(--grey));
+  --surface-raised: #ffffff;
+  --label: oklch(0.23 var(--grey));
+  --label-2: oklch(0.46 var(--grey));
+  --label-3: oklch(0.53 var(--grey));
+  --label-4: oklch(0.82 var(--grey));
+  --label-dim: oklch(0.46 var(--grey));
+  --sep: rgba(0, 0, 0, 0.08);
+  --sep-op: rgba(0, 0, 0, 0.08);
+  --glass: rgba(255, 255, 255, 0.9);
+  --shade: rgba(0, 0, 0, 0.32);
+  --shade-deep: rgba(0, 0, 0, 0.36);
+  --shadow-up: 0 -6px 36px rgba(0, 0, 0, 0.2);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --sheet: var(--bg);
+  --sheet-up: var(--bg);
+  --on-sheet: var(--surface);
+  --thumb: var(--bg-el);
+  --thumb-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  --field: oklch(0.962 var(--grey));
+  --rim: oklch(0.89 var(--grey));
+  --soft: oklch(0.94 var(--grey));
+  --edge-line: oklch(0.66 var(--grey));
+  --protein: oklch(0.64 0.15 355);
+  --carbs: oklch(0.64 0.15 82);
+  --fat: oklch(0.64 0.15 255);
+  --protein-ink: oklch(0.51 0.16 355);
+  --carbs-ink: oklch(0.51 0.11 75);
+  --fat-ink: oklch(0.5 0.15 255);
+  --red-t: #b92c23;
+  --on-red: #ffffff;
+  --ink: rgba(15, 15, 16, 0.1);
+  --ink-on: rgba(255, 255, 255, 0.14);
+}
+
+/* -------------------------------------------------- made from what is above -- */
+:root,
+[data-theme],
+[data-accent] {
+  --btn: var(--soft);
+  --on-soft: var(--label);
+  --on-field: var(--label);
+  --on-field-2: var(--label-2);
+  /* what the one thing to do is filled with, and how far the day is */
+  --acc: oklch(var(--as-fill) calc(var(--vivid) * var(--as-fill-c)) var(--hue));
+  /* the same under a finger */
+  --acc-2: oklch(var(--as-pressed) calc(var(--vivid) * var(--as-pressed-c)) var(--hue));
+  /* words and icons on it */
+  --on-acc: oklch(var(--as-on) calc(var(--vivid) * var(--as-on-c)) var(--hue));
+  /* words and lines in the colour, on the page */
+  --acc-ink: oklch(var(--as-words) calc(var(--vivid) * var(--as-words-c)) var(--hue));
+  /* what is only a line, a dot or a bar, with nothing on it */
+  --acc-line: var(--acc);
+}
+/* The yellow of the icon, the same by day and by night, under words in ink. Too light for a line or a word on a white page:
+   those are ink there, as the needle is. */
+:root:not([data-accent]),
+[data-accent='yellow'] {
+  --acc: #ffd21f;
+  --acc-2: #f0c000;
+  --on-acc: #17130a;
+  --acc-ink: var(--yellow-line);
+  --acc-line: var(--yellow-line);
+  --ink-on: rgba(11, 11, 12, 0.14);
+}
+/* no colour at all: ink takes its place */
+[data-accent='ink'] {
+  --acc: var(--label);
+  --acc-2: var(--label-2);
+  --on-acc: var(--bg);
+  --acc-ink: var(--label);
+  --acc-line: var(--label);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --label-2: #cfcfd4;
+    --label-3: #a1a1a8;
+    --sep: rgba(255, 255, 255, 0.28);
+  }
+  [data-theme='light'] {
+    --label-2: #3c3c42;
+    --label-3: #4c4c54;
+    --sep: rgba(0, 0, 0, 0.3);
+  }
+}

@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A round button on the camera's picture: dark glass, and white while it is on. -->
+<!-- What can be pressed on the panel of the camera, and white while it is on. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
-        <shape android:shape="oval">
+        <shape android:shape="rectangle">
+            <corners android:radius="18dp" />
             <solid android:color="@android:color/white" />
         </shape>
     </item>
     <item>
-        <shape android:shape="oval">
-            <solid android:color="#99000000" />
+        <shape android:shape="rectangle">
+            <corners android:radius="18dp" />
+            <solid android:color="#2B2B29" />
         </shape>
     </item>
 </selector>

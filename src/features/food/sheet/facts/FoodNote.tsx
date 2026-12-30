@@ -13,7 +13,7 @@ export function FoodNote({ food }: { food: SheetFood }): ReactElement | null {
     <div className="fnote" role="note">
       <span>{t(note)}</span>
       {food.foodId && food.basis.basisUnit !== 'serving' && (
-        <Link className="btn xs" href={`/contribute?copy=${food.foodId}`}>
+        <Link className="btn sm" href={`/contribute?copy=${food.foodId}`}>
           {t('food.note.fix')}
         </Link>
       )}

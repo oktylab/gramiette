@@ -43,8 +43,7 @@ Each file that holds something from another project says so in a note that start
 | Project | Licence | What stands here |
 |---|---|---|
 | [Phosphor](https://phosphoricons.com) | MIT | The icons (`src/data/brand/icons/PHOSPHOR-LICENSE`). |
-| [Lucide](https://lucide.dev) | ISC | Most drawings of foods, some from its Lab (`src/data/brand/icons/LUCIDE-LICENSE`). |
-| [Tabler Icons](https://tabler.io/icons) | MIT | The other drawings of foods, but for seven of our own (`src/data/brand/icons/TABLER-LICENSE`). |
+| [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) | MIT | The drawings of foods (`public/foods`, `src/data/brand/icons/FLUENT-EMOJI-LICENSE`). |
 | [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker) | GPL-3.0 | Rules it found for ordering foods and judging the data of a product. None of its files was copied. |
 | openGym | AGPL-3.0 | Parts of the interface. |
 | [PGlite](https://pglite.dev) | Apache-2.0 | The layout of the database's files on the phone. |

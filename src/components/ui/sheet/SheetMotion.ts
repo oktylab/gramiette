@@ -8,11 +8,15 @@ const SLOP_PX = 6
 const BELOW_SCREEN_PX = 8
 const LEAVING_MS = 300
 const STILL_OPEN_MS = 80
+// These are moved with a finger themselves. A sheet that has one is moved by its head alone, so that a finger that slips
+// on it, or misses it, changes nothing else.
+const OWN_DRAG = '.ruler, .fine-names, input[type=range]'
 
 const slide = (at: number): { transform: string } => ({ transform: `translateY(${at}px)` })
 
 interface Drag {
   /** where the finger came down */
+  x: number
   y: number
   /** where the sheet was then */
   from: number
@@ -86,6 +90,8 @@ export class SheetMotion {
     this.scrolled = this.sheet.scrollTop
   }
 
+  // The head always moves the sheet. In the content whatever moves under the finger comes first: a ruler, or a list that is
+  // not at its top.
   private readonly start = ({ touches, target }: TouchEvent): void => {
     const touch = touches[0]
     if (!touch || touches.length !== 1) return
@@ -93,8 +99,8 @@ export class SheetMotion {
     this.at = this.moving?.stop() ?? this.at
     this.moving = null
     this.drag = null
-    if (this.at <= 0 && !isHandle(target) && this.sheet.scrollTop > 0) return
-    this.drag = { y: touch.clientY, from: this.at, isMoving: false, speed: new FingerSpeed() }
+    if (this.at <= 0 && isBusy(target, this.sheet)) return
+    this.drag = { x: touch.clientX, y: touch.clientY, from: this.at, isMoving: false, speed: new FingerSpeed() }
     this.drag.speed.add(touch.clientY)
   }
 
@@ -102,7 +108,7 @@ export class SheetMotion {
     const touch = event.touches[0]
     if (!this.drag || !touch) return
     this.drag.speed.add(touch.clientY)
-    this.drag = this.dragged(this.drag, touch.clientY, event.target)
+    this.drag = this.dragged(this.drag, touch, event.target)
     if (!this.drag?.isMoving) return
     event.preventDefault()
     this.moveTo(Math.max(0, this.drag.from + touch.clientY - this.drag.y))
@@ -129,13 +135,15 @@ export class SheetMotion {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Null when the finger turned out to scroll what is in the sheet.
-  private dragged(drag: Drag, y: number, target: EventTarget | null): Drag | null {
+  // Null when the finger turned out to do something else: to go sideways, or to scroll what is in the sheet.
+  private dragged(drag: Drag, { clientX, clientY }: Touch, target: EventTarget | null): Drag | null {
     if (drag.isMoving) return drag
-    const by = y - drag.y
+    const by = clientY - drag.y
+    const aside = Math.abs(clientX - drag.x)
+    if (aside > SLOP_PX && aside > Math.abs(by)) return null
     const isUp = by < -SLOP_PX
     if (by < SLOP_PX && !(drag.from > 0 && isUp)) return isUp ? null : drag
-    if (!drag.from && !isHandle(target) && this.sheet.scrollTop > 0) return null
+    if (!drag.from && isBusy(target, this.sheet)) return null
     this.scrim.style.animation = 'none'
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
     // It begins to move from where it is, not a finger's slip further.
@@ -174,4 +182,15 @@ export class SheetMotion {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function isHandle(target: EventTarget | null): boolean {
   return target instanceof Element && target.closest('.grab, .sheet-hd') !== null
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Whether a finger there has something else to move than the sheet.
+function isBusy(target: EventTarget | null, sheet: HTMLElement): boolean {
+  if (isHandle(target) || !(target instanceof Element)) return false
+  if (sheet.querySelector(OWN_DRAG)) return true
+  for (let part: Element | null = target; part && sheet.contains(part); part = part.parentElement)
+    if (part.scrollTop > 0) return true
+  return false
 }

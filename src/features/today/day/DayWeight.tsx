@@ -2,6 +2,7 @@
 import type { ReactElement } from 'react'
 import { useWeights } from '@/components/body/useWeights'
 import { IconButton } from '@/components/ui'
+import { FactPic } from './FactPic'
 import type { Open } from '@/features/today/opened'
 import { useApp } from '@/page/app/useApp'
 
@@ -11,12 +12,13 @@ export function DayWeight({ date, onOpen }: { date: string; onOpen: Open }): Rea
   const weights = useWeights().data?.items
   const reading = weights?.find((one) => one.date === date)
   return (
-    <div className="meal-h">
+    <div className="fact-h">
+      <FactPic name="scale" />
       <div className="meal-m">
         <span className="meal-n">{t('today.weight')}</span>
         {reading && <span className="meal-v num">{fmt.weight(reading.value)}</span>}
       </div>
-      <IconButton isSmall icon="plus" label={t('today.weight.add')} onClick={() => onOpen({ is: 'weigh' })} />
+      <IconButton icon="plus" label={t('today.weight.add')} onClick={() => onOpen({ is: 'weigh' })} />
     </div>
   )
 }

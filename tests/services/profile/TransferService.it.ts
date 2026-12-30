@@ -15,6 +15,7 @@ import { grams, part } from '../../plugins/builders/recipes'
 import { it as base } from '../../plugins/it'
 import { stored } from '../../plugins/person'
 import { phoneWith } from '../../plugins/rawRows'
+import { fixesOf } from '../../plugins/builders/fixes'
 
 type Row = Record<string, unknown>
 export interface Exported extends Row {
@@ -56,9 +57,12 @@ export const it = base
     await app.ask(days.save, { params: { date }, body: { status: 'complete', tags: ['salty'], note: 'Resto' } })
     await app.ask(readings.save, { body: { date, kind: 'weight', value: 63.4 } })
     await app.ask(readings.save, { body: { date, kind: 'waist', value: 74 } })
-    const walk = { kind: 'walk', date, at: `${date}T10:00:00.000Z` } as const
+    const walk = { date, at: `${date}T10:00:00.000Z` }
     const { id } = (await app.ask(activities.start, { body: walk })).item
-    await app.ask(activities.finish, { params: { id }, body: { at: `${date}T10:40:00.000Z` } })
+    await app.ask(activities.finish, {
+      params: { id },
+      body: { at: `${date}T10:40:00.000Z`, fixes: fixesOf(600, (t) => ({ north: 1.4 * t })) },
+    })
     return recipe.id
   })
   .extend('exported', ({ app }) => async (): Promise<Exported> => {

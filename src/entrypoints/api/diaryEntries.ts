@@ -18,6 +18,11 @@ export default routes(diaryEntries, {
     return DONE
   },
 
+  move: async ({ scope, user, params, body }) => {
+    await scope.use(EntryService).move(user, params.id, body)
+    return DONE
+  },
+
   duplicate: async ({ scope, user, params, body }) => ({
     entry: await scope.use(EntryService).duplicate(user, params.id, body),
   }),

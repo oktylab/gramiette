@@ -16,16 +16,18 @@ export const scanCancelled = (error: unknown): boolean =>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The first code the scanner of the Android app reads, or null. The labels name its two buttons for a screen reader.
+// The first code the scanner of the Android app reads, or null; 'type' when the person would rather type it, which is
+// offered where that button has a label. The other two labels are for a screen reader.
 export async function scanNative(labels: {
   light: string
   turn: string
-}): Promise<{ code: string; format: BarcodeFormat } | null> {
-  const { barcodes = [] } = await callNative<{ barcodes?: { rawValue?: string; format?: string }[] }>(
-    'BarcodeScanner',
-    'scan',
-    { formats: Object.keys(FORMATS), labels },
-  )
+  type?: string
+}): Promise<{ code: string; format: BarcodeFormat } | 'type' | null> {
+  const { barcodes = [], wantsToType } = await callNative<{
+    barcodes?: { rawValue?: string; format?: string }[]
+    wantsToType?: boolean
+  }>('BarcodeScanner', 'scan', { formats: Object.keys(FORMATS), labels })
+  if (wantsToType) return 'type'
   const found = barcodes.find(({ rawValue }) => rawValue)
   return found?.rawValue ? { code: found.rawValue, format: fromNativeFormat(found.format) } : null
 }

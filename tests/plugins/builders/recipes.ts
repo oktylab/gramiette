@@ -44,6 +44,7 @@ export function listedRecipe(over: Partial<ListedRecipe> = {}): ListedRecipe {
   return {
     id: 'recipe',
     name: 'Recipe',
+    icon: null,
     servings: 4,
     cookedWeightG: null,
     split: false,

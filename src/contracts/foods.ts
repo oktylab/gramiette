@@ -120,6 +120,8 @@ export const OwnFoodInput = z.object({
   ingredientsText: text(4000).nullish(),
   /** without one, the food has no picture any more */
   imageUrl: PhotoAddress.nullish(),
+  /** without one its name says which */
+  icon: z.enum(FOOD_ICONS).nullish(),
   /** a food of the catalogue that it corrects, and with which it may share the barcode */
   copyOf: z.uuid().nullish(),
 })

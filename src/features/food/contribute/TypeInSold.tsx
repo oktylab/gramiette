@@ -21,7 +21,7 @@ export function TypeInSold({ foodId, onMade }: TypeInSoldProps): ReactElement {
   const { data, error, reload } = useAnswer(foods.get, isOpen ? { params: { id: foodId } } : null)
   return (
     <>
-      <button type="button" className="btn xs" onClick={() => setOpen(true)}>
+      <button type="button" className="btn sm" onClick={() => setOpen(true)}>
         {t('food.weigh.type')}
       </button>
       <Sheet open={isOpen} onClose={() => setOpen(false)} title={t('food.create')} full>

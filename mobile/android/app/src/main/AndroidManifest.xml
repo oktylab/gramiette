@@ -41,10 +41,6 @@
     <!-- Android hides other apps from this one. Seen are Health Connect, up to Android 13 an app, and the apps
          that write there, whose names stand beside a weight. -->
     <queries>
-        <!-- the voice that says each kilometre -->
-        <intent>
-            <action android:name="android.intent.action.TTS_SERVICE" />
-        </intent>
         <package android:name="com.google.android.apps.healthdata" />
         <intent>
             <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />

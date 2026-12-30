@@ -4,6 +4,7 @@ import type { DiaryEntry } from '@/models/diaryEntries'
 import type { Profile } from '@/models/profiles'
 import { EntryRepository } from '@/repositories/diary/EntryRepository'
 import { FoodRepository } from '@/repositories/foods/FoodRepository'
+import { RecipeRepository } from '@/repositories/recipes/RecipeRepository'
 import { foodIcon } from '@/rules/foods/foodIcon'
 import { totalsOf } from '@/rules/meals/dayTotals'
 import { mealsOfDay } from '@/rules/meals/mealsOfDay'
@@ -17,12 +18,13 @@ export class DiaryService extends Service {
   private readonly entries = this.scope.use(EntryRepository)
   private readonly entryService = this.scope.use(EntryService)
   private readonly foods = this.scope.use(FoodRepository)
+  private readonly recipes = this.scope.use(RecipeRepository)
   private readonly days = this.scope.use(DayService)
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async day({ id: userId, settings }: Profile, date: string): Promise<DiaryDay> {
-    const entries = await this.withPictures(await this.entries.ofDay(userId, date))
+    const entries = await this.withPictures(userId, await this.entries.ofDay(userId, date))
     const drinks = entries.filter((entry) => entry.mealSlot === DRINKS_SLOT)
     const withMeals = entries.filter((entry) => entry.mealSlot !== DRINKS_SLOT)
     return {
@@ -41,14 +43,15 @@ export class DiaryService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async withPictures(rows: DiaryEntry[]): Promise<DayEntry[]> {
+  private async withPictures(userId: string, rows: DiaryEntry[]): Promise<DayEntry[]> {
     const pictures = await this.foods.picturesOf(rows.flatMap(({ foodId }) => foodId ?? []))
+    const recipeIcons = rows.some(({ recipeId }) => recipeId) ? await this.recipes.iconsOf(userId) : null
     return rows.map((row) => {
       const {
         // a quick entry has no food, and keeps its photo itself
         imageUrl = row.snapshot.imageUrl ?? null,
         imageLicense = null,
-        icon = foodIcon(row.name),
+        icon = recipeIcons?.get(row.recipeId ?? '') ?? row.snapshot.icon ?? foodIcon(row.name),
       } = pictures.find(({ id }) => id === row.foodId) ?? {}
       return { ...this.entryService.toEntry(row), imageUrl, imageLicense, icon }
     })

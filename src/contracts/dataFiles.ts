@@ -4,7 +4,7 @@ import { endpoint } from '@/core/endpoint'
 import type { PersonalKind } from '@/domain/dataFile'
 import { FOOD_SOURCES } from '@/domain/food'
 import { FOOD_ICONS } from '@/domain/foodIcons'
-import { ActivityDetail, Track } from './activityDetail'
+import { ActivityInput } from './activities'
 import { CheckIn } from './checkIns'
 import { NutrientMap } from './nutrition'
 import { MyServing } from './servings'
@@ -44,7 +44,14 @@ const KeptFoodIn = z.looseObject({
   servings: z.array(MyServing.omit({ foodId: true }).extend({ id: z.guid() })).default([]),
 })
 
-const ActivityIn = z.looseObject({ detail: ActivityDetail, track: Track.nullish() })
+const { kind, distanceM, outline, bySlope, track } = ActivityInput.shape
+const ActivityIn = z.looseObject({ kind, distanceM, outline, bySlope, track })
+
+// One this version cannot read is left out: nobody should lose a diary of food for a walk.
+const ActivitiesIn = z
+  .array(z.unknown())
+  .default([])
+  .transform((rows) => rows.flatMap((row) => ActivityIn.safeParse(row).data ?? []))
 
 const Always = z.object({
   format: z.literal(`${APP.id}-export`),
@@ -81,7 +88,7 @@ export const ExportFile = z.object({
   ...PersonalRows.shape,
   planDays: z.array(PlanDayIn).default([]),
   keptFoods: z.array(KeptFoodIn).default([]),
-  activities: z.array(ActivityIn).default([]),
+  activities: ActivitiesIn,
   recipes: z
     .array(z.looseObject({ id: z.guid(), servings: z.number().default(1), ingredients: z.array(FoodIn).default([]) }))
     .default([]),

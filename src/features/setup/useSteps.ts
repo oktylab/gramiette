@@ -16,7 +16,8 @@ interface Steps {
 }
 
 // `start` is the place of the first step. Android's Back goes one step back.
-export function useSteps(start: number): Steps {
+export function useSteps(start: number, hasTarget: boolean): Steps {
+  const steps = STEPS.filter((name) => name !== 'target' || hasTarget)
   const [{ at, way }, setPlace] = useState<{ at: number; way: 1 | -1 }>({ at: start, way: 1 })
   const isFirst = at === start
 
@@ -26,5 +27,5 @@ export function useSteps(start: number): Steps {
   }
 
   useEffect(() => (isFirst ? undefined : openThings.add(() => go(-1))), [isFirst, at])
-  return { step: STEPS[at] ?? 'result', at, count: STEPS.length, isFirst, way, go }
+  return { step: steps[at] ?? 'result', at, count: steps.length, isFirst, way, go }
 }

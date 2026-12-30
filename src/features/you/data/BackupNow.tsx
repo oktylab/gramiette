@@ -34,10 +34,12 @@ export function BackupNow(): ReactElement {
         <Item id="restore">
           <Row title={t('you.backup.restore')} chevron onClick={() => void askThenPick()} />
         </Item>
+        <div className="sect-go">
+          <button type="button" className="btn primary" disabled={busy} onClick={() => void backUp()}>
+            {t('you.backup.now')}
+          </button>
+        </div>
       </Section>
-      <button type="button" className="btn primary -mt-4 mb-7" disabled={busy} onClick={() => void backUp()}>
-        {t('you.backup.now')}
-      </button>
     </>
   )
 }

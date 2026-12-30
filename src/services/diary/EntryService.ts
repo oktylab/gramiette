@@ -1,4 +1,4 @@
-import type { CopyInput, Entry, EntryChange, EntryInput, TwinPlace } from '@/contracts/diaryEntries'
+import type { CopyInput, Entry, EntryChange, EntryInput, NewPlace, TwinPlace } from '@/contracts/diaryEntries'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
 import type { FoodSnapshot } from '@/domain/food'
@@ -72,6 +72,22 @@ export class EntryService extends Service {
   async remove(userId: string, id: string): Promise<void> {
     const gone = await this.entries.remove(userId, [id])
     if (gone === 0) throw new AppError('not_found', 'entry not found')
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Every entry of the meal gets the number of its place, so that two never share one.
+  async move(user: Profile, id: string, { mealSlot, place }: NewPlace): Promise<void> {
+    const moved = await this.get(user.id, id)
+    if (mealSlot !== moved.mealSlot) assertSlot(user.settings, mealSlot)
+    await this.transaction(async (tx) => {
+      const day = await tx.entries.ofDay(user.id, moved.date)
+      const others = day.filter((entry) => entry.mealSlot === mealSlot && entry.id !== id)
+      for (const [position, entry] of others.toSpliced(place, 0, moved).entries()) {
+        if (entry.position === position && entry.mealSlot === mealSlot) continue
+        await tx.entries.update(user.id, entry.id, { mealSlot, position })
+      }
+    })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -30,6 +30,7 @@ export function EntryRow({ entry, sub, value, onOpen }: EntryRowProps): ReactEle
     })
   return (
     <SwipeRow
+      data-entry={entry.id}
       onDelete={() => void remove(entry)}
       onCopy={() => void duplicate()}
       deleteLabel={t('today.delete')}

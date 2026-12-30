@@ -1,14 +1,15 @@
 # Screens
 
-Quiet, black and white, one thing at a time. If a screen needs explaining, it is not finished.
+Quiet, ink on paper with one colour, one thing at a time. If a screen needs explaining, it is not finished.
 
 ## Colour
+Every colour stands in `src/app/styles/colours.css`, by what it is for, and nowhere else.
 - Ink on paper. Everything is `--label`, `--label-2` (second voice) or `--label-3` (chevrons, "~"), on `--bg`, `--surface`, `--surface-2`, `--surface-3`.
-- Three colours carry data: `--protein`, `--carbs`, `--fat`, always in that order, on bars and thin lines, always with a word next to them. Text is never coloured. A chart with one series is ink; a second series is `--label-3` or dashed, never a new hue.
-- Red (`--red-t`) only for deleting, a failure, and an allergen the person listed, with a word or icon beside it. No amber: what needs a decision says so and has a button. "Over target" is not a mistake: the bar is full with a gap where the target was, the number stays ink.
-- How much (calendar, year): ink steps `--surface-3`, `--label-4`, `--label-3`, `--label`. Nothing logged = empty.
-- No green. No coloured icon tiles, no coloured icons, no gradients. A flag (`Flag`) is the one thing with colours of its own, small and always for a country.
-- The accent is ink unless the person picks iris or orchid: it fills the primary button, the add circle while its sheet is open, switches and chosen chips. Never a number, a chart or an icon.
+- One colour of the app, picked by the person under Appearance; the yellow of the icon until then. `--acc` fills the one thing to do, a switch and what is chosen, under words in `--on-acc`. A line, a dot or a bar is `--acc-line`, a word `--acc-ink`: yellow is too light for those on a white page and is ink there. A new colour is a hue and a strength; check its words and lines in both themes.
+- Three colours carry data: `--protein`, `--carbs`, `--fat`, always in that order and with their word beside them. The word takes `--protein-ink` and the like only where its colour is all that ties it to its part. A chart with one series is `--acc-line`; a second series is `--label-3` or dashed, never a new hue.
+- Red (`--red-t`) only for deleting, a failure, and an allergen the person listed, with a word or icon beside it. No amber: what needs a decision says so and has a button. "Over target" is not a mistake: the part is full with a gap where the target was, the number stays ink.
+- How much (calendar): steps of `--acc-line` into the ground. Nothing logged = empty.
+- No coloured icon tiles, no coloured icons, no gradients, no glossy balls, no pills or dots as decoration. A flag (`Flag`), the picture of a food and the map have colours of their own.
 
 ## Type
 Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet title), 24 to 52 (`.fig`, `.big`, the one number that matters), 76 for the one number of a running activity, which is read at arm's length, 16 (everything), 15 (chips, segments), 14 (second lines). Weights 400, 550, 600, 650. No capitals for emphasis, no text below 14.

@@ -35,11 +35,11 @@ export function CalendarControls({ kind, onKind, metric, onMetric, onToday }: Ca
           { value: 'year', label: t('progress.year') },
         ]}
       />
-      <Menu className="chip" label={t('progress.cal.metric')} items={metrics}>
+      <Menu className="val" label={t('progress.cal.metric')} items={metrics}>
         {metricName(metric, t)} <Icon name="chevronDown" />
       </Menu>
       {onToday && (
-        <button type="button" className="btn xs" onClick={onToday}>
+        <button type="button" className="btn sm" onClick={onToday}>
           {t('common.today')}
         </button>
       )}

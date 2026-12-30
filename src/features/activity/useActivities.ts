@@ -1,4 +1,4 @@
-import { activities, type ActivityLine } from '@/contracts/activities'
+import { activities, type ActivityLine, type GoingActivity } from '@/contracts/activities'
 import { addDays } from '@/domain/days'
 import type { ApiError } from '@/page/api/ApiError'
 import { useAnswer } from '@/page/api/useAnswer'
@@ -9,7 +9,7 @@ export interface Activities {
   /** the newest first */
   list: ActivityLine[]
   /** null when nothing goes on */
-  going: ActivityLine | null
+  going: GoingActivity | null
   isHere: boolean
   error: ApiError | null
   retry: () => void

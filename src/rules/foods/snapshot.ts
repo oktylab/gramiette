@@ -18,6 +18,7 @@ interface CatalogueFood extends Pick<
   | 'packageUnit'
   | 'license'
   | 'attribution'
+  | 'icon'
 > {
   id: string
   updatedAt: string
@@ -48,11 +49,12 @@ export function snapshotOf(known: Known): FoodSnapshot {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function snapshotOfFood(food: CatalogueFood): FoodSnapshot {
   const { source, sourceId, name, brand, basisUnit, nutrients, density, servings, defaultServingId, license } = food
-  const { packageQuantity: quantity, packageUnit: unit, attribution } = food
+  const { packageQuantity: quantity, packageUnit: unit, attribution, icon } = food
   const same = { source, sourceId, name, brand, basisUnit, nutrients, density, servings, defaultServingId, license }
   return snapshotOf({
     ...same,
     attribution,
+    icon,
     foodId: food.id,
     flags: food.nutrientFlags,
     packageQuantity: quantity && unit ? { quantity, unit } : null,

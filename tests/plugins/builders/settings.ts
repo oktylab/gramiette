@@ -18,7 +18,7 @@ export const OTHER_SETTINGS = {
   offCountry: 'FR',
   foodSources: { usda: false },
   allergens: ['milk'],
-  accent: 'iris',
+  accent: 'ink',
   showCalories: false,
   overview: { more: ['iron'] },
   showMicronutrients: ['iron'],

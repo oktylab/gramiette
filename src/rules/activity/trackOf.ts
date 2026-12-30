@@ -1,5 +1,5 @@
 import { FASTEST_KMH, TRACK } from '@/config/activity'
-import type { Fixes, RouteKind, Track } from '@/domain/activity'
+import type { Fixes, ActivityKind, Track } from '@/domain/activity'
 import { median, tenths } from '@/domain/numbers'
 import { metresBetween, type Place } from './distance'
 
@@ -24,7 +24,7 @@ const DEGREES = 1e7
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The line somebody went, out of what the phone says each second: places that cannot be are left out, the wandering of the
 // others is evened out, and only steps that are longer than what is left of it count.
-export function trackOf(fixes: Fixes, kind: RouteKind): Track {
+export function trackOf(fixes: Fixes, kind: ActivityKind): Track {
   const { heights, isAir } = heightsOf(fixes)
   const breaks = new Set(fixes.after)
   const isSure = surePlaces(fixes)

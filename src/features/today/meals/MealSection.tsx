@@ -13,10 +13,12 @@ interface MealSectionProps {
 }
 
 export function MealSection({ date, meal, onOpen }: MealSectionProps): ReactElement {
-  const { t, fmt } = useApp()
-  const { name, entries } = meal
+  const { t, fmt, user } = useApp()
+  const { id, name, entries } = meal
+  // a meal that was removed still shows what is in it, and takes nothing more
+  const isGone = !user.settings.mealSlots.some((slot) => slot.id === id)
   return (
-    <div className="meal" role="group" aria-label={name}>
+    <div className="meal" role="group" aria-label={name} data-meal={id} data-closed={isGone || undefined}>
       <MealHead date={date} meal={meal} onOpen={onOpen} />
       {entries.map((entry) => (
         <EntryRow

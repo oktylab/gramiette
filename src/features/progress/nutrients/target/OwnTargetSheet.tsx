@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Sheet, SheetFoot, Stepper } from '@/components/ui'
+import { AmountStepper, Sheet, SheetFoot } from '@/components/ui'
 import type { NutrientItem } from '@/contracts/nutrients'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
@@ -24,13 +24,13 @@ export function OwnTargetSheet({ item, onClose }: OwnTargetSheetProps): ReactEle
   }
 
   const reset = item.own && (
-    <button type="button" className="btn plain xs -me-[12px]" onClick={() => void save(null)}>
+    <button type="button" className="btn sm" onClick={() => void save(null)}>
       {t('progress.own.reset')}
     </button>
   )
   return (
     <Sheet open onClose={onClose} title={t(`nutrient.${item.code}`)} action={reset}>
-      <Stepper
+      <AmountStepper
         value={value}
         onChange={setValue}
         step={targetStep(item.standard)}

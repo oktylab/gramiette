@@ -1,7 +1,7 @@
 'use client'
-import { type ReactElement, useRef } from 'react'
+import { type ReactElement, useState } from 'react'
 import type { Where } from '@/components/food'
-import { DatePill, Icon, Menu, openPicker } from '@/components/ui'
+import { DatePill, DateSheet, Icon, Menu } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { localISO, relDay } from '@/page/format/days'
 import { mealName } from '@/page/format/mealName'
@@ -14,15 +14,12 @@ interface AddWhereProps {
 // The title of Add: the meal, and the day beside it only when it is not today. The meal's menu leads to another day.
 export function AddWhere({ at, onChange }: AddWhereProps): ReactElement {
   const { t, fmt, user } = useApp()
-  const day = useRef<HTMLSpanElement>(null)
+  const [asksDay, setAsksDay] = useState(false)
   const today = localISO()
   const { mealSlots } = user.settings
   const meals = at.meal === 'drinks' ? [...mealSlots, { id: 'drinks', name: t('food.drinks') }] : mealSlots
 
-  function askDay(): void {
-    const field = day.current?.querySelector('input')
-    if (field) openPicker(field)
-  }
+  const setDay = (date: string): void => onChange({ ...at, date })
 
   // the year only when it is another one
   function dayText(date: string): string {
@@ -42,21 +39,24 @@ export function AddWhere({ at, onChange }: AddWhereProps): ReactElement {
             onClick: () => onChange({ ...at, meal: id }),
           })),
           'line',
-          { label: t('food.anotherDay'), icon: 'calendar', onClick: askDay },
+          { label: t('food.anotherDay'), icon: 'calendar', onClick: () => setAsksDay(true) },
         ]}
       >
         <span className="truncate">{mealName(user, at.meal, t)}</span>
         <Icon name="chevronDown" />
       </Menu>
-      <span ref={day} className={at.date === today ? 'fadd-today' : 'flex-none'}>
-        <DatePill
+      {at.date !== today && (
+        <DatePill value={at.date} onChange={setDay} label={t('food.day')} max={today} format={dayText} />
+      )}
+      {asksDay && (
+        <DateSheet
           value={at.date}
-          onChange={(date) => onChange({ ...at, date })}
           label={t('food.day')}
           max={today}
-          format={dayText}
+          onChange={setDay}
+          onClose={() => setAsksDay(false)}
         />
-      </span>
+      )}
     </div>
   )
 }

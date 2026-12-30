@@ -19,7 +19,7 @@ export function WherePills({ at, onChange }: WherePillsProps): ReactElement {
     <div className="fwhere">
       <Menu
         label={t('food.meal')}
-        className="chip"
+        className="val"
         items={meals.map(({ id, name }) => ({
           label: name,
           checked: id === at.meal,

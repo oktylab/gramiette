@@ -1,7 +1,8 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { PastDayPill } from './PastDayPill'
-import { Sheet, SheetFoot, Stepper } from '@/components/ui'
+import { AmountStepper, Sheet, SheetFoot } from '@/components/ui'
+import { WEIGHT_KG } from '@/config/body'
 import { readings } from '@/contracts/readings'
 import { tenths } from '@/domain/numbers'
 import { lbToKg } from '@/domain/units'
@@ -40,12 +41,12 @@ export function WeighSheet({ lastKg, day = localISO(), onClose, onSaved }: Weigh
       title={t('progress.weigh')}
       action={<PastDayPill day={date} label={t('common.date')} onChange={setDate} />}
     >
-      <Stepper
+      <AmountStepper
         value={value}
         onChange={setValue}
         step={0.1}
-        min={0}
-        max={900}
+        min={Math.ceil(fmt.weightValue(WEIGHT_KG.least))}
+        max={Math.floor(fmt.weightValue(WEIGHT_KG.most))}
         unit={fmt.weightUnit}
         ariaLabel={t('progress.weight')}
       />

@@ -1,4 +1,5 @@
 import { boolean, index, jsonb, pgTable, real, text } from 'drizzle-orm/pg-core'
+import { FOOD_ICONS } from '@/domain/foodIcons'
 import type { Ingredient } from '@/domain/recipes'
 import { added, changed, rowId } from './columns'
 import { personId } from './personId'
@@ -9,6 +10,8 @@ export const recipes = pgTable(
     id: rowId(),
     userId: personId(),
     name: text('name').notNull(),
+    /** the drawing that was chosen; without one its name says which */
+    icon: text('icon', { enum: FOOD_ICONS }),
     notes: text('notes'),
     /** how many it makes */
     servings: real('servings').default(1).notNull(),

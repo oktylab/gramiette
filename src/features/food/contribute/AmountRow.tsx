@@ -8,15 +8,30 @@ interface AmountRowProps {
   value: number | null
   onChange: (value: number | null) => void
   isPart?: boolean
+  /** of a macro */
+  color?: string | undefined
+  autoFocus?: boolean
+  /** in the empty field, 0 without it */
+  placeholder?: string | undefined
   /** the form finds it by this */
   name?: string
 }
 
-export function AmountRow({ label, unit, value, onChange, isPart, name }: AmountRowProps): ReactElement {
+export function AmountRow({
+  label,
+  unit,
+  value,
+  onChange,
+  isPart,
+  color,
+  name,
+  ...given
+}: AmountRowProps): ReactElement {
   return (
-    <FieldRow label={label} isPart={isPart}>
+    <FieldRow {...{ label, isPart, color }}>
       <NumberField
         takesSums
+        {...given}
         name={name}
         enterKeyHint="next"
         value={value}

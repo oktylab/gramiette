@@ -1,58 +1,48 @@
-import { useSeconds } from '@/components/activity'
-import { activities, type ActivityChange, type ActivityLine } from '@/contracts/activities'
-import { type ActivityDetail, isRoute } from '@/domain/activity'
+import { activities, type GoingActivity } from '@/contracts/activities'
+import type { ActivityClock } from '@/domain/activity'
 import { ask, invalidate } from '@/page/api/ask'
 import { useAtOnce } from '@/page/api/useAtOnce'
 import { haptic } from '@/page/native/haptics'
 import { recorder } from '@/page/recording/Recorder'
 import { stopped } from '@/rules/activity/clock'
-import { type Finish, useFinish } from './useFinish'
+import { useFinish } from './useFinish'
 import { useNotice } from './useNotice'
 
-export interface Going extends Pick<Finish, 'isFinishing'> {
-  item: ActivityLine
-  /** on the clock now */
-  seconds: number
+export interface Going {
+  item: GoingActivity
   isPaused: boolean
-  /** at once, and stored behind that */
-  save: (detail: ActivityDetail) => void
+  isFinishing: boolean
   pause: () => void
   resume: () => void
-  /** with what was not saved yet */
-  finish: (detail?: ActivityDetail) => void
+  finish: () => void
 }
 
-export function useGoing(stored: ActivityLine): Going {
+export function useGoing(stored: GoingActivity): Going {
   const [item, tap] = useAtOnce(stored)
-  const seconds = useSeconds(item)
-  const noticeOf = useNotice()
+  const notice = useNotice()
   const { finish, isFinishing } = useFinish(item)
-  const { id, kind } = item
 
-  function change(part: Pick<ActivityChange, 'detail' | 'seconds' | 'goingSince'>, thing: string): void {
-    tap({ ...item, ...part }, thing, async () => {
-      await ask(activities.change, { params: { id }, body: part })
+  function turn(clock: ActivityClock): void {
+    tap({ ...item, ...clock }, 'clock', async () => {
+      await ask(activities.clock, { params: { id: item.id }, body: clock })
       invalidate(activities)
     })
   }
 
   return {
     item,
-    seconds,
     isPaused: item.goingSince === null,
-    save: (detail) => change({ detail }, 'detail'),
+    isFinishing,
     pause: () => {
       haptic('off')
-      change(stopped(item, new Date()), 'clock')
-      if (isRoute(kind)) void recorder.pause()
+      turn(stopped(item, new Date()))
+      void recorder.pause()
     },
     resume: () => {
       haptic('on')
-      change({ goingSince: new Date().toISOString() }, 'clock')
-      if (isRoute(kind)) void recorder.start({ ...item, notice: noticeOf(kind) })
+      turn({ seconds: item.seconds, goingSince: new Date().toISOString() })
+      void recorder.start({ ...item, notice })
     },
-    // the last set may still be on its way to the database
-    finish: (detail = item.detail) => finish(isRoute(kind) ? undefined : detail),
-    isFinishing,
+    finish,
   }
 }

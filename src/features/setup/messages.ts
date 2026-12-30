@@ -13,26 +13,25 @@ export const setup = {
 
   'setup.language': ['Language', 'Langue'],
 
-  'setup.body': ['Your body', 'Ton corps'],
-  'setup.sex': ['Calculate as', 'Calculer comme'],
+  'setup.hi': ['Know what you burn.', 'Sache ce que tu dépenses.'],
+  'setup.ask.sex': ['What is your sex?', 'Quel est ton sexe ?'],
+  'setup.ask.birth': ['When were you born?', 'Quelle est ton année de naissance ?'],
+  'setup.ask.height': ['How tall are you?', 'Combien mesures-tu ?'],
+  'setup.ask.weight': ['What do you weigh?', 'Combien pèses-tu ?'],
+  'setup.ask.day': ['What is a normal day like?', 'À quoi ressemble ta journée ?'],
+  'setup.ask.training': ['How many days a week do you train?', "Combien de jours par semaine t'entraînes-tu ?"],
+  'setup.ask.goal': ['What do you want?', 'Que veux-tu faire ?'],
+  'setup.ask.target': ['What weight do you want to reach?', 'Quel poids veux-\u2060tu atteindre ?'],
   'setup.sex.male': ['Male', 'Homme'],
   'setup.sex.female': ['Female', 'Femme'],
   'setup.sex.other': ['Other', 'Autre'],
   'setup.calcAs': ['Formula', 'Formule'],
   'setup.calcAs.avg': ['Average', 'Moyenne'],
-  'setup.birthYear': ['Birth year', 'Année de naissance'],
-  'setup.height': ['Height', 'Taille'],
-  'setup.weight': ['Weight', 'Poids'],
   'setup.units': ['Units', 'Unités'],
   'setup.units.metric': ['cm, kg', 'cm, kg'],
   'setup.units.imperial': ['ft, lb', 'ft, lb'],
-  'setup.missing.error': ['Still empty', 'Encore vide'],
   'setup.range.error': ['Between {min} and {max}', 'Entre {min} et {max}'],
 
-  'setup.activity': ['A normal day', 'Une journée normale'],
-  'setup.training': ['Training days', 'Entraînements'],
-
-  'setup.goal': ['Your goal', 'Ton but'],
   'setup.goal.lose': ['Lose weight', 'Perdre du poids'],
   'setup.goal.maintain': ['Hold my weight', 'Garder mon poids'],
   'setup.goal.gain': ['Gain weight', 'Prendre du poids'],
@@ -48,6 +47,7 @@ export const setup = {
   ],
 
   'setup.result': ['Your day', 'Ta journée'],
+  'setup.result.by': ['{v} around {date}', '{v} vers le {date}'],
   'setup.result.perDay': ['{unit} a day', '{unit} par jour'],
   'setup.why': ['Why this number', 'Pourquoi ce chiffre'],
   'setup.why.info': [

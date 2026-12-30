@@ -15,6 +15,6 @@ export function ActivityScreen(): ReactElement | null {
   const id = useSearchParams().get('id')
   if (error) return <ErrorBox error={error} onRetry={retry} t={t} />
   if (!isHere) return null
-  if (id) return <SavedView key={id} id={id} list={list} />
-  return going ? <LiveView key={going.id} item={going} list={list} /> : <ReadyPanel list={list} />
+  if (id) return <SavedView key={id} id={id} />
+  return going ? <LiveView key={going.id} item={going} /> : <ReadyPanel list={list} />
 }

@@ -1,6 +1,6 @@
 ---
 title: What an activity burns
-summary: Where the kcal of a walk or a gym session come from, and why your food stays the same.
+summary: Where the kcal of a walk, a run or a ride come from, and why your food stays the same.
 group: energy
 icon: run
 order: 35
@@ -20,9 +20,9 @@ Ten runners were measured on a treadmill at slopes from 45 % down to 45 % up. Ru
 
 So a hill counts far more than a faster step. By the formula Portion uses, a path that rises 10 % takes about twice as much for each metre as a flat one.
 
-## Everything else
+## Riding a bicycle
 
-For the gym, swimming, rowing and the rest there are tables. The largest lists 1,114 activities, 912 of them measured and 202 estimated, each as a multiple of rest [@herrmann2024]. Its authors say plainly that it does not show what one person burns.
+For a ride there are tables by its speed. The largest lists 1,114 activities, 912 of them measured and 202 estimated, each as a multiple of rest [@herrmann2024]. Its authors say plainly that it does not show what one person burns.
 
 Going uphill on a bicycle is worked out from physics. In fifteen trained cyclists, 21 to 24 % of the extra energy reached the pedals [@sidossis1992]. The rest is heat.
 
@@ -31,8 +31,6 @@ Going uphill on a bicycle is worked out from physics. In fifteen trained cyclist
 | Walk, 5 km, flat | 210 kcal |
 | Run, 10 km, flat | 600 kcal |
 | Bicycle, 20 km in an hour, flat | 470 kcal |
-| Gym, one hour with its breaks | 180 kcal |
-| Rope, 10 minutes | 130 kcal |
 
 These are Portion's own results. What you would have burned at rest in the same time is left out, because your resting energy has it.
 
@@ -47,6 +45,8 @@ There is a stronger reason. Portion compares what you eat with what the scale do
 The slopes were measured on ten trained runners. If walking is hard for you, with a stroller, a heavy bag, sand or snow, you burn more than Portion says. At the same walking speeds, women with obesity used 8 to 15 % more than women without, in a study the authors of the tables quote [@herrmann2024].
 
 ## In Portion
+
+The app sees by the speed whether you walk, run or ride. If it is wrong, tap its name and pick the right one.
 
 Each activity shows its kcal with a "~", worked out from your weight on that day. It never raises your food target.
 

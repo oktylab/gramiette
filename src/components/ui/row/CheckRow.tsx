@@ -19,7 +19,7 @@ export function CheckRow({ sign, title, subtitle, value, isChosen, onChoose }: C
       {sign}
       <RowText title={title} subtitle={subtitle} />
       {value && <span className="lrow-v num">{value}</span>}
-      {isChosen && <Icon name="check" className="text-[1.25rem]" />}
+      <span className="tick">{isChosen && <Icon name="check" />}</span>
     </button>
   )
 }

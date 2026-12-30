@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { Fragment, type MouseEvent, type ReactElement, useState } from 'react'
+import { type MouseEvent, type ReactElement, useState } from 'react'
 import { Icon } from '@/components/ui'
 import { reducedMotion } from '@/page/app/look/LessMotion'
 import { addFood } from '@/page/app/add/addFood'
@@ -15,8 +15,8 @@ import { RunningPill } from './RunningPill'
 import { useTyping } from './useTyping'
 import { TABS } from './TabBar.const'
 
-// Four places and adding in the middle of them, as pictures alone: the place that is open is the filled one. It steps aside for the keyboard, and on a page that is
-// one task with an end of its own.
+// Four places by picture, the open one filled, and adding beside them. It steps aside for the keyboard, and on a page that
+// is one task with an end of its own.
 export function TabBar(): ReactElement {
   const { t } = useApp()
   const path = usePathname()
@@ -49,22 +49,24 @@ export function TabBar(): ReactElement {
     <>
       {!isAway && path !== '/activity' && <RunningPill />}
       <nav id="bar" className={isAway ? 'away' : undefined} inert={isAway} aria-label={t('tab.main')}>
-        {TABS.map(({ href, icon, label }, i) => (
-          <Fragment key={href}>
-            {i === TABS.length / 2 && <AddButton path={path} isOn={isAdding} />}
-            {/* Tabs lie beside each other: one takes the place of the other, and Back does not walk through them. */}
+        <div className="tabs">
+          {lit >= 0 && <span className="tabs-on" style={{ '--at': lit }} />}
+          {TABS.map(({ href, icon, label }, i) => (
+            // Tabs lie beside each other: one takes the place of the other, and Back does not walk through them.
             <Link
+              key={href}
               href={href}
               replace
-              className="tab"
+              className={i === lit ? 'tab on' : 'tab'}
               aria-label={t(label)}
               aria-current={path === href ? 'page' : undefined}
               onClick={(event) => open(event, href)}
             >
               <Icon name={icon} fill={i === lit} />
             </Link>
-          </Fragment>
-        ))}
+          ))}
+        </div>
+        <AddButton path={path} isOn={isAdding} />
       </nav>
     </>
   )

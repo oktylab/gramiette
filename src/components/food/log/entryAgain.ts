@@ -7,10 +7,13 @@ export function entryAgain(entry: Entry): z.input<typeof EntryInput> {
   const place = { date, mealSlot, amount, unit, estimated, note, sourceKind: 'copy' as const, kept }
   if (recipeId) return { ...place, recipeId }
   if (foodId) return { ...place, foodId }
-  const { source, basisUnit, nutrients, servings, defaultServingId, license, attribution, imageUrl } = kept
+  const { source, basisUnit, nutrients, servings, defaultServingId, license, attribution, imageUrl, icon } = kept
   const { name, brand } = entry
   return {
     ...place,
-    snapshot: { name, brand, source, basisUnit, nutrients, servings, defaultServingId, license, attribution, imageUrl },
+    snapshot: {
+      ...{ name, brand, source, basisUnit, nutrients, servings, defaultServingId, license, attribution },
+      ...{ imageUrl, icon },
+    },
   }
 }

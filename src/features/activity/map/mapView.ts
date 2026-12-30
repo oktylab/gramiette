@@ -1,4 +1,3 @@
-import { HILLS } from '@/config/map'
 import type { AreaMark } from './area/AreaMarks'
 import type { Place } from '@/rules/activity/distance'
 import type { Drawn } from './way/WayDrawing'
@@ -12,6 +11,7 @@ export interface MapView extends Drawn {
   /** houses and hills stand up, and the map leans */
   is3d: boolean
   hasNames: boolean
+  hasHouses: boolean
 }
 
 // What the map tells the screen it is on.
@@ -23,4 +23,4 @@ export interface MapNews {
 }
 
 export const pointOf = ({ lat, lon }: Place): [number, number] => [lon, lat]
-export const leanOf = ({ is3d }: MapView): number => (is3d ? HILLS.tilt : 0)
+export const leanOf = ({ is3d, fine }: MapView): number => (is3d ? fine.tilt : 0)

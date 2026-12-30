@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
 import { LeastText } from '@/components/food'
-import { MACRO_CODES } from '@/domain/macros'
+import { MACROS } from '@/components/food/item/macros'
 import type { NutrientFlags, NutrientMap } from '@/domain/nutrients'
 import { useApp } from '@/page/app/useApp'
 
@@ -24,12 +24,15 @@ export function Totals({ nutrients, flags }: TotalsProps): ReactElement {
         </div>
       )}
       <dl className="lib-macros">
-        {MACRO_CODES.map((code) => {
+        {MACROS.map(({ code, color }) => {
           const grams = nutrients[code]
           const text = grams === undefined ? '?' : `${fmt.amount(grams)}\u00a0g`
           return (
             <div key={code}>
-              <dt>{t(`nutrient.${code}`)}</dt>
+              <dt>
+                {t(`nutrient.${code}`)}
+                <i className="mdot" style={{ background: color }} />
+              </dt>
               <dd className="num">
                 <LeastText text={text} isLeast={flags[code] === 'partial'} />
               </dd>

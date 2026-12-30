@@ -1,46 +1,51 @@
 'use client'
-import { type ReactElement, useState } from 'react'
-import { ErrorBox, Row } from '@/components/ui'
-import { energyConfig } from '@/config/settings/energy'
-import { CheckinSheet } from '@/features/progress/checkin/CheckinSheet'
+import Link from 'next/link'
+import type { ReactElement } from 'react'
+import { ErrorBox, Icon, Skeleton } from '@/components/ui'
 import { useEnergy } from '@/features/progress/data/useEnergy'
-import { verdictTitle } from '@/features/progress/verdict'
+import { verdictReason, verdictTitle } from '@/features/progress/verdict'
 import { useApp } from '@/page/app/useApp'
-import { burnBasis } from '@/rules/energy/burnBasis'
 import { checkinLine } from './checkinLine'
 
-// Not there while the diary is too young for an answer and nothing is asked.
+// How it goes, in words, on the coloured ground: the charts under it only show why.
 export function CheckinCard(): ReactElement | null {
   const { t, fmt, user } = useApp()
-  const [isOpen, setOpen] = useState(false)
   const { data: energy, error, reload } = useEnergy()
-  if (!energy) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : null
+  if (!energy) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : <Skeleton height={176} />
   if (!energy.ready)
     return (
-      <div className="sect-b">
-        <Row href="/welcome?from=settings" title={t('progress.facts')} chevron />
-      </div>
-    )
-  const open = (): void => setOpen(true)
-  const sheet = isOpen && <CheckinSheet energy={energy} onClose={() => setOpen(false)} />
-  // The button is filled only when a decision is waiting.
-  if (energy.due)
-    return (
-      <section className="card">
-        <h2 className="verdict">{verdictTitle(energy, t)}</h2>
-        <button type="button" className="btn primary mt-4" onClick={open}>
-          {t('progress.checkin.open')}
-        </button>
-        {sheet}
+      <section className="field-in ans">
+        <h2>{t('progress.start')}</h2>
+        <Link href="/welcome?from=settings" className="btn primary">
+          {t('progress.facts')}
+        </Link>
       </section>
     )
-  const { isLearnt } = burnBasis(energy, energyConfig(user.settings.energyModel))
-  const isYoung = energy.advice.verdict === 'learning' && !isLearnt && !energy.break
-  if (isYoung && !energy.lowDays.length) return null
+  const line = checkinLine(energy, t, fmt, user)
+  const isYoung = energy.advice.verdict === 'learning' && !energy.due && !energy.break && !energy.lowDays.length
+  const words = (
+    <>
+      <h2>{verdictTitle(energy, t)}</h2>
+      <p>{verdictReason(energy, t, fmt, user)}</p>
+      {line && <p className="ans-line num">{line}</p>}
+    </>
+  )
+  // A button of its own only when a decision is waiting.
+  if (energy.due || isYoung)
+    return (
+      <section className="field-in ans">
+        {words}
+        {energy.due && (
+          <Link href="/progress/checkin" className="btn primary">
+            {t('progress.checkin.open')}
+          </Link>
+        )}
+      </section>
+    )
   return (
-    <div className="sect-b">
-      <Row title={verdictTitle(energy, t)} subtitle={checkinLine(energy, t, fmt, user)} chevron onClick={open} />
-      {sheet}
-    </div>
+    <Link href="/progress/checkin" className="field-in ans more">
+      {words}
+      <Icon name="chevronRight" />
+    </Link>
   )
 }

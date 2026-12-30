@@ -15,7 +15,7 @@ export function ProblemNote({ text, foodId, onShow }: ProblemNoteProps): ReactEl
     <div className="fnote" role="alert">
       <span>{text}</span>
       {foodId && (
-        <button type="button" className="btn xs" onClick={() => onShow(foodId)}>
+        <button type="button" className="btn sm" onClick={() => onShow(foodId)}>
           {t('food.show')}
         </button>
       )}

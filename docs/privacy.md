@@ -14,7 +14,7 @@ who could look at it, the makers of the app included.
   - which part of the world is shown on a map from far away, and the place whose map you download, to OpenFreeMap (streets)
     and Mapterhorn (hills). They see the address of your phone and a square of about 27 km. Closer than that the map is
     drawn from what you downloaded, so nobody is asked anything while you walk. Your line is drawn on the phone and never
-    sent. Recordings without a route, such as the gym, ask for no map.
+    sent.
 - **Your location** is asked for while a map with the dot is open in front of you, and followed while a route is being
   recorded, also with the screen off; then a notice stands on the phone as long as it is. Only a recorded route is kept, and
   the last place of the dot, so that the map opens there. Pause and Finish stop the recording, and leaving the map stops

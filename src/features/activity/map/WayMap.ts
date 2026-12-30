@@ -8,10 +8,13 @@ import { type AreaMark, AreaMarks } from './area/AreaMarks'
 import { zoomAt } from './area/areaZoom'
 import { noteError } from './area/noteError'
 import { onMapsChange } from './area/onMapsChange'
-import { drawFiner } from './groundSharpness'
+import { isChanged, setLens } from './fine/tuneMap'
+import { Tuning } from './fine/Tuning'
+import { drawFiner } from '@/features/activity/map/style/groundSharpness'
 import { HouseLayer } from './houses/HouseLayer'
-import { addKeptTiles } from './keptProtocol'
-import { FIRST_NAME, mapStyle } from './mapStyle'
+import { addKeptTiles } from '@/features/activity/map/style/keptProtocol'
+import { FIRST_NAME } from '@/features/activity/map/style/mapNames'
+import { mapStyle } from '@/features/activity/map/style/mapStyle'
 import { leanOf, type MapNews, type MapView, pointOf } from './mapView'
 import { firstLook } from './firstLook'
 import { Cover } from './over/Cover'
@@ -24,7 +27,7 @@ const EDGE = 44
 // The map goes to its place again when one of these changed.
 const KEEPS = ['track', 'at', 'is3d'] as const
 // It is drawn in another way when one of these changed.
-const LOOKS = ['theme', 'is3d', 'hasNames'] as const
+const LOOKS = ['theme', 'is3d', 'hasNames', 'hasHouses'] as const
 // The map follows the dot once it is this many px away: moving for each step would keep it busy all the way.
 const FOLLOWS_PX = 28
 
@@ -47,6 +50,7 @@ export class WayMap {
   private hand: Hand = 'off'
   private isHeld = false
   private isPlaced = false
+  private readonly tuning: Tuning
   private readonly cover: Cover
   private readonly drawing: WayDrawing
   private readonly houses: HouseLayer
@@ -60,9 +64,12 @@ export class WayMap {
     this.view = view
     this.news = news
     this.canvas = new Canvas({ container, ...firstLook(view) })
+    setLens(this.canvas, view)
+    this.tuning = new Tuning(this.canvas, view)
     this.cover = new Cover(this.canvas)
     this.drawing = new WayDrawing(this.canvas, view)
     this.houses = new HouseLayer(this.canvas)
+    this.houses.tune(view.fine)
     this.areas = new AreaMarks(this.canvas, (marks) => {
       this.marks = marks
       this.news.marked(marks)
@@ -84,7 +91,10 @@ export class WayMap {
     this.view = view
     this.listen(view.isLive)
     if (view.isLive !== before.isLive) this.setHand('off')
-    if (LOOKS.some((key) => view[key] !== before[key])) this.restyle()
+    if (view.fine !== before.fine) this.houses.tune(view.fine)
+    const isOther = LOOKS.some((key) => view[key] !== before[key])
+    if (isOther || isChanged(before.fine, view.fine, 'groundSharpness')) this.restyle()
+    this.tuning.show(view)
     this.drawing.show(view)
     // another line, or the map set another way: what a finger did before is over
     if ((view.track !== before.track && !view.isLive) || view.is3d !== before.is3d) this.setHand('off')
@@ -173,11 +183,19 @@ export class WayMap {
   }
 
   private readonly addOurs = (): void => {
-    const { is3d, hasNames, theme } = this.view
+    this.addLayers()
+    this.tuning.end(this.view)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private addLayers(): void {
+    const { is3d, hasNames, hasHouses, theme, fine } = this.view
     const names = hasNames ? FIRST_NAME : undefined
     this.areas.draw(theme, names)
     if (!is3d) return
-    drawFiner(this.canvas)
+    drawFiner(this.canvas, fine.groundSharpness)
+    if (!hasHouses) return
     this.houses.theme = theme
     for (const layer of [this.houses.shade, this.houses]) this.canvas.addLayer(layer, names)
   }
@@ -219,6 +237,7 @@ export class WayMap {
   private restyle(): void {
     const { canvas } = this
     this.cover.hold(() => !!canvas.isStyleLoaded() && canvas.areTilesLoaded())
+    this.tuning.begin(this.view)
     canvas.setStyle(mapStyle(this.view), { diff: false })
   }
 }

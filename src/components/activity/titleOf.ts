@@ -1,5 +1,4 @@
 import type { ActivityLine } from '@/contracts/activities'
-import { isRoute } from '@/domain/activity'
 import type { T } from '@/i18n'
 
 const PARTS = [
@@ -10,11 +9,9 @@ const PARTS = [
   { until: 24, part: 'night' },
 ] as const
 
-// The name the person gave it, else what it was; a route says when, because there are many of them.
-export function titleOf({ name, kind, startedAt }: Pick<ActivityLine, 'name' | 'kind' | 'startedAt'>, t: T): string {
-  if (name) return name
+// What it was and when: "Evening walk".
+export function titleOf({ kind, startedAt }: Pick<ActivityLine, 'kind' | 'startedAt'>, t: T): string {
   const what = t(`act.kind.${kind}`)
-  if (!isRoute(kind)) return what
   const hour = new Date(startedAt).getHours()
   const { part } = PARTS.find(({ until }) => hour < until) ?? PARTS[0]
   // "Evening walk" and "Marche du soir": the capital stands at the start of either

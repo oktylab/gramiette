@@ -17,8 +17,9 @@ const it = base
 describe('bootScreen', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // the needle, and three pairs of marks beside it
   it('is the mark and a bar, without words', () => {
-    expect(BOOT_MARKUP.match(/<path /g)).toHaveLength(1)
+    expect(BOOT_MARKUP.match(/<path /g)).toHaveLength(4)
     expect(BOOT_MARKUP).toContain('id="boot-bar"')
     expect(BOOT_MARKUP.replace(/<[^>]*>/g, '')).toBe('')
   })
@@ -38,7 +39,7 @@ describe("bootScreen, Android's launch screen before it", () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('has the mark in the same size', ({ launch, numbers }) => {
     const [scale] = numbers(launch, /scaleX="([\d.]+)"/)
-    expect(numbers(BOOT_CSS, /#boot svg\{[^}]*;width:(\d+)px/)).toEqual([580 * (scale ?? 0)])
+    expect(numbers(BOOT_CSS, /#boot svg\{[^}]*;width:(\d+)px/)).toEqual([232 * (scale ?? 0)])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

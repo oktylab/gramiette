@@ -6,7 +6,7 @@ import { it } from './ActivityService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('finish, of a route', () => {
+describe('finish', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('measures it from its places, and lists it without its line', async ({ app, date, walked }) => {
@@ -22,7 +22,7 @@ describe('finish, of a route', () => {
     expect(done.kcal).toBeLessThanOrEqual(34)
 
     const { track, ...line } = done
-    expect(track?.t.length).toBeGreaterThan(50)
+    expect(track.t.length).toBeGreaterThan(50)
     expect(await app.ask(activities.list, { query: { from: date, to: date } })).toEqual({ items: [line] })
     expect(await app.ask(activities.get, { params: { id: done.id } })).toEqual({ item: done })
   })
@@ -30,12 +30,30 @@ describe('finish, of a route', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([
-    ['whose places were never known', 0, null],
-    ['with one place, and the place', 1, { lat: [expect.any(Number)] }],
-  ] as const)('keeps the time of a walk %s', async ([, places, track], { at, start, finish }) => {
-    const { id } = await start('walk')
-    const fixes = fixesOf(places, () => ({ north: 0 }))
-    expect(await finish(id, { at: at(30), fixes })).toMatchObject({ seconds: 1800, distanceM: null, track })
+    ['somebody whose places were never known', 0],
+    ['somebody who stayed in one place', 600],
+  ] as const)('keeps nothing of %s', async ([, places], { app, at, start, finish }) => {
+    const { id } = await start()
+    expect(
+      await finish(
+        id,
+        at(30),
+        fixesOf(places, () => ({ north: 0 })),
+      ),
+    ).toBeNull()
+    expect(await app.ask(activities.going, {})).toEqual({ item: null })
+    expect(await app.refusal(activities.get, { params: { id } })).toBe('not_found')
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.for([
+    ['a walk', 'walk', 1.4],
+    ['a run', 'run', 3],
+    ['a ride', 'cycle', 6],
+  ] as const)('sees %s by its speed', async ([, kind, speed], { at, straight, start, finish }) => {
+    const { id } = await start()
+    expect(await finish(id, at(10), straight(600, speed))).toMatchObject({ kind })
   })
 })
 
@@ -47,23 +65,15 @@ describe('putBack', () => {
   it('brings back what was deleted', async ({ app, walked }) => {
     const { kcal, ...before } = await walked()
     await app.ask(activities.remove, { params: { id: before.id } })
-    expect(await app.ask(activities.putBack, { body: before })).toEqual({ item: { ...before, kcal } })
+    await app.ask(activities.putBack, { body: before })
+    expect(await app.ask(activities.get, { params: { id: before.id } })).toEqual({ item: { ...before, kcal } })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('refuses one that goes on while another does', async ({ app, start }) => {
-    const { kcal: _kcal, ...gym } = await start('gym')
-    await app.ask(activities.remove, { params: { id: gym.id } })
-    await start('walk', 1)
-    expect(await app.refusal(activities.putBack, { body: gym })).toBe('activity_going')
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('refuses the way of another kind, and what is no JSON', async ({ app, start }) => {
-    const { kcal: _kcal, ...gym } = await start('gym')
-    expect(await app.refusal(activities.putBack, { body: { ...gym, kind: 'swim' } })).toBe('invalid_input')
+  it('refuses a kind nobody knows, and what is no JSON', async ({ app, walked }) => {
+    const { kcal: _kcal, ...walk } = await walked()
+    expect(await app.refusal(activities.putBack, { body: { ...walk, kind: 'swim' } })).toBe('invalid_input')
     expect(await app.refusal(activities.putBack, {})).toBe('invalid_json')
   })
 })

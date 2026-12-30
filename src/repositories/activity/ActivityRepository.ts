@@ -1,11 +1,12 @@
-import { and, desc, eq, isNotNull, isNull } from 'drizzle-orm'
+import { and, desc, isNotNull, isNull } from 'drizzle-orm'
 import { Repository } from '@/core/Repository'
-import type { ActivityKind } from '@/domain/activity'
 import {
   activities,
   activityLine,
   type ActivityLineRow,
   type ActivityRow,
+  type DoneRow,
+  isDone,
   type NewActivityRow,
 } from '@/models/activities'
 import { daysOf, rowOf, rowsOf } from '@/models/conditions'
@@ -16,10 +17,11 @@ export class ActivityRepository extends Repository {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Those that are finished, the newest first.
-  list(userId: string, days: { from: string; to: string }): Promise<ActivityLineRow[]> {
+  async list(userId: string, days: { from: string; to: string }): Promise<DoneRow[]> {
     const { date, startedAt, finishedAt } = activities
     const inDays = and(daysOf(userId, activities, days.from, days.to), isNotNull(finishedAt))
-    return this.db.select(activityLine).from(activities).where(inDays).orderBy(desc(date), desc(startedAt))
+    const rows = await this.db.select(activityLine).from(activities).where(inDays).orderBy(desc(date), desc(startedAt))
+    return rows.filter(isDone)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -27,14 +29,6 @@ export class ActivityRepository extends Repository {
   going(userId: string): Promise<ActivityLineRow | null> {
     const going = and(rowsOf(userId, activities), isNull(activities.finishedAt))
     return this.one(this.db.select(activityLine).from(activities).where(going))
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  lastOf(userId: string, kind: ActivityKind): Promise<ActivityLineRow | null> {
-    const done = and(rowsOf(userId, activities), eq(activities.kind, kind), isNotNull(activities.finishedAt))
-    const newest = this.db.select(activityLine).from(activities).where(done).orderBy(desc(activities.startedAt))
-    return this.one(newest.limit(1))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

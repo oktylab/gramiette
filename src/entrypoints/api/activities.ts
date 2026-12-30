@@ -20,12 +20,8 @@ export default routes(activities, {
     item: await scope.use(ActivityService).start(user.id, body),
   }),
 
-  add: async ({ scope, user, body }) => ({
-    item: await scope.use(ActivityService).add(user.id, body),
-  }),
-
-  change: async ({ scope, user, params, body }) => ({
-    item: await scope.use(ActivityService).change(user.id, params.id, body),
+  clock: async ({ scope, user, params, body }) => ({
+    item: await scope.use(ActivityService).clock(user.id, params.id, body),
   }),
 
   finish: async ({ scope, user, params, body }) => ({
@@ -33,12 +29,17 @@ export default routes(activities, {
   }),
 
   reopen: async ({ scope, user, params, body }) => ({
-    item: await scope.use(ActivityService).reopen(user.id, params.id, body.at),
+    item: await scope.use(ActivityService).reopen(user.id, params.id, body),
   }),
 
-  putBack: async ({ scope, user, body }) => ({
-    item: await scope.use(ActivityService).putBack(user.id, body),
+  change: async ({ scope, user, params, body }) => ({
+    item: await scope.use(ActivityService).change(user.id, params.id, body.kind),
   }),
+
+  putBack: async ({ scope, user, body }) => {
+    await scope.use(ActivityService).putBack(user.id, body)
+    return DONE
+  },
 
   remove: async ({ scope, user, params }) => {
     await scope.use(ActivityService).remove(user.id, params.id)

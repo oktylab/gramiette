@@ -3,9 +3,10 @@ import { scaleAmount } from '@/features/library/scaleAmount'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function inputOf({ name, servings, cookedWeightG, split, notes, ingredients }: Recipe): RecipeInput {
+export function inputOf({ name, icon, servings, cookedWeightG, split, notes, ingredients }: Recipe): RecipeInput {
   return {
     name,
+    icon,
     servings,
     cookedWeightG,
     split,

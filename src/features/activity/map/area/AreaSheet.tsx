@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useEffect } from 'react'
-import { Sheet, SheetFoot } from '@/components/ui'
+import { Sheet } from '@/components/ui'
 import { MAP_LAYER_IDS } from '@/config/offlineMap'
 import { useApp } from '@/page/app/useApp'
 import type { Area } from '@/page/map/offline/area'
@@ -39,7 +39,11 @@ export function AreaSheet({ area, onClose }: AreaSheetProps): ReactElement {
         ))}
       </div>
       {isOnItsWay ? (
-        <SheetFoot label={t('act.area.stop')} onGo={() => offlineMaps.stop(area.id)} />
+        <div className="sheet-foot">
+          <button type="button" className="btn" onClick={() => void offlineMaps.stop(area.id)}>
+            {t('act.area.stop')}
+          </button>
+        </div>
       ) : (
         <GetFoot area={area} sizes={state === 'missing' ? sizes : null} />
       )}

@@ -1,33 +1,33 @@
 import type {
+  activities,
   Activity,
-  ActivityAdd,
-  ActivityChange,
-  ActivityFinish,
   ActivityInput,
   ActivityLine,
   ActivityStart,
+  GoingActivity,
 } from '@/contracts/activities'
+import type { Sent } from '@/core/endpoint'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
-import { SECOND_MS } from '@/domain/days'
-import { isRoute, lineOf, type RouteDetail, type Track, WAY_OF } from '@/domain/activity'
-import type { ActivityLineRow, ActivityRow, NewActivityRow } from '@/models/activities'
+import type { ActivityKind } from '@/domain/activity'
+import { type ActivityLineRow, type ActivityRow, type DoneRow, isDone } from '@/models/activities'
 import { ActivityRepository } from '@/repositories/activity/ActivityRepository'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { activityKcal } from '@/rules/activity/activityKcal'
-import { stopped } from '@/rules/activity/clock'
-import { firstDetail } from '@/rules/activity/firstDetail'
-import { figuresOf, type Measured } from '@/rules/activity/measureActivity'
 import { measureTrack } from '@/rules/activity/measureTrack'
 import { outline } from '@/rules/activity/outline'
-import { placeOf } from '@/rules/activity/placeOf'
-import { trackOf } from '@/rules/activity/trackOf'
+import { wayOf } from '@/rules/activity/wayOf'
 import { weightOn } from '@/rules/activity/weightOn'
+
+type Finish = Sent<typeof activities.finish>['body']
+type Clock = Sent<typeof activities.clock>['body']
+type Reopen = Sent<typeof activities.reopen>['body']
+type Weights = { date: string; value: number }[]
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What somebody does, from the first second: the row is there before anything is done, so nothing that was entered is lost
-// when the app is closed in the middle.
+// The way somebody goes, from the first second: the row is there before anything is done, so the time is not lost when the
+// app is closed in the middle.
 export class ActivityService extends Service {
   private readonly activities = this.scope.use(ActivityRepository)
   private readonly readings = this.scope.use(ReadingRepository)
@@ -41,9 +41,9 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async going(userId: string): Promise<ActivityLine | null> {
+  async going(userId: string): Promise<GoingActivity | null> {
     const row = await this.activities.going(userId)
-    return row && this.toLine(row, await this.weights(userId))
+    return row && this.toGoing(row)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -54,83 +54,78 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async start(userId: string, { kind, date, at }: ActivityStart): Promise<Activity> {
-    const last = await this.activities.lastOf(userId, kind)
-    const detail = firstDetail(kind, last?.detail ?? null)
+  async start(userId: string, { date, at }: ActivityStart): Promise<GoingActivity> {
     const now = new Date(at)
-    return this.insert({ userId, kind, date, detail, startedAt: now, goingSince: now })
+    const row = await this.activities.add({ userId, date, startedAt: now, goingSince: now })
+    if (!row) throw this.isGoing()
+    return this.toGoing(row)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  add(userId: string, { startedAt, distanceM, ...activity }: ActivityAdd): Promise<Activity> {
-    const { detail, seconds } = activity
-    const from = new Date(startedAt)
-    const figures = figuresOf(detail, seconds)
-    return this.insert({
-      ...activity,
-      ...figures,
-      distanceM: distanceM ?? figures.distanceM,
-      userId,
-      startedAt: from,
-      finishedAt: new Date(from.getTime() + seconds * SECOND_MS),
-    })
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // While it goes on after every set, and afterwards to correct it.
-  async change(userId: string, id: string, { goingSince, startedAt, ...changes }: ActivityChange): Promise<Activity> {
-    const before = await this.row(userId, id)
-    const detail = changes.detail ?? before.detail
-    if (detail.way !== WAY_OF[before.kind])
-      throw new AppError('invalid_input', 'That is not how this kind is recorded', { path: 'detail' })
-    const isCounted = changes.detail !== undefined || changes.seconds !== undefined
-    const row = await this.activities.update(userId, id, {
-      ...(isCounted && !lineOf(before.track) && figuresOf(detail, changes.seconds ?? before.seconds)),
-      ...changes,
-      ...(startedAt !== undefined && this.movedTo(new Date(startedAt), before)),
-      ...(goingSince !== undefined && !before.finishedAt && { goingSince: this.toMoment(goingSince) }),
-    })
-    return this.toActivity(row)
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async finish(userId: string, id: string, { at, fixes }: ActivityFinish): Promise<Activity> {
+  async clock(userId: string, id: string, { seconds, goingSince }: Clock): Promise<GoingActivity> {
     const row = await this.row(userId, id)
-    const now = new Date(at)
-    const { seconds } = stopped({ seconds: row.seconds, goingSince: row.goingSince?.toISOString() ?? null }, now)
-    const line = fixes && isRoute(row.kind) ? lineOf(trackOf(fixes, row.kind)) : null
-    const timed = { seconds, detail: row.detail, ...figuresOf(row.detail, seconds) }
-    const measured = line ? this.measured(line) : timed
-    // too short for a line, it still has the place where it was
-    const track = line ?? (fixes && isRoute(row.kind) ? placeOf(fixes) : null)
-    return this.toActivity(
-      await this.activities.update(userId, id, { ...measured, track, finishedAt: now, goingSince: null }),
+    // a pause that comes after the end changes nothing
+    if (row.finishedAt) return this.toGoing(row)
+    return this.toGoing(
+      await this.activities.update(userId, id, { seconds, goingSince: goingSince ? new Date(goingSince) : null }),
     )
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async reopen(userId: string, id: string, at: string): Promise<Activity> {
+  // Everything it came to follows from its places. Null when nobody moved: there is nothing to keep.
+  async finish(userId: string, id: string, { at, fixes }: Finish): Promise<Activity | null> {
+    await this.row(userId, id)
+    const { kind, track } = wayOf(fixes)
+    if (!track) {
+      await this.remove(userId, id)
+      return null
+    }
+    const { metres, seconds, climb, bySlope } = measureTrack(track)
+    return this.toActivity(
+      await this.activities.update(userId, id, {
+        kind: kind ?? 'walk',
+        seconds: Math.round(seconds),
+        distanceM: metres,
+        climbM: climb,
+        outline: outline(track),
+        bySlope,
+        track,
+        finishedAt: new Date(at),
+        goingSince: null,
+      }),
+    )
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // With the time that was on the clock: a finished one only has the time on the move.
+  async reopen(userId: string, id: string, { seconds, at }: Reopen): Promise<GoingActivity> {
     const [, going] = await Promise.all([this.row(userId, id), this.activities.going(userId)])
     if (going && going.id !== id) throw this.isGoing()
-    return this.toActivity(await this.activities.update(userId, id, { finishedAt: null, goingSince: new Date(at) }))
+    const row = await this.activities.update(userId, id, { seconds, finishedAt: null, goingSince: new Date(at) })
+    return this.toGoing(row)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async change(userId: string, id: string, kind: ActivityKind): Promise<Activity> {
+    await this.row(userId, id)
+    return this.toActivity(await this.activities.update(userId, id, { kind }))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // In the place of the one with this id, if it is still there.
-  putBack(userId: string, { startedAt, finishedAt, goingSince, ...activity }: ActivityInput): Promise<Activity> {
+  putBack(userId: string, { startedAt, finishedAt, ...activity }: ActivityInput): Promise<void> {
     return this.transaction(async (tx) => {
       await tx.activities.remove(userId, activity.id)
-      return tx.insert({
+      await tx.activities.add({
         ...activity,
         userId,
         startedAt: new Date(startedAt),
-        finishedAt: tx.toMoment(finishedAt),
-        goingSince: finishedAt ? null : tx.toMoment(goingSince),
+        finishedAt: new Date(finishedAt),
       })
     })
   }
@@ -143,14 +138,6 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async insert(activity: NewActivityRow): Promise<Activity> {
-    const row = await this.activities.add(activity)
-    if (!row) throw this.isGoing()
-    return this.toActivity(row)
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async row(userId: string, id: string): Promise<ActivityRow> {
     const row = await this.activities.get(userId, id)
     if (!row) throw this.notFound()
@@ -159,57 +146,47 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Of a line without a single step the distance is not known, which is not the same as nothing.
-  private measured(track: Track): Measured {
-    const { metres, seconds, climb, bySlope } = measureTrack(track)
-    const detail: RouteDetail = { way: 'route', v: 1, outline: outline(track), bySlope }
-    return { seconds: Math.round(seconds), distanceM: metres, climbM: climb, detail }
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private weights(userId: string): Promise<{ date: string; value: number }[]> {
+  private weights(userId: string): Promise<Weights> {
     return this.readings.list(userId, ['weight'])
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async toActivity({ track, ...row }: ActivityRow): Promise<Activity> {
+    if (!track || !isDone(row)) throw this.notFound()
     return { ...this.toLine(row, await this.weights(row.userId)), track }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private toLine(row: ActivityLineRow, weights: { date: string; value: number }[]): ActivityLine {
-    const { id, kind, name, date, startedAt, finishedAt, seconds, goingSince, distanceM, climbM, detail } = row
+  private toLine(row: DoneRow, weights: Weights): ActivityLine {
+    const { id, kind, date, startedAt, finishedAt, seconds, distanceM, climbM, outline: drawing, bySlope } = row
     const kg = weightOn(weights, date)
     return {
       id,
       kind,
-      name,
       date,
       startedAt: startedAt.toISOString(),
-      finishedAt: finishedAt?.toISOString() ?? null,
+      finishedAt: finishedAt.toISOString(),
       seconds,
-      goingSince: goingSince?.toISOString() ?? null,
       distanceM,
       climbM,
-      detail,
+      outline: drawing,
+      bySlope,
       kcal: kg === null ? null : Math.round(activityKcal(row, kg)),
     }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private movedTo(startedAt: Date, before: ActivityRow): Pick<ActivityRow, 'startedAt' | 'finishedAt'> {
-    const lasted = before.finishedAt && before.finishedAt.getTime() - before.startedAt.getTime()
-    return { startedAt, finishedAt: lasted === null ? null : new Date(startedAt.getTime() + lasted) }
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private toMoment(at: string | null): Date | null {
-    return at === null ? null : new Date(at)
+  private toGoing({ id, date, startedAt, seconds, goingSince }: ActivityLineRow): GoingActivity {
+    return {
+      id,
+      date,
+      startedAt: startedAt.toISOString(),
+      seconds,
+      goingSince: goingSince?.toISOString() ?? null,
+    }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -1,5 +1,5 @@
 import { type ReactElement, useState } from 'react'
-import { ActivityLevels } from '@/components/activity/ActivityLevels'
+import { ActivityLevels } from './ActivityLevels'
 import { Sheet, SheetFoot, Stepper } from '@/components/ui'
 import { OWN_FACTOR } from '@/config/energy/burn'
 import { energyConfig } from '@/config/settings/energy'

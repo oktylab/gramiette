@@ -1,12 +1,14 @@
 package io.github.oktylab.portion;
 
 import static android.view.View.GONE;
+import static android.view.View.INVISIBLE;
 import static android.view.View.VISIBLE;
 
 import android.Manifest;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageButton;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,12 +31,15 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
     static final String FORMATS = "formats";
     static final String LIGHT_LABEL = "light";
     static final String TURN_LABEL = "turn";
+    /** the words of the button for typing the code; without them there is none */
+    static final String TYPE_LABEL = "type";
     /** a photo is wanted, no code */
     static final String SHUTTER_LABEL = "shutter";
     // what it answers: a code and its format, the path of a photo, a problem, or nothing when the person closed it
     static final String CODE = "code";
     static final String FORMAT = "format";
     static final String PHOTO = "photo";
+    static final String WANTS_TO_TYPE = "wantsToType";
     static final String PROBLEM = "problem";
 
     private ImageButton light;
@@ -48,7 +53,7 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.scan);
-        keepInsideBars(findViewById(R.id.scan_controls));
+        keepInsideBars(findViewById(R.id.scan_top), findViewById(R.id.scan_panel));
 
         shutter = findViewById(R.id.scan_shutter);
         camera = getIntent().hasExtra(SHUTTER_LABEL) ? forPhoto() : forCode();
@@ -60,6 +65,11 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
         turn = findViewById(R.id.scan_turn);
         turn.setContentDescription(getIntent().getStringExtra(TURN_LABEL));
         turn.setOnClickListener((button) -> camera.turn());
+
+        Button type = findViewById(R.id.scan_type);
+        type.setText(getIntent().getStringExtra(TYPE_LABEL));
+        type.setVisibility(getIntent().hasExtra(TYPE_LABEL) ? VISIBLE : GONE);
+        type.setOnClickListener((button) -> close(RESULT_OK, new Intent().putExtra(WANTS_TO_TYPE, true)));
 
         // answered at once, without a question, when it was allowed before
         registerForActivityResult(new ActivityResultContracts.RequestPermission(), (isAllowed) -> {
@@ -76,8 +86,10 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
 
     @Override
     public void onCamera(boolean hasLight, boolean hasOther) {
-        light.setVisibility(hasLight ? VISIBLE : GONE);
-        turn.setVisibility(hasOther ? VISIBLE : GONE);
+        // the shutter stays in the middle, the field takes the room
+        int none = reader == null ? INVISIBLE : GONE;
+        light.setVisibility(hasLight ? VISIBLE : none);
+        turn.setVisibility(hasOther ? VISIBLE : none);
         shutter.setVisibility(reader == null ? VISIBLE : GONE);
     }
 
@@ -132,10 +144,16 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
     }
 
     /** The picture goes to every edge of the phone; the buttons keep clear of its bars and its camera hole. */
-    private static void keepInsideBars(View controls) {
-        ViewCompat.setOnApplyWindowInsetsListener(controls, (view, insets) -> {
-            Insets taken = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            view.setPadding(taken.left, taken.top, taken.right, taken.bottom);
+    private static void keepInsideBars(View top, View panel) {
+        int bars = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+        ViewCompat.setOnApplyWindowInsetsListener(top, (view, insets) -> {
+            Insets taken = insets.getInsets(bars);
+            view.setPadding(taken.left, taken.top, taken.right, 0);
+            return insets;
+        });
+        ViewCompat.setOnApplyWindowInsetsListener(panel, (view, insets) -> {
+            Insets taken = insets.getInsets(bars);
+            view.setPadding(taken.left, 0, taken.right, taken.bottom);
             return insets;
         });
     }

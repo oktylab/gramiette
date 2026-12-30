@@ -10,7 +10,12 @@ export interface ScannerProps {
   paused: boolean
   /** changes when a code that was told already may be told again */
   rearm?: number
-  /** on the picture: what is being looked up */
+  /** the person closed the camera of the Android app */
+  onClose?: () => void
+  /** gives that camera a button to type the code instead */
+  onType?: () => void
+  /** on a page that has more than the camera: `children`, the code, stands beside it */
+  isPart?: boolean
   children?: ReactNode
 }
 

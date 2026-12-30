@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import { MACROS } from '@/components/food/item/macros'
 import { useApp } from '@/page/app/useApp'
 import { AmountRow } from './AmountRow'
 import { type FieldCode, fieldUnit } from './foodDraft'
@@ -16,6 +17,7 @@ export function NutrientField({ code, draft: { values }, onChange }: NutrientFie
       name={code}
       label={t(`nutrient.${code}`)}
       unit={fieldUnit(code, user.energyUnit === 'kj')}
+      color={MACROS.find((macro) => macro.code === code)?.color}
       isPart={PARTS.includes(code)}
       value={values[code] ?? null}
       onChange={(value) => onChange({ values: { ...values, [code]: value } })}

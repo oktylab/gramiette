@@ -1,5 +1,6 @@
 import type { UserSettings } from '@/config/settings/app'
 import type { AtTime } from '@/config/settings/reminders'
+import type { FoodIcon } from '@/domain/foodIcons'
 import { mealStarts, usualStarts } from '@/rules/meals/mealTimes'
 import { MIDDLE_OF_THE_DAY, USUAL } from './mealDraft.const'
 
@@ -9,6 +10,8 @@ type MealSettings = Pick<UserSettings, 'mealSlots' | 'mealReminders' | 'dayStart
 export interface MealDraft {
   id: string
   name: string
+  /** left out as long as the drawing follows the name */
+  icon?: FoodIcon | undefined
   /** empty as long as it has no hours of its own */
   from: string
   reminder: AtTime
@@ -17,9 +20,11 @@ export interface MealDraft {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function draftOf(settings: MealSettings, id: string): MealDraft {
+  const slot = settings.mealSlots.find((one) => one.id === id)
   return {
     id,
-    name: settings.mealSlots.find((slot) => slot.id === id)?.name ?? '',
+    name: slot?.name ?? '',
+    icon: slot?.icon,
     from: mealStarts(settings)[id] ?? '',
     reminder: settings.mealReminders[id] ?? { enabled: false, time: USUAL[id] ?? MIDDLE_OF_THE_DAY },
   }
@@ -31,12 +36,12 @@ export function draftOf(settings: MealSettings, id: string): MealDraft {
 // start of the day, and neither is an empty name.
 export function withDraft(
   settings: MealSettings,
-  { id, name, from, reminder }: MealDraft,
+  { id, name, icon, from, reminder }: MealDraft,
 ): Pick<UserSettings, 'mealSlots' | 'mealReminders'> {
   const { mealSlots, mealReminders } = settings
   const old = mealSlots.find((slot) => slot.id === id)
   const own = from && from !== usualStarts(settings)[id] ? { from } : {}
-  const meal = { id, name: name.trim() || (old?.name ?? ''), ...own }
+  const meal = { id, name: name.trim() || (old?.name ?? ''), ...(icon && { icon }), ...own }
   return {
     mealSlots: old ? mealSlots.map((slot) => (slot.id === id ? meal : slot)) : [...mealSlots, meal],
     mealReminders: reminder.enabled || mealReminders[id] ? { ...mealReminders, [id]: reminder } : mealReminders,

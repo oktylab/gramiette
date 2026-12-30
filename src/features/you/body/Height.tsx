@@ -1,11 +1,12 @@
 import type { ReactElement } from 'react'
 import { HeightField } from '@/components/body/HeightField'
+import { HeightRuler } from './HeightRuler'
 import { heightText } from '@/components/body/heightText'
 import { TypedRow } from '@/features/you/setting/TypedRow'
 import { useWithin } from '@/features/you/setting/useWithin'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useApp } from '@/page/app/useApp'
-import { least, most } from './Height.const'
+import { least, most, USUAL_CM } from './Height.const'
 
 export function Height(): ReactElement {
   const { t, user } = useApp()
@@ -19,7 +20,12 @@ export function Height(): ReactElement {
       value={user.heightCm}
       problemOf={useWithin({ min: least, max: most, words: [text(least), text(most)] })}
       onSave={(cm) => void save({ heightCm: cm === null ? null : Math.round(cm) })}
-      field={(cm, type) => <HeightField look="large" label={t('you.height')} cm={cm} onChange={type} />}
+      field={(cm, type) => (
+        <div className="amt">
+          <HeightField look="large" isQuiet label={t('you.height')} cm={cm} onChange={type} />
+          <HeightRuler cm={cm ?? USUAL_CM} onChange={type} />
+        </div>
+      )}
     />
   )
 }

@@ -20,12 +20,10 @@ export function ErrorBox({ error, onRetry, t, stale = false }: ErrorBoxProps): R
   return (
     <div role="alert" className={look}>
       <Icon name={icon} />
-      <div className="min-w-0 flex-1">
-        <p>{errorText(error, t)}</p>
-        <button type="button" className="btn plain xs" style={{ paddingInline: 0 }} onClick={onRetry}>
-          {t('common.retry')}
-        </button>
-      </div>
+      <p>{errorText(error, t)}</p>
+      <button type="button" className="btn sm" onClick={onRetry}>
+        {t('common.retry')}
+      </button>
     </div>
   )
 }

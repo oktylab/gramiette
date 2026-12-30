@@ -3,7 +3,11 @@ package io.github.oktylab.portion;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.util.Base64;
+import android.view.ViewTreeObserver;
+import android.webkit.WebView;
 import androidx.activity.result.ActivityResult;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -24,9 +28,11 @@ import org.json.JSONException;
  * Reads one barcode with the camera (src/page/native/nativeScan.ts) or takes one photo (nativePhoto.ts), on a screen
  * of its own (ScanActivity).
  *
- *   scan({ formats, labels: { light, turn } })   { barcodes: [{ rawValue, displayValue, format }] }
+ *   scan({ formats, labels: { light, turn, type } })   { barcodes: [{ rawValue, displayValue, format }] }, or
+ *                                                { wantsToType } from the button that has the label `type`
  *   photo({ labels: { light, turn, shutter } })  { data }, a JPEG as base64
  *   isSupported()                                { supported }
+ *   showKeys()                                   the keyboard, for the field of the page that has the focus
  *
  * Closed without a code or a photo, it is refused with a message that has "cancel" in it.
  */
@@ -45,6 +51,8 @@ public class ScanPlugin extends Plugin {
     @PluginMethod
     public void scan(PluginCall call) {
         Intent scanner = camera(call).putStringArrayListExtra(ScanActivity.FORMATS, formatsFor(call));
+        String type = call.getObject("labels", new JSObject()).getString("type");
+        if (type != null) scanner.putExtra(ScanActivity.TYPE_LABEL, type);
         startActivityForResult(call, scanner, "scanned");
     }
 
@@ -54,10 +62,40 @@ public class ScanPlugin extends Plugin {
         startActivityForResult(call, camera(call).putExtra(ScanActivity.SHUTTER_LABEL, shutter), "photographed");
     }
 
+    /** Android gives no keys to a window that is not in front yet, as when the camera's screen is just closing. */
+    @PluginMethod
+    public void showKeys(PluginCall call) {
+        WebView page = bridge.getWebView();
+        page.post(() -> {
+            if (page.hasWindowFocus()) {
+                openKeys(page);
+                return;
+            }
+            page.getViewTreeObserver().addOnWindowFocusChangeListener(new ViewTreeObserver.OnWindowFocusChangeListener() {
+                @Override
+                public void onWindowFocusChanged(boolean hasFocus) {
+                    if (!hasFocus) return;
+                    page.getViewTreeObserver().removeOnWindowFocusChangeListener(this);
+                    page.post(() -> openKeys(page));
+                }
+            });
+        });
+        call.resolve();
+    }
+
+    private void openKeys(WebView page) {
+        page.requestFocus();
+        WindowCompat.getInsetsController(getActivity().getWindow(), page).show(WindowInsetsCompat.Type.ime());
+    }
+
     @ActivityCallback
     private void scanned(PluginCall call, ActivityResult result) {
         if (call == null) return;
         Intent answer = result.getData() == null ? new Intent() : result.getData();
+        if (answer.getBooleanExtra(ScanActivity.WANTS_TO_TYPE, false)) {
+            call.resolve(new JSObject().put("wantsToType", true));
+            return;
+        }
         String code = answer.getStringExtra(ScanActivity.CODE);
         if (code == null) {
             refuse(call, answer);

@@ -4,9 +4,17 @@ import { DONE_MS } from './AddDot.const'
 
 export type Add = () => void | boolean | Promise<boolean | void>
 
+interface AddDotProps {
+  onAdd: Add
+  label: string
+  /** it is in already, and the check stays */
+  isIn?: boolean | undefined
+}
+
 // The plus turns into a check as the finger lifts, not once it is saved; it turns back when that fails.
-export function AddDot({ onAdd, label }: { onAdd: Add; label: string }): ReactElement {
-  const [isDone, setIsDone] = useState(false)
+export function AddDot({ onAdd, label, isIn }: AddDotProps): ReactElement {
+  const [wasAdded, setIsDone] = useState(false)
+  const isDone = isIn ?? wasAdded
   const timer = useRef<number | undefined>(undefined)
   const isBusy = useRef(false)
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -27,6 +35,7 @@ export function AddDot({ onAdd, label }: { onAdd: Add; label: string }): ReactEl
       type="button"
       className={isDone ? 'frow-add done' : 'frow-add'}
       aria-label={label}
+      aria-pressed={isIn}
       onClick={() => void press()}
     >
       <span>

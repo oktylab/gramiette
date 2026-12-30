@@ -34,10 +34,10 @@ describe('bootScript', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('sets theme, accent, text size and motion as this device remembers them', ({ boot, looksOf }) => {
-    const stored = { 'app-theme': 'dark', 'app-accent': 'orchid', 'app-display': '{"motion":"less","text":"smallest"}' }
+    const stored = { 'app-theme': 'dark', 'app-accent': 'ink', 'app-display': '{"motion":"less","text":"smallest"}' }
     expect(looksOf(boot(stored))).toEqual({
       'data-theme': 'dark',
-      'data-accent': 'orchid',
+      'data-accent': 'ink',
       'font-size': '82%',
       '--text-k': '0.82',
       classes: ['reduce-motion'],
@@ -48,12 +48,12 @@ describe('bootScript', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for<[string, Record<string, string>]>([
     ['nothing', {}],
-    ['what is the default', { 'app-theme': 'system', 'app-accent': 'ink', 'app-display': '{"motion":"system"}' }],
+    ['what is the default', { 'app-theme': 'system', 'app-accent': 'yellow', 'app-display': '{"motion":"system"}' }],
     ['what no version wrote', { 'app-theme': 'sepia', 'app-accent': 'x" onload="y', 'app-display': '{"text":"tiny"}' }],
     ['what is broken', { 'app-display': '{"text":"lar' }],
     ['null', { 'app-display': 'null' }],
   ])('changes nothing for a device that remembers %s', ([, stored], { boot, looksOf }) => {
-    expect(looksOf(boot(stored))).toEqual({ classes: [] })
+    expect(looksOf(boot(stored))).toEqual({ 'data-theme': 'dark', classes: [] })
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

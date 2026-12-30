@@ -1,5 +1,6 @@
 import { type ReactElement, useState } from 'react'
 import { Row, Section } from '@/components/ui'
+import { accentId } from '@/config/accent'
 import { isLocale, LOCALE_NAMES } from '@/i18n/locales'
 import { useApp } from '@/page/app/useApp'
 import { relDay } from '@/page/format/days'
@@ -13,6 +14,13 @@ export function AppRows(): ReactElement {
   const reminders = remindersOn(user.settings)
   return (
     <Section>
+      <Row
+        icon="sun"
+        title={t('you.look')}
+        value={t(`you.accent.${accentId(user.settings.accent)}`)}
+        chevron
+        href="/settings/look"
+      />
       <Row
         icon="gear"
         title={t('you.general')}
@@ -35,7 +43,6 @@ export function AppRows(): ReactElement {
         href="/settings/notifications"
       />
       <Row icon="magnifier" title={t('you.food')} chevron href="/settings/food" />
-      <Row icon="run" title={t('you.activity')} chevron href="/settings/activity" />
       <Row
         icon="database"
         title={t('you.data')}

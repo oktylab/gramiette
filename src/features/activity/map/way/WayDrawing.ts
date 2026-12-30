@@ -1,13 +1,15 @@
 import { type Map as Canvas, MercatorCoordinate } from 'maplibre-gl'
 import { MAP_INK, SURE_M } from '@/config/map'
+import type { MapFine } from '@/config/mapFine'
 import type { Track } from '@/domain/activity'
 import { reducedMotion } from '@/page/app/look/LessMotion'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import type { Place } from '@/rules/activity/distance'
-import { drawBeam, drawDot, drawDoubt } from './dot'
+import { drawArrow, drawDot, drawDoubt } from './dot'
 import { Glide } from './Glide'
-import type { MapTheme } from '@/features/activity/map/mapStyle'
-import { blink, drawEnd, stroke, WAY } from './strokes'
+import type { MapTheme } from '@/features/activity/map/style/mapStyle'
+import { drawHaze } from './haze'
+import { blink, drawEnd, stroke, wayOf } from './strokes'
 import { type Stretch, thinned, type WayLine, wayLines } from './wayLines'
 
 // What is recorded and may still be wrong, because the phone is only just finding out where it is.
@@ -19,6 +21,9 @@ export interface Unsure {
 
 export interface Drawn {
   theme: MapTheme
+  /** hills and houses stand up, and the map leans */
+  is3d: boolean
+  fine: MapFine
   track: Pick<Track, 'lat' | 'lon' | 'after'> | null
   /** the part in full ink; the rest is quiet. Without one all of it is ink */
   marked: Stretch | null
@@ -111,8 +116,10 @@ export class WayDrawing {
   private draw(): void {
     const pen = this.freshSheet()
     if (!pen) return
-    const { theme, at, isLive } = this.drawn
+    const { theme, at, isLive, is3d, fine } = this.drawn
     const ink = MAP_INK[theme]
+    const way = wayOf(fine)
+    if (is3d && fine.haze) drawHaze(pen, this.map, ink.ground, fine.haze / 100)
     pen.lineCap = 'round'
     pen.lineJoin = 'round'
     const isBefore = this.beforeTheEye()
@@ -122,33 +129,41 @@ export class WayDrawing {
     }))
     for (const [i, { gaps, whole }] of this.paths.entries()) {
       const color = i ? ink.way : ink.wayQuiet
-      stroke(pen, whole, { color: ink.halo, width: WAY.halo })
-      stroke(pen, whole, { color, width: WAY.width })
-      stroke(pen, gaps, { color, width: WAY.gap, dash: WAY.dash })
+      stroke(pen, whole, { color: ink.halo, width: way.halo, alpha: way.haloAlpha })
+      stroke(pen, whole, { color, width: way.width })
+      stroke(pen, gaps, { color, width: way.gap, dash: way.dash })
     }
-    if (at && !isLive && isBefore(at)) drawDot(pen, this.map.project([at.lon, at.lat]), ink, 1)
+    if (at && !isLive && isBefore(at))
+      drawDot(pen, this.map.project([at.lon, at.lat]), ink, { strength: 1, size: fine.markerSize / 100 })
     if (isLive) this.drawHere(pen, isBefore)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The dot of the phone. While it is not sure, it and the way to it blink softly inside the circle it may be in.
+  // Where the phone is and which way it points. While it is not sure, it and the way to it blink softly inside the
+  // circle it may be in.
   private drawHere(pen: CanvasRenderingContext2D, isBefore: (place: Place) => boolean): void {
-    const { theme, unsure } = this.drawn
+    const { theme, unsure, fine } = this.drawn
+    const size = fine.markerSize / 100
     const { place, heading, isGliding } = this.glide.now()
-    const { acc } = whereabouts.now()
-    if (!place || !isBefore(place)) return
+    const { acc, isOff } = whereabouts.now()
+    // the place from before says nothing about now
+    if (!place || isOff || !isBefore(place)) return
     const ink = MAP_INK[theme]
     const at = this.map.project([place.lon, place.lat])
     const isSure = isSureOf(acc, unsure)
     const strength = isSure ? 1 : blink()
-    if (!isSure && acc !== null) drawDoubt(pen, at, ink, acc / this.metresPerPx(place))
+    if (!isSure && acc !== null)
+      drawDoubt(pen, at, ink, { radius: acc / this.metresPerPx(place), alpha: fine.doubt / 100 })
     if (unsure) {
       const end = this.pathOf([{ isGap: false, places: [...unsure.places, place] }], false, isBefore)
-      drawEnd(pen, end, ink, unsure.isSettling ? strength * 0.7 : 1)
+      drawEnd(pen, end, { ink, way: wayOf(fine), strength: unsure.isSettling ? strength * 0.7 : 1 })
     }
-    if (heading !== null) drawBeam(pen, at, ink, { turn: heading - this.map.getBearing(), lean: this.map.getPitch() })
-    drawDot(pen, at, ink, strength)
+    if (heading === null) drawDot(pen, at, ink, { strength, size })
+    else {
+      const turned = { turn: heading - this.map.getBearing(), lean: this.map.getPitch() }
+      drawArrow(pen, at, ink, { ...turned, strength, size })
+    }
     if (isGliding || (!isSure && !reducedMotion())) this.next()
   }
 

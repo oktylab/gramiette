@@ -6,7 +6,7 @@ import { useApp } from '@/page/app/useApp'
 import { dayName } from '@/page/format/dayName'
 import { localISO } from '@/page/format/days'
 import { MonthDay } from './MonthDay'
-import { monthCells } from './months'
+import { monthCells } from '@/page/format/months'
 
 interface MonthGridProps {
   /** any day of it */

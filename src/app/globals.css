@@ -10,6 +10,8 @@
 @import '../features/setup/setup.css';
 @import '../features/today/today.css';
 @import '../features/you/you.css';
+@import './styles/colours.css';
+@import '../features/you/look/look.css';
 @import './styles/wiki.css';
 @import './styles/pageTurn.css';
 @import './styles/surfaces.css';
@@ -37,60 +39,14 @@
 }
 
 /* ---------------------------------------------------------------- tokens -- */
+/* the colours are in styles/colours.css */
 :root {
-  /* dark */
-  --bg: #000000;
-  --bg-el: #111112;
-  --surface: #131314;
-  --surface-2: #1e1e20;
-  --surface-3: #2b2b2e;
-  /* what floats over all else: solid, lighter than whatever may lie under it, a shadow and no line around it */
-  --surface-raised: #27272a;
-  --label: #f4f4f5;
-  --label-2: #a1a1a8;
-  --label-3: #84848c;
-  --label-4: #3a3a3f;
-  --label-dim: #a1a1a8;
-  --sep: rgba(255, 255, 255, 0.09);
-  --sep-op: rgba(255, 255, 255, 0.09);
-  --glass: rgba(28, 28, 30, 0.88);
-  --shade: rgba(0, 0, 0, 0.55);
-  --shade-deep: rgba(0, 0, 0, 0.7);
-  --shadow-up: 0 -6px 40px rgba(0, 0, 0, 0.7);
-  --shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
-  --btn: #1e1e20;
-  /* a sheet, what lies on it, and the pill that slides between some to choose from */
-  --sheet: var(--bg-el);
-  --sheet-up: #161618;
-  --on-sheet: var(--surface-2);
-  --thumb: var(--surface-3);
-  --thumb-shadow: none;
-  /* a small sign on the corner of a picture */
-  --sign: var(--label-4);
-  /* accent: ink unless the person picked one (config/accent.ts) */
-  --acc: #f4f4f5;
-  --acc-2: #d2d2d6;
-  --on-acc: #0b0b0c;
-  --acc-ink: #f4f4f5;
-  /* the only three colours that mean something: one family, equally quiet */
-  --protein: #c96a5a;
-  --carbs: #ecca8c;
-  --fat: #7fa6dc;
-  /* deleting, erasing, a failure, an allergen: with a word or an icon, never in a chart */
-  --red-t: #ff8278;
-  --on-red: #0b0b0c;
-  color-scheme: dark;
-
-  /* what a press lays over a thing; over one filled with ink, the other way round */
-  --ink: rgba(244, 244, 245, 0.11);
-  --ink-on: rgba(11, 11, 12, 0.14);
-
   --r-sm: 10px;
-  --r: 14px;
+  --r: 16px;
   --r-xl: 28px;
   --r-card: 20px;
-  --gap: 10px;
-  --gap-sec: 28px;
+  --gap: 34px;
+  --gap-sec: 38px;
   --pad: 20px;
 
   /* one motion: things move on `ease`; `spring` is for a thumb, a pill or a check mark */
@@ -106,7 +62,7 @@
   --sab: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
   --sal: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
   --sar: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
-  --bar-h: 62px;
+  --bar-h: 60px;
   /* what the floating bar covers at the bottom and, on wide screens, at the side */
   --bar-space: calc(var(--bar-h) + 12px + var(--sab) + var(--going, 0px));
   /* the pill of an activity that goes on, above the bar */
@@ -114,141 +70,6 @@
   --rail-space: 0px;
   --z-above-search: 7;
 }
-:root[data-theme='light'] {
-  --bg: #f4f4f5;
-  --bg-el: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #efeff1;
-  --surface-3: #e2e2e5;
-  --surface-raised: #ffffff;
-  --ink: rgba(15, 15, 16, 0.1);
-  --ink-on: rgba(255, 255, 255, 0.14);
-  --label: #0f0f10;
-  --label-2: #5c5c64;
-  --label-3: #6c6c74;
-  --label-4: #cbcbd0;
-  --label-dim: #5c5c64;
-  --sep: rgba(0, 0, 0, 0.08);
-  --sep-op: rgba(0, 0, 0, 0.08);
-  --glass: rgba(255, 255, 255, 0.9);
-  --shade: rgba(0, 0, 0, 0.32);
-  --shade-deep: rgba(0, 0, 0, 0.36);
-  --shadow-up: 0 -6px 36px rgba(0, 0, 0, 0.2);
-  --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-  --btn: #e4e4e7;
-  --sheet: var(--bg);
-  --sheet-up: var(--bg);
-  --on-sheet: var(--surface);
-  --thumb: var(--bg-el);
-  --thumb-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-  --sign: var(--surface-raised);
-  --track-day: var(--surface-3);
-  --acc: #0f0f10;
-  --acc-2: #34343a;
-  --on-acc: #ffffff;
-  --acc-ink: #0f0f10;
-  --protein: #8f3a2f;
-  --carbs: #a87d2c;
-  --fat: #4a73b5;
-  --red-t: #b92c23;
-  --on-red: #ffffff;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']):not([data-theme='light']) {
-    --bg: #f4f4f5;
-    --bg-el: #ffffff;
-    --surface: #ffffff;
-    --surface-2: #efeff1;
-    --surface-3: #e2e2e5;
-    --surface-raised: #ffffff;
-    --ink: rgba(15, 15, 16, 0.1);
-    --ink-on: rgba(255, 255, 255, 0.14);
-    --label: #0f0f10;
-    --label-2: #5c5c64;
-    --label-3: #6c6c74;
-    --label-4: #cbcbd0;
-    --label-dim: #5c5c64;
-    --sep: rgba(0, 0, 0, 0.08);
-    --sep-op: rgba(0, 0, 0, 0.08);
-    --glass: rgba(255, 255, 255, 0.9);
-    --shade: rgba(0, 0, 0, 0.32);
-    --shade-deep: rgba(0, 0, 0, 0.36);
-    --shadow-up: 0 -6px 36px rgba(0, 0, 0, 0.2);
-    --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-    --btn: #e4e4e7;
-    --sheet: var(--bg);
-    --sheet-up: var(--bg);
-    --on-sheet: var(--surface);
-    --thumb: var(--bg-el);
-    --thumb-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-    --sign: var(--surface-raised);
-    --track-day: var(--surface-3);
-    --acc: #0f0f10;
-    --acc-2: #34343a;
-    --on-acc: #ffffff;
-    --acc-ink: #0f0f10;
-    --protein: #8f3a2f;
-    --carbs: #a87d2c;
-    --fat: #4a73b5;
-    --red-t: #b92c23;
-    --on-red: #ffffff;
-    color-scheme: light;
-  }
-}
-@media (prefers-contrast: more) {
-  :root {
-    --label-2: #cfcfd4;
-    --label-3: #a1a1a8;
-    --sep: rgba(255, 255, 255, 0.28);
-  }
-  :root[data-theme='light'] {
-    --label-2: #3c3c42;
-    --label-3: #4c4c54;
-    --sep: rgba(0, 0, 0, 0.3);
-  }
-}
-
-/* accents:start (generated from src/config/accent.ts accentCss(); tests/config/accent.test.ts keeps them in step) */
-:root[data-accent='iris'] {
-  --acc: #bebdf7;
-  --acc-2: #a5a4e0;
-  --on-acc: #0b0b0c;
-  --acc-ink: #cbcaf9;
-}
-:root[data-accent='orchid'] {
-  --acc: #eb9dbb;
-  --acc-2: #d088a5;
-  --on-acc: #0b0b0c;
-  --acc-ink: #f0b3ca;
-}
-:root[data-theme='light'][data-accent='iris'] {
-  --acc: #48408b;
-  --acc-2: #393272;
-  --on-acc: #ffffff;
-  --acc-ink: #48408b;
-}
-:root[data-theme='light'][data-accent='orchid'] {
-  --acc: #7c3b77;
-  --acc-2: #632e5f;
-  --on-acc: #ffffff;
-  --acc-ink: #7c3b77;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']):not([data-theme='light'])[data-accent='iris'] {
-    --acc: #48408b;
-    --acc-2: #393272;
-    --on-acc: #ffffff;
-    --acc-ink: #48408b;
-  }
-  :root:not([data-theme='dark']):not([data-theme='light'])[data-accent='orchid'] {
-    --acc: #7c3b77;
-    --acc-2: #632e5f;
-    --on-acc: #ffffff;
-    --acc-ink: #7c3b77;
-  }
-}
-/* accents:end */
 
 /* only what the pages use as a class, like text-label-2 */
 @theme inline {
@@ -320,8 +141,12 @@ body {
 :focus {
   outline: none;
 }
+/* a page or a sheet that opens takes the focus, which is no place to point at */
+:where([tabindex='-1']):focus-visible {
+  outline: none;
+}
 /* a field has a ring of its own */
-:focus-visible:where(:not(.field)) {
+:focus-visible:where(:not([tabindex='-1'], .field *, .val, .numf *, .fsearch-f *)) {
   border-radius: 8px;
   outline: 2px solid var(--label);
   outline-offset: 2px;
@@ -397,13 +222,13 @@ body {
     background-color var(--fast),
     color var(--fast) !important;
 }
-:is(.btn, .chip)[data-pressed='ink'] {
+:is(.btn, .chip, .val)[data-pressed='ink'] {
   scale: 0.97;
 }
-:is(.iconbtn, .add-dot, .scan-b, .amt > button, .stp > button)[data-pressed='ink'] {
+:is(.iconbtn, .add-dot, .scan-b, .amt-n > button, .stp > button, .when-g > button)[data-pressed='ink'] {
   scale: 0.94;
 }
-:is(.btn.primary, .btn.danger, .iconbtn.primary, .chip.on, .add-dot) {
+:is(.btn.primary, .btn.danger, .iconbtn.primary, .chip.on, .add-dot, .when-g > [aria-pressed='true']) {
   --ink: var(--ink-on);
 }
 
@@ -460,6 +285,7 @@ body {
 }
 /* a task has no bar and typing sends it away, so nothing is kept free for one */
 .page[data-task],
+.page:has(.form-foot),
 :root:has(#bar.away) {
   --bar-space: var(--sab);
 }
@@ -500,7 +326,7 @@ body {
     max-width: 1080px;
   }
   .cols {
-    --between: 16px;
+    --between: 40px;
     --split: minmax(0, 1.5fr) minmax(0, 1fr);
   }
   .cols.even {
@@ -509,8 +335,8 @@ body {
 }
 /* on a wide screen a control stays as wide as a hand expects, whatever room there is */
 @media (min-width: 840px) {
-  .page-in > .btn:not(.sm, .xs),
-  .page-in > form > .btn:not(.sm, .xs) {
+  .page-in > .btn:not(.sm),
+  .page-in > form > .btn:not(.sm) {
     display: flex;
     margin-inline: auto;
     max-width: 380px;
@@ -528,12 +354,14 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  /* the buttons stand in the line of the title, also when there is a line under it */
+  align-items: flex-start;
   gap: 12px;
   min-height: 48px;
   margin: 6px 0 18px;
 }
 .hdr.in {
+  align-items: center;
   gap: 8px;
 }
 .hdr > .hdr-m {
@@ -547,20 +375,24 @@ body {
   gap: 8px;
   margin-inline-start: auto;
 }
+/* the picture of a bare button, not its box, stands at the edge of the page */
 .hdr.in .hdr-back {
   background: none;
-  margin-inline-start: -8px;
+  margin-inline-start: -14px;
+}
+.hdr-r > .iconbtn.bare:last-child {
+  margin-inline-end: -12px;
 }
 .hdr h1 {
   /* large text on a narrow phone: a long word still stands on one line */
-  font-size: min(1.875rem, 13vw);
-  font-weight: 650;
+  font-size: min(2.125rem, 13vw);
+  font-weight: 750;
   line-height: 1.12;
   letter-spacing: -0.032em;
 }
 .hdr.in h1 {
-  font-size: 1.25rem;
-  font-weight: 620;
+  font-size: 1.375rem;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -574,7 +406,7 @@ body {
 }
 
 /* ---------------------------------------------------------------- search --
-   The one search box: a pill with a glass, everywhere. */
+   The one search box, everywhere: a field with a glass in the place of its name. */
 .fsearch {
   position: sticky;
   z-index: 6;
@@ -612,14 +444,19 @@ body {
   font-size: 1.25rem;
   pointer-events: none;
 }
-.fsearch-f .field {
-  min-height: 48px;
-  padding-block: 0;
+.fsearch-f input {
+  width: 100%;
+  height: var(--size-m);
   padding-inline: calc(26px + 1.25rem) 44px;
-  border-radius: 99px;
+  border: 0;
+  border-radius: var(--r);
+  outline: none;
+  background: var(--soft);
+  font-size: 1rem;
+  font-weight: 550;
 }
-.sheet .fsearch-f .field {
-  background: var(--low);
+.fsearch-f input:focus {
+  box-shadow: inset 0 0 0 2px var(--label);
 }
 .fsearch-f input::-webkit-search-cancel-button {
   display: none;
@@ -632,8 +469,8 @@ body {
   color: var(--label-2);
 }
 .fsearch-b {
-  width: 48px;
-  height: 48px;
+  width: var(--size-m);
+  height: var(--size-m);
 }
 /* how many filters are on */
 .fsearch-n {
@@ -672,19 +509,25 @@ body {
 .num {
   font-variant-numeric: tabular-nums;
 }
+/* what cuts a long text would cut the edge of its last letter too */
+.truncate,
+.lrow-v {
+  margin-inline-end: -0.08em;
+  padding-inline-end: 0.08em;
+}
 .big,
 .fig {
-  font-weight: 600;
+  font-weight: 700;
 }
 .big {
   font-size: clamp(2.5rem, 12vw, 3.25rem);
   font-variant-numeric: proportional-nums;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
   line-height: 1;
 }
 .fig {
   font-size: 1.5rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
 }
 :is(.big, .fig) small {
@@ -701,7 +544,7 @@ body {
   position: relative;
   height: var(--thick, 6px);
   border-radius: 99px;
-  background: var(--surface-3);
+  background: var(--track, var(--surface-3));
 }
 .bar.thin {
   --thick: 3px;
@@ -714,7 +557,7 @@ body {
   width: 100%;
   height: 100%;
   border-radius: 99px;
-  background: var(--fill, var(--label));
+  background: var(--fill, var(--acc-line));
   transform: translateX(calc((var(--v, 0) - 1) * 100%));
   transition: transform var(--slow) var(--ease);
 }
@@ -724,7 +567,7 @@ body {
   inset-block: 0;
   width: 2px;
   margin-inline-start: -1px;
-  background: var(--card, var(--surface));
+  background: var(--card, var(--bg));
 }
 .sheet .bar > b {
   --card: var(--surface-2);
@@ -738,9 +581,13 @@ body {
   color: var(--label-2);
 }
 .empty > .icn {
-  margin: 0 auto 14px;
-  color: var(--label-3);
-  font-size: 2rem;
+  box-sizing: content-box;
+  margin: 0 auto 16px;
+  padding: 18px;
+  border-radius: var(--r-card);
+  background: var(--soft);
+  color: var(--label-2);
+  font-size: 1.75rem;
 }
 .empty b {
   display: block;
@@ -750,7 +597,7 @@ body {
   color: var(--label);
 }
 .empty .btn {
-  min-height: 48px;
+  min-height: var(--size-m);
   width: auto;
   padding-inline: 24px;
 }

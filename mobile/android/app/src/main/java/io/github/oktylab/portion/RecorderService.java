@@ -22,7 +22,7 @@ import java.util.Locale;
 
 /**
  * Records a route with the screen off and the page asleep, from the tap on Start until the end of the activity.
- * As long as it runs, Android shows its notice, with the distance, the time and Pause.
+ * As long as it runs, Android shows its notice, with the distance, since when, and Pause.
  *
  * It is not started again by Android after the phone has ended it: without the app on the screen it would not be
  * given the location. The page finds the activity paused then, with every place that was written.
@@ -45,15 +45,12 @@ public class RecorderService extends Service {
     private RouteLog log;
     private RouteMeter meter;
     private RoutePlaces places;
-    private RouteVoice voice;
     private PowerManager.WakeLock awake;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private double seconds;
     /** 0 while it is paused */
     private long goingSince;
     private boolean isBreak;
-    private int unitsSaid;
-    private int partSaid;
 
     /** Only while the app is on the screen, or Android refuses it. */
     static void start(Context context, RouteRun run) {
@@ -110,8 +107,6 @@ public class RecorderService extends Service {
                 log = RouteLog.open(this, run.id);
                 meter = new RouteMeter(run.rules);
                 for (String line : log.lines()) measure(line);
-                unitsSaid = units();
-                partSaid = 0;
             }
         } catch (IOException | RuntimeException e) {
             // the permission was taken back or the phone is full: the page counts the time alone
@@ -160,7 +155,6 @@ public class RecorderService extends Service {
             handler.removeCallbacks(tick);
             if (awake != null && awake.isHeld()) awake.release();
         }
-        if (voice != null) voice.end();
         if (running == this) running = null;
         super.onDestroy();
     }
@@ -212,40 +206,9 @@ public class RecorderService extends Service {
         @Override
         public void run() {
             handler.postDelayed(this, SECOND_MS);
-            sayDistance();
-            sayPart();
             show();
         }
     };
-
-    private void sayDistance() {
-        int units = units();
-        if (units <= unitsSaid) return;
-        unitsSaid = units;
-        say((units == 1 ? run.sayFirst : run.say).replace("{n}", String.valueOf(units)).replace("{min}", String.valueOf(Math.round(clock() / 60))));
-    }
-
-    /** The parts take turns from the start on, the fast one first. */
-    private void sayPart() {
-        if (!run.hasIntervals()) return;
-        int both = run.fast + run.slow;
-        int gone = (int) clock();
-        boolean isFast = gone % both < run.fast;
-        int part = (gone / both) * 2 + (isFast ? 1 : 2);
-        if (part == partSaid) return;
-        partSaid = part;
-        say(isFast ? run.sayFast : run.saySlow);
-    }
-
-    private void say(String words) {
-        if (words.isEmpty()) return;
-        if (voice == null) voice = new RouteVoice(this, run.language);
-        voice.say(words);
-    }
-
-    private int units() {
-        return (int) (meter.metres() / run.unitM);
-    }
 
     private double clock() {
         return goingSince == 0 ? seconds : seconds + (System.currentTimeMillis() - goingSince) / 1000.0;
@@ -284,9 +247,8 @@ public class RecorderService extends Service {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOnlyAlertOnce(true)
             .setOngoing(true)
-            .setShowWhen(isGoing)
-            .setUsesChronometer(isGoing)
-            .setWhen(System.currentTimeMillis() - (long) (clock() * 1000))
+            .setShowWhen(true)
+            .setWhen(run.startedAt)
             .addAction(0, isGoing ? run.pause : run.resume, order(isGoing ? PAUSE : RESUME));
         return notice.build();
     }

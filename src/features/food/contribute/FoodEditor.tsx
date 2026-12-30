@@ -66,11 +66,11 @@ export function FoodEditor({ first, purpose, onMade }: FoodEditorProps): ReactEl
           focusNext(event.currentTarget, event.target)
         }}
       >
-        <div className="col">
+        <div className="col form-col">
           <NameFields draft={draft} onChange={change} />
           <NutrientFields draft={draft} onChange={change} />
         </div>
-        <div className="col">
+        <div className="col form-col">
           <ExtraFields draft={draft} onChange={change} />
         </div>
         <FormFoot>

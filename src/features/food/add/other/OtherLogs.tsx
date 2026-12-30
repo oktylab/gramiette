@@ -5,7 +5,6 @@ import { useWeights } from '@/components/body/useWeights'
 import { weightBefore } from '@/components/body/weightBefore'
 import { WeighSheet } from '@/components/body/WeighSheet'
 import { Icon } from '@/components/ui'
-import { AddActivitySheet } from '@/features/activity'
 import { DrinkSheet } from '@/features/food/drinks/DrinkSheet'
 import { addFood } from '@/page/app/add/addFood'
 import { useApp } from '@/page/app/useApp'
@@ -37,7 +36,6 @@ export function OtherLogs({ date }: { date: string }): ReactElement {
       {open === 'weight' && (
         <WeighSheet lastKg={weightBefore(weights, date)} day={date} onClose={close} onSaved={show} />
       )}
-      {open === 'activity' && <AddActivitySheet date={date} onClose={close} onAdded={show} />}
     </div>
   )
 }

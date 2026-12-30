@@ -1,15 +1,15 @@
 import { SLOPES } from '@/config/activity'
-import { ACTIVITY_ENERGY, MET, MET_BY_SPEED } from '@/config/energy/activity'
-import type { ActivityDetail, ActivityKind } from '@/domain/activity'
+import { ACTIVITY_ENERGY, RIDING_MET } from '@/config/energy/activity'
+import type { ActivityKind } from '@/domain/activity'
 import { sum } from '@/domain/numbers'
-import { millSlopes } from './mill'
 
-export interface Done {
+export interface Gone {
   kind: ActivityKind
+  /** on the move */
   seconds: number
-  distanceM: number | null
+  distanceM: number
   climbM: number | null
-  detail: ActivityDetail
+  bySlope: number[]
 }
 
 const HOUR = 3600
@@ -17,22 +17,14 @@ const GRAVITY = 9.81
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the activity took above rest, in kcal: what the body burns anyway in that time is in the resting burn already.
-export function activityKcal(done: Done, weightKg: number): number {
-  const { kind, detail } = done
-  if (detail.way === 'route' && detail.bySlope.length && (kind === 'walk' || kind === 'hike' || kind === 'run')) {
+// What a way took above rest, in kcal: what the body burns anyway in that time is in the resting burn already.
+export function activityKcal(gone: Gone, weightKg: number): number {
+  const { kind, seconds, bySlope } = gone
+  if (kind !== 'cycle') {
     const equation = kind === 'run' ? ACTIVITY_ENERGY.running : ACTIVITY_ENERGY.walking
-    return overSlopes(detail.bySlope, equation) * weightKg
+    return overSlopes(bySlope, equation) * weightKg
   }
-  if (detail.way === 'mill') {
-    const { walked, run } = millSlopes(detail.legs, done.seconds)
-    const joule = [...walked.map(costOf(ACTIVITY_ENERGY.walking)), ...run.map(costOf(ACTIVITY_ENERGY.running))]
-    return (sum(joule) / ACTIVITY_ENERGY.joulePerKcal) * weightKg
-  }
-  // resting between two rounds is rest
-  const seconds = detail.way === 'rounds' && detail.rounds.length ? sum(detail.rounds) : done.seconds
-  const above = Math.max(0, metOf(done) - 1)
-  return above * weightKg * (seconds / HOUR) + pedalledUp(done, weightKg)
+  return (ridingMet(gone) - 1) * weightKg * (seconds / HOUR) + pedalledUp(gone, weightKg)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -44,24 +36,17 @@ function overSlopes(bySlope: number[], equation: number[]): number {
   return sum(joule) / ACTIVITY_ENERGY.joulePerKcal
 }
 
-const costOf =
-  (equation: number[]) =>
-  ({ metres, slope }: { metres: number; slope: number }): number =>
-    metres * costAt(slope, equation)
-
 const costAt = (slope: number, equation: number[]): number =>
   equation.reduce((cost, factor) => cost * slope + factor, 0)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function metOf({ kind, seconds, distanceM }: Done): number {
-  const speeds = MET_BY_SPEED[kind]
-  const [slowest] = speeds ?? []
-  if (!speeds || !slowest || !distanceM || !seconds) return MET[kind]
-  const kmh = (distanceM / seconds) * 3.6
-  let [before, met] = slowest
-  for (const [speed, next] of speeds) {
-    if (kmh < speed) return speed === before ? met : met + ((kmh - before) / (speed - before)) * (next - met)
+function ridingMet({ seconds, distanceM }: Gone): number {
+  const kmh = seconds ? (distanceM / seconds) * 3.6 : 0
+  // slower than the slowest that was measured takes as much as that
+  let [before, met] = [0, RIDING_MET[0]?.[1] ?? 1]
+  for (const [speed, next] of RIDING_MET) {
+    if (kmh < speed) return met + ((kmh - before) / (speed - before)) * (next - met)
     ;[before, met] = [speed, next]
   }
   return met
@@ -70,8 +55,8 @@ function metOf({ kind, seconds, distanceM }: Done): number {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // The figures by speed are for the level. What comes back downhill is lost to the brakes and the wind.
-function pedalledUp({ kind, climbM }: Done, weightKg: number): number {
-  if (kind !== 'cycle' || !climbM) return 0
+function pedalledUp({ climbM }: Gone, weightKg: number): number {
+  if (!climbM) return 0
   const { bicycleKg, joulePerKcal, pedalling } = ACTIVITY_ENERGY
   return ((weightKg + bicycleKg) * GRAVITY * climbM) / joulePerKcal / pedalling
 }

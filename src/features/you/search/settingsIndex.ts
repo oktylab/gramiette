@@ -65,17 +65,14 @@ export const SETTINGS_INDEX: FoundSetting[] = [
     ['weigh', 'you.remind.weigh', 'scale weight balance poids'],
     ['water', 'you.remind.water', 'drink hydration boire'],
   ]),
-  ...pageWith('activity', 'activity gps location walk run route map activité position marche course trajet carte', [
-    ['speaks', 'you.activity.speaks', 'voice speak audio voix parler'],
-    ['screen', 'you.activity.screen', 'awake sleep veille'],
-    ['intervals', 'you.activity.intervals', 'interval training fractionné'],
-  ]),
   { href: '/library', key: 'you.library', also: 'library recipes products mine bibliothèque produits' },
-  ...pageWith('general', 'appearance design style look apparence affichage', [
+  ...pageWith('look', 'design style display affichage', [
     ['theme', 'you.theme', 'dark mode light night mode sombre clair nuit'],
     ['accent', 'you.accent', 'colour color couleur'],
     ['text', 'you.text', 'font bigger letters police grandes lettres'],
     ['motion', 'you.motion', 'animation reduce réduire'],
+  ]),
+  ...pageWith('general', 'preferences préférences', [
     ['showCalories', 'you.showCalories', 'hide numbers kcal masquer cacher chiffres'],
     ['language', 'you.language', 'english français anglais'],
     ['units', 'you.units', 'metric imperial kg lb cm inch pounds métrique impérial livres'],

@@ -25,7 +25,7 @@ export function ItemRow({ item, items, marked, protein, ...row }: ItemRowProps):
   return (
     <FoodRow
       name={name}
-      icon={item.kind === 'food' ? item.food.icon : foodIcon(name)}
+      icon={item.kind === 'food' ? item.food.icon : (item.recipe.icon ?? foodIcon(name))}
       pic={item.kind === 'food' ? item.food.imageUrl : null}
       sub={
         <>
