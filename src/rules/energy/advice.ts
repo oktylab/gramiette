@@ -73,8 +73,16 @@ function verdictOf(now: Situation, plan: EnergyPlan): Verdict {
   if (hidesInWater(now, plan)) return 'water'
   // small, or smaller than the doubt can carry
   if (Math.abs(difference) < Math.max(cfg.smallestStep, 0.5 * model.burnSd)) return 'onTrack'
+  if (goesAsPlanned(now, plan) && Math.abs(difference) < 2 * cfg.smallestStep) return 'onTrack'
   if (isSettling(now, difference)) return 'settling'
   return difference < 0 ? 'eatLess' : 'eatMore'
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The scale moves as the plan wants it to, so a small change of the food would only follow the noise.
+function goesAsPlanned({ model, cfg }: Situation, plan: EnergyPlan): boolean {
+  return model.trendKgPerWeek !== null && Math.abs(model.trendKgPerWeek - plan.kgPerWeek) <= cfg.asPlanned
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

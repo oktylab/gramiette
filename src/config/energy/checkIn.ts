@@ -9,6 +9,8 @@ export const CHECK_IN = {
   needWeighIns: 4,
   /** kcal a day, a smaller change is not proposed; ours */
   smallestStep: 60,
+  /** kg a week either way that still count as planned, a scale says it no finer; ours */
+  asPlanned: 0.1,
   /** kcal a day of error that is taken to matter, more = changes come faster; ours */
   boldness: 300,
 }

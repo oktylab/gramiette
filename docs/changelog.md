@@ -15,6 +15,7 @@
   map then comes close to the route by itself.
 - The pause from a diet is gone, with its page and its questions. One that still runs ends with the update, and your target
   of before counts again.
+- A check-in no longer asks for a small change of your target while your weight moves as planned.
 
 ## 2.0.1
 

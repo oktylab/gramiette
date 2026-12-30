@@ -1,3 +1,4 @@
+import { CHECK_IN } from '@/config/energy/checkIn'
 import { energyConfig } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
 import type { Verdict } from '@/domain/energy'
@@ -8,7 +9,6 @@ import { isAnsweredToday } from './data/checkInDays'
 
 // kg a week
 const HOLDS = 0.05
-const AS_PLANNED = 0.1
 
 // They ask for something that is already answered after a check-in, or say that it is too early for the next one.
 const ANSWERED: readonly Verdict[] = ['eatLess', 'eatMore', 'tooFast', 'settling']
@@ -65,7 +65,7 @@ function changeReason({ trendKgPerWeek, wanted }: ReadyEnergy['rate'], t: T, fmt
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function onTrackReason({ rate }: ReadyEnergy, now: string, t: T, fmt: Fmt): string {
   const off = Math.abs((rate.trendKgPerWeek ?? 0) - rate.wanted)
-  const key = off <= AS_PLANNED ? 'progress.verdict.onTrack.why' : 'progress.verdict.near.why'
+  const key = off <= CHECK_IN.asPlanned ? 'progress.verdict.onTrack.why' : 'progress.verdict.near.why'
   return t(key, { rate: now, plan: pacePlanned(rate.wanted, t, fmt) })
 }
 
