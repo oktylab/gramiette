@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import type { Area } from '@/page/map/offline/area'
 import { nameOfArea } from '@/page/map/offline/nameOfArea'
 
-// What a place is called. Empty until it is known, without a network, and when nobody asks.
-export function useAreaName(area: Area | null): string {
+// What a place is called. Empty until it is known, and without a network. A step on in the same area keeps the name until
+// there is another one.
+export function useAreaName(area: Area): string {
   const [known, setKnown] = useState({ area, name: '' })
   useEffect(() => {
-    if (!area) return
     let isOpen = true
     void nameOfArea(area).then(
       (name) => isOpen && setKnown({ area, name }),
@@ -16,5 +16,5 @@ export function useAreaName(area: Area | null): string {
       isOpen = false
     }
   }, [area])
-  return known.area === area ? known.name : ''
+  return known.area.id === area.id ? known.name : ''
 }

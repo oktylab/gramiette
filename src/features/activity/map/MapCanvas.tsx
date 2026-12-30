@@ -52,7 +52,7 @@ export function MapCanvas({ view }: { view: MapView }): ReactElement {
           </button>
         )}
       </div>
-      {pins.map((pin) => createPortal(<AreaButton pin={pin} />, pin.box, pin.area.id))}
+      {pins.map((pin) => createPortal(<AreaButton pin={pin} />, pin.box, pin.key))}
       {chosen && <AreaSheet area={chosen} onClose={() => chosenArea.choose(null)} />}
       <MapSheet open={isChoosing} onClose={() => setChoosing(false)} />
     </>

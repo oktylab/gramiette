@@ -9,7 +9,6 @@ const FONT = ['Hanken']
 
 // The first of them, under which the houses stand.
 export const FIRST_NAME = 'street-names'
-export const TOWN_NAMES = 'towns'
 
 export function names(ink: MapInk, fine: MapFine): LayerSpecification[] {
   const paint = (percent: number): SymbolLayerSpecification['paint'] => ({
@@ -56,7 +55,7 @@ export function names(ink: MapInk, fine: MapFine): LayerSpecification[] {
       paint: paint(fine.quarterNames),
     },
     {
-      id: TOWN_NAMES,
+      id: 'towns',
       ...place,
       filter: isOneOf(['city', 'town']),
       layout: { ...field(fine.townNames, 13), 'text-size': growing },

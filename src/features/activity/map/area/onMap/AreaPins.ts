@@ -1,16 +1,19 @@
 import { type Map as Canvas, Marker } from 'maplibre-gl'
 import type { Area } from '@/page/map/offline/area'
+import type { Place } from '@/rules/activity/distance'
 import { FADES_MS } from './AreaPins.const'
-import type { Town } from './townsOn'
 
 // A place to download, or one that is on its way, and the box that floats over it on the map.
 export interface AreaPin {
+  key: string
   area: Area
   box: HTMLElement
-  /** the town it stands on; without one it has to find out its name */
-  town: string | null
-  /** names that the map shows already */
-  written: string[]
+}
+
+export interface Pinned {
+  area: Area
+  /** where the pin stands, which need not be the middle of the area */
+  at: Place
 }
 
 interface Standing extends AreaPin {
@@ -19,12 +22,9 @@ interface Standing extends AreaPin {
   going: ReturnType<typeof setTimeout> | null
 }
 
-// px between a pin and the middle of the name it stands on
-const OVER_NAME = 11
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A box over each place that is missing, for a button. It stands on its place, whatever the map does under a finger.
+// A box over each of these places, for a button. The one with the same key stays the same, whatever area it means now.
 export class AreaPins {
   private readonly canvas: Canvas
   private readonly told: (pins: AreaPin[]) => void
@@ -41,17 +41,11 @@ export class AreaPins {
 
   readonly now = (): AreaPin[] => this.pins
 
-  readonly has = (id: string): boolean => this.all.get(id)?.going === null
-
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  show(areas: Area[], towns: Town[], written: string[]): void {
-    const ids = new Set(areas.map(({ id }) => id))
-    for (const [id, pin] of this.all) if (!ids.has(id)) this.fade(pin)
-    for (const area of areas) {
-      const town = towns.find(({ lat, lon }) => lat === area.lat && lon === area.lon)?.name ?? null
-      this.stand({ area, town, written })
-    }
+  show(pinned: Map<string, Pinned>): void {
+    for (const [key, pin] of this.all) if (!pinned.has(key)) this.fade(pin)
+    for (const [key, one] of pinned) this.stand(key, one)
     this.tell()
   }
 
@@ -67,15 +61,16 @@ export class AreaPins {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private stand(pin: Omit<AreaPin, 'box'>): void {
-    const { area, town } = pin
-    const known = this.all.get(area.id)
+  private stand(key: string, { area, at }: Pinned): void {
+    const known = this.all.get(key)
     const { box, marker } = known ?? this.newOne()
     if (known?.going) clearTimeout(known.going)
     box.classList.remove('is-going')
-    marker.setOffset([0, town === null ? 0 : -OVER_NAME]).setLngLat([area.lon, area.lat])
+    marker.setLngLat([at.lon, at.lat])
     if (!known) marker.addTo(this.canvas)
-    this.all.set(area.id, { ...pin, box, marker, going: null })
+    // while the map moves only another area is news, and once it stands also the very place, which has a name
+    const isSame = known?.area.id === area.id && this.canvas.isMoving()
+    this.all.set(key, { key, area: isSame ? known.area : area, box, marker, going: null })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -85,7 +80,7 @@ export class AreaPins {
     pin.box.classList.add('is-going')
     pin.going = setTimeout(() => {
       pin.marker.remove()
-      this.all.delete(pin.area.id)
+      this.all.delete(pin.key)
       this.tell()
     }, FADES_MS)
   }
@@ -93,12 +88,11 @@ export class AreaPins {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private tell(): void {
-    const pins = [...this.all.values()].map(({ area, box, town, written }) => ({ area, box, town, written }))
-    const said = JSON.stringify(pins.map(({ area: { id, lat, lon }, town, written }) => [id, lat, lon, town, written]))
+    const said = [...this.all.values()].map(({ key, area }) => [key, area.id, area.lat, area.lon].join()).join()
     if (said === this.said) return
     this.said = said
-    this.pins = pins
-    this.told(pins)
+    this.pins = [...this.all.values()].map(({ key, area, box }) => ({ key, area, box }))
+    this.told(this.pins)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
