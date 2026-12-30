@@ -25,6 +25,7 @@ app. Food comes first. The ways somebody goes are recorded, without the gym, pla
 | draw the shapes that stand there while screens wait | nothing: the build does it. By hand: `node tooling/build/build.mjs looks` |
 | see whether anything moves when the answers come | `npm test tests/tooling/look`; in a browser, slowed down: `node tooling/look/waits.mjs /progress --pictures <folder>` |
 | look at screens with a month of sample data | `node tooling/look/shots.mjs <folder> / /library --fr --light --w 320 --text 200` |
+| tap, pull, zoom, film and time the built app | `node tooling/look/drive.mjs <folder> tap:=Activity shot:activity` |
 | film how screens slide, frame by frame | `node tooling/look/films.mjs <folder>`, after any change to the page stack |
 | change the tables | edit the schema, then `npm run db:generate` |
 | see the built site as the phone does | `npm run serve` |

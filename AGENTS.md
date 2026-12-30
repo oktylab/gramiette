@@ -8,6 +8,7 @@ later, and never switched off to get past it.
 | --- | --- |
 | `docs/guides/setup.md` | Read it first, with the Read tool, before any other tool call, in every session, questions included |
 | `docs/guides/shipping.md` | Read it with the Read tool before committing, building the APK, publishing, or calling work done |
+| `docs/guides/browser.md` | Read it with the Read tool before opening the app in a browser, to test, measure, film or photograph it. Scripts for that are refused: `node tooling/look/drive.mjs` does it |
 | `docs/decisions/` | Read it with the Read tool when the work moves code between layers, adds an outside service or adds a dependency |
 
 <!-- BEGIN:nextjs-agent-rules -->

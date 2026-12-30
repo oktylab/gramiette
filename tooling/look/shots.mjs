@@ -2,7 +2,7 @@ import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { build } from 'esbuild'
-import { App } from './browser.mjs'
+import { App, reportErrors } from './browser.mjs'
 import { fillMonth } from './samples.mjs'
 
 const USAGE = `usage: node tooling/look/shots.mjs <out folder> <path> [path ...]
@@ -85,19 +85,6 @@ function fileOf(p) {
   const name = p.replace(/^\//, '').replace(/[^a-z0-9]+/gi, '-') || 'today'
   const looks = [flags.light && 'light', flags.fr && 'fr', flags.text && `t${flags.text}`].filter(Boolean)
   return `${[name, flags.w, ...looks].join('-')}.png`
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Each problem once, not on every repaint.
-function reportErrors(page) {
-  const told = new Set()
-  const tell = (what, text) => {
-    if (!told.has(text)) console.log(what, text)
-    told.add(text)
-  }
-  page.on('pageerror', (error) => tell('PAGE ERROR', error.message.slice(0, 400)))
-  page.on('console', (message) => message.type() === 'error' && tell('CONSOLE', message.text().slice(0, 300)))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

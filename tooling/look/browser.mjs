@@ -10,12 +10,10 @@ const AGAIN_MS = 1500
 export class App {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  static async launch({ viewport = PHONE, ...looks } = {}) {
-    const browser = await chromium.launch({
-      executablePath: process.env.CHROMIUM ?? '/usr/bin/chromium',
-      args: ['--disable-gpu'],
-    })
-    const context = await browser.newContext({
+  // With `profile` it goes on in that folder with what it holds, as a phone does.
+  static async launch({ viewport = PHONE, args = ['--disable-gpu'], profile, ...looks } = {}) {
+    const started = { executablePath: process.env.CHROMIUM ?? '/usr/bin/chromium', args }
+    const phone = {
       viewport,
       deviceScaleFactor: 2,
       isMobile: true,
@@ -24,7 +22,13 @@ export class App {
       colorScheme: 'dark',
       locale: 'en-GB',
       ...looks,
-    })
+    }
+    if (profile) {
+      const kept = await chromium.launchPersistentContext(profile, { ...started, ...phone })
+      return new App(kept, kept, kept.pages()[0] ?? (await kept.newPage()))
+    }
+    const browser = await chromium.launch(started)
+    const context = await browser.newContext(phone)
     return new App(browser, context, await context.newPage())
   }
 
@@ -70,4 +74,17 @@ async function ask({ url, method, body }) {
   const sent = body && { body: JSON.stringify(body), headers: { 'content-type': 'application/json' } }
   const response = await window.__engineFetch(url, { method, ...sent })
   return { status: response.status, answer: await response.json().catch(() => null) }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Each problem once, not on every repaint.
+export function reportErrors(page) {
+  const told = new Set()
+  const tell = (what, text) => {
+    if (!told.has(text)) console.log(what, text)
+    told.add(text)
+  }
+  page.on('pageerror', (error) => tell('PAGE ERROR', error.message.slice(0, 400)))
+  page.on('console', (message) => message.type() === 'error' && tell('CONSOLE', message.text().slice(0, 300)))
 }
