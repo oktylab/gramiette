@@ -28,7 +28,7 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
       size="ready"
       isUp={isUp}
       onUp={onUp}
-      picture={(room) => <RoutePicture room={room} track={null} isLive offersMaps />}
+      picture={(room) => <RoutePicture room={room} way={null} isLive offersMaps />}
       foot={
         !isOff && (
           <button type="button" className="act-main" disabled={saving} onClick={mapFirst?.open ?? start}>

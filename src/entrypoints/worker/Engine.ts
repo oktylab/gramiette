@@ -79,7 +79,7 @@ export class Engine {
     return new Response(await this.database.backup(), {
       headers: {
         'content-type': 'application/gzip',
-        'content-disposition': `attachment; filename="${APP.id}-backup-${dayOf(new Date())}.tar.gz"`,
+        'content-disposition': `attachment; filename="${APP.file}-backup-${dayOf(new Date())}.tar.gz"`,
       },
     })
   }

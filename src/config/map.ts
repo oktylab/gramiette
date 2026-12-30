@@ -55,6 +55,14 @@ export interface MapInk {
   light: string
   way: string
   wayQuiet: string
+  /** the way from its start over its middle to its finish */
+  along: [string, string, string]
+  /** the ground the phone may have been on */
+  unsure: string
+  /** where somebody stood */
+  stop: string
+  /** how much of the way's colour the ground has that somebody may be on */
+  doubt: number
 }
 
 export interface MapLight {
@@ -79,8 +87,8 @@ export const MAP_HOUSES: Record<'dark' | 'light', { bright: number; colourful: n
   light: { bright: 0.9, colourful: 0.02, from: 20 },
 }
 
-// The greys of the app, with a breath of green in the parks and of blue in the water, so that the way is all
-// ink: the lightest thing at night, the darkest by day.
+// The greys of the app, with a breath of green in the parks and of blue in the water, so that the way has all the colour.
+// From its start to its finish it also stands out more and more, for eyes that see fewer colours. Yellow is only for a stop.
 export const MAP_INK: Record<'dark' | 'light', MapInk> = {
   dark: {
     ground: '#2b2a28',
@@ -96,6 +104,10 @@ export const MAP_INK: Record<'dark' | 'light', MapInk> = {
     light: '#5c5b58',
     way: '#ffffff',
     wayQuiet: '#878683',
+    along: ['#4f8bff', '#a985ff', '#ff8fc0'],
+    unsure: '#a985ff',
+    stop: '#ffd166',
+    doubt: 0.24,
   },
   light: {
     ground: '#eeedea',
@@ -111,5 +123,9 @@ export const MAP_INK: Record<'dark' | 'light', MapInk> = {
     light: '#ffffff',
     way: '#1c1b19',
     wayQuiet: '#94928f',
+    along: ['#3f7bea', '#7a4fd6', '#c01f78'],
+    unsure: '#7a4fd6',
+    stop: '#ffbe1a',
+    doubt: 0.17,
   },
 }

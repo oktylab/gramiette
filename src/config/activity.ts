@@ -7,6 +7,7 @@ export const ACTIVITY_LIMITS = {
   climbM: 20_000,
   /** a place a second for two days */
   places: 172_800,
+  corrections: 1000,
 }
 
 // How a route is read from the places of the phone. All ours. The first three were chosen with a made-up walk, run and ride
@@ -59,6 +60,16 @@ export const LIVE = {
   /** km/h: a slower bar stands still, and one of the fast walker fills the strip */
   barStill: 1,
   barFull: 6,
+}
+
+// How the way is told in parts: where somebody stood, where the phone was not sure, and where it said nothing. All ours.
+export const PARTS = {
+  /** seconds somebody stands until it is a stop: a kerb or a door is none */
+  stopFrom: 30,
+  /** places in a row that are not believed until it is a part of its own */
+  vagueFrom: 3,
+  /** metres and seconds of a step between two stops that is still the wandering of one */
+  sameStop: { metres: 20, seconds: 30 },
 }
 
 // km/h: a faster step is a jump of the signal, or somebody was driven.

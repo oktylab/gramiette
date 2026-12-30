@@ -20,7 +20,7 @@ import { useLiveWay } from './useLiveWay'
 export function LiveView({ item }: { item: GoingActivity }): ReactElement {
   const { t } = useApp()
   const going = useGoing(item)
-  const { motion, live, track, unsure, kind } = useLiveWay(going)
+  const { motion, live, way, unsure, kind } = useLiveWay(going)
   const factsOf = useFacts()
   const kg = weightOn(useWeights().data?.items ?? [], item.date)
   const { metres, seconds, climb: climbM, bySlope } = live
@@ -29,11 +29,11 @@ export function LiveView({ item }: { item: GoingActivity }): ReactElement {
   return (
     <Layout
       size="going"
-      picture={(room) => <RoutePicture room={room} track={track} unsure={unsure} isLive />}
-      foot={<LiveFoot going={going} hasWay={!!track} />}
+      picture={(room) => <RoutePicture room={room} way={way} unsure={unsure} isLive />}
+      foot={<LiveFoot going={going} hasWay={!!way} />}
     >
       <Motion motion={motion} live={live}>
-        {track && (
+        {way && (
           <button type="button" className="act-discard" disabled={going.isFinishing} onClick={going.discard}>
             {t('act.discard')}
           </button>

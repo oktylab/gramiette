@@ -1,4 +1,4 @@
-export const SOURCE = 'https://github.com/oktylab/portion'
+export const SOURCE = 'https://github.com/oktylab/gramiette'
 
 // Work of others inside the app, with the licence each asks to be named by.
 export const PARTS = [

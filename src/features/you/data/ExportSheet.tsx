@@ -13,7 +13,7 @@ export function ExportSheet({ onClose }: { onClose: () => void }): ReactElement 
   const { saving, save } = useSave()
 
   function saveAs(file: string, query: { format?: string; kind?: string }): void {
-    if (!saving) void save(() => saveFromApi(pathTo(dataFiles.export, { query }), `${APP.id}-${file}`))
+    if (!saving) void save(() => saveFromApi(pathTo(dataFiles.export, { query }), `${APP.file}-${file}`))
   }
 
   return (

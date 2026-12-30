@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { ACTIVITY_LIMITS, SLOPES, TRACK } from '@/config/activity'
 import { endpoint } from '@/core/endpoint'
 import { ACTIVITY_KINDS } from '@/domain/activity'
-import { Fixes, Seconds, Track } from './activityTrack'
+import { Corrections, Fixes, Seconds, Track } from './activityTrack'
 import { ById, CalendarDay, DayRange, Done } from './common'
 
 const Kind = z.enum(ACTIVITY_KINDS)
@@ -39,7 +39,12 @@ export const ActivityLine = z.object({
 })
 export type ActivityLine = z.infer<typeof ActivityLine>
 
-export const Activity = ActivityLine.extend({ track: Track })
+// With all that is known of it: what the phone said, what the person said over it, and the line that follows from both.
+export const Activity = ActivityLine.extend({
+  track: Track,
+  fixes: Fixes.nullable().default(null),
+  corrections: Corrections.default([]),
+})
 export type Activity = z.infer<typeof Activity>
 
 // One as it is kept: what it took follows from the weight.
@@ -126,6 +131,15 @@ export const activities = {
     path: '/api/v1/activities/[id]',
     params: ActivityId,
     body: z.object({ kind: Kind }),
+    answer: z.object({ item: Activity }),
+    errors: ['invalid_json', 'invalid_input', 'not_found'],
+  }),
+  /** all that the person says over the places of the phone: the line and the figures follow. An empty list is the way back */
+  correct: endpoint({
+    method: 'PUT',
+    path: '/api/v1/activities/[id]/corrections',
+    params: ActivityId,
+    body: z.object({ corrections: Corrections }),
     answer: z.object({ item: Activity }),
     errors: ['invalid_json', 'invalid_input', 'not_found'],
   }),

@@ -5,7 +5,12 @@ import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { goBack } from '@/page/gestures/pages/goBack'
 
-export function BackOver(): ReactElement {
+interface BackOverProps {
+  /** what is open over the page is closed first */
+  onBack?: (() => void) | undefined
+}
+
+export function BackOver({ onBack }: BackOverProps): ReactElement {
   const { t } = useApp()
   const router = useRouter()
   return (
@@ -13,7 +18,7 @@ export function BackOver(): ReactElement {
       type="button"
       className="iconbtn act-back"
       aria-label={t('common.back')}
-      onClick={() => goBack(router, '/activity')}
+      onClick={onBack ?? (() => goBack(router, '/activity'))}
     >
       <Icon name="chevronLeft" />
     </button>

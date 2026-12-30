@@ -92,7 +92,7 @@ describe('export, the name of the file', () => {
   it('is a file with a name of its own', async ({ app }) => {
     const { name, type } = await app.file(dataFiles.export, { query: { format: 'csv' } })
     expect(type).toBe('text/csv; charset=utf-8')
-    expect(name).toMatch(/^portion-diary-\d{4}-\d{2}-\d{2}\.csv$/)
+    expect(name).toMatch(/^gramiette-diary-\d{4}-\d{2}-\d{2}\.csv$/)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -100,8 +100,8 @@ describe('export, the name of the file', () => {
   it('is saved under the day of the phone, also just after midnight', async ({ app }) => {
     vi.useFakeTimers({ now: new Date(2026, 9, 15, 0, 30), toFake: ['Date'] })
     const { name, type } = await app.file(dataFiles.export, { query: { format: 'csv' } })
-    expect([name, type]).toEqual(['portion-diary-2026-10-15.csv', 'text/csv; charset=utf-8'])
+    expect([name, type]).toEqual(['gramiette-diary-2026-10-15.csv', 'text/csv; charset=utf-8'])
     vi.setSystemTime(new Date(2026, 9, 15, 23, 30))
-    expect((await app.file(dataFiles.export, {})).name).toBe('portion-export-2026-10-15.json')
+    expect((await app.file(dataFiles.export, {})).name).toBe('gramiette-export-2026-10-15.json')
   })
 })

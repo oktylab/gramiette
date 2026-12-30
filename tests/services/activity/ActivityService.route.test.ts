@@ -21,7 +21,7 @@ describe('finish', () => {
     expect(done.kcal).toBeGreaterThanOrEqual(33)
     expect(done.kcal).toBeLessThanOrEqual(34)
 
-    const { track, ...line } = done
+    const { track, fixes: _fixes, corrections: _corrections, ...line } = done
     expect(track.t.length).toBeGreaterThan(50)
     expect(await app.ask(activities.list, { query: { from: date, to: date } })).toEqual({ items: [line] })
     expect(await app.ask(activities.get, { params: { id: done.id } })).toEqual({ item: done })

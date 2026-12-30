@@ -1,0 +1,23 @@
+import type { MapFine } from '@/config/mapFine'
+import { useWide } from '@/page/app/useWide'
+import { type MapChoices, mapChoices } from '@/page/map/choices'
+import { fineMap } from '@/page/map/fineMap'
+import { useStoredValue } from '@/page/storage/useStoredValue'
+import type { MapTheme } from '@/features/activity/map/style/mapStyle'
+import { PANEL_WIDE } from './useMapLooks.const'
+import { useMapTheme } from '@/features/activity/map/style/useMapTheme'
+
+interface MapLooks extends MapChoices {
+  theme: MapTheme
+  fine: MapFine
+  /** px on the right that the panel covers */
+  right: number
+}
+
+// How somebody wants to see the map.
+export function useMapLooks(): MapLooks {
+  const choices = useStoredValue(mapChoices)
+  const theme = useMapTheme(choices.ink)
+  const isWide = useWide()
+  return { ...choices, theme, fine: useStoredValue(fineMap), right: isWide ? PANEL_WIDE : 0 }
+}

@@ -21,7 +21,7 @@ const it = base
     network({ '': 'offline' })
     const Refusal = z.object({ error: z.object({ code: z.string() }) })
     return async (address: string, init: RequestInit) => {
-      const answer = await answerRequest(new Request(`http://portion${address}`, init))
+      const answer = await answerRequest(new Request(`http://gramiette${address}`, init))
       const code = answer.ok ? 'none' : Refusal.parse(await answer.json()).error.code
       return { status: answer.status, code }
     }

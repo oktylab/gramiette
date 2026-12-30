@@ -1,6 +1,7 @@
 import { describe, expect, it as base } from 'vitest'
 import type { Fixes } from '@/domain/activity'
 import { type Live, liveWay } from '@/rules/activity/liveWay'
+import { partsOf } from '@/rules/activity/partsOf'
 import { wayOf } from '@/rules/activity/wayOf'
 import { fixesOf } from '../../plugins/builders/fixes'
 
@@ -59,5 +60,43 @@ describe('liveWay, what the card says while somebody goes', () => {
     const { bars } = live(walk(61), 60)
     expect(bars[0]).toEqual({ is: 'none', kmh: 0 })
     expect(bars.some(({ is }) => is === 'gone')).toBe(true)
+  })
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('partsOf, what the way was from its first second to its last', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('tells a stop of two minutes from the way before and after it', () => {
+    const fixes = fixesOf(500, (t) => ({ north: 1.4 * (Math.min(t, 200) + Math.max(0, t - 320)) }))
+    const parts = partsOf(fixes, wayOf(fixes))
+    expect(parts.map(({ is }) => is)).toEqual(['gone', 'stop', 'gone'])
+    const took = (parts[1]?.ended ?? 0) - (parts[1]?.began ?? 0)
+    expect(Math.abs(took - 120)).toBeLessThan(15)
+    // and no second is left between two of them
+    expect(parts.map(({ began }) => began).slice(1)).toEqual(parts.map(({ ended }) => ended).slice(0, -1))
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('keeps the places the phone was not sure of, and how far off they may be', () => {
+    const fixes = fixesOf(400, (t) => ({ north: 1.4 * t, acc: t > 150 && t < 220 ? 45 : 5 }))
+    const unsure = partsOf(fixes, wayOf(fixes)).find(({ is }) => is === 'unsure')
+    expect(unsure).toMatchObject({ doubtM: 45 })
+    expect(unsure?.places.length).toBeGreaterThan(60)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says of a stretch what the person said', () => {
+    const fixes = fixesOf(300, (t) => ({ north: 1.4 * t }))
+    const corrections = [{ is: 'break' as const, from: 100, to: 150 }]
+    const parts = partsOf(fixes, wayOf(fixes, corrections), corrections)
+    expect(parts.map(({ is, isSaid }) => [is, isSaid])).toEqual([
+      ['gone', false],
+      ['break', true],
+      ['gone', false],
+    ])
   })
 })

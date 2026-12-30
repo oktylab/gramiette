@@ -33,14 +33,15 @@ export function measureTrack(track: Track): TrackFigures {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // At each place, how long somebody had moved. A step that took long was mostly standing still, unless it is so far that
 // the signal was lost on the way.
-export function movingSeconds({ t, after }: Pick<Track, 't' | 'after'>, along: number[]): number[] {
+export function movingSeconds({ t, after, moved }: Pick<Track, 't' | 'after' | 'moved'>, along: number[]): number[] {
   const breaks = new Set(after)
+  const said = new Set(moved)
   const slowest = TRACK.leastStep / TRACK.standsAfter
   const moving: number[] = []
   for (const [i, now] of t.entries()) {
     const took = now - (t[i - 1] ?? now)
     const metres = (along[i] ?? 0) - (along[i - 1] ?? 0)
-    const walked = metres >= slowest * took ? took : Math.min(took, TRACK.standsAfter)
+    const walked = said.has(i) || metres >= slowest * took ? took : Math.min(took, TRACK.standsAfter)
     moving.push((moving[i - 1] ?? 0) + (breaks.has(i) ? 0 : walked))
   }
   return moving

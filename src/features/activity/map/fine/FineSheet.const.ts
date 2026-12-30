@@ -8,6 +8,9 @@ export const GROUP_ICONS: Record<FineGroup, string> = {
   names: 'letters',
   view: 'lens',
   way: 'path',
+  dots: 'pin',
+  unsure: 'circle',
+  glass: 'eye',
 }
 
 // Which way the keys of a keyboard move an amount.

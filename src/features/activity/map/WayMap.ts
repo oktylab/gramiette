@@ -17,27 +17,16 @@ import { HouseLayer } from './houses/HouseLayer'
 import { addKeptTiles } from '@/features/activity/map/style/keptProtocol'
 import { FIRST_NAME } from '@/features/activity/map/style/mapNames'
 import { mapStyle } from '@/features/activity/map/style/mapStyle'
-import { leanOf, type MapNews, type MapView, pointOf } from './mapView'
+import { type Hand, leanOf, type MapNews, type MapView, pointOf, type Touched } from './mapView'
 import { firstLook } from './firstLook'
 import { Cover } from './over/Cover'
 import { WayDrawing } from './way/WayDrawing'
-import { showWay } from './way/showWay'
-
-const MOVE_MS = 700
-const PANEL_MS = 380
-// The map goes to its place again when one of these changed.
-const KEEPS = ['track', 'at', 'is3d'] as const
-// It is drawn in another way when one of these changed.
-const LOOKS = ['theme', 'is3d', 'hasNames', 'hasHouses'] as const
-// The map follows the dot once it is this many px away: moving for each step would keep it busy all the way.
-const FOLLOWS_PX = 28
-
-// What a finger did to the map: nothing, turned or leaned it over, or moved it away from the dot. Or it was sent to a
-// place that somebody asked to see.
-type Hand = 'off' | 'turned' | 'away' | 'sent'
-
-type Touched = { originalEvent?: Event }
-
+import { WayFinger } from './way/points/WayFinger'
+import { layersOf } from './xray/layersOf'
+import { Xray } from './xray/Xray'
+import { isElsewhere } from './view/isElsewhere'
+import { showWay } from './view/showWay'
+import { FOLLOWS_PX, LOOKS, MOVE_MS, PANEL_MS } from './WayMap.const'
 setWorkerUrl('/map/worker.mjs')
 addKeptTiles()
 
@@ -52,11 +41,15 @@ export class WayMap {
   private hand: Hand = 'off'
   private isHeld = false
   private isPlaced = false
+  // It was asked for with a tap, so it moves also when all can be seen.
+  private isComing = false
   private readonly tuning: Tuning
   private readonly cover: Cover
   private readonly drawing: WayDrawing
   private readonly houses: HouseLayer
+  private readonly layers: ReturnType<typeof layersOf>
   private readonly areas: AreaMarks
+  private readonly finger: WayFinger
   private unfollow: (() => void) | null = null
   private readonly unlisten: () => void
 
@@ -69,8 +62,10 @@ export class WayMap {
     setLens(this.canvas, view)
     this.tuning = new Tuning(this.canvas, view)
     this.cover = new Cover(this.canvas)
-    this.drawing = new WayDrawing(this.canvas, view)
-    this.houses = new HouseLayer(this.canvas)
+    const xray = new Xray(this.canvas)
+    this.drawing = new WayDrawing(this.canvas, xray, view)
+    this.houses = new HouseLayer(this.canvas, xray)
+    this.layers = layersOf(this.canvas, xray, { way: this.drawing.way, houses: this.houses })
     this.houses.tune(view.fine)
     this.areas = new AreaMarks(this.canvas, (marks) => {
       this.marks = marks
@@ -79,6 +74,7 @@ export class WayMap {
     this.canvas.on('style.load', this.addOurs)
     this.canvas.on('error', noteError)
     this.canvas.on('dragstart', this.drag)
+    this.finger = new WayFinger(this.canvas, this.drawing, () => this.view.touch)
     for (const name of ['rotatestart', 'pitchstart'] as const) this.canvas.on(name, this.turn)
     for (const name of ['touchstart', 'touchend', 'touchcancel'] as const) this.canvas.on(name, this.hold)
     this.canvas.getCanvas().addEventListener(COPYING, () => this.canvas.redraw())
@@ -98,12 +94,11 @@ export class WayMap {
     if (isOther || isChanged(before.fine, view.fine, 'groundSharpness')) this.restyle()
     this.tuning.show(view)
     this.drawing.show(view)
+    const isGoing = isElsewhere(before, view)
     // another line, or the map set another way: what a finger did before is over
-    if ((view.track !== before.track && !view.isLive) || view.is3d !== before.is3d) this.setHand('off')
+    if (isGoing && !(view.isLive && view.is3d === before.is3d) && view.at === before.at) this.setHand('off')
     const isPanel = view.covered.bottom !== before.covered.bottom || view.covered.right !== before.covered.right
-    if (isPanel || !this.isPlaced || view.isLive !== before.isLive || KEEPS.some((key) => view[key] !== before[key])) {
-      this.place(isPanel ? PANEL_MS : MOVE_MS)
-    }
+    if (isPanel || !this.isPlaced || view.isLive !== before.isLive || isGoing) this.place(isPanel ? PANEL_MS : MOVE_MS)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -127,12 +122,14 @@ export class WayMap {
 
   // Back to the dot and as near as at first, or to the whole way. North is up again.
   readonly comeBack = (): void => {
+    this.isComing = true
     const { place } = whereabouts.now()
     const zoom = this.canvas.getZoom()
     shownArea.show(null)
     this.setHand('off')
     const near = place ? zoomAt(place) : MAP_ZOOM.here
     this.place(MOVE_MS, place && !offlineMaps.has(place) ? near : Math.max(near, zoom))
+    this.isComing = false
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -140,6 +137,7 @@ export class WayMap {
   remove(): void {
     this.listen(false)
     this.unlisten()
+    this.finger.remove()
     this.drawing.remove()
     this.areas.remove()
     this.canvas.remove()
@@ -200,9 +198,8 @@ export class WayMap {
     this.areas.draw(theme, names)
     if (!is3d) return
     drawFiner(this.canvas, fine.groundSharpness)
-    if (!hasHouses) return
     this.houses.theme = theme
-    for (const layer of [this.houses.shade, this.houses]) this.canvas.addLayer(layer, names)
+    for (const layer of this.layers(hasHouses)) this.canvas.addLayer(layer, names)
   }
 
   // One is there now, or gone: what could not be drawn is asked for again, and somebody who waited is brought close.
@@ -217,13 +214,14 @@ export class WayMap {
   private place(ms: number, near?: number): void {
     const duration = reducedMotion() || !this.isPlaced ? 0 : ms
     const padding: PaddingOptions = { ...this.view.covered, left: 0 }
-    const asked = shownArea.now()
-    if (asked && !this.isPlaced) this.setHand('sent')
-    if (asked && this.hand === 'sent') {
+    const isAsked = this.isComing || !this.isPlaced
+    const area = shownArea.now()
+    if (area && !this.isPlaced) this.setHand('sent')
+    if (area && this.hand === 'sent') {
       this.isPlaced = true
-      showArea(this.canvas, asked, padding, duration)
+      showArea(this.canvas, area, padding, duration)
     } else if (this.view.isLive) this.placeHere(padding, duration, near)
-    else if (this.hand === 'off' && showWay(this.canvas, this.view, padding, duration)) this.isPlaced = true
+    else if (this.hand === 'off' && showWay(this.canvas, this.view, { duration, isAsked })) this.isPlaced = true
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

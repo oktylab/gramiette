@@ -26,7 +26,7 @@ import java.io.OutputStream;
 @CapacitorPlugin(name = "Files")
 public class FilesPlugin extends Plugin {
 
-    private static final String NAMELESS = "portion-export";
+    private static final String NAMELESS = "gramiette-export";
 
     @PluginMethod
     public void save(PluginCall call) {

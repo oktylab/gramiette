@@ -36,6 +36,10 @@ export default routes(activities, {
     item: await scope.use(ActivityService).change(user.id, params.id, body.kind),
   }),
 
+  correct: async ({ scope, user, params, body }) => ({
+    item: await scope.use(ActivityService).correct(user.id, params.id, body.corrections),
+  }),
+
   putBack: async ({ scope, user, body }) => {
     await scope.use(ActivityService).putBack(user.id, body)
     return DONE

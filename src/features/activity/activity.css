@@ -92,10 +92,13 @@
   color: var(--label);
   -webkit-text-stroke: 0.5px currentColor;
 }
+/* the way above, the map it lies on below */
 .fine-groups {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(var(--many), max-content);
   justify-content: space-between;
   margin: 6px calc(8px - var(--side)) -10px;
+  /* only with large words is it wider than the sheet */
   overflow: auto hidden;
   scrollbar-width: none;
 }
@@ -107,7 +110,7 @@
   gap: 4px;
   min-width: 44px;
   min-height: 58px;
-  padding-inline: 4px;
+  padding-inline: 2px;
   color: var(--label-2);
   font-size: 0.875rem;
   line-height: 1.2;

@@ -25,11 +25,11 @@ export function FineSheet({ onBack, onClose }: FineSheetProps): ReactElement {
   const choices = useStoredValue(mapChoices)
   const fine = useStoredValue(fineMap)
   const groups = groupsIn(choices)
-  const [wanted, setWanted] = useState<FineGroup>('houses')
+  const [wanted, setWanted] = useState<FineGroup>('way')
   const [wantedKey, setWantedKey] = useState<FineKey | null>(null)
-  const group = groups.find((one) => one === wanted) ?? 'light'
+  const group = groups.find((one) => one === wanted) ?? 'way'
   const keys = keysIn(group, choices)
-  const key = keys.find((one) => one === wantedKey) ?? keys[0] ?? 'sunFrom'
+  const key = keys.find((one) => one === wantedKey) ?? keys[0] ?? 'wayWidth'
   const about: FineAmount = MAP_FINE[key]
   const [value, title] = [fine[key], t(`act.map.fine.${key}`)]
   const say = (at: number): string => fineText(about, at, fmt, t)
@@ -65,7 +65,12 @@ export function FineSheet({ onBack, onClose }: FineSheetProps): ReactElement {
           <Ruler value={value} min={about.min} max={about.max} step={about.step} show={() => ''} onChange={change} />
         </div>
         <FineNames key={group} keys={keys} chosen={key} onChoose={setWantedKey} />
-        <div className="fine-groups" role="group" aria-label={t('act.map.fine')}>
+        <div
+          className="fine-groups"
+          style={{ '--many': Math.ceil(groups.length / 2) }}
+          role="group"
+          aria-label={t('act.map.fine')}
+        >
           {groups.map((one) => (
             <button key={one} type="button" aria-pressed={one === group} onClick={() => setWanted(one)}>
               <Icon name={GROUP_ICONS[one]} fill={one === group} />

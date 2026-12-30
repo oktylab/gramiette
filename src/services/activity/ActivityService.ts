@@ -10,11 +10,12 @@ import type {
 } from '@/contracts/activities'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
-import type { ActivityKind } from '@/domain/activity'
-import { type ActivityLineRow, type ActivityRow, type DoneRow, isDone } from '@/models/activities'
+import type { ActivityKind, Correction, Fixes } from '@/domain/activity'
+import { type ActivityLineRow, type ActivityRow, type DoneRow, isDone, type NewActivityRow } from '@/models/activities'
 import { ActivityRepository } from '@/repositories/activity/ActivityRepository'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { activityKcal } from '@/rules/activity/activityKcal'
+import { fixesOfLine } from '@/rules/activity/fixesOfLine'
 import { measureTrack } from '@/rules/activity/measureTrack'
 import { outline } from '@/rules/activity/outline'
 import { wayOf } from '@/rules/activity/wayOf'
@@ -70,28 +71,16 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Everything it came to follows from its places. Null when nobody moved: there is nothing to keep.
+  // Everything it came to follows from its places, which are kept as well. Null when nobody moved: there is nothing to keep.
   async finish(userId: string, id: string, { at, fixes }: ActivityFinish): Promise<Activity | null> {
-    await this.row(userId, id)
-    const { kind, track } = wayOf(fixes)
-    if (!track) {
+    const { corrections } = await this.row(userId, id)
+    const come = this.comesTo(fixes, corrections)
+    if (!come) {
       await this.remove(userId, id)
       return null
     }
-    const { metres, seconds, climb, bySlope } = measureTrack(track)
-    return this.toActivity(
-      await this.activities.update(userId, id, {
-        kind: kind ?? 'walk',
-        seconds: Math.round(seconds),
-        distanceM: metres,
-        climbM: climb,
-        outline: outline(track),
-        bySlope,
-        track,
-        finishedAt: new Date(at),
-        goingSince: null,
-      }),
-    )
+    const end = { finishedAt: new Date(at), goingSince: null }
+    return this.toActivity(await this.activities.update(userId, id, { ...come, kind: come.kind ?? 'walk', ...end }))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -109,6 +98,20 @@ export class ActivityService extends Service {
   async change(userId: string, id: string, kind: ActivityKind): Promise<Activity> {
     await this.row(userId, id)
     return this.toActivity(await this.activities.update(userId, id, { kind }))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // What the phone said stays as it was, so that any of it can be taken back later.
+  async correct(userId: string, id: string, corrections: Correction[]): Promise<Activity> {
+    const { fixes, track } = await this.row(userId, id)
+    const places = fixes ?? (track && fixesOfLine(track))
+    if (!places) throw this.notFound()
+    const come = this.comesTo(places, corrections)
+    if (!come) throw new AppError('invalid_input', 'nothing of the way would be left')
+    // what it was is what the person said last
+    const { kind: _kind, ...figures } = come
+    return this.toActivity(await this.activities.update(userId, id, { ...figures, corrections }))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -158,15 +161,33 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private comesTo(fixes: Fixes, corrections: Correction[]): Partial<NewActivityRow> | null {
+    const { kind, track } = wayOf(fixes, corrections)
+    if (!track) return null
+    const { metres, seconds, climb, bySlope } = measureTrack(track)
+    return {
+      kind,
+      seconds: Math.round(seconds),
+      distanceM: metres,
+      climbM: climb,
+      outline: outline(track),
+      bySlope,
+      track,
+      fixes,
+    }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private weights(userId: string): Promise<Weighed[]> {
     return this.readings.list(userId, ['weight'])
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async toActivity({ track, ...row }: ActivityRow): Promise<Activity> {
+  private async toActivity({ track, fixes, corrections, ...row }: ActivityRow): Promise<Activity> {
     if (!track || !isDone(row)) throw this.notFound()
-    return { ...this.toLine(row, await this.weights(row.userId)), track }
+    return { ...this.toLine(row, await this.weights(row.userId)), track, fixes, corrections }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

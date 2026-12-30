@@ -1,3 +1,8 @@
+type Values = Record<string, number | number[] | Float32Array>
+
+// Those before it are for whatever the program reads itself, and for the library.
+const FIRST_UNIT = 4
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Two shaders of the graphics chip that work together, and the places of what they are told.
@@ -27,7 +32,7 @@ export class Program {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Whatever `values` holds goes to the shaders by its name; a list of 16 is a matrix, and every other one goes in threes.
-  use(values: Record<string, number | number[] | Float32Array>): void {
+  use(values: Values, pictures: Record<string, WebGLTexture> = {}): void {
     const { gl } = this
     gl.useProgram(this.program)
     for (const [name, value] of Object.entries(values)) {
@@ -36,6 +41,12 @@ export class Program {
       else if (value.length === 16) gl.uniformMatrix4fv(place, false, value)
       else gl.uniform3fv(place, value)
     }
+    for (const [i, [name, picture]] of Object.entries(pictures).entries()) {
+      gl.activeTexture(gl.TEXTURE0 + FIRST_UNIT + i)
+      gl.bindTexture(gl.TEXTURE_2D, picture)
+      gl.uniform1i(this.placeOf(name), FIRST_UNIT + i)
+    }
+    gl.activeTexture(gl.TEXTURE0)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

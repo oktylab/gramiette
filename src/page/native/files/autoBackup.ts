@@ -118,7 +118,7 @@ async function write(keep: number): Promise<void> {
   for (let at = 0; at < bytes.length; at += PIECE) {
     await callNative('Backup', 'append', { data: base64(bytes.subarray(at, at + PIECE)) })
   }
-  const name = fileNameIn(answer) ?? `${APP.id}-backup.tar.gz`
+  const name = fileNameIn(answer) ?? `${APP.file}-backup.tar.gz`
   const written = await callNative<{ bytes: number }>('Backup', 'finish', { name })
   if (written.bytes !== bytes.length) throw new Error('not whole')
   kept.change({ folder, lastAt: Date.now(), error: null })

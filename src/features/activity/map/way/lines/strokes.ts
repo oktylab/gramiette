@@ -2,34 +2,42 @@ import type { MapInk } from '@/config/map'
 import type { MapFine } from '@/config/mapFine'
 import { reducedMotion } from '@/page/app/look/LessMotion'
 
-// px: how much wider its edge is, how thin the line over a break is and how that is dashed, as shares of the way
+// px: how much wider its edge is
 const EDGE = 3
-const GAP = 0.6
-const DASH = [0.6, 1.4]
+// As shares of its width: where the phone said nothing the line has gaps, and where nothing counted there is hardly one.
+const [DASH, GAP] = [0.5, 1.9]
+const BREAK = { width: 0.45, dash: [0.01, 2.2] }
 
-interface Way {
+export interface WayLook {
   width: number
   halo: number
   haloAlpha: number
-  gap: number
-  dash: number[]
+  /** where the phone said nothing: its width, a dash and a gap, as shares of the width */
+  guess: { width: number; dash: number[] }
 }
 
-export const wayOf = ({ wayWidth: width, wayEdge }: MapFine): Way => ({
+export const wayOf = ({ wayWidth: width, wayEdge, guessWidth, guessDash, guessGap }: MapFine): WayLook => ({
   width,
   halo: width + EDGE,
   haloAlpha: wayEdge / 100,
-  gap: width * GAP,
-  dash: DASH.map((share) => share * width),
+  guess: { width: guessWidth / 100, dash: [(DASH * guessDash) / 100, (GAP * guessGap) / 100] },
 })
+
 // One soft blink of what is not sure yet, and how faint it gets.
 const BLINK = { ms: 1700, faint: 0.25, full: 0.75 }
 
-interface Stroke {
+export interface Stroke {
   color: string
   width: number
   dash?: number[]
   alpha?: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function guessedStroke(is: 'guess' | 'break', { width, guess }: WayLook, color: string): Stroke {
+  const look = is === 'guess' ? guess : BREAK
+  return { color, width: width * look.width, dash: look.dash.map((share) => share * width) }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -45,6 +53,7 @@ export function stroke(
   pen.lineWidth = width
   pen.setLineDash(dash)
   pen.stroke(path)
+  pen.setLineDash([])
   pen.globalAlpha /= alpha
 }
 
@@ -53,12 +62,10 @@ export function stroke(
 export function drawEnd(
   pen: CanvasRenderingContext2D,
   path: Path2D,
-  { ink, way, strength }: { ink: MapInk; way: Way; strength: number },
+  { ink, way }: { ink: MapInk; way: WayLook },
 ): void {
-  pen.globalAlpha = strength
   stroke(pen, path, { color: ink.halo, width: way.halo, alpha: way.haloAlpha })
   stroke(pen, path, { color: ink.way, width: way.width })
-  pen.globalAlpha = 1
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -82,9 +82,10 @@ function lately(track: Track, from: number): Track {
     0,
     track.t.findIndex((t) => t >= from),
   )
-  const { t, lat, lon, h, after } = track
+  const { t, lat, lon, h, after, air } = track
   return {
-    ...track,
+    v: 1,
+    air,
     t: t.slice(first),
     lat: lat.slice(first),
     lon: lon.slice(first),

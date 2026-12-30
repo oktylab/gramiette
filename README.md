@@ -9,7 +9,7 @@
 Gramiette works it out from what you eat and what you weigh, then keeps your plan in step with it.
 Free and open source, for Android.
 
-**[Download](https://github.com/oktylab/portion/releases/latest)** | [What's new](docs/changelog.md) | [Privacy](docs/privacy.md)
+**[Download](https://github.com/oktylab/gramiette/releases/latest)** | [What's new](docs/changelog.md) | [Privacy](docs/privacy.md)
 
 <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/1-today.png" width="24%" alt="Today: what you ate and what is left"> <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/4-progress.png" width="24%" alt="Progress: your weight and where it is heading"> <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/6-maths.png" width="24%" alt="The math: every step behind your calories"> <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/3-activity.png" width="24%" alt="Activity: a walk on the map">
 
@@ -28,7 +28,8 @@ your calories should change, and you decide.
   with the app, more than 31,000 foods in all, and packaged products come from Open Food Facts.
 - **Set a goal weight and a pace,** and see your daily calories and the date you should get there.
 - **See what your food is made of:** protein, carbs, fat, fibre, vitamins and minerals, next to how much you need.
-- **Record a walk, run or ride** on a map that works offline once you have downloaded the area.
+- **Record a walk, run or ride** on a map that works offline once you have downloaded the area. The line shows what was
+  estimated, and you can correct it.
 - **Look things up** in a built-in wiki on food, weight and energy, with its sources.
 
 The app is in English and French.
@@ -63,7 +64,7 @@ whom.
 
 You need Android 8 or newer, with Android System WebView 117 or newer.
 
-1. Download the APK from the [latest release](https://github.com/oktylab/portion/releases/latest).
+1. Download the APK from the [latest release](https://github.com/oktylab/gramiette/releases/latest).
 2. Open it on your phone and allow the install when Android asks.
 
 Until version 1.1.1 the app was called Portion. Updates install over the old version and keep everything. Uninstalling deletes your data, so make a backup first.
@@ -73,8 +74,8 @@ Until version 1.1.1 the app was called Portion. Updates install over the old ver
 You need Node 20.9 or newer. The APK also needs JDK 17 and the Android SDK.
 
 ```sh
-git clone https://github.com/oktylab/portion
-cd portion
+git clone https://github.com/oktylab/gramiette
+cd gramiette
 npm ci
 npm run dev    # open it in a browser at http://localhost:3000
 npm run apk    # build the Android app

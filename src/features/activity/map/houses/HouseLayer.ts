@@ -11,13 +11,16 @@ import { fineMap } from '@/page/map/fineMap'
 import type { MapTheme } from '@/features/activity/map/style/mapStyle'
 import type { Part } from '@/page/map/houseMesh'
 import { eyeOf } from '@/features/activity/map/eyeOf'
+import { drawGlass, drawHouses, type Drawn, type ShownTile } from './drawHouses'
 import { ageOf, SETTLED_S } from './houseAge'
-import { type Body, HouseStock, type Ready } from './HouseStock'
+import { HouseStock, type Ready } from './HouseStock'
 import { houseInks } from './houseInks'
 import { HouseShade } from './HouseShade'
 import { HOUSE_FRAGMENT, HOUSE_VERTEX } from './houseShaders'
+import { rgb } from './rgb'
 import { seenOf } from './houseView'
 import { Program } from './Program'
+import type { Xray } from '@/features/activity/map/xray/Xray'
 
 // From so many px for each metre on, a house has rounded corners, and then ever finer ones.
 const FINER = [0.55, 1.7, 5]
@@ -26,13 +29,6 @@ const WAVE_S = 1.1
 // The longest that houses wait for the ground under them.
 const WAITS_MS = 1500
 const DEGREE = Math.PI / 180
-
-interface Drawn {
-  body: Body
-  first: number
-  count: number
-  far: number
-}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -46,14 +42,18 @@ export class HouseLayer implements CustomLayerInterface {
   readonly stock = new HouseStock(() => this.map.triggerRepaint())
   readonly shade: HouseShade
   private readonly map: Canvas
+  private readonly xray: Xray
+  // As it was drawn last, for what is seen through.
+  private shown: ShownTile[] = []
   private program: Program | null = null
   // Where the first houses came from: the middle of the screen, in tiles.
   private wave: { x: number; y: number; at: number } | null = null
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  constructor(map: Canvas) {
+  constructor(map: Canvas, xray: Xray) {
     this.map = map
+    this.xray = xray
     this.shade = new HouseShade(map, this.stock, (tile) => this.lightFor(tile))
     map.on('webglcontextlost', () => {
       this.program = null
@@ -80,39 +80,37 @@ export class HouseLayer implements CustomLayerInterface {
   render(gl: WebGL2RenderingContext, { getProjectionData }: CustomRenderMethodInput): void {
     const isNear = this.map.getZoom() >= this.fine.houseFrom
     this.shade.show(isNear)
+    this.shown = []
     if (!this.program || !isNear) return
-    gl.disable(gl.BLEND)
-    gl.enable(gl.CULL_FACE)
-    gl.cullFace(gl.BACK)
-    gl.frontFace(gl.CW)
     this.stock.take(gl)
     const tiles = this.inSight()
     const ink = MAP_INK[this.theme]
     const inks = houseInks(this.theme, this.map.getZoom(), this.fine)
     const gone = new Set<Part>()
-    let parts = 0
-    for (const tile of tiles) {
+    this.shown = tiles.map((tile) => {
       const { mainMatrix } = getProjectionData({ tileID: { wrap: 0, canonical: tile.square } })
-      const drawn = this.drawnOf(tile, mainMatrix, gone)
-      parts += drawn.length
-      this.program.use({
+      const values = {
         ...this.lightFor(tile),
         u_matrix: new Float32Array(mainMatrix),
         u_base: tile.base,
         u_relief: this.relief,
         u_inks: inks,
         u_ground: rgb(ink.ground),
-      })
-      for (const { body, first, count } of drawn) {
-        gl.bindVertexArray(body.body)
-        gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, first * Uint32Array.BYTES_PER_ELEMENT)
       }
-    }
-    gl.bindVertexArray(null)
+      return { values, drawn: this.drawnOf(tile, mainMatrix, gone) }
+    })
+    drawHouses(gl, this.program, this.shown, this.xray)
     this.shade.leaveOut(gone)
-    this.stock.tidy(gl, { tiles: tiles.length, parts })
+    this.stock.tidy(gl, { tiles: tiles.length, parts: this.shown.reduce((all, { drawn }) => all + drawn.length, 0) })
     for (const tile of tiles) this.shade.settle(tile, this.isFirst(tile))
     if (tiles.some((tile) => ageOf(tile) < SETTLED_S)) this.map.triggerRepaint()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Those that stand before the way, seen through.
+  renderGlass(gl: WebGL2RenderingContext): void {
+    if (this.program) drawGlass(gl, this.program, this.shown, this.xray)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -175,13 +173,15 @@ export class HouseLayer implements CustomLayerInterface {
     const most = fine.houseFar < MAP_FINE.houseFar.max ? (eyeOf(this.map) * fine.houseFar) / 100 : Infinity
     return tile.parts
       .flatMap((part): Drawn[] => {
-        const { isSeen, far, perMetre } = seenOf(matrix, raisedBox(part, relief, tall), screen)
+        const { isSeen, far, perMetre, spot } = seenOf(matrix, raisedBox(part, relief, tall), screen)
         if (isSeen && far > most) gone.add(part)
         if (!isSeen || far > most) return []
         const level = FINER.filter((from) => (perMetre * fine.houseDetail) / 100 >= from).length
         const body = this.stock.part(tile, part.part, level, far)
         return [
-          body ? { body, first: 0, count: body.count, far } : { body: tile, first: part.first, count: part.count, far },
+          body
+            ? { body, first: 0, count: body.count, far, spot }
+            : { body: tile, first: part.first, count: part.count, far, spot },
         ]
       })
       .toSorted((a, b) => a.far - b.far)
@@ -201,8 +201,6 @@ export class HouseLayer implements CustomLayerInterface {
     return true
   }
 }
-
-const rgb = (hex: string): number[] => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

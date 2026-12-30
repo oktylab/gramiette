@@ -1,6 +1,6 @@
 import { getTableColumns, sql } from 'drizzle-orm'
 import { check, index, integer, jsonb, pgTable, real, text, uniqueIndex } from 'drizzle-orm/pg-core'
-import { ACTIVITY_KINDS, type Track } from '@/domain/activity'
+import { ACTIVITY_KINDS, type Correction, type Fixes, type Track } from '@/domain/activity'
 import { added, changed, day, moment, oneOf, rowId } from './columns'
 import { personId } from './personId'
 
@@ -28,6 +28,10 @@ export const activities = pgTable(
     bySlope: jsonb('by_slope').$type<number[]>(),
     /** large: a list never asks for it */
     track: jsonb('track').$type<Track>(),
+    /** everything the phone said, never changed; null for one from before this was kept */
+    fixes: jsonb('fixes').$type<Fixes>(),
+    /** what the person said over it, the newest last. The line and the figures are worked out from both */
+    corrections: jsonb('corrections').$type<Correction[]>().default([]).notNull(),
     ...added(),
     ...changed(),
   },
@@ -55,7 +59,7 @@ export const activities = pgTable(
 
 export type ActivityRow = typeof activities.$inferSelect
 export type NewActivityRow = typeof activities.$inferInsert
-export type ActivityLineRow = Omit<ActivityRow, 'track'>
+export type ActivityLineRow = Omit<ActivityRow, 'track' | 'fixes' | 'corrections'>
 
 type Figure = 'finishedAt' | 'kind' | 'distanceM' | 'outline' | 'bySlope'
 export type DoneRow = ActivityLineRow & { [K in Figure]: NonNullable<ActivityLineRow[K]> }
@@ -64,5 +68,5 @@ export type DoneRow = ActivityLineRow & { [K in Figure]: NonNullable<ActivityLin
 export const isDone = (row: ActivityLineRow): row is DoneRow => row.finishedAt !== null
 
 // What a list reads: the line of one way is as large as a hundred rows.
-const { track: _track, ...withoutTrack } = getTableColumns(activities)
-export const activityLine = withoutTrack
+const { track: _track, fixes: _fixes, corrections: _corrections, ...withoutPlaces } = getTableColumns(activities)
+export const activityLine = withoutPlaces

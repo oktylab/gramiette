@@ -2,7 +2,18 @@ import { HILLS } from './map'
 
 // What can be tuned on the map, each in one line: the sheet, what is kept and its limits all come from here. The first
 // value is the map as it is drawn for everybody. The words are in act.map.fine.<key>.
-export const FINE_GROUPS = ['houses', 'light', 'ground', 'roads', 'names', 'view', 'way'] as const
+export const FINE_GROUPS = [
+  'way',
+  'dots',
+  'unsure',
+  'glass',
+  'view',
+  'houses',
+  'light',
+  'ground',
+  'roads',
+  'names',
+] as const
 export type FineGroup = (typeof FINE_GROUPS)[number]
 
 export interface FineAmount {
@@ -21,6 +32,7 @@ export interface FineAmount {
 const percent = { unit: 'percent', min: 0, max: 200, step: 5, first: 100 } as const
 // how much of it is seen, from nothing
 const share = { ...percent, max: 100 } as const
+const hue = { unit: 'degrees', min: 0, max: 355, step: 5 } as const
 
 export const MAP_FINE = {
   houseHeight: { group: 'houses', needs: 'solid', ...percent, min: 20, max: 500 },
@@ -76,8 +88,37 @@ export const MAP_FINE = {
 
   wayWidth: { group: 'way', unit: 'px', min: 2, max: 14, step: 0.5, first: 5 },
   wayEdge: { group: 'way', ...percent, max: 100, first: 35 },
-  markerSize: { group: 'way', ...percent, min: 60, max: 250 },
-  doubt: { group: 'way', unit: 'percent', min: 0, max: 60, step: 1, first: 14 },
+  // the first of each hue stands for the ink the way has for everybody, which is not the same by day and by night
+  startHue: { group: 'way', ...hue, first: 260 },
+  middleHue: { group: 'way', ...hue, first: 295 },
+  endHue: { group: 'way', ...hue, first: 355 },
+  wayColour: { group: 'way', ...percent, max: 150 },
+  wayBright: { group: 'way', ...percent, min: 60, max: 140 },
+
+  markerSize: { group: 'dots', ...percent, min: 60, max: 250 },
+  beam: { group: 'dots', ...percent, max: 200 },
+  startSize: { group: 'dots', ...percent, max: 250 },
+  endSize: { group: 'dots', ...percent, max: 250 },
+  stopSize: { group: 'dots', ...percent, min: 40, max: 250 },
+  stopGrow: { group: 'dots', ...percent, max: 300 },
+  stopHue: { group: 'dots', ...hue, first: 85 },
+  stopWords: { group: 'dots', ...percent, min: 100, max: 180 },
+
+  areaColour: { group: 'unsure', ...percent, max: 300 },
+  areaHue: { group: 'unsure', ...hue, first: 295 },
+  areaMelt: { group: 'unsure', ...percent },
+  looseSize: { group: 'unsure', ...percent, max: 250 },
+  looseApart: { group: 'unsure', ...percent, min: 60, max: 400 },
+  guessWidth: { group: 'unsure', ...percent, min: 30, max: 150, first: 80 },
+  guessDash: { group: 'unsure', ...percent, max: 600 },
+  guessGap: { group: 'unsure', ...percent, min: 50, max: 300 },
+
+  houseGlass: { group: 'glass', needs: 'solid', ...share, first: 50 },
+  glassEdge: { group: 'glass', needs: 'solid', ...percent, max: 400 },
+  hillGlass: { group: 'glass', needs: '3d', ...share, first: 65 },
+  glassReach: { group: 'glass', needs: '3d', unit: 'px', min: 10, max: 160, step: 2, first: 44 },
+  glassSoft: { group: 'glass', needs: '3d', ...share, first: 65 },
+  glassWay: { group: 'glass', needs: '3d', ...share, first: 70 },
 } satisfies Record<string, FineAmount>
 
 export type FineKey = keyof typeof MAP_FINE

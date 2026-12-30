@@ -8,12 +8,12 @@ static int codeOf(String version) {
     return (major - 1) * 10000 + minor * 100 + patch + 3
 }
 
-// The release key lives outside the repository: PORTION_SIGNING is the path of a properties file with storeFile,
+// The release key lives outside the repository: GRAMIETTE_SIGNING is the path of a properties file with storeFile,
 // storePassword, keyAlias and keyPassword. Without it the release APK is not signed, as F-Droid wants it.
 def releaseKey = null
-if (System.getenv('PORTION_SIGNING')) {
+if (System.getenv('GRAMIETTE_SIGNING')) {
     releaseKey = new Properties()
-    file(System.getenv('PORTION_SIGNING')).withInputStream { releaseKey.load(it) }
+    file(System.getenv('GRAMIETTE_SIGNING')).withInputStream { releaseKey.load(it) }
 }
 
 android {

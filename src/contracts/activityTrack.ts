@@ -1,7 +1,8 @@
 import { z } from 'zod'
 import { ACTIVITY_LIMITS } from '@/config/activity'
+import { STRETCH_IS } from '@/domain/activity'
 
-const { places } = ACTIVITY_LIMITS
+const { places, corrections } = ACTIVITY_LIMITS
 
 export const Seconds = z.number().min(0).max(ACTIVITY_LIMITS.seconds)
 const Version = z.literal(1)
@@ -22,6 +23,7 @@ export const Track = z
     h: z.array(Height),
     after: Places,
     air: z.boolean(),
+    moved: Places.optional(),
   })
   .refine(({ t, lat, lon, h }) => isEven(t, lat, lon, h), 'Each place needs all of its figures')
 
@@ -35,8 +37,22 @@ export const Fixes = z
     air: z.array(z.number().min(200).max(1200).nullable()),
     speed: z.array(z.number().min(0).nullable()),
     after: Places,
+    line: z.enum(['air', 'satellites']).optional(),
   })
   .refine(
     ({ t, lat, lon, h, acc, air, speed }) => isEven(t, lat, lon, h, acc, air, speed),
     'Each place needs all of its figures',
   )
+
+const PlaceNumber = z.number().int().min(0).max(places)
+
+export const Corrections = z
+  .array(
+    z.object({
+      from: PlaceNumber,
+      to: PlaceNumber,
+      is: z.enum([...STRETCH_IS, 'recorded']),
+      put: z.object({ at: PlaceNumber, lat: Lat, lon: Lon }).optional(),
+    }),
+  )
+  .max(corrections)

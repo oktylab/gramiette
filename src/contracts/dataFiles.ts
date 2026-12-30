@@ -44,8 +44,16 @@ const KeptFoodIn = z.looseObject({
   servings: z.array(MyServing.omit({ foodId: true }).extend({ id: z.guid() })).default([]),
 })
 
-const { kind, distanceM, outline, bySlope, track } = ActivityInput.shape
-const ActivityIn = z.looseObject({ kind, distanceM, outline, bySlope, track })
+const { kind, distanceM, outline, bySlope, track, fixes, corrections } = ActivityInput.shape
+const ActivityIn = z.looseObject({
+  kind,
+  distanceM,
+  outline,
+  bySlope,
+  track,
+  fixes: fixes.catch(null),
+  corrections: corrections.catch([]),
+})
 
 // One this version cannot read is left out: nobody should lose a diary of food for a walk.
 const ActivitiesIn = z

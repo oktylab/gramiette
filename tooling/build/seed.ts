@@ -127,7 +127,7 @@ function pack(dataDir: string, file: string): void {
 const [, , given] = process.argv
 if (!given) throw new Error('usage: tsx tooling/build/seed.ts <folder>')
 const folder = path.resolve(given)
-const work = await mkdtemp(path.join(tmpdir(), 'portion-seed-'))
+const work = await mkdtemp(path.join(tmpdir(), 'gramiette-seed-'))
 try {
   await mkdir(folder, { recursive: true })
   const tables = await writeTables(folder)

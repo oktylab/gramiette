@@ -29,6 +29,12 @@ your foods and the ways you recorded stay.
 - One tap records a walk, a run or a ride. Which of them it was, the app tells from your speed.
 - On the other pages, a line above the bar says what is recorded in this moment: walking, standing still, estimating or no
   signal.
+- The line on the map says how sure it is. What was estimated is dotted and lies in the area it may have been in, and a stop
+  is a dot with its minutes. It runs from one colour to another, so you see where it began, and shows your speed or the
+  height instead when you want.
+- A saved walk keeps all of that, and you can correct it: say that a stop was walking, leave a part out, make it a straight
+  line, or move a point. Each correction can be taken back, and distance and time follow.
+- Houses and hills in front of your line turn to glass, so you see where it goes behind them.
 - A tap on a map in the list of downloaded maps shows it on the map.
 - A recording you do not want is discarded with one tap once it is paused, and Undo brings it back.
 - The gym, push-ups, rounds, lengths and the treadmill are gone, and so is their page. What you recorded of them is not
