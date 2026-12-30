@@ -3,7 +3,7 @@ import { SettingRow } from '@/features/you/setting/SettingRow'
 import { ENERGY, type EnergySettings } from '@/config/settings/energy'
 import { goals } from '@/contracts/goals'
 import { useEnergyToday } from '@/features/you/useEnergyToday'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { proteinRate } from '@/rules/energy/targets'
 import { mathsWhy } from './mathsWhy'
@@ -17,14 +17,14 @@ interface MathsRowProps {
 export function MathsRow({ id }: MathsRowProps): ReactElement {
   const { t, fmt, user } = useApp()
   const { values, change } = useMathsSettings()
-  const { data } = useAnswer(goals.list, {})
-  const state = useEnergyToday().data
+  const { current: goal } = useData(goals.list, {})
+  const state = useEnergyToday()
   const { proteinBasis, trainsFrom, fatAuto } = values
   const trainings = user.trainingDays ?? 0
   const trains = trainings >= trainsFrom
-  const now = { t, fmt, values, energy: state?.ready ? state : null, trainings }
+  const now = { t, fmt, values, energy: state.ready ? state : null, trainings }
   const automatic = {
-    proteinPerKg: proteinRate(data?.current?.kind ?? 'maintain', trains, proteinBasis),
+    proteinPerKg: proteinRate(goal?.kind ?? 'maintain', trains, proteinBasis),
     fatPerKg: fatAuto,
   }
   return (

@@ -1,6 +1,6 @@
 import type { z } from 'zod'
 import { type EndpointSpec, pathTo, type Sent } from '@/core/endpoint'
-import { answers } from './answers'
+import { answers } from './cache/answers'
 import { isOutdatedBy, type Resource } from './dependsOn'
 import { request } from './request'
 

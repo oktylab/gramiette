@@ -1,7 +1,6 @@
 'use client'
-import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { Sheet } from '@/components/ui'
+import { Sheet, PageLink } from '@/components/ui'
 import type { DiaryDay } from '@/contracts/diary'
 import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
@@ -29,9 +28,9 @@ export function DayDetails({ isOpen, onClose, day, targets }: DayDetailsProps): 
         ))}
       </div>
       <ProteinPerMeal meals={day.meals} />
-      <Link href={`/nutrients?date=${day.date}`} className="btn mt-6" onClick={onClose}>
+      <PageLink href={`/nutrients?date=${day.date}`} className="btn mt-6" onClick={onClose}>
         {t('today.details.more')}
-      </Link>
+      </PageLink>
     </Sheet>
   )
 }

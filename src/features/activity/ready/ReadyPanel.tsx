@@ -18,7 +18,7 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
   const { t } = useApp()
   const { start, saving } = useStart()
   // the button that turns it on is on the map
-  const isOff = useSyncExternalStore(whereabouts.subscribe, isPlaceOff, () => false)
+  const isOff = useSyncExternalStore(whereabouts.subscribe, isPlaceOff, isPlaceOff)
   const mapFirst = useMapFirst()
   const { about, facts } = useWeek(list)
   const [isUp, setUp] = useState(false)
@@ -28,7 +28,7 @@ export function ReadyPanel({ list }: { list: ActivityLine[] }): ReactElement {
       size="ready"
       isUp={isUp}
       onUp={onUp}
-      picture={(room) => <RoutePicture room={room} way={null} isLive offersMaps />}
+      picture={(room) => <RoutePicture room={room} way={null} isLive />}
       foot={
         !isOff && (
           <button type="button" className="act-main" disabled={saving} onClick={mapFirst?.open ?? start}>

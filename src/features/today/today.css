@@ -54,6 +54,14 @@
   display: flex;
   width: calc(var(--n) * var(--cell));
 }
+/* The shape of the line cannot be rolled to the shown day, so it begins there. */
+.ghost .week-line {
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+.ghost .week-all {
+  margin-left: calc(var(--shown) * -1 * var(--cell));
+}
 /* today lies in the row itself, or it could not stick; this is all that lies before it */
 .week-all::before {
   flex: none;

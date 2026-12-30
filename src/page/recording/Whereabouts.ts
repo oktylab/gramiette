@@ -17,7 +17,11 @@ export interface Whereabout {
   isOff: boolean | null
 }
 
-const Known = z.object({ place: z.object({ lat: z.number(), lon: z.number() }).nullable().default(null) })
+const Known = z.object({
+  place: z.object({ lat: z.number(), lon: z.number() }).nullable().default(null),
+  // whoever never had a place has not allowed it yet
+  isOff: z.boolean().default(true),
+})
 const stored = new StoredValue('portion.lastPlace', Known)
 const NOWHERE: Whereabout = { place: null, acc: null, heading: null, isOff: null }
 
@@ -33,7 +37,7 @@ class Whereabouts {
   // Sent to the settings of the phone for the permission: what is still missing is asked for when they are back.
   private isSent = false
 
-  readonly now = (): Whereabout => (this.known ??= { ...NOWHERE, place: stored.get().place })
+  readonly now = (): Whereabout => (this.known ??= { ...NOWHERE, ...stored.get() })
 
   readonly atStart = (): Whereabout => NOWHERE
 
@@ -100,6 +104,8 @@ class Whereabouts {
   private readonly notice = ({ lat, lon, acc, isOld, heading, isOff }: Noticed): void => {
     const before = this.now()
     const isPlace = lat !== undefined && lon !== undefined
+    // the next start then opens with the right button
+    if (isOff !== undefined && isOff !== stored.get().isOff) stored.change({ isOff })
     this.known = {
       ...before,
       ...(isPlace && { place: { lat, lon }, acc: isOld ? null : (acc ?? null) }),

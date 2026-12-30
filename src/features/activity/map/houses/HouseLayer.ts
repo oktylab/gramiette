@@ -74,8 +74,10 @@ export class HouseLayer implements CustomLayerInterface {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   render(gl: WebGL2RenderingContext, { getProjectionData }: CustomRenderMethodInput): void {
     const isNear = this.map.getZoom() >= this.fine.houseFrom
-    this.shade.show(isNear)
-    if (!this.program || !isNear) return
+    // houses never stand without their shade
+    const isReady = !!this.program?.isReady(this.again) && this.shade.isReady(this.again)
+    this.shade.show(isNear && isReady)
+    if (!this.program || !isNear || !isReady) return
     this.stock.take(gl)
     const tiles = this.inSight()
     const ink = MAP_INK[this.theme]
@@ -99,6 +101,8 @@ export class HouseLayer implements CustomLayerInterface {
     for (const tile of tiles) this.shade.settle(tile, this.isFirst(tile))
     if (tiles.some((tile) => ageOf(tile) < SETTLED_S)) this.map.triggerRepaint()
   }
+
+  private readonly again = (): void => this.map.triggerRepaint()
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

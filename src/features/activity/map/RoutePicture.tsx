@@ -35,17 +35,15 @@ interface RoutePictureProps {
   isLive?: boolean
   /** when it was recorded, in milliseconds, once it is over */
   began?: number | null
-  /** offers the maps of the places around: before somebody goes, and on a way whose map is missing */
-  offersMaps?: boolean
 }
 
 export function RoutePicture(props: RoutePictureProps): ReactElement {
-  const { room, way, at, unsure, marked, focus, bendable, touch, isLive, began, offersMaps } = { ...NOTHING, ...props }
+  const { room, way, at, unsure, marked, focus, bendable, touch, isLive, began } = { ...NOTHING, ...props }
   // whoever edits a way sees it as its strip in the card is drawn, and from above, so that a finger is where it seems to be
   const isEdited = !!touch
-  const { line: chosen, right, theme, is3d, hasNames, hasHouses, fine } = useMapLooks(isEdited)
+  const { line: chosen, right, theme, is3d, hasNames, hasHouses, hasFog, fog, fine } = useMapLooks(isEdited)
   const isPlaced = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, hasPlace, () => false)
-  const isOff = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, isPlaceOff, () => false)
+  const isOff = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, isPlaceOff, isPlaceOff)
   const line = isEdited ? 'plain' : chosen
   const { marks, levels, scale } = useLineTells(way, { shows: line, isLive, began: isEdited ? null : began })
   const { covered } = room
@@ -70,6 +68,8 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
       is3d: is3d && !isEdited,
       hasNames,
       hasHouses,
+      hasFog,
+      fog,
       fine,
     }),
     [
@@ -91,6 +91,8 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
       is3d,
       hasNames,
       hasHouses,
+      hasFog,
+      fog,
       fine,
     ],
   )
@@ -100,7 +102,7 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
   if (!isKnown) return <>{off || <Looking />}</>
   return (
     <>
-      <LazyMapCanvas view={view} offersMaps={offersMaps} />
+      <LazyMapCanvas view={view} />
       {way && <LineChooser shows={line} theme={theme} scale={scale} canChoose={isLive} />}
       <p className="act-credit">
         <span>©</span>

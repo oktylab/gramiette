@@ -38,7 +38,7 @@ Body weights are the pattern. Copy the file of the same kind:
 1. Take the endpoint from its contract, or write that first.
 2. Make a folder in `src/features/` with the screen, a file for each part, and `messages.ts`. `node tooling/build/gen.mjs`
    puts the texts on the list.
-3. Ask with `useAnswer`, change with `ask` inside `save(...)` of `useSave()`, then `invalidate` the resource. What a change
+3. Ask with `useData`, inside of a `<Waits name="…">`, change with `ask` inside `save(...)` of `useSave()`, then `invalidate` the resource. What a change
    makes old elsewhere stands in `src/page/api/dependsOn.ts`.
 4. Put what the screen calculates or words into a file without React, and test that.
 5. Give it an address: a `page.tsx` in `src/app/` that only names the screen, and the screen begins with `'use client'`.

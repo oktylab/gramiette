@@ -1,5 +1,6 @@
 'use client'
 import type { ReactElement, ReactNode } from 'react'
+import { Later } from '@/components/ui/wait/Later'
 import { BackButton, type BackButtonProps } from './BackButton'
 
 interface HeaderProps {
@@ -16,10 +17,16 @@ export function Header({ title, sub, right, back }: HeaderProps): ReactElement {
     <header className={back ? 'hdr in' : 'hdr'}>
       {back && <BackButton {...back} />}
       <div className="hdr-m">
-        <h1>{title}</h1>
+        <h1>
+          <Later>{title}</Later>
+        </h1>
         {sub && <div className="sub">{sub}</div>}
       </div>
-      {right && <div className="hdr-r">{right}</div>}
+      {right && (
+        <div className="hdr-r">
+          <Later>{right}</Later>
+        </div>
+      )}
     </header>
   )
 }

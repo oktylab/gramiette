@@ -1,7 +1,6 @@
 'use client'
-import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { IconButton, RowContent, SwipeRow } from '@/components/ui'
+import { IconButton, RowContent, SwipeRow, PageLink } from '@/components/ui'
 import { toast, undoAction } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { areaNow } from '@/page/map/offline/areaState'
@@ -26,9 +25,9 @@ export function MapRow({ map }: { map: OfflineMap }): ReactElement {
   return (
     <SwipeRow onDelete={remove} deleteLabel={label}>
       <div className="lrow tap">
-        <Link className="lrow-go" href="/activity" onClick={() => shownArea.show(map)}>
+        <PageLink className="lrow-go" href="/activity" onClick={() => shownArea.show(map)}>
           <RowContent title={name} value={state === 'here' || !progress ? size : `${percentOf(progress)}%`} />
-        </Link>
+        </PageLink>
         <IconButton icon="trash" label={label} onClick={remove} />
       </div>
     </SwipeRow>

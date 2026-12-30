@@ -1,6 +1,7 @@
 'use client'
-import { type ReactNode, type ReactPortal, useId, useState } from 'react'
+import { type ReactElement, type ReactNode, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { OwnPlace } from '@/components/ui/wait/OwnPlace'
 import { SheetSlot } from './SheetSlot'
 import { SheetHead } from './SheetHead'
 import { useOpenSheet } from './useOpenSheet'
@@ -23,7 +24,7 @@ interface SheetProps {
   children: ReactNode
 }
 
-export function Sheet(props: SheetProps): ReactPortal | null {
+export function Sheet(props: SheetProps): ReactElement | null {
   const { open, title, action, full, hasBar = false, isBeside = false, onBack, onClose, children } = props
   const { sheetRef, scrimRef } = useOpenSheet(open, onClose, isBeside)
   const titleId = useId()
@@ -34,8 +35,9 @@ export function Sheet(props: SheetProps): ReactPortal | null {
       open,
       isSecond: open && typeof document !== 'undefined' && !!document.querySelector('.sheet[role=dialog]'),
     })
-  // pages are also drawn at the build, where there is no document
-  if (!open || typeof document === 'undefined') return null
+  if (!open) return null
+  // drawn without a browser, for the shapes of what is in it
+  if (typeof document === 'undefined') return <OwnPlace>{children}</OwnPlace>
   const { labelledBy = title ? titleId : undefined } = props
   const dialog = { role: 'dialog', 'aria-modal': !isBeside && !hasBar, 'aria-labelledby': labelledBy, tabIndex: -1 }
   return createPortal(
@@ -56,7 +58,9 @@ export function Sheet(props: SheetProps): ReactPortal | null {
           hasBar={hasBar}
           onClose={onClose}
         />
-        <SheetSlot value={slot}>{children}</SheetSlot>
+        <SheetSlot value={slot}>
+          <OwnPlace>{children}</OwnPlace>
+        </SheetSlot>
       </div>
     </>,
     document.body,

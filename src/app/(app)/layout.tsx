@@ -1,4 +1,5 @@
 import { type ReactElement, type ReactNode, Suspense } from 'react'
+import { AddressProvider } from '@/components/shell/boot/AddressProvider'
 import { AppProvider } from '@/components/shell/boot/AppProvider'
 import { DocTitle } from '@/components/shell/DocTitle'
 import { OnboardGate } from '@/components/shell/boot/OnboardGate'
@@ -12,16 +13,18 @@ export default function AppLayout({ children }: { children: ReactNode }): ReactE
   return (
     <AppProvider>
       <Suspense>
-        <OnboardGate>
-          <Screens>{children}</Screens>
-          <AddSheet />
-          <TabBar />
-          <PhoneJobs />
-        </OnboardGate>
-        <SumKeys />
-        <Toaster />
-        <ConfirmHost />
-        <DocTitle />
+        <AddressProvider>
+          <OnboardGate>
+            <Screens>{children}</Screens>
+            <AddSheet />
+            <TabBar />
+            <PhoneJobs />
+          </OnboardGate>
+          <SumKeys />
+          <Toaster />
+          <ConfirmHost />
+          <DocTitle />
+        </AddressProvider>
       </Suspense>
     </AppProvider>
   )

@@ -4,7 +4,7 @@ import { energy } from '@/contracts/energy'
 import { goals } from '@/contracts/goals'
 import { addDays } from '@/domain/days'
 import type { DeficitBlock } from '@/domain/energy'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useLater } from '@/page/api/useLater'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import type { SavedGoal } from '@/rules/energy/ownPace'
@@ -36,12 +36,12 @@ export function useDraft(): Answers {
   const { user } = useApp()
   const [today] = useState(() => localISO())
   const [own, setOwn] = useState<Partial<Draft>>({})
-  const weights = useAnswer(readings.list, {
+  const weights = useLater(readings.list, {
     query: { from: addDays(today, -WEIGHT_DAYS), to: today, kind: 'weight' },
   })
-  const stored = useAnswer(goals.list, {}).data?.current ?? null
-  const state = useAnswer(energy.get, { query: { date: today } }).data
-  const weightKg = weights.data?.items.at(-1)?.value ?? null
+  const stored = useLater(goals.list, {})?.current ?? null
+  const state = useLater(energy.get, { query: { date: today } })
+  const weightKg = weights?.items.at(-1)?.value ?? null
 
   const learnt: Learnt | null = state?.ready
     ? { burn: state.burn, answers: answersOf(user, weightKg, stored, {}) }

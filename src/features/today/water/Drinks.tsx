@@ -1,8 +1,10 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Bar, Menu } from '@/components/ui'
-import type { DiaryDay } from '@/contracts/diary'
+import { diary } from '@/contracts/diary'
+import { targets } from '@/contracts/targets'
 import { DrinkSheet } from '@/features/food'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { FactPic } from '@/features/today/day/FactPic'
 import { DrinkList } from './DrinkList'
@@ -11,19 +13,16 @@ import { useWater } from './useWater'
 
 interface DrinksProps {
   date: string
-  drinks: DiaryDay['drinks'] | undefined
-  /** ml */
-  goal: number | undefined
   onOpen: Open
 }
 
-export function Drinks({ date, drinks, goal, onOpen }: DrinksProps): ReactElement {
+export function Drinks({ date, onOpen }: DrinksProps): ReactElement {
   const { t, fmt } = useApp()
+  const { ml, entries } = useData(diary.day, { params: { date } }).drinks
+  const goal = useData(targets.get, { query: { date } }).current?.water
   const [sheet, setSheet] = useState<'add' | 'list' | null>(null)
   const pour = useWater(date)
   const close = (): void => setSheet(null)
-  const ml = drinks?.ml ?? 0
-  const entries = drinks?.entries ?? []
   const glasses = fmt.glasses.map((size) => ({
     icon: 'glass',
     label: t('today.drinks.glass', { ml: fmt.volume(size) }),

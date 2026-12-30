@@ -1,24 +1,22 @@
 'use client'
-import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { ErrorBox, Icon, Skeleton } from '@/components/ui'
+import { Icon, PageLink } from '@/components/ui'
 import { useEnergy } from '@/features/progress/data/useEnergy'
 import { verdictReason, verdictTitle } from '@/features/progress/verdict'
 import { useApp } from '@/page/app/useApp'
 import { checkinLine } from './checkinLine'
 
 // How it goes, in words, on the coloured ground: the charts under it only show why.
-export function CheckinCard(): ReactElement | null {
+export function CheckinCard(): ReactElement {
   const { t, fmt, user } = useApp()
-  const { data: energy, error, reload } = useEnergy()
-  if (!energy) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : <Skeleton height={176} />
+  const energy = useEnergy()
   if (!energy.ready)
     return (
       <section className="field-in ans">
         <h2>{t('progress.start')}</h2>
-        <Link href="/welcome?from=settings" className="btn primary">
+        <PageLink href="/welcome?from=settings" className="btn primary">
           {t('progress.facts')}
-        </Link>
+        </PageLink>
       </section>
     )
   const line = checkinLine(energy, t, fmt, user)
@@ -36,16 +34,16 @@ export function CheckinCard(): ReactElement | null {
       <section className="field-in ans">
         {words}
         {energy.due && (
-          <Link href="/progress/checkin" className="btn primary">
+          <PageLink href="/progress/checkin" className="btn primary">
             {t('progress.checkin.open')}
-          </Link>
+          </PageLink>
         )}
       </section>
     )
   return (
-    <Link href="/progress/checkin" className="field-in ans more">
+    <PageLink href="/progress/checkin" className="field-in ans more">
       {words}
       <Icon name="chevronRight" />
-    </Link>
+    </PageLink>
   )
 }

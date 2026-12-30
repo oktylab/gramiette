@@ -14,6 +14,8 @@ export function firstLook(view: MapView): Omit<MapOptions, 'container'> {
     center: start ? pointOf(start) : [0, 25],
     zoom: start ? zoomAt(start) : 1,
     attributionControl: false,
+    // it follows its box in a way of its own
+    trackResize: false,
     pitch: leanOf(view),
     maxPitch: 70,
     fadeDuration: 0,

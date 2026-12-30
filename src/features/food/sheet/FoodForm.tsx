@@ -1,7 +1,6 @@
 'use client'
-import { SheetFoot } from '@/components/ui'
+import { SheetFoot, PageLink } from '@/components/ui'
 import type { ReactElement } from 'react'
-import Link from 'next/link'
 import { type EntrySource, missingWords, type SheetFood, WeighedQuestion } from '@/components/food'
 import type { Entry } from '@/contracts/diaryEntries'
 import { WherePills } from '@/features/food/WherePills'
@@ -37,9 +36,9 @@ export function FoodForm(props: FoodFormProps): ReactElement {
   const missing = form.asks ? missingWords(form.weighed, basis, t) : null
   const action = placed ? form.label : t(entry ? 'food.save' : 'food.log')
   const typeIn = food.foodId && (
-    <Link className="btn sm" href={`/contribute?sold=${food.foodId}&${whereQuery(at)}`}>
+    <PageLink className="btn sm" href={`/contribute?sold=${food.foodId}&${whereQuery(at)}`}>
       {t('food.weigh.type')}
-    </Link>
+    </PageLink>
   )
   return (
     <div className="fform">

@@ -1,11 +1,11 @@
-import { Map as Canvas, type PaddingOptions, setWorkerUrl } from 'maplibre-gl'
+import { Map as Canvas, type PaddingOptions } from 'maplibre-gl'
+import './library'
 import { MAP_ZOOM } from '@/config/map'
 import { reducedMotion } from '@/page/app/look/LessMotion'
 import { offlineMaps } from '@/page/map/offline/OfflineMaps'
 import { shownArea } from '@/page/map/offline/shownArea'
-import { COPYING } from '@/page/gestures/pages/pageCopy'
 import { whereabouts } from '@/page/recording/Whereabouts'
-import { type AreaMark, AreaMarks } from './area/AreaMarks'
+import { AreasOnMap } from './area/onMap/AreasOnMap'
 import { zoomAt } from './area/areaZoom'
 import { noteError } from './area/noteError'
 import { onMapsChange } from './area/onMapsChange'
@@ -14,7 +14,6 @@ import { isChanged, setLens } from './fine/tuneMap'
 import { Tuning } from './fine/Tuning'
 import { drawFiner } from '@/features/activity/map/style/groundSharpness'
 import { HouseLayer } from './houses/HouseLayer'
-import { addKeptTiles } from '@/features/activity/map/style/keptProtocol'
 import { FIRST_NAME } from '@/features/activity/map/style/mapNames'
 import { mapStyle } from '@/features/activity/map/style/mapStyle'
 import { type Hand, leanOf, type MapNews, type MapView, pointOf, type Touched } from './mapView'
@@ -24,10 +23,9 @@ import { WayDrawing } from './way/WayDrawing'
 import { WayFinger } from './way/points/WayFinger'
 import { GroundLayer } from './way/ground/GroundLayer'
 import { isElsewhere } from './view/isElsewhere'
+import { PageHold } from './view/PageHold'
 import { showWay } from './view/showWay'
 import { FOLLOWS_PX, LOOKS, MOVE_MS, PANEL_MS } from './WayMap.const'
-setWorkerUrl('/map/worker.mjs')
-addKeptTiles()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -35,19 +33,19 @@ addKeptTiles()
 export class WayMap {
   private readonly canvas: Canvas
   private news: MapNews
-  private marks: AreaMark[] = []
   private view: MapView
   private hand: Hand = 'off'
   private isHeld = false
   private isPlaced = false
   // It was asked for with a tap, so it moves also when all can be seen.
   private isComing = false
+  private readonly page: PageHold
   private readonly tuning: Tuning
   private readonly cover: Cover
   private readonly drawing: WayDrawing
   private readonly houses: HouseLayer
   private readonly ground: GroundLayer
-  private readonly areas: AreaMarks
+  private readonly areas: AreasOnMap
   private readonly finger: WayFinger
   private unfollow: (() => void) | null = null
   private readonly unlisten: () => void
@@ -59,15 +57,16 @@ export class WayMap {
     this.news = news
     this.canvas = new Canvas({ container, ...firstLook(view) })
     setLens(this.canvas, view)
+    this.page = new PageHold(this.canvas)
     this.tuning = new Tuning(this.canvas, view)
     this.cover = new Cover(this.canvas)
     this.drawing = new WayDrawing(this.canvas, view)
     this.houses = new HouseLayer(this.canvas)
     this.ground = new GroundLayer(this.canvas, this.drawing.way)
     this.houses.tune(view.fine)
-    this.areas = new AreaMarks(this.canvas, (marks) => {
-      this.marks = marks
-      this.news.marked(marks)
+    this.areas = new AreasOnMap(this.canvas, view, {
+      pinned: (pins) => this.news.pinned(pins),
+      left: () => this.setHand('away'),
     })
     this.canvas.on('style.load', this.addOurs)
     this.canvas.on('error', noteError)
@@ -75,7 +74,6 @@ export class WayMap {
     this.finger = new WayFinger(this.canvas, this.drawing, () => this.view.touch)
     for (const name of ['rotatestart', 'pitchstart'] as const) this.canvas.on(name, this.turn)
     for (const name of ['touchstart', 'touchend', 'touchcancel'] as const) this.canvas.on(name, this.hold)
-    this.canvas.getCanvas().addEventListener(COPYING, () => this.canvas.redraw())
     this.unlisten = onMapsChange(this.noteMaps)
     this.listen(view.isLive)
   }
@@ -91,6 +89,7 @@ export class WayMap {
     const isOther = LOOKS.some((key) => view[key] !== before[key])
     if (isOther || isChanged(before.fine, view.fine, 'groundSharpness')) this.restyle()
     this.tuning.show(view)
+    this.areas.show(view)
     this.drawing.show(view)
     const isGoing = isElsewhere(before, view)
     // another line, or the map set another way: what a finger did before is over
@@ -103,19 +102,21 @@ export class WayMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // On the next screen.
   goOn(view: MapView, news: MapNews): void {
+    this.page.open()
     this.news = news
     this.isPlaced &&= !shownArea.now()
     news.moved(this.hand !== 'off')
-    news.marked(this.marks)
+    news.pinned(this.areas.pinned)
     this.show(view)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Between two screens nobody asks where the phone is.
+  // Between two screens nobody asks where the phone is, and nobody sees the map.
   rest(): void {
     shownArea.show(null)
     this.listen(false)
+    this.page.close()
   }
 
   // Back to the dot and as near as at first, or to the whole way. North is up again.
@@ -194,11 +195,12 @@ export class WayMap {
     const { is3d, hasNames, hasHouses, theme, fine } = this.view
     const names = hasNames ? FIRST_NAME : undefined
     this.areas.draw(theme, names)
-    if (!is3d) return
+    const { houses, ground } = this
+    const { fog } = this.areas
+    if (!is3d) return void this.canvas.addLayer(fog, names)
     drawFiner(this.canvas, fine.groundSharpness)
     this.houses.theme = theme
-    const { houses, ground } = this
-    for (const layer of hasHouses ? [houses.shade, houses, ground] : [ground]) this.canvas.addLayer(layer, names)
+    for (const layer of [...(hasHouses ? [houses.shade, houses] : []), fog, ground]) this.canvas.addLayer(layer, names)
   }
 
   // One is there now, or gone: what could not be drawn is asked for again, and somebody who waited is brought close.

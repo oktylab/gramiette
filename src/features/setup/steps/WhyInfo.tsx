@@ -3,7 +3,7 @@ import { smallWeight } from '@/components/goal/wayText'
 import { BurnBasis } from '@/components/energy/BurnBasis'
 import { Info } from '@/components/ui'
 import { energy } from '@/contracts/energy'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useLater } from '@/page/api/useLater'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import type { Suggestion } from '@/rules/energy/suggest'
@@ -12,7 +12,7 @@ import { LEAST_DIFFERENCE } from './WhyInfo.const'
 // How the target comes about: the burn, and what the pace adds or takes off.
 export function WhyInfo({ result: { targets, burn, burnRange, resting, plan } }: { result: Suggestion }): ReactElement {
   const { t, fmt } = useApp()
-  const state = useAnswer(energy.get, { query: { date: localISO() } }).data
+  const state = useLater(energy.get, { query: { date: localISO() } })
   const [from, to] = burnRange
   const about = (kcal: number): string => fmt.energy(Math.round(kcal / 10) * 10)
   const difference = targets.energy - burn

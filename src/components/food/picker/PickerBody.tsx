@@ -1,7 +1,7 @@
 import { type ReactElement, useState } from 'react'
 import type { Portion } from '@/domain/food'
 import { type Item, itemId, type RecipeDto } from '@/components/food/item/items'
-import { SearchField } from '@/components/ui'
+import { Later, SearchField } from '@/components/ui'
 import { SearchResults } from '@/components/food/search/SearchResults'
 import { useFoodSearch } from '@/components/food/search/useFoodSearch'
 import type { ItemRowProps } from '@/components/food/row/ItemRow'
@@ -70,7 +70,11 @@ export function PickerBody({
           }}
         />
       )}
-      {!isScanning && !search.active && <LastEaten items={items} row={rowOf} />}
+      {!isScanning && !search.active && (
+        <Later>
+          <LastEaten items={items} row={rowOf} />
+        </Later>
+      )}
       {!isScanning && search.active && <SearchResults search={search} items={items} row={rowOf} />}
     </>
   )

@@ -1,5 +1,4 @@
 'use client'
-import { useSearchParams } from 'next/navigation'
 import { type FormEvent, type ReactElement, useRef, useState } from 'react'
 import { leaveField } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
@@ -14,12 +13,13 @@ import { problemOf } from './problemOf'
 import { SetupStep } from './SetupStep'
 import { useSetup } from './useSetup'
 import { useSteps } from './useSteps'
+import { useQuery } from '@/page/address/useQuery'
 
 // One question on each screen, up to the first target of a day. An answer that is one tap goes on by itself. Opened again
 // from the settings it leaves out the welcome.
 export function SetupScreen(): ReactElement {
   const { user } = useApp()
-  const isAgain = useSearchParams().get('from') === 'settings'
+  const isAgain = useQuery().get('from') === 'settings'
   usePhonePrefs(!isAgain && !user.settings.onboarded)
   const setup = useSetup(isAgain)
   const { draft, set, result, paceProblem, saving, leave, finish } = setup

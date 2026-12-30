@@ -2,18 +2,17 @@ import type { ReactElement } from 'react'
 import { Row, Section } from '@/components/ui'
 import { APP } from '@/config/app'
 import { sources } from '@/contracts/sources'
-import { SettingsPage } from '@/features/you/SettingsPage'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { MAP, PARTS, SOURCE } from './LicencesPage.const'
 
 export function LicencesPage(): ReactElement {
   const { t } = useApp()
-  const { data } = useAnswer(sources.list, {})
+  const { sources: tables } = useData(sources.list, {})
   return (
-    <SettingsPage id="licences">
+    <>
       <Section title={t('you.licences.food')}>
-        {data?.sources.map(({ id, name, license }) => (
+        {tables.map(({ id, name, license }) => (
           <Row key={id} title={name} subtitle={license.name} chevron href={license.url} />
         ))}
       </Section>
@@ -28,6 +27,6 @@ export function LicencesPage(): ReactElement {
           <Row key={key} title={t(key)} value={licence} chevron href={href} />
         ))}
       </Section>
-    </SettingsPage>
+    </>
   )
 }

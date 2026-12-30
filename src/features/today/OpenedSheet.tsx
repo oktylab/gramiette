@@ -17,7 +17,7 @@ interface OpenedSheetProps {
 
 // The details and a food have a sheet of their own that stays, so that they can keep what was chosen in them.
 export function OpenedSheet({ date, day, opened, onClose }: OpenedSheetProps): ReactElement | null {
-  const weights = useWeights().data?.items ?? []
+  const weights = useWeights().items
   switch (opened.is) {
     case 'day':
       return day ? <DaySheet day={day} onClose={onClose} /> : null

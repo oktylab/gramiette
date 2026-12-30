@@ -1,4 +1,4 @@
-import { COLOURS, LEAST_GAP, SOFT } from './edgeFill.const'
+import { ALL, CHANNELS, COLOURS, HALF, LEAST_GAP, SOFT, WEIGHTS } from './edgeFill.const'
 
 // What goes around a picture that is not square, as style: the square behind it, and how its own edges end.
 export interface EdgeFill {
@@ -23,7 +23,7 @@ export function edgeFill(pixels: Uint8ClampedArray, { width, height }: Shape): E
     (stops) => `linear-gradient(${along}, ${stops.join(', ')})`,
   )
   const background = `${first} 0 0 / ${size} no-repeat, ${other} 100% 100% / ${size} no-repeat`
-  const gap = 50 * (1 - Math.min(width, height) / Math.max(width, height))
+  const gap = 100 * HALF * (1 - Math.min(width, height) / Math.max(width, height))
   if (gap < LEAST_GAP) return { background }
   const across = isTall ? 'to right' : 'to bottom'
   const ends = `transparent ${gap}%, #000 ${gap + SOFT}%, #000 ${100 - gap - SOFT}%, transparent ${100 - gap}%`
@@ -35,11 +35,11 @@ export function edgeFill(pixels: Uint8ClampedArray, { width, height }: Shape): E
 // Each with a part of the ones next to it, or a letter at the edge would be a stripe.
 function colours(pixels: Uint8ClampedArray, from: number): string[] {
   const part = (at: number, channel: number): number =>
-    pixels[(from + Math.min(Math.max(at, 0), COLOURS - 1)) * 4 + channel] ?? 0
+    pixels[(from + Math.min(Math.max(at, 0), COLOURS - 1)) * CHANNELS.length + channel] ?? 0
   return Array.from({ length: COLOURS }, (_, at) => {
-    const [r, g, b, a = 0] = [0, 1, 2, 3].map((channel) =>
-      Math.round((part(at - 1, channel) + 2 * part(at, channel) + part(at + 1, channel)) / 4),
+    const [r, g, b, a = 0] = CHANNELS.map((channel) =>
+      Math.round((part(at - 1, channel) + 2 * part(at, channel) + part(at + 1, channel)) / WEIGHTS),
     )
-    return `rgb(${r} ${g} ${b} / ${(a / 255).toFixed(2)}) ${((at + 0.5) / COLOURS) * 100}%`
+    return `rgb(${r} ${g} ${b} / ${(a / ALL).toFixed(2)}) ${((at + HALF) / COLOURS) * 100}%`
   })
 }

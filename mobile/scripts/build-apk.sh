@@ -21,6 +21,9 @@ OUT=$(mkdir -p "${1:-$PWD}" && cd "${1:-$PWD}" && pwd)
 BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 export ANDROID_HOME
 
+# nobody gets an app out of code that breaks the rules
+node "$MOBILE/../tooling/check.mjs"
+
 cd "$MOBILE"
 VER=$(node -p "require('../package.json').version")
 [ -d node_modules/@capacitor/android ] || npm ci

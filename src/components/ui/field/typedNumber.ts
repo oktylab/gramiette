@@ -1,5 +1,8 @@
 import { isSumText, readSum } from '@/rules/sum'
 
+// three decimals are kept
+const PARTS = 1000
+
 export type Typed = { isNumber: false } | { isNumber: true; value: number | null }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -17,5 +20,5 @@ export function typedNumber(text: string, takesSums = false): Typed {
 // With three decimals at most, after the sign that the language of the person puts before them.
 export function writtenNumber(value: number | null, point: string): string {
   if (value === null || Number.isNaN(value)) return ''
-  return String(Math.round(value * 1000) / 1000).replace('.', point)
+  return String(Math.round(value * PARTS) / PARTS).replace('.', point)
 }

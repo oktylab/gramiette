@@ -1,8 +1,7 @@
 import { energy, type EnergyState } from '@/contracts/energy'
-import { useAnswer } from '@/page/api/useAnswer'
-import type { AnswerState } from '@/page/api/useAnswerAt'
+import { useData } from '@/page/api/useData'
 import { localISO } from '@/page/format/days'
 
-export function useEnergy(): AnswerState<EnergyState> {
-  return useAnswer(energy.get, { query: { date: localISO() } })
+export function useEnergy(): EnergyState {
+  return useData(energy.get, { query: { date: localISO() } })
 }

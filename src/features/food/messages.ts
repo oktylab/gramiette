@@ -16,6 +16,7 @@ export const food = {
   'food.oneFood': ['1 food', '1 aliment'],
   'food.nFoods': ['{n} foods', '{n} aliments'],
   'food.gProtein': ['{g} g protein', '{g} g de protéines'],
+  'food.online': ['Looking online', 'Recherche en ligne'],
   'food.showMore': ['Show more', 'Voir plus'],
   'food.tab.foods': ['Foods', 'Aliments'],
   'food.tab.products': ['Products', 'Produits'],

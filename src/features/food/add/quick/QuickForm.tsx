@@ -1,9 +1,9 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { entryCall, type NewEntry, type Where } from '@/components/food'
-import { Sheet, TextField, WriteTable } from '@/components/ui'
+import { Later, Sheet, TextField, WriteTable } from '@/components/ui'
 import { LETTERS } from '@/config/letters'
-import { AmountRow } from '@/features/food/contribute/AmountRow'
+import { AmountRow } from '@/features/food/contribute/fields/AmountRow'
 import { PictureTile } from '@/features/food/picture/PictureTile'
 import { useLogTo } from '@/features/food/useLogTo'
 import { useApp } from '@/page/app/useApp'
@@ -40,11 +40,13 @@ export function QuickForm({ at, onClose, firstName }: QuickFormProps): ReactElem
   }
 
   const average = (
-    <AverageMeal
-      at={at}
-      isBusy={isBusy}
-      onAdd={(snapshot) => void add({ snapshot: { ...snapshot, ...picture } }, snapshot.name)}
-    />
+    <Later>
+      <AverageMeal
+        at={at}
+        isBusy={isBusy}
+        onAdd={(snapshot) => void add({ snapshot: { ...snapshot, ...picture } }, snapshot.name)}
+      />
+    </Later>
   )
   return (
     <Sheet open onClose={onClose} title={t('food.quickEntry')} action={average}>

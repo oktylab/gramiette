@@ -7,6 +7,7 @@ import type { Area } from '@/page/map/offline/area'
 import { areaNow } from '@/page/map/offline/areaState'
 import { offlineMaps } from '@/page/map/offline/OfflineMaps'
 import { useOfflineMaps } from '@/page/map/offline/useOfflineMaps'
+import { sayHeight } from '@/features/activity/map/fine/sayHeight'
 import { AreaLayer } from './AreaLayer'
 import { GetFoot } from './GetFoot'
 import { useAreaName } from './useAreaName'
@@ -32,8 +33,8 @@ export function AreaSheet({ area, onClose }: AreaSheetProps): ReactElement {
   }, [state, onClose])
 
   return (
-    <Sheet open onClose={onClose} title={name || t('act.map')}>
-      <div className="act-layers">
+    <Sheet open onClose={onClose} title={name || t('act.map')} isBeside>
+      <div ref={sayHeight} className="act-tune act-layers">
         {MAP_LAYER_IDS.map((layer) => (
           <AreaLayer key={layer} layer={layer} size={sizes?.[layer] ?? null} progress={progress?.[layer] ?? null} />
         ))}

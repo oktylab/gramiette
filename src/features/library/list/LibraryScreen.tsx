@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Header, SearchField } from '@/components/ui'
+import { Header, SearchField, Waits } from '@/components/ui'
 import { type Item, type SheetFood, sheetFoodFromFood } from '@/components/food'
 import { FoodSheet } from '@/features/food'
 import { useApp } from '@/page/app/useApp'
@@ -25,11 +25,15 @@ export function LibraryScreen(): ReactElement {
       <div className={pane.id ? 'lib-split' : undefined}>
         <div className="min-w-0">
           <SearchField still value={query} onChange={setQuery} placeholder={t('library.find')} />
-          <OwnList query={query} chosenId={pane.id} onOpen={open} />
+          <Waits name="library">
+            <OwnList query={query} chosenId={pane.id} onOpen={open} />
+          </Waits>
         </div>
         {pane.id && (
           <div className="lib-pane">
-            <RecipePane key={pane.id} id={pane.id} onGone={pane.close} />
+            <Waits name="library.recipe">
+              <RecipePane key={pane.id} id={pane.id} onGone={pane.close} />
+            </Waits>
           </div>
         )}
       </div>

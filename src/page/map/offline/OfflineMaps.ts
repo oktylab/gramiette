@@ -1,5 +1,7 @@
 import { z } from 'zod'
 import { Listeners } from '@/page/Listeners'
+import { toast } from '@/page/app/toasts'
+import { isFull } from './isFull'
 import { downloadNotice } from '@/page/native/downloadNotice'
 import { StoredValue } from '@/page/storage/StoredValue'
 import type { Place } from '@/rules/activity/distance'
@@ -37,6 +39,8 @@ export interface Offline {
 export interface NoticeWords {
   going: string
   done: string
+  /** the phone has no room for more */
+  full: string
 }
 
 // Longer than the message with Undo stays.
@@ -50,7 +54,7 @@ class OfflineMaps {
   private state: Offline | null = null
   private keys: Set<string> | null = null
   private load: AreaLoad | null = null
-  private words: NoticeWords = { going: '', done: '' }
+  private words: NoticeWords = { going: '', done: '', full: '' }
   private readonly listeners = new Listeners()
   readonly subscribe = this.listeners.subscribe
 
@@ -104,6 +108,8 @@ class OfflineMaps {
     const { going, waiting } = this.now()
     this.change({ waiting: waiting.filter((one) => one !== id) })
     this.edit(id, { isStopped: true })
+    // nothing of it came: it is as if it was never asked for
+    this.change({ maps: this.now().maps.filter((map) => map.id !== id || Object.keys(map.packs).length) })
     if (going?.id === id) this.load?.stop()
   }
 
@@ -132,6 +138,8 @@ class OfflineMaps {
     for (let map = this.nextMap(); map; map = this.nextMap()) {
       const { id } = map
       const name = map.name || (await nameOfArea(map).catch(() => ''))
+      // it was stopped while its name was looked up
+      if (this.now().maps.find((one) => one.id === id)?.isStopped !== false) continue
       const packs = this.sharedWith(map)
       this.edit(id, { name, packs })
       this.load = new AreaLoad(
@@ -140,16 +148,26 @@ class OfflineMaps {
         (key, size) => this.keep(id, key, size),
         (progress) => this.step(id, name, progress),
       )
-      const isWhole = await this.load.run().then(
-        () => true,
-        () => false,
+      const end = await this.load.run().then(
+        () => 'whole' as const,
+        (error: unknown) => (isFull(error) ? ('full' as const) : ('cut' as const)),
       )
+      const isWhole = end === 'whole'
       this.load = null
+      if (end === 'full') this.giveUp(id, name)
       if (isWhole) this.edit(id, { isWhole })
       if (isWhole) downloadNotice.done({ title: name || this.words.going, text: this.words.done })
     }
     this.change({ going: null })
     downloadNotice.end()
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // It would only fail again by itself, so it waits for a tap.
+  private giveUp(id: string, name: string): void {
+    this.edit(id, { isStopped: true })
+    toast(this.words.full, { bad: true, about: name })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

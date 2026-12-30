@@ -1,8 +1,7 @@
 import type { ReactElement } from 'react'
 import { isChanged } from '@/features/you/setting/registry'
-import { Section, Skeleton } from '@/components/ui'
+import { Section } from '@/components/ui'
 import { ENERGY } from '@/config/settings/energy'
-import { SettingsPage } from '@/features/you/SettingsPage'
 import { useEnergyToday } from '@/features/you/useEnergyToday'
 import { toast, undoAction } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
@@ -15,9 +14,9 @@ import { useMathsSettings } from './useMathsSettings'
 // The sum behind the plan. What may be changed in it stands with the step it changes.
 export function HowPage(): ReactElement {
   const { t, user } = useApp()
-  const { data } = useEnergyToday()
+  const state = useEnergyToday()
   const { values, change } = useMathsSettings()
-  const body = data?.ready ? targetBody(user, data) : null
+  const body = state.ready ? targetBody(user, state) : null
 
   function reset(): void {
     const before = ENERGY.changed(values)
@@ -26,10 +25,8 @@ export function HowPage(): ReactElement {
   }
 
   return (
-    <SettingsPage id="how">
-      {!data && <Skeleton height={330} gap={28} />}
-      {data?.ready && body && <HowSum state={data} body={body} />}
-      {data && !body && <NoFacts />}
+    <>
+      {state.ready && body ? <HowSum state={state} body={body} /> : <NoFacts />}
       <Section>
         <MathsRow id="checkInEvery" />
       </Section>
@@ -38,6 +35,6 @@ export function HowPage(): ReactElement {
           {t('you.set.reset')}
         </button>
       )}
-    </SettingsPage>
+    </>
   )
 }

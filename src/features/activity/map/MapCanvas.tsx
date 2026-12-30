@@ -14,15 +14,9 @@ import { MapSheet } from './MapSheet'
 import { useHeldMap } from './useHeldMap'
 import type { MapView } from './mapView'
 
-interface MapCanvasProps {
-  view: MapView
-  /** a pin over each place whose map is not on the phone */
-  offersMaps: boolean
-}
-
-export function MapCanvas({ view, offersMaps }: MapCanvasProps): ReactElement {
+export function MapCanvas({ view }: { view: MapView }): ReactElement {
   const { t } = useApp()
-  const { box, isMoved, marks, comeBack } = useHeldMap(view)
+  const { box, isMoved, pins, comeBack } = useHeldMap(view)
   const [isChoosing, setChoosing] = useState(false)
   const chosen = useSyncExternalStore(chosenArea.subscribe, chosenArea.now, () => null)
   const isSearching = useSyncExternalStore(whereabouts.subscribe, isFinding, () => false)
@@ -58,7 +52,7 @@ export function MapCanvas({ view, offersMaps }: MapCanvasProps): ReactElement {
           </button>
         )}
       </div>
-      {offersMaps && marks.map((mark) => createPortal(<AreaButton area={mark.area} />, mark.box, mark.key))}
+      {pins.map((pin) => createPortal(<AreaButton pin={pin} />, pin.box, pin.area.id))}
       {chosen && <AreaSheet area={chosen} onClose={() => chosenArea.choose(null)} />}
       <MapSheet open={isChoosing} onClose={() => setChoosing(false)} />
     </>

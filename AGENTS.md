@@ -1,5 +1,9 @@
 # Gramiette
 
+**After every change to code, before a build, a measurement or the next change: run `npm run check` and fix all it finds.**
+A finding of ESLint or of the conventions is as serious as a failing test. It is never "only style", never left for
+later, and never switched off to get past it.
+
 | File | Read when |
 | --- | --- |
 | `docs/guides/setup.md` | Read it first, with the Read tool, before any other tool call, in every session, questions included |

@@ -1,6 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
-import { Icon } from '@/components/ui'
+import { Icon, Later } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { LeftLine } from './LeftLine'
 import type { View } from './useView'
@@ -26,7 +26,9 @@ export function ListHead({ view, onView, date }: ListHeadProps): ReactElement {
           </button>
         ))}
       </div>
-      <LeftLine date={date} />
+      <Later>
+        <LeftLine date={date} />
+      </Later>
     </div>
   )
 }

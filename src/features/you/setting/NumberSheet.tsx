@@ -1,4 +1,3 @@
-import { useRouter } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
 import { AmountStepper, Menu, Sheet, SheetFoot } from '@/components/ui'
 import { wikiPage } from '@/components/wiki/page'
@@ -7,6 +6,7 @@ import { useApp } from '@/page/app/useApp'
 import { AutoOrOwn } from './AutoOrOwn'
 import { shown, stored } from './registry'
 import { useNumberText } from './useNumberText'
+import { openPage } from '@/page/address/address'
 
 interface NumberSheetProps {
   title: string
@@ -21,7 +21,6 @@ interface NumberSheetProps {
 // One number: change it, put it back, read about it.
 export function NumberSheet({ title, why, spec, value, automatic, onDone }: NumberSheetProps): ReactElement {
   const { t } = useApp()
-  const router = useRouter()
   const { unit, text } = useNumberText()
   const [draft, setDraft] = useState(value)
   const start = spec.default ?? automatic ?? (spec.min + spec.max) / 2
@@ -30,7 +29,7 @@ export function NumberSheet({ title, why, spec, value, automatic, onDone }: Numb
   const done = (): void => onDone(draft ?? spec.default)
   function read(): void {
     done()
-    router.push(`/wiki/${wiki}`)
+    openPage(`/wiki/${wiki}`)
   }
   const isChanged = spec.kind === 'number' && draft !== spec.default
   const menu = (isChanged || !!wiki) && (

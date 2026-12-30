@@ -1,18 +1,14 @@
+'use client'
 import type { ReactElement } from 'react'
-import { Skeleton } from '@/components/ui'
-import type { DiaryDay } from '@/contracts/diary'
+import { diary } from '@/contracts/diary'
+import type { Open } from '@/features/today/opened'
+import { useData } from '@/page/api/useData'
 import { MealSection } from './MealSection'
 import { useMoveFood } from './useMoveFood'
-import type { Open } from '@/features/today/opened'
 
-interface MealsProps {
-  day: DiaryDay | undefined
-  onOpen: Open
-}
-
-export function Meals({ day, onOpen }: MealsProps): ReactElement {
+export function Meals({ date, onOpen }: { date: string; onOpen: Open }): ReactElement {
+  const day = useData(diary.day, { params: { date } })
   const list = useMoveFood(day)
-  if (!day) return <Skeleton height={220} />
   return (
     <section ref={list} className="sect-b meals">
       {day.meals.map((meal) => (

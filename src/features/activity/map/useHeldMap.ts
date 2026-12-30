@@ -1,5 +1,5 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
-import type { AreaMark } from './area/AreaMarks'
+import type { AreaPin } from './area/onMap/AreaPins'
 import { heldMap } from './HeldMap'
 import type { MapView } from './mapView'
 import type { WayMap } from './WayMap'
@@ -8,7 +8,7 @@ interface HeldInBox {
   box: RefObject<HTMLDivElement | null>
   /** by a finger, away from what it shows by itself */
   isMoved: boolean
-  marks: AreaMark[]
+  pins: AreaPin[]
   comeBack: () => void
 }
 
@@ -18,11 +18,11 @@ export function useHeldMap(view: MapView): HeldInBox {
   const map = useRef<WayMap | null>(null)
   const first = useRef(view)
   const [isMoved, setMoved] = useState(false)
-  const [marks, setMarks] = useState<AreaMark[]>([])
+  const [pins, setPins] = useState<AreaPin[]>([])
 
   useEffect(() => {
     if (!box.current) return
-    map.current = heldMap.hold(box.current, first.current, { moved: setMoved, marked: setMarks })
+    map.current = heldMap.hold(box.current, first.current, { moved: setMoved, pinned: setPins })
     return () => {
       map.current = null
       heldMap.leave()
@@ -30,5 +30,5 @@ export function useHeldMap(view: MapView): HeldInBox {
   }, [])
   useEffect(() => map.current?.show(view))
 
-  return { box, isMoved, marks, comeBack: () => map.current?.comeBack() }
+  return { box, isMoved, pins, comeBack: () => map.current?.comeBack() }
 }

@@ -10,8 +10,7 @@ import { PlateMacros } from './PlateMacros'
 import { arcsOf } from './ring/arcsOf'
 
 interface DayPlateProps {
-  /** nothing while it is still being read: it is as high then as it is later */
-  eaten: Eaten | null
+  eaten: Eaten
   targets: MacroTargets | null
   /** nothing more will be eaten on it: a day of the past, or a usual one */
   isOver: boolean
@@ -23,14 +22,14 @@ interface DayPlateProps {
 export function DayPlate({ eaten, targets, isOver, children }: DayPlateProps): ReactElement {
   const { user } = useApp()
   const { showCalories } = user.settings
-  const kcal = eaten?.totals.energy ?? 0
+  const kcal = eaten.totals.energy ?? 0
   const goal = targets?.energy
   return (
     <span className="day-plate">
       <span className="day-plate-in">
         <Plate arcs={arcsOf(eaten, targets)}>
-          {eaten && showCalories && <PlateHeadline headline={headlineOf(kcal, goal, isOver)} eaten={eaten} />}
-          {eaten && !showCalories && !!goal && <DayShare share={kcal / goal} />}
+          {showCalories && <PlateHeadline headline={headlineOf(kcal, goal, isOver)} eaten={eaten} />}
+          {!showCalories && !!goal && <DayShare share={kcal / goal} />}
           {children}
         </Plate>
         <PlateMacros eaten={eaten} targets={targets} />

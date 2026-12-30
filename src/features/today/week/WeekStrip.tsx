@@ -5,6 +5,7 @@ import { useApp } from '@/page/app/useApp'
 import { SEEN } from './DayLine.const'
 import { useDayLine } from './useDayLine'
 import { useEatenOf } from './useEatenOf'
+import { useFirstWeeks } from './useFirstWeeks'
 import { WeekDay } from './WeekDay'
 import { WeekDays } from './WeekDays'
 import { BESIDE, DAYS_BACK, DAYS_TO_COME } from './WeekStrip.const'
@@ -36,13 +37,14 @@ export function WeekStrip({ date, today, onPick, onRoll }: WeekStripProps): Reac
     onPass: (i) => setMiddle(Math.floor(i / DAYS_A_WEEK)),
   })
   const eatenOf = useEatenOf(fmt.weekOf(today))
+  useFirstWeeks(fmt.weekOf(date))
   // around the chosen day too: the line can only roll to days that are drawn
   const near = [middle, weekOfShown].flatMap((week) => BESIDE.map((by) => week + by))
   const weeks = [...new Set(near)].filter((week) => week >= 0 && week * DAYS_A_WEEK < count)
   return (
     <div className="week">
       <div ref={box} className="week-line" data-noswipe>
-        <div className="week-all" style={{ '--n': (SEEN - 1) / 2 + count, '--today': todayAt }}>
+        <div className="week-all" style={{ '--n': (SEEN - 1) / 2 + count, '--today': todayAt, '--shown': shown }}>
           <WeekDay isToday date={today} i={todayAt} isShown={today === date} {...eatenOf(today)} onPick={onPick} />
           {weeks.map((week) => {
             const i = week * DAYS_A_WEEK

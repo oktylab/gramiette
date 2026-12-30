@@ -2,6 +2,15 @@
 
 ## Next
 
+- Every tap on the bar, on a link or on Back shows the next page at once, also while the map is loading. The map stays ready
+  for some minutes after you leave it, and stands still while you are elsewhere.
+- While a screen reads its data, its cards stand there in grey, in their place and size, and the real ones fade in. No page
+  is empty for a moment any more, and nothing jumps. The title and the buttons of a page are there at once.
+- What is not on your phone lies in the fog on the map, and what you downloaded is clear. When a map has come, the fog parts
+  over it. The map settings let you choose how it looks, as paper, clouds, mist or paint, or turn it off.
+- Downloading a map is one tap on the place you want. Pins stand on the towns that are not on your phone, and touching the
+  fog anywhere else means that spot. The map shows how much would come before you download it.
+- Stopping a download before anything has come leaves nothing behind, and a phone without room for a map says so.
 - An activity from another app or another phone whose map is not on your phone offers the map: tap the pin on its page. The
   map then comes close to the route by itself.
 

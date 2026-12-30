@@ -1,8 +1,7 @@
 import { FOOT } from '@/page/map/footShade'
 import { WRITTEN } from '@/page/map/houseMesh'
 import { TINTS } from '@/page/map/tints'
-
-const HEAD = '#version 300 es\nprecision highp float;'
+import { GRAIN, HEAD } from './shaderParts'
 
 // How far a place has come out of the blur, 0 to 1. A new map comes from its middle outwards.
 const COMING = `
@@ -13,10 +12,7 @@ float ageAt(vec2 place) { return u_age - min(distance(place, u_wave.xy) * u_wave
 
 const SHADE = `
 uniform vec3 u_foot;  // how dark it is where wall and ground touch, softly around that line, and over a whole wall
-// a screen has too few dark tones for a soft shade: a grain nobody sees hides their steps
-float grain() {
-  return (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
-}`
+${GRAIN}`
 
 export const HOUSE_VERTEX = `${HEAD}
 ${COMING}

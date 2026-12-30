@@ -1,6 +1,5 @@
-import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { Icon } from '@/components/ui'
+import { Icon, PageLink } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { NEW } from './NewTiles.const'
 
@@ -10,10 +9,10 @@ export function NewTiles(): ReactElement {
   return (
     <div className="lib-new">
       {NEW.map(({ href, icon, name }) => (
-        <Link key={href} href={href} className="btn">
+        <PageLink key={href} href={href} className="btn">
           <Icon name={icon} />
           {t(name)}
-        </Link>
+        </PageLink>
       ))}
     </div>
   )

@@ -1,5 +1,4 @@
 'use client'
-import { useRouter } from 'next/navigation'
 import type { ReactElement } from 'react'
 import type { Where } from '@/components/food'
 import { Row } from '@/components/ui'
@@ -8,6 +7,7 @@ import { addFood } from '@/page/app/add/addFood'
 import { useApp } from '@/page/app/useApp'
 import { goHome } from '@/page/gestures/pages/goHome'
 import type { Lookup } from './useBarcode'
+import { openPage } from '@/page/address/address'
 
 interface NotFoundProps {
   state: Lookup
@@ -18,7 +18,6 @@ interface NotFoundProps {
 // Why there is no food for the code, and the ways on, right under it.
 export function NotFound({ state, at, onRetry }: NotFoundProps): ReactElement | null {
   const { t } = useApp()
-  const router = useRouter()
   if (state.kind === 'idle' || state.kind === 'looking') return null
   if (state.kind === 'unreadable') return <p className="code-why">{t('food.badCode')}</p>
   const { code } = state
@@ -26,7 +25,7 @@ export function NotFound({ state, at, onRetry }: NotFoundProps): ReactElement | 
   const why = state.kind === 'failed' ? state.message : t(isMissing ? 'food.notInDatabase' : 'food.noConnection')
   function searchByName(): void {
     addFood.open({ ...at, on: '/' })
-    goHome(router, at.date)
+    goHome(at.date)
   }
   return (
     <section role="status">
@@ -37,7 +36,7 @@ export function NotFound({ state, at, onRetry }: NotFoundProps): ReactElement | 
           icon="plus"
           title={t('food.create')}
           chevron
-          onClick={() => router.push(`/contribute?barcode=${code}&${whereQuery(at)}`)}
+          onClick={() => openPage(`/contribute?barcode=${code}&${whereQuery(at)}`)}
         />
         <Row icon="magnifier" title={t('food.byName')} chevron onClick={searchByName} />
       </div>

@@ -18,7 +18,10 @@ const INDEX = '__onIdx'
 // The browser does not say which page lies before this one. So every entry carries its index: writes are wrapped, and
 // after a step back or forward the index is read from where the browser is now.
 export class PageHistory {
+  // Steps back and forward.
   readonly moves = new Listeners()
+  // Any other address, however it came.
+  readonly changes = new Listeners()
 
   private browser: Browser | null = null
   private at = 0
@@ -94,6 +97,7 @@ export class PageHistory {
     this.paths.set(index, path)
     this.arrival = { kind: 'pop', path }
     this.moves.tell()
+    this.changes.tell()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -181,6 +185,8 @@ export class PageHistory {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private wrote(kind: 'push' | 'replace', before: string, path: string): void {
     this.paths.set(this.at, path)
+    // Next writes while React draws, where nothing may be changed
+    queueMicrotask(() => this.changes.tell())
     if (path === before) return
     this.arrival = { kind: this.isBackNext ? 'pop' : kind, path }
     this.isBackNext = false

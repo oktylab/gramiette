@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, statSync, watch } from 'node:fs'
 import path from 'node:path'
 import { ROOT } from '../root.mjs'
-import { buildSeed, placeFlags, placeMapWorker } from './build.mjs'
+import { buildLooks, buildSeed, placeFlags, placeMapWorker } from './build.mjs'
 import { buildWiki } from './wiki.mjs'
 
 // What these folders of src hold, Next builds again by itself.
@@ -55,6 +55,8 @@ await buildWiki()
 await placeFlags()
 await placeMapWorker()
 if (isSeedOld()) await buildSeed()
+// old ones do no harm: they are only seen while a screen waits
+if (!existsSync(path.join(ROOT, 'public/looks'))) await buildLooks()
 
 watch(path.join(ROOT, 'src'), { recursive: true }, (_event, file) => {
   if (file && !file.endsWith('.gen.ts') && !OF_PAGES.test(file)) engineChanged(file)

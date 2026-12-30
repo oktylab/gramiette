@@ -1,6 +1,7 @@
 const TEN = 10
+const QUARTER = 0.25
 // Of a power of ten: the steps a person counts in.
-const STEPS = [1, 2, TEN / 4, TEN / 2, TEN]
+const STEPS = [1, 2, TEN * QUARTER, TEN / 2, TEN]
 const TICKS = 3
 // Decimals are not exact: a number this close to a round one is that number.
 const NEAR = 1e-9

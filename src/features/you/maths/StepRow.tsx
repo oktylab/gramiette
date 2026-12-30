@@ -1,6 +1,6 @@
 import { type ReactElement, type ReactNode, useState } from 'react'
 import { Item } from '@/components/settings/Item'
-import { Row } from '@/components/ui'
+import { Later, Row } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import type { StepId } from './steps'
 import { StepSheet } from './StepSheet'
@@ -31,7 +31,11 @@ export function StepRow({ id, value, yours, ...about }: StepRowProps): ReactElem
         chevron
         onClick={() => setIsOpen(true)}
       />
-      {isOpen && <StepSheet id={id} value={value} {...about} onClose={() => setIsOpen(false)} />}
+      {isOpen && (
+        <Later>
+          <StepSheet id={id} value={value} {...about} onClose={() => setIsOpen(false)} />
+        </Later>
+      )}
     </Item>
   )
 }

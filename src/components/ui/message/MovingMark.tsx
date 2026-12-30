@@ -2,6 +2,7 @@
 import { type ReactElement, useEffect, useRef } from 'react'
 import type { MarkMove } from '@/config/markMoves'
 import { MARK_PICTURE } from '@/page/mark/markPicture'
+import { SIZE } from './MovingMark.const'
 
 interface MovingMarkProps {
   /** what goes on, in a word */
@@ -18,7 +19,7 @@ interface MovingMarkProps {
 
 // The logo in motion, wherever somebody has to wait, and under it what for. The first screen draws the same logo without a
 // word, before any component is there.
-export function MovingMark({ says, what, size = 56, move, color = 'var(--label-2)' }: MovingMarkProps): ReactElement {
+export function MovingMark({ says, what, size = SIZE, move, color = 'var(--label-2)' }: MovingMarkProps): ReactElement {
   const host = useRef<HTMLDivElement>(null)
   useEffect(() => (host.current ? window.__moveMark?.(host.current, move) : undefined), [move, size, color])
   return (

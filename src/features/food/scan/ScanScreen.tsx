@@ -1,5 +1,4 @@
 'use client'
-import { useRouter } from 'next/navigation'
 import type { ReactElement } from 'react'
 import { BarcodeScanner } from '@/components/food'
 import { Header } from '@/components/ui'
@@ -16,7 +15,6 @@ import { useScan } from './useScan'
 // was found opens its sheet, and once it is logged the scan is done.
 export function ScanScreen(): ReactElement {
   const { t } = useApp()
-  const router = useRouter()
   const at = useWhere()
   const { items, state, food, typed, isTyping, rearm, open, type, startTyping, look, next } = useScan()
   return (
@@ -26,7 +24,7 @@ export function ScanScreen(): ReactElement {
         <BarcodeScanner
           isPart
           onDetected={(code, format) => void look(code, format)}
-          onClose={() => !isTyping && goBack(router)}
+          onClose={() => !isTyping && goBack()}
           onType={startTyping}
           paused={state.kind === 'looking' || !!food}
           rearm={rearm}

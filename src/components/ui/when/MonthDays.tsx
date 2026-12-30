@@ -31,7 +31,7 @@ export function MonthDays({ month, from, to, min, max, onTake }: CalendarProps &
             disabled={!isWithin(date, { min, max })}
             onClick={() => onTake(date)}
           >
-            {Number(date.slice(8))}
+            {Number(date.split('-').at(-1))}
           </button>
         ) : (
           <i key={i} />

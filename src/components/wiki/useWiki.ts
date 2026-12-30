@@ -1,15 +1,11 @@
-import { useEffect, useReducer } from 'react'
+import { use } from 'react'
 import type { Wiki } from '@/contracts/wiki'
 import { useApp } from '@/page/app/useApp'
 import { wikiFiles } from './WikiFiles'
 
-// Null until the file is there.
-export function useWiki(): Wiki | null {
+// The place around the component waits until the file is there.
+export function useWiki(): Wiki {
   const { user } = useApp()
   const language = user.locale === 'fr' ? 'fr' : 'en'
-  const [, showAgain] = useReducer((count: number) => count + 1, 0)
-  useEffect(() => {
-    if (!wikiFiles.get(language)) void wikiFiles.load(language).then(showAgain, console.error)
-  }, [language])
-  return wikiFiles.get(language)
+  return wikiFiles.get(language) ?? use(wikiFiles.load(language))
 }

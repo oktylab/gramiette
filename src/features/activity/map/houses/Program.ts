@@ -2,6 +2,11 @@ type Values = Record<string, number | number[] | Float32Array>
 
 // Those before it are for whatever the program reads itself, and for the library.
 const FIRST_UNIT = 4
+// How often it is asked whether the chip is through with it.
+const ASKS_MS = 30
+// The word of the browser for that; without it nobody can tell, and the first use waits.
+const CAN_ASK = 'KHR_parallel_shader_compile'
+const COMPLETION_STATUS = 0x91b1
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -9,12 +14,14 @@ const FIRST_UNIT = 4
 export class Program {
   private readonly gl: WebGL2RenderingContext
   private readonly program: WebGLProgram
+  private isMade: boolean
   private readonly places = new Map<string, WebGLUniformLocation | null>()
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   constructor(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
     this.gl = gl
+    this.isMade = !gl.getExtension(CAN_ASK)
     this.program = gl.createProgram()
     for (const [type, source] of [
       [gl.VERTEX_SHADER, vertex],
@@ -27,6 +34,16 @@ export class Program {
       gl.attachShader(this.program, shader)
     }
     gl.linkProgram(this.program)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // The chip takes long to make it, up to seconds. Whoever uses it before then makes the whole app stand still, taps
+  // included. So draw nothing with it until this says so; `again` is called when it is worth another try.
+  isReady(again: () => void): boolean {
+    this.isMade ||= this.gl.isContextLost() || !!this.gl.getProgramParameter(this.program, COMPLETION_STATUS)
+    if (!this.isMade) setTimeout(again, ASKS_MS)
+    return this.isMade
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

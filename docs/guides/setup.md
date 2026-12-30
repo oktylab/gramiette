@@ -22,6 +22,8 @@ app. Food comes first. The ways somebody goes are recorded, without the gym, pla
 | check everything but the tests | `npm run check`: format, ESLint, types, unused code, the project's own conventions |
 | test | `npm test` |
 | put a changed file in shape | `npm run tidy -- <file>` |
+| draw the shapes that stand there while screens wait | nothing: the build does it. By hand: `node tooling/build/build.mjs looks` |
+| see whether anything moves when the answers come | `npm test tests/tooling/look`; in a browser, slowed down: `node tooling/look/waits.mjs /progress --pictures <folder>` |
 | look at screens with a month of sample data | `node tooling/look/shots.mjs <folder> / /library --fr --light --w 320 --text 200` |
 | film how screens slide, frame by frame | `node tooling/look/films.mjs <folder>`, after any change to the page stack |
 | change the tables | edit the schema, then `npm run db:generate` |
@@ -63,3 +65,8 @@ A page only opens over https or on localhost: the database, the camera and rando
 
 **Do:** Use the network only for a lookup the person makes, words typed into the food search included, and for the pictures of products in lists and on Today; send the thing looked up and the app's name, never who asks. A new request goes into `docs/privacy.md` in the same edit.
 **Why:** That promise is why there is no account, and it has to hold in every feature, not in most.
+
+### 7. The check is clean before anything else goes on
+
+**Do:** Run `npm run check` after each change that compiles, fix what it finds at once, and only then build, measure, show or start the next thing. Tests that pass do not stand in for it.
+**Why:** Lint errors were put aside as "only style" while builds and tests went on. The rules are what keeps the code from decaying, and they only do that when none waits. So the end of a session's work, a commit and an APK all refuse a check that is not clean.

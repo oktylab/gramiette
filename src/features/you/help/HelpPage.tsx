@@ -2,14 +2,13 @@ import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
 import { Row, Section } from '@/components/ui'
 import { APP } from '@/config/app'
-import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
 import { PRIVACY } from './HelpPage.const'
 
 export function HelpPage(): ReactElement {
   const { t } = useApp()
   return (
-    <SettingsPage id="help">
+    <>
       <Section>
         <Item id="setup">
           <Row title={t('you.help.setup')} chevron href="/welcome?from=settings" />
@@ -28,6 +27,6 @@ export function HelpPage(): ReactElement {
           ))}
         </Section>
       </div>
-    </SettingsPage>
+    </>
   )
 }

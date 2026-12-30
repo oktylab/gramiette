@@ -1,6 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
-import { Empty, ErrorBox, Row } from '@/components/ui'
+import { Empty, Row } from '@/components/ui'
 import { foods } from '@/contracts/foods'
 import { useChange } from '@/page/api/useChange'
 import { ask } from '@/page/api/ask'
@@ -8,12 +8,11 @@ import { useApp } from '@/page/app/useApp'
 import { tidyName } from '@/page/format/foodName'
 import { useDeleted } from './useDeleted'
 
-export function DeletedFoods(): ReactElement | null {
+export function DeletedFoods(): ReactElement {
   const { t } = useApp()
   const change = useChange()
-  const { data, error, reload } = useDeleted()
-  if (!data) return error && <ErrorBox error={error} onRetry={() => void reload()} t={t} />
-  if (!data.items.length) return <Empty icon="trash" title={t('library.noDeleted')} />
+  const { items } = useDeleted()
+  if (!items.length) return <Empty icon="trash" title={t('library.noDeleted')} />
 
   const restore = (id: string, name: string): Promise<boolean> =>
     change({
@@ -24,7 +23,7 @@ export function DeletedFoods(): ReactElement | null {
     })
   return (
     <div className="sect-b">
-      {data.items.map(({ id, name, brand }) => (
+      {items.map(({ id, name, brand }) => (
         <Row key={id} title={<span className="clamp">{name}</span>} subtitle={brand}>
           <button type="button" className="btn sm" onClick={() => void restore(id, name)}>
             {t('library.restore')}

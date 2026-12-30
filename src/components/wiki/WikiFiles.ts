@@ -1,3 +1,4 @@
+import { ApiError } from '@/page/api/ApiError'
 import { Wiki } from '@/contracts/wiki'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -5,6 +6,7 @@ import { Wiki } from '@/contracts/wiki'
 // The wiki is one file per language beside the app, kept once it has been read.
 class WikiFiles {
   private readonly read = new Map<string, Wiki>()
+  private readonly coming = new Map<string, Promise<Wiki>>()
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -14,11 +16,21 @@ class WikiFiles {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async load(language: string): Promise<void> {
-    if (this.read.has(language)) return
+  // The same promise until it ends, so that a component can wait for it.
+  load(language: string): Promise<Wiki> {
+    const coming = this.coming.get(language) ?? this.fetch(language).finally(() => void this.coming.delete(language))
+    this.coming.set(language, coming)
+    return coming
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private async fetch(language: string): Promise<Wiki> {
     const answer = await fetch(`/wiki/${language}.json`)
-    if (!answer.ok) throw new Error(`wiki ${language}: ${answer.status}`)
-    this.read.set(language, Wiki.parse(await answer.json()))
+    if (!answer.ok) throw new ApiError(answer.status, 'unreachable', `wiki ${language}`)
+    const wiki = Wiki.parse(await answer.json())
+    this.read.set(language, wiki)
+    return wiki
   }
 }
 

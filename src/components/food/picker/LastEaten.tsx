@@ -3,7 +3,7 @@ import { ItemRow, type ItemRowProps } from '@/components/food/row/ItemRow'
 import { foodItem, type Item } from '@/components/food/item/items'
 import type { Items } from '@/components/food/item/useItems'
 import { habits } from '@/contracts/habits'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 
 interface LastEatenProps {
   items: Items
@@ -13,7 +13,7 @@ interface LastEatenProps {
 
 // For before a word is typed.
 export function LastEaten({ items, row }: LastEatenProps): ReactElement | null {
-  const recent = useAnswer(habits.recent, {}).data?.items ?? []
+  const recent = useData(habits.recent, {}).items
   if (!recent.length) return null
   return (
     <div className="sect-b">

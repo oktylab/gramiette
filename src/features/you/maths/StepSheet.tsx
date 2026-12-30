@@ -1,6 +1,5 @@
-import Link from 'next/link'
 import { type ReactElement, useState } from 'react'
-import { Icon, Section, Sheet } from '@/components/ui'
+import { Icon, Section, Sheet, PageLink } from '@/components/ui'
 import { SourceRow } from '@/components/wiki/SourceRow'
 import { SourceSheet } from '@/components/wiki/SourceSheet'
 import { useWiki } from '@/components/wiki/useWiki'
@@ -22,10 +21,10 @@ export function StepSheet({
   onClose,
 }: StepRowProps & { onClose: () => void }): ReactElement {
   const { t } = useApp()
-  const refs = useWiki()?.refs
+  const refs = useWiki().refs
   const [source, setSource] = useState<WikiRef | null>(null)
   const { wiki, isOurs, settings } = STEPS[id]
-  const found = papers.flatMap((key) => refs?.[key] ?? [])
+  const found = papers.flatMap((key) => refs[key] ?? [])
   return (
     <Sheet open onClose={onClose} title={stepTitle(id, t)}>
       <div className="grid gap-3 pb-5 leading-relaxed text-label-2">
@@ -53,10 +52,10 @@ export function StepSheet({
           ))}
         </Section>
       )}
-      <Link href={`/wiki/${wiki}`} className="btn" onClick={onClose}>
+      <PageLink href={`/wiki/${wiki}`} className="btn" onClick={onClose}>
         <Icon name="book" />
         {t('you.readMore')}
-      </Link>
+      </PageLink>
       <SourceSheet source={source} onClose={() => setSource(null)} />
     </Sheet>
   )

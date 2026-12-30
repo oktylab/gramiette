@@ -2,7 +2,7 @@ import { type Dispatch, type SetStateAction, useState } from 'react'
 import type { ApiError } from '@/page/api/ApiError'
 import { foodItem, type Item, withoutTwins } from '@/components/food/item/items'
 import { type FoodFilters, NO_FILTERS } from './filter/foodFilters'
-import { FOOD_LISTS, type FoodList, likelyList } from './filter/foodLists'
+import { FOOD_LISTS, type FoodList, likelyList, type FoodListQuery } from './filter/foodLists'
 import { useFoundFoods } from './useFoundFoods'
 import { useMoreFoods } from './online/useMoreFoods'
 import { useOpenList } from './filter/useOpenList'
@@ -32,10 +32,8 @@ export interface FoodSearch {
   /** the lists there are, and whether each has something; none when there is only one */
   tabs: { tab: FoodList; any: boolean }[]
   items: Item[]
-  /** the first answer to a new search is not here yet */
-  waiting: boolean
-  error: ApiError | null
-  retry: () => Promise<void>
+  /** what the shown list is asked with */
+  query: FoodListQuery | null
   hasMore: boolean
   loadMore: () => Promise<void>
   /** Open Food Facts, while the products are shown */
@@ -53,8 +51,8 @@ export function useFoodSearch({ initial = '', own = true, filters: first }: Opti
 
   const [open, setTab] = useOpenList(typed, likelyList(items, words, online.isAsking))
   const tab = filters.mine ? 'mine' : open
-  const { page, isWaiting, error, retry } = phone[tab]
-  const { more, loadMore } = useMoreFoods(found.queries[tab])
+  const query = found.queries[tab]
+  const { more, loadMore } = useMoreFoods(query)
   const isOneList = filters.mine || filters.category !== null
 
   const lists = FOOD_LISTS.filter((list) => list !== 'products' || found.hasProducts)
@@ -71,10 +69,8 @@ export function useFoodSearch({ initial = '', own = true, filters: first }: Opti
     setTab,
     tabs: isOneList ? [] : lists.map((list) => ({ tab: list, any: hasAny(list) })),
     items: withoutTwins([...items[tab], ...(more?.items ?? []).map(foodItem).filter(found.isFine)]),
-    waiting: isWaiting,
-    error,
-    retry,
-    hasMore: more?.hasMore ?? page?.hasMore ?? false,
+    query,
+    hasMore: more?.hasMore ?? phone[tab]?.hasMore ?? false,
     loadMore,
     online: onlineOf(tab, online),
     remember: () => rememberWords(text),

@@ -1,5 +1,4 @@
 'use client'
-import { useRouter } from 'next/navigation'
 import { type ReactElement, useMemo, useRef } from 'react'
 import { FormFoot, Header } from '@/components/ui'
 import { type RecipeInput, recipes } from '@/contracts/recipes'
@@ -27,7 +26,6 @@ interface RecipeEditorProps {
 
 export function RecipeEditor({ id, start }: RecipeEditorProps): ReactElement {
   const { t } = useApp()
-  const router = useRouter()
   const form = useRef<HTMLDivElement>(null)
   const { saving, save } = useSave()
   const { draft, change, putLine, removeLine } = useRecipeDraft(start)
@@ -49,7 +47,7 @@ export function RecipeEditor({ id, start }: RecipeEditorProps): ReactElement {
       return
     }
     invalidate(recipes)
-    goBack(router, '/library')
+    goBack('/library')
   }
 
   async function finish(body: RecipeInput): Promise<void> {

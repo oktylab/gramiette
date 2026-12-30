@@ -1,5 +1,4 @@
 'use client'
-import { useSearchParams } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
 import { IconButton } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
@@ -11,11 +10,12 @@ import { TodayHeader } from './TodayHeader'
 import { TodaySheets } from './TodaySheets'
 import { useShownDay } from './data/useShownDay'
 import { useWaterShortcut } from './water/useWaterShortcut'
+import { useQuery } from '@/page/address/useQuery'
 
 export function Today(): ReactElement {
   const { t } = useApp()
   const today = localISO()
-  const date = shownDay(useSearchParams().get('date'), today)
+  const date = shownDay(useQuery().get('date'), today)
   const { there, shown } = useShownDay(date)
   const { day, goals } = shown
   const [opened, setOpened] = useState<Opened | null>(null)

@@ -14,7 +14,7 @@ import { EVERY_MIN } from './WaterReminder.const'
 export function WaterReminder({ toggle }: { toggle: ToggleReminder }): ReactElement {
   const { t, fmt, user } = useApp()
   const save = usePrefs()
-  const { data: targets } = useTargetsToday()
+  const { base } = useTargetsToday()
   const water = user.settings.waterReminders
   const set = (change: Partial<UserSettings['waterReminders']>): void =>
     void save({ settings: { waterReminders: { ...water, ...change } } })
@@ -22,7 +22,7 @@ export function WaterReminder({ toggle }: { toggle: ToggleReminder }): ReactElem
 
   // the reminder compares with the goal: without one it would never come
   function turn(enabled: boolean): void {
-    if (enabled && targets && !targets.base?.water) toast(t('you.remind.needGoal.error'), { bad: true })
+    if (enabled && !base?.water) toast(t('you.remind.needGoal.error'), { bad: true })
     else toggle(enabled, { waterReminders: { ...water, enabled } })
   }
 

@@ -3,6 +3,7 @@ import { reducedMotion } from '@/page/app/look/LessMotion'
 import { EdgeSwipe } from './EdgeSwipe'
 import { type Kind, motionOf, pageHistory } from './PageHistory'
 import { copyOf, layerOf, SHOWN_PAGE } from './pageCopy'
+import { keepLeft } from './keepLeft'
 import { snapshots } from './Snapshots'
 import { isRoot } from './tabs'
 
@@ -80,9 +81,8 @@ class PageLayers {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Keeps a copy as it looks now, for a step back to it.
   leave(page: HTMLElement, path: string): void {
-    snapshots.set({ path, node: copyOf(page), y: window.scrollY })
+    keepLeft(page, path)
     delete page.dataset.shown
   }
 
@@ -234,7 +234,7 @@ class PageLayers {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private addKept(kind: string, path: string, y?: number): HTMLElement | null {
     const kept = snapshots.get(path)
-    return kept ? this.add(kind, path, { node: copyOf(kept.node), y: y ?? kept.y }) : null
+    return kept?.node ? this.add(kind, path, { node: copyOf(kept.node), y: y ?? kept.y }) : null
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

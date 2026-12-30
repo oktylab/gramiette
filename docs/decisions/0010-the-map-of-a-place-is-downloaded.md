@@ -6,9 +6,9 @@
 ## Decision
 
 From far away the map comes from the network, as before. Closer than that it is drawn only from places a person has
-downloaded: a square of about 27 km around the middle of the map or around the person, with its streets, houses and hills.
-Nothing of it is loaded while somebody looks at the map or walks. A route can only be started where the map is on the phone;
-one that leaves it goes on.
+downloaded: a square of about 27 km around the town or the spot somebody touches, or around the person, with its
+streets, houses and hills. Nothing of it is loaded while somebody looks at the map or walks. A route can only be started
+where the map is on the phone; one that leaves it goes on.
 
 A place is made of small files, one for each layer and square, in the private folder of the web view. Two places that
 overlap share the files between them. A new layer is a new entry in the settings of the map, and is then loaded for the

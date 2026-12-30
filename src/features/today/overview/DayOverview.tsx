@@ -1,32 +1,27 @@
+'use client'
 import type { ReactElement } from 'react'
-import { ErrorBox } from '@/components/ui'
-import { localISO } from '@/page/format/days'
-import type { ShownDay } from '@/features/today/data/useDay'
+import { diary } from '@/contracts/diary'
+import { targets } from '@/contracts/targets'
 import type { Open } from '@/features/today/opened'
-import { useApp } from '@/page/app/useApp'
+import { useData } from '@/page/api/useData'
+import { localISO } from '@/page/format/days'
 import { Overview } from './Overview'
 
 interface DayOverviewProps {
   date: string
-  shown: ShownDay
   onOpen: Open
 }
 
-export function DayOverview({ date, shown, onOpen }: DayOverviewProps): ReactElement {
-  const { t } = useApp()
-  const { day, goals, error, reload } = shown
+export function DayOverview({ date, onOpen }: DayOverviewProps): ReactElement {
+  const { totals } = useData(diary.day, { params: { date } })
+  const { current, delta } = useData(targets.get, { query: { date } })
   return (
-    <>
-      {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} stale={!!day} />}
-      {(!error || (day && goals)) && (
-        <Overview
-          eaten={day && goals ? day.totals : null}
-          targets={goals?.current ?? null}
-          isOver={date < localISO()}
-          delta={goals?.delta ?? 0}
-          onOpen={() => onOpen({ is: 'details' })}
-        />
-      )}
-    </>
+    <Overview
+      eaten={totals}
+      targets={current}
+      isOver={date < localISO()}
+      delta={delta}
+      onOpen={() => onOpen({ is: 'details' })}
+    />
   )
 }

@@ -33,7 +33,7 @@ const MENU = {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A month: weighed every day, one day logged only in part, and today still open.
+// A month, with the id of a recipe: weighed every day, one day logged only in part, and today still open.
 export async function fillMonth(app, looks) {
   await app.call('/me')
   await app.call('/me', 'PATCH', { ...PERSON, ...looks })
@@ -45,19 +45,21 @@ export async function fillMonth(app, looks) {
     await app.call('/readings', 'POST', { date: daysAgo(ago), kind: 'weight', value: weightOn(ago) })
     for (const slot of mealsOn(ago)) await eat(app, { ago, slot, ids })
   }
-  await cook(app, ids)
+  const recipe = await cook(app, ids)
   await fillActivities(app)
+  return { recipe }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One that is a line of its own in the diary, and one that goes in food by food.
+// One that is a line of its own in the diary, whose id it answers, and one that goes in food by food.
 async function cook(app, ids) {
   const grams = (name, amount) => ({ foodId: ids[name], amount, unit: 'g' })
   const curry = [grams('Chicken breast, grilled', 450), grams('Rice, cooked', 540)]
-  await app.call('/recipes', 'POST', { name: 'Chicken and rice', servings: 3, ingredients: curry })
+  const { recipe } = await app.call('/recipes', 'POST', { name: 'Chicken and rice', servings: 3, ingredients: curry })
   const oats = [grams('Oats, dry', 60), grams('Milk, half fat', 200)]
   await app.call('/recipes', 'POST', { name: 'Usual breakfast', servings: 1, split: true, ingredients: oats })
+  return recipe.id
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

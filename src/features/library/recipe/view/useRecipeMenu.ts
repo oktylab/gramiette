@@ -1,4 +1,3 @@
-import { useRouter } from 'next/navigation'
 import type { MenuItem } from '@/components/ui'
 import { type Recipe, recipes } from '@/contracts/recipes'
 import { shareAsText } from '@/features/library/shareAsText'
@@ -7,6 +6,7 @@ import { useChange } from '@/page/api/useChange'
 import { ask } from '@/page/api/ask'
 import { useApp } from '@/page/app/useApp'
 import { recipeText } from './recipeText'
+import { openPage } from '@/page/address/address'
 
 interface RecipeMenuOptions {
   onGone: () => void
@@ -14,7 +14,6 @@ interface RecipeMenuOptions {
 
 export function useRecipeMenu({ onGone }: RecipeMenuOptions): (recipe: Recipe) => MenuItem[] {
   const { t, fmt } = useApp()
-  const router = useRouter()
   const amountText = useAmountText()
   const change = useChange()
 
@@ -32,8 +31,8 @@ export function useRecipeMenu({ onGone }: RecipeMenuOptions): (recipe: Recipe) =
   }
 
   return (recipe) => [
-    { label: t('common.edit'), icon: 'pencil', onClick: () => router.push(`/recipes/${recipe.id}?edit=1`) },
-    { label: t('common.duplicate'), icon: 'copy', onClick: () => router.push(`/recipes/new?copy=${recipe.id}`) },
+    { label: t('common.edit'), icon: 'pencil', onClick: () => openPage(`/recipes/${recipe.id}?edit=1`) },
+    { label: t('common.duplicate'), icon: 'copy', onClick: () => openPage(`/recipes/new?copy=${recipe.id}`) },
     {
       label: t('library.share'),
       icon: 'share',

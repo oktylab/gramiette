@@ -4,7 +4,7 @@ import { Fold } from '@/components/ui'
 import { nutrients as nutrientCalls } from '@/contracts/nutrients'
 import { targets } from '@/contracts/targets'
 import { CORE_CODES, NUTRIENT_CODES, type NutrientFlags, type NutrientMap } from '@/domain/nutrients'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { dayGoal } from '@/features/food/sheet/amount/dayGoal'
 import { displayOrder } from './displayOrder'
@@ -20,8 +20,8 @@ interface AllNutrientsProps {
 export function AllNutrients({ nutrients, flags, date }: AllNutrientsProps): ReactElement {
   const { t } = useApp()
   const day = {
-    targets: useAnswer(targets.get, { query: { date } }).data?.current,
-    needs: useAnswer(nutrientCalls.needs, { query: { date } }).data?.needs,
+    targets: useData(targets.get, { query: { date } }).current,
+    needs: useData(nutrientCalls.needs, { query: { date } }).needs,
   }
   const codes = NUTRIENT_CODES.filter(
     (code) => code !== 'water' && (nutrients[code] !== undefined || CORE_CODES.includes(code)),

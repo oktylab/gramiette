@@ -13,18 +13,21 @@ const APPLE = { font: '-apple-system-body', usualPx: 17 } as const
 
 export type Browser = Window & typeof globalThis
 
+const pageWindow = (): Browser | null => (typeof window === 'undefined' ? null : window)
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function followsSystemText(browser: Browser = window): boolean {
-  return browser.CSS.supports('font', APPLE.font)
+// Pages are also drawn without a browser, for the shapes that the app comes with.
+export function followsSystemText(browser: Browser | null = pageWindow()): boolean {
+  return !!browser && browser.CSS.supports('font', APPLE.font)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // What the text on the page is multiplied with.
-export function textScaleFor(size: TextSize, browser: Browser = window): number {
+export function textScaleFor(size: TextSize, browser: Browser | null = pageWindow()): number {
   if (size !== 'default') return PICKS[size]
-  const px = followsSystemText(browser) ? applePx(browser) : APPLE.usualPx
+  const px = browser && followsSystemText(browser) ? applePx(browser) : APPLE.usualPx
   // no size at all when the browser gives none
   if (!(px > 0)) return 1
   const scale = Math.round((px / APPLE.usualPx) * 100) / 100

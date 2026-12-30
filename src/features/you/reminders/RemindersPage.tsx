@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react'
 import { Section } from '@/components/ui'
-import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { NotAllowed } from './NotAllowed'
@@ -13,7 +12,7 @@ export function RemindersPage(): ReactElement {
   const { state, allow, toggle, test } = usePhoneReminders()
   const save = usePrefs()
   return (
-    <SettingsPage id="notifications">
+    <>
       {state !== 'granted' && state !== 'checking' && <NotAllowed state={state} onAllow={() => void allow()} />}
       <Section>
         <ReminderRow
@@ -30,6 +29,6 @@ export function RemindersPage(): ReactElement {
           {t('you.remind.test')}
         </button>
       )}
-    </SettingsPage>
+    </>
   )
 }

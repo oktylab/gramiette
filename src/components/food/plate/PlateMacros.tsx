@@ -6,8 +6,7 @@ import type { Eaten } from './eaten'
 import { EatenAmount } from './EatenAmount'
 
 interface PlateMacrosProps {
-  /** nothing while it is still being read; its lines keep their place */
-  eaten: Eaten | null
+  eaten: Eaten
   targets: MacroTargets | null
 }
 
@@ -22,13 +21,9 @@ export function PlateMacros({ eaten, targets }: PlateMacrosProps): ReactElement 
           <span key={code}>
             <span className={`plate-l ${code}`}>{t(`nutrient.${code}`)}</span>
             <span className="plate-v num">
-              {eaten ? (
-                <b>
-                  <EatenAmount eaten={eaten} code={code} show={(value) => fmt.num(value, 0)} />
-                </b>
-              ) : (
-                '\u00a0'
-              )}{' '}
+              <b>
+                <EatenAmount eaten={eaten} code={code} show={(value) => fmt.num(value, 0)} />
+              </b>{' '}
               {goal === undefined ? 'g' : t('today.ofGrams', { goal: fmt.num(goal, 0) })}
             </span>
           </span>

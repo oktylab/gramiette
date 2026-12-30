@@ -1,7 +1,6 @@
 import { type ReactElement, useState } from 'react'
 import { Icon, Row } from '@/components/ui'
 import { MOST_MEALS } from '@/config/settings/meals'
-import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
 import { bandsOf } from './mealBands'
 import { MealDay } from '@/features/you/meals/day/MealDay'
@@ -16,7 +15,7 @@ export function MealsPage(): ReactElement {
   const bands = bandsOf(user.settings)
   const without = mealSlots.filter(({ id }) => !bands.some((band) => band.id === id))
   return (
-    <SettingsPage id="meals">
+    <>
       <MealDay bands={bands} onKeep={arrange} onOpen={setOpenId} />
       <div className="mday-end">
         {without.map(({ id, name }) => (
@@ -30,6 +29,6 @@ export function MealsPage(): ReactElement {
         )}
       </div>
       {openId && <MealSheet key={openId} id={openId} onClose={() => setOpenId(null)} />}
-    </SettingsPage>
+    </>
   )
 }

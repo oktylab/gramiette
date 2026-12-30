@@ -47,7 +47,9 @@ export function Layout(props: LayoutProps): ReactElement {
       style={{ '--high': `${high}px`, '--shown': `${covered}px`, '--over': `${isWide ? 0 : high}px` }}
     >
       {/* what is written on the picture stands on the panel and moves with it */}
-      <div className="act-picture">{picture(rest)}</div>
+      <div className="act-picture" data-picture>
+        {picture(rest)}
+      </div>
       {over}
       <section ref={panel} className={isUp || isWide ? 'act-panel up' : 'act-panel'}>
         {!isWide && onUp && (

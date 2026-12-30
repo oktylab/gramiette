@@ -1,4 +1,3 @@
-import { useRouter } from 'next/navigation'
 import { type EntrySource, type FoodSearch, type Item, type Items, logPicked, type Where } from '@/components/food'
 import { addFood } from '@/page/app/add/addFood'
 import { useApp } from '@/page/app/useApp'
@@ -14,14 +13,13 @@ interface Page {
 
 export function useAddRows({ at, items, search, onOpen }: Page): (foundBy: EntrySource) => AddRow {
   const { t, user } = useApp()
-  const router = useRouter()
   async function add(item: Item, foundBy: EntrySource): Promise<boolean> {
     const { portion, guess } = items.facts(item)
     if (search.active) search.remember()
     const isLogged = await logPicked([{ item, portion, guess }], at, { user, t }, foundBy)
     if (isLogged) {
       addFood.close()
-      goHome(router, at.date)
+      goHome(at.date)
     }
     return isLogged
   }

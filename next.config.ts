@@ -7,6 +7,8 @@ const dev = process.env.NODE_ENV === 'development'
 
 const config: NextConfig = {
   env: { NEXT_PUBLIC_APP_VERSION: version },
+  // no page changes while the app is installed, so one that was read ahead stays good
+  experimental: { staleTimes: { static: 31_536_000 } },
   images: { unoptimized: true },
   // the badge of `next dev` sits on top of the app's own buttons on a phone
   devIndicators: false,

@@ -22,12 +22,14 @@ export class GroundLayer implements CustomLayerInterface {
   readonly id = 'way-ground'
   readonly type = 'custom'
   readonly renderingMode = '3d'
+  private readonly map: Canvas
   private readonly way: WayOnScreen
   private chip: Chip | null = null
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   constructor(map: Canvas, way: WayOnScreen) {
+    this.map = map
     this.way = way
     map.on('webglcontextlost', () => {
       this.chip = null
@@ -58,7 +60,8 @@ export class GroundLayer implements CustomLayerInterface {
     const { theme, fine } = way.look
     chip?.fields.keep(grounds)
     // how far away everything is that is drawn by now
-    const isKnown = !!grounds.length && !!chip?.scene.take()
+    const isReady = !!grounds.length && !!chip?.ground.isReady(() => this.map.triggerRepaint())
+    const isKnown = isReady && !!chip?.scene.take()
     way.isWrapped = !grounds.length || isKnown
     if (!chip || !isKnown) return
     gl.disable(gl.DEPTH_TEST)

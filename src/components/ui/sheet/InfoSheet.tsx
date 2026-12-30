@@ -1,8 +1,8 @@
-import Link from 'next/link'
 import type { ReactElement, ReactNode } from 'react'
 import type { WikiSlug } from '@/components/wiki/slugs.gen'
 import { Icon } from '@/components/ui/icon/Icon'
 import { Sheet } from './Sheet'
+import { PageLink } from '@/components/ui/page/PageLink'
 
 export interface InfoSheetProps {
   title: string
@@ -23,10 +23,10 @@ export function InfoSheet({
     <Sheet open onClose={onClose} title={title}>
       <div className="grid gap-3 pb-1 leading-relaxed text-label-2">{children}</div>
       {wiki && more && (
-        <Link href={`/wiki/${wiki}`} className="btn mt-5" onClick={onClose}>
+        <PageLink href={`/wiki/${wiki}`} className="btn mt-5" onClick={onClose}>
           <Icon name="book" />
           {more}
-        </Link>
+        </PageLink>
       )}
     </Sheet>
   )

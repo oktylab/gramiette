@@ -9,7 +9,7 @@ import { useDeleted } from './useDeleted'
 export function DeletedRow(): ReactElement | null {
   const { t } = useApp()
   const [isOpen, setOpen] = useState(false)
-  const count = useDeleted().data?.items.length ?? 0
+  const count = useDeleted().items.length
   if (!count && !isOpen) return null
   return (
     <>

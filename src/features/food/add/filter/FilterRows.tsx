@@ -2,14 +2,14 @@ import type { ReactElement } from 'react'
 import { categoryName } from '@/components/food/item/categoryName'
 import { Row, SelectRow, Switch } from '@/components/ui'
 import { foods } from '@/contracts/foods'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useLater } from '@/page/api/useLater'
 import { useApp } from '@/page/app/useApp'
 import { FILTER_SWITCHES } from '@/components/food/search/filter/foodFilters'
 import type { FoodSearch } from '@/components/food/search/useFoodSearch'
 
 export function FilterRows({ filters, setFilters }: Pick<FoodSearch, 'filters' | 'setFilters'>): ReactElement {
   const { t, user } = useApp()
-  const categories = useAnswer(foods.categories, {}).data?.items ?? []
+  const categories = useLater(foods.categories, {})?.items ?? []
   const hasAllergens = user.settings.allergens.length > 0
   return (
     <div className="sect-b">

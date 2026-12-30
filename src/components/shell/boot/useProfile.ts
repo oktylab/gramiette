@@ -3,6 +3,7 @@ import { profile, type User } from '@/contracts/profile'
 import { ApiError } from '@/page/api/ApiError'
 import { ask } from '@/page/api/ask'
 import { setDayStart } from '@/page/format/days'
+import { looks } from '@/page/wait/looks'
 
 interface Profile {
   user: User | null
@@ -20,10 +21,15 @@ export function useProfile(): Profile {
     setShown(next)
   }, [])
   useEffect(() => {
-    ask(profile.get, {}).then(
-      (answer) => setUser(answer.user),
-      (error: unknown) => setFailed(error instanceof ApiError ? error : new ApiError(0, 'unreachable', String(error))),
-    )
+    ask(profile.get, {})
+      .then(async ({ user: found }) => {
+        // what stands there while the first screen waits
+        await looks.load(found.locale)
+        return found
+      })
+      .then(setUser, (error: unknown) =>
+        setFailed(error instanceof ApiError ? error : new ApiError(0, 'unreachable', String(error))),
+      )
   }, [setUser])
   return { user, setUser, failed }
 }

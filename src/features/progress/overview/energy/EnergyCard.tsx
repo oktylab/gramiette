@@ -1,9 +1,9 @@
 'use client'
 import type { ReactElement } from 'react'
 import { BarChart } from '@/components/charts'
-import { Card, ErrorBox, Skeleton } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { shownEnergy } from '@/features/progress/overview/shownEnergy'
-import type { Span } from '@/features/progress/range/range'
+import { useRange } from '@/features/progress/range/useRange'
 import { useHistory } from '@/features/progress/data/useHistory'
 import { useReadyEnergy } from '@/features/progress/data/useReadyEnergy'
 import { useApp } from '@/page/app/useApp'
@@ -14,15 +14,14 @@ import { energyReadout, energyRows, energyTable } from './energyRows'
 import { fromFirstLogged } from './fromFirstLogged'
 
 // Not there while no day of the range has food.
-export function EnergyCard({ days: span }: { days: Span }): ReactElement | null {
+export function EnergyCard(): ReactElement | null {
   const { t, fmt } = useApp()
-  const { data: history, error, reload } = useHistory(span)
+  const { finished, hasFood } = useRange()
+  const history = useHistory(finished)
   const energy = useReadyEnergy()
   const title = t('progress.energy')
-  if (!history)
-    return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : <Skeleton height={330} />
   const days = fromFirstLogged(history.days)
-  if (!days.some((day) => day.logged)) return null
+  if (!hasFood || !days.some((day) => day.logged)) return null
   const chart = energyChart(days, energy, fmt)
   const rows = energyRows(chart, days.length, t, fmt)
   const table = energyTable(rows, !!chart.burned, t)

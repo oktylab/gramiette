@@ -1,6 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Header, SearchField } from '@/components/ui'
+import { Header, SearchField, Waits } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { FoundSettings } from './search/FoundSettings'
 import { PlanField } from './PlanField'
@@ -13,7 +13,9 @@ export function YouScreen(): ReactElement {
   return (
     <>
       <Header title={<span className="block truncate">{user.displayName || t('you.title')}</span>} />
-      <PlanField />
+      <Waits name="you.plan">
+        <PlanField />
+      </Waits>
       <SearchField still value={query} onChange={setQuery} placeholder={t('you.search')} />
       {query.trim() ? <FoundSettings query={query} /> : <SettingGroups />}
     </>

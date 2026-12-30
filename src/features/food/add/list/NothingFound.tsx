@@ -1,9 +1,9 @@
 'use client'
-import Link from 'next/link'
 import type { ReactElement } from 'react'
 import type { Where } from '@/components/food'
 import { whereQuery } from '@/features/food/whereQuery'
 import { useApp } from '@/page/app/useApp'
+import { PageLink } from '@/components/ui'
 
 interface NothingFoundProps {
   at: Where
@@ -18,9 +18,9 @@ export function NothingFound({ at, words, onQuick }: NothingFoundProps): ReactEl
   const name = words ? `&name=${encodeURIComponent(words)}` : ''
   return (
     <>
-      <Link className="btn" href={`/contribute?${whereQuery(at)}${name}`}>
+      <PageLink className="btn" href={`/contribute?${whereQuery(at)}${name}`}>
         {t('food.create')}
-      </Link>
+      </PageLink>
       <button type="button" className="btn" onClick={onQuick}>
         {t('food.quickEntry')}
       </button>

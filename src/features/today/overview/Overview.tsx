@@ -5,8 +5,7 @@ import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
 
 interface OverviewProps {
-  /** nothing while it is still being read: the card is as high then as it is later */
-  eaten: Eaten | null
+  eaten: Eaten
   targets: MacroTargets | null
   /** kcal that this weekday has over the target or under it */
   delta: number
@@ -15,7 +14,7 @@ interface OverviewProps {
   onOpen: () => void
 }
 
-// The answer of the day. It is equally high on every day and while it is read, for the line of days stands right under it:
+// The answer of the day. It is equally high on every day, for the line of days stands right under it:
 // what only some days have, a button above all, does not belong here.
 export function Overview({ eaten, targets, delta, isOver, onOpen }: OverviewProps): ReactElement {
   const { t } = useApp()

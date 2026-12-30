@@ -1,4 +1,5 @@
-import { spawnSync } from 'node:child_process'
+import { execFile } from 'node:child_process'
+import { hasPassed, notePassed, stateOfFiles } from './passed.mjs'
 import { ROOT } from './root.mjs'
 
 const MB = 1024 * 1024
@@ -7,21 +8,24 @@ const MB = 1024 * 1024
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function run(command, args) {
   const env = { ...process.env, npm_config_loglevel: 'error' }
-  const result = spawnSync('npx', [command, ...args], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * MB, env })
-  return { failed: result.status !== 0, text: `${result.stdout}${result.stderr}`.trim(), stdout: result.stdout }
+  return new Promise((resolve) => {
+    execFile('npx', [command, ...args], { cwd: ROOT, maxBuffer: 64 * MB, env }, (error, stdout, stderr) =>
+      resolve({ failed: !!error, text: `${stdout}${stderr}`.trim() || (error?.message ?? ''), stdout }),
+    )
+  })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-const whole = (command, ...args) => {
-  const { failed, text } = run(command, args)
+const whole = async (command, ...args) => {
+  const { failed, text } = await run(command, args)
   return failed ? text : ''
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function unused() {
-  const { stdout, text } = run('knip', ['--config', 'tooling/knip.json', '--reporter', 'json', '--no-exit-code'])
+async function unused() {
+  const { stdout, text } = await run('knip', ['--config', 'tooling/knip.json', '--reporter', 'json', '--no-exit-code'])
   if (!stdout.trim().startsWith('{')) return text
   return JSON.parse(stdout)
     .issues.flatMap(({ file, ...kinds }) =>
@@ -32,23 +36,38 @@ function unused() {
     .join('\n')
 }
 
-const STEPS = {
-  'Format (npm run format)': () => whole('prettier', '--check', '--log-level', 'warn', '.'),
-  'ESLint (npm run lint -- --fix)': () => whole('eslint', '.'),
-  Types: () => whole('tsc', '--noEmit'),
-  'Used by nobody': unused,
-  Conventions: () => whole('tsx', 'tests/plugins/conventions/report.ts'),
+// ESLint takes longer than all the others together, so they run beside it.
+const LANES = [
+  { 'ESLint (npm run lint -- --fix)': () => whole('eslint', '--max-warnings', '0', '.') },
+  {
+    'Format (npm run format)': () => whole('prettier', '--check', '--log-level', 'warn', '.'),
+    Types: () => whole('tsc', '--noEmit'),
+    'Used by nobody': unused,
+    Conventions: () => whole('tsx', 'tests/plugins/conventions/report.ts'),
+  },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+async function check(steps) {
+  const problems = []
+  for (const [name, find] of Object.entries(steps)) {
+    const started = Date.now()
+    const found = await find()
+    const seconds = ((Date.now() - started) / 1000).toFixed(0)
+    console.log(`${found ? 'to fix' : 'fine  '}  ${name}, ${seconds} s`)
+    if (found) problems.push(`## ${name}\n${found}`)
+  }
+  return problems
 }
 
-const problems = []
-for (const [name, find] of Object.entries(STEPS)) {
-  const started = Date.now()
-  const found = find()
-  const seconds = ((Date.now() - started) / 1000).toFixed(0)
-  console.log(`${found ? 'to fix' : 'fine  '}  ${name}, ${seconds} s`)
-  if (found) problems.push(`## ${name}\n${found}`)
-}
-if (problems.length) {
-  console.log(`\n${problems.join('\n\n')}`)
-  process.exitCode = 1
+const state = stateOfFiles()
+if (hasPassed(state)) console.log('fine    nothing changed since everything passed')
+else {
+  const problems = (await Promise.all(LANES.map(check))).flat()
+  if (!problems.length) notePassed(state)
+  else {
+    console.log(`\n${problems.join('\n\n')}`)
+    process.exitCode = 1
+  }
 }

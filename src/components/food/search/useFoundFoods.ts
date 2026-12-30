@@ -1,11 +1,12 @@
 import { sourcesOn, tablesOn } from '@/config/foodSources'
+import type { FoodPage } from '@/contracts/foods'
 import { useApp } from '@/page/app/useApp'
 import { foodItem, type Item, withNews } from '@/components/food/item/items'
 import { type FoodFilters, passes } from './filter/foodFilters'
 import { type FoodList, type FoodListQuery, listQueries } from './filter/foodLists'
 import { type OnlineFoods, useOnlineFoods } from './online/useOnlineFoods'
 import { useOwnDishes } from './useOwnDishes'
-import { type PhoneFoods, usePhoneFoods } from './usePhoneFoods'
+import { usePhoneFoods } from './usePhoneFoods'
 
 interface Asked {
   typed: string
@@ -18,7 +19,7 @@ interface Asked {
 interface FoundFoods {
   items: Record<FoodList, Item[]>
   queries: Record<FoodList, FoodListQuery | null>
-  phone: Record<FoodList, PhoneFoods>
+  phone: Record<FoodList, FoodPage | undefined>
   online: OnlineFoods
   /** the list of products is worth offering */
   hasProducts: boolean
@@ -40,12 +41,12 @@ export function useFoundFoods({ typed, words, filters, hasDishes }: Asked): Foun
   const dishes = useOwnDishes(hasDishes && !filters.category ? words : '')
 
   const isFine = (item: Item): boolean => passes(item, filters, allergens)
-  const onPhone = (list: FoodList): Item[] => (phone[list].page?.items ?? []).map(foodItem).filter(isFine)
+  const onPhone = (list: FoodList): Item[] => (phone[list]?.items ?? []).map(foodItem).filter(isFine)
   const products = onPhone('products')
   return {
     items: {
       foods: onPhone('foods'),
-      products: withNews((phone.products.page?.items ?? []).map(foodItem), online.items).filter(isFine),
+      products: withNews((phone.products?.items ?? []).map(foodItem), online.items).filter(isFine),
       mine: [...dishes, ...onPhone('mine')],
     },
     queries,

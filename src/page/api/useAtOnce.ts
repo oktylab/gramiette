@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { answers } from './answers'
+import { answers } from './cache/answers'
 import { Taps } from './Taps'
 
 // `thing`: what the tap changes, so that a second tap on it takes the place of one that still waits.

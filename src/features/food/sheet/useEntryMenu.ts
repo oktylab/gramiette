@@ -1,4 +1,3 @@
-import { useRouter } from 'next/navigation'
 import type { SheetFood } from '@/components/food'
 import { useRemoveEntry } from '@/components/food/log/useRemoveEntry'
 import type { MenuItem } from '@/components/ui'
@@ -7,11 +6,11 @@ import { ask } from '@/page/api/ask'
 import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
 import { tidyName } from '@/page/format/foodName'
+import { openPage } from '@/page/address/address'
 
 // What can be done with a recipe and with an entry. Nothing for a food that is only looked at.
 export function useEntryMenu(food: SheetFood, entry: Entry | undefined, onClose: () => void): MenuItem[] {
   const { t } = useApp()
-  const router = useRouter()
   const change = useChange()
   const removeEntry = useRemoveEntry()
 
@@ -41,7 +40,7 @@ export function useEntryMenu(food: SheetFood, entry: Entry | undefined, onClose:
   }
   function openRecipe(): void {
     onClose()
-    router.push(`/recipes/${food.recipeId}`)
+    openPage(`/recipes/${food.recipeId}`)
   }
 
   // A deleted recipe has nothing left to open or to unpack.

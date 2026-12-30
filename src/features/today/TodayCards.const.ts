@@ -1,4 +1,4 @@
-import type { TodayCard } from './pager/DayCards'
+import type { TodayCard } from './pager/DayCards.const'
 
 export const OVERVIEW: TodayCard[] = ['overview']
 export const MAIN: TodayCard[] = ['meals']

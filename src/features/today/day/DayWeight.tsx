@@ -9,8 +9,8 @@ import { useApp } from '@/page/app/useApp'
 // What the scale said that day, or only the way to say it.
 export function DayWeight({ date, onOpen }: { date: string; onOpen: Open }): ReactElement {
   const { t, fmt } = useApp()
-  const weights = useWeights().data?.items
-  const reading = weights?.find((one) => one.date === date)
+  const weights = useWeights().items
+  const reading = weights.find((one) => one.date === date)
   return (
     <div className="fact-h">
       <FactPic name="scale" />

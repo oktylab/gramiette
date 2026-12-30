@@ -1,11 +1,10 @@
 'use client'
 import type { ReactElement } from 'react'
-import { ErrorBox, Skeleton } from '@/components/ui'
 import { nutrients } from '@/contracts/nutrients'
 import type { DriCode } from '@/domain/nutrients'
 import { Amounts } from '@/features/progress/Amounts'
 import { useRange } from '@/features/progress/range/useRange'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { toAmount } from './toAmount'
 
@@ -18,24 +17,11 @@ interface DailyChartProps {
 
 export function DailyChart({ code, reference, isLimit }: DailyChartProps): ReactElement {
   const { t } = useApp()
-  const range = useRange()
-  const { data, error, reload } = useAnswer(
-    nutrients.history,
-    range && { query: { code, ...range.finished, date: range.facts.today } },
-  )
+  const { finished, facts } = useRange()
+  const { days, unit } = useData(nutrients.history, { query: { code, ...finished, date: facts.today } })
   return (
     <div className="mt-5">
-      {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} stale={!!data} />}
-      {data && (
-        <Amounts
-          label={t(`nutrient.${code}`)}
-          days={data.days.map(toAmount)}
-          unit={data.unit}
-          goal={reference}
-          isLimit={isLimit}
-        />
-      )}
-      {!data && !error && <Skeleton height={160} />}
+      <Amounts label={t(`nutrient.${code}`)} days={days.map(toAmount)} unit={unit} goal={reference} isLimit={isLimit} />
     </div>
   )
 }

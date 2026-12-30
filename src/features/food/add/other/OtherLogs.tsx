@@ -1,26 +1,21 @@
 'use client'
-import { useRouter } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
-import { useWeights } from '@/components/body/useWeights'
-import { weightBefore } from '@/components/body/weightBefore'
-import { WeighSheet } from '@/components/body/WeighSheet'
-import { Icon } from '@/components/ui'
+import { Icon, Later } from '@/components/ui'
 import { DrinkSheet } from '@/features/food/drinks/DrinkSheet'
 import { addFood } from '@/page/app/add/addFood'
 import { useApp } from '@/page/app/useApp'
 import { goHome } from '@/page/gestures/pages/goHome'
 import { OTHERS } from './OtherLogs.const'
+import { WeighOn } from './WeighOn'
 
 // What is logged and is no food, one tap further. It ends as food does: on Today, on its day.
 export function OtherLogs({ date }: { date: string }): ReactElement {
   const { t } = useApp()
-  const router = useRouter()
-  const weights = useWeights().data?.items ?? []
   const [open, setOpen] = useState<(typeof OTHERS)[number]['is'] | null>(null)
   const close = (): void => setOpen(null)
   function show(day: string): void {
     addFood.close()
-    goHome(router, day)
+    goHome(day)
   }
   return (
     <div className="fadd-other">
@@ -34,7 +29,9 @@ export function OtherLogs({ date }: { date: string }): ReactElement {
       </div>
       <DrinkSheet open={open === 'drink'} onClose={close} date={date} />
       {open === 'weight' && (
-        <WeighSheet lastKg={weightBefore(weights, date)} day={date} onClose={close} onSaved={show} />
+        <Later>
+          <WeighOn day={date} onClose={close} onSaved={show} />
+        </Later>
       )}
     </div>
   )

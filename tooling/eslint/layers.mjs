@@ -50,6 +50,32 @@ export const featureImports = (feature) => [
   },
 ]
 
+// A tap is answered at once.
+export const pageImports = [
+  {
+    group: ['next/link', 'next/navigation'],
+    message:
+      'Open a page with <PageLink>, openPage or goBack, and read the address with usePath and useQuery: the router of Next lets everything else go first, and a tap would wait.',
+  },
+]
+
+// One system shows that something is on its way, and no screen makes a shape or a case of its own for it.
+export const waitImports = [
+  {
+    group: ['@/components/ui/wait/**'],
+    message: 'Take Waits, Later or OwnPlace from @/components/ui: the shape of what is in them comes by itself.',
+  },
+  {
+    group: ['react'],
+    importNames: ['Suspense'],
+    message: 'Put <Waits name="…"> around the part that asks for data: it shows its shape, an error, and tries again.',
+  },
+  {
+    group: ['@/page/api/cache/**'],
+    message: 'Ask with useData, as if the answer were there, or with useLater for what may appear afterwards.',
+  },
+]
+
 export const sharedImports = [
   { group: ['@/features/**', '../features/**'], message: 'A shared part may not know a feature.' },
 ]

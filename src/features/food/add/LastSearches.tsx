@@ -2,14 +2,14 @@
 import type { ReactElement } from 'react'
 import { Row } from '@/components/ui'
 import { recentSearches } from '@/contracts/recentSearches'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { MOST } from './LastSearches.const'
 
 // What is behind the empty search field.
 export function LastSearches({ onSearch }: { onSearch: (words: string) => void }): ReactElement | null {
   const { t } = useApp()
-  const searches = useAnswer(recentSearches.list, {}).data?.items ?? []
+  const searches = useData(recentSearches.list, {}).items
   if (!searches.length) return null
   return (
     <div className="sect-b" aria-label={t('food.lastSearches')}>

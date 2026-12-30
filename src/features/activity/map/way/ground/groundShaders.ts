@@ -1,4 +1,4 @@
-const HEAD = '#version 300 es\nprecision highp float;'
+import { HEAD } from '@/features/activity/map/houses/shaderParts'
 
 export const SCREEN_VERTEX = `${HEAD}
 void main() {

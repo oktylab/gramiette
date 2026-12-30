@@ -1,4 +1,5 @@
 import { type ReactElement, useRef } from 'react'
+import { Waits } from '@/components/ui'
 import { useWide } from '@/page/app/useWide'
 import { goToDay } from './goToDay'
 import type { Open } from './opened'
@@ -25,9 +26,13 @@ export function TodayCards({ date, chosen, today, onOpen }: TodayCardsProps): Re
   return (
     <div ref={box} className="today">
       <div>
-        <StatusLine today={today} />
+        <Waits name="today.status">
+          <StatusLine today={today} />
+        </Waits>
         <DayPages {...shared} ids={OVERVIEW} />
-        <WeekStrip date={chosen} today={today} onPick={goToDay} onRoll={onRoll} />
+        <Waits name="today.week" isLive>
+          <WeekStrip date={chosen} today={today} onPick={goToDay} onRoll={onRoll} />
+        </Waits>
         <DayPages {...shared} ids={isWide ? MAIN : [...MAIN, ...SIDE]} />
       </div>
       {isWide && (

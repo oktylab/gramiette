@@ -1,5 +1,4 @@
 'use client'
-import { useRouter } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
 import { type SheetFood, sheetFoodFromFood } from '@/components/food'
 import { FormFoot } from '@/components/ui'
@@ -9,11 +8,11 @@ import { useWhere } from '@/features/food/useWhere'
 import { ask } from '@/page/api/ask'
 import { useApp } from '@/page/app/useApp'
 import { goBack } from '@/page/gestures/pages/goBack'
-import { ExtraFields } from './ExtraFields'
+import { ExtraFields } from './fields/ExtraFields'
 import { focusNext } from './focusNext'
 import { type Draft, missingField } from './foodDraft'
-import { NameFields } from './NameFields'
-import { NutrientFields } from './NutrientFields'
+import { NameFields } from './fields/NameFields'
+import { NutrientFields } from './fields/NutrientFields'
 import { ProblemNote } from './ProblemNote'
 import { type Purpose, useFoodDraft } from './useFoodDraft'
 
@@ -26,7 +25,6 @@ interface FoodEditorProps {
 
 export function FoodEditor({ first, purpose, onMade }: FoodEditorProps): ReactElement {
   const { t } = useApp()
-  const router = useRouter()
   const at = useWhere()
   const [made, setMade] = useState<SheetFood | null>(null)
   const { draft, change, isBusy, problem, save } = useFoodDraft(first, purpose, finish)
@@ -35,11 +33,11 @@ export function FoodEditor({ first, purpose, onMade }: FoodEditorProps): ReactEl
   function finish(food: Food): void {
     if (onMade) return onMade(food)
     if (!purpose.editId) return setMade(sheetFoodFromFood(food))
-    goBack(router, '/library')
+    goBack('/library')
   }
   function leave(): void {
     setMade(null)
-    goBack(router, '/library')
+    goBack('/library')
   }
   // Without an answer nothing opens, and the barcode is still said to be taken.
   function show(id: string): void {

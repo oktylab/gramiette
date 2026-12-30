@@ -1,32 +1,23 @@
 'use client'
 import type { ReactElement } from 'react'
 import { useWeights } from '@/components/body/useWeights'
-import { ErrorBox, Skeleton } from '@/components/ui'
 import { goals } from '@/contracts/goals'
 import { useReadyEnergy } from '@/features/progress/data/useReadyEnergy'
-import { useAnswer } from '@/page/api/useAnswer'
-import { useApp } from '@/page/app/useApp'
+import { useData } from '@/page/api/useData'
 import { localISO } from '@/page/format/days'
-import type { Span } from '@/features/progress/range/range'
+import { useRange } from '@/features/progress/range/useRange'
 import { FirstWeightCard } from './FirstWeightCard'
 import type { WeightFacts } from './weightChart'
 import { WeightHistoryCard } from './WeightHistoryCard'
 
-interface WeightCardProps {
-  days: Span
-  /** up to the day the goal is reached */
-  showsGoal: boolean
-}
-
-export function WeightCard({ days, showsGoal }: WeightCardProps): ReactElement {
-  const { t } = useApp()
+export function WeightCard(): ReactElement {
+  const { days, range } = useRange()
   const today = localISO()
-  const { data, error, reload } = useWeights()
+  const { items } = useWeights()
   const energy = useReadyEnergy()
-  const goal = useAnswer(goals.list, {}).data?.current ?? null
-  if (!data) return error ? <ErrorBox error={error} onRetry={() => void reload()} t={t} /> : <Skeleton height={380} />
-  const [first, ...rest] = data.items
+  const goal = useData(goals.list, {}).current
+  const [first, ...rest] = items
   if (!first) return <FirstWeightCard />
   const facts: WeightFacts = { items: [first, ...rest], energy, goal, today }
-  return <WeightHistoryCard facts={facts} days={days} showsGoal={showsGoal} />
+  return <WeightHistoryCard facts={facts} days={days} showsGoal={range === 'goal'} />
 }

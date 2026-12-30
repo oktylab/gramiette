@@ -2,7 +2,7 @@
 import type { ReactElement } from 'react'
 import { energy } from '@/contracts/energy'
 import { targets } from '@/contracts/targets'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { useBackupProblem } from '@/page/native/files/autoBackup'
 import { useStoredText } from '@/page/storage/useStoredText'
@@ -13,12 +13,10 @@ import { NewsLine } from './NewsLine'
 export function StatusLine({ today }: { today: string }): ReactElement | null {
   const { t } = useApp()
   const backup = useBackupProblem()
-  const state = useAnswer(energy.get, { query: { date: today } }).data
-  const goals = useAnswer(targets.get, { query: { date: today } }).data
+  const state = useData(energy.get, { query: { date: today } })
+  const goals = useData(targets.get, { query: { date: today } }).current
   const [closed, close] = useStoredText('app-status-closed')
-  const isCheckInDue = !!state?.ready && state.due
-  const news = newsOf({ today, backup, isCheckInDue, hasTarget: !goals || !!goals.current }, t).find(
-    ({ id }) => id !== closed,
-  )
+  const isCheckInDue = state.ready && state.due
+  const news = newsOf({ today, backup, isCheckInDue, hasTarget: !!goals }, t).find(({ id }) => id !== closed)
   return news ? <NewsLine news={news} onClose={() => close(news.id)} /> : null
 }

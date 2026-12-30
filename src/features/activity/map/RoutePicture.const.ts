@@ -13,5 +13,4 @@ export const NOTHING = {
   touch: null,
   isLive: false,
   began: null,
-  offersMaps: false,
 }

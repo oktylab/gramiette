@@ -4,7 +4,7 @@ import type { NewEntry, Where } from '@/components/food'
 import { Icon } from '@/components/ui'
 import { diary } from '@/contracts/diary'
 import type { NutrientMap } from '@/domain/nutrients'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { mealName } from '@/page/format/mealName'
 
@@ -17,7 +17,7 @@ interface AverageMealProps {
 export function AverageMeal({ at, isBusy, onAdd }: AverageMealProps): ReactElement | null {
   const { t, fmt, user } = useApp()
   const { date, meal } = at
-  const nutrients = useAnswer(diary.average, meal === 'drinks' ? null : { query: { date, meal } }).data?.nutrients
+  const nutrients = useData(diary.average, meal === 'drinks' ? null : { query: { date, meal } })?.nutrients
   if (nutrients?.energy === undefined) return null
 
   const add = (average: NutrientMap): void =>

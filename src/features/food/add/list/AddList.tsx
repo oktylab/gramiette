@@ -1,5 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
+import { Waits } from '@/components/ui'
 import { type EntrySource, type FoodSearch, type Item, type Items, SearchResults, type Where } from '@/components/food'
 import { foods } from '@/contracts/foods'
 import { ask } from '@/page/api/ask'
@@ -41,7 +42,15 @@ export function AddList({ at, search, items, onOpen, onQuick }: AddListProps): R
   return (
     <>
       <ListHead view={view} onView={setView} date={at.date} />
-      {view === 'library' ? <KeptList items={items} rowsOf={rowsOf} /> : <RecentList {...recent} />}
+      {view === 'library' ? (
+        <Waits key="library" name="add.library">
+          <KeptList items={items} rowsOf={rowsOf} />
+        </Waits>
+      ) : (
+        <Waits key="recent" name="add.recent">
+          <RecentList {...recent} />
+        </Waits>
+      )}
     </>
   )
 }

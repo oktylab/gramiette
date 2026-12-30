@@ -4,7 +4,7 @@ import type { SheetFood } from '@/components/food'
 import { AmountStepper, Icon, Menu } from '@/components/ui'
 import { habits } from '@/contracts/habits'
 import type { Amount } from '@/features/food/amount'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { amountText } from '@/page/format/amountText'
 import { unitOptions } from '@/page/format/unitOptions'
@@ -27,7 +27,7 @@ export function AmountPart({ food: { foodId, last }, basis, value, onChange }: A
   const imperial = user.unitSystem === 'imperial'
   const { amount, unit } = value
   const units = useMemo(() => unitOptions(basis, t, imperial), [basis, t, imperial])
-  const used = useAnswer(habits.amounts, foodId ? { params: { id: foodId } } : null).data?.items
+  const used = useData(habits.amounts, foodId ? { params: { id: foodId } } : null)?.items
   const choices = useMemo(
     () => amountChoices(basis, { used: used ?? [], last, units: units.map((option) => option.value), imperial }),
     [basis, used, last, units, imperial],

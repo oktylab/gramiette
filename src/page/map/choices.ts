@@ -5,6 +5,10 @@ import { StoredValue } from '@/page/storage/StoredValue'
 export const LINE_SHOWS = ['plain', 'speed', 'height'] as const
 export type LineShows = (typeof LINE_SHOWS)[number]
 
+// How the fog over what is not on the phone is drawn.
+export const FOG_STYLES = ['paper', 'clouds', 'mist', 'paint'] as const
+export type FogStyle = (typeof FOG_STYLES)[number]
+
 export const MAP_INKS = ['auto', 'light', 'dark'] as const
 
 const Choices = z.object({
@@ -12,6 +16,9 @@ const Choices = z.object({
   is3d: z.boolean().catch(true),
   hasNames: z.boolean().catch(true),
   hasHouses: z.boolean().catch(true),
+  /** over all that is not on the phone */
+  hasFog: z.boolean().catch(true),
+  fog: z.enum(FOG_STYLES).catch('paper'),
   ink: z.enum(MAP_INKS).catch('auto'),
   line: z.enum(LINE_SHOWS).catch('plain'),
 })

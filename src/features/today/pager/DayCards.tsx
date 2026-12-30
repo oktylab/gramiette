@@ -1,40 +1,25 @@
-import { Fragment, type ReactElement, type ReactNode } from 'react'
-import { useDay } from '@/features/today/data/useDay'
-import { DayFacts } from '@/features/today/day/DayFacts'
-import { DayNote } from '@/features/today/day/DayNote'
-import { Meals } from '@/features/today/meals/Meals'
-import type { Open } from '@/features/today/opened'
-import { DayOverview } from '@/features/today/overview/DayOverview'
-import { Drinks } from '@/features/today/water/Drinks'
+import type { ReactElement } from 'react'
+import { Waits } from '@/components/ui'
+import { CARDS, type DayCardProps, type TodayCard } from './DayCards.const'
 
-export type TodayCard = 'overview' | 'facts' | 'meals' | 'note'
-
-interface DayCardsProps {
+interface DayCardsProps extends DayCardProps {
   ids: TodayCard[]
-  date: string
-  onOpen: Open
+  /** the shown day, and none beside it */
+  isHere: boolean
 }
 
 // Some of the cards of one day, which know by themselves what was on it.
-export function DayCards({ ids, date, onOpen }: DayCardsProps): ReactElement {
-  const shown = useDay(date)
-  const { day, goals, error } = shown
-  const targets = goals?.current
-  const cards: Record<TodayCard, ReactNode> = {
-    overview: <DayOverview date={date} shown={shown} onOpen={onOpen} />,
-    facts: (
-      <DayFacts date={date} onOpen={onOpen}>
-        <Drinks date={date} drinks={day?.drinks} goal={targets?.water} onOpen={onOpen} />
-      </DayFacts>
-    ),
-    meals: (day ?? !error) && <Meals day={day} onOpen={onOpen} />,
-    note: day?.day.note && <DayNote note={day.day.note} onOpen={() => onOpen({ is: 'day' })} />,
-  }
+export function DayCards({ ids, isHere, ...day }: DayCardsProps): ReactElement {
   return (
     <>
-      {ids.map((id) => (
-        <Fragment key={id}>{cards[id]}</Fragment>
-      ))}
+      {ids.map((id) => {
+        const Card = CARDS[id]
+        return (
+          <Waits key={id} name={`today.${id}`} isCopy={!isHere}>
+            <Card {...day} />
+          </Waits>
+        )
+      })}
     </>
   )
 }

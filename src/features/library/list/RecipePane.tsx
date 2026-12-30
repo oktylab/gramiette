@@ -2,7 +2,7 @@
 import type { ReactElement } from 'react'
 import { recipes } from '@/contracts/recipes'
 import { RecipeView } from '@/features/library/recipe/view/RecipeView'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 
 interface RecipePaneProps {
   id: string
@@ -11,6 +11,6 @@ interface RecipePaneProps {
 
 // Beside the list on a wide screen. From the list that is there already, so it stands at once.
 export function RecipePane({ id, onGone }: RecipePaneProps): ReactElement | null {
-  const recipe = useAnswer(recipes.list, {}).data?.items.find((item) => item.id === id)
+  const recipe = useData(recipes.list, {}).items.find((item) => item.id === id)
   return recipe ? <RecipeView key={recipe.updatedAt} pane recipe={recipe} onGone={onGone} /> : null
 }

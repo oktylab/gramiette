@@ -5,7 +5,7 @@ import { days } from '@/contracts/days'
 import { addDays, DAYS_A_WEEK } from '@/domain/days'
 import { lastDays } from '@/features/progress/range/range'
 import { useHistory } from '@/features/progress/data/useHistory'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import { weekBalance } from '@/rules/energy/weekBalance'
@@ -17,11 +17,10 @@ export function WeekFact(): ReactElement | null {
   const { t, fmt, user } = useApp()
   // From the first day of the week to yesterday is never more than seven days.
   const today = localISO()
-  const { data } = useHistory(lastDays(DAYS_A_WEEK, addDays(today, -1)))
-  const said = useAnswer(days.list, { query: { from: addDays(today, -DAYS_A_WEEK), to: today } }).data
-  if (!data || !said) return null
-  const statusOn = new Map(said.items.map(({ date, status }) => [date, status]))
-  const week = data.days.map((day) => ({
+  const lately = useHistory(lastDays(DAYS_A_WEEK, addDays(today, -1)))
+  const { items } = useData(days.list, { query: { from: addDays(today, -DAYS_A_WEEK), to: today } })
+  const statusOn = new Map(items.map(({ date, status }) => [date, status]))
+  const week = lately.days.map((day) => ({
     ...day,
     energy: day.food.energy,
     target: day.targets?.energy,

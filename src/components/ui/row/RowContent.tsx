@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from 'react'
+import { Later } from '@/components/ui/wait/Later'
 import { RowText } from './RowText'
 import { RowMark } from './RowMark'
 
@@ -24,7 +25,9 @@ export function RowContent(props: RowContentProps): ReactElement {
       {value !== null && (
         <span className={isPlain ? 'lrow-b' : 'lrow-b gives'}>
           {words}
-          <span className="lrow-v">{value}</span>
+          <span className="lrow-v">
+            <Later>{value}</Later>
+          </span>
         </span>
       )}
       {children}

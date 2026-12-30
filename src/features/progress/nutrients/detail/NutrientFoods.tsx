@@ -1,13 +1,12 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { sheetFoodFromFood } from '@/components/food'
-import { ErrorBox } from '@/components/ui'
 import { foods } from '@/contracts/foods'
 import { nutrients } from '@/contracts/nutrients'
 import type { DriCode, SourcePortion } from '@/domain/nutrients'
 import { FoodSheet } from '@/features/food'
 import { ask } from '@/page/api/ask'
-import { useAnswer } from '@/page/api/useAnswer'
+import { useData } from '@/page/api/useData'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
@@ -26,7 +25,7 @@ export function NutrientFoods({ code }: NutrientFoodsProps): ReactElement {
   const [per, setPer] = useState<SourcePortion>('100g')
   const [food, setFood] = useState<Parameters<typeof FoodSheet>[0]['food']>(null)
   const today = localISO()
-  const { data, error, reload } = useAnswer(nutrients.sources, { query: { nutrient: code, per, date: today } })
+  const { mine, catalogue, unit } = useData(nutrients.sources, { query: { nutrient: code, per, date: today } })
 
   async function open(id: string): Promise<void> {
     try {
@@ -39,10 +38,9 @@ export function NutrientFoods({ code }: NutrientFoodsProps): ReactElement {
 
   return (
     <>
-      {error && <ErrorBox error={error} onRetry={() => void reload()} t={t} />}
-      {data && data.mine.length > 0 && <EatenFoods foods={data.mine} unit={data.unit} onOpen={(id) => void open(id)} />}
-      {data && data.catalogue.length > 0 && (
-        <RichFoods foods={data.catalogue} unit={data.unit} per={per} onPer={setPer} onOpen={(id) => void open(id)} />
+      {mine.length > 0 && <EatenFoods foods={mine} unit={unit} onOpen={(id) => void open(id)} />}
+      {catalogue.length > 0 && (
+        <RichFoods foods={catalogue} unit={unit} per={per} onPer={setPer} onOpen={(id) => void open(id)} />
       )}
       <FoodSheet
         open={!!food}

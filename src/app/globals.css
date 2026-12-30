@@ -6,6 +6,7 @@
 @import '../features/activity/activity.css';
 @import '../features/activity/edit/edit.css';
 @import '../features/activity/map/line/line.css';
+@import '../features/activity/map/fog/fog.css';
 @import '../features/food/food.css';
 @import '../features/library/library.css';
 @import '../features/progress/progress.css';
@@ -17,6 +18,7 @@
 @import './styles/wiki.css';
 @import './styles/pageTurn.css';
 @import './styles/surfaces.css';
+@import './styles/wait.css';
 @import './styles/plate.css';
 @import './styles/controls.css';
 @import './styles/overlays.css';
@@ -167,15 +169,6 @@ body {
     opacity: 0;
   }
 }
-@keyframes breathe {
-  from,
-  to {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
-}
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -183,12 +176,6 @@ body {
 }
 .vfade {
   animation: appear var(--fast) linear;
-}
-/* the place of something that is still being read */
-.skeleton {
-  border-radius: var(--r-card);
-  background: var(--surface-2);
-  animation: breathe 1.5s ease-in-out infinite;
 }
 
 /* pressed (page/gestures/press.ts): the only place that says what a press looks like */

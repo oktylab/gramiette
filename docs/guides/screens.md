@@ -26,10 +26,10 @@ Hanken Grotesk, tabular figures. Sizes: 30 (main title), 20 (page title, sheet t
 - What floats (menus, the message with Undo, buttons on a map) is `--surface-raised`, solid, with a shadow and never a line around it.
 - The bar floats, one pill without a line around it: four places and the add circle in the middle, all as pictures without names (each has its name for a screen reader). The place that is open is the filled form of its picture, the others are outlined, so only a picture with two clearly different forms can stand there. The message with Undo is the same pill, right over the bar, and only a button that must stay free (a form's, a sheet's, Pause and Finish) lifts it. Pages already have the padding for it (`--bar-space`, `--rail-space`). Anything fixed must use those. An activity that goes on lies as a pill on the bar of every other page, and the bar itself tells no state. The lit place is the one somebody came from (`rootBehind`). Scan, a new food, a new recipe and setup have no bar (`isTask` in `src/page/gestures/pages/tabs.ts`): they are tasks with their own end, and no space is kept for one. The last thing on a page brings no margin of its own.
 - Copy limits (EN / FR characters): page title 18/22, section 22/28, row title 24/30, second line 48/60, button 18/24, toast 32/40, info 220/270. Too long means rewrite, not truncate.
-- Local data draws at once, no skeleton. Empty state: a title and a button. A card that has nothing to say yet is not there: no drawn stand-in for a chart, no sentence on when it fills. What a line or a band means is behind the `Info` of its card.
+- Empty state: a title and a button. A card that has nothing to say yet is not there: no drawn stand-in for a chart, no sentence on when it fills. What a line or a band means is behind the `Info` of its card.
 
 ## Parts (`src/components/ui`)
-Everything comes from the index, `@/components/ui`, one part per file. Header, DetailHead, Card, Section, Row, SelectRow, Fold, SwipeRow, Segmented (2 to 4 views), Chips (choices), Switch, NumberField, TextField and NoteField (the only three things that are typed into, beside the search; a number has its unit in the field behind it, and an empty one shows 0 or what counts without it; an empty text shows its name, or nothing where that stands beside it), Stepper and AmountStepper (a NumberField between two buttons), SumKeys (lies on the keyboard while a field that `takesSums` is typed in), IconButton, DatePill, TimePill, FormFoot, Sheet, Menu, Info, Empty, ErrorBox, Bar, Stat, Skeleton, Icon, Flag. `toast()` and `confirm()` come from `src/page/app/`. Missing something? Add it there, not in a screen.
+Everything comes from the index, `@/components/ui`, one part per file. Header, DetailHead, Card, Section, Row, SelectRow, Fold, SwipeRow, Segmented (2 to 4 views), Chips (choices), Switch, NumberField, TextField and NoteField (the only three things that are typed into, beside the search; a number has its unit in the field behind it, and an empty one shows 0 or what counts without it; an empty text shows its name, or nothing where that stands beside it), Stepper and AmountStepper (a NumberField between two buttons), SumKeys (lies on the keyboard while a field that `takesSums` is typed in), IconButton, DatePill, TimePill, FormFoot, Sheet, Menu, Info, Empty, Bar, Stat, Icon, Flag. What is on its way waits in `Waits`, `Later` or `OwnPlace` (see Waiting). `toast()` and `confirm()` come from `src/page/app/`. Missing something? Add it there, not in a screen.
 
 ## Interaction
 | To | Do |
@@ -57,10 +57,33 @@ Every touch target is 44 px or more, every swipe has a button that does the same
 
 | To | Do |
 |---|---|
-| show something | `useAnswer(readings.list, { query })`: the answer, whether it is still coming, the error. Its type comes from the contract |
+| show something | `useData(readings.list, { query })`: the answer, as if it were always there. Its type comes from the contract. Waiting and errors are not the part's business (see Waiting) |
+| show what may come a moment later and moves nothing | `useLater(readings.list, { query })`: the answer or `undefined`, and nothing about why |
 | change something | `ask(readings.save, { body })`, then `invalidate(readings)`. What else that makes old stands in `src/page/api/dependsOn.ts`, not in the screen |
 | save with a button | `save(work)` of `useSave()`: the button waits, a failure is told at the bottom |
 | save with a tap (a chip, a tab, a switch) | `useAtOnce(stored)`: it shows at once and is saved behind that, so quick taps are never lost. The settings do the same by `usePrefs()` |
+
+## Waiting
+Whoever adds a card writes this, and nothing else for the time before its data is there:
+
+```tsx
+<Waits name="progress.weight">
+  <WeightCard />
+</Waits>
+```
+
+`WeightCard` asks with `useData` and has no case for "not there yet". Until its answers come the same card stands there in grey: the build draws every page with samples and turns the text of each place into bars, its charts and photos into blocks, with the same elements and classes, so the stylesheets give it the same size. The phone then remembers how the place looked with this person's data. A changed layout, a moved card or a new one needs nothing more.
+
+| Around | Take |
+|---|---|
+| a card, a list, whatever appears together | `Waits`, with a name of its own |
+| a small thing that moves nothing when it comes, as the end of a title | `Later`; what is known at once goes into `instead` |
+| what waits alone inside something that stays in use, as the results under a search field | `OwnPlace`. Every sheet has one already |
+
+- The title of the page, its buttons and a field that is typed into stand outside of a place.
+- A part that opens a sheet asks inside of the sheet, or stands in `Later`: otherwise the page under it waits.
+- A box for a chart gets its height in `style`, a picture of many elements (a map) `data-picture`.
+- What is seen only at a certain address or after a tap is added to `tooling/look/draw/moments.tsx`, so that its shape is drawn too. The test says when that is missing.
 
 ## Motion
 What a finger moved goes on as a spring from `src/page/gestures/spring.ts`, with the finger's speed, and can be caught again: sheets, row swipes, days, going back. What a tap started runs on one set in globals.css: `--fast` 140 ms (colour, fades), `--med` 240 ms (menus, folds, bars that move, everything that leaves), `--slow` 360 ms (pages that arrive), all on `--ease`. `--spring` only for a switch thumb, a pill, a check mark. Tabs are simply there (they stay open, `PageStack.tsx`), pages push, sheets rise, menus grow from their button, and each leaves the way it came, faster. Only `transform` and `opacity` move. Nothing loops, nothing staggers, a number that a finger or a button changes rolls to the next one (`Counter`), every other swaps at once, input is never blocked. Less motion turns movement into a 120 ms fade.
@@ -113,3 +136,18 @@ Haptics (`haptic(kind)`): `done` when something was logged, taken, undone or sca
 
 **Do:** Show `MovingMark` of `@/components/ui` in place of what comes, with one line under it, a word and, in bold, what it is about: the name of the file, or how many of how many are done. Which of its moves goes round is left to chance. Only the first screen of the app has no word.
 **Why:** The logo alone in an empty sheet did not say whether a file was read or something was being saved.
+
+### 10. A shape that waits is never written
+
+**Do:** Put `Waits` around the part and let it ask with `useData`. No grey box, no typed height, no `if` for loading, no box for an error. ESLint refuses the ways around it, and `tests/tooling/look/draw/drawAll.test.ts` draws every page without a browser: it fails for a page that shows nothing or only the logo, for a place without a shape, for a word in one, and for anything beside a place that appears with the answers.
+**Why:** Thirty heights were typed by hand and most were wrong, so pages jumped, and each new layout made them wrong again.
+
+### 11. Real words never stand beside grey blocks
+
+**Do:** Let a whole card be grey while it waits, its title too. Only the title of the page, its buttons and the bar are real.
+**Why:** The owner saw cards with their titles written out and grey blocks below, and took it for a fault.
+
+### 12. A tap opens the next page at once
+
+**Do:** Open a page with `PageLink`, `openPage` or `goBack`, read the address with `usePath` and `useQuery`, and give a new page its line in `src/app/(app)/Screens.const.tsx`; ESLint refuses the router of Next in a screen, and `tests/app/(app)/Screens.test.ts` finds a page without a line. Work of the graphics chip that takes long goes on beside the app, and is asked for with `isReady`.
+**Why:** Next lets everything else go before a change of page. While the map was loading, a tap on another tab was answered after up to 4 seconds.

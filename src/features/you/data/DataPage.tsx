@@ -1,7 +1,6 @@
 import { type ReactElement, useState } from 'react'
 import { Item } from '@/components/settings/Item'
 import { Row, Section } from '@/components/ui'
-import { SettingsPage } from '@/features/you/SettingsPage'
 import { useApp } from '@/page/app/useApp'
 import { AutoBackup } from './AutoBackup'
 import { BackupNow } from './BackupNow'
@@ -18,7 +17,7 @@ export function DataPage(): ReactElement {
   const { t } = useApp()
   const [sheet, setSheet] = useState<'import' | 'export' | 'erase' | null>(null)
   return (
-    <SettingsPage id="data">
+    <>
       <Section>
         <BackupNow />
         <AutoBackup />
@@ -38,6 +37,6 @@ export function DataPage(): ReactElement {
       {sheet === 'import' && <ImportSheet onClose={() => setSheet(null)} />}
       {sheet === 'export' && <ExportSheet onClose={() => setSheet(null)} />}
       {sheet === 'erase' && <EraseSheet onClose={() => setSheet(null)} />}
-    </SettingsPage>
+    </>
   )
 }

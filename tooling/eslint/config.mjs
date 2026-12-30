@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs'
 import path from 'node:path'
 import vitals from 'eslint-config-next/core-web-vitals'
 import next from 'eslint-config-next/typescript'
-import { featureImports, layerImports, LAYERS, sharedImports } from './layers.mjs'
+import { featureImports, layerImports, LAYERS, pageImports, sharedImports, waitImports } from './layers.mjs'
 import own from './own.mjs'
 import { STRICT, STRICT_TYPED, syntax } from './strict.mjs'
 import { TESTS } from './tests.mjs'
@@ -35,6 +35,8 @@ export default [
     ],
   },
   ...vitals,
+  // The app is files on a phone: there is no server that would make pictures smaller.
+  { rules: { '@next/next/no-img-element': 'off' } },
   ...next,
   { plugins: { own }, linterOptions: { reportUnusedDisableDirectives: 'error' } },
 
@@ -73,7 +75,7 @@ export default [
   { files: ['src/{rules,config}/**/*.ts'], rules: { 'own/comments': ['error', { most: 6 }] } },
   {
     files: ['src/{services,repositories,components}/**/*.{ts,tsx}'],
-    rules: { '@typescript-eslint/no-magic-numbers': ['warn', { ignore: [0, 1, 2, 100, -1] }] },
+    rules: { '@typescript-eslint/no-magic-numbers': ['error', { ignore: [0, 1, 2, 100, -1] }] },
   },
   ...Object.values(CLASSES).map(({ files, suffixes }) => ({
     files,
@@ -85,6 +87,16 @@ export default [
   })),
   ...FEATURES.map((name) => ({
     files: [`src/features/${name}/**/*.{ts,tsx}`],
-    rules: imports([...layerImports('features'), ...featureImports(name)]),
+    rules: imports([...layerImports('features'), ...featureImports(name), ...waitImports, ...pageImports]),
   })),
+  {
+    files: ['src/components/**/*.{ts,tsx}'],
+    ignores: ['src/components/{ui,shell}/**'],
+    rules: imports([...layerImports('components'), ...sharedImports, ...waitImports, ...pageImports]),
+  },
+  {
+    files: ['src/components/ui/**/*.{ts,tsx}'],
+    ignores: ['src/components/ui/page/PageLink.tsx'],
+    rules: imports([...layerImports('components'), ...sharedImports, ...pageImports]),
+  },
 ]

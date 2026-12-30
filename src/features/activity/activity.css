@@ -194,17 +194,25 @@
   font-size: 0.875rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
+  transition: opacity var(--med);
+}
+/* one of them is chosen: the others step back */
+.act-map:has(.act-area[aria-pressed='true']) .act-area[aria-pressed='false'] {
+  opacity: 0.45;
 }
 .act-area-name {
   max-width: 220px;
-  margin-bottom: 5px;
+  padding: 4px 6px;
+  margin-bottom: 1px;
   overflow: hidden;
   font-size: 1rem;
   text-overflow: ellipsis;
+  /* as tight as around the names of the map */
   text-shadow:
+    0 0 2px var(--bg),
+    0 0 2px var(--bg),
     0 0 3px var(--bg),
-    0 0 8px var(--bg),
-    0 0 14px var(--bg);
+    0 0 4px var(--bg);
   white-space: nowrap;
   opacity: 0;
   transition: opacity var(--med);
@@ -217,7 +225,6 @@
   width: 46px;
   height: 55px;
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.42));
-  transition: transform var(--drop);
 }
 .act-area-pin > svg:first-child {
   position: absolute;
@@ -251,11 +258,10 @@
   stroke: var(--surface-3);
   stroke-width: 4.5;
 }
-.act-area.is-loading .is {
+.act-area:is(.is-loading, .is-begun) .is {
   stroke: var(--acc-line);
   stroke-linecap: round;
   stroke-dasharray: var(--share) 1;
-  transition: stroke-dasharray var(--med) linear;
 }
 /* from the tip down to the ground, where it throws a small flat shade */
 .act-area-line {
@@ -265,7 +271,6 @@
   margin-top: -2px;
   background: linear-gradient(var(--surface-raised), var(--label) 40%);
   transform-origin: bottom;
-  transition: transform var(--drop);
 }
 .act-area-line::after {
   position: absolute;
@@ -278,17 +283,24 @@
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--label) 16%, transparent);
   content: '';
 }
-/* the map moves under it */
-.is-going-by .act-area-name {
-  opacity: 0;
+/* it comes down on its place when it is new there */
+.act-area-pin {
+  animation: area-lands var(--drop) backwards;
 }
-.is-going-by .act-area-pin {
-  transform: translateY(-9px);
-  transition: transform var(--med);
+.act-area-line {
+  animation: area-reaches var(--drop) backwards;
 }
-.is-going-by .act-area-line {
-  transform: scaleY(1.45);
-  transition: transform var(--med);
+@keyframes area-lands {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes area-reaches {
+  from {
+    opacity: 0;
+    transform: scaleY(1.8);
+  }
 }
 .act-layers {
   display: grid;
@@ -375,6 +387,20 @@
   border-radius: 30px 30px 0 0;
   background: var(--bg-el);
   touch-action: none;
+}
+/* The shape of a panel that was never measured: as high as what is marked as seen, over the foot. */
+.ghost .act-panel:not([style*='transform']) {
+  height: auto;
+  max-height: calc(100% - 200px);
+}
+.ghost .act-panel:not([style*='transform']) > .act-body {
+  padding-bottom: calc(var(--bar-space) + 126px);
+}
+.ghost .act-panel:not([style*='transform']) > .act-body.free {
+  padding-bottom: calc(var(--bar-space) + 20px);
+}
+.ghost .act-panel:not([style*='transform']) [data-seen] ~ :not([data-seen], :has([data-seen])) {
+  display: none;
 }
 .act-grab {
   flex: none;

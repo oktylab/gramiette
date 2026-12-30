@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { Row, Section } from '@/components/ui'
+import { Row, Section, Waits } from '@/components/ui'
 import { WIKI_SLUGS } from '@/components/wiki/slugs.gen'
 import { useApp } from '@/page/app/useApp'
 import { AppRows } from './AppRows'
@@ -11,7 +11,9 @@ export function SettingGroups(): ReactElement {
   return (
     <div className="cols even">
       <div className="col you-groups">
-        <MyRows />
+        <Waits name="you.rows">
+          <MyRows />
+        </Waits>
       </div>
       <div className="col you-groups">
         <AppRows />

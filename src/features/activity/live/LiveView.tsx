@@ -24,7 +24,7 @@ export function LiveView({ item }: { item: GoingActivity }): ReactElement {
   const { motion, live, way, unsure, kind } = useLiveWay(going)
   const factsOf = useFacts()
   const units = useWay()
-  const kg = weightOn(useWeights().data?.items ?? [], item.date)
+  const kg = weightOn(useWeights().items, item.date)
   const { metres, seconds, climb: climbM, stretches } = live
   const kcal = kg === null ? null : activityKcal({ kind, stretches }, kg)
   const isCounted = !!LOOKS[motion].isCounted

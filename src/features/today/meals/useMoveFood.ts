@@ -6,7 +6,7 @@ import { useChange } from '@/page/api/useChange'
 import { LiftedRow } from '@/page/gestures/rows/LiftedRow'
 
 // A food that is held can be put into another meal, or to another place in its own.
-export function useMoveFood(day: DiaryDay | undefined): RefObject<HTMLElement | null> {
+export function useMoveFood(day: DiaryDay): RefObject<HTMLElement | null> {
   const list = useRef<HTMLElement>(null)
   const lift = useRef<LiftedRow | null>(null)
   const change = useChange()
@@ -14,7 +14,6 @@ export function useMoveFood(day: DiaryDay | undefined): RefObject<HTMLElement | 
   useEffect(() => {
     latest.current = change
   })
-  const isThere = !!day
 
   useEffect(() => {
     if (!list.current) return undefined
@@ -27,7 +26,7 @@ export function useMoveFood(day: DiaryDay | undefined): RefObject<HTMLElement | 
     })
     lift.current = lifted
     return () => lifted.stop()
-  }, [isThere])
+  }, [])
 
   useLayoutEffect(() => lift.current?.settle(), [day])
   return list

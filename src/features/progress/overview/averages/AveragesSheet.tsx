@@ -1,17 +1,11 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { Empty, Segmented, Sheet, Skeleton } from '@/components/ui'
+import { Segmented, Sheet, Waits } from '@/components/ui'
 import type { History } from '@/contracts/history'
-import { addDays } from '@/domain/days'
-import { lastDays } from '@/features/progress/range/range'
-import { useHistory } from '@/features/progress/data/useHistory'
 import { useApp } from '@/page/app/useApp'
-import { localISO } from '@/page/format/days'
-import { AverageCharts } from './AverageCharts'
-import { AverageList } from './AverageList'
-import { type AveragesBy, fromFirstLogged } from './averages'
+import type { AveragesBy } from './averages'
+import { AveragesOver } from './AveragesOver'
 import { FoodFacts } from './FoodFacts'
-import { DAYS_BACK } from './AveragesSheet.const'
 
 interface AveragesSheetProps {
   /** of the days that the page shows */
@@ -22,9 +16,6 @@ interface AveragesSheetProps {
 export function AveragesSheet({ history, onClose }: AveragesSheetProps): ReactElement {
   const { t } = useApp()
   const [by, setBy] = useState<AveragesBy>('weeks')
-  const yesterday = addDays(localISO(), -1)
-  const { data } = useHistory(lastDays(DAYS_BACK[by], yesterday))
-  const averages = fromFirstLogged(data?.[by] ?? [])
   return (
     <Sheet open onClose={onClose} title={t('progress.link.averages')} full>
       <Segmented
@@ -36,19 +27,10 @@ export function AveragesSheet({ history, onClose }: AveragesSheetProps): ReactEl
           { value: 'months', label: t('progress.months') },
         ]}
       />
-      <FoodFacts history={history} />
-      {!data && (
-        <div className="mt-5">
-          <Skeleton height={300} />
-        </div>
-      )}
-      {data && !averages.length && <Empty icon="chart" title={t('progress.notYet')} />}
-      {averages.length > 0 && (
-        <div className="mt-5 grid gap-6" key={by}>
-          {averages.length > 1 && <AverageCharts by={by} averages={averages} />}
-          <AverageList averages={averages} />
-        </div>
-      )}
+      <Waits name="averages">
+        <FoodFacts history={history} />
+        <AveragesOver by={by} />
+      </Waits>
     </Sheet>
   )
 }

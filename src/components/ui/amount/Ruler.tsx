@@ -2,7 +2,7 @@
 import { type CSSProperties, type ReactElement, useLayoutEffect, useRef, useState } from 'react'
 import { clamp } from '@/domain/numbers'
 import { haptic } from '@/page/native/haptics'
-import { GAP, NEAR, REACH, TEN } from './Ruler.const'
+import { DECIMALS, GAP, NEAR, REACH, TEN } from './Ruler.const'
 
 interface RulerProps {
   value: number
@@ -50,7 +50,7 @@ export function Ruler(props: RulerProps): ReactElement {
     if (at === told.current) return
     told.current = at
     haptic('step')
-    onChange(Number((min + at * step).toFixed(3)))
+    onChange(Number((min + at * step).toFixed(DECIMALS)))
   }
   function rest(): void {
     onRest?.()
@@ -81,7 +81,7 @@ export function Ruler(props: RulerProps): ReactElement {
           {usualLine !== null && usualLine !== line && <b style={placed(usualLine, usualLine)} />}
           {long.map((at) => (
             <span key={at} style={{ '--x': `${(at - from) * GAP}px` }}>
-              {show(Number((min + at * step).toFixed(3)))}
+              {show(Number((min + at * step).toFixed(DECIMALS)))}
             </span>
           ))}
         </div>

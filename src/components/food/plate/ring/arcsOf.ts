@@ -8,9 +8,9 @@ import { stackOf } from './stackOf'
 import { unexplained } from './unexplained'
 
 // What the ring of a day is made of, its grounds before what lies on them.
-export function arcsOf(eaten: Eaten | null, targets: MacroTargets | null): Arc[] {
-  const of = (code: (typeof MACRO_CODES)[number]): number => eaten?.totals[code] ?? 0
-  const other = eaten ? unexplained(eaten) : 0
+export function arcsOf(eaten: Eaten, targets: MacroTargets | null): Arc[] {
+  const of = (code: (typeof MACRO_CODES)[number]): number => eaten.totals[code] ?? 0
+  const other = unexplained(eaten)
   const goals = MACRO_CODES.flatMap((code) => targets?.[code] ?? [])
   if (goals.length < MACRO_CODES.length || sum(goals) === 0)
     return stackOf(

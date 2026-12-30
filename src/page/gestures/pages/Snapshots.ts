@@ -1,6 +1,7 @@
 interface Snapshot {
   path: string
-  node: HTMLElement
+  /** null for a tab that was only ever left for another one */
+  node: HTMLElement | null
   /** how far it was scrolled when it was left */
   y: number
 }

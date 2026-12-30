@@ -1,5 +1,4 @@
 'use client'
-import { useRouter } from 'next/navigation'
 import { type ReactElement, useState } from 'react'
 import { FoodRow } from '@/components/food'
 import { Row, Stepper } from '@/components/ui'
@@ -14,12 +13,12 @@ import { useApp } from '@/page/app/useApp'
 import { tidyName } from '@/page/format/foodName'
 import { foodIcon } from '@/rules/foods/foodIcon'
 import { inputOf, resizedInput } from '@/features/library/recipe/edit/recipeInput'
+import { openPage } from '@/page/address/address'
 
 // What is in it, for as many portions as it is cooked for this time.
 export function RecipeFoods({ recipe }: { recipe: Recipe }): ReactElement {
   const { t } = useApp()
   const amountText = useAmountText()
-  const router = useRouter()
   const change = useChange()
   const { id, servings, split, ingredients } = recipe
   const [cookedFor, setCookedFor] = useState<number | null>(servings)
@@ -64,7 +63,7 @@ export function RecipeFoods({ recipe }: { recipe: Recipe }): ReactElement {
             pic={imageUrl}
             sub={amountText(snapshot, scaled, unit)}
             kcal={nutrientsOf(snapshot, scaled, unit)?.energy}
-            onOpen={recipeId ? () => router.push(`/recipes/${recipeId}`) : undefined}
+            onOpen={recipeId ? () => openPage(`/recipes/${recipeId}`) : undefined}
           />
         )
       })}
