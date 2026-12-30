@@ -1,16 +1,10 @@
-import { clamp, eased } from '@/entrypoints/mark/curves'
-import { strongAt, turnAt } from '@/entrypoints/mark/dial'
-import { type Line, lineOf } from '@/entrypoints/mark/lineOf'
+import { clamp, eased, type Line, lineOf, MIDDLE, SIDES, strongAt, turnAt } from '@/entrypoints/mark/drawing'
 import { Spring } from '@/entrypoints/mark/Spring'
-import { MIDDLE, SIDES } from '@/entrypoints/mark/mark.const'
 import type { Move, MoveKind } from './Move'
 
-// Seconds until the drop lets go, and where that is; it is gone a little further down.
 const LETS_GO = 0.78
-const [HANGS, FALLS, GONE] = [188, 234, 330]
 
-// A drop gathers at the end of the needle, lets go and falls, and the needle springs back.
-export const drip: MoveKind = { seconds: 1.9, make }
+const [HANGS, FALLS, GONE] = [188, 234, 330]
 
 function make(): Move {
   const [long, wide, open] = [new Spring(1), new Spring(1), new Spring(1)]
@@ -20,7 +14,6 @@ function make(): Move {
     const low = 6 + 9 * full
     const y = falling ? FALLS + 60 * falling + 1500 * falling ** 2 : HANGS + (FALLS - HANGS) * full ** 2
     const ends: Line['ends'] = [MIDDLE.x, y - 14 * Math.min(1, falling * 5), MIDDLE.x, y]
-    // before anything has gathered there is none
     const alpha = Math.min(clamp(1 - (y - GONE) / 60, 0, 1), full * 20)
     return { ends, top: low * (falling ? 0.55 : 0.9), low, alpha }
   }
@@ -58,3 +51,5 @@ function make(): Move {
     ],
   }
 }
+
+export const drip: MoveKind = { seconds: 1.9, make }

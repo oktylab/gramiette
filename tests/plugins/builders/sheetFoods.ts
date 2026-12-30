@@ -1,6 +1,5 @@
-import type { SheetFood } from '@/components/food'
+import type { SheetFood } from '@/components/food/item/sheetFood'
 
-// Oats per 100 g, as the food sheet gets them.
 export function sheetFood(over: Partial<SheetFood> = {}): SheetFood {
   return {
     foodId: 'f1',

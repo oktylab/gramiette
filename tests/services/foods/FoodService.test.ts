@@ -5,7 +5,6 @@ import { plain, record } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 import { stored } from '../../plugins/person'
 
-/** `semolina`, `kefir`: a food of a table and a product, as their sources deliver them; `now(id)`: a food as it is shown */
 const it = base
   .extend('semolina', plain('sr-20466', 'Semolina', 360, { names: { fr: 'Semoule' } }))
   .extend(
@@ -76,7 +75,6 @@ describe('save, foods told about a second time', () => {
       qualityFlags: [],
     })
 
-    // one with energy is a label of its own, and nothing of the old one is mixed into it
     await stored({ ...kefir, nutrients: { energy: 61, fat: 3 } })
     expect((await now(id)).nutrients).toEqual({ energy: 61, fat: 3 })
   })
@@ -107,7 +105,6 @@ describe('save, foods with a zero byte in a text', () => {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('categories, the foods of the catalogue', () => {
-  /** `some(category, count, source)`: so many foods of a category */
   const it = base.extend(
     'some',
     () =>

@@ -5,31 +5,27 @@ import { MEASURE_KINDS } from '@/domain/body'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DayRepository } from '@/repositories/days/DayRepository'
 import { EntryRepository } from '@/repositories/diary/EntryRepository'
-import { nutrientColumns } from '@/rules/csv/nutrientColumns'
-import { type Cell, toCsv } from '@/rules/csv/toCsv'
+import { type Cell, nutrientColumns, toCsv } from '@/rules/files/toCsv'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One kind of record as a table for a spreadsheet.
 export class CsvService extends Service {
   private readonly diary = this.scope.use(EntryRepository)
   private readonly readings = this.scope.use(ReadingRepository)
   private readonly days = this.scope.use(DayRepository)
-
-  private readonly tables: Record<CsvKind, (userId: string) => Promise<Cell[][]>> = {
-    diary: (userId) => this.diaryTable(userId),
-    weights: (userId) => this.weightTable(userId),
-    measurements: (userId) => this.measurementTable(userId),
-    days: (userId) => this.dayTable(userId),
-  }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async export(userId: string, kind: string): Promise<string> {
     const known = CsvKind.safeParse(kind)
     if (!known.success) throw new AppError('bad_kind', `kind must be one of ${CsvKind.options.join(', ')}`)
-    // the mark at the start tells spreadsheet programs that this is UTF-8
-    return `\uFEFF${toCsv(await this.tables[known.data](userId))}`
+    const tables: Record<CsvKind, () => Promise<Cell[][]>> = {
+      diary: () => this.diaryTable(userId),
+      weights: () => this.weightTable(userId),
+      measurements: () => this.measurementTable(userId),
+      days: () => this.dayTable(userId),
+    }
+    return `\uFEFF${toCsv(await tables[known.data]())}`
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

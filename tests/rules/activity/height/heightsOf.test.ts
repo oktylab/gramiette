@@ -1,14 +1,9 @@
 import { describe, expect } from 'vitest'
-import type { HeightSaid } from '@/rules/activity/height/HeightSaid'
+import type { HeightSaid } from '@/rules/activity/height/heightSaid'
 import { heightsOf } from '@/rules/activity/height/heightsOf'
 import { heightsSaid } from '../../../plugins/builders/heights'
 import { it as base } from '../../../plugins/it'
 
-/**
- * `hill(t)`: 100 m high, from second 300 to 700 up to 140 m, and level again.
- * `off(said, from)`: the most that a height is away from that hill, from second `from` on.
- * `rise(said)`: from the first place to the last.
- */
 const it = base
   .extend('hill', () => (t: number) => 100 + Math.min(40, Math.max(0, (t - 300) / 10)))
   .extend('off', ({ hill }) => (said: HeightSaid[], from = 0) => {
@@ -40,7 +35,6 @@ describe('heightsOf, with everybody there', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('does not climb the roofs of a map', ({ hill }) => {
-    // every 100 seconds a house of 20 m, and 300 seconds on the level
     const said = heightsSaid(1000, (t) => ({
       air: hill(t),
       satellites: hill(t),

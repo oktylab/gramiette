@@ -1,6 +1,6 @@
 # Fewer tables, one library
 
-**Written:** 2026-12-29. **Status:** done on the same day. **Baseline:** 0b13344.
+> DO NOT FOLLOW: finished 2026-12-29.
 
 ## Goal
 

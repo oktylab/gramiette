@@ -4,7 +4,7 @@ import { Service } from '@/core/Service'
 import { deviceLocale } from '@/i18n/locales'
 import type { Profile } from '@/models/profiles'
 import { ProfileRepository } from '@/repositories/profile/ProfileRepository'
-import { translateMeals } from '@/rules/meals/translateMeals'
+import { translateMeals } from '@/rules/meals/mealNames'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -13,11 +13,9 @@ export class ProfileService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The first call ever makes the person, in the language of the phone.
   async get(): Promise<Profile> {
     const there = await this.profiles.first()
     if (there) return there
-    // the first screen asks several things at once: in a transaction only one of them makes the row
     return this.transaction(async (tx) => {
       const locale = deviceLocale()
       const mealSlots = translateMeals(APP_SETTINGS.defaults.mealSlots, 'en', locale)
@@ -29,7 +27,6 @@ export class ProfileService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   change(userId: string, { settings: changed, ...facts }: ProfileInput): Promise<User> {
     return this.transaction(async (tx) => {
-      // from the row as it is now, so that of two changes at once both stay
       const now = await tx.profiles.locked(userId)
       const settings = { ...now.settings, ...changed }
       if (facts.locale && !changed?.mealSlots)
@@ -40,7 +37,6 @@ export class ProfileService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // All that is theirs goes with the row.
   async erase(userId: string): Promise<void> {
     await this.profiles.remove(userId)
   }

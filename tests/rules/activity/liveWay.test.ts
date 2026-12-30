@@ -1,11 +1,10 @@
 import { describe, expect, it as base } from 'vitest'
 import type { Fixes } from '@/domain/activity'
 import { type Live, liveWay } from '@/rules/activity/liveWay'
-import { partsOf } from '@/rules/activity/partsOf'
-import { wayOf } from '@/rules/activity/wayOf'
+import { partsOf } from '@/rules/activity/parts/partsOf'
+import { wayOf } from '@/rules/activity/way/wayOf'
 import { fixesOf } from '../../plugins/builders/fixes'
 
-/** `walk(seconds, until)`: 1.4 m a second to the north, and standing from `until` on; `live(fixes, now)`: the card then */
 const it = base
   .extend(
     'walk',
@@ -28,9 +27,7 @@ describe('liveWay, what the card says while somebody goes', () => {
   it('knows the walk, its speed and the time', ({ walk, live }) => {
     const card = live(walk(301), 300)
     expect(card).toMatchObject({ motion: 'foot', seconds: 300 })
-    // 1.4 m/s
     expect(card.kmh).toBeCloseTo(5.04, 1)
-    // the last step is counted once it is long enough
     expect(card.metres + card.unsureM).toBeCloseTo(420, -1)
   })
 
@@ -74,7 +71,6 @@ describe('partsOf, what the way was from its first second to its last', () => {
     expect(parts.map(({ is }) => is)).toEqual(['gone', 'stop', 'gone'])
     const took = (parts[1]?.ended ?? 0) - (parts[1]?.began ?? 0)
     expect(Math.abs(took - 120)).toBeLessThan(15)
-    // and no second is left between two of them
     expect(parts.map(({ began }) => began).slice(1)).toEqual(parts.map(({ ended }) => ended).slice(0, -1))
   })
 

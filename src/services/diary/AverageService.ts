@@ -6,13 +6,11 @@ import { addDays } from '@/domain/days'
 import type { Profile } from '@/models/profiles'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
 import { TargetRepository } from '@/repositories/energy/TargetRepository'
-import { targetsOn } from '@/rules/energy/targetsOn'
-import { averageMeal } from '@/rules/meals/averageMeal'
-import { mealShare } from '@/rules/meals/mealShare'
+import { targetsOn } from '@/rules/energy/targets/targetsOn'
+import { averageMeal, mealShare } from '@/rules/meals/averageMeal'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// "My average dinner", for a meal somebody forgot to track.
 export class AverageService extends Service {
   private readonly statistics = this.scope.use(DiaryStatisticsRepository)
   private readonly targets = this.scope.use(TargetRepository)

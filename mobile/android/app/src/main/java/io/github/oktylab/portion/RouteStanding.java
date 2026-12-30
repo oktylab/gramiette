@@ -3,14 +3,11 @@ package io.github.oktylab.portion;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-/** Whether somebody stands now, by the rules of src/rules/activity/smooth/standing.ts, as far as the seconds until now tell. */
 final class RouteStanding {
-
     private static final int PLACES = 3;
 
     private final RouteRules rules;
     private final Deque<double[]> last = new ArrayDeque<>();
-    /** what it costs to explain all seconds with a row that ends in moving, and with one that ends in standing */
     private double moves;
     private double stands;
 
@@ -19,7 +16,6 @@ final class RouteStanding {
         stands = rules.change / 2;
     }
 
-    /** `speed` is not a number where the phone does not say. */
     boolean sees(double t, double east, double north, double speed) {
         last.addLast(new double[] { t, east, north });
         while (t - last.peekFirst()[0] > rules.over + 1) last.removeFirst();
@@ -35,14 +31,12 @@ final class RouteStanding {
         return stands < moves;
     }
 
-    /** How much likelier it is that somebody stands than that they walk, as a logarithm. */
     private double likelier(double speed, double spread, double most) {
         double still = -0.5 * Math.pow(speed / spread, 2) - Math.log(spread);
         double walking = -0.5 * Math.pow((Math.min(speed, rules.walks) - rules.walks) / rules.walksSpread, 2) - Math.log(rules.walksSpread);
         return Math.max(-most, Math.min(most, still - walking));
     }
 
-    /** Metres a second over the last seconds, from the middle of the first places to the middle of the last ones. */
     private double gone() {
         if (last.size() < 2 * PLACES) return rules.walks;
         double[] from = new double[3];

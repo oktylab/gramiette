@@ -1,17 +1,17 @@
 import type { ActivityClock } from '@/domain/activity'
 import { SECOND_MS } from '@/domain/days'
 import { phoneStorage } from '@/page/storage/phoneStorage'
-import { stopped } from '@/rules/activity/clock'
+import { stopped } from '@/rules/activity/line/clock'
 import type { Allowed, Noticed, Places, Read, Run } from './places'
 
 const KEY = 'portion.recording'
+
 const ANSWERS: Record<PermissionState, Allowed> = { granted: 'yes', denied: 'no', prompt: 'unasked' }
-// Writing all of them again after each one would make a long walk slow.
+
 const WRITE_EVERY = 10
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Without the app: only while the page is open and the screen is on.
 export class BrowserPlaces implements Places {
   private id: string | null = null
   private startedAt = 0
@@ -98,9 +98,7 @@ export class BrowserPlaces implements Places {
       ? { lines: this.lines.slice(known), clock: this.clock, isOff: this.isRefused }
       : { lines: this.written(id).slice(known), clock: null, isOff: (await this.allowed()) === 'no' }
 
-  // A browser has no page of its own for it that a site could open.
   readonly openSettings = async (): Promise<void> => undefined
-  // Nor can it switch anything on.
   readonly turnOn = async (): Promise<boolean> => true
 
   private readonly fail = ({ code, PERMISSION_DENIED }: GeolocationPositionError): void => {

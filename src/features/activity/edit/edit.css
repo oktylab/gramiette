@@ -1,4 +1,3 @@
-/* The way is put right: two thin rows under the map, and the way out over it. A task has no bar. */
 :root:has(.page[data-shown] .edit) {
   --bar-space: var(--sab);
   --rail-space: 0px;
@@ -20,7 +19,6 @@
   height: var(--low);
   background: none;
 }
-/* there the panel stands beside every other picture */
 @media (min-width: 840px), (min-width: 640px) and (max-height: 480px) {
   .act-panel:has(.edit) {
     top: auto;
@@ -43,7 +41,6 @@
   gap: 2px;
 }
 
-/* a phone on its side has width and no height: both rows are one */
 @media (min-width: 640px) and (max-height: 480px) {
   .edit {
     grid-template-columns: minmax(0, 1fr) max-content;
@@ -54,13 +51,11 @@
   }
 }
 
-/* nothing here has the colour of the app: the line and the strip have colours of their own */
 :root:has(.page[data-shown] .edit) .sheet {
   --acc: var(--label);
   --on-acc: var(--bg);
 }
 
-/* ---- over the map ---- */
 .edit-over {
   z-index: 1;
   position: absolute;
@@ -78,7 +73,6 @@
   gap: 0 14px;
   margin: 0;
   font-size: 1.25rem;
-  /* a name on the map may lie under it */
   text-shadow:
     0 0 3px var(--bg),
     0 0 3px var(--bg),
@@ -98,8 +92,6 @@
   top: calc(var(--sat) + 66px);
 }
 
-/* ---- the strip ---- */
-/* room beside it: a finger that begins at the edge of the screen goes back */
 .edit-strip {
   margin-inline: -20px;
   margin-top: -12px;
@@ -112,13 +104,11 @@
 .edit-strip::-webkit-scrollbar {
   display: none;
 }
-/* beside it are words there, and the plus at its end is none of them */
 @media (min-width: 640px) and (max-height: 480px) {
   .edit-strip {
     margin-right: 0;
   }
 }
-/* what is seen is thinner than what a finger takes */
 .edit-strip > div {
   --air: 8px;
   position: relative;
@@ -133,7 +123,7 @@
   gap: 5px;
   overflow: hidden;
   container-type: inline-size;
-  color: #17130a;
+  color: var(--on-line);
   font-size: 0.875rem;
   transition:
     left var(--med) var(--ease),
@@ -167,7 +157,6 @@
 .edit-tile[data-is='guess']::before {
   background: color-mix(in srgb, var(--edge) 24%, transparent);
 }
-/* the line as the map has it there: dots where it may have been, dashes where the phone heard nothing */
 .edit-tile > i {
   flex: 1;
   height: 4px;
@@ -182,7 +171,6 @@
 .edit-tile[data-name='cut'] > small {
   text-decoration: line-through;
 }
-/* where the time would be cut, the sign says enough */
 @container (max-width: 1.8rem) {
   .edit-tile > small {
     display: none;
@@ -199,7 +187,6 @@
     display: none;
   }
 }
-/* the ends of the chosen part lie over the ones beside it, and never over their time */
 .edit-tile:has(+ [aria-pressed='true']) {
   padding-inline-end: 12px;
 }
@@ -209,7 +196,6 @@
 .edit-tile[aria-pressed='true'] {
   padding-inline: 4px;
 }
-/* the chosen part, held between its two ends */
 .edit-frame {
   position: absolute;
   inset-block: calc(var(--air) - 3px);
@@ -245,7 +231,6 @@
   left: 21px;
   border-radius: 3px 9px 9px 3px;
 }
-/* the grip */
 .edit-end::after {
   position: absolute;
   top: 50%;
@@ -260,7 +245,6 @@
 .edit-end[data-side='to']::after {
   left: 27.5px;
 }
-/* a part that was never recorded comes beside the strip, where nothing else is to be hit */
 .edit-add {
   position: absolute;
   inset-block: 0;
@@ -268,10 +252,8 @@
   display: grid;
   place-items: center;
   width: 44px;
-  /* clear of the end of the first part, which reaches out of the strip */
   padding-right: 10px;
   color: var(--label);
-  /* the room beside the strip stays as it is for larger text */
   font-size: min(1.25rem, 22px);
 }
 .edit-add[data-side='to'] {
@@ -279,7 +261,6 @@
   padding: 0 0 0 10px;
   left: calc(100% + 2px);
 }
-/* from when to when, over the chosen part, with its name where none of the words is chosen, and never beyond the ends of the strip */
 .edit-when {
   z-index: 2;
   position: absolute;
@@ -301,7 +282,6 @@
   margin-inline-end: 0.2em;
   font-weight: inherit;
 }
-/* a time that can be another one: written, with a line under it */
 .edit-when > .val {
   --reach: -20px -8px -4px;
   min-width: 0;
@@ -314,15 +294,12 @@
   text-decoration: underline 1.5px var(--label-3);
   text-underline-offset: 3px;
 }
-/* under a finger nothing lags behind it */
 .edit-strip [data-held] > * {
   transition: none;
 }
 
-/* ---- what the chosen part was ---- */
 .edit-row {
   display: flex;
-  /* the first word stands under the edge of the strip */
   margin-left: 16px;
   justify-content: space-between;
   align-items: center;
@@ -331,10 +308,8 @@
 .edit-choices {
   flex: 0 1 25rem;
   min-width: 0;
-  /* the place of Undo is free from the start, so that no word moves when it comes */
   margin-inline-end: 44px;
 }
-/* words, and a line under the one it was */
 .edit-choices > .seg {
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -360,7 +335,6 @@
   padding: 0;
   font-size: 1rem;
 }
-/* the room between two words belongs to them */
 .edit-choices > .seg > button::after {
   position: absolute;
   inset: 0 -8px;

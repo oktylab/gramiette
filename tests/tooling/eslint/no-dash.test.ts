@@ -5,9 +5,7 @@ ruleTester.run('no-dash', noDash, {
   valid: [
     { code: "const span = '3 Nov to 29 Dec'", filename: 'a.ts' },
     { code: "const id = 'body-weight'", filename: 'a.ts' },
-    // a file that is no screen may join words with one
     { code: "const joint = isLong ? '-' : ''", filename: 'a.ts' },
-    // the sign of a number
     { code: "const text = '\u2212' + size", filename: 'a.tsx' },
     { code: '<p>{kcal ?? 0}</p>', filename: 'a.tsx' },
   ],

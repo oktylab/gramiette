@@ -1,11 +1,10 @@
 import { fail } from './databaseErrors'
 import type { DatabaseFiles } from './DatabaseFiles'
 import type { FileNode } from './databaseList'
-import { kindOf, type Kind } from './fileFacts'
+import { type Kind, kindOf } from './fileFacts'
 import { MemoryFile } from './MemoryFile'
 import type { SyncFile } from './syncFile'
 
-// files of the pool that only the write-ahead log may take: it has to be on the disk before anything it describes
 const FOR_LOG = 16
 
 interface OpenFile {
@@ -15,14 +14,11 @@ interface OpenFile {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Where the content of each file is: in a file of the pool, or in memory until the statement is over while none is free.
 export class FileContents {
-  // how many had to start in memory
   overflowed = 0
   private readonly files: DatabaseFiles
   private readonly inMemory = new Map<FileNode, MemoryFile>()
   private readonly opened = new Map<number, OpenFile>()
-  // taken away while Postgres still had them open: back to the pool when it closes them
   private readonly leaving = new Set<FileNode>()
   private lastFd = 0
 
@@ -60,7 +56,6 @@ export class FileContents {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // From memory into files of the pool, which has enough of them now.
   settle(): void {
     for (const [node, memory] of this.inMemory) {
       if (this.leaving.has(node)) continue
@@ -78,7 +73,6 @@ export class FileContents {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Of a file nobody can find any more: emptied, and ready for the next one unless it is still open.
   free(node: FileNode): void {
     const name = node.backingFilename
     if (this.isOpen(node)) {

@@ -27,7 +27,6 @@ const isFunction = (node) => {
 
 const isMethod = (node) => node.type === 'MethodDefinition'
 
-// `describe('…', …)`, `it.each(…)('…', …)`: the class and the methods of a test file.
 const GROUPS = ['describe']
 const STEPS = ['it', 'test', 'beforeAll', 'beforeEach', 'afterEach', 'afterAll']
 
@@ -62,7 +61,6 @@ function unitsOfTests(program) {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The start of the comments that touch the node from above.
 function attachedStart(node, comments) {
   let start = node
   for (const comment of [...comments].reverse()) {

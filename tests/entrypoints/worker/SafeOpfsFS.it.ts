@@ -4,18 +4,9 @@ import { it as base, vi } from 'vitest'
 import { SafeOpfsFS } from '@/entrypoints/worker/SafeOpfsFS'
 import { FakeOpfs } from '../../plugins/stubs/opfs'
 
-// What the tests of the phone's only copy of the diary share: a running app that can be killed at any moment.
-
 type Files = SafeOpfsFS | OpfsAhpFS
 
-/**
- * `own(heldMs)`: our files, which wait that long for a page that holds one, or as long as the app does;
- * `open(phone, files)`: the database in them; `live`: the phone of a running app with 500 meals, its files, and how many
- * of those had no place in the pool when it first started; `left`: what is there when that app is killed now;
- * `mealsOn(phone)`: how many it has when it is opened again
- */
 export const it = base
-  // far too small on purpose, for the first start too: a new database is about 970 files
   .extend('own', { scope: 'file' }, () => (heldMs?: number) => new SafeOpfsFS('db', { first: 500, ready: 40 }, heldMs))
   .extend('open', { scope: 'file' }, ({ own }) => async (on: FakeOpfs, fs: Files = own(), loadDataDir?: Blob) => {
     vi.stubGlobal('navigator', on.navigator)

@@ -1,8 +1,8 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Later } from '@/components/ui'
-import { RangeChoice, type RangeChoiceProps } from './RangeChoice'
 import { RangeButton } from './RangeButton'
+import { RangeChoice, type RangeChoiceProps } from './RangeChoice'
 import { useWanted } from './useWanted'
 
 export function RangePicker({ day }: RangeChoiceProps): ReactElement {

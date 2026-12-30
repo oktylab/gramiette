@@ -11,7 +11,6 @@ interface ActivityRowProps {
   onOpen: () => void
 }
 
-// One activity in a list. It opens, and is pushed aside to delete it.
 export function ActivityRow({ item, about, onOpen }: ActivityRowProps): ReactElement {
   const { t } = useApp()
   const remove = useRemoveActivity()

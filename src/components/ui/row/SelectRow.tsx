@@ -1,33 +1,29 @@
 'use client'
 import { type ReactElement, type ReactNode, useState } from 'react'
+import { SearchField } from '@/components/ui/field/SearchField'
+import { Sheet } from '@/components/ui/sheet/Sheet'
 import { CheckRow } from './CheckRow'
 import { Row } from './Row'
-import { Sheet } from '@/components/ui/sheet/Sheet'
-import { SearchField } from '@/components/ui/field/SearchField'
-import { MANY } from './SelectRow.const'
+
+const MANY = 8
 
 interface Option<T> {
   value: T
   label: string
   subtitle?: string | undefined
-  /** a flag or an icon in front */
   sign?: ReactNode
-  /** how large its name is written, for a choice of sizes */
   px?: number
 }
 
 interface SelectRowProps<T> {
   title: ReactNode
   icon?: string
-  /** what is chosen here, said in the sheet */
   about?: string | null | undefined
   value: T
   options: Option<T>[]
   onChange: (value: T) => void
-  /** what stands there while nothing is chosen */
   none?: string
   sheetTitle?: string
-  /** gives a long list a search */
   searchPlaceholder?: string
 }
 

@@ -2,11 +2,6 @@ import { describe, expect, it as base, vi } from 'vitest'
 import { type PhoneCall, stubPhone } from '../../plugins/stubs/phone'
 import { stubWorker } from '../../plugins/stubWorker'
 
-/**
- * `plan`: what the engine wants to be said; `worker`: the engine; `answering(changed)`: how a phone answers that allows
- * all and holds a notification of its own and an old one of ours; `phone`: such a one; `reminders`: the module as it is
- * after a start of the app; `optionsOf(method)`: what the phone was asked with
- */
 const it = base
   .extend('plan', [
     { at: '2026-10-20T08:00:00.000Z', title: 'Weigh in', body: 'Before breakfast' },

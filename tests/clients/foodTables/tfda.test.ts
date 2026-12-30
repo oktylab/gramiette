@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { readTfda } from '@/clients/foodTables/tfda'
 
-/** `tea(values)`: what is read from a tea with these values */
 const it = base.extend(
   'tea',
   () => (values: Record<string, string>) => readTfda({ id: '1', en: 'Tea', icon: 'tea', values }),

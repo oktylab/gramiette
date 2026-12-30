@@ -1,9 +1,8 @@
 'use client'
-import { type ReactPortal, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { type ReactPortal, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { MenuEntry, type MenuItem } from './MenuEntry'
-import { menuPlace, type MenuPlace } from './menuPlace'
-import { openMenu } from './openMenu'
+import { menuPlace, type MenuPlace, openMenu } from './menuPlace'
 
 interface MenuListProps {
   anchor: DOMRect

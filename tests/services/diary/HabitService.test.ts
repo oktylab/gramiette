@@ -7,11 +7,6 @@ import { plain } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 import { stored } from '../../plugins/person'
 
-/**
- * `today`; `shelf`: the ids of four foods; `ate(food, daysAgo, mealSlot, amount, unit)`: adds 30 g of one to the snacks
- * of that day, but for what is said; `often(today, meal)` and `amounts()`: what the app says, as '3 x Dates' and as
- * '3 x 25 g' of the dates
- */
 const it = base
   .extend('today', '2026-06-20')
   .extend('shelf', async ({ app: _app }) => {

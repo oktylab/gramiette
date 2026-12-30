@@ -1,11 +1,10 @@
 'use client'
 import type { ReactElement } from 'react'
-import { Empty, Section, PageLink } from '@/components/ui'
+import { Empty, PageLink, Section } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { useOfflineMaps } from '@/page/map/offline/useOfflineMaps'
+import { useOfflineMaps } from '@/page/atlas/offline/useOfflineMaps'
 import { MapRow } from './MapRow'
 
-// Every map on the phone, those that are still on their way included.
 export function MapsPage(): ReactElement {
   const { t } = useApp()
   const { maps } = useOfflineMaps()

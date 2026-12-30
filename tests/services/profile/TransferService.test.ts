@@ -45,12 +45,10 @@ describe('import', () => {
     anotherPhone,
   }) => {
     await anotherPhone()
-    // something of an earlier start, which goes
     await app.ask(readings.save, { body: { date: '2025-01-01', kind: 'weight', value: 99 } })
     expect((await takeIn(file)).imported).toMatchObject({ diaryEntries: 3, bodyReadings: 2, foods: 1, recipes: 3 })
     expect(comparable(await exported())).toEqual(comparable(file))
 
-    // and it works, not only looks the same
     const { user } = await app.ask(profile.get, {})
     expect(user).toMatchObject({ displayName: 'Mina', locale: 'fr', heightCm: 168 })
     const { totals, day } = await app.ask(diary.day, { params: { date } })

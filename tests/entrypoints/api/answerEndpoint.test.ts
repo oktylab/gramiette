@@ -1,11 +1,10 @@
-import { describe, expect } from 'vitest'
 import { z } from 'zod'
-import { ById, Done, DONE } from '@/contracts/common'
-import { endpoint, type EndpointSpec } from '@/core/endpoint'
+import { ById, DONE, Done } from '@/contracts/fields'
+import { type EndpointSpec, endpoint } from '@/core/endpoint'
 import { answerEndpoint } from '@/entrypoints/api/answerEndpoint'
+import { describe, expect } from 'vitest'
 import { it as base } from '../../plugins/it'
 
-/** `change`: an endpoint that takes an id and an amount; `ask(endpoint, id, body)`: what it answers */
 const it = base
   .extend(
     'change',

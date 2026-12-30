@@ -1,21 +1,55 @@
-import { KCAL_PER_G } from '@/domain/macros'
+import { z } from 'zod'
+import file from '@/data/reference/reference-values.json'
 import { hundredths } from '@/domain/numbers'
-import { type DriCode, isDriCode, type NutrientCode } from '@/domain/nutrients'
+import { type DriCode, isDriCode, KCAL_PER_G, type NutrientCode } from '@/domain/nutrients'
 import type { LifeStage } from '@/domain/person'
-import type { LimitKind, ReferenceBasis, ReferenceSystem } from '@/domain/references'
+import { type LimitKind, REFERENCE_SYSTEMS, type ReferenceBasis, type ReferenceSystem } from '@/domain/references'
 import { KJ_PER_KCAL } from '@/domain/units'
-import { DEFAULT_SYSTEM, LABEL_KCAL, REFERENCES, type Row, type Table } from './referenceData'
-import type { ReferencePerson } from './referencePerson'
+import { type Facts, referencePerson, type ReferencePerson, REFERENCES, type Row, type Table } from './referenceData'
 
-// For healthy people: a point to measure a report by, not medical advice and not a prescription.
+const DEFAULT_SYSTEM = z.enum(REFERENCE_SYSTEMS).parse(file.defaults.system)
+
+const LABEL_KCAL = file.defaults.energyKcal
+
+export interface Standard {
+  person: ReferencePerson
+  system: ReferenceSystem
+  chosen: Partial<Record<NutrientCode, number>>
+}
+
+interface Chosen {
+  nutrientSystem: ReferenceSystem
+  nutrientRefs: Standard['chosen']
+}
+
+interface OwnReference {
+  table: Reference
+  own: boolean
+  reference: Reference
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function standardOf({ settings, ...facts }: Facts & { settings: Chosen }, year?: number): Standard {
+  return { person: referencePerson(facts, year), system: settings.nutrientSystem, chosen: settings.nutrientRefs }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function ownReference(code: NutrientCode, { person, system, chosen }: Standard): OwnReference | null {
+  const table = referenceFor(code, person, system)
+  if (!table) return null
+  const value = chosen[code]
+  if (!value) return { table, own: false, reference: table }
+  const ar = table.ar === null ? null : Math.min(table.ar, value)
+  return { table, own: true, reference: { ...table, value, ar } }
+}
+
 export interface Reference {
   value: number
-  /** null = none is set, which is not "safe at any dose" */
   ul: number | null
-  /** the value is a ceiling, not a goal */
   limit: boolean
   basis: ReferenceBasis | null
-  /** the average requirement, the only number that can show a shortage; null = not known */
   ar: number | null
   ulKind: LimitKind
   system: ReferenceSystem
@@ -41,7 +75,6 @@ export function referenceFor(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Caffeine has a value from EFSA only, whatever the person chose.
 function tableOf(code: DriCode, wanted: ReferenceSystem): { table: Table; system: ReferenceSystem } {
   const table = REFERENCES[code][wanted]
   return table ? { table, system: wanted } : { table: REFERENCES[code].efsa, system: 'efsa' }
@@ -56,7 +89,6 @@ function stageOf(stage: LifeStage | null | undefined): 'pregnancy' | 'lactation'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The life stage decides before sex does, and "other" is between the two.
 function rowFor(table: Table, person: ReferencePerson): Omit<Row, 'from'> | null {
   if (table.formula) return byEnergy(table.formula, person.energyKcal ?? LABEL_KCAL)
   const stage = stageOf(person.lifeStage)
@@ -75,7 +107,6 @@ function rowFor(table: Table, person: ReferencePerson): Omit<Row, 'from'> | null
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Per MJ, or a share of the energy in grams of fat.
 function byEnergy(formula: NonNullable<Table['formula']>, kcal: number): Omit<Row, 'from'> {
   const units = formula.per === 'MJ' ? (kcal * KJ_PER_KCAL) / 1000 : kcal / 100 / KCAL_PER_G.fat
   return {
@@ -88,20 +119,17 @@ function byEnergy(formula: NonNullable<Table['formula']>, kcal: number): Omit<Ro
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A ceiling that is not a goal (sodium, caffeine). A teenager who is pregnant gets the lower of the two that hold for her.
 function limitFor(table: Table, person: ReferencePerson): Pick<Reference, 'value' | 'basis'> | null {
   const limit = at(table.limit, person.age)
   if (!limit) return null
   const byAge = 'perKg' in limit ? limit.perKg * weightOf(table, person) : limit.value
   const stage = stageOf(person.lifeStage)
-  // sodium has rows for the stages next to its limit; only caffeine's stages are limits
   const byStage = stage && !table.male ? at(table[stage], person.age)?.value : undefined
   return { value: Math.round(Math.min(byAge, byStage ?? Infinity)), basis: limit.basis }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The file has a weight for every age whose limit is per kg.
 function weightOf(table: Table, person: ReferencePerson): number {
   return person.weightKg ?? at(table.referenceKg, person.age)?.value ?? NaN
 }

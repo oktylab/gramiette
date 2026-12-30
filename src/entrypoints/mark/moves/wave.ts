@@ -1,16 +1,10 @@
-import { clamp, eased, mix } from '@/entrypoints/mark/curves'
-import { needleAt, strongAt, turnAt } from '@/entrypoints/mark/dial'
-import { lineOf } from '@/entrypoints/mark/lineOf'
+import { clamp, eased, lineOf, mix, needleAt, SIDES, strongAt, turnAt } from '@/entrypoints/mark/drawing'
 import { Spring } from '@/entrypoints/mark/Spring'
-import { SIDES } from '@/entrypoints/mark/mark.const'
 import type { Move, MoveKind } from './Move'
 
-// Places beside the needle where the wave comes from and goes to, and the seconds it takes.
 const FAR = 5.5
-const RUNS = 0.85
 
-// The lines jump up one after the other, from side to side, and the next time back.
-export const wave: MoveKind = { seconds: 1.5, make }
+const RUNS = 0.85
 
 function make(): Move {
   const row = SIDES.map((side) => ({ side, lifted: new Spring() }))
@@ -35,3 +29,5 @@ function make(): Move {
       }),
   }
 }
+
+export const wave: MoveKind = { seconds: 1.5, make }

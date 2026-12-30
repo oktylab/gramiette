@@ -1,12 +1,11 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Icon, PageLink } from '@/components/ui'
-import { useEnergy } from '@/features/progress/data/useEnergy'
-import { verdictReason, verdictTitle } from '@/features/progress/verdict'
+import { verdictReason, verdictTitle } from '@/features/progress/checkin/verdict'
+import { useEnergy } from '@/components/energy/useEnergy'
 import { useApp } from '@/page/app/useApp'
 import { checkinLine } from './checkinLine'
 
-// How it goes, in words, on the coloured ground: the charts under it only show why.
 export function CheckinCard(): ReactElement {
   const { t, fmt, user } = useApp()
   const energy = useEnergy()
@@ -28,7 +27,6 @@ export function CheckinCard(): ReactElement {
       {line && <p className="ans-line num">{line}</p>}
     </>
   )
-  // A button of its own only when a decision is waiting.
   if (energy.due || isYoung)
     return (
       <section className="field-in ans">

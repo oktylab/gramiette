@@ -1,10 +1,9 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Header, SearchField, Waits } from '@/components/ui'
+import { WikiPages } from '@/features/wiki/pages/WikiPages'
 import { useApp } from '@/page/app/useApp'
-import { WikiPages } from './WikiPages'
 
-// Every article by subject, and a search through their text.
 export function WikiScreen(): ReactElement {
   const { t } = useApp()
   const [words, setWords] = useState('')

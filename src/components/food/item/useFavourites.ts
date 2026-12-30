@@ -1,14 +1,9 @@
 import { useMemo } from 'react'
 import { favourites } from '@/contracts/favourites'
-import { ask } from '@/page/api/ask'
-import { useLater } from '@/page/api/useLater'
+import { ask } from '@/page/api/request'
 import { useAtOnce } from '@/page/api/useAtOnce'
 import { useChange } from '@/page/api/useChange'
-
-export interface Favourites {
-  ids: Set<string>
-  toggle: (foodId: string) => void
-}
+import { useLater } from '@/page/api/useLater'
 
 export function useFavourites(): Favourites {
   const change = useChange()
@@ -26,4 +21,9 @@ export function useFavourites(): Favourites {
   }
 
   return { ids, toggle }
+}
+
+export interface Favourites {
+  ids: Set<string>
+  toggle: (foodId: string) => void
 }

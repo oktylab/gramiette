@@ -1,10 +1,10 @@
+import type { FoodTableId } from '@/config/foodSources'
+import { FOOD_GROUPS, type FoodGroup } from '@/domain/foodGroups'
 import { isNutrientCode, type NutrientCode, type NutrientFlags, type NutrientMap, unitOf } from '@/domain/nutrients'
 import { convertNutrientMass } from '@/domain/units'
 
 type Unit = 'kcal' | 'g' | 'mg' | 'µg'
 
-// The unit and the publisher's own name of the column; a second one speaks when the first says nothing exact. "~" before
-// a name: the column is close to what the app means, not the same.
 export type Columns = Partial<Record<NutrientCode, [unit: Unit, column: string, ...others: string[]]>>
 
 export interface Values {
@@ -14,8 +14,6 @@ export interface Values {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// "traces" is a 0 marked as a trace; "<0.5" says how much it is not, so the value stays unknown and marked; "~3" is the
-// publisher's own estimate.
 export function readValues(columns: Columns, values: Record<string, string>): Values {
   const nutrients: NutrientMap = {}
   const flags: NutrientFlags = {}
@@ -48,4 +46,18 @@ function amountOf(text: string, unit: Unit, code: NutrientCode): number | null {
   if (!text || !Number.isFinite(amount) || amount < 0) return null
   const target = unitOf(code)
   return unit === 'kcal' || target === 'kcal' ? amount : convertNutrientMass(amount, unit, target)
+}
+
+export type Groups = Partial<Record<FoodGroup | 'none', string[]>>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function groupIn(table: FoodTableId, groups: Groups, theirs: string | null | undefined): FoodGroup | null {
+  if (!theirs) return null
+  const isTheirs = (name: string): boolean => name.toLowerCase() === theirs.toLowerCase()
+  if (groups.none?.some(isTheirs)) return null
+  const ours = FOOD_GROUPS.find((group) => groups[group]?.some(isTheirs))
+  if (!ours)
+    throw new Error(`${table} has a new food group, "${theirs}": sort it into one of ours in src/clients/foodTables`)
+  return ours
 }

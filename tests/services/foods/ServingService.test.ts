@@ -6,10 +6,6 @@ import { record } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 import { eaten, stored } from '../../plugins/person'
 
-/**
- * `butter`, `juice`: the ids of a food by weight and one by volume; `heapedSpoon(more)`: a portion of 25 g of the butter;
- * `make(more)`: saves it and answers its id; `sizes()`: all portions there are, as `label: 25 g`
- */
 const it = base
   .extend('butter', ({ app }) => app.stored(record({ name: 'Peanut butter', nutrients: { energy: 600 } })))
   .extend('juice', ({ app }) => app.stored(record({ name: 'Juice', basisUnit: 'ml', nutrients: { energy: 45 } })))
@@ -54,7 +50,6 @@ describe('save, the portions a person makes for a food', () => {
     expect(await app.refusal(servings.save, { body: heapedSpoon({ foodId: juice }) })).toBe('unit_mismatch')
     await make({ foodId: juice, label: 'bottle', quantity: 330, unit: 'ml' })
 
-    // both ways once a ml of it has a weight
     await stored(record({ name: 'Juice', basisUnit: 'ml', nutrients: { energy: 45 }, density: 1.05 }))
     await make({ foodId: juice, label: 'carton', quantity: 210 })
     expect((await sizes()).toSorted()).toEqual(['bottle: 330 ml', 'carton: 210 g'])
@@ -119,7 +114,6 @@ describe('remove, the portions a person made', () => {
   }) => {
     const id = await make()
     const entry = await eaten(butter, { amount: 2, unit: `serving:${id}` })
-    // two times 25 g of 6 kcal
     expect(entry).toMatchObject({ equivalentQuantity: 50, equivalentUnit: 'g', nutrients: { energy: 300 } })
 
     await app.ask(servings.remove, { params: { id } })

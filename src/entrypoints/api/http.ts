@@ -1,6 +1,6 @@
 import { ZodError, type ZodType } from 'zod'
-import { AppError } from '@/core/errors'
-import { ProviderError } from '@/core/ProviderError'
+import { AppError, ProviderError } from '@/core/errors'
+import type { DataFile } from '@/domain/dataFile'
 
 const typeOf = (type: string): { 'content-type': string } => ({ 'content-type': `${type}; charset=utf-8` })
 
@@ -12,14 +12,13 @@ export function json(answer: unknown, status = 200): Response {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function file(content: string, type: string, name: string): Response {
+export function file({ content, type, name }: DataFile): Response {
   const headers = { ...typeOf(type), 'content-disposition': `attachment; filename="${name}"` }
   return new Response(content, { headers })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Whatever was thrown, as an answer. What nobody expected says nothing of itself but in the log.
 export function refusal(error: unknown): Response {
   const known = asAppError(error)
   if (!known) {

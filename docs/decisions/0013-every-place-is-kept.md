@@ -1,9 +1,11 @@
 # 0013. Every place the phone reported is kept, and corrections stand beside them
 
 **Date:** 2026-12-30
-**Status:** Accepted, adds to 0011
+**Status:** Accepted
 
 ## Decision
+
+This adds to 0011.
 
 A finished activity keeps two things more than its line: every place the phone reported (time, height, how exact it was,
 air pressure, speed, breaks) and the corrections a person made. The line, the distance, the time and the climb are worked

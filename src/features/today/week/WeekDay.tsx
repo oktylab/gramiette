@@ -5,7 +5,6 @@ import type { Eaten } from './useEatenOf'
 
 interface WeekDayProps extends Eaten {
   date: string
-  /** its place in the line */
   i: number
   isShown: boolean
   isToday?: boolean

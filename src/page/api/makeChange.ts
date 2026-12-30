@@ -1,7 +1,7 @@
 import type { T } from '@/i18n'
 import { toast, undoAction } from '@/page/app/toasts'
 import { errorText } from '@/page/format/errorText'
-import { invalidate } from './ask'
+import { invalidate } from './invalidate'
 import type { Change } from './useChange'
 
 export async function makeChange<Answer>(change: Change<Answer>, t: T): Promise<boolean> {

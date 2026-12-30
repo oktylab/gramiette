@@ -1,21 +1,17 @@
 import { type FormEvent, type ReactElement, type ReactNode, useState } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row, Sheet } from '@/components/ui'
+import { Item, Row, Sheet } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 
 interface TypedRowProps<V> {
   id: string
   title: string
-  /** as it is read; without one it is not set */
   text: string | null
   value: V
-  /** why it cannot be kept, in words */
   problemOf?: (value: V) => string | null
   onSave: (value: V) => void
   field: (value: V, type: (value: V) => void) => ReactNode
 }
 
-// What it is now, and a sheet with its field. What was typed is kept however the sheet is closed, unless it cannot be.
 export function TypedRow<V>({ id, title, text, value, problemOf, onSave, field }: TypedRowProps<V>): ReactElement {
   const { t } = useApp()
   const [draft, setDraft] = useState<{ value: V } | null>(null)

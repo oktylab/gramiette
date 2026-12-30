@@ -10,14 +10,15 @@ import { profile } from '@/contracts/profile'
 import { readings } from '@/contracts/readings'
 import { recipes } from '@/contracts/recipes'
 import { targets } from '@/contracts/targets'
+import { fixesOf } from '../../plugins/builders/fixes'
 import { record } from '../../plugins/builders/foods'
 import { grams, part } from '../../plugins/builders/recipes'
 import { it as base } from '../../plugins/it'
 import { stored } from '../../plugins/person'
 import { phoneWith } from '../../plugins/rawRows'
-import { fixesOf } from '../../plugins/builders/fixes'
 
 type Row = Record<string, unknown>
+
 export interface Exported extends Row {
   profile: Row
   foods: (Row & { id: string; name: string })[]
@@ -27,12 +28,6 @@ export interface Exported extends Row {
   diaryEntries: Row[]
 }
 
-/**
- * `date`; `oats`: a shared food; `granola`: the id of a recipe, after somebody filled in something of every kind;
- * `exported()`: the file the app writes now, and `file`: the one of all that; `takeIn(body)`: imports it;
- * `comparable(file)`: it without what differs from phone to phone, the ids of shared foods and when it was written;
- * `anotherPhone()`: nobody was here yet, and the shared foods have other ids
- */
 export const it = base
   .extend('date', '2026-10-16')
   .extend('oats', record({ sourceId: '173904', name: 'Oats', nutrients: { energy: 379, protein: 13 } }))

@@ -1,6 +1,3 @@
-// Around a whole run: the conventions, and what no test asked. Both are told after the last test, so that one run finds all
-// there is to fix. Reading all of the code takes a second, as long as one file of tests takes, so a run that names its files
-// goes without.
 import { rmSync } from 'node:fs'
 import type { TestProject } from 'vitest/node'
 import { ASKED } from '../asked'
@@ -24,9 +21,8 @@ export default async function setup(project: TestProject): Promise<(() => Promis
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 async function unasked(project: TestProject, root: string): Promise<string> {
-  // a test that failed may not have come to its question
   if (!project.vitest.state.getTestModules().every((module) => module.ok())) return ''
-  const { problems } = await import('./asked')
+  const { guide, problems } = await import('./asked')
   const left = await problems(root)
-  return left.length ? `what tests ask: ${left.length} to fix\n  - ${left.join('\n  - ')}` : ''
+  return left.length ? `what tests ask: ${left.length} to fix, ${guide} says why\n  - ${left.join('\n  - ')}` : ''
 }

@@ -1,9 +1,11 @@
 'use client'
 import { useEffect } from 'react'
-import { bootCover } from '@/page/app/start/bootCover'
-import { MOST_MS, USUAL_MS } from './BootGate.const'
+import { bootCover } from '@/page/app/start/boot'
 
-// Takes the boot screen away where nothing has to load, and in any case after a while.
+const USUAL_MS = 15_000
+
+const MOST_MS = 120_000
+
 export function BootGate(): null {
   useEffect(() => {
     if (!document.querySelector('[data-boot-wait]')) bootCover.leave()

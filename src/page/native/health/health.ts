@@ -1,17 +1,13 @@
 import type { DiaryDay } from '@/contracts/diary'
 import type { NutrientCode } from '@/domain/nutrients'
 import { localISO } from '@/page/format/days'
+import { callNative, hasPlugin } from '@/page/native/bridge'
 import { phoneStorage } from '@/page/storage/phoneStorage'
-import { callNative, hasPlugin } from '@/page/native/native'
-
-export type HealthAccess = 'on' | 'denied' | 'unavailable' | 'install'
-type SyncedDay = Pick<DiaryDay, 'date' | 'totals' | 'drinks'>
 
 const ENABLED_KEY = 'app-health'
-// What Health Connect has of a day, so that an unchanged one is not written again.
+
 const WRITTEN_KEY = 'app-health-day:'
 
-// What Health Connect takes, and its name in the plugin (HealthDay.java). Sodium and caffeine are in mg.
 const TAKEN = new Map<NutrientCode, string>([
   ['energy', 'energy'],
   ['protein', 'protein'],
@@ -23,6 +19,10 @@ const TAKEN = new Map<NutrientCode, string>([
   ['sodium', 'sodium'],
   ['caffeine', 'caffeine'],
 ])
+
+export type HealthAccess = 'on' | 'denied' | 'unavailable' | 'install'
+
+type SyncedDay = Pick<DiaryDay, 'date' | 'totals' | 'drinks'>
 
 export const healthEnabled = (): boolean => hasPlugin('Health') && phoneStorage.get(ENABLED_KEY) === '1'
 
@@ -36,7 +36,6 @@ export async function enableHealth(): Promise<HealthAccess> {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What was written stays: it belongs to the person's Health Connect now.
 export function disableHealth(): void {
   phoneStorage.remove(ENABLED_KEY)
   phoneStorage.removeAll(WRITTEN_KEY)
@@ -44,8 +43,6 @@ export function disableHealth(): void {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Asks the person, in Android's own dialog. Up to Android 13 Health Connect is an app that may be missing or old:
-// then its page in the store opens.
 export async function allowHealth(what: { what?: 'read' } = {}): Promise<HealthAccess> {
   const { status } = await callNative<{ status: string }>('Health', 'status', what)
   switch (status) {
@@ -64,7 +61,6 @@ export async function allowHealth(what: { what?: 'read' } = {}): Promise<HealthA
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Brings Health Connect to what the diary says of a day. It never throws: a refused day is tried again the next time.
 export async function syncDayToHealth(day: SyncedDay): Promise<'written' | 'removed' | 'skipped'> {
   const { date } = day
   const isAhead = date > localISO()
@@ -84,7 +80,6 @@ export async function syncDayToHealth(day: SyncedDay): Promise<'written' | 'remo
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A nutrient nobody knows is left out: a zero would be a claim.
 function valuesOf({ totals, drinks }: SyncedDay): [string, number][] {
   const known = totals.totals
   return [

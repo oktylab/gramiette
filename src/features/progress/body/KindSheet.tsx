@@ -1,14 +1,12 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Sheet } from '@/components/ui'
-import { type Reading, readings } from '@/contracts/readings'
 import type { MeasureKind } from '@/domain/body'
-import { ReadingRow } from '@/features/progress/ReadingRow'
-import type { Measurements } from '@/features/progress/data/useMeasurements'
-import { ask } from '@/page/api/ask'
-import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
 import { KindChart } from './KindChart'
+import { ReadingRow } from './ReadingRow'
+import type { Measurements } from './useMeasurements'
+import { useRemoveReading } from './useRemoveReading'
 
 interface KindSheetProps {
   kind: MeasureKind
@@ -18,18 +16,7 @@ interface KindSheetProps {
 
 export function KindSheet({ kind, measured, onClose }: KindSheetProps): ReactElement {
   const { t, fmt } = useApp()
-  const change = useChange()
-
-  function remove({ id, ...reading }: Reading): void {
-    void change({
-      changed: readings,
-      work: () => ask(readings.remove, { params: { id } }),
-      done: t('common.deleted'),
-      about: measured.text(kind, reading.value),
-      icon: 'trash',
-      undo: () => ask(readings.save, { body: reading }),
-    })
-  }
+  const remove = useRemoveReading()
 
   return (
     <Sheet open onClose={onClose} title={t(`progress.kind.${kind}`)} full>
@@ -41,7 +28,7 @@ export function KindSheet({ kind, measured, onClose }: KindSheetProps): ReactEle
             title={fmt.date(item.date, { day: 'numeric', month: 'short', year: 'numeric' })}
             reading={item}
             value={measured.text(kind, item.value)}
-            onDelete={() => remove(item)}
+            onDelete={() => remove(item, measured.text(kind, item.value))}
           />
         ))}
       </div>

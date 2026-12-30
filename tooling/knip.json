@@ -5,8 +5,7 @@
     "src/entrypoints/worker/worker.ts",
     "src/entrypoints/mark/mark.ts",
     "tooling/*.mjs",
-    "tooling/{build,look}/*.{ts,mjs}",
-    "tooling/look/measure/index.mjs",
+    "tooling/build/*.{ts,mjs}",
     "tests/**/*.test.ts",
     "tests/plugins/conventions/{run,report}.ts",
     "tests/sim/energy-bench.ts"
@@ -27,12 +26,10 @@
     "type": true
   },
   "ignoreIssues": {
-    "src/config/mark.ts": ["exports"]
+    "src/config/mark.ts": ["exports"],
+    "tests/plugins/conventions/asked.ts": ["exports"]
   },
   "ignoreDependencies": [
     "country-flag-icons"
-  ],
-  "ignoreBinaries": [
-    "montage"
   ]
 }

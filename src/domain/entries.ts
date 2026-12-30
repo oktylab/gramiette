@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import type { FoodSnapshot } from './food'
 import type { NutrientFlags, NutrientMap } from './nutrients'
 
@@ -15,7 +16,8 @@ export const ENTRY_SOURCES = [
   'import',
 ] as const
 
-// What the overviews of many days add up: an entry without its snapshot.
+export const DRINKS_SLOT = 'drinks'
+
 export interface LightEntry {
   date: string
   foodId: string | null
@@ -30,15 +32,10 @@ export interface LightEntry {
   equivalentUnit: 'g' | 'ml' | null
 }
 
-export interface LastUse {
-  amount: number
-  unit: string
-  mealSlot: string
-  /** when it was logged, not the day it was logged for */
-  at: string
-}
+export const LastUse = z.object({ amount: z.number(), unit: z.string(), mealSlot: z.string(), at: z.iso.datetime() })
 
-// An amount of what the snapshot describes.
+export type LastUse = z.infer<typeof LastUse>
+
 export interface FoodAmount {
   snapshot: FoodSnapshot
   amount: number

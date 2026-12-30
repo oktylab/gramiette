@@ -36,7 +36,6 @@ describe('change', () => {
     const { id, kcal, ...walk } = await walked()
     const { item } = await app.ask(activities.change, { params: { id }, body: { kind: 'bike' } })
     expect(item).toMatchObject({ ...walk, kind: 'bike' })
-    // on wheels a metre takes less than half of it
     expect(item.kcal).toBeLessThan((kcal ?? 0) / 2)
   })
 })

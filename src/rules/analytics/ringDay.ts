@@ -3,21 +3,21 @@ import type { NutrientFlags } from '@/domain/nutrients'
 import type { RingMetric } from '@/domain/rings'
 import type { MacroTargets } from '@/domain/targets'
 import { waterMl } from '@/rules/meals/water'
-import { sumNutrients } from '@/rules/nutrients/sumNutrients'
+import { sumNutrients } from '@/rules/nutrients/amounts'
+
+const NUTRIENTS = ['energy', 'protein', 'carbohydrate', 'fat', 'fibre'] as const
 
 type Drink = Parameters<typeof waterMl>[0]
 
 type Entry = Drink & { flags: NutrientFlags }
 
-export interface RingDay {
+interface RingDay {
   date: string
   logged: boolean
   values: Partial<Record<RingMetric, number>>
   targets: Partial<Record<RingMetric, number>>
   partial: RingMetric[]
 }
-
-const NUTRIENTS = ['energy', 'protein', 'carbohydrate', 'fat', 'fibre'] as const
 
 export function ringDay(date: string, entries: Entry[], targets: MacroTargets | null): RingDay {
   const food = sumNutrients(entries)

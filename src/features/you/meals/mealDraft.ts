@@ -2,24 +2,24 @@ import type { UserSettings } from '@/config/settings/app'
 import type { AtTime } from '@/config/settings/reminders'
 import type { FoodIcon } from '@/domain/foodIcons'
 import { mealStarts, usualStarts } from '@/rules/meals/mealTimes'
-import { MIDDLE_OF_THE_DAY, USUAL } from './mealDraft.const'
 
-type MealSettings = Pick<UserSettings, 'mealSlots' | 'mealReminders' | 'dayStartHour'>
+const USUAL: Partial<Record<string, string>> = { breakfast: '08:00', dinner: '19:30', snacks: '16:00' }
 
-// All there is to say of one meal.
+const MIDDLE_OF_THE_DAY = '12:30'
+
+type DraftSettings = Pick<UserSettings, 'mealSlots' | 'mealReminders' | 'dayStartHour'>
+
 export interface MealDraft {
   id: string
   name: string
-  /** left out as long as the drawing follows the name */
   icon?: FoodIcon | undefined
-  /** empty as long as it has no hours of its own */
   from: string
   reminder: AtTime
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function draftOf(settings: MealSettings, id: string): MealDraft {
+export function draftOf(settings: DraftSettings, id: string): MealDraft {
   const slot = settings.mealSlots.find((one) => one.id === id)
   return {
     id,
@@ -32,10 +32,8 @@ export function draftOf(settings: MealSettings, id: string): MealDraft {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// With the meal as it is in the draft, at the end when it is new. Its usual hour is not kept, so that it can move with the
-// start of the day, and neither is an empty name.
 export function withDraft(
-  settings: MealSettings,
+  settings: DraftSettings,
   { id, name, icon, from, reminder }: MealDraft,
 ): Pick<UserSettings, 'mealSlots' | 'mealReminders'> {
   const { mealSlots, mealReminders } = settings

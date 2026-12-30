@@ -3,13 +3,11 @@ import { usePhoneReminders } from '@/features/you/reminders/usePhoneReminders'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { toast, undoAction } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
+import { bandsOf, type MealBand, slotsOf } from './mealBand'
 import { type MealDraft, withDraft } from './mealDraft'
-import { bandsOf, type MealBand, slotsOf } from './mealBands'
 
 interface MealActions {
-  /** asks the phone when its first reminder is switched on */
   keep: (draft: MealDraft, bands: MealBand[]) => void
-  /** the same meals at other hours */
   arrange: (bands: MealBand[]) => Promise<boolean>
   remove: (draft: MealDraft) => Promise<void>
 }
@@ -35,7 +33,6 @@ export function useMeals(): MealActions {
 
   async function remove({ id, name }: MealDraft): Promise<void> {
     const { mealSlots } = settings
-    // the one before it goes on to where this one ended
     const bands = bandsOf(settings).filter((band) => band.id !== id)
     const others = mealSlots.filter((slot) => slot.id !== id)
     if (!(await put(slotsOf(bands, { mealSlots: others, dayStartHour })))) return

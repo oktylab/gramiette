@@ -1,11 +1,12 @@
 import { APP } from '@/config/app'
+import { Told } from '@/core/Told'
 import type { BootFailure, BootStep, EngineRequest, FromWorker, ToWorker } from '@/core/protocol'
-import { Listeners } from '@/page/Listeners'
 import { fileJob } from '@/page/native/files/FileJob'
+
+const WITHOUT_BODY = [204, 205, 304]
 
 interface Boot {
   step: BootStep | 'error'
-  /** 0 to 1 */
   done: number
   error: string | null
   code: BootFailure | null
@@ -16,22 +17,13 @@ interface Waiting {
   reject: (error: Error) => void
 }
 
-const WITHOUT_BODY = [204, 205, 304]
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The page's side of the engine: a fetch that the worker answers. Nothing goes over the network.
-class Engine {
-  private readonly changes = new Listeners()
+class Engine extends Told<Boot> {
   private readonly waiting = new Map<number, Waiting>()
   private worker: Worker | null = null
   private lastId = 0
-  private state: Boot = { step: 'opening', done: 0, error: null, code: null }
 
-  readonly onBoot = this.changes.subscribe
-  readonly boot = (): Boot => this.state
-
-  // Opens the database, before the first screen asks for anything.
   readonly start = (): Worker => {
     if (this.worker) return this.worker
     const worker = new Worker('/engine/worker.js', { type: 'module', name: APP.name })
@@ -45,7 +37,6 @@ class Engine {
     return worker
   }
 
-  // As `fetch` of the browser, for paths of our own.
   readonly fetch = async (path: string, init: RequestInit = {}): Promise<Response> => {
     const signal = init.signal ?? null
     if (signal?.aborted) throw stopped()
@@ -78,26 +69,16 @@ class Engine {
     this.waiting.delete(id)
     asked?.resolve(new Response(WITHOUT_BODY.includes(status) ? null : body, { status, headers }))
   }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private tell(state: Boot): void {
-    this.state = state
-    this.changes.tell()
-  }
 }
 
-export const engine = new Engine()
+export const engine = new Engine({ step: 'opening', done: 0, error: null, code: null })
 
-// tooling fills the app by asking the engine directly. That runs on a port; the app itself is at https://localhost
-// without one, and there no script gets a shortcut to the diary.
 if (typeof window !== 'undefined' && window.location.port) window.__engineFetch = engine.fetch
 
 const stopped = (): DOMException => new DOMException('Aborted', 'AbortError')
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A Request does the encoding of the body for us.
 async function sendable(id: number, request: Request): Promise<EngineRequest> {
   const { method, headers } = request
   const { pathname, search } = new URL(request.url)

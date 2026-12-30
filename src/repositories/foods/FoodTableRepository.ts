@@ -8,7 +8,6 @@ import { foodTables } from '@/models/foodTables'
 export class FoodTableRepository extends Repository {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Null while a table is being filled, and when it never was.
   async version(id: FoodTableId): Promise<string | null> {
     const row = await this.one(this.db.select().from(foodTables).where(eq(foodTables.id, id)))
     return row?.version ?? null

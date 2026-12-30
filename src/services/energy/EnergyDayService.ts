@@ -7,8 +7,8 @@ import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DayRepository } from '@/repositories/days/DayRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
 import { burnedOn } from '@/rules/activity/activityKcal'
-import { weightOn } from '@/rules/activity/weightOn'
-import { type EnergyData, energyData, HISTORY_DAYS } from '@/rules/energy/energyData'
+import { weightOn } from '@/rules/body/weightOn'
+import { energyData, type EnergyData, HISTORY_DAYS } from '@/rules/energy/estimate/energyData'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

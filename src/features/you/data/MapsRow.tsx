@@ -1,13 +1,11 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row } from '@/components/ui'
-import { pageHref } from '@/features/you/addresses'
+import { Item, Row } from '@/components/ui'
+import { pageHref } from '@/features/you/settings/pageList'
 import { useApp } from '@/page/app/useApp'
-import { megabytes } from '@/page/map/offline/megabytes'
-import { sizeOf } from '@/page/map/offline/OfflineMaps'
-import { useOfflineMaps } from '@/page/map/offline/useOfflineMaps'
+import { sizeOf } from '@/page/atlas/offline/percentOf'
+import { useOfflineMaps } from '@/page/atlas/offline/useOfflineMaps'
+import { megabytes } from '@/page/format/megabytes'
 
-// The maps on the phone, and how large all of them are.
 export function MapsRow(): ReactElement {
   const { t, fmt } = useApp()
   const size = useOfflineMaps().maps.reduce((sum, map) => sum + sizeOf(map), 0)

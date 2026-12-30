@@ -1,25 +1,24 @@
-// Origin: PGlite, Apache-2.0. The layout of the list (its fs/opfs-ahp.ts): which file in data/ is which, as one JSON
-// line for the whole list and then one line per change since.
 import { DatabaseDamaged } from './databaseErrors'
 
 interface Common {
   lastModified: number
   mode: number
 }
+
 export interface FileNode extends Common {
   type: 'file'
-  /** its name in data/; empty while it is in memory */
   backingFilename: string
 }
+
 export interface FolderNode extends Common {
   type: 'directory'
   children: Record<string, Node>
 }
+
 export type Node = FileNode | FolderNode
 
 export interface State {
   root: FolderNode
-  /** empty files that are ready for use */
   pool: string[]
 }
 
@@ -27,6 +26,7 @@ export interface FolderOptions {
   recursive?: boolean
   mode?: number
 }
+
 export type Change =
   | { opp: 'createPoolFile' | 'deletePoolFile' | 'rmdir' | 'unlink'; args: [string] }
   | { opp: 'createFileNode'; args: [string, FileNode] }
@@ -37,23 +37,19 @@ export type Change =
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The list to go on with; null when it is whole as it is. Throws when neither it nor its copy can be read.
 export function repairList(list: string, copy: string): string | null {
   const [base = '', ...log] = list.split('\n')
   if (parses(base)) {
     const last = log.at(-1)
-    // cut off in the middle of the last line: that change never happened
     return last && !parses(last) ? [base, ...log.slice(0, -1)].join('\n') : null
   }
   if (parses(copy)) return copy
-  // both empty: this folder never held a database
   if (!base && !copy) return null
   throw unreadable()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The list as it was when the app stopped; null for a new database.
 export function readList(text: string): { state: State; changes: Change[] } | null {
   const [base, ...log] = text.split('\n')
   if (!base) return null

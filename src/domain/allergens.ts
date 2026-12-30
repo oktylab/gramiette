@@ -1,4 +1,3 @@
-// The 14 allergens EU and Swiss labels must declare, as Open Food Facts tags them (en:milk, ...).
 export const ALLERGENS = [
   'gluten',
   'crustaceans',
@@ -15,10 +14,9 @@ export const ALLERGENS = [
   'lupin',
   'molluscs',
 ] as const
+
 export type Allergen = (typeof ALLERGENS)[number]
 
-// How people write them by hand in the languages of the products sold here, without accents. Open Food Facts turns what
-// it recognises into the names above and leaves the rest as typed: "fr:lait-de-vache", "en:lait".
 const WRITTEN: Record<Allergen, string> = {
   gluten:
     'wheat rye barley oats oat spelt kamut cereals ble seigle orge avoine epeautre froment cereales weizen roggen gerste hafer dinkel getreide trigo centeno cebada avena espelta grano frumento segale orzo farro tarwe rogge gerst haver spelt centeio cevada aveia',
@@ -44,12 +42,11 @@ const WRITTEN: Record<Allergen, string> = {
 const BY_WORD = new Map<string, Allergen>(
   ALLERGENS.flatMap((id) => [id, ...WRITTEN[id].split(' ')].map((word) => [word, id] as const)),
 )
+
 const MOST = { tags: 40, letters: 80 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One of the 14, or the tag as it is written: a name the app does not know may still be what somebody avoids.
-// "en:none" is no allergen, and says no more than an empty list.
 export function allergensFromTags(tags: unknown): string[] {
   if (!Array.isArray(tags)) return []
   const names = tags.flatMap((tag) => {
@@ -61,7 +58,6 @@ export function allergensFromTags(tags: unknown): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// "fr:Œufs" as "oeufs", "de:Erdnüsse" as "erdnusse".
 function plainWord(tag: string): string {
   return withoutLanguage(tag)
     .toLowerCase()
@@ -77,5 +73,4 @@ const withoutLanguage = (tag: string): string => tag.replace(/^[a-z]{2,3}:/, '')
 
 export const knownAllergen = (id: string): Allergen | undefined => ALLERGENS.find((known) => known === id)
 
-// "fr:truc-rare" as "truc rare"
 export const asWritten = (tag: string): string => withoutLanguage(tag).replaceAll('-', ' ')

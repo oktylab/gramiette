@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { Icon } from '@/components/ui/icon/Icon'
 
-export interface MenuAction {
+interface MenuAction {
   label: string
   icon?: string
   onClick: () => void

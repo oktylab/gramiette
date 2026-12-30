@@ -1,11 +1,18 @@
 import ts from 'typescript'
 import { lineOf, list, nodesOf, parse } from './tree'
 
+export const guide = 'docs/guides/tests.md'
+
+export const rules = [
+  'One name: no two helpers share a name',
+  'Used: a helper nobody uses goes',
+  'No secret: a helper holds no check and no decision',
+]
+
 interface Helper {
   name: string
   file: string
   line: number
-  /** what it does, for a function */
   body?: ts.Node | undefined
 }
 
@@ -13,7 +20,6 @@ const SHARED = 'tests/plugins/{*,builders/*,stubs/*}.ts'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One name, one helper, in its place: the next test finds the one there is instead of writing a second.
 export function problems(root: string): string[] {
   const tests = list(root, 'tests/**/*.test.ts')
   const shared = list(root, SHARED)
@@ -46,7 +52,6 @@ function namedTwice(helpers: Helper[]): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A helper prepares or asks. What it decides or checks is not seen where the test is read.
 function doesTooMuch({ name, file, line, body }: Helper): string[] {
   if (!body) return []
   const found = nodesOf(body).flatMap((node) => {
@@ -61,7 +66,6 @@ function doesTooMuch({ name, file, line, body }: Helper): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One user is enough: a test file has no place for a helper of its own.
 function unused({ name, file, line }: Helper, words: ReadonlyMap<string, Words>): string[] {
   const place = file.slice(file.lastIndexOf('/'), -'.ts'.length)
   const isUsed = [...words].some(([user, { names, texts }]) =>
@@ -71,14 +75,12 @@ function unused({ name, file, line }: Helper, words: ReadonlyMap<string, Words>)
 }
 
 interface Words {
-  /** how often each name stands there */
   names: Map<string, number>
   texts: string[]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Of a file, once for all helpers that are looked for in it.
 function wordsOf(source: ts.SourceFile): Words {
   const names = new Map<string, number>()
   const texts: string[] = []
@@ -91,7 +93,6 @@ function wordsOf(source: ts.SourceFile): Words {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The named functions beside the tests of a file, not those inside one test.
 function functionsOf(source: ts.SourceFile, file: string): Helper[] {
   return nodesOf(source).flatMap((node): Helper[] => {
     const at = { file, line: lineOf(source, node) }

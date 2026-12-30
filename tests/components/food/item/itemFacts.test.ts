@@ -1,10 +1,10 @@
 import { describe, expect, it as base } from 'vitest'
-import { type ItemFacts, itemFacts, type Item } from '@/components/food'
+import type { Item } from '@/components/food/item/item'
+import { itemFacts, type ItemFacts } from '@/components/food/item/itemFacts'
 import { translator } from '@/i18n'
 import { listedFood } from '../../../plugins/builders/listedFoods'
 import { ingredient, listedRecipe } from '../../../plugins/builders/recipes'
 
-/** `factsOf(item)`: what a row says of it in English */
 const it = base.extend(
   'factsOf',
   () =>

@@ -1,12 +1,11 @@
 import { assert, describe, expect } from 'vitest'
-import { diaryEntries, type Unpacked, type Entry } from '@/contracts/diaryEntries'
+import { diaryEntries, type Entry, type Unpacked } from '@/contracts/diaryEntries'
 import { recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
 import { it as base } from './RecipeEntryService.it'
 
 type Undo = Sent<typeof diaryEntries.pack>['body']
 
-/** `undoOf(unpacked)`: what packs again what the app answered */
 const it = base.extend('undoOf', () => ({ was, entries }: Unpacked): Undo => {
   assert(was.snapshot.source === 'recipe' && was.snapshot.recipeId, 'only a recipe was unpacked')
   const { recipeId } = was.snapshot
@@ -34,7 +33,6 @@ describe('pack', () => {
     await quick('After')
     const before = await lunch()
     const undo = undoOf(await unpack(entry))
-    // the recipe changes in between: what was eaten did not
     await app.ask(recipes.change, {
       params: { id: chili },
       body: { name: 'Other', servings: 1, ingredients: [{ foodId: egg, amount: 1, unit: 'serving' }] },

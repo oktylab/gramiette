@@ -2,9 +2,7 @@ package io.github.oktylab.portion;
 
 import com.getcapacitor.JSObject;
 
-/** What the page says when a route starts: the words are in the person's language, the distance in their unit. */
 final class RouteRun {
-
     final String id;
     final long startedAt;
     final double seconds;

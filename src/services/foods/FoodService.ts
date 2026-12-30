@@ -3,13 +3,12 @@ import type { Food } from '@/contracts/foods'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
 import { foodKey, type NormalizedFood } from '@/domain/food'
-import { isUuid } from '@/domain/uuid'
+import { isUuid } from '@/domain/text'
 import type { Food as StoredFood } from '@/models/foods'
 import type { Profile } from '@/models/profiles'
 import { FoodRepository } from '@/repositories/foods/FoodRepository'
 import { foodIcon } from '@/rules/foods/foodIcon'
-import { type FoodRow, foodRow } from '@/rules/foods/foodRow'
-import { mergeFood } from '@/rules/foods/mergeFood'
+import { foodRow, type FoodRow, mergeFood } from '@/rules/foods/foodRow'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -18,7 +17,6 @@ export class FoodService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A deleted own food too: days and recipes point to it.
   async get(userId: string, id: string): Promise<Food> {
     const food = isUuid(id) ? await this.foods.get(userId, id) : null
     if (!food) throw new AppError('not_found', 'food not found')
@@ -33,13 +31,10 @@ export class FoodService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Safe to repeat. Days keep their own copy of a food, so nothing that was logged changes. `onlyChanged`: a food that
-  // says the same as before is not written, and is not in the answer.
   save(
     told: NormalizedFood[],
     { onlyChanged = false }: { onlyChanged?: boolean } = {},
   ): Promise<{ id: string; sourceId: string }[]> {
-    // one statement cannot write a row twice: the last one counts
     const byKey = new Map(told.map((food) => [foodKey(food), food]))
     return this.transaction(async (tx) => {
       const rows = await tx.merged([...byKey.values()].map(foodRow))
@@ -56,7 +51,6 @@ export class FoodService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A table says how its foods are drawn; for the others the words of this version of the app do.
   async drawOthers(): Promise<void> {
     for (const { id, name, category, icon: before } of await this.foods.ofNoTable()) {
       const icon = foodIcon(name, category)
@@ -66,7 +60,6 @@ export class FoodService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Public for the services whose repositories join the foods.
   toFood({ searchText: _searchText, barcodes: _barcodes, ...food }: StoredFood): Food {
     return {
       ...food,

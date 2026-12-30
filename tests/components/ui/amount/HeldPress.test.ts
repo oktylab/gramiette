@@ -1,7 +1,6 @@
 import { describe, expect, it as base, vi } from 'vitest'
 import { HeldPress } from '@/components/ui/amount/HeldPress'
 
-/** `held`: a press that has just begun and the steps it has counted, on a clock that only the test moves */
 const it = base.extend('held', (): { press: HeldPress; counts: number[] } => {
   vi.useFakeTimers()
   const press = new HeldPress({ firstMs: 400, nextMs: 90, hurriesFrom: 3 })

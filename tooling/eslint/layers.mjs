@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs'
 const ENGINE = ['entrypoints/api', 'entrypoints/worker', 'services', 'repositories', 'clients', 'models']
 const SCREENS = ['app', 'features', 'components', 'page']
 
-// The tests read the same table. Models may see config, because the type of the settings column stands there.
 const MAY_IMPORT = JSON.parse(readFileSync(new URL('layers.json', import.meta.url), 'utf8'))
 
 const PACKAGES = {
   'drizzle-orm': ['models', 'repositories', 'core', 'entrypoints/worker'],
   '@electric-sql/pglite': ['entrypoints/worker'],
   react: SCREENS,
+  'maplibre-gl': ['map'],
   next: SCREENS,
 }
 
@@ -37,7 +37,7 @@ export function layerImports(layer) {
       message: 'Write @/ for another folder; ./ is for a file beside this one.',
     },
     ...packages.map((name) => ({
-      group: [name, `${name}/*`],
+      regex: `^${name}(?!.*\\.css$)(/|$)`,
       message: `${name} is for src/${PACKAGES[name].join(', src/')} only.`,
     })),
   ]
@@ -46,11 +46,11 @@ export function layerImports(layer) {
 export const featureImports = (feature) => [
   {
     group: ['@/features/*/**', `!@/features/${feature}/**`],
-    message: 'Take only what the other feature exports from its index, or move the part to src/components.',
+    message:
+      'No feature knows another: move what both need to its family in src/components, or open the other by its address.',
   },
 ]
 
-// A tap is answered at once.
 export const pageImports = [
   {
     group: ['next/link', 'next/navigation'],
@@ -59,7 +59,6 @@ export const pageImports = [
   },
 ]
 
-// One system shows that something is on its way, and no screen makes a shape or a case of its own for it.
 export const waitImports = [
   {
     group: ['@/components/ui/wait/**'],
@@ -73,6 +72,13 @@ export const waitImports = [
   {
     group: ['@/page/api/cache/**'],
     message: 'Ask with useData, as if the answer were there, or with useLater for what may appear afterwards.',
+  },
+]
+
+export const familyImports = [
+  {
+    group: ['@/components/ui/**', '@/components/charts/**'],
+    message: 'Take it from @/components/ui or @/components/charts: their index.ts says what others may use.',
   },
 ]
 

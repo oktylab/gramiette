@@ -2,22 +2,21 @@ import { z } from 'zod'
 import { READING_RANGE } from '@/config/body'
 import { endpoint } from '@/core/endpoint'
 import { BODY_KINDS, READING_SOURCES } from '@/domain/body'
-import { ById, CalendarDay, DayRange, Done } from './common'
-import { named, text } from './typed'
+import { CalendarDay } from '@/domain/days'
+import { ById, DayRange, Done, named, text } from './fields'
 
 const MOST_READINGS = 5000
 
-// Off the scale or the tape: one of a kind on a day.
 export const Reading = z.object({
   id: z.guid(),
   date: CalendarDay,
   kind: z.enum(BODY_KINDS),
-  /** kg for the weight, percent for body fat, else cm */
   value: z.number(),
   note: z.string().nullable(),
   source: z.enum(READING_SOURCES),
   sourceApp: z.string().nullable(),
 })
+
 export type Reading = z.infer<typeof Reading>
 
 export const ReadingInput = z
@@ -26,7 +25,6 @@ export const ReadingInput = z
     kind: z.enum(BODY_KINDS),
     value: z.number(),
     note: text(200).nullish(),
-    /** undo of a deleted reading sends what it was; without these it is typed */
     source: z.enum(READING_SOURCES).default('typed'),
     sourceApp: named(80).nullish(),
   })
@@ -34,6 +32,7 @@ export const ReadingInput = z
     message: 'Nobody measures that',
     path: ['value'],
   })
+
 export type ReadingInput = z.infer<typeof ReadingInput>
 
 const ClockTime = z
@@ -42,10 +41,8 @@ const ClockTime = z
   .refine((time) => z.iso.date().safeParse(time.slice(0, 10)).success, 'Not a date')
 
 const FromScale = z.object({
-  /** where the scale stood, so without a time zone */
   at: ClockTime,
   value: z.number(),
-  /** the app that put it into Health Connect, by its name */
   app: named(80),
 })
 
@@ -55,17 +52,17 @@ export const ScaleReadings = z
     bodyFat: z.array(FromScale).max(MOST_READINGS).default([]),
   })
   .strict()
+
 export type ScaleReadings = z.infer<typeof ScaleReadings>
 
-// On how many days something is new or different.
 export const ChangedDays = z.object({ weight: z.number(), bodyFat: z.number() })
+
 export type ChangedDays = z.infer<typeof ChangedDays>
 
 export const readings = {
   list: endpoint({
     method: 'GET',
     path: '/api/v1/readings',
-    /** without a kind, all of them */
     query: DayRange.safeExtend({ kind: z.enum(BODY_KINDS).optional() }),
     queryRefusal: 'invalid_range',
     answer: z.object({ items: z.array(Reading) }),
@@ -86,7 +83,6 @@ export const readings = {
     answer: Done,
     errors: ['not_found'],
   }),
-  /** what a scale put into Health Connect */
   saveFromScale: endpoint({
     method: 'POST',
     path: '/api/v1/readings/scale',

@@ -36,7 +36,6 @@ async function unused() {
     .join('\n')
 }
 
-// ESLint takes longer than all the others together, so they run beside it.
 const LANES = [
   { 'ESLint (npm run lint -- --fix)': () => whole('eslint', '--max-warnings', '0', '.') },
   {

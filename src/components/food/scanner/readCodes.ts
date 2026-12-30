@@ -1,14 +1,31 @@
 import type { BarcodeFormat } from '@/domain/barcode'
+import type { CameraError } from './Camera'
 
 const FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e'] as const
+
 const PAUSE_MS = 120
 
 export type OnCode = (code: string, format: BarcodeFormat) => void
+
 export type StopReading = () => void
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Reads barcodes from the picture until it is stopped: with the browser's own reader where it has one, else with ZXing.
+export async function openStream(isFront: boolean): Promise<MediaStream | CameraError> {
+  if (!window.isSecureContext) return 'insecure'
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: isFront ? 'user' : 'environment' }, width: { ideal: 1280 } },
+      audio: false,
+    })
+  } catch (error) {
+    const isRefused = error instanceof DOMException && ['NotAllowedError', 'SecurityError'].includes(error.name)
+    return isRefused ? 'denied' : 'unavailable'
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function readCodes(video: HTMLVideoElement, stream: MediaStream, onCode: OnCode): Promise<StopReading> {
   const supported = (await window.BarcodeDetector?.getSupportedFormats?.().catch(() => [])) ?? []
   const formats = FORMATS.filter((format) => supported.includes(format))
@@ -23,7 +40,6 @@ function readWithBrowser(video: HTMLVideoElement, formats: string[], onCode: OnC
   let isStopped = false
 
   async function look(): Promise<void> {
-    // A frame that cannot be read is followed by the next one.
     const found = video.readyState >= video.HAVE_CURRENT_DATA ? await detector?.detect(video).catch(() => []) : []
     if (isStopped) return
     const code = found?.[0]

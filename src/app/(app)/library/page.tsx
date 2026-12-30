@@ -1,3 +1,3 @@
-import { LibraryScreen } from '@/features/library/list/LibraryScreen'
+import { LibraryScreen } from '@/features/library/LibraryScreen'
 
 export default LibraryScreen

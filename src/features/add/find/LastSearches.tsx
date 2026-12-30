@@ -1,0 +1,26 @@
+'use client'
+import type { ReactElement } from 'react'
+import { Row } from '@/components/ui'
+import { recentSearches } from '@/contracts/recentSearches'
+import { useData } from '@/page/api/useData'
+import { useApp } from '@/page/app/useApp'
+
+const MOST = 6
+
+export function LastSearches({ onSearch }: { onSearch: (words: string) => void }): ReactElement | null {
+  const { t } = useApp()
+  const searches = useData(recentSearches.list, {}).items
+  if (!searches.length) return null
+  return (
+    <div className="sect-b" aria-label={t('food.lastSearches')}>
+      {searches.slice(0, MOST).map((words) => (
+        <Row
+          key={words}
+          icon="history"
+          title={<span className="clamp">{words}</span>}
+          onClick={() => onSearch(words)}
+        />
+      ))}
+    </div>
+  )
+}

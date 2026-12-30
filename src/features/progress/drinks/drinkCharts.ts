@@ -1,13 +1,12 @@
 import { VOLUME_UNITS } from '@/domain/units'
-import type { AmountDay } from '@/features/progress/amountColumns'
-import type { HistoryDay } from '@/features/progress/data/useHistory'
+import type { AmountDay } from '@/features/progress/amounts/amountColumns'
+import type { HistoryDay } from '@/features/progress/history/useHistory'
 
 type DrinkId = 'water' | 'caffeine' | 'alcohol'
 
 export interface DrinkChart {
   id: DrinkId
   unit: string
-  /** decimals of the average */
   digits: number
   days: AmountDay[]
   goal?: number
@@ -15,7 +14,6 @@ export interface DrinkChart {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Only what somebody drank of: an empty chart says nothing.
 export function drinkCharts(days: HistoryDay[], unitSystem: 'metric' | 'imperial'): DrinkChart[] {
   const charts: DrinkChart[] = [
     waterChart(days, unitSystem),

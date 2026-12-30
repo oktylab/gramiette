@@ -1,17 +1,15 @@
 import type { ReactElement } from 'react'
 import { Icon } from '@/components/ui'
-import { addFood } from '@/page/app/add/addFood'
+import { addFood } from '@/page/app/addFood'
 import { useApp } from '@/page/app/useApp'
 
 interface AddButtonProps {
   path: string
-  /** its sheet is open, and a tap closes it */
   isOn: boolean
 }
 
 export function AddButton({ path, isOn }: AddButtonProps): ReactElement {
   const { t } = useApp()
-  // On Today it adds to the day that is shown, which only the address knows.
   const open = (): void =>
     addFood.open({ date: path === '/' ? new URLSearchParams(window.location.search).get('date') : null })
   return (

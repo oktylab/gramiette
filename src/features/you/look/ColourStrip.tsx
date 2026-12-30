@@ -5,10 +5,10 @@ import { clamp } from '@/domain/numbers'
 import { applyAccent } from '@/page/app/look/appearance'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useApp } from '@/page/app/useApp'
-import { haptic } from '@/page/native/haptics'
-import { APART } from './ColourStrip.const'
+import { haptic } from '@/page/native/device'
 
-// The colours in a row, moved with a finger like a ruler. The one in the middle is the colour of the app at once.
+const APART = 58
+
 export function ColourStrip(): ReactElement {
   const { t, user } = useApp()
   const save = usePrefs()

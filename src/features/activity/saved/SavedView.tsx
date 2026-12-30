@@ -1,25 +1,26 @@
 'use client'
 import { type ReactElement, useState } from 'react'
+import { GoingCard } from '@/features/activity/card/GoingCard'
+import { GoingFoot } from '@/features/activity/card/GoingFoot'
 import { EditOver } from '@/features/activity/edit/EditOver'
 import { EditPanel } from '@/features/activity/edit/EditPanel'
-import { GoingCard } from '@/features/activity/going/GoingCard'
-import { GoingFoot } from '@/features/activity/going/GoingFoot'
-import { RoutePicture } from '@/features/activity/map/RoutePicture'
-import { Layout } from '@/features/activity/panel/Layout'
-import { useSavedWay } from '@/features/activity/parts/useSavedWay'
+import { PanelLayout } from '@/features/activity/panel/PanelLayout'
+import { RoutePicture } from '@/features/activity/picture/RoutePicture'
+import type { PictureOf } from '@/features/activity/picture/useMapView'
 import { ReplayBar } from '@/features/activity/replay/ReplayBar'
-import { useReplay } from '@/features/activity/replay/useReplay'
+import { type Replay, useReplay } from '@/features/activity/replay/useReplay'
+import type { Editing } from '@/features/activity/tiles/tileChanges'
+import { type SavedWay, useSavedWay } from '@/features/activity/way/useSavedWay'
+import { placesOf } from '@/rules/activity/line/line'
 import { BackOver } from './BackOver'
-import { pictureOf } from './pictureOf'
 import { SavedCard } from './SavedCard'
 
-// One that is over: its way first, the same card under it, and how it went on further down. What changes it stands at the very
-// end, and the map is only looked at until somebody asks to edit. While it goes again it looks as it did when it was gone.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function SavedView({ id }: { id: string }): ReactElement | null {
   const { item, way, profile, editing } = useSavedWay(id)
   const { replay, start, close: stopReplay } = useReplay(item)
   const [isUp, setUp] = useState(false)
-  // the place on the way that a finger reads on a graph
   const [at, setAt] = useState<number | null>(null)
 
   if (!way || !profile) return null
@@ -32,7 +33,7 @@ export function SavedView({ id }: { id: string }): ReactElement | null {
   const size = replay ? 'going' : 'saved'
 
   return (
-    <Layout
+    <PanelLayout
       size={isOpen ? 'editing' : size}
       isUp={isUp && isWhole}
       onUp={isWhole ? pull : undefined}
@@ -49,6 +50,23 @@ export function SavedView({ id }: { id: string }): ReactElement | null {
       {isOpen && <EditPanel {...{ way, editing }} />}
       {replay && <GoingCard going={replay} />}
       {isWhole && <SavedCard {...{ item, way, profile, at }} onAt={setAt} onReplay={start} onEdit={open} />}
-    </Layout>
+    </PanelLayout>
   )
+}
+
+interface Seen {
+  way: SavedWay
+  editing: Editing
+  replay: Replay | null
+  at: number | null
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function pictureOf({ way, editing, replay, at }: Seen): Omit<PictureOf, 'room'> {
+  if (replay) return { way: replay.way, unsure: replay.unsure, again: replay.again, isLive: true }
+  const whole = { way, began: way.recordedAt }
+  if (!editing.isOpen) return { ...whole, at: at === null ? null : (placesOf(way.track)[at] ?? null) }
+  const { edge, marked, focus, bendable, touch } = editing
+  return { ...whole, at: edge, marked, focus, bendable, touch }
 }

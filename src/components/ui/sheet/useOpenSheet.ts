@@ -1,15 +1,21 @@
-import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
-import { holdPage } from '@/page/gestures/pages/holdPage'
+import { createContext, type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
+import { holdPage } from '@/page/gestures/pages/hold'
 import { openThings } from '@/page/gestures/pages/openThings'
-import { keepFocusIn } from './keepFocusIn'
 import { SheetMotion } from './SheetMotion'
 import { stayAboveKeyboard } from './stayAboveKeyboard'
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
 
 interface SheetRefs {
   sheetRef: RefObject<HTMLDivElement | null>
   scrimRef: RefObject<HTMLDivElement | null>
 }
 
+export const SheetSlot = createContext<HTMLElement | null>(null)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function useOpenSheet(open: boolean, onClose: () => void, isBeside: boolean): SheetRefs {
   const sheetRef = useRef<HTMLDivElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
@@ -20,7 +26,6 @@ export function useOpenSheet(open: boolean, onClose: () => void, isBeside: boole
     latest.current = onClose
   }, [onClose])
 
-  // It rises before it is first painted.
   useLayoutEffect(() => {
     const sheet = sheetRef.current
     const scrim = scrimRef.current
@@ -30,8 +35,6 @@ export function useOpenSheet(open: boolean, onClose: () => void, isBeside: boole
     isHere.current = true
     return () => {
       isHere.current = false
-      // A tab that is hidden keeps its state, but a sheet left open there must not come back with it. When React sets
-      // it up again at once, as it does while developing, it never left.
       window.setTimeout(() => {
         if (isHere.current || !sheet.isConnected) return
         sheet.style.display = 'none'
@@ -61,4 +64,34 @@ export function useOpenSheet(open: boolean, onClose: () => void, isBeside: boole
   }, [open, isBeside])
 
   return { sheetRef, scrimRef }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function keepFocusIn(sheet: HTMLElement, close: () => void): () => void {
+  const onKey = (event: KeyboardEvent): void => {
+    if ([...document.querySelectorAll('.sheet[role=dialog]')].at(-1) !== sheet) return
+    if (event.key === 'Escape') close()
+    if (event.key !== 'Tab') return
+    const next = wrapped(sheet, event.shiftKey)
+    if (!next) return
+    event.preventDefault()
+    next.focus()
+  }
+  document.addEventListener('keydown', onKey)
+  if (!sheet.contains(document.activeElement)) sheet.focus({ preventScroll: true })
+  return () => document.removeEventListener('keydown', onKey)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function wrapped(sheet: HTMLElement, isBackwards: boolean): HTMLElement | null {
+  const items = [...sheet.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.getClientRects().length > 0)
+  const first = items.at(0)
+  const last = items.at(-1)
+  const now = document.activeElement
+  if (!first || !last) return sheet
+  if (!sheet.contains(now)) return isBackwards ? last : first
+  if (isBackwards) return now === first || now === sheet ? last : null
+  return now === last ? first : null
 }

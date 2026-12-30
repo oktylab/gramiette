@@ -6,12 +6,10 @@ import { TODAY } from '../../plugins/clock'
 import { it as base } from '../../plugins/it'
 import { stored } from '../../plugins/person'
 
-/** `bestInCalcium(per)`: fills a shelf of five foods, and answers the names of those that are said to be rich in calcium */
 const it = base.extend('bestInCalcium', ({ app }) => async (per: '100g' | '100kcal') => {
   const shelf = [
     { name: 'Kale, raw', category: 'vegetables', nutrients: { energy: 35, calcium: 254 } },
     { name: 'Gouda', category: 'dairy', nutrients: { energy: 356, calcium: 700 } },
-    // nobody lives on what is strewn by the spoon, on what had the mineral put into it, or on sweets
     { name: 'Oregano, dried', category: 'spices', nutrients: { energy: 265, calcium: 1597 } },
     { name: 'Oat drink, enriched', category: 'grains', nutrients: { energy: 46, calcium: 900 } },
     { name: 'Nougat', category: 'sweets', nutrients: { energy: 400, calcium: 800 } },
@@ -41,7 +39,6 @@ describe('sources, where a nutrient comes from', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('takes one food of each kind', async ({ bestInCalcium }) => {
-    // the survey foods of the USDA, whose ids begin like this: what comes before the comma is the kind
     const kinds = ['Yogurt, plain', 'Yogurt, with fruit', 'Tofu, firm']
     await stored(
       ...kinds.map((name, i) => record({ name, sourceId: `fdc${i}`, nutrients: { energy: 90, calcium: 200 - i } })),

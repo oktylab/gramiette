@@ -6,12 +6,6 @@ import { recordedHits } from '../../plugins/builders/offProducts'
 import { it as base } from '../../plugins/it'
 import { type Answer, type Asked, network } from '../../plugins/stubs/network'
 
-/**
- * `izem`: what the search answered for three products on 2026-12-28; `server(says)`: the newer search, the old one and the
- * products, each answers in turn, the last answer again and again; `which(asked)`: which of the three was asked;
- * `later(minutes)`: so much time goes by; `choose(settings)`: the person changes them; `search(q, again)`: the foods the
- * app answers; `refused(q, again)`: the code it refuses with
- */
 export const it = base
   .extend('izem', () => recordedHits('off-search.json'))
   .extend(

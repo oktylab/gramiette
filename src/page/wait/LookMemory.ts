@@ -1,11 +1,12 @@
 import { z } from 'zod'
+import { APP } from '@/config/app'
 import { phoneStorage } from '@/page/storage/phoneStorage'
-import type { Look, Part } from './look'
+import type { Look, Part } from './shapes'
 
 const KEY = 'app-looks'
-// More places than the app has; the one learnt first goes first.
+
 const MOST = 200
-// A page that opens is learnt in several steps, and they are written as one.
+
 const WRITE_MS = 1000
 
 const PART = z.object({
@@ -15,13 +16,13 @@ const PART = z.object({
   html: z.string(),
   height: z.number().positive().optional(),
 })
+
 const SHIPPED = z.record(z.string(), z.array(PART))
+
 const LOOKS = z.record(z.string(), z.object({ version: z.string(), on: z.string(), parts: z.array(PART) }))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// How each place looked the last time on this phone, and until it was seen here, or after an update, how it looks with the
-// samples that the app comes with.
 export class LookMemory {
   private readonly version: string
   private shipped: Record<string, Part[]> = {}
@@ -36,7 +37,6 @@ export class LookMemory {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Without the file a place that is new shows the logo alone.
   async load(locale: string): Promise<void> {
     try {
       const answer = await fetch(`/looks/${locale}.json`)
@@ -54,7 +54,6 @@ export class LookMemory {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // `on`: the circumstances now. In others the height it had says nothing.
   get(name: string, on: string): Part[] | null {
     const look = this.all().get(name)
     if (look?.version !== this.version) return this.shipped[name] ?? null
@@ -89,3 +88,5 @@ function stored(): z.output<typeof LOOKS> {
     return {}
   }
 }
+
+export const looks = new LookMemory(APP.version)

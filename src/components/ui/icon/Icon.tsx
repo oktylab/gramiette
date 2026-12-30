@@ -1,6 +1,9 @@
-// Origin: Phosphor, MIT. The shapes of all icons.
 import type { ReactElement } from 'react'
-import { FILLED, OUTLINED } from './Icon.const'
+import { FILL, REGULAR } from './icons.gen'
+
+const OUTLINED = new Map<string, string>(Object.entries(REGULAR))
+
+const FILLED = new Map<string, string>(Object.entries(FILL))
 
 interface IconProps {
   name: string

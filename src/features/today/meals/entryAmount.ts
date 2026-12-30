@@ -1,9 +1,8 @@
 import type { Entry } from '@/contracts/diaryEntries'
 import type { T } from '@/i18n'
 import { amountText } from '@/page/format/amountText'
-import type { Fmt } from '@/page/format/format'
+import type { Fmt } from '@/page/format/makeFormat'
 
-// "150 g", "2 × slice (60 g)": as it was logged, and what portions weigh. Typed as a whole portion it has no amount.
 export function entryAmount(entry: Entry, t: T, fmt: Fmt): string {
   const { amount, unit, snapshot, equivalentQuantity, equivalentUnit } = entry
   if (snapshot.source === 'custom') return ''

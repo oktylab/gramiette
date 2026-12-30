@@ -4,20 +4,15 @@ import path from 'node:path'
 import { ROOT } from '../root.mjs'
 
 const PGLITE = path.join(ROOT, 'node_modules/@electric-sql/pglite/dist')
-// What the worker loads from beside itself, and its name in PGlite. Android's packaging would unpack a .gz and drop the
-// ending, so the search extension has another one.
 const BESIDE = {
   'pglite.wasm': 'pglite.wasm',
   'pglite.data': 'pglite.data',
   'initdb.wasm': 'initdb.wasm',
   'pg_trgm.bundle': 'pg_trgm.tar.gz',
 }
-// What a branch of PGlite imports that no worker takes. Any other module of Node is an error of the build.
 const OF_NODE = ['fs', 'fs/promises', 'path', 'module', 'url', 'crypto']
 export const WORKER_FILES = [...Object.keys(BESIDE), 'worker.js', 'mark.js']
 
-// PGlite's store for folders is only for Node. It is loaded on demand there, but in one file its imports move to the
-// top, where a browser refuses the whole worker.
 const withoutNodeFolders = {
   name: 'without-node-folders',
   setup({ onResolve, onLoad }) {
@@ -56,7 +51,6 @@ export async function bundleWorker(folder) {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What moves on the first screen, before anything else is there: small, and an old kind of worker, which starts sooner.
 function bundleMark(folder) {
   return build({
     entryPoints: [path.join(ROOT, 'src/entrypoints/mark/mark.ts')],
@@ -69,8 +63,6 @@ function bundleMark(folder) {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Those at the top of the file, which run at once. An import of ours that only brings types counts as external too, and
-// is not in the file at all.
 function nodeImports({ inputs }) {
   const isOfNode = ({ external, kind, path: name }) =>
     external && kind === 'import-statement' && (name.startsWith('node:') || OF_NODE.includes(name))

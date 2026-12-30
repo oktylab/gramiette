@@ -1,14 +1,14 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { SelectRow } from '@/components/ui'
+import { Item, SelectRow } from '@/components/ui'
 import { energyConfig } from '@/config/settings/energy'
-import { useApp } from '@/page/app/useApp'
+import { round10 } from '@/domain/numbers'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
-import { firstGuess, type Person } from '@/rules/energy/burn'
-import { round10 } from '@/rules/energy/propose'
-import { DAYS } from './TrainingRow.const'
+import { useApp } from '@/page/app/useApp'
+import { firstGuess } from '@/rules/energy/burn/firstGuess'
+import type { Person } from '@/rules/energy/burn/person'
 
-// How often; what each adds to a day stands in the sheet.
+const DAYS = [0, 1, 2, 3, 4, 5, 6, 7]
+
 export function TrainingRow({ person }: { person: Person | null }): ReactElement {
   const { t, fmt, user } = useApp()
   const save = usePrefs()

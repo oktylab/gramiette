@@ -1,8 +1,9 @@
 import type { TargetCorrection } from '@/contracts/profile'
 import { targets, type TargetsInput } from '@/contracts/targets'
-import { MACRO_CODES } from '@/domain/macros'
+import { MACRO_CODES } from '@/domain/nutrients'
 import type { MacroTargets } from '@/domain/targets'
-import { ask, invalidate } from '@/page/api/ask'
+import { invalidate } from '@/page/api/invalidate'
+import { ask } from '@/page/api/request'
 import { errorText } from '@/page/format/errorText'
 import { toast, undoAction } from './toasts'
 import type { App } from './useApp'
@@ -11,8 +12,6 @@ type Words = Pick<App, 't' | 'fmt'>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Says the new target once a fact was corrected, with a way back. One that was typed by hand stays, and the new number is
-// offered.
 export function tellCorrection(
   { isOwn, to, from }: TargetCorrection,
   words: Words,
@@ -41,7 +40,6 @@ async function put(body: TargetsInput, t: App['t']): Promise<void> {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The calories, and where those stay the first macro that moved.
 function newsOf(
   before: MacroTargets,
   after: MacroTargets,

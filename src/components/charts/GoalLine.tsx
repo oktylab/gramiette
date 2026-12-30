@@ -1,13 +1,13 @@
 import type { ReactElement } from 'react'
-import type { Geometry } from './plot/geometry'
-import { ABOVE_PX } from './GoalLine.const'
+import type { Geometry } from '@/components/charts/plot/geometry'
+
+const ABOVE_PX = 6
 
 export interface Goal {
   value: number
   name: string
 }
 
-// Dashed, with its name on it.
 export function GoalLine({ goal, g }: { goal: Goal; g: Geometry }): ReactElement {
   const y = g.y(goal.value)
   return (

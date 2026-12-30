@@ -5,10 +5,15 @@ import { STRETCH_IS } from '@/domain/activity'
 const { places, corrections } = ACTIVITY_LIMITS
 
 export const Seconds = z.number().min(0).max(ACTIVITY_LIMITS.seconds)
+
 const Version = z.literal(1)
+
 const Lat = z.number().min(-90).max(90)
+
 const Lon = z.number().min(-180).max(180)
+
 const Height = z.number().min(-1000).max(20_000).nullable()
+
 const Places = z.array(z.number().int().min(0)).max(places)
 
 const isEven = (...lists: unknown[][]): boolean => lists.every(({ length }) => length === lists[0]?.length)
@@ -16,7 +21,6 @@ const isEven = (...lists: unknown[][]): boolean => lists.every(({ length }) => l
 export const Track = z
   .object({
     v: Version,
-    /** a way has two places at least */
     t: z.array(Seconds).min(2).max(places),
     lat: z.array(Lat),
     lon: z.array(Lon),
@@ -57,6 +61,7 @@ const PlaceNumber = z
   .int()
   .min(-ADDED.places)
   .max(places + ADDED.places)
+
 const over = { from: PlaceNumber, to: PlaceNumber, sure: z.literal(true).optional() }
 
 const Told = z.object({
@@ -64,6 +69,7 @@ const Told = z.object({
   is: z.enum([...STRETCH_IS, 'recorded']),
   put: z.object({ at: PlaceNumber, lat: Lat, lon: Lon }).optional(),
 })
+
 const Timed = z.object({ ...over, is: z.literal('took'), seconds: Seconds, moves: z.enum(['before', 'after']) })
 
 export const Corrections = z.array(z.discriminatedUnion('is', [Told, Timed])).max(corrections)

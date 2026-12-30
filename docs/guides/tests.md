@@ -8,8 +8,8 @@
 rules found stands at the end, after every test that failed. `npm test tests/services/diary/EntryService.test.ts` runs one file, a folder in its place runs that folder,
 and both go without those checks. `npx vitest related src/rules/meals/water.ts --run --config tooling/vitest.config.ts`
 runs what a file you changed can break.
-No test opens a browser. How a screen looks is seen in pictures: `tooling/look/shots.mjs` takes them, and with `--check`
-names what is cut, wraps, leaves the screen or has no name.
+No test opens a browser. `tests/tooling/build/draw/drawAll.test.ts` draws every page without one, in both languages, and
+fails for a page that shows nothing while it waits, or moves when its answers come.
 
 ## Writing one
 
@@ -22,8 +22,8 @@ is often one more row of a table. There are three kinds, and the folder says whi
 | Kind | Folders of `tests/` | How | Copy from |
 | --- | --- | --- | --- |
 | the app | `services` | take `app`, then `ask` an endpoint, or its `refusal` | `tests/services/days/DayService.test.ts` |
-| one function | `rules`, `domain`, `config`, `core`, `i18n`, `features`, `components`, `page`, `app`, `tests/entrypoints/api/`, `tests/entrypoints/mark/` | call it with values, a table of cases with `it.each` | `tests/rules/nutrients/energyLooksInconsistent.test.ts` |
-| the boundary | `clients`, `models`, `tooling`, `tests/page/native/`, `tests/entrypoints/worker/` | a recorded answer, a stand-in of the phone, an older phone's data | `tests/page/native/nativeScan.test.ts` |
+| one function | `rules`, `domain`, `config`, `core`, `i18n`, `features`, `components`, `page`, `app`, `tests/entrypoints/api/`, `tests/entrypoints/mark/` | call it with values, a table of cases with `it.each` | `tests/rules/foods/measure.toBasis.test.ts` |
+| the boundary | `clients`, `models`, `tooling`, `tests/page/native/`, `tests/entrypoints/worker/` | a recorded answer, a stand-in of the phone, an older phone's data | `tests/page/native/nativeReminders.test.ts` |
 
 A test file is laid out like this, and holds nothing else: imports and types, what its tests ask for by name, and one
 `describe` for each behaviour, never one inside another, each group and each test under two lines of slashes (the fixer of
@@ -34,7 +34,6 @@ import { describe, expect } from 'vitest'
 import { days } from '@/contracts/days'
 import { it as base } from '../../plugins/it'
 
-/** `save(body)`: what the app then knows of `date` */
 const it = base.extend('date', '2026-10-16').extend('save', ({ app, date }) => async (body: { note: string }) => {
   const { day } = await app.ask(days.save, { params: { date }, body })
   return day
@@ -75,7 +74,7 @@ A test file has nothing of its own but tests, so what one test needs, the next o
 | a builder: makes a person, a food, an entry, a day | the file of its subject in `tests/plugins/builders/` | `plain` and `record` in `foods.ts`, `entryOf` in `diary.ts` |
 | a boundary: answers in place of what is not ours | `tests/plugins/stubs/`, recorded answers in `tests/plugins/stubs/answers/` | `network()`, `stubPhone()`, `emptyStorage()` |
 | the engine: opens, feeds or updates the app | `tests/plugins/` | `app` in `it.ts`, `app.stored(food)` for the id of a food, `updatedPhone()`, `startWorker()` |
-| what several tests of a file share, a value or a thing they do | a fixture there, `const it = base.extend('name', …)`, with a line that says how it is called | `save` above |
+| what several tests of a file share, a value or a thing they do | a fixture there, `const it = base.extend('name', …)` | `save` above |
 | what the files of one subject share, once it is split by topic | `Name.it.ts` beside them, an `it` for the subject | `tests/services/diary/EntryService.it.ts` |
 | what tests of several subjects share | `tests/plugins/it/` | `tests/plugins/it/profile.ts` |
 | a check of the code or the tests | `tests/plugins/conventions/` | `layout.ts` |
@@ -102,7 +101,7 @@ in `tooling/ownWorker.json`, and each loads the app again.
 | `tests/plugins/conventions/expected.ts` | an expected value made with the app's own code or constants, a check that passes whatever the app does |
 | `tests/plugins/conventions/helpers.ts` | two helpers of one name, one that nobody uses, one that checks or decides |
 | `tests/plugins/conventions/fixtures.ts` | a fixture that stands twice, that checks something, or that lives too far from its tests or too near |
-| `tests/plugins/conventions/ownEndpoint.ts` | a test of a service that asks nothing this service answers |
+| `tests/plugins/conventions/ownEndpoint.ts` | a service whose tests go past its own endpoint |
 | `tests/plugins/conventions/untested.ts` | a calculation in `src/rules/` that only a screen calls and no test |
 | `tests/plugins/conventions/shape.ts` | a test over 30 lines, a file over 150 |
 | `tests/plugins/conventions/suite.ts` | a mock or a spy on our own code, a stubbed `fetch`, a worker of its own without a reason |
@@ -124,7 +123,7 @@ in `tooling/ownWorker.json`, and each loads the app again.
 
 ### 3. Expected values are written by hand
 
-**Do:** Write the expected number as a literal, worked out from the source of the rule, with the working in a comment when it is not obvious. Check: `expected.ts`.
+**Do:** Write the expected number as a literal, worked out from the source of the rule, and give each step of the working a name when it is not obvious. Check: `expected.ts`.
 **Why:** A number copied from the code's own output can only prove that the code has not changed.
 
 ### 4. Nothing of ours is faked
@@ -146,8 +145,3 @@ in `tooling/ownWorker.json`, and each loads the app again.
 
 **Do:** Before fixing a fault, write the test that shows it, and keep it.
 **Why:** The faults that came back are the ones nobody could see coming back.
-
-### 8. A convention is a check
-
-**Do:** Add a rule about the code to `tooling/eslint/`, a ready-made one before one of our own, and a rule about docs, tests or licences to `tests/plugins/conventions/`. See it fail on a planted mistake, with a line that says how to fix it.
-**Why:** A rule in a document is followed by whoever read it; a check is followed by everyone.

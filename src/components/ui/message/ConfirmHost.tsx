@@ -1,10 +1,10 @@
 'use client'
 import { type ReactElement, useSyncExternalStore } from 'react'
-import { questions } from '@/page/app/confirm'
 import { Sheet } from '@/components/ui/sheet/Sheet'
+import { questions } from '@/page/app/confirm'
 
 export function ConfirmHost(): ReactElement | null {
-  const question = useSyncExternalStore(questions.subscribe, questions.current, () => null)
+  const question = useSyncExternalStore(questions.subscribe, questions.now, () => null)
   if (!question) return null
   const { title, text, action, cancel, danger, answer } = question
   return (

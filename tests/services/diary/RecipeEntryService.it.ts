@@ -8,13 +8,9 @@ import { grams } from '../../plugins/builders/recipes'
 import { it as base } from '../../plugins/it'
 
 type Input = Sent<typeof diaryEntries.add>['body']
+
 type Lunch = DiaryDay['meals'][number]
 
-/**
- * `date`; `rice`, `egg`: ids of foods; `chili`: that of a recipe of four portions, 600 g of rice and 400 g of beans;
- * `saveRecipe(body)`: the id of a new one; `eat(entry)`: adds one portion to lunch, but for what `entry` says;
- * `quick(name)`: adds 10 kcal to lunch; `lunch(date)`: what is in it; `unpack(entry)`: what the app answers
- */
 export const it = base
   .extend('date', '2026-12-07')
   .extend('rice', ({ app }) => app.stored(plain('r', 'Rice', 130)))

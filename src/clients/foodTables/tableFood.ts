@@ -3,7 +3,6 @@ import { LICENSES } from '@/config/licenses'
 import type { NormalizedFood } from '@/domain/food'
 import type { Values } from './columns'
 
-// What only a product has, or what no table says of most foods.
 const UNSAID = {
   brand: null,
   category: null,
@@ -19,7 +18,6 @@ const UNSAID = {
   sourceUpdatedAt: null,
 } satisfies Partial<NormalizedFood>
 
-// Per 100 g of the part that is eaten.
 export function tableFood(
   source: FoodTableId,
   { nutrients, flags }: Values,
@@ -37,7 +35,6 @@ export function tableFood(
     basisUnit: 'g',
     nutrients,
     nutrientFlags: flags,
-    // most tables work out energy themselves, polyols and organic acids included, so it is not questioned here
     qualityFlags: [],
     ...food,
   }

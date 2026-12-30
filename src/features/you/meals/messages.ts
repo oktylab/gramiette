@@ -3,7 +3,6 @@ export const youMeals = {
   'you.meals.list': ['Meal', 'Repas'],
   'you.meals.add': ['Add a meal', 'Ajouter un repas'],
   'you.meals.remind': ['Reminder', 'Rappel'],
-  'you.meals.remind.at': ['Reminder at {time}', 'Rappel à {time}'],
   'you.meals.move': ['Move {name}', 'Déplacer {name}'],
   'you.meals.startOf': ['Start of {name}', 'Début de {name}'],
   'you.meals.from': ['Starts at', 'Commence à'],

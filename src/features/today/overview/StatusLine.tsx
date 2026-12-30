@@ -4,12 +4,11 @@ import { energy } from '@/contracts/energy'
 import { targets } from '@/contracts/targets'
 import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
-import { useBackupProblem } from '@/page/native/files/autoBackup'
+import { useBackupProblem } from '@/page/native/files/useBackupProblem'
 import { useStoredText } from '@/page/storage/useStoredText'
 import { newsOf } from './news'
 import { NewsLine } from './NewsLine'
 
-// One line at most, and the same on every day: what lies under it is rolled by a finger.
 export function StatusLine({ today }: { today: string }): ReactElement | null {
   const { t } = useApp()
   const backup = useBackupProblem()

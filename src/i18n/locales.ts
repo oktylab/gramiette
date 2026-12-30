@@ -1,4 +1,4 @@
-import { LOCALE_IDS, type Locale } from '@/domain/locales'
+import { type Locale, LOCALE_IDS } from '@/domain/locales'
 
 export const LOCALE_NAMES: Record<Locale, string> = { en: 'English', fr: 'Français' }
 
@@ -10,14 +10,12 @@ export const intlLocale = (locale: string): string => INTL[isLocale(locale) ? lo
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The first of the phone's languages the app has, else English.
 export function pickLocale(languages: readonly string[] = []): Locale {
   return languages.map(localeFor).find((locale) => locale !== null) ?? 'en'
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// For a tag of BCP 47: "fr-CA" is French.
 function localeFor(tag: string): Locale | null {
   const [language] = tag.trim().toLowerCase().split('-')
   return isLocale(language) ? language : null

@@ -1,16 +1,13 @@
 import type { UnitSystem } from '@/domain/units'
-import type { Fmt } from './format'
+import type { Fmt } from './makeFormat'
 
-// The international mile and foot.
 const METRES_IN = { mi: 1609.344, ft: 0.3048 } as const
+
 const KM = 1000
 
-// How long ways, heights and speeds read in what the person measures in.
 export interface WayText {
-  /** metres in the unit long ways are told in */
   unitM: number
   unit: 'km' | 'mi'
-  /** a short way in metres or feet: the first steps would be 0 km */
   far: (metres: number) => { value: string; unit: string }
   height: (metres: number) => string
   speed: (kmh: number) => string

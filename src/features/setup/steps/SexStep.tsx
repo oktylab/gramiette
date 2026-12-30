@@ -1,16 +1,17 @@
 import type { ReactElement } from 'react'
 import { Segmented } from '@/components/ui'
+import type { Sex } from '@/domain/person'
 import type { Draft, SetDraft } from '@/features/setup/draft/draft'
 import { useApp } from '@/page/app/useApp'
 import { Choices } from './Choices'
 import { FactLine } from './FactLine'
-import { SEXES } from './SexStep.const'
 import { StepView } from './StepView'
+
+const SEXES: Sex[] = ['female', 'male', 'other']
 
 interface SexStepProps {
   draft: Draft
   set: SetDraft
-  /** the answer is whole, and the next question comes */
   onPick: SetDraft
 }
 

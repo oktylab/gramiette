@@ -5,7 +5,8 @@ import { TypedRow } from '@/features/you/setting/TypedRow'
 import { useWithin } from '@/features/you/setting/useWithin'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useApp } from '@/page/app/useApp'
-import { USUAL_AGE } from './BirthYear.const'
+
+const USUAL_AGE = 30
 
 export function BirthYear(): ReactElement {
   const { t, user } = useApp()

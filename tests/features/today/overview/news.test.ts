@@ -2,7 +2,6 @@ import { describe, expect, it as base } from 'vitest'
 import { type Facts, type News, newsOf } from '@/features/today/overview/news'
 import { translator } from '@/i18n'
 
-/** `news(facts)`: the news of a day on which nothing else happened */
 const it = base.extend(
   'news',
   () =>

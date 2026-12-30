@@ -4,7 +4,6 @@ import type { MacroTargets, TargetSource } from '@/domain/targets'
 import { TODAY } from '../../plugins/clock'
 import { it as base } from '../../plugins/it'
 
-/** `query`: today; `save(set, source)`: targets from today on; `correct(facts)`: what becomes of the target */
 export const it = base
   .extend('query', { date: TODAY })
   .extend(

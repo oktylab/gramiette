@@ -1,11 +1,14 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Chips, Sheet, SheetFoot } from '@/components/ui'
+import { type CopyInput, diaryEntries, type Entry } from '@/contracts/diaryEntries'
 import { addDays, DAYS_A_WEEK } from '@/domain/days'
+import type { Meal } from '@/features/today/day/opened'
+import { removeEntries } from '@/features/today/entry/removeEntries'
+import { ask } from '@/page/api/request'
+import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
-import type { Meal } from '@/features/today/opened'
-import { useCopyFood } from './useCopyFood'
 
 interface CopyMealSheetProps {
   date: string
@@ -13,7 +16,8 @@ interface CopyMealSheetProps {
   onClose: () => void
 }
 
-// To a day after it, up to today: what was cooked once is often eaten again.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function CopyMealSheet({ date, meal, onClose }: CopyMealSheetProps): ReactElement {
   const { t, fmt } = useApp()
   const next = Array.from({ length: DAYS_A_WEEK }, (_, i) => addDays(date, i + 1))
@@ -43,4 +47,28 @@ export function CopyMealSheet({ date, meal, onClose }: CopyMealSheetProps): Reac
       <SheetFoot label={t('today.meal.copyGo')} isOff={isBusy || !picked.length} onGo={copy} />
     </Sheet>
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useCopyFood(): (copies: CopyInput[], about: string) => Promise<boolean> {
+  const { t } = useApp()
+  const change = useChange()
+  return (copies, about) =>
+    change({
+      changed: diaryEntries,
+      work: () => copyAll(copies),
+      done: t('today.copied'),
+      about,
+      icon: 'copy',
+      undo: removeEntries,
+    })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+async function copyAll(copies: CopyInput[]): Promise<Entry[]> {
+  const added: Entry[] = []
+  for (const body of copies) added.push(...(await ask(diaryEntries.copy, { body })).entries)
+  return added
 }

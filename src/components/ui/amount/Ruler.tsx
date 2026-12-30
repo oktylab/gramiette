@@ -1,34 +1,34 @@
 'use client'
 import { type CSSProperties, type ReactElement, useLayoutEffect, useRef, useState } from 'react'
 import { clamp } from '@/domain/numbers'
-import { haptic } from '@/page/native/haptics'
-import { DECIMALS, GAP, NEAR, REACH, TEN } from './Ruler.const'
+import { haptic } from '@/page/native/device'
+
+const GAP = 11
+
+const TEN = 10
+
+const REACH = 300
+
+const NEAR = 60
+
+const DECIMALS = 3
 
 interface RulerProps {
   value: number
   min: number
   max: number
-  /** from one line to the next */
   step: number
-  /** lines from one number to the next */
   ten?: number | undefined
-  /** what stands at a longer line */
   show: (value: number) => string
   onChange: (value: number) => void
-  /** what it usually is: a dot stands there, and the lines from it to the needle are in colour */
   usual?: number
-  /** a band instead of the lines, as the css of a picture: what each value looks like */
   band?: string | undefined
-  /** the finger let go of it */
   onRest?: () => void
 }
 
-// A ruler under a needle, moved with a finger. The number over it can still be typed, and the ruler follows. Only the
-// part around the needle is drawn.
 export function Ruler(props: RulerProps): ReactElement {
   const { value, min, max, step, ten = TEN, show, onChange, usual, band, onRest } = props
   const strip = useRef<HTMLDivElement>(null)
-  // the line that the finger brought under the needle, which is not to be moved from here
   const told = useRef<number | null>(null)
   const drawnFrom = useRef<number | null>(null)
   const last = Math.round((max - min) / step)
@@ -65,7 +65,6 @@ export function Ruler(props: RulerProps): ReactElement {
     width: `${Math.abs(other - one) * GAP + 2}px`,
   })
 
-  // the numbers stand at round ones, wherever the ruler begins
   const start = Math.round(min / step)
   const first = Math.ceil((start + from) / ten) * ten - start
   const long = Array.from({ length: Math.max(0, Math.floor((to - first) / ten) + 1) }, (_, i) => first + i * ten)

@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { springPath, SPRINGS } from '@/page/gestures/spring'
 
-/** `frameMs`: how long a frame of the path is on screen */
 const it = base.extend('frameMs', 1000 / 60)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

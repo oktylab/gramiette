@@ -1,10 +1,10 @@
 import { type ReactElement, useState } from 'react'
 import { Menu, Sheet, SheetFoot, TextField } from '@/components/ui'
-import { LETTERS } from '@/config/letters'
-import { PictureTile } from '@/features/food'
+import { LETTERS } from '@/config/limits'
+import { PictureTile } from '@/components/food/picture/PictureTile'
 import { useApp } from '@/page/app/useApp'
-import { mealIcon } from '@/rules/meals/mealIcon'
-import { bandsOf, withNew } from './mealBands'
+import { mealIcon } from '@/rules/meals/mealNames'
+import { bandsOf, withNew } from './mealBand'
 import { draftOf } from './mealDraft'
 import { MealTimes } from './MealTimes'
 import { useMeals } from './useMeals'
@@ -14,8 +14,6 @@ interface MealSheetProps {
   onClose: () => void
 }
 
-// Its name, its hours and its reminder. What was changed of a meal is kept however the sheet is closed; a new one is there
-// only once it was added.
 export function MealSheet({ id, onClose }: MealSheetProps): ReactElement {
   const { t, user } = useApp()
   const { mealSlots } = user.settings

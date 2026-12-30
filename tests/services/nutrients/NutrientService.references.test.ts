@@ -5,10 +5,6 @@ import { ateFor, MAN_PROFILE } from '../../plugins/builders/nutrientDays'
 import { person, weighed } from '../../plugins/builders/pastWeeks'
 import { it as base } from './NutrientService.it'
 
-/**
- * `refs(...codes)`: the reference of each;
- * `settings(sent)`: the person changes these
- */
 const it = base
   .extend('refs', ({ report }) => async (...codes: DriCode[]) => {
     const { items } = await report()

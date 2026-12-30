@@ -11,7 +11,6 @@ interface DatePillProps {
   format: (date: string) => string
 }
 
-// A day that can be changed, and the calendar that opens for it.
 export function DatePill({ value, onChange, label, min, max, format }: DatePillProps): ReactElement {
   const [isOpen, setOpen] = useState(false)
   const shown = format(value)

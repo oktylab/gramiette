@@ -2,7 +2,6 @@
 import { useEffect } from 'react'
 import { titleFor } from './titleFor'
 
-// The title of the document follows the heading of the screen, so that a screen reader says where one is.
 export function DocTitle(): null {
   useEffect(() => {
     const follow = (): void => {

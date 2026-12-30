@@ -7,10 +7,6 @@ import { plain, record } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 import { eaten, stored } from '../../plugins/person'
 
-/**
- * `barley`, `salmon`: foods of a table; `pearled`: a product, barley by its French name; `found(q, query)`: the names a
- * search lists, in its order
- */
 const it = base
   .extend('barley', plain('100', 'Barley, pearled', 352))
   .extend('salmon', plain('101', 'Salmon, fillet, raw', 208))
@@ -156,7 +152,6 @@ describe('list, page by page', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('shows each food once, and goes on where the last page stopped', async ({ app }) => {
     const soups = Array.from({ length: 12 }, (_, n) => `Fennel soup ${n}`)
-    // one food that two records have
     await stored(
       ...soups.map((name) => plain(name, name, 100)),
       plain('one', 'Fennel, raw', 31),

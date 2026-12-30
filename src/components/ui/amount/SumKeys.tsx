@@ -1,12 +1,49 @@
 'use client'
-import type { ReactElement } from 'react'
-import { SumBar } from './SumBar'
+import { type ReactElement, useEffect, useState } from 'react'
 import { useKeyboard } from '@/components/ui/sheet/useKeyboard'
-import { useSumText } from './useSumText'
+import { focusedSumField } from './focusedSumField'
+import { SumBar } from './SumBar'
 
-// The number pad of a phone has no operators, so they lie on top of it while an amount is being typed, and go with it.
+const SETTLED_MS = 60
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function SumKeys(): ReactElement | null {
   const text = useSumText()
   const isKeyboardUp = useKeyboard()
   return text === null || !isKeyboardUp ? null : <SumBar text={text} />
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useSumText(): string | null {
+  const [text, setText] = useState<string | null>(null)
+  useEffect(() => {
+    const read = (): void => setText(focusedSumField()?.value ?? null)
+    let isPressed = false
+    const readLater = (): void => {
+      window.setTimeout(() => !isPressed && read(), SETTLED_MS)
+    }
+    const press = (): void => {
+      isPressed = true
+    }
+    const release = (): void => {
+      isPressed = false
+      readLater()
+    }
+    const enter = (): void => {
+      if (!isPressed) read()
+    }
+    const listeners: [string, () => void][] = [
+      ['focusin', enter],
+      ['focusout', readLater],
+      ['input', read],
+      ['pointerdown', press],
+      ['pointerup', release],
+      ['pointercancel', release],
+    ]
+    listeners.forEach(([event, run]) => document.addEventListener(event, run, true))
+    return () => listeners.forEach(([event, run]) => document.removeEventListener(event, run, true))
+  }, [])
+  return text
 }

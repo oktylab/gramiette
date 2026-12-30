@@ -19,10 +19,8 @@ export function energyDay(facts: Partial<EnergyDay> = {}): EnergyDay {
   }
 }
 
-// What the diary holds of a day; `unknown` is the entries that do not state their energy.
 export const eatenOn = (date: string, kcal: number, unknown = 0): EatenDay => ({ date, kcal, unknown })
 
-// What the person said about a day.
 export const saidOn = (date: string, info: Partial<SaidDay>): SaidDay => ({
   date,
   status: null,

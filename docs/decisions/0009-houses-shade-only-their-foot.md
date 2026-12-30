@@ -1,9 +1,11 @@
 # 0009. Houses shade only the line where they stand
 
 **Date:** 2026-12-29
-**Status:** Accepted. Takes the place of the picture of the light in 0007 and 0008.
+**Status:** Accepted
 
 ## Decision
+
+This takes the place of the picture of the light in 0007 and 0008.
 
 A house throws no shadow any more. Around each one lies a narrow band on the ground, made from the same outline as its
 walls: dark along the line where they touch, and soft from there. The foot of the wall gets dark towards the same line. Where

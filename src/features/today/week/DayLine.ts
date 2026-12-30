@@ -1,22 +1,34 @@
-import { reducedMotion } from '@/page/app/look/LessMotion'
-import { haptic } from '@/page/native/haptics'
-import { SEEN, HALF, SMALLER, FAR, SLOW, FURTHER, BETWEEN, THERE, STILL_MS, TRIES } from './DayLine.const'
+import { reducedMotion } from '@/page/app/look/reducedMotion'
+import { haptic } from '@/page/native/device'
+import { SEEN } from './shownDays'
+
+const HALF = (SEEN - 1) / 2
+
+const SMALLER = 0.05
+
+const FAR = 7
+
+const SLOW = 0.0025
+
+const FURTHER = 150
+
+const BETWEEN = 0.3
+
+const THERE = 0.05
+
+const STILL_MS = 120
+
+const TRIES = 12
 
 export interface Told {
-  /** the last day that can be chosen: a finger gets a little further, and the line comes back to it */
   last: number
-  /** the line stops with this day in the middle; told before it is there, so that the pages move along with it */
   onRest: (i: number) => void
-  /** a finger rolls it, and it is so many days from the shown one */
   onRoll: (by: number) => void
-  /** this day passes through the middle */
   onPass: (i: number) => void
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The days as one line that a finger rolls: the one in the middle is chosen, and the further from it the smaller they
-// are. The browser does the rolling and the sizes, so both go on while the app is busy; only today is told here.
 export class DayLine {
   told: Told
 
@@ -25,11 +37,8 @@ export class DayLine {
   private readonly sizes = new ResizeObserver(() => this.place())
   private shown: number | null = null
   private passed: number | null = null
-  // It rolls by itself, to a day that was chosen elsewhere.
   private isLed = false
-  // The finger that rolled it is gone, and it is not known yet where it stops.
   private isThrown = false
-  // Its day was told before it was there.
   private isEarly = false
   private isHeld = false
   private tries = 0
@@ -78,13 +87,11 @@ export class DayLine {
     if (!today) return
     const far = Math.abs(Number(today.dataset.i) - this.at)
     today.style.transform = `scale(${1 - Math.min(HALF, far) * SMALLER})`
-    // it waits at the end of the line that it left by
     today.toggleAttribute('data-waits', far > HALF)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // To a day that was chosen, wherever it is and whatever a finger did to it before.
   private lead(i: number): void {
     this.letGo()
     this.shown = i
@@ -95,7 +102,6 @@ export class DayLine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The browser breaks this off when a week is drawn into the line on the way, so it is looked after until it is there.
   private go(i: number): void {
     this.isLed = true
     const way = i - this.at
@@ -123,7 +129,6 @@ export class DayLine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Not a rounded width: over ten years of days a third of a pixel makes two days.
   private get cell(): number {
     return this.box.getBoundingClientRect().width / SEEN
   }
@@ -184,7 +189,6 @@ export class DayLine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A tap says which day, also while the line rolls: nothing that the line works out by itself counts after it.
   private tap(e: Event): void {
     const day = e.target instanceof Element && e.target.closest<HTMLElement>('button[data-i]')
     if (day) this.lead(Number(day.dataset.i))
@@ -222,7 +226,6 @@ export class DayLine {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private rest(): void {
-    // a finger stopped it, and may be about to choose a day
     if (this.isHeld) return
     if (this.isLed && !this.isEarly) return this.goOn()
     this.letGo()

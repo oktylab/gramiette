@@ -29,7 +29,7 @@ Downloaded once for each place, asked for online only from far away, and named i
 
 | Source | Licence |
 |---|---|
-| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Database: Open Database License (ODbL) 1.0, © OpenStreetMap contributors. The sample route in `tooling/look/sampleWay.mjs` comes from it too. |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Database: Open Database License (ODbL) 1.0, © OpenStreetMap contributors. The sample route in `tooling/build/draw/sampleWay.mjs` comes from it too. |
 | [OpenMapTiles](https://openmaptiles.org/) | The schema of the map tiles: CC BY 4.0. |
 | [OpenFreeMap](https://openfreemap.org) | Serves the tiles, free and without a key. |
 | [Mapterhorn](https://mapterhorn.com/attribution) | The height of the ground, from open data of many countries; its page names each with its licence. |
@@ -38,16 +38,16 @@ Downloaded once for each place, asked for online only from far away, and named i
 
 The typeface is Hanken Grotesk (SIL Open Font License, `src/data/brand/HANKEN-GROTESK-OFL.txt`).
 
-Each file that holds something from another project says so in a note that starts with "Origin:".
+What another project gave is named here with its files, and a check fails when one of them is gone.
 
-| Project | Licence | What stands here |
-|---|---|---|
-| [Phosphor](https://phosphoricons.com) | MIT | The icons (`src/data/brand/icons/PHOSPHOR-LICENSE`). |
-| [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) | MIT | The drawings of foods (`public/foods`, `src/data/brand/icons/FLUENT-EMOJI-LICENSE`). |
-| [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker) | GPL-3.0 | Rules it found for ordering foods and judging the data of a product. None of its files was copied. |
-| [FitoTrack](https://codeberg.org/jannis/FitoTrack) | GPL-3.0 | Its logo, beside what was imported from it (`public/apps/fitotrack.webp`). |
-| openGym | AGPL-3.0 | Parts of the interface. |
-| [PGlite](https://pglite.dev) | Apache-2.0 | The layout of the database's files on the phone. |
+| Project | Licence | What stands here | Files |
+|---|---|---|---|
+| [Phosphor](https://phosphoricons.com), Copyright (c) 2023 Phosphor Icons | MIT, `src/data/brand/icons/PHOSPHOR-LICENSE` | The shapes of all icons, in the app, its widget and its scanner. | `src/components/ui/icon/Icon.tsx`, `src/components/ui/icon/icons.gen.ts`, `mobile/android/app/src/main/res/drawable/scan_*.xml`, `mobile/android/app/src/main/res/drawable/widget_*.xml` |
+| [Fluent Emoji](https://github.com/microsoft/fluentui-emoji), Copyright (c) Microsoft Corporation | MIT, `src/data/brand/icons/FLUENT-EMOJI-LICENSE` | The drawings of foods. | `public/foods`, `src/domain/foodIcons.ts` |
+| [OpenNutriTracker](https://github.com/simonoppowa/OpenNutriTracker) | GPL-3.0 | Rules it found, none of its files: weighing a product by how often it was scanned (its products_repository.dart), taking the food with the shortest description of a family as the everyday one, reading the last figure of a serving (its meal_entity.dart), three rules about the parts of a nutrient (its meal_nutriments_entity.dart), and dropping products nobody used. | `src/rules/foods/bestProducts.ts`, `src/rules/foods/rankFoods.ts`, `src/rules/nutrients/plausible.ts`, `src/services/foods/CatalogueService.ts`, `src/rules/foods/portions.ts` |
+| [FitoTrack](https://codeberg.org/jannis/FitoTrack), Copyright (C) 2026 Jannis Scheibe | GPL-3.0 | Its logo, beside what was imported from it. | `public/apps/fitotrack.webp`, `src/components/ui/icon/AppLogo.tsx` |
+| openGym | AGPL-3.0 | Text size and motion (its lib/display-prefs.js), how pages move, the swipe from the edge (its lib/edge-swipe-back.js), and the idea and the limits of a row that is swiped (its use-swipe-row.js). | `src/page/app/look/display.ts`, `src/page/gestures/pages/PageLayers.ts`, `src/page/gestures/pages/backSwipe.ts`, `src/page/gestures/rows/rowSwipe.ts` |
+| [PGlite](https://pglite.dev) | Apache-2.0 | The layout of the list of the database's files on the phone (its fs/opfs-ahp.ts). | `src/entrypoints/worker/databaseList.ts` |
 
 The app is built on open-source packages (Next.js, React, Drizzle, PGlite, MapLibre GL JS, Capacitor and others),
 each under its own licence; the full list is in `package.json` and `mobile/package.json`, and each

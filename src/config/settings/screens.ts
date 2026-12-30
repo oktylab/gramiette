@@ -1,12 +1,11 @@
 import { z } from 'zod'
 import { ACCENT_IDS, DEFAULT_ACCENT } from '@/config/accent'
-import { type Overview, overviewToKeep } from '@/config/overviewLayout'
 import { listOf } from './checks'
 import { own, type Specs } from './define'
+import { type Overview, overviewToKeep } from './overview'
 
 export const SCREENS = {
   accent: { kind: 'choice', options: ACCENT_IDS, default: DEFAULT_ACCENT },
-  /** off for who tracks food and feels better without that number */
   showCalories: { kind: 'toggle', default: true },
   overview: own<Overview | null>({
     default: null,

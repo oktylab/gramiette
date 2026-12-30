@@ -13,7 +13,6 @@ describe('unitWord', () => {
     ['1 extra large egg', '1 très gros œuf'],
     ['1 cup, sliced', '1 tasse, en tranches'],
     ['0.5 reference serving', '0.5 portion de référence'],
-    // no word of its own: the name of a brand stays
     ['1 Barscoop', '1 Barscoop'],
     ['3 wedges', '3 wedges'],
   ])('the portion "%s" is "%s" in French', (english, french) => {

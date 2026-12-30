@@ -3,8 +3,6 @@ import { phoneStorage } from './phoneStorage'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Several values that belong together, as JSON under one key. The schema fills in what is missing, so the first value is
-// what it makes of an empty object.
 export class StoredValue<T extends object> {
   private readonly key: string
   private readonly schema: z.ZodType<T>
@@ -20,7 +18,6 @@ export class StoredValue<T extends object> {
     this.last = { text: null, value: this.first }
   }
 
-  // The same text gives the same object: React compares what it gets with `===`.
   readonly get = (): T => {
     const text = phoneStorage.get(this.key)
     if (text !== this.last.text) this.last = { text, value: this.read(text) }

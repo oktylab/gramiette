@@ -1,10 +1,9 @@
 import { describe, expect, it as base } from 'vitest'
-import { itemName } from '@/components/food/item/items'
+import { itemName } from '@/components/food/item/item'
 import { ownItems } from '@/components/food/item/ownItems'
 import { listedFood } from '../../../plugins/builders/listedFoods'
 import { listedRecipe } from '../../../plugins/builders/recipes'
 
-/** `names(query)`: what the search finds among Ragù, Apple pie, Bread by Paul and a starred Milk */
 const it = base.extend('names', () => (query: string): string[] => {
   const own = {
     recipes: [

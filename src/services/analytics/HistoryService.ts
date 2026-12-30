@@ -5,9 +5,7 @@ import type { Profile } from '@/models/profiles'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
 import { GoalRepository } from '@/repositories/energy/GoalRepository'
-import { averagesBy } from '@/rules/analytics/averages'
-import { consistency } from '@/rules/analytics/consistency'
-import { historyDay } from '@/rules/analytics/historyDay'
+import { averagesBy, consistency, historyDay } from '@/rules/analytics/history'
 import { TargetService } from '@/services/energy/TargetService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

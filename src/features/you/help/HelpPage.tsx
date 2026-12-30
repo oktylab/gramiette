@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row, Section } from '@/components/ui'
+import { Item, Row, Section } from '@/components/ui'
 import { APP } from '@/config/app'
 import { useApp } from '@/page/app/useApp'
-import { PRIVACY } from './HelpPage.const'
+
+const PRIVACY = ['where', 'routes', 'account', 'track', 'search', 'photos', 'map'] as const
 
 export function HelpPage(): ReactElement {
   const { t } = useApp()

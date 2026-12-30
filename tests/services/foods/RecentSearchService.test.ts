@@ -3,7 +3,6 @@ import { foods } from '@/contracts/foods'
 import { recentSearches } from '@/contracts/recentSearches'
 import { it as base } from '../../plugins/it'
 
-/** `search(...words)`: the person searches for each of them, one after the other */
 const it = base.extend('search', ({ app }) => async (...all: string[]) => {
   for (const q of all) await app.ask(foods.list, { query: { q, remember: '1' } })
 })

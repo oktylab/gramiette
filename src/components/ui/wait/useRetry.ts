@@ -1,8 +1,8 @@
-import { useState, useSyncExternalStore } from 'react'
-import { answers } from '@/page/api/cache/answers'
+import { createContext, useState, useSyncExternalStore } from 'react'
+import { answers } from '@/page/api/cache/AnswerCache'
 
-// For what waits: answers how to say that it does. From then on it looks again at every answer that comes. React alone
-// would do so only a third of a second after a shape was shown.
+export const InWait = createContext(false)
+
 export function useRetry(): (isWaiting: boolean) => void {
   const [isWaiting, setWaiting] = useState(false)
   useSyncExternalStore(

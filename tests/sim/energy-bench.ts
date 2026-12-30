@@ -1,10 +1,6 @@
-// Is the energy model better with a rule than without it? Simulated people whose real burn is known,
-// lived by rules the model does not know exactly. Slow, so it is not part of the test run:
-//   npx tsx tests/sim/energy-bench.ts [people per situation] [rules | marks | past]
-// It shows the size of an effect in people built this way, never that the effect is real.
 import { DEFAULT_ENERGY_CONFIG, type EnergyConfig } from '@/config/settings/energy'
-import { kcalPerKg } from '@/rules/energy/burn'
-import { type ModelDay, type ModelResult, runModel } from '@/rules/energy/model'
+import { kcalPerKg } from '@/rules/body/composition'
+import { type ModelDay, type ModelResult, runModel } from '@/rules/energy/estimate/model'
 import { random } from '../plugins/builders/people'
 
 type Variants = Record<string, Partial<EnergyConfig>>
@@ -12,8 +8,9 @@ type Variants = Record<string, Partial<EnergyConfig>>
 const N = Number(process.argv[2] ?? 100)
 
 const gauss = (r: () => number): number => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r())
-// The doubt the app itself starts with, as in firstGuess.
+
 const doubt = (guess: number, cfg: EnergyConfig): number => guess * Math.hypot(cfg.guessError, cfg.logHabit)
+
 const mean = (v: number[]): number => v.reduce((a, b) => a + b, 0) / v.length
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -26,24 +23,17 @@ function nth<T>(list: readonly T[], i: number): T {
 
 interface World {
   name: string
-  /** kcal against the first day's burn, on day i */
   plan: (i: number) => number
-  /** share of a change in eating that burn follows: at once (digestion) and over two weeks (saving) */
   follow?: [number, number]
-  /** g of water per kcal of change; people differ around it */
   water?: number
-  /** any other water on day i, kg */
   other?: (i: number) => number
   guessOff?: number
   logged?: number
   weighs?: number
-  /** share of days logged only in part */
   partial?: number
-  /** two true days a week at this many kcal */
   fiveTwo?: number
   step?: { day: number; kcal: number }
   waist?: boolean
-  /** share of the food that never reaches the log, every day */
   under?: number
 }
 
@@ -78,10 +68,8 @@ function person(w: World, seed: number, length = 120): Simulated {
     const eat = five ? five + 80 * gauss(r) : base + w.plan(i) + 250 * gauss(r)
     const over = eat - base
     const b = base + drift - 18 * (80 - kg) + atOnce * over + saved + (w.step && i >= w.step.day ? w.step.kcal : 0)
-    // what the log can show: a log that misses food makes the burn read lower by the same amount
     burn.push(b - (w.under ?? 0) * (five ?? base + w.plan(i)))
     tissue.push(kg)
-    // day-to-day and week-scale water, 0.42 % of weight each (Khosla 1964)
     fast = 0.5 * fast + Math.sqrt(1 - 0.25) * gauss(r)
     slow = 0.9 * slow + Math.sqrt(1 - 0.81) * gauss(r)
     const d: ModelDay = { date: String(i) }
@@ -185,7 +173,6 @@ function compare(variants: Variants, worlds: World[], at = [14, 28, 45, 75, 119]
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A mark or a flag on the days, with and without it: is the model better for having been told?
 function marks(): void {
   const cfg = { ...DEFAULT_ENERGY_CONFIG, smoothPast: false }
   const errors = (w: World, at: number[], mark: (d: ModelDay, i: number, all: ModelDay[]) => ModelDay): number =>
@@ -229,7 +216,6 @@ function marks(): void {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The curve in the past: as it was known that day, against seen again with what came after.
 function past(): void {
   console.log('\nchart, days 14 to 105 of 120: tissue kg, burn kcal | as known then, seen again')
   const say = (name: string, { tissue, burn }: Record<'tissue' | 'burn', number[]>): void =>
@@ -267,6 +253,9 @@ function fixed(numbers: number[], digits: number): string {
 }
 
 const what = process.argv[3] ?? 'rules'
+
 if (what === 'rules') compare(VARIANTS, WORLDS)
+
 if (what === 'marks') marks()
+
 if (what === 'past') past()

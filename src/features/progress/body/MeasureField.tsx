@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
 import { NumberField } from '@/components/ui'
 import type { MeasureKind } from '@/domain/body'
-import type { Measurements } from '@/features/progress/data/useMeasurements'
 import { useApp } from '@/page/app/useApp'
+import type { Measurements } from './useMeasurements'
 
 export interface MeasureFieldProps {
   kind: MeasureKind
@@ -11,7 +11,6 @@ export interface MeasureFieldProps {
   onChange: (value: number | null) => void
 }
 
-// One place of the body, with what was measured there last time in grey.
 export function MeasureField({ kind, measured, value, onChange }: MeasureFieldProps): ReactElement {
   const { t, fmt } = useApp()
   const last = measured.latest(kind)

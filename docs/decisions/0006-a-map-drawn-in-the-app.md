@@ -18,5 +18,5 @@ Ready-made pictures of a map come in colours that are not ours, cannot show hous
 does not want to be used by apps. A native map view would be a second kind of screen under a web page. The other services
 that serve vector tiles want a key, which an app with open source cannot keep.
 
-What is given up: the services see which part of the map is asked for (`docs/privacy.md`), and neither promises to be there
+What is given up: the services see which part of the map is asked for (`PRIVACY.md`), and neither promises to be there
 for ever. Their addresses stand in one place, `src/config/map.ts`, and a route never depends on them.

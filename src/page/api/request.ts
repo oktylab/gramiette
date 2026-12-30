@@ -1,15 +1,9 @@
 import { z } from 'zod'
-import { Listeners } from '@/page/Listeners'
+import { type EndpointSpec, pathTo, type Sent } from '@/core/endpoint'
+import { Listeners } from '@/core/Listeners'
 import { ApiError } from './ApiError'
 import { engine } from './engine'
 
-interface Asked {
-  method?: string
-  body?: unknown
-  signal?: AbortSignal
-}
-
-// Some old answers give the reason as `status`.
 const Refusal = z.object({
   error: z
     .object({ code: z.string().optional(), message: z.string().optional(), details: z.unknown().optional() })
@@ -18,7 +12,25 @@ const Refusal = z.object({
   status: z.string().optional().catch(undefined),
 })
 
-// Told after every change that was saved: the reminders and the widget are made from the diary.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export async function ask<E extends EndpointSpec>(
+  endpoint: E,
+  sent: Sent<E>,
+  signal?: AbortSignal,
+): Promise<z.output<E['answer']>> {
+  const { body }: { body?: unknown } = sent
+  const answer = await request(pathTo(endpoint, sent), { method: endpoint.method, body, signal })
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- the tests check each answer against its contract
+  return answer as z.output<E['answer']>
+}
+
+interface Asked {
+  method?: string
+  body?: unknown
+  signal?: AbortSignal
+}
+
 export const writes = new Listeners()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

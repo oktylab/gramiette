@@ -1,12 +1,11 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Header, SearchField, Waits } from '@/components/ui'
+import { FoundSettings } from '@/features/you/settings/FoundSettings'
+import { PlanField } from '@/features/you/settings/PlanField'
+import { SettingGroups } from '@/features/you/settings/SettingGroups'
 import { useApp } from '@/page/app/useApp'
-import { FoundSettings } from './search/FoundSettings'
-import { PlanField } from './PlanField'
-import { SettingGroups } from './SettingGroups'
 
-// Every setting's page with its value now, and a search through all of them.
 export function YouScreen(): ReactElement {
   const { t, user } = useApp()
   const [query, setQuery] = useState('')

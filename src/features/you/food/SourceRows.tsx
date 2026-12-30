@@ -4,7 +4,6 @@ import { SourceRow } from './SourceRow'
 import type { FoodSources } from './useFoodSources'
 
 interface SourceRowsProps extends FoodSources {
-  /** the tables of one country, or those of the whole world */
   ofCountry: boolean
 }
 

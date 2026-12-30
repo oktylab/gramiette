@@ -1,5 +1,5 @@
 'use client'
-import { useMeasurements } from '@/features/progress/data/useMeasurements'
+import { useMeasurements } from '@/features/progress/body/useMeasurements'
 import { useApp } from '@/page/app/useApp'
 
 export function WaistValue(): string | null {

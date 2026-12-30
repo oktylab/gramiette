@@ -32,10 +32,8 @@ import kotlin.jvm.functions.Function1;
 import kotlinx.coroutines.BuildersKt;
 import org.json.JSONObject;
 
-/** What the app keeps in Health Connect, and the weights it finds there. Every method waits for the answer. */
 @RequiresApi(Build.VERSION_CODES.P)
 final class HealthStore {
-
     private static final int PAGE = 1000;
 
     private final Context context;
@@ -55,7 +53,6 @@ final class HealthStore {
         HealthDay day = new HealthDay(date);
         List<Record> records = day.records(values);
         await((done) -> client.insertRecords(records, done));
-        // the water may be from a time when the day still had some
         if (records.stream().noneMatch(HydrationRecord.class::isInstance)) delete(HydrationRecord.class, day.waterId());
         return new JSObject();
     }
@@ -67,7 +64,6 @@ final class HealthStore {
         return new JSObject();
     }
 
-    /** Health Connect itself goes back 30 days at most, counted from the permission. */
     JSObject readingsSince(String date) throws InterruptedException {
         Instant start = new HealthDay(date).start();
         if (!may(HealthPlugin.READ_WEIGHT)) throw new SecurityException("not allowed");
@@ -95,7 +91,6 @@ final class HealthStore {
         } while (page != null && !page.isEmpty());
     }
 
-    /** With the time on the clock where the scale stood; the phone's own zone when the scale did not say. */
     private JSObject reading(Instant time, ZoneOffset offset, Metadata from, double value) {
         ZoneId zone = offset == null ? ZoneId.systemDefault() : offset;
         String app = from.getDataOrigin().getPackageName();
@@ -121,7 +116,6 @@ final class HealthStore {
         ));
     }
 
-    /** The library is made for Kotlin, where such a call hands its answer to a continuation. */
     @SuppressWarnings("unchecked")
     private static <T> T await(Function1<Continuation<T>, Object> question) throws InterruptedException {
         return (T) BuildersKt.runBlocking(

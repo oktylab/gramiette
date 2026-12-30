@@ -2,12 +2,15 @@ import type { ReactElement } from 'react'
 import { Mark } from '@/components/shell/Mark'
 import { Segmented } from '@/components/ui'
 import { APP } from '@/config/app'
+import type { FoodIcon } from '@/domain/foodIcons'
 import { LOCALES } from '@/i18n'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useApp } from '@/page/app/useApp'
-import { FOODS, MARK_PX } from './WelcomeStep.const'
 
-// What the app is, in one line and one picture. The language is that of the phone, and can be another.
+const MARK_PX = 92
+
+const FOODS: FoodIcon[] = ['avocado', 'berry', 'croissant', 'fish', 'carrot', 'egg', 'cheese', 'grape']
+
 export function WelcomeStep(): ReactElement {
   const { t, user } = useApp()
   const changePrefs = usePrefs()

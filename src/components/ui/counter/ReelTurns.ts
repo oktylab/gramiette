@@ -1,15 +1,19 @@
 import { clamp } from '@/domain/numbers'
-import { reducedMotion } from '@/page/app/look/LessMotion'
-import { FRAME_MS, MOST_BEHIND, SETTLED, TURN_MS } from './ReelTurns.const'
+import { reducedMotion } from '@/page/app/look/reducedMotion'
+
+const TURN_MS = 65
+
+const FRAME_MS = 50
+
+const SETTLED = 0.004
+
+const MOST_BEHIND = 5
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One wheel of a counter. Each new sign is put on it as the next one, below when the number grows and above when it falls,
-// and the wheel runs after the last of them: one step is a short roll, and a quick finger spins it.
 export class ReelTurns {
   private sign: string
   private value: number
-  // what stands where on the wheel, from where it is to where it goes
   private readonly signs = new Map<number, string>()
   private goal = 0
   private at = 0
@@ -71,7 +75,6 @@ export class ReelTurns {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Never more than two are seen, the one that goes and the one that comes.
   private draw(box: HTMLElement): void {
     const upper = Math.floor(this.at)
     for (const [i, face] of [...box.children].entries()) {

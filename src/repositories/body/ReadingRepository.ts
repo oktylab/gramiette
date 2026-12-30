@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, lte, min, type SQL, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, lte, min, sql, type SQL } from 'drizzle-orm'
 import { Repository } from '@/core/Repository'
 import type { BodyKind } from '@/domain/body'
 import { type BodyReading, bodyReadings, type NewBodyReading, type ReadingOf } from '@/models/bodyReadings'
@@ -11,7 +11,6 @@ export class ReadingRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // By day. Without days, all there are.
   async list<K extends BodyKind>(
     userId: string,
     kinds: readonly K[],
@@ -52,7 +51,6 @@ export class ReadingRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A typed value stays. The answer counts the days that are new or different.
   async putFromScale(readings: NewBodyReading[]): Promise<number> {
     if (!readings.length) return 0
     const { id, source, value, sourceApp } = bodyReadings
@@ -68,7 +66,6 @@ export class ReadingRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Null when it is not there.
   remove(userId: string, id: string): Promise<BodyReading | null> {
     return this.one(
       this.db

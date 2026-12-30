@@ -1,10 +1,9 @@
 import { beforeEach, describe, expect, it as base, vi } from 'vitest'
-import type { Look, Part } from '@/page/wait/look'
 import { LookMemory } from '@/page/wait/LookMemory'
+import type { Look, Part } from '@/page/wait/shapes'
 import { stubLocalStorage } from '../../plugins/stubs/localStorage'
 import { network } from '../../plugins/stubs/network'
 
-/** `part`: a card; `shipped`: how it is drawn with samples; `look`: how it was on this phone; `kept`: what the phone stores */
 const it = base
   .extend('shipped', (): Part => ({ tag: 'section', className: 'card', style: '', html: '<b></b>' }))
   .extend('part', ({ shipped }): Part => ({ ...shipped, height: 120 }))

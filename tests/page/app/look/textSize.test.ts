@@ -3,7 +3,6 @@ import { TEXT_ORDER, textScaleFor } from '@/page/app/look/textSize'
 import { stubPage } from '../../../plugins/stubs/page'
 import { css } from '../../../plugins/stylesheet'
 
-/** `onIphone(applePx)`: the scale where the person picked no size, on an iPhone that writes text in so many px */
 const it = base.extend(
   'onIphone',
   () =>

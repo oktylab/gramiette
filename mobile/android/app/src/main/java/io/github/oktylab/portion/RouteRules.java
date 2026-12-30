@@ -2,9 +2,7 @@ package io.github.oktylab.portion;
 
 import com.getcapacitor.JSObject;
 
-/** The numbers a way is read by, as the page hands them over (src/config/activity.ts, src/config/smooth.ts). */
 final class RouteRules {
-
     final double worstAccuracy;
     final double settles;
     final double settledWithin;
@@ -33,7 +31,6 @@ final class RouteRules {
     final double walksSpread;
     final double change;
 
-    /** Where a number is asked for by its name. */
     interface Numbers {
         double get(String name);
     }

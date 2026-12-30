@@ -1,10 +1,10 @@
-import { useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react'
+import { useDeferredValue, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import type { Activity } from '@/contracts/activities'
-import type { GoingWay } from '@/features/activity/going/GoingWay'
-import type { Again } from '@/features/activity/map/way/WayDrawing'
-import { type Run, runOf } from './runOf'
-import { NOT_PLAYING } from './useReplay.const'
-import { useEndsWithPage } from './useEndsWithPage'
+import type { GoingWay } from '@/features/activity/card/drawnLive'
+import type { Again } from '@/map/mapView'
+import { openThings } from '@/page/gestures/pages/openThings'
+import type { Playing } from './Playing'
+import { NOT_PLAYING, type Run, runOf } from './runOf'
 
 export interface Replay extends GoingWay, Pick<Run, 'playing' | 'track' | 'parts'> {
   second: number
@@ -12,19 +12,36 @@ export interface Replay extends GoingWay, Pick<Run, 'playing' | 'track' | 'parts
   again: Again
 }
 
-export interface Replayed {
-  /** null while nobody replays it */
+interface Replayed {
   replay: Replay | null
   start: () => void
   close: () => void
 }
 
-// A way that is over, gone again as it was.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useEndsWithPage(playing: Playing | null, end: (none: null) => void): void {
+  useEffect(() => {
+    if (!playing) return
+    const rest = (): void => {
+      if (document.hidden) playing.pause()
+    }
+    document.addEventListener('visibilitychange', rest)
+    const done = openThings.add(() => end(null))
+    return () => {
+      document.removeEventListener('visibilitychange', rest)
+      playing.pause()
+      done()
+    }
+  }, [playing, end])
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function useReplay(item: Activity): Replayed {
   const [run, setRun] = useState<Run | null>(null)
   const { subscribe, now } = run?.playing ?? NOT_PLAYING
   const played = useSyncExternalStore(subscribe, now, NOT_PLAYING.now)
-  // a finger on the scale is faster than the line can be read
   const seen = useDeferredValue(played)
   const then = useMemo(() => run && seen && run.live.at(seen.second), [run, seen])
   const [here, leaps] = [then?.here, seen?.leaps ?? 0]

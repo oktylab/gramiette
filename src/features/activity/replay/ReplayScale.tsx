@@ -2,27 +2,32 @@ import { type KeyboardEvent, type PointerEvent, type ReactElement, useMemo } fro
 import { useBox } from '@/components/charts'
 import { LIVE } from '@/config/activity'
 import { clamp } from '@/domain/numbers'
-import { inkAlong } from '@/features/activity/map/line/levelInks'
-import { useWayInk } from '@/features/activity/map/way/ink/useWayInk'
-import { barsOver } from '@/features/activity/route/barsOver'
+import { barsOver } from '@/features/activity/graph/wayBars'
+import { useWayInk } from '@/features/activity/line/useWayInk'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
 import { useAlong } from '@/page/gestures/useAlong'
-import { metresAlong } from '@/rules/activity/distance'
+import { metresAlong } from '@/rules/activity/line/line'
+import { inkAlong } from '@/rules/map/ink'
 import type { Playing } from './Playing'
 import type { Run } from './runOf'
-import { APART, BAR, HIGH, INSET, KEY_S } from './ReplayScale.const'
+
+const HIGH = 26
+
+const BAR = 3
+
+const APART = 6
+
+const INSET = 16
+
+const KEY_S = 10
 
 interface ReplayScaleProps {
-  /** all of it */
   way: Pick<Run, 'track' | 'parts'>
   playing: Playing
   second: number
 }
 
-// The whole way by its time: a high bar was fast, a dot stood still, and a hole is where the phone
-// was not sure or said nothing. What was gone has the ink it has on the map. A finger
-// puts it to any moment.
 export function ReplayScale({ way, playing, second }: ReplayScaleProps): ReactElement {
   const { t } = useApp()
   const ink = useWayInk()
@@ -64,7 +69,6 @@ export function ReplayScale({ way, playing, second }: ReplayScaleProps): ReactEl
         <svg width={width} height={HIGH} aria-hidden="true">
           {bars.map(({ is, kmh, share }, i) => {
             const high = Math.max(BAR, (kmh / most) * HIGH)
-            // the phone said nothing, or paused
             if (is === 'none' || is === 'unsure') return null
             const color = is === 'still' ? ink.stop : inkAlong(ink, share)
             return (

@@ -1,5 +1,6 @@
-import type { DayInfo, DayInput, ListedDay } from '@/contracts/days'
+import type { DayInput, ListedDay } from '@/contracts/days'
 import { Service } from '@/core/Service'
+import type { DayInfo } from '@/domain/dayInfo'
 import { DayRepository } from '@/repositories/days/DayRepository'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

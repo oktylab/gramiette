@@ -1,11 +1,10 @@
 import { type ReactElement, useEffect, useEffectEvent, useState } from 'react'
 import { Empty, Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { haptic } from '@/page/native/haptics'
-import { scanCancelled, scanNative } from '@/page/native/nativeScan'
+import { haptic } from '@/page/native/device'
+import { scanCancelled, scanNative } from '@/page/native/sensors'
 import type { ScannerProps } from './BarcodeScanner'
 
-// Opens the scanner of the Android app by itself, and again when `rearm` changes.
 export function NativeScanner({
   onDetected,
   paused,
@@ -40,7 +39,6 @@ export function NativeScanner({
   const scanAgain = useEffectEvent(() => {
     if (!paused) void scan()
   })
-  // In a turn of its own, because an effect must not draw.
   useEffect(() => queueMicrotask(scanAgain), [rearm])
 
   const button = (

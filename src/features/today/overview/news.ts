@@ -1,11 +1,10 @@
 import type { T } from '@/i18n'
-import type { useBackupProblem } from '@/page/native/files/autoBackup'
+import type { useBackupProblem } from '@/page/native/files/useBackupProblem'
 
 export interface News {
   id: string
   icon: string
   text: string
-  /** where it is answered */
   href: string
 }
 
@@ -16,7 +15,6 @@ export interface Facts {
   hasTarget: boolean
 }
 
-// The first is the one that is shown; a closed one makes room for the next.
 export function newsOf({ today, backup, isCheckInDue, hasTarget }: Facts, t: T): News[] {
   const news: News[] = []
   if (backup) {

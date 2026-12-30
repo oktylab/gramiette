@@ -7,6 +7,7 @@ interface Slug {
 }
 
 export const dynamicParams = false
+
 export const generateStaticParams = (): Slug[] => WIKI_SLUGS.map((slug) => ({ slug }))
 
 export default async function Page({ params }: { params: Promise<Slug> }): Promise<ReactNode> {

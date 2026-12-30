@@ -1,20 +1,17 @@
 import { type ReactElement, useState } from 'react'
 import { Section } from '@/components/ui'
-import type { WikiRef } from '@/contracts/wiki'
-import { useApp } from '@/page/app/useApp'
-import { ArticleBlock } from './ArticleBlock'
-import { citedKeys } from './blocks'
-import { parseBlocks } from './parseBlocks'
 import { SourceRow } from '@/components/wiki/SourceRow'
 import { SourceSheet } from '@/components/wiki/SourceSheet'
+import type { WikiRef } from '@/components/wiki/wikiFile'
+import { useApp } from '@/page/app/useApp'
+import { ArticleBlock } from './ArticleBlock'
+import { citedKeys, parseBlocks } from './parseBlocks'
 
 interface ArticleProps {
-  /** Markdown */
   body: string
   refs: Record<string, WikiRef>
 }
 
-// A wiki page with its studies under it.
 export function Article({ body, refs }: ArticleProps): ReactElement {
   const { t } = useApp()
   const [open, setOpen] = useState<WikiRef | null>(null)

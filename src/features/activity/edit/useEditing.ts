@@ -1,42 +1,47 @@
 import { useMemo, useState } from 'react'
-import type { Stretch } from '@/features/activity/map/way/lines/wayLines'
-import type { WayTouch } from '@/features/activity/map/mapView'
-import type { Bendable } from '@/features/activity/map/way/points/Handles'
-import type { Corrections } from '@/features/activity/parts/useCorrections'
-import type { SavedWay } from '@/features/activity/parts/useParts'
-import type { Place } from '@/rules/activity/distance'
-import { lineOf, placeAt } from './line/lineOf'
-import type { Pull } from './tiles/pullEnd'
-import { ownOf } from './tiles/addedOn'
-import { type TileChanges, tileChanges } from './tileChanges'
-import { bordersOf, firstOf, type Tile, tileAt, tilesOf } from './tiles/tilesOf'
-import { useDots } from './line/useDots'
+import type { Correction } from '@/domain/activity'
+import type { Pull } from '@/features/activity/tiles/said'
+import { bendableOf, lineOf, placeAt, putDots, shapedBy } from '@/features/activity/tiles/shape'
+import { type Editing, tileChanges } from '@/features/activity/tiles/tileChanges'
+import { bordersOf, firstOf, ownOf, type Tile, tileAt, tilesOf } from '@/features/activity/tiles/tiles'
+import type { Corrections, SavedWay } from '@/features/activity/way/useSavedWay'
+import type { Bendable, WayTouch } from '@/map/mapView'
+import type { Place } from '@/rules/activity/line/line'
+import { NOTHING } from './look'
 import { useSteps } from './useSteps'
-import { NOTHING } from './useSteps.const'
 
-export interface Editing extends TileChanges {
-  isOpen: boolean
+interface Chosen {
   tiles: Tile[]
   tile: Tile | null
-  /** what is in full ink on the map */
-  marked: Stretch | null
-  /** where the end that is held would be */
-  edge: Place | null
-  /** where the map goes */
-  focus: Place[] | null
-  bendable: Bendable | null
-  touch: WayTouch
-  open: () => void
-  close: () => void
-  choose: (tile: Tile) => void
-  /** an end of the tile is held over a place */
-  hold: (pull: Pull | null) => void
-  /** null while there is nothing to take back */
-  undo: (() => void) | null
+  corrections: Correction[]
+  made: number[]
 }
 
-// The way as a row of tiles, one of them chosen: said to be something else, made longer or shorter, or shaped by its dots on the
-// map. Each is there at once, and can be taken back.
+interface Dots {
+  bendable: Bendable | null
+  shape: (...shaped: Parameters<WayTouch['shaped']>) => ReturnType<typeof shapedBy>
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useDots(way: SavedWay | null, { tiles, tile, corrections, made }: Chosen): Dots {
+  const put = useMemo(() => (way ? putDots(way.fixes, corrections) : []), [way, corrections])
+  const bendable = useMemo(
+    () => way && tile && bendableOf(way, tiles, tile, [...put, ...made]),
+    [way, tiles, tile, put, made],
+  )
+  return {
+    bendable,
+    shape: (shaped) => {
+      const { did, dot } = shaped
+      const to = did === 'added' && tile?.is === 'guess' && way ? placeAt(way, dot.id) : null
+      return shapedBy(to ? { did: 'moved', dot, to } : shaped, { made, put })
+    },
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function useEditing(way: SavedWay | null, corrections: Corrections): Editing {
   const [isOpen, setOpen] = useState(false)
   const [held, setHeld] = useState<Pull | null>(null)
@@ -49,7 +54,6 @@ export function useEditing(way: SavedWay | null, corrections: Corrections): Edit
   function choose(next: Tile): void {
     mark({ from: next.from, to: next.to })
     const places = way ? lineOf(way, next).map(({ place }) => place) : []
-    // somebody who stood is one dot, which is seen from far too
     setFocus(next.is === 'stop' ? places.slice(0, 1) : places)
   }
   function open(): void {

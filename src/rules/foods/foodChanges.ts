@@ -1,24 +1,24 @@
 import type { NormalizedFood } from '@/domain/food'
 import { NUTRIENT_CODES, type NutrientCode } from '@/domain/nutrients'
 
-export interface FoodChange {
+const ROUNDING = 1e-6
+
+interface FoodChange {
   code: NutrientCode
   before: number | null
   after: number | null
 }
-export interface FoodChanges {
-  /** units: the values are now stated per another unit, so before and after do not compare */
+
+interface FoodChanges {
   status: 'same' | 'changed' | 'units'
   changes: FoodChange[]
 }
-type Stated = Pick<NormalizedFood, 'nutrients' | 'basisUnit'>
 
-const ROUNDING = 1e-6
+type Stated = Pick<NormalizedFood, 'nutrients' | 'basisUnit'>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function foodChanges(food: Stated, now: Stated): FoodChanges {
-  // saving keeps the values it has when the new record lost its energy
   if (food.nutrients.energy !== undefined && now.nutrients.energy === undefined) return { status: 'same', changes: [] }
   const changes = NUTRIENT_CODES.flatMap((code) => {
     const [before, after] = [food.nutrients[code] ?? null, now.nutrients[code] ?? null]

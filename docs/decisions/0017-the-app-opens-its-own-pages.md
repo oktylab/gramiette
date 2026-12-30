@@ -21,7 +21,5 @@ The map is made once and kept for some minutes after its page was left. While no
 The router of Next treats each change of page as something that can wait, and asks for a file before it opens one. With a
 map loading, on a processor slowed down four times, another tab came after 1.5 to 4 seconds. There is no setting for it.
 
-## What it costs
-
-A page has two lines, its folder and its entry in the table. A test holds them together. The map keeps its memory a little
+What it costs: a page has two lines, its folder and its entry in the table. A test holds them together. The map keeps its memory a little
 longer.

@@ -50,7 +50,6 @@ export const LICENSES = {
     id: 'OGDL-Taiwan-1.0',
     name: 'Open Government Data License 1.0',
     url: 'https://data.gov.tw/license',
-    // the notice the licence prescribes: agency, year, dataset and version, the statement and the link
     attribution:
       '衛生福利部食品藥物管理署 2026 食品營養成分資料集 (2026-10-05). 此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。 政府資料開放授權條款：https://data.gov.tw/license',
   },

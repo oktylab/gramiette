@@ -3,7 +3,6 @@ import { foods, type OwnFoodInput } from '@/contracts/foods'
 import { record } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 
-/** `egg`: a food of the catalogue with all that the form does not show; `sent`: what the form sends of it */
 const it = base
   .extend('egg', async ({ app }) => {
     const id = await app.stored(
@@ -35,7 +34,6 @@ const it = base
     nutrients: { energy: 143, protein: 12.6, vitamin_d: 2 },
     nutrientFlags: { vitamin_d: 'estimated' },
     density: 1.03,
-    // the usual one first
     servings: [
       { id: 'p2', label: '1 medium', quantity: 44, unit: 'g' },
       { id: 'p1', label: '1 large', quantity: 50, unit: 'g' },

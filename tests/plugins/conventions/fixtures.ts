@@ -1,15 +1,22 @@
 import path from 'node:path'
 import ts from 'typescript'
 import { placeOf } from './names'
-import { nodesOf, parse, exists, imports, lineOf, list } from './tree'
+import { exists, imports, lineOf, list, nodesOf, parse } from './tree'
+
+export const guide = 'docs/guides/tests.md'
+
+export const rules = [
+  'Data only: a fixture checks nothing',
+  'Once: no fixture stands twice',
+  'Place: a fixture stands beside the tests that use it, and in tests/plugins/it/ once several subjects do',
+]
 
 const ONE_SUBJECT = 'tests/**/*.it.ts'
+
 const SEVERAL = 'tests/plugins/it/*.ts'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What tests ask for by name stands once, as near to them as it can: in the file, in Name.it.ts beside the files of Name,
-// or in plugins/it/ when tests of several subjects need it. It prepares and asks; what is expected is said in the test.
 export function problems(root: string): string[] {
   const tests = list(root, 'tests/**/*.test.ts')
   const all = [...tests, ...list(root, ONE_SUBJECT, SEVERAL)].flatMap((file) => fixturesIn(parse(root, file), file))
@@ -30,7 +37,6 @@ interface Fixture {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `.extend('name', …)`, with a function. A value, as a date, may stand in two files.
 function fixturesIn(source: ts.SourceFile, file: string): Fixture[] {
   return nodesOf(source).flatMap((node) => {
     if (!ts.isCallExpression(node) || !ts.isPropertyAccessExpression(node.expression)) return []
@@ -76,7 +82,6 @@ function misplaced(root: string, tests: string[]): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `src/…/draft` for draft.test.ts and draft.again.test.ts; a name with a dot of its own is a subject of its own.
 function subjectOf(root: string, test: string): string {
   const whole = test.replace(/^tests\//, 'src/').replace(/\.test\.ts$/, '')
   return path.extname(whole) && ['.ts', '.tsx'].some((end) => exists(root, whole + end)) ? whole : placeOf(test)

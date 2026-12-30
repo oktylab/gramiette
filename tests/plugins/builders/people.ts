@@ -1,11 +1,7 @@
-// Simulated people for the energy model: they eat, burn and hold water by known rules, so the
-// model's answer can be compared with the truth. The rules are deliberately not the model's own:
-// the energy in a kg, the fatness and the drift differ from what it assumes.
-import type { ModelDay } from '@/rules/energy/model'
+import type { ModelDay } from '@/rules/energy/estimate/model'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// mulberry32: the same person for the same seed.
 export function random(seed: number): () => number {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0
@@ -22,17 +18,13 @@ export interface Life {
   kg?: number
   fatKg?: number
   burn?: number
-  /** eats this much under (+) or over (-) the burn at the start */
   deficit?: number
-  /** kg of water on day i */
   water?: (day: number) => number
-  /** chance that a day is logged, and that the scale is used */
   logs?: number
   weighs?: number
   waist?: boolean
 }
 
-// A day as the model is told it, and what it cannot know.
 export type LivedDay = ModelDay & { trueBurn: number; trueKg: number }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

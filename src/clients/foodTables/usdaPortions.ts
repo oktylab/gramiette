@@ -4,6 +4,7 @@ import type { Serving } from '@/domain/food'
 import { VOLUME_UNITS } from '@/domain/units'
 
 const LONGEST_LABEL = 80
+
 const USUAL = /^1 (cup|medium|slice|piece)\b/i
 
 export const Portion = z.object({
@@ -15,6 +16,7 @@ export const Portion = z.object({
   gramWeight: z.number(),
   measureUnit: z.object({ name: z.string().nullish() }).optional(),
 })
+
 type Portion = z.infer<typeof Portion>
 
 const ML_BY_NAME = new Map(
@@ -34,11 +36,8 @@ const ML_BY_NAME = new Map(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The first one is the usual one when the USDA says how much people have who did not say.
 export function servingsFrom(portions: Portion[]): { servings: Serving[]; defaultServingId: string | null } {
-  // the survey's word for it: the portion of that weight is meant
   const usual = portions.findLast(isUnsaid)?.gramWeight
-  // "guideline amount per fl oz of beverage" is the milk in a coffee, not a glass of it
   const servings = portions
     .filter((portion) => portion.gramWeight > 0 && !isUnsaid(portion) && !isGuideline(portion))
     .map((portion, i) => ({
@@ -52,7 +51,6 @@ export function servingsFrom(portions: Portion[]): { servings: Serving[]; defaul
   return { servings, defaultServingId: first?.id ?? null }
 }
 
-// The survey puts a code in the modifier ("60710") and the words in the description ("1 large"): a code is no label.
 const modifierOf = ({ modifier }: Portion): string => (/^\d+$/.test(modifier.trim()) ? '' : modifier)
 
 const isUnsaid = (portion: Portion): boolean =>
@@ -74,14 +72,11 @@ function labelOf(portion: Portion): string {
 function unitOf({ measureUnit }: Portion): string {
   const name = measureUnit?.name ?? ''
   if (name === 'undetermined') return ''
-  // the FDA's "reference amount customarily consumed"
   return name === 'RACC' ? 'reference serving' : name
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// g per ml from a measured portion ("1 cup = 244 g"): the USDA weighs them, so it is from data, not assumed. Each set
-// writes the unit in another place: Foundation Foods in the unit, SR Legacy in the modifier, the survey as "1 cup".
 export function densityOf(portions: Portion[]): number | null {
   const densities = portions.flatMap((portion) => {
     const ml = mlOf(portion)
@@ -93,7 +88,6 @@ export function densityOf(portions: Portion[]): number | null {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Null for a portion that is no volume, "cup, chopped" among them: chopped, a food takes more room than it has.
 function mlOf(portion: Portion): number | null {
   const [, count, words = ''] = /^(\d+) ([a-z ]+)$/.exec(portion.portionDescription.toLowerCase()) ?? []
   const unit = unitOf(portion).toLowerCase()

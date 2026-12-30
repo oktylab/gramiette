@@ -3,7 +3,6 @@ import { Icon } from '@/components/ui/icon/Icon'
 import { RowText } from './RowText'
 
 interface CheckRowProps {
-  /** a flag or an icon in front */
   sign?: ReactNode
   title: ReactNode
   subtitle?: ReactNode
@@ -12,7 +11,6 @@ interface CheckRowProps {
   onChoose: () => void
 }
 
-// One of several rows to choose from.
 export function CheckRow({ sign, title, subtitle, value, isChosen, onChoose }: CheckRowProps): ReactElement {
   return (
     <button type="button" className="lrow tap" aria-pressed={isChosen} onClick={onChoose}>

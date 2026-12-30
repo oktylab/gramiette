@@ -4,7 +4,6 @@ import { readings } from '@/contracts/readings'
 import { addDays } from '@/domain/days'
 import { it as base } from '../../plugins/it'
 
-/** `today`: the day it is, on the clock too; `save(body)`: the goal that runs after it */
 const it = base
   .extend('today', () => {
     vi.setSystemTime('2027-02-10')
@@ -107,7 +106,6 @@ describe('save', () => {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 describe('save, a pace of the person', () => {
-  /** `query`: a day in December; `losing`: a goal with a pace of the app; `save(more)`: the goal with this changed */
   const it = base
     .extend('query', { date: '2026-12-07' })
     .extend('losing', { kind: 'lose', pctPerWeek: -0.5, targetKg: 70 } as const)

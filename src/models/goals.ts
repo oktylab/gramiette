@@ -4,7 +4,6 @@ import { GOAL_KINDS, PACE_CHOICES } from '@/domain/goals'
 import { added, day, oneOf, rowId } from './columns'
 import { personId } from './personId'
 
-// Each phase of the person. The one without an end is now.
 export const goals = pgTable(
   'goals',
   {
@@ -16,22 +15,17 @@ export const goals = pgTable(
     startKg: real('start_kg'),
     targetKg: real('target_kg'),
 
-    /** what was tapped; the first databases did not keep it */
     pace: text('pace', { enum: PACE_CHOICES }),
-    /** % of the weight, with a minus when it goes down */
     pctPerWeek: real('pct_per_week').default(0).notNull(),
-    // typed by the person: a weight a week, perhaps to be somewhere on a day, or else an energy
     kgPerWeek: real('kg_per_week'),
     reachOn: day('reach_on'),
     kcalPerDay: integer('kcal_per_day'),
-    /** slower close to the goal weight */
     taper: boolean('taper').default(true).notNull(),
 
     ...added(),
   },
   ({ userId, kind, pace, startedOn, endedOn, targetKg, pctPerWeek, kgPerWeek, reachOn, kcalPerDay }) => [
     index('goals_user_idx').on(userId, startedOn),
-    // one goal at a time
     uniqueIndex('goals_open_uq')
       .on(userId)
       .where(sql`${endedOn} is null`),
@@ -50,4 +44,5 @@ export const goals = pgTable(
 )
 
 export type Goal = typeof goals.$inferSelect
+
 export type NewGoal = typeof goals.$inferInsert

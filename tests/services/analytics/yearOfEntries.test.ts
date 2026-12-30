@@ -1,5 +1,4 @@
 import { describe, expect } from 'vitest'
-import { readings } from '@/contracts/readings'
 import { dataFiles, ExportFile } from '@/contracts/dataFiles'
 import { diary } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
@@ -7,15 +6,14 @@ import { energy } from '@/contracts/energy'
 import { habits } from '@/contracts/habits'
 import { history } from '@/contracts/history'
 import { nutrients } from '@/contracts/nutrients'
+import { readings } from '@/contracts/readings'
 import { rings } from '@/contracts/rings'
 import { addDays } from '@/domain/days'
 import { record } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 import { stored } from '../../plugins/person'
 
-/** `year`: its first and last day, after somebody ate and weighed themselves on each of its days */
 const it = base.extend('year', async ({ app }) => {
-  // a first day by hand, and the same on every other, by way of the file for another phone
   const date = '2025-03-01'
   const foods = await stored(
     record({ name: 'Muesli', nutrients: { energy: 390, protein: 11, iron: 4 } }),
@@ -56,12 +54,10 @@ describe('every screen, after a year of entries', () => {
       const start = performance.now()
       await open()
       const took = Math.round(performance.now() - start)
-      // generous, because this runs on slow machines too
       if (took > 2000) tooSlow.push(`${screen}: ${took} ms`)
     }
     expect(tooSlow).toEqual([])
 
-    // four meals of 1.2 x (390 + 110) kcal
     const { days } = await screens.calendar()
     expect(days).toHaveLength(365)
     expect(new Set(days.map(({ values }) => Math.round(values.energy ?? 0)))).toEqual(new Set([2400]))

@@ -4,27 +4,24 @@ import { energyConfig } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { BurnFound } from '@/features/progress'
 import { useApp } from '@/page/app/useApp'
-import { ruledTargets, type TargetBody } from '@/rules/energy/targets'
+import { ruledTargets, type TargetBody } from '@/rules/energy/targets/macroTargets'
 import { eatNow } from './eatNow'
 import { HowTotal } from './HowTotal'
 import { stepFormula } from './stepFormula'
 import { StepRow, type StepRowProps } from './StepRow'
-import { BURN_STEPS, EAT_STEPS, FOOD_STEPS, papersOf, type StepId } from './steps'
-import { stepInfo, stepValue } from './stepWords'
+import { BURN_STEPS, EAT_STEPS, FOOD_STEPS, papersOf, type StepId, stepInfo, stepValue } from './steps'
 
 interface HowSumProps {
   state: ReadyEnergy
   body: TargetBody
 }
 
-// The whole sum, from lying still to grams and water, in the order it is made.
 export function HowSum({ state, body }: HowSumProps): ReactElement {
   const app = useApp()
   const { t, fmt, user } = app
   const { burn, advice, current, proposed, goal } = state
   const cfg = energyConfig(user.settings.energyModel)
   const { kcal, held } = eatNow(state)
-  // what stands for that number, with what the person typed
   const yours = (current?.energy === kcal && current) || proposed
   const ruled = ruledTargets(kcal, body, goal?.kind ?? 'maintain', cfg)
   const { trainingDays } = body

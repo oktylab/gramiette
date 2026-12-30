@@ -4,12 +4,10 @@ import { useApp } from '@/page/app/useApp'
 import { errorText } from '@/page/format/errorText'
 
 export interface Saving {
-  /** for the button: not a second time while the first is on its way */
   saving: boolean
   save: (work: () => Promise<void>) => Promise<void>
 }
 
-// A change with a button: it waits, and what goes wrong is said at the bottom.
 export function useSave(): Saving {
   const { t } = useApp()
   const [saving, setSaving] = useState(false)

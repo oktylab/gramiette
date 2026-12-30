@@ -18,7 +18,6 @@ interface SpanSheetProps extends Limits {
   onClose: () => void
 }
 
-// A first and a last day in one calendar: a tap sets the one that is lit, and lights the other.
 export function SpanSheet({ value, label, min, max, onChange, onClose }: SpanSheetProps): ReactElement {
   const { t, fmt } = useApp()
   const [span, setSpan] = useState(value)

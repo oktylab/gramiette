@@ -9,7 +9,6 @@ describe('FingerSpeed', () => {
   it('is that of its last tenth of a second, not of the whole drag', () => {
     const frameMs = 16
     const finger = new FingerSpeed()
-    // a second at 50 px a second, then a tenth at 1200
     for (let now = 0; now <= 1000; now += frameMs) finger.add(now * 0.05, now)
     for (let now = 1016; now <= 1120; now += frameMs) finger.add(50 + (now - 1000) * 1.2, now)
     expect(finger.read(1112)).toBeGreaterThan(1000)

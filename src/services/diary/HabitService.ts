@@ -7,15 +7,14 @@ import { addDays } from '@/domain/days'
 import type { LastUse } from '@/domain/entries'
 import { HabitRepository } from '@/repositories/diary/HabitRepository'
 import { FoodRepository } from '@/repositories/foods/FoodRepository'
-import { ServingService } from '@/services/foods/ServingService'
-import { withMyServings } from '@/rules/foods/servings'
+import { equivalentAmount } from '@/rules/foods/measure'
+import { withMyServings } from '@/rules/foods/portions'
 import { snapshotOfFood } from '@/rules/foods/snapshot'
-import { equivalentAmount } from '@/rules/nutrients/equivalentAmount'
 import { FoodService } from '@/services/foods/FoodService'
+import { ServingService } from '@/services/foods/ServingService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// How this person logs foods: what last, what most often, in which amounts.
 export class HabitService extends Service {
   private readonly habits = this.scope.use(HabitRepository)
   private readonly foods = this.scope.use(FoodRepository)
@@ -59,7 +58,6 @@ export class HabitService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The most used first, without portions that went since.
   async amounts(userId: string, foodId: string): Promise<UsedAmount[]> {
     const food = await this.foodService.get(userId, foodId)
     const snapshot = withMyServings(snapshotOfFood(food), await this.servings.list(userId, foodId))
@@ -75,7 +73,6 @@ export class HabitService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Without the foods deleted since.
   private async foodsById(userId: string, used: { foodId: string }[]): Promise<Map<string, Food>> {
     const rows = await this.foods.listed(
       userId,

@@ -1,26 +1,32 @@
 import type { ReactElement } from 'react'
+import { FormFoot, Item, leaveField, Row, Section } from '@/components/ui'
 import type { ReadyEnergy } from '@/contracts/energy'
-import { Item } from '@/components/settings/Item'
-import { FormFoot, leaveField, Row, Section } from '@/components/ui'
+import { goals } from '@/contracts/goals'
+import { targets, type TargetsInput } from '@/contracts/targets'
+import type { MacroTargets, OwnTargets } from '@/domain/targets'
+import { DailyNumbers } from '@/features/you/targets/DailyNumbers'
+import { Weekdays } from '@/features/you/week/Weekdays'
+import { ask } from '@/page/api/request'
+import { useChange } from '@/page/api/useChange'
+import { useSave } from '@/page/api/useSave'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useApp } from '@/page/app/useApp'
-import { deficitBlock, isMoving, isTooLightToLose } from '@/rules/energy/goal'
-import type { TargetBody } from '@/rules/energy/targets'
-import { DailyNumbers } from './numbers/DailyNumbers'
-import { GoalFields } from './goal/GoalFields'
-import { GoalPace } from './goal/GoalPace'
-import { paceProblem } from './goal/goalPlan'
-import { usePlanDraft } from './usePlanDraft'
-import { useSavePlan } from './useSavePlan'
-import { Weekdays } from './numbers/Weekdays'
+import { deficitBlock, isMoving, isTooLightToLose } from '@/rules/energy/plan/goal'
+import type { TargetBody } from '@/rules/energy/targets/macroTargets'
+import { type GoalDraft, savedGoal } from './goalDraft'
+import { GoalFields } from './GoalFields'
+import { GoalPace } from './GoalPace'
+import { paceProblem } from './goalPlan'
+import { type PlanDraft, usePlanDraft } from './usePlanDraft'
 
 interface PlanFormProps {
   state: ReadyEnergy
   body: TargetBody
-  /** the numbers of today were typed by the person */
   isTypedRow: boolean
 }
 
-// Nothing changes until the button, but for the weekdays, which save themselves.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function PlanForm({ state, body, isTypedRow }: PlanFormProps): ReactElement {
   const { t } = useApp()
   const draft = usePlanDraft(state, body, isTypedRow)
@@ -64,4 +70,43 @@ export function PlanForm({ state, body, isTypedRow }: PlanFormProps): ReactEleme
       )}
     </>
   )
+}
+
+interface SavePlan {
+  saving: boolean
+  save: (draft: PlanDraft) => Promise<void>
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useSavePlan({ goal: before, current, today }: ReadyEnergy): SavePlan {
+  const { t, user } = useApp()
+  const change = useChange()
+  const savePrefs = usePrefs()
+  const { saving, save } = useSave()
+  const { ownTargets } = user.settings
+
+  async function put(
+    goal: GoalDraft,
+    own: OwnTargets,
+    numbers: MacroTargets | null,
+    source?: TargetsInput['source'],
+  ): Promise<void> {
+    await ask(goals.save, { query: { date: today }, body: goal })
+    await savePrefs({ settings: { ownTargets: own } })
+    if (numbers) await ask(targets.save, { body: { effectiveFrom: today, targets: numbers, source } })
+  }
+
+  return {
+    saving,
+    save: ({ goal, own, numbers, plan }) =>
+      save(async () => {
+        await change({
+          changed: goals,
+          work: () => put(goal.goal, own, numbers, plan.saved && current ? undefined : 'plan'),
+          done: t('you.plan.changed'),
+          undo: before ? () => put(savedGoal({ goal: before }), ownTargets, current) : undefined,
+        })
+      }),
+  }
 }

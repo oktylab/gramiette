@@ -1,6 +1,5 @@
 import { vi } from 'vitest'
 
-// An empty storage of the browser; what the map holds is what the phone holds.
 export function stubLocalStorage(): Map<string, string> {
   const kept = new Map<string, string>()
   vi.stubGlobal('localStorage', {

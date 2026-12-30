@@ -2,11 +2,11 @@ import { describe, expect, vi } from 'vitest'
 import { foods } from '@/contracts/foods'
 import { profile } from '@/contracts/profile'
 import { sources } from '@/contracts/sources'
-import { it } from './CatalogueService.it'
 import { eaten, stored } from '../../plugins/person'
 import { restarted } from '../../plugins/phoneTrouble'
 import { installed, stalled } from '../../plugins/shippedTables'
 import { network } from '../../plugins/stubs/network'
+import { it } from './CatalogueService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -42,7 +42,6 @@ describe('update, when it is cut off', () => {
     const many = Array.from({ length: 250 }, (_, i) => `Food ${i}`)
     stalled('usda', usda(...many))
     void update()
-    // the app is closed once the first foods are there
     await expect.poll(names, { interval: 5 }).not.toEqual([])
     await restarted()
     expect((await names()).length).toBeLessThan(250)

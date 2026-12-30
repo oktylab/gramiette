@@ -1,10 +1,8 @@
 interface StubbedChip {
   gl: WebGL2RenderingContext
-  /** the program it works on is made */
   finish: () => void
 }
 
-// A graphics chip that makes one program and takes its time. `canTell`: it knows the word for being through with it.
 export function stubbedChip({ canTell }: { canTell: boolean }): StubbedChip {
   let isMade = false
   const gl = {

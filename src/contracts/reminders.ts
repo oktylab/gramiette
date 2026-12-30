@@ -8,6 +8,7 @@ export const PlannedReminder = z.object({
   title: z.string(),
   body: z.string(),
 })
+
 export type PlannedReminder = z.infer<typeof PlannedReminder>
 
 export const reminders = {

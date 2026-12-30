@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { Section } from '@/components/ui'
-import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
+import { useApp } from '@/page/app/useApp'
 import { NotAllowed } from './NotAllowed'
 import { ReminderRow } from './ReminderRow'
 import { usePhoneReminders } from './usePhoneReminders'

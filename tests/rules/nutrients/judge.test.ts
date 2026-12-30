@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
-import { judge, type Evidence } from '@/rules/nutrients/judge'
+import { type Evidence, judge } from '@/rules/nutrients/judge'
 
-/** `iron`: its reference, `rule`: when it can be judged; `days(average, more)`: two weeks that say all, but for `more` */
 const it = base
   .extend('iron', { value: 11, ar: 6, ul: 40, limit: false })
   .extend('rule', { minDays: 7, cvWithin: 0.35, assumed: false })
@@ -19,18 +18,14 @@ describe('judge, low, good, high or not enough data', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('low needs the average requirement, not the target', ({ iron, rule, days }) => {
-    // 4 + 1.28 x 0.374 = 4.48, under 6
     expect(judge(iron, rule, days(4))).toBe('low')
-    // 8 of 11 mg is 73 % of the target and proves nothing
     expect(judge(iron, rule, days(8, { coverage: 0.9 }))).toBe('between')
-    // 5.5 is under 6, but the margin (0.66) reaches it
     expect(judge(iron, rule, days(5.5))).toBe('between')
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('a person whose days differ more needs more proof', ({ iron, rule, days }) => {
-    // 5 + 0.60 is under 6; with days that vary by 100 % the margin is 1.28
     expect(judge(iron, rule, days(5))).toBe('low')
     expect(judge(iron, rule, days(5, { cvObserved: 1 }))).toBe('between')
   })

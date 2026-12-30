@@ -1,9 +1,11 @@
 # 0001. The engine is layered like a backend
 
 **Date:** 2026-12-28
-**Status:** Accepted, changed by 0002: who may call whom stands in `tooling/eslint/layers.mjs`
+**Status:** Accepted
 
 ## Decision
+
+The four folders below these layers, and what replaced the schemas and the provider named here, are in 0002.
 
 The code behind the screens has the layers of the owner's own backend, and calls go one way, down this list.
 
@@ -21,7 +23,7 @@ A service provider builds each service and repository once per request. A method
 transaction, and inside it uses only the provider it is given there, so that all of it counts or none. It never waits for
 the network in there: the phone has one connection to its database, and every other question would wait too.
 The screens are a separate side. Each has a feature folder and reaches the engine only through the client.
-Every rule here that a machine can check is a lint rule.
+Every rule here that a machine can check is one.
 
 ## Why
 

@@ -1,16 +1,12 @@
 import type { ReactElement } from 'react'
 import { Icon } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import type { Range, Span } from './range'
-import { spanWords } from './spanWords'
+import { type Range, type Span, spanWords } from './range'
 
 interface RangeButtonProps {
-  /** null while only one day is shown */
   range: Range | null
-  /** the dates of a range that has no name */
   own: Span | null
   day?: string | undefined
-  /** without it the button is only shown: its choices are still being read */
   onOpen?: () => void
 }
 

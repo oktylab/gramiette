@@ -2,7 +2,6 @@ import { describe, expect, it as base } from 'vitest'
 import { ApiError } from '@/page/api/ApiError'
 import { errorText } from '@/page/format/errorText'
 
-/** `key`: a translator that answers the name of the text; `textOf(status, code, locale)`: what a refusal of the engine says */
 const it = base
   .extend(
     'key',
@@ -35,9 +34,9 @@ describe('errorText', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('passes a reason for people on in English only', ({ textOf }) => {
-    expect(textOf(409, 'already_taken', 'en')).toBe('the words of the engine')
-    expect(textOf(409, 'already_taken', 'fr')).toBe('common.error')
-    expect(textOf(409, 'already_taken')).toBe('common.error')
+    expect(textOf(409, 'barcode_exists', 'en')).toBe('the words of the engine')
+    expect(textOf(409, 'barcode_exists', 'fr')).toBe('common.error')
+    expect(textOf(409, 'barcode_exists')).toBe('common.error')
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

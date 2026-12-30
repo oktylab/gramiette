@@ -2,7 +2,6 @@ import type { ReactElement, ReactNode } from 'react'
 
 interface SectionProps {
   title?: ReactNode
-  /** beside the title */
   action?: ReactNode
   children: ReactNode
   className?: string

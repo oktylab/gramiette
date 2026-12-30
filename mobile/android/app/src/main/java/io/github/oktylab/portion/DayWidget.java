@@ -14,13 +14,7 @@ import android.widget.RemoteViews;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/**
- * The home-screen widget: what is left of the day, and two buttons. It draws the last texts the app
- * handed over (WidgetPlugin). Once that day is over it draws the ones for a new, empty day, so it never
- * shows yesterday's numbers as today's.
- */
 public class DayWidget extends AppWidgetProvider {
-
     private static final String STORE = "widget";
     private static final String TEXTS = "texts";
 
@@ -47,7 +41,6 @@ public class DayWidget extends AppWidgetProvider {
         try {
             if (stored != null) texts = new JSONObject(stored);
         } catch (JSONException e) {
-            // unreadable: drawn as if the app had never been opened
         }
         manager.updateAppWidget(ids, draw(context, texts));
         if (texts != null) redrawAt(context, texts.optLong("until"), ids);
@@ -77,14 +70,12 @@ public class DayWidget extends AppWidgetProvider {
 
     private static PendingIntent open(Context context, String path) {
         Intent intent = new Intent(context, MainActivity.class)
-            // the address is what makes the three intents different ones
             .setData(Uri.parse("widget:" + path))
             .putExtra(MainActivity.EXTRA_PATH, path)
             .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    /** The new day is drawn when it begins; a sleeping phone is not woken for it. */
     private static void redrawAt(Context context, long when, int[] ids) {
         if (when <= System.currentTimeMillis()) return;
         AlarmManager alarms = context.getSystemService(AlarmManager.class);

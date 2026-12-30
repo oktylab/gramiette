@@ -4,7 +4,6 @@ import { targets } from '@/contracts/targets'
 import { ateOn } from '../../plugins/builders/nutrientDays'
 import { it as base } from '../../plugins/it'
 
-/** `between(from, to)`: the rings of those days */
 const it = base.extend('between', ({ app }) => async (from: string, to: string): Promise<RingDay[]> => {
   return (await app.ask(rings.list, { query: { from, to } })).days
 })
@@ -36,7 +35,6 @@ describe('list, with targets from the 3rd and others from the 5th', () => {
         partial: [],
         targets: { energy: 1900, protein: 110 },
       },
-      // one of the two does not say its energy, so there was at least this much
       {
         date: '2026-03-05',
         logged: true,
@@ -50,7 +48,6 @@ describe('list, with targets from the 3rd and others from the 5th', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('has the days nobody ate on, also from before a target was set', async ({ between }) => {
-    // nothing was set yet on the 2nd: it is measured by what was set first; sugars have no ring
     const empty = { logged: false, values: {}, targets: { energy: 1900, protein: 110 }, partial: [] }
     expect(await between('2026-03-02', '2026-03-03')).toEqual([
       { date: '2026-03-02', ...empty },
@@ -64,7 +61,6 @@ describe('list, with targets from the 3rd and others from the 5th', () => {
 describe('list', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // two years with a leap day are 731 days
   it.for([
     ['backwards', '2026-03-05', '2026-03-02'],
     ['over two years', '2024-01-01', '2026-01-02'],

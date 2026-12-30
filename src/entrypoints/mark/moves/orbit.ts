@@ -1,17 +1,10 @@
-import { bump, clamp, eased, mix } from '@/entrypoints/mark/curves'
-import { strongAt, turnAt } from '@/entrypoints/mark/dial'
-import { type Line, lineOf } from '@/entrypoints/mark/lineOf'
+import { bump, clamp, eased, type Line, lineOf, MIDDLE, mix, SIDES, strongAt, turnAt } from '@/entrypoints/mark/drawing'
 import { Spring } from '@/entrypoints/mark/Spring'
-import { MIDDLE, SIDES } from '@/entrypoints/mark/mark.const'
 import type { Move, MoveKind } from './Move'
 
-// The circle, and by how much a line leans in it.
 const [OUT, IN, LEAN] = [82, 48, 9]
-// Seconds: when they leave, when they come home, and how long the circle turns.
-const [LEAVE, HOME, TURNS] = [0.05, 1.35, 1.65]
 
-// They let go of the dial, run round in a circle, and find their places again.
-export const orbit: MoveKind = { seconds: 2.6, make }
+const [LEAVE, HOME, TURNS] = [0.05, 1.35, 1.65]
 
 function make(): Move {
   const row = SIDES.map((side) => ({ side, away: new Spring() }))
@@ -46,3 +39,5 @@ function make(): Move {
     lines: () => row.map(({ side, away }) => line(side, away.at)),
   }
 }
+
+export const orbit: MoveKind = { seconds: 2.6, make }

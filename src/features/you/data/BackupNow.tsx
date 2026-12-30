@@ -1,12 +1,16 @@
-import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row, RunningRow } from '@/components/ui'
+import { type ReactElement, useState } from 'react'
+import { Item, Row, RunningRow } from '@/components/ui'
+import { useSave } from '@/page/api/useSave'
+import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { relDay } from '@/page/format/days'
-import { useFileJob } from '@/page/native/files/FileJob'
-import { useBackup } from './useBackup'
+import { localISO, relDay } from '@/page/format/days'
+import { runAutoBackup } from '@/page/native/files/autoBackup'
+import { lastBackup, saveBackup } from '@/page/native/files/saveBackup'
+import { useAutoBackup } from '@/page/native/files/useAutoBackup'
+import { useFileJob } from '@/page/native/files/useFileJob'
 
-// One tap makes one, and the same row says how far it is and when the last was made.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function BackupNow(): ReactElement {
   const { t, fmt } = useApp()
   const { last, backUp } = useBackup()
@@ -25,4 +29,30 @@ export function BackupNow(): ReactElement {
       )}
     </Item>
   )
+}
+
+interface Backup {
+  last: string | null
+  backUp: () => Promise<void>
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useBackup(): Backup {
+  const { t } = useApp()
+  const { lastAt, folder } = useAutoBackup()
+  const { save } = useSave()
+  const [byHand, setByHand] = useState(lastBackup)
+  const byItself = lastAt ? localISO(new Date(lastAt)) : null
+
+  async function backUp(): Promise<void> {
+    if (folder && (await runAutoBackup(true))) return toast(t('you.backup.done'))
+    await saveBackup(localISO())
+    setByHand(lastBackup())
+  }
+
+  return {
+    last: byItself && (!byHand || byItself > byHand) ? byItself : byHand,
+    backUp: () => save(backUp),
+  }
 }

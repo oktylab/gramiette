@@ -10,10 +10,6 @@ import { eaten } from '../../plugins/person'
 import { network } from '../../plugins/stubs/network'
 import { tooLate } from '../../plugins/stubs/tooLate'
 
-/**
- * `nutella`: the product as it was recorded; `id`: the food made of it, on the phone; `offSays(change, values)`: Open Food
- * Facts answers with the product, changed as told; `check()`: what is new about it; `nutrients()`: what the phone has
- */
 const it = base
   .extend('nutella', () => recordedProduct('off-3017620422003.json'))
   .extend('id', ({ app, nutella }) => app.stored(offFood({ ...nutella, code: '3017620422003' })))

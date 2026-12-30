@@ -1,7 +1,6 @@
 import type { Columns } from './columns'
 import { packedTable } from './packedTable'
 
-// carbohydrate without fibre, as on European labels; vitamin A in RAE
 const COLUMNS: Columns = {
   energy: ['kcal', 'ENERCC'],
   protein: ['g', 'PROT625'],
@@ -62,10 +61,8 @@ export const readBls = packedTable({
     meat: ['U', 'V'],
     coldcuts: ['W'],
     dishes: ['X', 'Y'],
-    // sauces, puddings, icings, acids and powders
     none: ['R'],
   },
-  // The first letter of its codes is the group; E holds eggs as well as pasta.
   groupOf: ({ id, en }) => {
     const isEgg = /\begg (?!pasta|noodle)/i.test(en) && !/pasta|dumpling|noodle|spaetzle/i.test(en)
     return id.startsWith('E') && isEgg ? 'M' : id[0]

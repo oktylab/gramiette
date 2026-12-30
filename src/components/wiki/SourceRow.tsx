@@ -1,10 +1,9 @@
 import type { ReactElement } from 'react'
 import { Row } from '@/components/ui'
-import type { WikiRef } from '@/contracts/wiki'
+import type { WikiRef } from './wikiFile'
 
 interface SourceRowProps {
   source: WikiRef
-  /** its number on the page that cites it */
   number?: number
   onOpen: (source: WikiRef) => void
 }

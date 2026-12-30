@@ -6,17 +6,14 @@ import type { NewDiaryEntry } from '@/models/diaryEntries'
 import type { Profile } from '@/models/profiles'
 import { EntryRepository } from '@/repositories/diary/EntryRepository'
 import { RecipeRepository } from '@/repositories/recipes/RecipeRepository'
-import { entryNumbers } from '@/rules/meals/entryNumbers'
-import { assertSlot } from '@/rules/meals/mealSlot'
-import { recipeShare } from '@/rules/meals/recipeShare'
-import { unpackedAmount } from '@/rules/meals/unpackedAmount'
+import { entryNumbers } from '@/rules/meals/dayTotals'
+import { assertSlot } from '@/rules/meals/mealTimes'
+import { recipeShare, unpackedAmount } from '@/rules/meals/recipeSums'
 import { RecipeService } from '@/services/recipes/RecipeService'
 import { EntryService } from './EntryService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Between the diary and the recipes: what was eaten becomes a recipe, and a recipe goes into the diary food by food, or
-// becomes its foods afterwards, for a day the dish was a little different.
 export class RecipeEntryService extends Service {
   private readonly entries = this.scope.use(EntryRepository)
   private readonly rows = this.scope.use(RecipeRepository)
@@ -25,7 +22,6 @@ export class RecipeEntryService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The entries it was made from are its parts, so it counts as used on their day.
   saveEaten(userId: string, { name, entryIds }: EatenInput): Promise<Recipe> {
     return this.transaction(async (tx) => {
       const entries = await tx.entries.some(userId, entryIds)
@@ -69,7 +65,6 @@ export class RecipeEntryService extends Service {
       const recipe = await tx.recipes.get(userId, entry.recipeId)
       const share = recipeShare(entry, { servings: recipe.servings, weightG: recipe.nutrition.weightG })
 
-      // they stand where the recipe stood, in its order
       const parts = tx.partsOf(recipe, share)
       await tx.entries.remove(userId, [id])
       await tx.entries.makeRoomAfter(entry, parts.length - 1)
@@ -86,7 +81,6 @@ export class RecipeEntryService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The recipe, or the one it was a part of, may be gone since: the entry is whole without them.
   pack(userId: string, { entryIds, was }: PackInput): Promise<Entry> {
     return this.transaction(async (tx) => {
       const gone = await tx.entries.remove(userId, entryIds)

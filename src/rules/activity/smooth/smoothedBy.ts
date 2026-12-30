@@ -3,41 +3,33 @@ import { type Belief, type Kept, lookedBack, squared, told } from './believing'
 import { Matrix } from './Matrix'
 import type { XY } from './Plane'
 
-// A street at one second: somebody is near it, on one side of its middle.
+const [EAST, NORTH, EASTWARD, NORTHWARD, DRIFT_EAST, DRIFT_NORTH, SIDE] = [0, 1, 2, 3, 4, 5, 6]
+
+const START = { metres: 20, speed: 3 }
+
+const FIXED_M = 0.1
+
+const STANDS_MS = 0.1
+
 export interface Pull {
-  /** the nearest place on its middle, and one metre to the left of it */
   foot: XY
   left: XY
-  /** metres from the middle to where people walk; below 0 on the right */
   beside: number
-  /** metres the map may be off */
   map: number
-  /** from 0 to 1 */
   sureness: number
 }
 
 export interface Moment {
-  /** seconds */
   t: number
   at: XY
-  /** metres the signal may have drifted */
   drift: number
   isStanding: boolean
-  /** the person said that they were exactly here */
   isFixed: boolean
   pull: Pull | null
 }
 
-// The numbers of the state: where somebody is, how fast they go, how far the signal has drifted, each to the east and to the
-// north, and on which side of the street they walk, in shares of the usual distance.
-const [EAST, NORTH, EASTWARD, NORTHWARD, DRIFT_EAST, DRIFT_NORTH, SIDE] = [0, 1, 2, 3, 4, 5, 6]
-const START = { metres: 20, speed: 3 }
-const FIXED_M = 0.1
-const STANDS_MS = 0.1
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A Kalman filter over the seconds and back again.
 export function smoothedBy(moments: Moment[]): XY[] {
   const kept: Kept[] = []
   for (const [i, moment] of moments.entries()) kept.push(nextOf(kept[i - 1]?.known, moment, moments[i - 1]))
@@ -65,7 +57,6 @@ function nextOf(before: Belief | undefined, moment: Moment, last: Moment | undef
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Without a signal for long, nothing is known of how somebody went on: only that they were at both ends.
 function movedOver(seconds: number): Matrix {
   const isLost = seconds > SMOOTH.lostAfter
   const [speed, drift, side] = [
@@ -101,7 +92,6 @@ function addDoubt(doubt: Matrix, { seconds, drift, speed }: { seconds: number; d
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// All that one second tells, one number after the other.
 function seen(expected: Belief, moment: Moment): Belief {
   let now = expected
   const tell = (weights: Partial<Record<number, number>>, value: number, metres: number): void => {

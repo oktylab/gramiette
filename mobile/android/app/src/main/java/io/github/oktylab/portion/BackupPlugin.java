@@ -32,32 +32,14 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/**
- * Backups into a folder the person picked once (src/page/native/autoBackup.ts decides when). Android
- * keeps the permission for that one folder; the app sees nothing else.
- *
- *   folder()            { name } of the folder, {} when none is picked; rejects "folder_gone"
- *   pick()              Android's folder picker; { name }, or {} when it was closed
- *   forget()            gives the permission back; the files stay
- *   begin()             a new file, first in the app's own cache
- *   append({ data })    a piece of it, base64
- *   finish({ name })    copies it into the folder, reads it back and compares; { name, bytes }
- *   prune({ keep })     deletes the oldest of the files this app wrote there; { deleted }
- *
- * Only files in the list below are ever deleted: each was made by finish() and is known by its own
- * address, not by its name.
- */
 @CapacitorPlugin(name = "Backup")
 public class BackupPlugin extends Plugin {
-
     private static final int ACCESS = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
     private static final String FOLDER = "folder";
     private static final String WRITTEN = "written";
 
-    // one at a time and in order: begin, append, finish
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
 
-    /** What went wrong, as the page knows it. */
     private static class Failed extends Exception {
         final String code;
 
@@ -108,7 +90,6 @@ public class BackupPlugin extends Plugin {
         return DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree));
     }
 
-    /** The folder's name, or "folder_gone": deleted, on a card that was taken out, or no longer allowed. */
     private String nameOf(Uri tree) throws Failed {
         boolean allowed = false;
         for (UriPermission p : files().getPersistedUriPermissions()) allowed |= p.getUri().equals(tree) && p.isWritePermission();
@@ -154,7 +135,6 @@ public class BackupPlugin extends Plugin {
             String before = prefs().getString(FOLDER, null);
             if (before != null && !before.equals(tree.toString())) release(Uri.parse(before));
             SharedPreferences.Editor e = prefs().edit().putString(FOLDER, tree.toString());
-            // the files in the folder before stay there, and are not this folder's to delete
             if (!tree.toString().equals(before)) e.remove(WRITTEN);
             e.commit();
             call.resolve(new JSObject().put("name", name));
@@ -165,7 +145,6 @@ public class BackupPlugin extends Plugin {
         try {
             files().releasePersistableUriPermission(tree, ACCESS);
         } catch (SecurityException e) {
-            // it was gone already
         }
     }
 
@@ -198,7 +177,6 @@ public class BackupPlugin extends Plugin {
         });
     }
 
-    /** Copies (out may be null) and returns length and checksum of what went through. */
     private static long[] pass(InputStream in, OutputStream out) throws IOException {
         CRC32 sum = new CRC32();
         byte[] b = new byte[1 << 16];
@@ -239,7 +217,6 @@ public class BackupPlugin extends Plugin {
                 call.resolve(new JSObject().put("name", name).put("bytes", sent[0]));
             } finally {
                 draft().delete();
-                // half a backup looks like a whole one in a file list
                 if (!whole) remove(doc);
             }
         });
@@ -257,7 +234,6 @@ public class BackupPlugin extends Plugin {
         prefs().edit().putString(WRITTEN, new JSONArray(list).toString()).commit();
     }
 
-    /** true when the file is not there any more, whoever deleted it. */
     private boolean remove(Uri doc) {
         try {
             return DocumentsContract.deleteDocument(files(), doc);

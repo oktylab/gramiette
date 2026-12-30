@@ -1,6 +1,28 @@
-import { cmToFeet } from './feet'
+import { CM_PER_IN } from '@/domain/units'
 
-// 178 cm, or 5 ft 10.
+export const INCHES = 12
+
+const IN_PER_FT = INCHES
+
+const MOST_INCHES = IN_PER_FT - 1
+
+interface Feet {
+  feet: number
+  inches: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function cmToFeet(cm: number): Feet {
+  const inches = Math.round(cm / CM_PER_IN)
+  return { feet: Math.floor(inches / IN_PER_FT), inches: inches % IN_PER_FT }
+}
+
+export const feetToCm = ({ feet, inches }: Feet): number =>
+  (feet * IN_PER_FT + Math.min(MOST_INCHES, inches)) * CM_PER_IN
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function heightText(cm: number, isImperial: boolean): string {
   if (!isImperial) return `${Math.round(cm)} cm`
   const { feet, inches } = cmToFeet(cm)

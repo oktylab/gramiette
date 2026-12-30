@@ -1,13 +1,18 @@
 import ts from 'typescript'
 import ownWorker from '../../../tooling/ownWorker.json'
-import { importedNames, exists, lineOf, list, nodesOf, parse } from './tree'
+import { exists, importedNames, lineOf, list, nodesOf, parse } from './tree'
 
-// '@/...' or a path. A package of another scope ('@electric-sql/...') is not ours.
+export const guide = 'docs/guides/tests.md'
+
+export const rules = [
+  'Real app: no part of the app is mocked, spied on or replaced',
+  'Reasons: a test with a worker of its own stands with its reason in tooling/ownWorker.json',
+]
+
 const OURS = /^['"](@\/|\.)/
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the vitest rules of ESLint cannot see: what a test replaces, and who gets a worker to itself.
 export function problems(root: string): string[] {
   const gone = Object.keys(ownWorker).filter((file) => !exists(root, file))
   return [

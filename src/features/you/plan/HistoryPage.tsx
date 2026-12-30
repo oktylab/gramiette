@@ -1,12 +1,11 @@
 import type { ReactElement } from 'react'
 import { Empty, Row, Section } from '@/components/ui'
-import { MACRO_CODES } from '@/domain/macros'
+import { MACRO_CODES } from '@/domain/nutrients'
 import type { MacroTargets } from '@/domain/targets'
 import { PastCheckins } from '@/features/progress'
-import { useTargetsToday } from '@/features/you/useTargetsToday'
+import { useTargetsToday } from '@/features/you/targets/useTargetsToday'
 import { useApp } from '@/page/app/useApp'
 
-// Every set of targets and the day it began, the newest first.
 export function HistoryPage(): ReactElement {
   const { t, fmt } = useApp()
   const { history } = useTargetsToday()

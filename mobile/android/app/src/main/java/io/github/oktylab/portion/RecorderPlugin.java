@@ -23,31 +23,14 @@ import java.util.Locale;
 import java.util.TimeZone;
 import org.json.JSONObject;
 
-/**
- * The page's side of the recorder of routes (src/page/recording/PhonePlaces.ts).
- *
- *   allowed()             { allowed }: yes, no or unasked
- *   watch()               answers again and again until unwatch(): { isOff } first, { lat, lon, acc, isOld } and
- *                         { heading }
- *   ask()                 { allowed }, after the person has answered
- *   openSettings()        where a refusal can be taken back
- *   turnOn()              { isOn }: the phone's own page to switch location on, and answers when the person is back
- *   start({ ... })        see RouteRun; also to go on with one that was paused or ended
- *   pause(), resume()
- *   stop()                what was written stays until another route starts
- *   read({ id, known })   { text, isOff, clock? }: the lines after the ones that are known, and the clock
- *                         { seconds, goingSince } while this activity is recorded
- */
 @CapacitorPlugin(
     name = "Recorder",
     permissions = {
         @Permission(alias = "place", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION }),
-        // without it the route is recorded all the same, and the notice is only missing from the list
         @Permission(alias = "notice", strings = { "android.permission.POST_NOTIFICATIONS" })
     }
 )
 public class RecorderPlugin extends Plugin {
-
     private Whereabouts whereabouts;
     private PluginCall watcher;
 
@@ -131,7 +114,6 @@ public class RecorderPlugin extends Plugin {
         watcher = null;
     }
 
-    // Nobody looks at the dot while the app is behind another one or the screen is off.
     @Override
     protected void handleOnPause() {
         if (whereabouts != null) whereabouts.stop();
@@ -177,7 +159,6 @@ public class RecorderPlugin extends Plugin {
     public void read(PluginCall call) {
         String id = call.getString("id", "");
         int known = call.getInt("known", 0);
-        // on the thread that writes
         getBridge().executeOnMainThread(() -> {
             RecorderService running = RecorderService.of(id);
             JSObject answer = new JSObject().put("isOff", !allowed().equals("yes") || !RoutePlaces.isOn(getContext()));
@@ -199,7 +180,6 @@ public class RecorderPlugin extends Plugin {
         return new JSObject().put("seconds", running.seconds()).put("goingSince", at);
     }
 
-    /** java.time is not there on Android 7. */
     private static String isoOf(long at) {
         SimpleDateFormat iso = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.ROOT);
         iso.setTimeZone(TimeZone.getTimeZone("UTC"));
@@ -207,7 +187,6 @@ public class RecorderPlugin extends Plugin {
     }
 
     private String allowed() {
-        // the precise one alone: the other is off by a kilometre or two
         if (getContext().checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) return "yes";
         return getPermissionState("place") == PermissionState.PROMPT ? "unasked" : "no";
     }

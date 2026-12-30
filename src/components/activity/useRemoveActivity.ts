@@ -1,10 +1,9 @@
 import { activities, type ActivityLine } from '@/contracts/activities'
-import { ask } from '@/page/api/ask'
+import { ask } from '@/page/api/request'
 import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
-import { titleOf } from './titleOf'
+import { titleOf } from './activityText'
 
-// Gone at once, and one tap brings all of it back, its way as well. False when it is still there.
 export function useRemoveActivity(): (item: ActivityLine) => Promise<boolean> {
   const { t } = useApp()
   const change = useChange()

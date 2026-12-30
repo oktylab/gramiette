@@ -9,13 +9,10 @@ import { foods } from '@/models/foods'
 export class RichFoodRepository extends Repository {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One per kind of food, so the list is not ten cuts of liver.
   async top(code: NutrientCode, per: SourcePortion): Promise<RichFood[]> {
-    // the numbers of the USDA survey foods, which people report eating by the plate, start with fdc
     const survey = and(eq(foods.source, 'usda'), like(foods.sourceId, 'fdc%'))
     const everyday = await this.ranked(code, per, survey)
     if (everyday.length >= CATALOGUE_SOURCES.fewest) return everyday
-    // a smaller catalogue, without the survey foods, has only plain food groups
     const wholeFoods = and(eq(foods.source, 'usda'), inArray(foods.category, CATALOGUE_SOURCES.groups))
     return this.ranked(code, per, or(survey, wholeFoods))
   }

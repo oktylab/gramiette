@@ -1,25 +1,27 @@
 'use client'
-import { type ReactElement, useRef, useState } from 'react'
+import { type ReactElement, type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import { addDays, DAYS_A_WEEK, daysBetween } from '@/domain/days'
 import { useApp } from '@/page/app/useApp'
-import { SEEN } from './DayLine.const'
-import { useDayLine } from './useDayLine'
+import { DayLine, type Told } from './DayLine'
+import { DAYS_TO_COME, SEEN } from './shownDays'
 import { useEatenOf } from './useEatenOf'
 import { useFirstWeeks } from './useFirstWeeks'
 import { WeekDay } from './WeekDay'
 import { WeekDays } from './WeekDays'
-import { BESIDE, DAYS_BACK, DAYS_TO_COME } from './WeekStrip.const'
+
+const DAYS_BACK = 3650
+
+const BESIDE = [-2, -1, 0, 1, 2]
 
 interface WeekStripProps {
   date: string
   today: string
   onPick: (date: string) => void
-  /** a finger rolls the line, and it is so many days from `date` */
   onRoll: (by: number) => void
 }
 
-// All days as one line. The one in the middle is the one that is shown. It ends with today: the days after it are only
-// seen.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function WeekStrip({ date, today, onPick, onRoll }: WeekStripProps): ReactElement {
   const { fmt } = useApp()
   const box = useRef<HTMLDivElement>(null)
@@ -38,7 +40,6 @@ export function WeekStrip({ date, today, onPick, onRoll }: WeekStripProps): Reac
   })
   const eatenOf = useEatenOf(fmt.weekOf(today))
   useFirstWeeks(fmt.weekOf(date))
-  // around the chosen day too: the line can only roll to days that are drawn
   const near = [middle, weekOfShown].flatMap((week) => BESIDE.map((by) => week + by))
   const weeks = [...new Set(near)].filter((week) => week >= 0 && week * DAYS_A_WEEK < count)
   return (
@@ -54,4 +55,28 @@ export function WeekStrip({ date, today, onPick, onRoll }: WeekStripProps): Reac
       </div>
     </div>
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useDayLine(box: RefObject<HTMLElement | null>, from: string, shown: number, told: Told): void {
+  const latest = useRef(told)
+  const line = useRef<DayLine | null>(null)
+
+  useLayoutEffect(() => {
+    latest.current = told
+    if (line.current) line.current.told = told
+  })
+
+  useLayoutEffect(() => {
+    if (!box.current) return
+    const own = new DayLine(box.current, latest.current)
+    line.current = own
+    return () => {
+      line.current = null
+      own.stop()
+    }
+  }, [box, from])
+
+  useLayoutEffect(() => line.current?.show(shown), [from, shown])
 }

@@ -1,9 +1,11 @@
 # 0010. The map of a place is downloaded, whole and once
 
 **Date:** 2026-12-29
-**Status:** Accepted. Takes the place of the kept tiles in 0006 and 0009.
+**Status:** Accepted
 
 ## Decision
+
+This takes the place of the kept tiles in 0006 and 0009.
 
 From far away the map comes from the network, as before. Closer than that it is drawn only from places a person has
 downloaded: a square of about 27 km around the town or the spot somebody touches, or around the person, with its

@@ -7,16 +7,8 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-/**
- * What a finger feels, and what its Back does (src/page/native/haptics.ts, systemBack.ts).
- *
- * The ticks are the phone's own, tuned by its maker and silent when touch feedback is off in the phone's
- * settings; a vibration made by hand is neither.
- */
 @CapacitorPlugin(name = "Touch")
 public class TouchPlugin extends Plugin {
-
-    /** feel({ kind }): done, failed, on, off, passed, unpassed, step or held */
     @PluginMethod
     public void feel(PluginCall call) {
         int constant = constantFor(call.getString("kind", "done"));
@@ -24,7 +16,6 @@ public class TouchPlugin extends Plugin {
         call.resolve();
     }
 
-    /** back({ inside }): whether Back still has something to do in the app, or belongs to the phone */
     @PluginMethod
     public void back(PluginCall call) {
         boolean inside = Boolean.TRUE.equals(call.getBoolean("inside", true));

@@ -1,18 +1,34 @@
 import type { UserSettings } from '@/config/settings/app'
-import { minutesOf } from '@/rules/days/clock'
-
-type Day = Pick<UserSettings, 'mealSlots' | 'dayStartHour'>
+import { AppError } from '@/core/errors'
+import { minutesOf } from '@/domain/clock'
+import { DRINKS_SLOT } from '@/domain/entries'
 
 const DAY_MIN = 24 * 60
+
 const LATER = [
   ['lunch', '10:00'],
   ['dinner', '15:00'],
   ['snacks', '21:00'],
 ] as const
 
+type Meals = Pick<UserSettings, 'mealSlots'>
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The hours of a usual meal that is not there go to the one at its place in the list.
+export function knownSlot({ mealSlots }: Meals, id: string): boolean {
+  return id === DRINKS_SLOT || mealSlots.some((slot) => slot.id === id)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function assertSlot(meals: Meals, id: string): void {
+  if (!knownSlot(meals, id)) throw new AppError('unknown_meal', `Unknown meal "${id}"`)
+}
+
+type Day = Pick<UserSettings, 'mealSlots' | 'dayStartHour'>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function usualStarts({ mealSlots, dayStartHour }: Day): Record<string, string> {
   const ids = mealSlots.map(({ id }) => id)
   const hours = [['breakfast', `0${dayStartHour}:00`] as const, ...LATER]
@@ -34,7 +50,6 @@ export function mealStarts(day: Day): Record<string, string> {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The meal that started last; before the first one of the day that is the last of the evening before.
 export function mealAt(day: Day, now = new Date()): string {
   const minute = now.getHours() * 60 + now.getMinutes()
   const sinceStart = (time: string): number => (minute - minutesOf(time) + DAY_MIN) % DAY_MIN

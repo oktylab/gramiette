@@ -2,7 +2,7 @@ import { sourcesOn } from '@/config/foodSources'
 import type { FoodPage, FoodQuery } from '@/contracts/foods'
 import { Service } from '@/core/Service'
 import type { FoodFilter, FoundFood, PageOfFoods } from '@/domain/foodSearch'
-import { searchKey } from '@/domain/searchKey'
+import { searchKey } from '@/domain/text'
 import type { Food } from '@/models/foods'
 import type { Profile } from '@/models/profiles'
 import { FoodRepository } from '@/repositories/foods/FoodRepository'
@@ -26,7 +26,6 @@ export class FoodSearchService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async list(user: Profile, query: FoodQuery): Promise<FoodPage> {
     const { q, page, pageSize, sort, source, remember, ...rest } = query
-    // one more than asked for tells whether there is a next page
     const part = { offset: (page - 1) * pageSize, limit: pageSize + 1, byProtein: sort === 'protein' }
     const tables = [...sourcesOn(user.settings.foodSources), 'csv' as const, 'user' as const]
     const filter = { ...rest, only: source, tables }
@@ -47,7 +46,6 @@ export class FoodSearchService extends Service {
     const words = { key, english: english.join(' '), ways: tokens.map(waysToSay), locale }
     const find = async (alike: boolean): Promise<FoundFood[]> =>
       rankFoods(await this.found.matching(userId, filter, words, alike), q, { locale, byProtein })
-    // what only sounds alike takes most of the time and comes after everything else
     const exact = await find(false)
     const best = exact.length >= offset + limit ? exact : await find(true)
     const ids = best.slice(offset, offset + limit).map(({ id }) => id)

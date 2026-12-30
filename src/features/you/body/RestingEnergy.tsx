@@ -6,7 +6,6 @@ import { useWithin } from '@/features/you/setting/useWithin'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useApp } from '@/page/app/useApp'
 
-// Measured in a lab. Stored in kcal, typed in the person's unit.
 export function RestingEnergy(): ReactElement {
   const { t, fmt, user } = useApp()
   const save = usePrefs()

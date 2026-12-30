@@ -1,25 +1,18 @@
 import { describe, expect } from 'vitest'
-import { reminders } from '@/contracts/reminders'
-import { readings } from '@/contracts/readings'
 import { dataFiles, ExportFile } from '@/contracts/dataFiles'
 import { energy } from '@/contracts/energy'
 import { profile } from '@/contracts/profile'
-import { it as base } from '../../plugins/it/profile'
+import { readings } from '@/contracts/readings'
+import { reminders } from '@/contracts/reminders'
 import { TODAY } from '../../plugins/clock'
+import { it as base } from '../../plugins/it/profile'
 
-/**
- * `fromDri`: the settings of who chose the DRI equations; `phoneOf(facts, kg,
- * settings)`: the phone after it took in a file of an older version, of a woman of 40, 165 cm and 60 kg who sits;
- * `writtenAgain()`: after a file of its own, written now; `user()`: who the app then knows; `burn()`: its first guess.
- * The start of the app converts what lies on the phone itself: tests/entrypoints/worker/PhoneDatabase.test.ts
- */
 const it = base
   .extend('fromDri', { energyModel: { startFrom: 'dri2023', resting: 'mifflin' } })
   .extend(
     'phoneOf',
     ({ app, fromDri }) =>
       async (facts: object, kg: number | null = 60, settings: object = fromDri): Promise<void> => {
-        // at rest 600 + 1031.25 - 200 - 161 = 1270 kcal, and by the DRI 584.90 - 7.01 x 40 + 5.72 x 165 + 11.71 x 60 = 1951
         const woman = { sex: 'female', birthYear: 1986, heightCm: 165, everyday: 'sitting', trainingDays: 0 }
         const bodyReadings = kg ? [{ date: TODAY, kind: 'weight', value: kg }] : []
         const file = { format: 'portion-export', version: 2, profile: { ...woman, ...facts, settings }, bodyReadings }
@@ -71,7 +64,7 @@ describe('convert', () => {
     await phoneOf({}, null)
     expect(await user()).toMatchObject({ activityFactor: null, settings: { energyModel: { resting: 'mifflin' } } })
     await app.ask(readings.save, { body: { date: TODAY, kind: 'weight', value: 60 } })
-    expect(await burn()).toBe(1905) // 1270 x 1.5, the level of who sits
+    expect(await burn()).toBe(1905)
     await phoneOf({ birthYear: 2010 })
     expect((await user()).activityFactor).toBeNull()
   })
@@ -102,7 +95,6 @@ describe('convert', () => {
   it('training days become an amount for each weekday, on the phone and in a file', async ({ app, phoneOf, user }) => {
     const settings = { dayTargets: { enabled: true, source: 'weekdays', weekdays: [2, 6], extraKcal: 300 } }
     await phoneOf({ trainingDays: 5 }, 60, settings)
-    // 2 x 300 over 5 days
     const week = { trainingDays: 2, settings: { weekdayKcal: [-120, -120, 300, -120, -120, -120, 300] } }
     expect(await user()).toMatchObject(week)
 

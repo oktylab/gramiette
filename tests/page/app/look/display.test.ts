@@ -1,10 +1,9 @@
 import { describe, expect, it as base } from 'vitest'
-import { applyDisplay, DISPLAY, type Display } from '@/page/app/look/display'
+import { applyDisplay, type Display, DISPLAY } from '@/page/app/look/display'
 import { StoredValue } from '@/page/storage/StoredValue'
 import { stubLocalStorage } from '../../../plugins/stubs/localStorage'
 import { stubPage } from '../../../plugins/stubs/page'
 
-/** `read(stored)`: what the app makes of a stored text */
 const it = base.extend('read', () => (stored: string): Display => {
   stubLocalStorage().set('app-display', stored)
   return new StoredValue('app-display', DISPLAY).get()
@@ -21,7 +20,6 @@ describe('DISPLAY, what this device remembers', () => {
       { text: 'larger', motion: 'less' },
     ],
     [{ motion: 'less' }, { text: 'default', motion: 'less' }],
-    // one part from a version that does not exist yet costs only itself
     [
       { text: 'gigantic', motion: 'less' },
       { text: 'default', motion: 'less' },

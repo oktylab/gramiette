@@ -4,7 +4,6 @@ import { type AnyPgColumn, check, date, timestamp, uuid } from 'drizzle-orm/pg-c
 
 export const rowId = () => uuid('id').primaryKey().defaultRandom()
 
-// A day of the person, YYYY-MM-DD: it has no time zone, so it is no Date.
 export const day = (name: string) => date(name, { mode: 'string' })
 
 export const moment = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' })
@@ -15,6 +14,5 @@ export const added = () => ({ createdAt: momentOfNow('created_at') })
 
 export const changed = () => ({ updatedAt: momentOfNow('updated_at') })
 
-// The database takes no other word, also from a file that somebody changed.
 export const oneOf = (rule: string, column: AnyPgColumn, words: readonly string[]) =>
   check(rule, sql.join([column, sql.raw(` in ('${words.join("', '")}')`)]))

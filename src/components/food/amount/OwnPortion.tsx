@@ -1,0 +1,81 @@
+'use client'
+import { type ReactElement, useState } from 'react'
+import { Row, TextField } from '@/components/ui'
+import { LETTERS } from '@/config/limits'
+import { servings } from '@/contracts/servings'
+import type { NutritionBasis } from '@/domain/food'
+import { tenths } from '@/domain/numbers'
+import { invalidate } from '@/page/api/invalidate'
+import { ask } from '@/page/api/request'
+import { useSave } from '@/page/api/useSave'
+import { useApp } from '@/page/app/useApp'
+import type { Measured } from '@/rules/foods/measure'
+import type { Amount } from '@/rules/nutrients/amounts'
+
+export interface OwnPortionProps {
+  foodId: string | null
+  basis: NutritionBasis
+  unit: string
+  weight: Measured | null
+  onAmount: (amount: Amount) => void
+}
+
+export function OwnPortion({ foodId, basis, unit, weight, onAmount }: OwnPortionProps): ReactElement | null {
+  const { t, fmt } = useApp()
+  const { save } = useSave()
+  const [name, setName] = useState<string | null>(null)
+  const label = name?.trim()
+  const chosen = basis.servings?.find(({ id }) => id.startsWith('u-') && `serving:${id}` === unit)
+
+  function keep(): void {
+    if (!foodId || !weight || !label) return
+    const portion = { foodId, label, quantity: tenths(weight.quantity), unit: weight.unit }
+    void save(async () => {
+      const { serving } = await ask(servings.save, { body: portion })
+      invalidate(servings)
+      setName(null)
+      onAmount({ amount: 1, unit: `serving:${serving.id}` })
+    })
+  }
+  function forget(id: string): void {
+    void save(async () => {
+      await ask(servings.remove, { params: { id } })
+      if (weight) onAmount({ amount: weight.quantity, unit: weight.unit })
+      invalidate(servings)
+    })
+  }
+
+  return (
+    <>
+      {foodId && weight && !chosen && name === null && (
+        <Row
+          title={t('food.savePortion', { amount: fmt.grams(weight.quantity, weight.unit) })}
+          onClick={() => setName('')}
+        />
+      )}
+      {name !== null && (
+        <form
+          className="lrow"
+          onSubmit={(event) => {
+            event.preventDefault()
+            keep()
+          }}
+        >
+          <span className="flex-1">
+            <TextField
+              autoFocus
+              label={t('food.portionName')}
+              maxLength={LETTERS.portion}
+              value={name}
+              onChange={setName}
+            />
+          </span>
+          <button className="btn sm" disabled={!label}>
+            {t('food.save')}
+          </button>
+        </form>
+      )}
+      {chosen && <Row title={t('food.forgetPortion', { name: chosen.label })} onClick={() => forget(chosen.id)} />}
+    </>
+  )
+}

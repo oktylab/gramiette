@@ -5,10 +5,6 @@ import { addDays } from '@/domain/days'
 import { plain } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 
-/**
- * `sunday`; `picture`: the one of the hummus; `bread`, `hummus`: their ids in the catalogue;
- * `eat(date, foodId, amount)`: adds 50 g of it to lunch, or `amount`; `offered(date)`: what lunch is offered then
- */
 const it = base
   .extend('sunday', '2026-05-31')
   .extend('picture', { imageUrl: 'https://images.openfoodfacts.org/hummus.jpg', icon: 'bean' } as const)
@@ -41,7 +37,6 @@ describe('companions', () => {
     expect(await offered(sunday), 'nothing is eaten yet').toEqual([])
 
     await eat(sunday, bread)
-    // 35 g of 300 kcal
     const usual = { foodId: hummus, name: 'Hummus', amount: 35, unit: 'g', energy: 105, with: 'Sourdough' }
     expect(await offered(sunday)).toEqual([{ ...usual, ...picture }])
 

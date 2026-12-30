@@ -1,11 +1,18 @@
 import { type ReactElement, useLayoutEffect, useRef } from 'react'
-import { isSum, readSum } from '@/rules/sum'
-import { stayAboveKeyboard } from '@/components/ui/sheet/stayAboveKeyboard'
-import { focusedSumField, typeInto, workOut } from './sumField'
 import { useDecimalPoint } from '@/components/ui/field/useDecimalPoint'
-import { KEYS } from './SumBar.const'
+import { stayAboveKeyboard } from '@/components/ui/sheet/stayAboveKeyboard'
+import { focusedSumField, typeInto, workOut } from './focusedSumField'
+import { isSum, readSum } from './sum'
 
-// `text`: what stands in the field. The last key shows what it comes to, and puts that in its place.
+const KEYS = [
+  { label: '+', sign: '+' },
+  { label: '−', sign: '-' },
+  { label: '×', sign: '×' },
+  { label: '÷', sign: '/' },
+  { label: '(', sign: '(' },
+  { label: ')', sign: ')' },
+]
+
 export function SumBar({ text }: { text: string }): ReactElement {
   const ref = useRef<HTMLDivElement>(null)
   const point = useDecimalPoint()

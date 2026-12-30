@@ -1,11 +1,9 @@
 import { z } from 'zod'
-import type { FileRoute } from './FileRoute'
+import { type FileRoute, kindNamed } from './fileRoute'
 import { fixesOfPlaces } from './fixesOfPlaces'
-import { kindNamed } from './kindNamed'
 
 const Figure = z.number().nullish()
 
-// One activity of an .ftb file, as far as it is read here. Moments are in ms.
 export const FtbActivity = z.object({
   workout: z.object({
     uuid: z.string().nullish(),
@@ -27,6 +25,7 @@ export const FtbActivity = z.object({
     )
     .nullish(),
 })
+
 type FtbActivity = z.infer<typeof FtbActivity>
 
 export function ftbRoute({ workout, pauses, samples }: FtbActivity): FileRoute {
@@ -39,7 +38,6 @@ export function ftbRoute({ workout, pauses, samples }: FtbActivity): FileRoute {
       lon: longitude,
       h: elevationMSL || elevation || null,
     }))
-  // the other app also stops by itself when somebody is slow, and its distance goes on over that
   const ends = (pauses ?? [])
     .filter(({ userInitiated }) => userInitiated !== false)
     .map(({ endDate }) => endDate)

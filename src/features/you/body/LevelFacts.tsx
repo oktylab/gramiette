@@ -1,10 +1,9 @@
 import type { ReactElement } from 'react'
+import { round10 } from '@/domain/numbers'
 import { useApp } from '@/page/app/useApp'
-import type { ActivityLevel } from '@/rules/energy/activityLevels'
-import { round10 } from '@/rules/energy/propose'
-import { factorText } from '@/components/activity/factorText'
+import type { ActivityLevel } from '@/rules/energy/burn/activityLevels'
+import { factorText } from './factorText'
 
-// "× 1.5  ~2,970 kcal"
 export function LevelFacts({ factor, kcal }: Omit<ActivityLevel, 'everyday'>): ReactElement {
   const { fmt } = useApp()
   return (

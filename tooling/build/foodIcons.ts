@@ -1,7 +1,3 @@
-// Gives every food in src/data/foods the kind of drawing it is shown with (src/domain/foodIcons.ts), after a new version of a
-// table was packed:
-//   npx tsx tooling/build/foodIcons.ts           those that have none
-//   npx tsx tooling/build/foodIcons.ts --again   all of them, which also takes back what was corrected by hand
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { gunzipSync, gzipSync } from 'node:zlib'
@@ -20,7 +16,9 @@ const Named = z.looseObject({
   en: z.string().optional(),
   fr: z.string().optional(),
 })
+
 type Named = z.infer<typeof Named>
+
 const File = z.union([z.array(Named.nullable()), z.object({ FoundationFoods: z.array(Named.nullable()) })])
 
 for (const name of readdirSync(FOLDER).filter((file) => file.endsWith('.json.gz'))) {

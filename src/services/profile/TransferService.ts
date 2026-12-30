@@ -1,49 +1,33 @@
+import type { z } from 'zod'
 import { APP } from '@/config/app'
+import { NO_FACTS } from '@/config/dataFiles'
 import { APP_SETTINGS } from '@/config/settings/app'
 import { ExportFile, FirstExportFile, type Imported, PersonalRows } from '@/contracts/dataFiles'
 import { ProfileInput } from '@/contracts/profile'
-import { type z } from 'zod'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
 import { PERSONAL_KINDS, type Row } from '@/domain/dataFile'
 import type { NewProfile, Profile } from '@/models/profiles'
 import { ProfileRepository } from '@/repositories/profile/ProfileRepository'
 import { TransferRepository } from '@/repositories/profile/TransferRepository'
+import { swapIds } from '@/rules/files/swapIds'
 import { foodIcon } from '@/rules/foods/foodIcon'
-import { fromFirstFile } from '@/rules/firstFile'
 import { hasLoop, usesIn } from '@/rules/meals/recipeTree'
-import { swapIds } from '@/rules/swapIds'
+import { fromFirstFile } from '@/rules/older/firstFile'
 import { OlderActivityService } from '@/services/activity/OlderActivityService'
 import { OlderSettingsService } from './OlderSettingsService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Everything the person put in, as one file that other programs can read, and back in on another phone. That phone has
-// the shared foods under other ids, so the file brings every one its rows point to.
 export class TransferService extends Service {
   private readonly transfer = this.scope.use(TransferRepository)
   private readonly profiles = this.scope.use(ProfileRepository)
   private readonly older = this.scope.use(OlderSettingsService)
   private readonly olderActivities = this.scope.use(OlderActivityService)
 
-  // What the file does not say about the person is not known: what this phone has does not stand in.
-  private readonly noFacts = {
-    displayName: '',
-    sex: null,
-    calcAs: null,
-    birthYear: null,
-    heightCm: null,
-    everyday: null,
-    activityFactor: null,
-    trainingDays: null,
-    measuredRestingKcal: null,
-    lifeStage: 'none',
-  } as const
-
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async export(user: Profile): Promise<ExportFile> {
-    // every kind, still empty
     const rows = PersonalRows.parse({})
     for (const kind of PERSONAL_KINDS) rows[kind] = await this.transfer.rows(kind, user.id)
     const checked = { recipes: true, planDays: true, keptFoods: true, activities: true } as const
@@ -70,11 +54,9 @@ export class TransferService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Replaces what the person has here. All or nothing: a file that does not fit leaves this phone as it was.
   async import(userId: string, input: unknown): Promise<Imported> {
     const file = this.read(input)
     if (hasLoop(usesIn(file.recipes))) throw this.refusal('a recipe in the file contains itself')
-    // only here: an export has to come out whatever is in it
     if (file.recipes.some(({ servings }) => servings <= 0)) throw this.refusal('a recipe in the file has no portions')
     const { profile, ignored } = this.readProfile(file.profile)
 
@@ -102,11 +84,9 @@ export class TransferService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Of either version, in the shape of today.
   private read(input: unknown): ExportFile {
     const first = FirstExportFile.safeParse(input)
     const file = first.success ? this.ofToday(first.data) : this.known(ExportFile.safeParse(input))
-    // a food nobody can look up any more is only its copy
     const foods = new Set(file.foods.map(({ id }) => id))
     const recipes = file.recipes.map((recipe) => ({
       ...recipe,
@@ -136,8 +116,6 @@ export class TransferService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One by one: what another version renamed, dropped or gave other limits is left out and named, instead of the whole
-  // diary being refused.
   private readProfile({ createdAt, settings: stored, ...given }: ExportFile['profile']): {
     profile: Partial<NewProfile>
     ignored: string[]
@@ -151,14 +129,13 @@ export class TransferService extends Service {
     }
     const { values: settings, dropped } = APP_SETTINGS.read(stored)
     return {
-      profile: { ...this.noFacts, ...facts, settings, ...(createdAt && { createdAt }) },
+      profile: { ...NO_FACTS, ...facts, settings, ...(createdAt && { createdAt }) },
       ignored: [...ignored, ...dropped.map((name) => `settings.${name}`)],
     }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Only those this phone does not have. Answers the id here of each it has under another one.
   private async takeFoods(userId: string, foods: ExportFile['foods']): Promise<Map<string, string>> {
     const moved = new Map<string, string>()
     for (const { own, ...food } of foods) {
@@ -186,7 +163,6 @@ export class TransferService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A value or a link the database refuses, which is the file's fault too: Postgres' error classes 22 and 23.
   private isBadRow(error: unknown): boolean {
     const cause = error instanceof Error ? error.cause : null
     return [error, cause].some((one) => one instanceof Error && 'code' in one && /^2[23]/.test(String(one.code)))

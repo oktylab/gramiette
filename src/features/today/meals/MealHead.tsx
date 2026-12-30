@@ -1,10 +1,10 @@
 import type { ReactElement } from 'react'
+import { EatenAmount } from '@/components/nutrients/EatenAmount'
 import { Icon, Menu } from '@/components/ui'
-import { addFood } from '@/page/app/add/addFood'
+import type { Meal, Open } from '@/features/today/day/opened'
+import { addFood } from '@/page/app/addFood'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
-import { EatenAmount } from '@/components/food/plate/EatenAmount'
-import type { Meal, Open } from '@/features/today/opened'
 
 interface MealHeadProps {
   date: string

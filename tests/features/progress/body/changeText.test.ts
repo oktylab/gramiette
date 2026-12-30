@@ -1,12 +1,11 @@
 import { describe, expect, it as base } from 'vitest'
 import { changeText } from '@/features/progress/body/changeText'
-import { tapeUnits } from '@/features/progress/tapeUnits'
-import type { Measurement } from '@/features/progress/data/useMeasurements'
+import { tapeUnits } from '@/features/progress/body/lengths'
+import type { Measurement } from '@/features/progress/body/useMeasurements'
 import { translator } from '@/i18n'
 import { formatOf } from '../../../plugins/builders/formats'
 import { readingOf } from '../../../plugins/builders/readings'
 
-/** `textOf(items, system)`: what is said of these measurements in English */
 const it = base.extend('textOf', () => (items: Measurement[], system: 'metric' | 'imperial' = 'metric'): string => {
   const fmt = formatOf()
   return changeText(items, tapeUnits(system, fmt), translator('en'), { fmt, locale: 'en' })

@@ -1,18 +1,14 @@
-// The foods the app ships with, written into a folder: tsx tooling/build/seed.ts <folder>. The build runs it.
-//  - one bundle for each food table, and the list of their versions: for a table the person switches on, for a backup
-//    that is restored, and for a phone that has an older version
-//  - seed.bundle: a database that is ready to use, with the tables that are on from the start. The
-//    phone unpacks it on its first start.
+import { PGlite } from '@electric-sql/pglite'
+import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm'
 import { execFileSync } from 'node:child_process'
 import { cp, mkdir, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { PGlite } from '@electric-sql/pglite'
-import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm'
-import { type ShippedVersions, tableFile, VERSIONS_FILE } from '../../src/clients/foodTables/shippedTable'
+import { type ShippedVersions, tableFile, VERSIONS_FILE } from '../../src/clients/shipped/bundle'
 import { FOOD_SOURCE_LIST, type FoodTableId } from '../../src/config/foodSources'
-import { Scope, Shared } from '../../src/core/Scope'
+import { Scope } from '../../src/core/Scope'
+import { Shared } from '../../src/core/Shared'
 import type { NormalizedFood } from '../../src/domain/food'
 import { openNodeDb } from '../../src/entrypoints/worker/nodeDb'
 import { FoodTableRepository } from '../../src/repositories/foods/FoodTableRepository'
@@ -27,9 +23,11 @@ interface ShippedTable {
 }
 
 const FOODS_AT_ONCE = 500
+
 const WAL_FILE = /^[0-9A-F]{24}$/
 
 const megabytes = (bytes: number): string => `${(bytes / 1e6).toFixed(2)} MB`
+
 const open = (dataDir: string): PGlite => new PGlite({ dataDir, extensions: { pg_trgm } })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -38,7 +36,6 @@ async function writeTables(folder: string): Promise<ShippedTable[]> {
   const tables: ShippedTable[] = []
   const versions: ShippedVersions = {}
   for (const { id, on: isOn } of FOOD_SOURCE_LIST) {
-    // Open Food Facts is asked food by food, and no table of it is shipped
     if (id === 'off') continue
     const foods = readTable(id)
     const { text, version } = packTable(foods)
@@ -75,18 +72,13 @@ async function fillFoods(scope: Scope, { id, foods, version }: ShippedTable): Pr
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The database at its smallest. Says how many foods are in it.
 async function shrink(dataDir: string): Promise<number> {
   const database = open(dataDir)
-  // whatever belongs to a person belongs to a profile, and nobody's data may be shipped
   if (await rowsIn(database, 'profiles')) throw new Error('there is a person in the database that is shipped')
   const foods = await rowsIn(database, 'foods')
-  // each on its own, because VACUUM refuses to be part of a transaction
   for (const statement of ['VACUUM FULL', 'ANALYZE', 'CHECKPOINT']) await database.query(statement)
   const { rows: names } = await database.query<{ name: string }>('select pg_walfile_name(pg_current_wal_lsn()) as name')
   await database.close()
-  // Postgres keeps old log files for later, 16 MB each. One that was closed well needs only the last, and the others would
-  // be most of what a phone has to unpack.
   const inUse = names.at(0)?.name
   if (!inUse) throw new Error('the database does not say which log file it writes to')
   const wal = path.join(dataDir, 'pg_wal')
@@ -105,7 +97,6 @@ async function rowsIn(database: PGlite, table: string): Promise<number> {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// On a copy, because Postgres makes itself another log file as soon as it is opened.
 async function proveItOpens(dataDir: string, copy: string, foods: number): Promise<void> {
   await cp(dataDir, copy, { recursive: true })
   const database = open(copy)
@@ -116,7 +107,6 @@ async function proveItOpens(dataDir: string, copy: string, foods: number): Promi
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// As PGlite packs one itself, and unpacks it on the phone: a tar in gzip in which every path begins with "/".
 function pack(dataDir: string, file: string): void {
   execFileSync('bash', ['-c', 'tar -P --owner=0 --group=0 --transform "s,^,/," -czf "$0" *', file], {
     cwd: dataDir,
@@ -125,9 +115,13 @@ function pack(dataDir: string, file: string): void {
 }
 
 const [, , given] = process.argv
+
 if (!given) throw new Error('usage: tsx tooling/build/seed.ts <folder>')
+
 const folder = path.resolve(given)
+
 const work = await mkdtemp(path.join(tmpdir(), 'gramiette-seed-'))
+
 try {
   await mkdir(folder, { recursive: true })
   const tables = await writeTables(folder)

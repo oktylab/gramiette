@@ -1,16 +1,14 @@
 import { type ReactElement, useState } from 'react'
-import { Icon, Section, Sheet, PageLink } from '@/components/ui'
+import { Icon, PageLink, Section, Sheet } from '@/components/ui'
 import { SourceRow } from '@/components/wiki/SourceRow'
 import { SourceSheet } from '@/components/wiki/SourceSheet'
 import { useWiki } from '@/components/wiki/useWiki'
-import type { WikiRef } from '@/contracts/wiki'
+import type { WikiRef } from '@/components/wiki/wikiFile'
 import { useApp } from '@/page/app/useApp'
 import { MathsRow } from './MathsRow'
 import type { StepRowProps } from './StepRow'
-import { STEPS } from './steps'
-import { isFood, stepTitle } from './stepWords'
+import { isFood, STEPS, stepTitle } from './steps'
 
-// The formula, whose it is, what may be changed in it, and the studies.
 export function StepSheet({
   id,
   value,

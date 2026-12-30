@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it as base, vi } from 'vitest'
 import { toast, toasts } from '@/page/app/toasts'
 
-/** `action`: a button that does nothing */
 const it = base.extend('action', { label: 'Undo', run: (): void => undefined })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

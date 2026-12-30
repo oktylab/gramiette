@@ -6,7 +6,6 @@ export const library = {
   'library.share': ['Share as text', 'Partager en texte'],
   'library.nothing': ['Nothing found', 'Rien trouvé'],
 
-  // the list
   'library.food.new': ['New food', 'Nouvel aliment'],
   'library.find': ['Search', 'Chercher'],
   'library.empty': ['Nothing here yet', "Rien pour l'instant"],
@@ -15,8 +14,6 @@ export const library = {
   'library.restore': ['Restore', 'Rétablir'],
   'library.restored': ['Restored', 'Rétabli'],
 
-  // a food, a recipe
-  'library.food': ['Food', 'Aliment'],
   'library.recipe': ['Recipe', 'Recette'],
   'library.portions': ['{n} portions', '{n} portions'],
   'library.portions.one': ['{n} portion', '{n} portion'],
@@ -24,14 +21,12 @@ export const library = {
   'library.per': ['Values for', 'Valeurs pour'],
   'library.per.portion': ['Portion', 'Portion'],
   'library.per.whole': ['Whole', 'Tout'],
-  'library.perPortion': ['Per portion', 'Par portion'],
   'library.perPortion.out': ['Per portion: {sums}', 'Par portion : {sums}'],
   'library.noEnergy': ['No calories given', 'Calories non indiquées'],
   'library.addTo': ['Add to a meal', 'Ajouter à un repas'],
   'library.makeFor': ['Portions', 'Portions'],
   'library.keepSize': ['Keep this size', 'Garder cette taille'],
 
-  // writing a recipe
   'library.missing.name': ['Add a name', 'Ajoute un nom'],
   'library.missing.servings': ['Add the portions', 'Ajoute les portions'],
   'library.missing.lines': ['Add an ingredient', 'Ajoute un ingrédient'],
@@ -57,7 +52,6 @@ export const library = {
   'library.onePortion': ['One portion', 'Une portion'],
   'library.addIngredient': ['Add an ingredient', 'Ajouter un ingrédient'],
   'library.amount': ['Amount', 'Quantité'],
-  'library.unit': ['Unit', 'Unité'],
   'library.replace': ['Choose another food', 'Choisir un autre aliment'],
   'library.remove': ['Remove', 'Retirer'],
   'library.notes': ['Note or link', 'Note ou lien'],

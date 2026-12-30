@@ -1,4 +1,3 @@
-// What stands in the list, from top to bottom: the head of a group, or a row in it.
 export interface Block {
   el: HTMLElement
   group: HTMLElement
@@ -9,7 +8,6 @@ export interface Block {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `groups` are the parts of the list that a row can go to; the first child of each is its head.
 export function blocksOf(list: HTMLElement, rows: string): Block[] {
   const base = list.getBoundingClientRect().top
   return [...list.children].flatMap((group) => {
@@ -26,7 +24,6 @@ export function blocksOf(list: HTMLElement, rows: string): Block[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Where a lifted row would land after a block, once it no longer takes a place itself.
 export function landingAfter(blocks: Block[], lifted: number, after: number): number {
   const { top, height } = blocks[after] ?? { top: 0, height: 0 }
   return top + height - (after > lifted ? (blocks[lifted]?.height ?? 0) : 0)
@@ -34,7 +31,6 @@ export function landingAfter(blocks: Block[], lifted: number, after: number): nu
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The block it lands after when it is let go with its upper edge at `top`.
 export function nearestLanding(blocks: Block[], lifted: number, top: number): number {
   let nearest = lifted - 1
   let least = Infinity

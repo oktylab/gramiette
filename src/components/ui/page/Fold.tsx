@@ -6,9 +6,7 @@ import { RowText } from '@/components/ui/row/RowText'
 interface FoldProps {
   title: ReactNode
   value?: ReactNode
-  /** how it stands at first */
   open?: boolean
-  /** a row of a card that is there already */
   isInCard?: boolean
   children: ReactNode
 }
@@ -26,7 +24,6 @@ export function Fold({ title, value = null, open = false, isInCard = false, chil
           <Icon name="chevronDown" />
         </span>
       </button>
-      {/* hidden once it has closed, so nothing in it can be reached or read */}
       <div
         className="grid transition-[grid-template-rows,visibility] duration-(--med) ease-(--ease)"
         style={{ gridTemplateRows: isOpen ? '1fr' : '0fr', visibility: isOpen ? 'visible' : 'hidden' }}

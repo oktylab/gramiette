@@ -5,7 +5,7 @@ import { exportsOf } from './exportsOf.mjs'
 
 const SRC = path.join(ROOT, 'src/data/wiki')
 const LANGS = ['en', 'fr']
-const { WIKI_GROUPS: GROUPS } = await exportsOf('src/contracts/wiki.ts')
+const { WIKI_GROUPS: GROUPS } = await exportsOf('src/components/wiki/wikiFile.ts')
 const cited = (s) =>
   [...s.matchAll(/\[(@[\w-]+(?:\s*[;,]\s*@[\w-]+)*)\]/g)].flatMap((m) =>
     m[1].split(/[;,]/).map((k) => k.trim().slice(1)),
@@ -53,7 +53,6 @@ function readMeta(text) {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// the app says "tu"
 function formalWords(text) {
   const words =
     text

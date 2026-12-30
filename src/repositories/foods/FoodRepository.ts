@@ -1,4 +1,4 @@
-import { and, count, desc, eq, getTableColumns, inArray, notInArray, or, type SQL, sql } from 'drizzle-orm'
+import { and, count, desc, eq, getTableColumns, inArray, notInArray, or, sql, type SQL } from 'drizzle-orm'
 import { FOOD_TABLE_IDS } from '@/config/foodSources'
 import { Repository } from '@/core/Repository'
 import type { FoodSource } from '@/domain/food'
@@ -8,9 +8,7 @@ import { type Food, foods, type NewFood } from '@/models/foods'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class FoodRepository extends Repository {
-  // columns no source tells about
   private readonly ours = ['id', 'source', 'sourceId', 'createdBy', 'archivedAt', 'createdAt']
-  // new with every table, whether it says something new or not
   private readonly stamps = ['importedAt', 'sourceUpdatedAt', 'updatedAt']
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -39,7 +37,6 @@ export class FoodRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The one changed last first.
   allOwn(userId: string): Promise<Food[]> {
     const mine = and(eq(foods.createdBy, userId), listedFood(userId))
     return this.db.select().from(foods).where(mine).orderBy(desc(foods.updatedAt))
@@ -53,7 +50,6 @@ export class FoodRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Those that are here by the numbers of their sources.
   stored(told: Pick<Food, 'source' | 'sourceId'>[]): Promise<Food[]> {
     const numbers = Map.groupBy(told, ({ source }) => source)
     const each = [...numbers].map(([source, those]) =>
@@ -67,7 +63,6 @@ export class FoodRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What a search says of a product is less than its label.
   async wholeOnes(source: FoodSource, sourceIds: string[]): Promise<string[]> {
     const { sourceId, qualityFlags } = foods
     const whole = sql`not (${qualityFlags} ? 'partial')`
@@ -80,7 +75,6 @@ export class FoodRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // For those that were saved before the app kept it, or before anybody had said it.
   async tellCountries(source: FoodSource, sourceId: string, countries: string[]): Promise<void> {
     const untold = and(this.from(source, [sourceId]), eq(foods.countries, []))
     await this.db.update(foods).set({ countries }).where(untold)
@@ -103,7 +97,6 @@ export class FoodRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Products. A food of one's own is drawn as its maker wants it.
   ofNoTable(): Promise<Pick<Food, 'id' | 'name' | 'category' | 'icon'>[]> {
     const { id, source, name, category, icon } = foods
     return this.db
@@ -114,7 +107,6 @@ export class FoodRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The fullest first.
   async categories(tables: FoodSource[]): Promise<{ name: string; count: number }[]> {
     const { source, category } = foods
     const rows = await this.db
@@ -140,7 +132,6 @@ export class FoodRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Answers what it wrote. With `onlyChanged` a food that says the same as before is left alone.
   put(rows: NewFood[], onlyChanged: boolean): Promise<Pick<Food, 'id' | 'source' | 'sourceId'>[]> {
     const { id, source, sourceId } = foods
     const excluded = ({ name }: { name: string }): SQL => sql.raw(`excluded."${name}"`)
@@ -160,7 +151,6 @@ export class FoodRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The person's own first: a copy they filled in wins over the gaps of the catalogue.
   async byBarcode(userId: string, keys: string[]): Promise<Food | null> {
     const theirs = sql`${foods.createdBy} is null`
     const found = this.db

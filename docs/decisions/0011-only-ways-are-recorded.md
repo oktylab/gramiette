@@ -1,9 +1,11 @@
 # 0011. Only ways are recorded
 
 **Date:** 2026-12-30
-**Status:** Accepted. Takes the place of 0005.
+**Status:** Accepted
 
 ## Decision
+
+This takes the place of 0005.
 
 An activity is a way somebody went: one row with its times, its line and what follows from the line. It starts with one tap
 and no question; whether it was a walk, a run or a ride is told from the speed, and can be changed. The gym, counted sets,

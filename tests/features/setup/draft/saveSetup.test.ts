@@ -4,22 +4,18 @@ import { energy, ReadyEnergy } from '@/contracts/energy'
 import { goals } from '@/contracts/goals'
 import { profile } from '@/contracts/profile'
 import { NO_OWN_PACE } from '@/domain/goals'
-import { type Draft, goalOf, resultOf } from '@/features/setup/draft/draft'
-import { wayOf } from '@/features/setup/draft/draftPace'
+import type { Draft } from '@/features/setup/draft/draft'
+import { goalOf, resultOf, wayOf } from '@/features/setup/draft/resultOf'
 import { saveSetup } from '@/features/setup/draft/saveSetup'
-import { savedGoal } from '@/features/you/plan/goal/goalDraft'
-import { planGoal } from '@/features/you/plan/goal/goalPlan'
-import { targetBody } from '@/rules/energy/targetBody'
-import { person, lived } from '../../../plugins/builders/pastWeeks'
+import { savedGoal } from '@/features/you/plan/goalDraft'
+import { planGoal } from '@/features/you/plan/goalPlan'
+import { targetBody } from '@/rules/energy/targets/corrections'
+import { lived, person } from '../../../plugins/builders/pastWeeks'
 import { NEW_USER, setupDraft } from '../../../plugins/builders/setupDrafts'
+import { TODAY } from '../../../plugins/clock'
 import { it as base } from '../../../plugins/it'
 import { pageOnEngine } from '../../../plugins/pageOnEngine'
-import { TODAY } from '../../../plugins/clock'
 
-/**
- * `app`: the engine the page asks, with the sitting man of `person` in it; `answers`: what he says in the setup;
- * `save(draft)`: the setup, saved with a new weight
- */
 const it = base
   .extend('app', async ({ app }) => {
     pageOnEngine()
@@ -45,7 +41,6 @@ describe('saveSetup', () => {
   it('gives a new person the goal weight, and the day the setup had shown', async ({ app, answers, save }) => {
     await save(answers)
     const { current } = await app.ask(goals.list, {})
-    // half a percent of 85 kg, with the two digits of the field
     expect(current).toMatchObject({ kind: 'lose', pace: 'normal', kgPerWeek: -0.42, targetKg: 78 })
     const result = resultOf(answers, NEW_USER)
     const shown = result && wayOf(result, TODAY)
@@ -82,7 +77,6 @@ describe('saveSetup', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // the first guess of 2670 is far off for the first of them, and near for the second
   it.for([1750, 2400])(
     'gives the calories of the plan when only the activity changes and %i were burnt',
     async (burn, { app, answers }) => {
@@ -96,14 +90,12 @@ describe('saveSetup', () => {
       await saveSetup({ draft, hasNewWeight: false, goal: goalOf(draft, TODAY), result })
       const { current, advice } = ReadyEnergy.parse(await app.ask(energy.get, { query: { date: TODAY } }))
       expect(current?.energy).toBe(result?.targets.energy)
-      // to the nearest ten on both sides
       expect(Math.abs(advice.plan.target - (current?.energy ?? 0))).toBeLessThanOrEqual(10)
     },
   )
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // 950 + 1150 - 125 + 5 = 1980 kcal at rest, x 1.3, x 1.5 and x 1.25; training is in the first two only
   it.for([
     ['in bed', { everyday: 'lying', activityFactor: null }, 2574, [2250, 2900]],
     ['sitting', { everyday: 'sitting', activityFactor: null }, 2970, [2600, 3350]],

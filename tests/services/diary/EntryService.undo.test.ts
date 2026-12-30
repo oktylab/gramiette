@@ -4,12 +4,11 @@ import { foods } from '@/contracts/foods'
 import { recipes } from '@/contracts/recipes'
 import type { Sent } from '@/core/endpoint'
 import { record } from '../../plugins/builders/foods'
-import { it as base } from './EntryService.it'
 import { stored } from '../../plugins/person'
+import { it as base } from './EntryService.it'
 
 type What = Pick<Sent<typeof diaryEntries.add>['body'], 'foodId' | 'recipeId' | 'snapshot'>
 
-/** `removedAndBack(entry, what)`: the one that Undo made of it, as the food, the recipe or the loose copy `what` */
 const it = base.extend('removedAndBack', ({ app }) => async (entry: Entry, what: What): Promise<Entry> => {
   await app.ask(diaryEntries.remove, { params: { id: entry.id } })
   const { date, mealSlot, amount, unit, snapshot: kept } = entry
@@ -64,7 +63,6 @@ describe('add, to undo a removal', () => {
     const loose = { name: 'Cod liver oil', source: 'usda', basisUnit: 'ml' as const, nutrients: { energy: 830 } }
     const back = await removedAndBack(spoon, { snapshot: loose })
     expect(back).toMatchObject({ foodId: null, nutrientFlags: spoon.nutrientFlags, snapshot: { density: 0.92 } })
-    // 10 ml
     expect(back.nutrients.energy).toBeCloseTo(83)
   })
 })

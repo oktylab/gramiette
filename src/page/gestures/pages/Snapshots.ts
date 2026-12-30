@@ -1,17 +1,13 @@
+const MOST = 8
+
 interface Snapshot {
   path: string
-  /** null for a tab that was only ever left for another one */
   node: HTMLElement | null
-  /** how far it was scrolled when it was left */
   y: number
 }
 
-const MOST = 8
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Copies of the pages that were left last. The router renders one page at a time, so what a swipe back shows underneath
-// is such a copy.
 export class Snapshots {
   private readonly byPath = new Map<string, Snapshot>()
   private readonly most: number

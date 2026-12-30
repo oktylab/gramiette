@@ -4,10 +4,6 @@ import { plain } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 import { network } from '../../plugins/stubs/network'
 
-/**
- * `code`: a barcode; `syrup`: the id of the product in the catalogue that has it; `typed(more)`: a food as the form sends
- * it; `found(query)`: the names a search lists; `scanned(code)`: the id of the food a scan finds on the phone
- */
 export const it = base
   .extend('code', '9780201379624')
   .extend('syrup', ({ app, code }) =>

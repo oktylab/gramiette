@@ -1,19 +1,62 @@
-import { eachDate } from '@/domain/days'
-import { hundredths, sum } from '@/domain/numbers'
+import { addDays, eachDate } from '@/domain/days'
+import { hundredths, square, sum } from '@/domain/numbers'
 import type { NutrientCode } from '@/domain/nutrients'
-import { amountsOf, amountsOn, type LoggedFood } from './amounts'
-import type { Range } from './finishedDays'
+import { countedDays, type EatenDay, type SaidDay } from '@/rules/days/countedDays'
+import { lowDays } from '@/rules/energy/estimate/lowDays'
+import { type Amounts, amountsOf, amountsOn, type LoggedFood } from './eatenAmounts'
+import { JUDGING } from './referenceData'
 
-export interface NutrientDay {
+const RUN_UP = 14
+
+interface DailyAverage {
+  average: number
+  coverage: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function dailyAverage({ foods, energy }: Amounts, days: number): DailyAverage {
+  const kcal = sum(energy.map((food) => food.kcal))
+  return {
+    average: days ? sum(foods.map(({ value }) => value)) / days : 0,
+    coverage: kcal > 0 ? sum(foods.map((food) => food.kcal)) / kcal : 0,
+  }
+}
+
+export interface Range {
+  from: string
+  to: string
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function withRunUp({ from, to }: Range): Range {
+  return { from: addDays(from, -RUN_UP), to }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function finishedDays(
+  { eaten, said }: { eaten: EatenDay[]; said: SaidDay[] },
+  { from, today }: { from: string; today: string },
+  lowDayShare: number,
+  targetOn: (date: string) => number | undefined,
+): Set<string> {
+  const { counted, unsaid } = countedDays(eaten, said, today)
+  const low = new Set(lowDays(counted, unsaid, lowDayShare, targetOn).map(({ date }) => date))
+  return new Set([...counted.keys()].filter((date) => date >= from && !low.has(date)))
+}
+
+interface NutrientDay {
   date: string
   logged: boolean
   finished: boolean
-  /** null when no food of the day states it: unknown, not zero */
   amount: number | null
-  /** some of the day's food does not state it, so the day is a minimum */
   partial: boolean
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function nutrientDays(
   code: NutrientCode,
   logged: LoggedFood[],
@@ -31,4 +74,15 @@ export function nutrientDays(
       partial: foods.length < energy.length,
     }
   })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function variation({ foods }: Amounts, days: number, average: number): number | null {
+  if (days < JUDGING.steadyDays || average <= 0) return null
+  const valueOn = new Map<string, number>()
+  for (const { date, value } of foods) valueOn.set(date, (valueOn.get(date) ?? 0) + value)
+  const spread = sum([...valueOn.values()].map((value) => square(value - average)))
+  const daysWithout = (days - valueOn.size) * square(average)
+  return Math.sqrt((spread + daysWithout) / (days - 1)) / average
 }

@@ -7,12 +7,9 @@ interface SearchFieldProps {
   value: string
   onChange: (value: string) => void
   placeholder?: string
-  /** a tap on it, not the focus the page gives by itself */
   onOpen?: () => void
   autoFocus?: boolean
-  /** scrolls away with the page instead of staying at the top */
   still?: boolean
-  /** beside the field: Cancel, or the button of the filters */
   end?: ReactNode
   ref?: Ref<HTMLInputElement>
 }

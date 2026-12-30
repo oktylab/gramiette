@@ -1,16 +1,13 @@
-import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row, RunningRow } from '@/components/ui'
-import { usePickFile } from '@/components/ui/field/usePickFile'
+import { type ReactElement, useRef } from 'react'
+import { Item, PickFile, Row, RunningRow } from '@/components/ui'
 import { useSave } from '@/page/api/useSave'
 import { confirm } from '@/page/app/confirm'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { BACKUP_TYPES, restart } from '@/page/native/files/backup'
-import { useFileJob } from '@/page/native/files/FileJob'
+import { BACKUP_TYPES, restart } from '@/page/native/files/saveBackup'
+import { useFileJob } from '@/page/native/files/useFileJob'
 import { isWrongFile, restoreFile } from './restoreFile'
 
-// Everything is as it was in the file, so it asks first.
 export function RestoreRow(): ReactElement {
   const { t } = useApp()
   const { save } = useSave()
@@ -27,7 +24,7 @@ export function RestoreRow(): ReactElement {
     restart()
   }
 
-  const [pick, input] = usePickFile(`${BACKUP_TYPES},.json,application/json`, (file) => void save(() => restore(file)))
+  const input = useRef<HTMLInputElement>(null)
 
   async function askThenPick(): Promise<void> {
     const isSure = await confirm({
@@ -37,12 +34,16 @@ export function RestoreRow(): ReactElement {
       cancel: t('you.cancel'),
       danger: true,
     })
-    if (isSure) pick()
+    if (isSure) input.current?.click()
   }
 
   return (
     <Item id="restore">
-      {input}
+      <PickFile
+        ref={input}
+        accept={`${BACKUP_TYPES},.json,application/json`}
+        onFile={(file) => void save(() => restore(file))}
+      />
       {job?.kind === 'restore' ? (
         <RunningRow title={t('you.backup.restoring')} done={job.done} />
       ) : (

@@ -1,4 +1,3 @@
-/* You and its pages: one readable column, two for the list on a wide screen. */
 .you-page {
   max-width: 620px;
   margin-inline: auto;
@@ -20,14 +19,12 @@
   flex-direction: column;
   gap: var(--gap-sec);
 }
-/* the gap does it: progress.css gives titled sections margins of their own */
 .cols > .col.you-groups > .sect {
   margin-block: 0 !important;
 }
 .cols:has(> .you-groups) {
   row-gap: var(--gap-sec);
 }
-/* the plan, on the coloured ground of the page */
 .you-plan {
   position: relative;
   display: grid;
@@ -57,25 +54,15 @@
   translate: 0 -50%;
   color: var(--on-field-2);
 }
-/* One day, divided among the meals without a gap. Beside it the hours, and on each border a bar to pull it by. */
 .mday {
   --times: calc(2.2rem + 52px);
-  --night: oklch(0.215 0.002 80);
-  --noon: oklch(0.32 0.002 80);
-  --lifted: oklch(0.41 0.002 80);
   position: relative;
   margin-top: 14px;
   transition: transform 0.24s var(--ease);
 }
-:root[data-theme='light'] .mday {
-  --night: oklch(0.905 0.002 80);
-  --noon: oklch(0.965 0.002 80);
-  --lifted: oklch(1 0 0);
-}
 .mday.pulls {
   transition: none;
 }
-/* dark at night and light around noon; two days of it, for a day that begins in the morning */
 .mday-sky {
   position: absolute;
   inset-block: 0;
@@ -100,7 +87,6 @@
 .mday.pulls :is(.mday-m, .mday-e) {
   transition: none;
 }
-/* where one meal ends and the next begins; the day has its own ends */
 .mday-m:not(.first, .lifted)::before {
   position: absolute;
   top: -1px;
@@ -150,7 +136,6 @@
   width: 16px;
   height: 16px;
 }
-/* two lines to hold it by */
 .mday-g {
   flex: none;
   width: 46px;
@@ -173,7 +158,6 @@
   cursor: ns-resize;
   transition: top 0.24s var(--ease);
 }
-/* only the time and the bar are there to be held, not what lies between them */
 .mday-e {
   pointer-events: none;
 }
@@ -216,7 +200,6 @@
   background: var(--label-3);
   box-shadow: 0 0 0 3px var(--bg);
 }
-/* the needle: from the time over the ruler to the meals */
 .mday-e > b {
   position: absolute;
   inset-inline-start: calc(var(--times) - 27px);
@@ -246,7 +229,6 @@
   gap: 12px;
   margin-top: 28px;
 }
-/* the hours beside the meals */
 .mruler > * {
   position: absolute;
   pointer-events: none;
@@ -278,7 +260,6 @@
   margin-top: -10px;
   white-space: nowrap;
 }
-/* now */
 .mruler > b {
   z-index: 2;
   inset-inline-start: calc(var(--times) - 5px);

@@ -1,12 +1,16 @@
 import type { ReactElement } from 'react'
 import { HeightField } from '@/components/body/HeightField'
-import { HeightRuler } from './HeightRuler'
 import { heightText } from '@/components/body/heightText'
+import { ASKED } from '@/config/body'
 import { TypedRow } from '@/features/you/setting/TypedRow'
 import { useWithin } from '@/features/you/setting/useWithin'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useApp } from '@/page/app/useApp'
-import { least, most, USUAL_CM } from './Height.const'
+import { HeightRuler } from './HeightRuler'
+
+const { least, most } = ASKED.heightCm
+
+const USUAL_CM = 170
 
 export function Height(): ReactElement {
   const { t, user } = useApp()

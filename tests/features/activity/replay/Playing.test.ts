@@ -1,7 +1,6 @@
 import { describe, expect, it as base, vi } from 'vitest'
 import { Playing } from '@/features/activity/replay/Playing'
 
-/** `clock(begin, end)`: a clock for so many seconds of a way, in a time the test moves */
 const it = base.extend('clock', () => {
   vi.useFakeTimers({ toFake: ['performance', 'setInterval', 'clearInterval'] })
   return (begin: number, end: number) => new Playing(begin, end)

@@ -1,6 +1,5 @@
 import type { UserSettings } from '@/config/settings/app'
 
-// Another value than the default for each setting: one without a value here does not pass the type check.
 export const OTHER_SETTINGS = {
   mealSlots: [{ id: 'one', name: 'One meal', from: '11:30' }],
   dayStartHour: 4,

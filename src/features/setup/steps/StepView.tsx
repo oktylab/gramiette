@@ -5,7 +5,6 @@ interface StepViewProps {
   children: ReactNode
 }
 
-// A question and its answers: under each other, or side by side on a phone that lies on its side.
 export function StepView({ title, children }: StepViewProps): ReactElement {
   return (
     <div className="su-step">

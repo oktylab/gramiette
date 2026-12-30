@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
 import { ArticleTable } from './ArticleTable'
-import type { Block } from './blocks'
-import type { Citations } from './citations'
+import type { Block, Citations } from './parseBlocks'
 import { Words } from './Words'
 
 export function ArticleBlock({ block, citations }: { block: Block; citations: Citations }): ReactElement {

@@ -5,7 +5,6 @@ interface GapProps {
   children?: ReactNode
 }
 
-// Nothing yet, where the room is kept by what stands around it.
 export function Gap({ onWait, children }: GapProps): ReactElement {
   useLayoutEffect(() => {
     onWait(true)

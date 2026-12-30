@@ -1,17 +1,18 @@
 'use client'
 import { type ReactElement, type ReactNode, useLayoutEffect, useRef } from 'react'
-import { placePill } from './placePill'
+
+const NOWHERE = { offsetLeft: 0, offsetTop: 0, offsetWidth: 0, offsetHeight: 0 }
 
 interface SegmentedProps<T extends string> {
   options: { value: T; label: ReactNode }[]
-  /** null when none of them is chosen */
   value: T | null
   onChange: (value: T) => void
   label?: string
-  /** a tap on the chosen one counts as well */
   canRepeat?: boolean
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function Segmented<T extends string>(props: SegmentedProps<T>): ReactElement {
   const { options, value, onChange, label, canRepeat = false } = props
   const bar = useRef<HTMLDivElement>(null)
@@ -19,7 +20,6 @@ export function Segmented<T extends string>(props: SegmentedProps<T>): ReactElem
     const el = bar.current
     if (!el) return
     placePill(el)
-    // The pill only slides from a place it has been seen in: drawn once where it belongs, then movement goes on.
     void getComputedStyle(el, '::before').width
     el.dataset.placed = ''
     const watch = new ResizeObserver(() => placePill(el))
@@ -47,4 +47,13 @@ export function Segmented<T extends string>(props: SegmentedProps<T>): ReactElem
       })}
     </div>
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function placePill(bar: HTMLElement): void {
+  const chosen = bar.querySelector<HTMLElement>('.on')
+  const { offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h } = chosen ?? NOWHERE
+  for (const [name, px] of Object.entries({ x, y, w, h })) bar.style.setProperty(`--${name}`, `${px}px`)
+  if (chosen && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = x - (bar.clientWidth - w) / 2
 }

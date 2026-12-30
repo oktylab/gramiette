@@ -11,7 +11,6 @@ import { profiles } from '@/models/profiles'
 import { it as base } from '../../plugins/it'
 import { owner } from '../../plugins/person'
 
-/** `db`: the tables of the app, empty but for the person */
 const it = base.extend('db', async ({ app: _app }) => (await openScope()).db)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -20,17 +19,14 @@ describe('migrate, a database with every migration', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('passes by a phone of an early version, which has all these tables from migrations of its own', async () => {
-    // when the last of the eight migrations of an early version was made: a phone of then has a note of it
     const lastOf100 = 1_798_446_590_868
     expect(MIGRATIONS[0]?.when).toBe(lastOf100)
-    // one of its own, made as the seed script makes it: its notes are not rows that go with the next test
     const { db, close } = await openNodeDb()
     const notes = sql`select hash, created_at::text as at from drizzle.__drizzle_migrations`
     await db.execute(
       sql`update drizzle.__drizzle_migrations set hash = 'of 0007_chosen_pace', created_at = ${lastOf100}`,
     )
     const before = (await db.execute(notes)).rows
-    // run again, it would stop at the first table that is there
     await migrate(db, MIGRATIONS.slice(0, 1))
     expect((await db.execute(notes)).rows).toEqual(before)
     await close()

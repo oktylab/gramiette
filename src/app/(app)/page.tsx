@@ -1,3 +1,3 @@
-import { Today } from '@/features/today/Today'
+import { TodayScreen } from '@/features/today/TodayScreen'
 
-export default Today
+export default TodayScreen

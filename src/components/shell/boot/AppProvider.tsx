@@ -1,21 +1,25 @@
 'use client'
-import { type ReactElement, type ReactNode, useEffect, useMemo } from 'react'
-import { translator } from '@/i18n'
-import { engine } from '@/page/api/engine'
-import { applyAccent, applyTheme } from '@/page/app/look/appearance'
-import { bootCover } from '@/page/app/start/bootCover'
-import { AppContext } from '@/page/app/AppContext'
-import { makeFormat } from '@/page/format/format'
+import { type ReactElement, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import { ReminderSync } from '@/components/shell/jobs/ReminderSync'
+import { WidgetSync } from '@/components/shell/jobs/WidgetSync'
+import { profile, type User } from '@/contracts/profile'
+import { translator } from '@/i18n'
+import { ApiError } from '@/page/api/ApiError'
+import { engine } from '@/page/api/engine'
+import { ask } from '@/page/api/request'
+import { applyAccent, applyTheme } from '@/page/app/look/appearance'
+import { bootCover } from '@/page/app/start/boot'
+import { AppContext } from '@/page/app/useApp'
+import { setDayStart } from '@/page/format/days'
+import { makeFormat } from '@/page/format/makeFormat'
+import { looks } from '@/page/wait/LookMemory'
 import { StartFailed } from './StartFailed'
 import { Starting } from './Starting'
-import { useProfile } from './useProfile'
-import { WidgetSync } from '@/components/shell/jobs/WidgetSync'
 
-// With the page, so that the first screen does not wait for one after the other.
 if (typeof window !== 'undefined') engine.start()
 
-// The person, their language and how they read numbers, for every screen.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function AppProvider({ children }: { children: ReactNode }): ReactElement {
   const { user, setUser, failed } = useProfile()
 
@@ -47,4 +51,32 @@ export function AppProvider({ children }: { children: ReactNode }): ReactElement
       {children}
     </AppContext.Provider>
   )
+}
+
+interface Profile {
+  user: User | null
+  setUser: (user: User) => void
+  failed: ApiError | null
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useProfile(): Profile {
+  const [user, setShown] = useState<User | null>(null)
+  const [failed, setFailed] = useState<ApiError | null>(null)
+  const setUser = useCallback((next: User): void => {
+    setDayStart(next.settings.dayStartHour)
+    setShown(next)
+  }, [])
+  useEffect(() => {
+    ask(profile.get, {})
+      .then(async ({ user: found }) => {
+        await looks.load(found.locale)
+        return found
+      })
+      .then(setUser, (error: unknown) =>
+        setFailed(error instanceof ApiError ? error : new ApiError(0, 'unreachable', String(error))),
+      )
+  }, [setUser])
+  return { user, setUser, failed }
 }

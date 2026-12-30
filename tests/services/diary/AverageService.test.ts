@@ -5,11 +5,6 @@ import { targets } from '@/contracts/targets'
 import type { NutrientMap } from '@/domain/nutrients'
 import { it as base } from '../../plugins/it'
 
-/**
- * `today`; `feast`: what a usual breakfast would never be; `averageOf(meal)`: what the app says of it today;
- * `ate(date, nutrients, mealSlot)`: adds that to breakfast, or to `mealSlot`;
- * `threeBreakfasts()`: adds them on three days, and gives their mean
- */
 const it = base
   .extend('today', '2026-03-16')
   .extend('feast', { energy: 9000 })
@@ -24,12 +19,10 @@ const it = base
     await app.ask(diaryEntries.add, { body: { date, mealSlot, custom, amount: 1, unit: 'serving' } })
   })
   .extend('threeBreakfasts', ({ ate }) => async (): Promise<NutrientMap> => {
-    // 410, 510 and 370 kcal, with 15, 20 and 9.4 g of protein; fibre on two of the days and iron on one
     await ate('2026-03-02', { energy: 320, protein: 12 })
     await ate('2026-03-02', { energy: 90, protein: 3, fibre: 4.5 })
     await ate('2026-03-05', { energy: 510, protein: 20 })
     await ate('2026-03-09', { energy: 370, protein: 9.4, fibre: 3, iron: 1.5 })
-    // 1290 / 3, 44.4 / 3, 7.5 / 3 and 1.5 / 3
     return { energy: 430, protein: 14.8, fibre: 2.5, iron: 0.5 }
   })
 
@@ -39,7 +32,6 @@ describe('average', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is a quarter of what an adult needs for the breakfast of somebody new', async ({ averageOf }) => {
-    // the label's reference intakes: 2000 kcal, 50 g of protein, 260 g of carbohydrate, 70 g of fat
     const nutrients = { energy: 500, protein: 12.5, carbohydrate: 65, fat: 17.5 }
     expect(await averageOf('breakfast')).toEqual({
       basis: 'typical',
@@ -58,7 +50,6 @@ describe('average', () => {
   }) => {
     const own = { energy: 1800, protein: 120 }
     await app.ask(targets.save, { body: { effectiveFrom: '2026-01-01', targets: own } })
-    // 30 %
     const nutrients = { energy: 540, protein: 36 }
     expect(await averageOf('lunch')).toEqual({ basis: 'typical', days: 0, share: 0.3, fromTargets: true, nutrients })
   })

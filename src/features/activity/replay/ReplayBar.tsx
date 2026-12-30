@@ -9,7 +9,6 @@ interface ReplayBarProps {
   onClose: () => void
 }
 
-// On the card while a way goes again: where in it we are, how fast it goes, and the way out.
 export function ReplayBar({ replay, onClose }: ReplayBarProps): ReactElement {
   const { t } = useApp()
   const { playing, second, speed } = replay

@@ -32,7 +32,6 @@ describe('get, what it has to know first', () => {
     expect(await state()).toMatchObject({
       ready: true,
       due: false,
-      // 2670 x 0.13
       burn: { kcal: 2670, maintenance: 2670, guess: 2670, doubt: 347 },
       advice: { verdict: 'learning' },
       needs: { loggedDays: 7, weighIns: 3 },
@@ -56,7 +55,6 @@ describe('get, the burn', () => {
     expect(points).toHaveLength(90)
     expect(due).toBe(true)
     expect(forecast.date && forecast.date > TODAY).toBe(true)
-    // fibre and water are the person's own; the limit of saturated fat follows the energy: 10 % of it, 9 kcal a gram
     expect(proposed.energy).not.toBe(2600)
     expect(proposed).toMatchObject({ fibre: 41, water: 2800, saturatedFat: Math.round((proposed.energy ?? 0) / 90) })
   })
@@ -65,7 +63,6 @@ describe('get, the burn', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('follows the formula of the settings', async ({ app }) => {
     await weighed(await person({ settings: { energyModel: { resting: 'harris' } } }), TODAY, 80)
-    // 66.473 + 13.7516 x 80 + 5.0033 x 180 - 6.755 x 30 = 1865 at rest, x 1.5
     expect((await energyToday(app)).burn.kcal).toBe(2798)
   })
 

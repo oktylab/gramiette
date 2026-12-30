@@ -1,19 +1,22 @@
 import layers from '../../../tooling/eslint/layers.json'
 import { imports, list } from './tree'
 
+export const guide = 'docs/guides/tests.md'
+
+export const rules = ['Imports: a test takes only what its kind of test has to do with, SQL included']
+
 type Kind = 'app' | 'function' | 'boundary'
 
 const LAYERS: Record<string, string[]> = layers
-// where the tables themselves are looked at, and not what the app says of them
+
 const TABLES = ['models', 'entrypoints/worker']
+
 const DATABASE = /^node_modules\/(drizzle-orm|@electric-sql)\b/
+
 const BOUNDARY = ['clients', 'models', 'entrypoints/worker', 'page/native', 'tooling']
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Three kinds of test and no fourth, by the folder a test stands in: the app, asked as a screen asks it; one function,
-// called with values; and what lies outside, a service, the phone and its disk, an older version's data, a build script.
-// Each may reach for as much of the code as it needs, and types come from anywhere.
 export function problems(root: string): string[] {
   return list(root, 'tests/**/*.test.ts').flatMap((file) => {
     const kind = kindOf(file)

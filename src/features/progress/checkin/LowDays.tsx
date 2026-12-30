@@ -5,14 +5,17 @@ import type { ReadyEnergy } from '@/contracts/energy'
 import type { DayStatus } from '@/domain/dayInfo'
 import { useApp } from '@/page/app/useApp'
 import { cap } from '@/page/format/cap'
-import { ANSWERS } from './LowDays.const'
+
+const ANSWERS = [
+  { word: 'common.yes', status: 'complete' },
+  { word: 'common.no', status: 'partial' },
+] as const
 
 interface LowDaysProps {
   days: ReadyEnergy['lowDays']
   onMark: (date: string, status: DayStatus) => Promise<unknown>
 }
 
-// Days with much less than usual: only the person knows whether that was everything.
 export function LowDays({ days, onMark }: LowDaysProps): ReactElement | null {
   const { t, fmt } = useApp()
   if (!days.length) return null

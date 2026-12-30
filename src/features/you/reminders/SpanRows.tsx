@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row, TimePill } from '@/components/ui'
+import { Item, Row, TimePill } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { ENDS } from './SpanRows.const'
+
+const ENDS = ['from', 'to'] as const
 
 interface Span {
   from: string

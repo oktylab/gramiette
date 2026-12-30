@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { titleOf } from '@/components/activity'
+import { titleOf } from '@/components/activity/activityText'
 import { Icon } from '@/components/ui'
 import type { Activity } from '@/contracts/activities'
 import { CardHead } from '@/features/activity/card/CardHead'
@@ -11,7 +11,6 @@ interface SavedHeadProps {
   onReplay: () => void
 }
 
-// What it was and when, and beside it the way to see it go again.
 export function SavedHead({ item, onReplay }: SavedHeadProps): ReactElement {
   const { t, fmt } = useApp()
   const { date, startedAt } = item

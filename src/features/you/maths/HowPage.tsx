@@ -1,20 +1,19 @@
 import type { ReactElement } from 'react'
-import { isChanged } from '@/features/you/setting/registry'
+import { useEnergy } from '@/components/energy/useEnergy'
 import { Section } from '@/components/ui'
 import { ENERGY } from '@/config/settings/energy'
-import { useEnergyToday } from '@/features/you/useEnergyToday'
+import { NoFacts } from '@/features/you/setting/NoFacts'
+import { isChanged } from '@/features/you/setting/registry'
 import { toast, undoAction } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { targetBody } from '@/rules/energy/targetBody'
-import { NoFacts } from '@/features/you/NoFacts'
+import { targetBody } from '@/rules/energy/targets/corrections'
 import { HowSum } from './HowSum'
 import { MathsRow } from './MathsRow'
 import { useMathsSettings } from './useMathsSettings'
 
-// The sum behind the plan. What may be changed in it stands with the step it changes.
 export function HowPage(): ReactElement {
   const { t, user } = useApp()
-  const state = useEnergyToday()
+  const state = useEnergy()
   const { values, change } = useMathsSettings()
   const body = state.ready ? targetBody(user, state) : null
 

@@ -1,8 +1,7 @@
-import { Listeners } from '@/page/Listeners'
+import { Listeners } from '@/core/Listeners'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What Back closes before it leaves the page: sheets, menus and dialogs, the newest first.
 class OpenThings {
   readonly changes = new Listeners()
   readonly opened = new Listeners()
@@ -14,7 +13,6 @@ class OpenThings {
     return this.closers.length > 0
   }
 
-  // Returns the way to take it off again.
   readonly add = (close: () => void): (() => void) => {
     this.closers.push(close)
     this.changes.tell()
@@ -26,7 +24,6 @@ class OpenThings {
     }
   }
 
-  // False when nothing was open, and Back is still to be used.
   readonly closeNewest = (): boolean => {
     const close = this.closers.at(-1)
     close?.()
@@ -36,5 +33,4 @@ class OpenThings {
 
 export const openThings = new OpenThings()
 
-// Called by MainActivity.java.
 if (typeof window !== 'undefined') window.__appBack = openThings.closeNewest

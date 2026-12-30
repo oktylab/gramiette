@@ -6,15 +6,11 @@ type DrinkId =
 
 export interface DrinkKind {
   id: DrinkId
-  /** its drawing among those of the foods, where the one of milk is a bottle; a bolt is none of them */
   icon: FoodIcon | 'bolt'
-  /** ml that are offered */
   sizes: number[]
-  /** in 100 ml */
   per100: NutrientMap
 }
 
-// Known to be 0, which is more than not knowing it: a glass of water leaves no gap in the day.
 const NOTHING: NutrientMap = {
   energy: 0,
   protein: 0,
@@ -34,7 +30,6 @@ const drink = (id: DrinkId, icon: DrinkKind['icon'], sizes: number[], has?: Nutr
 
 export const WATER = drink('water', 'water', [250, 330, 500, 750, 1000])
 
-// What such a drink usually has, from USDA FoodData Central and rounded. A scanned one is exact.
 export const DRINKS: DrinkKind[] = [
   WATER,
   drink('sparkling', 'milk', [250, 330, 500, 1000]),
@@ -67,5 +62,4 @@ export const DRINKS: DrinkKind[] = [
   drink('spirits', 'cocktail', [20, 40], { energy: 231, alcohol: 33.4 }),
 ]
 
-// Water is water: its values are no guess.
 export const isPlain = ({ per100 }: DrinkKind): boolean => per100.energy === 0

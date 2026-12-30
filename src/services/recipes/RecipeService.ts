@@ -8,18 +8,14 @@ import type { RecipeRow } from '@/models/recipes'
 import { EntryRepository } from '@/repositories/diary/EntryRepository'
 import { HabitRepository } from '@/repositories/diary/HabitRepository'
 import { RecipeRepository } from '@/repositories/recipes/RecipeRepository'
+import { resolveToBasis } from '@/rules/foods/measure'
 import { snapshotOfFood } from '@/rules/foods/snapshot'
-import { recipeNutrition } from '@/rules/meals/recipeNutrition'
-import { recipeSnapshot } from '@/rules/meals/recipeSnapshot'
+import { recipeNutrition, recipeSnapshot, refit } from '@/rules/meals/recipeSums'
 import { reaches, upwards, usesIn } from '@/rules/meals/recipeTree'
-import { refit } from '@/rules/meals/refit'
-import { resolveToBasis } from '@/rules/nutrients/toBasis'
 import { FoodService } from '@/services/foods/FoodService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Numbers are never typed in: they come from the ingredients. An ingredient keeps a copy of its food for good. The copy
-// of a recipe follows that recipe, up through all recipes above it; diary entries keep theirs.
 export class RecipeService extends Service {
   private readonly recipes = this.scope.use(RecipeRepository)
   private readonly entries = this.scope.use(EntryRepository)
@@ -69,7 +65,6 @@ export class RecipeService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Recipes with it as an ingredient keep its numbers, and its id for when it comes back.
   remove(userId: string, id: string): Promise<DeletedRecipe> {
     return this.transaction(async (tx) => {
       const entryIds = await tx.entries.idsOf(userId, 'recipeId', id)
@@ -84,7 +79,6 @@ export class RecipeService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Pressed twice, the second time does nothing.
   restore(userId: string, { recipe, entryIds, partIds }: DeletedRecipe): Promise<void> {
     return this.transaction(async (tx) => {
       const { id, createdAt, updatedAt } = recipe
@@ -140,7 +134,6 @@ export class RecipeService extends Service {
     for (const input of inputs) {
       const { foodId = null, recipeId = null, amount, unit } = input
       const snapshot = await this.snapshotFor(userId, input)
-      // refuses a unit that food does not have
       resolveToBasis(snapshot, { amount, unit })
       ingredients.push({ foodId, recipeId, amount, unit, snapshot })
     }
@@ -149,7 +142,6 @@ export class RecipeService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The copy it has already stays, else a new name for the recipe would change its numbers.
   private async snapshotFor(userId: string, { foodId, recipeId, kept }: IngredientInput): Promise<FoodSnapshot> {
     if (recipeId) {
       const recipe = await this.row(userId, recipeId)
@@ -173,7 +165,6 @@ export class RecipeService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What is left out is taken away.
   private toValues({
     name,
     servings,
@@ -187,7 +178,6 @@ export class RecipeService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Of its parts the last use knows one: it is always logged whole.
   private later(asOne: LastUse | undefined, part: LastUse | undefined): LastUse | null {
     const inParts = part && { ...part, amount: 1, unit: 'serving' }
     if (!asOne || !inParts) return asOne ?? inParts ?? null
@@ -196,7 +186,6 @@ export class RecipeService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // An ingredient that was a recipe names it only as long as that is there.
   private toRecipe({ userId: _userId, ...row }: RecipeRow, there: ReadonlySet<string>): Recipe {
     return {
       ...row,

@@ -1,5 +1,5 @@
 import { vi } from 'vitest'
-import type { Bridge } from '@/page/native/native'
+import type { Bridge } from '@/page/native/bridge'
 import { stubLocalStorage } from './localStorage'
 
 export interface PhoneCall {
@@ -12,13 +12,11 @@ export interface StubbedPhone {
   calls: PhoneCall[]
   methods: () => string[]
   stored: Map<string, string>
-  /** how the plugins answer from now on; at first each answers an empty object */
   answers: (answer: (call: PhoneCall) => unknown) => void
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Stands in for the Android app around the page: the bridge to its plugins, and the storage of the web view.
 export function stubPhone(...plugins: string[]): StubbedPhone {
   const calls: PhoneCall[] = []
   let answerTo: (call: PhoneCall) => unknown = () => ({})
@@ -45,7 +43,6 @@ export function stubPhone(...plugins: string[]): StubbedPhone {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// How a plugin refuses.
 export function refuse(code: string): never {
   throw Object.assign(new Error(code), { code })
 }

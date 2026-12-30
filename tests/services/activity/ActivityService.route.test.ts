@@ -12,12 +12,10 @@ describe('finish', () => {
   it('measures it from its places, and lists it without its line', async ({ app, date, walked }) => {
     await app.ask(readings.save, { body: { date: '2026-11-01', kind: 'weight', value: 80 } })
     const done = await walked()
-    // 500 seconds with 1.4 m each, less a step at either end
     expect(done.distanceM).toBeGreaterThan(690)
     expect(done.distanceM).toBeLessThanOrEqual(701)
     expect(done.seconds).toBeGreaterThan(490)
     expect(done.climbM).toBe(0)
-    // 4.604 W less 1.162 of rest, × 80 kg × 500 s ÷ 4184 = 32.9
     expect(done.kcal).toBeGreaterThanOrEqual(32)
     expect(done.kcal).toBeLessThanOrEqual(33)
 
@@ -31,7 +29,6 @@ describe('finish', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('climbs by the ground of the map, and keeps it with the places', async ({ app, at, start, finish }) => {
     const { id } = await start()
-    // 25 m up, while satellites jump 40 m up and down
     const fixes = fixesOf(501, (t) => ({ north: 1.4 * t, h: 100 + (t % 40), ground: 200 + t / 20 }))
     const done = await finish(id, at(9), fixes)
     expect(done?.climbM).toBeGreaterThanOrEqual(22)

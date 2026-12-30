@@ -72,7 +72,6 @@ export const youMaths = {
   'you.set.fatPerKg': ['Fat per kg', 'Lipides par kg'],
   'you.set.checkInEvery': ['Check-in every', 'Bilan tous les'],
 
-  // what a setting does, and what it gives now
   'you.set.resting.why': ['{kcal} a day, by {formula}', '{kcal} par jour, selon {formula}'],
   'you.set.resting.measured.why': [
     '{kcal} a day, the value you typed in',

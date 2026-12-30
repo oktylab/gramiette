@@ -1,9 +1,11 @@
 # 0015. The time of a way is corrected like its places
 
 **Date:** 2026-12-30
-**Status:** Accepted, adds to 0013
+**Status:** Accepted
 
 ## Decision
+
+This adds to 0013.
 
 A correction can also say how long a stretch took. What lies before it was then so much earlier, or what comes after it so
 much later. It only moves the moments: where the line goes is still read from the times of the phone.

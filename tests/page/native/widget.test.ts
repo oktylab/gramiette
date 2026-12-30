@@ -1,9 +1,8 @@
 import { describe, expect, it as base } from 'vitest'
 import { translator } from '@/i18n'
-import { makeFormat } from '@/page/format/format'
+import { makeFormat } from '@/page/format/makeFormat'
 import { dayEnds, widgetFace } from '@/page/native/widget'
 
-/** `targets`: of the day; `shown`: how the face is written, in English and with calories */
 const it = base.extend('targets', { energy: 2100, protein: 150, water: 2400 }).extend('shown', {
   calories: true,
   t: translator('en'),

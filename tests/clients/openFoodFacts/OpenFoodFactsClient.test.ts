@@ -3,7 +3,6 @@ import { OpenFoodFactsClient } from '@/clients/openFoodFacts/OpenFoodFactsClient
 import { recordedPowder } from '../../plugins/builders/offProducts'
 import { network } from '../../plugins/stubs/network'
 
-/** `flakes`: the code of a product with an answer that was recorded */
 const it = base.extend('flakes', '26019178')
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

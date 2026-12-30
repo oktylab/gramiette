@@ -1,5 +1,9 @@
 # Data
 
+## Records
+
+**Source:** `src/config/foodSources.ts`, `src/config/licenses.ts`, `src/data/foods/`
+
 Every catalogue record keeps where it comes from: source, number there, licence, attribution, address, image
 licence, import time and quality flags (`no_nutrition_data`, `per_serving_only`, `energy_inconsistent`).
 Records are never merged because their names look alike. A record is known by its source and its number there, unique
@@ -16,7 +20,9 @@ in the table, and an import stops when two records of one file have the same num
 | Taiwan Food Nutrient Database | generic foods, English names | Open Government Data License 1.0 | 2026-10-05 (`src/data/foods/`) |
 | Open Food Facts | packaged foods, barcodes | data ODbL 1.0, images CC BY-SA 3.0 | test answers only |
 
-The person switches each one on or off (`src/config/foodSources.ts` has the list and what is on at first). A table that
+The person switches each one on or off, and four of the seven tables are off at first: their names are in English but not in French, and they mostly hold
+the same everyday foods again. Among equally good names the table with the most values and names people write themselves comes
+first, and for French the two with French names. A table that
 is off is hidden from the search and nothing else: what was logged or starred keeps its food.
 
 Looked at and left out: TBCA (Brazil) forbids copies, INDB (India) states no licence, and Fineli (Finland,
@@ -25,13 +31,15 @@ a person can read their terms there.
 
 ## A new version of a table
 
+**Source:** `tooling/build/seed.ts`, `tooling/build/foodIcons.ts`, `src/data/reference/food-words.json`
+
 - The first start unpacks a database that already holds the tables that are on. Every table also travels as a file with a
   version, made from its content. After each start the app compares the versions and brings what is on up to date in small
   steps, beside the person's work. It can be cut off anywhere: a table counts as here after its last step, and until then
   it is gone through again.
 - A record keeps its id, so favourites, recipes and entries stay with it, and an entry keeps the numbers of its day. A food
   the new version lacks goes, unless something of the person's points to it.
-- To bring a new version: pack the publisher's files with the script (its first comment has the call and the addresses),
+- To bring a new version: pack the publisher's files with the script of its section below,
   give its foods their icons with
   `npx tsx tooling/build/foodIcons.ts` (a food without one stops the build),
   change the date in `src/config/licenses.ts`, in `NOTICE.md` and in the table's reader in `src/clients/foodTables/`, and run
@@ -42,6 +50,8 @@ a person can read their terms there.
 - A product that a search brought goes after 30 days when nothing of the person's points to it.
 
 ## USDA FoodData Central
+
+**Source:** `tooling/build/fdc.py`, `src/clients/foodTables/usda.ts`
 
 - `python3 -I tooling/build/fdc.py` packs the JSON downloads of https://fdc.nal.usda.gov/download-datasets for `src/data/foods/`.
 - Nutrient ids are mapped in `src/clients/foodTables/usda.ts`. Energy prefers 1008, then the Atwater values.
@@ -55,6 +65,8 @@ a person can read their terms there.
 
 ## Switzerland, Germany, Norway, Sweden, Taiwan
 
+**Source:** `tooling/build/tables.py`, `src/clients/foodTables/`
+
 - `python3 -I tooling/build/tables.py` packs them, a reader for each in `src/clients/foodTables/` maps its columns. The keys are
   the publishers' own food numbers.
 - "<0.5" is unknown with the flag `below_limit`, as in Ciqual. Swiss drinks have a density and are stored with it; the other
@@ -64,13 +76,15 @@ a person can read their terms there.
 
 ## Anses-Ciqual
 
+**Source:** `tooling/build/ciqual.py`, `src/clients/foodTables/ciqual.ts`
+
 - The files are at https://doi.org/10.5281/zenodo.17550133, put there by Anses. The record states both
   licences. The documentation in it (page 4) says: "Data may be used under the terms and conditions of the
   Open License", if the source ("Anses. 2025. Ciqual French food composition table") and the date of the
   version are named and the sense is not changed.
 - `python3 -I tooling/build/ciqual.py <folder with the XML files> src/data/foods/ciqual-<date>.json.gz` packs the components the
   app knows. `src/clients/foodTables/ciqual.ts` maps them. With a new version, change the date there and in
-  `licenses.ts` and `NOTICE.md`.
+  `src/config/licenses.ts` and `NOTICE.md`.
 - "traces" is stored as 0 with the flag `trace`. "< 0.5" is stored as unknown with the flag `below_limit`, and
   "-" as unknown. Foods without an energy value are left out.
 - The key of a food is its code (`alim_code`). The documentation (page 14) says: "This code is usually the same in both
@@ -80,11 +94,15 @@ a person can read their terms there.
 
 ## Open Food Facts
 
+**Source:** `src/config/providers.ts`, `src/clients/openFoodFacts/`
+
 - Asked when the person scans a barcode the phone does not know, opens a product, or types in the food search. Switched off,
   no search asks it; a scan still does. Requests say which app they come from (`src/config/app.ts`) and nothing about the person.
 - What is typed goes only to their newer search, one request per search, ten a minute; the old one forbids searching while
-  typing. Their words and the date are in `src/config/providers.ts`.
-- A hundred products are asked for and the best 25 shown: values that can be true first, then the person's country, then
+  typing: "don't use it for a search-as-you-type feature, you would be blocked very quickly", read on 2026-12-28 at
+  https://openfoodfacts.github.io/openfoodfacts-server/api/. A barcode may be asked fifteen times a minute.
+- A service that failed is left alone for a while, because its outages last hours and each question to it costs a wait.
+- A hundred products are asked for, 70 KB, because the first page alone is full of copies nobody filled in, and the best 25 shown: values that can be true first, then the person's country, then
   their order joined with how often a product is scanned.
 - A product shows the flag of where it is sold, as Open Food Facts has it: the person's own country first, then the only one, then
   of several the one its barcode is from, else a globe. The barcode alone is no answer: a yoghurt sold only in Algeria has
@@ -98,34 +116,23 @@ a person can read their terms there.
 - Values per 100 g are used. Liquids are told by the package unit and stored per 100 ml. Energy worked out
   from kJ and sodium worked out from salt are flagged `derived`.
 
-## The tables of the app
-
-One file per table in `src/models/`. Where a thing belongs:
-
-| Table | Holds |
-| --- | --- |
-| `profiles` | who the person is: the facts the formulas need, units, language, settings, the last searches |
-| `goals` | a row for each phase; the open one has no `ended_on` |
-| `plan_days` | what was decided on a day: the daily numbers that count from it and where they came from, what a check-in said and what the person took, or both |
-| `days` | what is true of a whole day: how completely it was logged, what moves the scale, a note. No row: nothing was said |
-| `diary_entries` | what was eaten, each with a copy of the record as it was |
-| `body_readings` | the weight and what was measured with a tape: one of a kind on a day |
-| `foods`, `recipes` | what can be logged. The foods of a recipe are a list in the row, each with its copy. `split` on a recipe: it is logged food by food |
-| `kept_foods` | what the person keeps about a food: a star, and portions of their own. No row: neither |
-| `food_tables` | which version of each national table is among the foods |
-| `photos` | the person's own pictures of foods. A food, or the copy of a quick entry, names one as `photo:<id>`; one that nothing names goes at a later start |
-
-- A row of a person has their `user_id` and goes with their profile.
-- Nutrients are a map from the codes of `src/domain/nutrients.ts` to amounts in the unit written there.
-- The copy in an entry stays as it is when the food changes later, so the past is never written anew.
-
 ## Reference values
+
+**Source:** `src/domain/references.ts`, `src/config/settings/needs.ts`
 
 - What a person needs of a nutrient comes from the EU or the US table, as they chose, for their age, sex and life
   stage. A number they set themselves wins. The Nutrients page and the sheet of a food ask the same function.
 - For thiamin, niacin and omega-3 ALA in the EU table the need goes with the energy they burn.
 - The app counts food only. So the limits that were set for tablets alone are not in the tables: magnesium, folic acid,
   niacin and vitamin A as retinol, and in the US table vitamin E. A plate cannot be held against them.
+
+## What the checks hold
+
+**Source:** `tests/plugins/conventions/origins.ts`
+
+| Check | What it refuses |
+| --- | --- |
+| `tests/plugins/conventions/origins.ts` | code or data of others without its row in `NOTICE.md`: whose it is, its licence, and the files that hold it |
 
 ## Rules
 

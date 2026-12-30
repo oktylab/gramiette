@@ -1,21 +1,22 @@
 import ts from 'typescript'
 import { exists, list, nodesOf, parse, placeOf } from './tree'
 
+export const guide = 'docs/guides/rules.md'
+
+export const rules = ['Tested: a calculation of src/rules is called by a test or by the engine']
+
 const RULES = 'src/rules/'
-// Answers the endpoints, and the tests ask all of those (asked.ts).
+
 const ENGINE = 'src/{services,clients,entrypoints,contracts,core,models}/**/*.ts'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A calculation that only a screen calls is asked by no endpoint, so nothing would show that it is wrong. A test calls
-// it, or calls the file of the screen that uses it.
 export function problems(root: string): string[] {
   const rules = list(root, `${RULES}**/*.ts`)
   const tests = list(root, 'tests/**/*.ts')
   const tested = tests.flatMap((file) => called(root, file)).map(({ from }) => from)
   const isRun = new Set([...tests, ...list(root, ENGINE), ...tested.filter((file) => !file.startsWith(RULES))])
   const reached = new Set<string>()
-  // a set gives what is added on the way too: a file with a reached function runs what it imports
   for (const file of isRun) {
     for (const { from, name } of called(root, file)) {
       if (!from.startsWith(RULES)) continue
@@ -35,7 +36,6 @@ export function problems(root: string): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The values a file imports from ours, types left out.
 function called(root: string, file: string): { from: string; name: string }[] {
   return parse(root, file).statements.flatMap((one) => {
     if (!ts.isImportDeclaration(one) || !ts.isStringLiteral(one.moduleSpecifier)) return []
@@ -52,7 +52,6 @@ function called(root: string, file: string): { from: string; name: string }[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What a file exports to be called; a plain value is no calculation.
 function functionsOf(source: ts.SourceFile): { name: string; isUsedHere: boolean }[] {
   const words = nodesOf(source).filter(ts.isIdentifier)
   return source.statements

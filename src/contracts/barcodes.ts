@@ -5,19 +5,17 @@ import { Food } from './foods'
 export const BarcodeAnswer = z.discriminatedUnion('status', [
   z.object({
     status: z.literal('found'),
-    /** local: it was on the phone already */
     origin: z.enum(['local', 'provider']),
     provider: z.string().nullable(),
     food: Food,
   }),
   z.object({
     status: z.literal('not_found'),
-    /** the code in its full form */
     barcode: z.string(),
-    /** why Open Food Facts could not be asked, null when it does not know the code */
     providerError: z.string().nullable(),
   }),
 ])
+
 export type BarcodeAnswer = z.infer<typeof BarcodeAnswer>
 
 export const barcodes = {

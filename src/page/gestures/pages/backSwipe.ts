@@ -1,14 +1,13 @@
-// Origin: openGym, AGPL-3.0. The swipe from the edge (its frontend/src/lib/edge-swipe-back.js).
-// What a finger that starts at the edge decides. Distances grow toward "back": to the right, or to the left where the
-// page reads from right to left. Speeds are in px a second.
 const EDGE_PX = 20
-const SLOP_PX = 10
-const FLICK = 500
+
+const BACK_SLOP_PX = 10
+
+const BACK_FLICK = 500
+
 const FAR_ENOUGH = 1 / 3
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Only where nothing else does it: a tab of Safari has a swipe of its own, which this one would fight.
 export function swipesBack({ ios, android }: { ios: boolean; android: boolean }, isApp: boolean): boolean {
   return android || (ios && isApp)
 }
@@ -27,17 +26,15 @@ export function towardBack(from: number, to: number, isRtl: boolean): number {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Null while the finger has not gone far enough to tell. A scroll is none, nor is the other way.
 export function isBackSwipe(dx: number, dy: number): boolean | null {
   const down = Math.abs(dy)
-  return Math.max(Math.abs(dx), down) < SLOP_PX ? null : dx > down
+  return Math.max(Math.abs(dx), down) < BACK_SLOP_PX ? null : dx > down
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Whether the page goes when the finger lets go here, or springs back.
 export function goesBack(dx: number, width: number, speed: number): boolean {
-  if (speed <= -FLICK) return false
-  const from = speed >= FLICK ? SLOP_PX : width * FAR_ENOUGH
-  return dx > SLOP_PX && dx >= from
+  if (speed <= -BACK_FLICK) return false
+  const from = speed >= BACK_FLICK ? BACK_SLOP_PX : width * FAR_ENOUGH
+  return dx > BACK_SLOP_PX && dx >= from
 }

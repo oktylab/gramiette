@@ -17,18 +17,10 @@ import { rings } from '@/contracts/rings'
 import { targets } from '@/contracts/targets'
 import type { EndpointSpec } from '@/core/endpoint'
 
-// The contract of one resource, such as readings.
-export type Resource = Record<string, EndpointSpec>
-
-interface Row {
-  changed: Resource
-  outdates: readonly Resource[]
-}
-
 const ANALYTICS = [history, nutrients, rings]
+
 const PLAN = [checkIns, energy, goals, targets, diary, ...ANALYTICS]
 
-// What is worked out from a resource, beside its own answers. One that is not here is used by nothing else.
 const ROWS: readonly Row[] = [
   { changed: activities, outdates: [energy, ...ANALYTICS] },
   { changed: checkIns, outdates: PLAN },
@@ -36,13 +28,18 @@ const ROWS: readonly Row[] = [
   { changed: diaryEntries, outdates: [energy, diary, habits, ...ANALYTICS] },
   { changed: foods, outdates: [favourites] },
   { changed: goals, outdates: PLAN },
-  // the settings hold the meals, the day's start and the references
   { changed: profile, outdates: [energy, targets, diary, ...ANALYTICS] },
   { changed: readings, outdates: [energy, goals, ...ANALYTICS] },
-  // the entries that were it name it
   { changed: recipes, outdates: [diary] },
   { changed: targets, outdates: [energy, diary, ...ANALYTICS] },
 ]
+
+export type Resource = Record<string, EndpointSpec>
+
+export interface Row {
+  changed: Resource
+  outdates: readonly Resource[]
+}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -53,14 +50,12 @@ export function isOutdatedBy(changed: Resource, path: string): boolean {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Up to the first part that differs from question to question: '/api/v1/days/' for '/api/v1/days/[date]'.
 function startsOf(resource: Resource): string[] {
   return Object.values(resource).map(({ path }) => path.split('[')[0] ?? path)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Whole parts only: '/api/v1/me' would not be the start of an '/api/v1/meals'.
 function isUnder(start: string, path: string): boolean {
   return path.startsWith(start) && (start.endsWith('/') || ['', '/', '?'].includes(path.charAt(start.length)))
 }

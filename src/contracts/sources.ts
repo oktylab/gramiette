@@ -1,23 +1,16 @@
 import { z } from 'zod'
 import { FOOD_SOURCE_IDS } from '@/config/foodSources'
 import { endpoint } from '@/core/endpoint'
-import { Done } from './common'
-
-const License = z.object({
-  id: z.string(),
-  name: z.string(),
-  url: z.string(),
-  attribution: z.string(),
-  imageLicense: z.string().optional(),
-})
+import { LicenseInfo } from '@/domain/food'
+import { Done } from './fields'
 
 export const Source = z.object({
   id: z.enum(FOOD_SOURCE_IDS),
   name: z.string(),
-  /** asked over the network, not in the app */
   live: z.boolean(),
-  license: License,
+  license: LicenseInfo,
 })
+
 export type Source = z.infer<typeof Source>
 
 export const sources = {
@@ -27,7 +20,6 @@ export const sources = {
     answer: z.object({ sources: z.array(Source) }),
     errors: [],
   }),
-  /** the tables that are switched on, here before it answers */
   bring: endpoint({
     method: 'POST',
     path: '/api/v1/sources',

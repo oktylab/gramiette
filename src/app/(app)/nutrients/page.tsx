@@ -1,3 +1,3 @@
-import { NutrientsScreen } from '@/features/progress/nutrients/report/NutrientsScreen'
+import { NutrientsScreen } from '@/features/progress/NutrientsScreen'
 
 export default NutrientsScreen

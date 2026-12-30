@@ -1,22 +1,18 @@
 'use client'
 import { type FormEvent, type ReactElement, useRef, useState } from 'react'
 import { leaveField } from '@/components/ui'
-import { useApp } from '@/page/app/useApp'
-import { isMoving } from '@/rules/energy/goal'
-import type { Problem, SetDraft } from './draft/draft'
-import { startOf } from './draft/startOf'
-import { usePhonePrefs } from './draft/usePhonePrefs'
-import { SetupFoot } from './SetupFoot'
-import { SetupHead } from './SetupHead'
-import { isOpen } from './isOpen'
-import { problemOf } from './problemOf'
-import { SetupStep } from './SetupStep'
-import { useSetup } from './useSetup'
-import { useSteps } from './useSteps'
+import { type Problem, type SetDraft, startOf } from '@/features/setup/draft/draft'
+import { isOpen, problemOf } from '@/features/setup/draft/problemOf'
+import { usePhonePrefs } from '@/features/setup/draft/usePhonePrefs'
+import { useSetup } from '@/features/setup/draft/useSetup'
+import { SetupFoot } from '@/features/setup/steps/SetupFoot'
+import { SetupHead } from '@/features/setup/steps/SetupHead'
+import { SetupStep } from '@/features/setup/steps/SetupStep'
+import { useSteps } from '@/features/setup/steps/useSteps'
 import { useQuery } from '@/page/address/useQuery'
+import { useApp } from '@/page/app/useApp'
+import { isMoving } from '@/rules/energy/plan/goal'
 
-// One question on each screen, up to the first target of a day. An answer that is one tap goes on by itself. Opened again
-// from the settings it leaves out the welcome.
 export function SetupScreen(): ReactElement {
   const { user } = useApp()
   const isAgain = useQuery().get('from') === 'settings'

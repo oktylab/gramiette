@@ -5,16 +5,14 @@ import { Service } from '@/core/Service'
 import type { TargetRow } from '@/models/planDays'
 import type { Profile } from '@/models/profiles'
 import { TargetRepository } from '@/repositories/energy/TargetRepository'
-import { correctedTargets } from '@/rules/energy/correctedTargets'
-import { isOwnTarget, isSameFood } from '@/rules/energy/ownTarget'
-import { targetRowOn } from '@/rules/energy/targetsOn'
+import { correctedTargets, isOwnTarget, isSameFood } from '@/rules/energy/targets/corrections'
+import { targetRowOn } from '@/rules/energy/targets/targetsOn'
 import { ProfileService } from '@/services/profile/ProfileService'
 import { CheckInService } from './CheckInService'
 import { EnergyService } from './EnergyService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A fact about the person was wrong, so the target that came from it was wrong as well.
 export class CorrectionService extends Service {
   private readonly checkIns = this.scope.use(CheckInService)
   private readonly energy = this.scope.use(EnergyService)
@@ -58,7 +56,6 @@ export class CorrectionService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // As something to save: what has counted for a while counts from today on.
   private standingOf({ effectiveFrom, targets, source }: TargetRow, today: string): TargetsInput {
     return { effectiveFrom: effectiveFrom > today ? effectiveFrom : today, targets, source }
   }

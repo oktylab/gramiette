@@ -1,4 +1,3 @@
-// What is said about one place of a chart.
 export interface Readout {
   when: string
   rows: { value: string; name?: string; color?: string }[]

@@ -1,25 +1,18 @@
-import { clamp, mix } from '@/entrypoints/mark/curves'
-import { strongAt, turnAt } from '@/entrypoints/mark/dial'
-import { lineOf } from '@/entrypoints/mark/lineOf'
+import { clamp, lineOf, mix, SIDES, strongAt, turnAt } from '@/entrypoints/mark/drawing'
 import { Spring } from '@/entrypoints/mark/Spring'
-import { SIDES } from '@/entrypoints/mark/mark.const'
 import type { Move, MoveKind } from './Move'
 
-// Degrees to the side on which it closes.
 const ASIDE = 27
-// Seconds: it closes, sweeps over, and opens again; each line so much after the one before it.
-const [SWEEPS, OPENS] = [0.62, 1.12]
-const LATER = { closes: 0.035, sweeps: 0.03, opens: 0.045 }
 
-// It closes to one side like a fan, sweeps over, and opens again; the next time from the other side.
-export const fan: MoveKind = { seconds: 2.3, make }
+const [SWEEPS, OPENS] = [0.62, 1.12]
+
+const LATER = { closes: 0.035, sweeps: 0.03, opens: 0.045 }
 
 function make(): Move {
   const row = SIDES.map((side) => ({ side, turn: new Spring(turnAt(side)) }))
   const open = (): number => clamp(((row.at(-1)?.turn.at ?? 0) - (row[0]?.turn.at ?? 0)) / (2 * turnAt(3)), 0, 1)
 
   function wanted(side: number, at: number, way: number): number {
-    // the ones behind it, as it sweeps, come last
     const [before, behind] = [3 + side * way, 3 - side * way]
     if (at < LATER.closes * before) return turnAt(side)
     if (at < SWEEPS + LATER.sweeps * behind) return -ASIDE * way
@@ -49,3 +42,5 @@ function make(): Move {
       }),
   }
 }
+
+export const fan: MoveKind = { seconds: 2.3, make }

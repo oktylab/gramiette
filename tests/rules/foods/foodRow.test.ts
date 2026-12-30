@@ -2,7 +2,6 @@ import { describe, expect, it as base } from 'vitest'
 import { foodRow } from '@/rules/foods/foodRow'
 import { record } from '../../plugins/builders/foods'
 
-/** `thigh`: raw chicken as the USDA has it, which states no carbohydrate */
 const it = base.extend('thigh', () =>
   record({ name: 'Chicken, thigh, raw', category: 'meat', nutrients: { energy: 120, protein: 19 } }),
 )

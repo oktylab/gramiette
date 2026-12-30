@@ -1,14 +1,12 @@
 'use client'
 import type { ReactElement } from 'react'
-import { LOOKS } from '@/components/activity/motion/MotionMark.const'
+import { LOOKS } from '@/components/activity/motion/looks'
 import { MotionMark } from '@/components/activity/motion/MotionMark'
 import { useMotion } from '@/components/activity/motion/useMotion'
 import { Icon, PageLink } from '@/components/ui'
 import type { GoingActivity } from '@/contracts/activities'
 import { useApp } from '@/page/app/useApp'
 
-// One tap back to the activity that goes on. It says what the app sees somebody do, in the words and the picture of its
-// screen.
 export function GoingLink({ item }: { item: GoingActivity }): ReactElement {
   const { t } = useApp()
   const { motion } = useMotion(item)

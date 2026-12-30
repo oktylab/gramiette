@@ -13,17 +13,13 @@ interface Parts {
 }
 
 export interface TestApp {
-  /** the answer, checked against the contract: nothing missing and nothing extra */
   ask: <E extends EndpointSpec, A extends z.ZodType>(endpoint: E & { answer: A }, sent: Sent<E>) => Promise<z.output<A>>
-  /** the file it answers, with the name it is saved under */
   file: (endpoint: EndpointSpec, sent: Parts) => Promise<{ name: string; type: string; text: string }>
-  /** the code it refuses with, which the contract has to name; takes anything, since a refusal is about wrong input */
   refusal: (endpoint: EndpointSpec, sent: Parts) => Promise<string>
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `send`: what takes the question to the engine.
 export function asking(send: (request: Request) => Promise<Response>): TestApp {
   return {
     ask: async (endpoint, sent) => {
@@ -41,7 +37,6 @@ export function asking(send: (request: Request) => Promise<Response>): TestApp {
       expect([response.status, endpoint.answer]).toEqual([200, 'file'])
       noteAsked(endpoint)
       const name = /filename="(.+)"/.exec(response.headers.get('content-disposition') ?? '')?.[1] ?? ''
-      // text() would swallow the mark at the start of a table
       const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(await response.arrayBuffer())
       return { name, type: response.headers.get('content-type') ?? '', text }
     },
@@ -56,7 +51,6 @@ export function asking(send: (request: Request) => Promise<Response>): TestApp {
   }
 }
 
-// Asks whichever database is set.
 export const app = asking(answerRequest)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -1,25 +1,48 @@
-import { niceTicks } from './niceTicks'
+const TEN = 10
+
+const QUARTER = 0.25
+
+const STEPS = [1, 2, TEN * QUARTER, TEN / 2, TEN]
+
+const TICKS = 3
+
+const NEAR = 1e-9
+
+const ALMOST_ALL = 1.0001
+
+const DIGITS = 12
+
+const AIR = 0.08
+
+const FLAT = 0.1
 
 export interface ValueAxis {
   min: number
   max: number
   ticks: number[]
-  /** nothing to measure yet: the lines are there without their values */
   isBlank?: boolean
 }
 
 interface Options {
-  /** starts at zero, as columns must; without it the axis hugs the values */
   zero?: boolean | undefined
-  /** the smallest height shown, so that a calm week does not look like a storm */
   least?: number | undefined
 }
 
-// Of the height, kept free above and below.
-const AIR = 0.08
-// Of the value: the height of an axis whose values are all the same.
-const FLAT = 0.1
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function niceTicks(min: number, max: number, count = TICKS): number[] {
+  if (!(max > min)) return [min]
+  const wanted = (max - min) / count
+  const power = TEN ** Math.floor(Math.log10(wanted))
+  const factor = STEPS.find((one) => wanted <= one * power * ALMOST_ALL) ?? Math.max(...STEPS)
+  const step = factor * power
+  const first = Math.ceil(min / step - NEAR)
+  const last = Math.floor(max / step + NEAR)
+  return Array.from({ length: last - first + 1 }, (_, i) => Number(((first + i) * step).toPrecision(DIGITS)))
+}
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function valueAxis(values: (number | null | undefined)[], { zero = false, least = 0 }: Options = {}): ValueAxis {
   const known = values.filter((value): value is number => Number.isFinite(value))
   if (!known.length) return { min: 0, max: 1, ticks: [0, 1 / 2, 1], isBlank: true }

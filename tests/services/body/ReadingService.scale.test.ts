@@ -3,10 +3,6 @@ import { type ChangedDays, type Reading, readings } from '@/contracts/readings'
 import type { Sent } from '@/core/endpoint'
 import { it as base } from '../../plugins/it'
 
-/**
- * `reading(at, value)`: one as a scale sends it; `save(body)`: how many days that changed; `weights()`, `fats()`: what
- * the app then has in November
- */
 const it = base
   .extend('november', { from: '2026-11-01', to: '2026-11-30' })
   .extend('reading', () => (at: string, value: number) => ({ at, value, app: 'Scale' }))
@@ -106,7 +102,6 @@ describe('saveFromScale', () => {
     expect(weight.item).toMatchObject(from)
     expect(fat.item).toMatchObject(from)
 
-    // the 3rd was not undone, so it stays away
     const body = {
       weight: [reading('2026-11-02T06:50', 79.5), reading('2026-11-03T07:00', 81)],
       bodyFat: [reading('2026-11-02T06:50', 17)],

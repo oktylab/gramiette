@@ -1,5 +1,5 @@
 import type { Db } from '@/core/Database'
-import { MIGRATIONS } from '@/entrypoints/worker/migrations.gen'
+import { MIGRATIONS } from './migrations.gen'
 
 interface Migrator {
   dialect: { migrate: (migrations: unknown, session: unknown, config: object) => Promise<void> }
@@ -8,9 +8,6 @@ interface Migrator {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Brings a database up to date with the SQL in the app, with the same notes as Drizzle's own migrator, which reads a
-// folder and so cannot run on a phone. An early version came to the same tables by
-// eight migrations: the first here has the moment of the last of those, and so is passed by on its phones.
 export async function migrate(db: Db, list = MIGRATIONS): Promise<void> {
   const migrations = await Promise.all(
     list.map(async ({ sql, when }) => ({
@@ -22,7 +19,6 @@ export async function migrate(db: Db, list = MIGRATIONS): Promise<void> {
   )
   // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- both are there, but not in Drizzle's types
   const { dialect, session } = db as unknown as Migrator
-  // runs those that are missing in one transaction
   await dialect.migrate(migrations, session, {})
 }
 

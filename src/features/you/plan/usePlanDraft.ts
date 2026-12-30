@@ -3,29 +3,27 @@ import { energyConfig } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { NO_OWN_PACE } from '@/domain/goals'
 import type { MacroTargets, OwnTargets } from '@/domain/targets'
+import { MAIN_TARGETS, MORE_TARGETS, type TargetField } from '@/features/you/targets/targetField'
 import { useApp } from '@/page/app/useApp'
-import type { TargetBody } from '@/rules/energy/targets'
-import { type GoalPlan, planGoal, type PlanNow } from './goal/goalPlan'
-import { automaticOf, isSameOwn, numbersOf, type OwnTarget, typedIn, withoutKcal } from './numbers/planNumbers'
-import type { TargetField } from './numbers/targetFields'
-import { type GoalDraftForm, useGoalDraft } from './goal/useGoalDraft'
-import { isSamePlan } from './isSamePlan'
+import type { TargetBody } from '@/rules/energy/targets/macroTargets'
+import { type GoalPlan, planGoal, type PlanNow } from './goalPlan'
+import { automaticOf, isSameOwn, numbersOf, type OwnTarget, typedIn, withoutKcal } from './numbersOf'
+import { type GoalDraftForm, useGoalDraft } from './useGoalDraft'
 
 export interface PlanDraft extends Pick<PlanNow, 'own'> {
   goal: GoalDraftForm
   now: PlanNow
   plan: GoalPlan
-  /** a day, as it would be saved */
   numbers: MacroTargets
   isChanged: boolean
   isTyped: (field: OwnTarget | 'energy') => boolean
   automatic: (field: OwnTarget | 'energy') => number | undefined
-  /** null: worked out again */
   type: (field: OwnTarget | 'energy', value: number | null) => void
   setOther: (field: TargetField, value: number | undefined) => void
 }
 
-// The whole page: the goal, and the daily numbers with what was typed over them.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function usePlanDraft(state: ReadyEnergy, body: TargetBody, isTypedRow: boolean): PlanDraft {
   const { user } = useApp()
   const cfg = energyConfig(user.settings.energyModel)
@@ -40,7 +38,6 @@ export function usePlanDraft(state: ReadyEnergy, body: TargetBody, isTypedRow: b
   const plan = planGoal(goal.goal, now, isAgain)
   const numbers = { ...numbersOf(plan, now, was, kind), ...others }
   const energy = numbers.energy ?? plan.energy
-  // typed for a day, in a version that kept no other sign of it
   const isTypedDay = isTypedRow && plan.saved && energy !== state.advice.plan.target
 
   function type(field: OwnTarget | 'energy', value: number | null): void {
@@ -65,4 +62,10 @@ export function usePlanDraft(state: ReadyEnergy, body: TargetBody, isTypedRow: b
     type,
     setOther: (field, value) => setOthers({ ...others, [field]: value }),
   }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function isSamePlan(numbers: MacroTargets, current: MacroTargets | null): boolean {
+  return [...MAIN_TARGETS, ...MORE_TARGETS].every((field) => numbers[field] === current?.[field])
 }

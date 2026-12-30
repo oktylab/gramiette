@@ -2,18 +2,15 @@
 import { type ReactElement, useEffect, useState } from 'react'
 import { CheckRow, Sheet, SpanSheet } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import type { Range } from './range'
+import { type Range, spanWords } from './range'
 import { RangeButton } from './RangeButton'
-import { spanWords } from './spanWords'
 import { useRange } from './useRange'
 import { useWanted } from './useWanted'
 
 export interface RangeChoiceProps {
-  /** one that the page was opened for, beside the others */
   day?: { date: string; isShown: boolean; show: (isShown: boolean) => void } | null
 }
 
-// The days that the page shows, in words. Not there while nothing else could be chosen.
 export function RangeChoice({ day }: RangeChoiceProps): ReactElement | null {
   const { t, fmt } = useApp()
   const range = useRange()

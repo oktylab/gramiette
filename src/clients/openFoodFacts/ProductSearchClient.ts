@@ -1,8 +1,7 @@
-import { ProviderHttp } from '@/clients/ProviderHttp'
-import { ProviderPause } from '@/clients/ProviderPause'
+import { ProviderHttp } from '@/clients/provider/ProviderHttp'
+import { ProviderPause } from '@/clients/provider/ProviderPause'
 import { PRODUCT_SEARCH, PROVIDERS } from '@/config/providers'
-import { AppError } from '@/core/errors'
-import { ProviderError } from '@/core/ProviderError'
+import { AppError, ProviderError } from '@/core/errors'
 import type { FoundProduct } from '@/rules/foods/bestProducts'
 import { fromNewSearch, fromOldSearch, NewAnswer, NewHit, OldAnswer, OldHit } from './foundProducts'
 import { fieldsOf } from './product'
@@ -11,7 +10,6 @@ const LANGUAGES = 'en,fr,ar,de,es,it,nl,pt'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What a search finds, in the order of the service. One search is one request.
 export class ProductSearchClient {
   private readonly http = new ProviderHttp(PROVIDERS.openFoodFactsSearch)
   private readonly pause = new ProviderPause(PRODUCT_SEARCH.pauseMs)
@@ -25,8 +23,6 @@ export class ProductSearchClient {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // It ends the search before it. After a failure the service is left alone and the failure is the answer, at once.
-  // `again`: the person pressed "Try again".
   async find(q: string, again: boolean): Promise<FoundProduct[]> {
     this.stop()
     this.running = new AbortController()
@@ -37,7 +33,6 @@ export class ProductSearchClient {
       return again ? await this.pressed(q, signal) : await this.typed(q, signal)
     } catch (error) {
       if (signal.aborted) throw new AppError('superseded', 'A newer search took its place')
-      // being offline ends at any moment, and asking then costs no wait
       if (error instanceof ProviderError && error.kind !== 'network') this.pause.start(error)
       throw error
     }
@@ -45,7 +40,6 @@ export class ProductSearchClient {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The old search helps out when the newer one fails or knows nothing.
   private async pressed(q: string, signal: AbortSignal): Promise<FoundProduct[]> {
     const failed = (error: unknown): ProviderError => {
       if (error instanceof ProviderError) return error
@@ -61,7 +55,6 @@ export class ProductSearchClient {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async typed(q: string, signal: AbortSignal): Promise<FoundProduct[]> {
-    // the words only, in small letters: brackets, quotes, AND and OR are commands there
     const words = q
       .toLowerCase()
       .replace(/[^\p{L}\p{M}\p{N}']+/gu, ' ')

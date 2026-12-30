@@ -1,19 +1,37 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { profile, type ProfileInput } from '@/contracts/profile'
-import { ask, invalidate } from '@/page/api/ask'
-import { errorText } from '@/page/format/errorText'
-import { localISO } from '@/page/format/days'
+import { profile, type ProfileInput, type User } from '@/contracts/profile'
+import { invalidate } from '@/page/api/invalidate'
+import { ask } from '@/page/api/request'
 import { tellCorrection } from '@/page/app/tellCorrection'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { movesNumbers } from './movesNumbers'
-import { movesPlan } from './movesPlan'
-import { valuesOf } from './valuesOf'
-import { withChange } from './withChange'
+import { localISO } from '@/page/format/days'
+import { errorText } from '@/page/format/errorText'
 
-// Saves what the person changes about themselves or the app. It shows at once; when it cannot be saved, what is really
-// stored comes back. Answers whether it was saved. A target that rests on a changed fact follows, and is told with a way
-// back; `keepsTarget` is for a screen that sets the target itself.
+const MOVES_NUMBERS = [
+  'energyModel',
+  'ownTargets',
+  'weekdayKcal',
+  'dayStartHour',
+  'mealSlots',
+  'nutrientRefs',
+  'weekStart',
+] as const satisfies readonly (keyof User['settings'])[]
+
+const PLAN_FACTS = [
+  'sex',
+  'calcAs',
+  'birthYear',
+  'heightCm',
+  'everyday',
+  'trainingDays',
+  'activityFactor',
+  'measuredRestingKcal',
+  'lifeStage',
+] as const satisfies readonly (keyof ProfileInput)[]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function usePrefs({ keepsTarget = false } = {}): (change: ProfileInput) => Promise<boolean> {
   const { user, setUser, t, fmt } = useApp()
   const newest = useRef(user)
@@ -32,7 +50,6 @@ export function usePrefs({ keepsTarget = false } = {}): (change: ProfileInput) =
           keepsTarget || isUndo || !movesPlan(change)
             ? { ...(await ask(profile.change, { body: change })), target: null }
             : await ask(profile.correct, { query: { date: localISO() }, body: change })
-        // A change made since then gets an answer of its own.
         if (newest.current === shown) setUser(saved.user)
         if (movesNumbers(change)) invalidate(profile)
         if (saved.target) tellCorrection(saved.target, { t, fmt }, () => save(valuesOf(before, change), true))
@@ -46,4 +63,31 @@ export function usePrefs({ keepsTarget = false } = {}): (change: ProfileInput) =
     },
     [setUser, t, fmt, keepsTarget],
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function movesNumbers({ settings = {}, ...facts }: ProfileInput): boolean {
+  return Object.keys(facts).length > 0 || MOVES_NUMBERS.some((name) => name in settings)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function movesPlan({ settings = {}, ...facts }: ProfileInput): boolean {
+  return PLAN_FACTS.some((name) => name in facts) || 'energyModel' in settings
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function valuesOf(user: User, { settings, ...facts }: ProfileInput): ProfileInput {
+  const before = Object.fromEntries(Object.keys(facts).map((name) => [name, Reflect.get(user, name)]))
+  if (!settings) return before
+  const set = Object.fromEntries(Object.keys(settings).map((name) => [name, Reflect.get(user.settings, name)]))
+  return { ...before, settings: set }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function withChange(user: User, { settings, ...facts }: ProfileInput): User {
+  return { ...user, ...facts, settings: { ...user.settings, ...settings } }
 }

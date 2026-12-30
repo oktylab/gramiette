@@ -1,13 +1,12 @@
 import { beforeEach, describe, expect, it as base, vi } from 'vitest'
-import { AnswerCache } from '@/page/api/cache/AnswerCache'
 import { ApiError } from '@/page/api/ApiError'
+import { AnswerCache } from '@/page/api/cache/AnswerCache'
 
 interface Waiting {
   resolve: (data: unknown) => void
   reject: (error: unknown) => void
 }
 
-/** `cache`; `asked`: the paths it asked, `waiting`: its questions in that order; `answer(which, data)` answers one */
 const it = base
   .extend('asked', (): string[] => [])
   .extend('waiting', (): Waiting[] => [])

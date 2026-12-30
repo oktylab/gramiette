@@ -1,15 +1,8 @@
-import { clamp, mix } from '@/entrypoints/mark/curves'
-import { strongAt, turnAt } from '@/entrypoints/mark/dial'
-import { type Line, lineOf } from '@/entrypoints/mark/lineOf'
+import { clamp, type Line, lineOf, mix, SIDES, strongAt, turnAt } from '@/entrypoints/mark/drawing'
 import { Spring } from '@/entrypoints/mark/Spring'
-import { SIDES } from '@/entrypoints/mark/mark.const'
 import type { Move, MoveKind } from './Move'
 
-// Seconds: the lines are drawn in, the needle sets off, and it flings them out again.
 const [PULL, COIL, BURST] = [0.22, 0.32, 0.7]
-
-// The lines are drawn into the needle, it leans back, jumps, whips round, and flings them out; the next time the other way.
-export const whip: MoveKind = { seconds: 1.9, make }
 
 function make(): Move {
   const [spin, long, wide, up] = [new Spring(), new Spring(1), new Spring(1), new Spring()]
@@ -17,7 +10,6 @@ function make(): Move {
   const open = (): number => clamp(((fan.at(-1)?.turn.at ?? 0) - (fan[0]?.turn.at ?? 0)) / (2 * turnAt(3)), 0, 1)
 
   function needle(at: number, round: number): void {
-    // back and forth: after two rounds it is where it began
     const [from, side] = round % 2 ? [360, -1] : [0, 1]
     if (at < COIL) {
       spin.pull(from - 20 * side, 13, 1)
@@ -71,3 +63,5 @@ function make(): Move {
       ),
   }
 }
+
+export const whip: MoveKind = { seconds: 1.9, make }

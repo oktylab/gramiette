@@ -1,10 +1,9 @@
 import type { ReactElement } from 'react'
-import { goBack } from '@/page/gestures/pages/goBack'
 import { Icon } from '@/components/ui/icon/Icon'
+import { goBack } from '@/page/gestures/pages/goBack'
 
 export interface BackButtonProps {
   label: string
-  /** where Back leads when there is no history */
   to: string
 }
 

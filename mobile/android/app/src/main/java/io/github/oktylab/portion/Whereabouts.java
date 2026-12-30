@@ -11,21 +11,14 @@ import android.os.Looper;
 import android.os.SystemClock;
 import androidx.annotation.NonNull;
 
-/**
- * Where the phone is and which way it points, for the dot on an open map. Nothing of it is kept. It also has the
- * receiver running before Start is tapped, so that a route does not begin with places that are far off.
- */
 final class Whereabouts implements LocationListener {
-
     interface Taker extends Compass.Taker {
-        /** location is switched off on the phone, or on again */
         void off(boolean isOff);
 
         void place(Location place, boolean isOld);
     }
 
     private static final long EVERY_MS = 1000;
-    /** While the satellites say something, the masts and the wireless networks are not listened to. */
     private static final long SATELLITES_MS = 10_000;
     private static final long OLD_MS = 15_000;
 
@@ -42,7 +35,6 @@ final class Whereabouts implements LocationListener {
         compass = new Compass(context, taker);
     }
 
-    /** Only with the permission (RecorderPlugin). */
     @SuppressLint("MissingPermission")
     void start() {
         boolean isOn = RoutePlaces.isOn(context);
@@ -86,7 +78,6 @@ final class Whereabouts implements LocationListener {
         taker.off(!RoutePlaces.isOn(context));
     }
 
-    // Up to Android 10 the phone calls it, and a listener without it breaks there.
     @Override
     public void onStatusChanged(String provider, int status, Bundle extras) {}
 }

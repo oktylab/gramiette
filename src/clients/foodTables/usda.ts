@@ -1,19 +1,17 @@
 import { z } from 'zod'
-import { LETTERS } from '@/config/letters'
 import { LICENSES } from '@/config/licenses'
+import { LETTERS } from '@/config/limits'
 import { FOOD_ICONS } from '@/domain/foodIcons'
 import { isNutrientCode, type NutrientCode, type NutrientFlags, type NutrientMap, unitOf } from '@/domain/nutrients'
 import { convertNutrientMass, kjToKcal, parseNutrientUnit } from '@/domain/units'
-import { energyLooksInconsistent } from '@/rules/nutrients/energyLooksInconsistent'
-import type { Values } from './columns'
-import { groupIn, type Groups } from './groups'
+import { energyLooksInconsistent } from '@/rules/nutrients/plausible'
+import { groupIn, type Groups, type Values } from './columns'
 import type { ReadFood } from './packedTable'
 import { tableFood } from './tableFood'
 import { densityOf, Portion, servingsFrom } from './usdaPortions'
 
 const ENERGY_IN_KJ = 1062
 
-// The numbers of the USDA for a nutrient, the preferred one first.
 const NUMBERS: Partial<Record<NutrientCode, number[]>> = {
   energy: [1008, 2048, 2047],
   protein: [1003],
@@ -85,6 +83,7 @@ const Measured = z.object({
   nutrient: z.object({ id: z.number(), unitName: z.string() }),
   amount: z.number().optional(),
 })
+
 const FdcFood = z.object({
   fdcId: z.number(),
   ndbNumber: z.number().optional(),
@@ -96,6 +95,7 @@ const FdcFood = z.object({
   foodNutrients: z.array(Measured),
   foodPortions: z.array(Portion).default([]),
 })
+
 type FdcFood = z.infer<typeof FdcFood>
 
 const BY_NUMBER = new Map(
@@ -107,7 +107,6 @@ const BY_NUMBER = new Map(
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const readUsda: ReadFood = (raw) => {
-  // Foundation Foods come as they are downloaded, with gaps in their list
   if (raw === null) return null
   const food = FdcFood.parse(raw)
   const values = valuesOf(food)
@@ -131,8 +130,6 @@ export const readUsda: ReadFood = (raw) => {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Its FDC ID is no key: the USDA gives a food a new one whenever the record changes, while the NDB number stays with the
-// food. Survey foods have no NDB number.
 function keyOf({ ndbNumber, fdcId }: FdcFood): string {
   return ndbNumber ? String(ndbNumber) : `fdc${fdcId}`
 }

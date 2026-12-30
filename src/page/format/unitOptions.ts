@@ -1,28 +1,28 @@
-import type { Serving } from '@/domain/food'
+import type { NutritionBasis, Serving } from '@/domain/food'
 import { tenths } from '@/domain/numbers'
 import type { T } from '@/i18n'
-import { isMeasure } from '@/rules/foods/portionLabel'
-import type { NutritionBasis } from '@/rules/nutrients/toBasis'
+import { isMeasure } from '@/rules/foods/measure'
 import { unitWord } from './portionWords'
 
-export interface UnitOption {
-  value: string
-  label: string
-}
-
 const WEIGHTS = { metric: ['g', 'kg', 'oz'], imperial: ['oz', 'lb', 'g'] }
+
 const VOLUMES = {
   metric: ['ml', 'l', 'cup', 'tbsp', 'tsp', 'fl_oz'],
   imperial: ['fl_oz', 'cup', 'tbsp', 'tsp', 'ml'],
 }
+
 const SPOKEN: Partial<Record<string, Partial<Record<string, string>>>> = {
   en: { fl_oz: 'fl oz' },
   fr: { fl_oz: 'fl oz', tbsp: 'c. à s.', tsp: 'c. à c.', cup: 'tasse' },
 }
 
+interface UnitOption {
+  value: string
+  label: string
+}
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The units a food can be logged in, the likely ones first.
 export function unitOptions(basis: NutritionBasis, t: T, imperial: boolean): UnitOption[] {
   const system = imperial ? 'imperial' : 'metric'
   const spoken = SPOKEN[t('meta.locale')] ?? {}

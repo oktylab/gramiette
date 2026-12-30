@@ -3,7 +3,6 @@ import { foodOf } from '@/clients/openFoodFacts/food'
 import { OffProduct } from '@/clients/openFoodFacts/product'
 import { offFood, recordedProduct, type Told } from '../../plugins/builders/offProducts'
 
-/** `product(more)`: the food that is read from biscuits with 100 kcal, of which the server tells this too */
 const it = base.extend('product', () => (more: Told) => {
   const biscuits = { code: '3560071234560', product_name: 'Biscuits', lang: 'en' }
   return offFood({ ...biscuits, nutriments: { 'energy-kcal_100g': 100, proteins_100g: 5 }, ...more })
@@ -26,7 +25,6 @@ describe('foodOf', () => {
       basisUnit: 'g',
       packageUnit: 'g',
     })
-    // what the label leaves out is unknown, and what it calls zero is zero
     expect(nutrients).toMatchObject({ energy: 539, sugars: 56.3, saturated_fat: 10.6, fibre: 0 })
     expect(nutrients.calcium).toBeUndefined()
   })

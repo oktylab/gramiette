@@ -3,11 +3,6 @@ import { it as base } from '../../../plugins/it/handedOver'
 import { type PhoneCall, refuse, stubPhone } from '../../../plugins/stubs/phone'
 import { stubWorker } from '../../../plugins/stubWorker'
 
-/**
- * `whole(call)`: how a phone answers that keeps all of it; `phone`: such a one;
- * `backup`: the module as it is after a start of the app; `chooseDaily()`: a folder and a backup each day, and nothing
- * asked yet; `later(hours)`: moves the clock
- */
 const it = base
   .extend('whole', ({ bytes }) => ({ method }: PhoneCall): unknown => {
     if (method === 'pick' || method === 'folder') return { name: 'Backups' }

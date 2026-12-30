@@ -1,11 +1,11 @@
 import type { ReactElement, ReactNode } from 'react'
 import { useRemoveEntry } from '@/components/food/log/useRemoveEntry'
 import { SwipeRow } from '@/components/ui'
-import { photoIdIn } from '@/domain/photos'
 import { sourcesOn } from '@/config/foodSources'
 import type { DayEntry } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
-import { ask } from '@/page/api/ask'
+import { photoIdIn } from '@/domain/photos'
+import { ask } from '@/page/api/request'
 import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
 import { FoodLine } from './FoodLine'
@@ -19,7 +19,6 @@ interface EntryRowProps {
 
 export function EntryRow({ entry, sub, value, onOpen }: EntryRowProps): ReactElement {
   const { t, user } = useApp()
-  // Whoever switched their database off is not to ask it for pictures all day.
   const hasPicture = !!photoIdIn(entry.imageUrl) || sourcesOn(user.settings.foodSources).includes('off')
   const change = useChange()
   const remove = useRemoveEntry()

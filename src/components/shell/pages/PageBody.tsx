@@ -6,7 +6,6 @@ interface PageBodyProps {
   path: string
   tab: ComponentType | undefined
   table: ScreenTable
-  /** what Next has for an address the app does not have */
   children: ReactNode
 }
 

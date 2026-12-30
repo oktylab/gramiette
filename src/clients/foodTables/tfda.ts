@@ -2,7 +2,6 @@ import { type Columns, readValues } from './columns'
 import { packedTable } from './packedTable'
 
 const COLUMNS: Columns = {
-  // energy with fibre at 2 kcal per g, as on Taiwan's labels; carbohydrate with fibre in it, like the USDA's
   energy: ['kcal', '修正熱量'],
   protein: ['g', '粗蛋白'],
   carbohydrate: ['g', '總碳水化合物'],
@@ -40,7 +39,6 @@ const COLUMNS: Columns = {
   alcohol: ['g', '酒精含量'],
 }
 
-// Vitamin K is stated in three forms, and their sum nowhere.
 const VITAMIN_K = ['維生素K1', '維生素K2(MK-4)', '維生素K2(MK-7)']
 
 export const readTfda = packedTable({
@@ -64,7 +62,6 @@ export const readTfda = packedTable({
     drinks: ['Beverages'],
   },
   read: ({ values }) => {
-    // the plain figure, for the few foods without the one that counts fibre
     const energy = values['修正熱量'] ?? values['熱量']
     const { nutrients, flags } = readValues(COLUMNS, energy ? { ...values, 修正熱量: energy } : values)
     const forms = VITAMIN_K.flatMap((column) => (values[column] === undefined ? [] : Number(values[column])))

@@ -8,7 +8,6 @@ interface NoteFieldProps {
   onChange: (text: string) => void
 }
 
-// Words over more than one line.
 export function NoteField({ label, value, maxLength, onChange }: NoteFieldProps): ReactElement {
   return (
     <FieldBox name={label}>

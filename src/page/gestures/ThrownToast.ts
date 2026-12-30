@@ -1,14 +1,13 @@
-import { capturePointer } from './capturePointer'
 import { FingerSpeed } from './FingerSpeed'
+import { type Dragged, followFinger, swallowClick } from './followFinger'
+import { capturePointer, SLOP_PX } from './pointer'
 import { type Moving, spring } from './spring'
 
-const SLOP_PX = 8
-// px a second: let go faster than this, and it goes
 const FLICK = 400
-// pulled further than this, it goes as well
+
 const FAR_PX = { x: 96, y: 36 }
-// Up is where nothing is: it gives a little and comes back.
-const RESISTANCE = 0.2
+
+const TOAST_RESISTANCE = 0.2
 
 type Axis = 'x' | 'y'
 
@@ -16,23 +15,21 @@ interface Drag {
   pointer: number
   x: number
   y: number
-  /** null until the finger has chosen */
   axis: Axis | null
   speed: FingerSpeed
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What just happened, thrown off the screen by a finger: left, right or down.
 export class ThrownToast {
   private readonly el: HTMLElement
   private readonly gone: () => void
   private readonly listening = new AbortController()
+  private readonly dragged: Dragged
   private drag: Drag | null = null
   private moving: Moving | null = null
   private axis: Axis = 'y'
   private at = 0
-  private wasDragged = false
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -40,11 +37,8 @@ export class ThrownToast {
     this.el = el
     this.gone = gone
     const { signal } = this.listening
-    el.addEventListener('pointerdown', (e) => this.down(e), { signal })
-    el.addEventListener('pointermove', (e) => this.move(e), { signal })
-    el.addEventListener('pointerup', (e) => this.up(e), { signal })
-    el.addEventListener('pointercancel', (e) => this.up(e), { signal })
-    el.addEventListener('click', (e) => this.click(e), { signal, capture: true })
+    followFinger(el, { down: (e) => this.down(e), move: (e) => this.move(e), up: (e) => this.up(e) }, { signal })
+    this.dragged = swallowClick(el, signal)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -58,7 +52,7 @@ export class ThrownToast {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private down({ pointerId: pointer, clientX: x, clientY: y, button }: PointerEvent): void {
     if (button !== 0 || this.drag || 'thrown' in this.el.dataset) return
-    this.wasDragged = false
+    this.dragged.was = false
     this.drag = { pointer, x, y, axis: null, speed: new FingerSpeed() }
   }
 
@@ -74,7 +68,7 @@ export class ThrownToast {
     }
     const by = drag.axis === 'x' ? dx : dy
     drag.speed.add(by, e.timeStamp)
-    this.put(drag.axis === 'y' && by < 0 ? by * RESISTANCE : by)
+    this.put(drag.axis === 'y' && by < 0 ? by * TOAST_RESISTANCE : by)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -92,29 +86,17 @@ export class ThrownToast {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A finger that dragged it did not mean the button under it.
-  private click(e: MouseEvent): void {
-    if (!this.wasDragged) return
-    e.preventDefault()
-    e.stopPropagation()
-    this.wasDragged = false
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private claim(drag: Drag, axis: Axis): void {
     this.moving?.stop()
     this.moving = null
     drag.axis = this.axis = axis
-    this.wasDragged = true
-    // it may still be on its way in
+    this.dragged.was = true
     this.el.style.animation = 'none'
     capturePointer(this.el, drag.pointer)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Where it goes when the finger lets go: 0 is back to its place, and a flick back the other way is that too.
   private sideFor(speed: number): -1 | 0 | 1 {
     const side = this.at < 0 ? -1 : 1
     const outward = speed * side

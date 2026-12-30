@@ -1,26 +1,23 @@
 'use client'
 import type { ReactElement, ReactNode } from 'react'
 import type { MeasureKind } from '@/domain/body'
-import type { Measurements } from '@/features/progress/data/useMeasurements'
 import { useWide } from '@/page/app/useWide'
 import { BodyFatRow } from './BodyFatRow'
 import { KindCard } from './KindCard'
 import { KindRow } from './KindRow'
-import { LENGTHS } from './MeasuredKinds.const'
+import { LENGTHS } from './lengths'
+import type { Measurements } from './useMeasurements'
 
 interface MeasuredKindsProps {
   measured: Measurements
   picked: MeasureKind | null
   onPick: (kind: MeasureKind) => void
-  /** below the list */
   button: ReactNode
 }
 
 export function MeasuredKinds({ measured, picked, onPick, button }: MeasuredKindsProps): ReactElement {
   const isWide = useWide()
   const known = LENGTHS.filter((kind) => measured.latest(kind))
-  // On a phone the first card is the waist, which shows fat loss when the scale does not, or the first place there is;
-  // beside a list the card follows the tap.
   const shown = (isWide && picked) || known[0]
   const card = shown && <KindCard key={shown} kind={shown} measured={measured} />
   const listed = known.filter((kind) => isWide || kind !== shown)

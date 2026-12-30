@@ -1,7 +1,4 @@
-// Origin: Fluent Emoji, MIT. Copyright (c) Microsoft Corporation (github.com/microsoft/fluentui-emoji).
-// The kinds of food that have a drawing of their own. Every food is one of them.
 export const FOOD_ICONS = [
-  // fruit
   'apple',
   'avocado',
   'banana',
@@ -17,7 +14,6 @@ export const FOOD_ICONS = [
   'peach',
   'pear',
   'pineapple',
-  // vegetables
   'carrot',
   'corn',
   'garlic',
@@ -31,14 +27,12 @@ export const FOOD_ICONS = [
   'sprout',
   'tomato',
   'vegetable',
-  // what is dry in the cupboard
   'bean',
   'cereal',
   'grain',
   'noodles',
   'nut',
   'rice',
-  // from the baker
   'baguette',
   'bread',
   'cake',
@@ -50,13 +44,11 @@ export const FOOD_ICONS = [
   'pie',
   'pretzel',
   'waffle',
-  // milk and eggs; a block is butter, tofu or sugar
   'block',
   'cheese',
   'egg',
   'milk',
   'yoghurt',
-  // meat and fish
   'crab',
   'fish',
   'ham',
@@ -65,7 +57,6 @@ export const FOOD_ICONS = [
   'shell',
   'shrimp',
   'steak',
-  // dishes
   'burger',
   'dish',
   'hotdog',
@@ -75,19 +66,16 @@ export const FOOD_ICONS = [
   'sandwich',
   'soup',
   'sushi',
-  // sweets and snacks
   'candy',
   'chocolate',
   'dessert',
   'icecream',
   'jar',
   'popcorn',
-  // what goes with it
   'oil',
   'salt',
   'sauce',
   'spice',
-  // drinks
   'beer',
   'cocktail',
   'coffee',
@@ -97,7 +85,6 @@ export const FOOD_ICONS = [
   'tea',
   'water',
   'wine',
-  // and
   'baby',
   'powder',
 ] as const

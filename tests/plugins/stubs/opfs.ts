@@ -1,18 +1,20 @@
-// A web view's private file system in memory, as far as the store uses it. `copy()` is the phone at that moment: what a
-// killed app leaves behind.
 interface Content {
   data: Uint8Array
   size: number
   shared?: boolean
 }
+
 interface Folder {
   files: Map<string, Content>
   dirs: Map<string, Folder>
 }
+
 type Bytes = ArrayBuffer | Uint8Array
+
 interface At {
   at: number
 }
+
 interface Handle {
   getSize: () => number
   read: (into: Bytes, options: At) => number
@@ -21,9 +23,11 @@ interface Handle {
   flush: () => void
   close: () => void
 }
+
 interface MayCreate {
   create?: boolean
 }
+
 interface FolderHandle {
   getDirectoryHandle: (name: string, options?: MayCreate) => Promise<FolderHandle>
   getFileHandle: (
@@ -35,15 +39,14 @@ interface FolderHandle {
 }
 
 const newFolder = (): Folder => ({ files: new Map(), dirs: new Map() })
+
 const view = (bytes: Bytes): Uint8Array => (bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class FakeOpfs {
   readonly root: Folder
-  /** called before every change to a file */
   onChange: ((file: string, what: 'truncate' | 'write' | 'flush') => void) | null = null
-  /** folders that cannot be removed now: a page on its way out holds them */
   readonly stuck = new Set<string>()
   private readonly open = new Set<Content>()
 
@@ -55,7 +58,6 @@ export class FakeOpfs {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  /** for vi.stubGlobal('navigator', …) */
   get navigator(): { storage: { getDirectory: () => Promise<FolderHandle> } } {
     return { storage: { getDirectory: () => Promise.resolve(this.folderHandle(this.root)) } }
   }
@@ -76,7 +78,6 @@ export class FakeOpfs {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  /** another page of the app holds this file until the returned function is called */
   hold(folder: string, file: string): () => void {
     const content = found(this.folder(folder).files.get(file))
     this.open.add(content)
@@ -171,7 +172,6 @@ export class FakeOpfs {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function clone({ files, dirs }: Folder): Folder {
-  // a database is large: both keep the same bytes until one of them writes
   for (const content of files.values()) content.shared = true
   return {
     files: new Map([...files].map(([name, content]) => [name, { ...content }])),

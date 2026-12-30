@@ -1,13 +1,12 @@
 import type { ReactElement } from 'react'
-import { SettingRow } from '@/features/you/setting/SettingRow'
+import { useEnergy } from '@/components/energy/useEnergy'
 import { ENERGY, type EnergySettings } from '@/config/settings/energy'
 import { goals } from '@/contracts/goals'
-import { useEnergyToday } from '@/features/you/useEnergyToday'
+import { SettingRow } from '@/features/you/setting/SettingRow'
 import { useData } from '@/page/api/useData'
 import { useApp } from '@/page/app/useApp'
-import { proteinRate } from '@/rules/energy/targets'
-import { mathsWhy } from './mathsWhy'
-import { mathsWords, optionWhy } from './mathsWords'
+import { proteinRate } from '@/rules/energy/targets/macroTargets'
+import { mathsWhy, mathsWords, optionWhy } from './mathsWhy'
 import { useMathsSettings } from './useMathsSettings'
 
 interface MathsRowProps {
@@ -18,7 +17,7 @@ export function MathsRow({ id }: MathsRowProps): ReactElement {
   const { t, fmt, user } = useApp()
   const { values, change } = useMathsSettings()
   const { current: goal } = useData(goals.list, {})
-  const state = useEnergyToday()
+  const state = useEnergy()
   const { proteinBasis, trainsFrom, fatAuto } = values
   const trainings = user.trainingDays ?? 0
   const trains = trainings >= trainsFrom

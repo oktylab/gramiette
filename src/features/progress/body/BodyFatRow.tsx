@@ -1,10 +1,10 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Info, Row } from '@/components/ui'
-import type { Measurements } from '@/features/progress/data/useMeasurements'
-import { useReadyEnergy } from '@/features/progress/data/useReadyEnergy'
+import { useReadyEnergy } from '@/features/progress/energy/useReadyEnergy'
 import { useApp } from '@/page/app/useApp'
-import { tapedFat } from './tapedFat'
+import { tapedFat } from './lengths'
+import type { Measurements } from './useMeasurements'
 
 interface BodyFatRowProps {
   measured: Measurements

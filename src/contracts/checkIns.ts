@@ -1,8 +1,9 @@
 import { z } from 'zod'
 import { endpoint } from '@/core/endpoint'
+import { CalendarDay } from '@/domain/days'
 import { DECISIONS } from '@/domain/energy'
-import { CalendarDay, Today } from './common'
-import { MacroTargets } from './macroTargets'
+import { MacroTargets } from '@/domain/targets'
+import { Today } from './fields'
 
 export const CheckIn = z.object({
   id: z.guid(),
@@ -13,21 +14,20 @@ export const CheckIn = z.object({
   tissueKg: z.number().nullable(),
   waterKg: z.number().nullable(),
   kgPerWeek: z.number().nullable(),
-  /** one that a later version dropped stays as it was */
   verdict: z.string(),
   previous: MacroTargets,
   proposed: MacroTargets,
-  /** the targets from that day on, null when nothing was decided */
   applied: MacroTargets.nullable(),
   basis: z.record(z.string(), z.unknown()),
   status: z.enum(DECISIONS),
 })
+
 export type CheckIn = z.infer<typeof CheckIn>
 
 export const CheckInInput = z.object({
-  /** take what is proposed, or change nothing */
   action: z.enum(['accept', 'skip']),
 })
+
 export type CheckInInput = z.infer<typeof CheckInInput>
 
 export const checkIns = {

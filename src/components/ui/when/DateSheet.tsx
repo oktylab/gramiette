@@ -5,14 +5,12 @@ import { Calendar } from './Calendar'
 import type { Limits } from './limits'
 
 interface DateSheetProps extends Limits {
-  /** empty while there is none */
   value: string
   label: string
   onChange: (date: string) => void
   onClose: () => void
 }
 
-// A tap on a day takes it.
 export function DateSheet({ value, label, min, max, onChange, onClose }: DateSheetProps): ReactElement {
   function take(date: string): void {
     onClose()

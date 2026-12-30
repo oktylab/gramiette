@@ -8,8 +8,8 @@ import type { Profile } from '@/models/profiles'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
 import { RichFoodMemory } from '@/repositories/nutrients/RichFoodMemory'
 import { RichFoodRepository } from '@/repositories/nutrients/RichFoodRepository'
-import { ownReference } from '@/rules/nutrients/ownReference'
-import { ownSources } from '@/rules/nutrients/ownSources'
+import { ownReference } from '@/rules/nutrients/reference'
+import { ownSources } from '@/rules/nutrients/sources'
 import { ReferencePersonService } from './ReferencePersonService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -22,7 +22,6 @@ export class NutrientSourceService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The foods this person already eats, and apart from them plain foods of the catalogue.
   async list(user: Profile, code: DriCode, per: SourcePortion, today: string): Promise<NutrientSources> {
     const { standard } = await this.people.on(user, today)
     const own = ownReference(code, standard)

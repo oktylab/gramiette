@@ -9,9 +9,7 @@ import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.view.View;
 
-/** Where to hold the barcode: a bright outline in the middle, everything around it darker. */
 public final class ScanFrame extends View {
-
     private static final int SHADE = Color.argb(153, 0, 0, 0);
     private static final float WIDTH = 0.82f;
     private static final float HEIGHT = 0.46f;
@@ -26,7 +24,6 @@ public final class ScanFrame extends View {
         super(context, attributes);
     }
 
-    /** As parts of the shorter side, so it fits a phone held either way. */
     @Override
     protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
         float side = Math.min(width, height);
@@ -35,7 +32,6 @@ public final class ScanFrame extends View {
         float corner = dp(CORNER_DP);
         outline.rewind();
         outline.addRoundRect(frame, corner, corner, Path.Direction.CW);
-        // even-odd: what lies inside both shapes stays clear
         around.set(outline);
         around.addRect(0, 0, width, height, Path.Direction.CW);
         around.setFillType(Path.FillType.EVEN_ODD);

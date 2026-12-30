@@ -10,13 +10,11 @@ interface Asked {
 
 export interface StubbedWorker {
   asked: Asked[]
-  /** what the next questions are answered with; an error makes the worker break off */
   answers: (answer: Response | Error) => void
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Stands in for the worker, so that the page's own way to it runs. Call it before the first question is asked.
 export function stubWorker(): StubbedWorker {
   const asked: Asked[] = []
   let next: Response | Error = new Response('{}')

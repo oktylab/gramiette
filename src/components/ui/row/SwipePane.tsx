@@ -9,7 +9,6 @@ interface SwipePaneProps {
   onAct: () => void
 }
 
-// It lies still behind the row, which moves off it. At rest nobody can reach it.
 export function SwipePane({ className, icon, label, isOpen, onAct }: SwipePaneProps): ReactElement {
   return (
     <div className={`swpane ${className}`} aria-hidden={!isOpen || undefined} inert={!isOpen || undefined}>

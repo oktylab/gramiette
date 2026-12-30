@@ -2,10 +2,11 @@ import { useEffect, useRef } from 'react'
 import type { SourceInfo } from '@/config/foodSources'
 import { foods } from '@/contracts/foods'
 import { sources } from '@/contracts/sources'
-import { ask, invalidate } from '@/page/api/ask'
+import { invalidate } from '@/page/api/invalidate'
+import { ask } from '@/page/api/request'
 import { useSave } from '@/page/api/useSave'
-import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
+import { useApp } from '@/page/app/useApp'
 
 export interface FoodSources {
   isOn: (source: SourceInfo) => boolean
@@ -17,7 +18,6 @@ export function useFoodSources(): FoodSources {
   const change = usePrefs()
   const { save } = useSave()
   const chosen = user.settings.foodSources
-  // A table takes a while to unpack, and others are switched meanwhile.
   const newest = useRef(chosen)
   useEffect(() => {
     newest.current = chosen
@@ -27,7 +27,6 @@ export function useFoodSources(): FoodSources {
 
   async function turn({ id, country }: SourceInfo, on: boolean): Promise<void> {
     if (!(await put(id, on))) return
-    // a table that was off is not on the phone yet: it is unpacked now, and without it the switch would lie
     if (on && country) {
       try {
         await ask(sources.bring, {})

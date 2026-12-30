@@ -1,13 +1,12 @@
 import { describe, expect, vi } from 'vitest'
-import { readings } from '@/contracts/readings'
 import { dataFiles } from '@/contracts/dataFiles'
 import { days } from '@/contracts/days'
 import { diaryEntries } from '@/contracts/diaryEntries'
+import { readings } from '@/contracts/readings'
 import type { Sent } from '@/core/endpoint'
 import { record } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 
-/** `date`; `linesOf(kind)`: the lines of that table, without the mark that tells a spreadsheet how it is written */
 const it = base.extend('date', '2026-02-03').extend('linesOf', ({ app }) => async (kind: string): Promise<string[]> => {
   const { text } = await app.file(dataFiles.export, { query: { format: 'csv', kind } })
   return text
@@ -49,7 +48,6 @@ describe('export, as a table', () => {
     const custom = { name: '+1 "energy" ball', nutrients: { energy: 96, iron: 0.75 } }
     await eat({ mealSlot: 'snacks', amount: 1, unit: 'serving', estimated: true, custom })
 
-    // 200 g of the curry
     expect(await linesOf('diary')).toEqual([
       'date,meal,name,brand,amount,unit,grams_or_ml,estimated,energy_kcal,fibre_g,iron_mg',
       '2026-02-03,dinner,Curry,Chez Lina,0.5,"tub, large",200,false,280,5,',
@@ -72,7 +70,6 @@ describe('export, as a table', () => {
     const [heads, ...sizes] = await linesOf('measurements')
     expect(heads).toBe('date,kind,value,unit,source')
     expect(sizes.toSorted()).toEqual([`${date},bodyFat,23,%,`, `${date},thigh,54.5,cm,`])
-    // the tags in the order the app shows them
     expect(await linesOf('days')).toEqual(['date,status,tags,note', `${date},complete,period poorSleep,`])
   })
 

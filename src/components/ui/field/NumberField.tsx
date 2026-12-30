@@ -1,40 +1,31 @@
 'use client'
-import { type ReactElement, useState } from 'react'
-import { MOST_AMOUNT } from '@/config/amounts'
+import { type FocusEvent, type MouseEvent, type PointerEvent, type ReactElement, useRef, useState } from 'react'
 import { Counter } from '@/components/ui/counter/Counter'
+import { MOST_AMOUNT } from '@/config/limits'
 import { clamp } from '@/domain/numbers'
 import { FieldBox } from './FieldBox'
-import { typedNumber, writtenNumber } from './typedNumber'
+import { selectUntouched } from './leaveField'
+import { countedText, LOOKS, typedNumber, writtenNumber } from './typedNumber'
 import { useDecimalPoint } from './useDecimalPoint'
-import { useSelectOnTap } from './useSelectOnTap'
-import { LOOKS } from './NumberField.const'
-import { countedText } from './countedText'
 
-export interface NumberFieldProps {
-  /** said by a screen reader */
+interface NumberFieldProps {
   label: string
   value: number | null
   onChange: (value: number | null) => void
-  /** always in the field, after the number */
   unit?: string | undefined
   look?: keyof typeof LOOKS
-  /** figures after the point at least, so that a number that is rolled keeps its width */
   decimals?: number | undefined
-  /** in the empty field: what counts as long as nothing is typed, 0 without it */
   placeholder?: string | null | undefined
-  /** "145+20" is taken, and the signs for it lie over the keyboard */
   takesSums?: boolean
   max?: number
-  /** in its form */
   name?: string | undefined
-  /** what the Enter key of the phone says */
   enterKeyHint?: 'done' | 'next'
   autoFocus?: boolean | undefined
-  /** of a macro, before the name of a wide one */
   color?: string | undefined
 }
 
-// Every number that is typed anywhere in the app.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function NumberField({
   label,
   value,
@@ -54,7 +45,6 @@ export function NumberField({
   const [text, setText] = useState(() => writtenNumber(value, point))
   const [mine, setMine] = useState(value)
   const { onBlur: endTap, ...selectOnTap } = useSelectOnTap()
-  // Changed from outside, by a chip or a button: the text follows.
   if (!Object.is(value, mine)) {
     setMine(value)
     setText(writtenNumber(value, point))
@@ -74,7 +64,6 @@ export function NumberField({
     setText(writtenNumber(value, point))
   }
 
-  // between the taps the number is a counter, and the field lies unseen under it
   const counted = countedText(look, value, { point, decimals })
   const hint = placeholder ?? '0'
   const Box = look === 'wide' ? 'span' : 'label'
@@ -109,4 +98,36 @@ export function NumberField({
   ) : (
     number
   )
+}
+
+interface SelectOnTap {
+  onPointerDown: (event: PointerEvent<HTMLInputElement>) => void
+  onFocus: (event: FocusEvent<HTMLInputElement>) => void
+  onClick: (event: MouseEvent<HTMLInputElement>) => void
+  onBlur: () => void
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useSelectOnTap(): SelectOnTap {
+  const isPressed = useRef(false)
+  const isFresh = useRef(false)
+  return {
+    onPointerDown: ({ currentTarget }) => {
+      isPressed.current = document.activeElement !== currentTarget
+    },
+    onFocus: ({ currentTarget }) => {
+      isFresh.current = isPressed.current
+      isPressed.current = false
+      selectUntouched(currentTarget)
+    },
+    onClick: ({ currentTarget }) => {
+      if (!isFresh.current) return
+      isFresh.current = false
+      currentTarget.select()
+    },
+    onBlur: () => {
+      isFresh.current = false
+    },
+  }
 }

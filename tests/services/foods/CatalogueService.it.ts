@@ -5,11 +5,6 @@ import type { NormalizedFood } from '@/domain/food'
 import { plain } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 
-/**
- * `food(source, sourceId, name, energy)`: a food as a table or a product has it; `usda(...names)`: foods of that table;
- * `update()`: the app brings its tables; `stay()`: the foods a person can find then, by name; `names()`: their names;
- * `idOf(name)`: the id of one
- */
 export const it = base
   .extend(
     'food',

@@ -1,36 +1,29 @@
 import type { ReactElement } from 'react'
+import type { TableData } from '@/components/charts/plot/ChartTable'
+import { isNear } from '@/components/charts/plot/nearest'
+import { Plot, type PlotProps } from '@/components/charts/plot/Plot'
+import type { Readout } from '@/components/charts/plot/readout'
+import { valueAxis } from '@/components/charts/plot/valueAxis'
 import { useApp } from '@/page/app/useApp'
 import { cap } from '@/page/format/cap'
-import type { TableData } from './plot/ChartTable'
 import { type Goal, GoalLine } from './GoalLine'
+import { bandPath } from './linePath'
 import { type Line, LineShape } from './LineShape'
-import { bandPath, type Values } from './paths'
-import { Plot, type PlotProps } from './plot/Plot'
-import type { Readout } from './plot/readout'
-import { valueAxis } from './plot/valueAxis'
-import { DOT_PX } from './LineChart.const'
-import { isNear } from './isNear'
+import type { Values } from './values'
+
+const CHART_DOT_PX = 2.5
 
 interface LineChartProps extends Omit<PlotProps, 'readout' | 'table'>, Partial<Pick<PlotProps, 'readout' | 'table'>> {
-  /** the first one in ink; its values have a place for every date, like all others */
   lines: Line[]
-  /** single readings */
   dots?: Values | undefined
-  /** what is not certain, as an area */
   bands?: { low: Values; high: Values }[] | undefined
-  /** left out when it is too far off to share a scale */
   goal?: Goal | null | undefined
-  /** a value in words */
   format: (value: number) => string
-  /** a shorter one for the axis */
   axis?: ((value: number) => string) | undefined
-  /** the smallest height of the axis */
   least?: number | undefined
-  /** the axis starts at zero */
   zero?: boolean | undefined
 }
 
-// Something over time. Without a readout and a table of its own it says the date and the value of the first line.
 export function LineChart(props: LineChartProps): ReactElement {
   const { t, fmt } = useApp()
   const { label, dates, lines, dots = [], bands = [], format, axis: short = format, least = 0, zero, height } = props
@@ -68,7 +61,9 @@ export function LineChart(props: LineChartProps): ReactElement {
           {goal && <GoalLine goal={goal} g={g} />}
           {dots.map(
             (value, i) =>
-              value !== null && <circle key={dates[i]} cx={g.x(i)} cy={g.y(value)} r={DOT_PX} className="plot-dot" />,
+              value !== null && (
+                <circle key={dates[i]} cx={g.x(i)} cy={g.y(value)} r={CHART_DOT_PX} className="plot-dot" />
+              ),
           )}
           {lines.map((line, k) => (
             <LineShape key={k} line={line} g={g} />

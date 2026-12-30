@@ -1,21 +1,21 @@
 import { z } from 'zod'
 import { endpoint } from '@/core/endpoint'
+import { CalendarDay } from '@/domain/days'
 import { RING_METRICS } from '@/domain/rings'
-import { CalendarDay, DayRange } from './common'
+import { DayRange } from './fields'
 
 const Metric = z.enum(RING_METRICS)
+
 const Amounts = z.partialRecord(Metric, z.number())
 
 export const RingDay = z.object({
   date: CalendarDay,
   logged: z.boolean(),
-  /** what is not there is unknown */
   values: Amounts,
-  /** what counted on that day */
   targets: Amounts,
-  /** the values that are at least this much, because some food does not state them */
   partial: z.array(Metric),
 })
+
 export type RingDay = z.infer<typeof RingDay>
 
 export const rings = {

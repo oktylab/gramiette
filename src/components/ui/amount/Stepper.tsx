@@ -1,17 +1,17 @@
 'use client'
 import type { ReactElement } from 'react'
-import { clamp, hundredths } from '@/domain/numbers'
 import { NumberField } from '@/components/ui/field/NumberField'
+import { clamp, hundredths } from '@/domain/numbers'
 import { nextStep } from './nextStep'
 import { StepButtons } from './StepButtons'
 import type { Direction } from './useHeldSteps'
-import { PACE } from './Stepper.const'
+
+const PACE = { firstMs: 480, nextMs: 80, hurriesFrom: 15 }
 
 interface StepperProps {
   value: number | null
   onChange: (value: number | null) => void
   step?: number
-  /** goes to the next round step: by 50 from 2328 to 2350 */
   isRound?: boolean
   min?: number
   max?: number

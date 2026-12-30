@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { Keyboard } from '@/page/app/keyboard/Keyboard'
 
-/** `closedAt(heights, keyboard)`: what it answers to each height of an upright phone, one after the other */
 const it = base.extend(
   'closedAt',
   () =>

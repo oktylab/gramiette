@@ -1,15 +1,10 @@
-import { clamp } from '@/entrypoints/mark/curves'
-import { needleAt, strongAt, turnAt } from '@/entrypoints/mark/dial'
-import { lineOf } from '@/entrypoints/mark/lineOf'
+import { clamp, lineOf, needleAt, strongAt, turnAt } from '@/entrypoints/mark/drawing'
 import type { Move, MoveKind } from './Move'
 import { Roller } from './Roller'
 
-// Seconds from one line to the next, of which there are so many in one round.
 const EACH = 1.15
-const LINES = 2
 
-// The dial turns from line to line, and the needle pours into the next one.
-export const pour: MoveKind = { seconds: LINES * EACH, make }
+const LINES = 2
 
 function make(): Move {
   const roller = new Roller()
@@ -34,3 +29,5 @@ function make(): Move {
       }),
   }
 }
+
+export const pour: MoveKind = { seconds: LINES * EACH, make }

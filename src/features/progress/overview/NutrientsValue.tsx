@@ -1,6 +1,6 @@
 'use client'
-import { useNutrients } from '@/features/progress/data/useNutrients'
-import { lowText } from '@/features/progress/nutrients/report/lowText'
+import { lowText } from '@/features/progress/nutrients/lowText'
+import { useNutrients } from '@/features/progress/nutrients/useNutrients'
 import { useRange } from '@/features/progress/range/useRange'
 import { useApp } from '@/page/app/useApp'
 

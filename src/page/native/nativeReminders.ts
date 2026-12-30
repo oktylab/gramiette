@@ -1,16 +1,16 @@
 import { reminders } from '@/contracts/reminders'
-import { ask } from '@/page/api/ask'
-import { callNative, hasPlugin } from './native'
+import { ask } from '@/page/api/request'
+import { callNative, hasPlugin } from './bridge'
 
-const PLUGIN = 'LocalNotifications'
+const REMINDER_PLUGIN = 'LocalNotifications'
 
-// The ids of our notifications have a range of their own, so that a new plan only takes away what is ours.
-export const REMINDER_ID_BASE = 4_200_000
+const REMINDER_ID_BASE = 4_200_000
+
 const ID_SPAN = 1000
-// Outside of that range: shown at once and never part of the plan.
+
 const NOW_ID = REMINDER_ID_BASE + ID_SPAN
 
-export interface Planned {
+interface Planned {
   at: string
   title: string
   body: string
@@ -21,11 +21,10 @@ interface Notification {
   title: string
   body: string
   schedule: { at: string; allowWhileIdle: true }
-  /** an exact alarm the phone does not allow makes the plugin open the settings of the system */
   isExactNotification?: false
 }
 
-export const remindersAvailable = (): boolean => hasPlugin(PLUGIN)
+export const remindersAvailable = (): boolean => hasPlugin(REMINDER_PLUGIN)
 
 export const isOurReminder = (id: number): boolean => id >= REMINDER_ID_BASE && id < REMINDER_ID_BASE + ID_SPAN
 
@@ -38,7 +37,7 @@ interface Display {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function plugin<Answer>(method: string, input?: object): Promise<Answer> {
-  return callNative<Answer>(PLUGIN, method, input)
+  return callNative<Answer>(REMINDER_PLUGIN, method, input)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -72,8 +71,6 @@ export function toNotifications(planned: Planned[], exact: boolean): Notificatio
   }))
 }
 
-// Yes, unless Android says otherwise: an older app does not know the question.
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 async function mayBeExact(): Promise<boolean> {
@@ -95,7 +92,6 @@ class ReminderPlan {
   private running: Promise<void> | null = null
   private isOutdated = false
 
-  // Never throws. Asked while it runs, it runs once more after that.
   readonly sync = (): Promise<void> => {
     if (!remindersAvailable()) return Promise.resolve()
     this.isOutdated = true
@@ -108,7 +104,6 @@ class ReminderPlan {
   private async syncUntilCurrent(): Promise<void> {
     while (this.isOutdated) {
       this.isOutdated = false
-      // a refused plan: the page of the notifications says when they are blocked
       await this.replace().catch(() => null)
     }
     this.running = null
@@ -124,5 +119,4 @@ class ReminderPlan {
   }
 }
 
-// Replaces what Android has scheduled with what the engine plans now.
 export const syncReminders = new ReminderPlan().sync

@@ -1,22 +1,21 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { PastDayPill } from './PastDayPill'
 import { AmountStepper, Sheet, SheetFoot } from '@/components/ui'
 import { WEIGHT_KG } from '@/config/body'
 import { readings } from '@/contracts/readings'
 import { tenths } from '@/domain/numbers'
 import { lbToKg } from '@/domain/units'
-import { ask, invalidate } from '@/page/api/ask'
+import { invalidate } from '@/page/api/invalidate'
+import { ask } from '@/page/api/request'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
+import { PastDayPill } from './PastDayPill'
 
 interface WeighSheetProps {
   lastKg: number | null
-  /** the day it is for, today without one */
   day?: string
   onClose: () => void
-  /** it went to this day */
   onSaved?: (date: string) => void
 }
 

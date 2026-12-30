@@ -1,9 +1,11 @@
 # 0014. An activity is on foot or by bike, and each stretch counts by its own speed
 
 **Date:** 2026-12-30
-**Status:** Accepted, changes 0011
+**Status:** Accepted
 
 ## Decision
+
+This changes the kinds of 0011.
 
 There are two kinds: on foot and by bike. The app tells them apart by the speed, and a person can change it. Whether
 somebody walked or ran is not saved, and no part of a way says it. Only the title of a finished one is a word people use,

@@ -27,7 +27,6 @@ export class GoalService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Another direction ends the goal and starts the next. Another pace or goal weight changes the one that runs.
   save(userId: string, today: string, sent: GoalInput): Promise<Goal> {
     const { kcalPerDay = null } = sent
     const held = { ...sent, ...NO_OWN_PACE, kcalPerDay, pace: null, pctPerWeek: 0 }
@@ -55,7 +54,6 @@ export class GoalService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async start(userId: string, today: string, input: GoalInput, open: GoalRow | null): Promise<GoalRow> {
     const startedOn = input.startedOn ?? today
-    // a goal that never got a day to run leaves no trace
     if (open && open.startedOn >= startedOn) await this.goals.remove(open.id)
     else if (open) await this.goals.update(open.id, { endedOn: startedOn })
 
@@ -74,7 +72,6 @@ export class GoalService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What was set before and is not sent again no longer counts.
   private wayOf(input: GoalInput): OwnPace & Pick<Goal, 'pace'> {
     const { pace = null, kgPerWeek = null, reachOn = null, kcalPerDay = null } = input
     return { pace, kgPerWeek, reachOn, kcalPerDay }

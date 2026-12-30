@@ -2,7 +2,6 @@ import { describe, expect } from 'vitest'
 import { activities, type ActivityFromFile } from '@/contracts/activities'
 import { it as base } from '../../plugins/it/activity'
 
-/** `fromFile`: 500 seconds of a file, with 1.4 m each */
 const it = base.extend('fromFile', ({ at, date, straight }): ActivityFromFile => {
   const id = '6f1c2b9e-3a54-4d2f-9f0e-1b7a5c8d2e10'
   return {

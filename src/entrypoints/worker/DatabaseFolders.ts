@@ -1,18 +1,13 @@
-import { PhoneFiles } from '@/clients/PhoneFiles'
 import { APP } from '@/config/app'
+import { PhoneFiles } from './PhoneFiles'
 
-// How PGlite names its databases in IndexedDB.
 const IDB = '/pglite/'
+
 const HALF = 'unpacking'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Every database has a folder of its own: portion, then portion-2 after a restore, and so on. A new one is unpacked
-// beside the old one, which goes only when the new one is whole. So an app killed at any moment has one of the two,
-// never half of one.
 export class DatabaseFolders {
-  // OPFS is read as needed, so the app opens in about a second. IndexedDB is loaded into memory as a whole at every
-  // start, and only the fallback for an old browser. A database that already exists stays in its store.
   store: 'opfs' | 'idb' = 'opfs'
   private readonly marks = new PhoneFiles()
 
@@ -25,19 +20,16 @@ export class DatabaseFolders {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // For a new database. It counts as half, at the next start too, until it is the only one.
   async next(): Promise<string> {
     const half = await this.half()
     const last = Math.max(0, ...[...(await this.all()), ...half].map((folder) => this.numberOf(folder)))
     const folder = last === 0 ? APP.id : `${APP.id}-${last + 1}`
-    // the earlier ones stay named: whatever is left of them must never pass for the newest whole one
     await this.marks.write(HALF, new TextEncoder().encode([...half, folder].join(' ')))
     return folder
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The one of `next` is whole and saved.
   async finished(): Promise<void> {
     await this.marks.clear()
     await this.keepNewest()
@@ -52,18 +44,14 @@ export class DatabaseFolders {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // At a start: what was left half way, or was still held by a page on its way out.
   async tidy(current: string): Promise<void> {
     const half = await this.half()
     await this.removeOthers(current)
-    // the marks, and the photos and keys an early version kept beside the database; not while a half one is still there,
-    // because at the next start it would be the newest
     if (!(await this.all()).some((folder) => half.includes(folder))) await this.marks.clear()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One that a page on its way out still holds stays, and goes at the next start.
   async remove(folder: string): Promise<void> {
     if (this.store === 'idb') indexedDB.deleteDatabase(IDB + folder)
     else await (await this.opfs())?.removeEntry(folder, { recursive: true }).catch(() => undefined)
@@ -77,7 +65,6 @@ export class DatabaseFolders {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The newest first, in the store that has one.
   private async all(): Promise<string[]> {
     const opfs = await this.opfs()
     const names: string[] = []
@@ -94,7 +81,6 @@ export class DatabaseFolders {
   private async half(): Promise<string[]> {
     const mark = await this.marks.read(HALF)
     if (!mark) return []
-    // an early version wrote a single 1, and had only one folder
     return mark.length === 1 ? [APP.id] : new TextDecoder().decode(mark).split(' ')
   }
 
@@ -102,7 +88,6 @@ export class DatabaseFolders {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async opfs(): Promise<FileSystemDirectoryHandle | null> {
     try {
-      // the synchronous file access PGlite needs only exists in workers of newer web views
       if (typeof FileSystemFileHandle === 'undefined' || !('createSyncAccessHandle' in FileSystemFileHandle.prototype))
         return null
       return await navigator.storage.getDirectory()
@@ -119,7 +104,6 @@ export class DatabaseFolders {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // 0 for a folder that is no database of ours.
   private numberOf(folder: string): number {
     if (folder === APP.id) return 1
     return Number(new RegExp(`^${APP.id}-(\\d+)$`).exec(folder)?.[1] ?? 0)

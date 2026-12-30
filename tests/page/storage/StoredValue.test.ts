@@ -4,7 +4,6 @@ import { phoneStorage } from '@/page/storage/phoneStorage'
 import { StoredValue } from '@/page/storage/StoredValue'
 import { stubLocalStorage } from '../../plugins/stubs/localStorage'
 
-/** `backup()`: a value of two parts, as a start of the app finds it */
 const it = base.extend('backup', () => {
   const schema = z.object({ keep: z.number().min(1).default(7), folder: z.string().nullable().default(null) })
   return () => new StoredValue('app-value', schema)

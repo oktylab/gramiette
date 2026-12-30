@@ -1,4 +1,4 @@
-import { and, count, desc, eq, inArray, isNotNull, isNull, type SQL, sql } from 'drizzle-orm'
+import { and, count, desc, eq, inArray, isNotNull, isNull, sql, type SQL } from 'drizzle-orm'
 import { FAMILIAR_DAYS, WHOLE_LABEL } from '@/config/foods'
 import { Repository } from '@/core/Repository'
 import type { FoodFilter, FoundFood, PageOfFoods, WordsToFind } from '@/domain/foodSearch'
@@ -11,7 +11,6 @@ import { type Food, foods } from '@/models/foods'
 export class FoodSearchRepository extends Repository {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A category, the person's own foods, the deleted ones: without words there is nothing to rank.
   browse(userId: string, filter: FoodFilter, { byProtein, offset, limit }: PageOfFoods): Promise<Food[]> {
     const energy = sql`(${foods.nutrients} ->> 'energy')::float`
     const protein = sql`(case when ${energy} >= 10 then (${foods.nutrients} ->> 'protein')::float / ${energy} end)`
@@ -31,37 +30,31 @@ export class FoodSearchRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Only what the order needs: a common word matches a thousand foods, and the rest is read for one page of them.
-  // `alike`: also what only sounds like it, so "protien" finds "protein". Comparing sounds is most of the time a search
-  // takes.
   matching(userId: string, filter: FoodFilter, words: WordsToFind, alike: boolean): Promise<FoundFood[]> {
     const { key, english, ways, locale } = words
     const match = and(...ways.map((way) => this.oneOf(way))) ?? sql`true`
     const sounds = sql`greatest(word_similarity(${key}, ${foods.searchText}), word_similarity(${english}, ${foods.searchText}))`
     const eaten = this.eaten(userId)
-    return (
-      this.db
-        .select({
-          id: foods.id,
-          source: foods.source,
-          name: foods.name,
-          own: sql<string | null>`${foods.names} ->> ${locale}`,
-          language: foods.language,
-          mine: sql<boolean>`${foods.createdBy} is not null`,
-          searchText: foods.searchText,
-          completeness: foods.completeness,
-          energy: sql<number | null>`(${foods.nutrients} ->> 'energy')::float`,
-          protein: sql<number | null>`(${foods.nutrients} ->> 'protein')::float`,
-          implausible: sql<boolean>`${foods.qualityFlags} ? 'implausible'`,
-          match: sql<boolean>`(${match})`,
-          alike: sql<number>`(case when ${match} then 1 else ${sounds} end)`,
-          eaten: sql<number>`coalesce(${eaten.times}, 0)::int`,
-        })
-        .from(foods)
-        .leftJoin(eaten, eq(eaten.foodId, foods.id))
-        // only the operator uses the index; its threshold is set where the database is opened
-        .where(and(this.within(userId, filter), alike ? sql`((${match}) or ${key} <% ${foods.searchText})` : match))
-    )
+    return this.db
+      .select({
+        id: foods.id,
+        source: foods.source,
+        name: foods.name,
+        own: sql<string | null>`${foods.names} ->> ${locale}`,
+        language: foods.language,
+        mine: sql<boolean>`${foods.createdBy} is not null`,
+        searchText: foods.searchText,
+        completeness: foods.completeness,
+        energy: sql<number | null>`(${foods.nutrients} ->> 'energy')::float`,
+        protein: sql<number | null>`(${foods.nutrients} ->> 'protein')::float`,
+        implausible: sql<boolean>`${foods.qualityFlags} ? 'implausible'`,
+        match: sql<boolean>`(${match})`,
+        alike: sql<number>`(case when ${match} then 1 else ${sounds} end)`,
+        eaten: sql<number>`coalesce(${eaten.times}, 0)::int`,
+      })
+      .from(foods)
+      .leftJoin(eaten, eq(eaten.foodId, foods.id))
+      .where(and(this.within(userId, filter), alike ? sql`((${match}) or ${key} <% ${foods.searchText})` : match))
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -82,7 +75,6 @@ export class FoodSearchRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Word by word: "flocon d avoine" is not in "flocons d avoine".
   private oneOf(ways: string[]): SQL {
     const each = ways.map(
       (way) =>

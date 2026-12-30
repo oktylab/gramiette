@@ -1,8 +1,7 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row, Section } from '@/components/ui'
+import { Item, Row, Section } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { useHasPlugin } from '@/page/native/native'
+import { useHasPlugin } from '@/page/native/useHasPlugin'
 import { HealthSwitches } from './HealthSwitches'
 
 export function HealthSection(): ReactElement {

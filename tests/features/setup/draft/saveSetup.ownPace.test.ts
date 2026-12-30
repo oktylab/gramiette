@@ -5,16 +5,16 @@ import { profile } from '@/contracts/profile'
 import { addDays, daysBetween } from '@/domain/days'
 import { NO_OWN_PACE } from '@/domain/goals'
 import { kgToLb, lbToKg } from '@/domain/units'
-import { type Draft, goalOf, resultOf } from '@/features/setup/draft/draft'
-import { wayOf, withPace } from '@/features/setup/draft/draftPace'
+import type { Draft } from '@/features/setup/draft/draft'
+import { goalOf, resultOf, wayOf, withPace } from '@/features/setup/draft/resultOf'
 import { saveSetup } from '@/features/setup/draft/saveSetup'
-import { savedGoal } from '@/features/you/plan/goal/goalDraft'
-import { planGoal } from '@/features/you/plan/goal/goalPlan'
-import { targetBody } from '@/rules/energy/targetBody'
-import { goalWith, paceTowards } from '@/rules/energy/ownPace'
+import { savedGoal } from '@/features/you/plan/goalDraft'
+import { planGoal } from '@/features/you/plan/goalPlan'
+import { goalWith, paceTowards } from '@/rules/energy/plan/ownPace'
+import { targetBody } from '@/rules/energy/targets/corrections'
 import { person, weighed } from '../../../plugins/builders/pastWeeks'
-import { TODAY } from '../../../plugins/clock'
 import { NEW_USER } from '../../../plugins/builders/setupDrafts'
+import { TODAY } from '../../../plugins/clock'
 import { it } from '../../../plugins/it/ownPace'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -23,12 +23,8 @@ describe('saveSetup, a pace that the person sets', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([
-    // 26.2 % of 95 kg is 24.9 kg of fat: 7194 kcal in a kg, so 1 kg a week is 7194 / 7 / 0.76 = 1352 less to eat
     ['1 kg a week', { ...NO_OWN_PACE, kgPerWeek: -1 }, { kcal: 1620, kgPerWeek: -1, days: 105 }],
-    // 15 kg in 12 weeks: 1.25 kg a week, 1690 less
     ['in 12 weeks', paceTowards(addDays(TODAY, 84), -15, TODAY), { kcal: 1280, kgPerWeek: -1.25, days: 84 }],
-    // 1370 x 0.76 x 7 / 7194 = 1.01 kg in the first week. Each kg lost takes 18 / 0.76 = 23.7 kcal of the 1370, 1192 on
-    // average, and a kg holds less with less fat, 6750 on average: 15 x 6750 / 7 / 0.76 / 1192 = 16 weeks
     ['1600 kcal', { ...NO_OWN_PACE, kcalPerDay: 1600 }, { kcal: 1600, kgPerWeek: -1.01, days: 112 }],
   ] as const)(
     '%s: the setup, the goal page, the target of today and the date agree',
@@ -85,7 +81,6 @@ describe('saveSetup, a pace that the person sets', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('stays the pace that was chosen, in kg, when the weight has changed', async ({ app, him, state }) => {
     const id = await person(him)
-    // half a percent of 95 kg
     const goal = goalWith('normal', { kind: 'lose', targetKg: 80 }, 95, 'metric')
     await app.ask(goals.save, { query: { date: TODAY }, body: goal })
     await weighed(id, TODAY, 85)
@@ -104,7 +99,6 @@ describe('saveSetup, a pace that the person sets', () => {
     await saveSetup({ draft: draft(own), hasNewWeight: true, goal: goalOf(draft(own), TODAY), result })
     const { goal, advice, current } = await state()
     expect(kgToLb(goal?.kgPerWeek ?? NaN).toFixed(2)).toBe('-2.20')
-    // 2.2 lb are 0.998 kg: 1349 less than 2970
     expect(result.targets.energy).toBe(1620)
     expect([advice.plan.target, current?.energy]).toEqual([1620, 1620])
   })

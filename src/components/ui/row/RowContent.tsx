@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import { Later } from '@/components/ui/wait/Later'
-import { RowText } from './RowText'
 import { RowMark } from './RowMark'
+import { RowText } from './RowText'
 
 export interface RowContentProps {
   icon?: string
@@ -14,8 +14,6 @@ export interface RowContentProps {
 
 export function RowContent(props: RowContentProps): ReactElement {
   const { icon, title, subtitle, value = null, chevron, children } = props
-  // A plain name never breaks for its value: where both do not fit on one line, the value goes under it. A name with
-  // more to it breaks between its words first.
   const isPlain = !subtitle && typeof title === 'string'
   const words = <RowText title={title} subtitle={subtitle} />
   return (

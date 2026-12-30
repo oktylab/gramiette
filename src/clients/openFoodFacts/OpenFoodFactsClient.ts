@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { ProviderHttp } from '@/clients/ProviderHttp'
+import { ProviderHttp } from '@/clients/provider/ProviderHttp'
 import { BARCODE_MISS_REMEMBERED_MS, PROVIDERS } from '@/config/providers'
-import { ProviderError } from '@/core/ProviderError'
+import { ProviderError } from '@/core/errors'
 import type { NormalizedFood } from '@/domain/food'
 import { foodOf } from './food'
 import { fieldsOf, OffProduct, Text } from './product'
@@ -22,7 +22,6 @@ export class OpenFoodFactsClient {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Two scans of one code share a question, and a product nobody has entered is not asked for again on every scan.
   product(code: string): Promise<NormalizedFood | null> {
     const missedAt = this.missedAt.get(code)
     if (missedAt !== undefined && Date.now() - missedAt < BARCODE_MISS_REMEMBERED_MS) return Promise.resolve(null)
@@ -49,7 +48,6 @@ export class OpenFoodFactsClient {
     try {
       return await this.http.json(`/api/v3.5/${product}?fields=${FIELDS.new}`, Answer)
     } catch (error) {
-      // the new format is young: when it breaks, the old one still knows most products
       const broken = error instanceof ProviderError && ['http', 'invalid_response'].includes(error.kind)
       if (!broken) throw error
       return this.http.json(`/api/v2/${product}?fields=${FIELDS.old}`, Answer)

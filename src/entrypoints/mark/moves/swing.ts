@@ -1,12 +1,6 @@
-import { bump, clamp, mix } from '@/entrypoints/mark/curves'
-import { strongAt, turnAt } from '@/entrypoints/mark/dial'
-import { lineOf } from '@/entrypoints/mark/lineOf'
+import { bump, clamp, lineOf, mix, SIDES, strongAt, turnAt } from '@/entrypoints/mark/drawing'
 import { Spring } from '@/entrypoints/mark/Spring'
-import { SIDES } from '@/entrypoints/mark/mark.const'
 import type { Move, MoveKind } from './Move'
-
-// The needle swings as on a scale, hangs behind itself, and takes the lines it passes along for a moment.
-export const swing: MoveKind = { seconds: 3.1, make }
 
 function make(): Move {
   const [top, low, long] = [new Spring(), new Spring(), new Spring(1)]
@@ -47,3 +41,5 @@ function make(): Move {
       }),
   }
 }
+
+export const swing: MoveKind = { seconds: 3.1, make }

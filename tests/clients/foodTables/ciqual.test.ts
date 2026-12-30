@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { readCiqual } from '@/clients/foodTables/ciqual'
 
-/** `apple(values)`: what is read from a raw apple with 50 kcal and these values, by their number in the table */
 const it = base.extend('apple', () => (values: Record<string, string>) => {
   const raw = { code: '1', fr: 'Pomme, crue', en: 'Apple, raw', group: 'breakfast cereals', icon: 'apple' }
   return readCiqual({ ...raw, values: { '328': '50', ...values } })

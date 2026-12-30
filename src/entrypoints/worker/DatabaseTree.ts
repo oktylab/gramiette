@@ -4,8 +4,10 @@ import type { Change, FileNode, FolderNode, FolderOptions, Node, State } from '.
 const FOLDER_MODE = 16384
 
 const partsOf = (path: string): string[] => path.split('/').filter(Boolean)
+
 const childOf = (folder: FolderNode, name: string): Node | undefined =>
   Object.hasOwn(folder.children, name) ? folder.children[name] : undefined
+
 const newFolder = (mode?: number): FolderNode => ({
   type: 'directory',
   lastModified: Date.now(),
@@ -15,7 +17,6 @@ const newFolder = (mode?: number): FolderNode => ({
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The folders and files Postgres sees, each with the name it has on the phone. Only the list: no file is touched here.
 export class DatabaseTree {
   readonly state: State
 
@@ -38,7 +39,6 @@ export class DatabaseTree {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Out of the pool.
   drop(name: string): void {
     const index = this.state.pool.indexOf(name)
     if (index > -1) this.state.pool.splice(index, 1)
@@ -135,7 +135,6 @@ export class DatabaseTree {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Answers the file that was at the new path and is not any more.
   move(from: string, to: string): FileNode | null {
     const [folder, name] = this.parent(from)
     const node = childOf(folder, name)

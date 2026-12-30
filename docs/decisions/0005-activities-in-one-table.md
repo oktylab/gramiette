@@ -1,7 +1,7 @@
 # 0005. Portion records activities, and each is one row
 
 **Date:** 2026-12-29
-**Status:** Accepted, adds to 0003 and 0004
+**Status:** Superseded by 0011
 
 ## Decision
 

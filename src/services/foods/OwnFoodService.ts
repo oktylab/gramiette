@@ -5,11 +5,11 @@ import { Service } from '@/core/Service'
 import { productCode } from '@/domain/barcode'
 import type { FoodScores } from '@/domain/food'
 import { cleanNutrients, completeness } from '@/domain/nutrients'
-import { searchKey } from '@/domain/searchKey'
+import { searchKey } from '@/domain/text'
 import type { Food as StoredFood, NewFood } from '@/models/foods'
 import { FoodRepository } from '@/repositories/foods/FoodRepository'
 import { foodIcon } from '@/rules/foods/foodIcon'
-import { energyLooksInconsistent } from '@/rules/nutrients/energyLooksInconsistent'
+import { energyLooksInconsistent } from '@/rules/nutrients/plausible'
 import { HabitService } from '@/services/diary/HabitService'
 import { FoodService } from './FoodService'
 
@@ -54,7 +54,6 @@ export class OwnFoodService extends Service {
     return this.transaction(async (tx) => {
       const before = await tx.ownRow(userId, id)
       const codes = await tx.freeCodes(userId, input, id)
-      // the form does not show the ingredients, so without them the old ones stay
       const ingredientsText = input.ingredientsText ?? before.ingredientsText
       const row = tx.toRow({ ...input, ingredientsText }, codes)
       const food = await tx.rows.update(id, { ...row, updatedAt: new Date() })
@@ -64,7 +63,6 @@ export class OwnFoodService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Out of every list, but the days it was eaten on still lead to it.
   async remove(userId: string, id: string): Promise<void> {
     await this.ownRow(userId, id)
     await this.rows.update(id, { archivedAt: new Date() })
@@ -78,7 +76,6 @@ export class OwnFoodService extends Service {
     if (!food.archivedAt) return food
     const code = food.barcode ? productCode(food.barcode) : null
     const taken = code && (await this.rows.byBarcode(userId, code.keys))
-    // two foods of one's own would answer one scan
     if (taken?.createdBy === userId) this.refuseBarcode(taken.id)
     return this.foods.toFood(await this.rows.update(id, { archivedAt: null }))
   }
@@ -93,7 +90,6 @@ export class OwnFoodService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Every way to write the barcode, once no other food here has it. A copy may share that of its original.
   private async freeCodes(userId: string, { barcode, copyOf }: OwnFoodInput, id?: string): Promise<string[]> {
     if (!barcode) return []
     const code = productCode(barcode)
@@ -106,7 +102,6 @@ export class OwnFoodService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Its scores are of the values on the label, which the copy may change; what is in it stays in it.
   private async allergensOf(userId: string, copyOf: OwnFoodInput['copyOf']): Promise<FoodScores> {
     const original = copyOf ? await this.rows.get(userId, copyOf) : null
     const { allergens, traces } = original?.scores ?? {}
@@ -121,7 +116,6 @@ export class OwnFoodService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The whole record as it was typed: what was left out is unknown, also where the food said it before.
   private toRow(
     input: OwnFoodInput,
     barcodes: string[],
@@ -141,7 +135,6 @@ export class OwnFoodService extends Service {
       packageUnit: packageQuantity ? basisUnit : null,
       ingredientsText,
       defaultServingId: servings[0]?.id ?? null,
-      // a photo of one's own has no licence
       imageUrl,
       imageLicense: null,
       icon: input.icon ?? foodIcon(name, category),

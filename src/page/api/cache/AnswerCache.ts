@@ -1,22 +1,20 @@
-import { Listeners } from '@/page/Listeners'
+import { Listeners } from '@/core/Listeners'
 import { ApiError } from '@/page/api/ApiError'
+import { request } from '@/page/api/request'
 
-// A card that appears a moment after another one uses the same answer.
 const FRESH_MS = 3000
-// How many of the answers seen last are asked for again after a change: enough for the pages a person goes back to.
+
 const ASKED_AHEAD = 12
+
+const NOTHING_YET: Answer = { error: null }
 
 export interface Answer {
   data?: unknown
   error: ApiError | null
 }
 
-const NOTHING_YET: Answer = { error: null }
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The answers of the engine by their path, shared by every component that shows them. An old one stays on screen while the
-// next is on its way.
 export class AnswerCache {
   private readonly fetch: (path: string) => Promise<unknown>
   private readonly listeners = new Listeners()
@@ -42,12 +40,10 @@ export class AnswerCache {
     return (path !== null && this.answers.get(path)) || NOTHING_YET
   }
 
-  // How many answers came until now: another number says that something may be there now.
   readonly came = (): number => this.cameSoFar
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Resolves with whatever comes next, and is the same one until then.
   next(): Promise<void> {
     this.following ??= new Promise((resolve) => {
       const leave = this.subscribe(() => {
@@ -61,7 +57,6 @@ export class AnswerCache {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // For a component that cannot be drawn before the answer is there, and so cannot say that it is shown either.
   ask(path: string): Promise<void> {
     if (!this.leftAt.has(path)) this.leftAt.set(path, Date.now())
     return this.load(path)
@@ -69,7 +64,6 @@ export class AnswerCache {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What failed and never had an answer is as if it was never asked, and what is on screen is asked for again.
   forgetFailed(): void {
     for (const [path, { data, error }] of this.answers) {
       if (!error || data !== undefined) continue
@@ -81,7 +75,6 @@ export class AnswerCache {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Returns what to call when the component goes.
   show(path: string): () => void {
     this.shown.set(path, this.timesShown(path) + 1)
     void this.load(path)
@@ -99,7 +92,6 @@ export class AnswerCache {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Asks again even when an answer is on its way: that one was asked before the change. Only the newest is kept.
   reload(path: string): Promise<void> {
     const coming = this.fetch(path)
       .then(
@@ -120,8 +112,6 @@ export class AnswerCache {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What is on screen is asked for again at once, then what was on it last, so a way back shows the new numbers. The rest
-  // keeps its old answer until a page needs it.
   outdate(isOutdated: (path: string) => boolean): void {
     for (const path of new Set([...this.answers.keys(), ...this.onTheWay.keys()])) {
       if (!isOutdated(path)) continue
@@ -138,7 +128,6 @@ export class AnswerCache {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Resolves once nothing is on its way any more.
   async arrived(): Promise<void> {
     while (this.onTheWay.size) await Promise.all(this.onTheWay.values())
   }
@@ -172,3 +161,5 @@ export class AnswerCache {
 function asApiError(error: unknown): ApiError {
   return error instanceof ApiError ? error : new ApiError(0, 'unreachable', String(error))
 }
+
+export const answers = new AnswerCache((path) => request(path))

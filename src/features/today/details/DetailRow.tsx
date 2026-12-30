@@ -1,11 +1,10 @@
 import type { ReactElement } from 'react'
-import { MACRO_COLOR } from '@/components/food/item/macros'
+import type { Eaten } from '@/components/nutrients/eaten'
+import { EatenAmount } from '@/components/nutrients/EatenAmount'
+import { MACRO_COLOR } from '@/components/nutrients/macros'
 import { Bar } from '@/components/ui'
-import { MACRO_CODES } from '@/domain/macros'
-import type { NutrientCode } from '@/domain/nutrients'
+import { MACRO_CODES, type NutrientCode } from '@/domain/nutrients'
 import { useApp } from '@/page/app/useApp'
-import type { Eaten } from '@/components/food/plate/eaten'
-import { EatenAmount } from '@/components/food/plate/EatenAmount'
 
 interface DetailRowProps {
   code: NutrientCode

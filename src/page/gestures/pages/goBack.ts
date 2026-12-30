@@ -1,10 +1,9 @@
-import { setAddress } from '@/page/address/address'
+import { setAddress } from '@/page/address/openPage'
+import { localISO } from '@/page/format/days'
 import { pageHistory } from './PageHistory'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Back to where the person came from. A page that was opened directly goes up to its parent instead of leaving the app,
-// and takes its place, so that Back does not return to it.
 export function goBack(parent = '/'): void {
   if (pageHistory.canGoBack()) return window.history.back()
   pageHistory.expectBack()
@@ -13,9 +12,21 @@ export function goBack(parent = '/'): void {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// From something that was opened on a tab to the tab itself: back to it where it was opened from there, so that Back does
-// not have to pass it twice.
 export function toRoot(root: string): void {
   if (root !== '/' && pageHistory.backPath(null) === root) window.history.back()
   else setAddress(root)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function goHome(date: string): void {
+  const home = date === localISO() ? '/' : `/?date=${date}`
+  if (window.location.pathname === '/') return setAddress(home)
+  const steps = pageHistory.stepsBackTo('/')
+  if (steps === null) {
+    pageHistory.expectBack()
+    return setAddress(home)
+  }
+  window.addEventListener('popstate', () => setAddress(home), { once: true })
+  window.history.go(-steps)
 }

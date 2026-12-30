@@ -16,7 +16,6 @@ describe('correct', () => {
     const corrections = [{ from: 250, to: 500, is: 'break' as const }]
     const { item } = await app.ask(activities.correct, { params, body: { corrections } })
     expect(item.corrections).toEqual(corrections)
-    // half of 500 seconds with 1.4 m each
     expect(item.distanceM).toBeGreaterThan(340)
     expect(item.distanceM).toBeLessThanOrEqual(350)
     expect(await app.ask(activities.correct, { params, body: { corrections: [] } })).toEqual({ item: walk })

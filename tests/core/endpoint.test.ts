@@ -2,7 +2,6 @@ import { describe, expect, it as base } from 'vitest'
 import { z } from 'zod'
 import { endpoint, pathTo } from '@/core/endpoint'
 
-/** `entry`: an endpoint with two parts in its path and a question; `params`: both parts */
 const it = base
   .extend('entry', () =>
     endpoint({

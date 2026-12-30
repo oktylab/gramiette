@@ -8,7 +8,6 @@ const NOTE = path.join(ROOT, 'node_modules/.cache/passed-check')
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Another word for every other state of the files, those not yet in git included.
 export function stateOfFiles() {
   const args = ['ls-files', '-z', '--cached', '--others', '--exclude-standard']
   const files = execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\0')

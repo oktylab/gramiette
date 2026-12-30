@@ -1,7 +1,7 @@
 import { FASTEST_KMH, TRACK } from '@/config/activity'
 import { SMOOTH, STANDING } from '@/config/smooth'
 import type { ActivityClock } from '@/domain/activity'
-import { callNative, listenNative } from '@/page/native/native'
+import { callNative, listenNative } from '@/page/native/bridge'
 import type { Allowed, Noticed, Places, Read, Run } from './places'
 
 const PLUGIN = 'Recorder'
@@ -14,7 +14,6 @@ interface Answer {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// RecorderPlugin.java: it goes on with the screen off and without this page.
 export class PhonePlaces implements Places {
   readonly allowed = async (): Promise<Allowed> => (await callNative<{ allowed: Allowed }>(PLUGIN, 'allowed')).allowed
 
@@ -31,7 +30,6 @@ export class PhonePlaces implements Places {
 
   readonly turnOn = async (): Promise<boolean> => (await callNative<{ isOn: boolean }>(PLUGIN, 'turnOn')).isOn
 
-  // With the numbers a way is read by, so that the notice counts as the page does. What it is, only the whole way tells.
   readonly start = async ({ notice, startedAt, id, seconds }: Run): Promise<void> => {
     const rules = { ...TRACK, ...SMOOTH, ...STANDING, fastestKmh: FASTEST_KMH.bike }
     await callNative(PLUGIN, 'start', { ...rules, ...notice, id, seconds, startedAt: Date.parse(startedAt) })

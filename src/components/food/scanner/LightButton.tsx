@@ -4,7 +4,6 @@ import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 
 interface LightButtonProps {
-  /** answers false when the light did not change */
   onSwitch: (isOn: boolean) => Promise<boolean>
 }
 

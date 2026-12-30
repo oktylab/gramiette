@@ -1,7 +1,7 @@
-import type { Portion, Serving } from '@/domain/food'
+import type { NutritionBasis, Portion, Serving } from '@/domain/food'
+import type { NutrientFlag } from '@/domain/nutrients'
 import type { T } from '@/i18n'
-import { isMeasure } from '@/rules/foods/portionLabel'
-import type { NutritionBasis } from '@/rules/nutrients/toBasis'
+import { isMeasure } from '@/rules/foods/measure'
 import { unitWord } from './portionWords'
 import { unitOptions } from './unitOptions'
 
@@ -13,7 +13,6 @@ interface Spoken {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// "150 g", "2 × slice" or "1 pot": an amount as a person says it.
 export function amountText({ amount, unit }: Portion, basis: NutritionBasis, { t, num, imperial }: Spoken): string {
   if (unit.startsWith('serving')) return servingText(amount, findServing(unit, basis.servings), { t, num })
   if (unit === 'package') return `${num(amount)} ${t('food.pack')}`
@@ -25,7 +24,6 @@ export function amountText({ amount, unit }: Portion, basis: NutritionBasis, { t
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function findServing(unit: string, servings: Serving[] = []): Serving | undefined {
   const exact = servings.find(({ id }) => `serving:${id}` === unit)
-  // One's own portion that has not loaded is not the food's first one.
   return exact ?? (unit.startsWith('serving:u-') ? undefined : servings[0])
 }
 
@@ -39,4 +37,23 @@ function servingText(amount: number, serving: Serving | undefined, { t, num }: O
   const label = serving ? unitWord(serving.label, t) : t('food.portion')
   const name = label.replace(/^1\s+/, '')
   return amount === 1 && name !== label ? label : `${num(amount)} × ${name}`
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function leastText(text: string, flag: NutrientFlag | undefined, t: T): string {
+  return flag === 'partial' ? t('common.atLeast', { v: text }) : text
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function leastSign(text: string): string {
+  return text.replace(/\d(?=\D*$)/, '$&+')
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function signed(value: number, text: (size: number) => string): string {
+  if (value === 0) return text(0)
+  return `${value > 0 ? '+' : '−'}${text(Math.abs(value))}`
 }

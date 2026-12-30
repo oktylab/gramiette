@@ -1,4 +1,3 @@
-/* You, Appearance: the colours lie in a row under a finger, and the one in the middle is taken. */
 .hues {
   display: grid;
   gap: 14px;
@@ -26,7 +25,6 @@
 .hues-s::-webkit-scrollbar {
   display: none;
 }
-/* a colour is 58 wide with the air around it, and all of that can be tapped */
 .hues-s > button {
   display: grid;
   flex: none;
@@ -46,7 +44,6 @@
 .hues-s > [aria-checked='true']::before {
   scale: 1.5;
 }
-/* its neighbours make room */
 .hues-s > :has(+ [aria-checked='true'])::before {
   translate: -7px;
 }

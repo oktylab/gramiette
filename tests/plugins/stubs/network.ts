@@ -1,17 +1,12 @@
-// The internet of a test. `network` says which addresses answer and with what (recorded answers are in
-// ./answers); anything else a test asks for fails it. tests/setup.ts puts the silence back after each test.
 import { readFileSync } from 'node:fs'
 
-/** One request as it left: `body` is the text that was sent. */
 export type Asked = { url: string; headers: Headers; body: string | null }
 
-/** What an address answers: a body (an object goes out as JSON), a refusal, no connection, or what a function says. */
 export type Answer =
   | { status?: number; body?: unknown; type?: string }
   | 'offline'
   | ((asked: Asked, init?: RequestInit) => Response | Promise<Response>)
 
-/** An answer a real service gave once, from ./answers. */
 export const recorded = (file: string): unknown =>
   JSON.parse(readFileSync(new URL(`./answers/${file}`, import.meta.url), 'utf8'))
 
@@ -19,7 +14,6 @@ const unanswered: string[] = []
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/** Cuts every connection, and returns what was asked since the last time and nobody answered. */
 export function silence(): string[] {
   globalThis.fetch = async (input) => {
     const { url } = whatWasAsked(input)
@@ -31,10 +25,6 @@ export function silence(): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * `answers`: a part of an address and what it answers; the first part that fits counts. A list is answered
- * one after the other, its last answer again and again. Returns everything that is asked, in order.
- */
 export function network(answers: Record<string, Answer | Answer[]>): Asked[] {
   silence()
   const nobody = globalThis.fetch

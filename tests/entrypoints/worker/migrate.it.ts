@@ -1,6 +1,7 @@
 import { drizzle } from 'drizzle-orm/pglite'
 import { it as base } from 'vitest'
-import { Scope, Shared } from '@/core/Scope'
+import { Scope } from '@/core/Scope'
+import { Shared } from '@/core/Shared'
 import { setDb } from '@/entrypoints/api/database'
 import { migrate } from '@/entrypoints/worker/migrate'
 import { MIGRATIONS } from '@/entrypoints/worker/migrations.gen'
@@ -9,10 +10,6 @@ import { app as engine } from '../../plugins/app'
 import { copyOf } from '../../plugins/database'
 import { OF_1_0_0 } from '../../plugins/olderPhone'
 
-/**
- * `older`: how many steps of today's tables the phone knew, and what was written into them then; `phone`: the same one,
- * updated; `app`: the engine on it
- */
 export const it = base
   .extend('older', { scope: 'file' }, { steps: 0, holds: '' })
   .extend('phone', { scope: 'file' }, async ({ older }, { onCleanup }) => {
@@ -26,5 +23,4 @@ export const it = base
     await new Scope(db, new Shared()).use(OlderActivityService).convert()
     return pg
   })
-  // asked for, so that it is there first
   .extend('app', ({ phone: _phone }) => engine)

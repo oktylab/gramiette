@@ -4,7 +4,7 @@ import path from 'node:path'
 import { isStarted, ROOT } from '../root.mjs'
 
 const MIGRATIONS = 'src/models/migrations'
-const TEXTS = /^src\/(features\/\w+(\/\w+)?\/messages|i18n\/messages\/(?!index)\w+)\.ts$/
+const TEXTS = /^src\/((features|components)\/\w+(\/\w+)?\/messages|i18n\/messages\/(?!index)\w+)\.ts$/
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -16,14 +16,10 @@ async function filesUnder(folder) {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 async function generateRoutes() {
-  const groups = []
-  for (const file of await filesUnder('src/entrypoints/api')) {
-    const text = file.endsWith('.ts') ? await textOf(file) : ''
-    if (text.includes('export default routes(')) groups.push(path.basename(file, '.ts'))
-  }
+  const groups = (await filesUnder('src/entrypoints/api/routes')).map((file) => path.basename(file, '.ts'))
   await write('src/entrypoints/api/routes.gen.ts', [
-    ...groups.map((name) => `import ${name} from './${name}'`),
-    "import type { RouteGroup } from './routes'",
+    ...groups.map((name) => `import ${name} from './routes/${name}'`),
+    "import type { RouteGroup } from './routeGroup'",
     '',
     `export const GROUPS: RouteGroup[] = [${groups.join(', ')}]`,
   ])
@@ -87,7 +83,6 @@ export const generate = async () => ({
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What a new migration says is written down once and never again: a changed one is found by its old hash.
 async function record() {
   const file = 'tests/plugins/conventions/migrations.json'
   const hashes = JSON.parse(await textOf(file))

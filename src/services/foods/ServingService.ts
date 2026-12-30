@@ -27,7 +27,6 @@ export class ServingService extends Service {
       throw new AppError('unit_mismatch', `This food is measured by ${food.basisUnit === 'g' ? 'weight' : 'volume'}`)
     return this.transaction(async (tx) => {
       const there = (await tx.kept.servings(userId, foodId)).flatMap(({ servings }) => servings)
-      // the same name again is a new size of the same thing: "my bowl" got bigger
       const same = there.find((serving) => serving.label === label)
       if (!same && there.length >= OWN_SERVINGS_PER_FOOD)
         throw new AppError('too_many', `At most ${OWN_SERVINGS_PER_FOOD} portions per food`)

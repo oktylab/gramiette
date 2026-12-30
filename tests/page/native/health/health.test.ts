@@ -5,7 +5,6 @@ import { refuse, stubPhone } from '../../../plugins/stubs/phone'
 
 type Eaten = DiaryDay['totals']['totals']
 
-/** `phone`: one with Health Connect, on 20 October 2026; `dayWith(date, eaten, water)`: a day of the diary */
 const it = base
   .extend('phone', () => {
     vi.useFakeTimers({ now: new Date(2026, 9, 20, 13), toFake: ['Date'] })

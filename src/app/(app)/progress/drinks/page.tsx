@@ -1,3 +1,3 @@
-import { DrinksScreen } from '@/features/progress/drinks/DrinksScreen'
+import { DrinksScreen } from '@/features/progress/DrinksScreen'
 
 export default DrinksScreen

@@ -3,8 +3,6 @@ import { ApiError } from '@/page/api/ApiError'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The texts of the engine are English and technical ("Open Food Facts answered HTTP 503"), so the known kinds of failure
-// get words of our own. Only a reason written for people passes through, and only in English.
 export function errorText(error: unknown, t: T, locale?: string): string {
   if (!(error instanceof ApiError)) return ownWords(error) ?? t('common.error')
   const { code, status, message } = error
@@ -19,7 +17,6 @@ export function errorText(error: unknown, t: T, locale?: string): string {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// An error a screen throws itself is already in the language of the person.
 function ownWords(error: unknown): string | null {
   return error instanceof Error && error.name === 'Error' && error.message ? error.message : null
 }

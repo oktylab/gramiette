@@ -2,13 +2,12 @@ import { describe, expect, it as base } from 'vitest'
 import { DRI_CODES, type NutrientCode } from '@/domain/nutrients'
 import type { Sex } from '@/domain/person'
 import { referenceFor } from '@/rules/nutrients/reference'
-import type { ReferencePerson } from '@/rules/nutrients/referencePerson'
+import type { ReferencePerson } from '@/rules/nutrients/referenceData'
 
-// expected numbers are typed from the published tables: EFSA 2017 values and Health Canada's DRI tables
 type Need = ReturnType<typeof referenceFor>
+
 type More = Partial<ReferencePerson>
 
-/** `efsa(code, sex, age, more)`: the reference of the EU; `dri(code, sex, age, more)`: that of the US and Canada */
 const it = base
   .extend(
     'efsa',
@@ -43,7 +42,6 @@ describe('referenceFor, European values', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([
-    // code, sex, 15, 30, 51, 71
     ['iron', 'female', 13, 16, 11, 11],
     ['calcium', 'female', 1150, 950, 950, 950],
     ['zinc', 'male', 14.2, 11.7, 11.7, 11.7],
@@ -72,11 +70,9 @@ describe('referenceFor, European values', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('thiamin, niacin and ALA follow the energy a body burns', ({ efsa }) => {
-    // 0.1 mg and 1.6 mg per MJ, 0.5 % of energy: 2500 kcal is 10.46 MJ
     expect(efsa('vitamin_b1', 'male', 30, { energyKcal: 2500 })).toMatchObject({ value: 1.05, ar: 0.75 })
     expect(efsa('vitamin_b3', 'male', 30, { energyKcal: 2500 })).toMatchObject({ value: 16.74, ar: 13.6, ul: null })
     expect(efsa('omega3_ala', 'male', 30, { energyKcal: 2500 })?.value).toBe(1.39)
-    // unknown burn: the 2000 kcal of the EU label
     expect(efsa('vitamin_b1', 'male', 30)?.value).toBe(0.84)
   })
 })

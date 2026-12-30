@@ -9,7 +9,7 @@
 Gramiette works it out from what you eat and what you weigh, then keeps your plan in step with it.
 Free and open source, for Android.
 
-**[Download](https://github.com/oktylab/gramiette/releases/latest)** | [What's new](docs/changelog.md) | [Privacy](docs/privacy.md)
+**[Download](https://github.com/oktylab/gramiette/releases/latest)** | [What's new](CHANGELOG.md) | [Privacy](PRIVACY.md)
 
 <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/1-today.png" width="24%" alt="Today: what you ate and what is left"> <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/4-progress.png" width="24%" alt="Progress: your weight and where it is heading"> <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/6-maths.png" width="24%" alt="The math: every step behind your calories"> <img src="mobile/android/app/fastlane/metadata/android/en-US/images/phoneScreenshots/3-activity.png" width="24%" alt="Activity: a walk on the map">
 
@@ -58,7 +58,7 @@ Gramiette is not a medical device and gives no medical advice.
 Everything you log is stored on your phone. You don't need an account, and there are no ads or trackers. You can back it
 up to a file, or export it as JSON or CSV.
 
-The app goes online to look up products and to load maps. The [privacy page](docs/privacy.md) lists what is sent and to
+The app goes online to look up products and to load maps. The [privacy page](PRIVACY.md) lists what is sent and to
 whom.
 
 ## Install

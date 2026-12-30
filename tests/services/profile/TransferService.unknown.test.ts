@@ -52,7 +52,6 @@ describe('import, of a file with something missing or unknown', () => {
       dayStartHour: 3,
       renamedLater: true,
       photoRetentionDays: 9999,
-      // settings of an early version that are constants now
       habitDays: 30,
       energyModel: { checkInEvery: 14, window: 28 },
     }

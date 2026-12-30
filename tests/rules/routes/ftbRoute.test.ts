@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { ftbRoute } from '@/rules/routes/ftbRoute'
 
-/** `activity`: one of 20 seconds with a place every 5, one break the person made and one the app made by itself */
 const it = base.extend('activity', () => {
   const start = Date.UTC(2026, 2, 10, 9)
   return {
@@ -34,7 +33,6 @@ describe('ftbRoute', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // the other app stops by itself when somebody is slow, and its distance goes on over that
   it('has a break only where the person made one', ({ activity }) => {
     expect(ftbRoute(activity).fixes.after).toEqual([3])
   })

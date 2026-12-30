@@ -37,7 +37,6 @@ describe('drinkCharts, the drinks of the days', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('are fluid ounces for who measures so', () => {
-    // 29.5735295625 ml each
     const water = drinkCharts([historyDay({ water: 591.47059125 })], 'imperial').at(0)
     expect(water).toMatchObject({ unit: 'fl oz', digits: 0 })
     expect(water?.days[0]?.value).toBeCloseTo(20)

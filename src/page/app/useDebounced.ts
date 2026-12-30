@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 
-// The value once it has been left alone for that long.
 export function useDebounced<Value>(value: Value, ms: number): Value {
   const [settled, setSettled] = useState(value)
   useEffect(() => {

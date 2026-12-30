@@ -1,25 +1,36 @@
 import { z } from 'zod'
-import { DRI_CODES } from '@/domain/nutrients'
-import { LIMIT_KINDS, REFERENCE_BASES, REFERENCE_SYSTEMS } from '@/domain/references'
 import file from '@/data/reference/reference-values.json'
+import { clamp } from '@/domain/numbers'
+import { DRI_CODES } from '@/domain/nutrients'
+import type { LifeStage, Sex } from '@/domain/person'
+import { LIMIT_KINDS, REFERENCE_BASES } from '@/domain/references'
 
 const basis = z.enum(REFERENCE_BASES).nullable().default(null)
-
-const Row = z.object({
-  /** the first age it holds for, until the next row */
-  from: z.number(),
-  value: z.number(),
-  basis,
-  /** average requirement; null = not known */
-  ar: z.number().nullable().default(null),
-  ul: z.number().nullable().default(null),
-})
-export type Row = z.infer<typeof Row>
 
 const Limit = z.union([
   z.object({ from: z.number(), value: z.number(), basis }),
   z.object({ from: z.number(), perKg: z.number(), basis }),
 ])
+
+export const JUDGING = file.defaults
+
+const YOUNGEST = 14
+
+const OLDEST = 100
+
+const ADULT = 30
+
+export type Row = z.infer<typeof Row>
+
+const Row = z.object({
+  from: z.number(),
+  value: z.number(),
+  basis,
+  ar: z.number().nullable().default(null),
+  ul: z.number().nullable().default(null),
+})
+
+export type Table = z.infer<typeof Table>
 
 const Table = z.object({
   male: z.array(Row).optional(),
@@ -31,24 +42,18 @@ const Table = z.object({
     .object({ per: z.enum(['MJ', 'percent_energy']), value: z.number(), ar: z.number().optional(), basis })
     .optional(),
   ulKind: z.enum(LIMIT_KINDS).default('UL'),
-  /** the body weight EFSA uses for an age when a limit is per kg */
   referenceKg: z.array(z.object({ from: z.number(), value: z.number() })).optional(),
 })
-export type Table = z.infer<typeof Table>
 
-const JudgeRule = z.object({
-  /** finished days needed before anything is said */
-  minDays: z.number(),
-  /** how much one person's intake varies from day to day (SD / mean) */
-  cvWithin: z.number(),
-  /** nobody measured the two numbers above for this nutrient: they are our assumption */
-  assumed: z.boolean(),
-  /** why this nutrient is never called low */
-  neverSayLow: z.string().optional(),
-})
 export type JudgeRule = z.infer<typeof JudgeRule>
 
-// The file also holds nutrients the app does not judge, and has no upper limit that only pills can reach.
+const JudgeRule = z.object({
+  minDays: z.number(),
+  cvWithin: z.number(),
+  assumed: z.boolean(),
+  neverSayLow: z.string().optional(),
+})
+
 const judged = Object.fromEntries(DRI_CODES.map((code) => [code, file.nutrients[code]]))
 
 export const REFERENCES = z
@@ -58,7 +63,29 @@ export const REFERENCES = z
   )
   .parse(judged)
 
-export const DEFAULT_SYSTEM = z.enum(REFERENCE_SYSTEMS).parse(file.defaults.system)
-// The energy of the EU label, for a person whose burn is not known.
-export const LABEL_KCAL = file.defaults.energyKcal
-export const JUDGING = file.defaults
+export interface ReferencePerson {
+  sex: Sex
+  age: number
+  lifeStage?: LifeStage | null
+  weightKg?: number | null
+  energyKcal?: number | null
+}
+
+export interface Facts {
+  sex: Sex | null
+  calcAs: 'male' | 'female' | null
+  birthYear: number | null
+  lifeStage?: LifeStage | null
+}
+
+export function referencePerson(
+  { sex, calcAs, birthYear, lifeStage }: Facts,
+  year = new Date().getFullYear(),
+): { sex: Sex; age: number; lifeStage: LifeStage } {
+  const told = sex ?? 'other'
+  return {
+    sex: told === 'other' && calcAs ? calcAs : told,
+    age: birthYear ? clamp(year - birthYear, YOUNGEST, OLDEST) : ADULT,
+    lifeStage: lifeStage ?? 'none',
+  }
+}

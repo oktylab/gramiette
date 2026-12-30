@@ -1,14 +1,27 @@
-import { haptic } from '@/page/native/haptics'
-import { capturePointer } from '@/page/gestures/capturePointer'
+import { followFinger } from '@/page/gestures/followFinger'
+import { capturePointer } from '@/page/gestures/pointer'
+import { haptic } from '@/page/native/device'
 import { type Block, blocksOf, landingAfter, nearestLanding } from './liftPlaces'
-import { DRAWN_WITHIN_MS, EDGE_BOTTOM_PX, EDGE_TOP_PX, FASTEST_PX, GLIDE_MS, HOLD_MS, SLOP_PX } from './LiftedRow.const'
 import { openRow } from './OpenRow'
+import { SLOP_PX } from './rowSwipe'
 
-export interface Landing {
+const HOLD_MS = 320
+
+const EDGE_TOP_PX = 110
+
+const EDGE_BOTTOM_PX = 150
+
+const FASTEST_PX = 14
+
+const GLIDE_MS = 200
+
+const DRAWN_WITHIN_MS = 1500
+
+const ROW = '.swrow'
+
+interface Landing {
   row: HTMLElement
-  /** the group it is let go in */
   group: HTMLElement
-  /** how many other rows of the group stand before it */
   place: number
 }
 
@@ -17,7 +30,6 @@ interface Held {
   row: HTMLElement
   x: number
   y: number
-  /** where the finger is now */
   now: number
   timer: number
 }
@@ -26,20 +38,13 @@ interface Lifted {
   row: HTMLElement
   blocks: Block[]
   index: number
-  /** the block it would land after */
   after: number
-  /** from the finger to the upper edge of the row, both in the list */
   grip: number
   frame: number
 }
 
-const ROW = '.swrow'
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A row that a resting finger takes out of a list and puts down somewhere else in it. The others make room where it would
-// land. Nothing is changed in the page but how it is painted: the new order comes from outside, and `settle` then puts
-// everything back in its place.
 export class LiftedRow {
   private readonly list: HTMLElement
   private readonly onLand: (landing: Landing) => Promise<boolean>
@@ -55,11 +60,7 @@ export class LiftedRow {
     this.list = list
     this.onLand = onLand
     const { signal } = this.listening
-    list.addEventListener('pointerdown', (e) => this.down(e), { signal })
-    list.addEventListener('pointermove', (e) => this.move(e), { signal })
-    list.addEventListener('pointerup', (e) => this.up(e), { signal })
-    list.addEventListener('pointercancel', (e) => this.up(e), { signal })
-    // the page would scroll under the row, and the phone would offer to save its picture
+    followFinger(list, { down: (e) => this.down(e), move: (e) => this.move(e), up: (e) => this.up(e) }, { signal })
     const still = (e: Event): void => {
       if (this.lifted && e.cancelable) e.preventDefault()
     }
@@ -76,7 +77,6 @@ export class LiftedRow {
     this.settle()
   }
 
-  // Everything stands where the page has it. Called when the new order was drawn, in the same frame.
   readonly settle = (): void => {
     if (!this.lifted || (this.held && !this.isLanding)) return
     clearTimeout(this.timer)
@@ -120,7 +120,6 @@ export class LiftedRow {
     const index = blocks.findIndex(({ el }) => el === row)
     const block = blocks[index]
     if (!block) return this.letGo()
-    // whatever else follows this finger, a swipe or a pressed look, is over
     row.dispatchEvent(new PointerEvent('pointercancel', { pointerId: pointer, bubbles: true }))
     this.held = held
     capturePointer(list, pointer)
@@ -144,7 +143,6 @@ export class LiftedRow {
     if (Math.hypot(e.clientX - held.x, e.clientY - held.y) > SLOP_PX) this.letGo()
   }
 
-  // The page goes on under a finger that waits at its edge.
   private readonly roll = (): void => {
     const { held, lifted } = this
     if (!held || !lifted || this.isLanding) return
@@ -159,7 +157,6 @@ export class LiftedRow {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The row under the finger, and the others around the place it would take.
   private paint(): void {
     const { held, lifted, list } = this
     const block = lifted?.blocks[lifted.index]
@@ -222,7 +219,6 @@ function makeRoom({ blocks, index, after, row }: Lifted): void {
     el.style.transform = by ? `translateY(${by}px)` : ''
     if (!first.has(group)) first.set(group, by)
   }
-  // the line over a group goes with its head
   for (const [group, by] of first) {
     group.style.setProperty('--by', `${by}px`)
     if (group === target) group.dataset.takes = ''

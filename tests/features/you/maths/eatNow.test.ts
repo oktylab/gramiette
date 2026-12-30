@@ -3,7 +3,6 @@ import type { ReadyEnergy } from '@/contracts/energy'
 import { eatNow } from '@/features/you/maths/eatNow'
 import { checkInOf, energyOf } from '../../../plugins/builders/energy'
 
-/** `now(advice, more)`: where the sum of somebody ends who eats 1900 and whose plan is 1500, half sure of the burn */
 const it = base.extend(
   'now',
   () =>
@@ -28,7 +27,6 @@ describe('eatNow, where the sum ends', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('is a step on the way there', ({ now }) => {
-    // 1900 + 0.5 x (1500 - 1900) = 1700
     expect(now({ energy: 1700 })).toEqual({ kcal: 1700, held: { by: 'step', kcal: 200 }, from: 1900 })
   })
 

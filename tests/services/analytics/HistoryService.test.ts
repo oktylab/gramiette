@@ -1,13 +1,12 @@
 import { describe, expect } from 'vitest'
 import { diaryEntries } from '@/contracts/diaryEntries'
-import { type History, history } from '@/contracts/history'
+import { history, type History } from '@/contracts/history'
 import { profile } from '@/contracts/profile'
 import { readings } from '@/contracts/readings'
 import { targets } from '@/contracts/targets'
 import type { NutrientMap } from '@/domain/nutrients'
 import { it as base } from '../../plugins/it'
 
-/** `between(from, to)`: the history of those days; `ate(date, mealSlot, nutrients)`: adds that to a meal */
 const it = base
   .extend('between', ({ app }) => (from: string, to: string): Promise<History> => {
     return app.ask(history.get, { query: { from, to } })
@@ -38,7 +37,6 @@ describe('start', () => {
 describe('get, of a week with a Tuesday, a Wednesday and a Thursday in it', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Monday is the 2nd. The snack of Thursday does not say what energy it has, so 800 kcal is the least that day can be.
   it.beforeEach(async ({ app, ate }) => {
     await app.ask(targets.save, { body: { effectiveFrom: '2026-03-01', targets: { energy: 1900, protein: 110 } } })
     await ate('2026-03-03', 'breakfast', { energy: 450, protein: 20 })
@@ -85,7 +83,6 @@ describe('get, of a week with a Tuesday, a Wednesday and a Thursday in it', () =
     const { weeks, months } = await between('2026-03-02', '2026-03-08')
     expect(weeks).toMatchObject([{ period: '2026-03-02', days: 7, loggedDays: 3, incompleteDays: 1 }])
     expect(months).toMatchObject([{ period: '2026-03', days: 7, loggedDays: 3 }])
-    // 1350 + 1700 + 800
     expect(weeks[0]?.average.energy).toBeCloseTo(3850 / 3)
   })
 
@@ -93,7 +90,6 @@ describe('get, of a week with a Tuesday, a Wednesday and a Thursday in it', () =
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('begins its weeks on the day they do', async ({ app, between }) => {
     await app.ask(profile.change, { body: { settings: { weekStart: 'saturday' } } })
-    // from a Friday to the Saturday of the week after
     const { weeks } = await between('2026-03-06', '2026-03-14')
     expect(weeks.map(({ period, days }) => `${period}: ${days}`)).toEqual([
       '2026-02-28: 1',
@@ -141,7 +137,6 @@ describe('get, of a day', () => {
       body: { ...day, mealSlot: 'drinks', snapshot: glass, sourceKind: 'drink', amount: 250, unit: 'ml' },
     })
     const { days } = await between('2026-03-10', '2026-03-10')
-    // one entry of five
     expect(days).toMatchObject([{ entries: 5, meals: 1, estimatedShare: 0.2, water: 250 }])
   })
 })

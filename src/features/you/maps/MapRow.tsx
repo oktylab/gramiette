@@ -1,15 +1,15 @@
 'use client'
 import type { ReactElement } from 'react'
-import { IconButton, RowContent, SwipeRow, PageLink } from '@/components/ui'
+import { IconButton, PageLink, RowContent, SwipeRow } from '@/components/ui'
 import { toast, undoAction } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { areaNow } from '@/page/map/offline/areaState'
-import { megabytes } from '@/page/map/offline/megabytes'
-import { type OfflineMap, offlineMaps, percentOf, sizeOf } from '@/page/map/offline/OfflineMaps'
-import { shownArea } from '@/page/map/offline/shownArea'
-import { useOfflineMaps } from '@/page/map/offline/useOfflineMaps'
+import { areaNow } from '@/page/atlas/offline/areaNow'
+import { percentOf, sizeOf } from '@/page/atlas/offline/percentOf'
+import { type OfflineMap, offlineMaps } from '@/page/atlas/offline/OfflineMaps'
+import { shownArea } from '@/page/atlas/offline/pickedAreas'
+import { useOfflineMaps } from '@/page/atlas/offline/useOfflineMaps'
+import { megabytes } from '@/page/format/megabytes'
 
-// A tap shows it on the map.
 export function MapRow({ map }: { map: OfflineMap }): ReactElement {
   const { t, fmt } = useApp()
   const { state, progress } = areaNow(useOfflineMaps(), map)
@@ -25,7 +25,7 @@ export function MapRow({ map }: { map: OfflineMap }): ReactElement {
   return (
     <SwipeRow onDelete={remove} deleteLabel={label}>
       <div className="lrow tap">
-        <PageLink className="lrow-go" href="/activity" onClick={() => shownArea.show(map)}>
+        <PageLink className="lrow-go" href="/activity" onClick={() => shownArea.tell(map)}>
           <RowContent title={name} value={state === 'here' || !progress ? size : `${percentOf(progress)}%`} />
         </PageLink>
         <IconButton icon="trash" label={label} onClick={remove} />

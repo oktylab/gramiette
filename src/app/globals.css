@@ -1,13 +1,10 @@
-/* Gramiette's design system. The rules behind it: docs/guides/screens.md.
-   Ink on paper, white on black. Colour appears only where it separates data (protein, carbs, fat) or
-   says stop (red). Everything else is weight, size and space. */
 @layer theme, base, components, utilities;
 @import 'tailwindcss';
 @import '../features/activity/activity.css';
 @import '../features/activity/edit/edit.css';
 @import '../features/activity/replay/replay.css';
-@import '../features/activity/map/line/line.css';
-@import '../features/food/food.css';
+@import '../features/activity/line/line.css';
+@import '../components/food/food.css';
 @import '../features/library/library.css';
 @import '../features/progress/progress.css';
 @import '../features/setup/setup.css';
@@ -44,10 +41,7 @@
     U+20AD-20C0, U+2113;
 }
 
-/* ---------------------------------------------------------------- tokens -- */
-/* the colours are in styles/colours.css */
 :root {
-  --r-sm: 10px;
   --r: 16px;
   --r-xl: 28px;
   --r-card: 20px;
@@ -55,29 +49,23 @@
   --gap-sec: 38px;
   --pad: 20px;
 
-  /* one motion: things move on `ease`; `spring` is for a thumb, a pill or a check mark */
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --spring: cubic-bezier(0.34, 1.36, 0.64, 1);
-  /* colour and fades; menus, folds and everything that leaves; pages and sheets that arrive */
   --fast: 140ms;
   --med: 240ms;
   --slow: 360ms;
 
-  /* some Android web views draw under the status bar but report env() as 0: take the larger */
   --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
   --sab: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
   --sal: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
   --sar: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
   --bar-h: 60px;
-  /* what the floating bar covers at the bottom and, on wide screens, at the side */
   --bar-space: calc(var(--bar-h) + 12px + var(--sab) + var(--going, 0px));
-  /* the pill of an activity that goes on, above the bar */
   --going-h: 50px;
   --rail-space: 0px;
   --z-above-search: 7;
 }
 
-/* only what the pages use as a class, like text-label-2 */
 @theme inline {
   --color-surface-2: var(--surface-2);
   --color-label: var(--label);
@@ -89,8 +77,6 @@
   --breakpoint-wide: 840px;
 }
 
-/* ------------------------------------------------------------------ base -- */
-/* Everything below is what a page starts from. The form elements are in a layer, so that a class always wins. */
 @layer base {
   button,
   input,
@@ -103,7 +89,6 @@
   button {
     cursor: pointer;
   }
-  /* nothing may push a page sideways */
   :is(canvas, img, svg, video) {
     max-width: 100%;
   }
@@ -119,11 +104,9 @@ body {
 html {
   overscroll-behavior: none;
 }
-/* under a sheet the page stands still */
 html.held {
   overflow: hidden;
 }
-/* what scrolls does not run through the clock; sheets and the camera stand above it */
 html::before {
   position: fixed;
   z-index: 8;
@@ -143,22 +126,18 @@ body {
   line-height: 1.4;
   overflow-wrap: break-word;
 }
-/* only who moves with keys sees where the focus is */
 :focus {
   outline: none;
 }
-/* a page or a sheet that opens takes the focus, which is no place to point at */
 :where([tabindex='-1']):focus-visible {
   outline: none;
 }
-/* a field has a ring of its own */
 :focus-visible:where(:not([tabindex='-1'], .field *, .val, .numf *, .fsearch-f *)) {
   border-radius: 8px;
   outline: 2px solid var(--label);
   outline-offset: 2px;
 }
 
-/* ---------------------------------------------------------------- motion -- */
 @keyframes appear {
   from {
     opacity: 0;
@@ -178,7 +157,6 @@ body {
   animation: appear var(--fast) linear;
 }
 
-/* pressed (page/gestures/press.ts): the only place that says what a press looks like */
 @property --on {
   syntax: '<color>';
   inherits: false;
@@ -223,8 +201,6 @@ body {
   --ink: var(--ink-on);
 }
 
-/* Less motion, asked for on the phone or in the app: nothing travels; what appears or goes does so in a short fade.
-   The same rules twice, for a media query and a class cannot share one (tests/page/app/look/LessMotion.test.ts). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -254,9 +230,6 @@ body {
   animation: appear 120ms linear !important;
 }
 
-/* ------------------------------------------------------------------ page --
-   Phones: one column under a floating bar. From 840 px (and phones on their side): the bar stands at
-   the left and `.cols` splits into two. */
 .app,
 .app-stack > .page,
 .page-layer > .page {
@@ -270,22 +243,18 @@ body {
   max-width: none;
   padding: 0;
 }
-/* everything that keeps clear of the bar keeps clear of the activity on it too */
 :root:has(> body .going) {
   --going: calc(var(--going-h) + 10px);
 }
-/* a task has no bar and typing sends it away, so nothing is kept free for one */
 .page[data-task],
 .page:has(.form-foot),
 :root:has(#bar.away) {
   --bar-space: var(--sab);
 }
-/* the last thing on a page brings no space of its own */
 :is(.page-in, .page-in > :last-child, .page-in > .cols:last-child > .col) > :last-child {
   margin-bottom: 0;
 }
 
-/* blocks of a page, in one column or in two */
 .cols,
 .cols > .col {
   display: grid;
@@ -324,7 +293,6 @@ body {
     --split: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
-/* on a wide screen a control stays as wide as a hand expects, whatever room there is */
 @media (min-width: 840px) {
   .page-in > .btn:not(.sm),
   .page-in > form > .btn:not(.sm) {
@@ -332,20 +300,17 @@ body {
     margin-inline: auto;
     max-width: 380px;
   }
-  .page-in > :is(.periods, .seg) {
+  .page-in > .seg {
     max-width: 420px;
   }
 }
 
-/* The head of a page: a large title on the four main screens; a back button, small title and actions elsewhere. The
-   buttons go below a title whose longest word does not fit beside them when the phone's text is large. */
 .hdr {
   position: relative;
   z-index: var(--z-above-search);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  /* the buttons stand in the line of the title, also when there is a line under it */
   align-items: flex-start;
   gap: 12px;
   min-height: 48px;
@@ -366,7 +331,6 @@ body {
   gap: 8px;
   margin-inline-start: auto;
 }
-/* the picture of a bare button, not its box, stands at the edge of the page */
 .hdr.in .hdr-back {
   background: none;
   margin-inline-start: -14px;
@@ -375,7 +339,6 @@ body {
   margin-inline-end: -12px;
 }
 .hdr h1 {
-  /* large text on a narrow phone: a long word still stands on one line */
   font-size: min(2.125rem, 13vw);
   font-weight: 750;
   line-height: 1.12;
@@ -396,8 +359,6 @@ body {
   text-transform: uppercase;
 }
 
-/* ---------------------------------------------------------------- search --
-   The one search box, everywhere: a field with a glass in the place of its name. */
 .fsearch {
   position: sticky;
   z-index: 6;
@@ -463,7 +424,6 @@ body {
   width: var(--size-m);
   height: var(--size-m);
 }
-/* how many filters are on */
 .fsearch-n {
   --size: max(18px, 1.5em);
   position: absolute;
@@ -481,7 +441,6 @@ body {
   text-align: center;
 }
 
-/* --------------------------------------------------------- words and bars -- */
 .muted,
 .dim,
 .miss {
@@ -491,16 +450,13 @@ body {
   font-size: 0.875rem;
   line-height: 1.42;
 }
-/* what went wrong */
 :is(.banner, .toast).bad > .icn {
   color: var(--red-t);
 }
 
-/* figures: in columns they line up, alone and large they stand as they are drawn */
 .num {
   font-variant-numeric: tabular-nums;
 }
-/* what cuts a long text would cut the edge of its last letter too */
 .truncate,
 .lrow-v {
   margin-inline-end: -0.08em;
@@ -529,7 +485,6 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* How much of a target, --v from 0 to 1. Over it the bar is full, and a gap marks where the target was (--at). */
 .bar {
   overflow: hidden;
   position: relative;
@@ -564,7 +519,6 @@ body {
   --card: var(--surface-2);
 }
 
-/* where something would be: a picture, a line, and what to do about it */
 .empty {
   padding: 40px 20px;
   text-align: center;
@@ -593,14 +547,12 @@ body {
   padding-inline: 24px;
 }
 
-/* two lines at most */
 .clamp {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-/* for who hears the page instead of seeing it */
 .sr-only {
   position: absolute;
   overflow: hidden;

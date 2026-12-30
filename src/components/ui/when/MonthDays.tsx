@@ -1,13 +1,10 @@
 import type { ReactElement } from 'react'
 import { useApp } from '@/page/app/useApp'
-import { dayName } from '@/page/format/dayName'
-import { localISO } from '@/page/format/days'
-import { monthCells } from '@/page/format/months'
+import { dayName, localISO } from '@/page/format/days'
 import type { CalendarProps } from './Calendar'
-import { bandOf } from './bandOf'
-import { isWithin } from './limits'
+import { bandOf, isWithin } from './limits'
+import { monthCells } from './monthCells'
 
-// The days of one month. Those between the first and the last chosen one are one band.
 export function MonthDays({ month, from, to, min, max, onTake }: CalendarProps & { month: string }): ReactElement {
   const { fmt } = useApp()
   const today = localISO()

@@ -1,7 +1,3 @@
-# Makes src/data/foods/<table>-<version>.json.gz from the publisher's own download (docs/guides/data.md has the addresses):
-#   python3 -I tooling/build/tables.py <swiss|tfda|bls|norway|sweden> <folder with the download> <out file>
-# One row per food: its number, its names, its group, portions in grams, and the values as text by the table's own
-# column name. "traces" and "<0.5" stay words and "~3" is the publisher's estimate; src/clients/foodTables reads them.
 import csv, gzip, json, re, sys, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -154,14 +150,12 @@ def tfda(folder):
         names = [' '.join(n.split()) for n in r['樣品英文名稱'].split(';') if n.strip()]
         if not names:
             continue
-        # the sample's description says raw or cooked where the name does not
         state = re.search(r'樣品狀態:\s*([^;,]+)', r['內容物描述'])
         if state and not STATE.search(names[0]):
             names[0] += ', raw' if state[1].startswith('生') else ', cooked' if state[1].startswith('熟') else ''
         yield {'id': key, 'en': names[0][0].upper() + names[0][1:], 'also': names[1:], 'group': GROUPS.get(r['食品分類']), 'values': food['values']}
 
 
-# the columns src/clients/foodTables reads: the others are left out of the file
 KEEP = {
     'swiss': 'Energy, kilocalories|Energy, kilojoules|Fat, total|Fatty acids, saturated|Fatty acids, monounsaturated|Fatty acids, polyunsaturated|Alpha-linolenic acid|Eicosapentaenoic acid EPA|Docosahexaenoic acid (DHA)|Cholesterol|Carbohydrates, available|Sugars|Starch|Dietary fibres|Protein|Alcohol|Water|Vitamin A activity, RAE|Vitamin B1 (thiamine)|Vitamin B2 (riboflavin)|Vitamin B6 (pyridoxine)|Vitamin B12 (cobalamin)|Niacin|Folate|Pantothenic acid|Vitamin C (ascorbic acid)|Vitamin D (calciferol)|Vitamin E (α-tocopherol)|Potassium (K)|Sodium (Na)|Calcium (Ca)|Magnesium (Mg)|Phosphorus (P)|Iron (Fe)|Iodide (I)|Zinc (Zn)|Selenium (Se)',
     'bls': 'ENERCC|WATER|PROT625|FAT|CHO|FIBT|ALC|VITAA|VITD|VITE|VITK|THIA|RIBF|NIA|PANTAC|VITB6|BIOT|FOL|VITB12|VITC|NA|K|CA|MG|P|FE|ZN|ID|CU|MN|SUGAR|STARCH|FASAT|FAMS|FAPU|F18:3CN3|F20:5CN3|F22:6CN3|CHORL',

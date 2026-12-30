@@ -8,11 +8,6 @@ import { energyDay } from '../../../plugins/builders/energyDays'
 import { formatOf } from '../../../plugins/builders/formats'
 import { historyDay } from '../../../plugins/builders/historyDays'
 
-/**
- * `said(advice, more)`: the reasons while the model learns, when the verdict itself has nothing to say;
- * `why(intake)`: those of somebody on course who ate this on five days with a target of 1900;
- * `aims(kcal, verdict, kgPerWeek)`: those of somebody with this target, who wants to go this way
- */
 const it = base
   .extend('said', () => (advice: Partial<ReadyEnergy['advice']>, more: Partial<ReadyEnergy> = {}): string[] => {
     const energy = energyOf({ ...more, advice: { ...energyOf().advice, verdict: 'learning', ...advice } })
@@ -37,7 +32,6 @@ describe('reasons, what stands behind a verdict', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('names the food first where it left the target, else the scale', ({ why }) => {
-    // 2300 eaten on a target of 1900
     expect(why(2300)).toEqual(['You ate about 400 kcal over the target.'])
     expect(why(1950)).toEqual(['You lose 0.5 kg a week, as planned.'])
   })
@@ -45,7 +39,6 @@ describe('reasons, what stands behind a verdict', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('names a target that no way to the goal leads over', ({ aims }) => {
-    // she burns 2150
     expect(aims(2300, 'eatLess', -0.4)).toEqual(['Your target is above what you burn.'])
     expect(aims(1900, 'eatMore', 0.2)).toEqual(['Your target is below what you burn.'])
     expect(aims(1900, 'eatLess', -0.4)).toEqual(['You lose 0.5 kg a week. The plan is to lose 0.5 kg.'])

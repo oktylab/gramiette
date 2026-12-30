@@ -9,7 +9,6 @@ import { bundleWorker, WORKER_FILES } from './worker.mjs'
 
 const ENGINE = path.join(ROOT, 'public/engine')
 const APP = path.join(ROOT, '.build/app')
-// in the order they need each other
 const STEPS = { worker: buildWorker, seed: buildSeed, looks: buildLooks, app: buildApp }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -31,7 +30,6 @@ export async function buildSeed() {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The shapes that stand there while a screen waits.
 export async function buildLooks() {
   console.log('looks:')
   run('tsx', 'tooling/build/looks.ts', path.join(ROOT, 'public/looks'))
@@ -39,7 +37,6 @@ export async function buildLooks() {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The library's drawings, as files that load only where they are seen.
 export async function placeFlags() {
   const drawings = path.join(ROOT, 'node_modules/country-flag-icons/3x2')
   const filter = (from) => from === drawings || from.endsWith('.svg')
@@ -48,7 +45,6 @@ export async function placeFlags() {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The map reads its tiles beside the page, in a file it loads by its address.
 export async function placeMapWorker() {
   const worker = path.join(ROOT, 'node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs')
   await cp(worker, path.join(ROOT, 'public/map/worker.mjs'))
@@ -81,9 +77,6 @@ function run(tool, ...args) {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The files are written beside their place and moved there at the end: a page that loads while the dev server builds
-// gets the old file or the new one, never half of one, and a build that failed replaces nothing.
-// `names`: the files that must be there; null for whatever was written.
 async function place(names, write) {
   await mkdir(ENGINE, { recursive: true })
   const beside = await mkdtemp(path.join(ENGINE, '.new-'))
@@ -104,7 +97,6 @@ async function main(asked) {
   if (unknown.length) throw new Error(`unknown step ${unknown.join(', ')}: ${Object.keys(STEPS).join(', ')}`)
   const steps = Object.keys(STEPS).filter((name) => !asked.length || asked.includes(name))
   for (const name of steps) await STEPS[name]()
-  // only the engine was built again: it goes into the app that is there already
   if (!steps.includes('app') && existsSync(APP)) await cp(ENGINE, path.join(APP, 'engine'), { recursive: true })
   console.log(`done: ${steps.join(', ')} -> ${existsSync(APP) ? APP : ENGINE}`)
 }

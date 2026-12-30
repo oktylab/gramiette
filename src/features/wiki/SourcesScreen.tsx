@@ -1,8 +1,8 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Header, SearchField, Waits } from '@/components/ui'
+import { SourceList } from '@/features/wiki/pages/SourceList'
 import { useApp } from '@/page/app/useApp'
-import { SourceList } from './SourceList'
 
 export function SourcesScreen(): ReactElement {
   const { t } = useApp()

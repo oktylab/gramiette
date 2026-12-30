@@ -1,10 +1,8 @@
 import type { ReactElement } from 'react'
 import { Segmented } from '@/components/ui'
 import type { ActivityKind } from '@/domain/activity'
+import { type Choice, choiceOf, type Tile } from '@/features/activity/tiles/tiles'
 import { useApp } from '@/page/app/useApp'
-import { choiceOf } from './tiles/choiceOf'
-import type { Choice } from './tiles/saidOn'
-import type { Tile } from './tiles/tilesOf'
 
 interface ChoicesProps {
   tile: Tile | null
@@ -12,7 +10,6 @@ interface ChoicesProps {
   onSay: (is: Choice) => void
 }
 
-// The three things a part of the way can have been, as words. The one it was is ink; none is until somebody or the phone knows.
 export function Choices({ tile, kind, onSay }: ChoicesProps): ReactElement {
   const { t } = useApp()
   const is = tile && choiceOf(tile)

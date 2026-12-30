@@ -1,6 +1,3 @@
-// The needle of a scale and the marks beside it, which fade to the sides: from the outermost to the needle. The launcher
-// icon, the first screen and the notice draw the same shapes. `strength` is for one colour, `tone` for the yellow ground,
-// and `smallTone` for a picture so small that the outermost would be lost.
 export const MARK = [
   {
     path: 'M18.50 85.66A9.50 9.50 0 0 1 35.75 77.69L48.75 105.84A9.50 9.50 0 0 1 31.50 113.81ZM220.25 77.69A9.50 9.50 0 0 1 237.50 85.66L224.50 113.81A9.50 9.50 0 0 1 207.25 105.84Z',
@@ -27,4 +24,21 @@ export const MARK = [
     smallTone: '#17130A',
   },
 ] as const
+
 export const GROUND = '#FFD21F'
+
+export const MARK_MOVES = [
+  'whip',
+  'swing',
+  'wheel',
+  'pour',
+  'weight',
+  'wave',
+  'fan',
+  'somersault',
+  'drip',
+  'orbit',
+  'knock',
+] as const
+
+export type MarkMove = (typeof MARK_MOVES)[number]

@@ -1,9 +1,8 @@
 import { describe, expect, it as base } from 'vitest'
 import { LiveAgain } from '@/features/activity/replay/LiveAgain'
-import { metresBetween } from '@/rules/activity/distance'
+import { metresBetween } from '@/rules/activity/line/line'
 import { fixesOf } from '../../../plugins/builders/fixes'
 
-/** `lost`: ten minutes to the north, and from the 200th to the 290th second the phone says nothing */
 const it = base.extend('lost', () => {
   const all = fixesOf(600, (second) => ({ north: 1.4 * second }))
   const isSaid = (_: unknown, second: number): boolean => second <= 200 || second >= 290

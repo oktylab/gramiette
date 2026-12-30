@@ -2,7 +2,6 @@ import { describe, expect, it as base } from 'vitest'
 import { TABLE_READERS } from '@/clients/foodTables/readers'
 import type { FoodTableId } from '@/config/foodSources'
 
-/** `swiss(food)`: the shelf of a dish of the Swiss table that is given like this */
 const it = base.extend('swiss', () => (food: { en: string; group: string; icon?: string | undefined }) => {
   const raw = { id: '1', icon: 'dish', values: { 'Energy, kilocalories': '100' }, ...food }
   return TABLE_READERS.swiss(raw)?.category

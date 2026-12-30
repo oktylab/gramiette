@@ -8,15 +8,11 @@ import { TurnButton } from './TurnButton'
 interface CameraViewProps {
   label: string
   video: RefObject<HTMLVideoElement | null>
-  /** for a barcode; left out, nothing is read */
   onCode?: OnCode
-  /** under the reason why there is no picture */
   note?: ReactNode
-  /** on the picture */
   children?: ReactNode
 }
 
-// The camera of a browser. ScanActivity.java has the same two buttons on its picture.
 export function CameraView({ label, video, onCode, note, children }: CameraViewProps): ReactElement {
   const camera = useRef<Camera>(null)
   const [error, setError] = useState<CameraError | null>(null)
@@ -32,7 +28,6 @@ export function CameraView({ label, video, onCode, note, children }: CameraViewP
     const read: OnCode = (code, format) => tell(code, format)
     const start = { video: video.current, isFront, onCode: isReading ? read : undefined }
     void started.start(start).then(async (reason) => {
-      // The list of cameras is complete only once one is allowed.
       const devices = reason ? [] : await navigator.mediaDevices.enumerateDevices().catch(() => [])
       if (started.isStopped) return
       setError(reason)

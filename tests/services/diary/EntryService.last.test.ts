@@ -7,7 +7,6 @@ import { plain } from '../../plugins/builders/foods'
 import { it as base } from '../../plugins/it'
 import { eaten } from '../../plugins/person'
 
-/** `oats`: their id in the catalogue */
 const it = base.extend('oats', ({ app }) => app.stored(plain('1', 'Oats, rolled', 379)))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

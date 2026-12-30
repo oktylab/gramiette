@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { menuPlace } from '@/components/ui/menu/menuPlace'
 
-/** `placeAt(left, top, height)`: where the menu of a button there opens, 200 wide, on a screen of 390 x 844 */
 const it = base.extend('placeAt', () => (left: number, top: number, height = 240): ReturnType<typeof menuPlace> => {
   const button = { left, top, width: 44, right: left + 44, bottom: top + 44 }
   return menuPlace(button, { width: 200, height }, { width: 390, height: 844 })
@@ -20,7 +19,6 @@ describe('menuPlace, where a menu opens', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('above it where there is no room below', ({ placeAt }) => {
-    // 542 + 44 + 6 + 240 ends at 832, 12 above the end of the screen: the last place that fits
     expect(placeAt(330, 542)).toMatchObject({ top: 592, transformOrigin: 'top right' })
     expect(placeAt(330, 543)).toMatchObject({ top: 297, transformOrigin: 'bottom right' })
   })

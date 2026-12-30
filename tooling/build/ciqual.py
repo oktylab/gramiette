@@ -1,6 +1,3 @@
-# Makes src/data/foods/ciqual-<date>.json.gz from the XML files of the CIQUAL table (docs/guides/data.md has the
-# address): python3 -I tooling/build/ciqual.py <folder with alim_, alim_grp_, const_ and compo_ files> <out file>
-# Values stay as the table writes them ("traces", "< 0.5"); src/clients/foodTables/ciqual.ts reads them.
 import gzip, html, json, re, sys
 from pathlib import Path
 
@@ -15,7 +12,6 @@ def records(kind, tag):
         yield {k: html.unescape(v).strip() for k, v in re.findall(r'<(\w+)>(.*?)</\1>', body, re.S)}
 
 
-# the finer group: "fruits, vegetables, legumes and nuts" is four things to a person
 groups = {}
 for r in records('alim_grp', 'ALIM_GRP'):
     groups[r['alim_grp_code'], r['alim_ssgrp_code']] = r['alim_grp_nom_eng'] if r['alim_ssgrp_nom_eng'] in ('', '-') else r['alim_ssgrp_nom_eng']

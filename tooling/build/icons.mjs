@@ -9,21 +9,16 @@ const LOGO = 'src/data/brand/logo'
 
 const WHITE = '#FFFFFFFF'
 
-// The mark on a grid of 256: 220 wide, with its middle at 128, 126.
 const { MARK: PARTS, GROUND } = await exportsOf('src/config/mark.ts')
 const MARK = { width: 220, x: 128, y: 126 }
-// below this many pixels the outermost marks get a stronger yellow
 const SMALL = 96
-// how round the corners of the tile are, and the whole circle some launchers of Android 7 want
 const CORNER = 57
 const CIRCLE = 128
-// the mark is a little smaller there, for the outermost marks need air too
 const IN_CIRCLE = 0.88
 const PIXELS = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The mark on its ground, 256 wide.
 function tile(corner, { scale = 1, isSmall = false } = {}) {
   const ground = `<rect width="256" height="256" rx="${corner}" fill="${GROUND}"/>`
   const place = `translate(128 128) scale(${scale}) translate(-128 -128)`
@@ -32,13 +27,11 @@ function tile(corner, { scale = 1, isSmall = false } = {}) {
 }
 
 const ofAndroid = (drawing) => `<?xml version="1.0" encoding="utf-8"?>
-<!-- Drawn by tooling/build/icons.mjs. -->
 ${drawing}
 `
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A drawing `size` dp wide with the mark `width` dp wide in its middle; without a colour in its own ones.
 function vector({ size, width, color }) {
   const scale = width / MARK.width
   const short = (value) => Math.round(value * 1000) / 1000
@@ -88,13 +81,11 @@ await write(`${LOGO}/mark.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox
 await picture(`${LOGO}/icon-512.png`, CORNER, 512)
 await picture('mobile/android/app/fastlane/metadata/android/en-US/images/icon.png', CORNER, 512)
 await picture('public/icons/icon-192.png', CORNER, 192)
-// larger, because the tab of a browser shows it 16 px wide
 await picture('public/icons/favicon.png', CORNER, 64, 1.1)
 
 await write(`${RES}/drawable/ic_launcher_foreground.xml`, vector({ size: 108, width: 58.8 }))
 await write(`${RES}/drawable/ic_launcher_monochrome.xml`, vector({ size: 108, width: 58.8, color: WHITE }))
 await write(`${RES}/drawable/ic_stat_on.xml`, vector({ size: 24, width: 22, color: WHITE }))
-// The launch screen follows the theme of the phone: ink on the ground of the page. It is the first picture of the boot screen.
 await write(`${RES}/drawable/splash_icon.xml`, vector({ size: 288, width: 110, color: '@color/ink' }))
 
 const adaptive = ofAndroid(`<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -104,7 +95,6 @@ const adaptive = ofAndroid(`<adaptive-icon xmlns:android="http://schemas.android
 </adaptive-icon>`)
 await write(`${RES}/mipmap-anydpi-v26/ic_launcher.xml`, adaptive)
 await write(`${RES}/mipmap-anydpi-v26/ic_launcher_round.xml`, adaptive)
-// Android 7 knows only pictures
 for (const [density, pixels] of Object.entries(PIXELS)) {
   await picture(`${RES}/mipmap-${density}/ic_launcher.png`, CORNER, pixels)
   await picture(`${RES}/mipmap-${density}/ic_launcher_round.png`, CIRCLE, pixels, IN_CIRCLE)

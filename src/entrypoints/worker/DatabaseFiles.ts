@@ -5,14 +5,15 @@ import type { Kind } from './fileFacts'
 import { openFile, readText, type SyncFile, writeText } from './syncFile'
 
 const LIST = 'state.txt'
+
 const COPY = 'state.copy'
+
 const DATA = 'data'
+
 const LIST_EVERY_MS = 60_000
 
 export interface PoolSizes {
-  /** files made ready before a new database is unpacked: it brings about 1,050 */
   first: number
-  /** files ready before every statement; a statement or transaction that needs more goes on in memory */
   ready: number
 }
 
@@ -21,16 +22,12 @@ export type TellCount = (n: number, of: number) => void
 interface Options {
   folder: string
   sizes: PoolSizes
-  /** how long another page may still hold the files */
   heldMs: number
-  /** how many files are opened or made ready */
   tell: TellCount
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The files of a database as they lie on the phone: the list of what is what, its copy, and data/ with those in use and
-// a pool of empty ones. The browser makes a file only after a wait, and Postgres wants it at once.
 export class DatabaseFiles {
   tree = new DatabaseTree()
   private readonly options: Options
@@ -87,7 +84,6 @@ export class DatabaseFiles {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Makes files until this many are ready.
   async fill(size: number): Promise<void> {
     const missing = size - this.pool.length
     if (missing <= 0) return
@@ -95,7 +91,6 @@ export class DatabaseFiles {
     let made = 0
     await Promise.all(
       Array.from({ length: missing }, async () => {
-        // not from the clock: one that was set back would name a file that is in use
         const name = crypto.randomUUID()
         this.opened.set(name, await openFile(this.data, name, { create: true, until }))
         this.log({ opp: 'createPoolFile', args: [name] })
@@ -107,7 +102,6 @@ export class DatabaseFiles {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A change goes in here before the bytes of the file change. A line cut off by a kill never happened (repairList).
   log(change: Change): void {
     this.list.write(new TextEncoder().encode(`\n${JSON.stringify(change)}`), { at: this.list.getSize() })
     this.changed(this.list)
@@ -116,7 +110,6 @@ export class DatabaseFiles {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   write(file: SyncFile, kind: Kind, bytes: Uint8Array, at: number): number {
-    // the control file says from where on the log is needed: what came before must be on the disk by then
     if (kind === 'control') this.saveData()
     const waiting = kind === 'log' ? this.unsaved : this.unsavedData
     waiting.add(file)
@@ -137,14 +130,12 @@ export class DatabaseFiles {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // It goes to the disk before the app hears that the statement worked.
   changed(file: SyncFile): void {
     this.unsaved.add(file)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // For the next one that needs a file.
   empty(file: SyncFile): void {
     this.truncate(file, 0)
     this.unsavedData.delete(file)
@@ -160,7 +151,6 @@ export class DatabaseFiles {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Everything on the disk itself, also if the battery falls out next.
   save(): void {
     this.saveData()
     this.writeList()
@@ -185,7 +175,6 @@ export class DatabaseFiles {
       for (const change of found.changes) this.tree.replay(change)
     }
     await this.openAll(until)
-    // after a repair every file is kept, whatever the list says
     if (repaired === null) await this.removeStrays()
     await this.fill(found ? this.options.sizes.ready : this.options.sizes.first)
     this.writeList()
@@ -193,11 +182,9 @@ export class DatabaseFiles {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Every file of the database, or an error: Postgres must never run with one missing.
   private async openAll(until: number): Promise<void> {
     const names = this.tree.files().map((file) => file.backingFilename)
     const used = new Set(names)
-    // twice in the pool, or in the pool and in use: a list from before a crash. In use wins.
     this.tree.state.pool = [...new Set(this.pool)].filter((name) => !used.has(name))
     const open = async (name: string, create: boolean): Promise<SyncFile> => {
       const file = await openFile(this.data, name, { create, until })
@@ -209,7 +196,6 @@ export class DatabaseFiles {
       ...names.map((name) => open(name, false)),
       ...this.pool.map(async (name) => {
         const file = await open(name, true)
-        // killed after the list said it is free and before it was emptied
         if (file.getSize() > 0) file.truncate(0)
       }),
     ])
@@ -222,7 +208,6 @@ export class DatabaseFiles {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Files no list knows: made, and the app was killed before it could write that down.
   private async removeStrays(): Promise<void> {
     const strays: string[] = []
     for await (const name of this.data.keys()) if (!this.opened.has(name)) strays.push(name)
@@ -238,7 +223,6 @@ export class DatabaseFiles {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The copy first: whenever the app is killed, one of the two is whole.
   private writeList(): void {
     const text = JSON.stringify(this.tree.state)
     writeText(this.copy, text)

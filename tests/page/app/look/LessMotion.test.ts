@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { lessMotion, reducedMotion } from '@/page/app/look/LessMotion'
+import { lessMotion } from '@/page/app/look/LessMotion'
+import { reducedMotion } from '@/page/app/look/reducedMotion'
 import { stubPage } from '../../../plugins/stubs/page'
 import { css } from '../../../plugins/stylesheet'
 

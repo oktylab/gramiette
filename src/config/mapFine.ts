@@ -1,40 +1,22 @@
 import { HILLS } from './map'
 
-// What can be tuned on the map, each in one line: the sheet, what is kept and its limits all come from here. The first
-// value is the map as it is drawn for everybody. The words are in act.map.fine.<key>.
-// By what somebody looks at: the way, the houses, the land they stand on, and how all of it is seen.
 export const FINE_SUBJECTS = {
   way: ['line', 'colours', 'dots', 'stops', 'unsure', 'gap'],
   houses: ['shape', 'tones', 'reach'],
   land: ['hills', 'nature', 'roads', 'names'],
   view: ['camera', 'sun', 'shade', 'sharp'],
 } as const
-export type FineSubject = keyof typeof FINE_SUBJECTS
-export type FineGroup = (typeof FINE_SUBJECTS)[FineSubject][number]
-
-export interface FineAmount {
-  group: FineGroup
-  /** shown only while this is on: houses that stand up, the third dimension, the names */
-  needs?: 'solid' | '3d' | 'names'
-  first: number
-  min: number
-  max: number
-  step: number
-  unit: 'percent' | 'degrees' | 'hue' | 'compass' | 'times' | 'px' | 'plain'
-  /** the most of it is no limit at all */
-  isEndless?: boolean
-}
 
 const percent = { unit: 'percent', min: 0, max: 200, step: 5, first: 100 } as const
-// how much of it is seen, from nothing
+
 const share = { ...percent, max: 100 } as const
+
 const hue = { unit: 'hue', min: 0, max: 355, step: 5 } as const
 
 export const MAP_FINE = {
   wayWidth: { group: 'line', unit: 'px', min: 2, max: 14, step: 0.5, first: 5 },
   wayEdge: { group: 'line', ...percent, max: 100, first: 35 },
 
-  // the first of each hue stands for the ink the way has for everybody, which is not the same by day and by night
   startHue: { group: 'colours', ...hue, first: 260 },
   middleHue: { group: 'colours', ...hue, first: 295 },
   endHue: { group: 'colours', ...hue, first: 355 },
@@ -105,7 +87,6 @@ export const MAP_FINE = {
   lens: { group: 'camera', needs: '3d', unit: 'degrees', min: 10, max: 60, step: 1, first: 37 },
   haze: { group: 'camera', needs: '3d', ...percent, max: 100, first: 0 },
 
-  // one sun for the hills and the houses, which stays where it is when the map is turned
   sunFrom: { group: 'sun', unit: 'compass', min: 0, max: 355, step: 5, first: 320 },
   sunHeight: { group: 'sun', needs: 'solid', unit: 'degrees', min: 6, max: 84, step: 2, first: 34 },
   sunPower: { group: 'sun', needs: 'solid', ...percent, max: 300 },
@@ -118,8 +99,27 @@ export const MAP_FINE = {
   groundSharpness: { group: 'sharp', needs: '3d', unit: 'times', min: 1, max: 5, step: 1, first: 3 },
 } satisfies Record<string, FineAmount>
 
+const isFineKey = (key: string): key is FineKey => key in MAP_FINE
+
+export const FINE_KEYS = Object.keys(MAP_FINE).filter(isFineKey)
+
+export type FineSubject = keyof typeof FINE_SUBJECTS
+
+export type FineGroup = (typeof FINE_SUBJECTS)[FineSubject][number]
+
+export interface FineAmount {
+  group: FineGroup
+  needs?: 'solid' | '3d' | 'names'
+  first: number
+  min: number
+  max: number
+  step: number
+  unit: 'percent' | 'degrees' | 'hue' | 'compass' | 'times' | 'px' | 'plain'
+  isEndless?: boolean
+}
+
 export type FineKey = keyof typeof MAP_FINE
+
 export type MapFine = Record<FineKey, number>
 
-const isFineKey = (key: string): key is FineKey => key in MAP_FINE
-export const FINE_KEYS = Object.keys(MAP_FINE).filter(isFineKey)
+export const isFineChanged = (before: MapFine, now: MapFine, key: FineKey): boolean => before[key] !== now[key]

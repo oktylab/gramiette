@@ -5,7 +5,6 @@ import { translator } from '@/i18n'
 import { entryOf, snapshotOf } from '../../../plugins/builders/diary'
 import { formatOf } from '../../../plugins/builders/formats'
 
-/** `amountOf(over)`: how much an entry says it was; `bread`: a food with a slice and a cup as portions */
 const it = base
   .extend(
     'amountOf',

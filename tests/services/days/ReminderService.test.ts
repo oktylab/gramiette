@@ -1,12 +1,11 @@
 import { beforeEach, describe, expect, vi } from 'vitest'
-import { readings } from '@/contracts/readings'
 import { diaryEntries } from '@/contracts/diaryEntries'
+import { readings } from '@/contracts/readings'
 import { type PlannedReminder, reminders } from '@/contracts/reminders'
 import { targets } from '@/contracts/targets'
 import { person } from '../../plugins/builders/pastWeeks'
 import { it as base } from '../../plugins/it'
 
-/** `plan()`: the reminders there are; `local(reminder)`: its day and time on the phone, as '19 12:30' */
 const it = base
   .extend(
     'plan',
@@ -24,7 +23,6 @@ const it = base
 describe('list', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // a Monday; what Android shows is in the time of the phone
   beforeEach(() => void vi.useFakeTimers({ now: new Date(2026, 9, 19, 12), toFake: ['Date'] }))
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -53,7 +51,6 @@ describe('list', () => {
     ])
     expect(all).toHaveLength(28)
 
-    // something in lunch: only lunch is quiet, and only today; a drink fills no meal
     for (const [mealSlot, protein] of Object.entries({ lunch: 10, drinks: 0 })) {
       const custom = { name: 'x', nutrients: { energy: 500, protein } }
       await app.ask(diaryEntries.add, { body: { date: '2026-10-19', mealSlot, custom, amount: 1, unit: 'serving' } })

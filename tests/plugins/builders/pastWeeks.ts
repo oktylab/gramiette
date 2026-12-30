@@ -1,4 +1,3 @@
-// What a person put in before today, written straight into the open database.
 import { eq } from 'drizzle-orm'
 import { energy, ReadyEnergy } from '@/contracts/energy'
 import { type GoalInput, goals } from '@/contracts/goals'
@@ -10,15 +9,14 @@ import { openScope } from '@/entrypoints/api/database'
 import { bodyReadings } from '@/models/bodyReadings'
 import { diaryEntries } from '@/models/diaryEntries'
 import { profiles } from '@/models/profiles'
-import { goalWith } from '@/rules/energy/ownPace'
+import { goalWith } from '@/rules/energy/plan/ownPace'
 import { ProfileService } from '@/services/profile/ProfileService'
 import type { TestApp } from '../app'
-import { type Life, live } from './people'
 import { TODAY } from '../clock'
+import { type Life, live } from './people'
 
 const THIRTY = Number(TODAY.slice(0, 4)) - 30
 
-// At 80 kg the first guess is 2670 kcal: 10 x 80 + 6.25 x 180 - 5 x 30 + 5 = 1780 at rest, x 1.5 for sitting.
 const SITTING_MAN = {
   sex: 'male',
   birthYear: THIRTY,
@@ -67,7 +65,6 @@ export async function weighed(userId: string, date: string, weightKg: number): P
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One entry a day, the first on `from`; null is a day without any.
 export async function ate(userId: string, from: string, kcal: (number | null)[]): Promise<void> {
   const entries = kcal.flatMap((energy, i): (typeof diaryEntries.$inferInsert)[] =>
     energy === null
@@ -91,7 +88,6 @@ export async function ate(userId: string, from: string, kcal: (number | null)[])
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The last weeks of a simulated person, today without food yet. Answers what they really burn by now.
 export async function lived(userId: string, life: Life & { days: number }): Promise<number> {
   const from = addDays(TODAY, 1 - life.days)
   const all = live(5, life)
@@ -109,13 +105,10 @@ export async function lived(userId: string, life: Life & { days: number }): Prom
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the app says of today, when it knows enough to say all.
 export async function energyToday(app: TestApp): Promise<ReadyEnergy> {
   return ReadyEnergy.parse(await app.ask(energy.get, { query: { date: TODAY } }))
 }
 
-// The owner's own case: a man of 25, 184 cm and 95 kg. 1980 kcal at rest: x 1.9 for heavy work is 3762, x 1.5 for sitting
-// 2970. 0.47 kg a week is half a percent of his weight: 0.47 x 7194 / 7 / 0.76 = 636 kcal less.
 export const HEAVY_WORKER = {
   birthYear: Number(TODAY.slice(0, 4)) - 25,
   heightCm: 184,
@@ -125,7 +118,6 @@ export const HEAVY_WORKER = {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Begins today at 95 kg, with the target the app gives for heavy work: down to 80 kg at the normal pace, or `own`.
 export async function heavyWorker(
   app: TestApp,
   own: Partial<GoalInput> = {},

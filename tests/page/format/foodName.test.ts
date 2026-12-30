@@ -13,7 +13,6 @@ describe('tidyName', () => {
     ['Muffins, blueberry, commercially prepared', 'Muffins, blueberry'],
     ['Cheese, NFS', 'Cheese'],
     ['Berries, wild, raw (Alaska Native)', 'Berries, wild, raw'],
-    // nothing would be left
     ['Meat only, NFS', 'Meat only, NFS'],
   ])('%s is %s in a list', (official, tidy) => {
     expect(tidyName(official)).toBe(tidy)

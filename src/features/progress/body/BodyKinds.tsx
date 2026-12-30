@@ -1,12 +1,12 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import type { MeasureKind } from '@/domain/body'
-import { useMeasurements } from '@/features/progress/data/useMeasurements'
 import { useApp } from '@/page/app/useApp'
 import { useWide } from '@/page/app/useWide'
 import { KindSheet } from './KindSheet'
 import { MeasuredKinds } from './MeasuredKinds'
 import { MeasureSheet } from './MeasureSheet'
+import { useMeasurements } from './useMeasurements'
 
 export function BodyKinds(): ReactElement {
   const { t } = useApp()

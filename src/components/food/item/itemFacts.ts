@@ -1,28 +1,22 @@
-import type { Portion } from '@/domain/food'
+import type { NutritionBasis, Portion } from '@/domain/food'
 import type { NutrientFlags, NutrientMap } from '@/domain/nutrients'
 import type { T } from '@/i18n'
 import { amountText } from '@/page/format/amountText'
 import { foodName } from '@/page/format/foodName'
-import { portionFor } from '@/rules/foods/portionFor'
-import { nutrientsFor } from '@/rules/nutrients/nutrientsFor'
-import type { NutritionBasis } from '@/rules/nutrients/toBasis'
-import type { Item, ListedFood } from './items'
-import { sheetFoodFromFood } from './sheetFood'
+import { portionFor } from '@/rules/foods/portions'
+import { tryNutrients } from '@/rules/nutrients/amounts'
+import { foodCount, type Item, type ListedFood } from './item'
 import type { OwnPortions } from './OwnPortions'
+import { sheetFoodFromFood } from './sheetFood'
 
 export interface ItemFacts {
   name: string
-  /** brand and amount, or how much is in it */
   sub: string
-  /** for that amount; undefined when the source does not say */
   kcal: number | undefined
-  /** something in it does not say its calories */
   isLeast: boolean
   protein: number | undefined
-  /** nobody ever logged it: a typical portion, not theirs */
   guess: boolean
   portion: Portion | null
-  /** what a food was counted with, own portions included */
   basis?: NutritionBasis
 }
 
@@ -34,8 +28,6 @@ interface Reader {
   last?: Portion | null
   own?: OwnPortions
 }
-
-export const foodCount = (n: number, t: T): string => t(n === 1 ? 'food.oneFood' : 'food.nFoods', { n })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -65,7 +57,7 @@ function foodFacts(food: ListedFood, reader: Reader): ItemFacts {
   return {
     name: foodName(food, locale),
     sub: food.brand ? `${food.brand}, ${amount}` : amount,
-    ...energyOf(nutrientsIn(basis, portion), basis.flags),
+    ...energyOf(tryNutrients(basis, portion)?.nutrients ?? {}, basis.flags),
     guess: !last,
     portion,
     basis,
@@ -79,15 +71,4 @@ function energyOf(
   flags: NutrientFlags = {},
 ): Pick<ItemFacts, 'kcal' | 'protein' | 'isLeast'> {
   return { kcal: energy, protein, isLeast: flags.energy === 'partial' }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function nutrientsIn(basis: NutritionBasis, portion: Portion): NutrientMap {
-  try {
-    return nutrientsFor(basis, portion).nutrients
-  } catch {
-    // One's own portion has not loaded yet: the amount shows, the energy stays open.
-    return {}
-  }
 }

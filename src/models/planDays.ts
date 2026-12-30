@@ -5,14 +5,12 @@ import { type MacroTargets, TARGET_SOURCES, type TargetSource } from '@/domain/t
 import { added, day, oneOf, rowId } from './columns'
 import { personId } from './personId'
 
-// What was decided on a day: daily numbers that count until the next ones, a check-in, or both.
 export const planDays = pgTable(
   'plan_days',
   {
     id: rowId(),
     userId: personId(),
     date: day('date').notNull(),
-    /** none when a check-in changed nothing */
     targets: jsonb('targets').$type<MacroTargets>(),
     source: text('source', { enum: TARGET_SOURCES }),
     checkIn: jsonb('check_in').$type<CheckInRecord>(),

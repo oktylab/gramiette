@@ -1,16 +1,22 @@
 import { HALF_WIDTH } from '@/config/smooth'
 import type { StreetLine } from '@/domain/activity'
-import { apart, type Plane, type XY } from './Plane'
 import { Heap } from './Heap'
+import type { Plane, XY } from './Plane'
+import { apart } from './xy'
+
+const CELL_M = 60
+
+const CORNER_M = 20
+
+const FAR_M = 450
+
+const CLOSE_TOGETHER = 1e6
 
 export interface Near {
-  /** the piece between two corners, and the street it belongs to */
   piece: number
   street: number
-  /** how far along the piece, from 0 to 1 */
   share: number
   foot: XY
-  /** metres to it */
   off: number
 }
 
@@ -21,15 +27,8 @@ interface Piece {
   street: number
 }
 
-const CELL_M = 60
-const CORNER_M = 20
-// Two places on the streets further apart than that are not looked at.
-const FAR_M = 450
-const CLOSE_TOGETHER = 1e6
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The streets around a way as a net: what is near a place, and how far it is from one to another along them.
 export class Streets {
   private readonly corners: XY[] = []
   private readonly kinds: string[] = []
@@ -70,7 +69,6 @@ export class Streets {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The nearest place of each street within so many metres, the nearest street first.
   near([east, north]: XY, metres: number, most = 8): Near[] {
     const best = new Map<number, Near>()
     for (const cell of cellsAround([east, north], metres)) {
@@ -84,7 +82,6 @@ export class Streets {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Metres along the streets; endless where it is too far, or no street leads there.
   between(from: Near, to: Near): number {
     const [start, end] = [this.pieceAt(from.piece), this.pieceAt(to.piece)]
     if (from.piece === to.piece) return Math.abs(from.share - to.share) * start.metres
@@ -105,7 +102,6 @@ export class Streets {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One metre to the left of a piece.
   leftOf(piece: number): XY {
     const { from, to, metres } = this.pieceAt(piece)
     const [a, b] = [this.cornerAt(from), this.cornerAt(to)]
@@ -125,7 +121,6 @@ export class Streets {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // How far every corner around is, the nearest ones first.
   private farFrom(corner: number): Map<number, number> {
     const known = this.around.get(corner)
     if (known) return known

@@ -2,7 +2,6 @@ import { describe, expect } from 'vitest'
 import { diaryEntries, type Entry } from '@/contracts/diaryEntries'
 import { it as base } from './EntryService.it'
 
-/** `called(name, mealSlot)`: an entry of that name, in breakfast if no meal is given; `move(entry, mealSlot, place)` */
 const it = base
   .extend(
     'called',

@@ -1,10 +1,9 @@
 import { describe, expect, it as base } from 'vitest'
+import type { NutritionBasis } from '@/domain/food'
 import { translator } from '@/i18n'
 import { amountText } from '@/page/format/amountText'
 import { unitOptions } from '@/page/format/unitOptions'
-import type { NutritionBasis } from '@/rules/nutrients/toBasis'
 
-/** `spoken`: how amounts are said, in English; `bread`: a food with two portions */
 const it = base
   .extend('spoken', { t: translator('en'), num: String, imperial: false })
   .extend('bread', (): NutritionBasis => ({

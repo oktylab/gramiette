@@ -1,6 +1,10 @@
 'use client'
 import type { ReactElement } from 'react'
-import { type Item, itemId, ItemRow, ownItems, useItems, useOwn } from '@/components/food'
+import { type Item, itemId } from '@/components/food/item/item'
+import { ItemRow } from '@/components/food/row/ItemRow'
+import { ownItems } from '@/components/food/item/ownItems'
+import { useItems } from '@/components/food/item/useItems'
+import { useOwn } from '@/components/food/item/useOwn'
 import { Empty } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { DeletedRow } from './DeletedRow'
@@ -8,12 +12,10 @@ import { NewTiles } from './NewTiles'
 
 interface OwnListProps {
   query: string
-  /** the recipe that stands open beside the list */
   chosenId: string | null
   onOpen: (item: Item) => void
 }
 
-// The list of Add without the plus: what can be done with one of them is behind it, so a row only opens it.
 export function OwnList({ query, chosenId, onOpen }: OwnListProps): ReactElement {
   const { t } = useApp()
   const items = useItems()

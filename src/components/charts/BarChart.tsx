@@ -1,14 +1,12 @@
 import type { ReactElement } from 'react'
+import { barWidth } from '@/components/charts/plot/nearest'
+import { Plot, type PlotProps } from '@/components/charts/plot/Plot'
+import { valueAxis } from '@/components/charts/plot/valueAxis'
 import { type Goal, GoalLine } from './GoalLine'
-import { bandPath, barPath, linePath } from './paths'
-import { Plot, type PlotProps } from './plot/Plot'
-import { valueAxis } from './plot/valueAxis'
-import { barWidth } from './barWidth'
+import { bandPath, barPath, linePath } from './linePath'
 
-export interface Column {
-  /** null: nothing is known, nothing is drawn */
+interface Column {
   value: number | null
-  /** drawn back: it does not count, or it is not the point */
   quiet?: boolean
 }
 
@@ -18,18 +16,13 @@ export interface Level {
 }
 
 interface BarChartProps extends PlotProps {
-  /** one for each date */
   columns: Column[]
-  /** another amount to hold the columns against, with how sure it is; null where it is not known */
   level?: (Level | null)[] | undefined
   goal?: Goal | null | undefined
-  /** a value in words */
   format: (value: number) => string
-  /** a shorter one for the axis */
   axis?: ((value: number) => string) | undefined
 }
 
-// Amounts per day, week or month, from zero.
 export function BarChart({ columns, level, goal, format, axis: short = format, ...plot }: BarChartProps): ReactElement {
   const low = level?.map((one) => one && one.value - one.sd) ?? []
   const high = level?.map((one) => one && one.value + one.sd) ?? []

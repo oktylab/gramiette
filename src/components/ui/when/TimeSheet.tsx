@@ -1,30 +1,33 @@
 'use client'
 import { type ReactElement, useState } from 'react'
-import { PACE } from '@/components/ui/amount/AmountStepper.const'
+import { AMOUNT_PACE } from '@/components/ui/amount/nextStep'
 import { Ruler } from '@/components/ui/amount/Ruler'
-import { Counter } from '@/components/ui/counter/Counter'
 import { StepButtons } from '@/components/ui/amount/StepButtons'
+import { Counter } from '@/components/ui/counter/Counter'
 import { Sheet } from '@/components/ui/sheet/Sheet'
 import { SheetFoot } from '@/components/ui/sheet/SheetFoot'
+import { clockOf, DAY_MINUTES, minutesOf } from '@/domain/clock'
 import { clamp } from '@/domain/numbers'
 import { useApp } from '@/page/app/useApp'
-import { clockOf, DAY_MINUTES, minutesOf } from '@/rules/days/clock'
-import { HOUR, LINE, NOON } from './TimeSheet.const'
+
+const LINE = 5
+
+const HOUR = 60
+
+const NOON_HOUR = 12
+
+const NOON = NOON_HOUR * HOUR
 
 interface TimeSheetProps {
-  /** HH:MM, or empty */
   value: string
   label: string
-  /** minutes from midnight it has to stay in, on to the next day too */
   between?: { from: number; to: number } | undefined
   onChange: (time: string) => void
   onClose: () => void
 }
 
-// The day on a ruler, which a finger pushes under the needle, as it does with every other number.
 export function TimeSheet({ value, label, between, onChange, onClose }: TimeSheetProps): ReactElement {
   const { t, fmt } = useApp()
-  // minutes since midnight
   const [at, setAt] = useState(() => {
     const minute = value ? minutesOf(value) : NOON
     return between && minute < between.from ? minute + DAY_MINUTES : minute
@@ -42,7 +45,7 @@ export function TimeSheet({ value, label, between, onChange, onClose }: TimeShee
         <StepButtons
           className="amt-n"
           name={t('common.minute')}
-          pace={PACE}
+          pace={AMOUNT_PACE}
           onStep={(direction) => setAt(step(direction))}
         >
           <output className="when-now">
@@ -52,7 +55,6 @@ export function TimeSheet({ value, label, between, onChange, onClose }: TimeShee
         </StepButtons>
         <Ruler
           value={at}
-          // its lines are whole hours and the fives between them, wherever the time has to stay in
           min={between ? Math.floor(between.from / LINE) * LINE : 0}
           max={between ? Math.ceil(between.to / LINE) * LINE : DAY_MINUTES - LINE}
           step={LINE}

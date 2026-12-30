@@ -1,10 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { labelSet, offFood, recordedPowder, type Told } from '../../plugins/builders/offProducts'
 
-/**
- * `muesli(more)`: the food that is read from a pack of 750 g, of which the server tells this too; `perBowl`: its values
- * for a serving alone; `puree`: a pack of powder
- */
 const it = base
   .extend('muesli', () => (more: Told) => {
     const pack = { code: '3560071234560', product_name: 'Muesli', quantity: '750 g', nutriments: {} }
@@ -88,7 +84,6 @@ describe('foodOf, values per serving', () => {
       qualityFlags: ['filled_from_serving'],
       basisUnit: 'g',
     })
-    // the bowl stays out when nobody says what one weighs
     expect(muesli({ nutriments })).toMatchObject({ nutrients: { protein: 9, fibre: 7.5 }, qualityFlags: [] })
   })
 

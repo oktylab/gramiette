@@ -1,9 +1,8 @@
 'use client'
 import { useEffect } from 'react'
+import { leaveWithKeyboard, stopIosFocusZoom } from '@/page/app/keyboard/focus'
 import { followPhoneTheme } from '@/page/app/look/appearance'
 import { applyDisplay, display } from '@/page/app/look/display'
-import { stopIosFocusZoom } from '@/page/app/keyboard/focusZoom'
-import { leaveWithKeyboard } from '@/page/app/keyboard/leaveWithKeyboard'
 import { Press } from '@/page/gestures/Press'
 
 if (typeof window !== 'undefined') {
@@ -11,7 +10,6 @@ if (typeof window !== 'undefined') {
   stopIosFocusZoom()
 }
 
-// Text size, motion and what a finger sees when it presses. The script in <head> set the size for the first paint.
 export function DisplayBoot(): null {
   useEffect(() => {
     const press = new Press()
@@ -20,7 +18,6 @@ export function DisplayBoot(): null {
   useEffect(() => leaveWithKeyboard(), [])
   useEffect(() => followPhoneTheme(), [])
   useEffect(() => {
-    // The text size of the phone can change while the app is in the background.
     const applyAgain = (): void => {
       if (document.visibilityState === 'visible') applyDisplay(display.get())
     }

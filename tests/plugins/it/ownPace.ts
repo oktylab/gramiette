@@ -1,16 +1,11 @@
-// The owner's own case: a man of 25, 184 cm and 95 kg, mostly sitting. 1980 kcal at rest x 1.5 = 2970. To 80 kg.
 import { energy, ReadyEnergy } from '@/contracts/energy'
 import type { OwnPace } from '@/domain/goals'
 import type { Draft } from '@/features/setup/draft/draft'
 import { setupDraft } from '../builders/setupDrafts'
-import { it as base } from '../it'
-import { pageOnEngine } from '../pageOnEngine'
 import { TODAY } from '../clock'
+import { pageOnEngine } from '../pageOnEngine'
+import { it as base } from '../it'
 
-/**
- * `app`: the engine the page asks; `him`: the facts of the man; `draft(own)`: his answers with a pace of his own;
- * `state()`: his energy today
- */
 export const it = base
   .extend('app', ({ app }) => {
     pageOnEngine()

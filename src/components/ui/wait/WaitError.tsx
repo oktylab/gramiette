@@ -1,36 +1,23 @@
 'use client'
-import { Component, type ReactNode } from 'react'
-import { answers } from '@/page/api/cache/answers'
+import type { ReactElement, ReactNode } from 'react'
 import { ApiError } from '@/page/api/ApiError'
+import { answers } from '@/page/api/cache/AnswerCache'
+import { ErrorGuard } from './ErrorGuard'
 import { Failed } from './Failed'
 
-interface WaitErrorProps {
-  children: ReactNode
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// An answer that did not come is told in its own place. Any other error belongs to the page.
-export class WaitError extends Component<WaitErrorProps, { error: Error | null }> {
-  override state: { error: Error | null } = { error: null }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  static getDerivedStateFromError(error: Error): { error: Error } {
-    return { error }
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  override render(): ReactNode {
-    const { error } = this.state
-    if (!error) return this.props.children
-    if (!(error instanceof ApiError)) throw error
-    return <Failed error={error} onRetry={this.retry} />
-  }
-
-  private readonly retry = (): void => {
-    answers.forgetFailed()
-    this.setState({ error: null })
-  }
+export function WaitError({ children }: { children: ReactNode }): ReactElement {
+  return (
+    <ErrorGuard
+      instead={(error, reset) => {
+        if (!(error instanceof ApiError)) throw error
+        const retry = (): void => {
+          answers.forgetFailed()
+          reset()
+        }
+        return <Failed error={error} onRetry={retry} />
+      }}
+    >
+      {children}
+    </ErrorGuard>
+  )
 }

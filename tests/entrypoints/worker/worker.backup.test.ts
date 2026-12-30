@@ -5,27 +5,21 @@ import { dataFiles, ExportFile } from '@/contracts/dataFiles'
 import { diary } from '@/contracts/diary'
 import { profile } from '@/contracts/profile'
 import { recipes } from '@/contracts/recipes'
+import { asking } from '../../plugins/app'
 import { record } from '../../plugins/builders/foods'
 import { everything, fillDiary } from '../../plugins/builders/fullDiary'
-import { network } from '../../plugins/stubs/network'
-import { emptyStorage, stubStorage } from '../../plugins/stubs/phoneStorage'
-import { asking } from '../../plugins/app'
 import { packed, shippedWith } from '../../plugins/packedDatabase'
 import { startWorker } from '../../plugins/startWorker'
+import { network } from '../../plugins/stubs/network'
+import { emptyStorage, stubStorage } from '../../plugins/stubs/phoneStorage'
 
 type Bytes = Uint8Array<ArrayBuffer>
 
 vi.mock('@electric-sql/pglite', async () => (await import('../../plugins/stubs/pgliteWithSearch')).pgliteWithSearch())
 
-/**
- * `storage`: the phone; `send(request)`: asks the worker that runs on it; `app`: does so by endpoint; `made`: ids of what
- * is in the diary; `told`: how far the worker said it was; `kept`: every answer `before` anything was erased, and the two files it was then kept in;
- * `post(path, body)`: gives the worker a file; `erase()`: erases all, and says what is left
- */
 const it = base
   .extend('storage', { scope: 'file' }, () => {
     const storage = emptyStorage()
-    // a key and a photo an early version kept beside the database
     storage.marks.set('keys/ai.json', new Uint8Array([1])).set('meal-photos/1.jpg', new Uint8Array([1]))
     return storage
   })
@@ -41,11 +35,9 @@ const it = base
   })
   .extend('app', { scope: 'file' }, ({ send }) => asking(send))
   .extend('made', { scope: 'file' }, ({ app }) => fillDiary(app))
-  // all at once: a test that takes a file back in gives the person another id
   .extend('kept', { scope: 'file' }, async ({ send, app, made }) => {
     const before = await everything(app, made)
     const { text: exported } = await app.file(dataFiles.export, {})
-    // the clock of the tests is ahead of UTC, where it is still the day before
     vi.useFakeTimers({ now: new Date(2026, 9, 15, 0, 30), toFake: ['Date'] })
     const answer = await send(new Request('http://localhost/api/v1/backup'))
     vi.useRealTimers()
@@ -65,18 +57,14 @@ const it = base
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Everything is written, kept in a file and erased, through the worker itself. Taken back in, every screen's question
-// has the answer it had before.
 describe('the files a full diary is kept in', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // every database that opens looks for newer food tables
   beforeEach(() => void network({ 'catalogue.json': { status: 404 } }))
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('begin with a diary that is really there', ({ kept }) => {
-    // 60 g oats, 100 g bread, and half of 200 g oats with 50 g bread
     const energy: unknown = expect.closeTo(379 * 0.6 + 250 + (379 * 2 + 125) / 2)
     expect(kept.before).toMatchObject({
       day: { totals: { totals: { energy } } },
@@ -106,7 +94,6 @@ describe('the files a full diary is kept in', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('bring everything back from an export', async ({ app, made, kept, erase }) => {
-    // whose they are is a number this phone gives itself, and when a row was last touched is not in a file
     const sameForThePerson = (all: Record<string, unknown>): unknown => {
       const { user } = z.object({ user: z.object({ id: z.string() }) }).parse(all.person)
       const text = JSON.stringify(all, (key, value: unknown) => (key === 'updatedAt' ? undefined : value))

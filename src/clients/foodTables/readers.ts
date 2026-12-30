@@ -8,7 +8,6 @@ import { readSwiss } from './swiss'
 import { readTfda } from './tfda'
 import { readUsda } from './usda'
 
-// How the packed file of each table becomes foods. Only the build reads them; the app takes what it wrote.
 export const TABLE_READERS: Record<FoodTableId, ReadFood> = {
   usda: readUsda,
   ciqual: readCiqual,

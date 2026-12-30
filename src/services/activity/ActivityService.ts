@@ -17,14 +17,12 @@ import { ActivityRepository } from '@/repositories/activity/ActivityRepository'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { activityKcal } from '@/rules/activity/activityKcal'
 import { cameTo } from '@/rules/activity/cameTo'
-import { fixesOfLine } from '@/rules/activity/fixesOfLine'
-import { measureTrack } from '@/rules/activity/measureTrack'
-import { type Weighed, weightOn } from '@/rules/activity/weightOn'
+import { fixesOfLine } from '@/rules/activity/line/fixes'
+import { measureTrack } from '@/rules/activity/line/measureTrack'
+import { type Weighed, weightOn } from '@/rules/body/weightOn'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The way somebody goes, from the first second: the row is there before anything is done, so the time is not lost when the
-// app is closed in the middle.
 export class ActivityService extends Service {
   private readonly activities = this.scope.use(ActivityRepository)
   private readonly readings = this.scope.use(ReadingRepository)
@@ -62,7 +60,6 @@ export class ActivityService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async clock(userId: string, id: string, { seconds, goingSince }: ActivityClock): Promise<GoingActivity> {
     const row = await this.row(userId, id)
-    // a pause that comes after the end changes nothing
     if (row.finishedAt) return this.toGoing(row)
     return this.toGoing(
       await this.activities.update(userId, id, { seconds, goingSince: goingSince ? new Date(goingSince) : null }),
@@ -71,7 +68,6 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Everything it came to follows from its places, which are kept as well. Null when nobody moved: there is nothing to keep.
   async finish(userId: string, id: string, { at, fixes }: ActivityFinish): Promise<Activity | null> {
     const { corrections, startedAt } = await this.row(userId, id)
     const come = cameTo(fixes, corrections, { startedAt, finishedAt: new Date(at) })
@@ -85,7 +81,6 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // With the time that was on the clock: a finished one only has the time on the move.
   async reopen(userId: string, id: string, { seconds, at }: ActivityReopen): Promise<GoingActivity> {
     const [, going] = await Promise.all([this.row(userId, id), this.activities.going(userId)])
     if (going && going.id !== id) throw this.isGoing()
@@ -102,7 +97,6 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What the phone said stays as it was, so that any of it can be taken back later.
   async correct(userId: string, id: string, corrections: Correction[]): Promise<Activity> {
     const { fixes, track, date, startedAt, finishedAt, startMoved, endMoved } = await this.row(userId, id)
     const places = fixes ?? (track && fixesOfLine(track))
@@ -110,7 +104,6 @@ export class ActivityService extends Service {
     const recorded = { startedAt: this.later(startedAt, -startMoved), finishedAt: this.later(finishedAt, -endMoved) }
     const come = cameTo(places, corrections, recorded)
     if (!come) throw new AppError('invalid_input', 'nothing of the way would be left')
-    // what it was is what the person said last
     const { kind: _kind, ...figures } = come
     const days = daysBetween(dayOf(startedAt), dayOf(come.startedAt))
     const values = { ...figures, date: addDays(date, days), fixes: places, corrections }
@@ -119,7 +112,6 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // In the place of the one with this id, if it is still there.
   putBack(userId: string, { startedAt, finishedAt, ...activity }: ActivityInput): Promise<void> {
     return this.transaction(async (tx) => {
       await tx.activities.remove(userId, activity.id)
@@ -135,7 +127,6 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Nobody goes on by taking back a tap: its clock stands until they do.
   async putBackGoing(userId: string, { id, date, startedAt, seconds }: GoingActivity): Promise<GoingActivity> {
     const row = await this.activities.add({
       id,

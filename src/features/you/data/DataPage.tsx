@@ -1,18 +1,16 @@
 import { type ReactElement, useState } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row, Section } from '@/components/ui'
+import { Item, Row, Section } from '@/components/ui'
+import { ImportRow } from '@/features/you/import/ImportRow'
+import { ImportSheet } from '@/features/you/import/ImportSheet'
 import { useApp } from '@/page/app/useApp'
 import { AutoBackup } from './AutoBackup'
 import { BackupNow } from './BackupNow'
 import { EraseSheet } from './EraseSheet'
 import { ExportSheet } from './ExportSheet'
 import { HealthSection } from './HealthSection'
-import { ImportRow } from './import/ImportRow'
-import { ImportSheet } from './import/ImportSheet'
 import { MapsRow } from './MapsRow'
 import { RestoreRow } from './RestoreRow'
 
-// There is no other copy of the diary anywhere.
 export function DataPage(): ReactElement {
   const { t } = useApp()
   const [sheet, setSheet] = useState<'import' | 'export' | 'erase' | null>(null)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { bucketOf, buckets } from '@/components/charts/buckets'
-import { eachDate, type WeekStart, weekOf } from '@/domain/days'
+import { eachDate, weekOf, type WeekStart } from '@/domain/days'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -10,7 +10,6 @@ describe('buckets, the days behind one column', () => {
   it("are a week that starts on the first day of the person's week", () => {
     const year = eachDate('2026-01-01', '2026-12-31')
     const inWeeksFrom = (start: WeekStart): string[][] => buckets(year, (day) => weekOf(day, start))
-    // 1 January 2026 is a Thursday, so the first week is cut off at its start
     expect(inWeeksFrom('monday').at(1)).toEqual([
       '2026-01-05',
       '2026-01-06',

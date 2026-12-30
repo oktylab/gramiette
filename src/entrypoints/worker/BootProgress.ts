@@ -1,12 +1,11 @@
 import type { BootStep } from '@/core/protocol'
 
-export type TellStep = (step: BootStep, done: number) => void
-
 const SMALLEST_STEP = 0.01
 
+export type TellStep = (step: BootStep, done: number) => void
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The bar on the first screen. It is told once per hundredth, not once per file.
 export class BootProgress {
   private readonly tell: TellStep
   private step: BootStep = 'opening'
@@ -29,7 +28,6 @@ export class BootProgress {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // For a part of the start that counts by itself, from one share of the bar to another.
   part(step: BootStep, from: number, to: number): (n: number, of: number) => void {
     return (n, of) => {
       this.at(step, from + (to - from) * Math.min(1, n / Math.max(1, of)))

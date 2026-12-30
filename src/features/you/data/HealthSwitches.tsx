@@ -1,13 +1,11 @@
 import { type ReactElement, useState } from 'react'
-import { Item } from '@/components/settings/Item'
-import { SwitchRow } from '@/components/settings/SwitchRow'
-import { Section, SelectRow } from '@/components/ui'
+import { Item, Section, SelectRow, SwitchRow } from '@/components/ui'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { disableHealth, enableHealth, type HealthAccess, healthEnabled } from '@/page/native/health/health'
-import { disableHealthRead, enableHealthRead, readOnlyFrom, useHealthRead } from '@/page/native/health/healthRead'
+import { disableHealthRead, enableHealthRead, readOnlyFrom } from '@/page/native/health/healthRead'
+import { useHealthRead } from '@/page/native/health/useHealthRead'
 
-// Health Connect: what the app writes there, and the weight it reads from there.
 export function HealthSwitches(): ReactElement {
   const { t } = useApp()
   const { on, blocked, only, sources } = useHealthRead()

@@ -39,7 +39,6 @@ describe('report, what is said about a nutrient', () => {
     })
     expect(await about('calcium')).toMatchObject({ reference: 950, status: 'close', verdict: 'between' })
     expect(await about('vitamin_c')).toMatchObject({ reference: 110, status: 'good' })
-    // Europe has no average requirement for magnesium: far under it is still not "low"
     expect(await about('magnesium')).toMatchObject({ reference: 350, ar: null, verdict: 'between', neverLow: true })
   })
 
@@ -62,7 +61,6 @@ describe('report, what is said about a nutrient', () => {
     await person(MAN_PROFILE)
     await ateFor(app, { energy: 1700 }, { days: 10, name: 'Scanned pizza' })
     await ateFor(app, { energy: 500, iron: 3 }, { days: 10 })
-    // 500 of 2200 kcal state it
     expect(await about('iron')).toMatchObject({ status: 'unknown', verdict: 'unknown', coverage: 0.23 })
     expect(await about('zinc')).toMatchObject({ avg: 0, verdict: 'unknown', coverage: 0 })
   })
@@ -80,10 +78,8 @@ describe('report, what is said about a nutrient', () => {
     await app.ask(days.save, { params: { date: END }, body: { status: 'complete' } })
     const whole = await report(all)
     expect(whole).toMatchObject({ days: 8, finishedDays: 8 })
-    // seven days of 12 and one of 0
     expect(whole.items.find((item) => item.code === 'iron')?.avg).toBe(10.5)
 
-    // and a normal looking day you called unfinished is out
     await app.ask(days.save, { params: { date: addDays(END, -1) }, body: { status: 'partial' } })
     expect((await report(all)).finishedDays).toBe(7)
   })
@@ -122,7 +118,6 @@ describe('report, what is said about a nutrient', () => {
     { from: '2026-12-03', to: '2026-12-01' },
     { from: 'yesterday', to: '2026-12-01' },
     { from: '2026-12-01' },
-    // one day more than the 731 of two years
     { from: '2024-12-01', to: '2026-12-03' },
   ])('refuses the range %j', async (query, { app }) => {
     expect(await app.refusal(nutrients.report, { query })).toBe('invalid_range')

@@ -5,7 +5,6 @@ import { type Seen, type Smooth, smoothed } from './smoothed'
 import { Streets } from './Streets'
 
 export interface Numbered extends Seen {
-  /** its number among the places of the phone */
   i: number
 }
 
@@ -17,8 +16,6 @@ interface Drawn {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The line of a way that is still gone. What is older than some seconds is drawn for good, and what is known better now leads
-// out of it little by little, so that nobody sees their way move. Only the last minutes are worked out again each second.
 export class HeldLine {
   private readonly held = new Map<number, Drawn>()
   private newest = new Map<number, Drawn>()
@@ -59,7 +56,6 @@ export class HeldLine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The reading before was only to find out what somebody does.
   again(): void {
     this.newest = new Map()
   }

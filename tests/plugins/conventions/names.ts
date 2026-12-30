@@ -1,9 +1,14 @@
 import { exists, imports, list } from './tree'
 
-// What stands in tests/ and is neither a test nor what tests share.
+export const guide = 'docs/guides/tests.md'
+
+export const rules = [
+  'Same place: a test is named after the file it tests, with a topic behind it',
+  'Runs: no test stands where vitest does not look',
+]
+
 const NO_TEST = /^tests\/(plugins\/|sim\/|setup\.ts$|tooling\/eslint\/(ruleTester|rules\.d)\.ts$)/
 
-// Tests of something that no file of ours is named after. The list is closed: most tests have a place beside others.
 const NAMED_BY_WHAT_THEY_SAY: Record<string, string> = {
   'tests/app/designTokens.test.ts': 'reads the stylesheets, which are several files',
   'tests/services/analytics/yearOfEntries.test.ts': 'opens every screen on a year of entries, to time them',
@@ -11,8 +16,6 @@ const NAMED_BY_WHAT_THEY_SAY: Record<string, string> = {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `Name.test.ts` or `Name.topic.test.ts` tests `Name` in the same folder of the code. So a second test of the same thing
-// stands beside the first, where it is seen.
 export function problems(root: string): string[] {
   const files = list(root, 'tests/**/*.test.ts')
   const gone = Object.keys(NAMED_BY_WHAT_THEY_SAY).filter((file) => !files.includes(file))
@@ -25,7 +28,6 @@ export function problems(root: string): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Vitest passes by a file of any other name, and nobody would hear of it.
 function stray(root: string): string[] {
   const inTests = list(root, 'tests/**/*.*').filter((file) => !NO_TEST.test(file) && !/\.(test|it)\.ts$/.test(file))
   const elsewhere = list(root, '{src,tooling}/**/*.{test,spec}.*', 'tests/{plugins,sim}/**/*.{test,spec}.*')
@@ -42,9 +44,7 @@ function misnamed(root: string, file: string): string[] {
   if (![place, `${place}.ts`, `${place}.tsx`, `${place}.mjs`].some((one) => exists(root, one))) {
     return [`${file}: there is no ${place}: name ${name} after the file it tests, with the topic behind it`]
   }
-  // an endpoint reaches a service, a builder reads a recorded answer, and a migration runs when a phone is opened
   if (/^tests\/(services|clients|models|entrypoints\/worker)\//.test(file)) return []
-  // what the files of a folder make up is taken from its index
   const isTested = imports(root, file).some(
     ({ to }) => to.replace(/\.(mjs|const)$/, '') === place || place.startsWith(`${to}/`) || to.startsWith(`${place}/`),
   )

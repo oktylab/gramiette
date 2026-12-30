@@ -5,11 +5,6 @@ import { person } from '../../plugins/builders/pastWeeks'
 import { OTHER_SETTINGS } from '../../plugins/builders/settings'
 import { it as base } from '../../plugins/it'
 
-/**
- * `change(settings)`; `refusal(settings)`: the code of it; `settings()`: what the app says of them; `changed()`: those a
- * file with the data names, which are the ones that are not at their default; `store(settings)`: writes them into the
- * database as they are, also what nobody may send, and says what the app makes of them
- */
 const it = base
   .extend('change', ({ app }) => (settings: object): Promise<unknown> => {
     return app.ask(profile.change, { body: { settings } })
@@ -113,7 +108,6 @@ describe('get, a stored setting that is broken in part', () => {
     const { allergens, foodSources, energyModel } = await store({
       allergens: ['milk', 'moonstone'],
       foodSources: { usda: false, atlantis: true, off: 'yes' },
-      // floorMale was a setting once
       energyModel: { fatPerKg: 1, floorMale: 1600 },
     })
     expect(allergens).toEqual(['milk'])

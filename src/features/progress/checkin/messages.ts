@@ -57,7 +57,6 @@ export const checkin = {
   'progress.status.edited': ['Edited', 'Modifié'],
   'progress.status.skipped': ['Kept', 'Gardé'],
 
-  'progress.why': ['Why this number', 'Pourquoi ce chiffre'],
   'progress.why.days': ['Logged days', 'Jours notés'],
   'progress.why.rate': ['Per week', 'Par semaine'],
   'progress.why.planned': ['Planned {v}', 'Prévu {v}'],

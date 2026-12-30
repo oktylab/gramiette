@@ -2,11 +2,13 @@ import type { CheckIn } from '@/contracts/checkIns'
 import type { ReadyEnergy } from '@/contracts/energy'
 import type { Goal } from '@/contracts/goals'
 import { NO_OWN_PACE } from '@/domain/goals'
-import type { PaceNow } from '@/rules/energy/goal'
+import type { PaceNow } from '@/rules/energy/plan/goal'
 import { TODAY } from '../clock'
 
 const ID = '00000000-0000-4000-8000-000000000001'
+
 const AT = '2026-12-01T12:00:00.000Z'
+
 const TARGETS = { energy: 1900, protein: 110, carbohydrate: 215, fat: 65 }
 
 export const goalOf = (over: Partial<Goal> = {}): Goal => ({
@@ -25,7 +27,6 @@ export const goalOf = (over: Partial<Goal> = {}): Goal => ({
   ...over,
 })
 
-// 0.4 kg a week, and nothing in its way.
 export const paceOf = (over: Partial<PaceNow> = {}): PaceNow => ({
   kgPerWeek: -0.4,
   reached: false,
@@ -54,7 +55,6 @@ export const checkInOf = (over: Partial<CheckIn> = {}): CheckIn => ({
   ...over,
 })
 
-// A woman of 70 kg who burns 2150 kcal and has eaten to her target.
 export const energyOf = (over: Partial<ReadyEnergy> = {}): ReadyEnergy => ({
   ready: true,
   today: TODAY,
@@ -70,7 +70,6 @@ export const energyOf = (over: Partial<ReadyEnergy> = {}): ReadyEnergy => ({
     sd: 100,
     doubt: 100,
     guess: 2150,
-    // 10 x 70 + 6.25 x 165 - 5 x 34 - 161 = 1400
     resting: {
       kcal: 1400,
       formula: 'mifflin',

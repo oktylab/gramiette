@@ -1,17 +1,12 @@
 import { describe, expect } from 'vitest'
-import { checkIns, type CheckInInput } from '@/contracts/checkIns'
+import { type CheckInInput, checkIns } from '@/contracts/checkIns'
 import { goals } from '@/contracts/goals'
 import { targets } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
-import { lived, person, energyToday } from '../../plugins/builders/pastWeeks'
-import { it as base } from '../../plugins/it'
+import { energyToday, lived, person } from '../../plugins/builders/pastWeeks'
 import { TODAY } from '../../plugins/clock'
+import { it as base } from '../../plugins/it'
 
-/**
- * `query`: today; `set`: the targets so far; `eatsTooMuch(goal)`: two months at 80 kg with as much food as burn, while
- * the goal asks for less; `decide(body)`: the check-in that is kept; `history()`: all of them; `targetsNow()`: the
- * targets that hold today
- */
 const it = base
   .extend('query', { date: TODAY })
   .extend('set', { energy: 2500, protein: 150, carbohydrate: 280, fat: 80 })

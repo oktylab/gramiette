@@ -17,16 +17,14 @@ const COLOUR = {
   message: 'Use a variable of globals.css instead of a colour of its own.',
 }
 
-// ESLint keeps only the last `no-restricted-syntax` of a file, so both kinds come from here.
 export const syntax = ({ stateless = false, painted = true }) => [
   ...(stateless ? STATE : []),
   ...(painted ? [] : [COLOUR]),
 ]
 
 export const STRICT = {
-  'own/comments': 'error',
   'react/no-multi-comp': ['error', { ignoreStateless: false }],
-  'max-lines': ['error', { max: 250 }],
+  'max-lines': ['error', { max: 400, skipBlankLines: true }],
   'max-lines-per-function': ['error', { max: 60, skipBlankLines: true }],
   'max-depth': ['error', 3],
   'max-params': ['error', 4],

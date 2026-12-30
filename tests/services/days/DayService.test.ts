@@ -1,9 +1,9 @@
-import { describe, expect } from 'vitest'
-import { type DayInfo, days } from '@/contracts/days'
+import { days } from '@/contracts/days'
 import type { Sent } from '@/core/endpoint'
+import type { DayInfo } from '@/domain/dayInfo'
+import { describe, expect } from 'vitest'
 import { it as base } from '../../plugins/it'
 
-/** `date`, `october`; `save(body, date)`: what the app then knows of the day */
 const it = base
   .extend('date', '2026-10-16')
   .extend('october', { from: '2026-10-01', to: '2026-10-31' })

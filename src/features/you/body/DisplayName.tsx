@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { TextField } from '@/components/ui'
-import { LETTERS } from '@/config/letters'
+import { LETTERS } from '@/config/limits'
 import { TypedRow } from '@/features/you/setting/TypedRow'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useApp } from '@/page/app/useApp'

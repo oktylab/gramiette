@@ -1,9 +1,11 @@
 # 0019. The height of a way comes from everybody who knows something about it
 
 **Date:** 2026-12-30
-**Status:** Accepted, adds to 0018
+**Status:** Accepted
 
 ## Decision
+
+This adds to 0018.
 
 Three say how high somebody is, and each is wrong in its own way:
 

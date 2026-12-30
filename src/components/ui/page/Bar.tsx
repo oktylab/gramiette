@@ -1,18 +1,16 @@
 'use client'
 import type { ReactElement } from 'react'
+import { OVER } from '@/config/settings/overview'
 import { clamp } from '@/domain/numbers'
-import { OVER } from './Bar.const'
 
 interface BarProps {
   value: number
   max: number | null | undefined
-  /** only for protein, carbohydrate and fat */
   color?: string
   label?: string
   size?: 'thin' | 'big'
 }
 
-// How much of a goal is reached; past the goal, a gap stands where it was.
 export function Bar({ value, max, color, label, size }: BarProps): ReactElement {
   const goal = max ?? undefined
   const share = goal && goal > 0 ? value / goal : 0

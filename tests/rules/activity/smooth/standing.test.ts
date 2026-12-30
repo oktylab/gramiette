@@ -3,15 +3,12 @@ import { standing } from '@/rules/activity/smooth/standing'
 import { wandering } from '../../../plugins/builders/fixes'
 
 interface Walk {
-  /** m/s from the first second on, and how fast the phone says it is; null where it does not say */
   speed: number
   felt: number | null
-  /** the seconds somebody stands, and what the phone feels then */
   stands?: [number, number]
   feltStanding?: number | null
 }
 
-/** `stood(walk)`: the first and the last of 300 seconds in which somebody stands, while the places wander by 2 m */
 const it = base.extend('stood', () => ({ speed, felt, stands: [from, to] = [300, 300], feltStanding = 0 }: Walk) => {
   const off = wandering(2)
   const is = standing(

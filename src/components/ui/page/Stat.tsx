@@ -5,9 +5,7 @@ interface StatProps {
   label: ReactNode
   value: ReactNode
   unit?: string
-  /** beside a larger number of its card */
   minor?: boolean
-  /** an estimate, marked with a "~" */
   about?: boolean
   note?: ReactNode
 }

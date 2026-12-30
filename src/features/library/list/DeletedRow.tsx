@@ -5,7 +5,6 @@ import { useApp } from '@/page/app/useApp'
 import { DeletedFoods } from './DeletedFoods'
 import { useDeleted } from './useDeleted'
 
-// Only there when a food was deleted: any of them can be taken back.
 export function DeletedRow(): ReactElement | null {
   const { t } = useApp()
   const [isOpen, setOpen] = useState(false)

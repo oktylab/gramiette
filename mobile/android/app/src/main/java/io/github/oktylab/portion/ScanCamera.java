@@ -17,12 +17,7 @@ import androidx.core.content.ContextCompat;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.concurrent.ExecutionException;
 
-/**
- * The camera behind the scanner: a moving picture for the eye, and what else it is for, a reader of codes or a
- * photo. CameraX closes it with the screen.
- */
 final class ScanCamera {
-
     private final ComponentActivity activity;
     private final ScanScreen screen;
     private final Preview preview = new Preview.Builder().build();
@@ -43,7 +38,6 @@ final class ScanCamera {
         starting.addListener(() -> {
             try {
                 cameras = starting.get();
-                // a tablet may only have the one in front
                 show(!cameras.hasCamera(DEFAULT_BACK_CAMERA));
             } catch (ExecutionException | InterruptedException | CameraInfoUnavailableException e) {
                 screen.onNoCamera();
@@ -70,7 +64,6 @@ final class ScanCamera {
             screen.onCamera(camera.getCameraInfo().hasFlashUnit(), hasBoth);
             camera.getCameraInfo().getTorchState().observe(activity, (state) -> screen.onLight(isLit(state)));
         } catch (CameraInfoUnavailableException | IllegalArgumentException | IllegalStateException e) {
-            // taken by another app, or switched off by the phone's owner
             screen.onNoCamera();
         }
     }

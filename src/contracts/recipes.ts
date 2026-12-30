@@ -1,24 +1,23 @@
 import { z } from 'zod'
-import { MOST_AMOUNT, MOST_RECIPE_SERVINGS } from '@/config/amounts'
-import { LETTERS } from '@/config/letters'
+import { LETTERS, MOST_AMOUNT, MOST_RECIPE_SERVINGS } from '@/config/limits'
 import { endpoint } from '@/core/endpoint'
+import { CalendarDay } from '@/domain/days'
+import { LastUse } from '@/domain/entries'
+import { FoodSnapshot } from '@/domain/food'
 import { FOOD_ICONS } from '@/domain/foodIcons'
+import { NutrientFlags, NutrientMap } from '@/domain/nutrients'
 import { AMOUNT_ERRORS } from './amountErrors'
-import { ById, CalendarDay, Done } from './common'
-import { Entry, LastUse } from './diaryEntries'
-import { FoodSnapshot } from './foodSnapshot'
-import { NutrientFlags, NutrientMap, Totals } from './nutrition'
-import { above0, MealSlot, named, text, word } from './typed'
+import { Entry } from './diaryEntries'
+import { ById, Done, MealSlot, above0, named, text, word } from './fields'
+import { Totals } from './nutrition'
 
 const MOST_INGREDIENTS = 60
 
 const Ingredient = z.object({
-  // a food, a recipe, or neither: what is in no list, or what was deleted since
   foodId: z.guid().nullable(),
   recipeId: z.guid().nullable(),
   amount: z.number(),
   unit: z.string(),
-  /** the numbers come from it, whatever became of the food */
   snapshot: FoodSnapshot,
 })
 
@@ -26,23 +25,18 @@ const RecipeNutrition = z.object({
   total: NutrientMap,
   perServing: NutrientMap,
   flags: NutrientFlags,
-  /** by nutrient, the number of ingredients that do not state it */
   missing: Totals.shape.missing,
-  // grams; null when an ingredient has no weight, as one piece of something
   rawWeightG: z.number().nullable(),
-  /** as it was weighed when done, else the raw one */
   weightG: z.number().nullable(),
 })
 
 const KeptRecipe = z.object({
   id: z.guid(),
   name: z.string(),
-  /** the one that was chosen; null when its name says it */
   icon: z.enum(FOOD_ICONS).nullable(),
   notes: z.string().nullable(),
   servings: z.number(),
   cookedWeightG: z.number().nullable(),
-  /** goes into the diary food by food, not as one line */
   split: z.boolean(),
   ingredients: z.array(Ingredient),
   createdAt: z.iso.datetime(),
@@ -50,9 +44,11 @@ const KeptRecipe = z.object({
 })
 
 export const Recipe = z.object({ ...KeptRecipe.shape, nutrition: RecipeNutrition })
+
 export type Recipe = z.infer<typeof Recipe>
 
 export const ListedRecipe = z.object({ ...Recipe.shape, last: LastUse.nullable() })
+
 export type ListedRecipe = z.infer<typeof ListedRecipe>
 
 const IngredientInput = z
@@ -61,11 +57,11 @@ const IngredientInput = z
     recipeId: z.uuid().nullish(),
     amount: above0(MOST_AMOUNT),
     unit: word(64),
-    /** of a line that is there already; a new one copies the food as it is today */
     kept: FoodSnapshot.nullish(),
   })
   .refine(({ foodId, recipeId }) => !foodId || !recipeId, 'An ingredient is one food or one recipe')
   .refine(({ foodId, recipeId, kept }) => foodId || recipeId || kept, 'An ingredient names a food or brings its copy')
+
 export type IngredientInput = z.infer<typeof IngredientInput>
 
 export const RecipeInput = z.object({
@@ -77,27 +73,30 @@ export const RecipeInput = z.object({
   split: z.boolean().default(false),
   ingredients: z.array(IngredientInput).min(1).max(MOST_INGREDIENTS),
 })
+
 export type RecipeInput = z.infer<typeof RecipeInput>
 
-// What was eaten, to have it again.
 export const EatenInput = z.object({
   name: named(LETTERS.recipeName),
   entryIds: z.array(z.uuid()).min(1).max(MOST_INGREDIENTS),
 })
+
 export type EatenInput = z.infer<typeof EatenInput>
 
 export const DeletedRecipe = z.object({
   recipe: KeptRecipe.extend({ servings: z.number().positive() }),
-  /** the entries that were it, and those that were logged as a part of it */
   entryIds: z.array(z.guid()),
   partIds: z.array(z.guid()),
 })
+
 export type DeletedRecipe = z.infer<typeof DeletedRecipe>
 
 export const RecipePlace = z.object({ date: CalendarDay, mealSlot: MealSlot })
+
 export type RecipePlace = z.infer<typeof RecipePlace>
 
 const OneRecipe = z.object({ recipe: Recipe })
+
 const REFUSED_RECIPE = ['invalid_json', 'invalid_input', 'not_found', ...AMOUNT_ERRORS] as const
 
 export const recipes = {
@@ -145,7 +144,6 @@ export const recipes = {
     answer: z.object({ ok: z.literal(true), undo: DeletedRecipe }),
     errors: ['not_found'],
   }),
-  // Nothing happens when it is there already.
   restore: endpoint({
     method: 'POST',
     path: '/api/v1/recipes/restore',
@@ -153,7 +151,6 @@ export const recipes = {
     answer: Done,
     errors: ['invalid_json', 'invalid_input', 'recipe_loop'],
   }),
-  /** one portion, food by food */
   logFoods: endpoint({
     method: 'POST',
     path: '/api/v1/recipes/[id]/log-foods',

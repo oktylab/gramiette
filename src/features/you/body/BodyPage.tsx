@@ -1,9 +1,8 @@
 import { type ReactElement, useState } from 'react'
 import { WeighSheet } from '@/components/body/WeighSheet'
-import { Item } from '@/components/settings/Item'
-import { Row, Section } from '@/components/ui'
+import { useEnergy } from '@/components/energy/useEnergy'
+import { Item, Row, Section } from '@/components/ui'
 import { MeasureSheet } from '@/features/progress'
-import { useEnergyToday } from '@/features/you/useEnergyToday'
 import { useApp } from '@/page/app/useApp'
 import { ActivityFacts } from './ActivityFacts'
 import { BirthYear } from './BirthYear'
@@ -11,10 +10,9 @@ import { CalculateAs } from './CalculateAs'
 import { DisplayName } from './DisplayName'
 import { Height } from './Height'
 
-// The facts the maths needs. Each row says what it is now, and a tap changes it.
 export function BodyPage(): ReactElement {
   const { t, fmt } = useApp()
-  const state = useEnergyToday()
+  const state = useEnergy()
   const [open, setOpen] = useState<'weight' | 'bodyFat' | null>(null)
   const close = (): void => setOpen(null)
   const body = state.ready ? state.body : null

@@ -2,7 +2,6 @@ import { describe, expect } from 'vitest'
 import { activities } from '@/contracts/activities'
 import { it as base } from './migrate.it'
 
-/** `older`: 1.1.1, with a hike of 700 m at 1.4 m/s and an hour of gym; `days`: those of the two */
 const it = base.extend('days', { from: '2026-12-20', to: '2026-12-21' }).extend(
   'older',
   { scope: 'file' },

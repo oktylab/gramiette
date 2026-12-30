@@ -3,10 +3,6 @@ import { activities } from '@/contracts/activities'
 import { readings } from '@/contracts/readings'
 import { it as base } from './migrate.it'
 
-/**
- * `older`: 2.0.0, with the same line of 1,000 m at 2 m/s four times: a walk, a run, what somebody said was a ride, and one
- * that goes on
- */
 const it = base.extend(
   'older',
   { scope: 'file' },
@@ -48,8 +44,6 @@ describe('the activities of 2.0.0', () => {
   it('are counted by the speed of their line', async ({ app }) => {
     await app.ask(readings.save, { body: { date: '2026-12-20', kind: 'weight', value: 80 } })
     const { items } = await app.ask(activities.list, { query: { from: '2026-12-20', to: '2026-12-20' } })
-    // on foot 1.44 + 1.94 x 2 ^ 0.43 + 0.24 x 16 = 7.894 W, less 1.162, x 80 kg x 500 s / 4184 = 64.4
-    // by bike 3 / 15 kcal for each kg and km x 80 = 16
     expect(items.map(({ kcal }) => kcal)).toEqual([16, 64, 64])
   })
 

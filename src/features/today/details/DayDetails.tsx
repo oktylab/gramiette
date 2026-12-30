@@ -1,13 +1,12 @@
 'use client'
 import type { ReactElement } from 'react'
-import { Sheet, PageLink } from '@/components/ui'
+import { PageLink, Sheet } from '@/components/ui'
 import type { DiaryDay } from '@/contracts/diary'
-import type { MacroTargets } from '@/domain/targets'
+import { type MacroTargets, targetOf } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
 import { DetailRow } from './DetailRow'
 import { detailRows } from './detailRows'
 import { ProteinPerMeal } from './ProteinPerMeal'
-import { targetOf } from '@/features/today/overview/targetOf'
 
 interface DayDetailsProps {
   isOpen: boolean

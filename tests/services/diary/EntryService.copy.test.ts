@@ -2,10 +2,9 @@ import { describe, expect } from 'vitest'
 import { diary } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { plain } from '../../plugins/builders/foods'
-import { it as base } from './EntryService.it'
 import { stored } from '../../plugins/person'
+import { it as base } from './EntryService.it'
 
-/** `nextDay`: the one after `date` */
 const it = base.extend('nextDay', '2026-10-02')
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -40,7 +39,6 @@ describe('duplicate', () => {
 describe('copy', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // 560 + 150 + 430 kcal
   it.beforeEach(async ({ log }) => {
     const [yogurt] = await stored(plain('yogurt', 'Yogurt', 60))
     await log({})

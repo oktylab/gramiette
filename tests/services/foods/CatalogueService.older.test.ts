@@ -6,9 +6,9 @@ import { foods } from '@/contracts/foods'
 import { recipes } from '@/contracts/recipes'
 import { servings } from '@/contracts/servings'
 import { plain } from '../../plugins/builders/foods'
-import { it } from './CatalogueService.it'
 import { eaten, stored } from '../../plugins/person'
 import { installed } from '../../plugins/shippedTables'
+import { it } from './CatalogueService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -27,7 +27,6 @@ describe('update, on a phone with an older catalogue', () => {
     expect(icons).toEqual([
       ['Kiri', 'cheese'],
       ['Pomme', 'apple'],
-      // the table's own word stays
       ['Rice', 'grain'],
       ['Xyz', 'dish'],
     ])
@@ -101,7 +100,6 @@ describe('update, on a phone with an older catalogue', () => {
     await app.ask(servings.save, { body: bowl })
     const ingredients = [{ foodId: await idOf('cooked'), amount: 50, unit: 'g' }]
     await app.ask(recipes.save, { body: { name: 'Soup', servings: 2, ingredients } })
-    // a saved meal alone points to this one: its entry goes again
     const entry = await eaten(await idOf('saved'))
     const { recipe: usual } = await app.ask(recipes.saveEaten, { body: { name: 'Usual', entryIds: [entry.id] } })
     await app.ask(diaryEntries.remove, { params: { id: entry.id } })

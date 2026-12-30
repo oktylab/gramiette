@@ -4,7 +4,6 @@ import { gpxRoutes } from '@/rules/routes/gpxRoutes'
 import { fixesOf } from '../../plugins/builders/fixes'
 import { trackOfPlaces } from '../../plugins/builders/tracks'
 
-/** `file(tracks)`: a .gpx file with them */
 const it = base.extend(
   'file',
   () =>

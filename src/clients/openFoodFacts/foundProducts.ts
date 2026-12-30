@@ -13,7 +13,7 @@ const { shape } = OffProduct.omit({
   allergens_tags: true,
   traces_tags: true,
 })
-// The newer service has its own names for the lists.
+
 export const NewHit = z.object({
   ...shape,
   brands: Tags,
@@ -25,13 +25,13 @@ export const NewHit = z.object({
 })
 
 const Hits = z.array(z.unknown())
+
 export const OldAnswer = z.object({ products: Hits })
+
 export const NewAnswer = z.object({ hits: Hits })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One product that cannot be read does not cost the others. It leaves out vitamins and minerals, so its products are
-// `partial` until the whole label was read.
 export function fromNewSearch(hits: unknown[]): FoundProduct[] {
   return hits.flatMap((hit) => {
     const { data } = NewHit.safeParse(hit)
@@ -39,7 +39,6 @@ export function fromNewSearch(hits: unknown[]): FoundProduct[] {
     const { brands, categories, allergens, traces, countries, popularity_key: popularity, ...rest } = data
     const food = foodOf({
       ...rest,
-      // it fills the English name with whatever name there is ("yaourt nature")
       product_name_en: rest.lang === 'en' || !rest.product_name ? rest.product_name_en : '',
       brands: brands.map(brandOf).join(','),
       categories_tags: categories,
@@ -55,7 +54,6 @@ export function fromNewSearch(hits: unknown[]): FoundProduct[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// It only knows the older format, where a powder may come with the values of the drink: opening it reads the label.
 export function fromOldSearch(hits: unknown[]): FoundProduct[] {
   return hits.flatMap((hit) => {
     const { data } = OldHit.safeParse(hit)
@@ -73,7 +71,6 @@ const partial = (food: FoundProduct['food']): FoundProduct['food'] => ({
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// "xx:ferrero" is a brand nobody has confirmed, written small.
 function brandOf(tag: string): string {
   const name = tag
     .replace(/^[a-z]{2}:/, '')

@@ -10,10 +10,7 @@ import androidx.core.content.ContextCompat;
 import java.io.File;
 import java.util.function.Consumer;
 
-/** Takes one photo, as a file in the app's own cache. Whoever reads it deletes it. */
 final class PhotoTaker {
-
-    // the page makes it smaller (src/page/photo/shrink.ts)
     private static final Size PICTURE = new Size(1600, 1200);
 
     final ImageCapture photos =

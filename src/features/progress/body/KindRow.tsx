@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
 import { Row } from '@/components/ui'
 import type { MeasureKind } from '@/domain/body'
-import type { Measurements } from '@/features/progress/data/useMeasurements'
 import { useApp } from '@/page/app/useApp'
 import { changeText } from './changeText'
+import type { Measurements } from './useMeasurements'
 
 interface KindRowProps {
   kind: MeasureKind

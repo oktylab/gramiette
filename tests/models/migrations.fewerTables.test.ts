@@ -1,10 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { PHONE_1_0_0, updatedPhone } from '../plugins/olderPhone'
 
-/**
- * `phone`: the updated one, made once, with what a phone may have besides: a second number of a pack, portions of its own
- * for the `bread`, answered check-ins, food tables. `read(sql)`: rows of it. `rowsOf(table)`: those it had before
- */
 const it = base
   .extend('bread', { scope: 'file' }, PHONE_1_0_0.made.bread)
   .extend('phone', { scope: 'file' }, async ({ bread }, { onCleanup }) => {
@@ -52,7 +48,6 @@ describe('the tables that became part of others', () => {
       searches: rowsOf('recent_searches').length,
       entries: rowsOf('diary_entries').length,
     })
-    // the activities of before 2.0 have one of their own
     expect(await read(`select tablename from pg_tables where schemaname = 'public'`)).toHaveLength(13)
   })
 
@@ -62,7 +57,6 @@ describe('the tables that became part of others', () => {
     const lines =
       await read(`select i ->> 'amount' as amount, i -> 'snapshot' ->> 'name' as name, i ->> 'recipeId' as recipe
       from recipes, jsonb_array_elements(ingredients) i where recipes.name = 'Bowl'`)
-    // the jam was deleted, and its line kept the numbers
     expect(lines).toEqual([
       { amount: '200', name: 'Milk', recipe: null },
       { amount: '1', name: 'Granola', recipe: PHONE_1_0_0.made.recipe },
@@ -121,7 +115,6 @@ describe('the tables that became part of others', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One on the day of the targets of 1 December, which it had not changed, and one on a day without any.
   it('put a check-in beside the targets of its day', async ({ read }) => {
     const record = {
       modelVersion: 2,

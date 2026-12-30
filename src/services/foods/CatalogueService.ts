@@ -1,5 +1,5 @@
-import { CatalogueQueue } from '@/clients/CatalogueQueue'
-import { ShippedTables } from '@/clients/ShippedTables'
+import { CatalogueQueue } from '@/clients/shipped/CatalogueQueue'
+import { ShippedTables } from '@/clients/shipped/ShippedTables'
 import { CATALOGUE_UPDATE, UNUSED_PRODUCT_DAYS } from '@/config/foods'
 import { FOOD_SOURCE_LIST, type FoodTableId, tablesOn } from '@/config/foodSources'
 import { LICENSES } from '@/config/licenses'
@@ -33,7 +33,6 @@ export class CatalogueService extends Service {
   update(signal?: AbortSignal): Promise<void> {
     return this.queue.inTurn(async () => {
       await this.photos.removeUnused()
-      // Origin: OpenNutriTracker, GPL-3.0. That products nobody used go after a while.
       await this.cleanup.removeUnusedProducts(UNUSED_PRODUCT_DAYS)
       const versions = await this.shipped.versions()
       const { settings } = await this.profiles.get()
@@ -50,7 +49,6 @@ export class CatalogueService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // It can be cut off at any step: the table counts as here only after the last one, and is gone through again.
   private async fill(table: FoodTableId, version: string, signal?: AbortSignal): Promise<void> {
     await this.tables.put(table, null)
     const seen = new Set<string>()

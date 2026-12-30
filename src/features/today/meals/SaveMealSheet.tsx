@@ -1,12 +1,12 @@
 'use client'
 import { type ReactElement, useState } from 'react'
 import { Sheet, SheetFoot, TextField } from '@/components/ui'
-import { LETTERS } from '@/config/letters'
+import { LETTERS } from '@/config/limits'
 import { recipes } from '@/contracts/recipes'
-import { ask } from '@/page/api/ask'
+import type { Meal } from '@/features/today/day/opened'
+import { ask } from '@/page/api/request'
 import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
-import type { Meal } from '@/features/today/opened'
 
 interface SaveMealSheetProps {
   meal: Meal

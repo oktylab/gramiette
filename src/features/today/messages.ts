@@ -3,10 +3,8 @@ export const today = {
   'today.day.yesterday': ['Yesterday', 'Hier'],
   'today.week.today': ['Today', 'Auj.'],
   'today.menu.day': ['About this day', 'Cette journée'],
-  'today.share.target': ['Target: {sums}', 'Objectif : {sums}'],
 
   'today.status.checkin': ['Weekly check-in ready', 'Bilan de la semaine prêt'],
-  'today.status.double': ['{name} counts twice', '{name} compte deux fois'],
   'today.status.backup.folder_gone': ['Backup folder is gone', 'Dossier de sauvegarde introuvable'],
   'today.status.backup.full': ['No room for the backup', 'Pas de place pour la sauvegarde'],
   'today.status.backup.failed': ['The backup failed', 'La sauvegarde a échoué'],
@@ -26,8 +24,6 @@ export const today = {
   'today.setTarget': ['Set a target', 'Fixer un objectif'],
 
   'today.details': ['Day details', 'Détails du jour'],
-  'today.details.all': ['All', 'Tout'],
-  'today.details.food': ['Food only', 'Aliments seuls'],
   'today.details.protein': ['Protein per meal', 'Protéines par repas'],
   'today.details.more': ['Nutrients of this day', 'Nutriments du jour'],
 

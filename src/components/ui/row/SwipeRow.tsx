@@ -11,13 +11,10 @@ interface SwipeRowProps {
   copyLabel?: string
   deleteIcon?: string
   copyIcon?: string
-  /** the delete side only changes the row, as with a star or a tick: it stays, and its pane is ink, not red */
   keeps?: boolean
-  /** says to a list which row it is */
   'data-entry'?: string
 }
 
-// Toward the start of the line it deletes, toward the end it copies.
 export function SwipeRow({
   children,
   onDelete,

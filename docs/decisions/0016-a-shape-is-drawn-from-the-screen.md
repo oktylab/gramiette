@@ -26,7 +26,5 @@ has no shape or an old one, and that check is what lets the screens change fast.
 Measuring the drawn page was tried first, also here. It needed a browser, gave heights that were some pixels off, and was
 right for one width only. Taking over the elements and classes leaves the size to the stylesheets.
 
-## What it costs
-
-The first time ever, a list is as long as that of the samples. The styles may pick elements only by what a shape keeps,
+What it costs: the first time ever, a list is as long as that of the samples. The styles may pick elements only by what a shape keeps,
 which a test holds.

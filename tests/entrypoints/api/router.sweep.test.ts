@@ -3,15 +3,10 @@ import { z } from 'zod'
 import type { EndpointSpec } from '@/core/endpoint'
 import { answerRequest } from '@/entrypoints/api/router'
 import { GROUPS } from '@/entrypoints/api/routes.gen'
-import { network } from '../../plugins/stubs/network'
 import { noteAsked } from '../../plugins/asked'
 import { it as base } from '../../plugins/it'
+import { network } from '../../plugins/stubs/network'
 
-/**
- * `all`: every endpoint there is; `send(address, init)`: the status and the code it is refused with, or `none`, without
- * an internet; `requestsTo(path, method)`: what no screen of the app ever sends, but a hand-written request or a broken
- * file may
- */
 const it = base
   .extend(
     'all',
@@ -26,7 +21,6 @@ const it = base
       return { status: answer.status, code }
     }
   })
-  // every query with every body for the id that could be one, and a plain request for each of the others
   .extend('requestsTo', () => (path: string, method: EndpointSpec['method']): [string, RequestInit][] => {
     const ids = ['7', "x' or 1=1 --", '../profile', '\u0000', 'a'.repeat(300)]
     const dates = '?date=2026-02-31&from=31.12.2026&to=%F0%9F%8D%8E'
@@ -63,7 +57,6 @@ describe('answerRequest, whatever is sent to it', () => {
         for (const [address, init] of requestsTo(path, method)) {
           const { status, code } = await send(address, init)
           const what = `${method} ${address} ${String(init.body).slice(0, 80)}: ${status} ${code}`
-          // a method that no endpoint has is refused too, and never by failing
           expect(['none', ...(errors ?? ['method_not_allowed'])], what).toContain(code)
         }
       }
@@ -85,7 +78,6 @@ describe('answerRequest, whatever is sent to it', () => {
       noteAsked(endpoint, code)
       codes.push(code)
     }
-    // a file that is no export has words of its own
     expect(codes).toEqual(['invalid_json', path === '/api/v1/me/import' ? 'bad_export' : 'invalid_input'])
   })
 

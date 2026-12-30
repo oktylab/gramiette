@@ -2,16 +2,13 @@ import { z } from 'zod'
 import { LIMITS } from '@/config/energy/limits'
 import { GOAL_WEIGHT_KG, OWN_PACE, PACE_RANGE } from '@/config/goals'
 import { endpoint } from '@/core/endpoint'
+import { CalendarDay } from '@/domain/days'
 import { GOAL_KINDS, PACE_CHOICES } from '@/domain/goals'
-import { CalendarDay, Today } from './common'
+import { Today } from './fields'
 
-// The way there, one of the three at most; in a goal from before they were stored the pace is `pctPerWeek`.
 const ownPace = {
-  /** which of the four was chosen, null in a goal from before that was stored */
   pace: z.enum(PACE_CHOICES).nullable(),
-  /** below 0 when losing; with `reachOn` what that day asked for when it was set */
   kgPerWeek: z.number().min(-OWN_PACE.mostKgPerWeek).max(OWN_PACE.mostKgPerWeek).nullable(),
-  /** the day to be at the goal weight */
   reachOn: CalendarDay.nullable(),
   kcalPerDay: z.number().int().min(LIMITS.leastKcal).max(OWN_PACE.mostKcal).nullable(),
 }
@@ -29,12 +26,12 @@ export const Goal = z.object({
   endedOn: CalendarDay.nullable(),
   createdAt: z.iso.datetime(),
 })
+
 export type Goal = z.infer<typeof Goal>
 
 export const GoalInput = z
   .object({
     kind: z.enum(GOAL_KINDS),
-    /** % of body weight, below 0 when losing; ignored when holding */
     pctPerWeek: z.number(),
     targetKg: z.number().min(GOAL_WEIGHT_KG.least).max(GOAL_WEIGHT_KG.most).nullable().optional(),
     taper: z.boolean().optional(),
@@ -63,6 +60,7 @@ export const GoalInput = z
     path: ['reachOn'],
     message: 'A day needs a goal weight and a pace',
   })
+
 export type GoalInput = z.infer<typeof GoalInput>
 
 export const goals = {

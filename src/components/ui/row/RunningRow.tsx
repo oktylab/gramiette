@@ -5,11 +5,9 @@ import { Row } from './Row'
 
 interface RunningRowProps {
   title: string
-  /** 0 to 1 */
   done: number
 }
 
-// A row whose work is under way: how far it is, in a number and as a line that fills along its lower edge.
 export function RunningRow({ title, done }: RunningRowProps): ReactElement {
   const { fmt } = useApp()
   const percent = Math.round(done * 100)

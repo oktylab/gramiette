@@ -2,13 +2,15 @@ import ts from 'typescript'
 import { placeOf } from './names'
 import { list, nodesOf, parse, read } from './tree'
 
+export const guide = 'docs/guides/tests.md'
+
+export const rules = ['Own question: a test of a service asks an endpoint this service answers']
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A test of a service asks at least one endpoint which that service answers. Else it is a test of another one, under the
-// wrong name. A service that no endpoint calls is seen through those that use it.
 export function problems(root: string): string[] {
   const answered = Map.groupBy(
-    list(root, 'src/entrypoints/api/*.ts').flatMap((file) => answersIn(parse(root, file))),
+    list(root, 'src/entrypoints/api/routes/*.ts').flatMap((file) => answersIn(parse(root, file))),
     ({ service }) => service,
   )
   return list(root, 'tests/services/**/*.test.ts').flatMap((file) => {
@@ -23,7 +25,6 @@ export function problems(root: string): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `routes(days, { list: ({ scope }) => scope.use(DayService)… })`: DayService answers `days.list`.
 function answersIn(source: ts.SourceFile): { service: string; endpoint: string }[] {
   return nodesOf(source)
     .filter(ts.isCallExpression)

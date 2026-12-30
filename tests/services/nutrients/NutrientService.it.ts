@@ -4,7 +4,6 @@ import type { DriCode } from '@/domain/nutrients'
 import { END } from '../../plugins/builders/nutrientDays'
 import { it as base } from '../../plugins/it'
 
-/** `report(from)`: of the days up to END, a week when nothing is said; `about(code)`: what that week says of a nutrient */
 export const it = base
   .extend(
     'report',

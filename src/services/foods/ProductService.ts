@@ -1,5 +1,5 @@
-import { LastSearches } from '@/clients/openFoodFacts/LastSearches'
 import { ProductSearchClient } from '@/clients/openFoodFacts/ProductSearchClient'
+import { LastSearches } from '@/clients/openFoodFacts/LastSearches'
 import { sourcesOn } from '@/config/foodSources'
 import { PRODUCT_SEARCH } from '@/config/providers'
 import type { Food } from '@/contracts/foods'
@@ -12,8 +12,6 @@ import { FoodService } from './FoodService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What is found is stored on the phone, so it can be opened and logged and works offline from then on. It goes again if
-// nothing comes of it.
 export class ProductService extends Service {
   private readonly foods = this.scope.use(FoodRepository)
   private readonly foodService = this.scope.use(FoodService)
@@ -32,7 +30,6 @@ export class ProductService extends Service {
 
     const best = bestProducts(await this.outside.find(q, again), q, country, PRODUCT_SEARCH.shown)
     const codes = best.map(({ sourceId }) => sourceId)
-    // a search knows less than the label: what the phone has whole is not written over
     const whole = new Set(await this.foods.wholeOnes('off', codes))
     await this.foodService.save(
       best.filter(({ qualityFlags, sourceId }) => !qualityFlags.includes('partial') || !whole.has(sourceId)),

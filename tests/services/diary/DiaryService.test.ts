@@ -5,7 +5,6 @@ import { profile } from '@/contracts/profile'
 import { record } from '../../plugins/builders/foods'
 import { it as base } from './DiaryService.it'
 
-/** `slice`: a quick entry of 410 kcal */
 const it = base.extend('slice', { name: 'Slice from the bakery', nutrients: { energy: 410 } })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -68,7 +67,6 @@ describe('day', () => {
     await ate('snacks', 1, 'serving', { custom: slice })
     const { meals, totals } = await theDay()
 
-    // 2.5 x 120 + 2 x 50, 2.5 x 8 + 2 x 3, 2.5 x 2.5 + 2 x 1.5, and 2.5 x 7 of the chickpeas alone
     const dinner = { energy: 400, protein: 26, fat: 9.25, fibre: 17.5 }
     expect(meals.map(({ id, entries }) => [id, entries.map(({ name }) => name)])).toEqual([
       ['breakfast', []],
@@ -108,7 +106,6 @@ describe('day', () => {
     expect(meals[0]?.entries).toMatchObject([
       { name: 'Kefir', icon: 'milk', ...photo },
       { name: 'Chickpeas', icon: 'bean', ...noPhoto },
-      // nothing but its name says what it is
       { name: 'Rye bread', icon: 'bread', ...noPhoto },
     ])
     expect(drinks.entries).toMatchObject([{ name: 'Kefir', icon: 'milk', ...photo }])

@@ -1,10 +1,6 @@
 import { beforeEach, describe, expect, it as base, vi } from 'vitest'
 import { Press } from '@/page/gestures/Press'
 
-/**
- * `location`: the page that is open; `link`: one of the bar to /progress, as far as a press looks at it; `frameMs`: how
- * often the page is looked at; `tap()`: a finger on the link, on a page that listens for presses
- */
 const it = base
   .extend('location', () => ({ origin: 'https://localhost', pathname: '/' }))
   .extend('frameMs', 16)

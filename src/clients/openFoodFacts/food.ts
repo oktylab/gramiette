@@ -1,30 +1,28 @@
-import { LETTERS } from '@/config/letters'
 import { LICENSES } from '@/config/licenses'
+import { LETTERS } from '@/config/limits'
 import { allergensFromTags } from '@/domain/allergens'
 import { productCode } from '@/domain/barcode'
 import { countriesByOffTag } from '@/domain/countries'
 import type { FoodScores, NormalizedFood } from '@/domain/food'
 import { NUTRIENT_CODES } from '@/domain/nutrients'
 import { foodIcon } from '@/rules/foods/foodIcon'
-import { energyLooksInconsistent } from '@/rules/nutrients/energyLooksInconsistent'
-import { scaleNutrients } from '@/rules/nutrients/nutrientsFor'
-import { looksImpossible } from '@/rules/nutrients/plausible'
+import { scaleNutrients } from '@/rules/nutrients/amounts'
+import { energyLooksInconsistent, looksImpossible } from '@/rules/nutrients/plausible'
 import { isEmpty, nutriments, type Values, valuesFor } from './labelValues'
 import type { OffProduct } from './product'
 import { preparedPerMl, servingAmount, servingsOf, unitOfPack } from './serving'
 
 const COUNTRIES = countriesByOffTag()
+
 const LONGEST = { name: LETTERS.foodName, brand: LETTERS.brand, ingredients: 4000 } as const
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Null for a product without a name or a code.
 export function foodOf(product: OffProduct): NormalizedFood | null {
   const name = nameOf(product)
   if (!name || !product.code) return null
   const { prepared, unit, ...values } = readLabel(product)
   const category = categoryOf(product)
-  // the pack weighs what is sold, not what is made from it
   const pack = prepared ? null : product.product_quantity || null
   return {
     ...values,
@@ -54,7 +52,6 @@ export function foodOf(product: OffProduct): NormalizedFood | null {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The last of its categories is the closest one.
 function categoryOf({ categories_tags: tags }: OffProduct): string | null {
   return (
     tags
@@ -81,7 +78,6 @@ interface Label extends Pick<
   NormalizedFood,
   'basisUnit' | 'nutrients' | 'nutrientFlags' | 'servings' | 'qualityFlags'
 > {
-  /** what the pack is measured in */
   unit: 'g' | 'ml'
   prepared: boolean
 }
@@ -95,7 +91,6 @@ function readLabel(product: OffProduct): Label {
   const { nutrients, flags, quality } = joined(per100, perServing, amount)
   const onlyPerServing = quality === 'per_serving_only' && !amount
   const basisUnit = onlyPerServing ? 'serving' : unit
-  // kJ typed as kcal, or the values of a pack typed as per 100 g
   const impossible = !onlyPerServing && looksImpossible(nutrients, unit)
   return {
     unit,
@@ -115,7 +110,6 @@ function readLabel(product: OffProduct): Label {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A soup powder or a syrup may state its values only for the soup or the drink made from it.
 function statedValues(product: OffProduct): { per100: Values; perServing: Values; prepared: boolean } {
   const sold = nutriments(product, 'as_sold')
   const asSold = { per100: valuesFor(sold, '100g'), perServing: valuesFor(sold, 'serving'), prepared: false }
@@ -127,7 +121,6 @@ function statedValues(product: OffProduct): { per100: Values; perServing: Values
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Some labels have one or two values per 100 g and the rest per serving: the serving fills what the column lacks.
 function joined(per100: Values, perServing: Values, amount: number | null): Values & { quality: string | null } {
   if (isEmpty(perServing)) return { ...per100, quality: isEmpty(per100) ? 'no_nutrition_data' : null }
   if (isEmpty(per100) && !amount) return { ...perServing, quality: 'per_serving_only' }
@@ -146,7 +139,6 @@ function joined(per100: Values, perServing: Values, amount: number | null): Valu
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A name in a language of the app before one in Romanian; the others stay in `names`.
 function nameOf(product: OffProduct): string {
   const spoken = ['', 'en', 'fr'].includes(product.lang) ? '' : product.product_name_en || product.product_name_fr
   const names = [
@@ -178,8 +170,6 @@ function namesOf({ product_name_en: en, product_name_fr: fr }: OffProduct): Norm
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Nutri-Score (a to e), how processed it is (1 to 4) and the allergens, only what the label states: an empty list means
-// that nobody entered it, so it is left out.
 function scoresOf(product: OffProduct): FoodScores {
   const nutriscore = product.nutriscore_grade.toLowerCase()
   const nova = product.nova_group ?? 0

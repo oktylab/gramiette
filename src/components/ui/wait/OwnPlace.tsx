@@ -1,9 +1,8 @@
 'use client'
 import type { ReactElement, ReactNode } from 'react'
-import { InWait } from './InWait'
 import { Place } from './Place'
+import { InWait } from './useRetry'
 
-// What waits by itself with only the logo, and leaves all around it as it is: the content of a sheet, what a search finds.
 export function OwnPlace({ children }: { children: ReactNode }): ReactElement {
   return (
     <InWait value={false}>

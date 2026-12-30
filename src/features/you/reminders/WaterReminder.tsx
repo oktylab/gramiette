@@ -1,15 +1,14 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { SwitchRow } from '@/components/settings/SwitchRow'
-import { SelectRow } from '@/components/ui'
+import { Item, SelectRow, SwitchRow } from '@/components/ui'
 import type { UserSettings } from '@/config/settings/app'
-import { useTargetsToday } from '@/features/you/useTargetsToday'
+import { useTargetsToday } from '@/features/you/targets/useTargetsToday'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { SpanRows } from './SpanRows'
 import type { ToggleReminder } from './usePhoneReminders'
-import { EVERY_MIN } from './WaterReminder.const'
+
+const EVERY_MIN = [30, 60, 90, 120, 180, 240, 300, 360]
 
 export function WaterReminder({ toggle }: { toggle: ToggleReminder }): ReactElement {
   const { t, fmt, user } = useApp()
@@ -20,7 +19,6 @@ export function WaterReminder({ toggle }: { toggle: ToggleReminder }): ReactElem
     void save({ settings: { waterReminders: { ...water, ...change } } })
   const everyText = (minutes: number): string => (minutes < 60 ? `${minutes} min` : `${fmt.num(minutes / 60, 1)} h`)
 
-  // the reminder compares with the goal: without one it would never come
   function turn(enabled: boolean): void {
     if (enabled && !base?.water) toast(t('you.remind.needGoal.error'), { bad: true })
     else toggle(enabled, { waterReminders: { ...water, enabled } })

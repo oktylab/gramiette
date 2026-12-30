@@ -1,14 +1,23 @@
-import type { ReactElement } from 'react'
+import type { ComponentType, ReactElement } from 'react'
 import { Waits } from '@/components/ui'
-import { CARDS, type DayCardProps, type TodayCard } from './DayCards.const'
+import type { DayCardProps } from '@/features/today/day/opened'
+import { DayFacts } from '@/features/today/facts/DayFacts'
+import { Meals } from '@/features/today/meals/Meals'
+import { DayNote } from '@/features/today/note/DayNote'
+import { DayOverview } from '@/features/today/overview/DayOverview'
+
+const CARDS = {
+  overview: DayOverview,
+  meals: Meals,
+  facts: DayFacts,
+  note: DayNote,
+} satisfies Record<string, ComponentType<DayCardProps>>
 
 interface DayCardsProps extends DayCardProps {
   ids: TodayCard[]
-  /** the shown day, and none beside it */
   isHere: boolean
 }
 
-// Some of the cards of one day, which know by themselves what was on it.
 export function DayCards({ ids, isHere, ...day }: DayCardsProps): ReactElement {
   return (
     <>
@@ -23,3 +32,5 @@ export function DayCards({ ids, isHere, ...day }: DayCardsProps): ReactElement {
     </>
   )
 }
+
+export type TodayCard = keyof typeof CARDS

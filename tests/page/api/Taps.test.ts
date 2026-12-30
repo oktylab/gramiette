@@ -1,10 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { Taps } from '@/page/api/Taps'
 
-/**
- * `tap(about, name)`: a tap that is to be saved; `saved`: the names that went out; `rests`: how often all was at rest;
- * `finish` and `reload`: what ends each save and each reload, in order; `done(steps, which)` ends one
- */
 const it = base
   .extend('saved', (): string[] => [])
   .extend('finish', (): (() => void)[] => [])

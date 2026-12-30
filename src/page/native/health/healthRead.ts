@@ -1,28 +1,26 @@
 import { z } from 'zod'
 import { readings } from '@/contracts/readings'
 import { addDays } from '@/domain/days'
-import { ask, invalidate } from '@/page/api/ask'
+import { invalidate } from '@/page/api/invalidate'
+import { ask } from '@/page/api/request'
 import { localISO } from '@/page/format/days'
-import { StoredValue } from '@/page/storage/StoredValue'
-import { useStoredValue } from '@/page/storage/useStoredValue'
-import { allowHealth, type HealthAccess } from './health'
-import { callNative, codeOf, hasPlugin } from '@/page/native/native'
+import { callNative, codeOf, hasPlugin } from '@/page/native/bridge'
 import { OneAtATime } from '@/page/native/OneAtATime'
+import { StoredValue } from '@/page/storage/StoredValue'
+import { allowHealth, type HealthAccess } from './health'
 
-// Asked for each time; the engine takes the first reading of each morning, and a value the person typed stays.
 const DAYS = 30
+
 const APP_NAME_MAX = 80
+
+export type HealthRead = z.infer<typeof HealthRead>
 
 const HealthRead = z.object({
   on: z.boolean().default(false),
-  /** the permission was taken back in Android's settings: the switch asks again */
   blocked: z.boolean().default(false),
-  /** the apps that had readings */
   sources: z.array(z.object({ id: z.string(), app: z.string() })).default([]),
-  /** the one app to believe; null: all */
   only: z.string().nullable().default(null),
 })
-export type HealthRead = z.infer<typeof HealthRead>
 
 interface Reading {
   at: string
@@ -36,12 +34,10 @@ interface Reading {
 class ScaleReader {
   readonly kept = new StoredValue('app-health-read', HealthRead)
   private readonly reads = new OneAtATime<number>()
-  // The readings handed over last, so that the same ones are not sent again.
   private taken = ''
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // How many days got a new value. Never throws.
   async sync(again = false): Promise<number> {
     const { on, only } = this.kept.get()
     if (!hasPlugin('Health') || !on) return 0
@@ -92,9 +88,7 @@ class ScaleReader {
   }
 }
 
-const scale = new ScaleReader()
-
-export const useHealthRead = (): HealthRead => useStoredValue(scale.kept)
+export const scale = new ScaleReader()
 
 export const syncReadings = (again = false): Promise<number> => scale.sync(again)
 
@@ -108,7 +102,6 @@ export async function enableHealthRead(): Promise<HealthAccess> {
   return access
 }
 
-// What was read stays in the app, with its source.
 export const disableHealthRead = (): void => scale.kept.change({ on: false, blocked: false })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

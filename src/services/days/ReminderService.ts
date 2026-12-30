@@ -1,5 +1,6 @@
 import type { PlannedReminder } from '@/contracts/reminders'
 import { Service } from '@/core/Service'
+import { dayOf, LAST_DAY } from '@/domain/days'
 import { sum } from '@/domain/numbers'
 import type { Reminder } from '@/domain/reminders'
 import { VOLUME_UNITS } from '@/domain/units'
@@ -8,20 +9,16 @@ import { intlLocale } from '@/i18n/locales'
 import type { Profile } from '@/models/profiles'
 import { ReadingRepository } from '@/repositories/body/ReadingRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
-import { dayOf } from '@/domain/days'
-import { type DayState, planReminders, type ReminderState } from '@/rules/days/planReminders'
+import { type DayState, planReminders, type ReminderState } from '@/rules/days/reminders'
 import { waterMl } from '@/rules/meals/water'
 import { TargetService } from '@/services/energy/TargetService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the phone is told to show in the coming days.
 export class ReminderService extends Service {
   private readonly diary = this.scope.use(DiaryStatisticsRepository)
   private readonly readings = this.scope.use(ReadingRepository)
   private readonly targets = this.scope.use(TargetService)
-
-  private readonly lastDay = '9999-12-31'
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -40,8 +37,8 @@ export class ReminderService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private async dayStates(user: Profile, from: string): Promise<ReminderState['day']> {
-    const entries = await this.diary.lightWithLabels(user.id, from, this.lastDay)
-    const weights = await this.readings.list(user.id, ['weight'], { from, to: this.lastDay })
+    const entries = await this.diary.lightWithLabels(user.id, from, LAST_DAY)
+    const weights = await this.readings.list(user.id, ['weight'], { from, to: LAST_DAY })
     const targetOn = await this.targets.resolver(user)
     const byDate = Map.groupBy(entries, ({ date }) => date)
     const weighed = new Set(weights.map(({ date }) => date))

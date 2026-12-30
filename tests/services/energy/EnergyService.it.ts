@@ -1,9 +1,8 @@
-import { type GoalInput, goals } from '@/contracts/goals'
-import { it as base } from '../../plugins/it'
 import { energy } from '@/contracts/energy'
+import { type GoalInput, goals } from '@/contracts/goals'
 import { TODAY } from '../../plugins/clock'
+import { it as base } from '../../plugins/it'
 
-/** `state()`: what the app says of today; `lose(pctPerWeek, more)`: the person sets a goal to lose weight, today */
 export const it = base
   .extend('state', ({ app }) => () => {
     return app.ask(energy.get, { query: { date: TODAY } })

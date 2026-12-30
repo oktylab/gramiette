@@ -1,13 +1,12 @@
 import { describe, expect } from 'vitest'
 import { diaryEntries, type Entry } from '@/contracts/diaryEntries'
 import type { Sent } from '@/core/endpoint'
-import { it as base } from './EntryService.it'
 import { stored } from '../../plugins/person'
 import { phoneWith } from '../../plugins/rawRows'
+import { it as base } from './EntryService.it'
 
 type Change = Sent<typeof diaryEntries.change>['body']
 
-/** `change(id, body)`: the changed entry */
 const it = base.extend('change', ({ app }) => async (id: string, body: Change): Promise<Entry> => {
   return (await app.ask(diaryEntries.change, { params: { id }, body })).entry
 })

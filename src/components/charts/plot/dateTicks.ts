@@ -1,16 +1,23 @@
 import { daysBetween } from '@/domain/days'
+import type { Geometry } from './geometry'
+import { textWidth } from './textWidth'
 
-export interface DateTick {
-  /** the place among the dates */
+const LONG_DAYS = 60
+
+const MOST_DAYS = 3
+
+interface DateTick {
   i: number
-  /** how the date is written: a day of a month, or the month alone */
   kind: 'day' | 'month'
 }
 
-const LONG_DAYS = 60
-const MOST_DAYS = 3
+interface NamePlace {
+  x: number
+  textAnchor: 'start' | 'middle' | 'end'
+}
 
-// Which dates have a name under the axis: a few days of a short stretch, else the first days of months.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function dateTicks(dates: string[], room: number): DateTick[] {
   const [first, last] = [dates[0], dates.at(-1)]
   if (!first || !last) return []
@@ -18,11 +25,22 @@ export function dateTicks(dates: string[], room: number): DateTick[] {
   const most = Math.max(2, room)
   const months = dates.flatMap((date, i) => (date.endsWith('-01') ? [i] : []))
   if (daysBetween(first, last) >= LONG_DAYS && months.length >= 2) {
-    // Counted from the end, so that the last month always has its name.
     const every = Math.ceil(months.length / most)
     return months.filter((_, k) => (months.length - 1 - k) % every === 0).map((i) => ({ i, kind: 'month' }))
   }
   const count = Math.min(most, MOST_DAYS, dates.length)
   const gap = (dates.length - 1) / (count - 1)
   return Array.from({ length: count }, (_, k) => ({ i: Math.round(k * gap), kind: 'day' }))
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function namePlace(name: string, i: number, count: number, g: Geometry): NamePlace {
+  const x = g.x(i)
+  const half = textWidth(name.length, g.font) / 2
+  const isPacked = g.slot < 2 * half
+  const edge = g.left + (isPacked ? g.font : 0)
+  if ((isPacked && i === 0) || x - half < edge) return { x: g.left, textAnchor: 'start' }
+  if ((isPacked && i === count - 1) || x + half > g.right) return { x: g.right, textAnchor: 'end' }
+  return { x, textAnchor: 'middle' }
 }

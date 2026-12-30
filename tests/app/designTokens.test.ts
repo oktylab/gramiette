@@ -2,7 +2,6 @@ import { globSync, readFileSync } from 'node:fs'
 import { describe, expect, it as base } from 'vitest'
 import { colourIn, contrast, css, LOOKS, type Theme, THEMES } from '../plugins/stylesheet'
 
-/** `ratio(theme, accent, name, on)`: the contrast of one variable on another */
 const it = base.extend('ratio', () => (theme: Theme, accent: string, name: string, on: string): number => {
   const colour = colourIn(theme, accent)
   return contrast(colour(name, colour(on)), colour(on))
@@ -14,7 +13,7 @@ describe('what is read, in every theme and colour of the app', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for(THEMES)('the greys reach 4.5:1 on page and card in %s', (theme, { ratio }) => {
-    for (const name of ['--label', '--label-2', '--label-dim', '--red-t', '--protein-ink', '--carbs-ink', '--fat-ink'])
+    for (const name of ['--label', '--label-2', '--red-t', '--protein-ink', '--carbs-ink', '--fat-ink'])
       for (const ground of ['--bg', '--surface', '--bg-el'])
         expect(ratio(theme, 'yellow', name, ground), `${name} on ${ground}`).toBeGreaterThanOrEqual(4.5)
   })

@@ -1,9 +1,7 @@
 export const act = {
-  // what the app sees somebody do
   'act.kind.foot': ['On foot', 'À pied'],
   'act.kind.bike': ['By bike', 'À vélo'],
   'act.what': ['Activity', 'Activité'],
-  // what a title calls it, by its pace
   'act.name.walk': ['Walk', 'Marche'],
   'act.name.run': ['Run', 'Course'],
   'act.name.ride': ['Ride', 'Sortie à vélo'],
@@ -12,7 +10,6 @@ export const act = {
   'act.at.afternoon': ['Afternoon {what}', "{what} de l'après-midi"],
   'act.at.evening': ['Evening {what}', '{what} du soir'],
 
-  // before it starts
   'act.start': ['Start', 'Démarrer'],
   'act.thisWeek': ['This week', 'Cette semaine'],
   'act.count.one': ['activity', 'activité'],
@@ -118,7 +115,6 @@ export const act = {
   'act.map.ink.light': ['Light', 'Clair'],
   'act.map.ink.dark': ['Dark', 'Sombre'],
 
-  // a place whose map is not on the phone
   'act.area.get': ['Download map', 'Télécharger la carte'],
   'act.area.getSize': ['Download ~{n} MB', 'Télécharger ~{n} Mo'],
   'act.area.about': ['~{n} MB', '~{n} Mo'],
@@ -132,7 +128,6 @@ export const act = {
   'act.area.houses': ['Houses', 'Maisons'],
   'act.area.hills': ['Hills', 'Relief'],
 
-  // while it goes on
   'act.recording': ['Recording', 'Enregistrement'],
   'act.live.finding': ['Finding you', 'Recherche de ta position'],
   'act.live.unsure': ['Estimating', 'Estimation'],
@@ -149,17 +144,14 @@ export const act = {
   'act.goOn': ['Keep going', 'Continuer'],
   'act.nothing': ['Nothing saved, you did not move', "Rien d'enregistré, tu n'as pas bougé"],
 
-  // one that is over, gone again
   'act.replay': ['Replay', 'Revoir'],
   'act.replay.speed': ['Replay speed', 'Vitesse de lecture'],
 
-  // what the line on the map shows
   'act.line': ['What the line shows', 'Ce que montre la ligne'],
   'act.line.plain': ['Route', 'Trajet'],
   'act.line.speed': ['Speed', 'Vitesse'],
   'act.line.height': ['Height', 'Altitude'],
 
-  // the way put right, one part of it at a time
   'act.edit': ['Edit route', 'Modifier le trajet'],
   'act.edit.what': ['What it was', "Ce que c'était"],
   'act.edit.stop': ['Standing', "À l'arrêt"],
@@ -177,7 +169,6 @@ export const act = {
   'act.edit.end': ['End', 'Fin'],
   'act.edit.nothing': ['Nothing of the route would be left', 'Il ne resterait rien du trajet'],
 
-  // how much
   'act.fact.far': ['Distance', 'Distance'],
   'act.fact.time': ['Time', 'Durée'],
   'act.fact.burned': ['Burned', 'Dépensé'],

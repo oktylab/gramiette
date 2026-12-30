@@ -1,17 +1,10 @@
-import type { Place } from '@/rules/activity/distance'
+import { DEGREE, EARTH_M } from '@/domain/units'
+import type { Place } from '@/rules/activity/line/line'
 
 export type XY = readonly [east: number, north: number]
 
-const EARTH_M = 6_371_009
-const RADIAN = Math.PI / 180
-
-export const apart = (one: XY, other: XY): number => Math.hypot(one[0] - other[0], one[1] - other[1])
-
-export const dot = (one: XY, other: XY): number => one[0] * other[0] + one[1] * other[1]
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The ground around a place, in metres. Over a day on foot it is flat enough.
 export class Plane {
   private readonly middle: Place
   private readonly across: number
@@ -20,21 +13,21 @@ export class Plane {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   constructor(middle: Place) {
     this.middle = middle
-    this.across = Math.cos(middle.lat * RADIAN)
+    this.across = Math.cos(middle.lat * DEGREE)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   toMetres({ lat, lon }: Place): XY {
-    return [(lon - this.middle.lon) * RADIAN * EARTH_M * this.across, (lat - this.middle.lat) * RADIAN * EARTH_M]
+    return [(lon - this.middle.lon) * DEGREE * EARTH_M * this.across, (lat - this.middle.lat) * DEGREE * EARTH_M]
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   toPlace([east, north]: XY): Place {
     return {
-      lat: this.middle.lat + north / EARTH_M / RADIAN,
-      lon: this.middle.lon + east / (EARTH_M * this.across) / RADIAN,
+      lat: this.middle.lat + north / EARTH_M / DEGREE,
+      lon: this.middle.lon + east / (EARTH_M * this.across) / DEGREE,
     }
   }
 }

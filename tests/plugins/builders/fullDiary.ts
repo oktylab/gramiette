@@ -1,5 +1,4 @@
 import { activities } from '@/contracts/activities'
-import { readings } from '@/contracts/readings'
 import { days } from '@/contracts/days'
 import { diary } from '@/contracts/diary'
 import { diaryEntries } from '@/contracts/diaryEntries'
@@ -10,6 +9,7 @@ import { goals } from '@/contracts/goals'
 import { habits } from '@/contracts/habits'
 import { history } from '@/contracts/history'
 import { profile } from '@/contracts/profile'
+import { readings } from '@/contracts/readings'
 import { recipes } from '@/contracts/recipes'
 import { servings } from '@/contracts/servings'
 import { targets } from '@/contracts/targets'
@@ -17,11 +17,11 @@ import type { TestApp } from '../app'
 import { fixesOf } from './fixes'
 
 const DATE = '2026-12-07'
+
 const THAT_DAY = { from: DATE, to: DATE }
 
 type Asking = Pick<TestApp, 'ask'>
 
-/** the ids of what the person made */
 export interface Made {
   bread: string
   recipe: string
@@ -29,7 +29,6 @@ export interface Made {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Something of every kind a person can put in. The catalogue has to have oats.
 export async function fillDiary({ ask }: Asking): Promise<Made> {
   const oats = (await ask(foods.list, { query: { q: 'oats' } })).items[0]?.id ?? ''
   await ask(profile.change, {
@@ -60,7 +59,6 @@ export async function fillDiary({ ask }: Asking): Promise<Made> {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The answers of every screen, by what they are.
 export async function everything({ ask }: Asking, { bread, recipe }: Made): Promise<Record<string, unknown>> {
   return {
     person: await ask(profile.get, {}),

@@ -1,13 +1,8 @@
 import { describe, expect, it as base, vi } from 'vitest'
 import { z } from 'zod'
-import { AppError } from '@/core/errors'
-import { ProviderError } from '@/core/ProviderError'
+import { AppError, ProviderError } from '@/core/errors'
 import { file, json, queryOf, readBody, refusal } from '@/entrypoints/api/http'
 
-/**
- * `refused(error)`: the status and the body of the answer to what was thrown; `Amount`: the body a request has to have;
- * `sent(body)`: such a request
- */
 const it = base
   .extend('refused', () => async (error: unknown): Promise<unknown> => {
     const response = refusal(error)
@@ -87,7 +82,7 @@ describe('json and file', () => {
   it('says what an answer and a file are', () => {
     expect(json({}, 201).status).toBe(201)
     expect(json({}).headers.get('content-type')).toBe('application/json; charset=utf-8')
-    const { headers } = file('a,b', 'text/csv', 'days.csv')
+    const { headers } = file({ content: 'a,b', type: 'text/csv', name: 'days.csv' })
     expect([...headers]).toEqual([
       ['content-disposition', 'attachment; filename="days.csv"'],
       ['content-type', 'text/csv; charset=utf-8'],

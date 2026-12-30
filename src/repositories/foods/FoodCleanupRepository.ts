@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull, notExists, type SQL, sql } from 'drizzle-orm'
+import { and, eq, inArray, isNull, notExists, sql, type SQL } from 'drizzle-orm'
 import { CATALOGUE_UPDATE } from '@/config/foods'
 import type { FoodTableId } from '@/config/foodSources'
 import { Repository } from '@/core/Repository'
@@ -39,8 +39,6 @@ export class FoodCleanupRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Old versions of thousands of written rows slow every search down, and the next start reads through all that was
-  // written since the last checkpoint (4.3 s instead of 1.4 on a PC).
   async tidy(): Promise<void> {
     await this.db.execute(sql`vacuum (analyze) ${foods}`)
     await this.checkpoint()
@@ -54,7 +52,6 @@ export class FoodCleanupRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Recipes name their foods in a list, not by a key.
   private unused(): SQL | undefined {
     const inRecipe = sql`select 1 from ${recipes}, jsonb_array_elements(${recipes.ingredients}) item where item ->> 'foodId' = ${foods.id}::text`
     return and(

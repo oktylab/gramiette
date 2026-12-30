@@ -2,7 +2,6 @@ import { describe, expect, it as base } from 'vitest'
 import type { RecipeUse } from '@/domain/recipes'
 import { hasLoop, reaches, upwards } from '@/rules/meals/recipeTree'
 
-/** `uses`: a lasagne uses a sauce and a béchamel, both use a stock */
 const it = base.extend('uses', (): RecipeUse[] => [
   { outer: 'lasagne', inner: 'sauce' },
   { outer: 'lasagne', inner: 'bechamel' },

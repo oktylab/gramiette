@@ -1,25 +1,20 @@
 import { describe, expect } from 'vitest'
 import { z } from 'zod'
-import { readings } from '@/contracts/readings'
 import { checkIns } from '@/contracts/checkIns'
 import { dataFiles, ExportFile, FirstExportFile } from '@/contracts/dataFiles'
 import { diary } from '@/contracts/diary'
 import { energy } from '@/contracts/energy'
 import { goals } from '@/contracts/goals'
 import { profile } from '@/contracts/profile'
+import { readings } from '@/contracts/readings'
 import { recentSearches } from '@/contracts/recentSearches'
 import { recipes } from '@/contracts/recipes'
 import { servings } from '@/contracts/servings'
 import { targets } from '@/contracts/targets'
-import fileOf1 from '../../plugins/stubs/older/file-1.0.0.json'
-import { PHONE_1_0_0 } from '../../plugins/olderPhone'
 import { it as base } from '../../plugins/it'
+import { PHONE_1_0_0 } from '../../plugins/olderPhone'
+import fileOf1 from '../../plugins/stubs/older/file-1.0.0.json'
 
-/**
- * `file`: one of version 1, as 1.0.0 wrote it. Those of the versions before it had less, or parts that are gone since:
- * `takeIn(then)` imports it with those parts; `early`: it with all that an app with the AI, imports, plans and fasting
- * kept; `date`, and `at`: a moment of it; `id(n)`: an id for a row
- */
 const it = base
   .extend('date', '2026-12-07')
   .extend('at', '2026-12-07T08:00:00Z')
@@ -99,7 +94,6 @@ describe('import, of a file from an earlier version', () => {
     expect(totals.count).toBe(6)
     const { items } = await app.ask(readings.list, { query: { from: date, to: date, kind: 'weight' } })
     expect(items).toMatchObject([{ value: 63.4 }])
-    // and what reads the settings and the entries has an answer
     await app.ask(energy.get, { query: { date } })
   })
 
@@ -130,7 +124,6 @@ describe('import, of a file from an earlier version', () => {
       userServings: [{ ...slice, id: id(3), createdAt: at }],
     })
     expect((await app.ask(checkIns.list, {})).history).toMatchObject([skipped, accepted])
-    // the first of them is on the day of the targets, which are still there
     const { current } = await app.ask(targets.get, { query: { date } })
     expect(current).toEqual({ energy: 2000, protein: 120 })
     expect((await app.ask(servings.list, {})).items).toMatchObject([slice])

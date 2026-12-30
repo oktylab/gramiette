@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { Row, Section } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { WHY } from './NotAllowed.const'
+import { WHY } from './whyNot'
 
 interface NotAllowedProps {
   state: keyof typeof WHY

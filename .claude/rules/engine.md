@@ -1,17 +1,9 @@
 ---
 paths:
-  - "src/entrypoints/**"
-  - "src/services/**"
-  - "src/repositories/**"
-  - "src/clients/**"
-  - "src/rules/**"
+  - "src/entrypoints/worker/**"
+  - "src/entrypoints/mark/**"
   - "src/core/**"
-  - "src/domain/**"
-  - "src/config/**"
-  - "src/contracts/**"
-  - "src/models/**"
-  - "src/page/api/**"
-  - "mobile/**"
+  - "src/clients/shipped/**"
 ---
 
-Read `docs/guides/engine.md` with the Read tool before any work in the folders above, the engine, questions included.
+Read `docs/guides/engine.md` with the Read tool before any work in `src/entrypoints/worker/`, `src/entrypoints/mark/`, `src/core/` or `src/clients/shipped/`, questions included.

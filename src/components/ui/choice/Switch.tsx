@@ -1,6 +1,6 @@
 'use client'
 import type { ReactElement } from 'react'
-import { haptic } from '@/page/native/haptics'
+import { haptic } from '@/page/native/device'
 
 interface SwitchProps {
   checked: boolean

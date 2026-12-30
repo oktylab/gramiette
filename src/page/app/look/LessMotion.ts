@@ -1,10 +1,8 @@
+import { REDUCED } from './reducedMotion'
 import type { Browser } from './textSize'
 
-const REDUCED = '(prefers-reduced-motion: reduce)'
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The app's own switch does what the one of the phone does: whoever asks the browser for less motion hears yes.
 class LessMotion {
   private isOn = false
   private readonly answering = new WeakSet<Browser>()
@@ -26,11 +24,8 @@ class LessMotion {
 
 export const lessMotion = new LessMotion()
 
-export const reducedMotion = (browser: Browser = window): boolean => browser.matchMedia(REDUCED).matches
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The same answer with `matches` saying yes: who listens still listens to the real one.
 function yes(answer: MediaQueryList): MediaQueryList {
   return new Proxy(answer, {
     get(target, key): unknown {

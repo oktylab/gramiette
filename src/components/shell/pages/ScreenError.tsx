@@ -3,14 +3,14 @@ import { type ReactElement, useEffect } from 'react'
 import { Icon, PageLink } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
 import { useOffline } from '@/page/app/useOffline'
-import { reloadPage } from './reloadPage'
 
-export interface ScreenErrorProps {
+interface ScreenErrorProps {
   error: Error
   reset: () => void
 }
 
-// A screen that failed. Offline it is almost always one this device has not opened before: say so, and point to what works.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function ScreenError({ error, reset }: ScreenErrorProps): ReactElement {
   const { t } = useApp()
   const isOffline = useOffline()
@@ -35,4 +35,10 @@ export function ScreenError({ error, reset }: ScreenErrorProps): ReactElement {
       </div>
     </div>
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function reloadPage(): void {
+  window.location.reload()
 }

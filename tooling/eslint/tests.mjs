@@ -1,6 +1,5 @@
 import vitest from '@vitest/eslint-plugin'
 
-// What lies outside the app: a service, the phone, its disk, the data of an older version, a build script.
 const BOUNDARY = ['tests/{clients,models,tooling,page/native,entrypoints/worker}/**/*.test.ts']
 const BY_HAND = 'It passes for many wrong answers too: write out the value it has to be.'
 const WEAK = {
@@ -39,7 +38,6 @@ export const TESTS = [
       'vitest/no-focused-tests': 'error',
       'vitest/warn-todo': 'error',
       'vitest/no-identical-title': 'error',
-      // one group is one behaviour, as a class of tests: what it needs first, then its tests
       'vitest/require-top-level-describe': 'error',
       'vitest/max-nested-describe': ['error', { max: 1 }],
       'vitest/consistent-test-it': ['error', { fn: 'it' }],
@@ -48,7 +46,6 @@ export const TESTS = [
       'vitest/no-duplicate-hooks': 'error',
       'vitest/expect-expect': ['error', { assertFunctionNames: ['expect*', 'assert*', 'refuses'] }],
       'vitest/require-to-throw-message': 'error',
-      // an expect without its matcher checks nothing
       'vitest/valid-expect': ['error', { maxArgs: 2 }],
       'vitest/no-conditional-in-test': 'error',
       'vitest/no-conditional-expect': 'error',

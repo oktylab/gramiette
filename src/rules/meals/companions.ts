@@ -1,9 +1,10 @@
+import { DRINKS_SLOT } from '@/domain/entries'
 import type { NutrientMap } from '@/domain/nutrients'
-import { DRINKS_SLOT } from './water'
 
-// Ours: often enough to call it a habit, and at most two so that the meal stays readable.
 const LEAST_TIMES = 3
+
 const LEAST_SHARE = 0.5
+
 const MOST_OFFERED = 2
 
 interface Logged {
@@ -33,8 +34,6 @@ interface Habit {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The coffee that comes with the toast: foods that keep showing up in the same meal as something already in it, each
-// in the amount logged last.
 export function companionsOf(today: Logged[], past: Logged[]): Record<string, Companion[]> {
   const meals = foodsPerMeal(past)
   const latest = latestOfEach(past)

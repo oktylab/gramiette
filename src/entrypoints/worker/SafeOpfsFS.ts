@@ -5,15 +5,12 @@ import { FileContents } from './FileContents'
 import { kindOf, statOf } from './fileFacts'
 
 const FILE_MODE = 32768
+
 const HELD_MS = 20_000
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Postgres on the web view's private storage. PGlite's own store empties its list to write it again, so an app killed in
-// between starts with an empty database and no error, and it fails in the middle of a statement when no file is free.
-// Here the list has a copy, and a new file waits in memory.
 export class SafeOpfsFS extends BaseFilesystem {
-  // for the bar on the first screen: files opened or made ready, and files a new database has filled
   onReady: TellCount | null = null
   onFilled: TellCount | null = null
   private readonly folder: string
@@ -35,7 +32,6 @@ export class SafeOpfsFS extends BaseFilesystem {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // How many files had to start in memory.
   get overflowed(): number {
     return this.contents.overflowed
   }
@@ -51,7 +47,6 @@ export class SafeOpfsFS extends BaseFilesystem {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // After every statement or transaction, before the app hears that it worked.
   override async syncToFs(): Promise<void> {
     if (this.isClosed) return
     const { waiting } = this.contents
@@ -138,7 +133,6 @@ export class SafeOpfsFS extends BaseFilesystem {
     const node = this.files.tree.find(to)
     this.logFor(node, { opp: 'rename', args: [from, to] })
     if (!over) return
-    // one still in memory took its place, and the list does not know that one yet
     if (!this.isListed(node)) this.logFor(over, { opp: 'unlink', args: [to] })
     this.contents.free(over)
   }
@@ -177,7 +171,6 @@ export class SafeOpfsFS extends BaseFilesystem {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   write(...[fd, buffer, offset, length, position]: Parameters<BaseFilesystem['write']>): number {
     const { node, kind } = this.contents.openAs(fd)
-    // whatever its type says, PGlite hands over the memory itself here and not a view of it
     const memory: ArrayBufferLike = ArrayBuffer.isView(buffer) ? buffer.buffer : buffer
     return this.files.write(this.contents.of(node), kind, new Uint8Array(memory, offset, length), position)
   }
@@ -203,7 +196,6 @@ export class SafeOpfsFS extends BaseFilesystem {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A file that is still in memory goes into the list as a whole later.
   private logFor(node: Node, change: Change): void {
     if (this.isListed(node)) this.files.log(change)
   }

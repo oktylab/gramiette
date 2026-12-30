@@ -2,10 +2,6 @@ import { describe, expect, it as base } from 'vitest'
 import type { MoveKind } from '@/entrypoints/mark/moves/Move'
 import { MOVES } from '@/entrypoints/mark/moves/moves'
 
-/**
- * `play(kind, seconds)`: its lines after so long, the seven of the mark, each as its two ends; `mark`: where those are in
- * the picture of the app, from the left to the right, by the corners of its path
- */
 const it = base
   .extend('mark', () => [
     [27, 82, 40, 110],
@@ -16,7 +12,6 @@ const it = base
     [199, 70, 190, 100],
     [229, 82, 216, 110],
   ])
-  // the lines that can be seen, just before and just after each of four new rounds
   .extend('ends', () => (kind: MoveKind): number[][][] => {
     const move = kind.make()
     const steps = Math.round(kind.seconds * 480)
@@ -44,21 +39,18 @@ const it = base
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// it begins as the still logo, and goes on for as long as somebody waits
 describe.each(Object.values(MOVES))('moves, each of them (%#)', (kind) => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([0, 1, 2, 3, 20])('is the mark after %i rounds', (rounds, { mark, play }) => {
     const lines = play(kind, rounds)
     expect(lines).toHaveLength(7)
-    // 6 on the grid of the mark are 3 px on the first screen
     const off = lines.flatMap((ends, i) => ends.map((value, k) => Math.abs(value - (mark[i]?.[k] ?? 0))))
     expect(Math.max(...off)).toBeLessThan(6)
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // a new round is a moment like any other: 1/480 of a second takes no line far
   it('goes into the next round without a jump', ({ ends }) => {
     const far = ends(kind).flatMap(([before = [], after = []]) =>
       after.map((value, i) => Math.abs(value - (before[i] ?? 0))),

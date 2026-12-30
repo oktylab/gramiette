@@ -1,4 +1,3 @@
-// Products as Open Food Facts writes them, read into foods.
 import { z } from 'zod'
 import { foodOf } from '@/clients/openFoodFacts/food'
 import { OffProduct } from '@/clients/openFoodFacts/product'
@@ -24,7 +23,6 @@ export const recordedHits = (file: string): { hits: unknown[] } =>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the server answered in December 2026 for a product with values "as sold" and "as prepared".
 export function recordedPowder(code: string): Told {
   const answers = new Map(
     Object.entries(z.record(z.string(), RecordedProduct).parse(recorded('off-v3.5-powders.json'))),

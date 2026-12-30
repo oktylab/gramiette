@@ -1,13 +1,29 @@
-import { isSumText, readSum } from '@/rules/sum'
+import { isSumText, readSum } from '@/components/ui/amount/sum'
 
-// three decimals are kept
+export const LOOKS = { row: 'val numf', wide: 'numf', large: 'numf large', step: 'numf step' } as const
+
+const ROLLS: ReadonlySet<string> = new Set(['large', 'step'])
+
 const PARTS = 1000
 
-export type Typed = { isNumber: false } | { isNumber: true; value: number | null }
+interface Writing {
+  point: string
+  decimals?: number | undefined
+}
+
+type Typed = { isNumber: false } | { isNumber: true; value: number | null }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Both "1.5" and "1,5" are numbers, and an empty field is one that is not known yet. Some fields take sums too.
+export function countedText(look: keyof typeof LOOKS, value: number | null, { point, decimals = 0 }: Writing): string {
+  const text = ROLLS.has(look) ? writtenNumber(value, point) : ''
+  if (!text || decimals === 0) return text
+  const [whole = '', rest = ''] = text.split(point)
+  return `${whole}${point}${rest.padEnd(decimals, '0')}`
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function typedNumber(text: string, takesSums = false): Typed {
   if (takesSums) return isSumText(text) ? { isNumber: true, value: readSum(text) } : { isNumber: false }
   const digits = text.replace(',', '.')
@@ -17,7 +33,6 @@ export function typedNumber(text: string, takesSums = false): Typed {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// With three decimals at most, after the sign that the language of the person puts before them.
 export function writtenNumber(value: number | null, point: string): string {
   if (value === null || Number.isNaN(value)) return ''
   return String(Math.round(value * PARTS) / PARTS).replace('.', point)

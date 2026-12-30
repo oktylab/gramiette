@@ -1,7 +1,5 @@
-// En and em dashes and their kin. A true minus in front of a number is none of them.
 const DASH = /[\u2012-\u2015]/
 const ALONE = /^\s*[-\u2212]\s*$/
-// Where a text stands for a value; a sign that is put before a number stands elsewhere.
 const VALUES = new Set(['JSXExpressionContainer', 'JSXAttribute', 'LogicalExpression', 'ConditionalExpression'])
 
 export default {

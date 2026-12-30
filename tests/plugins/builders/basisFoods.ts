@@ -1,7 +1,5 @@
-// Foods of which only the amounts matter: one by weight, one by volume, one that is only counted.
-import type { NutritionBasis } from '@/rules/nutrients/toBasis'
+import type { NutritionBasis } from '@/domain/food'
 
-// a jar of 350 g, a spoon of 16 g
 export const peanutButter: NutritionBasis = {
   basisUnit: 'g',
   nutrients: { energy: 600, protein: 25, fat: 50, carbohydrate: 12, sugars: 0 },
@@ -13,7 +11,6 @@ export const peanutButter: NutritionBasis = {
   packageQuantity: { quantity: 350, unit: 'g' },
 }
 
-// 0.92 g in a ml
 export const oliveOil: NutritionBasis = { basisUnit: 'ml', nutrients: { energy: 828, fat: 92 }, density: 0.92 }
 
 export const multivitamin: NutritionBasis = {

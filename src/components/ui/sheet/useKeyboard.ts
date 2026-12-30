@@ -1,22 +1,15 @@
 import { useEffect, useState } from 'react'
-import { KEYBOARD_PX } from './useKeyboard.const'
+import { Keyboard } from '@/page/app/keyboard/Keyboard'
 
-// Whether the keyboard of the phone is up. The app gets shorter by it, a page in a browser is only covered: what can be
-// seen shrinks in both.
 export function useKeyboard(): boolean {
   const [isUp, setUp] = useState(false)
   useEffect(() => {
     const seen = window.visualViewport
     if (!seen) return
-    let width = window.innerWidth
-    let tallest = 0
+    const keyboard = new Keyboard()
     const read = (): void => {
-      const height = seen.height * seen.scale
-      // turned on its side it has another height
-      if (window.innerWidth !== width) tallest = 0
-      width = window.innerWidth
-      tallest = Math.max(tallest, height)
-      setUp(tallest - height > KEYBOARD_PX)
+      keyboard.hasClosed(Keyboard.seenIn(seen))
+      setUp(keyboard.isOpen)
     }
     read()
     seen.addEventListener('resize', read)

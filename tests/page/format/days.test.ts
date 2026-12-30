@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it as base, vi } from 'vitest'
 import { localISO, setDayStart } from '@/page/format/days'
 
-/** `todayAt(hour, minute, start)`: what day it is at this time of 1 March, for a person whose day starts at `start` */
 const it = base.extend('todayAt', () => (hour: number, minute: number, start?: number): string => {
   vi.setSystemTime(new Date(2028, 2, 1, hour, minute))
   setDayStart(start)
@@ -23,7 +22,6 @@ describe('localISO', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('a day that starts at 3 has the hours before it on the evening before', ({ todayAt }) => {
     expect(todayAt(2, 45)).toBe('2028-03-01')
-    // a leap year
     expect(todayAt(2, 45, 3)).toBe('2028-02-29')
     expect(todayAt(3, 0, 3)).toBe('2028-03-01')
   })

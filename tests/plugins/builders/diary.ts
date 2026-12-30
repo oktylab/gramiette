@@ -1,6 +1,7 @@
 import type { Entry } from '@/contracts/diaryEntries'
 
 const ID = '00000000-0000-4000-8000-000000000001'
+
 const AT = '2026-03-02T12:00:00.000Z'
 
 export const entryOf = (over: Partial<Entry> = {}): Entry => ({

@@ -1,10 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { readUsda } from '@/clients/foodTables/usda'
 
-/**
- * `lentils(more)`: what is read from a record that says no more than this of them; `measured(id, unitName, amount)`: one
- * of the numbers in it
- */
 const it = base
   .extend(
     'lentils',
@@ -65,14 +61,12 @@ describe('readUsda, the nutrients', () => {
 describe('readUsda, the portions', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // each of the three sets writes a tablespoon in its own way
   it.for([
     [{ amount: 2, measureUnit: { name: 'tablespoon' }, gramWeight: 27.2 }, 0.92],
     [{ amount: 1, modifier: 'tbsp', measureUnit: { name: 'undetermined' }, gramWeight: 13.6 }, 0.92],
     [{ portionDescription: '3 tablespoon', measureUnit: { name: 'undetermined' }, gramWeight: 40.8 }, 0.92],
     [{ amount: 1, modifier: 'tbsp, ground', measureUnit: { name: 'undetermined' }, gramWeight: 7 }, null],
     [{ amount: 1, measureUnit: { name: 'fillet' }, gramWeight: 154 }, null],
-    // nothing that is eaten weighs 5 g per ml
     [{ amount: 1, modifier: 'tbsp', measureUnit: { name: 'undetermined' }, gramWeight: 74 }, null],
   ] as const)('%j make a density of %s', ([portion, density], { lentils }) => {
     expect(lentils({ foodPortions: [portion] })?.density).toBe(density)

@@ -2,7 +2,6 @@ import { describe, expect, it as base } from 'vitest'
 import { z } from 'zod'
 import { updatedPhone } from '../plugins/olderPhone'
 
-/** `targetsAfter(rows)`: what stands from today on once a phone with these targets is updated, days counted from today */
 const it = base.extend('targetsAfter', ({}, { onCleanup }) => async (rows: string) => {
   const phone = await updatedPhone(`insert into nutrition_targets (user_id, effective_from, source, targets)
     select id, current_date + day, source, jsonb_build_object('energy', kcal)

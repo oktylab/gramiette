@@ -6,11 +6,6 @@ import { it as base } from '../../plugins/it'
 
 type Input = Sent<typeof diaryEntries.add>['body']
 
-/**
- * `date`; `buckwheat`: a food of which a mug has 560 kcal, and `foodId`: its id in the catalogue;
- * `log(entry)`: adds a serving of it to breakfast, but for what `entry` says;
- * `namesOn(date)`: each meal with something in it, and what
- */
 export const it = base
   .extend('date', '2026-10-01')
   .extend(

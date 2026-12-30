@@ -1,6 +1,6 @@
 # One kind of reading
 
-**Written:** 2026-12-29. **Status:** done on the same day. **Baseline:** 1dc24a1.
+> DO NOT FOLLOW: finished 2026-12-29.
 
 ## Goal
 

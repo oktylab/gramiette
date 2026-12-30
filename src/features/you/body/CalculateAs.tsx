@@ -1,11 +1,16 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { SelectRow } from '@/components/ui'
-import { useApp } from '@/page/app/useApp'
+import { Item, SelectRow } from '@/components/ui'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
-import { CHOICES } from './CalculateAs.const'
+import { useApp } from '@/page/app/useApp'
 
-// Two facts in one choice: whose equations count matters only for who is neither.
+const CHOICES = [
+  { id: 'male', sex: 'male', calcAs: null },
+  { id: 'female', sex: 'female', calcAs: null },
+  { id: 'other', sex: 'other', calcAs: null },
+  { id: 'otherMale', sex: 'other', calcAs: 'male' },
+  { id: 'otherFemale', sex: 'other', calcAs: 'female' },
+] as const
+
 export function CalculateAs(): ReactElement {
   const { t, user } = useApp()
   const save = usePrefs()

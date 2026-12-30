@@ -1,52 +1,42 @@
 import { ON_STREET, SMOOTH } from '@/config/smooth'
-import { apart, dot, type XY } from './Plane'
+import type { XY } from './Plane'
 import type { Near, Streets } from './Streets'
+import { apart, dot } from './xy'
 
-// A place some metres after the one before it.
+const SAME_M = 3
+
+const MOST_GUESSES = 8
+
+const LOWEST = 0.05
+
 export interface Anchor {
   t: number
   at: XY
-  /** metres the signal may have drifted */
   drift: number
-  /** somebody stood here: hardly in the middle of nowhere beside a street */
   isStop: boolean
 }
 
 export interface On {
   near: Near
-  /** from 0 to 1 */
   sureness: number
 }
 
 interface Guess {
-  /** null: on no street of the map */
   near: Near | null
-  /** from the street to the place, and how far that is */
   away: XY
   off: number
   cost: number
-  /** the guesses before it that it can follow, with what that costs */
   links: { from: number; cost: number }[]
 }
 
 interface Step {
   metres: number
-  /** how much of a drift is left after it */
   stays: number
-  /** metres, squared, that a place moves by without any street */
   usual: number
 }
 
-// Two streets that near are one place.
-const SAME_M = 3
-const MOST_GUESSES = 8
-const LOWEST = 0.05
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// How sure it is, for each place, that somebody was on which street. It looks for the row of streets, or of none, that
-// explains all places best (Viterbi, forward and back), and compares it with the best row that was elsewhere at that place.
-// What counts is less how near a street is than whether the distance to it stays the same, because a drift does.
 export function onStreets(anchors: Anchor[], streets: Streets): (On | null)[] {
   const rows: Guess[][] = []
   for (const [i, anchor] of anchors.entries())
@@ -116,7 +106,6 @@ function guessOn(
     if (!guess.near) return [{ from: k, cost: ON_STREET.enter + fresh }]
     const metres = streets.between(guess.near, near)
     if (metres > 1.7 * step.metres + 14) return []
-    // the same drift, seen from a street that may point elsewhere
     const same = step.stays * dot(guess.away, away)
     const left = room * (1 - same * same) + SMOOTH.shake ** 2
     const detour = Math.max(0, Math.abs(metres - step.metres) - 1) / ON_STREET.detour
@@ -142,7 +131,6 @@ function surest(row: Guess[], costs: number[]): On | null {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the rest of the way costs from each guess before.
 function backOver(row: Guess[], after: number[], before: number): number[] {
   const costs = Array.from({ length: before }, () => Infinity)
   for (const [k, { links }] of row.entries())

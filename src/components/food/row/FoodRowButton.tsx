@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
+import { FoodPic } from '@/components/food/picture/FoodPic'
+import { LeastText } from '@/components/nutrients/LeastText'
 import { useApp } from '@/page/app/useApp'
-import { FoodPic } from './FoodPic'
 import type { FoodRowProps } from './FoodRow'
-import { LeastText } from './LeastText'
 
 export function FoodRowButton({
   name,

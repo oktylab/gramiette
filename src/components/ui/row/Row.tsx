@@ -1,7 +1,7 @@
 'use client'
 import type { ReactElement } from 'react'
-import { RowContent, type RowContentProps } from './RowContent'
 import { PageLink } from '@/components/ui/page/PageLink'
+import { RowContent, type RowContentProps } from './RowContent'
 
 interface RowProps extends RowContentProps {
   onClick?: () => void
@@ -14,7 +14,6 @@ export function Row({ onClick, danger, href, ...content }: RowProps): ReactEleme
     .filter(Boolean)
     .join(' ')
   const inner = <RowContent {...content} />
-  // A page of ours opens inside the app; anything with a scheme goes out to the browser.
   if (href?.startsWith('/'))
     return (
       <PageLink className={className} href={href}>

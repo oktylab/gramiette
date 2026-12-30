@@ -19,11 +19,15 @@
 
 ### 4. A new version opens old data
 
-**Do:** Before a release, open a database written by the last one, and restore a backup made with it: unpack the web files
-of its APK, and run `tooling/look/drive.mjs` with `OLDER=` that folder and the steps `same restore: same`.
-**Why:** The phone holds the only copy of the diary.
+**Do:** Before a release, install the last one on a phone or an emulator, fill in a few days and save a backup, then install the new one over it and restore that backup.
+**Why:** The phone holds the only copy of the diary, and a migration that fails there can be repaired by nobody.
 
 ### 5. The source stays offered
 
 **Do:** Keep the licence, `NOTICE.md` and the in-app licence page true to what ships, with the address of this source.
 **Why:** The AGPL asks for exactly this.
+
+### 6. A release says what changed for a person
+
+**Do:** Add the version to `CHANGELOG.md` in the words of somebody who uses the app, and no word about the code.
+**Why:** The file is what the download page links to, and its readers decide by it whether to update.

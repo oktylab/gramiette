@@ -1,12 +1,12 @@
 import { type ReactElement, useState } from 'react'
-import type { Portion } from '@/domain/food'
-import { type Item, itemId, type RecipeDto } from '@/components/food/item/items'
-import { Later, SearchField } from '@/components/ui'
+import { type Item, itemId, type RecipeDto } from '@/components/food/item/item'
+import { useItems } from '@/components/food/item/useItems'
+import type { ItemRowProps } from '@/components/food/row/ItemRow'
 import { SearchResults } from '@/components/food/search/SearchResults'
 import { useFoodSearch } from '@/components/food/search/useFoodSearch'
-import type { ItemRowProps } from '@/components/food/row/ItemRow'
-import { useItems } from '@/components/food/item/useItems'
+import { Later, SearchField } from '@/components/ui'
 import type { Food } from '@/contracts/foods'
+import type { Portion } from '@/domain/food'
 import { LastEaten } from './LastEaten'
 import { ScanButton } from './ScanButton'
 import { ScanPane } from './ScanPane'
@@ -15,16 +15,11 @@ type RowActions = Pick<ItemRowProps, 'onOpen' | 'onAdd' | 'isIn'>
 
 export interface Picking {
   onPick: (food: Food) => void
-  /** gives every row a plus, which takes the food as it is mostly eaten and leaves the list open */
   onAdd?: ((item: Item, portion: Portion | null) => void) | undefined
-  /** the ids of what was taken already; the plus of such a food gives it back */
   chosen?: ReadonlySet<string>
-  /** offers the person's recipes as well */
   onRecipe?: (recipe: RecipeDto) => void
-  /** the id of a recipe that is not offered */
   without?: string
   initialQuery?: string
-  /** with the camera */
   scan?: boolean
 }
 

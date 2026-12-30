@@ -1,14 +1,12 @@
 import type { Columns } from './columns'
 import { packedTable } from './packedTable'
 
-// carbohydrate without fibre, as on European labels
 const COLUMNS: Columns = {
   energy: ['kcal', 'kcal'],
   protein: ['g', 'PROT'],
   carbohydrate: ['g', 'CHO'],
   sugars: ['g', 'SUGAR'],
   fibre: ['g', 'FIBT'],
-  // 18:3 as a whole, in food almost all of it alpha-linolenic acid
   fat: ['g', 'FAT'],
   saturated_fat: ['g', 'FASAT'],
   monounsaturated_fat: ['g', 'FAMS'],
@@ -26,7 +24,6 @@ const COLUMNS: Columns = {
   zinc: ['mg', 'ZN'],
   selenium: ['µg', 'SE'],
   iodine: ['µg', 'ID'],
-  // retinol equivalents count carotenoids higher than RAE does
   vitamin_a: ['µg', '~VITA'],
   vitamin_b1: ['mg', 'THIACLHCL'],
   vitamin_b2: ['mg', 'RIBF'],

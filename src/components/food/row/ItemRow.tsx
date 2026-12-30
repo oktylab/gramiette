@@ -1,22 +1,20 @@
 import type { ReactElement } from 'react'
+import type { Item } from '@/components/food/item/item'
+import type { Items } from '@/components/food/item/useItems'
 import { useApp } from '@/page/app/useApp'
 import { foodIcon } from '@/rules/foods/foodIcon'
-import { FoodRow, type FoodRowProps } from './FoodRow'
-import type { Item } from '@/components/food/item/items'
+import { FoodRow, type FoodRowProps, type SwipeAction } from './FoodRow'
 import { SourceMark } from './SourceMark'
-import type { Items } from '@/components/food/item/useItems'
-import { useStar } from './useStar'
 
 export interface ItemRowProps extends Omit<FoodRowProps, 'name' | 'icon' | 'pic' | 'sub' | 'kcal' | 'least' | 'about'> {
   item: Item
   items: Items
-  /** with the small sign of where it comes from, for lists that hold more than one source */
   marked?: boolean
-  /** with the protein of the amount */
   protein?: boolean
 }
 
-// A food or a recipe as a FoodRow.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function ItemRow({ item, items, marked, protein, ...row }: ItemRowProps): ReactElement {
   const { t, fmt } = useApp()
   const starred = useStar(item, items)
@@ -44,4 +42,16 @@ export function ItemRow({ item, items, marked, protein, ...row }: ItemRowProps):
       {...row}
     />
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function useStar(item: Item, { favourites }: Items): SwipeAction | undefined {
+  const { t } = useApp()
+  if (item.kind !== 'food') return undefined
+  const { id } = item.food
+  const run = (): void => favourites.toggle(id)
+  return favourites.ids.has(id)
+    ? { icon: 'starFill', label: t('food.unstar'), run }
+    : { icon: 'star', label: t('food.star'), run }
 }

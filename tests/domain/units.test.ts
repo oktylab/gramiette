@@ -6,7 +6,6 @@ import * as units from '@/domain/units'
 describe('household units', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // NIST Handbook 44, appendix C
   it('have their defined size', () => {
     expect(units.MASS_UNITS.lb).toBe(453.59237)
     expect(units.MASS_UNITS.oz).toBe(28.349523125)
@@ -71,7 +70,6 @@ describe('parseNutrientUnit, a unit as it is written', () => {
   it.each([
     ['g', ['g', 'G', ' gram ', 'Gram(s)']],
     ['mg', ['mg', 'MG', 'Milligram(s)']],
-    // the micro sign, the Greek letter, and what a keyboard without either writes
     ['µg', ['\u00b5g', '\u03bcg', 'ug', 'mcg', 'microgram']],
     ['kcal', ['kcal', 'Calories', 'Calorie(s)', 'cal']],
     ['kj', ['kJ', 'KJ']],

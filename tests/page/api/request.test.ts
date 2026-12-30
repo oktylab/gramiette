@@ -3,10 +3,6 @@ import { ApiError } from '@/page/api/ApiError'
 import { request, writes } from '@/page/api/request'
 import { stubWorker } from '../../plugins/stubWorker'
 
-/**
- * `worker`: one for the file, because the page starts it once; `answers(status, body)`: what it says from now on;
- * `refusal()`: how the next question is refused
- */
 const it = base
   .extend('worker', { scope: 'file' }, () => stubWorker())
   .extend('answers', ({ worker }) => (status: number, body: string): void => {

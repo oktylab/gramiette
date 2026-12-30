@@ -3,7 +3,6 @@ import { DAY_STATUSES, type DayTag } from '@/domain/dayInfo'
 import { changed, day, oneOf } from './columns'
 import { personId } from './personId'
 
-// What the person said about a whole day. No row: they said nothing.
 export const days = pgTable(
   'days',
   {

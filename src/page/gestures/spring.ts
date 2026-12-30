@@ -1,20 +1,19 @@
-import { reducedMotion } from '@/page/app/look/LessMotion'
+import { reducedMotion } from '@/page/app/look/reducedMotion'
 
-// Movement that goes on where a finger let go: a damped spring that starts with the finger's speed. The path is worked
-// out beforehand and handed to the browser as keyframes, so it runs beside the page's own work.
 export const SPRINGS = { fast: 1400, normal: 700, slow: 300 } as const
-// the same for all three, so nothing swings back visibly
+
 const DAMPING = 0.9
+
 const FRAME_MS = 1000 / 60
+
 const LONGEST_FRAMES = 120
-// settled: closer than this, in px, and slower than this, in px a second
+
 const NEAR = 0.5
+
 const STILL = 20
 
 export interface Moving {
-  /** ends it here and says where that is */
   stop: () => number
-  /** px a second, now */
   speed: () => number
 }
 
@@ -26,7 +25,6 @@ interface Part {
 interface Way {
   from: number
   to: number
-  /** px a second at the start */
   speed: number
   kind?: keyof typeof SPRINGS
 }
@@ -60,7 +58,6 @@ export function spring(parts: Part[], { from, to, speed, kind = 'normal' }: Way,
   const path = reducedMotion() ? [to, to] : springPath(from, to, speed, SPRINGS[kind])
   const last = path.length - 1
   const pointAt = (frame: number): number => path.at(frame) ?? to
-  // the end is the element's own style, the animation only plays on top of it
   for (const { el, draw } of parts) Object.assign(el.style, draw(to))
   const running = parts.map(({ el, draw }) => ({
     el,

@@ -1,17 +1,19 @@
 'use client'
 import { type ReactElement, useLayoutEffect, useRef, useState } from 'react'
-import { glideFrom } from './glideFrom'
+import { reducedMotion } from '@/page/app/look/reducedMotion'
 import { Reel } from './Reel'
 
+const GLIDE_MS = 240
+
+const HALF = 0.5
+
 interface CounterProps {
-  /** as it is written */
   text: string
-  /** the number that it says, or anything that grows with it */
   value: number
 }
 
-// A number that rolls to the next one, as on a counter with wheels. Each figure keeps its place from the right, so the
-// tens stay the tens when there is one more in front. A screen reader needs the number beside it.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function Counter({ text, value }: CounterProps): ReactElement {
   const box = useRef<HTMLSpanElement>(null)
   const signs = [...text]
@@ -27,9 +29,18 @@ export function Counter({ text, value }: CounterProps): ReactElement {
       {signs.map((sign, i) => {
         const place = length - i
         if (!/\d/.test(sign)) return <span key={place}>{sign}</span>
-        // one that comes later rolls in, too
         return <Reel key={place} from={place > first ? '' : sign} sign={sign} value={value} />
       })}
     </span>
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function glideFrom(box: HTMLElement, figures: number): void {
+  if (reducedMotion() || getComputedStyle(box).justifySelf !== 'center') return
+  box.animate([{ transform: `translateX(${figures * HALF}ch)` }, { transform: 'none' }], {
+    duration: GLIDE_MS,
+    easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+  })
 }

@@ -4,10 +4,10 @@ import { targets as targetsOf } from '@/contracts/targets'
 import { addDays } from '@/domain/days'
 import type { MacroTargets } from '@/domain/targets'
 import type { T } from '@/i18n'
-import { ask } from '@/page/api/ask'
+import { ask } from '@/page/api/request'
 import { localISO } from '@/page/format/days'
-import type { Fmt } from '@/page/format/format'
-import { callNative, hasPlugin } from './native'
+import type { Fmt } from '@/page/format/makeFormat'
+import { callNative, hasPlugin } from './bridge'
 
 interface Face {
   big: string
@@ -22,7 +22,6 @@ interface Eaten {
 }
 
 interface Shown {
-  /** false for who keeps calories off the screen: protein comes first then */
   calories: boolean
   t: T
   fmt: Fmt
@@ -63,15 +62,12 @@ export function dayEnds(now: Date, dayStartHour = 0): number {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The widget cannot count: it gets finished texts for now and for the empty day that follows, and the moment one turns
-// into the other.
 export async function syncWidget({ settings }: User, t: T, fmt: Fmt): Promise<void> {
   if (!widgetAvailable()) return
   const today = localISO()
   const targetsOn = async (date: string): Promise<MacroTargets | null> =>
     (await ask(targetsOf.get, { query: { date } })).current
   try {
-    // tomorrow can be a training day, with a target of its own
     const [day, targets, tomorrow] = await Promise.all([
       ask(diary.day, { params: { date: today } }),
       targetsOn(today),
@@ -86,14 +82,11 @@ export async function syncWidget({ settings }: User, t: T, fmt: Fmt): Promise<vo
       add: t('tab.add'),
       scan: t('widget.scan'),
     })
-  } catch {
-    // the widget keeps what it had; the next change tries again
-  }
+  } catch {}
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The page a button of the widget asked for, if one did.
 export async function openedFor(): Promise<string | undefined> {
   if (!widgetAvailable()) return undefined
   return (await callNative<{ path?: string }>('Widget', 'opened')).path

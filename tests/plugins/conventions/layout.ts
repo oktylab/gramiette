@@ -1,13 +1,16 @@
 import ts from 'typescript'
 import { lineOf, list, parse } from './tree'
 
+export const guide = 'docs/guides/tests.md'
+
+export const rules = [
+  'Tests only: a test file holds imports, fixtures and groups of tests, and no constant, function or variable',
+]
+
 const STEPS = ['it', 'beforeAll', 'beforeEach', 'afterEach', 'afterAll']
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A test file holds its imports and types, what its tests ask for by name, and one group of tests for each behaviour. No
-// constant, no function and no variable stands beside them: what makes data is a builder, and what several tests share is
-// a fixture.
 export function problems(root: string): string[] {
   return list(root, 'tests/**/*.{test,it}.ts').flatMap((file) => {
     const source = parse(root, file)
@@ -73,7 +76,6 @@ function inGroup(node: ts.Statement): ts.Statement[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `it` for `it.for([…])('…', …)`.
 function rootOf(node: ts.Statement): string {
   let one: ts.Node = ts.isExpressionStatement(node) ? node.expression : node
   while (ts.isCallExpression(one) || ts.isPropertyAccessExpression(one) || ts.isTaggedTemplateExpression(one)) {

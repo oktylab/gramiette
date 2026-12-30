@@ -3,9 +3,9 @@ import type { Food } from '@/contracts/foods'
 import { foodUpdates } from '@/contracts/foodUpdates'
 import { plain } from '../../plugins/builders/foods'
 import { recordedHits, recordedProduct } from '../../plugins/builders/offProducts'
-import { it } from './ProductService.it'
 import { stored } from '../../plugins/person'
 import { network } from '../../plugins/stubs/network'
+import { it } from './ProductService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -166,7 +166,6 @@ describe('list, a product that is on the phone already', () => {
     const soldIn = new Map(found.map(({ id, countries }) => [id, countries.toSorted()]))
     expect(soldIn.get(soummam)).toEqual(['DZ'])
     expect(soldIn.get(carrefour)).toEqual(['BE', 'ES', 'FR'])
-    // one of the recorded ones names Algeria
     expect(found.filter(({ countries }) => countries.join() === 'DZ')).toHaveLength(1)
   })
 })

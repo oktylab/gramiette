@@ -9,14 +9,12 @@ import { FoodService } from './FoodService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Recipes change, and so do typing errors. Days already logged keep their own numbers.
 export class FoodUpdateService extends Service {
   private readonly foods = this.scope.use(FoodService)
   private readonly openFoodFacts = this.scope.shared.use(OpenFoodFactsClient)
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What saving it would change. Nothing is saved.
   async check(userId: string, id: string): Promise<FoodCheck> {
     const food = await this.foods.get(userId, id)
     const now = await this.today(food)
@@ -37,7 +35,6 @@ export class FoodUpdateService extends Service {
   private async today({ source, sourceId }: Food): Promise<NormalizedFood | null> {
     if (source !== 'off') throw new AppError('not_refreshable', 'Only foods from Open Food Facts can be checked again')
     const now = await this.openFoodFacts.product(sourceId)
-    // the same record, even if its number comes back written another way
     return now && { ...now, sourceId }
   }
 }

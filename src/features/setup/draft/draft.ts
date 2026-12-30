@@ -1,43 +1,43 @@
 import { ASKED } from '@/config/body'
 import type { User } from '@/contracts/profile'
-import type { DeficitBlock } from '@/domain/energy'
 import type { GoalKind, OwnPace, PaceChoice } from '@/domain/goals'
+import { tenths } from '@/domain/numbers'
 import type { Everyday, Sex } from '@/domain/person'
 import type { UnitSystem } from '@/domain/units'
-import { localISO } from '@/page/format/days'
-import type { Person } from '@/rules/energy/burn'
-import { deficitBlock, isMoving, isTooLightToLose, kindFor } from '@/rules/energy/goal'
-import { asSaved, choiceOf, goalOn, goalWith, ownOf, paceAgain, type SavedGoal } from '@/rules/energy/ownPace'
-import { suggest, type Suggestion } from '@/rules/energy/suggest'
-import { burnOf, type Learnt } from './learnt'
+import type { Step } from '@/features/setup/steps/useSteps'
+import { isMoving, isTooLightToLose, kindFor, leastHealthyKg } from '@/rules/energy/plan/goal'
+import { choiceOf, ownOf, type SavedGoal } from '@/rules/energy/plan/ownPace'
 
-// What the setup asks.
+const TRAINING_DAYS = 3
+
+const AGE = 30
+
+const HEIGHT_CM = 170
+
+const WEIGHT_KG = 70
+
+const LESS = 0.93
+
+const MORE = 1.05
+
 export interface Draft {
   sex: Sex | null
-  /** with sex 'other': which formula, null is the average */
   calcAs: 'male' | 'female' | null
   birthYear: number | null
   heightCm: number | null
   weightKg: number | null
   everyday: Everyday | null
   trainingDays: number
-  /** set by hand in the settings, in place of the two above */
   activityFactor: number | null
   goal: GoalKind | null
-  /** null until one is chosen: that of the goal that runs, or the normal one */
   pace: PaceChoice | null
-  /** the numbers of a custom pace */
   own: OwnPace | null
-  /** the ones typed by hand, found again after a look at another pace */
   typed: OwnPace | null
-  /** may stay empty */
   targetKg: number | null
-  /** the goal that runs */
   stored: SavedGoal | null
   unitSystem: UnitSystem
 }
 
-// What the settings know and the setup does not ask.
 export type Known = Pick<User, 'measuredRestingKcal' | 'lifeStage' | 'settings'>
 
 export type SetDraft = (change: Partial<Draft>) => void
@@ -54,11 +54,8 @@ interface Range {
   max: number
 }
 
-const TRAINING_DAYS = 3
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What a person can be, in years, cm and kg.
 export function bodyRanges(): Record<'birthYear' | 'heightCm' | 'weightKg', Range> {
   const year = new Date().getFullYear()
   const { age, heightCm, weightKg } = ASKED
@@ -71,7 +68,6 @@ export function bodyRanges(): Record<'birthYear' | 'heightCm' | 'weightKg', Rang
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The answers so far, over what is stored.
 export function answersOf(
   user: Pick<
     User,
@@ -104,7 +100,6 @@ export function answersOf(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The first fact that is missing or cannot be.
 export function bodyProblem(draft: Draft): Problem | null {
   if (!draft.sex) return { field: 'sex', empty: true }
   const ranges = bodyRanges()
@@ -118,15 +113,6 @@ export function bodyProblem(draft: Draft): Problem | null {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Why losing weight is not offered to this person.
-export function blockOf(draft: Draft, known: Known): DeficitBlock | null {
-  const person = personOf(draft, known)
-  return person && deficitBlock(person)
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Another goal keeps its weight while that lies on the same side; the stored one comes back with its own goal.
 export function withGoal(draft: Draft, goal: GoalKind): Partial<Draft> {
   const { weightKg, targetKg, stored } = draft
   const fits = (kg: number): boolean => weightKg !== null && kindFor(weightKg, kg, goal) === goal
@@ -138,14 +124,12 @@ export function withGoal(draft: Draft, goal: GoalKind): Partial<Draft> {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What was chosen as a pace belongs to the goal it was chosen for.
 export function withKind(draft: Draft, goal: GoalKind): Partial<Draft> {
   return goal === draft.goal ? {} : { ...withGoal(draft, goal), pace: null, own: null, typed: null }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A goal weight that cannot be, is too light to lose down to, or lies on the other side of the weight now. Only losing and gaining ask for one.
 export function goalProblem(draft: Draft): Problem | null {
   const { goal, weightKg, targetKg } = draft
   if (!goal || !isMoving(goal) || weightKg === null || targetKg === null) return null
@@ -163,46 +147,19 @@ export function isTooLight({ goal, targetKg, heightCm }: Pick<Draft, 'goal' | 't
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What is saved. The goal that runs keeps its pace until another one is chosen.
-export function goalOf(draft: Draft, today = localISO()): SavedGoal | null {
-  const { goal: kind, pace, own, targetKg, weightKg, stored, unitSystem } = draft
-  if (!kind || !weightKg) return null
-  const again = (way: OwnPace | null): OwnPace | null => way && paceAgain(way, targetKg && targetKg - weightKg, today)
-  const running = stored?.kind === kind ? asSaved(stored) : null
-  if (running && pace === null)
-    return { ...running, targetKg, ...(targetKg !== running.targetKg && again(ownOf(running))) }
-  const isCustom = pace === 'custom'
-  const goal = goalWith(isCustom ? 'normal' : (pace ?? 'normal'), { kind, targetKg }, weightKg, unitSystem)
-  return isCustom ? { ...goal, pace, ...again(own) } : goal
+export function startOf(step: Step, draft: Draft): Partial<Draft> {
+  const { birthYear, heightCm, weightKg, targetKg } = draft
+  if (step === 'birth') return { birthYear: birthYear ?? new Date().getFullYear() - AGE }
+  if (step === 'height') return { heightCm: heightCm ?? HEIGHT_CM }
+  if (step === 'weight') return { weightKg: weightKg ?? WEIGHT_KG }
+  if (step === 'target') return { targetKg: targetKg ?? goalWeight(draft) }
+  return {}
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The targets of a day, once everything is answered.
-export function resultOf(draft: Draft, known: Known, learnt?: Learnt | null): Suggestion | null {
-  const today = localISO()
-  const person = personOf(draft, known)
-  const goal = goalOf(draft, today)
-  if (!person || !draft.everyday || !goal) return null
-  const { energyModel } = known.settings
-  return suggest(person, goalOn(goal, today), energyModel, learnt ? burnOf(person, known, learnt) : undefined)
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function personOf(draft: Draft, { measuredRestingKcal, lifeStage }: Known): Person | null {
-  const { sex, calcAs, birthYear, heightCm, weightKg, everyday, trainingDays, activityFactor } = draft
-  if (bodyProblem(draft) || !sex || !birthYear || !heightCm || !weightKg) return null
-  return {
-    sex,
-    calcAs: sex === 'other' ? calcAs : null,
-    age: new Date().getFullYear() - birthYear,
-    heightCm,
-    weightKg,
-    everyday: everyday ?? 'sitting',
-    trainingDays,
-    activityFactor,
-    measuredRestingKcal,
-    lifeStage,
-  }
+function goalWeight({ goal, weightKg, heightCm }: Draft): number {
+  const now = weightKg ?? WEIGHT_KG
+  if (goal === 'gain') return Math.round(now * MORE)
+  return tenths(Math.min(now - 1, Math.max(Math.round(now * LESS), Math.ceil(leastHealthyKg(heightCm ?? HEIGHT_CM)))))
 }

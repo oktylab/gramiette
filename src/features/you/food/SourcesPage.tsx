@@ -4,7 +4,6 @@ import { useApp } from '@/page/app/useApp'
 import { SourceRows } from './SourceRows'
 import { useFoodSources } from './useFoodSources'
 
-// Which food databases a search looks through.
 export function SourcesPage(): ReactElement {
   const { t } = useApp()
   const sources = useFoodSources()

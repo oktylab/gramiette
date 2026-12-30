@@ -3,11 +3,6 @@ import type { ActivityClock, Fixes } from '@/domain/activity'
 import { fixesOf } from '../builders/fixes'
 import { it as base } from '../it'
 
-/**
- * `date`; `at(minutes, seconds)`: a moment of it, counted from 8 o'clock; `start(minutes)`, `clock(id, clock)`;
- * `finish(id, at, fixes)`: null when nobody moved; `straight(seconds, speed)`: the places of a way to the north;
- * `walked()`: a finished walk of 500 seconds with 1.4 m each
- */
 export const it = base
   .extend('date', '2026-11-02')
   .extend(

@@ -1,6 +1,6 @@
 # Without supplements
 
-**Written:** 2026-12-29. **Status:** done on the same day. **Baseline:** 2eef0e8.
+> DO NOT FOLLOW: finished 2026-12-29.
 
 ## Goal
 

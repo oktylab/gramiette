@@ -1,23 +1,16 @@
 import { z } from 'zod'
-import { LETTERS } from '@/config/letters'
+import { LETTERS } from '@/config/limits'
 import { endpoint } from '@/core/endpoint'
-import { DAY_STATUSES, DAY_TAGS } from '@/domain/dayInfo'
-import { CalendarDay, DayRange } from './common'
+import { DAY_STATUSES, DAY_TAGS, DayInfo } from '@/domain/dayInfo'
+import { CalendarDay } from '@/domain/days'
+import { DayRange } from './fields'
 
 const ByDate = z.object({ date: CalendarDay })
 
-export const DayInfo = z.object({
-  /** null: nobody said, so the app judges by what is in the day */
-  status: z.enum(DAY_STATUSES).nullable(),
-  tags: z.array(z.enum(DAY_TAGS)),
-  note: z.string().nullable(),
-})
-export type DayInfo = z.infer<typeof DayInfo>
-
 export const ListedDay = z.object({ date: CalendarDay, ...DayInfo.shape })
+
 export type ListedDay = z.infer<typeof ListedDay>
 
-// Only what is sent changes.
 export const DayInput = z
   .object({
     status: z.enum(DAY_STATUSES).nullable(),
@@ -25,11 +18,11 @@ export const DayInput = z
       .array(z.enum(DAY_TAGS))
       .max(DAY_TAGS.length)
       .transform((sent) => DAY_TAGS.filter((tag) => sent.includes(tag))),
-    /** an empty text removes the note */
     note: z.string().trim().max(LETTERS.dayNote).nullable(),
   })
   .partial()
   .strict()
+
 export type DayInput = z.infer<typeof DayInput>
 
 export const days = {

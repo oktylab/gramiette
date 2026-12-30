@@ -1,18 +1,19 @@
 import { z } from 'zod'
 import { endpoint } from '@/core/endpoint'
+import { DayInfo } from '@/domain/dayInfo'
+import { CalendarDay } from '@/domain/days'
 import { FOOD_ICONS } from '@/domain/foodIcons'
-import { CalendarDay } from './common'
-import { DayInfo } from './days'
+import { NutrientMap } from '@/domain/nutrients'
 import { Entry } from './diaryEntries'
-import { NutrientMap, Totals } from './nutrition'
+import { Totals } from './nutrition'
 
-// With the picture and the drawing its food has now, which are not part of the copy an entry keeps.
 export const DayEntry = z.object({
   ...Entry.shape,
   imageUrl: z.string().nullable(),
   imageLicense: z.string().nullable(),
   icon: z.enum(FOOD_ICONS),
 })
+
 export type DayEntry = z.infer<typeof DayEntry>
 
 export const DiaryDay = z.object({
@@ -20,28 +21,24 @@ export const DiaryDay = z.object({
   meals: z.array(z.object({ id: z.string(), name: z.string(), entries: z.array(DayEntry), subtotal: Totals })),
   drinks: z.object({
     entries: z.array(z.object({ ...DayEntry.shape, ml: z.number() })),
-    /** what counts toward the water goal, wherever it was logged */
     ml: z.number(),
-    /** how much of `ml` was drunk with a meal */
     mealMl: z.number(),
     subtotal: Totals,
   }),
   totals: Totals,
   day: DayInfo,
 })
+
 export type DiaryDay = z.infer<typeof DiaryDay>
 
 export const AverageMeal = z.object({
-  /** 'own': the mean of the person's own days; 'typical': a usual share of their target or of a reference day */
   basis: z.enum(['own', 'typical']),
-  /** how many days have this meal */
   days: z.number(),
-  /** whether a typical one comes from the person's own target */
   fromTargets: z.boolean(),
-  /** of a whole day, 0 to 1 */
   share: z.number(),
   nutrients: NutrientMap,
 })
+
 export type AverageMeal = z.infer<typeof AverageMeal>
 
 export const Companion = z.object({
@@ -51,11 +48,10 @@ export const Companion = z.object({
   icon: z.enum(FOOD_ICONS),
   amount: z.number(),
   unit: z.string(),
-  /** kcal of that amount */
   energy: z.number().nullable(),
-  /** the name of the food in the meal it usually comes with */
   with: z.string(),
 })
+
 export type Companion = z.infer<typeof Companion>
 
 export const diary = {
@@ -80,7 +76,6 @@ export const diary = {
     path: '/api/v1/diary/companions',
     query: z.object({ date: CalendarDay }),
     queryRefusal: 'invalid_date',
-    /** by meal */
     answer: z.object({ meals: z.record(z.string(), z.array(Companion)) }),
     errors: ['invalid_date'],
   }),

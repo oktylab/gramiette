@@ -1,19 +1,12 @@
-import { bump } from '@/entrypoints/mark/curves'
-import { strongAt, turnAt } from '@/entrypoints/mark/dial'
-import { lineOf } from '@/entrypoints/mark/lineOf'
+import { bump, lineOf, SIDES, strongAt, turnAt } from '@/entrypoints/mark/drawing'
 import { Spring } from '@/entrypoints/mark/Spring'
-import { SIDES } from '@/entrypoints/mark/mark.const'
 import type { Move, MoveKind } from './Move'
 
-// How hard each hangs on those beside it, and the needle on its two.
 const HOLD = 170
+
 const NEEDLE_HOLD = 51
 
-// Something heavy lands on the needle, and the wave runs out through the lines.
-export const weight: MoveKind = { seconds: 1.7, make }
-
 function make(): Move {
-  // the needle, and the lines from it to the outside: both sides do the same
   const row = [new Spring(), new Spring(), new Spring(), new Spring()]
   const pulledAt = (i: number): number => row[i]?.at ?? 0
 
@@ -42,3 +35,5 @@ function make(): Move {
       }),
   }
 }
+
+export const weight: MoveKind = { seconds: 1.7, make }

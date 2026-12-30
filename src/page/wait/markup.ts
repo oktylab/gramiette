@@ -1,17 +1,19 @@
+const PIECE = /<!--[^]*?-->|<\/([\w-]+)>|<([a-z][\w-]*)((?:\s+[^\s=>/]+(?:="[^"]*")?)*)\s*\/?>|[^<]+/gi
+
+const ATTRIBUTE = /([^\s=]+)(?:="([^"]*)")?/g
+
+const HAS_NO_END = new Set(['img', 'input', 'br', 'hr', 'wbr', 'source', 'link', 'meta'])
+
 export interface Tag {
   tag: string
   attributes: Map<string, string>
   children: Markup[]
 }
+
 export type Markup = Tag | string
 
-const PIECE = /<!--[^]*?-->|<\/([\w-]+)>|<([a-z][\w-]*)((?:\s+[^\s=>/]+(?:="[^"]*")?)*)\s*\/?>|[^<]+/gi
-const ATTRIBUTE = /([^\s=]+)(?:="([^"]*)")?/g
-const HAS_NO_END = new Set(['img', 'input', 'br', 'hr', 'wbr', 'source', 'link', 'meta'])
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Reads what a browser or React wrote, and nothing written by hand: every tag is closed and every value quoted.
 export function readMarkup(html: string): Markup[] {
   const root: Tag = { tag: '', attributes: new Map(), children: [] }
   const open = [root]

@@ -1,4 +1,3 @@
-// The same in every language: names of things, web addresses, units.
 const NAME = /^(Nutri-Score|NOVA|OK|g\/kg|(https?:\/\/)?[\w…-]+(\.[\w-]+)*[./][\w…./-]*)$/
 const READ = new Set(['title', 'label', 'placeholder', 'aria-label', 'alt', 'subtitle'])
 const isWords = (text) => /\p{L}{2,}/u.test(text) && !NAME.test(text.trim())

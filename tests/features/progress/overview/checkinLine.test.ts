@@ -6,7 +6,6 @@ import { translator } from '@/i18n'
 import { energyOf } from '../../../plugins/builders/energy'
 import { formatOf } from '../../../plugins/builders/formats'
 
-/** `line(advice, more)`: the line of somebody with a target of 1900 */
 const it = base.extend(
   'line',
   () =>

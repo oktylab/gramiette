@@ -1,23 +1,20 @@
 import type { ReactElement } from 'react'
 import { energyConfig } from '@/config/settings/energy'
-import { EVERYDAY, type Everyday } from '@/domain/person'
+import { type Everyday, EVERYDAY } from '@/domain/person'
 import { useApp } from '@/page/app/useApp'
-import { activityLevels } from '@/rules/energy/activityLevels'
-import { firstGuess, type Person } from '@/rules/energy/burn'
+import { activityLevels } from '@/rules/energy/burn/activityLevels'
+import { firstGuess } from '@/rules/energy/burn/firstGuess'
+import type { Person } from '@/rules/energy/burn/person'
 import { LevelRow } from './LevelRow'
 
 interface ActivityLevelsProps {
-  /** null while a fact the sums need is missing */
   person: Person | null
   everyday: Everyday | null
-  /** set by hand, in place of a level */
   factor: number | null
   onLevel: (everyday: Everyday) => void
-  /** left out: a factor set by hand is shown and can only be taken back */
   onOwn?: () => void
 }
 
-// The normal days to choose from, each with its factor and what it comes to for this person.
 export function ActivityLevels({ person, everyday, factor, onLevel, onOwn }: ActivityLevelsProps): ReactElement {
   const { t, user } = useApp()
   const cfg = energyConfig(user.settings.energyModel)

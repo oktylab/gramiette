@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react'
 import type { ProfileInput } from '@/contracts/profile'
 import { LOCALE_IDS } from '@/domain/locales'
 import { deviceLocale } from '@/i18n/locales'
-import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
-import { IN_FEET_AND_POUNDS } from './usePhonePrefs.const'
+import { useApp } from '@/page/app/useApp'
 
-// The first start speaks the language of the phone and measures as its country does.
+const IN_FEET_AND_POUNDS = /-(US|LR|MM)\b/i
+
 export function usePhonePrefs(isFirstStart: boolean): void {
   const { user } = useApp()
   const changePrefs = usePrefs()

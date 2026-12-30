@@ -3,21 +3,12 @@ package io.github.oktylab.portion;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * How far somebody has gone, for the notice while the page sleeps. It believes the same places as the page
- * (src/rules/activity/trackOf.ts) and works the way out by the same equations, but only forward and without the streets of the
- * map: when the page wakes, its own number, which knows more, takes this one's place.
- */
 final class RouteMeter {
-
     private static final class Fix {
-
         final double t;
         final double lat;
         final double lon;
-        /** metres it may be off */
         final double accuracy;
-        /** m/s; not a number where the phone does not say */
         final double speed;
 
         Fix(double t, double lat, double lon, double accuracy, double speed) {
@@ -33,7 +24,6 @@ final class RouteMeter {
 
     private final RouteRules rules;
     private final List<Fix> doubted = new ArrayList<>();
-    /** the first ones after a start, a break or a lost signal, until it is known how good they get; null after that */
     private List<Fix> early = new ArrayList<>();
     private Fix start;
     private Fix last;
@@ -67,7 +57,6 @@ final class RouteMeter {
         take(fix);
     }
 
-    /** At a start the places get better from one to the next: those before the first good one are left out. */
     private void settle() {
         if (early == null) return;
         List<Fix> first = early;
@@ -92,13 +81,11 @@ final class RouteMeter {
         doubted.add(fix);
         if (doubted.size() > rules.believedAfter) doubted.remove(0);
         if (doubted.size() < rules.believedAfter || !isReachable(doubted.get(0), fix)) return;
-        // the places before these were the wrong ones
         List<Fix> believed = new ArrayList<>(doubted);
         begin();
         for (Fix one : believed) walk(one);
     }
 
-    /** Nothing between here and the next place counts. */
     private void begin() {
         doubted.clear();
         last = null;
@@ -126,7 +113,6 @@ final class RouteMeter {
         east.see(toEast, isStanding);
         north.see(toNorth, isStanding);
         if (before == null || isStanding) return;
-        // the place of the newest second shakes, and how fast it goes hardly does
         boolean isLost = seconds > rules.lostAfter;
         metres += isLost
             ? Math.hypot(east.place() - before[0], north.place() - before[1])

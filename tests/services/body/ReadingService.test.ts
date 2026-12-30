@@ -2,7 +2,6 @@ import { describe, expect } from 'vitest'
 import { readings } from '@/contracts/readings'
 import { it as base } from '../../plugins/it'
 
-/** `date`: a day of `november` */
 const it = base.extend('date', '2026-11-02').extend('november', { from: '2026-11-01', to: '2026-11-30' })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -104,7 +103,6 @@ describe('list', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.for([
     ['that ends before it starts', { from: '2026-11-02', to: '2026-11-01' }],
-    // 2024-01-01 to 2026-01-02 is 366 + 365 + 1 days
     ['of more than two years', { from: '2024-01-01', to: '2026-01-02' }],
     ['of more than two years, of one kind', { from: '2024-01-01', to: '2026-01-02', kind: 'weight' }],
     ['without an end', { from: '2026-11-01' }],

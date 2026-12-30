@@ -1,20 +1,18 @@
 import { AppError } from '@/core/errors'
-import { GROUPS } from '@/entrypoints/api/routes.gen'
 import { answerEndpoint } from './answerEndpoint'
 import { refusal } from './http'
+import { GROUPS } from './routes.gen'
 
 type Answer = (request: Request, params: Record<string, string>) => Promise<Response>
 
 interface Route {
   pattern: RegExp
-  /** of its placeholders, in their order */
   names: string[]
   byMethod: Partial<Record<string, Answer>>
 }
 
 const PLACEHOLDER = /^\[(.+)\]$/
 
-// A fixed path wins over one with a placeholder: /foods/recent before /foods/[id].
 const routes = allRoutes().sort((a, b) => a.names.length - b.names.length)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

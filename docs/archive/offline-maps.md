@@ -1,5 +1,7 @@
 # Offline maps
 
+> DO NOT FOLLOW: finished 2026-12-29.
+
 What the owner asked for on 2026-12-29: the map of a place is downloaded once, whole, and nothing is loaded while somebody
 looks at it or walks. Released in 1.1.1.
 

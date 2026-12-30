@@ -1,15 +1,11 @@
-// The foods a person already eats that bring a nutrient: how far back the diary is asked, and how many are shown.
 export const OWN_SOURCES = { days: 120, most: 6 }
 
 export const CATALOGUE_SOURCES = {
   most: 12,
-  /** with fewer of the foods people eat by the plate, plain food groups join them */
   fewest: 5,
   groups: ['vegetables', 'fruit', 'meat', 'dairy', 'legumes', 'fish', 'grains', 'nuts'],
-  /** kcal in 100 g; water and spices would top every list per 100 kcal */
   leastKcal: 15,
   keptForMs: 3_600_000,
-  // parts of a pattern: thyme by the spoon, fortified cereal, baby food or a sweet is no source anybody lives on
   without: [
     'dried',
     'dehydrated',

@@ -1,9 +1,7 @@
 import type { ReactElement } from 'react'
-import { plainWords, type TableBlock } from './blocks'
-import type { Citations } from './citations'
+import { type Citations, plainWords, type TableBlock } from './parseBlocks'
 import { Words } from './Words'
 
-// It scrolls sideways by itself, so a finger on it does not go back a page.
 export function ArticleTable({ table, citations }: { table: TableBlock; citations: Citations }): ReactElement {
   const { head, rows } = table
   return (

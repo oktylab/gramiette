@@ -1,13 +1,10 @@
 interface Rest {
-  /** resolves once the screen has the answers from after the changes */
   arrived: () => Promise<void>
-  /** nothing is left to make, and the screen shows what is stored */
   onRest: () => void
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What was tapped, saved in its order and one after the other. Of several taps on the same thing that wait, the last counts.
 export class Taps {
   private readonly rest: Rest
   private readonly waiting = new Map<string, () => Promise<unknown>>()
@@ -37,7 +34,6 @@ export class Taps {
     for (let work = this.next(); work; work = this.next()) await work()
     this.isBusy = false
     await this.rest.arrived()
-    // a tap made in the meantime says so itself when it is done
     if (round === this.round) this.rest.onRest()
   }
 

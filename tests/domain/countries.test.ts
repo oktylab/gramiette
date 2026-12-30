@@ -64,7 +64,6 @@ describe('countriesByOffTag and countryCodes', () => {
     const codes = countryCodes()
     expect(codes).toEqual(expect.arrayContaining(['DZ', 'FR', 'JP', 'ZW']))
     expect(new Set(codes).size).toBe(codes.length)
-    // a union, a test code, and the old code of a country that is listed under its new one
     for (const code of ['EU', 'XA', 'DD']) expect(codes).not.toContain(code)
   })
 })

@@ -1,8 +1,9 @@
 import type { PointerEvent } from 'react'
-import { reducedMotion } from '@/page/app/look/LessMotion'
-import { haptic } from '@/page/native/haptics'
-import { capturePointer } from '@/page/gestures/capturePointer'
+import { reducedMotion } from '@/page/app/look/reducedMotion'
 import { FingerSpeed } from '@/page/gestures/FingerSpeed'
+import { capturePointer } from '@/page/gestures/pointer'
+import { haptic } from '@/page/native/device'
+import { lineDirection } from './lineDirection'
 import { openRow } from './OpenRow'
 import {
   armedFor,
@@ -15,14 +16,12 @@ import {
   sideOf,
   type Sides,
 } from './rowSwipe'
-import { lineDirection, RowView } from './RowView'
+import { RowView } from './RowView'
 
-// A row that is still there this long after it folded was not taken away after all.
 const STILL_THERE_MS = 400
 
 export interface RowActions {
   can: Sides
-  /** the start side changes the row instead of taking it away (a star): it slides back like a copy */
   keeps?: boolean
   onCommit: (side: Side) => void
 }
@@ -31,7 +30,6 @@ interface Drag {
   pointer: number
   x: number
   y: number
-  /** where the row was when the finger came */
   from: number
   isSideways: boolean
   width: number
@@ -40,14 +38,11 @@ interface Drag {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A row under a finger. A short swipe leaves it open on a button, a long one or a flick acts. The row is mostly
-// controls, so nothing is claimed until the touch went clearly sideways.
 export class SwipedRow {
   private readonly onOpen: (side: Side | null) => void
   private actions: RowActions = { can: { delete: false, copy: false }, onCommit: () => undefined }
   private view: RowView | null = null
   private drag: Drag | null = null
-  // where it belongs when no finger holds it
   private rest = 0
   private isLeaving = false
 
@@ -65,7 +60,6 @@ export class SwipedRow {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Returns the way to let go of the row.
   attach(outer: HTMLElement, front: HTMLElement): () => void {
     const view = new RowView(outer, front)
     const keepStill = (e: TouchEvent): void => {
@@ -73,7 +67,6 @@ export class SwipedRow {
     }
     this.view = view
     openRow.listen()
-    // React's own touch handlers are passive: they cannot keep the page from scrolling under a swipe
     outer.addEventListener('touchmove', keepStill, { passive: false })
     return () => {
       outer.removeEventListener('touchmove', keepStill)
@@ -110,7 +103,6 @@ export class SwipedRow {
     if (!drag.isSideways) return this.letGo(view)
     view.outer.classList.remove('dragging')
     const isCancelled = e.type === 'pointercancel'
-    // where the finger lifted counts: a busy phone can drop the last moves of a fast swipe
     if (!isCancelled) this.follow(view, drag, e)
     this.drag = null
     const speed = isCancelled ? 0 : drag.speed.read(e.timeStamp)
@@ -144,7 +136,6 @@ export class SwipedRow {
     )
   }
 
-  // What is under the finger may be something else now.
   readonly reset = (): void => {
     const { view } = this
     if (!view) return
@@ -153,7 +144,6 @@ export class SwipedRow {
     openRow.forget(view.outer)
     this.rest = 0
     this.onOpen(null)
-    // already on its way home: let it arrive
     if (view.isMoving && view.at === 0) return
     view.hold()
     this.drag = null

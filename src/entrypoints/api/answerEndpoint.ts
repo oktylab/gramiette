@@ -1,10 +1,12 @@
 import type { EndpointSpec } from '@/core/endpoint'
 import { AppError, type ErrorCode } from '@/core/errors'
-import { caller } from './context'
+import { ProfileService } from '@/services/profile/ProfileService'
+import { openScope } from './database'
 import { json, queryOf, readBody } from './http'
-import type { RouteGroup } from './routes'
+import type { Caller, RouteGroup } from './routeGroup'
 
 type Handler = NonNullable<RouteGroup['handlers'][string]>
+
 type Schema = NonNullable<EndpointSpec['query']>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -19,7 +21,6 @@ export async function answerEndpoint(
   const read = {
     scope,
     user,
-    // before the params, so that a bad body sent to a bad id is told about the body
     body: endpoint.body && (await readBody(request, endpoint.body)),
     params: endpoint.params && readOr(endpoint.paramsRefusal ?? 'not_found', endpoint.params, params),
     query: endpoint.query && readQuery(endpoint, endpoint.query, request),
@@ -50,4 +51,11 @@ function readOr(
   const [issue] = read.error.issues
   const own = fieldRefusals[String(issue?.path[0])]
   throw new AppError(own ?? refusal, issue?.message ?? 'Invalid input')
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+async function caller(): Promise<Caller> {
+  const scope = await openScope()
+  return { scope, user: await scope.use(ProfileService).get() }
 }

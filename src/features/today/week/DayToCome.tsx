@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
 import { useApp } from '@/page/app/useApp'
 
-// `i`: its place in the line.
 export function DayToCome({ date, i }: { date: string; i: number }): ReactElement {
   const { fmt } = useApp()
   return (

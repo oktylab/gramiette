@@ -1,7 +1,6 @@
 import type { Columns } from './columns'
 import { packedTable } from './packedTable'
 
-// carbohydrate without fibre, as on European labels; vitamin A in RAE
 const COLUMNS: Columns = {
   energy: ['kcal', 'kcal'],
   protein: ['g', 'Protein'],

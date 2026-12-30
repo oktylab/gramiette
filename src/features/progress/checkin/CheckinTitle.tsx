@@ -1,7 +1,7 @@
 'use client'
-import { useEnergy } from '@/features/progress/data/useEnergy'
-import { verdictTitle } from '@/features/progress/verdict'
+import { useEnergy } from '@/components/energy/useEnergy'
 import { useApp } from '@/page/app/useApp'
+import { verdictTitle } from './verdict'
 
 export function CheckinTitle(): string {
   const { t } = useApp()

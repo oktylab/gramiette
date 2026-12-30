@@ -1,17 +1,12 @@
-import { it as base, describe, expect } from 'vitest'
+import { describe, expect, it as base } from 'vitest'
 import { checkIns } from '@/contracts/checkIns'
 import { goals } from '@/contracts/goals'
 import { addDays } from '@/domain/days'
-import { energyToday } from '../../plugins/builders/pastWeeks'
 import { app as engine } from '../../plugins/app'
-import { phoneWith } from '../../plugins/rawRows'
+import { energyToday } from '../../plugins/builders/pastWeeks'
 import { TODAY } from '../../plugins/clock'
+import { phoneWith } from '../../plugins/rawRows'
 
-/**
- * `app`: the engine on the phone of a man with a goal from before the pace was stored. 1200 kcal at rest x 1.5 = 1800,
- * which he ate for six weeks while his 80 kg stayed. With 21.6 % of fat, 17.3 kg, a kg is 6576 kcal, so 0.5 % a week is
- * 0.4 x 6576 / 7 / 0.76 = 494 less, 1306. An early version let no man go under 1500.
- */
 const it = base.extend('app', async () => {
   await phoneWith(async (add) => {
     const id = '00000000-0000-4000-8000-000000000001'
@@ -59,7 +54,6 @@ describe('save, a goal from before the pace was stored', () => {
   it('goes under it once the person chooses the pace again, with a warning in the place of the limit', async ({
     app,
   }) => {
-    // what the plan sends for the normal pace: half a percent of 80 kg
     const again = {
       kind: 'lose',
       pctPerWeek: -0.5,

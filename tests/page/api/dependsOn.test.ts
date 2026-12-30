@@ -46,7 +46,6 @@ describe('isOutdatedBy, what a change makes old', () => {
     ['a food', foods, 'favourites foods foods/recent'],
     ['a recipe', recipes, 'diary/2026-03-01 recipes'],
   ])('%s', (_, changed, expected) => {
-    // one question of each kind, as the screens ask them
     const questions = [
       '/api/v1/analytics/history?from=2026-03-01&to=2026-03-07',
       '/api/v1/analytics/nutrients?from=2026-03-01&to=2026-03-07',

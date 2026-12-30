@@ -24,22 +24,8 @@ import java.util.Arrays;
 import java.util.List;
 import org.json.JSONException;
 
-/**
- * Reads one barcode with the camera (src/page/native/nativeScan.ts) or takes one photo (nativePhoto.ts), on a screen
- * of its own (ScanActivity).
- *
- *   scan({ formats, labels: { light, turn, type } })   { barcodes: [{ rawValue, displayValue, format }] }, or
- *                                                { wantsToType } from the button that has the label `type`
- *   photo({ labels: { light, turn, shutter } })  { data }, a JPEG as base64
- *   isSupported()                                { supported }
- *   showKeys()                                   the keyboard, for the field of the page that has the focus
- *
- * Closed without a code or a photo, it is refused with a message that has "cancel" in it.
- */
 @CapacitorPlugin(name = "BarcodeScanner")
 public class ScanPlugin extends Plugin {
-
-    /** What packages of food carry. */
     private static final List<String> FOOD_CODES = Arrays.asList("EAN_13", "EAN_8", "UPC_A", "UPC_E");
 
     @PluginMethod
@@ -62,7 +48,6 @@ public class ScanPlugin extends Plugin {
         startActivityForResult(call, camera(call).putExtra(ScanActivity.SHUTTER_LABEL, shutter), "photographed");
     }
 
-    /** Android gives no keys to a window that is not in front yet, as when the camera's screen is just closing. */
     @PluginMethod
     public void showKeys(PluginCall call) {
         WebView page = bridge.getWebView();
@@ -141,7 +126,6 @@ public class ScanPlugin extends Plugin {
         call.reject(problem == null ? "scan canceled" : problem);
     }
 
-    /** All of them when the page asks for none this scanner knows. */
     private static ArrayList<String> formatsFor(PluginCall call) {
         ArrayList<String> formats = new ArrayList<>(FOOD_CODES);
         try {

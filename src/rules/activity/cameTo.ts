@@ -2,21 +2,19 @@ import { ACTIVITY_LIMITS, ADDED } from '@/config/activity'
 import type { ActivityKind, Correction, Fixes, Stretch, Track } from '@/domain/activity'
 import { SECOND_MS } from '@/domain/days'
 import { tenths } from '@/domain/numbers'
-import { measureTrack } from './measureTrack'
-import { movedBy } from './movedBy'
-import { outline } from './outline'
-import { wayOf } from './wayOf'
-import { shifted, withRoom } from './withRoom'
+import { measureTrack } from '@/rules/activity/line/measureTrack'
+import { outline } from '@/rules/activity/line/outline'
+import { endsOf, saidOf } from '@/rules/activity/way/saidOf'
+import { momentsOf, type Way, wayOf } from '@/rules/activity/way/wayOf'
+import { shifted, withRoom } from '@/rules/activity/way/withRoom'
 
-export interface Times {
+interface Times {
   startedAt: Date
   finishedAt: Date
 }
 
 interface Come extends Times {
-  /** null while it cannot be told yet */
   kind: ActivityKind | null
-  /** by how many seconds the person moved the start and the end */
   startMoved: number
   endMoved: number
   seconds: number
@@ -27,8 +25,8 @@ interface Come extends Times {
   track: Track
 }
 
-// All that follows from what the phone said, with what the person said over it. `recorded`: when it began and ended by the
-// clock of the phone. Null when nothing of the way is left, nobody moved, or it would take longer than any.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function cameTo(fixes: Fixes, corrections: Correction[], recorded: Times): Come | null {
   const said = shifted(corrections, ADDED.places)
   const places = withRoom(fixes, said)
@@ -53,4 +51,29 @@ export function cameTo(fixes: Fixes, corrections: Correction[], recorded: Times)
     stretches,
     track,
   }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function movedBy(
+  fixes: Fixes,
+  { track }: Pick<Way, 'track'>,
+  { corrections, finish }: { corrections: Correction[]; finish: number },
+): { start: number; end: number } {
+  if (!track || !corrections.length) return { start: 0, end: 0 }
+  const { t, room = 0 } = fixes
+  const said = saidOf(fixes, corrections)
+  const moments = momentsOf(fixes, corrections)
+  const [first, last] = endsOf(fixes, said)
+  const [own, ownLast] = [room, t.length - room - 1]
+  const byClock = (i: number): number => (moments[i] ?? 0) - (t[i] ?? 0)
+  const startOf = (): number => {
+    if (first < own) return moments[first] ?? 0
+    return said.is[own] === 'break' ? (track.t[0] ?? 0) : byClock(own)
+  }
+  const endOf = (): number => {
+    if (last > ownLast) return (moments[last] ?? 0) - finish
+    return said.is[ownLast] === 'break' ? (track.t.at(-1) ?? 0) - finish : byClock(ownLast)
+  }
+  return { start: Math.floor(startOf()), end: Math.round(endOf()) }
 }

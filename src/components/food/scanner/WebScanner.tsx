@@ -1,11 +1,10 @@
 import { type ReactElement, useEffect, useRef } from 'react'
 import type { BarcodeFormat } from '@/domain/barcode'
 import { useApp } from '@/page/app/useApp'
-import { haptic } from '@/page/native/haptics'
+import { haptic } from '@/page/native/device'
 import type { ScannerProps } from './BarcodeScanner'
 import { CameraView } from './CameraView'
 
-// The scanner of a browser.
 export function WebScanner({ onDetected, paused, rearm = 0, isPart, children }: ScannerProps): ReactElement {
   const { t } = useApp()
   const video = useRef<HTMLVideoElement>(null)
@@ -14,7 +13,6 @@ export function WebScanner({ onDetected, paused, rearm = 0, isPart, children }: 
     lastCode.current = ''
   }, [rearm])
 
-  // A code is seen many times a second while the camera rests on it.
   function tell(code: string, format: BarcodeFormat): void {
     if (paused || code === lastCode.current) return
     lastCode.current = code

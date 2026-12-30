@@ -1,14 +1,11 @@
 import { z } from 'zod'
 import { FOOD_ICONS } from '@/domain/foodIcons'
-import { type Columns, readValues } from './columns'
-import { groupIn, type Groups } from './groups'
+import { type Columns, groupIn, type Groups, readValues } from './columns'
 import type { ReadFood } from './packedTable'
 import { tableFood } from './tableFood'
 
 const PUBLISHED = '2025-11-03'
 
-// Component numbers of the table. Energy is the figure of EU rule 1169/2011, the one on labels. Carbohydrate is without
-// fibre, niacin without tryptophan, vitamin A in retinol equivalents (beta-carotene / 12), vitamin K is K1 like USDA's.
 const COLUMNS: Columns = {
   energy: ['kcal', '328'],
   protein: ['g', '25000'],
@@ -91,7 +88,6 @@ const CiqualFood = z.object({
   values: z.record(z.string(), z.string()),
 })
 
-// Null for a food without a known energy value: it could not be counted.
 export const readCiqual: ReadFood = (raw) => {
   const { code, fr, en, group, icon, values } = CiqualFood.parse(raw)
   const read = readValues(COLUMNS, values)

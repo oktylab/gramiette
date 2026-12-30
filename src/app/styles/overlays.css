@@ -1,5 +1,3 @@
-/* What lies over a page: sheets, menus, the keys for sums, and the word on what just happened. Whatever stands at the
-   bottom is lifted by the keyboard (--kb) and by the keys for sums (--keys); both are nothing while they are away. */
 @keyframes sheetdown {
   to {
     transform: translateY(105%);
@@ -24,7 +22,6 @@
   }
 }
 
-/* everything here that leaves goes the way it came, and no longer takes a tap */
 .sheet.closing {
   animation: sheetdown var(--med) var(--ease) forwards;
 }
@@ -41,7 +38,6 @@
   pointer-events: none;
 }
 
-/* the page behind */
 .scrim,
 .menu-back {
   position: fixed;
@@ -50,10 +46,8 @@
 }
 .scrim,
 .sheet {
-  /* the same for all of them: the one that opened last covers what was there, with its shade between */
   z-index: 62;
 }
-/* that of the bar and its shade lie under the bar, and whatever opens on it over the bar */
 .sheet.has-bar,
 .scrim:has(+ .sheet.has-bar) {
   z-index: 60;
@@ -61,8 +55,6 @@
 :root:has(.sheet.has-bar) #bar {
   z-index: 61;
 }
-/* A sheet opened from a sheet takes its place: the first one goes down, and is there again once the second is closed. So
-   there is one sheet and one shade at a time, never a pile. */
 .sheet:not(.closing):has(~ .sheet:not(.closing)) {
   visibility: hidden;
   translate: 0 100%;
@@ -93,7 +85,6 @@
   z-index: 70;
 }
 
-/* a sheet, at most as high as the room above the keyboard; --side is its padding, which its head and foot cross */
 .sheet {
   --side: 20px;
   --end: calc(22px + var(--sab));
@@ -109,17 +100,14 @@
   overscroll-behavior: contain;
   scrollbar-width: none;
   border-radius: var(--r-xl) var(--r-xl) 0 0;
-  /* a hair of see-through: what is solid to Chromium is solid in its round corners too, and leaves them undrawn */
   background: color-mix(in srgb, var(--sheet) 99.9%, transparent);
 }
 .sheet.full {
   height: min(94dvh, var(--room));
 }
-/* the bar stays over its end */
 .sheet.has-bar {
   --end: calc(var(--bar-space) + 20px);
 }
-/* the keyboard covers the edge that is kept free, and little room is left with the keys for sums */
 .sheet.kb,
 :root:has(.sumkeys) .sheet {
   --sab: 0px;
@@ -143,7 +131,6 @@
   background: var(--label-4);
   touch-action: none;
 }
-/* title, what belongs to it, and closing, in one line */
 .sheet-t {
   display: flex;
   flex-wrap: wrap;
@@ -171,7 +158,6 @@
   font-weight: 700;
   letter-spacing: -0.026em;
 }
-/* buttons that must stay in reach at the end of a long sheet */
 .sheet-foot {
   position: sticky;
   z-index: 4;
@@ -186,7 +172,6 @@
   margin-top: 8px;
   padding-block: 8px;
 }
-/* on a tablet it stands free, with all its corners */
 @media (min-width: 840px) and (min-height: 560px) {
   .sheet {
     bottom: max(calc(var(--kb, 0px) + var(--keys, 0px)), 4dvh);
@@ -195,7 +180,6 @@
   }
 }
 
-/* the buttons of a form that is a page: they stand above the bar, and the page fades out behind them */
 .form-foot {
   --foot: calc(var(--bar-space) + 12px);
   position: sticky;
@@ -221,7 +205,6 @@
 :is(.app-stack, .page-layer) > .page:has(.form-foot) {
   padding-bottom: calc(var(--bar-space) + 12px);
 }
-/* what belongs together stands together; between two groups there is one distance, in every form */
 .cols > .col.form-col {
   display: grid;
   gap: 24px;
@@ -230,7 +213,6 @@
 .cols > .form-col > .sect.sect.sect.sect {
   margin: 0;
 }
-/* a short form ends at the same place as a long one */
 @media (max-width: 719px) {
   .cols:has(> .form-foot) {
     display: flex;
@@ -253,7 +235,6 @@
   }
 }
 
-/* the same foot at the end of a page: it stands above the bar */
 .page .sheet-foot {
   z-index: 5;
   bottom: calc(var(--bar-space) + 4px);
@@ -262,7 +243,6 @@
   background: linear-gradient(to top, var(--bg) calc(100% - 14px), transparent);
 }
 
-/* the operators for sums, as one more row of the keyboard */
 :root:has(.sumkeys) {
   --keys: 48px;
 }
@@ -293,7 +273,6 @@
 .sumkeys > .num:not(:disabled) {
   font-size: 1rem;
 }
-/* a field comes to rest clear of the button at the end of a page or a sheet */
 [data-sum],
 .page:has(.form-foot) :is(input, textarea) {
   scroll-margin-block: 80px 136px;
@@ -302,7 +281,6 @@
   scroll-margin-bottom: 84px;
 }
 
-/* the menu that opens at the button it belongs to */
 .menu {
   position: fixed;
   background: var(--surface-raised);
@@ -346,8 +324,6 @@
   background: var(--sep);
 }
 
-/* What just happened: a pill as wide as the bar and right over it, `--above` whatever else stands there, be it the bar,
-   the button of a sheet or a form, or the keyboard. */
 .toast {
   --above: var(--bar-space);
   position: fixed;
@@ -368,7 +344,6 @@
   touch-action: none;
   animation: toastin var(--med) var(--ease);
 }
-/* of the page that is shown: the tabs behind it are still there. Pause and Finish are never covered. */
 :root:has(.app-stack > .page[data-shown] :is(.form-foot, .act-foot .act-duo)) .toast {
   --above: calc(var(--bar-space) + 76px);
 }

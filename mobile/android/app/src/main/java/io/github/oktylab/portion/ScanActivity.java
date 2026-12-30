@@ -20,22 +20,12 @@ import java.io.File;
 import java.util.List;
 import zxingcpp.BarcodeReader;
 
-/**
- * The camera's screen (res/layout/scan.xml). It closes itself with the first barcode it reads, or, opened with
- * a shutter, with the photo that was taken, or with what stands in the way of a picture. A picture it looks for a
- * code in never leaves it.
- */
 public class ScanActivity extends AppCompatActivity implements ScanScreen {
-
-    // what it is opened with
     static final String FORMATS = "formats";
     static final String LIGHT_LABEL = "light";
     static final String TURN_LABEL = "turn";
-    /** the words of the button for typing the code; without them there is none */
     static final String TYPE_LABEL = "type";
-    /** a photo is wanted, no code */
     static final String SHUTTER_LABEL = "shutter";
-    // what it answers: a code and its format, the path of a photo, a problem, or nothing when the person closed it
     static final String CODE = "code";
     static final String FORMAT = "format";
     static final String PHOTO = "photo";
@@ -46,7 +36,6 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
     private ImageButton turn;
     private ImageButton shutter;
     private ScanCamera camera;
-    /** null when a photo is taken */
     private CodeReader reader;
 
     @Override
@@ -71,7 +60,6 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
         type.setVisibility(getIntent().hasExtra(TYPE_LABEL) ? VISIBLE : GONE);
         type.setOnClickListener((button) -> close(RESULT_OK, new Intent().putExtra(WANTS_TO_TYPE, true)));
 
-        // answered at once, without a question, when it was allowed before
         registerForActivityResult(new ActivityResultContracts.RequestPermission(), (isAllowed) -> {
             if (isAllowed) camera.open();
             else fail("camera permission denied");
@@ -86,7 +74,6 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
 
     @Override
     public void onCamera(boolean hasLight, boolean hasOther) {
-        // the shutter stays in the middle, the field takes the room
         int none = reader == null ? INVISIBLE : GONE;
         light.setVisibility(hasLight ? VISIBLE : none);
         turn.setVisibility(hasOther ? VISIBLE : none);
@@ -119,7 +106,6 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
         });
         findViewById(R.id.scan_frame).setVisibility(GONE);
         PreviewView picture = findViewById(R.id.scan_picture);
-        // all that will be on the photo
         picture.setScaleType(PreviewView.ScaleType.FIT_CENTER);
         return new ScanCamera(this, picture.getSurfaceProvider(), taker.photos, this);
     }
@@ -143,7 +129,6 @@ public class ScanActivity extends AppCompatActivity implements ScanScreen {
         finish();
     }
 
-    /** The picture goes to every edge of the phone; the buttons keep clear of its bars and its camera hole. */
     private static void keepInsideBars(View top, View panel) {
         int bars = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
         ViewCompat.setOnApplyWindowInsetsListener(top, (view, insets) -> {

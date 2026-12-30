@@ -1,14 +1,11 @@
 import { clamp } from '@/domain/numbers'
 import { FingerSpeed } from '@/page/gestures/FingerSpeed'
-import { capturePointer } from '@/page/gestures/capturePointer'
+import { type Dragged, followFinger, swallowClick } from '@/page/gestures/followFinger'
+import { capturePointer } from '@/page/gestures/pointer'
 import { type Moving, spring } from '@/page/gestures/spring'
-import type { PanelStop } from './heights'
-import { howLow } from './howLow'
-import { type StopAt, stopAfter } from './stopAfter'
+import { howLow, type PanelStop, slide, stopAfter, type StopAt } from './panelStops'
 
 const SLOP_PX = 6
-
-const slide = (at: number): { transform: string } => ({ transform: `translateY(${at}px)` })
 
 interface Drag {
   x: number
@@ -20,19 +17,16 @@ interface Drag {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The panel under the picture and the heights it stands at. `at` is how far it is below the highest one, in px.
 export class PanelMotion {
   private readonly panel: HTMLElement
   private readonly page: HTMLElement
-  // The button under the panel, which moves it as well.
   private foot: HTMLElement | null = null
   private readonly settled: (stop: PanelStop) => void
   private moving: Moving | null = null
   private drag: Drag | null = null
   private at = 0
-  // The highest first. With only one it stays where it is.
   private stops: StopAt[] = []
-  private wasDragged = false
+  private readonly dragged: Dragged = { was: false }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -46,7 +40,6 @@ export class PanelMotion {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   place(at: number, stops: StopAt[], isFirst: boolean): void {
     this.stops = stops
-    // lower, nothing can be scrolled, and its beginning is what is seen
     if (at > 0) this.panel.querySelector('.act-body')?.scrollTo(0, 0)
     if (isFirst) this.moveTo(at)
     else this.goTo(at, 0)
@@ -56,15 +49,12 @@ export class PanelMotion {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   follow(): () => void {
     this.foot = this.page.querySelector('.act-foot')
-    const { panel, foot, start, move, end, swallow } = this
+    const { panel, foot, start, move, end, dragged } = this
     const over = new AbortController()
     const { signal } = over
     for (const part of foot ? [panel, foot] : [panel]) {
-      part.addEventListener('pointerdown', start, { signal })
-      part.addEventListener('pointermove', move, { signal })
-      part.addEventListener('pointerup', end, { signal })
-      part.addEventListener('pointercancel', end, { signal })
-      part.addEventListener('click', swallow, { capture: true, signal })
+      followFinger(part, { down: start, move, up: end }, { signal })
+      swallowClick(part, signal, dragged)
     }
     const scrolled = ({ target }: Event): void => {
       panel.toggleAttribute('data-scrolled', target instanceof Element && target.scrollTop > 0)
@@ -78,7 +68,7 @@ export class PanelMotion {
   }
 
   private readonly start = ({ clientX, clientY, target, isPrimary }: PointerEvent): void => {
-    this.wasDragged = false
+    this.dragged.was = false
     if (this.stops.length < 2 || !isPrimary || (this.at <= 0 && this.isScrolled(target))) return
     this.at = this.moving?.stop() ?? this.at
     this.moving = null
@@ -93,7 +83,6 @@ export class PanelMotion {
     if (!drag.isMoving) {
       const [aside, down] = [Math.abs(clientX - drag.x), clientY - drag.y]
       if (Math.max(aside, Math.abs(down)) < SLOP_PX) return
-      // sideways it is a row that moves, and up already it is the list that scrolls
       if (aside > Math.abs(down) || (drag.from <= 0 && down < 0)) {
         this.drag = null
         return
@@ -111,19 +100,11 @@ export class PanelMotion {
     if (!drag) return
     const speed = drag.isMoving ? drag.speed.read() : 0
     if (!drag.isMoving) return
-    this.wasDragged = true
+    this.dragged.was = true
     const next = stopAfter(this.stops, this.at, speed)
     if (!next) return
     this.goTo(next.at, speed)
     this.settled(next.stop)
-  }
-
-  // The click that ends a drag means nothing.
-  private readonly swallow = (event: MouseEvent): void => {
-    if (!this.wasDragged) return
-    this.wasDragged = false
-    event.stopPropagation()
-    event.preventDefault()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -149,14 +130,12 @@ export class PanelMotion {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What stands on the edge of the panel and moves with it: the scale of the line, and who made the map.
   private riders(): HTMLElement[] {
     return [...this.page.querySelectorAll<HTMLElement>('.act-line, .act-credit')]
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One that comes later finds its place by this, and what would be cut off at the bottom fades by it.
   private tell(at: number): void {
     this.page.style.setProperty('--at', `${at}px`)
     this.page.style.setProperty('--low', String(howLow(this.stops, at)))
@@ -164,7 +143,6 @@ export class PanelMotion {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Up, a finger scrolls what is in the panel, and once that is at its top it pulls the panel down.
   private isScrolled(target: EventTarget | null): boolean {
     const body = target instanceof Element ? target.closest('.act-body') : null
     return !!body && body.scrollTop > 0

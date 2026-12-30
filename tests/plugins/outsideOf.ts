@@ -1,11 +1,9 @@
 import { type Markup, readMarkup, writeMarkup } from '@/page/wait/markup'
 
-// What React writes for itself, and what may come later because it moves nothing.
 const LEFT_OUT = new Set(['template', 'link', 'wait-later'])
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What a page shows beside its places: the same before and after the answers, or something moves.
 export function outsideOf(html: string): string {
   return writeMarkup(outside(readMarkup(html)))
 }

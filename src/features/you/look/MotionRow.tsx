@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row, Switch } from '@/components/ui'
+import { Item, Row, Switch } from '@/components/ui'
 import { changeDisplay, display } from '@/page/app/look/display'
 import { useApp } from '@/page/app/useApp'
 import { useStoredValue } from '@/page/storage/useStoredValue'

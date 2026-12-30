@@ -2,7 +2,6 @@ import { DatabaseBusy } from './databaseErrors'
 
 const RETRY_MS = 100
 
-// A file that answers at once, which only a worker gets: the browser calls it a sync access handle.
 export interface SyncFile {
   getSize(): number
   read(into: Uint8Array, options: { at: number }): number
@@ -10,13 +9,6 @@ export interface SyncFile {
   truncate(size: number): void
   flush(): void
   close(): void
-}
-
-declare global {
-  // TypeScript names it only in its types for workers
-  interface FileSystemFileHandle {
-    createSyncAccessHandle(): Promise<SyncFile>
-  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -31,7 +23,6 @@ export async function openFile(
     try {
       return await file.createSyncAccessHandle()
     } catch (error) {
-      // after a reload the page before this one can hold the files a moment longer
       if (!(error instanceof Error) || error.name !== 'NoModificationAllowedError') throw error
       if (Date.now() > until) throw new DatabaseBusy('The database does not open. Close the app and open it again.')
       await new Promise((resolve) => setTimeout(resolve, RETRY_MS))

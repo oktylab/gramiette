@@ -1,15 +1,18 @@
 import type { ReactElement } from 'react'
 import { useApp } from '@/page/app/useApp'
 import { cap } from '@/page/format/cap'
-import { dateTicks } from './dateTicks'
+import { dateTicks, namePlace } from './dateTicks'
 import type { Geometry } from './geometry'
-import { namePlace } from './namePlace'
-import { NAME, TO_FOOT, WRITTEN } from './DateNames.const'
+
+const NAME = 5
+
+const DATES_TO_FOOT = 0.3
+
+const WRITTEN = { day: { day: 'numeric', month: 'short' }, month: { month: 'short' } } as const
 
 interface DateNamesProps {
   dates: string[]
   g: Geometry
-  /** of the whole chart, in px */
   height: number
 }
 
@@ -24,7 +27,7 @@ export function DateNames({ dates, g, height }: DateNamesProps): ReactElement {
           <text
             key={i}
             {...namePlace(name, i, dates.length, g)}
-            y={height - g.font * TO_FOOT}
+            y={height - g.font * DATES_TO_FOOT}
             fontSize={g.font}
             className="plot-t"
           >

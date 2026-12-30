@@ -6,9 +6,8 @@ import type { Profile } from '@/models/profiles'
 import { DayRepository } from '@/repositories/days/DayRepository'
 import { DiaryStatisticsRepository } from '@/repositories/diary/DiaryStatisticsRepository'
 import { TargetRepository } from '@/repositories/energy/TargetRepository'
-import { targetsOn } from '@/rules/energy/targetsOn'
-import { finishedDays, type Range, withRunUp } from '@/rules/nutrients/finishedDays'
-import { nutrientDays } from '@/rules/nutrients/nutrientDays'
+import { targetsOn } from '@/rules/energy/targets/targetsOn'
+import { finishedDays, nutrientDays, type Range, withRunUp } from '@/rules/nutrients/nutrientDays'
 import { judgedFrom, nutrientItem } from '@/rules/nutrients/nutrientItem'
 import { ReferencePersonService } from './ReferencePersonService'
 
@@ -47,7 +46,6 @@ export class NutrientService extends Service {
     ])
     const loggedDays = new Set(logged.filter(({ date }) => date >= from).map(({ date }) => date))
     const finishedInRange = new Set([...finished].filter((date) => date >= from))
-    // no finished day in the range: the days there are, still better than an empty screen
     const shown = finishedInRange.size ? finishedInRange : loggedDays
     const period = { from, to, shown, finished }
     const { sex, age, lifeStage } = standard.person

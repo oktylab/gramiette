@@ -1,8 +1,8 @@
-import type { Ingredient, RecipeUse } from '@/domain/recipes'
+import type { Ingredient as Ingredient2, RecipeUse } from '@/domain/recipes'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function usesIn(recipes: { id: string; ingredients: Pick<Ingredient, 'recipeId'>[] }[]): RecipeUse[] {
+export function usesIn(recipes: { id: string; ingredients: Pick<Ingredient2, 'recipeId'>[] }[]): RecipeUse[] {
   return recipes.flatMap(({ id: outer, ingredients }) =>
     ingredients.flatMap(({ recipeId }) => (recipeId ? { outer, inner: recipeId } : [])),
   )
@@ -10,10 +10,8 @@ export function usesIn(recipes: { id: string; ingredients: Pick<Ingredient, 'rec
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Whether the recipe is one of `from` or anywhere below them.
 export function reaches(uses: RecipeUse[], from: string[], id: string): boolean {
   const below = Map.groupBy(uses, ({ outer }) => outer)
-  // a set that grows while it is walked: every recipe once, also when the uses go round
   const found = new Set(from)
   for (const recipe of found) for (const { inner } of below.get(recipe) ?? []) found.add(inner)
   return found.has(id)
@@ -21,14 +19,12 @@ export function reaches(uses: RecipeUse[], from: string[], id: string): boolean 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Whether any recipe contains itself.
 export function hasLoop(uses: RecipeUse[]): boolean {
   return uses.some(({ outer, inner }) => reaches(uses, [inner], outer))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The recipe and all above it, each after those it uses: the order to work them out in.
 export function upwards(uses: RecipeUse[], id: string): string[] {
   const above = Map.groupBy(uses, ({ inner }) => inner)
   const seen = new Set<string>()

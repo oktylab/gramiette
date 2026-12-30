@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { armedFor, axisOf, commitFor, inEdgeZone, shapeOffset } from '@/page/gestures/rows/rowSwipe'
 
-/** `width`: of the row, in px */
 const it = base.extend('width', 350)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -60,7 +59,6 @@ describe('shapeOffset, armedFor and commitFor, a row', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('says it will act exactly when letting go acts', ({ width }) => {
-    // six tenths of 350 to delete, and four tenths to copy
     const sides = [-350, -210, -205, -5, 0, 5, 135, 140, 350].map((at) => armedFor(at, width))
     expect(sides).toEqual(['delete', 'delete', null, null, null, null, null, 'copy', 'copy'])
     const places = Array.from({ length: 141 }, (_, step) => 5 * step - width)

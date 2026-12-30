@@ -4,9 +4,7 @@ import android.net.Uri;
 import android.webkit.WebResourceRequest;
 import java.util.Map;
 
-/** What the web view asked for, under the address of the file that answers it. */
 final class FileRequest implements WebResourceRequest {
-
     private final WebResourceRequest asked;
     private final Uri file;
 

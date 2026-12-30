@@ -1,14 +1,14 @@
 import type { NutrientCode, NutrientFlags, NutrientMap } from '@/domain/nutrients'
 import { kjToKcal, SODIUM_TO_SALT } from '@/domain/units'
-import { energyLooksInconsistent } from '@/rules/nutrients/energyLooksInconsistent'
+import { energyLooksInconsistent } from '@/rules/nutrients/plausible'
 import type { LabelSet, Nutriments, OffProduct } from './product'
 
 const MG = 1e3
+
 const MICROGRAM = 1e6
-// Nothing holds more in 100 g.
+
 const MOST_KCAL = 900
 
-// Their name, ours, and how many of our unit are in one of their grams.
 const NAMES: [theirs: string, ours: NutrientCode, perGram: number][] = [
   ['energy-kcal', 'energy', 1],
   ['proteins', 'protein', 1],
@@ -52,7 +52,6 @@ const NAMES: [theirs: string, ours: NutrientCode, perGram: number][] = [
   ['caffeine', 'caffeine', MG],
 ]
 
-// What a value is worked out from when the label has another one instead.
 const INSTEAD: [theirs: string, ours: NutrientCode, workOut: (stated: number) => number][] = [
   ['energy-kj', 'energy', kjToKcal],
   ['energy', 'energy', kjToKcal],
@@ -67,8 +66,11 @@ export interface Values {
   nutrients: NutrientMap
   flags: NutrientFlags
 }
+
 type Preparation = 'as_sold' | 'prepared'
+
 type Per = '100g' | 'serving'
+
 type StatedFor = Per | `prepared_${Per}`
 
 export const isEmpty = ({ nutrients }: Values): boolean => Object.keys(nutrients).length === 0
@@ -93,7 +95,6 @@ export function valuesFor(stated: Nutriments, per: StatedFor): Values {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the label states, in the older format whichever of the two the product came in.
 export function nutriments(product: OffProduct, preparation: Preparation): Nutriments {
   if (Object.keys(product.nutriments).length) return product.nutriments
   const sets = labelSets(product, preparation)
@@ -108,7 +109,6 @@ export function nutriments(product: OffProduct, preparation: Preparation): Nutri
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Their own estimates ("estimate", and the aggregated set, which mixes them in) are no label values and stay out.
 export function labelSets({ nutrition }: OffProduct, preparation: Preparation): LabelSet[] {
   return nutrition.filter((set) => LABEL_SOURCES.includes(set.source) && (set.preparation || 'as_sold') === preparation)
 }
@@ -125,7 +125,6 @@ function inOldFormat(set: LabelSet | undefined, per: string): Nutriments {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Energy goes by its unit, whatever it is called.
 function oldName(name: string, unit: string): string {
   if (name === 'energy-kcal' || unit === 'kcal') return 'energy-kcal'
   return name === 'energy' || unit === 'kj' ? 'energy-kj' : name
@@ -137,8 +136,6 @@ const possible = (set: LabelSet): boolean => (valuesOf(set).nutrients.energy ?? 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Two sets of one product can contradict each other (386 and 72 kcal). The one whose calories agree with its own protein,
-// carbohydrate and fat is believed; among equals the packaging, then the manufacturer.
 function bestSet(sets: LabelSet[]): LabelSet | undefined {
   const rank = new Map(sets.map((set) => [set, doubt(valuesOf(set).nutrients)]))
   return sets.toSorted(

@@ -5,7 +5,6 @@ import { targets } from '@/contracts/targets'
 import type { MacroTargets } from '@/domain/targets'
 import { it as base } from '../../plugins/it'
 
-/** `save(effectiveFrom, set)`: the targets as they are kept, from that day on */
 const it = base.extend('save', ({ app }) => async (effectiveFrom: string, set: MacroTargets) => {
   const { target } = await app.ask(targets.save, { body: { effectiveFrom, targets: set } })
   return target
@@ -43,7 +42,6 @@ describe('get', () => {
   it.for<Record<string, string>>([{}, { date: 'today' }, { date: '2026-02-30' }])(
     'needs the day of the phone, not %j',
     async (query, { app }) => {
-      // the engine knows only UTC: in Paris at 00:30 that is still yesterday, with yesterday's targets
       expect(await app.refusal(targets.get, { query })).toBe('invalid_input')
     },
   )
@@ -59,7 +57,6 @@ describe('get, with an amount of its own for each weekday', () => {
     await save('2026-11-02', base)
     const weekdayKcal = [300, -50, -50, -50, -50, -50, -50]
     await app.ask(profile.change, { body: { settings: { weekdayKcal } } })
-    // 8 November 2026 was a Sunday: 300 kcal more are 75 g
     expect(await app.ask(targets.get, { query: { date: '2026-11-08' } })).toMatchObject({
       current: { ...base, energy: 2400, carbohydrate: 305 },
       base,

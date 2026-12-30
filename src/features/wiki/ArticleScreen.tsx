@@ -1,9 +1,9 @@
 'use client'
 import type { ReactElement } from 'react'
 import { Header, Later, Waits } from '@/components/ui'
+import { ArticlePage } from '@/features/wiki/article/ArticlePage'
+import { SubjectOf } from '@/features/wiki/article/SubjectOf'
 import { useApp } from '@/page/app/useApp'
-import { ArticlePage } from './ArticlePage'
-import { SubjectOf } from './SubjectOf'
 
 export function ArticleScreen({ slug }: { slug: string }): ReactElement {
   const { t } = useApp()

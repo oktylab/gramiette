@@ -1,11 +1,10 @@
 import { describe, expect } from 'vitest'
-import { readings } from '@/contracts/readings'
 import { profile, type ProfileInput, type User } from '@/contracts/profile'
+import { readings } from '@/contracts/readings'
 import { EVERYDAY } from '@/domain/person'
 import { weighed } from '../../plugins/builders/pastWeeks'
 import { it as base } from '../../plugins/it/profile'
 
-/** `change(body)`: who the app knows after it */
 const it = base.extend('change', ({ app }) => async (body: ProfileInput): Promise<User> => {
   return (await app.ask(profile.change, { body })).user
 })

@@ -5,20 +5,14 @@ import { useApp } from '@/page/app/useApp'
 interface SheetHeadProps {
   titleId: string
   title: ReactNode
-  /** at the end of the title */
   action: ReactNode
-  /** for what the content puts there (SheetActions) */
   onSlot: (slot: HTMLElement | null) => void
-  /** opened from another sheet, which is there again after it */
   isSecond: boolean
-  /** the button of the bar that opened it closes it */
   hasBar: boolean
-  /** back without closing; without it the arrow of a second sheet closes that one */
   onBack?: (() => void) | undefined
   onClose: () => void
 }
 
-// A sheet is pulled down by this part of it.
 export function SheetHead(props: SheetHeadProps): ReactElement {
   const { titleId, title, action, onSlot, isSecond, hasBar, onBack, onClose } = props
   const { t } = useApp()

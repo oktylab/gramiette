@@ -4,7 +4,6 @@ import { mealAt, mealStarts } from '@/rules/meals/mealTimes'
 
 type Day = Pick<UserSettings, 'mealSlots' | 'dayStartHour'>
 
-/** `usual`: the four meals of a new profile; `meals(day, ...times)`: which one it is, for a day with those from midnight on */
 const it = base
   .extend('usual', () => APP_SETTINGS.defaults.mealSlots)
   .extend(

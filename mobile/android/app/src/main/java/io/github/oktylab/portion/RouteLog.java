@@ -12,13 +12,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * The places of one route, one a line, in the app's private storage: 
- * "seconds,lat,lon,height,accuracy,pressure,break,speed,heading", with nothing between two commas for what is not known. Each line is written as it comes, so that a phone that
- * ends the app takes none of them along. The first line is the id of the activity.
- */
 final class RouteLog {
-
     private static final String NAME = "route.csv";
 
     final String id;
@@ -30,7 +24,6 @@ final class RouteLog {
         this.id = id;
     }
 
-    /** The one of this activity, with what it holds already; one of another activity makes room for it. */
     static RouteLog open(Context context, String id) throws IOException {
         RouteLog log = known(context, id);
         if (log != null) return log;
@@ -41,7 +34,6 @@ final class RouteLog {
         return fresh;
     }
 
-    /** Null when what lies there belongs to another activity. */
     static RouteLog known(Context context, String id) throws IOException {
         File file = new File(context.getFilesDir(), NAME);
         if (!file.exists()) return null;

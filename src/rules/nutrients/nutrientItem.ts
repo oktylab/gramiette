@@ -2,17 +2,24 @@ import { addDays } from '@/domain/days'
 import { hundredths } from '@/domain/numbers'
 import { type DriCode, type NutrientUnit, unitOf } from '@/domain/nutrients'
 import type { IntakeStatus, IntakeVerdict, ReferenceSystem } from '@/domain/references'
-import { type Amounts, amountsOf, amountsOn, type LoggedFood } from './amounts'
-import { dailyAverage } from './dailyAverage'
-import type { Range } from './finishedDays'
-import { judge, STATUS } from './judge'
-import { ownReference, type Standard } from './ownReference'
-import type { Reference } from './reference'
+import { type Amounts, amountsOf, amountsOn, type LoggedFood } from './eatenAmounts'
+import { judge } from './judge'
+import { dailyAverage, type Range, variation } from './nutrientDays'
+import { ownReference, type Reference, type Standard } from './reference'
 import { JUDGING, REFERENCES } from './referenceData'
-import { type Source, topSources } from './topSources'
-import { variation } from './variation'
+import { type Source, topSources } from './sources'
 
-export interface NutrientItem extends Pick<Reference, 'ul' | 'limit' | 'basis' | 'ar' | 'ulKind'> {
+const STATUS: Record<IntakeVerdict, IntakeStatus> = {
+  low: 'low',
+  between: 'close',
+  good: 'good',
+  high: 'high',
+  collecting: 'unknown',
+  unknown: 'unknown',
+  no_excess_seen: 'unknown',
+}
+
+interface NutrientItem extends Pick<Reference, 'ul' | 'limit' | 'basis' | 'ar' | 'ulKind'> {
   code: DriCode
   unit: NutrientUnit
   avg: number
@@ -29,7 +36,7 @@ export interface NutrientItem extends Pick<Reference, 'ul' | 'limit' | 'basis' |
   neverLow: boolean
 }
 
-export interface Judged {
+interface Judged {
   from: string
   days: number
   needed: number
@@ -38,15 +45,13 @@ export interface Judged {
   coverage: number
 }
 
-export interface Period extends Range {
-  /** the days whose average is shown */
+interface Period extends Range {
   shown: Set<string>
   finished: Set<string>
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Finished days are looked for in at least the last four weeks, and twice the days a nutrient needs.
 export function judgedFrom(code: DriCode, { from, to }: Range): string {
   const days = Math.max(JUDGING.lookbackLeast, JUDGING.lookbackFactor * REFERENCES[code].judge.minDays)
   const start = addDays(to, 1 - days)
@@ -55,8 +60,6 @@ export function judgedFrom(code: DriCode, { from, to }: Range): string {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Shown is the average of the days asked for; what is said about it (low, good, high) comes from every finished day of
-// the last weeks, because a week says little about vitamin A.
 export function nutrientItem(
   code: DriCode,
   logged: LoggedFood[],

@@ -1,20 +1,20 @@
 import { FORECAST_DAYS_SHOWN } from '@/config/energy/forecast'
-import { type EnergyConfig, energyConfig } from '@/config/settings/energy'
+import { energyConfig, type EnergyConfig } from '@/config/settings/energy'
 import type { BodyState, Burn, EnergyDay, EnergyState, Forecast, Rate, ReadyEnergy } from '@/contracts/energy'
 import { Service } from '@/core/Service'
 import { addDays, daysBetween } from '@/domain/days'
+import { hundredths } from '@/domain/numbers'
 import type { Profile } from '@/models/profiles'
 import { CheckInRepository } from '@/repositories/energy/CheckInRepository'
 import { TargetRepository } from '@/repositories/energy/TargetRepository'
-import { assess, type Assessment } from '@/rules/energy/assess'
-import { burnDoubt } from '@/rules/energy/burnDoubt'
-import type { EnergyData } from '@/rules/energy/energyData'
-import type { ModelDay, ModelPoint } from '@/rules/energy/model'
-import { personOf } from '@/rules/energy/person'
-import type { Recorded } from '@/rules/energy/recordedBurn'
-import { hundredths } from '@/domain/numbers'
-import { targetsOn } from '@/rules/energy/targetsOn'
-import { ruledTargets } from '@/rules/energy/targets'
+import { burnDoubt } from '@/rules/energy/burn/firstGuess'
+import { personOf } from '@/rules/energy/burn/person'
+import type { Recorded } from '@/rules/energy/burn/recordedBurn'
+import type { EnergyData } from '@/rules/energy/estimate/energyData'
+import type { ModelDay, ModelPoint } from '@/rules/energy/estimate/model'
+import { assess, type Assessment } from '@/rules/energy/plan/assess'
+import { ruledTargets } from '@/rules/energy/targets/macroTargets'
+import { targetsOn } from '@/rules/energy/targets/targetsOn'
 import { EnergyDayService } from './EnergyDayService'
 import { GoalService } from './GoalService'
 
@@ -155,7 +155,6 @@ export class EnergyService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The days before the first weigh-in have no weight to show.
   private toDays(days: ModelDay[], points: ModelPoint[], guess: number, cfg: EnergyConfig): EnergyDay[] {
     const dayOn = new Map(days.map((day) => [day.date, day]))
     return points.flatMap((point) => {

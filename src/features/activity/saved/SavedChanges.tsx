@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import { Row, SelectRow } from '@/components/ui'
 import { activities, type Activity } from '@/contracts/activities'
 import { ACTIVITY_KINDS } from '@/domain/activity'
-import { ask } from '@/page/api/ask'
+import { ask } from '@/page/api/request'
 import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
 
@@ -12,7 +12,6 @@ interface SavedChangesProps {
   onRemove: () => void
 }
 
-// All that can be changed, at the end of the card: whoever only looks at their walk never meets it.
 export function SavedChanges({ item, onEdit, onRemove }: SavedChangesProps): ReactElement {
   const { t } = useApp()
   const change = useChange()

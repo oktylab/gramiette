@@ -5,20 +5,17 @@ import type { FoodSnapshot } from '@/domain/food'
 import type { DiaryEntry, NewDiaryEntry } from '@/models/diaryEntries'
 import type { Profile } from '@/models/profiles'
 import { EntryRepository } from '@/repositories/diary/EntryRepository'
-import { ServingService } from '@/services/foods/ServingService'
 import { RecipeRepository } from '@/repositories/recipes/RecipeRepository'
-import { withMyServings } from '@/rules/foods/servings'
-import { snapshotOfFood } from '@/rules/foods/snapshot'
-import { entryNumbers } from '@/rules/meals/entryNumbers'
-import { looseSnapshot, quickSnapshot } from '@/rules/meals/looseSnapshot'
-import { assertSlot, knownSlot } from '@/rules/meals/mealSlot'
-import { recipeSnapshot } from '@/rules/meals/recipeSnapshot'
+import { withMyServings } from '@/rules/foods/portions'
+import { looseSnapshot, quickSnapshot, snapshotOfFood } from '@/rules/foods/snapshot'
+import { entryNumbers } from '@/rules/meals/dayTotals'
+import { assertSlot, knownSlot } from '@/rules/meals/mealTimes'
+import { recipeSnapshot } from '@/rules/meals/recipeSums'
 import { FoodService } from '@/services/foods/FoodService'
+import { ServingService } from '@/services/foods/ServingService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// An entry keeps a copy of what it was logged from. A new amount is worked out from that copy, so a changed or
-// deleted food never changes a past day.
 export class EntryService extends Service {
   private readonly entries = this.scope.use(EntryRepository)
   private readonly foods = this.scope.use(FoodService)
@@ -76,7 +73,6 @@ export class EntryService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Every entry of the meal gets the number of its place, so that two never share one.
   async move(user: Profile, id: string, { mealSlot, place }: NewPlace): Promise<void> {
     const moved = await this.get(user.id, id)
     if (mealSlot !== moved.mealSlot) assertSlot(user.settings, mealSlot)
@@ -102,7 +98,6 @@ export class EntryService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // A meal that is no longer set up stays out.
   copy(user: Profile, { fromDate, toDate, fromMeal, toMeal }: CopyInput): Promise<Entry[]> {
     if (toMeal) assertSlot(user.settings, toMeal)
     return this.transaction(async (tx) => {
@@ -160,7 +155,6 @@ export class EntryService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // With the person's own portions, and in their language when the source has that name.
   private async snapshotOfFood({ id: userId, locale }: Profile, foodId: string): Promise<FoodSnapshot> {
     const food = await this.foods.get(userId, foodId)
     const snapshot = withMyServings(snapshotOfFood(food), await this.servings.list(userId, foodId))

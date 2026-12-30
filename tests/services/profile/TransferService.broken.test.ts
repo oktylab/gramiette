@@ -24,7 +24,6 @@ describe('import, of a file that is broken', () => {
         goals: [...whole.goals, { ...whole.goals[0], id: '11111111-1111-4111-8111-111111111111' }],
       }),
     ],
-    // late, when most has already been replaced
     [
       'has an entry without a name',
       (whole) => ({ ...whole, diaryEntries: [{ ...whole.diaryEntries[0], name: null }] }),

@@ -19,14 +19,8 @@ import java.util.List;
 import java.util.function.DoubleFunction;
 import org.json.JSONObject;
 
-/**
- * A day of the diary as Health Connect keeps it: one record with all the food, one with all the water.
- * Their ids come from the date alone, and Health Connect replaces a record when one with the same id and a
- * later version arrives.
- */
 @RequiresApi(Build.VERSION_CODES.P)
 final class HealthDay {
-
     private static final int SHORTEST_S = 60;
 
     private final LocalDate date;
@@ -52,7 +46,6 @@ final class HealthDay {
         return date.atStartOfDay(zone).toInstant();
     }
 
-    /** Midnight, or now while the day lasts: Health Connect refuses what lies ahead. */
     private Instant end(Instant now) {
         Instant midnight = date.plusDays(1).atStartOfDay(zone).toInstant();
         if (!midnight.isAfter(now)) return midnight;
@@ -60,7 +53,6 @@ final class HealthDay {
         return now.isAfter(earliest) ? now : earliest;
     }
 
-    /** Without water there is one record. */
     List<Record> records(JSONObject values) {
         Instant now = Instant.now();
         Instant start = start();
@@ -75,7 +67,6 @@ final class HealthDay {
         return records;
     }
 
-    /** The constructor has no names in Java: 42 nutrients in the order of the alphabet, most of them not known here. */
     private NutritionRecord food(JSONObject values, Instant start, Instant end, Metadata from) {
         Mass caffeine = amount(values, "caffeine", Mass::milligrams);
         Energy energy = amount(values, "energy", Energy::kilocalories);
@@ -92,33 +83,32 @@ final class HealthDay {
             end,
             zone.getRules().getOffset(end),
             from,
-            /* biotin */ null,
+ null,
             caffeine,
-            /* calcium */ null,
+ null,
             energy,
-            /* energy from fat, chloride, cholesterol, chromium, copper */ null, null, null, null, null,
+ null, null, null, null, null,
             fibre,
-            /* folate, folic acid, iodine, iron */ null, null, null, null,
-            /* magnesium, manganese, molybdenum, monounsaturated fat */ null, null, null, null,
-            /* niacin, pantothenic acid, phosphorus, polyunsaturated fat, potassium */ null, null, null, null, null,
+ null, null, null, null,
+ null, null, null, null,
+ null, null, null, null, null,
             protein,
-            /* riboflavin */ null,
+ null,
             saturatedFat,
-            /* selenium */ null,
+ null,
             sodium,
             sugar,
-            /* thiamin */ null,
+ null,
             carbohydrate,
             fat,
-            /* trans fat, unsaturated fat */ null, null,
-            /* vitamins A, B12, B6, C, D, E, K */ null, null, null, null, null, null, null,
-            /* zinc */ null,
+ null, null,
+ null, null, null, null, null, null, null,
+ null,
             "Gramiette",
             MealType.MEAL_TYPE_UNKNOWN
         );
     }
 
-    /** Null, which is "not known" to Health Connect, unless there is some of it. */
     private static <T> T amount(JSONObject values, String name, DoubleFunction<T> unit) {
         double amount = values.optDouble(name, 0);
         return amount > 0 ? unit.apply(amount) : null;

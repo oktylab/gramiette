@@ -1,12 +1,12 @@
 import { type ReactElement, useState } from 'react'
 import { AmountStepper, Menu, Sheet, SheetFoot } from '@/components/ui'
-import { wikiPage } from '@/components/wiki/page'
 import type { AutoSpec, NumberSpec } from '@/config/settings/define'
+import { openPage } from '@/page/address/openPage'
 import { useApp } from '@/page/app/useApp'
 import { AutoOrOwn } from './AutoOrOwn'
-import { shown, stored } from './registry'
+import { shown, stored } from './inUnits'
 import { useNumberText } from './useNumberText'
-import { openPage } from '@/page/address/address'
+import { wikiPage } from './wikiPage'
 
 interface NumberSheetProps {
   title: string
@@ -14,11 +14,9 @@ interface NumberSheetProps {
   spec: NumberSpec | AutoSpec
   value: number | null
   automatic: number | undefined
-  /** told what was chosen when the sheet closes */
   onDone: (value: number | null) => void
 }
 
-// One number: change it, put it back, read about it.
 export function NumberSheet({ title, why, spec, value, automatic, onDone }: NumberSheetProps): ReactElement {
   const { t } = useApp()
   const { unit, text } = useNumberText()

@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react'
-import { SwitchRow } from '@/components/settings/SwitchRow'
-import { TimePill } from '@/components/ui'
+import { SwitchRow, TimePill } from '@/components/ui'
 import type { AtTime } from '@/config/settings/reminders'
 import { useApp } from '@/page/app/useApp'
 
@@ -12,7 +11,6 @@ interface ReminderRowProps {
   onTime: (reminder: AtTime) => void
 }
 
-// One that comes at a time of its own.
 export function ReminderRow({ id, title, reminder, onSwitch, onTime }: ReminderRowProps): ReactElement {
   const { t } = useApp()
   const { enabled, time } = reminder

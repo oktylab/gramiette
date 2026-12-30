@@ -1,12 +1,11 @@
 import type { ReactElement } from 'react'
-import type { Citations } from './citations'
+import type { Citations } from './parseBlocks'
 
 interface CiteMarksProps {
   keys: string[]
   citations: Citations
 }
 
-// The numbers in the text. A tap opens the study.
 export function CiteMarks({ keys, citations: { refs, keys: numbered, onOpen } }: CiteMarksProps): ReactElement {
   return (
     <>

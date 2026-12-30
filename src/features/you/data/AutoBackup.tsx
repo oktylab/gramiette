@@ -1,20 +1,19 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Row, SelectRow } from '@/components/ui'
+import { Item, Row, SelectRow } from '@/components/ui'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
 import {
-  BACKUP_EVERY,
   type AutoBackup as AutoBackupState,
-  KEEP_CHOICES,
+  BACKUP_EVERY,
   pickBackupFolder,
   setBackupEvery,
   setBackupKeep,
-  useAutoBackup,
 } from '@/page/native/files/autoBackup'
-import { useHasPlugin } from '@/page/native/native'
+import { useAutoBackup } from '@/page/native/files/useAutoBackup'
+import { useHasPlugin } from '@/page/native/useHasPlugin'
 
-// Written by the app itself, into a folder the person chose. Only on the phone.
+const KEEP_CHOICES = [3, 7, 14, 30]
+
 export function AutoBackup(): ReactElement | null {
   const { t } = useApp()
   const isPhone = useHasPlugin('Backup')
@@ -23,7 +22,6 @@ export function AutoBackup(): ReactElement | null {
   if (!isPhone) return null
   const keeps = [...new Set([...KEEP_CHOICES, keep])].sort((a, b) => a - b)
 
-  // without a folder there is nowhere to write; a closed picker leaves everything as it was
   async function choose(next: AutoBackupState['every']): Promise<void> {
     if (next === 'off' || folder || (await pickBackupFolder())) await setBackupEvery(next)
   }

@@ -1,11 +1,13 @@
 # 0018. The line of a way is worked out by equations, with the streets of the downloaded map
 
 **Date:** 2026-12-30
-**Status:** Accepted, adds to 0013
+**Status:** Accepted
 
 ## Decision
 
-The places of a phone are no longer evened out with their neighbours. Three equations give the line, in this order:
+This adds to 0013, and takes the place of evening out the places with their neighbours.
+
+Three equations give the line, in this order:
 
 1. Whether somebody stands: a hidden Markov model with two states, over how fast the satellites feel the phone go and
    whether its places go on. A stop is one place.

@@ -1,7 +1,7 @@
 import { describe, expect, vi } from 'vitest'
-import { diary, type DayEntry } from '@/contracts/diary'
+import { type DayEntry, diary } from '@/contracts/diary'
 import { diaryEntries, type Entry } from '@/contracts/diaryEntries'
-import { foods, type Food } from '@/contracts/foods'
+import { type Food, foods } from '@/contracts/foods'
 import { photos } from '@/contracts/photos'
 import { recipes } from '@/contracts/recipes'
 import { sources } from '@/contracts/sources'
@@ -9,11 +9,6 @@ import type { Sent } from '@/core/endpoint'
 import { it as base } from '../../plugins/it'
 import { installed } from '../../plugins/shippedTables'
 
-/**
- * `date`; `jpeg`: the data of a photo; `address()`: saves it and gives what names it, as 'photo:…';
- * `isThere(imageUrl)`: whether the app still has it; `makeFood(imageUrl)`: a bread with that picture;
- * `log(entry)`: adds one portion to lunch; `quick(imageUrl)`: adds a quick entry; `lunch(date)`: what is in it
- */
 const it = base
   .extend('date', '2026-10-01')
   .extend('jpeg', '/9j/4AAQSkZJRg==')
@@ -163,7 +158,6 @@ describe('removeUnused, at a start of the app', () => {
 
     vi.setSystemTime('2026-10-02T12:01:00Z')
     await app.ask(sources.bring, {})
-    // a deleted food can still be brought back
     for (const named of [ofFood, ofDeleted, ofEntry, ofMeal]) expect(await isThere(named)).toBe(true)
     expect(await isThere(ofNothing)).toBe(false)
   })

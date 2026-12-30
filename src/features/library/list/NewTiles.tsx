@@ -1,9 +1,12 @@
 import type { ReactElement } from 'react'
 import { Icon, PageLink } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { NEW } from './NewTiles.const'
 
-// The two things a person can make, each a tap away.
+const NEW = [
+  { href: '/contribute', icon: 'apple', name: 'library.food.new' },
+  { href: '/recipes/new', icon: 'bowl', name: 'library.recipe.new' },
+] as const
+
 export function NewTiles(): ReactElement {
   const { t } = useApp()
   return (

@@ -19,22 +19,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * The app's one screen: Capacitor's web view, showing the pages inside this APK. Capacitor loads
- * the plugins from npm packages by itself; the ones that live here are registered here.
- */
 public class MainActivity extends BridgeActivity {
-
     static final String EXTRA_PATH = "path";
     private static final String OFF_ACCOUNT = "off_account";
-    /** Any app may start this activity, so only these pages open from outside. */
     private static final List<String> PATHS = Arrays.asList("/add", "/scan", "/activity");
-    /** The launch screen goes after this, even if the page never says that it is there. */
     private static final long LAUNCH_MOST_MS = 3000;
     private static String path;
     private boolean drawn;
 
-    /** The page the widget asked for, once; the app reads it when it has started (WidgetPlugin). */
     static String takePath() {
         String p = path;
         path = null;
@@ -65,7 +57,6 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(BackupPlugin.class);
         registerPlugin(TouchPlugin.class);
         registerPlugin(RecorderPlugin.class);
-        // not when Android brings the app back after it was cleared: that button was pressed long ago
         if (savedInstanceState == null) keepPath(getIntent());
         super.onCreate(savedInstanceState);
         forgetOffAccount();
@@ -76,7 +67,6 @@ public class MainActivity extends BridgeActivity {
         getOnBackPressedDispatcher().addCallback(this, back);
     }
 
-    /** Android's launch screen stays until the page has drawn the same picture, and leaves without moving anything. */
     private void keepLaunchScreen() {
         SplashScreen launch = SplashScreen.installSplashScreen(this);
         long until = SystemClock.uptimeMillis() + LAUNCH_MOST_MS;
@@ -97,7 +87,6 @@ public class MainActivity extends BridgeActivity {
         }
     };
 
-    /** The Open Food Facts account an early version could keep: nothing asks for it any more, so it goes, with its key. */
     private void forgetOffAccount() {
         if (getSharedPreferences(OFF_ACCOUNT, MODE_PRIVATE).getAll().isEmpty()) return;
         deleteSharedPreferences(OFF_ACCOUNT);
@@ -106,20 +95,13 @@ public class MainActivity extends BridgeActivity {
             store.load(null);
             store.deleteEntry(OFF_ACCOUNT);
         } catch (GeneralSecurityException | IOException e) {
-            // the key alone opens nothing
         }
     }
 
-    /** On Android 13 and up the phone shows its own way home, as long as nobody here waits for Back. */
     void keepBack(boolean inside) {
         back.setEnabled(inside || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU);
     }
 
-    /**
-     * Back (the button or the gesture): the page closes what lies open on top (a sheet, a menu). With nothing
-     * to close it goes a page back, and leaves the app from the first one. While the gesture is held the page
-     * hears how far it is and moves along (src/page/gestures/systemBack.ts).
-     */
     private final OnBackPressedCallback back = new OnBackPressedCallback(true) {
         private boolean telling;
         private float latest = -1;
@@ -132,7 +114,6 @@ public class MainActivity extends BridgeActivity {
 
         @Override
         public void handleOnBackProgressed(@NonNull BackEventCompat event) {
-            // one message at a time: a busy page gets the newest place, not a line of old ones
             latest = event.getProgress();
             if (!telling) next();
         }

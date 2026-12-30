@@ -1,10 +1,15 @@
 import type { ReactElement } from 'react'
 import { AppLogo, Icon } from '@/components/ui'
 import type { ActivityLine } from '@/contracts/activities'
-import { drawingOf } from './drawingOf'
-import { SIZE } from './SmallPicture.const'
 
-// The way that was gone, as one line, and in its corner the app it was brought from.
+const SIZE = 32
+
+const EDGE = 4
+
+const ROOM = SIZE - 2 * EDGE
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function SmallPicture({
   item: { kind, outline, fromApp },
 }: {
@@ -22,4 +27,10 @@ export function SmallPicture({
       {fromApp && <AppLogo app={fromApp} isAlone />}
     </span>
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function drawingOf(outline: [number, number][]): string {
+  return `M${outline.map(([x, y]) => `${EDGE + x * ROOM} ${EDGE + y * ROOM}`).join('L')}`
 }

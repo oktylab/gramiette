@@ -11,7 +11,6 @@ interface WeightFieldProps {
   onChange: (kg: number | null) => void
 }
 
-// In the unit of the person, handed over in kg.
 export function WeightField({ label, kg, look, onChange }: WeightFieldProps): ReactElement {
   const { user } = useApp()
   const isImperial = user.unitSystem === 'imperial'

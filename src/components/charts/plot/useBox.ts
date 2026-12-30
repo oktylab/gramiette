@@ -1,14 +1,16 @@
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
-import { MOST_PX, ROOT_PX, SMALL_REM } from './useBox.const'
+
+const SMALL_REM = 0.875
+
+const ROOT_PX = 16
+
+const MOST_PX = 20
 
 interface Box {
-  /** 0 until it was measured */
   width: number
-  /** the size of the small text: it follows the text size of the person, up to a point */
   font: number
 }
 
-// The room a chart has, in real px, so that its words keep their size.
 export function useBox(): [ref: RefObject<HTMLDivElement | null>, box: Box] {
   const ref = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState<Box>({ width: 0, font: SMALL_REM * ROOT_PX })

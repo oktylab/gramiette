@@ -2,9 +2,8 @@ import { afterEach, describe, expect, it as base } from 'vitest'
 import { translator } from '@/i18n'
 import { tellCorrection } from '@/page/app/tellCorrection'
 import { type Toast, toasts } from '@/page/app/toasts'
-import { makeFormat } from '@/page/format/format'
+import { makeFormat } from '@/page/format/makeFormat'
 
-/** `said(targets, isOwn)`: what the screen says after a correction gave these targets, `isOwn`: beside one typed by hand */
 const it = base.extend('said', () => (targets: object, isOwn = false): Toast | null => {
   const before = { energy: 3130, protein: 140, fat: 70 }
   const row = { effectiveFrom: '2026-12-28' }

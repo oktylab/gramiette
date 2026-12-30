@@ -2,7 +2,6 @@ import { build } from 'esbuild'
 import path from 'node:path'
 import { ROOT } from '../root.mjs'
 
-// What a file of the app exports, so that a script of plain Node needs no copy of it.
 export async function exportsOf(file) {
   const { outputFiles } = await build({
     entryPoints: [path.join(ROOT, file)],

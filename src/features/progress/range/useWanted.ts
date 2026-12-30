@@ -1,20 +1,18 @@
 import { useStoredChoice } from '@/page/storage/useStoredChoice'
 import { useStoredText } from '@/page/storage/useStoredText'
 import { type Range, RANGES, type Span, USUAL_RANGE } from './range'
-import { BETWEEN } from './useWanted.const'
 
-export interface Wanted {
+const BETWEEN = '/'
+
+interface Wanted {
   wanted: Range
   choose: (range: Range) => void
-  /** the dates the person set */
   own: Span | null
   chooseDates: (dates: Span) => void
-  /** what the charts showed the last time: another one where the wanted one cannot be had */
   shown: Range
   remember: (range: Range) => void
 }
 
-// What was chosen last on this phone, which is known at once.
 export function useWanted(): Wanted {
   const [wanted, choose] = useStoredChoice('app-range', RANGES, USUAL_RANGE)
   const [dates, storeDates] = useStoredText('app-range-dates')

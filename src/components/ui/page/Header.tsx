@@ -6,9 +6,7 @@ import { BackButton, type BackButtonProps } from './BackButton'
 interface HeaderProps {
   title: ReactNode
   sub?: ReactNode
-  /** beside the title, at the end */
   right?: ReactNode
-  /** of a page inside another one */
   back?: BackButtonProps
 }
 

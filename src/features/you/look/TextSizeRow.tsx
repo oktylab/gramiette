@@ -1,13 +1,12 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { SelectRow } from '@/components/ui'
+import { Item, SelectRow } from '@/components/ui'
 import { changeDisplay, display } from '@/page/app/look/display'
 import { followsSystemText, TEXT_ORDER, textScaleFor } from '@/page/app/look/textSize'
 import { useApp } from '@/page/app/useApp'
 import { useStoredValue } from '@/page/storage/useStoredValue'
-import { USUAL_PX } from './TextSizeRow.const'
 
-// Every size is written in itself.
+const USUAL_PX = 17
+
 export function TextSizeRow(): ReactElement {
   const { t } = useApp()
   const { text } = useStoredValue(display)

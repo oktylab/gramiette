@@ -8,7 +8,6 @@ import { energyToday, heavyWorker } from '../../plugins/builders/pastWeeks'
 import { TODAY } from '../../plugins/clock'
 import { it as base } from './CorrectionService.it'
 
-/** `undo(facts, target)`: puts both back */
 const it = base.extend('undo', ({ app }) => async (facts: ProfileInput, target: TargetCorrection) => {
   await app.ask(profile.change, { body: facts })
   await app.ask(targets.save, { body: target.from })
@@ -21,14 +20,12 @@ describe('correct, a target that follows', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('takes the target along in full, and brings both back', async ({ app, correct, undo }) => {
     const before = await heavyWorker(app)
-    // 3762 - 636 = 3126, and 2970 - 636 = 2334
     expect(before.current?.energy).toBe(3130)
     const target = await correct({ everyday: 'sitting' })
     expect(target).toMatchObject({ isOwn: false, to: { targets: { energy: 2330 } } })
     const after = await energyToday(app)
     expect(after).toMatchObject({ burn: { kcal: 2970 }, current: { energy: 2330 } })
     expect(after.advice).toMatchObject({ energy: 2330, because: 'plan', plan: { target: 2330 } })
-    // 14 g of fibre for each 1000 kcal
     expect(after.current?.fibre).toBe(33)
 
     assert(target, 'nothing to correct')
@@ -36,7 +33,6 @@ describe('correct, a target that follows', () => {
     const again = await energyToday(app)
     expect(again.current).toEqual(before.current)
     expect(again.burn.kcal).toBe(3762)
-    // it is still a target of the app
     expect(await correct({ everyday: 'sitting' })).toMatchObject({ isOwn: false })
   })
 
@@ -62,7 +58,6 @@ describe('correct, a target that follows', () => {
   it('follows a rule for protein at the same calories', async ({ app, correct }) => {
     const before = await heavyWorker(app)
     const target = await correct({ settings: { energyModel: { proteinPerKg: 1.2, proteinBasis: 'weight' } } })
-    // a quarter of what is over a BMI of 25 counts: 84.6 + 2.6 = 87.2 kg, x 1.2 = 105; the rest becomes carbohydrate
     expect((await energyToday(app)).current).toMatchObject({ energy: 3130, protein: 105, fat: before.current?.fat })
     expect(target).toMatchObject({ isOwn: false })
   })
@@ -72,16 +67,13 @@ describe('correct, a target that follows', () => {
   it('keeps kg a week and a day as they were set, and typed calories too', async ({ app, query, save, correct }) => {
     await heavyWorker(app, { pace: 'custom', ...NO_OWN_PACE, kgPerWeek: -1 })
     await correct({ everyday: 'sitting' })
-    // 7194 / 7 / 0.76 = 1352 less than 2970
     expect(await energyToday(app)).toMatchObject({ current: { energy: 1620 }, goal: { kgPerWeek: -1 } })
 
     const custom = { kind: 'lose', pctPerWeek: -0.5, targetKg: 80, pace: 'custom' } as const
-    // 15 kg in 20 weeks are 0.75 a week
     const day = addDays(TODAY, 140)
     await app.ask(goals.save, { query, body: { ...custom, kgPerWeek: -0.75, reachOn: day } })
     await save((await energyToday(app)).planned, 'plan')
     await correct({ everyday: 'heavy' })
-    // 1014 less than 3762
     expect(await energyToday(app)).toMatchObject({
       current: { energy: 2750 },
       goal: { reachOn: day },

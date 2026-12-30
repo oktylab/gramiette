@@ -1,10 +1,9 @@
-import { Listeners } from '@/page/Listeners'
+import { Listeners } from '@/core/Listeners'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 class PhoneStorage {
   private readonly listeners = new Listeners()
-  // Private browsing refuses localStorage: a value then lasts until the app closes.
   private readonly refused = new Map<string, string>()
   readonly subscribe = this.listeners.subscribe
 
@@ -36,9 +35,7 @@ class PhoneStorage {
     for (const key of keys) this.refused.delete(key)
     try {
       for (const key of keys) localStorage.removeItem(key)
-    } catch {
-      // nothing was ever written there
-    }
+    } catch {}
     this.listeners.tell()
   }
 

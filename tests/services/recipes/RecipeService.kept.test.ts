@@ -71,7 +71,6 @@ describe('remove and restore', () => {
     const recipe = await bread()
     const { undo } = await app.ask(recipes.remove, { params: { id: recipe.id } })
     await app.ask(recipes.restore, { body: undo })
-    // pressed twice
     await app.ask(recipes.restore, { body: undo })
     expect(await read(recipe.id)).toEqual(recipe)
   })

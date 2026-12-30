@@ -3,10 +3,6 @@ import { companionsOf } from '@/rules/meals/companions'
 
 type Plate = Parameters<typeof companionsOf>[0]
 
-/**
- * `dinner(day, ...foods)`: what was on the table on some day in May, 150 g of each; `offeredWith(today, ...past)`: the
- * names of what is offered with the dinner of today
- */
 const it = base
   .extend(
     'dinner',
@@ -39,7 +35,6 @@ describe('companionsOf, what usually comes along', () => {
     expect(offeredWith(dinner(15, 'rice'), ...twice)).toEqual([])
 
     const last = dinner(3, 'rice', 'beans').map((entry) => ({ ...entry, amount: 90, nutrients: { energy: 120 } }))
-    // the last time is the latest day, wherever it stands in the list
     expect(companionsOf(dinner(15, 'rice'), [...last, ...twice.flat()])).toEqual({
       dinner: [{ foodId: 'beans', name: 'beans', amount: 90, unit: 'g', energy: 120, with: 'rice' }],
     })

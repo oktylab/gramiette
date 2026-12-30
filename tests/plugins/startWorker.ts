@@ -3,7 +3,6 @@ import type { EngineResponse, FromWorker, ToWorker } from '@/core/protocol'
 
 const ORIGIN = 'http://localhost'
 
-// Starts the real worker, and answers what takes a question to it. `packing` hears how far a backup is.
 export async function startWorker(packing?: (done: number) => void): Promise<(request: Request) => Promise<Response>> {
   const waiting = new Map<number, (answer: EngineResponse) => void>()
   let asked = 0

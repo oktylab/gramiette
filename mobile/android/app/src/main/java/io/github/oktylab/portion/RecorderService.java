@@ -20,24 +20,14 @@ import androidx.core.content.ContextCompat;
 import java.io.IOException;
 import java.util.Locale;
 
-/**
- * Records a route with the screen off and the page asleep, from the tap on Start until the end of the activity.
- * As long as it runs, Android shows its notice, with the distance, since when, and Pause.
- *
- * It is not started again by Android after the phone has ended it: without the app on the screen it would not be
- * given the location. The page finds the activity paused then, with every place that was written.
- */
 public class RecorderService extends Service {
-
     private static final String CHANNEL = "route";
     private static final int NOTICE = 7001;
     private static final String PAUSE = "pause";
     private static final String RESUME = "resume";
     private static final long SECOND_MS = 1000;
-    /** Taken again with every place, so that it cannot stay behind. */
     private static final long AWAKE_MS = 10 * 60 * SECOND_MS;
 
-    /** What the page asked for last; the service reads it when it starts. */
     private static RouteRun asked;
     private static RecorderService running;
 
@@ -48,18 +38,15 @@ public class RecorderService extends Service {
     private PowerManager.WakeLock awake;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private double seconds;
-    /** 0 while it is paused */
     private long goingSince;
     private boolean isBreak;
 
-    /** Only while the app is on the screen, or Android refuses it. */
     static void start(Context context, RouteRun run) {
         asked = run;
         if (running != null) running.take(run);
         else ContextCompat.startForegroundService(context, new Intent(context, RecorderService.class));
     }
 
-    /** Null when nothing is recorded for this activity. */
     static RecorderService of(String id) {
         return running != null && running.run != null && running.run.id.equals(id) ? running : null;
     }
@@ -101,7 +88,6 @@ public class RecorderService extends Service {
         run = next;
         running = this;
         try {
-            // Android ends an app that waits too long with this, so it comes before anything that can take time
             show();
             if (!isSame) {
                 log = RouteLog.open(this, run.id);
@@ -109,7 +95,6 @@ public class RecorderService extends Service {
                 for (String line : log.lines()) measure(line);
             }
         } catch (IOException | RuntimeException e) {
-            // the permission was taken back or the phone is full: the page counts the time alone
             end();
             return;
         }
@@ -177,7 +162,6 @@ public class RecorderService extends Service {
         try {
             log.add(line);
         } catch (IOException e) {
-            // the phone is full: the next one may fit again
             return;
         }
         isBreak = false;
@@ -185,10 +169,8 @@ public class RecorderService extends Service {
         stayAwake();
     }
 
-    /** From the line, so that one that was read again counts like one that has just come. */
     private void measure(String line) {
         String[] fields = line.split(",", -1);
-        // 2.0.2 and those before it did not write which way the phone pointed
         if (fields.length != 8 && fields.length != 9) return;
         try {
             meter.add(
@@ -200,7 +182,6 @@ public class RecorderService extends Service {
                 fields[6].equals("1")
             );
         } catch (NumberFormatException e) {
-            // cut off when the phone ended the app
         }
     }
 

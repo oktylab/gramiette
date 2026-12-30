@@ -10,11 +10,8 @@ import android.location.Location;
 import android.os.Handler;
 import android.os.Looper;
 
-/** Which way the phone points. */
 final class Compass implements SensorEventListener {
-
     interface Taker {
-        /** degrees from true north, clockwise */
         void heading(double degrees);
     }
 
@@ -24,7 +21,6 @@ final class Compass implements SensorEventListener {
     private final Taker taker;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final float[] turned = new float[9];
-    /** between the magnetic north and the true one, here */
     private float apart;
     private double said = Double.NaN;
 
@@ -33,7 +29,6 @@ final class Compass implements SensorEventListener {
         sensors = (SensorManager) context.getSystemService(Context.SENSOR_SERVICE);
     }
 
-    /** `every`: one of the delays of the SensorManager */
     void start(int every) {
         said = Double.NaN;
         Sensor turn = sensors.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
@@ -48,10 +43,6 @@ final class Compass implements SensorEventListener {
         apart = new GeomagneticField((float) place.getLatitude(), (float) place.getLongitude(), (float) place.getAltitude(), System.currentTimeMillis()).getDeclination();
     }
 
-    /**
-     * Ahead is where the top of a flat phone points, and where the back of an upright one looks. The two are added, so that
-     * nothing jumps while it is lifted.
-     */
     @Override
     public void onSensorChanged(SensorEvent event) {
         SensorManager.getRotationMatrixFromVector(turned, event.values);

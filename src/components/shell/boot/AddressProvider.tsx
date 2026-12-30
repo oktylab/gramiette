@@ -1,11 +1,9 @@
 'use client'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { type ReactElement, type ReactNode, startTransition, useEffect, useRef, useState } from 'react'
-import { type Address, AddressContext } from '@/page/address/AddressContext'
+import { type Address, AddressContext } from '@/page/address/usePath'
 import { pageHistory } from '@/page/gestures/pages/PageHistory'
 
-// The address the screens follow. Another page is shown before anything else is done. A page that only changes what it
-// shows, such as another day, keeps what is there until the next is ready.
 export function AddressProvider({ children }: { children: ReactNode }): ReactElement {
   const path = usePathname()
   const query = useSearchParams().toString()

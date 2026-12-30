@@ -7,11 +7,6 @@ import { it as base } from '../../plugins/it'
 
 type Input = Sent<typeof recipes.save>['body']
 
-/**
- * `tomato`, `pasta`, `milk`: ids of foods with 20, 350 and 64 kcal; `add(name, ingredients, more)`: a new recipe of one
- * portion; `change(id, name, ingredients, servings)`: the changed one; `read(id)`: the one there is, and
- * `energyOf(id)`: the kcal of all of it; `bread()`: one for two, 400 g of a food of 250 kcal whose label says 350 now
- */
 export const it = base
   .extend('tomato', ({ app }) => app.stored(plain('t', 'Tomato', 20)))
   .extend('pasta', ({ app }) => app.stored(plain('p', 'Pasta', 350)))

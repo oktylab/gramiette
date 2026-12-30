@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
-import { Item } from '@/components/settings/Item'
-import { SelectRow } from '@/components/ui'
+import { Item, SelectRow } from '@/components/ui'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { useApp } from '@/page/app/useApp'
-import { THEMES } from './ThemeRow.const'
+
+const THEMES = ['system', 'light', 'dark'] as const
 
 export function ThemeRow(): ReactElement {
   const { t, user } = useApp()

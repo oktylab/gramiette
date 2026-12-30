@@ -1,5 +1,4 @@
 export const progress = {
-  'progress.link.checkin': ['Check-in', 'Bilan'],
   'progress.link.averages': ['Average day', 'Journée moyenne'],
   'progress.link.nutrients': ['Nutrients', 'Nutriments'],
   'progress.link.body': ['Measurements', 'Mesures'],
@@ -27,7 +26,6 @@ export const progress = {
   'progress.range.own': ['Own dates', 'Dates au choix'],
   'progress.week': ['Week', 'Semaine'],
   'progress.month': ['Month', 'Mois'],
-  'progress.year': ['Year', 'Année'],
   'progress.weeks': ['Weeks', 'Semaines'],
   'progress.months': ['Months', 'Mois'],
   'progress.weekOf': ['Week of {date}', 'Semaine du {date}'],
@@ -149,7 +147,4 @@ export const progress = {
   'progress.water': ['Water', 'Eau'],
   'progress.caffeine': ['Caffeine', 'Caféine'],
   'progress.alcohol': ['Alcohol', 'Alcool'],
-
-  'progress.logged.days': ['{n} days logged', '{n} jours notés'],
-  'progress.logged.one': ['1 day logged', '1 jour noté'],
 } as const

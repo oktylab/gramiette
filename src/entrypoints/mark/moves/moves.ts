@@ -1,4 +1,4 @@
-import type { MarkMove } from '@/config/markMoves'
+import type { MarkMove } from '@/config/mark'
 import { drip } from './drip'
 import { fan } from './fan'
 import { knock } from './knock'

@@ -1,3 +1,3 @@
-import { ContributeScreen } from '@/features/food/contribute/ContributeScreen'
+import { ContributeScreen } from '@/features/add/ContributeScreen'
 
 export default ContributeScreen

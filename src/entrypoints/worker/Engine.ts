@@ -13,7 +13,7 @@ import { isBackup } from './packedDatabase'
 import { PhoneDatabase } from './PhoneDatabase'
 
 const BACKUP = '/api/v1/backup'
-// the share of taking a backup back in that goes into looking whether it is one
+
 const CHECKED = 0.4
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -28,11 +28,9 @@ export class Engine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Opens the database right away, so that the first screen does not wait for the first question.
   constructor(tell: TellStep, tellPacking: (done: number) => void) {
     this.tellPacking = tellPacking
     this.database = new PhoneDatabase((step, done) => {
-      // the other database starts up as the first one did
       if (this.isRestoring) tellPacking(CHECKED + (1 - CHECKED) * done)
       else tell(step, done)
     })
@@ -43,7 +41,6 @@ export class Engine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Why the database does not open; null once it is open.
   async bootFailure(): Promise<{ code: BootFailure; message: string } | null> {
     try {
       await this.opened
@@ -83,7 +80,6 @@ export class Engine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Not with the other endpoints, because this and `restore` replace the database the handlers use.
   private async backup(): Promise<Response> {
     return new Response(await this.database.backup(this.tellPacking), {
       headers: {
@@ -102,10 +98,8 @@ export class Engine {
     this.tellPacking(CHECKED)
     this.isRestoring = true
     const old = this.opened
-    // it must not go on in the database that is about to close
     this.updating?.abort()
     this.opened = this.database.restore(file)
-    // questions asked meanwhile wait for the new one, and get the old one if the backup cannot be read
     setDb(this.opened.catch(() => old))
     try {
       await this.opened
@@ -121,7 +115,6 @@ export class Engine {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Brings the food tables up to date beside the person's work. What fails or is cut off is tried at the next start.
   private updateCatalogue(): void {
     this.updating?.abort()
     const { signal } = (this.updating = new AbortController())

@@ -1,28 +1,17 @@
 'use client'
-import { Component, type ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { ApiError } from '@/page/api/ApiError'
+import { ErrorGuard } from './ErrorGuard'
 
-interface NoErrorProps {
-  children: ReactNode
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What could not be read stays away; the page tells the same error where it matters.
-export class NoError extends Component<NoErrorProps, { error: Error | null }> {
-  override state: { error: Error | null } = { error: null }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  static getDerivedStateFromError(error: Error): { error: Error } {
-    return { error }
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  override render(): ReactNode {
-    const { error } = this.state
-    if (error && !(error instanceof ApiError)) throw error
-    return error ? null : this.props.children
-  }
+export function NoError({ children }: { children: ReactNode }): ReactElement {
+  return (
+    <ErrorGuard
+      instead={(error) => {
+        if (error instanceof ApiError) return null
+        throw error
+      }}
+    >
+      {children}
+    </ErrorGuard>
+  )
 }

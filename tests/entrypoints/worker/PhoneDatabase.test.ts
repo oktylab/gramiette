@@ -1,20 +1,15 @@
-import { it as base, vi, describe, expect } from 'vitest'
+import { describe, expect, it as base, vi } from 'vitest'
 import { PhoneDatabase } from '@/entrypoints/worker/PhoneDatabase'
 import { profiles } from '@/models/profiles'
 import { ProfileService } from '@/services/profile/ProfileService'
 import { record } from '../../plugins/builders/foods'
+import { olderBackup, packed, shippedWith } from '../../plugins/packedDatabase'
+import { scopeOn } from '../../plugins/scopeOn'
 import { network } from '../../plugins/stubs/network'
 import { emptyStorage, type PhoneStorage, stubStorage } from '../../plugins/stubs/phoneStorage'
-import { packed, shippedWith, olderBackup } from '../../plugins/packedDatabase'
-import { scopeOn } from '../../plugins/scopeOn'
 
 vi.mock('@electric-sql/pglite', async () => (await import('../../plugins/stubs/pgliteWithSearch')).pgliteWithSearch())
 
-/**
- * `shipped`: the database the app comes with, and `withoutFoods`: a file that has none; `start(phone)`: the app on that
- * phone; `phoneOf(name)`: one that was used by her and closed, with a `backup`; `lina`, `mina`: two of them; `hers`:
- * Mina's opened again, a new copy for each test; `nameOn(phone)`: whose diary it is after a start
- */
 const it = base
   .extend('shipped', { scope: 'file' }, () => shippedWith(record({ sourceId: '1', name: 'Oats' })))
   .extend('withoutFoods', { scope: 'file' }, () => packed())
@@ -62,7 +57,6 @@ describe('restore', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The conversion is not SQL: it runs after the file was opened.
   it('keeps the burn of a file whose person started from the DRI, and converts it only once', async ({
     hers,
     start,
@@ -70,13 +64,10 @@ describe('restore', () => {
     const { db, close } = await hers.database.restore(await olderBackup())
     const [person] = await db.select().from(profiles)
     const age = 36
-    // what the DRI says for a man who sits, over the whole kcal Mifflin says for him at rest
     const factor = (753.07 - 10.83 * age + 6.5 * 175 + 14.1 * 70) / Math.round(700 + 1093.75 - 5 * age + 5)
     expect(person?.activityFactor).toBeCloseTo(factor, 4)
-    // 2 x 300 over 5 days
     expect(person?.settings).toEqual({ weekdayKcal: [-120, -120, 300, -120, -120, -120, 300] })
 
-    // what the person takes away after that stays away
     const taken = { activityFactor: null, settings: { weekdayKcal: null } }
     await scopeOn(db)
       .use(ProfileService)
@@ -92,7 +83,6 @@ describe('restore', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('has the old diary or the new one, whole, when it is killed at any moment', async ({ hers, lina, nameOn }) => {
     const { phone, database } = hers
-    // kills spread over one restore
     const moments = 8
     let left: PhoneStorage[] = []
     let change = 0
@@ -113,7 +103,6 @@ describe('restore', () => {
     for (const phoneThen of left) names.push(await nameOn(phoneThen))
     expect(names.length).toBeGreaterThanOrEqual(moments)
     expect([names[0], names.at(-1)]).toEqual(['Mina', 'Lina'])
-    // once it is the new one, it stays the new one
     const olds = names.indexOf('Lina')
     expect(names).toEqual(names.map((_, i) => (i < olds ? 'Mina' : 'Lina')))
   })
@@ -149,7 +138,6 @@ describe('restore', () => {
     }
     await (await database.restore(shipped)).close()
     expect(left).toHaveLength(1)
-    // and at the start after that, too
     for (const phoneThen of [...left, ...left]) expect(await nameOn(phoneThen)).toBe('Mina')
   })
 })

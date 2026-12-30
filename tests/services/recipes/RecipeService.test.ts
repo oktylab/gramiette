@@ -23,7 +23,6 @@ describe('save', () => {
     const { nutrition } = await add('Creamy pasta', [grams(pasta, 80), { foodId: milk, amount: 300, unit: 'ml' }], {
       servings: 2,
     })
-    // 80 g of 350 kcal and 300 ml of 64 kcal; the milk weighs 309 g
     expect(nutrition.total.energy).toBeCloseTo(280 + 192)
     expect(nutrition.perServing.energy).toBeCloseTo(236)
     expect(nutrition.rawWeightG).toBeCloseTo(389)

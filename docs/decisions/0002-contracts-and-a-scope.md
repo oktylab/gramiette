@@ -1,7 +1,7 @@
 # 0002. Contracts, words below every layer, and a scope instead of a provider
 
 **Date:** 2026-12-28
-**Status:** Accepted, adds to 0001
+**Status:** Accepted
 
 ## Decision
 

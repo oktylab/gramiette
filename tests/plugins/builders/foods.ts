@@ -1,6 +1,5 @@
 import type { NormalizedFood } from '@/domain/food'
 
-// A record as a source delivers it: per 100 g, with nothing known but what `over` says.
 export const record = (over: Partial<NormalizedFood> = {}): NormalizedFood => ({
   source: 'usda',
   sourceId: over.name ?? 'food',
@@ -30,7 +29,6 @@ export const record = (over: Partial<NormalizedFood> = {}): NormalizedFood => ({
   ...over,
 })
 
-// A record with its energy alone: for tests about amounts, meals and lists.
 export const plain = (
   sourceId: string,
   name: string,
@@ -38,7 +36,6 @@ export const plain = (
   more: Partial<NormalizedFood> = {},
 ): NormalizedFood => record({ sourceId, name, nutrients: { energy }, ...more })
 
-// An egg of 70 kcal, which is counted and never weighed.
 export const EGG = plain('e', 'Egg', 70, {
   basisUnit: 'serving',
   servings: [{ id: 'one', label: 'egg', quantity: 1, unit: 'serving' }],

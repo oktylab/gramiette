@@ -1,16 +1,14 @@
-import { readFileSync } from 'node:fs'
 import type { PGlite } from '@electric-sql/pglite'
 import { OpfsAhpFS } from '@electric-sql/pglite/opfs-ahp'
+import { readFileSync } from 'node:fs'
 import { describe, expect, vi } from 'vitest'
 import { z } from 'zod'
 import { DatabaseBusy, DatabaseDamaged } from '@/entrypoints/worker/databaseErrors'
 import { fileOf, TODAYS_TABLES } from '../../plugins/database'
-import { it as base } from './SafeOpfsFS.it'
 import { FakeOpfs } from '../../plugins/stubs/opfs'
+import { it as base } from './SafeOpfsFS.it'
 
-/** `many(pg, name)`: makes 80 tables, twice the files that are ready; `sum(pg, name)`: of the numbers 0 to 79 in them */
 const it = base
-  // in one transaction, where nothing can be made ready in between
   .extend('many', () => (pg: PGlite, name: string) => {
     return pg.transaction(async (tx) => {
       for (let i = 0; i < 80; i++) await tx.exec(`create table ${name}_${i} as select ${i} as n`)
@@ -66,7 +64,6 @@ describe('the pool of files', () => {
       sizes.push(left.folder('db/data').files.size)
     }
     const [, second = 0] = sizes
-    // the 40 that are kept ready
     expect(sizes.at(-1)).toBeLessThanOrEqual(second + 40)
     await pg.close()
   })

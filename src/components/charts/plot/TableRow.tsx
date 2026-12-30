@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
 
 interface TableRowProps {
-  /** the first one names the row */
   cells: string[]
 }
 

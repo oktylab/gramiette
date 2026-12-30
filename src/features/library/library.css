@@ -1,7 +1,3 @@
-/* Library, recipes */
-
-/* ------------------------------------------------------------------ the library */
-/* the two things to make, beside each other */
 .lib-new {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
@@ -11,7 +7,6 @@
 .lib-new .icn {
   font-size: 1.375rem;
 }
-/* a row with something around it still has its line */
 .lib-row {
   position: relative;
 }
@@ -63,9 +58,6 @@
   }
 }
 
-/* a control for the whole page is no wider than a hand on a wide screen */
-/* ------------------------------------------------------------------ one meal */
-/* phone: totals, then ingredients. Wide: ingredients left, totals beside them */
 .lib-detail {
   display: grid;
   gap: var(--gap);
@@ -78,7 +70,6 @@
     gap: 16px;
   }
 }
-/* the grid sets the step here, not the section */
 .lib-detail .sect,
 .lib-pane .sect {
   margin-bottom: 0;
@@ -92,7 +83,6 @@
   font-size: 2.75rem;
   font-weight: 650;
 }
-/* three beside each other, or one under the other where the text is too large for that; never two and one */
 .lib-macros {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(clamp(4.6rem, (15rem - 100%) * 999, 100%), 1fr));
@@ -113,7 +103,6 @@
   width: 9.5rem;
   max-width: 55%;
 }
-/* what all of it was added up for, under its line like the end of a bill */
 .wtable .lrow.lib-one {
   flex-wrap: wrap;
   gap: 2px 14px;
@@ -149,7 +138,6 @@
 .lib-one-m .mdot {
   margin-inline: 0 7px;
 }
-/* how much of an ingredient, written at the end of its row */
 .frow > .val {
   align-self: center;
   flex: none;

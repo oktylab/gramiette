@@ -6,16 +6,11 @@ import { app } from '../../plugins/app'
 import { stored } from '../../plugins/person'
 import { phoneWith } from '../../plugins/rawRows'
 
-/**
- * `app`: the engine with two of the tables, stored once for all the tests here, which only read them;
- * `french(q)`, `english(q)`: the foods a search lists for a person of that language, the best one first
- */
 const it = base
   .extend('app', { scope: 'file' }, async () => {
     await phoneWith(() => Promise.resolve())
     const measured = readTable('usda').filter(({ attribution }) => attribution.endsWith(' Foundation'))
     const all = [...readTable('ciqual'), ...measured]
-    // one statement of the database holds no more than so many values
     for (let i = 0; i < all.length; i += 500) await stored(...all.slice(i, i + 500))
     return app
   })

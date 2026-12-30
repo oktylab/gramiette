@@ -1,12 +1,10 @@
 import { daysBetween } from '@/domain/days'
-import { timeSpan } from '@/features/progress/dateWords'
-import { signed } from '@/page/format/signed'
-import type { TapeUnits } from '@/features/progress/tapeUnits'
-import type { Measurement } from '@/features/progress/data/useMeasurements'
+import { timeSpan } from '@/features/progress/amounts/timeSpan'
 import type { T } from '@/i18n'
-import type { Fmt } from '@/page/format/format'
+import { signed } from '@/page/format/amountText'
+import type { Fmt } from '@/page/format/makeFormat'
+import type { Measurement, TapeUnits } from './useMeasurements'
 
-// What happened between the first and the last measurement, or the day of the only one. The oldest comes first.
 export function changeText(
   items: Measurement[],
   { toShown, unit }: TapeUnits,

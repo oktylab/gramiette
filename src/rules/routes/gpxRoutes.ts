@@ -1,11 +1,8 @@
-import type { FileRoute } from './FileRoute'
+import { type FileRoute, kindNamed } from './fileRoute'
 import { type FilePlace, fixesOfPlaces } from './fixesOfPlaces'
-import { kindNamed } from './kindNamed'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What a .gpx file holds, each of its tracks one route. Null for any other file. A track whose places have no times is a plan
-// and nothing that somebody did, and is left out.
 export function gpxRoutes(text: string): FileRoute[] | null {
   if (!/<(\w+:)?gpx[\s>]/.test(text)) return null
   return inside(text, 'trk').flatMap((track) => routeOf(track) ?? [])
@@ -22,7 +19,6 @@ function routeOf(track: string): FileRoute | null {
   const times = pieces.flat().map(({ at }) => at)
   const [start, end] = [times[0], times.at(-1)]
   if (start === undefined || end === undefined || end <= start) return null
-  // what is said of the track stands before its places
   const [head = ''] = track.split(/<(?:\w+:)?trkseg/)
   return {
     id: null,
@@ -52,7 +48,6 @@ const known = (value: number): number | undefined => (Number.isNaN(value) ? unde
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What stands between the marks of this name, for each of them.
 function inside(text: string, name: string): string[] {
   const marks = new RegExp(`<(?:\\w+:)?${name}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?${name}>`, 'g')
   return [...text.matchAll(marks)].map(([, content = '']) => content)

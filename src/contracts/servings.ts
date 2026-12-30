@@ -1,17 +1,17 @@
 import { z } from 'zod'
-import { LETTERS } from '@/config/letters'
+import { LETTERS } from '@/config/limits'
 import { endpoint } from '@/core/endpoint'
-import { Done } from './common'
-import { above0, MeasuredUnit, named } from './typed'
+import { MeasuredUnit } from '@/domain/units'
+import { Done, above0, named } from './fields'
 
 export const MyServing = z.object({
-  /** `u-` in front, so it never meets the id of a serving the food came with */
   id: z.string().startsWith('u-'),
   foodId: z.guid(),
   label: z.string(),
   quantity: z.number(),
   unit: MeasuredUnit,
 })
+
 export type MyServing = z.infer<typeof MyServing>
 
 export const ServingInput = z.object({
@@ -20,6 +20,7 @@ export const ServingInput = z.object({
   quantity: above0(10_000),
   unit: MeasuredUnit,
 })
+
 export type ServingInput = z.infer<typeof ServingInput>
 
 const ById = z.object({

@@ -1,15 +1,13 @@
 import { dataFiles } from '@/contracts/dataFiles'
 import { ApiError } from '@/page/api/ApiError'
-import { ask } from '@/page/api/ask'
-import { restoreBackup } from '@/page/native/files/backup'
+import { ask } from '@/page/api/request'
 import { fileJob } from '@/page/native/files/FileJob'
+import { restoreBackup } from '@/page/native/files/saveBackup'
 
-// Enough to see past the white space a file may begin with.
 const FIRST_BYTES = 64
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A backup, or an export: that one is text and starts with a brace.
 export async function restoreFile(file: File): Promise<void> {
   const start = await file.slice(0, FIRST_BYTES).text()
   if (start.trimStart().startsWith('{')) {

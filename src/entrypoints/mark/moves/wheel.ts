@@ -1,16 +1,11 @@
-import { clamp } from '@/entrypoints/mark/curves'
-import { needleAt, strongAt, turnAt } from '@/entrypoints/mark/dial'
-import { lineOf } from '@/entrypoints/mark/lineOf'
+import { clamp, lineOf, needleAt, strongAt, turnAt } from '@/entrypoints/mark/drawing'
 import { Spring } from '@/entrypoints/mark/Spring'
 import type { Move, MoveKind } from './Move'
 import { Roller } from './Roller'
 
-// How many places it runs in one round, and how long it is drawn back before.
 const FAR = 5
-const BACK = 0.28
 
-// The dial is spun like a wheel, runs out, and bounces back into its place.
-export const wheel: MoveKind = { seconds: 2.2, make }
+const BACK = 0.28
 
 function make(): Move {
   const [dial, roller] = [new Spring(), new Roller()]
@@ -36,3 +31,5 @@ function make(): Move {
       ),
   }
 }
+
+export const wheel: MoveKind = { seconds: 2.2, make }

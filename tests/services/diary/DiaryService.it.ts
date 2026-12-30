@@ -8,11 +8,6 @@ import { stored } from '../../plugins/person'
 
 type Logged = Sent<typeof diaryEntries.add>['body']
 
-/**
- * `date`; `chickpeas`, and `kefir` that says no word about fibre: foods; `theDay()`: what the app then says of the date;
- * `ate(mealSlot, amount, unit, what)`: adds an entry of what is said; `ateFood(mealSlot, amount, unit, food)`: adds a
- * food of the catalogue
- */
 export const it = base
   .extend('date', '2026-06-09')
   .extend(

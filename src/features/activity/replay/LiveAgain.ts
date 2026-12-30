@@ -1,16 +1,15 @@
-import type { Shown } from '@/components/activity/motion/MotionMark.const'
+import type { Shown } from '@/components/activity/motion/looks'
 import type { Fixes } from '@/domain/activity'
-import { type DrawnLive, drawnLive } from '@/features/activity/going/drawnLive'
+import { drawnLive, type DrawnLive } from '@/features/activity/card/drawnLive'
 import type { Whereabout } from '@/page/recording/Whereabouts'
-import { fixesUntil } from '@/rules/activity/fixesUntil'
+import { fixesUntil } from '@/rules/activity/line/fixes'
 import { type Live, liveWay } from '@/rules/activity/liveWay'
 import { HeldLine } from '@/rules/activity/smooth/HeldLine'
-import { type Way, wayOf } from '@/rules/activity/wayOf'
+import { type Way, wayOf } from '@/rules/activity/way/wayOf'
 
-export interface Then extends DrawnLive {
+interface Then extends DrawnLive {
   motion: Shown
   live: Live
-  /** where the phone said it was */
   here: Whereabout
 }
 
@@ -23,8 +22,6 @@ interface Read extends DrawnLive {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A way that is over, read again as it was on the way: at each second only from what the phone had said by then, and by the
-// same rules. Where it said nothing, nobody knows more than they did.
 export class LiveAgain {
   private readonly fixes: Fixes
   private held = new HeldLine()
@@ -46,7 +43,6 @@ export class LiveAgain {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The line that is drawn goes on from what was drawn before, and begins anew when it goes back in time.
   private readAt(second: number): Read {
     const { read } = this
     const fixes = fixesUntil(this.fixes, second)
@@ -57,7 +53,6 @@ export class LiveAgain {
     if (count < before) this.held = new HeldLine()
     const line = wayOf(fixes, [], this.held)
     const [lat = 0, lon = 0, acc = null] = [fixes.lat.at(-1), fixes.lon.at(-1), fixes.acc.at(-1)]
-    // where the phone did not say, it is what it said last
     const heading = fixes.heading?.findLast((degrees) => degrees !== null) ?? null
     const here = { place: { lat, lon }, acc, heading, isOff: false }
     this.read = { fixes, line, isPaused, here, ...drawnLive(fixes, line, isPaused) }

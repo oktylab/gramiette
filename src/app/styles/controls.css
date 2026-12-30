@@ -1,8 +1,3 @@
-/* What a person taps, writes in or slides. Three rules hold for all of them:
-   - Round does something: a button, a chip. Soft corners hold a value: a field, a date, the chosen one of several. So the
-     shape says which is which, and what is chosen, and not only a colour.
-   - Three heights: `--size-l` for the one thing to do, `--size-m` for what fills a line, `--size-s` beside other things.
-   - What lies in something else has its corners less its padding, so that both run beside each other. */
 :root {
   --size-l: 56px;
   --size-m: 48px;
@@ -10,7 +5,6 @@
   --r-in: 12px;
 }
 
-/* a small control is as tall to the finger as a large one: `--reach` is how far its touch goes beyond it */
 .chip,
 .btn.sm,
 .info-b,
@@ -31,7 +25,6 @@
   content: '';
 }
 
-/* ---- round: it does something ---- */
 .btn {
   display: inline-flex;
   justify-content: center;
@@ -83,7 +76,6 @@
 .btn.sm .icn {
   font-size: 1.0625rem;
 }
-/* a plain one at the end of a line: its word, not its box, ends where the text ends */
 .btn.plain.at-end {
   margin-inline-end: -16px;
 }
@@ -118,7 +110,6 @@
   background: none;
   color: var(--label-2);
 }
-/* one filled button on a page is enough */
 .iconbtn.plus {
   margin-inline-end: -11px;
   background: none;
@@ -128,7 +119,6 @@
 .iconbtn:disabled {
   opacity: 0.35;
 }
-/* the small "i" that keeps explanations out of the way */
 .info-b {
   --reach: -13px;
   display: inline-flex;
@@ -138,7 +128,6 @@
   color: var(--label-3);
 }
 
-/* a line of chips goes past the edges of what it stands in, `--edge` on both sides */
 .chips {
   --edge: var(--pad);
   display: flex;
@@ -165,7 +154,6 @@
 .seg::-webkit-scrollbar {
   display: none;
 }
-/* the one that is chosen is ink, and its corners say it too */
 .chip {
   flex: none;
   display: inline-flex;
@@ -203,9 +191,6 @@
   color: var(--label-2);
 }
 
-/* ---- soft corners: it holds a value ---- */
-
-/* A place to write in: its name on top, always, and under it what was written. The whole of it takes the tap. */
 .field {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -229,14 +214,12 @@
   font-size: 0.875rem;
   line-height: 1.35;
 }
-/* the colour of a macro */
 .field-n > i {
   flex: none;
   width: 8px;
   height: 8px;
   border-radius: 3px;
 }
-/* while it is empty its name stands in the middle, as large as what will be written; then it makes room */
 .field-n > span {
   transform-origin: 0 50%;
   transition: transform var(--fast) var(--ease);
@@ -268,8 +251,6 @@ input.val::placeholder {
   font-weight: 450;
 }
 
-/* The same in a row, beside its name: a number, a word, a day, a time. What stands on such a ground is changed there; a
-   row that leads somewhere has an arrow. */
 .val {
   flex: none;
   display: inline-flex;
@@ -305,7 +286,6 @@ input.val::placeholder {
   width: 5.25rem;
 }
 
-/* the one that is written in now */
 .field:focus-within,
 .val.numf:focus-within,
 input.val:focus {
@@ -314,7 +294,6 @@ input.val:focus {
 .field:focus-within > .field-n {
   color: var(--label);
 }
-/* what cannot be kept */
 form:has(> .wrong) :is(.field, .val) {
   box-shadow: inset 0 0 0 2px var(--red-t);
 }
@@ -334,7 +313,6 @@ form:has(> .wrong) :is(.field, .val) {
   }
 }
 
-/* a number, and its unit behind it */
 .numf {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -344,8 +322,6 @@ form:has(> .wrong) :is(.field, .val) {
   gap: 4px;
   min-width: 0;
 }
-/* A field cuts what stands out of it, and the last figure of a big, tight number does. So the same text, unseen and with
-   some air at its sides, says how wide the field is. */
 .numf-n {
   display: grid;
   min-width: 0;
@@ -360,7 +336,6 @@ form:has(> .wrong) :is(.field, .val) {
 }
 .numf-n > input {
   grid-area: 1 / 1;
-  /* its own width would count too */
   width: 0;
   min-width: 100%;
   padding: 0;
@@ -371,7 +346,6 @@ form:has(> .wrong) :is(.field, .val) {
   letter-spacing: inherit;
   text-align: end;
 }
-/* a small number in a field of a fixed width: nothing is tight, so nothing stands out */
 .val.numf,
 .field .numf {
   letter-spacing: 0;
@@ -395,7 +369,6 @@ form:has(> .wrong) :is(.field, .val) {
 .numf-n > input::placeholder {
   color: var(--label-3);
 }
-/* the caret would stand in the grey number */
 .numf-n > input:focus::placeholder {
   color: transparent;
 }
@@ -404,7 +377,6 @@ form:has(> .wrong) :is(.field, .val) {
   font-size: 0.875rem;
   font-weight: 450;
 }
-/* between a minus and a plus, and as the main number of a sheet: the number and its unit stand in the middle */
 .numf:is(.step, .large) {
   flex: 1;
   grid-template-columns: auto;
@@ -439,7 +411,6 @@ form:has(> .wrong) :is(.field, .val) {
   font-size: 1.125rem;
 }
 
-/* A number whose figures are wheels: one goes, the next comes, and both fade at the edges of the line. Tapped, it is typed. */
 .counter {
   display: inline-flex;
   padding-block: 0.12em;
@@ -451,7 +422,6 @@ form:has(> .wrong) :is(.field, .val) {
   position: relative;
   width: 1ch;
 }
-/* it has the height of the line and the foot of its letters */
 .reel::before {
   content: '0';
   visibility: hidden;
@@ -476,7 +446,6 @@ form:has(> .wrong) :is(.field, .val) {
   visibility: hidden;
 }
 
-/* The one number a sheet is about: less, the number, more; what it is counted in; and its ruler. */
 .amt {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -510,7 +479,6 @@ form:has(> .wrong) :is(.field, .val) {
   transition: transform var(--med) var(--spring);
 }
 
-/* Lines that are rolled under a needle, from edge to edge. */
 .ruler {
   --short: 15px;
   --long: 27px;
@@ -543,7 +511,6 @@ form:has(> .wrong) :is(.field, .val) {
 .ruler-strip::-webkit-scrollbar {
   display: none;
 }
-/* the lines begin under the needle, in the middle */
 .ruler-lines {
   position: relative;
   height: calc(var(--long) + 8px + 2.4em);
@@ -576,7 +543,6 @@ form:has(> .wrong) :is(.field, .val) {
   background: var(--label-3);
   content: '';
 }
-/* over the lines: how far it is from what it usually is, which has a dot */
 .ruler-lines > :is(i, b) {
   position: absolute;
   top: 7px;
@@ -605,12 +571,10 @@ form:has(> .wrong) :is(.field, .val) {
 .ruler-lines.has-band > span::before {
   visibility: hidden;
 }
-/* the keyboard is there: the number is typed */
 :root:has(.sumkeys) .ruler {
   display: none;
 }
 
-/* less, a number to write, more, in a row */
 .stp-w {
   display: grid;
   gap: 7px;
@@ -645,8 +609,6 @@ form:has(> .wrong) :is(.field, .val) {
   transition: transform var(--med) var(--spring);
 }
 
-/* Some to choose one from. A tile lies under the chosen one and slides to the next: Segmented measures it (--x, --y,
-   --w, --h), and draws it once before it may move. */
 .seg {
   display: flex;
   min-width: 0;
@@ -698,7 +660,6 @@ form:has(> .wrong) :is(.field, .val) {
 .seg > button.on {
   color: var(--label);
 }
-/* a choice under its name, in a card with rows */
 .seg-row {
   padding: 12px var(--bleed) 14px;
   display: grid;
@@ -715,7 +676,6 @@ form:has(> .wrong) :is(.field, .val) {
   background: var(--sep);
   transform: scaleY(0.5);
 }
-/* four beside each other, or two by two when their words need more room */
 .seg-fit {
   container-type: inline-size;
 }
@@ -726,7 +686,6 @@ form:has(> .wrong) :is(.field, .val) {
   }
 }
 
-/* one of several rows: a ring for each, filled in the chosen one */
 .tick {
   flex: none;
   display: grid;
@@ -746,7 +705,6 @@ form:has(> .wrong) :is(.field, .val) {
   font-weight: 650;
 }
 
-/* off, a ring with a small dot; on, filled in with a large one: also without its colour it is clear which */
 .switch {
   --reach: -8px;
   flex: none;
@@ -791,7 +749,6 @@ form:has(> .wrong) :is(.field, .val) {
   opacity: 0.4;
 }
 
-/* ---- when: a day, a span of days or a time. All that can be chosen lies open as cells of one size ---- */
 .when {
   display: grid;
   gap: 12px;
@@ -838,7 +795,6 @@ form:has(> .wrong) :is(.field, .val) {
 .when-g > button:disabled {
   color: var(--label-4);
 }
-/* now: a point under it, which nobody takes for the chosen one */
 .when-g > [aria-current]::after {
   position: absolute;
   bottom: 6px;
@@ -851,7 +807,6 @@ form:has(> .wrong) :is(.field, .val) {
 }
 .days {
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  /* six weeks high, whichever month it is: nothing moves under the finger */
   min-height: calc(6 * var(--cell) + 6 * 4px + 24px);
 }
 .days > span {
@@ -874,7 +829,6 @@ form:has(> .wrong) :is(.field, .val) {
 .days > [data-band] {
   z-index: 1;
 }
-/* the two ends of a span */
 .when-ends {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -895,22 +849,4 @@ form:has(> .wrong) :is(.field, .val) {
 .when-ends span {
   color: var(--label-2);
   font-size: 0.875rem;
-}
-
-/* controls of different kinds on one line are equally high */
-.ctl {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.ctl > :is(.val, .btn) {
-  min-height: var(--size-m);
-}
-.ctl > .val {
-  border-radius: calc(var(--r-in) + 4px);
-}
-.ctl > .seg {
-  max-width: 100%;
-  flex: none;
 }

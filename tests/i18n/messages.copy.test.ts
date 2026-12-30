@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { messages } from '@/i18n/messages'
 
-/** `texts`: each text in both languages, and `said`, how a failure names it. Not the wiki, nor names of nutrients and units */
 const it = base.extend('texts', () =>
   Object.entries(messages)
     .filter(([key]) => !/^(wiki|data)\./.test(key))
@@ -10,18 +9,13 @@ const it = base.extend('texts', () =>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Whoever needs more than a label opens Info or the wiki.
 describe('the words on the screens', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('are labels, not paragraphs', ({ texts }) => {
-    // texts that are no label, by what their key ends in, and how many characters they may have
     const longer = [
-      // behind the (i), or asked before something that cannot be undone
       { keys: /\.(info|ask)(\.|$)/, limit: { en: 220, fr: 270 } },
-      // the reason under a verdict; a failure with its way out
       { keys: /\.(why|error)(\.|$)/, limit: { en: 60, fr: 75 } },
-      // read by a screen reader or sent out of the app, never drawn
       { keys: /\.(aria|out)(\.|$)/, limit: { en: 200, fr: 240 } },
     ]
     const long = texts.filter(({ key, en, fr }) => {

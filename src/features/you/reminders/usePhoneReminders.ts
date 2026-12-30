@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { UserSettings } from '@/config/settings/app'
+import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
-import { usePrefs } from '@/page/app/prefs/usePrefs'
 import { errorText } from '@/page/format/errorText'
-import { useHasPlugin } from '@/page/native/native'
 import { askForReminders, notifyNow, type Permission, reminderPermission } from '@/page/native/nativeReminders'
+import { useHasPlugin } from '@/page/native/useHasPlugin'
 
-// `browser`: no reminders here at all.
-export type PhoneState = Permission | 'checking' | 'browser'
+type PhoneState = Permission | 'checking' | 'browser'
 
-// Asks the phone the first time a reminder is switched on.
 export type ToggleReminder = (on: boolean, settings: Partial<UserSettings>) => void
 
 interface PhoneReminders {
@@ -20,7 +18,6 @@ interface PhoneReminders {
   test: () => void
 }
 
-// Whether the phone shows our reminders, and the way to let it.
 export function usePhoneReminders(): PhoneReminders {
   const { t } = useApp()
   const save = usePrefs()
@@ -35,7 +32,6 @@ export function usePhoneReminders(): PhoneReminders {
 
   useEffect(() => {
     if (!isPhone) return undefined
-    // also when the person comes back from the phone's settings
     const again = (): void => void check()
     again()
     document.addEventListener('visibilitychange', again)

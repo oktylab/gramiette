@@ -1,21 +1,17 @@
 import type { ReactElement } from 'react'
-import { DayPlate } from '@/components/food'
-import type { Eaten } from '@/components/food/plate/eaten'
+import { DayPlate } from '@/components/nutrients/plate/DayPlate'
+import type { Eaten } from '@/components/nutrients/eaten'
 import type { MacroTargets } from '@/domain/targets'
 import { useApp } from '@/page/app/useApp'
 
 interface OverviewProps {
   eaten: Eaten
   targets: MacroTargets | null
-  /** kcal that this weekday has over the target or under it */
   delta: number
-  /** a day of the past */
   isOver: boolean
   onOpen: () => void
 }
 
-// The answer of the day. It is equally high on every day, for the line of days stands right under it:
-// what only some days have, a button above all, does not belong here.
 export function Overview({ eaten, targets, delta, isOver, onOpen }: OverviewProps): ReactElement {
   const { t } = useApp()
   return (

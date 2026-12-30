@@ -8,7 +8,6 @@ interface ChoicesProps<T extends string> {
   onChange: (value: T) => void
 }
 
-// One of a few, each as large as a thumb.
 export function Choices<T extends string>({ label, options, value, onChange }: ChoicesProps<T>): ReactElement {
   return (
     <div className="grid gap-[10px]" role="radiogroup" aria-label={label}>

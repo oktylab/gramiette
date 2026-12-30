@@ -1,14 +1,14 @@
 import type { DayEntry, DiaryDay } from '@/contracts/diary'
 import { Service } from '@/core/Service'
+import { DRINKS_SLOT } from '@/domain/entries'
 import type { DiaryEntry } from '@/models/diaryEntries'
 import type { Profile } from '@/models/profiles'
 import { EntryRepository } from '@/repositories/diary/EntryRepository'
 import { FoodRepository } from '@/repositories/foods/FoodRepository'
 import { RecipeRepository } from '@/repositories/recipes/RecipeRepository'
 import { foodIcon } from '@/rules/foods/foodIcon'
-import { totalsOf } from '@/rules/meals/dayTotals'
-import { mealsOfDay } from '@/rules/meals/mealsOfDay'
-import { DRINKS_SLOT, volumeMl, waterMl } from '@/rules/meals/water'
+import { mealsOfDay, totalsOf } from '@/rules/meals/dayTotals'
+import { volumeMl, waterMl } from '@/rules/meals/water'
 import { DayService } from '@/services/days/DayService'
 import { EntryService } from './EntryService'
 
@@ -48,7 +48,6 @@ export class DiaryService extends Service {
     const recipeIcons = rows.some(({ recipeId }) => recipeId) ? await this.recipes.iconsOf(userId) : null
     return rows.map((row) => {
       const {
-        // a quick entry has no food, and keeps its photo itself
         imageUrl = row.snapshot.imageUrl ?? null,
         imageLicense = null,
         icon = recipeIcons?.get(row.recipeId ?? '') ?? row.snapshot.icon ?? foodIcon(row.name),

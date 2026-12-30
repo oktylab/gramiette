@@ -1,24 +1,20 @@
 import { Activity, type ComponentType, type ReactElement, type ReactNode, useEffect, useRef, useState } from 'react'
+import { usePath } from '@/page/address/usePath'
 import { pageLayers } from '@/page/gestures/pages/PageLayers'
 import { tellSystemBack } from '@/page/gestures/pages/systemBack'
-import { onQuiet } from '@/page/wait/onQuiet'
+import { onQuiet } from '@/page/wait/fade'
 import { PageBody } from './PageBody'
 import { PageFrame } from './PageFrame'
-import { readAhead } from './readAhead'
 import type { ScreenTable } from './ScreenTable'
-import { usePath } from '@/page/address/usePath'
 
 interface PageStackProps {
-  /** the screens of the tabs, by their path */
   tabs: Record<string, ComponentType>
-  /** every other one */
   table: ScreenTable
-  /** what Next has for an address the app does not have */
   children: ReactNode
 }
 
-// One page at a time, each in a frame of its own that moves. A tab that was visited stays, hidden, with what was typed,
-// opened and scrolled in it, and so does one that was drawn ahead: it shows in the frame it is asked for.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function PageStack({ tabs, table, children }: PageStackProps): ReactElement {
   const path = usePath()
   const [visited, setVisited] = useState<string[]>([])
@@ -27,7 +23,6 @@ export function PageStack({ tabs, table, children }: PageStackProps): ReactEleme
   const below = useRef<HTMLDivElement>(null)
 
   const nextTab = Object.keys(tabs).find((tab) => !visited.includes(tab))
-  // the other tabs are drawn behind this page while the phone has nothing to do
   useEffect(
     () => (nextTab ? onQuiet(() => setVisited((before) => [...before, nextTab])) : readAhead(table)),
     [nextTab, table],
@@ -51,4 +46,16 @@ export function PageStack({ tabs, table, children }: PageStackProps): ReactEleme
       <div className="page-layers" ref={below} />
     </>
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function readAhead(table: ScreenTable): () => void {
+  let stop: (() => void) | undefined
+  function next(): void {
+    const name = table.missing
+    stop = name === undefined ? undefined : onQuiet(() => void table.load(name).then(next, () => undefined))
+  }
+  next()
+  return () => stop?.()
 }

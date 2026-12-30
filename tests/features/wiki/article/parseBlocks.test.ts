@@ -1,8 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
-import { citedKeys, type Inline } from '@/features/wiki/article/blocks'
-import { parseBlocks } from '@/features/wiki/article/parseBlocks'
+import { citedKeys, type Inline, parseBlocks } from '@/features/wiki/article/parseBlocks'
 
-/** `text(words)`: words without a form of their own */
 const it = base.extend('text', () => (words: string): Inline => ({ kind: 'text', text: words }))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

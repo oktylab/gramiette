@@ -2,9 +2,8 @@ import type { ReactElement } from 'react'
 import { energyConfig } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { useApp } from '@/page/app/useApp'
-import { burnBasis } from '@/rules/energy/burnBasis'
+import { burnBasis } from '@/rules/energy/burn/burnBasis'
 
-// What a burn rests on: "First estimate" with what the diary still needs, later "From your diary".
 export function BurnBasis({ energy }: { energy: ReadyEnergy | null }): ReactElement {
   const { t, user } = useApp()
   const { needDays: days, needWeighIns: weighIns } = energyConfig(user.settings.energyModel)

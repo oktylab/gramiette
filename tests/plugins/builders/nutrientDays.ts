@@ -1,4 +1,3 @@
-// Meals of which only the nutrients matter, added the way the screens add them.
 import { diaryEntries } from '@/contracts/diaryEntries'
 import { addDays } from '@/domain/days'
 import type { TestApp } from '../app'
@@ -25,7 +24,6 @@ export async function ateOn(app: TestApp, date: string, nutrients: Nutrients, na
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The same meal every day, up to END.
 export async function ateFor(app: TestApp, nutrients: Nutrients, { days, name }: Meals): Promise<void> {
   for (let back = 0; back < days; back++) await ateOn(app, addDays(END, -back), nutrients, name)
 }

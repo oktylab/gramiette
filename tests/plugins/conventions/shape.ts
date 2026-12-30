@@ -1,19 +1,21 @@
 import ts from 'typescript'
 import { lineOf, list, nodesOf, parse } from './tree'
 
+export const guide = 'docs/guides/tests.md'
+
+export const rules = ['Length: a test has at most 30 lines and a file at most 150']
+
 const MOST_IN_A_TEST = 30
+
 const MOST_IN_A_FILE = 150
 
-// One test says one thing, and one file is read in one go.
 export function problems(root: string): string[] {
   return list(root, 'tests/**/*.test.ts').flatMap((file) => {
     const source = parse(root, file)
-    // the separators and empty lines are air
     const lines = source.text.split('\n').filter((line) => !/^\s*(\/{20,})?$/.test(line)).length
     const long = nodesOf(source)
       .filter(ts.isCallExpression)
       .filter((call) => ts.isExpressionStatement(call.parent) && /^it\b/.test(call.expression.getText()))
-      // the table of an it.each is not counted
       .map((call) => ({ from: lineOf(source, call.arguments[0] ?? call), to: endOf(source, call) }))
       .filter(({ from, to }) => to - from >= MOST_IN_A_TEST)
     return [

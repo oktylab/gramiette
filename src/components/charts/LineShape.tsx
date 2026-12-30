@@ -1,23 +1,22 @@
 import type { ReactElement } from 'react'
-import type { Geometry } from './plot/geometry'
-import { linePath, type Values } from './paths'
-import { DOT_PX } from './LineShape.const'
+import type { Geometry } from '@/components/charts/plot/geometry'
+import { linePath } from './linePath'
+import type { Values } from './values'
+
+const SHAPE_DOT_PX = 4
 
 export interface Line {
   values: Values
-  /** ink when absent; protein, carbs and fat have their own */
   color?: string
-  /** what has not happened yet */
   isAhead?: boolean
 }
 
-// A single value makes no line, so it is a dot.
 export function LineShape({ line: { values, color, isAhead }, g }: { line: Line; g: Geometry }): ReactElement {
   const known = values.flatMap((value, i) => (value === null ? [] : [{ value, i }]))
   const [only] = known
   if (only && known.length === 1) {
     const style = color ? { fill: color } : undefined
-    return <circle cx={g.x(only.i)} cy={g.y(only.value)} r={DOT_PX} className="plot-one" style={style} />
+    return <circle cx={g.x(only.i)} cy={g.y(only.value)} r={SHAPE_DOT_PX} className="plot-one" style={style} />
   }
   const style = color ? { stroke: color } : undefined
   return <path d={linePath(values, g.x, g.y)} className={isAhead ? 'plot-line ahead' : 'plot-line'} style={style} />

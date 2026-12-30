@@ -7,7 +7,6 @@ import { own, type Specs } from './define'
 const ownSwitches = z.partialRecord(z.enum(FOOD_SOURCE_IDS), z.boolean())
 
 export const FOOD = {
-  /** the country whose products a search shows first, as its ISO code */
   offCountry: own<string | null>({
     default: null,
     check: z
@@ -16,9 +15,7 @@ export const FOOD = {
       .refine((code) => offCountryTag(code) !== null, 'Unknown country')
       .nullable(),
   }),
-  /** what was switched by hand; the other sources are as they come */
   foodSources: own<Partial<Record<FoodSourceId, boolean>>>({ default: {}, check: ownSwitches, repair: switchesOf }),
-  /** to be warned about on a food */
   allergens: own<string[]>({
     default: [],
     check: z.array(z.enum(ALLERGENS)).max(ALLERGENS.length),
@@ -26,7 +23,6 @@ export const FOOD = {
   }),
 } as const satisfies Specs
 
-// A source that is not known here goes, and the switches of the others stay.
 function switchesOf(stored: unknown): Partial<Record<FoodSourceId, boolean>> {
   const given = z.record(z.string(), z.unknown()).catch({}).parse(stored)
   const isSwitch = (id: FoodSourceId): boolean => typeof given[id] === 'boolean'

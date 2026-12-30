@@ -4,10 +4,6 @@ import { type Recipe, recipes } from '@/contracts/recipes'
 import { record } from '../../plugins/builders/foods'
 import { it as base } from './RecipeEntryService.it'
 
-/**
- * `saveEaten(name, entryIds)`: the recipe made of them; `logFoods(id, date)`: the entries it became in the lunch of
- * that day
- */
 const it = base
   .extend('saveEaten', ({ app }) => async (name: string, entryIds: string[]): Promise<Recipe> => {
     return (await app.ask(recipes.saveEaten, { body: { name, entryIds } })).recipe
@@ -32,7 +28,6 @@ describe('saveEaten', () => {
     const bowl = await eat({ foodId: rice, amount: 150, unit: 'g', sourceKind: 'search' })
     const recipe = await saveEaten('  Usual lunch ', [olives.id, bowl.id])
     expect(recipe).toMatchObject({ name: 'Usual lunch', servings: 1, split: true })
-    // 10 + 1.5 x 130
     expect(recipe.nutrition.perServing.energy).toBeCloseTo(205)
     expect(recipe.ingredients).toMatchObject([
       { foodId: null, amount: 1, snapshot: { name: 'Olives' } },
@@ -56,7 +51,6 @@ describe('saveEaten', () => {
     const first = await quick('Soup')
     const dish = await eat({ recipeId: chili })
     const last = await quick('Lemon')
-    // what a dish is unpacked into is stored last, and shown where the dish was
     const { entries } = await unpack(dish)
     const { ingredients } = await saveEaten(
       'Bowl',

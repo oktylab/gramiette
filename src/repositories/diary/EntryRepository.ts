@@ -1,4 +1,4 @@
-import { and, eq, gt, inArray, isNull, max, type SQL, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, max, sql, type SQL } from 'drizzle-orm'
 import type { AnyPgColumn } from 'drizzle-orm/pg-core'
 import { Repository } from '@/core/Repository'
 import type { RecipeLink } from '@/domain/recipes'
@@ -16,7 +16,6 @@ export class EntryRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // In the order they are shown.
   some(userId: string, ids: string[]): Promise<DiaryEntry[]> {
     const { date, mealSlot, position, createdAt } = diaryEntries
     return this.read(this.among(userId, ids), date, mealSlot, position, createdAt)
@@ -30,7 +29,6 @@ export class EntryRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Meal by meal; all meals without a slot.
   ofMeal(userId: string, date: string, mealSlot?: string): Promise<DiaryEntry[]> {
     return this.read(this.inMeal(userId, date, mealSlot || undefined), diaryEntries.mealSlot, diaryEntries.position)
   }
@@ -44,7 +42,6 @@ export class EntryRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The entries that were this recipe, or a part of it.
   async idsOf(userId: string, link: RecipeLink, recipeId: string): Promise<string[]> {
     const linked = and(rowsOf(userId, diaryEntries), eq(diaryEntries[link], recipeId))
     const rows = await this.db.select({ id: diaryEntries.id }).from(diaryEntries).where(linked)
@@ -73,7 +70,6 @@ export class EntryRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Null when an entry with this id is there already.
   putBack(entry: NewDiaryEntry): Promise<DiaryEntry | null> {
     return this.one(this.db.insert(diaryEntries).values(entry).onConflictDoNothing().returning())
   }
@@ -87,7 +83,6 @@ export class EntryRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What stands after this entry in its meal moves down by so many places.
   async makeRoomAfter({ userId, date, mealSlot, position }: DiaryEntry, places: number): Promise<void> {
     const later = and(this.inMeal(userId, date, mealSlot), gt(diaryEntries.position, position))
     const lower = sql`${diaryEntries.position} + ${places}`
@@ -102,7 +97,6 @@ export class EntryRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Entries that belong to another recipe by now stay with that one.
   async linkAgain(userId: string, link: RecipeLink, ids: string[], recipeId: string): Promise<void> {
     const loose = and(this.among(userId, ids), isNull(diaryEntries[link]))
     await this.db
@@ -113,7 +107,6 @@ export class EntryRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // How many of them were there.
   async remove(userId: string, ids: string[]): Promise<number> {
     const { id } = diaryEntries
     return (await this.db.delete(diaryEntries).where(this.among(userId, ids)).returning({ id })).length

@@ -2,11 +2,11 @@
 import { type ReactElement, useState } from 'react'
 import { Card, Info } from '@/components/ui'
 import type { MeasureKind } from '@/domain/body'
-import type { Measurements } from '@/features/progress/data/useMeasurements'
 import { useApp } from '@/page/app/useApp'
 import { waistToHeight } from '@/rules/body/tape'
 import { KindChart } from './KindChart'
 import { KindSheet } from './KindSheet'
+import type { Measurements } from './useMeasurements'
 
 interface KindCardProps {
   kind: MeasureKind

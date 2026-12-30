@@ -1,17 +1,16 @@
 import { type ReactElement, useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui'
-import { DONE_MS } from './AddDot.const'
+
+const DONE_MS = 900
 
 export type Add = () => void | boolean | Promise<boolean | void>
 
 interface AddDotProps {
   onAdd: Add
   label: string
-  /** it is in already, and the check stays */
   isIn?: boolean | undefined
 }
 
-// The plus turns into a check as the finger lifts, not once it is saved; it turns back when that fails.
 export function AddDot({ onAdd, label, isIn }: AddDotProps): ReactElement {
   const [wasAdded, setIsDone] = useState(false)
   const isDone = isIn ?? wasAdded

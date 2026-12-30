@@ -3,16 +3,12 @@ import type { Readout } from './readout'
 
 interface PlotTipProps {
   readout: Readout
-  /** the middle of the place it is about, in px */
   x: number
-  /** of the whole chart, in px */
   width: number
 }
 
-// Above its place, and never over an edge.
 export function PlotTip({ readout, x, width }: PlotTipProps): ReactElement {
   const tip = useRef<HTMLDivElement>(null)
-  // After every drawing, because its own width changes with the words.
   useLayoutEffect(() => {
     if (!tip.current) return
     const own = tip.current.offsetWidth

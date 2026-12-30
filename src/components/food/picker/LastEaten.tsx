@@ -1,17 +1,15 @@
 import type { ReactElement } from 'react'
-import { ItemRow, type ItemRowProps } from '@/components/food/row/ItemRow'
-import { foodItem, type Item } from '@/components/food/item/items'
+import { foodItem, type Item } from '@/components/food/item/item'
 import type { Items } from '@/components/food/item/useItems'
+import { ItemRow, type ItemRowProps } from '@/components/food/row/ItemRow'
 import { habits } from '@/contracts/habits'
 import { useData } from '@/page/api/useData'
 
 interface LastEatenProps {
   items: Items
-  /** what the row of a food can do */
   row: (item: Item) => Pick<ItemRowProps, 'onOpen' | 'onAdd' | 'isIn'>
 }
 
-// For before a word is typed.
 export function LastEaten({ items, row }: LastEatenProps): ReactElement | null {
   const recent = useData(habits.recent, {}).items
   if (!recent.length) return null

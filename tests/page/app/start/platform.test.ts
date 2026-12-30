@@ -9,7 +9,6 @@ describe('detectPlatform', () => {
   it.each([
     ['an Android phone', 'Mozilla/5.0 (Linux; Android 16; moto g) Chrome/140.0 Mobile', 10, 'android'],
     ['an iPhone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) Mobile/15E148', 5, 'ios'],
-    // it calls itself a Mac, which has no touch screen
     [
       'an iPad',
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) AppleWebKit/605.1.15 Version/18.1 Safari/605.1.15',

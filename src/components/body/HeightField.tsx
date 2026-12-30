@@ -2,18 +2,16 @@ import type { ReactElement } from 'react'
 import { NumberField } from '@/components/ui'
 import { tenths } from '@/domain/numbers'
 import { useApp } from '@/page/app/useApp'
-import { cmToFeet, feetToCm } from './feet'
+import { cmToFeet, feetToCm } from './heightText'
 
 interface HeightFieldProps {
   label: string
   cm: number | null
   look?: 'row' | 'large'
-  /** the keyboard stays away until the number is tapped */
   isQuiet?: boolean
   onChange: (cm: number | null) => void
 }
 
-// In the units of the person, handed over in cm.
 export function HeightField({ label, cm, look, isQuiet, onChange }: HeightFieldProps): ReactElement {
   const { user } = useApp()
   if (user.unitSystem !== 'imperial') {

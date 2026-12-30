@@ -2,7 +2,6 @@ import { describe, expect, it as base } from 'vitest'
 import { APP_SETTINGS } from '@/config/settings/app'
 import { draftOf, withDraft } from '@/features/you/meals/mealDraft'
 
-/** `settings`: breakfast and lunch, with a reminder for lunch */
 const it = base.extend('settings', () => ({
   ...APP_SETTINGS.defaults,
   mealSlots: [

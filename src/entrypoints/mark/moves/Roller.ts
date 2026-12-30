@@ -1,19 +1,15 @@
-import { needleAt } from '@/entrypoints/mark/dial'
-import type { Line } from '@/entrypoints/mark/lineOf'
+import { type Line, needleAt } from '@/entrypoints/mark/drawing'
 import { Spring } from '@/entrypoints/mark/Spring'
 
-// The lines that are seen while the dial turns: so many to each side of the middle.
 const SEEN = [-4, -3, -2, -1, 0, 1, 2, 3, 4]
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A dial that turns without an end. Each line keeps how much of a needle it is until it is out of sight.
 export class Roller {
   private readonly needles = new Map<number, Spring>()
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One moment further, with the dial turned by so many places. `wanted`: how much of a needle a line is to be there.
   step(turned: number, wanted: (place: number) => number, [strength, calm]: [number, number]): void {
     const middle = Math.round(turned)
     for (const far of SEEN) this.needleOf(middle + far, turned).pull(wanted(middle + far - turned), strength, calm)

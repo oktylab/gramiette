@@ -11,7 +11,6 @@ interface StepButton {
   onClick: () => void
 }
 
-// What a minus and a plus need: one step for a tap, and more of them while it is held. `count` is 0 for a tap.
 export function useHeldSteps(
   step: (direction: Direction, count: number) => void,
   pace: Pace,

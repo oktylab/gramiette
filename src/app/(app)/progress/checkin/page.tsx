@@ -1,3 +1,3 @@
-import { CheckinScreen } from '@/features/progress/checkin/CheckinScreen'
+import { CheckinScreen } from '@/features/progress/CheckinScreen'
 
 export default CheckinScreen

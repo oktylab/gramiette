@@ -1,35 +1,41 @@
-import type { ReactElement, ReactNode } from 'react'
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactElement,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useState,
+} from 'react'
+import { useAlong } from '@/page/gestures/useAlong'
 import { ChartTable, type TableData } from './ChartTable'
 import { DateNames } from './DateNames'
 import { type Geometry, geometryOf } from './geometry'
+import { nearest } from './nearest'
 import { PlotTip } from './PlotTip'
 import { type Readout, readoutText } from './readout'
 import { useBox } from './useBox'
-import { usePick } from './usePick'
 import type { ValueAxis } from './valueAxis'
 import { ValueNames } from './ValueNames'
-import { HEIGHT_PX } from './Plot.const'
+
+const HEIGHT_PX = 180
 
 export interface PlotProps {
   label: string
-  /** each day, or the first day of each column */
   dates: string[]
-  /** what is at one place; null where nothing is known */
   readout: (i: number) => Readout | null
-  /** the same numbers for a screen reader */
   table: TableData
-  /** in px */
   height?: number | undefined
 }
 
 interface FramedPlotProps extends PlotProps {
   axis: ValueAxis
-  /** a value on the axis */
   format: (value: number) => string
   children: (g: Geometry) => ReactNode
 }
 
-// The frame every chart is drawn in: a few hairlines, names under the axis, and what one place says.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function Plot({
   label,
   dates,
@@ -77,4 +83,69 @@ export function Plot({
       <ChartTable {...table} caption={label} hidden />
     </div>
   )
+}
+
+interface Plotted {
+  plot: RefObject<HTMLElement | null>
+  g: Geometry
+  count: number
+  isKnown: (i: number) => boolean
+}
+
+interface Pick {
+  held: number | null
+  handlers: {
+    onKeyDown: (event: KeyboardEvent) => void
+    onPointerDown: (event: PointerEvent<HTMLElement>) => void
+    onPointerMove: (event: PointerEvent<HTMLElement>) => void
+    onPointerUp: (event: PointerEvent<HTMLElement>) => void
+    onPointerCancel: () => void
+    onPointerLeave: (event: PointerEvent) => void
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function usePick({ plot, g, count, isKnown }: Plotted): Pick {
+  const [at, setAt] = useState<number | null>(null)
+  const held = at !== null && at < count ? at : null
+
+  useEffect(() => {
+    if (held === null) return
+    const away = ({ target }: Event): void => {
+      if (!(target instanceof Node && plot.current?.contains(target))) setAt(null)
+    }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [held, plot])
+
+  function point(event: PointerEvent<HTMLElement>): void {
+    const i = nearest(event.clientX - event.currentTarget.getBoundingClientRect().left, count, g.x, isKnown)
+    if (i >= 0) setAt(i)
+  }
+
+  const along = useAlong(point)
+  function step(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && held !== null) return setAt(null)
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    event.preventDefault()
+    const known = Array.from({ length: count }, (_, i) => i).filter(isKnown)
+    const next =
+      event.key === 'ArrowRight'
+        ? known.find((i) => held === null || i > held)
+        : known.findLast((i) => held === null || i < held)
+    if (next !== undefined) setAt(next)
+  }
+
+  return {
+    held,
+    handlers: {
+      onKeyDown: step,
+      ...along,
+      onPointerMove: (event) => (event.pointerType === 'mouse' ? point(event) : along.onPointerMove(event)),
+      onPointerLeave: ({ pointerType }) => {
+        if (pointerType === 'mouse') setAt(null)
+      },
+    },
+  }
 }

@@ -25,7 +25,6 @@ describe('unpack', () => {
     await unpack(entry)
 
     const { entries, subtotal } = await lunch()
-    // two of four portions: half
     expect(entries.map(({ name, amount, unit }) => [name, amount, unit])).toEqual([
       ['Before', 1, 'serving'],
       ['Rice', 300, 'g'],
@@ -67,7 +66,6 @@ describe('unpack', () => {
     eat,
     unpack,
   }) => {
-    // two portions of 250 g, half of the recipe
     const eaten = await eat({ recipeId: chili, amount: 500, unit: 'g' })
     const ingredients = [grams(rice, 600), { foodId: egg, amount: 6, unit: 'serving' }]
     await app.ask(recipes.change, { params: { id: chili }, body: { name: 'Fried rice', servings: 4, ingredients } })

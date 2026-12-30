@@ -1,3 +1,3 @@
-import { ProgressScreen } from '@/features/progress/overview/ProgressScreen'
+import { ProgressScreen } from '@/features/progress/ProgressScreen'
 
 export default ProgressScreen

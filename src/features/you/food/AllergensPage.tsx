@@ -1,12 +1,10 @@
 import type { ReactElement } from 'react'
-import { SwitchRow } from '@/components/settings/SwitchRow'
-import { Section } from '@/components/ui'
+import { Section, SwitchRow } from '@/components/ui'
 import { ALLERGENS } from '@/domain/allergens'
-import { useApp } from '@/page/app/useApp'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
+import { useApp } from '@/page/app/useApp'
 import { cap } from '@/page/format/cap'
 
-// The 14 a label must name: a food that has a chosen one says so.
 export function AllergensPage(): ReactElement {
   const { t, user } = useApp()
   const save = usePrefs()

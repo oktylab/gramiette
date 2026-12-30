@@ -1,6 +1,5 @@
 import type { NutrientItem } from '@/contracts/nutrients'
 
-// Iron at the reference, stated by all of the food.
 export function nutrientItem(more: Partial<NutrientItem> = {}): NutrientItem {
   const avg = more.avg ?? 10
   return {

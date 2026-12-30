@@ -1,40 +1,32 @@
 import { LIVE, TRACK } from '@/config/activity'
 import type { ActivityKind, Fixes, Track } from '@/domain/activity'
 import { mean } from '@/domain/numbers'
-import { alongAt } from './alongAt'
-import { metresAlong, metresBetween } from './distance'
-import { kindAt, kindOf } from './kindOf'
-import { measureTrack, type TrackFigures } from './measureTrack'
-import { surePlaces } from './trackOf'
-import type { Way } from './wayOf'
+import { KMH } from '@/domain/units'
+import { kindAt, kindOf } from '@/rules/activity/line/kindOf'
+import { alongAt, metresAlong, metresBetween } from '@/rules/activity/line/line'
+import { measureTrack, type TrackFigures } from '@/rules/activity/line/measureTrack'
+import { surePlaces } from '@/rules/activity/way/trackOf'
+import type { Way } from '@/rules/activity/way/wayOf'
 
-// What goes on in this second: nothing is known yet, the places are too vague to count, none comes, or what somebody does.
+const NO_FIGURES: TrackFigures = { metres: 0, seconds: 0, climb: null, stretches: [] }
+
 export type Motion = 'finding' | 'unsure' | 'lost' | 'still' | ActivityKind
 
 export interface Bar {
-  /** what was gone in it: counted, not sure yet, none, or not looked at */
   is: 'gone' | 'unsure' | 'still' | 'none'
   kmh: number
 }
 
 export interface Live extends TrackFigures {
   motion: Motion
-  /** now */
   kmh: number
-  /** metres from the last place that counts to the newest one, while the phone is not sure of it. Not in `metres` */
   unsureM: number
-  /** metres the newest place may be off */
   acc: number | null
   bars: Bar[]
 }
 
-const KMH = 3.6
-const NOTHING: TrackFigures = { metres: 0, seconds: 0, climb: null, stretches: [] }
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the card says of the places so far, `now` seconds after the start. The time stands when somebody does, as it will
-// in the end.
 export function liveWay(
   fixes: Fixes,
   { track, isStanding }: Pick<Way, 'track' | 'isStanding'>,
@@ -42,7 +34,7 @@ export function liveWay(
   isPaused: boolean,
 ): Live {
   const isSure = surePlaces(fixes)
-  const counted = track ? measureTrack(track) : NOTHING
+  const counted = track ? measureTrack(track) : NO_FIGURES
   const lastStep = track?.t.at(-1) ?? fixes.t[isSure.indexOf(true)] ?? now
   const since = isPaused ? 0 : Math.max(0, now - lastStep)
   const kmh = speedNow(fixes)
@@ -101,12 +93,10 @@ function lately(track: Track, from: number): Track {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// As the satellites feel it, and from the places where the phone does not say.
 function speedNow(fixes: Fixes, until = fixes.t.length): number {
   const start = fixes.after.findLast((i) => i < until) ?? 0
   const felt = fixes.speed.slice(Math.max(start, until - LIVE.speedOver), until).filter((speed) => speed !== null)
   if (felt.length) return mean(felt) * KMH
-  // one place against another is mostly their error: the middle of the newest ones against the middle of those before
   const half = Math.min(LIVE.placesOver, Math.floor((until - start) / 2))
   if (!half) return 0
   const [before, later] = [middleOf(fixes, until - 2 * half, until - half), middleOf(fixes, until - half, until)]
@@ -115,7 +105,6 @@ function speedNow(fixes: Fixes, until = fixes.t.length): number {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The line reaches every place the phone is sure of. Before the first one that counts, from the first sure place.
 function sinceLast(fixes: Fixes, track: Track | null, isSure: boolean[]): number {
   if (isSure.at(-1)) return 0
   const last = fixes.t.length - 1
@@ -133,7 +122,6 @@ const middleOf = ({ t, lat, lon }: Fixes, from: number, to: number): { t: number
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The last minutes, a bar for every few seconds, and the newest still grows. Counted where the line of the way is.
 function barsOf(fixes: Fixes, track: Track | null, now: number): Bar[] {
   const { bars, barSeconds, barStill } = LIVE
   const newest = Math.floor(now / barSeconds)

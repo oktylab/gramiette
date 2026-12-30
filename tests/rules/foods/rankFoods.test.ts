@@ -1,13 +1,8 @@
 import { describe, expect, it as base } from 'vitest'
 import type { FoundFood } from '@/domain/foodSearch'
-import { searchKey } from '@/domain/searchKey'
-import type { SearchOrder } from '@/rules/foods/foodMarks'
-import { rankFoods } from '@/rules/foods/rankFoods'
+import { searchKey } from '@/domain/text'
+import { rankFoods, type SearchOrder } from '@/rules/foods/rankFoods'
 
-/**
- * `found(name, more)`: a food as the database finds it, `own` is its name in the language of the person;
- * `ranked(list, typed, order)`: the names in the order they are shown
- */
 const it = base
   .extend('found', () => (name: string, more: Partial<FoundFood> = {}): FoundFood => {
     const { source = 'usda', own = null } = more
@@ -41,7 +36,6 @@ const it = base
 describe('rankFoods, what a word means first', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // the names are of the USDA; what is meant stands last, so that the order of the list never helps
   it.for<[string, string[]]>([
     ['potato', ['Potato salad with egg', 'Potatoes, scalloped, dry mix', 'Potatoes, raw, skin']],
     ['potato salad', ['Salad dressing for potato, powder', 'Potato salad with egg']],
@@ -124,7 +118,6 @@ describe('rankFoods, a food that several tables have', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('comes from the table nearest to the language first', ({ found }) => {
     const tables = ['bls', 'ciqual', 'norway', 'sweden', 'swiss', 'tfda', 'usda']
-    // a word of its own for each, or they would be one food
     const millet = tables.map((source) => found(`Millet, ${source}`, { source, own: `Millet, ${source}` }))
     const order = (locale: string): string[] => rankFoods(millet, 'millet', { locale }).map(({ source }) => source)
     expect(order('en')).toEqual(['usda', 'swiss', 'ciqual', 'bls', 'norway', 'sweden', 'tfda'])

@@ -4,9 +4,15 @@ import type { EndpointSpec } from '@/core/endpoint'
 import { ASKED } from '../asked'
 import { list } from './tree'
 
+export const guide = 'docs/guides/tests.md'
+
+export const rules = [
+  'Endpoints: every endpoint is asked by a test',
+  'Refusals: every code a contract names is seen by a test',
+]
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Every endpoint of the contracts is asked by a test, and refused with every code it names. Known only when all tests ran.
 export async function problems(root: string): Promise<string[]> {
   const asked = new Set(
     list(root, `${ASKED}/*`).flatMap((file) => readFileSync(path.join(root, file), 'utf8').split('\n')),

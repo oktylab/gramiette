@@ -2,23 +2,19 @@ import { type ReactElement, useState } from 'react'
 import { Row } from '@/components/ui'
 import type { AutoSpec, NumberSpec } from '@/config/settings/define'
 import { useApp } from '@/page/app/useApp'
+import { stored } from './inUnits'
 import { NumberSheet } from './NumberSheet'
-import { stored } from './registry'
 import { useNumberText } from './useNumberText'
 
 interface NumberRowProps {
   title: string
-  /** what it does, in one line, for the sheet */
   why?: string | null | undefined
   spec: NumberSpec | AutoSpec
-  /** null: the app picks it */
   value: number | null
-  /** what the app picks */
   automatic: number | undefined
   onChange: (value: number | null) => void
 }
 
-// Its number, and the sheet to change it.
 export function NumberRow({ title, why, spec, value, automatic, onChange }: NumberRowProps): ReactElement {
   const { t } = useApp()
   const { text } = useNumberText()

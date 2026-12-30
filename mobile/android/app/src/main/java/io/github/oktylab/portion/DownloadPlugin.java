@@ -9,24 +9,15 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
-/**
- * The page's side of the notice of a download (src/page/native/downloadNotice.ts). The page itself loads the map.
- *
- *   show({ title, text, percent })   as long as this one stands, the page goes on behind other apps
- *   done({ title, text })            one of its own, which stays until it is touched
- *   end()
- */
 @CapacitorPlugin(
     name = "Downloads",
     permissions = @Permission(alias = "notice", strings = { "android.permission.POST_NOTIFICATIONS" })
 )
 public class DownloadPlugin extends Plugin {
-
     private boolean isAsked;
 
     @PluginMethod
     public void show(PluginCall call) {
-        // refused, the download goes on all the same while the app is open
         if (!isAsked && getPermissionState("notice") == PermissionState.PROMPT) {
             isAsked = true;
             requestPermissionForAlias("notice", call, "answered");
@@ -40,7 +31,6 @@ public class DownloadPlugin extends Plugin {
                 DownloadService.show(getContext(), title, text, percent);
                 call.resolve();
             } catch (RuntimeException e) {
-                // Android starts none from behind another app
                 call.reject(e.toString(), "failed", e);
             }
         });

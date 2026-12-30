@@ -11,7 +11,6 @@ import { readingsToKeep } from '@/rules/body/readingsToKeep'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The weight and what was measured with a tape, typed or off a scale.
 export class ReadingService extends Service {
   private readonly readings = this.scope.use(ReadingRepository)
   private readonly profiles = this.scope.use(ProfileRepository)
@@ -40,7 +39,6 @@ export class ReadingService extends Service {
     return this.transaction(async (tx) => {
       const gone = await tx.readings.remove(userId, id)
       if (!gone) throw new AppError('not_found', 'reading not found')
-      // the scale still has it and would bring it back
       if (gone.source === 'health' && isOffScale(gone.kind)) await tx.profiles.skipReading(userId, gone.kind, gone.date)
     })
   }

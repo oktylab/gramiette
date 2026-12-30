@@ -4,15 +4,15 @@ import { PastDayPill } from '@/components/body/PastDayPill'
 import { Fold, Sheet, SheetFoot } from '@/components/ui'
 import { readings } from '@/contracts/readings'
 import { MEASURE_KINDS, type MeasureKind } from '@/domain/body'
-import { useMeasurements } from '@/features/progress/data/useMeasurements'
-import { ask, invalidate } from '@/page/api/ask'
+import { invalidate } from '@/page/api/invalidate'
+import { ask } from '@/page/api/request'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import { MeasureField, type MeasureFieldProps } from './MeasureField'
+import { useMeasurements } from './useMeasurements'
 
 interface MeasureSheetProps {
-  /** the only one that is asked for; without it those measured before, and the others below */
   start?: MeasureKind
   onClose: () => void
 }
@@ -35,7 +35,6 @@ export function MeasureSheet({ start, onClose }: MeasureSheetProps): ReactElemen
         if (shown) await ask(readings.save, { body: { date, kind, value: measured.toStored(kind, shown) } })
       }
     } finally {
-      // What was stored before a failure shows, the rest stays in the fields.
       invalidate(readings)
     }
     onClose()

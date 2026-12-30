@@ -9,7 +9,6 @@ interface PastDayPillProps {
   onChange: (day: string) => void
 }
 
-// Today or a day before it, for what has happened.
 export function PastDayPill({ day, label, onChange }: PastDayPillProps): ReactElement {
   const { t, fmt } = useApp()
   return (

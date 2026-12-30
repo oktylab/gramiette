@@ -1,12 +1,6 @@
 package io.github.oktylab.portion;
 
-/**
- * Where somebody is to the east, or to the north: the Kalman filter of src/rules/activity/smooth/Kalman.ts, only forward and
- * without the streets. Then the two directions say nothing about each other, and each has three numbers: the place, how
- * fast it changes, and how far the signal has drifted.
- */
 final class RouteAxis {
-
     private static final int PLACE = 0;
     private static final int PACE = 1;
     private static final int DRIFT = 2;
@@ -65,7 +59,6 @@ final class RouteAxis {
         if (isStanding) tell(new double[] { 0, 1, 0 }, 0, STANDS_MS);
     }
 
-    /** One that is far off is believed less, and not thrown away. */
     private void tell(double[] weights, double value, double metres) {
         double[] gain = new double[3];
         double own = 0;

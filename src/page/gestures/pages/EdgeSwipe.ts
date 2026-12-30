@@ -1,26 +1,22 @@
-import { reducedMotion } from '@/page/app/look/LessMotion'
+import { reducedMotion } from '@/page/app/look/reducedMotion'
 import { detectPlatform } from '@/page/app/start/platform'
-import { isNativeApp } from '@/page/native/native'
-import { goesBack, isBackSwipe, startsAtEdge, swipesBack, towardBack } from './backSwipe'
 import { FingerSpeed } from '@/page/gestures/FingerSpeed'
-import { SHOWN_PAGE } from './pageCopy'
+import { followFinger } from '@/page/gestures/followFinger'
+import { isNativeApp } from '@/page/native/bridge'
+import { goesBack, isBackSwipe, startsAtEdge, swipesBack, towardBack } from './backSwipe'
+import { SHOWN_PAGE } from './hold'
 import { SlidingPages } from './SlidingPages'
 import { followSystemBack, type HeldBack } from './systemBack'
 
-// Held to the end, Android's own gesture has moved the page this much of the width; the rest follows on release.
 const HELD = 0.4
 
-export interface Pages {
-  /** the page a step back from here lands on (`otherwise`: the button's own parent) */
+interface Pages {
   backPath: (otherwise: string | null) => string | null
-  /** a hidden copy of that page, laid under the current one; null when none is kept */
   preview: (path: string) => HTMLElement | null
-  /** arrived: the copy covers the screen until the real page is there */
   land: (copy: HTMLElement | null, path: string | null) => void
 }
 
 interface Swipe {
-  /** the page's own back button: clicked in the end */
   button: HTMLElement
   path: string | null
   sliding: SlidingPages
@@ -36,8 +32,6 @@ interface Held extends Swipe {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Swipe from the left edge to go back. It does what the back button of the screen does, by clicking it: no button, no
-// swipe, so it never leaves the app.
 export class EdgeSwipe {
   private readonly pages: Pages
   private readonly listening = new AbortController()
@@ -65,14 +59,9 @@ export class EdgeSwipe {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private listen(): void {
     const { signal } = this.listening
-    // before anything under the edge (a row, the day) takes the touch for a swipe of its own
     const early = { signal, capture: true }
-    window.addEventListener('pointerdown', (e) => this.down(e), early)
-    window.addEventListener('pointermove', (e) => this.move(e), early)
-    window.addEventListener('pointerup', (e) => this.up(e), early)
-    window.addEventListener('pointercancel', (e) => this.up(e), early)
+    followFinger(window, { down: (e) => this.down(e), move: (e) => this.move(e), up: (e) => this.up(e) }, early)
     window.addEventListener('click', (e) => this.click(e), early)
-    // pointer events alone do not stop a scroll, and a scroll that starts in the slop cancels the pointer
     const keepStill = (e: TouchEvent): void => {
       if (this.held && e.cancelable) e.preventDefault()
     }
@@ -129,7 +118,6 @@ export class EdgeSwipe {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The click a touch would end with must not land on whatever slid under the finger.
   private click(e: MouseEvent): void {
     if (!this.held?.isGoing) return
     e.preventDefault()
@@ -138,7 +126,6 @@ export class EdgeSwipe {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Android took the finger, and only says how far it is.
   private holdForSystem(): HeldBack | null {
     const swipe = this.held ? null : this.begin()
     if (!swipe) return null
@@ -156,7 +143,6 @@ export class EdgeSwipe {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The copy goes in at once, hidden, so that it is there by the time the finger has moved far enough.
   private begin(): Swipe | null {
     const button = backButton()
     if (!button) return null
@@ -189,7 +175,6 @@ const shownPage = (): HTMLElement | null => document.querySelector(SHOWN_PAGE)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Not behind an open sheet, and not while the button is off.
 function backButton(): HTMLElement | null {
   if (document.querySelector('.sheet[role=dialog]')) return null
   const button = document.querySelector<HTMLElement>(`${SHOWN_PAGE} [data-back]`)

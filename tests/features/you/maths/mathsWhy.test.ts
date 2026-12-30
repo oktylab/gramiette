@@ -6,7 +6,6 @@ import { translator } from '@/i18n'
 import { energyOf } from '../../../plugins/builders/energy'
 import { formatOf } from '../../../plugins/builders/formats'
 
-/** `known`: a reader of English, with the settings nobody changed, who trains three times a week */
 const it = base.extend('known', () => ({
   t: translator('en'),
   fmt: formatOf(),

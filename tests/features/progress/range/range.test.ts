@@ -1,7 +1,6 @@
 import { describe, expect, it as base } from 'vitest'
 import { chosenOf, type RangeFacts, rangesFor, spanOf } from '@/features/progress/range/range'
 
-/** `facts(first, goalFrom)`: what 2026-12-28 knows of the first day with data and of the goal; `known`: of one with both */
 const it = base
   .extend('facts', () => (first: string | null, goalFrom: string | null = null): RangeFacts => ({
     today: '2026-12-28',
@@ -24,7 +23,6 @@ describe('rangesFor, the ranges to choose from', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('leave out those that would show no more than everything', ({ facts }) => {
-    // eight days
     expect(rangesFor(facts('2026-12-21'))).toEqual(['7', 'all', 'own'])
     expect(rangesFor(facts('2026-11-01', '2026-12-01'))).toEqual(['7', '30', 'goal', 'all', 'own'])
     expect(rangesFor(facts('2025-01-01'))).toEqual(['7', '30', '90', '365', 'all', 'own'])
@@ -58,7 +56,6 @@ describe('spanOf, the days of a range', () => {
   it('begin with the goal, or with the first thing known', ({ facts, known }) => {
     expect(spanOf('goal', known, null, '2026-12-28')).toEqual({ from: '2026-12-10', to: '2026-12-28' })
     expect(spanOf('all', known, null, '2026-12-28')).toEqual({ from: '2026-10-01', to: '2026-12-28' })
-    // began today, and only finished days count
     expect(spanOf('goal', facts('2026-12-28', '2026-12-28'), null, '2026-12-27')).toEqual({
       from: '2026-12-27',
       to: '2026-12-27',

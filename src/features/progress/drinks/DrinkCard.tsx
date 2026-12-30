@@ -2,7 +2,7 @@
 import type { ReactElement } from 'react'
 import { mean } from '@/components/charts'
 import { Card } from '@/components/ui'
-import { Amounts } from '@/features/progress/Amounts'
+import { Amounts } from '@/features/progress/amounts/Amounts'
 import { useApp } from '@/page/app/useApp'
 import type { DrinkChart } from './drinkCharts'
 

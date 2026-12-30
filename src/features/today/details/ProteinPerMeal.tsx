@@ -1,11 +1,10 @@
 import type { ReactElement } from 'react'
-import { MACRO_COLOR } from '@/components/food/item/macros'
+import { EatenAmount } from '@/components/nutrients/EatenAmount'
+import { MACRO_COLOR } from '@/components/nutrients/macros'
 import { Bar } from '@/components/ui'
+import type { Meal } from '@/features/today/day/opened'
 import { useApp } from '@/page/app/useApp'
-import { EatenAmount } from '@/components/food/plate/EatenAmount'
-import type { Meal } from '@/features/today/opened'
 
-// The fullest meal is the measure.
 export function ProteinPerMeal({ meals }: { meals: Meal[] }): ReactElement | null {
   const { t, fmt } = useApp()
   const rows = meals

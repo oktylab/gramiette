@@ -2,8 +2,8 @@ import { describe, expect } from 'vitest'
 import { diary } from '@/contracts/diary'
 import { favourites } from '@/contracts/favourites'
 import { foods } from '@/contracts/foods'
-import { it } from './OwnFoodService.it'
 import { eaten } from '../../plugins/person'
+import { it } from './OwnFoodService.it'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -27,7 +27,6 @@ describe('update', () => {
     const { date } = await eaten(id, { amount: 75 })
     const energyOfTheDay = async (): Promise<number | undefined> =>
       (await app.ask(diary.day, { params: { date } })).totals.totals.energy
-    // three quarters of 320
     expect(await energyOfTheDay()).toBe(240)
 
     const richer = typed({ name: 'Carrot muffin with nuts', nutrients: { energy: 410, fat: 21 } })

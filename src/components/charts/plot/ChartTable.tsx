@@ -3,17 +3,14 @@ import { TableRow } from './TableRow'
 
 export interface TableData {
   columns: string[]
-  /** the first cell of each names it */
   rows: string[][]
 }
 
 interface ChartTableProps extends TableData {
   caption: string
-  /** for screen readers only */
   hidden?: boolean
 }
 
-// The numbers of a chart.
 export function ChartTable({ columns, rows, caption, hidden }: ChartTableProps): ReactElement {
   const heads = columns.map((column) => (
     <th key={column} scope="col">

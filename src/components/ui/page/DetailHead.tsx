@@ -1,16 +1,15 @@
 'use client'
 import type { ReactElement, ReactNode } from 'react'
-import { useApp } from '@/page/app/useApp'
-import { Header } from './Header'
 import { Menu } from '@/components/ui/menu/Menu'
 import type { MenuItem } from '@/components/ui/menu/MenuEntry'
+import { useApp } from '@/page/app/useApp'
+import { Header } from './Header'
 
 interface DetailHeadProps {
   title: string
   sub?: ReactNode
   menu: MenuItem[] | undefined
   back: string
-  /** it stands beside the list it was chosen from, not on a page of its own */
   pane?: boolean
 }
 

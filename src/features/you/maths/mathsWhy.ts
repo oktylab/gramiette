@@ -1,35 +1,22 @@
+import { MACROS } from '@/config/energy/macros'
 import type { EnergySettings } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
-import { MACROS } from '@/config/energy/macros'
-import { kilos } from '@/features/you/plan/numbers/targetWhy'
+import { kilos } from '@/features/you/targets/targetWhy'
 import type { T } from '@/i18n'
-import type { Fmt } from '@/page/format/format'
+import type { Fmt } from '@/page/format/makeFormat'
+import { youMaths } from './messages'
 
 interface Now {
   t: T
   fmt: Fmt
   values: EnergySettings
-  /** what is worked out now; null while it is not known */
   energy: ReadyEnergy | null
   trainings: number
 }
 
 type Setting = keyof EnergySettings
 
-const WHY: Record<Setting, (now: Now) => string | null> = {
-  resting: restingWhy,
-  proteinBasis: basisWhy,
-  proteinPerKg: proteinWhy,
-  fatPerKg: ({ t }) => t('you.set.fatPerKg.why'),
-  checkInEvery: ({ t }) => t('you.set.checkInEvery.why'),
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What a setting does, in one line, with the number it gives now where there is one.
-export function mathsWhy(id: Setting, now: Now): string | null {
-  return WHY[id](now)
-}
+type Key = keyof typeof youMaths
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -51,10 +38,43 @@ function basisWhy({ t, fmt, values, energy }: Now): string | null {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Gaining, the rate is the same whether someone trains or not.
 function proteinWhy({ t, values, energy, trainings }: Now): string | null {
   if (values.proteinPerKg !== null || energy?.goal?.kind === 'gain') return null
   return trainings >= MACROS.trainsFrom
     ? t('you.set.proteinPerKg.trains.why', { n: trainings })
     : t('you.set.proteinPerKg.why', { n: MACROS.trainsFrom })
+}
+
+const WHY: Record<Setting, (now: Now) => string | null> = {
+  resting: restingWhy,
+  proteinBasis: basisWhy,
+  proteinPerKg: proteinWhy,
+  fatPerKg: ({ t }) => t('you.set.fatPerKg.why'),
+  checkInEvery: ({ t }) => t('you.set.checkInEvery.why'),
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function mathsWhy(id: Setting, now: Now): string | null {
+  return WHY[id](now)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function mathsWords(t: T, id: string, option?: string): string {
+  const key = `you.set.${option === undefined ? id : `${id}.${option}`}`
+  return isKey(key) ? t(key) : key
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function optionWhy(t: T, id: string, option: string): string | undefined {
+  const key = `you.set.${id}.${option}.why`
+  return isKey(key) ? t(key) : undefined
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function isKey(key: string): key is Key {
+  return Object.hasOwn(youMaths, key)
 }

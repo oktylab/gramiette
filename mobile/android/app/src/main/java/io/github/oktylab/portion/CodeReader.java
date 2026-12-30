@@ -13,10 +13,7 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import zxingcpp.BarcodeReader;
 
-/** Looks for a barcode in one picture after the other, until it has one. zxing-cpp reads it, inside the app. */
 final class CodeReader implements ImageAnalysis.Analyzer {
-
-    // enough for the thin bars of a code, and quick to read
     private static final Size PICTURE = new Size(1280, 720);
 
     final ImageAnalysis pictures =
@@ -32,7 +29,6 @@ final class CodeReader implements ImageAnalysis.Analyzer {
         BarcodeReader.Options options = reader.getOptions();
         options.setFormats(formats.stream().map(BarcodeReader.Format::valueOf)
             .collect(Collectors.toCollection(() -> EnumSet.noneOf(BarcodeReader.Format.class))));
-        // packages are held askew and too close, and their print is worn
         options.setTryRotate(true);
         options.setTryDownscale(true);
         options.setTryHarder(true);
@@ -45,7 +41,6 @@ final class CodeReader implements ImageAnalysis.Analyzer {
 
     @Override
     public void analyze(@NonNull ImageProxy picture) {
-        // CameraX sends the next picture when this one is closed
         try (picture) {
             if (hasCode) return;
             reader.read(picture).stream().filter(CodeReader::isWhole).findFirst().ifPresent((code) -> {

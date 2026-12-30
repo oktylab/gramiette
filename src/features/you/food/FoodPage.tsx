@@ -1,14 +1,14 @@
 import { type ReactElement, useMemo } from 'react'
-import { Item } from '@/components/settings/Item'
-import { Flag, Icon, Row, Section, SelectRow } from '@/components/ui'
+import { Flag, Icon, Item, Row, Section, SelectRow } from '@/components/ui'
 import { sourcesOn } from '@/config/foodSources'
 import { APP_SETTINGS } from '@/config/settings/app'
-import { useApp } from '@/page/app/useApp'
+import { countryCodes } from '@/domain/countries'
 import { usePrefs } from '@/page/app/prefs/usePrefs'
-import { countriesIn } from './countriesIn'
+import { useApp } from '@/page/app/useApp'
 import { GlassRow } from './GlassRow'
 
-// Where the search looks, what it warns about, whose vitamin values count, how large a glass is.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function FoodPage(): ReactElement {
   const { t, user } = useApp()
   const save = usePrefs()
@@ -54,4 +54,13 @@ export function FoodPage(): ReactElement {
       <GlassRow id="glassLarge" />
     </Section>
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function countriesIn(locale: string): { value: string; label: string }[] {
+  const names = new Intl.DisplayNames([locale], { type: 'region' })
+  return countryCodes()
+    .map((value) => ({ value, label: names.of(value) ?? value }))
+    .sort((a, b) => a.label.localeCompare(b.label, locale))
 }

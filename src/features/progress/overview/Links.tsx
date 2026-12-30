@@ -5,7 +5,6 @@ import { useApp } from '@/page/app/useApp'
 import { NutrientsValue } from './NutrientsValue'
 import { WaistValue } from './WaistValue'
 
-// Each with the one fact worth knowing before opening it.
 export function Links(): ReactElement {
   const { t } = useApp()
   return (

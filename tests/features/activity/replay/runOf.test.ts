@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { runOf } from '@/features/activity/replay/runOf'
-import { fixesOfLine } from '@/rules/activity/fixesOfLine'
+import { fixesOfLine } from '@/rules/activity/line/fixes'
 import { fixesOf } from '../../../plugins/builders/fixes'
 import { trackOfPlaces } from '../../../plugins/builders/tracks'
 

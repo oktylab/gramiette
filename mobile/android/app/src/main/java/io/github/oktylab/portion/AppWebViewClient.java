@@ -10,12 +10,7 @@ import com.getcapacitor.BridgeWebViewClient;
 import java.io.IOException;
 import java.io.InputStream;
 
-/**
- * Capacitor's own client answers index.html for every address without an ending. This one asks it for the
- * file of the page instead (PageFiles).
- */
 class AppWebViewClient extends BridgeWebViewClient {
-
     private final String host;
     private final PageFiles files;
 

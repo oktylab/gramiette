@@ -2,13 +2,10 @@ import type { ReactElement, ReactNode } from 'react'
 import type { Problem } from '@/features/setup/draft/draft'
 
 interface FactLineProps {
-  /** by which the screen finds the one that is wrong */
   field?: Problem['field']
   label: string
   error?: string | undefined
-  /** a word about the answer that is there */
   note?: string | undefined
-  /** the control needs the width and stands under the name */
   isWide?: boolean
   isEmpty?: boolean
   children: ReactNode

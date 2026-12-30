@@ -1,24 +1,20 @@
-// These travel with the app; Open Food Facts is asked over the network.
 export const FOOD_TABLE_IDS = ['usda', 'ciqual', 'swiss', 'bls', 'norway', 'sweden', 'tfda'] as const
+
 export type FoodTableId = (typeof FOOD_TABLE_IDS)[number]
 
 export const FOOD_SOURCE_IDS = ['off', ...FOOD_TABLE_IDS] as const
+
 export type FoodSourceId = FoodTableId | 'off'
 
 export interface SourceInfo {
   id: FoodSourceId
-  /** for a mark */
   short: string
-  /** as its publisher calls it */
   name: string
-  /** ISO 3166, two letters; null: the whole world */
   country: string | null
   link: string
-  /** switched on until the person says otherwise */
   on: boolean
 }
 
-// The last four are off: names in English but none in French, and mostly the same everyday foods again.
 export const FOOD_SOURCE_LIST: SourceInfo[] = [
   {
     id: 'off',
@@ -79,8 +75,6 @@ export const FOOD_SOURCE_LIST: SourceInfo[] = [
   },
 ]
 
-// Among equally good names the first table here comes first: the one with the most values and names people write
-// themselves, and for French the two with French names.
 const ORDER: Record<'en' | 'fr', FoodTableId[]> = {
   en: ['usda', 'swiss', 'ciqual', 'bls', 'norway', 'sweden', 'tfda'],
   fr: ['ciqual', 'swiss', 'usda', 'bls', 'norway', 'sweden', 'tfda'],
@@ -94,14 +88,12 @@ export function tableOrder(locale = 'en'): FoodTableId[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The person's own foods and recipes come from none.
 export function sourceOf(id: string): SourceInfo | null {
   return FOOD_SOURCE_LIST.find((source) => source.id === id) ?? null
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Of the switches only what the person changed is stored, so a new default reaches everybody else.
 export function sourcesOn(chosen: Partial<Record<string, boolean>> = {}): FoodSourceId[] {
   return FOOD_SOURCE_LIST.filter(({ id, on }) => chosen[id] ?? on).map(({ id }) => id)
 }

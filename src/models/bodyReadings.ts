@@ -4,7 +4,6 @@ import { BODY_KINDS, type BodyKind, READING_SOURCES } from '@/domain/body'
 import { added, day, oneOf, rowId } from './columns'
 import { personId } from './personId'
 
-// Off the scale or the tape: one of a kind on a day.
 export const bodyReadings = pgTable(
   'body_readings',
   {
@@ -12,11 +11,9 @@ export const bodyReadings = pgTable(
     userId: personId(),
     date: day('date').notNull(),
     kind: text('kind', { enum: BODY_KINDS }).notNull(),
-    /** kg for the weight, % for body fat, else cm */
     value: real('value').notNull(),
     note: text('note'),
     source: text('source', { enum: READING_SOURCES }).default('typed').notNull(),
-    /** the app that gave it to Health Connect */
     sourceApp: text('source_app'),
     ...added(),
   },
@@ -29,6 +26,9 @@ export const bodyReadings = pgTable(
     ),
   ],
 )
+
 export type BodyReading = typeof bodyReadings.$inferSelect
+
 export type NewBodyReading = typeof bodyReadings.$inferInsert
+
 export type ReadingOf<K extends BodyKind> = BodyReading & { kind: K }

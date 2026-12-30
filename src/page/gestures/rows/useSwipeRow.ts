@@ -26,7 +26,6 @@ export function useSwipeRow(actions: RowActions): Swipe {
     return outer && front ? row.attach(outer, front) : undefined
   }, [row])
 
-  // A tab that comes back shows no row left open. On the next frame, not inside the effect: the reset sets state.
   useEffect(() => {
     const id = requestAnimationFrame(row.reset)
     return () => cancelAnimationFrame(id)

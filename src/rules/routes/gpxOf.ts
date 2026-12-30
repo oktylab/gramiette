@@ -1,10 +1,13 @@
 import type { ActivityKind, Correction, Fixes, Track } from '@/domain/activity'
 
+const TYPES: Record<ActivityKind, string> = { foot: 'walking', bike: 'cycling' }
+
+const OWN = 'https://github.com/oktylab/gramiette'
+
 interface Told {
   kind: ActivityKind
   startedAt: string
   track: Track
-  /** null where only the line was kept */
   fixes: Fixes | null
   corrections: Correction[]
 }
@@ -12,15 +15,8 @@ interface Told {
 type Said = Pick<Fixes, 't' | 'lat' | 'lon' | 'h' | 'after'> &
   Partial<Pick<Fixes, 'acc' | 'speed' | 'air' | 'heading' | 'ground'>>
 
-const TYPES: Record<ActivityKind, string> = { foot: 'walking', bike: 'cycling' }
-// Only a name: what a .gpx file has no word for stands under it, and other apps pass over it.
-const OWN = 'https://github.com/oktylab/gramiette'
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// An activity as a .gpx file, which maps and other sports apps read: every place as the phone said it, so that it can be read
-// again as it was recorded. What the person put right is known only to the line, and then that is written. After a break a new
-// piece begins.
 export function gpxOf({ kind, startedAt, track, fixes, corrections }: Told, app: string): string {
   const { t, lat, lon, h, after } = track
   const said: Said = fixes && !fixes.line && !corrections.length ? fixes : { t, lat, lon, h, after }
@@ -43,7 +39,6 @@ ${places.join('\n')}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Metres it may be off, m/s, hPa, degrees from north that the phone pointed to, and how high the map says the ground is.
 function extrasOf({ acc, speed, air, heading, ground }: Said, i: number): string {
   const extras = [
     marked('own:accuracy', acc?.[i]),

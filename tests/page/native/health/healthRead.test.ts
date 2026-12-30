@@ -2,10 +2,6 @@ import { beforeEach, describe, expect, it as base, vi } from 'vitest'
 import { type PhoneCall, refuse, stubPhone } from '../../../plugins/stubs/phone'
 import { stubWorker } from '../../../plugins/stubWorker'
 
-/**
- * `available(call)`: how a phone answers that has two scales and allows to read them; `phone`: such a one; `health`: the
- * module as it is after a start of the app; `handedOver()`: the readings the engine was given
- */
 const it = base
   .extend('available', () => ({ method }: PhoneCall): unknown => {
     if (method === 'status') return { status: 'available' }

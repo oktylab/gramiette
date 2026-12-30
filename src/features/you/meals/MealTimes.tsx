@@ -1,10 +1,9 @@
 import type { ReactElement } from 'react'
-import { SwitchRow } from '@/components/settings/SwitchRow'
-import { TimePill } from '@/components/ui'
+import { SwitchRow, TimePill } from '@/components/ui'
 import { useNotAllowed } from '@/features/you/reminders/useNotAllowed'
 import { useApp } from '@/page/app/useApp'
 import { BorderRow } from './BorderRow'
-import type { MealBand } from './mealBands'
+import type { MealBand } from './mealBand'
 import type { MealDraft } from './mealDraft'
 
 interface MealTimesProps {
@@ -14,7 +13,6 @@ interface MealTimesProps {
   onBands: (bands: MealBand[]) => void
 }
 
-// When it begins and ends, and when to be asked about it if nothing was logged.
 export function MealTimes({ meal, bands, onMeal, onBands }: MealTimesProps): ReactElement {
   const { t } = useApp()
   const { reminder } = meal

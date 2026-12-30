@@ -3,14 +3,14 @@ import path from 'node:path'
 import ts from 'typescript'
 
 interface Import {
-  /** `src/...` without an ending, or `node_modules/<package>` */
   to: string
   line: number
-  /** gone at run time */
   type: boolean
+  isLazy: boolean
 }
 
 export const read = (root: string, file: string): string => readFileSync(path.join(root, file), 'utf8')
+
 export const exists = (root: string, file: string): boolean => existsSync(path.join(root, file))
 
 export const lineOf = (source: ts.SourceFile, node: ts.Node): number =>
@@ -23,7 +23,6 @@ export function list(root: string, ...patterns: string[]): string[] {
   return [...new Set(found)].map((file) => file.split(path.sep).join('/')).sort()
 }
 
-// Several rules look at the same file.
 const parsed = new Map<string, ts.SourceFile>()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -51,7 +50,6 @@ export function nodesOf(top: ts.Node): ts.Node[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A name whose value is used: no key, no name that is being declared, nothing of a type.
 export function isRead(name: ts.Identifier): boolean {
   const { parent } = name
   if (ts.isPropertyAccessExpression(parent)) return parent.expression === name
@@ -63,7 +61,6 @@ export function isRead(name: ts.Identifier): boolean {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The values, not the types, a file imports from these places, under the names it gives them.
 export function importedNames(source: ts.SourceFile, from: RegExp): Set<string> {
   const names = source.statements
     .filter(ts.isImportDeclaration)
@@ -84,7 +81,16 @@ export function imports(root: string, file: string): Import[] {
   const source = parse(root, file)
   return nodesOf(source).flatMap((node) => {
     const found = importIn(node)
-    return found ? [{ to: placeOf(found.name, file), line: lineOf(source, node), type: found.type }] : []
+    return found
+      ? [
+          {
+            to: placeOf(found.name, file),
+            line: lineOf(source, node),
+            type: found.type,
+            isLazy: ts.isCallExpression(node),
+          },
+        ]
+      : []
   })
 }
 
@@ -106,7 +112,6 @@ function importIn(node: ts.Node): { name: string; type: boolean } | null {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `src/…` without its ending, for what a file calls `@/…` or `../…`.
 export function placeOf(name: string, from: string): string {
   const place = (): string => {
     if (name.startsWith('@/')) return `src/${name.slice(2)}`
@@ -114,3 +119,10 @@ export function placeOf(name: string, from: string): string {
   }
   return place().replace(/\.(ts|tsx|css)$/, '')
 }
+
+export const placeFile = (root: string, place: string): string | undefined =>
+  place.startsWith('src/')
+    ? [place, `${place}.ts`, `${place}.tsx`, `${place}/index.ts`].find(
+        (file) => /\.tsx?$/.test(file) && exists(root, file),
+      )
+    : undefined

@@ -33,7 +33,6 @@ export class DiaryStatisticsRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The labels of the portions in one text ("500 ml 1 can") tell a drink that is measured in grams.
   lightWithLabels(userId: string, from: string, to: string): Promise<(LightEntry & { servingLabels: string })[]> {
     const labels = sql`jsonb_path_query(${diaryEntries.snapshot}, '$.servings[*].label') #>> '{}'`
     const servingLabels = sql<string>`coalesce((select string_agg(label, ' ') from (select ${labels} as label) each), '')`
@@ -52,7 +51,6 @@ export class DiaryStatisticsRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Per day the kcal, and how many entries state none.
   energyByDay(userId: string, from: string, to: string): Promise<{ date: string; kcal: number; unknown: number }[]> {
     const { date, nutrients } = diaryEntries
     const kcal = sql`coalesce(sum((${nutrients} ->> 'energy')::float), 0)`
@@ -66,7 +64,6 @@ export class DiaryStatisticsRepository extends Repository {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // One meal on the days before `until`, but for what was logged as an average itself.
   mealBefore(
     { userId, mealSlot }: { userId: string; mealSlot: string },
     from: string,

@@ -1,24 +1,20 @@
 import type { ReactElement } from 'react'
-import { Info, Row, SelectRow, Switch } from '@/components/ui'
+import { Info, Item, Row, SelectRow, Switch } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { Item } from '@/components/settings/Item'
+import { inUnits } from './inUnits'
 import { NumberRow } from './NumberRow'
-import { inUnits, type Registry, type SettingValue, type SettingValues, type Words } from './registry'
+import type { Registry, SettingValue, SettingValues, Words } from './registry'
 
-export interface SettingProps {
+interface SettingProps {
   settings: Registry
   values: SettingValues
   words: Words
-  /** what it does, in one line: said where it is changed, never under its row */
   why?: string | null
-  /** the same for one of its options */
   optionWhy?: (option: string) => string | undefined
-  /** what the app works out for a number it picks by itself */
   automatic?: Record<string, number>
   onChange: (change: SettingValues) => void
 }
 
-// One setting, drawn from its spec. One of the kind `own` has a page that draws it.
 export function SettingRow({
   id,
   settings,

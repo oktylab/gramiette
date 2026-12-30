@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { useWay } from '@/components/activity'
+import { useWay } from '@/components/activity/useWay'
 import type { Activity } from '@/contracts/activities'
 import { useApp } from '@/page/app/useApp'
 import { clockText } from '@/page/format/clockText'
@@ -9,7 +9,6 @@ interface EditOverProps {
   onDone: () => void
 }
 
-// Over the map: what the whole way comes to now, where each change is seen, and the way out.
 export function EditOver({ item: { distanceM, seconds }, onDone }: EditOverProps): ReactElement {
   const { t } = useApp()
   const { value, unit } = useWay().far(distanceM)

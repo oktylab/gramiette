@@ -4,29 +4,31 @@ import { ACCENT_IDS } from '@/config/accent'
 type Colour = readonly [red: number, green: number, blue: number]
 
 const BLUE_AT = 5
+
 const LARGEST = 255
 
 const APP = new URL('../../src/app/', import.meta.url)
+
 const FILES = ['globals.css', ...globSync('styles/*.css', { cwd: APP })]
 
-// What the screens share: the values and the rules of all of them.
 export const css = FILES.map((file) => readFileSync(new URL(file, APP), 'utf8')).join('\n')
 
 const [COLOURS = ''] = readFileSync(new URL('styles/colours.css', APP), 'utf8')
   .replaceAll(/\/\*[\s\S]*?\*\//g, '')
   .split('@media')
+
 const BLOCK = /([^{}]+)\{([^{}]*)\}/g
+
 const VALUE = /(--[\w-]+):\s*([^;]+);/g
 
 export const THEMES = ['dark', 'light'] as const
+
 export type Theme = (typeof THEMES)[number]
 
-// Every colour of the app in both themes.
 export const LOOKS = THEMES.flatMap((theme) => ACCENT_IDS.map((accent) => [theme, accent] as const))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The colour that a variable has under a theme and an accent, as the browser works it out, on whatever ground it lies.
 export function colourIn(theme: Theme, accent: string): (name: string, on?: Colour) => Colour {
   const values = valuesIn(theme, accent)
   const filled = (text: string): string => {
@@ -44,7 +46,6 @@ function missing(name: string): never {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The later of two blocks that both hold counts, as in the stylesheet. Those behind an @media are for other wishes.
 function valuesIn(theme: Theme, accent: string): Map<string, string> {
   const holds = new Set([
     ':root',
@@ -67,7 +68,6 @@ function hex(value: string): Colour {
   return [channel(1), channel(3), channel(BLUE_AT)]
 }
 
-// What the eye gets of a colour that lets the ground through.
 const over = (top: Colour, ground: Colour, alpha: number): Colour => [
   top[0] * alpha + ground[0] * (1 - alpha),
   top[1] * alpha + ground[1] * (1 - alpha),
@@ -84,7 +84,6 @@ function painted(value: string, ground: Colour): Colour {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// CSS Color 4, 10.12: lightness, strength and hue into red, green and blue, cut off where a screen has no such colour.
 function fromOklch(value: string): Colour {
   const plain = value.replaceAll(
     /calc\(([\d.]+) \* ([\d.]+)\)/g,
@@ -122,7 +121,6 @@ function luminance(colour: Colour): number {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The contrast of the WCAG, 1 to 21.
 export function contrast(a: Colour, b: Colour): number {
   const [first, second] = [luminance(a), luminance(b)]
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05)

@@ -6,7 +6,6 @@ import { END, MAN_PROFILE } from '../../plugins/builders/nutrientDays'
 import { person, weighed } from '../../plugins/builders/pastWeeks'
 import { it as base } from '../../plugins/it'
 
-/** `needs()`: what the person needs on the day END, by nutrient */
 const it = base.extend('needs', ({ app }) => async (): Promise<Record<string, number | undefined>> => {
   const { needs } = await app.ask(nutrients.needs, { query: { date: END } })
   return needs
@@ -28,7 +27,6 @@ describe('needs, what a person needs a day', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('goes with the energy the body burns: the 2,000 kcal of a label until it is known', async ({ needs }) => {
-    // EFSA 2014: 1.6 mg niacin for each MJ, 2,000 kcal are 8.37 MJ
     const id = await person({ sex: 'male', birthYear: 1996, heightCm: null })
     expect((await needs()).vitamin_b3).toBeCloseTo(13.4, 1)
     await person({ sex: 'male', birthYear: 1996, heightCm: 180, everyday: 'heavy', trainingDays: 5 })

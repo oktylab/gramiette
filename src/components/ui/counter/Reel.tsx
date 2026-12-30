@@ -3,14 +3,11 @@ import { type ReactElement, useEffect, useLayoutEffect, useRef, useState } from 
 import { ReelTurns } from './ReelTurns'
 
 interface ReelProps {
-  /** what stood there before the first one */
   from: string
   sign: string
-  /** the whole number, which says to which side it turns */
   value: number
 }
 
-// One figure of a counter.
 export function Reel({ from, sign, value }: ReelProps): ReactElement {
   const box = useRef<HTMLSpanElement>(null)
   const [turns] = useState(() => new ReelTurns(from, value))

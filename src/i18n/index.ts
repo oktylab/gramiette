@@ -1,6 +1,6 @@
-import { LOCALE_IDS, type Locale } from '@/domain/locales'
+import { type Locale, LOCALE_IDS } from '@/domain/locales'
+import { messages } from '@/i18n/messages'
 import { LOCALE_NAMES } from './locales'
-import { messages } from './messages'
 
 export type MessageKey = keyof typeof messages
 
@@ -8,7 +8,6 @@ export type T = (key: MessageKey, values?: Record<string, string | number>) => s
 
 export const LOCALES: { id: Locale; name: string }[] = LOCALE_IDS.map((id) => ({ id, name: LOCALE_NAMES[id] }))
 
-// A language the app does not have is written in English.
 export function translator(locale: string): T {
   const side = locale === 'fr' ? 1 : 0
   return (key, values = {}) =>

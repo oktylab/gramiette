@@ -35,7 +35,6 @@ export class DecisionService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private chosen(state: ReadyEnergy, { action }: CheckInInput): MacroTargets | null {
     if (action === 'skip') return null
-    // the proposal is one step towards the plan, so accepting twice a day would step twice
     if (state.last?.date === state.today && state.last.status !== 'skipped')
       throw new AppError('already_checked_in', 'You already checked in today')
     return state.proposed
@@ -43,7 +42,6 @@ export class DecisionService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // What was shown and what was chosen, so an old check-in still explains itself.
   private recordOf(state: ReadyEnergy, { action }: CheckInInput, applied: MacroTargets | null): CheckInRecord {
     const { burn, body, rate, advice, proposed } = state
     const { plan, trust, notes } = advice

@@ -1,7 +1,3 @@
-/* Turning a page (components/shell/PageStack.tsx). The page that opens comes from the side over the one it leaves, and
-   a page that closes goes off to the side. Copies stand in for the pages that are not there any more. */
-
-/* named by the place where a page starts or ends; its other end is where it lies */
 @keyframes from-side {
   from {
     transform: translateX(100%);
@@ -44,7 +40,6 @@
   --page-edge: 0 0 28px rgba(0, 0, 0, 0.28);
 }
 
-/* the page that opens, and the one that comes back under the copy of the page that closes */
 .app-stack > .page.vpush {
   animation: from-side var(--turn);
 }
@@ -56,7 +51,6 @@
   position: relative;
   will-change: transform;
 }
-/* on top it brings its ground along, past the edges of the screen */
 .app-stack > .page:is(.vpush, .edge-back-page)::before {
   z-index: -1;
   position: absolute;
@@ -67,7 +61,6 @@
   pointer-events: none;
 }
 
-/* the copy of a page, and the shade on one that lies under another */
 .page-layer {
   background: var(--bg);
   pointer-events: none;
@@ -94,7 +87,6 @@
   z-index: 0;
 }
 
-/* under the page that opens; the finger that swipes back shows it too */
 .page-layer.under {
   visibility: hidden;
   will-change: transform;
@@ -107,7 +99,6 @@
 .page-layer.drift::after {
   animation: darken var(--turn) forwards;
 }
-/* where a step back lands, until the real page is there: it takes the taps, so that none meets the page that leaves */
 .page-layer.cover {
   pointer-events: auto;
   z-index: 45;

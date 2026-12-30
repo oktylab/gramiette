@@ -1,32 +1,44 @@
+import type { Forecast } from '@/contracts/energy'
 import { addDays, daysBetween } from '@/domain/days'
+import type { T } from '@/i18n'
+import type { Fmt } from '@/page/format/makeFormat'
 
 export const RANGES = ['7', '30', '90', '365', 'goal', 'all', 'own'] as const
-export type Range = (typeof RANGES)[number]
 
 export const USUAL_RANGE: Range = '30'
+
 const LAST_DAYS = ['7', '30', '90', '365'] as const
-// As far back as one question to the engine may go.
+
 const MOST_DAYS = 730
+
+export interface Way {
+  date: string | null
+  days: { date: string; kg: number }[]
+}
+
+export type Range = (typeof RANGES)[number]
 
 export interface Span {
   from: string
   to: string
 }
 
-// So many days, the last of them `end`.
-export const lastDays = (count: number, end: string): Span => ({ from: addDays(end, 1 - count), to: end })
-
 export interface RangeFacts {
   today: string
-  /** the first day of which anything is known */
   first: string | null
-  /** the day the goal began */
   goalFrom: string | null
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Only what would show something else than the others. One alone is no choice.
+export function wayAhead({ asNow, date, days }: Forecast): Way {
+  return asNow ?? { date, days }
+}
+
+export const lastDays = (count: number, end: string): Span => ({ from: addDays(end, 1 - count), to: end })
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function rangesFor({ today, first, goalFrom }: RangeFacts): Range[] {
   if (!first) return []
   const known = daysBetween(first, today) + 1
@@ -43,7 +55,6 @@ export function chosenOf(wanted: Range, offered: Range[]): Range {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Its days up to `end`: today, or yesterday where only finished days count.
 export function spanOf(range: Range, { first, goalFrom }: RangeFacts, own: Span | null, end: string): Span {
   const oldest = addDays(end, 1 - MOST_DAYS)
   const until = (from: string, to = end): Span => {
@@ -55,4 +66,20 @@ export function spanOf(range: Range, { first, goalFrom }: RangeFacts, own: Span 
   if (range === 'all') return until(first ?? end)
   if (range === 'own') return own ? until(own.from, own.to) : lastDays(Number(USUAL_RANGE), end)
   return lastDays(Number(range), end)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function spanDates({ from, to }: Span, fmt: Fmt): [from: string, to: string] {
+  const isOneYear = from.slice(0, 4) === to.slice(0, 4)
+  const day = (date: string): string =>
+    fmt.date(date, { day: 'numeric', month: 'short', ...(isOneYear ? {} : { year: 'numeric' }) })
+  return [day(from), day(to)]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function spanWords(span: Span, fmt: Fmt, t: T): string {
+  const [from, to] = spanDates(span, fmt)
+  return from === to ? to : t('progress.range.span', { from, to })
 }

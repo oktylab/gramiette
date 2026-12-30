@@ -1,16 +1,15 @@
 import type { ReactElement } from 'react'
-import { useEnergyToday } from '@/features/you/useEnergyToday'
-import { useTargetsToday } from '@/features/you/useTargetsToday'
+import { useEnergy } from '@/components/energy/useEnergy'
+import { NumbersByHand } from '@/features/you/targets/NumbersByHand'
+import { useTargetsToday } from '@/features/you/targets/useTargetsToday'
 import { useApp } from '@/page/app/useApp'
-import { targetBody } from '@/rules/energy/targetBody'
-import { targetRowOn } from '@/rules/energy/targetsOn'
-import { NumbersByHand } from './numbers/NumbersByHand'
+import { targetBody } from '@/rules/energy/targets/corrections'
+import { targetRowOn } from '@/rules/energy/targets/targetsOn'
 import { PlanForm } from './PlanForm'
 
-// Where the person wants to go, and what that asks for a day.
 export function PlanPage(): ReactElement {
   const { user } = useApp()
-  const state = useEnergyToday()
+  const state = useEnergy()
   const { base, history } = useTargetsToday()
   const body = state.ready ? targetBody(user, state) : null
   return state.ready && body ? (

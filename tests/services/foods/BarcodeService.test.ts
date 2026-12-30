@@ -8,10 +8,6 @@ import { noRoomLeft } from '../../plugins/phoneTrouble'
 import { type Answer, network } from '../../plugins/stubs/network'
 import { tooLate } from '../../plugins/stubs/tooLate'
 
-/**
- * `puree`: the code of a product; `nobodys`: one that no product has, because shops use those with a 2 for themselves;
- * `knows(code)`: how Open Food Facts answers when the purée has that code; `scan(code)`: what the app answers
- */
 const it = base
   .extend('puree', '3760381260543')
   .extend('nobodys', '2000000000008')
@@ -112,7 +108,6 @@ describe('get, a scanned barcode', () => {
   }) => {
     const asked = network({ '/product/': knows(puree) })
     const errors = vi.spyOn(console, 'error').mockReturnValue()
-    // the person is there before the phone is full
     await owner()
     await noRoomLeft()
     await expect(scan(puree)).rejects.toThrow('status: 500')

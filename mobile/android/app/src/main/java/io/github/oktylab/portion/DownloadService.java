@@ -15,21 +15,14 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
 
-/**
- * Keeps the app awake while the page loads a map, and shows how far it is. It loads nothing itself. When the person ends
- * the app, it ends too, and the page goes on with the map the next time.
- */
 public class DownloadService extends Service {
-
     private static final String GOING = "download";
     private static final String DONE = "downloaded";
     private static final int GOING_ID = 7101;
     private static final int DONE_ID = 7102;
-    /** Taken again with every percent, so that it cannot stay behind. */
     private static final long AWAKE_MS = 5 * 60 * 1000;
 
     private static DownloadService running;
-    /** Android starts a service a little later, and the download can be over by then. */
     private static boolean isWanted;
     private static String title = "";
     private static String text = "";
@@ -80,7 +73,6 @@ public class DownloadService extends Service {
         stopSelf();
     }
 
-    /** Android gives a download six hours a day. */
     @Override
     public void onTimeout(int id, int type) {
         stopSelf();

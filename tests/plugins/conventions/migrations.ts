@@ -2,14 +2,21 @@ import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { list, read } from './tree'
 
+export const guide = 'docs/guides/database.md'
+
+export const rules = [
+  'Kept: a migration that was published stays as it was',
+  'Order: a migration is dated after the one before it, and not in the future',
+]
+
 const FOLDER = 'src/models/migrations'
+
 const Recorded = z.record(z.string(), z.string())
-const Journal = z.object({ entries: z.array(z.object({ tag: z.string(), /** ms */ when: z.number() })) })
+
+const Journal = z.object({ entries: z.array(z.object({ tag: z.string(), when: z.number() })) })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A migration is never changed, renamed or deleted: phones have run it, and its text is what they remember it by.
-// `npm run db:generate` writes the SHA-256 of a new one into migrations.json.
 export function problems(root: string): string[] {
   const recorded = new Map(
     Object.entries(Recorded.parse(JSON.parse(read(root, 'tests/plugins/conventions/migrations.json')))),
@@ -37,7 +44,6 @@ export function problems(root: string): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Drizzle passes by, without a word, a migration that is older than the last one a phone has run.
 function skipped(root: string): string[] {
   const { entries } = Journal.parse(JSON.parse(read(root, `${FOLDER}/meta/_journal.json`)))
   return entries

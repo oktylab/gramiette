@@ -1,8 +1,7 @@
 import { OpenFoodFactsClient } from '@/clients/openFoodFacts/OpenFoodFactsClient'
 import { PROVIDERS } from '@/config/providers'
 import type { BarcodeAnswer } from '@/contracts/barcodes'
-import { AppError } from '@/core/errors'
-import { ProviderError } from '@/core/ProviderError'
+import { AppError, ProviderError } from '@/core/errors'
 import { Service } from '@/core/Service'
 import { type BarcodeFormat, productCode } from '@/domain/barcode'
 import type { Food } from '@/models/foods'
@@ -18,7 +17,6 @@ export class BarcodeService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The phone first, then Open Food Facts.
   async get(userId: string, raw: string, format?: BarcodeFormat): Promise<BarcodeAnswer> {
     const code = productCode(raw, format)
     if (!code) throw new AppError('invalid_barcode', 'Not a barcode')
@@ -33,7 +31,6 @@ export class BarcodeService extends Service {
       return { status: 'found', origin: 'provider', provider, food: this.foodService.toFood(food) }
     } catch (error) {
       if (!(error instanceof ProviderError)) throw error
-      // not a miss: the next scan asks again
       return { ...missing, providerError: error.message }
     }
   }

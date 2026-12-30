@@ -1,9 +1,9 @@
 import { diaryEntries, type Entry } from '@/contracts/diaryEntries'
-import { ask } from '@/page/api/ask'
+import { ask } from '@/page/api/request'
 import { useChange } from '@/page/api/useChange'
 import { useApp } from '@/page/app/useApp'
-import { entryAgain } from './entryAgain'
 import { tidyName } from '@/page/format/foodName'
+import { entryAgain } from './entry'
 
 export function useRemoveEntry(): (entry: Entry) => Promise<boolean> {
   const { t } = useApp()

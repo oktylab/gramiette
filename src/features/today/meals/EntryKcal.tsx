@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { LeastText } from '@/components/food'
+import { LeastText } from '@/components/nutrients/LeastText'
 import type { Entry } from '@/contracts/diaryEntries'
 import { useApp } from '@/page/app/useApp'
 
