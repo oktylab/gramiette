@@ -81,6 +81,7 @@ Whoever adds a card writes this, and nothing else for the time before its data i
 | what waits alone inside something that stays in use, as the results under a search field | `OwnPlace`. Every sheet has one already |
 
 - The title of the page, its buttons and a field that is typed into stand outside of a place.
+- The shapes are there from the first picture, with no delay and no fade, and nothing on a page fades in by a CSS animation of its own: a tab is shown and hidden, so that would play again on every visit and leave a hole each time.
 - A part that opens a sheet asks inside of the sheet, or stands in `Later`: otherwise the page under it waits.
 - A box for a chart gets its height in `style`, a picture of many elements (a map) `data-picture`.
 - What is seen only at a certain address or after a tap is added to `tooling/look/draw/moments.tsx`, so that its shape is drawn too. The test says when that is missing.

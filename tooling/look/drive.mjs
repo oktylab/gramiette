@@ -10,6 +10,7 @@ const USAGE = `usage: node tooling/look/drive.mjs <out folder> <step> [step ...]
   The app has a month of sample data and the map of Lisbon, where it is.
 
   open:/activity            goes to an address
+  start:/                   opens the app there, and the next step comes at once: what somebody sees who is quick
   tap:=Start                touches what has this written on it; tap:.act-grab a selector, tap:200,220 a point
   pull:0,200:.act-grab      px to the right and down
   pinch:200,220,260,120     two fingers around x,y from one px apart to another; closer together is farther out
@@ -35,6 +36,11 @@ const STEPS = {
     await app.open(address)
     await page.evaluate(watchFreezes)
     await page.waitForTimeout(REST_MS)
+  },
+  start: async (address) => {
+    await app.open(address)
+    await page.evaluate(watchFreezes)
+    await page.waitForSelector('#bar')
   },
   tap: (target) => finger.tap(target),
   pull: (said) => {

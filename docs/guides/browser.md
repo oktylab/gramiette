@@ -24,6 +24,7 @@ shows this page instead.
 | what can be tapped here | `list` |
 | does it work with a finger | `tap:=Start`, `pull:0,200:.act-grab`, `pinch:200,220,260,120`, `walk:20` |
 | how does it look | `shot:name` |
+| what does somebody see who is quick | `start:` with an address, then `film:name` and the tap |
 | does anything jump | `film:name`, right before the step that is filmed |
 | is it slow | `slow:5` first; every step says how long the screen stood still |
 | where is it, what does it say | `where:.act-panel`, `read:.act-body` |

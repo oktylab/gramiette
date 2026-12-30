@@ -61,11 +61,8 @@ img.wait-pic {
 .ghost .btn wait-block {
   visibility: hidden;
 }
-/* what comes at once is never announced */
-wait-block,
-.wait-bar,
-.wait-pic,
-.wait-round circle,
+/* The shapes stand there from the first picture: one that came softly would leave the page empty for whoever is quick. Only
+   the logo, which moves, stays away from what comes at once. */
 .waitmark {
   animation: appear var(--med) linear 120ms backwards;
 }

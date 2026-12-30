@@ -10,13 +10,12 @@ export function fadeIn(elements: Iterable<Element>): void {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // React takes the shape out as soon as the real thing is there, so a copy of its blocks fades. Answers whether there was
-// anything to see: what came quickly had no blocks yet, and simply stands there.
+// anything to see: on a page that is hidden there is not.
 export function fadeOut(shape: HTMLElement): boolean {
   const host = shape.offsetParent
   const block = shape.querySelector('wait-block, .wait-pic')
-  const seen = block ? Number(getComputedStyle(block).opacity) : 0
   const copy = shape.cloneNode(true)
-  if (seen === 0 || !(host instanceof HTMLElement) || !(copy instanceof HTMLElement)) return false
+  if (!block || !(host instanceof HTMLElement) || !(copy instanceof HTMLElement)) return false
   const [at, from] = [shape.getBoundingClientRect(), host.getBoundingClientRect()]
   const [top, left] = [at.top - from.top + host.scrollTop - host.clientTop, at.left - from.left - host.clientLeft]
   copy.classList.add('ghost-goes')
@@ -27,7 +26,7 @@ export function fadeOut(shape: HTMLElement): boolean {
   moving(copy).forEach((animation, i) => {
     animation.currentTime = times[i] ?? null
   })
-  void copy.animate({ opacity: [seen, 0] }, { ...FADE, fill: 'forwards' }).finished.finally(() => copy.remove())
+  void copy.animate({ opacity: [1, 0] }, { ...FADE, fill: 'forwards' }).finished.finally(() => copy.remove())
   return true
 }
 
