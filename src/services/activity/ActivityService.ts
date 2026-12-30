@@ -1,12 +1,13 @@
 import type {
-  activities,
   Activity,
+  ActivityClock,
+  ActivityFinish,
   ActivityInput,
   ActivityLine,
+  ActivityReopen,
   ActivityStart,
   GoingActivity,
 } from '@/contracts/activities'
-import type { Sent } from '@/core/endpoint'
 import { AppError } from '@/core/errors'
 import { Service } from '@/core/Service'
 import type { ActivityKind } from '@/domain/activity'
@@ -17,12 +18,7 @@ import { activityKcal } from '@/rules/activity/activityKcal'
 import { measureTrack } from '@/rules/activity/measureTrack'
 import { outline } from '@/rules/activity/outline'
 import { wayOf } from '@/rules/activity/wayOf'
-import { weightOn } from '@/rules/activity/weightOn'
-
-type Finish = Sent<typeof activities.finish>['body']
-type Clock = Sent<typeof activities.clock>['body']
-type Reopen = Sent<typeof activities.reopen>['body']
-type Weights = { date: string; value: number }[]
+import { type Weighed, weightOn } from '@/rules/activity/weightOn'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -63,7 +59,7 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  async clock(userId: string, id: string, { seconds, goingSince }: Clock): Promise<GoingActivity> {
+  async clock(userId: string, id: string, { seconds, goingSince }: ActivityClock): Promise<GoingActivity> {
     const row = await this.row(userId, id)
     // a pause that comes after the end changes nothing
     if (row.finishedAt) return this.toGoing(row)
@@ -75,7 +71,7 @@ export class ActivityService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Everything it came to follows from its places. Null when nobody moved: there is nothing to keep.
-  async finish(userId: string, id: string, { at, fixes }: Finish): Promise<Activity | null> {
+  async finish(userId: string, id: string, { at, fixes }: ActivityFinish): Promise<Activity | null> {
     await this.row(userId, id)
     const { kind, track } = wayOf(fixes)
     if (!track) {
@@ -101,7 +97,7 @@ export class ActivityService extends Service {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // With the time that was on the clock: a finished one only has the time on the move.
-  async reopen(userId: string, id: string, { seconds, at }: Reopen): Promise<GoingActivity> {
+  async reopen(userId: string, id: string, { seconds, at }: ActivityReopen): Promise<GoingActivity> {
     const [, going] = await Promise.all([this.row(userId, id), this.activities.going(userId)])
     if (going && going.id !== id) throw this.isGoing()
     const row = await this.activities.update(userId, id, { seconds, finishedAt: null, goingSince: new Date(at) })
@@ -132,6 +128,22 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Nobody goes on by taking back a tap: its clock stands until they do.
+  async putBackGoing(userId: string, { id, date, startedAt, seconds }: GoingActivity): Promise<GoingActivity> {
+    const row = await this.activities.add({
+      id,
+      userId,
+      date,
+      startedAt: new Date(startedAt),
+      seconds,
+      goingSince: null,
+    })
+    if (!row) throw this.isGoing()
+    return this.toGoing(row)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   async remove(userId: string, id: string): Promise<void> {
     if (!(await this.activities.remove(userId, id))) throw this.notFound()
   }
@@ -146,7 +158,7 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private weights(userId: string): Promise<Weights> {
+  private weights(userId: string): Promise<Weighed[]> {
     return this.readings.list(userId, ['weight'])
   }
 
@@ -159,7 +171,7 @@ export class ActivityService extends Service {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private toLine(row: DoneRow, weights: Weights): ActivityLine {
+  private toLine(row: DoneRow, weights: Weighed[]): ActivityLine {
     const { id, kind, date, startedAt, finishedAt, seconds, distanceM, climbM, outline: drawing, bySlope } = row
     const kg = weightOn(weights, date)
     return {

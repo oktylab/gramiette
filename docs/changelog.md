@@ -2,15 +2,19 @@
 
 ## 2.0.0
 
-A new design and a new icon. It installs over the old app, and your diary, your foods and the ways you recorded stay.
+Portion is called **Gramiette** from now on, with a new icon and a new design. It installs over the old app, and your diary,
+your foods and the ways you recorded stay.
 
 **The look**
 
 - One card on Today says how the day stands: a ring with a room for protein, carbs and fat, which fill as you eat, and the
   calories in the middle. It has the same height on every day.
+- The same ring shows your average day under Progress and every day of the calendar.
 - One colour runs through the app, yellow like the icon at first. Under Appearance you swipe to another one.
 - The bar floats and shows pictures alone. Sheets, calendars, times and numbers are the app's own: a ruler under the finger
   in the place of grids of buttons.
+- Backup and data is one list: back up, how often, restore, then what is yours.
+- A page stands still once it is open. Some moved a moment later.
 - The first questions come one at a time, with a usual answer to start from.
 
 **Food**
@@ -23,6 +27,10 @@ A new design and a new icon. It installs over the old app, and your diary, your 
 **Activity**
 
 - One tap records a walk, a run or a ride. Which of them it was, the app tells from your speed.
+- On the other pages, a line above the bar says what is recorded in this moment: walking, standing still, estimating or no
+  signal.
+- A tap on a map in the list of downloaded maps shows it on the map.
+- A recording you do not want is discarded with one tap once it is paused, and Undo brings it back.
 - The gym, push-ups, rounds, lengths and the treadmill are gone, and so is their page. What you recorded of them is not
   shown any more, but stays in your backups.
 

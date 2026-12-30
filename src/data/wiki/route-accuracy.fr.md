@@ -30,7 +30,7 @@ C’étaient des montres avec leurs propres réglages. Personne n’a testé ton
 
 ## La montée
 
-Les satellites connaissent moins bien la hauteur que la position. Une marche à plat peut donc ressembler à une suite de petites bosses. Portion ne compte une montée que si elle dépasse le bruit : 2 mètres avec un capteur de pression, 6 mètres sans. Ces limites sont notre propre choix. Sans capteur, les petites bosses échappent, et la montée est plutôt trop faible.
+Les satellites connaissent moins bien la hauteur que la position. Une marche à plat peut donc ressembler à une suite de petites bosses. Gramiette ne compte une montée que si elle dépasse le bruit : 2 mètres avec un capteur de pression, 6 mètres sans. Ces limites sont notre propre choix. Sans capteur, les petites bosses échappent, et la montée est plutôt trop faible.
 
 La météo change aussi la pression de l’air. Sur une longue journée, cela peut ajouter ou retirer quelques mètres.
 
@@ -38,9 +38,9 @@ La météo change aussi la pression de l’air. Sur une longue journée, cela pe
 
 Un tour de piste, un bateau près d’un haut mur ou une marche de quelques centaines de mètres : là, l’erreur est grande à côté du chemin. Dans un tunnel ou à l’intérieur, il n’y a aucune position. Prends alors le tapis de course.
 
-## Dans Portion
+## Dans Gramiette
 
-Portion lit lui-même les satellites, une fois par seconde, et ne demande ta position à aucune autre entreprise. Un point que le téléphone dit incertain à plus de 30 mètres est écarté, comme un saut que personne ne pourrait faire. La ligne est lissée, et les petits pas ne comptent qu’une fois arrivés à 8 mètres. Ainsi, un téléphone posé sur une table ne marche pas.
+Gramiette lit lui-même les satellites, une fois par seconde, et ne demande ta position à aucune autre entreprise. Un point que le téléphone dit incertain à plus de 30 mètres est écarté, comme un saut que personne ne pourrait faire. La ligne est lissée, et les petits pas ne comptent qu’une fois arrivés à 8 mètres. Ainsi, un téléphone posé sur une table ne marche pas.
 
 Nous avons choisi ces limites avec des parcours inventés à travers une ville, dont la vraie longueur est connue. Lue telle quelle, une marche sortait 8 à 44 % trop longue. Avec les limites, elle était juste à environ 3 % près. Cet essai est le nôtre, sur ordinateur, et n’est pas une étude.
 

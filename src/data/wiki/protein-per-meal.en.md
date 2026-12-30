@@ -50,7 +50,7 @@ In a month-long trial of daytime fasting, lifting did not harm muscle or strengt
 
 People with a small appetite, after illness or stomach surgery, often need more and smaller meals. Follow the plan your care team gave you.
 
-## In Portion
+## In Gramiette
 
 The app follows your total for the day. Progress also shows how many of your meals had enough, on an average day. If you ask how to split it, it suggests a portion of about 0.4 g per kg over three to five meals. It never says a meal had too much protein, and it never sends an alarm after training.
 

@@ -1,5 +1,6 @@
 'use client'
 import { type ReactElement, useState } from 'react'
+import { DayPlate } from '@/components/food'
 import { Card, ErrorBox, IconButton, Skeleton } from '@/components/ui'
 import { useHistory } from '@/features/progress/data/useHistory'
 import type { Span } from '@/features/progress/range/range'
@@ -7,7 +8,7 @@ import { useReadyEnergy } from '@/features/progress/data/useReadyEnergy'
 import { wholeDays } from '@/features/progress/data/wholeDays'
 import { useApp } from '@/page/app/useApp'
 import { AveragesSheet } from './AveragesSheet'
-import { MacroAverages } from './MacroAverages'
+import { averageDay } from './averageDay'
 
 // Not there while no whole day of the range has food.
 export function AveragesCard({ days }: { days: Span }): ReactElement | null {
@@ -27,7 +28,7 @@ export function AveragesCard({ days }: { days: Span }): ReactElement | null {
   const more = <IconButton icon="chart" label={t('progress.overTime')} onClick={() => setOpen(true)} />
   return (
     <Card title={title} action={more}>
-      <MacroAverages days={whole} />
+      <DayPlate {...averageDay(whole)} isOver />
       {isOpen && <AveragesSheet history={history} onClose={() => setOpen(false)} />}
     </Card>
   )

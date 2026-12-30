@@ -54,7 +54,7 @@ Elles concernent l’apport à long terme. Un jour élevé n’est pas dangereux
 
 Grossesse, maladie digestive ou rénale, chirurgie de l’obésité, traitement au long cours : un journal ne suffit pas, parles-en à un médecin. Même chose en cas de grande fatigue, d’essoufflement ou de fourmillements dans les mains ou les pieds.
 
-## Dans Portion
+## Dans Gramiette
 
 - Seules les journées terminées comptent. L’application en attend 7, 14, 28 ou 90 selon le nutriment. Personne ne l’a mesuré pour le sélénium, l’iode, le cuivre, le manganèse, la biotine et l’acide pantothénique : leur nombre de jours est notre hypothèse.
 - « Objectif atteint » s’affiche dès que les aliments connus y arrivent, même s’il manque des données.

@@ -52,7 +52,7 @@ Le pain, le fromage, les olives, la charcuterie, les cubes de bouillon, les sauc
 
 Si tu transpires beaucoup, tu perds du sodium. Les recommandations américaines acceptent un apport plus élevé pour les personnes très actives [@dga2026]. Pour une heure de musculation, un repas normal suffit.
 
-## Dans Portion
+## Dans Gramiette
 
 - Le plafond est de 2000 mg par défaut, ou 2300 mg avec le tableau États-Unis et Canada. Tu peux le changer.
 - L’application additionne ce que disent les étiquettes et les aliments. Le sel ajouté à la main ne compte que si tu le notes : le chiffre est un minimum.

@@ -46,7 +46,7 @@ La limite européenne est de 600 µg par jour pour un adulte [@efsa2025ul]. La n
 
 En cas de maladie de la thyroïde, demande à ton médecin avant tout produit iodé. Une femme enceinte devrait lui parler d’un complément de grossesse qui en contient.
 
-## Dans Portion
+## Dans Gramiette
 
 - L’application montre l’iode des aliments qui l’indiquent. Ils sont peu nombreux.
 - Elle ne dit jamais que l’iode est « bas », car le sel ajouté à la maison n’est presque jamais noté.

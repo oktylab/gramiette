@@ -54,7 +54,7 @@ Iron tablets can poison a small child. Keep them out of reach. People with haemo
 
 Red meat, liver (not in pregnancy), sardines, mussels, lentils, chickpeas, white beans, wholemeal bread. Liver is so rich in vitamin A that Europe advises having it once a month at most [@efsa2024vita].
 
-## In Portion
+## In Gramiette
 
 - Your target depends on sex, age and pregnancy. For women it drops at 51, the usual age of menopause in the tables. If your periods stopped earlier or later, set your own target.
 - It waits for 7 finished days before judging iron.

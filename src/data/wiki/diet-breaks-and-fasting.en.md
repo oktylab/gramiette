@@ -50,7 +50,7 @@ A refeed also brings water back. Expect the scale to jump for some days: see [wa
 
 If you eat only at night for some weeks, for any reason, keep the same weekly food target and take care of water: see [daytime fasting](wiki:daytime-fasting).
 
-## In Portion
+## In Gramiette
 
 Any day can be marked as a fast, and it counts as zero food, not as a forgotten day. The target is judged over the week, so you can eat less on some days and more on others.
 

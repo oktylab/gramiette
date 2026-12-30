@@ -48,7 +48,7 @@ If your waist grows as fast as your weight for a month, the surplus is too large
 
 If you carry a lot of fat, start by losing some or by recomposition: you already have the energy on board. If you gain nothing after four weeks of careful logging, eat 100 to 150 kcal more. Losing weight without trying needs a doctor, not a surplus.
 
-## In Portion
+## In Gramiette
 
 You choose easy, normal or fast: 0.1, 0.15 or 0.25 % a week. The app adds the energy held in the new tissue and about 200 kcal per kg for building it, a value taken from a tested model [@hall2011]. For recomposition it sets a very small deficit, 0.1 % a week.
 

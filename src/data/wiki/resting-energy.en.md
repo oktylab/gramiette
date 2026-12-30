@@ -41,7 +41,7 @@ Even the best formula misses one person in five or more by over 10 %. For a rest
 
 A formula also cannot see illness. Thyroid problems, some medicines and long severe dieting can move the real number. Ask a doctor if you suspect this.
 
-## In Portion
+## In Gramiette
 
 On automatic, the app uses the first of these that it can:
 

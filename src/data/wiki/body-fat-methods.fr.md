@@ -52,7 +52,7 @@ Le ruban a aussi son erreur. Les valeurs publiées vont de 0,7 à 15 cm, surtout
 
 Grossesse, maladie qui fait gonfler le ventre, opération récente de l’abdomen. Si te mesurer t’angoisse, ce n’est pas nécessaire : l’application fonctionne avec le poids et les repas seuls.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application prend le meilleur chiffre disponible : une valeur mesurée, puis la méthode au ruban (cou et taille), puis la taille et le tour de taille, puis l’IMC. Elle indique toujours lequel, et avec quelle incertitude.
 

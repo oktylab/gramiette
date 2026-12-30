@@ -55,7 +55,7 @@ On peut construire du muscle avec des végétaux. Mange un peu plus de protéine
 
 Femmes enceintes ou allaitantes, enfants, personnes âgées et personnes avec une maladie digestive : fais vérifier ton plan par un professionnel. Un enfant végane sans B12 est en danger.
 
-## Dans Portion
+## Dans Gramiette
 
 - L’application n’a pas de réglage pour ta façon de manger : ses objectifs sont ceux d’une alimentation mixte.
 - Tu peux fixer ton propre objectif de zinc ou de fer, par exemple celui de ton diététicien.

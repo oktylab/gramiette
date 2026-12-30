@@ -35,7 +35,7 @@ final class PhotoTaker {
 
             @Override
             public void onError(@NonNull ImageCaptureException e) {
-                Log.w("Portion", "the photo was not taken", e);
+                Log.w("Gramiette", "the photo was not taken", e);
                 onFailed.run();
             }
         });

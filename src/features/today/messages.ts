@@ -17,6 +17,7 @@ export const today = {
 
   'today.left': ['{unit} left', '{unit} restantes'],
   'today.over': ['{unit} over', '{unit} en plus'],
+  'today.under': ['{unit} under', '{unit} en moins'],
   'today.eaten': ['{unit} eaten', '{unit} mangées'],
   'today.onTarget': ['On target', 'Dans la cible'],
   'today.of': ['of {goal}', 'sur {goal}'],

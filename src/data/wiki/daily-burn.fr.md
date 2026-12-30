@@ -63,6 +63,6 @@ Pour l’énergie, les appareils grand public se trompaient de -21 à +15 % en m
 
 Les sportifs d’endurance en gros volume, la grossesse et l’allaitement. Allaiter coûte environ 400 kcal de plus par jour les six premiers mois, puis 380 [@healthcanada2023].
 
-## Dans Portion
+## Dans Gramiette
 
 L’application multiplie ta [dépense au repos](wiki:resting-energy) par ton niveau, et ajoute 0,02 au niveau pour chaque entraînement de la semaine. Cela fait environ 35 kcal par jour pour une séance par semaine, une fois retiré ce que le corps économise ailleurs. Dans Mon profil, tu peux régler le niveau à la main, de 1,10 à 2,50. Il remplace alors ta journée et tes entraînements. Après quatre semaines d’[activités](wiki:activity-energy) enregistrées, elles prennent la place des entraînements que tu as tapés. Les calories de la montre ne sont jamais ajoutées à ton objectif. Quand tu corriges une donnée dans Mon profil, ton objectif suit tout de suite, sauf si tu l’as tapé toi-même. Ce n’est qu’un début : ton journal et ton poids [montrent vite ta vraie dépense](wiki:how-burn-is-estimated).

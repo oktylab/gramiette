@@ -59,7 +59,7 @@ In a trial, 40 women with overweight, all breastfeeding, ate about 500 kcal less
 
 Wait until feeding is well established and your doctor agrees. If your milk drops or you feel exhausted, eat more.
 
-## In Portion
+## In Gramiette
 
 - In pregnancy, the app plans no deficit. It adds the energy of your trimester.
 - References, limits, caffeine (200 mg) and the [water](wiki:water) goal change with your stage.

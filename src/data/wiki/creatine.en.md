@@ -53,7 +53,7 @@ Hair loss is a common fear. A 12-week trial in 38 men found no effect on hair or
 - Pregnancy and breastfeeding: not enough is known.
 - Under 18: only with a parent and a doctor or dietitian.
 
-## In Portion
+## In Gramiette
 
 The app does not know when you start or stop creatine. Expect the scale to move by about 1 kg over the next four weeks. If a check-in then wants to change your calories, you can keep them as they are.
 

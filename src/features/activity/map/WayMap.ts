@@ -2,12 +2,14 @@ import { Map as Canvas, type PaddingOptions, setWorkerUrl } from 'maplibre-gl'
 import { MAP_ZOOM } from '@/config/map'
 import { reducedMotion } from '@/page/app/look/LessMotion'
 import { offlineMaps } from '@/page/map/offline/OfflineMaps'
+import { shownArea } from '@/page/map/offline/shownArea'
 import { COPYING } from '@/page/gestures/pages/pageCopy'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import { type AreaMark, AreaMarks } from './area/AreaMarks'
 import { zoomAt } from './area/areaZoom'
 import { noteError } from './area/noteError'
 import { onMapsChange } from './area/onMapsChange'
+import { showArea } from './area/showArea'
 import { isChanged, setLens } from './fine/tuneMap'
 import { Tuning } from './fine/Tuning'
 import { drawFiner } from '@/features/activity/map/style/groundSharpness'
@@ -19,11 +21,10 @@ import { leanOf, type MapNews, type MapView, pointOf } from './mapView'
 import { firstLook } from './firstLook'
 import { Cover } from './over/Cover'
 import { WayDrawing } from './way/WayDrawing'
-import { boundsOf } from './way/wayLines'
+import { showWay } from './way/showWay'
 
 const MOVE_MS = 700
 const PANEL_MS = 380
-const EDGE = 44
 // The map goes to its place again when one of these changed.
 const KEEPS = ['track', 'at', 'is3d'] as const
 // It is drawn in another way when one of these changed.
@@ -31,8 +32,9 @@ const LOOKS = ['theme', 'is3d', 'hasNames', 'hasHouses'] as const
 // The map follows the dot once it is this many px away: moving for each step would keep it busy all the way.
 const FOLLOWS_PX = 28
 
-// What a finger did to the map: nothing, turned or leaned it over, or moved it away from the dot.
-type Hand = 'off' | 'turned' | 'away'
+// What a finger did to the map: nothing, turned or leaned it over, or moved it away from the dot. Or it was sent to a
+// place that somebody asked to see.
+type Hand = 'off' | 'turned' | 'away' | 'sent'
 
 type Touched = { originalEvent?: Event }
 
@@ -109,6 +111,7 @@ export class WayMap {
   // On the next screen.
   goOn(view: MapView, news: MapNews): void {
     this.news = news
+    this.isPlaced &&= !shownArea.now()
     news.moved(this.hand !== 'off')
     news.marked(this.marks)
     this.show(view)
@@ -118,6 +121,7 @@ export class WayMap {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Between two screens nobody asks where the phone is.
   rest(): void {
+    shownArea.show(null)
     this.listen(false)
   }
 
@@ -125,6 +129,7 @@ export class WayMap {
   readonly comeBack = (): void => {
     const { place } = whereabouts.now()
     const zoom = this.canvas.getZoom()
+    shownArea.show(null)
     this.setHand('off')
     const near = place ? zoomAt(place) : MAP_ZOOM.here
     this.place(MOVE_MS, place && !offlineMaps.has(place) ? near : Math.max(near, zoom))
@@ -151,7 +156,7 @@ export class WayMap {
   private readonly follow = (): void => {
     const { place } = whereabouts.now()
     this.drawing.notice()
-    if (!place || this.canvas.isMoving()) return
+    if (!place || this.hand === 'sent' || this.canvas.isMoving()) return
     const { x, y } = this.canvas.project(pointOf(place))
     const middle = this.canvas.project(this.canvas.getCenter())
     const isAway = Math.hypot(x - middle.x, y - middle.y) > FOLLOWS_PX
@@ -208,27 +213,28 @@ export class WayMap {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // The whole way while nothing goes on, and the dot while it does. How a finger turned it stays.
+  // The place that was asked for, the dot while something goes on, or else the whole way. How a finger turned it stays.
   private place(ms: number, near?: number): void {
-    const { track, isLive, covered } = this.view
     const duration = reducedMotion() || !this.isPlaced ? 0 : ms
-    const padding: PaddingOptions = { ...covered, left: 0 }
-    const isFree = this.hand === 'off'
-    if (isLive) {
-      const { place } = whereabouts.now()
-      if (!place || this.hand === 'away' || this.isHeld) return
-      const zoom = near ?? (this.isPlaced ? this.canvas.getZoom() : zoomAt(place))
+    const padding: PaddingOptions = { ...this.view.covered, left: 0 }
+    const asked = shownArea.now()
+    if (asked && !this.isPlaced) this.setHand('sent')
+    if (asked && this.hand === 'sent') {
       this.isPlaced = true
-      const turned = isFree && { pitch: leanOf(this.view), bearing: 0 }
-      this.canvas.easeTo({ center: pointOf(place), zoom, padding, duration, ...turned })
-      return
-    }
-    const bounds = track && boundsOf(track)
-    if (!bounds || !isFree) return
+      showArea(this.canvas, asked, padding, duration)
+    } else if (this.view.isLive) this.placeHere(padding, duration, near)
+    else if (this.hand === 'off' && showWay(this.canvas, this.view, padding, duration)) this.isPlaced = true
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private placeHere(padding: PaddingOptions, duration: number, near?: number): void {
+    const { place } = whereabouts.now()
+    if (!place || this.hand === 'away' || this.isHeld) return
+    const zoom = near ?? (this.isPlaced ? this.canvas.getZoom() : zoomAt(place))
     this.isPlaced = true
-    this.canvas.setPadding(padding)
-    const north = { pitch: leanOf(this.view), bearing: 0 }
-    this.canvas.fitBounds(bounds, { ...north, padding: EDGE, maxZoom: MAP_ZOOM.closest, duration })
+    const turned = this.hand === 'off' && { pitch: leanOf(this.view), bearing: 0 }
+    this.canvas.easeTo({ center: pointOf(place), zoom, padding, duration, ...turned })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -58,6 +58,6 @@ If someone has taken it, call the emergency services now, even if they feel well
 
 Stop any supplement and see a doctor quickly if you get yellow eyes or skin, dark urine, strong itching, chest pain or a racing heart.
 
-## In Portion
+## In Gramiette
 
-Portion is a diary of food and does not log supplements. For what is worth buying, see [supplements that work](wiki:supplements-that-work).
+Gramiette counts what you eat and drink, and does not log supplements. For what is worth buying, see [supplements that work](wiki:supplements-that-work).

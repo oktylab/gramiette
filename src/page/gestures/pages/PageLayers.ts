@@ -172,14 +172,18 @@ class PageLayers {
   private arrive(page: HTMLElement, { path, from, kind }: Arrival): void {
     this.clearLast(page)
     if (this.landing?.path === path) return this.land(page, this.landing, from)
-    if (isRoot(path) && kind !== 'load') {
-      // A tab opens where it was left, and from another tab it is simply there.
-      window.scrollTo(0, snapshots.get(path)?.y ?? 0)
-      if (from && isRoot(from)) return
-    }
+    if (kind !== 'load') this.scrollToStart(path, kind)
+    if (kind !== 'load' && isRoot(path) && from && isRoot(from)) return
     const motion = reducedMotion() ? 'fade' : motionOf(from, path, kind)
     if (motion === 'push' && from) this.slide(page, 'vpush', this.addKept('under drift', from), PUSH_MS)
     else page.classList.add(motion === 'pop' ? 'vpop' : 'vfade')
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // A tab opens where it was left, and a new page at its top. From the first frame on: the router says so only later.
+  private scrollToStart(path: string, kind: Arrival['kind']): void {
+    if (isRoot(path) || kind !== 'pop') window.scrollTo(0, (isRoot(path) && snapshots.get(path)?.y) || 0)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

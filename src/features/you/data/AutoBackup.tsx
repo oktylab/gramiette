@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { Item } from '@/components/settings/Item'
-import { Row, Section, SelectRow } from '@/components/ui'
+import { Row, SelectRow } from '@/components/ui'
 import { useSave } from '@/page/api/useSave'
 import { useApp } from '@/page/app/useApp'
 import {
@@ -29,7 +29,7 @@ export function AutoBackup(): ReactElement | null {
   }
 
   return (
-    <Section>
+    <>
       <Item id="auto">
         <SelectRow
           title={t('you.auto')}
@@ -66,6 +66,6 @@ export function AutoBackup(): ReactElement | null {
           </Item>
         </>
       )}
-    </Section>
+    </>
   )
 }

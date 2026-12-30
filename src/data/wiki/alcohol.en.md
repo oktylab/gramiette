@@ -49,7 +49,7 @@ Alcohol also breaks up sleep, which matters for recovery.
 - Count it. Memory is generous.
 - If you find it hard to stop, talk to a doctor. If you drink heavily every day, do not stop suddenly alone: withdrawal can be dangerous.
 
-## In Portion
+## In Gramiette
 
 - Alcohol is logged like a food. Its calories count in your day, at 7 kcal per gram [@eu1169].
 - The app shows grams per week, with no target and no "good" level.

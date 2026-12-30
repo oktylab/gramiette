@@ -48,7 +48,7 @@ Si ton tour de taille grandit aussi vite que ton poids pendant un mois, le surpl
 
 Si tu as beaucoup de graisse, commence par en perdre ou par une recomposition : l’énergie est déjà en réserve. Si tu ne prends rien après quatre semaines de journal soigneux, mange 100 à 150 kcal de plus. Maigrir sans le vouloir demande un médecin, pas un surplus.
 
-## Dans Portion
+## Dans Gramiette
 
 Tu choisis doux, normal ou rapide : 0,1, 0,15 ou 0,25 % par semaine. L’application ajoute l’énergie contenue dans le nouveau tissu et environ 200 kcal par kg pour le construire, une valeur tirée d’un modèle éprouvé [@hall2011]. Pour une recomposition, elle fixe un tout petit déficit, 0,1 % par semaine.
 

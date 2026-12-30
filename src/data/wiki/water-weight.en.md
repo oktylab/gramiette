@@ -51,7 +51,7 @@ Weekly and daily weighing gave the same weight loss in trials [@madigan2015]. Da
 
 Fast gain with swollen legs or short breath is not diet water. Get help the same day.
 
-## In Portion
+## In Gramiette
 
 The app shows your readings as dots and a line through them, without the daily swings. That line uses the scale only, never your food log. Behind it, the app keeps water and tissue apart to work out your burn. It expects some water to leave when you cut calories: about 0.8 g for each kcal you cut, so 400 g for 500 kcal, within a week or two. That figure is our own estimate, not a measured one. Early weight loss in studies points to about twice as much [@heymsfield2012]. We use half, because it is worse to expect water that never leaves.
 

@@ -1,5 +1,6 @@
 export const youData = {
   'you.data': ['Backup and data', 'Sauvegarde'],
+  'you.data.yours': ['Your data', 'Tes données'],
   'you.health': ['Health Connect', 'Health Connect'],
   'you.health.write': ['Send my food', 'Envoyer mes repas'],
   'you.health.read': ['Read weight, body fat', 'Lire poids et graisse'],
@@ -22,7 +23,6 @@ export const youData = {
   'you.auto.folder_gone.error': ['Not found', 'Introuvable'],
   'you.auto.full.error': ['No space left', "Plus d'espace"],
   'you.auto.failed.error': ['The last backup failed', 'La dernière sauvegarde a échoué'],
-  'you.backup.last': ['Last backup', 'Dernière sauvegarde'],
   'you.backup.never': ['Never', 'Jamais'],
   'you.backup.done': ['Backed up', 'Sauvegardé'],
   'you.backup.now': ['Back up now', 'Sauvegarder'],

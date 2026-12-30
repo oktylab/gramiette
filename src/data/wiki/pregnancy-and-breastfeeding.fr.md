@@ -59,7 +59,7 @@ Dans un essai, 40 femmes en surpoids qui allaitaient ont mangé environ 500 kcal
 
 Attends que l’allaitement soit bien installé et que ton médecin soit d’accord. Si le lait diminue ou si tu es épuisée, mange plus.
 
-## Dans Portion
+## Dans Gramiette
 
 - Pendant la grossesse, l’application ne prévoit aucun déficit. Elle ajoute l’énergie du trimestre.
 - Références, limites, caféine (200 mg) et objectif d’[eau](wiki:water) changent avec la période.

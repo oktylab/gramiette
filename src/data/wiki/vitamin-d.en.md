@@ -52,7 +52,7 @@ The upper limit is 100 µg (4000 IU) a day for adults, food and supplements toge
 
 Ask a doctor first if you have kidney stones, kidney disease, sarcoidosis or high calcium. Never add drops, a multivitamin and an "immunity" product without adding up the doses.
 
-## In Portion
+## In Gramiette
 
 - The app shows the vitamin D of your food, against 15 µg. What you take is not in it.
 - It never says you are "low", because it cannot see the sun on your skin.

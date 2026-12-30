@@ -214,115 +214,15 @@
   background: var(--field);
   color: var(--on-field);
 }
-.ov {
-  container-type: inline-size;
-}
 .ov-b {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 18px clamp(12px, 6cqi, 20px);
+  display: block;
   width: 100%;
   border-radius: 20px;
   text-align: start;
 }
-.plate {
-  position: relative;
-  flex: none;
-  width: clamp(136px, 56cqi, 200px);
-  aspect-ratio: 1;
-}
-.plate > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-.arc {
-  fill: none;
-  stroke: var(--c, color-mix(in oklab, var(--label-3) 62%, var(--rim)));
-  stroke-linecap: round;
-  transition:
-    stroke-dasharray var(--slow) var(--ease),
-    stroke-dashoffset var(--slow) var(--ease);
-}
-/* what may still go in: the same colour, asleep */
-.arc.room {
-  stroke: color-mix(in oklab, var(--c, var(--rim)) 26%, var(--rim));
-}
-/* where the target was, once there is more than that */
-.arc.cut {
-  stroke: var(--field);
-  stroke-linecap: butt;
-}
-.plate-in {
-  position: absolute;
-  inset: 14%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-.ov-n {
-  display: grid;
-  font-size: min(2.625rem, 13cqi);
-  font-weight: 760;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
-}
-/* words instead of a number */
-.ov-n.said {
-  font-size: min(1.5rem, 7.6cqi);
-  line-height: 1.15;
-  text-wrap: balance;
-}
-.ov-n small {
-  /* large text stays inside the ring */
-  font-size: min(0.9375rem, 5cqi);
-  font-weight: 550;
-  letter-spacing: -0.005em;
-  line-height: 1.3;
-}
 .ov-day {
+  color: var(--on-field-2);
   font-size: 0.875rem;
-}
-.ov-day,
-.ov-n small {
-  color: var(--on-field-2);
-}
-.ov-macros {
-  display: grid;
-  flex: 1 1 6rem;
-  gap: 16px;
-  min-width: 0;
-}
-.ov-macros > span {
-  display: grid;
-  min-width: 0;
-}
-.ov-l {
-  font-size: 1rem;
-  font-weight: 650;
-}
-.ov-l.protein {
-  color: var(--protein-ink);
-}
-.ov-l.carbohydrate {
-  color: var(--carbs-ink);
-}
-.ov-l.fat {
-  color: var(--fat-ink);
-}
-.ov-v {
-  color: var(--on-field-2);
-  font-size: 0.9375rem;
-  white-space: nowrap;
-}
-.ov-v b {
-  color: var(--on-field);
-  font-weight: 700;
 }
 
 .meals {

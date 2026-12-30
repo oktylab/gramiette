@@ -75,7 +75,7 @@ Ces tableaux valent pour des personnes en bonne santé. Une maladie rénale ou d
 
 L’agence française a aussi ses valeurs. Nous n’avons pas pu les vérifier, elles ne sont donc pas utilisées ici.
 
-## Dans Portion
+## Dans Gramiette
 
 - L’Europe est le réglage de départ. Tu peux passer à États-Unis et Canada : tout le tableau change, jamais une seule ligne.
 - L’âge, le sexe, la grossesse et l’allaitement choisissent la ligne.

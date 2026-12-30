@@ -50,7 +50,7 @@ Chez l’adulte en bonne santé, une alimentation riche en protéines n’abîme
 
 Ce n’est plus vrai en cas de maladie rénale. Si tu en as une, ou si tu n’as qu’un rein, c’est à ton médecin de fixer le chiffre.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application choisit un taux selon ton objectif et tes jours d’entraînement, puis le multiplie par ta masse maigre. Elle ne descend jamais sous 0,8 g par kg de poids de référence, ou 1,2 à partir de 65 ans. Tu peux fixer ton propre taux, ou compter par kg de poids.
 

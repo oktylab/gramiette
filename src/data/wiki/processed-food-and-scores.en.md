@@ -59,7 +59,7 @@ Large reviews link high intakes to 32 of 45 health problems, but most of that ev
 - Watch drinks, biscuits, crisps and ready meals first. They bring most of the easy calories.
 - Keep the convenient things that help you: canned chickpeas, frozen vegetables, whey.
 
-## In Portion
+## In Gramiette
 
 - Both marks are shown as Open Food Facts gives them, with "estimated" or "older version" when that is the case.
 - They never change your targets, your calories or any judgement.

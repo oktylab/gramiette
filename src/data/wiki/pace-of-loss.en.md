@@ -46,7 +46,7 @@ You are pregnant, breastfeeding, under 18, underweight, or have had an eating di
 
 If you take a GLP-1 drug, 20 to 40 % of the loss is lean mass in most trials [@dubin2024]. Protein and lifting come first. Under 1,200 kcal for women or 1,800 for men, vitamins and minerals are likely to run short [@mozaffarian2025].
 
-## In Portion
+## In Gramiette
 
 Under your pace stand three things: the kilos a week, the day to be there, and the calories a day. Change one and the other two follow. Easy, normal and fast fill them in with 0.25, 0.5 or 0.75 % of your weight a week. All of it is worked out with [the energy in your kilo](wiki:energy-balance).
 

@@ -54,7 +54,7 @@ Si la nourriture ou le poids te fait peur, ou si tu caches que tu manges très p
 
 Avec des réserves de graisse et un déficit modéré, le gras stocké couvre une bonne partie du manque. La fatigue a alors souvent d’autres causes : sommeil, stress ou manque de fer.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application peut afficher une note discrète quand trois choses sont réunies : tu es mince, ton apport noté est bas pour ton entraînement depuis deux semaines, et ton journal est presque complet. Le seuil est plus bas pour les hommes que pour les femmes ; c’est un choix, car les preuves sont minces.
 

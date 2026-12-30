@@ -43,7 +43,7 @@ Le chiffre est donc donné avec une marge. Une marge large veut dire « pas enco
 - **Une nouveauté**, comme la créatine ou un nouveau programme, peut retenir de l’eau pendant des semaines : voir [le poids de l’eau](wiki:water-weight).
 - **Une grossesse, une maladie qui retient l’eau ou un nouveau médicament** faussent le raisonnement.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application part d’une formule, avec environ 18 % de doute : 13 % pour la formule, et autant parce qu’il manque un peu à la plupart des journaux (ce second chiffre est notre propre estimation). Tant qu’il n’y a pas 7 jours notés et 4 pesées, elle parle de première estimation. Chaque jour, elle compare ce que tu as mangé à ce que disent la balance et le mètre ruban, et ne déplace la dépense que dans la mesure où les données le permettent. Elle suit cinq choses à la fois : le tissu, la dépense, l’eau rapide, l’eau lente et ton tour de taille.
 

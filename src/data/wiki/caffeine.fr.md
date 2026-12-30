@@ -53,7 +53,7 @@ Pour situer : une tasse de café filtre contient environ 90 mg, un expresso ou u
 
 Tu en bois beaucoup ? Diminue sur une ou deux semaines pour éviter les maux de tête.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application additionne la caféine de tes aliments et de tes boissons. La limite à laquelle elle la compare te correspond, y compris pendant la grossesse et avant 18 ans.
 

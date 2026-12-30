@@ -58,6 +58,6 @@ Si quelqu’un en a pris, appelle les urgences tout de suite, même s’il se se
 
 Arrête tout complément et consulte vite si la peau ou les yeux jaunissent, si les urines foncent, ou en cas de fortes démangeaisons, de douleur à la poitrine ou de cœur qui s’emballe.
 
-## Dans Portion
+## Dans Gramiette
 
-Portion est un journal de ce que tu manges, et ne note pas les compléments. Pour ce qui vaut l’achat, vois [les compléments qui marchent](wiki:supplements-that-work).
+Gramiette compte ce que tu manges et bois, et ne note pas les compléments. Pour ce qui vaut l’achat, vois [les compléments qui marchent](wiki:supplements-that-work).

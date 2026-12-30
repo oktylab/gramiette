@@ -47,7 +47,7 @@ Non. Dans une revue, le suivi détaillé comme le suivi simplifié allaient de p
 
 Si compter t’angoisse, te culpabilise ou mène à des crises, arrête et parles-en à un proche ou à un médecin. C’est aussi vrai si tu as eu un trouble alimentaire.
 
-## Dans Portion
+## Dans Gramiette
 
 Une journée terminée compte entièrement. Un jour marqué comme jeûné compte pour zéro. Une journée inachevée est traitée comme une journée ordinaire avec beaucoup de doute, jamais comme zéro. Si tu ne marques rien et qu’une journée contient moins de 70 % de ce que tu manges d’habitude, l’application la compte quand même, avec plus de doute, et te demande si c’était tout. Tu peux changer ces 70 %, ou désactiver la question, dans les réglages.
 

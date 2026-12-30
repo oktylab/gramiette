@@ -1,4 +1,4 @@
-interface Weighed {
+export interface Weighed {
   date: string
   value: number
 }

@@ -413,6 +413,15 @@
 .act-aside {
   color: var(--label-2);
 }
+/* an end nobody wants to keep: where the speed was, and far from the thumb */
+.act-discard {
+  min-height: 44px;
+  margin-inline-end: -12px;
+  padding-inline: 12px;
+  border-radius: 22px;
+  color: var(--red-t);
+  font-weight: 600;
+}
 .act-open {
   display: flex;
   align-items: center;
@@ -433,45 +442,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-}
-/* solid while metres and time grow, and only its ground while they stand */
-.act-sees {
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--soft);
-  color: var(--label);
-  font-size: 1.375rem;
-  transition:
-    background var(--med),
-    color var(--med);
-}
-.act-motion:is([data-motion='walk'], [data-motion='run'], [data-motion='cycle']) > .act-sees {
-  background: var(--label);
-  color: var(--bg-el);
-}
-/* it looks for somebody */
-.act-sees.looks::after {
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--label);
-  border-radius: 50%;
-  animation: act-looks 1.7s ease-out infinite;
-  content: '';
-}
-@keyframes act-looks {
-  from {
-    opacity: 0.7;
-    scale: 1;
-  }
-  to {
-    opacity: 0;
-    scale: 1.6;
-  }
 }
 /* the last minutes: a full bar counted, a hollow one is not sure yet, a dot stood still */
 .act-strip {

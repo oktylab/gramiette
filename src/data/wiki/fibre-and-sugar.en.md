@@ -49,7 +49,7 @@ Sugar is not uniquely fattening. When people ate less of it freely, they lost 0.
 - Irritable bowel: go very slowly, and note which foods hurt.
 - Fibre supplements can block medicines. Ask your pharmacist how far apart to take them.
 
-## In Portion
+## In Gramiette
 
 The fibre goal is 14 g per 1000 kcal, at least 25 g and at most 45 g. The upper stop is a choice for comfort, not a danger line.
 

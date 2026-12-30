@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { activities } from '@/contracts/activities'
+import { activities, type GoingActivity } from '@/contracts/activities'
 import { ask, invalidate } from '@/page/api/ask'
 import { type Recorded, recorder } from '@/page/recording/Recorder'
 import { lostClock } from '@/rules/activity/lostClock'
-import type { Going } from './useGoing'
 
 // The notice of the phone can pause too, and the phone can end the app. What the recorder says then counts.
-export function useRecorderClock({ item }: Going, { id: recordedId, clock }: Recorded): void {
+export function useRecorderClock(item: GoingActivity, { id: recordedId, clock }: Recorded): void {
   const { id, seconds, goingSince, startedAt } = item
   const isBusy = useRef(false)
   const isKnown = recordedId === id

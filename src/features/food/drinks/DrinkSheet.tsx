@@ -1,7 +1,7 @@
 'use client'
 import { useRouter } from 'next/navigation'
 import { type ReactElement, useEffect, useState } from 'react'
-import { Icon, Sheet } from '@/components/ui'
+import { Sheet } from '@/components/ui'
 import type { DrinkKind } from '@/config/drinks'
 import { whereQuery } from '@/features/food/whereQuery'
 import { useApp } from '@/page/app/useApp'
@@ -32,14 +32,13 @@ export function DrinkSheet({ open, onClose, date }: DrinkSheetProps): ReactEleme
     close()
     router.push(`/scan?${whereQuery({ date, meal: 'drinks' })}`)
   }
-  const back = kind && (
-    <button type="button" className="fdrink-b" aria-label={t('food.back')} onClick={() => setKind(null)}>
-      <Icon name="chevronLeft" />
-      {t(`drinks.kind.${kind.id}`)}
-    </button>
-  )
   return (
-    <Sheet open={open} onClose={close} title={back ?? t('food.drink')}>
+    <Sheet
+      open={open}
+      onClose={close}
+      title={kind ? t(`drinks.kind.${kind.id}`) : t('food.drink')}
+      {...(kind && { onBack: () => setKind(null) })}
+    >
       {kind ? (
         <DrinkForm key={kind.id} kind={kind} date={date} onClose={close} />
       ) : (

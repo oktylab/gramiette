@@ -75,7 +75,7 @@ These tables are for healthy people. Kidney disease, digestive disease, some med
 
 The French agency has its own values too. We could not check them, so they are not used here.
 
-## In Portion
+## In Gramiette
 
 - Europe is the default. You can switch to US and Canada, and the whole table changes, never one line.
 - Your age, sex, pregnancy and breastfeeding choose the row.

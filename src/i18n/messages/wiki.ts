@@ -15,5 +15,5 @@ export const wiki = {
   'wiki.group.micros': ['Vitamins, minerals, water', 'Vitamines, minéraux, eau'],
   'wiki.group.supplements': ['Supplements', 'Compléments'],
   'wiki.group.body': ['Body and measuring', 'Corps et mesures'],
-  'wiki.group.app': ['Using Portion', 'Utiliser Portion'],
+  'wiki.group.app': ['Using Gramiette', 'Utiliser Gramiette'],
 } as const

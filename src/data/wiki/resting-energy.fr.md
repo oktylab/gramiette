@@ -41,7 +41,7 @@ Même la meilleure se trompe de plus de 10 % pour au moins une personne sur cinq
 
 Une formule ne voit pas non plus la maladie. Un problème de thyroïde, certains médicaments ou un long régime sévère peuvent changer le vrai chiffre. Si tu as un doute, parles-en à un médecin.
 
-## Dans Portion
+## Dans Gramiette
 
 En automatique, l’application prend la première méthode possible :
 

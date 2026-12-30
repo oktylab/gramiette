@@ -1,4 +1,5 @@
 import type { MapOptions } from 'maplibre-gl'
+import { shownArea } from '@/page/map/offline/shownArea'
 import { whereabouts } from '@/page/recording/Whereabouts'
 import { zoomAt } from './area/areaZoom'
 import { mapStyle } from '@/features/activity/map/style/mapStyle'
@@ -7,7 +8,7 @@ import { leanOf, type MapView, pointOf } from './mapView'
 
 // How a new map begins: where somebody is, or far away until there is a way to show.
 export function firstLook(view: MapView): Omit<MapOptions, 'container'> {
-  const start = view.isLive ? whereabouts.now().place : null
+  const start = shownArea.now() ?? (view.isLive ? whereabouts.now().place : null)
   return {
     style: mapStyle(view),
     center: start ? pointOf(start) : [0, 25],

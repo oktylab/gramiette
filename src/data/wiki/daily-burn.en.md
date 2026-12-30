@@ -63,6 +63,6 @@ Consumer devices were off by -21 to +15 % on average for energy [@doherty2024], 
 
 Endurance athletes in heavy training, pregnancy and breastfeeding. Breastfeeding costs about 400 kcal a day extra in the first six months, and 380 after [@healthcanada2023].
 
-## In Portion
+## In Gramiette
 
 The app multiplies your [resting energy](wiki:resting-energy) by your level, and adds 0.02 to the level for each training in your week. That is about 35 kcal a day per weekly session, after what the body saves elsewhere. In About me you can set the level by hand, from 1.10 to 2.50. It then replaces both your day and your trainings. Once you have recorded [activities](wiki:activity-energy) for four weeks, they take the place of the trainings you typed. Watch calories are never added to your target. When you correct a fact in About me, your target follows at once, unless you typed it yourself. This is only the start: your log and your weight soon [show your real burn](wiki:how-burn-is-estimated).

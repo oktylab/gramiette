@@ -113,7 +113,7 @@ final class HealthDay {
             /* trans fat, unsaturated fat */ null, null,
             /* vitamins A, B12, B6, C, D, E, K */ null, null, null, null, null, null, null,
             /* zinc */ null,
-            "Portion",
+            "Gramiette",
             MealType.MEAL_TYPE_UNKNOWN
         );
     }

@@ -21,7 +21,7 @@ export function DayCards({ ids, date, onOpen }: DayCardsProps): ReactElement {
   const { day, goals, error } = shown
   const targets = goals?.current
   const cards: Record<TodayCard, ReactNode> = {
-    overview: <DayOverview shown={shown} onOpen={onOpen} />,
+    overview: <DayOverview date={date} shown={shown} onOpen={onOpen} />,
     facts: (
       <DayFacts date={date} onOpen={onOpen}>
         <Drinks date={date} drinks={day?.drinks} goal={targets?.water} onOpen={onOpen} />

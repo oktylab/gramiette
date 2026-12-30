@@ -7,11 +7,11 @@ describe('titleFor', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it.each([
-    ['Vitamin C', 'Vitamin C · Portion'],
-    ['\n  Vitamin C\n    in food ', 'Vitamin C in food · Portion'],
-    ['   ', 'Portion'],
-    [undefined, 'Portion'],
-    ['Portion', 'Portion'],
+    ['Vitamin C', 'Vitamin C · Gramiette'],
+    ['\n  Vitamin C\n    in food ', 'Vitamin C in food · Gramiette'],
+    ['   ', 'Gramiette'],
+    [undefined, 'Gramiette'],
+    ['Gramiette', 'Gramiette'],
   ])('the document under the heading %j is called %s', (heading, title) => {
     expect(titleFor(heading)).toBe(title)
   })

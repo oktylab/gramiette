@@ -46,7 +46,7 @@ Tu es enceinte, tu allaites, tu as moins de 18 ans, tu es en sous-poids ou tu as
 
 Sous GLP-1, 20 à 40 % de la perte est de la masse maigre dans la plupart des essais [@dubin2024]. Protéines et musculation passent en premier. Sous 1 200 kcal pour les femmes ou 1 800 pour les hommes, les vitamines et minéraux risquent de manquer [@mozaffarian2025].
 
-## Dans Portion
+## Dans Gramiette
 
 Sous ton rythme, il y a trois choses : les kilos par semaine, le jour d’arrivée et les calories par jour. Change l’une et les deux autres suivent. Doux, normal et rapide les remplissent avec 0,25, 0,5 ou 0,75 % de ton poids par semaine. Le tout est calculé avec [l’énergie de ton kilo](wiki:energy-balance).
 

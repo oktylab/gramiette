@@ -55,7 +55,7 @@ You can build muscle on plants. Eat a little more protein, and mix pulses, grain
 
 Pregnant and breastfeeding women, children, older adults and people with digestive disease need a professional to check the plan. A child on a vegan diet without B12 is in danger.
 
-## In Portion
+## In Gramiette
 
 - The app has no setting for how you eat, so its targets are those of a mixed diet.
 - You can set your own target for zinc or iron, for example one from your dietitian.

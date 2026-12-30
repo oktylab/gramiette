@@ -53,7 +53,7 @@ Rough guide: a cup of filter coffee has about 90 mg, an espresso or a 250 ml ene
 
 Used to a lot? Go down over a week or two to avoid headaches.
 
-## In Portion
+## In Gramiette
 
 The app adds up the caffeine of your food and drinks. The limit it is held against fits you, including in pregnancy and under 18.
 

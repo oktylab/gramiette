@@ -30,7 +30,7 @@ Those were watches with their own tuning. Nobody has tested your phone in your s
 
 ## Climbing
 
-Satellites know height worse than place, so a flat walk can look like many small hills. Portion counts a climb only when it is larger than the noise: 2 metres with an air pressure sensor and 6 metres without one. These limits are our own choice. Without the sensor small hills are missed, so the climb is on the low side.
+Satellites know height worse than place, so a flat walk can look like many small hills. Gramiette counts a climb only when it is larger than the noise: 2 metres with an air pressure sensor and 6 metres without one. These limits are our own choice. Without the sensor small hills are missed, so the climb is on the low side.
 
 Weather changes the air pressure as well. On a long day out, that can add or take away some metres.
 
@@ -38,9 +38,9 @@ Weather changes the air pressure as well. On a long day out, that can add or tak
 
 A lap on a running track, a boat close to a high wall, or a walk of a few hundred metres: there the error is large beside the way itself. In a tunnel or indoors there are no places at all. Use the treadmill there.
 
-## In Portion
+## In Gramiette
 
-Portion reads the satellites itself, once a second, and asks no other company where you are. A place the phone calls unsure by more than 30 metres is dropped, and so is a jump nobody could walk, run or ride. The line is evened out, and small steps count only once they add up to 8 metres. That way a phone on a table does not walk.
+Gramiette reads the satellites itself, once a second, and asks no other company where you are. A place the phone calls unsure by more than 30 metres is dropped, and so is a jump nobody could walk, run or ride. The line is evened out, and small steps count only once they add up to 8 metres. That way a phone on a table does not walk.
 
 We chose these limits with made-up routes through a town, where the true length is known. Read as it comes, a walk came out 8 to 44 % too long. With the limits it was right within about 3 %. That test was ours, on a computer, and is no study.
 

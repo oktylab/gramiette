@@ -7,7 +7,7 @@ import {
   type MapLayerId,
   type PackShape,
 } from '@/config/offlineMap'
-import { metresAcross, type Square, squareAt } from '@/page/map/square'
+import { metresAcross, placeIn, type Square, squareAt } from '@/page/map/square'
 import type { Place } from '@/rules/activity/distance'
 
 // A square of the map that is downloaded at once. `x` and `y` are its corner in the north-west.
@@ -81,6 +81,15 @@ export function isWithinLimits(tiles: number, bytes: number): boolean {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function blocksOf(area: Area): Square[] {
   return rootsOf(area, { root: AREA.zoom, from: AREA.zoom, to: AREA.zoom })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Its edges: west, south, east and north. One that lies over the date line goes on beyond 180.
+export function edgesOf({ x, y, across }: Area): [number, number, number, number] {
+  const from = placeIn({ z: AREA.zoom, x, y }, 0, 0)
+  const to = placeIn({ z: AREA.zoom, x, y }, across, across)
+  return [from.lon, to.lat, to.lon, from.lat]
 }
 
 const packKey = (layer: MapLayerId, { z, x, y }: Square): string => `${layer}-${z}-${x}-${y}`

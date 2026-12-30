@@ -4,8 +4,8 @@ import { Bar } from '@/components/ui'
 import { MACRO_CODES } from '@/domain/macros'
 import type { NutrientCode } from '@/domain/nutrients'
 import { useApp } from '@/page/app/useApp'
-import type { Eaten } from '@/features/today/overview/eaten'
-import { EatenAmount } from '@/features/today/overview/EatenAmount'
+import type { Eaten } from '@/components/food/plate/eaten'
+import { EatenAmount } from '@/components/food/plate/EatenAmount'
 
 interface DetailRowProps {
   code: NutrientCode

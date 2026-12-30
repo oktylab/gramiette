@@ -50,7 +50,7 @@ In healthy adults, high-protein diets show no sign of kidney damage [@devries201
 
 This does not hold for kidney disease. If you have it, or only one kidney, your doctor sets the number.
 
-## In Portion
+## In Gramiette
 
 The app picks a rate from your goal and your training days, then multiplies it by your lean mass. It never goes under 0.8 g per kg of reference weight, or 1.2 from 65 on. You can set your own rate, or count per kg of body weight.
 

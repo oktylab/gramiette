@@ -54,7 +54,7 @@ If food or weight frightens you, or you hide how little you eat, please tell som
 
 With plenty of body fat and a moderate deficit, stored fat covers much of the gap. Tiredness then usually has other causes, such as sleep, stress or low iron.
 
-## In Portion
+## In Gramiette
 
 The app may show a soft note when three things are true: you are lean, your logged intake has been low for your training for two weeks, and your log is nearly complete. It uses a lower line for men than for women, by choice, because the evidence is thin.
 

@@ -49,7 +49,7 @@ L’alcool hache aussi le sommeil, qui compte pour la récupération.
 - Note-le. La mémoire est indulgente.
 - Si tu as du mal à t’arrêter, parles-en à un médecin. Si tu bois beaucoup chaque jour, n’arrête pas d’un coup tout seul : le sevrage peut être dangereux.
 
-## Dans Portion
+## Dans Gramiette
 
 - L’alcool se note comme un aliment. Ses calories comptent dans la journée, à 7 kcal par gramme [@eu1169].
 - L’application montre les grammes par semaine, sans objectif ni niveau « bon ».

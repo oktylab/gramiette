@@ -52,7 +52,7 @@ Bread, cheese, olives, processed meat, stock cubes, sauces, crisps and restauran
 
 If you sweat a lot, you lose sodium. The US guidelines accept a higher intake for very active people [@dga2026]. For an hour of lifting, a normal meal is enough.
 
-## In Portion
+## In Gramiette
 
 - The ceiling is 2000 mg by default, or 2300 mg with the US and Canada table. You can change it.
 - The app adds up what labels and foods state. Salt you add by hand counts only if you log it, so the number is a minimum.

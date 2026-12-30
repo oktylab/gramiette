@@ -50,7 +50,7 @@ Regain is common, but it is slow after ordinary programmes: 0.12 to 0.32 kg a ye
 
 Exercise helps: it cut regain by about 2.8 kg in 11 trials [@wang2026]. In a register of successful losers, over 87 % still kept off 10 % of their weight after ten years; those who weighed themselves less often and moved less regained more [@thomasjg2014]. They signed up by choice, so do not read this as your odds.
 
-## In Portion
+## In Gramiette
 
 Your burn falls with your weight (18 kcal per kg) and with how much you cut (24 kcal for each 100 kcal), so the forecast already bends. When you go back to maintenance, the app gives you a little more than the burn it saw during the diet, because part of the drop comes back.
 

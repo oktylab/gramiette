@@ -52,7 +52,7 @@ Bois régulièrement dans la nuit, pas deux litres d’un coup. La caféine prè
 - **Trouble alimentaire présent ou passé, moins de 18 ans, fragilité ou maigreur, maladie rénale** : pas de jeûne sans médecin.
 - Romps le jeûne en cas de malaise, de confusion, ou si tu n’urines plus.
 
-## Dans Portion
+## Dans Gramiette
 
 - Note les repas et boissons de la nuit comme d’habitude. Tes objectifs du jour restent les mêmes.
 - Marque un jour comme jeûné seulement si tu n’as rien mangé du tout. Un jour avec des repas de nuit est un jour normal.

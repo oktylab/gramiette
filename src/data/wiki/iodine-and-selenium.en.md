@@ -46,7 +46,7 @@ The upper limit in Europe is 600 µg a day for adults [@efsa2025ul]. Food and io
 
 If you have a thyroid disease, ask your doctor before any iodine product. Pregnant women should ask about a prenatal supplement that contains it.
 
-## In Portion
+## In Gramiette
 
 - The app shows the iodine of foods that state it. Few do.
 - It never calls iodine "low", because salt added at home is almost never logged.

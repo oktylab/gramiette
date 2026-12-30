@@ -3,7 +3,7 @@ import { Icon, Menu } from '@/components/ui'
 import { addFood } from '@/page/app/add/addFood'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
-import { EatenAmount } from '@/features/today/overview/EatenAmount'
+import { EatenAmount } from '@/components/food/plate/EatenAmount'
 import type { Meal, Open } from '@/features/today/opened'
 
 interface MealHeadProps {

@@ -2,7 +2,7 @@
 
 Copyright (C) 2026 oktylab
 
-Portion is licensed under the **GNU AGPL v3.0 or later** (see [LICENSE](LICENSE)).
+Gramiette is licensed under the **GNU AGPL v3.0 or later** (see [LICENSE](LICENSE)).
 
 ## Food data
 

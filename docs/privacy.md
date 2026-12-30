@@ -19,7 +19,7 @@ who could look at it, the makers of the app included.
   recorded, also with the screen off; then a notice stands on the phone as long as it is. Only a recorded route is kept, and
   the last place of the dot, so that the map opens there. Pause and Finish stop the recording, and leaving the map stops
   the dot. The compass turns the arrow and is not kept. The route is part of your backups and exports.
-  Refuse the permission, and Portion counts the time alone.
+  Refuse the permission, and Gramiette counts the time alone.
 - **A photo** you take or choose for a food or an entry stays in the app, made small, and without the place and time
   the camera wrote into it. It is part of your backups and exports.
 - **Health Connect** stays on your phone, and has two switches, both off. One writes what a day adds up to and the

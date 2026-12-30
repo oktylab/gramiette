@@ -58,6 +58,6 @@ Look for a seal such as Informed Sport or NSF Certified for Sport. Prefer one in
 
 If you take medicine, are pregnant or breastfeeding, are under 18, or have heart, liver or kidney disease, show the label to a doctor or pharmacist before you start.
 
-## In Portion
+## In Gramiette
 
-Portion is a diary of food and does not log supplements. What you take is not in its numbers, so a nutrient can look lower there than it is.
+Gramiette counts what you eat and drink, and does not log supplements. What you take is not in its numbers, so a nutrient can look lower there than it is.

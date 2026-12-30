@@ -43,7 +43,7 @@ So the number comes with a range. A wide range means "not sure yet", and it is t
 - **A new habit** such as creatine or a new training plan can hold water for weeks: see [water weight](wiki:water-weight).
 - **Pregnancy, illness that holds water, or a new medicine** break the logic.
 
-## In Portion
+## In Gramiette
 
 The app starts from a formula, with a doubt of about 18 %: 13 % for the formula, and as much again because most logs miss some food (the second is our own estimate). Until there are 7 logged days and 4 weigh-ins, the app calls the number a first estimate. Each day it compares what you ate with what the scale and the tape say, and moves the burn only as far as the evidence allows. It follows five things at once: tissue, burn, quick water, slow water and your waist.
 

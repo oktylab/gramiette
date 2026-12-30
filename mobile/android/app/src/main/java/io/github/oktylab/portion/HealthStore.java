@@ -32,7 +32,7 @@ import kotlin.jvm.functions.Function1;
 import kotlinx.coroutines.BuildersKt;
 import org.json.JSONObject;
 
-/** What Portion keeps in Health Connect, and the weights it finds there. Every method waits for the answer. */
+/** What the app keeps in Health Connect, and the weights it finds there. Every method waits for the answer. */
 @RequiresApi(Build.VERSION_CODES.P)
 final class HealthStore {
 

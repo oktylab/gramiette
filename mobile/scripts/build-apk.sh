@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the Android app: portion-<version>.apk, in the folder given (default: the current one).
+# Builds the Android app: gramiette-<version>.apk, in the folder given (default: the current one).
 #
 #   npm run apk [-- out-dir]
 #
@@ -12,7 +12,7 @@
 #                      -keyalg RSA -keysize 4096 -validity 10000
 #
 # Android only installs an update signed with the same key, so keep a copy of both files. Without them
-# this builds portion-<version>-debug.apk, which installs next to the real app, for trying out.
+# this builds gramiette-<version>-debug.apk, which installs next to the real app, for trying out.
 set -euo pipefail
 
 MOBILE=$(cd "$(dirname "$0")/.." && pwd)
@@ -29,8 +29,8 @@ if [ "${REBUILD:-0}" = 1 ] || [ ! -f ../.build/app/index.html ] || [ ! -f ../.bu
 fi
 npx cap sync android
 
-if [ -n "${PORTION_SIGNING:-}" ]; then TYPE=release; ID=io.github.oktylab.portion; NAME="portion-$VER.apk"
-else TYPE=debug; ID=io.github.oktylab.portion.debug; NAME="portion-$VER-debug.apk"; echo "PORTION_SIGNING is not set: building the debug app"; fi
+if [ -n "${PORTION_SIGNING:-}" ]; then TYPE=release; ID=io.github.oktylab.portion; NAME="gramiette-$VER.apk"
+else TYPE=debug; ID=io.github.oktylab.portion.debug; NAME="gramiette-$VER-debug.apk"; echo "PORTION_SIGNING is not set: building the debug app"; fi
 (cd android && ./gradlew --no-daemon --console=plain -Dorg.gradle.workers.max=2 "assemble${TYPE^}")
 
 cp "android/app/build/outputs/apk/$TYPE/app-$TYPE.apk" "$OUT/$NAME"

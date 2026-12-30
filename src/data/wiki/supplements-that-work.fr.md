@@ -58,6 +58,6 @@ Cherche un label comme Informed Sport ou NSF Certified for Sport. Préfère un s
 
 Si tu prends un médicament, es enceinte ou allaites, as moins de 18 ans, ou as une maladie du cœur, du foie ou des reins, montre l’étiquette à un médecin ou à un pharmacien avant de commencer.
 
-## Dans Portion
+## Dans Gramiette
 
-Portion est un journal de ce que tu manges, et ne note pas les compléments. Ce que tu prends n’est pas dans ses chiffres : un nutriment peut y paraître plus bas qu’il ne l’est.
+Gramiette compte ce que tu manges et bois, et ne note pas les compléments. Ce que tu prends n’est pas dans ses chiffres : un nutriment peut y paraître plus bas qu’il ne l’est.

@@ -155,7 +155,6 @@ export const progress = {
   'progress.cal.view': ['View', 'Vue'],
   'progress.cal.metric': ['What the bars show', 'Ce que montrent les barres'],
   'progress.cal.nothing': ['Nothing logged', 'Rien de noté'],
-  'progress.cal.of': ['of {goal}', 'sur {goal}'],
   'progress.cal.partial': ['Not everything was logged', "Tout n'a pas été noté"],
   'progress.cal.open': ['Open day', 'Ouvrir la journée'],
   'progress.logged.days': ['{n} days logged', '{n} jours notés'],

@@ -49,7 +49,7 @@ Le sucre ne fait pas grossir plus que le reste à calories égales. Quand on en 
 - Intestin irritable : va très lentement et note les aliments qui font mal.
 - Les fibres en complément peuvent gêner les médicaments. Demande au pharmacien quel délai respecter.
 
-## Dans Portion
+## Dans Gramiette
 
 L’objectif est de 14 g de fibres pour 1000 kcal, avec 25 g au moins et 45 g au plus. Ce plafond est un choix de confort, pas un seuil de danger.
 

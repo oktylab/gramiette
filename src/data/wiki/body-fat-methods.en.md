@@ -52,7 +52,7 @@ The tape has its own error. Published values run from 0.7 to 15 cm, mostly from 
 
 Pregnancy, bloating illness, or recent belly surgery. If measuring your body makes you anxious, you do not need it: the app works from weight and food alone.
 
-## In Portion
+## In Gramiette
 
 The app uses the best figure it has: a measured value, then the neck and waist tape method, then height and waist, then BMI. It always shows which one and how unsure it is.
 

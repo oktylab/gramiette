@@ -4,6 +4,7 @@ import type { MapTheme } from '@/features/activity/map/style/mapStyle'
 import { type Area, areaAround, blocksOf, isInArea } from '@/page/map/offline/area'
 import { shapeOf } from '@/page/map/offline/blockShape'
 import { type OfflineMap, offlineMaps } from '@/page/map/offline/OfflineMaps'
+import { shownArea } from '@/page/map/offline/shownArea'
 import type { Square } from '@/page/map/square'
 
 // From here on a square is large enough to be chosen.
@@ -19,7 +20,7 @@ export interface AreaMark {
   box: HTMLElement
 }
 
-type Drawn = 'kept' | 'begun' | 'next'
+type Drawn = 'shown' | 'kept' | 'begun' | 'next'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -29,7 +30,7 @@ export class AreaMarks {
   private readonly canvas: Canvas
   private readonly told: (marks: AreaMark[]) => void
   private readonly markers = new Map<string, { mark: AreaMark; marker: Marker }>()
-  private readonly unlisten: () => void
+  private readonly unlisten: (() => void)[]
   private drawn = ''
   private isMoving = false
 
@@ -38,7 +39,7 @@ export class AreaMarks {
   constructor(canvas: Canvas, told: (marks: AreaMark[]) => void) {
     this.canvas = canvas
     this.told = told
-    this.unlisten = offlineMaps.subscribe(this.update)
+    this.unlisten = [offlineMaps, shownArea].map(({ subscribe }) => subscribe(this.update))
     canvas.on('move', this.update)
     for (const name of ['movestart', 'moveend'] as const) canvas.on(name, this.lift)
   }
@@ -48,7 +49,7 @@ export class AreaMarks {
   // Into a new style, under the names.
   draw(theme: MapTheme, before: string | undefined): void {
     const ink = MAP_INK[theme]
-    this.canvas.addSource(OURS, { type: 'geojson', data: collectionOf({ kept: [], begun: [], next: [] }) })
+    this.canvas.addSource(OURS, { type: 'geojson', data: collectionOf({ shown: [], kept: [], begun: [], next: [] }) })
     this.canvas.addLayer(
       {
         id: 'area-next',
@@ -67,7 +68,7 @@ export class AreaMarks {
         layout: { 'line-join': 'round' },
         paint: {
           'line-color': ink.words,
-          'line-width': ['match', ['get', 'kind'], 'next', 2, 1.2],
+          'line-width': ['match', ['get', 'kind'], ['next', 'shown'], 2, 1.2],
           // somebody who is close enough to see the houses is in it, and needs no edge
           'line-opacity': ['interpolate', ['linear'], ['zoom'], 11, SEEN, 13, 0],
         },
@@ -81,7 +82,7 @@ export class AreaMarks {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   remove(): void {
-    this.unlisten()
+    for (const stop of this.unlisten) stop()
     this.canvas.off('move', this.update)
     for (const name of ['movestart', 'moveend'] as const) this.canvas.off(name, this.lift)
     for (const { marker } of this.markers.values()) marker.remove()
@@ -152,20 +153,27 @@ export class AreaMarks {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // What is there already is cut out of the others.
   private outline(maps: OfflineMap[], next: Area[]): void {
-    const now = [...maps.map(({ id, isWhole }) => id + String(isWhole)), 'next', ...next.map(({ id }) => id)].join()
+    const asked = shownArea.now()
+    const now = [
+      ...maps.map(({ id, isWhole }) => id + String(isWhole)),
+      'next',
+      ...next.map(({ id }) => id),
+      asked?.id,
+    ].join()
     const source = this.canvas.getSource<GeoJSONSource>(OURS)
     if (now === this.drawn || !source) return
     this.drawn = now
     const taken = new Set<string>()
     const free = (areas: Area[]): Square[] =>
       areas.flatMap(blocksOf).filter(({ x, y }) => !taken.has(`${x}/${y}`) && taken.add(`${x}/${y}`))
+    const shown = free(asked ? [asked] : [])
     const kept = free(maps.filter(({ isWhole }) => isWhole))
     const begun = free(maps.filter(({ isWhole }) => !isWhole))
-    void source.setData(collectionOf({ kept, begun, next: free(next) }))
+    void source.setData(collectionOf({ shown, kept, begun, next: free(next) }))
   }
 }
 
-const SEEN: ExpressionSpecification = ['match', ['get', 'kind'], 'next', 0.9, 'begun', 0.6, 0.4]
+const SEEN: ExpressionSpecification = ['match', ['get', 'kind'], ['next', 'shown'], 0.9, 'begun', 0.6, 0.4]
 const fillOf = (color: string): { 'fill-color': string; 'fill-opacity': number } => ({
   'fill-color': color,
   'fill-opacity': 0.07,

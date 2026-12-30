@@ -104,23 +104,15 @@
   flex: none;
   font-size: 1.375rem;
 }
-.going > span {
+.going > .truncate {
   flex: 1;
 }
-/* it is alive */
-.going-dot {
+/* the picture alone, as large as the other end's */
+.going > .act-sees {
+  --sees: 28px;
   flex: none;
-  width: 10px;
-  height: 10px;
-  margin: 6px;
-  border-radius: 50%;
-  background: currentcolor;
-  animation: going 1.4s ease-in-out infinite alternate;
-}
-@keyframes going {
-  to {
-    opacity: 0.3;
-  }
+  background: none;
+  color: inherit;
 }
 /* typing: it steps aside for the keyboard */
 /* a form ends with its own button, wherever it was opened from */

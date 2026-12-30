@@ -48,7 +48,7 @@ Tes muscles stockent les glucides avec de l’eau. Coupe-les d’un coup et cett
 - Grossesse et allaitement : pas de régime très pauvre en glucides.
 - Entraînement intense de plus d’une heure presque tous les jours : donne la priorité aux glucides sur les lipides.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application fixe d’abord les protéines et les lipides. Les glucides reçoivent toutes les calories qui restent. Il n’y a ni minimum ni alerte, car aucune part ne s’est montrée meilleure pour perdre du gras ou prendre du muscle.
 

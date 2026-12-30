@@ -48,7 +48,7 @@ Drinking far more than thirst during long exercise can dilute blood sodium, whic
 
 People with heart failure, kidney failure or liver disease may have a limit from their doctor. That limit comes first.
 
-## In Portion
+## In Gramiette
 
 - Your goal is for drinks, not total water. It starts at 2.0 litres for men and 1.6 for women, and never goes below that by itself.
 - For larger bodies it uses 30 ml per kg. That part is a common habit, not a proven rule.

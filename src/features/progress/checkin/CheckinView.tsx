@@ -1,5 +1,6 @@
 import { useRouter } from 'next/navigation'
 import type { ReactElement } from 'react'
+import { Skeleton } from '@/components/ui'
 import { energyConfig } from '@/config/settings/energy'
 import type { ReadyEnergy } from '@/contracts/energy'
 import { addDays } from '@/domain/days'
@@ -22,12 +23,14 @@ import { reasons } from './reasons'
 export function CheckinView({ energy }: { energy: ReadyEnergy }): ReactElement {
   const { t, fmt, user } = useApp()
   const { window } = energyConfig(user.settings.energyModel)
-  const { data: history } = useHistory(lastDays(window, addDays(energy.today, -1)))
+  const { data: history, error } = useHistory(lastDays(window, addDays(energy.today, -1)))
   const router = useRouter()
   const actions = checkinActions(t)
   const isLearning = energy.advice.verdict === 'learning' && !energy.break
   // the day of the next one only once this one asks nothing
   const next = decisionOf(energy).isOpen ? null : nextWords(energy, t, fmt, user)
+  // all of it at once: what came later would push down the rest
+  if (!history && !error) return <Skeleton height={320} />
   return (
     <>
       <div className="checkin-why">

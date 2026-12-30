@@ -105,6 +105,8 @@ export const act = {
   'act.pause': ['Pause', 'Pause'],
   'act.resume': ['Resume', 'Reprendre'],
   'act.finish': ['Finish', 'Terminer'],
+  'act.discard': ['Discard', 'Supprimer'],
+  'act.discarded': ['Discarded', 'Supprimée'],
   'act.saved': ['Saved', 'Enregistré'],
   'act.goOn': ['Keep going', 'Continuer'],
   'act.nothing': ['Nothing saved, you did not move', "Rien d'enregistré, tu n'as pas bougé"],

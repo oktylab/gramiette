@@ -50,7 +50,7 @@ La reprise est fréquente, mais lente après un programme ordinaire : 0,12 à 0,
 
 Le sport aide : il réduisait la reprise d’environ 2,8 kg dans 11 essais [@wang2026]. Dans un registre de personnes qui ont réussi, plus de 87 % gardaient encore une perte de 10 % après dix ans ; celles qui se pesaient et bougeaient moins reprenaient davantage [@thomasjg2014]. Elles s’étaient inscrites d’elles-mêmes : n’y lis pas tes propres chances.
 
-## Dans Portion
+## Dans Gramiette
 
 Ta dépense baisse avec ton poids (18 kcal par kg) et avec la taille du déficit (24 kcal pour 100 kcal retirées) : la prévision en tient déjà compte. Au retour à la stabilité, l’application te donne un peu plus que la dépense vue pendant le régime, car une partie de la baisse revient.
 

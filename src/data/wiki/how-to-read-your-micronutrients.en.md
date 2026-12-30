@@ -54,7 +54,7 @@ Upper limits are for long-term intake. A high day is not dangerous for most nutr
 
 If you are pregnant, have a digestive or kidney disease, had weight-loss surgery, or take long-term medicines, a diary is not enough. Talk to a doctor. Do the same if you are very tired, short of breath or have numb hands or feet.
 
-## In Portion
+## In Gramiette
 
 - Only finished days count. The app waits for 7, 14, 28 or 90 of them, depending on the nutrient. Nobody measured this for selenium, iodine, copper, manganese, biotin and pantothenic acid: their day counts are our assumption.
 - "On target" appears as soon as the known foods reach the target, even if some data are missing.

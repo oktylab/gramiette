@@ -9,6 +9,7 @@ import { EraseSheet } from './EraseSheet'
 import { ExportSheet } from './ExportSheet'
 import { HealthSection } from './HealthSection'
 import { MapsRow } from './MapsRow'
+import { RestoreRow } from './RestoreRow'
 
 // There is no other copy of the diary anywhere.
 export function DataPage(): ReactElement {
@@ -16,14 +17,17 @@ export function DataPage(): ReactElement {
   const [sheet, setSheet] = useState<'export' | 'erase' | null>(null)
   return (
     <SettingsPage id="data">
-      <BackupNow />
-      <AutoBackup />
-      <HealthSection />
       <Section>
-        <MapsRow />
+        <BackupNow />
+        <AutoBackup />
+        <RestoreRow />
+      </Section>
+      <HealthSection />
+      <Section title={t('you.data.yours')}>
         <Item id="export">
           <Row title={t('you.export')} chevron onClick={() => setSheet('export')} />
         </Item>
+        <MapsRow />
         <Item id="erase">
           <Row title={t('you.erase')} danger onClick={() => setSheet('erase')} />
         </Item>

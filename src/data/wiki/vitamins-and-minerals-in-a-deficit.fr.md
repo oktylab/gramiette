@@ -53,7 +53,7 @@ Si tu manges très peu pendant des semaines, un produit à environ 100 % des ré
 
 Une perte rapide a son propre danger : les calculs biliaires. Le risque grimpe au-delà de 1,5 kg par semaine [@weinsier1995]. Dans un programme suédois, les calculs menant à l’hôpital étaient 3,4 fois plus fréquents à 500 kcal par jour qu’à 1200 à 1500 kcal [@johansson2014]. Une forte douleur sous les côtes à droite après un repas : consulte. Voir [le rythme de perte](wiki:pace-of-loss).
 
-## Dans Portion
+## Dans Gramiette
 
 - Les objectifs de vitamines et minéraux ne bougent pas en déficit.
 - L’application ne prévoit jamais une perte de plus de 1,5 kg par semaine.

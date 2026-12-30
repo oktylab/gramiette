@@ -1,6 +1,6 @@
 import { KCAL_PER_G, MACRO_CODES } from '@/domain/macros'
 import { sum } from '@/domain/numbers'
-import type { Eaten } from '@/features/today/overview/eaten'
+import type { Eaten } from '@/components/food/plate/eaten'
 
 // Labels round, and fibre counts a little: less than this is not worth a word.
 const TOLERATED = { kcal: 50, share: 0.05 }

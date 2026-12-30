@@ -50,7 +50,7 @@ Dans un essai d’un mois de jeûne en journée, la musculation n’a nui ni au 
 
 Avec un petit appétit, après une maladie ou une opération de l’estomac, il faut souvent des repas plus petits et plus nombreux. Suis le plan de ton équipe soignante.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application suit ton total du jour. Progrès indique aussi combien de tes repas en apportent assez, sur une journée moyenne. Si tu demandes comment le répartir, elle propose une portion d’environ 0,4 g par kg sur trois à cinq repas. Elle ne dit jamais qu’un repas contient trop de protéines, et n’envoie aucune alerte après la séance.
 

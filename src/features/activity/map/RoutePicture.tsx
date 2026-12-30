@@ -20,8 +20,6 @@ import { isPlaceOff } from './here/isPlaceOff'
 import { Looking } from './Looking'
 import { PlaceOff } from './PlaceOff'
 
-const never = (): boolean => false
-
 interface RoutePictureProps {
   room: Room
   track: Pick<Track, 'lat' | 'lon' | 'after'> | null
@@ -42,7 +40,7 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
   const theme = useMapTheme(ink)
   const isWide = useWide()
   const isPlaced = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, hasPlace, () => false)
-  const isOff = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, isLive ? isPlaceOff : never, never)
+  const isOff = useSyncExternalStore(isLive ? whereabouts.subscribe : neverChanges, isPlaceOff, () => false)
   const { covered } = room
   // An object that stays the same while nothing changed, so that the map is not moved for nothing.
   const view = useMemo(
@@ -62,7 +60,7 @@ export function RoutePicture(props: RoutePictureProps): ReactElement {
     [theme, covered, isWide, track, marked, at, unsure, isLive, is3d, hasNames, hasHouses, fine],
   )
   const isKnown = isLive ? isPlaced : !!track
-  const off = isOff && <PlaceOff />
+  const off = isLive && isOff && <PlaceOff />
   // the sea would be the first thing somebody sees
   if (!isKnown) return <>{off || <Looking />}</>
   return (

@@ -48,7 +48,7 @@ Boire bien plus que sa soif pendant un effort long peut diluer le sodium du sang
 
 En cas d’insuffisance cardiaque, rénale ou de maladie du foie, le médecin peut fixer une limite. Elle passe avant tout.
 
-## Dans Portion
+## Dans Gramiette
 
 - L’objectif porte sur les boissons, pas sur l’eau totale. Il part de 2,0 litres pour un homme et 1,6 pour une femme, et ne descend jamais plus bas tout seul.
 - Pour les grands gabarits, il compte 30 ml par kg. Cette partie est un usage courant, pas une règle prouvée.

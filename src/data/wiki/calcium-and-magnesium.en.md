@@ -45,7 +45,7 @@ The best measured effect of supplements is on blood pressure. In 38 trials with 
 
 With kidney disease, take neither without your doctor. Both can also block some antibiotics and thyroid tablets: leave a few hours between them, and ask your pharmacist.
 
-## In Portion
+## In Gramiette
 
 - Calcium and magnesium are judged after 7 finished days.
 - Many labels do not state them, so the app often shows "at least" a value. That is not a shortage.

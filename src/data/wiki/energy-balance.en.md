@@ -44,7 +44,7 @@ Hunger pushes back too. For each kilo lost, appetite rose by about 100 kcal a da
 - Heart, kidney or liver disease that holds water: the scale does not show tissue.
 - One person can differ from the average, so your own numbers matter more than any table.
 
-## In Portion
+## In Gramiette
 
 The app never uses 7,700 kcal per kg. It works out the energy in your kilo from your body fat, and changes it as you get leaner. The forecast follows your plan day by day, with a burn that falls with your weight and with what you eat.
 

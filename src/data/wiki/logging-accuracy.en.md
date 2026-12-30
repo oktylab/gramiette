@@ -47,7 +47,7 @@ No. In a review, both detailed and simple tracking went with weight loss [@raber
 
 If counting makes you anxious, guilty, or leads to binges, stop and talk to someone you trust or a doctor. This also applies if you have had an eating disorder.
 
-## In Portion
+## In Gramiette
 
 A finished day counts fully. A day marked as a fast counts as zero. An unfinished day is treated as an ordinary day with a lot of doubt, never as zero. If you mark nothing and a day holds less than 70 % of what you usually eat, the app still counts it, with more doubt, and asks you whether that was everything. You can change the 70 %, or turn the question off, in the settings.
 

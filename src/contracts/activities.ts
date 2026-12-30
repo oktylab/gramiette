@@ -49,6 +49,15 @@ export type ActivityInput = z.infer<typeof ActivityInput>
 export const ActivityStart = z.object({ date: CalendarDay, at: z.iso.datetime() })
 export type ActivityStart = z.infer<typeof ActivityStart>
 
+const ActivityClock = z.object({ seconds: Seconds.int(), goingSince: z.iso.datetime().nullable() })
+export type ActivityClock = z.infer<typeof ActivityClock>
+
+const ActivityFinish = z.object({ at: z.iso.datetime(), fixes: Fixes })
+export type ActivityFinish = z.infer<typeof ActivityFinish>
+
+const ActivityReopen = z.object({ seconds: Seconds.int(), at: z.iso.datetime() })
+export type ActivityReopen = z.infer<typeof ActivityReopen>
+
 const ActivityId = ById('activity')
 const Going = z.object({ item: GoingActivity })
 
@@ -89,7 +98,7 @@ export const activities = {
     method: 'POST',
     path: '/api/v1/activities/[id]/clock',
     params: ActivityId,
-    body: z.object({ seconds: Seconds.int(), goingSince: z.iso.datetime().nullable() }),
+    body: ActivityClock,
     answer: Going,
     errors: ['invalid_json', 'invalid_input', 'not_found'],
   }),
@@ -98,7 +107,7 @@ export const activities = {
     method: 'POST',
     path: '/api/v1/activities/[id]/finish',
     params: ActivityId,
-    body: z.object({ at: z.iso.datetime(), fixes: Fixes }),
+    body: ActivityFinish,
     answer: z.object({ item: Activity.nullable() }),
     errors: ['invalid_json', 'invalid_input', 'not_found'],
   }),
@@ -107,7 +116,7 @@ export const activities = {
     method: 'POST',
     path: '/api/v1/activities/[id]/reopen',
     params: ActivityId,
-    body: z.object({ seconds: Seconds.int(), at: z.iso.datetime() }),
+    body: ActivityReopen,
     answer: Going,
     errors: ['invalid_json', 'invalid_input', 'not_found', 'activity_going'],
   }),
@@ -128,6 +137,15 @@ export const activities = {
     answer: Done,
     status: 201,
     errors: ['invalid_json', 'invalid_input'],
+  }),
+  /** undo of discarding the one that goes on: it is there again, and its clock stands */
+  putBackGoing: endpoint({
+    method: 'POST',
+    path: '/api/v1/activities/going',
+    body: GoingActivity,
+    answer: Going,
+    status: 201,
+    errors: ['invalid_json', 'invalid_input', 'activity_going'],
   }),
   remove: endpoint({
     method: 'DELETE',

@@ -4,7 +4,7 @@
 
 **Source:** the owner's requests, and `docs/decisions/`.
 
-Portion learns what a body burns and lives entirely on one Android phone: food, body weight, what somebody does, and the
+Gramiette learns what a body burns and lives entirely on one Android phone: food, body weight, what somebody does, and the
 energy model that turns them into targets. There is no server, no account and no sync. The screens are a static site, the
 engine is a Web Worker with a Postgres database (PGlite) in the phone's private storage, and Capacitor makes both an
 app. Food comes first. The ways somebody goes are recorded, without the gym, plans for training, steps or heart rate

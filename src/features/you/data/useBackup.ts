@@ -4,15 +4,13 @@ import { toast } from '@/page/app/toasts'
 import { useApp } from '@/page/app/useApp'
 import { localISO } from '@/page/format/days'
 import { runAutoBackup, useAutoBackup } from '@/page/native/files/autoBackup'
-import { lastBackup, restart, saveBackup } from '@/page/native/files/backup'
-import { isWrongFile, restoreFile } from './restoreFile'
+import { lastBackup, saveBackup } from '@/page/native/files/backup'
 
 interface Backup {
   /** the day of the newest one, by hand or by itself */
   last: string | null
   busy: boolean
   backUp: () => Promise<void>
-  restore: (file: File) => Promise<void>
 }
 
 export function useBackup(): Backup {
@@ -29,21 +27,9 @@ export function useBackup(): Backup {
     setByHand(lastBackup())
   }
 
-  async function restore(file: File): Promise<void> {
-    try {
-      await restoreFile(file)
-    } catch (error) {
-      if (!isWrongFile(error)) throw error
-      return toast(t('you.backup.wrong.error'), { bad: true })
-    }
-    toast(t('you.backup.restored'))
-    restart()
-  }
-
   return {
     last: byItself && (!byHand || byItself > byHand) ? byItself : byHand,
     busy: saving,
     backUp: () => save(backUp),
-    restore: (file) => save(() => restore(file)),
   }
 }

@@ -2,11 +2,11 @@
 
 <img src="src/data/brand/logo/icon-512.png" width="96" alt="">
 
-# Portion
+# Gramiette
 
 **Find out what your body really burns.**
 
-Portion works it out from what you eat and what you weigh, then keeps your plan in step with it.
+Gramiette works it out from what you eat and what you weigh, then keeps your plan in step with it.
 Free and open source, for Android.
 
 **[Download](https://github.com/oktylab/portion/releases/latest)** | [What's new](docs/changelog.md) | [Privacy](docs/privacy.md)
@@ -18,7 +18,7 @@ Free and open source, for Android.
 Calorie targets start from a formula for what you burn at rest. Even a good formula is more than 10 percent off for
 [at least one person in five](src/data/wiki/resting-energy.en.md).
 
-Portion starts with a formula too, then corrects it with your own data. Log your meals and step on the scale. After
+Gramiette starts with a formula too, then corrects it with your own data. Log your meals and step on the scale. After
 7 logged days and 4 weigh-ins, it compares the two and starts to learn your own number. A weekly check-in tells you if
 your calories should change, and you decide.
 
@@ -49,7 +49,7 @@ The wiki cites more than 300 studies, reviews and guidelines. In the app you can
 today's calories and see what it rests on. Some numbers have no study behind them, so we estimated them ourselves.
 [The energy guide](docs/guides/energy.md) lists which.
 
-Portion is not a medical device and gives no medical advice.
+Gramiette is not a medical device and gives no medical advice.
 
 ## Your data
 
@@ -66,7 +66,7 @@ You need Android 8 or newer, with Android System WebView 117 or newer.
 1. Download the APK from the [latest release](https://github.com/oktylab/portion/releases/latest).
 2. Open it on your phone and allow the install when Android asks.
 
-Updates install over the old version and keep everything. Uninstalling deletes your data, so make a backup first.
+Until version 1.1.1 the app was called Portion. Updates install over the old version and keep everything. Uninstalling deletes your data, so make a backup first.
 
 ## Build it yourself
 

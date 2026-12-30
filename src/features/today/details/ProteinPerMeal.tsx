@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import { MACRO_COLOR } from '@/components/food/item/macros'
 import { Bar } from '@/components/ui'
 import { useApp } from '@/page/app/useApp'
-import { EatenAmount } from '@/features/today/overview/EatenAmount'
+import { EatenAmount } from '@/components/food/plate/EatenAmount'
 import type { Meal } from '@/features/today/opened'
 
 // The fullest meal is the measure.

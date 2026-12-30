@@ -45,7 +45,7 @@ L’effet le mieux mesuré des compléments concerne la tension. Dans 38 essais,
 
 En cas de maladie rénale, ne prends ni l’un ni l’autre sans ton médecin. Les deux peuvent aussi bloquer certains antibiotiques et les comprimés pour la thyroïde : laisse quelques heures entre les prises et demande à ton pharmacien.
 
-## Dans Portion
+## Dans Gramiette
 
 - Calcium et magnésium sont jugés après 7 journées terminées.
 - Beaucoup d’étiquettes ne les indiquent pas : l’application affiche souvent « au moins » une valeur. Ce n’est pas un manque.

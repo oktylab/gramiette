@@ -52,7 +52,7 @@ Drink regularly through the night, not two litres at once. Caffeine close to bed
 - **Past or present eating disorder, under 18, frail or underweight, kidney disease**: do not fast without a doctor.
 - Break the fast if you faint, are confused, or stop passing urine.
 
-## In Portion
+## In Gramiette
 
 - Log night meals and drinks as usual. Your targets for the day stay the same.
 - Mark a day as a fast only if you ate nothing at all. A day with night meals is a normal day.

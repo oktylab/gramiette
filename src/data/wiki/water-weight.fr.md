@@ -51,7 +51,7 @@ Dans les essais, se peser chaque jour ou chaque semaine donnait la même perte [
 
 Une prise rapide avec les jambes gonflées ou le souffle court n’est pas l’eau d’un régime. Consulte le jour même.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application montre tes pesées en points et une ligne qui les traverse, sans les variations du jour. Cette ligne ne vient que de la balance, jamais de ton journal. En arrière-plan, l’application sépare l’eau du tissu pour calculer ta dépense. Quand tu réduis les calories, elle s’attend à voir partir un peu d’eau : environ 0,8 g par kcal retirée, soit 400 g pour 500 kcal, en une à deux semaines. Ce chiffre est notre propre estimation, pas une mesure. Les pertes de poids mesurées en début de régime en suggèrent environ le double [@heymsfield2012]. Nous en gardons la moitié, car attendre une eau qui ne part pas trompe davantage.
 

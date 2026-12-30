@@ -51,7 +51,7 @@ Si ni la taille ni les charges n’ont bougé en deux mois, change quelque chose
 - Si tu as beaucoup à perdre, un [rythme de perte](wiki:pace-of-loss) normal améliore la santé plus vite, et la musculation protège quand même le muscle.
 - Si tu es déjà très mince et fatigué, mange à ton maintien.
 
-## Dans Portion
+## Dans Gramiette
 
 Cet objectif vise une perte très lente, environ 0,1 % du poids par semaine, avec le taux de protéines le plus haut. Pour une personne de 80 kg, cela fait 80 g par semaine, trop peu pour se voir d’un jour à l’autre.
 

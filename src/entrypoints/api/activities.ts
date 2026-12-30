@@ -41,6 +41,10 @@ export default routes(activities, {
     return DONE
   },
 
+  putBackGoing: async ({ scope, user, body }) => ({
+    item: await scope.use(ActivityService).putBackGoing(user.id, body),
+  }),
+
   remove: async ({ scope, user, params }) => {
     await scope.use(ActivityService).remove(user.id, params.id)
     return DONE

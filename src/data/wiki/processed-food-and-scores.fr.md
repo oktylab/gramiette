@@ -59,7 +59,7 @@ De grandes revues relient les fortes consommations à 32 problèmes de santé su
 - Surveille d’abord les boissons, biscuits, chips et plats préparés. Ils apportent l’essentiel des calories faciles.
 - Garde les produits pratiques qui t’aident : pois chiches en boîte, légumes surgelés, whey.
 
-## Dans Portion
+## Dans Gramiette
 
 - Les deux repères sont affichés tels que les donne Open Food Facts, avec « estimé » ou « ancienne version » si c’est le cas.
 - Ils ne changent jamais tes objectifs, tes calories ni aucun jugement.

@@ -51,7 +51,7 @@ If the waist and the lifts have not moved in two months, change something. Go a 
 - If you have a lot to lose, a normal [pace of loss](wiki:pace-of-loss) gives faster health gains, and lifting still protects your muscle.
 - If you are already very lean and tired, eat at maintenance.
 
-## In Portion
+## In Gramiette
 
 This goal aims for a very slow loss, about 0.1 % of your weight a week, with the higher protein rate. For an 80 kg person that is 80 g a week, too little to see from day to day.
 

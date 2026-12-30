@@ -52,7 +52,7 @@ La limite est de 100 µg (4000 UI) par jour pour un adulte, aliments et complém
 
 Demande d’abord à un médecin en cas de calculs rénaux, de maladie rénale, de sarcoïdose ou de calcium élevé. Avant de cumuler gouttes, multivitamines et produit « immunité », additionne les doses.
 
-## Dans Portion
+## Dans Gramiette
 
 - L’application montre la vitamine D de tes aliments, face à 15 µg. Celle des compléments n’y est pas.
 - Elle ne dit jamais que tu es « bas » : elle ne voit pas le soleil sur ta peau.

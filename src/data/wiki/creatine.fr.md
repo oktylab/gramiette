@@ -53,7 +53,7 @@ La chute de cheveux est une peur fréquente. Un essai de 12 semaines sur 38 homm
 - Grossesse et allaitement : on n’en sait pas assez.
 - Avant 18 ans : seulement avec un parent et un médecin ou un diététicien.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application ne sait pas quand tu commences ou arrêtes la créatine. Attends-toi à voir la balance bouger d’environ 1 kg sur les quatre semaines suivantes. Si un bilan propose alors de changer tes calories, tu peux les garder telles quelles.
 

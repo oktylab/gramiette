@@ -53,7 +53,7 @@ final class CodeReader implements ImageAnalysis.Analyzer {
                 onCode.accept(code);
             });
         } catch (RuntimeException e) {
-            if (!hasFailed) Log.w("Portion", "a picture the barcode reader could not read", e);
+            if (!hasFailed) Log.w("Gramiette", "a picture the barcode reader could not read", e);
             hasFailed = true;
         }
     }

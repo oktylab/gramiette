@@ -48,7 +48,7 @@ Your muscles store carbohydrate together with water. Cut carbs hard and that wat
 - Pregnancy and breastfeeding: do not go on a very low-carb diet.
 - People who train hard for more than an hour most days: put carbohydrate first, then fat.
 
-## In Portion
+## In Gramiette
 
 The app sets protein and fat first. Carbohydrate gets all the calories left. It has no minimum and no warning, because no share has proved better for fat loss or muscle.
 

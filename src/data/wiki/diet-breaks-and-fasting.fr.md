@@ -50,7 +50,7 @@ Une recharge ramène aussi de l’eau. Attends-toi à voir la balance monter que
 
 Si tu ne manges que la nuit pendant quelques semaines, quelle que soit la raison, garde le même objectif sur la semaine et pense à boire : voir [jeûne de jour](wiki:daytime-fasting).
 
-## Dans Portion
+## Dans Gramiette
 
 Tu peux marquer un jour comme jeûné : il compte pour zéro, pas pour un oubli. L’objectif se juge sur la semaine : tu peux manger moins certains jours et plus d’autres.
 

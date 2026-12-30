@@ -106,10 +106,6 @@
 .banner > .btn {
   background: var(--surface-3);
 }
-/* the one thing to do with a group, under its rows */
-.sect-go {
-  padding: 12px var(--bleed) 0;
-}
 
 /* a row: icon, title, value. Its texts grow with the phone's, but only so far that the longest word still fits beside
    a switch on 320 px */
@@ -184,6 +180,14 @@
   max-width: 55%;
   overflow-wrap: anywhere;
   text-align: end;
+}
+/* the part of a row that opens something, beside a button of its own */
+.lrow-go {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
 }
 .lrow-c {
   flex: none;

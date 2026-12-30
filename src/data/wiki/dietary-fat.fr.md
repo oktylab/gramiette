@@ -46,7 +46,7 @@ Une analyse plus grande est parue en 2025. Sur 11 essais et 888 adultes, la test
 - Calculs biliaires, maladie du pancréas ou mauvaise absorption des graisses : demande d’abord à ton médecin.
 - Cholestérol très élevé, surtout dans la famille : la limite de 10 % peut être trop souple pour toi.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application fixe 0,8 g par kg de poids de référence, et reste entre 20 et 35 % de tes calories. Quand l’objectif est petit, le gras cède en premier, jusqu’à 0,5 g par kg, pour laisser la place aux protéines.
 

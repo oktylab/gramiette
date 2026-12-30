@@ -44,7 +44,7 @@ La faim pousse aussi dans l’autre sens. Pour chaque kilo perdu, l’appétit m
 - Maladies du cœur, des reins ou du foie qui retiennent l’eau : la balance ne montre plus le tissu.
 - Une personne peut s’écarter de la moyenne : tes propres chiffres comptent plus que n’importe quel tableau.
 
-## Dans Portion
+## Dans Gramiette
 
 L’application n’utilise jamais 7 700 kcal par kg. Elle calcule l’énergie de ton kilo d’après ta masse grasse, et la corrige à mesure que tu maigris. La prévision suit ton plan jour après jour, avec une dépense qui baisse avec ton poids et avec ce que tu manges.
 

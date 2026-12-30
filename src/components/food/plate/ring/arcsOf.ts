@@ -1,7 +1,7 @@
 import { MACRO_CODES } from '@/domain/macros'
 import { sum } from '@/domain/numbers'
 import type { MacroTargets } from '@/domain/targets'
-import type { Eaten } from '@/features/today/overview/eaten'
+import type { Eaten } from '@/components/food/plate/eaten'
 import type { Arc } from './arc'
 import { roomsOf } from './roomsOf'
 import { stackOf } from './stackOf'

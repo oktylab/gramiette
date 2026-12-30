@@ -5,7 +5,7 @@ const SHAPES = MARK.map(({ path, strength }) => `<path fill-opacity="${strength}
 // Plain markup and styles, so it is drawn with the page and before any script. The mark and the empty bar have
 // the size and the place they have on Android's launch screen, so the two are one picture.
 export const BOOT_MARKUP =
-  '<div id="boot" role="progressbar" aria-label="Portion">' +
+  '<div id="boot" role="progressbar" aria-label="Gramiette">' +
   `<svg viewBox="12 10 232 232" fill="currentColor" aria-hidden="true">${SHAPES}</svg>` +
   '<div class="track"><i id="boot-bar"></i></div></div>'
 

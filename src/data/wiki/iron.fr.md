@@ -54,7 +54,7 @@ Des comprimés de fer peuvent empoisonner un petit enfant. Garde-les hors de por
 
 Viande rouge, foie (pas pendant la grossesse), sardines, moules, lentilles, pois chiches, haricots blancs, pain complet. Le foie est si riche en vitamine A que l’Europe conseille d’en manger une fois par mois au plus [@efsa2024vita].
 
-## Dans Portion
+## Dans Gramiette
 
 - Ton objectif dépend du sexe, de l’âge et de la grossesse. Chez la femme, il baisse à 51 ans, l’âge habituel de la ménopause dans les tables. Si tes règles se sont arrêtées plus tôt ou plus tard, fixe ton propre objectif.
 - Elle attend 7 journées terminées avant de juger le fer.

@@ -53,7 +53,7 @@ If you eat very little for weeks, a product with about 100 % of the references i
 
 Fast loss has its own danger: gallstones. The risk climbs steeply above 1.5 kg a week [@weinsier1995]. In a Swedish programme, stones needing hospital care were 3.4 times as frequent at 500 kcal a day as at 1200 to 1500 kcal [@johansson2014]. Strong pain under the right ribs after meals needs a doctor. See [pace of loss](wiki:pace-of-loss).
 
-## In Portion
+## In Gramiette
 
 - Targets for vitamins and minerals stay the same in a deficit.
 - The app never plans a loss faster than 1.5 kg a week.

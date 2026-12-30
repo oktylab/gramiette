@@ -46,7 +46,7 @@ A larger analysis came out in 2025. Over 11 trials and 888 adults, low-fat and h
 - Gallstones, pancreas disease or trouble absorbing fat: ask your doctor first.
 - Very high blood cholesterol, especially in the family: the 10 % limit may be too loose for you.
 
-## In Portion
+## In Gramiette
 
 The app sets 0.8 g per kg of reference weight and keeps it between 20 and 35 % of your calories. On a small target, fat gives way first, down to 0.5 g per kg, so that protein fits.
 
