@@ -1,0 +1,21 @@
+'use client'
+
+import { useQueryClient } from '@tanstack/react-query'
+import { useEffect } from 'react'
+import { startPhoneJobs } from '@/frontend/services/phone/phoneJobs'
+import { phoneScale } from '@/frontend/services/phone/PhoneScale'
+import { QUERY_OUTDATES } from '@/frontend/config/query/queryOutdates'
+import { queryRefresh } from '@/frontend/services/query/queryRefresh'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface ShellPhoneJobsProps {}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function ShellPhoneJobs(_props: ShellPhoneJobsProps): null {
+  const client = useQueryClient()
+  useEffect(() => startPhoneJobs(), [])
+  useEffect(() => phoneScale.subscribe(() => void queryRefresh(client, QUERY_OUTDATES.readings)), [client])
+  return null
+}

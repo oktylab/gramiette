@@ -1,0 +1,11 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const FOOD_SEARCH = {
+  lists: ['foods', 'products', 'mine'],
+  listIcons: { foods: 'carrot', products: 'barcode', mine: 'person' },
+  switches: ['protein', 'complete', 'safe'],
+  noFilters: { complete: false, safe: false, protein: false, mine: false, category: null },
+  fewestLettersHere: 2,
+  fewestLettersOnline: 3,
+  stoppedMs: 600,
+} as const

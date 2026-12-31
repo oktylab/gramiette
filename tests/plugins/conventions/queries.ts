@@ -1,0 +1,227 @@
+import ts from 'typescript'
+import { lineOf, list, nodesOf, parse } from './tree'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const guide = 'docs/guides/frontend.md'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const rules = [
+  'Keys: a key begins with the contract and the endpoint its question asks',
+  'Once: no two questions have the same key',
+  'Tables: only the tables of src/frontend/queries write a key',
+  'Outdates: what a change makes old is the beginning of a key',
+  'Own state: a part that asks with its own state gives it through useDeferredValue, or all of it turns grey',
+  'Whole: a part adds to an entry of a table and replaces nothing of it',
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const TABLE = 'src/frontend/queries/foodQueries.ts'
+
+const OUTDATES = 'src/frontend/config/query/queryOutdates.ts'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const entry = (key: string): string =>
+  `get: () => queryOptions({ queryKey: [${key}], queryFn: () => ask(foods.get, {}) }),\n`
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const table = (...entries: string[]): string => `export const foodQueries = {\n${entries.join('')}}\n`
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const GREY = `export function useDay(): string {
+  const [day] = useState('today')
+  const span = { from: day }
+  return useSuspenseQuery(foodQueries.get(span)).data
+}
+`
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  { [TABLE]: table(entry("'foods', 'list'")) },
+  { [TABLE]: table(entry("'foods', 'get'"), entry("'foods', 'get'").replace('get:', 'own:')) },
+  { 'src/frontend/hooks/foods/useFood.ts': "client.invalidateQueries({ queryKey: ['foods'] })\n" },
+  { [TABLE]: table(entry("'foods', 'get'")), [OUTDATES]: "export const QUERY_OUTDATES = { foods: [['food']] }\n" },
+  { 'src/frontend/hooks/foods/useDay.ts': GREY },
+  {
+    [TABLE.replace('Queries', 'Mutations')]: 'export const foodMutations = { save: () => mutationOptions({ meta }) }\n',
+    'src/frontend/hooks/foods/useFood.ts': 'useMutation({ ...foodMutations.save(), meta: { isQuiet: true } })\n',
+  },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function problems(root: string): string[] {
+  const given = list(root, 'src/frontend/queries/*.ts').flatMap((file) => entriesIn(root, file))
+  const keys = list(root, 'src/frontend/queries/*Queries.ts').flatMap((file) => keysIn(root, file))
+  return [
+    ...keys.flatMap(({ place, contract, words }) =>
+      contract && !words.join('.').startsWith(contract) ? [`${place}: asks ${contract}: begin its key with that`] : [],
+    ),
+    ...keys
+      .filter(({ text }, i) => keys.findIndex((other) => other.text === text) < i)
+      .map(({ place, text }) => `${place}: ${text} is the key of another question too`),
+    ...outdates(
+      root,
+      keys.map(({ words }) => words),
+    ),
+    ...list(root, 'src/{app,frontend}/**/*.{ts,tsx}').flatMap((file) => [
+      ...byHand(root, file),
+      ...ownState(root, file),
+      ...replaced(root, file, new Map(given)),
+    ]),
+  ]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface Key {
+  place: string
+  text: string
+  words: string[]
+  contract: string | undefined
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const wordsOf = (array: ts.ArrayLiteralExpression): string[] =>
+  array.elements.flatMap((element) => (ts.isStringLiteral(element) ? [element.text] : []))
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function keysIn(root: string, file: string): Key[] {
+  const source = parse(root, file)
+  return nodesOf(source).flatMap((node) => {
+    const array = keyOf(node)
+    if (!array) return []
+    const contract = /\bask\((\w+\.\w+)/.exec(node.parent.getText())?.[1]
+    return [{ place: `${file}:${lineOf(source, node)}`, text: array.getText(), words: wordsOf(array), contract }]
+  })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function keyOf(node: ts.Node): ts.ArrayLiteralExpression | null {
+  if (!ts.isPropertyAssignment(node) || node.name.getText() !== 'queryKey') return null
+  return ts.isArrayLiteralExpression(node.initializer) ? node.initializer : null
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function outdates(root: string, keys: string[][]): string[] {
+  return list(root, 'src/frontend/config/query/queryOutdates.ts').flatMap((file) =>
+    nodesOf(parse(root, file))
+      .filter(ts.isArrayLiteralExpression)
+      .filter(({ elements }) => elements.length > 0 && elements.every(ts.isStringLiteral))
+      .filter((old) => !keys.some((key) => wordsOf(old).every((word, i) => key[i] === word)))
+      .map((old) => `${file}: no key begins with ${old.getText()}`),
+  )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function byHand(root: string, file: string): string[] {
+  if (/^src\/frontend\/queries\//.test(file)) return []
+  const source = parse(root, file)
+  return nodesOf(source)
+    .filter((node) => keyOf(node) !== null)
+    .map(
+      (node) => `${file}:${lineOf(source, node)}: writes a key: take the queryKey of a table of src/frontend/queries`,
+    )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function entriesIn(root: string, file: string): [entry: string, names: string[]][] {
+  const table = file.replace(/^.*\/(\w+)\.ts$/, '$1')
+  return nodesOf(parse(root, file)).flatMap((node): [string, string[]][] => {
+    if (!ts.isCallExpression(node) || !/^\w*[oO]ptions$/.test(node.expression.getText())) return []
+    const [options] = node.arguments
+    const entry = ts.findAncestor(node, ts.isPropertyAssignment)
+    if (!entry || !options || !ts.isObjectLiteralExpression(options)) return []
+    return [[`${table}.${entry.name.getText()}`, setIn(options)]]
+  })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function replaced(root: string, file: string, given: Map<string, string[]>): string[] {
+  if (/^src\/frontend\/queries\//.test(file)) return []
+  const source = parse(root, file)
+  return nodesOf(source)
+    .filter(ts.isObjectLiteralExpression)
+    .flatMap((options) => {
+      const spread = options.properties.find(ts.isSpreadAssignment)?.expression
+      const entry = spread && ts.isCallExpression(spread) ? spread.expression.getText() : ''
+      const twice = setIn(options).filter((name) => given.get(entry)?.includes(name))
+      return twice.map((name) => `${file}:${lineOf(source, options)}: replaces ${name} of ${entry}: change it there`)
+    })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const setIn = ({ properties }: ts.ObjectLiteralExpression): string[] =>
+  properties.flatMap(({ name }) => (name ? [name.getText()] : []))
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function ownState(root: string, file: string): string[] {
+  const source = parse(root, file)
+  const own = ownNames(source)
+  return nodesOf(source)
+    .filter(ts.isCallExpression)
+    .filter(({ expression }) => /^useSuspense\w*Quer(y|ies)$/.test(expression.getText()))
+    .flatMap((call) => {
+      const [name] = readIn(call).filter((one) => own.has(one))
+      if (name === undefined) return []
+      return [`${file}:${lineOf(source, call)}: asks with its own ${name}: give useDeferredValue(${name})`]
+    })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function ownNames(source: ts.SourceFile): Set<string> {
+  const values = nodesOf(source).filter(ts.isVariableDeclaration)
+  const own = new Set(values.filter(isState).flatMap(({ name }) => namesOf(name).slice(0, 1)))
+  for (let known = -1; known < own.size;) {
+    known = own.size
+    for (const { name, initializer } of values)
+      if (initializer && !ts.isArrowFunction(initializer) && readIn(initializer).some((one) => own.has(one)))
+        namesOf(name).forEach((one) => own.add(one))
+  }
+  return own
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const isState = ({ initializer }: ts.VariableDeclaration): boolean =>
+  initializer !== undefined && /^useState\b/.test(initializer.getText())
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const namesOf = (name: ts.BindingName): string[] =>
+  nodesOf(name).flatMap((node) =>
+    ts.isIdentifier(node) && !(ts.isBindingElement(node.parent) && node.parent.propertyName === node)
+      ? [node.text]
+      : [],
+  )
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function readIn(top: ts.Node): string[] {
+  if (ts.isCallExpression(top) && top.expression.getText() === 'useDeferredValue') return []
+  if (ts.isFunctionLike(top) && !ts.isArrowFunction(top)) return []
+  if (ts.isPropertyAccessExpression(top)) return readIn(top.expression)
+  if (ts.isPropertyAssignment(top)) return readIn(top.initializer)
+  if (ts.isIdentifier(top)) return [top.text]
+  const found: string[] = []
+  ts.forEachChild(top, (node) => {
+    found.push(...readIn(node))
+  })
+  return found
+}

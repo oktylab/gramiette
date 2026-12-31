@@ -1,0 +1,9 @@
+import { barcodes } from '@/shared/schemas/foods/barcodes'
+import { routes } from '@/backend/entrypoints/api/http/routeGroup'
+import { BarcodeService } from '@/backend/services/foods/BarcodeService'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export default routes(barcodes, {
+  get: ({ scope, user, params, query }) => scope.use(BarcodeService).get(user.id, params.code, query.format),
+})

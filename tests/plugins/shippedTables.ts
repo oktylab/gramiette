@@ -1,9 +1,11 @@
 import { gzipSync } from 'node:zlib'
-import { linesOf } from '@/clients/shipped/bundle'
-import type { FoodTableId } from '@/config/foodSources'
-import type { NormalizedFood } from '@/domain/food'
+import { linesOf } from '../../tooling/foods/readers/shippedText'
+import type { FoodTableId } from '@/shared/enums/foodSources'
+import type { NormalizedFood } from '@/backend/schemas/foods/normalizedFood'
 import { network } from './stubs/network'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export type ShippedTables = Partial<Record<FoodTableId, [version: string, NormalizedFood[]]>>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

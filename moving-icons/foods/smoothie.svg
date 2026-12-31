@@ -1,0 +1,1837 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="food smoothie">
+<style>
+.smoothie { --loop: 3.2s; --time: calc(var(--loop) * var(--food-tempo)) }
+.smoothie-base { fill: var(--food-purple-6) }
+.smoothie-all { animation: smoothie-all-translate var(--time) linear, smoothie-all-rotate var(--time) linear }
+.smoothie-container-mask { fill: var(--food-blue-1) }
+.smoothie-shade { stop-color: var(--food-orange-6) }
+.smoothie-shade-2 { stop-color: var(--food-orange-2) }
+.smoothie-shade-3 { stop-color: var(--food-orange-1) }
+.smoothie-tea { fill: url(#smoothie-light); animation: smoothie-tea-shape var(--time) linear }
+.smoothie-shade-4 { stop-color: var(--food-orange-23) }
+.smoothie-shade-5 { stop-color: var(--food-orange-13) }
+.smoothie-tea-2 { fill: url(#smoothie-light-2); animation: smoothie-tea-shape-2 var(--time) linear }
+.smoothie-all-2 { animation: smoothie-all-translate-2 var(--time) linear, smoothie-all-rotate-2 var(--time) linear }
+.smoothie-tea-shown-2 { animation: smoothie-tea-shown var(--time) linear }
+.smoothie-tea-3 { fill: var(--food-orange-23) }
+.smoothie-tea-4 { fill: none; stroke: var(--food-blue-8); stroke-width: 0 }
+.smoothie-tea-5 { animation: smoothie-tea-translate var(--time) linear, smoothie-tea-scale var(--time) linear }
+.smoothie-tea-shown-4 { animation: smoothie-tea-shown-3 var(--time) linear }
+.smoothie-tea-6 { fill: url(#smoothie-light-3); animation: smoothie-tea-shape-3 var(--time) linear }
+.smoothie-tea-7 { fill: url(#smoothie-light-4); animation: smoothie-tea-shape-4 var(--time) linear }
+.smoothie-all-3 { translate: 512px 670px }
+.smoothie-tea-shown-6 { animation: smoothie-tea-shown-5 var(--time) linear }
+.smoothie-cap { fill: var(--food-green-20) }
+.smoothie-sorbet { fill: var(--food-purple-6); animation: smoothie-sorbet-shape var(--time) linear }
+.smoothie-sorbet-2 { animation: smoothie-sorbet-translate var(--time) linear, smoothie-sorbet-rotate var(--time) linear }
+.smoothie-all-4 { animation: smoothie-all-translate-3 var(--time) linear, smoothie-all-rotate-3 var(--time) linear }
+.smoothie-tea-mask { fill: url(#smoothie-light-5); animation: smoothie-tea-mask-shape var(--time) linear }
+.smoothie-sorbet-shown-2 { animation: smoothie-sorbet-shown var(--time) linear }
+.smoothie-sorbet-3 { fill: var(--food-purple-6); animation: smoothie-sorbet-shape-2 var(--time) linear }
+.smoothie-sorbet-4 { animation: smoothie-sorbet-translate-2 var(--time) linear }
+.smoothie-sorbet-shown-4 { animation: smoothie-sorbet-shown-3 var(--time) linear }
+.smoothie-cap-2 { fill: var(--food-green-7) }
+.smoothie-sorbet-5 { fill: var(--food-purple-2) }
+.smoothie-sorbet-6 { fill: var(--food-purple-6); animation: smoothie-sorbet-shape-3 var(--time) linear }
+.smoothie-sorbet-7 { fill: var(--food-purple-7) }
+.smoothie-sorbet-8 { animation: smoothie-sorbet-translate-3 var(--time) linear, smoothie-sorbet-rotate-2 var(--time) linear }
+.smoothie-balls-outlines { fill: var(--food-grey-13) }
+.smoothie-shade-6 { stop-color: var(--food-brown-7) }
+.smoothie-shade-7 { stop-color: var(--food-grey-16) }
+.smoothie-shade-8 { stop-color: var(--food-grey-17) }
+.smoothie-balls-outlines-2 { fill: url(#smoothie-light-6) }
+.smoothie-shade-9 { stop-color: var(--food-orange-1); stop-opacity: 0 }
+.smoothie-shade-10 { stop-color: var(--food-orange-1); stop-opacity: 0.013 }
+.smoothie-shade-11 { stop-color: var(--food-orange-1); stop-opacity: 0.265 }
+.smoothie-shade-12 { stop-color: var(--food-orange-1); stop-opacity: 0.5 }
+.smoothie-balls-outlines-3 { fill: url(#smoothie-light-7) }
+.smoothie-balls-outlines-4 { animation: smoothie-balls-outlines-translate var(--time) linear, smoothie-balls-outlines-scale var(--time) linear }
+.smoothie-balls-outlines-5 { fill: url(#smoothie-light-8) }
+.smoothie-balls-outlines-6 { fill: url(#smoothie-light-9) }
+.smoothie-balls-outlines-7 { animation: smoothie-balls-outlines-translate-2 var(--time) linear, smoothie-balls-outlines-scale-2 var(--time) linear }
+.smoothie-balls-outlines-8 { fill: url(#smoothie-light-10) }
+.smoothie-balls-outlines-9 { fill: url(#smoothie-light-11) }
+.smoothie-balls-outlines-10 { animation: smoothie-balls-outlines-translate-3 var(--time) linear, smoothie-balls-outlines-scale-3 var(--time) linear }
+.smoothie-balls-outlines-11 { fill: url(#smoothie-light-12) }
+.smoothie-balls-outlines-12 { fill: url(#smoothie-light-13) }
+.smoothie-balls-outlines-13 { animation: smoothie-balls-outlines-translate-4 var(--time) linear, smoothie-balls-outlines-scale-4 var(--time) linear }
+.smoothie-balls-outlines-14 { fill: url(#smoothie-light-14) }
+.smoothie-balls-outlines-15 { fill: url(#smoothie-light-15) }
+.smoothie-balls-outlines-16 { animation: smoothie-balls-outlines-translate-5 var(--time) linear, smoothie-balls-outlines-scale-5 var(--time) linear }
+.smoothie-balls-outlines-17 { fill: url(#smoothie-light-16) }
+.smoothie-balls-outlines-18 { fill: url(#smoothie-light-17) }
+.smoothie-balls-outlines-19 { animation: smoothie-balls-outlines-translate-6 var(--time) linear, smoothie-balls-outlines-scale-6 var(--time) linear }
+.smoothie-balls-outlines-20 { fill: url(#smoothie-light-18) }
+.smoothie-balls-outlines-21 { fill: url(#smoothie-light-19) }
+.smoothie-balls-outlines-22 { animation: smoothie-balls-outlines-translate-7 var(--time) linear, smoothie-balls-outlines-scale-7 var(--time) linear }
+.smoothie-balls-outlines-23 { fill: url(#smoothie-light-20) }
+.smoothie-balls-outlines-24 { fill: url(#smoothie-light-21) }
+.smoothie-balls-outlines-25 { animation: smoothie-balls-outlines-translate-8 var(--time) linear, smoothie-balls-outlines-scale-8 var(--time) linear }
+.smoothie-balls-outlines-26 { fill: url(#smoothie-light-22) }
+.smoothie-balls-outlines-27 { fill: url(#smoothie-light-23) }
+.smoothie-balls-outlines-28 { animation: smoothie-balls-outlines-translate-9 var(--time) linear, smoothie-balls-outlines-scale-9 var(--time) linear }
+.smoothie-balls-outlines-29 { fill: url(#smoothie-light-24) }
+.smoothie-balls-outlines-30 { fill: url(#smoothie-light-25) }
+.smoothie-balls-outlines-31 { animation: smoothie-balls-outlines-translate-10 var(--time) linear, smoothie-balls-outlines-scale-10 var(--time) linear }
+.smoothie-balls-outlines-32 { fill: url(#smoothie-light-26) }
+.smoothie-balls-outlines-33 { fill: url(#smoothie-light-27) }
+.smoothie-balls-outlines-34 { animation: smoothie-balls-outlines-translate-11 var(--time) linear, smoothie-balls-outlines-scale-11 var(--time) linear }
+.smoothie-balls-outlines-35 { fill: url(#smoothie-light-28) }
+.smoothie-balls-outlines-36 { fill: url(#smoothie-light-29) }
+.smoothie-balls-outlines-37 { animation: smoothie-balls-outlines-translate-12 var(--time) linear, smoothie-balls-outlines-scale-12 var(--time) linear }
+.smoothie-shine { fill: var(--food-grey) }
+@keyframes smoothie-all-translate {
+0% { translate: 512px 670px }
+1.56% { translate: 511.9px 669.6px }
+3.13% { translate: 511.5px 668.5px }
+4.17% { translate: 511.1px 667.2px }
+5.73% { translate: 510.3px 664.5px }
+6.25% { translate: 510px 663.4px }
+7.29% { translate: 511.1px 660.6px }
+7.81% { translate: 511.8px 658.8px }
+9.9% { translate: 515.5px 649.6px }
+10.94% { translate: 517.1px 645.9px }
+11.46% { translate: 517.5px 644.7px }
+12.5% { translate: 517.9px 643.9px }
+13.54% { translate: 517.6px 644.2px }
+15.1% { translate: 516.4px 645.5px }
+16.67% { translate: 514.5px 647.7px }
+19.79% { translate: 509.9px 652.9px }
+23.96% { translate: 514px 662.4px }
+26.04% { translate: 515.5px 665.7px }
+29.17% { translate: 513.3px 668.4px }
+31.77% { translate: 512.1px 669.9px }
+100% { translate: 512px 670px }
+}
+@keyframes smoothie-all-rotate {
+0% { rotate: 0deg }
+2.6% { rotate: -0.16deg }
+4.69% { rotate: -0.65deg }
+5.73% { rotate: -1.16deg }
+6.25% { rotate: -1.56deg }
+6.77% { rotate: -2.2deg }
+7.29% { rotate: -3deg }
+7.81% { rotate: -2.65deg }
+8.33% { rotate: -1.67deg }
+8.85% { rotate: -0.19deg }
+9.38% { rotate: 1.66deg }
+11.46% { rotate: 10.32deg }
+11.98% { rotate: 12.18deg }
+12.5% { rotate: 13.66deg }
+13.02% { rotate: 14.64deg }
+13.54% { rotate: 15deg }
+14.06% { rotate: 14.65deg }
+14.58% { rotate: 13.67deg }
+15.1% { rotate: 12.17deg }
+15.63% { rotate: 10.25deg }
+16.15% { rotate: 8.01deg }
+18.23% { rotate: -1.99deg }
+18.75% { rotate: -4.23deg }
+19.27% { rotate: -6.15deg }
+19.79% { rotate: -7.66deg }
+20.31% { rotate: -8.65deg }
+20.83% { rotate: -9deg }
+21.35% { rotate: -8.65deg }
+21.88% { rotate: -7.82deg }
+22.4% { rotate: -6.75deg }
+24.48% { rotate: -2.04deg }
+25.52% { rotate: -0.14deg }
+26.56% { rotate: 1.21deg }
+27.08% { rotate: 1.64deg }
+27.6% { rotate: 1.91deg }
+28.13% { rotate: 2deg }
+28.65% { rotate: 1.94deg }
+29.69% { rotate: 1.53deg }
+32.81% { rotate: -0.53deg }
+33.85% { rotate: -0.94deg }
+34.38% { rotate: -1deg }
+37.5% { rotate: -0.31deg }
+41.67% { rotate: 0deg }
+100% { rotate: 0deg }
+}
+@keyframes smoothie-tea-shape {
+0% { d: path("M224 22c-118 14 -224 48 -224 48 21 150 47 335 52 367 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 29 -209 50 -357 0 0 -162 -60 -280 -60 -11 0 -23 0 -33 2Z") }
+30.21% { d: path("M224 22c-118 14 -224 48 -224 48 21 150 47 335 52 367 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 29 -209 50 -357 0 0 -162 -60 -280 -60 -11 0 -23 0 -33 2Z") }
+30.73% { d: path("M224 23c-118 14 -226 48 -226 48 20 150 49 334 54 366 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 31 -208 52 -357 0 0 -164 -59 -282 -59 -11 0 -23 0 -33 2Z") }
+31.77% { d: path("M223 30c-118 14 -241 46 -241 46 21 150 65 329 70 361 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 42 -206 63 -355 0 0 -175 -54 -293 -54 -12 0 -23 0 -34 2Z") }
+32.81% { d: path("M223 40c-118 14 -265 43 -265 43 21 150 89 322 94 354 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 58 -203 79 -352 0 0 -191 -47 -309 -47 -12 0 -23 1 -34 2Z") }
+34.38% { d: path("M223 57c-118 15 -304 38 -304 38 21 150 128 310 133 342 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 86 -198 106 -346 0 0 -218 -36 -336 -36 -12 0 -23 1 -34 2Z") }
+34.9% { d: path("M223 60c-118 14 -312 41 -312 41 21 150 136 304 141 336 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 91 -193 112 -341 0 0 -224 -38 -342 -38 -12 0 -23 1 -34 2Z") }
+35.42% { d: path("M223 62c-118 14 -316 43 -316 43 21 150 140 300 145 332 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 94 -190 115 -338 0 0 -227 -39 -345 -39 -12 0 -23 0 -34 2Z") }
+36.46% { d: path("M223 65c-118 14 -311 45 -311 45 21 150 135 295 140 327 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 95 -186 115 -335 0 0 -227 -39 -345 -39 -12 0 -23 1 -34 2Z") }
+38.54% { d: path("M223 81c-118 14 -304 39 -304 39 21 150 128 285 133 317 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 96 -171 117 -320 0 0 -229 -38 -347 -38 -12 0 -23 0 -34 2Z") }
+41.67% { d: path("M223 139c-118 15 -284 27 -284 27 21 150 108 239 113 271 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 78 -113 98 -262 0 0 -210 -38 -328 -38 -12 0 -23 1 -34 2Z") }
+43.75% { d: path("M223 178c-118 15 -267 31 -267 31 21 150 91 196 96 228 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 61 -66 81 -215 0 0 -193 -46 -311 -46 -12 0 -24 1 -34 2Z") }
+47.92% { d: path("M223 256c-118 15 -222 84 -222 84 21 150 46 65 51 97 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 21 69 42 -80 0 0 -154 -103 -273 -103 -11 0 -23 1 -33 2Z") }
+51.04% { d: path("M225 302c-118 14 -204 91 -204 91 4 74 26 12 31 44 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 3 107 24 -42 0 0 -134 -95 -252 -95 -12 0 -24 0 -34 2Z") }
+54.17% { d: path("M227 343c-118 14 -191 81 -191 81 -12 5 11 -19 16 13 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -11 129 10 -20 0 0 -118 -76 -237 -76 -11 0 -23 1 -33 2Z") }
+55.21% { d: path("M227 355c-118 14 -183 77 -183 77 -16 -13 3 -27 8 5 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -16 139 5 -10 0 0 -113 -74 -231 -74 -12 0 -23 0 -34 2Z") }
+56.25% { d: path("M228 364c-118 14 -177 75 -177 75 -19 -29 -4 -34 1 -2 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -20 146 1 -2 0 0 -108 -73 -227 -73 -11 0 -23 0 -33 2Z") }
+56.77%, 100% { d: path("M228 364c-118 14 -177 75 -177 75 -19 -29 -4 -34 1 -2 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -20 146 1 -2 0 0 -108 -73 -227 -73 -11 0 -23 0 -33 2Z") }
+}
+@keyframes smoothie-tea-shape-2 {
+0% { d: path("M234 0c-145 0 -204 40 -234 70 0 0 30 -11 113 10 39 9 88 25 151 52 68 29 121 36 162 32 88 -8 120 -71 110 -96 -18 -44 -137 -68 -302 -68 0 0 0 0 0 0Z") }
+5.21% { d: path("M233 17c-145 0 -226 37 -233 53 2 7 8 62 166 50 68 -6 132 -16 221 -8 65 6 93 5 116 0 26 -10 42 -21 33 -44 -18 -44 -138 -51 -303 -51 0 0 0 0 0 0Z") }
+6.77% { d: path("M234 4c-146 0 -231 47 -234 66 2 15 9 47 104 48 48 5 126 13 224 4 96 -13 143 -23 173 -26 32 -5 43 -7 35 -28 -18 -44 -137 -64 -302 -64 0 0 0 0 0 0Z") }
+7.81% { d: path("M234 -4c-146 0 -234 53 -234 74 3 19 10 38 67 47 36 11 123 29 225 11 115 -24 174 -40 209 -41 35 -2 42 0 35 -19 -18 -44 -137 -72 -302 -72 0 0 0 0 0 0Z") }
+8.33% { d: path("M234 -8c-146 0 -236 56 -234 78 3 21 10 34 52 46 32 13 123 36 226 14 123 -28 186 -46 222 -47 37 -1 43 4 36 -15 -18 -44 -137 -76 -302 -76 0 0 0 0 0 0Z") }
+8.85% { d: path("M234 -10c-146 0 -236 57 -234 80 3 22 10 32 42 46 28 15 121 41 227 15 127 -31 193 -50 231 -51 37 0 43 6 36 -12 -18 -44 -137 -78 -302 -78 0 0 0 0 0 0Z") }
+9.38% { d: path("M234 -11c-146 0 -237 58 -234 81 3 23 10 31 37 46 27 15 122 43 227 16 130 -33 198 -53 236 -53 37 0 43 7 36 -11 -18 -44 -137 -79 -302 -79 0 0 0 0 0 0Z") }
+9.9% { d: path("M234 -9c-145 0 -237 57 -234 79 3 22 10 30 38 45 27 14 120 40 227 15 128 -30 196 -48 234 -49 38 0 44 5 37 -13 -18 -44 -137 -77 -302 -77 0 0 0 0 0 0Z") }
+10.42% { d: path("M235 -6c-146 0 -238 56 -235 76 3 20 10 28 38 41 29 14 118 34 227 14 126 -25 193 -38 232 -40 39 -2 46 1 39 -17 -18 -44 -136 -74 -301 -74 0 0 0 0 0 0Z") }
+10.94% { d: path("M235 -2c-145 0 -237 54 -235 72 3 18 9 25 38 36 32 12 116 27 228 13 122 -18 188 -24 228 -28 40 -4 49 -5 42 -23 -18 -44 -136 -70 -301 -70 0 0 0 0 0 0Z") }
+12.5% { d: path("M237 13c-145 0 -238 47 -237 57 2 9 7 15 39 20 41 6 107 -3 231 5 107 8 170 28 214 17 43 -11 59 -26 52 -44 -18 -44 -134 -55 -299 -55 0 0 0 0 0 0Z") }
+14.06% { d: path("M235 5c-145 0 -217 43 -235 65 1 3 10 1 40 3 40 2 109 6 226 46 92 29 161 32 208 14 46 -18 69 -47 62 -65 -18 -44 -136 -63 -301 -63 0 0 0 0 0 0Z") }
+14.58% { d: path("M235 3c-146 0 -211 41 -235 67 1 2 11 -3 40 -2 40 1 110 8 225 57 88 36 158 34 206 13 47 -20 72 -52 65 -70 -18 -44 -136 -65 -301 -65 0 0 0 0 0 0Z") }
+15.1% { d: path("M235 1c-146 0 -207 41 -235 69 0 0 12 -5 41 -5 39 -1 110 10 224 65 84 40 155 35 204 13 48 -22 74 -57 67 -75 -18 -44 -136 -67 -301 -67 0 0 0 0 0 0Z") }
+15.63% { d: path("M234 0c-145 0 -204 40 -234 70 0 0 12 -7 41 -7 39 0 110 11 223 69 83 42 155 35 204 13 48 -23 75 -59 68 -77 -18 -44 -137 -68 -302 -68 0 0 0 0 0 0Z") }
+16.15% { d: path("M235 0c-145 0 -207 41 -235 70 0 1 13 -5 42 -5 42 0 112 10 224 65 83 40 152 36 202 14 49 -21 75 -58 68 -76 -18 -44 -135 -68 -301 -68 0 0 0 0 0 0Z") }
+16.67% { d: path("M238 0c-145 0 -214 43 -238 70 1 3 14 0 46 0 47 1 113 7 223 56 84 35 148 37 199 17 50 -19 75 -57 68 -75 -18 -44 -133 -68 -298 -68 0 0 0 0 0 0Z") }
+17.19% { d: path("M242 0c-146 0 -224 45 -242 70 1 6 16 6 51 7 54 1 115 3 223 43 85 29 140 39 195 23 50 -17 74 -57 67 -75 -18 -44 -129 -68 -294 -68 0 0 0 0 0 0Z") }
+18.75% { d: path("M255 0c-145 0 -256 53 -255 70 2 17 23 28 70 31 77 5 122 -10 221 -4 89 6 115 49 178 42 54 -6 74 -53 67 -71 -18 -44 -116 -68 -281 -68 0 0 0 0 0 0Z") }
+20.83% { d: path("M228 -5c-146 0 -229 60 -228 75 2 15 17 27 56 39 58 17 112 27 218 10 107 -18 158 -9 207 -14 42 -4 62 -18 55 -36 -17 -44 -143 -74 -308 -74 0 0 0 0 0 0Z") }
+21.88% { d: path("M217 -7c-146 0 -218 63 -217 77 2 14 14 26 50 42 50 22 109 42 218 16 114 -28 174 -32 217 -36 39 -3 58 -4 51 -22 -17 -45 -154 -77 -319 -77 0 0 0 0 0 0Z") }
+22.4% { d: path("M213 -8c-145 0 -214 64 -213 78 2 13 13 26 48 43 48 24 108 47 217 18 117 -31 180 -40 222 -43 37 -3 57 0 49 -18 -17 -44 -157 -78 -323 -78 0 0 0 0 0 0Z") }
+22.92% { d: path("M212 -8c-146 0 -213 64 -212 78 2 13 13 26 48 44 46 24 106 48 216 18 118 -32 182 -43 223 -46 37 -3 57 2 49 -16 -17 -44 -159 -78 -324 -78 0 0 0 0 0 0Z") }
+23.44% { d: path("M215 -7c-146 0 -216 63 -215 77 2 14 13 27 48 44 48 25 107 46 217 17 117 -31 182 -40 222 -44 37 -3 57 1 49 -17 -17 -44 -156 -77 -321 -77 0 0 0 0 0 0Z") }
+23.96% { d: path("M222 -6c-146 0 -223 61 -222 76 2 14 13 28 48 45 53 26 108 39 218 13 116 -28 181 -34 222 -38 37 -4 55 -2 48 -21 -17 -44 -149 -75 -314 -75 0 0 0 0 0 0Z") }
+26.04% { d: path("M264 5c-145 0 -266 46 -264 65 2 19 15 37 52 52 81 32 111 -5 223 -14 107 -9 172 8 214 0 41 -9 54 -22 47 -40 -18 -44 -107 -63 -272 -63 0 0 0 0 0 0Z") }
+28.65% { d: path("M226 1c-146 0 -204 42 -226 69 1 4 16 7 49 12 53 10 117 11 218 39 108 31 178 31 220 13 42 -18 56 -48 49 -66 -18 -44 -145 -67 -310 -67 0 0 0 0 0 0Z") }
+29.69% { d: path("M216 0c-146 0 -187 41 -216 70 0 0 17 -1 49 2 45 4 118 15 217 52 107 42 178 37 221 17 42 -21 56 -55 49 -73 -18 -44 -155 -68 -320 -68 0 0 0 0 0 0Z") }
+30.21% { d: path("M214 0c-145 0 -184 40 -214 70 0 0 17 -2 49 0 44 3 118 16 216 55 108 43 179 38 222 17 42 -21 56 -56 49 -74 -18 -44 -157 -68 -322 -68 0 0 0 0 0 0Z") }
+31.25% { d: path("M222 2c-146 0 -194 41 -222 70 1 0 17 -1 49 1 44 4 117 16 216 54 108 41 178 34 221 14 42 -20 57 -54 50 -71 -16 -45 -149 -68 -314 -68 0 0 0 0 0 0Z") }
+32.29% { d: path("M234 6c-145 0 -208 42 -233 69 0 2 16 1 48 4 44 5 117 17 216 51 108 38 176 30 218 10 42 -20 60 -51 55 -67 -14 -44 -139 -67 -304 -67 0 0 0 0 0 0Z") }
+34.38% { d: path("M234 15c-145 0 -214 45 -232 69 0 5 15 7 47 12 43 7 115 19 216 44 110 27 170 14 212 -3 42 -18 61 -42 61 -55 -9 -45 -139 -67 -304 -67 0 0 0 0 0 0Z") }
+38.54% { d: path("M234 40c-146 0 -231 55 -229 69 1 14 11 23 44 32 42 13 109 25 216 24 113 -1 153 -26 195 -37 42 -12 64 -18 75 -20 7 -47 -136 -68 -301 -68 0 0 0 0 0 0Z") }
+41.67% { d: path("M234 88c-146 0 -223 57 -222 73 1 13 13 24 45 33 42 12 114 3 207 9 88 4 135 10 191 2 50 -8 73 -21 72 -40 -4 -47 -128 -77 -293 -77 0 0 0 0 0 0Z") }
+43.75% { d: path("M234 127c-146 0 -216 59 -216 76 1 13 14 25 45 33 43 12 101 15 183 26 67 9 141 24 206 9 52 -12 70 -39 69 -58 -3 -48 -122 -86 -287 -86 0 0 0 0 0 0Z") }
+47.92% { d: path("M233 235c-145 0 -196 63 -198 85 0 10 18 23 47 34 41 16 78 27 137 56 85 41 160 44 222 14 61 -29 61 -62 60 -83 0 -48 -102 -106 -268 -106 0 0 0 0 0 0Z") }
+51.04% { d: path("M236 287c-146 0 -193 55 -193 90 2 22 13 36 31 47 43 25 58 31 128 44 88 16 177 23 229 -4 52 -26 63 -57 64 -78 3 -45 -94 -99 -259 -99 0 0 0 0 0 0Z") }
+54.17% { d: path("M237 318c-145 0 -186 52 -189 94 1 10 14 32 26 42 50 41 94 46 182 54 84 7 123 4 171 -21 47 -25 62 -55 64 -75 5 -44 -89 -94 -254 -94 0 0 0 0 0 0Z") }
+55.73% { d: path("M256 347c-166 1 -206 72 -205 87 0 2 7 23 24 38 45 40 98 58 175 60 89 3 134 -10 178 -34 45 -24 57 -50 60 -69 2 -16 -56 -82 -232 -82 0 0 0 0 0 0Z") }
+56.25% { d: path("M260 353c-171 2 -210 77 -209 86 0 0 6 21 25 37 43 39 98 60 173 62 89 1 136 -14 180 -37 44 -24 56 -49 58 -68 2 -10 -48 -80 -227 -80 0 0 0 0 0 0Z") }
+56.77%, 100% { d: path("M260 353c-171 2 -210 77 -209 86 0 0 6 21 25 37 43 39 98 60 173 62 89 1 136 -14 180 -37 44 -24 56 -49 58 -68 2 -10 -48 -80 -227 -80 0 0 0 0 0 0Z") }
+}
+@keyframes smoothie-all-translate-2 {
+0% { translate: 512px 670px }
+1.56% { translate: 511.9px 669.6px }
+3.13% { translate: 511.5px 668.5px }
+4.17% { translate: 511.1px 667.2px }
+5.73% { translate: 510.3px 664.5px }
+6.25% { translate: 510px 663.4px }
+7.29% { translate: 511.1px 660.6px }
+7.81% { translate: 511.8px 658.8px }
+9.9% { translate: 515.5px 649.6px }
+10.94% { translate: 517.1px 645.9px }
+11.46% { translate: 517.5px 644.7px }
+12.5% { translate: 517.9px 643.9px }
+13.54% { translate: 517.6px 644.2px }
+15.1% { translate: 516.4px 645.5px }
+16.67% { translate: 514.5px 647.7px }
+19.79% { translate: 509.9px 652.9px }
+23.96% { translate: 514px 662.4px }
+26.04% { translate: 515.5px 665.7px }
+30.73% { translate: 512.5px 669.4px }
+32.29% { translate: 512px 670px }
+56.77%, 100% { translate: 512px 670px }
+}
+@keyframes smoothie-all-rotate-2 {
+0% { rotate: 0deg }
+2.6% { rotate: -0.16deg }
+4.69% { rotate: -0.65deg }
+5.73% { rotate: -1.16deg }
+6.25% { rotate: -1.56deg }
+6.77% { rotate: -2.2deg }
+7.29% { rotate: -3deg }
+7.81% { rotate: -2.65deg }
+8.33% { rotate: -1.67deg }
+8.85% { rotate: -0.19deg }
+9.38% { rotate: 1.66deg }
+11.46% { rotate: 10.32deg }
+11.98% { rotate: 12.18deg }
+12.5% { rotate: 13.66deg }
+13.02% { rotate: 14.64deg }
+13.54% { rotate: 15deg }
+14.06% { rotate: 14.65deg }
+14.58% { rotate: 13.67deg }
+15.1% { rotate: 12.17deg }
+15.63% { rotate: 10.25deg }
+16.15% { rotate: 8.01deg }
+18.23% { rotate: -1.99deg }
+18.75% { rotate: -4.23deg }
+19.27% { rotate: -6.15deg }
+19.79% { rotate: -7.66deg }
+20.31% { rotate: -8.65deg }
+20.83% { rotate: -9deg }
+21.35% { rotate: -8.65deg }
+21.88% { rotate: -7.82deg }
+22.4% { rotate: -6.75deg }
+24.48% { rotate: -2.04deg }
+25.52% { rotate: -0.14deg }
+26.56% { rotate: 1.21deg }
+27.08% { rotate: 1.64deg }
+27.6% { rotate: 1.91deg }
+28.13% { rotate: 2deg }
+29.17% { rotate: 1.78deg }
+30.21% { rotate: 1.22deg }
+32.81% { rotate: -0.53deg }
+33.85% { rotate: -0.94deg }
+34.38% { rotate: -1deg }
+37.5% { rotate: -0.31deg }
+40.63% { rotate: -0.04deg }
+56.77%, 100% { rotate: 0deg }
+}
+@keyframes smoothie-tea-shown {
+0% { opacity: 1; animation-timing-function: steps(1, end) }
+56.77%, 100% { opacity: 0; animation-timing-function: steps(1, end) }
+}
+@keyframes smoothie-tea-translate {
+0%, 56.77% { translate: 451.2px 879.6px }
+58.85% { translate: 448px 886px }
+59.38% { translate: 448px 888px }
+60.94%, 100% { translate: 448px 888px }
+}
+@keyframes smoothie-tea-scale {
+0%, 56.77% { scale: 2.001 2.001 }
+57.29% { scale: 1.798 1.798 }
+58.33% { scale: 1.381 1.381 }
+58.85% { scale: 1.177 1.177 }
+59.38% { scale: 0.981 0.981 }
+59.9% { scale: 0.795 0.795 }
+60.42% { scale: 0.62 0.62 }
+60.94%, 100% { scale: 0.459 0.459 }
+}
+@keyframes smoothie-tea-shown-3 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+56.77% { opacity: 1; animation-timing-function: steps(1, end) }
+60.94%, 100% { opacity: 0; animation-timing-function: steps(1, end) }
+}
+@keyframes smoothie-tea-shape-3 {
+0%, 81.25% { d: path("M228 364c-118 14 -177 75 -177 75 -19 -29 -4 -34 1 -2 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -20 146 1 -2 0 0 -108 -73 -227 -73 -11 0 -23 0 -33 2Z") }
+82.29% { d: path("M228 361c-118 15 -177 75 -177 75 -19 -27 -4 -31 1 1 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -19 143 1 -6 0 0 -109 -71 -227 -71 -11 0 -23 0 -33 1Z") }
+83.85% { d: path("M228 352c-118 14 -179 70 -179 70 -18 -20 -2 -17 3 15 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -17 126 4 -23 0 0 -112 -64 -230 -64 -12 0 -23 0 -33 2Z") }
+84.9% { d: path("M228 341c-118 15 -181 67 -181 67 -16 -14 0 -3 5 29 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -14 108 6 -41 0 0 -114 -57 -232 -57 -12 0 -22 1 -33 2Z") }
+86.46% { d: path("M228 321c-118 15 -185 58 -185 58 -13 0 4 26 9 58 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -9 72 11 -76 0 0 -120 -42 -238 -42 -12 0 -21 1 -32 2Z") }
+87.5% { d: path("M228 305c-118 14 -188 51 -188 51 -11 11 7 49 12 81 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -6 44 15 -105 0 0 -125 -29 -243 -29 -12 0 -20 1 -31 2Z") }
+89.06% { d: path("M228 277c-118 14 -194 40 -194 40 -7 29 13 88 18 120 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 1 -5 22 -154 0 0 -133 -8 -251 -8 -12 0 -19 1 -30 2Z") }
+90.63% { d: path("M229 246c-118 14 -201 27 -201 27 -2 50 19 132 24 164 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 9 -60 29 -209 0 0 -141 15 -259 15 -12 0 -18 1 -28 3Z") }
+93.75% { d: path("M229 179c-118 14 -215 0 -215 0 8 94 33 226 38 258 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 25 -177 46 -326 0 0 -161 65 -279 65 -12 0 -14 1 -25 3Z") }
+94.79% { d: path("M230 160c-118 14 -220 -8 -220 -8 11 107 37 253 42 285 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 30 -210 50 -359 0 0 -166 79 -284 79 -11 0 -13 1 -23 3Z") }
+96.88% { d: path("M227 91c-118 14 -225 32 -225 32 16 129 45 282 50 314 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 30 -209 50 -358 0 0 -164 9 -282 9 -11 0 -18 1 -28 3Z") }
+98.96% { d: path("M224 37c-118 15 -226 48 -226 48 20 145 49 320 54 352 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 29 -209 50 -358 0 0 -162 -44 -280 -44 -12 0 -22 1 -33 2Z") }
+100% { d: path("M224 22c-118 14 -224 48 -224 48 21 150 47 335 52 367 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 29 -209 50 -357 0 0 -162 -60 -280 -60 -11 0 -23 0 -33 2Z") }
+}
+@keyframes smoothie-tea-shape-4 {
+0%, 81.25% { d: path("M260 353c-171 2 -210 77 -209 86 0 0 6 21 25 37 43 39 98 60 173 62 89 1 131 -23 175 -46 44 -24 61 -40 63 -59 2 -10 -48 -80 -227 -80 0 0 0 0 0 0Z") }
+81.77% { d: path("M260 352c-171 2 -210 77 -209 86 0 0 6 21 25 37 43 39 99 60 173 62 89 2 131 -23 175 -46 44 -24 61 -40 64 -59 1 -10 -49 -80 -228 -80 0 0 0 0 0 0Z") }
+82.81% { d: path("M260 346c-171 2 -210 76 -210 86 0 0 8 19 27 35 46 38 99 62 173 64 88 3 131 -21 175 -45 43 -24 61 -41 63 -60 1 -10 -50 -80 -228 -80 0 0 0 0 0 0Z") }
+84.38% { d: path("M259 329c-170 2 -210 74 -211 85 0 0 10 13 32 28 54 36 101 68 173 72 82 4 130 -19 175 -44 40 -23 61 -43 63 -62 0 -12 -55 -79 -232 -79 0 0 0 0 0 0Z") }
+85.94% { d: path("M257 304c-168 2 -210 72 -213 84 0 0 14 6 40 19 66 34 104 76 173 83 75 7 128 -15 176 -43 35 -21 60 -45 61 -65 -1 -14 -61 -78 -237 -78 0 0 0 0 0 0Z") }
+88.02% { d: path("M254 266c-165 1 -209 67 -215 81 0 0 20 -5 51 6 85 28 109 89 173 100 64 10 125 -10 177 -42 29 -17 60 -48 59 -69 -3 -18 -70 -77 -245 -76 0 0 0 0 0 0Z") }
+88.54% { d: path("M253 257c-164 2 -208 67 -216 82 0 0 22 -8 55 2 89 28 109 92 172 103 62 11 125 -8 177 -40 28 -17 60 -50 60 -70 -4 -19 -73 -77 -248 -77 0 0 0 0 0 0Z") }
+91.67% { d: path("M234 189c-158 1 -207 29 -210 57 1 15 21 24 59 37 75 24 112 30 171 31 85 -6 125 -11 181 -35 51 -22 86 -52 83 -74 -8 -26 -112 -16 -284 -16 0 0 0 0 0 0Z") }
+94.79% { d: path("M215 121c-152 1 -206 -10 -204 32 1 30 21 56 62 71 62 21 107 22 163 11 109 -22 132 -60 185 -89 94 -51 120 -45 114 -69 -13 -35 -151 44 -320 44 0 0 0 0 0 0Z") }
+95.83% { d: path("M217 79c-151 1 -204 19 -208 59 1 24 24 47 69 59 60 16 111 12 168 6 91 -14 127 -32 183 -55 84 -38 113 -49 106 -72 -13 -37 -150 3 -318 3 0 0 0 0 0 0Z") }
+96.88% { d: path("M224 42c-150 0 -207 43 -217 80 1 19 26 39 75 48 59 10 115 3 173 1 74 -6 123 -3 181 -21 76 -25 107 -52 99 -76 -14 -39 -144 -32 -311 -32 0 0 0 0 0 0Z") }
+97.92% { d: path("M229 21c-149 0 -208 51 -224 85 1 14 29 31 81 37 58 5 120 -6 178 -4 58 2 119 25 180 13 66 -13 100 -56 91 -80 -15 -40 -140 -51 -306 -51 0 0 0 0 0 0Z") }
+98.96% { d: path("M233 6c-147 1 -207 47 -231 78 0 5 30 6 101 20 46 8 100 13 161 31 64 18 120 32 169 25 79 -11 112 -66 102 -91 -16 -42 -137 -63 -302 -63 0 0 0 0 0 0Z") }
+99.48% { d: path("M234 3c-146 0 -206 42 -233 72 0 2 30 -4 108 14 41 9 93 21 155 44 66 25 121 35 164 29 85 -9 117 -69 108 -94 -18 -43 -137 -65 -302 -65 0 0 0 0 0 0Z") }
+100% { d: path("M234 0c-145 0 -204 40 -234 70 0 0 30 -11 113 10 39 9 88 25 151 52 68 29 121 36 162 32 88 -8 120 -71 110 -96 -18 -44 -137 -68 -302 -68 0 0 0 0 0 0Z") }
+}
+@keyframes smoothie-tea-shown-5 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+81.25%, 100% { opacity: 1; animation-timing-function: steps(1, end) }
+}
+@keyframes smoothie-sorbet-shape {
+0% { d: path("M82 25c-19 64 -82 270 -82 270 0 0 24 18 63 18 43 0 49 -17 49 -17 0 0 59 -190 77 -254 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+35.42% { d: path("M82 25c-19 64 -82 270 -82 270 0 0 24 18 63 18 43 0 49 -17 49 -17 0 0 59 -190 77 -254 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+36.98% { d: path("M82 25c-19 64 -83 274 -83 274 0 0 23 19 62 19 43 0 50 -16 50 -16 0 0 60 -196 78 -260 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+38.02% { d: path("M82 25c-19 64 -86 283 -86 283 0 0 23 18 62 19 43 1 50 -16 50 -16 0 0 63 -205 81 -269 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+39.06% { d: path("M82 25c-19 64 -89 294 -89 294 0 0 22 19 61 20 43 1 50 -16 50 -16 0 0 67 -217 85 -281 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+41.15% { d: path("M82 25c-19 64 -99 326 -99 326 0 0 20 20 60 22 42 2 51 -15 51 -15 0 0 77 -252 95 -316 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+43.23% { d: path("M82 25c-19 64 -111 366 -111 366 0 0 17 21 57 25 43 4 54 -15 54 -15 0 0 89 -295 107 -359 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+48.96% { d: path("M82 25c-19 64 -148 488 -148 488 0 0 8 25 50 34 43 8 59 -13 59 -13 0 0 128 -428 146 -492 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+50.52% { d: path("M82 25c-19 64 -157 517 -157 517 0 0 6 26 48 36 43 9 60 -12 60 -12 0 0 138 -460 156 -524 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+52.08% { d: path("M82 25c-19 64 -165 542 -165 542 0 0 5 27 48 37 42 11 61 -12 61 -12 0 0 145 -486 163 -550 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+53.65% { d: path("M82 25c-19 64 -170 560 -170 560 0 0 3 28 46 39 42 11 62 -11 62 -11 0 0 151 -507 169 -571 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+54.69% { d: path("M82 25c-19 64 -173 568 -173 568 0 0 3 28 46 40 42 11 62 -11 62 -11 0 0 154 -516 172 -580 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+55.73% { d: path("M82 25c-19 64 -174 573 -174 573 0 0 2 28 45 40 43 11 63 -12 63 -12 0 0 155 -520 173 -584 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+57.81%, 100% { d: path("M82 25c-19 64 -174 573 -174 573 0 0 2 29 45 40 43 12 62 -11 62 -11 0 0 156 -521 174 -585 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+}
+@keyframes smoothie-sorbet-translate {
+0% { translate: 10px -34px }
+3.13% { translate: 10px -34px }
+3.65% { translate: 11.2px -33.8px }
+4.17% { translate: 14.5px -33.3px }
+4.69% { translate: 19.3px -32.6px }
+5.21% { translate: 25.1px -31.7px }
+6.25% { translate: 37.8px -29.9px }
+6.77% { translate: 43.6px -29px }
+7.29% { translate: 48.4px -28.3px }
+7.81% { translate: 51.7px -27.8px }
+8.33% { translate: 52.9px -27.6px }
+8.85% { translate: 52px -27.7px }
+9.38% { translate: 49.5px -27.9px }
+9.9% { translate: 45.8px -28.2px }
+10.42% { translate: 41.1px -28.6px }
+10.94% { translate: 35.9px -29.1px }
+12.5% { translate: 19.4px -30.5px }
+13.02% { translate: 14.7px -30.9px }
+13.54% { translate: 11px -31.3px }
+14.06% { translate: 8.5px -31.5px }
+14.58% { translate: 7.6px -31.6px }
+15.1% { translate: 8px -31.4px }
+15.63% { translate: 9.3px -31px }
+16.15% { translate: 11.3px -30.2px }
+16.67% { translate: 14px -29.3px }
+17.19% { translate: 17.3px -28.1px }
+17.71% { translate: 21.1px -26.8px }
+18.75% { translate: 30px -23.7px }
+20.31% { translate: 45.9px -22.5px }
+20.83% { translate: 50.2px -22.1px }
+21.35% { translate: 53.2px -21.9px }
+21.88% { translate: 54.3px -21.8px }
+22.4% { translate: 53.7px -22px }
+22.92% { translate: 51.8px -22.6px }
+23.44% { translate: 49px -23.4px }
+23.96% { translate: 45.5px -24.6px }
+24.48% { translate: 41.3px -25.9px }
+26.56% { translate: 22.7px -31.7px }
+27.08% { translate: 18.5px -33.1px }
+27.6% { translate: 14.9px -34.2px }
+28.13% { translate: 12.1px -35.1px }
+28.65% { translate: 10.2px -35.7px }
+29.17% { translate: 9.6px -35.9px }
+30.73% { translate: 9.7px -36.3px }
+33.85% { translate: 10px -38.2px }
+35.42% { translate: 10px -38.6px }
+40.1% { translate: 11.5px -41.3px }
+42.19% { translate: 11.7px -41.6px }
+43.23% { translate: 11.3px -40.4px }
+44.27% { translate: 10.6px -37.7px }
+47.4% { translate: 6.9px -24.6px }
+48.44% { translate: 6px -21.3px }
+50% { translate: 5.1px -17.8px }
+51.56% { translate: 4.5px -15.7px }
+53.13% { translate: 4.1px -14.5px }
+54.69% { translate: 4px -14px }
+57.81%, 100% { translate: 4px -14px }
+}
+@keyframes smoothie-sorbet-rotate {
+0% { rotate: 0deg }
+3.13% { rotate: 0deg }
+3.65% { rotate: -0.31deg }
+4.17% { rotate: -1.14deg }
+4.69% { rotate: -2.38deg }
+6.77% { rotate: -8.62deg }
+7.29% { rotate: -9.85deg }
+7.81% { rotate: -10.69deg }
+8.33% { rotate: -11deg }
+8.85% { rotate: -10.78deg }
+9.38% { rotate: -10.19deg }
+9.9% { rotate: -9.28deg }
+10.42% { rotate: -8.15deg }
+12.5% { rotate: -2.86deg }
+13.02% { rotate: -1.72deg }
+13.54% { rotate: -0.82deg }
+14.06% { rotate: -0.22deg }
+14.58% { rotate: 0deg }
+15.1% { rotate: -0.16deg }
+15.63% { rotate: -0.61deg }
+16.15% { rotate: -1.3deg }
+17.19% { rotate: -3.2deg }
+19.27% { rotate: -7.79deg }
+20.31% { rotate: -9.7deg }
+20.83% { rotate: -10.39deg }
+21.35% { rotate: -10.84deg }
+21.88% { rotate: -11deg }
+22.4% { rotate: -10.84deg }
+22.92% { rotate: -10.39deg }
+23.44% { rotate: -9.71deg }
+24.48% { rotate: -7.8deg }
+26.56% { rotate: -3.22deg }
+27.6% { rotate: -1.31deg }
+28.13% { rotate: -0.61deg }
+28.65% { rotate: -0.16deg }
+29.17% { rotate: 0deg }
+30.21% { rotate: -0.09deg }
+33.33% { rotate: -0.87deg }
+35.42% { rotate: -1deg }
+37.5% { rotate: -0.87deg }
+40.63% { rotate: -0.1deg }
+42.19% { rotate: -0.04deg }
+43.23% { rotate: -0.32deg }
+45.83% { rotate: -1.34deg }
+46.88% { rotate: -1.5deg }
+48.96% { rotate: -1.27deg }
+54.17% { rotate: -0.07deg }
+57.81%, 100% { rotate: 0deg }
+}
+@keyframes smoothie-all-translate-3 {
+0% { translate: 512px 670px }
+1.56% { translate: 511.9px 669.6px }
+3.13% { translate: 511.5px 668.5px }
+4.17% { translate: 511.1px 667.2px }
+5.73% { translate: 510.3px 664.5px }
+6.25% { translate: 510px 663.4px }
+7.29% { translate: 511.1px 660.6px }
+7.81% { translate: 511.8px 658.8px }
+9.9% { translate: 515.5px 649.6px }
+10.94% { translate: 517.1px 645.9px }
+11.46% { translate: 517.5px 644.7px }
+12.5% { translate: 517.9px 643.9px }
+13.54% { translate: 517.6px 644.2px }
+15.1% { translate: 516.4px 645.5px }
+16.67% { translate: 514.5px 647.7px }
+19.79% { translate: 509.9px 652.9px }
+23.96% { translate: 514px 662.4px }
+26.04% { translate: 515.5px 665.7px }
+30.73% { translate: 512.5px 669.4px }
+32.29% { translate: 512px 670px }
+57.81%, 100% { translate: 512px 670px }
+}
+@keyframes smoothie-all-rotate-3 {
+0% { rotate: 0deg }
+2.6% { rotate: -0.16deg }
+4.69% { rotate: -0.65deg }
+5.73% { rotate: -1.16deg }
+6.25% { rotate: -1.56deg }
+6.77% { rotate: -2.2deg }
+7.29% { rotate: -3deg }
+7.81% { rotate: -2.65deg }
+8.33% { rotate: -1.67deg }
+8.85% { rotate: -0.19deg }
+9.38% { rotate: 1.66deg }
+11.46% { rotate: 10.32deg }
+11.98% { rotate: 12.18deg }
+12.5% { rotate: 13.66deg }
+13.02% { rotate: 14.64deg }
+13.54% { rotate: 15deg }
+14.06% { rotate: 14.65deg }
+14.58% { rotate: 13.67deg }
+15.1% { rotate: 12.17deg }
+15.63% { rotate: 10.25deg }
+16.15% { rotate: 8.01deg }
+18.23% { rotate: -1.99deg }
+18.75% { rotate: -4.23deg }
+19.27% { rotate: -6.15deg }
+19.79% { rotate: -7.66deg }
+20.31% { rotate: -8.65deg }
+20.83% { rotate: -9deg }
+21.35% { rotate: -8.65deg }
+21.88% { rotate: -7.82deg }
+22.4% { rotate: -6.75deg }
+24.48% { rotate: -2.04deg }
+25.52% { rotate: -0.14deg }
+26.56% { rotate: 1.21deg }
+27.08% { rotate: 1.64deg }
+27.6% { rotate: 1.91deg }
+28.13% { rotate: 2deg }
+29.17% { rotate: 1.78deg }
+30.21% { rotate: 1.22deg }
+32.81% { rotate: -0.53deg }
+33.85% { rotate: -0.94deg }
+34.38% { rotate: -1deg }
+37.5% { rotate: -0.31deg }
+40.63% { rotate: -0.04deg }
+57.81%, 100% { rotate: 0deg }
+}
+@keyframes smoothie-tea-mask-shape {
+0% { d: path("M426 -430c-145 0 -396 470 -426 500 0 0 30 -11 113 10 39 9 88 25 151 52 68 29 121 36 162 32 88 -8 120 -71 110 -96 -18 -44 55 -498 -110 -498 0 0 0 0 0 0Z") }
+5.21% { d: path("M414 -454c-145 0 -407 508 -414 524 2 7 8 62 166 50 68 -6 132 -16 221 -8 65 6 93 5 116 0 26 -10 42 -21 33 -44 -18 -44 43 -522 -122 -522 0 0 0 0 0 0Z") }
+6.77% { d: path("M392 -416c-146 0 -389 467 -392 486 2 15 7 45 104 48 55 10 126 13 224 4 96 -13 143 -23 173 -26 32 -5 43 -7 35 -28 -18 -44 21 -484 -144 -484 0 0 0 0 0 0Z") }
+7.81% { d: path("M378 -394c-145 0 -378 443 -378 464 3 19 7 35 67 47 47 18 123 29 225 11 115 -24 174 -40 209 -41 35 -2 42 0 35 -19 -18 -44 7 -462 -158 -462 0 0 0 0 0 0Z") }
+8.33% { d: path("M373 -385c-146 0 -375 433 -373 455 3 21 7 31 52 46 45 23 123 36 226 14 123 -28 186 -46 222 -47 37 -1 43 4 36 -15 -18 -44 2 -453 -163 -453 0 0 0 0 0 0Z") }
+8.85% { d: path("M369 -378c-146 0 -371 425 -369 448 3 22 6 28 42 46 42 25 121 41 227 15 127 -31 193 -50 231 -51 37 0 43 6 36 -12 -18 -44 -2 -446 -167 -446 0 0 0 0 0 0Z") }
+9.38% { d: path("M367 -376c-145 0 -370 423 -367 446 3 23 6 27 37 46 42 26 122 43 227 16 130 -33 198 -53 236 -53 37 0 43 7 36 -11 -18 -44 -3 -444 -169 -444 0 0 0 0 0 0Z") }
+9.9% { d: path("M372 -376c-145 0 -375 424 -372 446 3 22 6 26 38 45 41 24 120 40 227 15 128 -30 196 -48 234 -49 38 0 44 5 37 -13 -18 -44 1 -444 -164 -444 0 0 0 0 0 0Z") }
+10.42% { d: path("M384 -376c-145 0 -387 426 -384 446 3 20 6 25 38 41 41 22 118 34 227 14 126 -25 193 -38 232 -40 39 -2 46 1 39 -17 -18 -44 13 -444 -152 -444 0 0 0 0 0 0Z") }
+10.94% { d: path("M400 -376c-145 0 -402 428 -400 446 3 18 7 23 38 36 42 19 116 27 228 13 122 -18 188 -24 228 -28 40 -4 49 -5 42 -23 -18 -44 29 -444 -136 -444 0 0 0 0 0 0Z") }
+12.5% { d: path("M457 -377c-145 0 -458 437 -457 447 2 9 7 15 39 20 41 6 107 -3 231 5 107 8 170 28 214 17 43 -11 59 -26 52 -44 -18 -44 86 -445 -79 -445 0 0 0 0 0 0Z") }
+14.06% { d: path("M447 -370c-146 0 -429 418 -447 440 1 3 10 1 40 3 40 2 109 6 226 46 92 29 161 32 208 14 46 -18 69 -47 62 -65 -18 -44 76 -438 -89 -438 0 0 0 0 0 0Z") }
+14.58% { d: path("M444 -368c-146 0 -420 412 -444 438 1 2 11 -3 40 -2 40 1 110 8 225 57 88 36 158 34 206 13 47 -20 72 -52 65 -70 -18 -44 73 -436 -92 -436 0 0 0 0 0 0Z") }
+15.1% { d: path("M441 -367c-145 0 -413 409 -441 437 0 0 12 -5 41 -5 39 -1 110 10 224 65 84 40 155 35 204 13 48 -22 74 -57 67 -75 -18 -44 70 -435 -95 -435 0 0 0 0 0 0Z") }
+15.63% { d: path("M440 -366c-145 0 -410 406 -440 436 0 0 12 -7 41 -7 39 0 110 11 223 69 83 42 155 35 204 13 48 -23 75 -59 68 -77 -18 -44 70 -434 -96 -434 0 0 0 0 0 0Z") }
+16.15% { d: path("M438 -365c-145 0 -410 406 -438 435 0 1 13 -5 42 -5 42 0 112 10 224 65 83 40 152 36 202 14 49 -21 75 -58 68 -76 -18 -44 67 -433 -98 -433 0 0 0 0 0 0Z") }
+16.67% { d: path("M433 -361c-146 0 -409 404 -433 431 1 3 14 0 46 0 47 1 113 7 223 56 84 35 148 37 199 17 50 -19 75 -57 68 -75 -18 -44 62 -429 -103 -429 0 0 0 0 0 0Z") }
+17.19% { d: path("M425 -357c-145 0 -407 402 -425 427 1 6 16 6 51 7 54 1 115 3 223 43 85 29 140 39 195 23 50 -17 74 -57 67 -75 -18 -44 54 -425 -111 -425 0 0 0 0 0 0Z") }
+18.75% { d: path("M398 -341c-145 0 -399 394 -398 411 2 17 23 28 70 31 77 5 122 -10 221 -4 89 6 115 49 178 42 54 -6 74 -53 67 -71 -18 -44 27 -409 -138 -409 0 0 0 0 0 0Z") }
+21.35% { d: path("M414 -374c-146 0 -415 430 -414 444 2 14 15 26 53 41 53 20 110 35 218 13 111 -24 166 -22 212 -26 41 -3 60 -10 53 -29 -17 -44 43 -443 -122 -443 0 0 0 0 0 0Z") }
+22.4% { d: path("M418 -382c-146 0 -419 438 -418 452 2 13 13 26 48 43 48 24 108 47 217 18 117 -31 180 -40 222 -43 37 -3 57 0 49 -18 -17 -44 47 -452 -118 -452 0 0 0 0 0 0Z") }
+22.92% { d: path("M418 -384c-145 0 -419 440 -418 454 2 13 13 26 48 44 46 24 106 48 216 18 118 -32 182 -43 223 -46 37 -3 57 2 49 -16 -17 -44 47 -454 -118 -454 0 0 0 0 0 0Z") }
+23.44% { d: path("M416 -385c-145 0 -417 441 -416 455 2 14 13 27 48 44 48 25 107 46 217 17 117 -31 182 -40 222 -44 37 -3 57 1 49 -17 -17 -44 51 -455 -114 -455 0 0 -6 0 -6 0Z") }
+23.96% { d: path("M412 -388c-146 0 -413 443 -412 458 2 14 13 28 48 45 53 26 108 39 218 13 116 -28 181 -34 222 -38 37 -4 55 -2 48 -21 -17 -44 59 -457 -106 -457 0 0 -18 0 -18 0Z") }
+24.48% { d: path("M406 -392c-146 0 -408 446 -406 462 2 15 14 30 49 47 59 27 108 29 219 6 114 -24 179 -24 220 -29 38 -5 55 -7 48 -25 -17 -44 70 -460 -95 -460 0 0 -35 -1 -35 -1Z") }
+26.04% { d: path("M384 -405c-146 0 -386 456 -384 475 2 19 15 37 52 52 81 32 111 -5 223 -14 107 -9 172 8 214 0 41 -9 54 -22 47 -40 -18 -44 111 -472 -54 -472 0 0 -98 -1 -98 -1Z") }
+28.65% { d: path("M419 -397c-145 0 -397 440 -419 467 1 4 16 7 49 12 53 10 117 11 218 39 108 31 178 31 220 13 42 -18 56 -48 49 -66 -18 -44 71 -464 -94 -464 0 0 -23 -1 -23 -1Z") }
+29.69% { d: path("M428 -394c-145 0 -399 435 -428 464 0 0 17 -1 49 2 45 4 118 15 217 52 107 42 178 37 221 17 42 -21 56 -55 49 -73 -18 -44 61 -462 -104 -462 0 0 -4 0 -4 0Z") }
+30.21% { d: path("M430 -394c-146 0 -400 434 -430 464 0 0 17 -2 49 0 44 3 118 16 216 55 108 43 179 38 222 17 42 -21 56 -56 49 -74 -18 -44 59 -462 -106 -462 0 0 0 0 0 0Z") }
+30.73% { d: path("M429 -395c-145 0 -400 437 -429 466 0 0 17 -2 50 1 45 3 117 15 216 53 106 42 178 38 221 17 42 -20 56 -55 49 -73 -18 -45 58 -464 -107 -464 0 0 0 0 0 0Z") }
+31.77% { d: path("M424 -404c-146 0 -401 454 -423 480 0 3 18 2 55 6 49 5 115 12 214 44 100 33 175 37 217 17 42 -19 56 -51 49 -69 -18 -45 53 -478 -112 -478 0 0 0 0 0 0Z") }
+34.38% { d: path("M402 -437c-145 0 -400 519 -399 533 2 13 22 19 79 28 65 10 105 1 203 3 75 2 163 36 204 21 41 -14 53 -36 46 -54 -17 -45 32 -531 -133 -531 0 0 0 0 0 0Z") }
+35.42% { d: path("M458 -419c-145 0 -456 504 -454 518 1 14 19 20 70 29 59 11 122 12 206 9 73 -4 154 14 202 8 42 -7 59 -30 53 -48 -14 -45 89 -516 -77 -516 0 0 0 0 0 0Z") }
+36.46% { d: path("M438 -375c-146 0 -435 463 -434 477 2 14 17 21 62 31 53 11 140 23 209 13 72 -10 146 -7 201 -5 42 1 64 -23 59 -40 -11 -46 68 -476 -97 -476 0 0 0 0 0 0Z") }
+38.54% { d: path("M473 -405c-145 0 -470 500 -468 514 1 14 11 23 44 32 42 13 109 25 216 24 112 -1 153 -26 195 -37 42 -12 64 -18 75 -20 7 -47 103 -513 -62 -513 0 0 0 0 0 0Z") }
+40.1% { d: path("M468 -407c-145 0 -461 524 -460 539 1 14 12 23 44 33 43 12 112 15 213 17 101 1 145 -8 192 -20 45 -11 69 -19 74 -29 3 -47 102 -540 -63 -540 0 0 0 0 0 0Z") }
+41.67% { d: path("M462 -410c-146 0 -451 555 -450 571 1 13 13 24 45 33 42 12 114 3 207 9 88 4 135 14 191 2 46 -11 73 -21 72 -40 -4 -47 100 -575 -65 -575 0 0 0 0 0 0Z") }
+43.75% { d: path("M428 -470c-146 0 -410 656 -410 673 1 13 14 25 45 33 43 12 101 15 183 26 67 9 141 24 206 9 52 -12 70 -39 69 -58 -3 -48 72 -683 -93 -683 0 0 0 0 0 0Z") }
+47.92% { d: path("M402 -441c-146 0 -365 739 -367 761 0 10 17 27 47 34 43 11 79 14 137 56 77 55 160 44 222 14 61 -29 62 -60 61 -81 0 -48 65 -784 -100 -784 0 0 0 0 0 0Z") }
+51.04% { d: path("M402 -407c-146 0 -359 749 -359 784 2 22 11 43 30 52 47 22 50 17 129 39 86 23 177 23 229 -4 52 -26 63 -57 64 -78 3 -45 72 -793 -93 -793 0 0 0 0 0 0Z") }
+54.17% { d: path("M421 -358c-145 0 -370 728 -373 770 1 10 14 32 26 42 50 41 94 46 182 54 84 7 123 4 171 -21 47 -25 62 -55 64 -75 5 -44 95 -770 -70 -770 0 0 0 0 0 0Z") }
+55.73% { d: path("M445 -436c-145 0 -389 824 -394 870 0 2 7 23 24 38 45 40 98 58 175 60 89 3 130 -18 174 -41 45 -24 61 -43 64 -62 6 -43 122 -865 -43 -865 0 0 0 0 0 0Z") }
+56.25% { d: path("M450 -454c-145 0 -393 845 -399 893 0 0 6 21 25 37 43 39 98 60 173 62 89 1 131 -23 175 -46 44 -24 61 -40 63 -59 7 -44 128 -887 -37 -887 0 0 0 0 0 0Z") }
+57.81%, 100% { d: path("M450 -454c-145 0 -393 845 -399 893 0 0 6 21 25 37 43 39 98 60 173 62 89 1 131 -23 175 -46 44 -24 61 -40 63 -59 7 -44 129 -887 -37 -887 0 0 0 0 0 0Z") }
+}
+@keyframes smoothie-sorbet-shown {
+0% { opacity: 1; animation-timing-function: steps(1, end) }
+57.81%, 100% { opacity: 0; animation-timing-function: steps(1, end) }
+}
+@keyframes smoothie-sorbet-shape-2 {
+0%, 57.81% { d: path("M82 25c-9 32 -53 175 -94 310 -41 136 -80 263 -80 263 0 0 0 7 6 16 6 8 17 18 39 24 43 12 62 -11 62 -11 0 0 156 -521 174 -585 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+81.25% { d: path("M82 25c-9 32 -53 175 -94 310 -41 136 -80 263 -80 263 0 0 0 7 6 16 6 8 17 18 39 24 43 12 62 -11 62 -11 0 0 156 -521 174 -585 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+81.77% { d: path("M82 25c-9 32 -53 176 -94 311 -41 135 -80 261 -80 261 0 0 1 8 7 16 6 9 17 19 39 24 42 12 62 -11 62 -11 0 0 155 -520 173 -584 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+82.81% { d: path("M82 25c-10 32 -54 178 -94 311 -41 132 -78 256 -78 256 0 0 1 7 7 16 7 8 19 17 40 22 41 11 61 -11 61 -11 0 0 153 -514 171 -577 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+83.85% { d: path("M82 25c-10 34 -55 184 -95 312 -38 126 -74 245 -74 245 0 0 3 8 9 16 8 7 20 16 41 20 40 9 58 -11 58 -11 0 0 150 -502 168 -565 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+84.9% { d: path("M82 25c-10 35 -58 190 -95 313 -36 119 -70 230 -70 230 0 0 5 10 12 16 9 7 22 14 42 18 38 6 55 -12 55 -12 0 0 146 -486 163 -548 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+88.54% { d: path("M82 25c-12 42 -67 221 -97 318 -26 85 -50 165 -50 165 0 0 15 14 24 16 16 4 33 5 49 3 27 -4 40 -12 40 -12 0 0 125 -415 141 -473 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+91.67% { d: path("M82 25c-15 51 -79 260 -98 324 -14 44 -26 85 -26 85 0 0 5 14 38 13 19 0 39 -5 57 -12 16 -5 23 -12 23 -12 0 0 98 -328 113 -381 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+93.75% { d: path("M82 25c-16 56 -87 285 -100 329 -5 16 -9 30 -9 30 0 0 4 23 48 16 22 -4 55 -20 63 -26 9 -8 10 -13 10 -13 0 0 81 -269 95 -319 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+94.79% { d: path("M82 25c-17 59 -90 298 -100 331 -1 2 -2 3 -2 3 0 0 -4 29 54 17 23 -5 65 -33 65 -33 0 0 4 -13 4 -13 0 0 72 -239 86 -288 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+95.83% { d: path("M82 25c-17 57 -88 291 -95 313 0 2 -1 3 -1 3 0 0 4 19 51 12 25 -2 52 -13 64 -18 1 -2 4 -12 4 -13 2 -6 70 -230 84 -280 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+96.88% { d: path("M82 25c-16 55 -86 284 -90 295 0 1 0 3 0 3 0 0 13 7 49 7 21 0 43 -2 63 -4 1 -3 3 -10 3 -11 4 -13 68 -221 82 -273 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+97.92% { d: path("M82 25c-15 52 -84 277 -84 277 0 0 -1 4 -1 4 0 0 22 -2 47 1 27 2 36 8 62 10 2 -4 3 -7 3 -10 7 -20 65 -212 80 -265 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+98.96% { d: path("M82 25c-17 57 -76 252 -82 270 0 1 -1 3 -1 3 0 0 23 13 59 13 38 1 45 -9 53 -9 0 -1 1 -4 2 -8 10 -31 61 -197 76 -252 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+99.48% { d: path("M82 25c-17 59 -74 244 -81 268 -1 1 -1 2 -1 2 0 0 23 17 62 18 41 0 48 -15 50 -15 0 0 1 -3 2 -8 11 -34 59 -192 75 -248 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+100% { d: path("M82 25c-17 59 -73 242 -81 267 0 2 -1 3 -1 3 0 0 24 18 63 18 43 0 49 -17 49 -17 0 0 1 -2 2 -7 11 -35 59 -191 75 -247 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z") }
+}
+@keyframes smoothie-sorbet-translate-2 {
+0%, 57.81% { translate: 4px -14px }
+85.42% { translate: 4.1px -14.3px }
+86.98% { translate: 4.4px -15.5px }
+88.54% { translate: 5px -17.5px }
+90.63% { translate: 5.9px -21px }
+94.27% { translate: 7.8px -27.9px }
+96.35% { translate: 8.7px -31.2px }
+98.44% { translate: 9.7px -33.4px }
+100% { translate: 10px -34px }
+}
+@keyframes smoothie-sorbet-shown-3 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+57.81%, 100% { opacity: 1; animation-timing-function: steps(1, end) }
+}
+@keyframes smoothie-sorbet-shape-3 {
+0% { d: path("M58 287c37 0 57 -19 57 -19 0 0 10 -36 10 -36 0 0 -31 24 -64 31 -35 8 -61 11 -61 11 0 0 14 13 58 13Z") }
+42.19% { d: path("M58 287c37 0 57 -19 57 -19 0 0 10 -36 10 -36 0 0 -31 24 -64 31 -35 8 -61 11 -61 11 0 0 14 13 58 13Z") }
+44.27% { d: path("M58 287c37 0 57 -19 57 -19 0 0 10 -37 10 -37 0 0 -31 22 -64 30 -36 8 -61 8 -61 13 0 0 14 13 58 13Z") }
+50% { d: path("M58 287c37 0 57 -19 57 -19 0 0 12 -45 12 -45 0 0 -34 19 -69 26 -38 7 -58 -3 -58 25 0 0 14 13 58 13Z") }
+52.6% { d: path("M58 287c37 0 57 -19 57 -19 0 0 13 -46 13 -46 0 0 -35 19 -70 25 -39 7 -58 -4 -58 27 0 0 14 13 58 13Z") }
+85.42% { d: path("M58 287c37 0 57 -19 57 -19 0 0 13 -46 13 -46 0 0 -35 19 -70 25 -39 7 -58 -4 -58 27 0 0 14 13 58 13Z") }
+87.5% { d: path("M58 287c37 0 57 -19 57 -19 0 0 12 -45 12 -45 0 0 -34 20 -69 26 -38 7 -58 -2 -58 25 0 0 14 13 58 13Z") }
+95.83% { d: path("M58 287c37 0 57 -19 57 -19 0 0 10 -37 10 -37 0 0 -31 22 -64 30 -36 8 -61 8 -61 13 0 0 14 13 58 13Z") }
+100% { d: path("M58 287c37 0 57 -19 57 -19 0 0 10 -36 10 -36 0 0 -31 24 -64 31 -35 8 -61 11 -61 11 0 0 14 13 58 13Z") }
+}
+@keyframes smoothie-sorbet-translate-3 {
+0% { translate: 10px -34px }
+3.13% { translate: 10px -34px }
+3.65% { translate: 11.2px -33.8px }
+4.17% { translate: 14.5px -33.3px }
+4.69% { translate: 19.3px -32.6px }
+5.21% { translate: 25.1px -31.7px }
+6.25% { translate: 37.8px -29.9px }
+6.77% { translate: 43.6px -29px }
+7.29% { translate: 48.4px -28.3px }
+7.81% { translate: 51.7px -27.8px }
+8.33% { translate: 52.9px -27.6px }
+8.85% { translate: 52px -27.7px }
+9.38% { translate: 49.5px -27.9px }
+9.9% { translate: 45.8px -28.2px }
+10.42% { translate: 41.1px -28.6px }
+10.94% { translate: 35.9px -29.1px }
+12.5% { translate: 19.4px -30.5px }
+13.02% { translate: 14.7px -30.9px }
+13.54% { translate: 11px -31.3px }
+14.06% { translate: 8.5px -31.5px }
+14.58% { translate: 7.6px -31.6px }
+15.1% { translate: 8px -31.4px }
+15.63% { translate: 9.3px -31px }
+16.15% { translate: 11.3px -30.2px }
+16.67% { translate: 14px -29.3px }
+17.19% { translate: 17.3px -28.1px }
+17.71% { translate: 21.1px -26.8px }
+18.75% { translate: 30px -23.7px }
+20.31% { translate: 45.9px -22.5px }
+20.83% { translate: 50.2px -22.1px }
+21.35% { translate: 53.2px -21.9px }
+21.88% { translate: 54.3px -21.8px }
+22.4% { translate: 53.7px -22px }
+22.92% { translate: 51.8px -22.6px }
+23.44% { translate: 49px -23.4px }
+23.96% { translate: 45.5px -24.6px }
+24.48% { translate: 41.3px -25.9px }
+26.56% { translate: 22.7px -31.7px }
+27.08% { translate: 18.5px -33.1px }
+27.6% { translate: 14.9px -34.2px }
+28.13% { translate: 12.1px -35.1px }
+28.65% { translate: 10.2px -35.7px }
+29.17% { translate: 9.6px -35.9px }
+30.73% { translate: 9.7px -36.3px }
+34.38% { translate: 10px -38.4px }
+35.94% { translate: 10.1px -38.8px }
+40.63% { translate: 11.6px -41.5px }
+41.67% { translate: 11.7px -41.7px }
+42.71% { translate: 11.5px -41.1px }
+43.75% { translate: 11px -39.2px }
+44.27% { translate: 10.6px -37.7px }
+47.4% { translate: 6.9px -24.6px }
+48.44% { translate: 6px -21.3px }
+49.48% { translate: 5.3px -18.8px }
+50.52% { translate: 4.8px -17px }
+52.08% { translate: 4.3px -15.2px }
+53.65% { translate: 4.1px -14.3px }
+55.21% { translate: 4px -14px }
+85.42% { translate: 4.1px -14.3px }
+86.98% { translate: 4.4px -15.5px }
+88.54% { translate: 5px -17.5px }
+90.63% { translate: 5.9px -21px }
+94.27% { translate: 7.8px -27.9px }
+96.35% { translate: 8.7px -31.2px }
+98.44% { translate: 9.7px -33.4px }
+100% { translate: 10px -34px }
+}
+@keyframes smoothie-sorbet-rotate-2 {
+0% { rotate: 0deg }
+3.13% { rotate: 0deg }
+3.65% { rotate: -0.31deg }
+4.17% { rotate: -1.14deg }
+4.69% { rotate: -2.38deg }
+6.77% { rotate: -8.62deg }
+7.29% { rotate: -9.85deg }
+7.81% { rotate: -10.69deg }
+8.33% { rotate: -11deg }
+8.85% { rotate: -10.78deg }
+9.38% { rotate: -10.19deg }
+9.9% { rotate: -9.28deg }
+10.42% { rotate: -8.15deg }
+12.5% { rotate: -2.86deg }
+13.02% { rotate: -1.72deg }
+13.54% { rotate: -0.82deg }
+14.06% { rotate: -0.22deg }
+14.58% { rotate: 0deg }
+15.1% { rotate: -0.16deg }
+15.63% { rotate: -0.61deg }
+16.15% { rotate: -1.3deg }
+17.19% { rotate: -3.2deg }
+19.27% { rotate: -7.79deg }
+20.31% { rotate: -9.7deg }
+20.83% { rotate: -10.39deg }
+21.35% { rotate: -10.84deg }
+21.88% { rotate: -11deg }
+22.4% { rotate: -10.84deg }
+22.92% { rotate: -10.39deg }
+23.44% { rotate: -9.71deg }
+24.48% { rotate: -7.8deg }
+26.56% { rotate: -3.22deg }
+27.6% { rotate: -1.31deg }
+28.13% { rotate: -0.61deg }
+28.65% { rotate: -0.16deg }
+29.17% { rotate: 0deg }
+30.21% { rotate: -0.09deg }
+33.33% { rotate: -0.87deg }
+35.42% { rotate: -1deg }
+37.5% { rotate: -0.87deg }
+40.63% { rotate: -0.1deg }
+42.19% { rotate: -0.04deg }
+43.23% { rotate: -0.32deg }
+45.83% { rotate: -1.34deg }
+46.88% { rotate: -1.5deg }
+48.44% { rotate: -1.36deg }
+53.13% { rotate: -0.24deg }
+55.21% { rotate: 0deg }
+100% { rotate: 0deg }
+}
+@keyframes smoothie-balls-outlines-translate {
+0% { translate: 675.8px 690.9px }
+1.56% { translate: 676.2px 689.3px }
+3.13% { translate: 677.3px 686px }
+4.69% { translate: 679.6px 680.7px }
+5.73% { translate: 682.4px 675.8px }
+6.25% { translate: 684.3px 673px }
+7.29% { translate: 689.4px 666.4px }
+7.81% { translate: 692.7px 662.8px }
+8.33% { translate: 696.7px 659px }
+9.38% { translate: 705.8px 651.7px }
+9.9% { translate: 710.2px 648.9px }
+10.42% { translate: 713.6px 647px }
+10.94% { translate: 716.2px 645.7px }
+12.5% { translate: 724.3px 642.5px }
+14.06% { translate: 733.1px 639.3px }
+15.1% { translate: 739px 636.1px }
+15.63% { translate: 741.5px 633.4px }
+16.15% { translate: 743px 629.5px }
+16.67% { translate: 743px 624.4px }
+17.19% { translate: 737.6px 619.6px }
+17.71% { translate: 729.4px 617.1px }
+18.23% { translate: 720.6px 615.5px }
+19.27% { translate: 702.2px 613.8px }
+20.31% { translate: 683.5px 613.3px }
+21.35% { translate: 664.7px 613.9px }
+22.4% { translate: 646.3px 615.6px }
+23.44% { translate: 628.8px 618.9px }
+23.96% { translate: 620.7px 621.4px }
+24.48% { translate: 613.8px 625.1px }
+25% { translate: 610.2px 630.2px }
+25.52% { translate: 610.5px 634.9px }
+26.04% { translate: 612.2px 639.1px }
+27.08% { translate: 616.9px 646.2px }
+28.13% { translate: 622.2px 652.3px }
+29.17% { translate: 627.5px 657.8px }
+30.73% { translate: 635.5px 665.3px }
+32.29% { translate: 643.5px 672.2px }
+38.54% { translate: 674.6px 698.1px }
+39.58% { translate: 678.9px 703.1px }
+40.1% { translate: 679.4px 707px }
+40.63% { translate: 679.3px 712.4px }
+41.15% { translate: 679px 719.3px }
+41.67% { translate: 678.5px 727.9px }
+42.19% { translate: 677.7px 738.2px }
+42.71% { translate: 676.6px 750.4px }
+43.23% { translate: 675.1px 764.5px }
+43.75% { translate: 673.4px 780.2px }
+44.27% { translate: 671.3px 797.1px }
+45.31% { translate: 666.3px 831.6px }
+45.83% { translate: 663.7px 847.4px }
+46.35% { translate: 661.2px 861.1px }
+46.88% { translate: 658.9px 872.1px }
+47.4% { translate: 657px 880.5px }
+47.92% { translate: 655.6px 886.1px }
+48.44% { translate: 654.7px 889.4px }
+48.96% { translate: 654.5px 890.4px }
+49.48% { translate: 654.3px 890.8px }
+50.52% { translate: 653.6px 893.4px }
+52.08% { translate: 652px 899.4px }
+53.65% { translate: 650px 906.4px }
+57.81% { translate: 655.3px 887.2px }
+59.38% { translate: 657.2px 880.5px }
+60.94% { translate: 658.9px 874.4px }
+62.5% { translate: 657.4px 879.6px }
+64.06% { translate: 656.2px 884px }
+65.63% { translate: 655.3px 887.4px }
+66.67% { translate: 654.8px 889px }
+80.21% { translate: 654.6px 890px }
+81.25% { translate: 654.5px 890.4px }
+81.77% { translate: 654px 892.1px }
+82.29% { translate: 653.1px 896px }
+82.81% { translate: 654.2px 898.8px }
+83.33% { translate: 657.4px 893.3px }
+83.85% { translate: 660.4px 886.9px }
+84.38% { translate: 663.4px 879.9px }
+85.42% { translate: 669.2px 864.8px }
+86.46% { translate: 674.7px 848.8px }
+87.5% { translate: 679.8px 832.3px }
+88.54% { translate: 684.3px 815.5px }
+89.58% { translate: 688.1px 798.8px }
+91.15% { translate: 692.2px 774.2px }
+92.19% { translate: 693.7px 758.5px }
+93.23% { translate: 694.1px 743.6px }
+93.75% { translate: 693.8px 736.5px }
+94.79% { translate: 692.2px 723.4px }
+95.83% { translate: 689.3px 712px }
+96.35% { translate: 687.3px 707.1px }
+96.88% { translate: 685.2px 702.8px }
+97.4% { translate: 683px 699.2px }
+97.92% { translate: 680.8px 696.3px }
+98.44% { translate: 678.8px 694px }
+98.96% { translate: 677.2px 692.4px }
+99.48% { translate: 676.1px 691.5px }
+100% { translate: 675.7px 691.1px }
+}
+@keyframes smoothie-balls-outlines-scale {
+0% { scale: 1 1 }
+43.75% { scale: 1 1 }
+44.27% { scale: 0.961 0.961 }
+44.79% { scale: 0.812 0.812 }
+45.31% { scale: 0.482 0.482 }
+45.83% { scale: 0.004 0.004 }
+46.35% { scale: 0 0 }
+91.15% { scale: 0 0 }
+91.67% { scale: 0.002 0.002 }
+92.19% { scale: 0.48 0.48 }
+92.71% { scale: 0.811 0.811 }
+93.23% { scale: 0.96 0.96 }
+93.75% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+@keyframes smoothie-balls-outlines-translate-2 {
+0% { translate: 591px 840.9px }
+3.13% { translate: 604px 835.3px }
+6.77% { translate: 618.1px 828.6px }
+7.81% { translate: 623.1px 825.8px }
+8.33% { translate: 626.3px 823.8px }
+8.85% { translate: 630.5px 821px }
+9.38% { translate: 635.1px 817.5px }
+9.9% { translate: 639.9px 813.6px }
+10.94% { translate: 649.5px 804.9px }
+11.98% { translate: 658.4px 794.8px }
+12.5% { translate: 662.2px 789px }
+13.02% { translate: 665.2px 782.6px }
+13.54% { translate: 666.4px 775.5px }
+14.06% { translate: 664px 768.3px }
+14.58% { translate: 657.9px 762.8px }
+15.1% { translate: 648.6px 759.4px }
+15.63% { translate: 637.8px 757.8px }
+16.15% { translate: 626.5px 757.4px }
+16.67% { translate: 615px 757.7px }
+17.71% { translate: 591.9px 759.9px }
+18.75% { translate: 569.1px 763.8px }
+19.79% { translate: 546.8px 769.1px }
+20.83% { translate: 525.6px 776.1px }
+21.35% { translate: 515.8px 780.3px }
+21.88% { translate: 506.8px 785.3px }
+22.4% { translate: 499.5px 791.3px }
+22.92% { translate: 495.7px 797.9px }
+23.44% { translate: 495.6px 803.4px }
+23.96% { translate: 497.6px 808.1px }
+24.48% { translate: 500.9px 811.7px }
+25% { translate: 504.8px 814.4px }
+26.04% { translate: 512.7px 818.2px }
+28.13% { translate: 527.8px 823.2px }
+30.73% { translate: 545.2px 828.1px }
+34.9% { translate: 571.1px 836.4px }
+36.46% { translate: 580.4px 840.1px }
+38.02% { translate: 589.5px 844.4px }
+39.06% { translate: 596.1px 848.6px }
+39.58% { translate: 599.5px 851.4px }
+40.1% { translate: 602.9px 854.7px }
+40.63% { translate: 606.1px 858.6px }
+41.15% { translate: 609.1px 863.1px }
+41.67% { translate: 611.7px 868.2px }
+42.19% { translate: 613.8px 873.8px }
+42.71% { translate: 615.4px 879.8px }
+43.23% { translate: 616.4px 886px }
+44.27% { translate: 616.8px 898.1px }
+44.79% { translate: 616.5px 903.6px }
+45.31% { translate: 615.9px 908.5px }
+45.83% { translate: 615.2px 912.6px }
+46.35% { translate: 614.4px 916px }
+46.88% { translate: 613.8px 918.7px }
+47.4% { translate: 613.2px 920.6px }
+47.92% { translate: 612.8px 921.9px }
+48.44% { translate: 612.6px 922.7px }
+53.65% { translate: 612.1px 923.7px }
+60.94% { translate: 612.8px 922.1px }
+66.67% { translate: 612.5px 922.8px }
+81.77% { translate: 612.4px 923px }
+82.81% { translate: 612.4px 922.4px }
+83.85% { translate: 612.5px 921px }
+84.9% { translate: 612.8px 918.7px }
+85.94% { translate: 613.1px 915.6px }
+86.46% { translate: 613.3px 913.6px }
+87.5% { translate: 613.6px 908.9px }
+88.54% { translate: 613.8px 903.3px }
+89.58% { translate: 613.8px 896.8px }
+91.15% { translate: 613.1px 886.3px }
+92.71% { translate: 611.4px 875.6px }
+94.27% { translate: 608.3px 865.6px }
+95.31% { translate: 605.4px 859.5px }
+96.35% { translate: 601.9px 854.3px }
+97.92% { translate: 595.7px 848px }
+98.96% { translate: 591.2px 845px }
+100% { translate: 586.5px 842.9px }
+}
+@keyframes smoothie-balls-outlines-scale-2 {
+0% { scale: 1 1 }
+45.83% { scale: 1 1 }
+46.35% { scale: 0.961 0.961 }
+46.88% { scale: 0.813 0.813 }
+47.4% { scale: 0.483 0.483 }
+47.92% { scale: 0.004 0.004 }
+48.44% { scale: 0 0 }
+88.02% { scale: 0 0 }
+88.54% { scale: 0.003 0.003 }
+89.06% { scale: 0.481 0.481 }
+89.58% { scale: 0.812 0.812 }
+90.1% { scale: 0.96 0.96 }
+90.63% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+@keyframes smoothie-balls-outlines-translate-3 {
+0% { translate: 558.2px 682.5px }
+1.56% { translate: 565.8px 679.9px }
+3.13% { translate: 574.2px 677.6px }
+4.69% { translate: 583.6px 675.8px }
+5.73% { translate: 590.6px 674.8px }
+6.77% { translate: 598.6px 674.1px }
+7.81% { translate: 607.7px 673.7px }
+9.38% { translate: 623.2px 674.4px }
+9.9% { translate: 629.1px 675.1px }
+10.42% { translate: 635.8px 676.5px }
+10.94% { translate: 642.7px 678.4px }
+11.46% { translate: 649.5px 681px }
+11.98% { translate: 656.3px 684.2px }
+12.5% { translate: 662.8px 688.2px }
+13.02% { translate: 668.7px 693.1px }
+13.54% { translate: 673.8px 699px }
+14.06% { translate: 677.5px 706px }
+14.58% { translate: 679.1px 713.8px }
+15.1% { translate: 678.5px 721.9px }
+15.63% { translate: 675.7px 730px }
+16.15% { translate: 669.8px 737.5px }
+16.67% { translate: 661.2px 743.2px }
+17.19% { translate: 651.4px 747px }
+17.71% { translate: 641px 749.7px }
+18.23% { translate: 630.4px 751.4px }
+18.75% { translate: 619.7px 752.4px }
+19.27% { translate: 609px 752.7px }
+19.79% { translate: 598.4px 752.6px }
+20.83% { translate: 577.5px 750.7px }
+21.35% { translate: 567.4px 749.1px }
+21.88% { translate: 557.7px 746.8px }
+22.4% { translate: 548.5px 743.9px }
+22.92% { translate: 540.1px 740.3px }
+23.44% { translate: 533.1px 735.8px }
+23.96% { translate: 528.9px 731.1px }
+24.48% { translate: 527px 727.5px }
+25% { translate: 525.7px 724.1px }
+25.52% { translate: 525px 720.7px }
+26.04% { translate: 524.8px 717.5px }
+27.08% { translate: 525.6px 711.6px }
+28.13% { translate: 528px 706.6px }
+29.17% { translate: 531.4px 702.5px }
+30.21% { translate: 535.6px 699.3px }
+31.25% { translate: 540.4px 697.1px }
+32.29% { translate: 545.6px 695.6px }
+33.33% { translate: 551px 695px }
+34.38% { translate: 556.7px 695.1px }
+35.42% { translate: 562.4px 695.9px }
+36.46% { translate: 568.2px 697.4px }
+37.5% { translate: 574px 699.6px }
+38.54% { translate: 579.7px 702.3px }
+39.58% { translate: 585.4px 705.6px }
+40.1% { translate: 588.6px 708px }
+40.63% { translate: 592.1px 711.9px }
+41.15% { translate: 595.6px 717.6px }
+41.67% { translate: 598.7px 725.3px }
+42.19% { translate: 601px 735px }
+42.71% { translate: 602.3px 746.7px }
+43.23% { translate: 602.7px 760.2px }
+43.75% { translate: 602.1px 775.3px }
+44.27% { translate: 600.6px 791.5px }
+44.79% { translate: 598.4px 808.1px }
+45.31% { translate: 595.6px 824.3px }
+45.83% { translate: 592.6px 839.2px }
+46.35% { translate: 589.8px 852.1px }
+46.88% { translate: 587.3px 862.6px }
+47.4% { translate: 585.3px 870.5px }
+47.92% { translate: 584px 875.8px }
+48.44% { translate: 583.2px 878.9px }
+48.96% { translate: 583px 879.9px }
+53.65% { translate: 583.1px 880.1px }
+60.94% { translate: 582.9px 879.7px }
+81.25% { translate: 583px 879.9px }
+82.29% { translate: 582.5px 878.9px }
+82.81% { translate: 581.9px 877.7px }
+83.33% { translate: 581.1px 875.9px }
+83.85% { translate: 580px 873.5px }
+84.38% { translate: 578.7px 870.5px }
+84.9% { translate: 577.1px 866.8px }
+85.42% { translate: 575.3px 862.5px }
+85.94% { translate: 573.3px 857.5px }
+86.46% { translate: 571.1px 851.9px }
+86.98% { translate: 568.7px 845.6px }
+87.5% { translate: 566.2px 838.7px }
+88.54% { translate: 561.1px 823.3px }
+89.58% { translate: 556.2px 806.3px }
+90.63% { translate: 552px 788.7px }
+91.67% { translate: 548.8px 771.3px }
+92.71% { translate: 546.7px 754.8px }
+93.75% { translate: 545.7px 739.7px }
+94.79% { translate: 545.8px 726.3px }
+95.31% { translate: 546.1px 720.2px }
+96.35% { translate: 547.3px 709.4px }
+96.88% { translate: 548px 704.7px }
+97.92% { translate: 549.8px 696.4px }
+98.96% { translate: 551.7px 689.7px }
+100% { translate: 553.5px 684.4px }
+}
+@keyframes smoothie-balls-outlines-scale-3 {
+0% { scale: 1 1 }
+43.75% { scale: 1 1 }
+44.27% { scale: 0.961 0.961 }
+44.79% { scale: 0.812 0.812 }
+45.31% { scale: 0.482 0.482 }
+45.83% { scale: 0.004 0.004 }
+46.35% { scale: 0 0 }
+93.23% { scale: 0 0 }
+93.75% { scale: 0.002 0.002 }
+94.27% { scale: 0.479 0.479 }
+94.79% { scale: 0.811 0.811 }
+95.31% { scale: 0.96 0.96 }
+95.83% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+@keyframes smoothie-balls-outlines-translate-4 {
+0% { translate: 635.4px 792.1px }
+2.08% { translate: 642.5px 784px }
+3.65% { translate: 648.3px 777.3px }
+5.21% { translate: 654.8px 770px }
+6.25% { translate: 659.7px 764.7px }
+7.29% { translate: 665.1px 758.8px }
+8.33% { translate: 671.4px 752.4px }
+10.42% { translate: 686.3px 738.3px }
+10.94% { translate: 690.9px 734.4px }
+11.46% { translate: 696.2px 730.2px }
+12.5% { translate: 707.8px 721.6px }
+13.54% { translate: 720.5px 713.6px }
+14.06% { translate: 727.3px 709.9px }
+14.58% { translate: 734.3px 706.6px }
+15.1% { translate: 741.7px 703.9px }
+15.63% { translate: 749.5px 702.3px }
+16.15% { translate: 757.5px 703px }
+16.67% { translate: 764.1px 707.9px }
+17.19% { translate: 766.2px 716.9px }
+17.71% { translate: 765.1px 726.7px }
+18.23% { translate: 762.5px 736.5px }
+18.75% { translate: 759.2px 746.1px }
+19.27% { translate: 755.2px 755.5px }
+19.79% { translate: 750.8px 764.8px }
+20.83% { translate: 740.7px 782.4px }
+21.88% { translate: 729px 798.7px }
+22.4% { translate: 722.6px 806px }
+22.92% { translate: 715.7px 812.7px }
+23.44% { translate: 708.4px 818.4px }
+23.96% { translate: 700.8px 822.9px }
+24.48% { translate: 693.2px 825.5px }
+25% { translate: 686.8px 826.2px }
+25.52% { translate: 682.8px 826px }
+26.04% { translate: 679.3px 825.7px }
+26.56% { translate: 676.3px 825.2px }
+27.6% { translate: 671.5px 824.2px }
+28.65% { translate: 667.4px 823.1px }
+30.73% { translate: 660.4px 820.5px }
+32.29% { translate: 655.1px 817.8px }
+33.33% { translate: 651.3px 815.6px }
+34.9% { translate: 645.5px 811.3px }
+36.46% { translate: 639.5px 805.8px }
+37.5% { translate: 635.5px 801.3px }
+38.54% { translate: 632px 795.9px }
+39.06% { translate: 631.4px 792.6px }
+39.58% { translate: 633.9px 794.2px }
+40.63% { translate: 638.3px 800.5px }
+41.67% { translate: 642.7px 807.6px }
+43.75% { translate: 651.8px 823px }
+44.79% { translate: 655.9px 830.1px }
+45.83% { translate: 659.1px 835.7px }
+46.35% { translate: 660.4px 837.8px }
+47.4% { translate: 662.1px 840.6px }
+48.44% { translate: 662.8px 841.8px }
+53.65% { translate: 663.4px 842.2px }
+60.94% { translate: 662.5px 841.6px }
+66.67% { translate: 662.9px 841.9px }
+82.29% { translate: 663.1px 841.9px }
+83.85% { translate: 663.2px 841.3px }
+84.9% { translate: 663.3px 840.4px }
+85.94% { translate: 663.3px 839.2px }
+86.98% { translate: 663.1px 837.3px }
+88.54% { translate: 662.5px 833.6px }
+90.63% { translate: 660.8px 826.6px }
+92.71% { translate: 657.5px 818.3px }
+94.79% { translate: 652.4px 809.9px }
+96.88% { translate: 645.4px 802.7px }
+98.44% { translate: 639px 798.6px }
+100% { translate: 632px 795.9px }
+}
+@keyframes smoothie-balls-outlines-scale-4 {
+0% { scale: 1 1 }
+43.75% { scale: 1 1 }
+44.27% { scale: 0.961 0.961 }
+44.79% { scale: 0.812 0.812 }
+45.31% { scale: 0.482 0.482 }
+45.83% { scale: 0.004 0.004 }
+46.35% { scale: 0 0 }
+89.06% { scale: 0 0 }
+89.58% { scale: 0.003 0.003 }
+90.1% { scale: 0.481 0.481 }
+90.63% { scale: 0.812 0.812 }
+91.15% { scale: 0.96 0.96 }
+91.67% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+@keyframes smoothie-balls-outlines-translate-5 {
+0% { translate: 663.6px 889.5px }
+1.56% { translate: 668.5px 887.2px }
+3.13% { translate: 671.8px 885.4px }
+4.69% { translate: 673.8px 884px }
+7.29% { translate: 675.7px 882.3px }
+8.33% { translate: 677.2px 880.9px }
+10.42% { translate: 683.5px 874.3px }
+11.98% { translate: 688.3px 868.2px }
+13.54% { translate: 691.7px 860.5px }
+14.06% { translate: 692.4px 857.4px }
+14.58% { translate: 692.6px 853.7px }
+15.1% { translate: 691.7px 849px }
+15.63% { translate: 689.8px 844.1px }
+16.67% { translate: 684.7px 834.3px }
+18.23% { translate: 675.4px 820px }
+19.79% { translate: 664.5px 806.9px }
+20.83% { translate: 656.2px 799.3px }
+21.35% { translate: 651.7px 796.2px }
+21.88% { translate: 646.9px 793.9px }
+22.4% { translate: 641.9px 793.2px }
+22.92% { translate: 637.8px 794.6px }
+23.44% { translate: 635.5px 797.6px }
+23.96% { translate: 634.6px 801.5px }
+24.48% { translate: 634.5px 805.6px }
+25.52% { translate: 635.3px 814px }
+27.08% { translate: 637.8px 826.5px }
+29.17% { translate: 642.2px 842.5px }
+30.73% { translate: 645.9px 853.9px }
+32.29% { translate: 649.6px 864.8px }
+34.38% { translate: 654.6px 878.5px }
+36.46% { translate: 659.5px 891.4px }
+36.98% { translate: 660.2px 894.3px }
+37.5% { translate: 661.1px 896.6px }
+38.02% { translate: 662.3px 898.2px }
+38.54% { translate: 664px 898.4px }
+39.06% { translate: 665.1px 897.5px }
+40.63% { translate: 666.8px 894.8px }
+42.71% { translate: 667.8px 892.7px }
+45.83% { translate: 668.3px 891.5px }
+53.65% { translate: 668.7px 891.3px }
+60.94% { translate: 668.3px 891.4px }
+85.94% { translate: 668.5px 891.4px }
+91.67% { translate: 667.7px 891.3px }
+95.83% { translate: 665.9px 891.3px }
+97.4% { translate: 664.6px 891.3px }
+98.44% { translate: 663.3px 891.3px }
+99.48% { translate: 661.3px 891.4px }
+100% { translate: 659.5px 891.4px }
+}
+@keyframes smoothie-balls-outlines-scale-5 {
+0% { scale: 0.919 0.919 }
+40.63% { scale: 0.919 0.919 }
+41.15% { scale: 0.883 0.883 }
+41.67% { scale: 0.746 0.746 }
+42.19% { scale: 0.443 0.443 }
+42.71% { scale: 0.003 0.003 }
+43.23% { scale: 0 0 }
+88.02% { scale: 0 0 }
+88.54% { scale: 0.003 0.003 }
+89.06% { scale: 0.442 0.442 }
+89.58% { scale: 0.746 0.746 }
+90.1% { scale: 0.882 0.882 }
+90.63% { scale: 0.919 0.919 }
+100% { scale: 0.919 0.919 }
+}
+@keyframes smoothie-balls-outlines-translate-6 {
+0% { translate: 530.9px 938.5px }
+4.17% { translate: 549.4px 940px }
+6.25% { translate: 558.6px 939.9px }
+7.29% { translate: 564px 939.5px }
+7.81% { translate: 567.3px 938.9px }
+8.33% { translate: 571.2px 937.7px }
+8.85% { translate: 575.4px 934.7px }
+9.38% { translate: 575.7px 928.5px }
+9.9% { translate: 567.6px 921.4px }
+10.42% { translate: 555.3px 915.3px }
+10.94% { translate: 541.6px 909.7px }
+11.46% { translate: 527px 904.6px }
+12.5% { translate: 496.8px 895.4px }
+13.54% { translate: 466.1px 887.7px }
+14.06% { translate: 450.9px 884.7px }
+14.58% { translate: 436px 882.5px }
+15.1% { translate: 422px 881.8px }
+15.63% { translate: 411.4px 884.9px }
+16.15% { translate: 408.6px 890.6px }
+16.67% { translate: 408px 895.2px }
+17.19% { translate: 408.8px 899.1px }
+17.71% { translate: 410.5px 902.2px }
+18.23% { translate: 412.6px 904.7px }
+19.27% { translate: 417.1px 908.5px }
+20.83% { translate: 423.8px 912.9px }
+23.96% { translate: 437px 919.7px }
+25.52% { translate: 445.8px 923px }
+27.6% { translate: 459.3px 926.6px }
+30.73% { translate: 480.9px 930.9px }
+34.38% { translate: 505.6px 935px }
+37.5% { translate: 525.9px 937.9px }
+38.02% { translate: 528.6px 938.4px }
+38.54% { translate: 530.5px 938.7px }
+39.06% { translate: 532px 938.8px }
+40.1% { translate: 534.1px 938.7px }
+41.15% { translate: 535px 937.9px }
+43.23% { translate: 534.2px 936.5px }
+45.83% { translate: 533.8px 935.9px }
+53.65% { translate: 534.3px 935.9px }
+60.94% { translate: 533.6px 935.8px }
+66.67% { translate: 533.9px 935.9px }
+86.98% { translate: 533.8px 935.9px }
+91.15% { translate: 532.6px 936px }
+94.27% { translate: 530.4px 936.1px }
+95.83% { translate: 528.5px 936.2px }
+96.88% { translate: 526.9px 936.3px }
+97.92% { translate: 524.7px 936.5px }
+98.96% { translate: 522px 937.1px }
+100% { translate: 526px 937.9px }
+}
+@keyframes smoothie-balls-outlines-scale-6 {
+0% { scale: 1 1 }
+43.75% { scale: 1 1 }
+44.27% { scale: 0.961 0.961 }
+44.79% { scale: 0.812 0.812 }
+45.31% { scale: 0.482 0.482 }
+45.83% { scale: 0.004 0.004 }
+46.35% { scale: 0 0 }
+86.98% { scale: 0 0 }
+87.5% { scale: 0.003 0.003 }
+88.02% { scale: 0.482 0.482 }
+88.54% { scale: 0.812 0.812 }
+89.06% { scale: 0.96 0.96 }
+89.58% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+@keyframes smoothie-balls-outlines-translate-7 {
+0% { translate: 417.4px 915.5px }
+2.08% { translate: 425.3px 920.3px }
+4.17% { translate: 432.6px 924.6px }
+7.29% { translate: 443px 929.5px }
+8.33% { translate: 447.1px 930.7px }
+8.85% { translate: 449.7px 931.1px }
+9.38% { translate: 453.1px 931.1px }
+9.9% { translate: 457.3px 929.9px }
+10.42% { translate: 461.3px 926px }
+10.94% { translate: 459.1px 917px }
+11.46% { translate: 450.3px 907.8px }
+11.98% { translate: 439.6px 899px }
+12.5% { translate: 428.1px 890.6px }
+14.06% { translate: 391.3px 866.1px }
+15.1% { translate: 366.8px 850.3px }
+15.63% { translate: 355.1px 842.7px }
+16.15% { translate: 344.3px 835.3px }
+16.67% { translate: 336.1px 828.7px }
+17.19% { translate: 332.2px 824.8px }
+17.71% { translate: 329.6px 821.8px }
+18.75% { translate: 326.2px 816.8px }
+19.79% { translate: 324.2px 812.3px }
+20.83% { translate: 323.8px 808px }
+21.35% { translate: 324.5px 806.2px }
+21.88% { translate: 326.1px 805px }
+22.4% { translate: 328px 804.8px }
+23.44% { translate: 331.6px 806.1px }
+24.48% { translate: 335.1px 808.8px }
+25% { translate: 337px 810.7px }
+25.52% { translate: 339.5px 813.6px }
+26.04% { translate: 342.2px 817.1px }
+26.56% { translate: 345.3px 821px }
+27.6% { translate: 351.9px 829.7px }
+30.73% { translate: 372.7px 857.9px }
+32.81% { translate: 385.6px 875.5px }
+33.85% { translate: 391.4px 883.6px }
+34.9% { translate: 396.9px 891.2px }
+36.46% { translate: 404.4px 901.5px }
+37.5% { translate: 408.8px 907.7px }
+38.54% { translate: 412.9px 913.4px }
+39.58% { translate: 416.2px 918px }
+40.63% { translate: 418.3px 921.5px }
+41.15% { translate: 418.9px 922.9px }
+41.67% { translate: 419.1px 924.2px }
+42.19% { translate: 418.5px 924.9px }
+43.23% { translate: 416.9px 924.7px }
+44.27% { translate: 415.9px 924.5px }
+46.88% { translate: 415px 924.3px }
+53.65% { translate: 415px 924.7px }
+60.94% { translate: 414.9px 924.1px }
+85.94% { translate: 415px 924.5px }
+89.58% { translate: 414.9px 924px }
+93.23% { translate: 414.7px 922.9px }
+96.35% { translate: 414.3px 920.7px }
+98.44% { translate: 413.8px 917.9px }
+99.48% { translate: 413.3px 915.4px }
+100% { translate: 413px 913.4px }
+}
+@keyframes smoothie-balls-outlines-scale-7 {
+0% { scale: 0.989 0.989 }
+42.71% { scale: 0.989 0.989 }
+43.23% { scale: 0.951 0.951 }
+43.75% { scale: 0.804 0.804 }
+44.27% { scale: 0.477 0.477 }
+44.79% { scale: 0.003 0.003 }
+45.31% { scale: 0 0 }
+86.98% { scale: 0 0 }
+87.5% { scale: 0.003 0.003 }
+88.02% { scale: 0.477 0.477 }
+88.54% { scale: 0.803 0.803 }
+89.06% { scale: 0.95 0.95 }
+89.58% { scale: 0.989 0.989 }
+100% { scale: 0.989 0.989 }
+}
+@keyframes smoothie-balls-outlines-translate-8 {
+0% { translate: 479.4px 843.5px }
+1.04% { translate: 483.1px 840px }
+2.08% { translate: 487.6px 837.2px }
+3.13% { translate: 492.5px 835px }
+4.17% { translate: 497.9px 833.6px }
+5.73% { translate: 506.8px 832.9px }
+6.77% { translate: 513.3px 833.8px }
+7.29% { translate: 516.6px 834.9px }
+8.33% { translate: 522.7px 838.5px }
+8.85% { translate: 525.3px 841.4px }
+9.38% { translate: 526.4px 845.4px }
+9.9% { translate: 525px 849.5px }
+11.98% { translate: 514.6px 863.9px }
+12.5% { translate: 512.5px 867.9px }
+13.02% { translate: 511px 872.1px }
+13.54% { translate: 510.2px 876.6px }
+14.06% { translate: 510.2px 881.1px }
+14.58% { translate: 510.8px 885.4px }
+15.1% { translate: 512.1px 889.5px }
+15.63% { translate: 514px 893.3px }
+16.15% { translate: 516.3px 896.9px }
+17.19% { translate: 522.3px 903.1px }
+17.71% { translate: 525.7px 905.7px }
+18.75% { translate: 533.1px 909.8px }
+19.79% { translate: 541.1px 912.5px }
+20.31% { translate: 545.2px 913.2px }
+20.83% { translate: 549.3px 913.3px }
+21.35% { translate: 553.4px 912.6px }
+21.88% { translate: 556.9px 910.8px }
+22.4% { translate: 559.3px 907.7px }
+22.92% { translate: 559.9px 904.2px }
+23.44% { translate: 559px 900.8px }
+23.96% { translate: 556.9px 897.6px }
+25% { translate: 551.4px 891.8px }
+27.08% { translate: 538.1px 881.1px }
+29.69% { translate: 520.4px 869.4px }
+31.77% { translate: 506.5px 861.3px }
+33.33% { translate: 496.5px 855.9px }
+35.42% { translate: 483.5px 849.8px }
+36.46% { translate: 477px 847.9px }
+36.98% { translate: 474.2px 849.6px }
+37.5% { translate: 472.4px 852.8px }
+38.54% { translate: 470px 860.2px }
+39.58% { translate: 468.3px 868.8px }
+41.15% { translate: 466.7px 883.5px }
+42.71% { translate: 466.5px 899.4px }
+43.75% { translate: 467.2px 909.6px }
+44.79% { translate: 468.5px 918.3px }
+45.31% { translate: 469.3px 921.8px }
+45.83% { translate: 470.1px 924.8px }
+46.35% { translate: 470.9px 927.2px }
+46.88% { translate: 471.6px 929px }
+47.4% { translate: 472.2px 930.3px }
+48.44% { translate: 472.9px 931.7px }
+49.48% { translate: 473.1px 932.1px }
+50.52% { translate: 473.6px 933.2px }
+53.65% { translate: 476.5px 938.7px }
+57.81% { translate: 472.3px 930.5px }
+60.94% { translate: 469.4px 925.1px }
+64.06% { translate: 471.6px 929.2px }
+66.67% { translate: 472.7px 931.3px }
+81.77% { translate: 473px 931.9px }
+83.33% { translate: 473.9px 930.9px }
+84.38% { translate: 474.8px 929.2px }
+85.42% { translate: 476px 926.7px }
+86.46% { translate: 477.6px 923.1px }
+87.5% { translate: 479.4px 918.5px }
+88.54% { translate: 481.4px 913px }
+90.1% { translate: 484.5px 903.3px }
+92.19% { translate: 488.1px 888.9px }
+93.75% { translate: 489.8px 878px }
+94.79% { translate: 490.2px 871.1px }
+96.35% { translate: 489.4px 861.3px }
+97.4% { translate: 487.4px 855.6px }
+97.92% { translate: 485.9px 853.2px }
+98.96% { translate: 481.8px 849.5px }
+100% { translate: 477px 847.9px }
+}
+@keyframes smoothie-balls-outlines-scale-8 {
+0% { scale: 0.989 0.989 }
+46.88% { scale: 0.989 0.989 }
+47.4% { scale: 0.951 0.951 }
+47.92% { scale: 0.804 0.804 }
+48.44% { scale: 0.478 0.478 }
+48.96% { scale: 0.004 0.004 }
+49.48% { scale: 0 0 }
+88.02% { scale: 0 0 }
+88.54% { scale: 0.003 0.003 }
+89.06% { scale: 0.476 0.476 }
+89.58% { scale: 0.803 0.803 }
+90.1% { scale: 0.95 0.95 }
+90.63% { scale: 0.989 0.989 }
+100% { scale: 0.989 0.989 }
+}
+@keyframes smoothie-balls-outlines-translate-9 {
+0% { translate: 422.1px 781.5px }
+1.04% { translate: 426.9px 782.5px }
+2.08% { translate: 431.6px 782.3px }
+5.73% { translate: 446.9px 778.8px }
+7.29% { translate: 453.1px 778.3px }
+7.81% { translate: 455.1px 778.6px }
+8.33% { translate: 457.1px 779.6px }
+8.85% { translate: 458.8px 781.2px }
+9.38% { translate: 460.1px 783.7px }
+9.9% { translate: 461px 786.7px }
+10.42% { translate: 461.1px 790px }
+10.94% { translate: 460.1px 793.3px }
+11.46% { translate: 458.2px 796.3px }
+11.98% { translate: 455.3px 798.6px }
+12.5% { translate: 451.9px 800.1px }
+13.02% { translate: 448.1px 801px }
+13.54% { translate: 444px 801.1px }
+14.06% { translate: 439.8px 800.6px }
+14.58% { translate: 435.4px 799.4px }
+15.1% { translate: 430.8px 797.3px }
+15.63% { translate: 425.4px 794px }
+16.15% { translate: 420.5px 786.6px }
+16.67% { translate: 417.5px 776.8px }
+17.71% { translate: 413.7px 755.4px }
+20.31% { translate: 406.2px 699.8px }
+21.35% { translate: 401.7px 678px }
+21.88% { translate: 398.5px 667.6px }
+22.4% { translate: 394.2px 657.8px }
+22.92% { translate: 388.1px 649.6px }
+23.44% { translate: 379.7px 645.2px }
+23.96% { translate: 371.7px 645.8px }
+24.48% { translate: 365.8px 648.6px }
+25% { translate: 361.5px 653.6px }
+25.52% { translate: 359.4px 660.2px }
+26.04% { translate: 359.3px 667.1px }
+26.56% { translate: 360.3px 674px }
+27.6% { translate: 364.2px 687.2px }
+29.17% { translate: 372.1px 705.4px }
+30.73% { translate: 380.8px 721.6px }
+32.29% { translate: 389.4px 736.1px }
+33.85% { translate: 397.5px 748.8px }
+35.42% { translate: 405.1px 760.1px }
+36.98% { translate: 411.9px 770.1px }
+38.54% { translate: 417.9px 778.9px }
+39.06% { translate: 419px 782.3px }
+39.58% { translate: 420px 786.2px }
+40.1% { translate: 421px 790.7px }
+40.63% { translate: 422px 795.7px }
+41.15% { translate: 423px 801.4px }
+41.67% { translate: 424px 807.7px }
+42.19% { translate: 425px 814.7px }
+42.71% { translate: 426px 822.2px }
+44.79% { translate: 429.8px 854.8px }
+45.31% { translate: 430.6px 862.3px }
+45.83% { translate: 431.3px 868.8px }
+46.35% { translate: 431.8px 874.3px }
+46.88% { translate: 432.2px 878.7px }
+47.4% { translate: 432.6px 882px }
+47.92% { translate: 432.8px 884.2px }
+48.44% { translate: 432.9px 885.5px }
+48.96% { translate: 433px 885.9px }
+53.65% { translate: 433.1px 886.8px }
+60.94% { translate: 432.8px 885px }
+66.67% { translate: 432.9px 885.8px }
+81.77% { translate: 432.9px 886px }
+82.81% { translate: 432.3px 885.2px }
+83.85% { translate: 431.2px 883.4px }
+84.9% { translate: 429.6px 880.5px }
+85.94% { translate: 427.4px 876.3px }
+86.98% { translate: 424.7px 870.9px }
+88.02% { translate: 421.7px 864.2px }
+89.58% { translate: 416.8px 852.1px }
+91.15% { translate: 412.4px 838.7px }
+92.71% { translate: 409.1px 825.1px }
+93.75% { translate: 407.8px 816.4px }
+95.31% { translate: 407.4px 804.2px }
+96.88% { translate: 409.1px 793.6px }
+97.92% { translate: 411.4px 787.7px }
+98.44% { translate: 412.8px 785.1px }
+98.96% { translate: 414.4px 782.8px }
+100% { translate: 418px 778.9px }
+}
+@keyframes smoothie-balls-outlines-scale-9 {
+0% { scale: 0.989 0.989 }
+45.83% { scale: 0.989 0.989 }
+46.35% { scale: 0.951 0.951 }
+46.88% { scale: 0.804 0.804 }
+47.4% { scale: 0.477 0.477 }
+47.92% { scale: 0.004 0.004 }
+48.44% { scale: 0 0 }
+89.06% { scale: 0 0 }
+89.58% { scale: 0.003 0.003 }
+90.1% { scale: 0.476 0.476 }
+90.63% { scale: 0.803 0.803 }
+91.15% { scale: 0.95 0.95 }
+91.67% { scale: 0.989 0.989 }
+100% { scale: 0.989 0.989 }
+}
+@keyframes smoothie-balls-outlines-translate-10 {
+0% { translate: 517.8px 756.9px }
+1.56% { translate: 523.2px 752.8px }
+2.6% { translate: 526.9px 751px }
+3.65% { translate: 530.5px 749.6px }
+5.21% { translate: 535.2px 748.3px }
+8.33% { translate: 542.6px 747.1px }
+8.85% { translate: 544.7px 746.9px }
+9.38% { translate: 547.9px 746.7px }
+9.9% { translate: 553.2px 746.8px }
+10.42% { translate: 559.9px 747.3px }
+10.94% { translate: 566.9px 748.4px }
+11.46% { translate: 574.2px 750px }
+11.98% { translate: 581.4px 752.2px }
+12.5% { translate: 588.6px 755.1px }
+13.02% { translate: 595.4px 759.1px }
+13.54% { translate: 601.1px 764.5px }
+14.06% { translate: 604.5px 771.7px }
+14.58% { translate: 604.1px 779.6px }
+15.1% { translate: 598.3px 785px }
+15.63% { translate: 590px 786.9px }
+16.15% { translate: 581.4px 787.4px }
+17.19% { translate: 564.1px 786.6px }
+17.71% { translate: 555.4px 785.6px }
+18.75% { translate: 538.2px 782.8px }
+19.79% { translate: 521.2px 779.3px }
+20.83% { translate: 504.5px 775px }
+22.4% { translate: 480.2px 767.4px }
+23.44% { translate: 464.7px 761.4px }
+23.96% { translate: 457.4px 757.9px }
+24.48% { translate: 450.5px 754.1px }
+25% { translate: 444.2px 749.7px }
+25.52% { translate: 439.3px 744.5px }
+26.04% { translate: 438.1px 738.5px }
+26.56% { translate: 440.2px 733.7px }
+27.08% { translate: 443.6px 730.3px }
+27.6% { translate: 447.8px 728.6px }
+28.13% { translate: 452px 728.1px }
+28.65% { translate: 456px 728.5px }
+29.17% { translate: 459.7px 729.4px }
+30.21% { translate: 466.5px 732.1px }
+31.77% { translate: 475.3px 737.2px }
+33.33% { translate: 483px 743.2px }
+34.9% { translate: 490.1px 749.7px }
+36.46% { translate: 496.6px 756.7px }
+38.54% { translate: 504.7px 766.9px }
+39.58% { translate: 508.4px 772.4px }
+40.1% { translate: 510.4px 775.4px }
+40.63% { translate: 512.6px 779.1px }
+41.15% { translate: 515px 783.6px }
+41.67% { translate: 517.7px 788.8px }
+42.19% { translate: 520.4px 795px }
+42.71% { translate: 523.2px 802px }
+43.23% { translate: 526px 810px }
+43.75% { translate: 528.7px 818.8px }
+44.27% { translate: 531.1px 828.1px }
+45.31% { translate: 534.9px 847px }
+45.83% { translate: 536.1px 855.5px }
+46.35% { translate: 536.9px 862.8px }
+46.88% { translate: 537.3px 868.7px }
+47.4% { translate: 537.4px 873.2px }
+47.92% { translate: 537.4px 876.2px }
+48.44% { translate: 537.2px 877.9px }
+48.96% { translate: 537px 878.4px }
+53.65% { translate: 536.4px 878.8px }
+60.94% { translate: 537.5px 878px }
+66.67% { translate: 537px 878.4px }
+81.77% { translate: 536.8px 878.4px }
+82.81% { translate: 536.1px 877.7px }
+83.85% { translate: 534.8px 875.7px }
+84.9% { translate: 533.1px 872.5px }
+85.94% { translate: 530.9px 867.9px }
+86.46% { translate: 529.7px 865px }
+87.5% { translate: 526.9px 858.2px }
+88.02% { translate: 525.5px 854.3px }
+89.06% { translate: 522.5px 845.6px }
+91.15% { translate: 517.2px 826.3px }
+92.19% { translate: 515.2px 816.4px }
+93.23% { translate: 513.7px 806.9px }
+94.79% { translate: 512.5px 793.7px }
+96.35% { translate: 512.4px 782px }
+97.92% { translate: 513.1px 771.9px }
+98.96% { translate: 513.9px 766.1px }
+100% { translate: 515px 760.9px }
+}
+@keyframes smoothie-balls-outlines-scale-10 {
+0% { scale: 0.989 0.989 }
+44.79% { scale: 0.989 0.989 }
+45.31% { scale: 0.951 0.951 }
+45.83% { scale: 0.804 0.804 }
+46.35% { scale: 0.477 0.477 }
+46.88% { scale: 0.004 0.004 }
+47.4% { scale: 0 0 }
+90.1% { scale: 0 0 }
+90.63% { scale: 0.002 0.002 }
+91.15% { scale: 0.475 0.475 }
+91.67% { scale: 0.803 0.803 }
+92.19% { scale: 0.95 0.95 }
+92.71% { scale: 0.989 0.989 }
+100% { scale: 0.989 0.989 }
+}
+@keyframes smoothie-balls-outlines-translate-11 {
+0% { translate: 344.8px 718.4px }
+1.04% { translate: 347.1px 721.6px }
+2.08% { translate: 348.9px 724.3px }
+3.65% { translate: 350.6px 727.5px }
+5.21% { translate: 351.4px 729.6px }
+7.81% { translate: 351.6px 732.2px }
+8.33% { translate: 351.3px 733.4px }
+8.85% { translate: 350.1px 734.9px }
+9.38% { translate: 347.1px 736.3px }
+9.9% { translate: 341.5px 735.3px }
+10.42% { translate: 335.5px 731.4px }
+10.94% { translate: 329.8px 726.2px }
+11.98% { translate: 318.9px 714px }
+13.02% { translate: 308.6px 700.5px }
+14.06% { translate: 298.8px 686.3px }
+15.63% { translate: 285.1px 664.3px }
+16.67% { translate: 277px 649.5px }
+17.19% { translate: 273.4px 642.3px }
+17.71% { translate: 270.7px 635.7px }
+18.23% { translate: 269.1px 630.6px }
+19.27% { translate: 267.1px 622.3px }
+20.31% { translate: 266.1px 614.6px }
+20.83% { translate: 266.1px 610.9px }
+21.35% { translate: 266.6px 607.3px }
+21.88% { translate: 267.9px 603.9px }
+22.4% { translate: 270.4px 601.5px }
+22.92% { translate: 273.8px 600.7px }
+23.44% { translate: 277.2px 601.2px }
+23.96% { translate: 280.4px 602.5px }
+24.48% { translate: 283.5px 604.7px }
+25% { translate: 286.6px 608.1px }
+25.52% { translate: 289.6px 612.1px }
+26.56% { translate: 295.7px 621.4px }
+28.65% { translate: 307.3px 642px }
+30.21% { translate: 315.3px 657.4px }
+31.25% { translate: 320.2px 667.2px }
+32.81% { translate: 326.9px 681px }
+34.38% { translate: 332.8px 693.5px }
+35.94% { translate: 337.9px 704.6px }
+38.02% { translate: 344px 717.5px }
+39.06% { translate: 346.8px 725.4px }
+39.58% { translate: 348.2px 730.1px }
+40.1% { translate: 349.7px 735.4px }
+40.63% { translate: 351.2px 741.2px }
+41.15% { translate: 352.7px 747.5px }
+42.19% { translate: 355.9px 761.7px }
+44.27% { translate: 362.2px 793.2px }
+44.79% { translate: 363.6px 800.5px }
+45.31% { translate: 364.8px 807.1px }
+45.83% { translate: 365.8px 812.8px }
+46.35% { translate: 366.7px 817.5px }
+46.88% { translate: 367.4px 821.3px }
+47.4% { translate: 367.8px 824.1px }
+47.92% { translate: 368.2px 826px }
+48.44% { translate: 368.4px 827px }
+48.96% { translate: 368.5px 827.4px }
+53.65% { translate: 368.6px 827.6px }
+60.94% { translate: 368.4px 827.1px }
+81.25% { translate: 368.5px 827.4px }
+82.29% { translate: 368.5px 826.9px }
+83.33% { translate: 368.5px 825.3px }
+84.38% { translate: 368.5px 822.5px }
+85.42% { translate: 368.4px 818.4px }
+85.94% { translate: 368.3px 815.8px }
+86.98% { translate: 367.9px 809.5px }
+87.5% { translate: 367.7px 805.9px }
+88.54% { translate: 367px 797.7px }
+90.63% { translate: 364.7px 779.1px }
+92.71% { translate: 361.2px 760.2px }
+93.75% { translate: 359px 751.4px }
+94.79% { translate: 356.6px 743.4px }
+95.83% { translate: 354px 736.1px }
+97.4% { translate: 349.8px 726.5px }
+98.44% { translate: 346.9px 721.1px }
+100% { translate: 342.5px 714.4px }
+}
+@keyframes smoothie-balls-outlines-scale-11 {
+0% { scale: 0.989 0.989 }
+44.79% { scale: 0.989 0.989 }
+45.31% { scale: 0.951 0.951 }
+45.83% { scale: 0.804 0.804 }
+46.35% { scale: 0.477 0.477 }
+46.88% { scale: 0.004 0.004 }
+47.4% { scale: 0 0 }
+92.19% { scale: 0 0 }
+92.71% { scale: 0.002 0.002 }
+93.23% { scale: 0.474 0.474 }
+93.75% { scale: 0.802 0.802 }
+94.27% { scale: 0.95 0.95 }
+94.79% { scale: 0.989 0.989 }
+100% { scale: 0.989 0.989 }
+}
+@keyframes smoothie-balls-outlines-translate-12 {
+0% { translate: 350.3px 844.9px }
+2.08% { translate: 356.9px 851.7px }
+3.65% { translate: 361.8px 856.3px }
+5.21% { translate: 367px 860.3px }
+6.25% { translate: 371.3px 862.5px }
+6.77% { translate: 374.1px 863.3px }
+7.29% { translate: 377.7px 863.6px }
+7.81% { translate: 382.1px 862.3px }
+8.33% { translate: 387px 858.7px }
+8.85% { translate: 386.9px 850.7px }
+9.38% { translate: 381px 842.4px }
+9.9% { translate: 373.5px 834.4px }
+10.42% { translate: 365.3px 826.7px }
+11.46% { translate: 347.7px 811.3px }
+13.54% { translate: 311px 780.6px }
+14.58% { translate: 293.1px 764.8px }
+15.1% { translate: 284.5px 756.7px }
+15.63% { translate: 276.6px 748.3px }
+16.15% { translate: 269.9px 739.4px }
+16.67% { translate: 266.2px 730.2px }
+17.19% { translate: 266.9px 722.7px }
+17.71% { translate: 269.6px 716.7px }
+18.23% { translate: 273.8px 712.3px }
+18.75% { translate: 278.8px 709.4px }
+19.27% { translate: 284.2px 707.7px }
+19.79% { translate: 289.7px 707px }
+20.31% { translate: 295.1px 707.1px }
+20.83% { translate: 300.2px 707.9px }
+21.35% { translate: 305.1px 709.4px }
+21.88% { translate: 309.7px 711.5px }
+22.4% { translate: 313.7px 714px }
+22.92% { translate: 317px 716.9px }
+23.44% { translate: 319.4px 720.2px }
+24.48% { translate: 323.1px 728.2px }
+26.56% { translate: 328.7px 746.5px }
+29.69% { translate: 335.1px 774.7px }
+31.77% { translate: 338.5px 792.5px }
+33.85% { translate: 341.3px 809.1px }
+35.94% { translate: 343.8px 824.4px }
+37.5% { translate: 345.4px 835.1px }
+40.1% { translate: 348.5px 852px }
+41.67% { translate: 350.3px 862.7px }
+43.23% { translate: 351.7px 873.5px }
+44.27% { translate: 352.4px 880px }
+45.31% { translate: 352.9px 885.3px }
+45.83% { translate: 353.1px 887.3px }
+46.88% { translate: 353.3px 890.1px }
+47.92% { translate: 353.4px 891.5px }
+48.96% { translate: 353.5px 891.9px }
+81.77% { translate: 353.5px 891.9px }
+83.85% { translate: 353.3px 891.5px }
+85.94% { translate: 352.7px 890.4px }
+87.5% { translate: 351.8px 888.6px }
+89.06% { translate: 350.5px 885.7px }
+90.1% { translate: 349.4px 883.1px }
+91.67% { translate: 347.6px 878.3px }
+93.75% { translate: 345.4px 870.3px }
+96.35% { translate: 343.8px 858.8px }
+97.4% { translate: 343.9px 854px }
+98.44% { translate: 344.4px 849.1px }
+100% { translate: 346.5px 841.9px }
+}
+@keyframes smoothie-balls-outlines-scale-12 {
+0% { scale: 0.899 0.899 }
+47.92% { scale: 0.899 0.899 }
+48.44% { scale: 0.864 0.864 }
+48.96% { scale: 0.731 0.731 }
+49.48% { scale: 0.434 0.434 }
+50% { scale: 0.003 0.003 }
+50.52% { scale: 0 0 }
+85.94% { scale: 0 0 }
+86.46% { scale: 0.003 0.003 }
+86.98% { scale: 0.434 0.434 }
+87.5% { scale: 0.731 0.731 }
+88.02% { scale: 0.864 0.864 }
+88.54% { scale: 0.899 0.899 }
+100% { scale: 0.899 0.899 }
+}
+</style>
+<defs><mask id="smoothie-window" maskUnits="userSpaceOnUse" x="-4096" y="-4096" width="9216" height="9216" style="mask-type: alpha"><g class="smoothie-all"><g transform="matrix(1 0 0 1 -303.9 -467.4)"><g opacity="0.85"><path class="smoothie-container-mask" d="M303 0c-273 2 -303 76 -303 76 0 0 78 549 86 603 8 54 100 108 217 108 118 0 210 -54 218 -108 8 -54 87 -599 87 -599 0 0 -32 -78 -305 -80Z"/></g></g></g></mask><linearGradient id="smoothie-light" gradientUnits="userSpaceOnUse" x1="269" y1="112" x2="269" y2="368"><stop offset="0" class="smoothie-shade"/><stop offset="0.5" class="smoothie-shade-2"/><stop offset="1" class="smoothie-shade-3"/></linearGradient><linearGradient id="smoothie-light-2" gradientUnits="userSpaceOnUse" x1="151" y1="93" x2="675" y2="261"><stop offset="0" class="smoothie-shade-4"/><stop offset="0.5" class="smoothie-shade-5"/><stop offset="1" class="smoothie-shade"/></linearGradient><mask id="smoothie-window-2" maskUnits="userSpaceOnUse" x="-4096" y="-4096" width="9216" height="9216" style="mask-type: alpha"><g class="smoothie-all-2"><g transform="matrix(1 0 0 1 -303.9 -467.4)"><path class="smoothie-container-mask" d="M303 0c-273 2 -303 76 -303 76 0 0 78 549 86 603 8 54 100 108 217 108 118 0 210 -54 218 -108 8 -54 87 -599 87 -599 0 0 -32 -78 -305 -80Z"/></g></g></mask><linearGradient id="smoothie-light-3" gradientUnits="userSpaceOnUse" x1="269" y1="112" x2="269" y2="368"><stop offset="0" class="smoothie-shade"/><stop offset="0.5" class="smoothie-shade-2"/><stop offset="1" class="smoothie-shade-3"/></linearGradient><linearGradient id="smoothie-light-4" gradientUnits="userSpaceOnUse" x1="151" y1="93" x2="675" y2="261"><stop offset="0" class="smoothie-shade-4"/><stop offset="0.5" class="smoothie-shade-5"/><stop offset="1" class="smoothie-shade"/></linearGradient><mask id="smoothie-window-3" maskUnits="userSpaceOnUse" x="-4096" y="-4096" width="9216" height="9216" style="mask-type: alpha"><g class="smoothie-all-3"><g transform="matrix(1 0 0 1 -303.9 -467.4)"><path class="smoothie-container-mask" d="M303 0c-273 2 -303 76 -303 76 0 0 78 549 86 603 8 54 100 108 217 108 118 0 210 -54 218 -108 8 -54 87 -599 87 -599 0 0 -32 -78 -305 -80Z"/></g></g></mask><linearGradient id="smoothie-light-5" gradientUnits="userSpaceOnUse" x1="151" y1="93" x2="675" y2="261"><stop offset="0" class="smoothie-shade-4"/><stop offset="0.5" class="smoothie-shade-5"/><stop offset="1" class="smoothie-shade"/></linearGradient><mask id="smoothie-window-4" maskUnits="userSpaceOnUse" x="-4096" y="-4096" width="9216" height="9216" style="mask-type: alpha"><g class="smoothie-all-4"><g transform="matrix(1 0 0 1 -269.9 -225.4)"><path class="smoothie-tea-mask" d="M426 -430c-145 0 -396 470 -426 500 0 0 30 -11 113 10 39 9 88 25 151 52 68 29 121 36 162 32 88 -8 120 -71 110 -96 -18 -44 55 -498 -110 -498 0 0 0 0 0 0Z"/></g></g></mask><radialGradient id="smoothie-light-6" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-7" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-8" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-9" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-10" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-11" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-12" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-13" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-14" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-15" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-16" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-17" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-18" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-19" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-20" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-21" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-22" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-23" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-24" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-25" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-26" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-27" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><radialGradient id="smoothie-light-28" gradientUnits="userSpaceOnUse" cx="11" cy="252" r="45"><stop offset="0" class="smoothie-shade-6"/><stop offset="0.5" class="smoothie-shade-7"/><stop offset="1" class="smoothie-shade-8"/></radialGradient><radialGradient id="smoothie-light-29" gradientUnits="userSpaceOnUse" cx="9" cy="265" r="48"><stop offset="0.548" class="smoothie-shade-9"/><stop offset="0.553" class="smoothie-shade-10"/><stop offset="0.647" class="smoothie-shade-11"/><stop offset="0.735" class="smoothie-shade-12"/><stop offset="0.923" class="smoothie-shade-3"/><stop offset="1" class="smoothie-shade-3"/></radialGradient><mask id="smoothie-window-5" maskUnits="userSpaceOnUse" x="-4096" y="-4096" width="9216" height="9216" style="mask-type: alpha"><g class="smoothie-all"><g transform="matrix(1 0 0 1 -303.9 -467.4)"><g opacity="0.85"><path class="smoothie-container-mask" d="M303 0c-273 2 -303 76 -303 76 0 0 78 549 86 603 8 54 100 108 217 108 118 0 210 -54 218 -108 8 -54 87 -599 87 -599 0 0 -32 -78 -305 -80Z"/></g></g></g></mask></defs>
+<g mask="url(#smoothie-window)"><g class="smoothie-all"><g transform="matrix(1 0 0 1 -214.8 128.9)"><path class="smoothie-base" d="M429 91c0 50 -96 100 -214 100 -119 0 -215 -50 -215 -100 0 -50 96 -91 215 -91 118 0 214 41 214 91Z"/></g></g></g><g class="smoothie-all"><g transform="matrix(1 0 0 1 -303.9 -467.4)"><g opacity="0.85"><path class="smoothie-container-mask" d="M303 0c-273 2 -303 76 -303 76 0 0 78 549 86 603 8 54 100 108 217 108 118 0 210 -54 218 -108 8 -54 87 -599 87 -599 0 0 -32 -78 -305 -80Z"/></g></g></g><g class="smoothie-tea-shown-2"><g mask="url(#smoothie-window-2)"><g class="smoothie-all-2"><g transform="matrix(1 0 0 1 -269.9 -225.4)"><path class="smoothie-tea" d="M224 22c-118 14 -224 48 -224 48 21 150 47 335 52 367 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 29 -209 50 -357 0 0 -162 -60 -280 -60 -11 0 -23 0 -33 2Z"/><path class="smoothie-tea-2" d="M234 0c-145 0 -204 40 -234 70 0 0 30 -11 113 10 39 9 88 25 151 52 68 29 121 36 162 32 88 -8 120 -71 110 -96 -18 -44 -137 -68 -302 -68 0 0 0 0 0 0Z"/></g></g></g></g><g class="smoothie-tea-shown-4"><g class="smoothie-tea-5"><g transform="translate(56.8 -376.8)"><path class="smoothie-tea-3" d="M-51 340c43 0 77 14 77 33 0 19 -34 34 -77 34 -42 0 -76 -15 -76 -34 0 -19 34 -33 76 -33Z"/><path class="smoothie-tea-4" d="M-51 340c43 0 77 14 77 33 0 19 -34 34 -77 34 -42 0 -76 -15 -76 -34 0 -19 34 -33 76 -33Z"/></g></g></g><g class="smoothie-tea-shown-6"><g mask="url(#smoothie-window-3)"><g class="smoothie-all-3"><g transform="matrix(1 0 0 1 -269.9 -225.4)"><path class="smoothie-tea-6" d="M228 364c-118 14 -177 75 -177 75 -19 -29 -4 -34 1 -2 8 54 100 108 217 108 118 0 210 -54 218 -108 5 -32 -20 146 1 -2 0 0 -108 -73 -227 -73 -11 0 -23 0 -33 2Z"/><path class="smoothie-tea-7" d="M260 353c-171 2 -210 77 -209 86 0 0 6 21 25 37 43 39 98 60 173 62 89 1 131 -23 175 -46 44 -24 61 -40 63 -59 2 -10 -48 -80 -227 -80 0 0 0 0 0 0Z"/></g></g></g></g><g class="smoothie-all"><g transform="matrix(1 0 0 1 -312 -483.5)"><path class="smoothie-cap" d="M374 88c0 0 3 -12 3 -12 -4 1 -9 3 -14 5 -11 4 -16 8 -18 15 -1 7 5 12 5 12 0 0 0 -6 3 -9 6 -6 9 -7 21 -11ZM455 88c0 0 -3 -12 -3 -12 4 2 9 3 14 5 10 5 16 8 17 16 2 6 -5 11 -5 11 0 0 1 -5 -2 -8 -6 -7 -9 -8 -21 -12Z"/></g></g><g class="smoothie-sorbet-shown-2"><g mask="url(#smoothie-window-4)"><g class="smoothie-all-4"><g class="smoothie-sorbet-2"><g transform="matrix(1 0 0 1 -30 -386.2)"><path class="smoothie-sorbet" d="M82 25c-19 64 -82 270 -82 270 0 0 24 18 63 18 43 0 49 -17 49 -17 0 0 59 -190 77 -254 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z"/></g></g></g></g></g><g class="smoothie-sorbet-shown-4"><g class="smoothie-all-3"><g class="smoothie-sorbet-4"><g transform="matrix(1 0 0 1 -30 -386.2)"><path class="smoothie-sorbet-3" d="M82 25c-9 32 -53 175 -94 310 -41 136 -80 263 -80 263 0 0 0 7 6 16 6 8 17 18 39 24 43 12 62 -11 62 -11 0 0 156 -521 174 -585 0 0 -8 -41 -51 -42 -42 0 -56 25 -56 25Z"/></g></g></g></g><g class="smoothie-all"><g transform="matrix(1 0 0 1 -312 -483.5)"><path class="smoothie-cap" d="M610 134c2 -7 9 -29 5 -45 0 0 -17 73 -303 73 -286 0 -304 -72 -304 -72 -2 15 4 37 6 44 4 25 -14 24 -14 24 0 0 3 27 51 22 9 -1 32 -6 44 8 12 14 22 26 43 32 29 9 51 -13 87 -6 22 5 36 19 74 23 42 4 56 -18 79 -21 40 -6 54 9 87 8 39 -1 51 -20 66 -30 22 -14 40 -5 49 -4 48 5 44 -31 44 -31 0 0 -18 0 -14 -25Z"/><path class="smoothie-cap" d="M374 88c0 0 3 -12 3 -12 -4 1 -9 3 -14 5 -11 4 -16 8 -18 15 -1 7 5 12 5 12 0 0 0 -6 3 -9 6 -6 9 -7 21 -11ZM455 88c0 0 -3 -12 -3 -12 4 2 9 3 14 5 10 5 16 8 17 16 2 6 -5 11 -5 11 0 0 1 -5 -2 -8 -6 -7 -9 -8 -21 -12Z"/><path class="smoothie-cap-2" d="M414 123c-38 0 -69 -11 -69 -25 0 -14 31 -25 69 -25 38 0 69 11 69 25 0 14 -31 25 -69 25ZM311 0c-172 0 -303 41 -303 92 0 51 131 92 303 92 172 0 304 -41 304 -92 0 -51 -132 -92 -304 -92Z"/></g></g><g class="smoothie-all"><g class="smoothie-sorbet-8"><g transform="matrix(1 0 0 1 43.2 -607.1)"><path class="smoothie-sorbet-5" d="M137 9c-31 -9 -57 0 -64 21 0 0 -73 244 -73 244 0 0 15 7 60 7 36 0 55 -13 55 -13 0 0 57 -205 60 -212 5 -18 -10 -40 -38 -47Z"/><path class="smoothie-sorbet-6" d="M58 287c37 0 57 -19 57 -19 0 0 10 -36 10 -36 0 0 -31 24 -64 31 -35 8 -61 11 -61 11 0 0 14 13 58 13Z"/><path class="smoothie-sorbet-7" d="M85 33c4 -15 25 -22 47 -16 22 6 37 23 33 38 -4 15 -26 22 -48 16 -22 -6 -36 -23 -32 -38Z"/></g></g></g><g mask="url(#smoothie-window-5)"><g class="smoothie-all"><g transform="matrix(1 0 0 1 -512 -670)"><g class="smoothie-balls-outlines-4"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-2" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-3" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-7"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-5" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-6" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-10"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-8" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-9" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-13"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-11" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-12" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-16"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-14" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-15" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-19"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-17" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-18" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-22"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-20" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-21" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-25"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-23" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-24" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-28"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-26" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-27" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-31"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-29" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-30" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-34"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-32" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-33" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g><g class="smoothie-balls-outlines-37"><g transform="translate(-9.1 -265.9)"><path class="smoothie-balls-outlines" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-35" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/><path class="smoothie-balls-outlines-36" d="M7 229c-21 1 -36 16 -36 37 0 20 17 36 38 37 25 1 38 -19 38 -39 0 -20 -18 -35 -38 -35 0 0 -1 0 -2 0Z"/></g></g></g></g></g><g class="smoothie-all"><g transform="matrix(1 0 0 1 -246 -250)"><g opacity="0.79"><path class="smoothie-shine" d="M1 38c-7 -54 46 -59 55 41 0 0 3 111 3 111 0 0 4 32 -11 35 -24 6 -26 -29 -26 -29 0 0 -16 -117 -21 -158Z"/></g></g></g><g class="smoothie-all"><g transform="matrix(1 0 0 1 -312 -483.5)"><path class="smoothie-cap-2" d="M414 123c-38 0 -69 -11 -69 -25 -112 16 -38 73 58 70 95 -2 200 -60 80 -70 0 14 -31 25 -69 25Z"/></g></g>
+</svg>

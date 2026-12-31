@@ -1,5 +1,7 @@
-import type { UserSettings } from '@/config/settings/app'
+import type { UserSettings } from '@/shared/config/settings/app'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const OTHER_SETTINGS = {
   mealSlots: [{ id: 'one', name: 'One meal', from: '11:30' }],
   dayStartHour: 4,
@@ -22,5 +24,4 @@ export const OTHER_SETTINGS = {
   overview: { more: ['iron'] },
   showMicronutrients: ['iron'],
   onboarded: true,
-  healthSkip: ['weight:2026-12-01'],
 } satisfies { [Key in keyof UserSettings]: UserSettings[Key] }

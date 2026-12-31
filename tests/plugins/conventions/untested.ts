@@ -1,25 +1,33 @@
 import ts from 'typescript'
 import { exists, list, nodesOf, parse, placeOf } from './tree'
 
-export const guide = 'docs/guides/rules.md'
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const guide = 'docs/guides/code.md'
 
-export const rules = ['Tested: a calculation of src/rules is called by a test or by the engine']
+export const rules = ['Tested: a calculation is called by a test or by the engine']
 
-const RULES = 'src/rules/'
+const PURE = ['src/shared/calculations/', 'src/backend/utils/']
 
-const ENGINE = 'src/{services,clients,entrypoints,contracts,core,models}/**/*.ts'
+const ENGINE = 'src/{backend/{services,clients,entrypoints,core,database},shared/{schemas,core}}/**/*.ts'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  { 'src/shared/calculations/diary/sum.ts': 'export function sum(): void {}\n' },
+]
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function problems(root: string): string[] {
-  const rules = list(root, `${RULES}**/*.ts`)
+  const rules = list(root, ...PURE.map((folder) => `${folder}**/*.ts`))
   const tests = list(root, 'tests/**/*.ts')
   const tested = tests.flatMap((file) => called(root, file)).map(({ from }) => from)
-  const isRun = new Set([...tests, ...list(root, ENGINE), ...tested.filter((file) => !file.startsWith(RULES))])
+  const isRun = new Set([...tests, ...list(root, ENGINE), ...tested.filter((file) => !isPure(file))])
   const reached = new Set<string>()
   for (const file of isRun) {
     for (const { from, name } of called(root, file)) {
-      if (!from.startsWith(RULES)) continue
+      if (!isPure(from)) continue
       reached.add(`${from} ${name}`)
       isRun.add(from)
     }
@@ -29,10 +37,14 @@ export function problems(root: string): string[] {
       .filter(({ name, isUsedHere }) => !reached.has(`${file} ${name}`) && !(isRun.has(file) && isUsedHere))
       .map(
         ({ name }) =>
-          `${file}: ${name} is called by no test and no endpoint: test it, or delete it when nobody needs it`,
+          `${file}: ${name} is called by no test and no endpoint: delete it, or show from outside what it is for`,
       ),
   )
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const isPure = (file: string): boolean => PURE.some((folder) => file.startsWith(folder))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -66,5 +78,7 @@ function functionsOf(source: ts.SourceFile): { name: string; isUsedHere: boolean
     .map((name) => ({ name, isUsedHere: words.filter(({ text }) => text === name).length > 1 }))
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 const isExported = (one: ts.Statement): boolean =>
   ts.canHaveModifiers(one) && !!ts.getModifiers(one)?.some(({ kind }) => kind === ts.SyntaxKind.ExportKeyword)

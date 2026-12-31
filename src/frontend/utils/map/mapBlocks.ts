@@ -1,0 +1,159 @@
+import { MAP_AREA_SHAPE } from '@/frontend/config/map/mapOffline'
+import { keyOf, placeIn, type MapSquare } from './mapSquare'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+type Corner = readonly [x: number, y: number]
+
+export type MapAreaKind = 'shown' | 'whole' | 'begun' | 'next'
+
+type Side = { from: Corner; to: Corner }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function areaFeatures(blocks: Record<MapAreaKind, MapSquare[]> | null): GeoJSON.FeatureCollection {
+  const feature = (kind: string, geometry: GeoJSON.MultiPolygon): GeoJSON.Feature => ({
+    type: 'Feature',
+    properties: { kind },
+    geometry,
+  })
+  const features = Object.entries(blocks ?? {}).map(([kind, some]) => feature(kind, joinedShape(some)))
+  const rest = blocks ? [feature('rest', restOf(Object.values(blocks).flat()))] : []
+  return { type: 'FeatureCollection', features: [...rest, ...features] }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function restOf(blocks: MapSquare[]): GeoJSON.MultiPolygon {
+  const { coordinates } = joinedShape(blocks)
+  const pole = MAP_AREA_SHAPE.poleDegrees
+  const world = [
+    [-180, pole],
+    [180, pole],
+    [180, -pole],
+    [-180, -pole],
+    [-180, pole],
+  ]
+  return {
+    type: 'MultiPolygon',
+    coordinates: [
+      [world, ...coordinates.flatMap((rings) => rings.slice(0, 1))],
+      ...coordinates.flatMap((rings) => rings.slice(1).map((hole) => [hole])),
+    ],
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function joinedShape(blocks: MapSquare[]): GeoJSON.MultiPolygon {
+  const z = blocks[0]?.z ?? 0
+  const rings = ringsOf(blocks)
+  const holes = rings.filter((ring) => areaOf(ring) < 0)
+  const drawn = (ring: Corner[]): number[][] => {
+    const places = rounded(ring).map(([x, y]) => placeIn({ z, x: 0, y: 0 }, x, y))
+    return [...places, ...places.slice(0, 1)].map(({ lat, lon }) => [lon, lat])
+  }
+  return {
+    type: 'MultiPolygon',
+    coordinates: rings
+      .filter((ring) => areaOf(ring) > 0)
+      .map((ring) => [drawn(ring), ...holes.filter((hole) => isHoleOf(hole, ring, rings)).map(drawn)]),
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const nameOf = ([x, y]: Corner): string => keyOf({ x, y })
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function ringsOf(blocks: MapSquare[]): Corner[][] {
+  const known = new Set(blocks.map(keyOf))
+  const sides = new Map<string, Side[]>()
+  const add = (from: Corner, to: Corner): void => {
+    sides.set(nameOf(from), [...(sides.get(nameOf(from)) ?? []), { from, to }])
+  }
+  for (const { x, y } of blocks) {
+    if (!known.has(nameOf([x, y - 1]))) add([x, y], [x + 1, y])
+    if (!known.has(nameOf([x + 1, y]))) add([x + 1, y], [x + 1, y + 1])
+    if (!known.has(nameOf([x, y + 1]))) add([x + 1, y + 1], [x, y + 1])
+    if (!known.has(nameOf([x - 1, y]))) add([x, y + 1], [x, y])
+  }
+  const rings: Corner[][] = []
+  for (const starts of sides.values()) {
+    while (starts.length) rings.push(cornersOnly(walked(sides, starts)))
+  }
+  return rings
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function walked(sides: Map<string, Side[]>, starts: Side[]): Corner[] {
+  const ring: Corner[] = []
+  let side = starts.pop()
+  while (side) {
+    const { from, to } = side
+    ring.push(from)
+    const next = sides.get(nameOf(to)) ?? []
+    const right = next.findIndex((one) => turnOf(from, to, one.to) > 0)
+    side = next.splice(Math.max(0, right), 1)[0]
+  }
+  return ring
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const turnOf = ([ax, ay]: Corner, [bx, by]: Corner, [cx, cy]: Corner): number =>
+  (bx - ax) * (cy - by) - (by - ay) * (cx - bx)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const cornersOnly = (ring: Corner[]): Corner[] =>
+  ring.filter((at, i) => turnOf(ring.at(i - 1) ?? at, at, ring[(i + 1) % ring.length] ?? at) !== 0)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function rounded(ring: Corner[]): Corner[] {
+  return ring.flatMap((corner, i) => {
+    const before = toward(corner, ring.at(i - 1) ?? corner)
+    const after = toward(corner, ring[(i + 1) % ring.length] ?? corner)
+    return Array.from({ length: MAP_AREA_SHAPE.pieces + 1 }, (_, k): Corner => {
+      const t = k / MAP_AREA_SHAPE.pieces
+      const [a, b, c] = [(1 - t) ** 2, 2 * t * (1 - t), t ** 2]
+      return [before[0] * a + corner[0] * b + after[0] * c, before[1] * a + corner[1] * b + after[1] * c]
+    })
+  })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const toward = ([x, y]: Corner, [a, b]: Corner): Corner => [
+  x + Math.sign(a - x) * MAP_AREA_SHAPE.round,
+  y + Math.sign(b - y) * MAP_AREA_SHAPE.round,
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const areaOf = (ring: Corner[]): number =>
+  ring.reduce((sum, [x, y], i) => {
+    const [a, b] = ring[(i + 1) % ring.length] ?? [x, y]
+    return sum + (x * b - a * y) / 2
+  }, 0)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function isHoleOf(hole: Corner[], ring: Corner[], rings: Corner[][]): boolean {
+  const around = rings.filter((one) => areaOf(one) > 0 && isIn(hole, one)).toSorted((a, b) => areaOf(a) - areaOf(b))
+  return around[0] === ring
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function isIn([first]: Corner[], ring: Corner[]): boolean {
+  const [x, y] = [(first?.[0] ?? 0) + 0.01, (first?.[1] ?? 0) + 0.013]
+  return ring.reduce((is, [ax, ay], i) => {
+    const [bx, by] = ring[(i + 1) % ring.length] ?? [ax, ay]
+    const isCrossed = ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax
+    return isCrossed ? !is : is
+  }, false)
+}

@@ -1,0 +1,24 @@
+import type { ReactElement } from 'react'
+import { UiRow, UiStepper } from '@/frontend/components/ui'
+import { MOST_RECIPE_SERVINGS } from '@/shared/config/foods/limits'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface LibraryPortionsRowProps {
+  title: string
+  value: number | null
+  onChange: (value: number | null) => void
+  needs?: 'servings'
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function LibraryPortionsRow({ title, value, onChange, needs }: LibraryPortionsRowProps): ReactElement {
+  return (
+    <UiRow look="field" title={title}>
+      <span className="w-[min(9.5rem,55%)] flex-none" data-needs={needs}>
+        <UiStepper value={value} onChange={onChange} min={0.5} max={MOST_RECIPE_SERVINGS} ariaLabel={title} />
+      </span>
+    </UiRow>
+  )
+}

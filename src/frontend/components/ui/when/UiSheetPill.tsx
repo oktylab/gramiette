@@ -1,0 +1,26 @@
+import { type ReactElement, useState } from 'react'
+import { UiValueButton } from '@/frontend/components/ui/choice/UiValueButton'
+import type { UI_VALUE_LOOKS } from '@/frontend/config/ui/uiFieldLooks'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface UiSheetPillProps {
+  look?: keyof typeof UI_VALUE_LOOKS | undefined
+  label: string
+  shown: string
+  sheet: (close: () => void) => ReactElement
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function UiSheetPill({ look, label, shown, sheet }: UiSheetPillProps): ReactElement {
+  const [isOpen, setIsOpen] = useState(false)
+  return (
+    <>
+      <UiValueButton look={look} label={`${label}, ${shown}`} onClick={() => setIsOpen(true)}>
+        {shown}
+      </UiValueButton>
+      {isOpen && sheet(() => setIsOpen(false))}
+    </>
+  )
+}

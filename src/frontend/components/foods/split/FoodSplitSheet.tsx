@@ -1,0 +1,24 @@
+import type { ReactElement } from 'react'
+import type { RecipeFood } from '@/shared/schemas/foods/foods'
+import type { FoodWhere } from '@/frontend/utils/foods/foodEntry'
+import { UiSheet } from '@/frontend/components/ui'
+import { FoodSplitForm } from './FoodSplitForm'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface FoodSplitSheetProps {
+  food: RecipeFood | null
+  at: FoodWhere
+  onAt?: (at: FoodWhere) => void
+  onClose: () => void
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function FoodSplitSheet({ food, onClose, ...rest }: FoodSplitSheetProps): ReactElement {
+  return (
+    <UiSheet isOpen={!!food} onClose={onClose} title={food?.name}>
+      {food && <FoodSplitForm key={food.id} food={food} onClose={onClose} {...rest} />}
+    </UiSheet>
+  )
+}

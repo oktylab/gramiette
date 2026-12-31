@@ -1,66 +1,56 @@
+import type { TargetSource } from '@/shared/enums/energy'
 import { eq } from 'drizzle-orm'
-import { energy, ReadyEnergy } from '@/contracts/energy'
-import { type GoalInput, goals } from '@/contracts/goals'
-import { targets } from '@/contracts/targets'
-import { addDays } from '@/domain/days'
-import type { FoodSnapshot } from '@/domain/food'
-import type { TargetSource } from '@/domain/targets'
-import { openScope } from '@/entrypoints/api/database'
-import { bodyReadings } from '@/models/bodyReadings'
-import { diaryEntries } from '@/models/diaryEntries'
-import { profiles } from '@/models/profiles'
-import { goalWith } from '@/rules/energy/plan/ownPace'
-import { ProfileService } from '@/services/profile/ProfileService'
+import { energy, ReadyEnergy } from '@/shared/schemas/energy/energy'
+import { type GoalInput, goals } from '@/shared/schemas/energy/goals'
+import { targets } from '@/shared/schemas/energy/targets'
+import { addDays, yearOf } from '@/shared/utils/days'
+import { openDatabase } from '@/backend/entrypoints/api/http/OpenDatabase'
+import { diaryEntries } from '@/backend/database/tables/diaryEntries'
+import { profiles } from '@/backend/database/tables/profiles'
+import { records } from '@/backend/database/tables/records'
+import { goalWith } from '@/frontend/utils/energy/energyOwnPace'
+import type { DataOf } from '@/backend/schemas/profile/recordData'
+import { ProfileService } from '@/backend/services/profile/ProfileService'
 import type { TestApp } from '../app'
 import { TODAY } from '../clock'
+import { snapshotOf } from './diary'
 import { type Life, live } from './people'
-
-const THIRTY = Number(TODAY.slice(0, 4)) - 30
-
-const SITTING_MAN = {
-  sex: 'male',
-  birthYear: THIRTY,
-  heightCm: 180,
-  everyday: 'sitting',
-  trainingDays: 0,
-  lifeStage: 'none',
-  measuredRestingKcal: null,
-} as const
-
-const MEAL: FoodSnapshot = {
-  foodId: null,
-  source: 'custom',
-  sourceId: null,
-  name: 'All of it',
-  brand: null,
-  basisUnit: 'serving',
-  nutrients: {},
-  flags: {},
-  density: null,
-  servings: [],
-  defaultServingId: null,
-  packageQuantity: null,
-  license: null,
-  attribution: null,
-  capturedFrom: null,
-}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function person(facts: Partial<typeof profiles.$inferInsert> = {}): Promise<string> {
-  const scope = await openScope()
+  const scope = await openDatabase.scope()
   const { id } = await scope.use(ProfileService).get()
   await scope.db
     .update(profiles)
-    .set({ ...SITTING_MAN, ...facts })
+    .set({
+      sex: 'male',
+      birthYear: yearOf(TODAY) - 30,
+      heightCm: 180,
+      everyday: 'sitting',
+      trainingDays: 0,
+      lifeStage: 'none',
+      measuredRestingKcal: null,
+      ...facts,
+    })
     .where(eq(profiles.id, id))
   return id
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const weightOf = (value: number): DataOf<'weight'> => ({
+  kind: 'weight',
+  value,
+  note: null,
+  source: 'typed',
+  sourceApp: null,
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function weighed(userId: string, date: string, weightKg: number): Promise<void> {
-  await (await openScope()).db.insert(bodyReadings).values({ userId, date, kind: 'weight', value: weightKg })
+  await (await openDatabase.scope()).db.insert(records).values({ userId, date, data: weightOf(weightKg) })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -75,15 +65,15 @@ export async function ate(userId: string, from: string, kcal: (number | null)[])
             date: addDays(from, i),
             mealSlot: 'lunch',
             sourceKind: 'custom',
-            name: MEAL.name,
+            name: 'All of it',
             amount: 1,
             unit: 'serving',
             nutrients: { energy },
-            snapshot: { ...MEAL, nutrients: { energy } },
+            snapshot: snapshotOf({ source: 'custom', name: 'All of it', basisUnit: 'serving', nutrients: { energy } }),
           },
         ],
   )
-  await (await openScope()).db.insert(diaryEntries).values(entries)
+  await (await openDatabase.scope()).db.insert(diaryEntries).values(entries)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -96,10 +86,10 @@ export async function lived(userId: string, life: Life & { days: number }): Prom
     from,
     all.slice(0, -1).map(({ intake }) => (intake === undefined ? null : Math.round(intake))),
   )
-  const weights = all.flatMap(({ weightKg }, i): (typeof bodyReadings.$inferInsert)[] =>
-    weightKg === undefined ? [] : [{ userId, date: addDays(from, i), kind: 'weight', value: weightKg }],
+  const weights = all.flatMap(({ weightKg }, i): (typeof records.$inferInsert)[] =>
+    weightKg === undefined ? [] : [{ userId, date: addDays(from, i), data: weightOf(weightKg) }],
   )
-  await (await openScope()).db.insert(bodyReadings).values(weights)
+  await (await openDatabase.scope()).db.insert(records).values(weights)
   return all.at(-1)?.trueBurn ?? 0
 }
 
@@ -109,8 +99,10 @@ export async function energyToday(app: TestApp): Promise<ReadyEnergy> {
   return ReadyEnergy.parse(await app.ask(energy.get, { query: { date: TODAY } }))
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const HEAVY_WORKER = {
-  birthYear: Number(TODAY.slice(0, 4)) - 25,
+  birthYear: yearOf(TODAY) - 25,
   heightCm: 184,
   everyday: 'heavy',
   trainingDays: 0,
@@ -125,8 +117,8 @@ export async function heavyWorker(
 ): Promise<ReadyEnergy> {
   await weighed(await person(HEAVY_WORKER), TODAY, 95)
   const normal = goalWith('normal', { kind: 'lose', targetKg: 80 }, 95, 'metric')
-  await app.ask(goals.save, { query: { date: TODAY }, body: { ...normal, ...own } })
+  await app.ask(goals.add, { query: { date: TODAY }, body: { ...normal, ...own } })
   const { planned } = await energyToday(app)
-  await app.ask(targets.save, { body: { effectiveFrom: TODAY, targets: planned, source } })
+  await app.ask(targets.save, { params: { date: TODAY }, body: { targets: planned, source } })
   return energyToday(app)
 }

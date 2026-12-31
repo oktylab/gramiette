@@ -1,0 +1,8 @@
+import { MARK, MARK_VIEW } from '@/frontend/config/mark/mark'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function uiMarkPicture(parts: readonly (typeof MARK)[number][] = MARK): string {
+  const paths = parts.map(({ path, strength }) => `<path fill-opacity="${strength}" d="${path}"/>`)
+  return `<svg viewBox="${MARK_VIEW}" fill="currentColor" aria-hidden="true">${paths.join('')}</svg>`
+}

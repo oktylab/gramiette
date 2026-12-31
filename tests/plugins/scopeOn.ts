@@ -1,5 +1,7 @@
-import type { Db } from '@/core/Database'
-import { Scope } from '@/core/Scope'
-import { Shared } from '@/core/Shared'
+import type { Db } from '@/backend/core/Database'
+import { Scope } from '@/backend/core/Scope'
+import { SharedObjects } from '@/backend/core/SharedObjects'
 
-export const scopeOn = (db: Db): Scope => new Scope(db, new Shared())
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const scopeOn = (db: Db): Scope => new Scope(db, new SharedObjects())

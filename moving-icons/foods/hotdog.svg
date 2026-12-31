@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="food hotdog">
+<style>
+.hotdog { --loop: 3.267s; --time: calc(var(--loop) * var(--food-tempo)) }
+.hotdog-bread { fill: var(--food-yellow-16); animation: hotdog-bread-shape var(--time) linear }
+.hotdog-bread-2 { fill: var(--food-yellow-2); animation: hotdog-bread-shape-2 var(--time) linear }
+.hotdog-bread-3 { fill: var(--food-yellow-7); animation: hotdog-bread-shape-3 var(--time) linear }
+.hotdog-bread-4 { fill: var(--food-yellow-16); animation: hotdog-bread-shape-4 var(--time) linear }
+.hotdog-null { animation: hotdog-null-translate var(--time) linear, hotdog-null-rotate var(--time) linear }
+.hotdog-bread-shown-2 { animation: hotdog-bread-shown var(--time) linear }
+.hotdog-sausage { fill: var(--food-orange-25); animation: hotdog-sausage-shape var(--time) linear }
+.hotdog-sausage-2 { animation: hotdog-sausage-translate var(--time) linear, hotdog-sausage-scale var(--time) linear }
+.hotdog-null-2 { animation: hotdog-null-translate-2 var(--time) linear, hotdog-null-rotate-2 var(--time) linear }
+.hotdog-sausage-shown-2 { animation: hotdog-sausage-shown var(--time) linear }
+.hotdog-shadow { fill: var(--food-brown); animation: hotdog-shadow-shape var(--time) linear }
+.hotdog-mustard { fill: var(--food-yellow); animation: hotdog-mustard-shape var(--time) linear }
+.hotdog-sausage-3 { animation: hotdog-sausage-translate-2 var(--time) linear, hotdog-sausage-scale-2 var(--time) linear }
+.hotdog-null-3 { animation: hotdog-null-translate-3 var(--time) linear, hotdog-null-rotate-3 var(--time) linear }
+.hotdog-mask { fill: none; stroke: var(--food-grey); stroke-width: 58; stroke-linecap: round; animation: hotdog-mask-shape var(--time) linear }
+.hotdog-mask-2 { translate: -344.9px -253.9px; animation: hotdog-mask-scale var(--time) linear }
+.hotdog-sausage-4 { animation: hotdog-sausage-translate-3 var(--time) linear }
+.hotdog-null-4 { animation: hotdog-null-translate-4 var(--time) linear, hotdog-null-rotate-4 var(--time) linear }
+.hotdog-mask-shown-2 { animation: hotdog-mask-shown var(--time) linear }
+.hotdog-mustard-shown-2 { animation: hotdog-mustard-shown var(--time) linear }
+.hotdog-bite { fill: var(--food-yellow-16) }
+.hotdog-bite-2 { fill: var(--food-orange-25) }
+.hotdog-bite-3 { fill: var(--food-brown) }
+.hotdog-bite-4 { fill: var(--food-yellow-16) }
+.hotdog-bite-5 { fill: var(--food-yellow) }
+.hotdog-bite-6 { fill: var(--food-yellow-2) }
+.hotdog-bite-7 { fill: var(--food-yellow-18) }
+.hotdog-null-5 { translate: 370px 672px }
+.hotdog-bite-shown-2 { animation: hotdog-bite-shown var(--time) linear }
+.hotdog-bite-shown-4 { animation: hotdog-bite-shown-3 var(--time) linear }
+.hotdog-bite-shown-6 { animation: hotdog-bite-shown-5 var(--time) linear }
+@keyframes hotdog-bread-shape {
+0%, 3.06% { d: path("M193 353c0 0 -124 -27 -100 -81 47 -104 129 -98 155 -99 101 -2 136 119 276 198 200 113 261 114 313 145 67 40 113 114 62 203 -45 78 -160 78 -313 -21 -153 -99 -393 -345 -393 -345Z"); animation-timing-function: cubic-bezier(0.58, 0, 0.67, 1) }
+9.18% { d: path("M264 316c0 0 -35 -62 -22 -120 8 -34 75 -54 100 -52 100 11 120 136 248 232 183 139 258 150 298 194 38 42 57 83 18 157 -42 80 -186 234 -325 116 -139 -119 -317 -527 -317 -527Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+13.27% { d: path("M258 320c0 0 -35 -62 -22 -120 8 -34 75 -54 100 -52 100 11 120 136 248 232 183 139 258 150 298 194 38 42 57 83 18 157 -42 80 -186 234 -325 116 -139 -119 -317 -527 -317 -527Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.83, 1) }
+23.47% { d: path("M249 330c0 0 -6 -46 1 -90 6 -44 26 -87 77 -81 100 11 119 135 247 232 184 138 265 144 299 194 34 49 35 114 35 114 0 0 -104 293 -371 119 -153 -99 -288 -488 -288 -488Z"); animation-timing-function: cubic-bezier(0.17, 0, 0.83, 0.83) }
+24.49% { d: path("M249 330c0 0 -6 -46 1 -90 6 -44 26 -87 77 -81 100 11 119 135 247 232 184 138 265 144 299 194 34 49 33 111 33 111 0 0 -90 289 -365 119 -155 -96 -292 -485 -292 -485Z"); animation-timing-function: cubic-bezier(0.17, 0.17, 0.83, 1) }
+29.59%, 100% { d: path("M249 330c0 0 -6 -46 1 -90 6 -44 26 -87 77 -81 100 11 119 135 247 232 184 138 265 144 299 194 34 49 25 92 25 92 0 0 10 253 -329 111 -168 -70 -320 -458 -320 -458Z") }
+}
+@keyframes hotdog-bread-shape-2 {
+0%, 3.06% { d: path("M112 393c-45 -91 24 -166 64 -160 40 7 78 71 157 170 78 98 197 142 310 184 114 41 259 17 252 114 -2 24 -37 67 -119 95 -28 10 -190 -7 -275 -28 -129 -32 -304 -220 -337 -275 -33 -55 -52 -100 -52 -100Z"); animation-timing-function: cubic-bezier(0.58, 0, 0.67, 1) }
+9.18% { d: path("M203 384c-45 -91 19 -206 59 -199 40 7 72 55 151 154 78 98 197 198 310 240 114 41 143 74 135 143 -3 24 -9 59 -74 116 -22 20 12 -29 -73 -50 -129 -32 -422 -286 -455 -341 -33 -55 -53 -63 -53 -63Z") }
+13.27% { d: path("M203 384c-45 -91 19 -206 59 -199 40 7 72 55 151 154 78 98 197 198 310 240 114 41 143 74 135 143 -3 24 -9 59 -74 116 -22 20 12 -29 -73 -50 -129 -32 -422 -286 -455 -341 -33 -55 -53 -63 -53 -63Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.83, 0.83) }
+18.37% { d: path("M203 384c-45 -91 -27 -177 13 -170 40 7 103 71 182 169 79 99 212 171 325 212 114 42 143 58 135 127 -3 24 -15 57 -80 114 -22 20 -10 -34 -95 -55 -130 -32 -394 -279 -427 -334 -33 -55 -53 -63 -53 -63Z"); animation-timing-function: cubic-bezier(0.17, 0.17, 0.83, 1) }
+23.47%, 100% { d: path("M203 384c-45 -91 7 -182 47 -175 40 6 68 89 146 188 79 98 214 180 327 222 114 41 143 34 135 103 -3 24 -24 53 -89 110 -22 20 -41 -39 -126 -60 -129 -32 -354 -270 -387 -325 -33 -55 -53 -63 -53 -63Z") }
+}
+@keyframes hotdog-bread-shape-3 {
+0%, 3.06% { d: path("M189 292c79 114 157 304 502 407 62 19 118 41 162 54 -30 56 -90 52 -90 52 0 0 -42 11 -226 -44 -185 -54 -304 -294 -337 -335 -33 -41 -11 -134 -11 -134Z"); animation-timing-function: cubic-bezier(0.58, 0, 0.67, 1) }
+9.18% { d: path("M189 292c79 114 157 304 502 407 62 19 118 41 162 54 -30 56 -69 85 -69 85 0 0 27 -13 -157 -68 -185 -54 -394 -303 -427 -344 -33 -41 -11 -134 -11 -134Z") }
+13.27%, 100% { d: path("M189 292c79 114 157 304 502 407 62 19 118 41 162 54 -30 56 -69 85 -69 85 0 0 27 -13 -157 -68 -185 -54 -394 -303 -427 -344 -33 -41 -11 -134 -11 -134Z") }
+}
+@keyframes hotdog-bread-shape-4 {
+0%, 3.06% { d: path("M338 713c165 98 354 132 462 88 128 -51 103 -131 90 -151 -19 -28 -75 -42 -128 -47 -53 -5 -178 -19 -315 -113 -159 -110 -211 -269 -290 -259 -52 6 -77 37 -73 117 4 83 84 264 254 365Z"); animation-timing-function: cubic-bezier(0.58, 0, 0.67, 1) }
+9.18% { d: path("M218 779c150 119 332 179 446 151 134 -33 120 -116 109 -138 -14 -30 -68 -51 -120 -64 -52 -12 -174 -43 -296 -155 -142 -131 -172 -296 -252 -296 -52 -1 -81 26 -89 105 -7 84 48 274 202 397Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+13.27% { d: path("M226 771c150 119 332 179 446 151 134 -33 120 -116 109 -138 -14 -30 -68 -52 -120 -64 -52 -12 -174 -43 -296 -155 -142 -131 -172 -296 -252 -296 -52 -1 -81 26 -89 105 -7 84 48 274 202 397Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.83, 1) }
+23.47%, 100% { d: path("M236 761c150 119 332 179 446 151 134 -33 120 -116 109 -138 -14 -30 -68 -52 -120 -64 -52 -12 -174 -43 -296 -155 -142 -131 -172 -296 -252 -296 -52 -1 -81 26 -89 105 -7 84 48 274 202 397Z") }
+}
+@keyframes hotdog-null-translate {
+0%, 3.06% { translate: 370px 672px }
+16.33% { translate: 370px 672px; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+19.39% { translate: 370px 702px; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49% { translate: 370px 666px; animation-timing-function: cubic-bezier(0.17, 0, 0.67, 1) }
+29.59%, 100% { translate: 370px 672px }
+}
+@keyframes hotdog-null-rotate {
+0%, 3.06% { rotate: 0deg }
+16.33% { rotate: 0deg; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+19.39% { rotate: -2deg; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49%, 100% { rotate: 0deg }
+}
+@keyframes hotdog-bread-shown {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+3.06% { opacity: 1; animation-timing-function: steps(1, end) }
+70.41%, 100% { opacity: 0; animation-timing-function: steps(1, end) }
+}
+@keyframes hotdog-sausage-shape {
+0%, 10.2% { d: path("M-72 51c-159 -119 -280 -162 -375 -243 -23 -19 -27 -55 -17 -94 20 -77 103 -94 146 -77 40 16 197 84 290 157 60 46 157 108 240 171 97 73 223 198 251 245 27 46 0 126 -30 141 -30 15 -75 54 -174 -25 -142 -113 -155 -144 -331 -275Z"); animation-timing-function: cubic-bezier(0.17, 0, 0.67, 1) }
+12.24% { d: path("M-107 71c-159 -119 -251 -182 -342 -266 -22 -21 -25 -56 -13 -95 24 -76 107 -89 149 -70 40 18 157 101 250 174 60 46 157 108 240 171 97 73 247 166 279 210 32 44 12 126 -16 144 -29 18 -71 60 -177 -10 -150 -99 -194 -127 -370 -258Z"); animation-timing-function: cubic-bezier(0.78, 0, 0.83, 0.83) }
+18.37% { d: path("M-217 235c-134 -128 -259 -357 -226 -461 9 -28 29 -54 66 -69 75 -29 135 28 146 72 11 42 65 165 118 221 36 55 147 149 252 174 118 29 209 3 258 26 49 23 71 105 54 134 -16 29 -33 86 -159 76 -180 -15 -350 -22 -509 -173Z"); animation-timing-function: cubic-bezier(0.17, 0.17, 0.67, 1) }
+21.43% { d: path("M-183 253c-146 -114 -337 -319 -297 -444 9 -28 24 -56 60 -74 71 -36 136 15 152 58 14 41 102 149 155 205 41 42 165 159 264 202 112 49 214 55 258 86 44 32 51 116 30 142 -34 48 -56 76 -183 44 -88 -23 -262 -81 -439 -219Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49% { d: path("M-183 245c-146 -114 -321 -335 -281 -460 9 -28 24 -56 60 -74 71 -36 136 15 152 58 14 41 86 165 139 221 41 42 165 159 264 202 112 49 210 31 254 62 44 32 51 116 30 142 -34 48 -56 76 -183 44 -88 -23 -258 -57 -435 -195Z"); animation-timing-function: cubic-bezier(0.17, 0, 0.83, 1) }
+27.55%, 100% { d: path("M-183 253c-146 -114 -325 -331 -285 -456 9 -28 24 -56 60 -74 71 -36 136 15 152 58 14 41 90 161 143 217 41 42 165 159 264 202 112 49 210 39 254 70 44 32 51 116 30 142 -34 48 -56 76 -183 44 -88 -23 -258 -65 -435 -203Z") }
+}
+@keyframes hotdog-sausage-translate {
+0%, 10.2% { translate: 175.2px -288.3px }
+18.37% { translate: 175.2px -288.3px }
+18.88% { translate: 175.2px -286.5px }
+19.9% { translate: 175.2px -278.2px }
+20.41% { translate: 175.2px -276.3px }
+20.92% { translate: 175.2px -276.8px }
+21.43% { translate: 175.2px -278px }
+21.94% { translate: 175.2px -279.8px }
+23.47% { translate: 175.2px -286.7px }
+24.49% { translate: 175.2px -290.7px }
+25% { translate: 175.2px -291.9px }
+25.51% { translate: 175.2px -292.3px }
+26.53% { translate: 175.2px -292.5px }
+28.57% { translate: 175.2px -289.1px }
+29.59%, 100% { translate: 175.2px -288.3px }
+}
+@keyframes hotdog-sausage-scale {
+0%, 10.2% { scale: 0.8 0.8 }
+10.71% { scale: 0.824 0.824 }
+12.24% { scale: 0.903 0.903 }
+12.76% { scale: 0.927 0.927 }
+13.27% { scale: 0.949 0.949 }
+13.78% { scale: 0.969 0.969 }
+14.29% { scale: 0.985 0.985 }
+14.8% { scale: 0.996 0.996 }
+15.31%, 100% { scale: 1 1 }
+}
+@keyframes hotdog-null-translate-2 {
+0%, 10.2% { translate: 370px 672px }
+16.33% { translate: 370px 672px; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+19.39% { translate: 370px 702px; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49% { translate: 370px 666px; animation-timing-function: cubic-bezier(0.17, 0, 0.67, 1) }
+29.59%, 100% { translate: 370px 672px }
+}
+@keyframes hotdog-null-rotate-2 {
+0%, 10.2% { rotate: 0deg }
+16.33% { rotate: 0deg; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+19.39% { rotate: -2deg; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49%, 100% { rotate: 0deg }
+}
+@keyframes hotdog-sausage-shown {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+10.2% { opacity: 1; animation-timing-function: steps(1, end) }
+70.41%, 100% { opacity: 0; animation-timing-function: steps(1, end) }
+}
+@keyframes hotdog-shadow-shape {
+0%, 10.2% { d: path("M-302 -222c-104 -64 -158 -78 -151 -156 3 -38 26 -67 26 -67 0 0 0 62 33 86 32 24 67 60 152 105 73 39 132 59 294 184 165 127 191 168 222 200 30 33 81 68 126 66 71 -3 87 -23 87 -23 0 0 -14 81 -94 85 -53 3 -101 -33 -128 -56 -33 -27 -205 -176 -329 -271 -147 -112 -212 -136 -238 -153Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+12.24% { d: path("M-312 -208c-91 -84 -148 -92 -141 -170 3 -38 26 -67 26 -67 0 0 0 62 33 86 32 24 71 53 147 111 50 38 127 66 289 190 165 127 193 158 232 188 60 40 80 59 126 57 71 -3 87 -23 87 -23 0 0 -15 81 -95 86 -53 2 -102 -33 -131 -51 -32 -20 -225 -147 -348 -241 -148 -113 -204 -146 -225 -166Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.83, 0.83) }
+15.31% { d: path("M-329 -187c-67 -71 -123 -92 -117 -167 3 -38 24 -64 24 -64 0 0 -1 64 30 87 32 23 63 46 123 100 44 41 110 101 266 221 160 123 218 139 265 167 60 34 84 55 136 49 68 -8 84 -31 84 -31 0 0 -11 77 -87 88 -59 9 -110 -23 -141 -36 -32 -14 -198 -99 -359 -231 -132 -106 -206 -163 -224 -183Z"); animation-timing-function: cubic-bezier(0.17, 0.17, 0.83, 0.83) }
+18.37% { d: path("M-381 -129c-25 -46 -57 -114 -52 -184 3 -35 20 -58 20 -58 0 0 -3 68 26 89 30 22 48 35 81 81 33 46 79 162 225 275 149 114 261 106 321 130 61 23 92 49 155 34 62 -15 78 -44 78 -44 0 0 -5 69 -73 91 -69 22 -141 7 -174 3 -34 -4 -213 12 -440 -187 -106 -93 -154 -207 -167 -230Z"); animation-timing-function: cubic-bezier(0.17, 0.17, 0.67, 1) }
+21.43% { d: path("M-411 -129c-25 -45 -63 -85 -58 -155 3 -35 23 -62 23 -62 0 0 -2 37 28 58 29 22 71 10 113 76 30 48 79 162 225 275 149 114 269 104 323 140 55 36 71 123 135 122 64 -1 86 -27 86 -27 0 0 -19 66 -92 73 -72 7 -128 -25 -159 -36 -32 -11 -355 -138 -444 -248 -89 -109 -168 -193 -180 -216Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49% { d: path("M-401 -137c-25 -46 -58 -87 -53 -157 3 -35 19 -61 19 -61 0 0 -5 50 24 72 30 21 72 36 105 82 33 46 79 162 225 275 149 114 269 102 323 138 55 36 67 90 131 89 64 -1 86 -26 86 -26 0 0 -19 66 -92 73 -72 7 -128 -25 -159 -36 -32 -11 -351 -104 -440 -214 -89 -109 -156 -212 -169 -235Z"); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+27.55%, 100% { d: path("M-401 -137c-25 -46 -63 -85 -57 -155 3 -35 22 -63 22 -63 0 0 -4 50 25 72 30 21 72 36 105 82 33 46 79 162 225 275 149 114 269 103 323 139 55 36 67 95 131 94 64 -1 86 -26 86 -26 0 0 -19 66 -92 73 -72 7 -128 -25 -159 -36 -32 -11 -351 -110 -440 -220 -89 -109 -156 -212 -169 -235Z") }
+}
+@keyframes hotdog-mustard-shape {
+0%, 1.02% { d: path("M343 293c-6 -11 -57 -94 -119 -111 -63 -18 -95 13 -132 -2 -36 -15 -37 -100 -92 -136 -54 -36 -126 -24 -158 -57 -33 -33 -9 -122 -33 -158 -27 -40 -113 -57 -123 -85 -9 -22 10 -42 -7 -52 -20 -12 -38 7 -40 42 -2 29 10 56 42 72 27 13 69 24 83 52 14 28 1 124 42 164 40 40 133 31 169 68 35 37 43 108 94 135 52 26 100 -11 147 3 48 15 87 82 92 92 5 9 23 29 40 18 18 -13 1 -34 -5 -45Z") }
+10.2% { d: path("M343 293c-6 -11 -57 -94 -119 -111 -63 -18 -95 13 -132 -2 -36 -15 -37 -100 -92 -136 -54 -36 -126 -24 -158 -57 -33 -33 -9 -122 -33 -158 -27 -40 -113 -57 -123 -85 -9 -22 10 -42 -7 -52 -20 -12 -38 7 -40 42 -2 29 10 56 42 72 27 13 69 24 83 52 14 28 1 124 42 164 40 40 133 31 169 68 35 37 43 108 94 135 52 26 100 -11 147 3 48 15 87 82 92 92 5 9 23 29 40 18 18 -13 1 -34 -5 -45Z"); animation-timing-function: cubic-bezier(0.17, 0, 0.83, 0.83) }
+13.27% { d: path("M347 286c-8 -10 -61 -87 -123 -104 -63 -18 -95 13 -132 -2 -36 -15 -37 -100 -92 -136 -54 -36 -126 -24 -158 -57 -33 -33 -7 -130 -38 -161 -34 -35 -121 -37 -136 -62 -12 -20 3 -43 -16 -50 -22 -9 -37 13 -32 49 3 28 19 53 54 62 29 9 72 12 91 37 19 25 0 120 41 160 40 40 133 31 169 68 35 37 43 108 94 135 52 26 100 -11 147 3 48 15 93 79 99 89 7 9 26 26 41 13 17 -15 -2 -34 -9 -44Z"); animation-timing-function: cubic-bezier(0.17, 0.17, 0.83, 1) }
+15.31% { d: path("M349 281c-8 -9 -63 -82 -125 -99 -63 -18 -95 13 -132 -2 -36 -15 -37 -100 -92 -136 -54 -36 -126 -24 -158 -57 -33 -33 -9 -122 -33 -158 -27 -40 -113 -57 -123 -85 -9 -22 10 -42 -7 -52 -20 -12 -38 7 -40 42 -2 29 10 56 42 72 27 13 69 24 83 52 14 28 1 124 42 164 40 40 133 31 169 68 35 37 43 108 94 135 52 26 100 -11 147 3 48 15 96 78 103 87 8 8 28 24 43 10 16 -16 -5 -34 -13 -44Z"); animation-timing-function: cubic-bezier(0.17, 0, 0.83, 1) }
+39.8%, 100% { d: path("M343 293c-6 -11 -57 -94 -119 -111 -63 -18 -95 13 -132 -2 -36 -15 -37 -100 -92 -136 -54 -36 -126 -24 -158 -57 -33 -33 -9 -122 -33 -158 -27 -40 -113 -57 -123 -85 -9 -22 10 -42 -7 -52 -20 -12 -38 7 -40 42 -2 29 10 56 42 72 27 13 69 24 83 52 14 28 1 124 42 164 40 40 133 31 169 68 35 37 43 108 94 135 52 26 100 -11 147 3 48 15 87 82 92 92 5 9 23 29 40 18 18 -13 1 -34 -5 -45Z") }
+}
+@keyframes hotdog-sausage-translate-2 {
+0%, 1.02% { translate: 175.2px -288.3px }
+18.37% { translate: 175.2px -288.3px }
+18.88% { translate: 175.2px -286.5px }
+19.9% { translate: 175.2px -278.2px }
+20.41% { translate: 175.2px -276.3px }
+20.92% { translate: 175.2px -276.8px }
+21.43% { translate: 175.2px -278px }
+21.94% { translate: 175.2px -279.8px }
+23.47% { translate: 175.2px -286.7px }
+24.49% { translate: 175.2px -290.7px }
+25% { translate: 175.2px -291.9px }
+25.51% { translate: 175.2px -292.3px }
+26.53% { translate: 175.2px -292.5px }
+28.57% { translate: 175.2px -289.1px }
+29.59%, 100% { translate: 175.2px -288.3px }
+}
+@keyframes hotdog-sausage-scale-2 {
+0%, 1.02% { scale: 0.8 0.8 }
+10.2% { scale: 0.8 0.8 }
+10.71% { scale: 0.824 0.824 }
+12.24% { scale: 0.903 0.903 }
+12.76% { scale: 0.927 0.927 }
+13.27% { scale: 0.949 0.949 }
+13.78% { scale: 0.969 0.969 }
+14.29% { scale: 0.985 0.985 }
+14.8% { scale: 0.996 0.996 }
+15.31%, 100% { scale: 1 1 }
+}
+@keyframes hotdog-null-translate-3 {
+0%, 1.02% { translate: 370px 672px }
+16.33% { translate: 370px 672px; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+19.39% { translate: 370px 702px; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49% { translate: 370px 666px; animation-timing-function: cubic-bezier(0.17, 0, 0.67, 1) }
+29.59%, 100% { translate: 370px 672px }
+}
+@keyframes hotdog-null-rotate-3 {
+0%, 1.02% { rotate: 0deg }
+16.33% { rotate: 0deg; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+19.39% { rotate: -2deg; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49%, 100% { rotate: 0deg }
+}
+@keyframes hotdog-mask-shape {
+0%, 17.35% { d: path("M-333 -319c-7 17 -13 44 -13 44 -2 9 -5 28 1 43 8 21 31 29 60 43 24 12 49 24 60 41 8 12 11 37 12 62 1 37 1 75 24 98 21 22 55 30 87 37 27 5 52 11 75 27 24 15 35 41 46 68 12 29 29 58 55 69 9 4 19 6 31 6 11 0 21 -2 33 -4 11 -2 23 -4 36 -4 11 0 22 1 33 4 50 14 101 66 116 83 3 3 5 5 6 6 0 0 1 1 1 1 8 9 17 19 17 19"); animation-timing-function: cubic-bezier(0.17, 0.17, 0.83, 0.83) }
+39.8%, 100% { d: path("M-333 -319c-7 17 -13 44 -13 44 -2 9 -5 28 1 43 8 21 31 29 60 43 24 12 49 24 60 41 8 12 11 37 12 62 1 37 1 75 24 98 21 22 55 30 87 37 27 5 52 11 75 27 24 15 35 41 46 68 12 29 29 58 55 69 9 4 19 6 31 6 11 0 21 -2 33 -4 11 -2 23 -4 36 -4 11 0 22 1 33 4 50 14 102 90 114 110 2 3 3 6 4 7 1 1 1 1 1 2 6 10 13 22 13 22") }
+}
+@keyframes hotdog-mask-scale {
+0%, 17.35% { scale: 0.5 0.5; animation-timing-function: cubic-bezier(0.17, 0.17, 0.83, 0.83) }
+19.39%, 100% { scale: 1 1 }
+}
+@keyframes hotdog-sausage-translate-3 {
+0%, 17.35% { translate: 175.2px -288.3px }
+18.37% { translate: 175.2px -288.3px }
+18.88% { translate: 175.2px -286.5px }
+19.9% { translate: 175.2px -278.2px }
+20.41% { translate: 175.2px -276.3px }
+20.92% { translate: 175.2px -276.8px }
+21.43% { translate: 175.2px -278px }
+21.94% { translate: 175.2px -279.8px }
+23.47% { translate: 175.2px -286.7px }
+24.49% { translate: 175.2px -290.7px }
+25% { translate: 175.2px -291.9px }
+25.51% { translate: 175.2px -292.3px }
+26.53% { translate: 175.2px -292.5px }
+28.57% { translate: 175.2px -289.1px }
+29.59%, 100% { translate: 175.2px -288.3px }
+}
+@keyframes hotdog-null-translate-4 {
+0%, 17.35% { translate: 370px 679.8px }
+18.37% { translate: 370px 694.2px }
+18.88% { translate: 370px 699.8px }
+19.39% { translate: 370px 702px; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49% { translate: 370px 666px; animation-timing-function: cubic-bezier(0.17, 0, 0.67, 1) }
+29.59%, 100% { translate: 370px 672px }
+}
+@keyframes hotdog-null-rotate-4 {
+0%, 17.35% { rotate: -0.52deg }
+18.88% { rotate: -1.85deg }
+19.39% { rotate: -2deg; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1) }
+24.49%, 100% { rotate: 0deg }
+}
+@keyframes hotdog-mask-shown {
+0%, 1.02% { opacity: 0; animation-timing-function: steps(1, end) }
+17.35%, 100% { opacity: 1; animation-timing-function: steps(1, end) }
+}
+@keyframes hotdog-mustard-shown {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+1.02% { opacity: 1; animation-timing-function: steps(1, end) }
+70.41%, 100% { opacity: 0; animation-timing-function: steps(1, end) }
+}
+@keyframes hotdog-bite-shown {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+70.41% { opacity: 1; animation-timing-function: steps(1, end) }
+77.55%, 100% { opacity: 0; animation-timing-function: steps(1, end) }
+}
+@keyframes hotdog-bite-shown-3 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+77.55% { opacity: 1; animation-timing-function: steps(1, end) }
+84.69%, 100% { opacity: 0; animation-timing-function: steps(1, end) }
+}
+@keyframes hotdog-bite-shown-5 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+84.69% { opacity: 1; animation-timing-function: steps(1, end) }
+91.84%, 100% { opacity: 0; animation-timing-function: steps(1, end) }
+}
+</style>
+<defs><mask id="hotdog-window" maskUnits="userSpaceOnUse" x="-4096" y="-4096" width="9216" height="9216" style="mask-type: alpha"><g class="hotdog-mask-shown-2"><g class="hotdog-null-4"><g class="hotdog-sausage-4"><g class="hotdog-mask-2"><g transform="translate(346 281.5)"><path class="hotdog-mask" d="M-333 -319c-7 17 -13 44 -13 44 -2 9 -5 28 1 43 8 21 31 29 60 43 24 12 49 24 60 41 8 12 11 37 12 62 1 37 1 75 24 98 21 22 55 30 87 37 27 5 52 11 75 27 24 15 35 41 46 68 12 29 29 58 55 69 9 4 19 6 31 6 11 0 21 -2 33 -4 11 -2 23 -4 36 -4 11 0 22 1 33 4 50 14 101 66 116 83 3 3 5 5 6 6 0 0 1 1 1 1 8 9 17 19 17 19"/></g></g></g></g></g></mask></defs>
+<g class="hotdog-bread-shown-2"><g class="hotdog-null"><g transform="matrix(1 0 0 1 -370 -672)"><path class="hotdog-bread" d="M193 353c0 0 -124 -27 -100 -81 47 -104 129 -98 155 -99 101 -2 136 119 276 198 200 113 261 114 313 145 67 40 113 114 62 203 -45 78 -160 78 -313 -21 -153 -99 -393 -345 -393 -345Z"/><path class="hotdog-bread-2" d="M112 393c-45 -91 24 -166 64 -160 40 7 78 71 157 170 78 98 197 142 310 184 114 41 259 17 252 114 -2 24 -37 67 -119 95 -28 10 -190 -7 -275 -28 -129 -32 -304 -220 -337 -275 -33 -55 -52 -100 -52 -100Z"/><path class="hotdog-bread-3" d="M189 292c79 114 157 304 502 407 62 19 118 41 162 54 -30 56 -90 52 -90 52 0 0 -42 11 -226 -44 -185 -54 -304 -294 -337 -335 -33 -41 -11 -134 -11 -134Z"/><path class="hotdog-bread-4" d="M338 713c165 98 354 132 462 88 128 -51 103 -131 90 -151 -19 -28 -75 -42 -128 -47 -53 -5 -178 -19 -315 -113 -159 -110 -211 -269 -290 -259 -52 6 -77 37 -73 117 4 83 84 264 254 365Z"/></g></g></g><g class="hotdog-sausage-shown-2"><g class="hotdog-null-2"><g class="hotdog-sausage-2"><path class="hotdog-sausage" d="M-72 51c-159 -119 -280 -162 -375 -243 -23 -19 -27 -55 -17 -94 20 -77 103 -94 146 -77 40 16 197 84 290 157 60 46 157 108 240 171 97 73 223 198 251 245 27 46 0 126 -30 141 -30 15 -75 54 -174 -25 -142 -113 -155 -144 -331 -275Z"/></g></g></g><g class="hotdog-sausage-shown-2"><g class="hotdog-null-2"><g class="hotdog-sausage-2"><g transform="matrix(1 0 0 1 -16.6 117.8)"><path class="hotdog-shadow" d="M-302 -222c-104 -64 -158 -78 -151 -156 3 -38 26 -67 26 -67 0 0 0 62 33 86 32 24 67 60 152 105 73 39 132 59 294 184 165 127 191 168 222 200 30 33 81 68 126 66 71 -3 87 -23 87 -23 0 0 -14 81 -94 85 -53 3 -101 -33 -128 -56 -33 -27 -205 -176 -329 -271 -147 -112 -212 -136 -238 -153Z"/></g></g></g></g><g class="hotdog-mustard-shown-2"><g mask="url(#hotdog-window)"><g class="hotdog-null-3"><g class="hotdog-sausage-3"><g transform="matrix(1 0 0 1 -9.1 38.7)"><path class="hotdog-mustard" d="M343 293c-6 -11 -57 -94 -119 -111 -63 -18 -95 13 -132 -2 -36 -15 -37 -100 -92 -136 -54 -36 -126 -24 -158 -57 -33 -33 -9 -122 -33 -158 -27 -40 -113 -57 -123 -85 -9 -22 10 -42 -7 -52 -20 -12 -38 7 -40 42 -2 29 10 56 42 72 27 13 69 24 83 52 14 28 1 124 42 164 40 40 133 31 169 68 35 37 43 108 94 135 52 26 100 -11 147 3 48 15 87 82 92 92 5 9 23 29 40 18 18 -13 1 -34 -5 -45Z"/></g></g></g></g></g><g class="hotdog-bread-shown-2"><g class="hotdog-null"><g transform="matrix(1 0 0 1 -370 -672)"><path class="hotdog-bread-4" d="M338 713c165 98 354 132 462 88 128 -51 103 -131 90 -151 -19 -28 -75 -42 -128 -47 -53 -5 -178 -19 -315 -113 -159 -110 -211 -269 -290 -259 -52 6 -77 37 -73 117 4 83 84 264 254 365Z"/></g></g></g><g class="hotdog-bite-shown-2"><g class="hotdog-null-5"><g transform="matrix(1 0 0 1 -370 -672)"><path class="hotdog-bite" d="M248 332c0 0 -23 -183 78 -171 101 12 119 136 247 234 118 90 191 123 239 149 27 14 4 30 16 48 34 50 -18 86 -18 86 0 0 -192 11 -330 -108 -137 -119 -232 -238 -232 -238Z"/><path class="hotdog-bite-2" d="M138 108c71 -35 136 16 151 60 14 41 89 161 142 217 40 43 164 161 263 204 111 49 59 130 37 156 -21 25 -34 43 -122 10 -101 -38 -212 -90 -281 -162 -127 -135 -261 -383 -251 -411 11 -28 24 -56 61 -74Z"/><path class="hotdog-bite-3" d="M732 825c-31 -11 -349 -113 -438 -222 -88 -110 -155 -214 -167 -237 -25 -46 -63 -85 -56 -156 3 -35 22 -62 22 -62 0 0 -4 50 25 72 29 21 72 36 104 83 32 46 78 162 223 276 149 115 269 105 323 142 0 0 -36 104 -36 104Z"/><path class="hotdog-bite-4" d="M232 763c95 76 202 128 297 150 55 12 35 -47 77 -57 134 -32 167 -64 157 -86 -14 -30 -44 -42 -95 -55 -52 -12 -174 -44 -296 -157 -141 -132 -170 -297 -249 -298 -52 -1 -82 26 -90 105 -8 84 46 274 199 398Z"/><path class="hotdog-bite-5" d="M216 117c-21 -13 -39 6 -41 41 -2 29 9 56 41 72 27 13 69 25 83 53 14 28 1 124 41 164 40 41 133 32 168 69 36 37 46 114 97 141 52 27 96 -16 144 -1 48 15 70 -29 8 -47 -56 -15 -88 10 -120 4 -4 -1 -9 -6 -13 -8 -36 -16 -36 -98 -90 -134 -54 -36 -126 -25 -158 -59 -32 -33 -7 -121 -32 -158 -27 -40 -112 -58 -122 -85 -9 -22 10 -42 -6 -52Z"/><path class="hotdog-bite-6" d="M844 587c-14 -37 -26 -42 -48 -50 -66 -26 -80 64 -80 64 0 0 -12 -4 -28 -2 31 39 49 88 42 127 -10 62 -61 106 -114 59 -1 -1 -3 -2 -4 -2 -11 -22 -20 -53 -21 -98 -3 6 -4 6 -4 6 -72 -2 -168 95 -84 207 2 3 8 10 11 11 13 5 17 6 37 8 32 4 63 -8 87 -25 52 -30 136 -85 174 -130 37 -45 50 -128 32 -175Z"/><path class="hotdog-bite-7" d="M637 610c-31 -21 -65 21 -35 46 9 -25 35 -46 35 -46Z"/><path class="hotdog-bite-3" d="M760 720c-9 60 -55 102 -103 94 -48 -7 -80 -61 -70 -120 9 -60 60 -108 108 -100 48 7 74 67 65 126Z"/></g></g></g><g class="hotdog-bite-shown-4"><g class="hotdog-null-5"><g transform="matrix(1 0 0 1 -370 -672)"><path class="hotdog-bite" d="M244 336c0 0 -28 -182 74 -173 100 9 123 132 253 226 3 122 -58 203 -87 178 -138 -119 -240 -231 -240 -231Z"/><path class="hotdog-bite-2" d="M127 116c71 -38 137 12 154 55 15 40 94 158 148 212 14 14 38 37 68 62 57 49 -33 280 -164 149 -132 -131 -273 -374 -264 -402 10 -29 23 -57 58 -76Z"/><path class="hotdog-bite-3" d="M125 374c-27 -45 -66 -84 -62 -154 2 -35 21 -63 21 -63 0 0 -3 50 27 71 30 20 73 34 107 79 33 46 82 161 232 270 28 57 -59 135 -151 28 -91 -107 -162 -209 -174 -231Z"/><path class="hotdog-bite-4" d="M376 558c-145 -127 -179 -291 -259 -290 -52 1 -81 29 -86 108 -5 73 40 228 158 345 1 1 1 2 2 2 16 16 310 -55 185 -165Z"/><path class="hotdog-bite-5" d="M205 122c-21 -12 -38 7 -39 43 -1 28 11 55 44 70 27 13 69 23 84 50 13 24 7 99 32 145 4 7 13 19 19 24 41 39 129 22 165 58 37 36 80 -11 25 -46 -55 -35 -127 -21 -160 -54 -33 -32 -11 -121 -36 -156 -29 -40 -115 -55 -126 -82 -9 -22 9 -42 -8 -52Z"/><path class="hotdog-bite-7" d="M387 421c-28 -25 -64 9 -38 38 12 -25 38 -38 38 -38Z"/><path class="hotdog-bite-6" d="M571 389c0 -1 -1 -1 -1 -1 -8 -6 -43 -36 -74 -19 -19 10 -28 61 -28 61 0 0 -32 14 -32 14 34 53 60 121 28 104 -4 -2 -29 45 -61 63 -40 -9 -77 -35 -78 -106 0 -4 -5 -1 -6 -5 0 0 -4 -4 -4 -4 0 0 -107 2 -131 98 -18 71 -10 107 8 129 9 9 30 24 69 28 22 3 62 -12 103 -33 2 -1 21 -11 28 -15 38 -22 74 -46 92 -63 24 -19 47 -38 61 -56 38 -45 78 -148 26 -195Z"/><path class="hotdog-bite-3" d="M491 545c-21 59 -77 97 -124 84 -48 -13 -69 -71 -48 -130 21 -60 81 -101 129 -89 47 13 64 76 43 135Z"/></g></g></g><g class="hotdog-bite-shown-6"><g class="hotdog-null-5"><g transform="matrix(0.96 0 0 0.96 -359.1 -660.2)"><path class="hotdog-bite-2" d="M132 109c70 -39 137 9 154 52 5 14 19 35 36 61 32 50 -97 227 -146 155 -62 -93 -106 -176 -101 -192 9 -28 21 -57 57 -76Z"/><path class="hotdog-bite-3" d="M133 367c-27 -45 -66 -83 -63 -153 1 -35 20 -63 20 -63 0 0 4 68 20 101 18 39 36 76 70 121 35 45 -33 16 -47 -6Z"/><path class="hotdog-bite-5" d="M189 123c-21 -12 -38 8 -38 43 0 8 0 16 2 23 6 20 19 41 43 52 27 12 69 16 85 44 15 27 69 4 44 -31 -29 -39 -115 -53 -127 -80 -9 -21 9 -42 -9 -51Z"/><path class="hotdog-bite-7" d="M165 215c-4 -18 4 -29 14 -33 10 -4 26 -5 33 9 9 17 -47 24 -47 24Z"/><path class="hotdog-bite-3" d="M332 335c-24 62 -101 90 -155 70 -54 -21 -64 -81 -41 -144 24 -62 86 -96 140 -76 54 20 79 87 56 150Z"/></g></g></g>
+</svg>

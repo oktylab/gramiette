@@ -1,8 +1,0 @@
-export { BarChart, type Level } from './BarChart'
-export { bucketOf, buckets } from './buckets'
-export { LineChart } from './LineChart'
-export type { Line } from './LineShape'
-export { along, mean } from './values'
-export type { TableData } from '@/components/charts/plot/ChartTable'
-export type { Readout } from '@/components/charts/plot/readout'
-export { useBox } from '@/components/charts/plot/useBox'

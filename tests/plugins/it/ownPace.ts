@@ -1,11 +1,13 @@
-import { energy, ReadyEnergy } from '@/contracts/energy'
-import type { OwnPace } from '@/domain/goals'
-import type { Draft } from '@/features/setup/draft/draft'
+import type { OwnPace } from '@/shared/schemas/energy/goals'
+import { energy, ReadyEnergy } from '@/shared/schemas/energy/energy'
+import type { SetupDraft } from '@/frontend/features/setup/schemas/setupDraft'
 import { setupDraft } from '../builders/setupDrafts'
 import { TODAY } from '../clock'
 import { pageOnEngine } from '../pageOnEngine'
 import { it as base } from '../it'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const it = base
   .extend('app', ({ app }) => {
     pageOnEngine()
@@ -18,7 +20,7 @@ export const it = base
     everyday: 'sitting',
     trainingDays: 0,
   } as const)
-  .extend('draft', ({ him }) => (own: OwnPace): Draft => {
+  .extend('draft', ({ him }) => (own: OwnPace): SetupDraft => {
     return setupDraft({ ...him, weightKg: 95, pace: 'custom', targetKg: 80, own, typed: own })
   })
   .extend('state', ({ app }) => async (): Promise<ReadyEnergy> => {

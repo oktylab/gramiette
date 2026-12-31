@@ -1,0 +1,398 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="food kebab" data-story="Squeezed until it bursts, the flatbread spits out an onion ring, a tomato slice and a second ring, catches them one after another and folds itself shut round them.">
+<style>
+.food.kebab { overflow: visible }
+.kebab { --loop: 3.2s; --time: calc(var(--loop) * var(--food-tempo)) }
+.kebab-bit { fill: #82bf42 }
+.kebab-bit-size { transform-origin: 74px 40px; animation: kebab-bit-size-turn var(--time) linear, kebab-bit-size-size var(--time) linear }
+.kebab-bit-fly { animation: kebab-bit-fly-move var(--time) linear }
+.kebab-bit-side { animation: kebab-bit-side-move var(--time) linear }
+.kebab-shade { stop-color: #f9deb8 }
+.kebab-shade-2 { stop-color: #f3c58b }
+.kebab-part-1 { fill: url(#kebab-light-1) }
+.kebab-inside { fill: #a46e40; animation: kebab-inside-fade var(--time) linear }
+.kebab-slice { fill: #ff2422 }
+.kebab-slice-2 { fill: #db0d28 }
+.kebab-part-7 { fill: #ff2820 }
+.kebab-part-8 { fill: #df0e28 }
+.kebab-part-9 { fill: #fe6364 }
+.kebab-part-11 { fill: #f2a65d }
+.kebab-left { transform-origin: 30px 60px; animation: kebab-left-move var(--time) linear, kebab-left-turn var(--time) linear }
+.kebab-part-14 { fill: #6d4c42 }
+.kebab-part-15 { fill: #a1713e }
+.kebab-meat { transform-origin: 36px 50px; animation: kebab-meat-move var(--time) linear, kebab-meat-turn var(--time) linear }
+.kebab-part-18 { fill: #a2703d }
+.kebab-left-2 { transform-origin: 36px 72px; animation: kebab-left-move var(--time) linear, kebab-left-turn var(--time) linear }
+.kebab-deep { fill: #689f38; animation: kebab-inside-fade var(--time) linear }
+.kebab-part-19 { fill: #81c13e; animation: kebab-part-19-shape var(--time) linear }
+.kebab-part-20 { fill: #a46e40 }
+.kebab-meat-2 { transform-origin: 57px 52px; animation: kebab-meat-move var(--time) linear, kebab-meat-turn var(--time) linear }
+.kebab-part-27 { fill: #fefef6 }
+.kebab-part-28 { fill: #d45b89 }
+.kebab-meat-3 { transform-origin: 84px 56px; animation: kebab-meat-move var(--time) linear, kebab-meat-turn var(--time) linear }
+.kebab-ring { fill: none; stroke: #d45b89; stroke-width: 3.9; stroke-linecap: round; stroke-linejoin: round }
+.kebab-ring-2 { fill: none; stroke: #fefef6; stroke-width: 3.9; stroke-linecap: round; stroke-linejoin: round }
+.kebab-ring-side { fill: none; stroke: #a63d69; stroke-width: 6.864; stroke-linecap: round; stroke-linejoin: round }
+.kebab-own { animation: kebab-own-fade var(--time) linear }
+.kebab-ring-3 { transform-origin: 47px 43px; animation: kebab-ring-size var(--time) linear }
+.kebab-ring-slip { animation: kebab-ring-slip-move var(--time) linear }
+.kebab-whole { animation: kebab-whole-fade var(--time) linear }
+.kebab-ring-turn { transform-origin: 47px 43px; animation: kebab-ring-turn-turn var(--time) linear }
+.kebab-ring-fly { animation: kebab-ring-fly-move var(--time) linear }
+.kebab-ring-side-2 { animation: kebab-ring-side-move var(--time) linear }
+.kebab-ring-4 { fill: none; stroke: #d45b89; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round }
+.kebab-ring-5 { fill: none; stroke: #fefef6; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round }
+.kebab-ring-side-3 { fill: none; stroke: #a63d69; stroke-width: 5.984; stroke-linecap: round; stroke-linejoin: round }
+.kebab-small-ring { transform-origin: 33px 56px; animation: kebab-small-ring-size var(--time) linear }
+.kebab-small-ring-slip { animation: kebab-small-ring-slip-move var(--time) linear }
+.kebab-small-ring-turn { transform-origin: 33px 56px; animation: kebab-small-ring-turn-turn var(--time) linear }
+.kebab-small-ring-fly { animation: kebab-small-ring-fly-move var(--time) linear }
+.kebab-small-ring-side { animation: kebab-small-ring-side-move var(--time) linear }
+.kebab-part-30 { fill: #9c6c3b }
+.kebab-cell { fill: #ff6362 }
+.kebab-tomato { transform-origin: 60px 62px; animation: kebab-tomato-size var(--time) linear }
+.kebab-tomato-turn { transform-origin: 60px 62px; animation: kebab-tomato-turn-turn var(--time) linear }
+.kebab-tomato-fly { animation: kebab-tomato-fly-move var(--time) linear }
+.kebab-tomato-side { animation: kebab-tomato-side-move var(--time) linear }
+.kebab-front { fill: url(#kebab-light-1); animation: kebab-front-shape var(--time) linear }
+.kebab-part-5 { fill: #f0a25b }
+.kebab-part-3 { fill: #f9a156 }
+.kebab-spots { animation: kebab-spots-move var(--time) linear }
+.kebab-spot { animation: kebab-spot-move var(--time) linear }
+.kebab-part-38 { fill: #feebcc; animation: kebab-part-38-shape var(--time) linear }
+.kebab-squeeze { transform-origin: 18px 90px; animation: kebab-squeeze-size var(--time) linear }
+.kebab-rock { transform-origin: 66px 122px; animation: kebab-rock-move var(--time) linear, kebab-rock-turn var(--time) linear }
+.kebab-camera { transform-origin: 64px 122px; animation: kebab-camera-size var(--time) linear }
+@keyframes kebab-bit-size-turn {
+0% { rotate: 0deg }
+19% { rotate: 0deg }
+45% { rotate: -360deg }
+100% { rotate: -360deg }
+}
+@keyframes kebab-bit-size-size {
+0% { scale: 0 0; animation-timing-function: steps(1, end) }
+19% { scale: 0.4 0.4; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+22% { scale: 1 1 }
+40% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+45% { scale: 0 0 }
+100% { scale: 0 0 }
+}
+@keyframes kebab-bit-fly-move {
+0% { translate: 0px 0px }
+19% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+29.4% { translate: 0px -40px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+45% { translate: 0px 70px; animation-timing-function: steps(1, end) }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-bit-side-move {
+0% { translate: 0px 0px }
+19% { translate: 0px 0px }
+45% { translate: 42px 0px; animation-timing-function: steps(1, end) }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-inside-fade {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+17% { opacity: 1; animation-timing-function: steps(1, end) }
+81% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes kebab-left-move {
+0% { translate: 0px 0px }
+8% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+17.8% { translate: 0px 2px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+23.8% { translate: -2px -4px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+31.8% { translate: 0px 1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+38.8% { translate: 0px 0px }
+58.8% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+61.8% { translate: 0px 3px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+66.8% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+74% { translate: 0px 5px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+81% { translate: 0px -1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+89% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-left-turn {
+0% { rotate: 0deg }
+17.8% { rotate: 0deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+23.8% { rotate: -5deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+31.8% { rotate: 2.5deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+38.8% { rotate: 0deg }
+100% { rotate: 0deg }
+}
+@keyframes kebab-meat-move {
+0% { translate: 0px 0px }
+8% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+18.8% { translate: 0px 2px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+24.8% { translate: 1px -6px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+32.8% { translate: 0px 1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+39.8% { translate: 0px 0px }
+59.8% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+62.8% { translate: 0px 3px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+67.8% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+74% { translate: 0px 5px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+81% { translate: 0px -1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+89% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-meat-turn {
+0% { rotate: 0deg }
+18.8% { rotate: 0deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+24.8% { rotate: 4deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+32.8% { rotate: -2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+39.8% { rotate: 0deg }
+100% { rotate: 0deg }
+}
+@keyframes kebab-part-19-shape {
+0% { d: path("M8.2 80.5c0 0 -.2 -2.4 .4 -4 .4 -1.1 .7 -2.9 2.7 -4.4 1.3 -.9 2.7 -.6 2.7 -.6 0 0 -2.2 -6.4 .9 -9.4 2.9 -2.8 5.9 -1 5.9 -1 0 0 -.9 -4.2 3 -5.8 3.8 -1.5 10 3.4 10 3.4 .7 -1.5 1.5 -3.1 2.2 -4.6 -.7 -7.4 -1.5 -14.8 -2.2 -22.2 0 0 -.6 -4.1 .2 -6.4 .9 -2.2 1.7 -3.1 1.7 -3.1 0 0 -1 -5.2 2.4 -8.6 3.3 -3.4 9 -1.9 9 -1.9 0 0 -1.3 -6.6 2.4 -8.4 2.7 -1.2 4.9 .5 4.9 .5 0 0 2.6 -2.6 8.1 -1.8 7 .9 10.8 8.7 10.8 8.7 0 0 2.9 -3.8 8.2 -2.2 5.6 1.7 5.7 8.1 5.7 8.1 -2.3 3.4 -4.7 6.9 -7 10.3 -.7 7.9 -1.4 15.7 -2.1 23.6 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+8% { d: path("M8.2 80.5c0 0 -.2 -2.4 .4 -4 .4 -1.1 .7 -2.9 2.7 -4.4 1.3 -.9 2.7 -.6 2.7 -.6 0 0 -2.2 -6.4 .9 -9.4 2.9 -2.8 5.9 -1 5.9 -1 0 0 -.9 -4.2 3 -5.8 3.8 -1.5 10 3.4 10 3.4 .7 -1.5 1.5 -3.1 2.2 -4.6 -.7 -7.4 -1.5 -14.8 -2.2 -22.2 0 0 -.6 -4.1 .2 -6.4 .9 -2.2 1.7 -3.1 1.7 -3.1 0 0 -1 -5.2 2.4 -8.6 3.3 -3.4 9 -1.9 9 -1.9 0 0 -1.3 -6.6 2.4 -8.4 2.7 -1.2 4.9 .5 4.9 .5 0 0 2.6 -2.6 8.1 -1.8 7 .9 10.8 8.7 10.8 8.7 0 0 2.9 -3.8 8.2 -2.2 5.6 1.7 5.7 8.1 5.7 8.1 -2.3 3.4 -4.7 6.9 -7 10.3 -.7 7.9 -1.4 15.7 -2.1 23.6 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+18% { d: path("M8.2 80.5c0 0 -.2 -2.4 .4 -3.9 .4 -1.1 .7 -2.7 2.7 -4.2 1.3 -.9 2.7 -.7 2.7 -.7 0 0 -2.1 -5.8 1 -8.7 2.9 -2.8 5.9 -1.2 5.9 -1.2 0 0 -.9 -3.9 3 -5.6 3.8 -1.6 9.9 2.8 9.9 2.8 .7 -1.5 1.5 -3 2.3 -4.5 -.6 -7.1 -1.2 -14.1 -1.7 -21.2 0 0 -.4 -3.9 .5 -6.1 .9 -2.2 1.8 -3.1 1.8 -3.1 0 0 -.7 -5 2.7 -8.5 3.4 -3.4 8.9 -2 8.9 -2 0 0 -.9 -6.4 2.8 -7.9 2.7 -1 4.7 .8 4.7 .8 0 0 2.7 -2.3 8 -1.2 6.8 .9 10.2 8 10.2 8 0 0 3 -3.7 8.1 -2.7 5.4 1.1 5.4 7.2 5.4 7.2 -2.4 3.4 -4.8 6.9 -7.2 10.2 -.8 7.5 -1.5 14.8 -2.2 22.7 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+24% { d: path("M8.2 80.5c0 0 -.2 -2.4 .4 -4.3 .4 -1.3 .7 -3.5 2.7 -5.1 1.3 -1 2.7 -.4 2.7 -.4 0 0 -2 -8.2 1.1 -11.6 3 -3 5.9 -.4 5.9 -.4 0 0 -.8 -5.3 3.1 -6.5 3.8 -1.1 9.8 5.6 9.8 5.6 .7 -1.7 1.5 -3.4 2.3 -5 -.6 -8.5 -1.9 -17.1 -3.9 -25.7 0 0 -1.8 -4.9 -1.6 -7.3 .3 -2.3 .9 -3.1 .9 -3.1 0 0 -3 -6.2 -.2 -9.1 2.7 -3.3 9.9 -1.7 9.9 -1.7 0 0 -3.7 -7.3 0 -9.8 2.7 -2 5.8 -.5 5.8 -.5 0 0 2.2 -3.7 8.9 -3.9 8.6 .8 15.5 11 15.5 11 0 0 2.2 -4 8.6 -.6 6.5 3.7 7.2 11.2 7.2 11.2 -2.2 3.4 -4.5 7.1 -6.8 10.7 -.9 9.5 -1.7 18.8 -2.4 26.7 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+33% { d: path("M8.2 80.5c0 0 -.2 -2.4 .4 -4 .4 -1.2 .7 -3 2.6 -4.6 1.3 -.9 2.8 -.5 2.8 -.5 0 0 -2.5 -6.7 .6 -9.8 2.8 -2.8 5.9 -.9 5.9 -.9 0 0 -1 -4.4 2.9 -5.9 3.8 -1.4 10.3 3.7 10.3 3.7 .6 -1.5 1.4 -3.1 2.1 -4.6 -.9 -7.6 -1.1 -15.2 -.1 -22.8 0 0 1 -4.2 2.6 -6.6 1.7 -2.2 2.7 -3 2.7 -3 0 0 1.6 -5.4 5.8 -8.7 4.1 -3.4 7.8 -1.9 7.8 -1.9 0 0 1.9 -6.7 5.6 -8.6 2.6 -1.4 3.7 .3 3.7 .3 0 0 3.1 -2.8 7 -2.2 5 .9 4.8 9.1 4.8 9.1 0 0 3.7 -3.8 7.5 -1.9 4.5 2 3.8 8.6 3.8 8.6 -2.5 3.4 -4.9 6.9 -7.2 10.4 -.4 8.1 -1 16.2 -1.7 24.1 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+68% { d: path("M8.2 80.5c0 0 -.2 -2.4 .4 -3.9 .4 -1 .7 -2.7 2.7 -4.2 1.3 -.8 2.7 -.6 2.7 -.6 0 0 -2.2 -5.8 .9 -8.7 2.9 -2.7 5.9 -1.2 5.9 -1.2 0 0 -.9 -3.8 3 -5.6 3.8 -1.6 10 2.7 10 2.7 .7 -1.4 1.5 -3 2.2 -4.5 -.7 -7 -1.5 -14 -2.2 -21 0 0 -.6 -3.8 .2 -6.1 .9 -2.2 1.7 -3.1 1.7 -3.1 0 0 -1 -4.9 2.4 -8.4 3.3 -3.5 9 -2 9 -2 0 0 -1.3 -6.4 2.4 -7.9 2.7 -1 4.9 .8 4.9 .8 0 0 2.6 -2.2 8.1 -1.1 7 .9 10.8 7.9 10.8 7.9 0 0 2.9 -3.7 8.2 -2.7 5.6 1 5.7 7.1 5.7 7.1 -2.3 3.4 -4.7 6.8 -7 10.1 -.7 7.4 -1.4 14.7 -2.1 22.6 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+80% { d: path("M8.2 80.5c0 0 -.2 -2.4 .4 -4 .4 -1.2 .7 -3 2.7 -4.5 1.3 -.9 2.7 -.6 2.7 -.6 0 0 -2.2 -6.6 .9 -9.7 2.8 -2.8 5.9 -.9 5.9 -.9 0 0 -1 -4.3 2.9 -5.9 3.8 -1.4 10.1 3.7 10.1 3.7 .7 -1.5 1.5 -3.2 2.2 -4.7 -.8 -7.5 -1.7 -15.1 -2.5 -22.6 0 0 -.7 -4.2 .1 -6.5 .8 -2.2 1.6 -3.1 1.6 -3.1 0 0 -1.1 -5.3 2.2 -8.7 3.3 -3.4 9.1 -1.8 9.1 -1.8 0 0 -1.5 -6.7 2.2 -8.6 2.7 -1.3 5 .3 5 .3 0 0 2.5 -2.7 8.1 -2 7.2 .9 11.2 9 11.2 9 0 0 2.8 -3.9 8.2 -2 5.7 1.9 5.9 8.5 5.9 8.5 -2.3 3.4 -4.7 6.9 -7 10.3 -.6 8.1 -1.3 16.1 -2 24 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+88% { d: path("M8.2 80.5c0 0 -.2 -2.4 .4 -4 .4 -1.1 .7 -2.9 2.7 -4.4 1.3 -.9 2.7 -.6 2.7 -.6 0 0 -2.2 -6.4 .9 -9.4 2.9 -2.8 5.9 -1 5.9 -1 0 0 -.9 -4.2 3 -5.8 3.8 -1.5 10 3.4 10 3.4 .7 -1.5 1.5 -3.1 2.2 -4.6 -.7 -7.4 -1.5 -14.8 -2.2 -22.2 0 0 -.6 -4.1 .2 -6.4 .9 -2.2 1.7 -3.1 1.7 -3.1 0 0 -1 -5.2 2.4 -8.6 3.3 -3.4 9 -1.9 9 -1.9 0 0 -1.3 -6.6 2.4 -8.4 2.7 -1.2 4.9 .5 4.9 .5 0 0 2.6 -2.6 8.1 -1.8 7 .9 10.8 8.7 10.8 8.7 0 0 2.9 -3.8 8.2 -2.2 5.6 1.7 5.7 8.1 5.7 8.1 -2.3 3.4 -4.7 6.9 -7 10.3 -.7 7.9 -1.4 15.7 -2.1 23.6 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { d: path("M8.2 80.5c0 0 -.2 -2.4 .4 -4 .4 -1.1 .7 -2.9 2.7 -4.4 1.3 -.9 2.7 -.6 2.7 -.6 0 0 -2.2 -6.4 .9 -9.4 2.9 -2.8 5.9 -1 5.9 -1 0 0 -.9 -4.2 3 -5.8 3.8 -1.5 10 3.4 10 3.4 .7 -1.5 1.5 -3.1 2.2 -4.6 -.7 -7.4 -1.5 -14.8 -2.2 -22.2 0 0 -.6 -4.1 .2 -6.4 .9 -2.2 1.7 -3.1 1.7 -3.1 0 0 -1 -5.2 2.4 -8.6 3.3 -3.4 9 -1.9 9 -1.9 0 0 -1.3 -6.6 2.4 -8.4 2.7 -1.2 4.9 .5 4.9 .5 0 0 2.6 -2.6 8.1 -1.8 7 .9 10.8 8.7 10.8 8.7 0 0 2.9 -3.8 8.2 -2.2 5.6 1.7 5.7 8.1 5.7 8.1 -2.3 3.4 -4.7 6.9 -7 10.3 -.7 7.9 -1.4 15.7 -2.1 23.6 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z") }
+}
+@keyframes kebab-own-fade {
+0% { opacity: 1; animation-timing-function: steps(1, end) }
+18% { opacity: 0; animation-timing-function: steps(1, end) }
+75% { opacity: 1; animation-timing-function: steps(1, end) }
+100% { opacity: 1 }
+}
+@keyframes kebab-ring-size {
+0% { scale: 1 1 }
+24% { scale: 1 1 }
+30.5% { scale: 0.209 1.046; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+35% { scale: 1.085 1.085; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+39.5% { scale: 0.222 1.111; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+44% { scale: 1.12 1.12; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+48.5% { scale: 0.222 1.111; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+53% { scale: 1.085 1.085; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+57.5% { scale: 0.209 1.046; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+62% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+@keyframes kebab-ring-slip-move {
+0% { translate: 0px 0px }
+24% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+30.5% { translate: 3px 0px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+35% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+39.5% { translate: -3px 0px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+44% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+48.5% { translate: 3px 0px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+53% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+57.5% { translate: -3px 0px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+62% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-whole-fade {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+18% { opacity: 1; animation-timing-function: steps(1, end) }
+75% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes kebab-ring-turn-turn {
+0% { rotate: 0deg }
+24% { rotate: 0deg }
+65% { rotate: 24deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+70% { rotate: 0deg }
+100% { rotate: 0deg }
+}
+@keyframes kebab-ring-fly-move {
+0% { translate: 0px 0px }
+6% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+24% { translate: 1px 4px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+44.5% { translate: 0px -54px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+65% { translate: 2px 10px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+72% { translate: 0px -2px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+78% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-ring-side-move {
+0% { translate: 0px 0px }
+24% { translate: 0px 0px }
+44.5% { translate: -13px 0px }
+65% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-small-ring-size {
+0% { scale: 1 1 }
+20.5% { scale: 1 1 }
+27.9% { scale: 0.207 1.035; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+33.3% { scale: 1.05 1.05; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+38.6% { scale: 0.207 1.035; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+44% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+@keyframes kebab-small-ring-slip-move {
+0% { translate: 0px 0px }
+20.5% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+27.9% { translate: 3px 0px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+33.3% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+38.6% { translate: -3px 0px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+44% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-small-ring-turn-turn {
+0% { rotate: 0deg }
+20.5% { rotate: 0deg }
+47% { rotate: -20deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+52% { rotate: 0deg }
+100% { rotate: 0deg }
+}
+@keyframes kebab-small-ring-fly-move {
+0% { translate: 0px 0px }
+6% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+20.5% { translate: 1px 4px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+33.75% { translate: 0px -34px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+47% { translate: 2px 10px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+54% { translate: 0px -2px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+60% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-small-ring-side-move {
+0% { translate: 0px 0px }
+20.5% { translate: 0px 0px }
+33.75% { translate: -26px 0px }
+47% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-tomato-size {
+0% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15.5% { scale: 1.05 0.93; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+21.5% { scale: 0.88 1.16; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+37.25% { scale: 1.2 1.2; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+56% { scale: 1.06 0.94; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+62% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+@keyframes kebab-tomato-turn-turn {
+0% { rotate: 0deg }
+18.5% { rotate: 0deg }
+56% { rotate: 360deg }
+100% { rotate: 360deg }
+}
+@keyframes kebab-tomato-fly-move {
+0% { translate: 0px 0px }
+6% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+18.5% { translate: 1px 4px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+37.25% { translate: 0px -46px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+56% { translate: 2px 14px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+63% { translate: 0px -2px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+69% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-tomato-side-move {
+0% { translate: 0px 0px }
+18.5% { translate: 0px 0px }
+37.25% { translate: 22px 0px }
+56% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-front-shape {
+0% { d: path("M4.6 79.2c.4 2.4 11.2 33.8 40.7 41.8 29.4 8 55.1 -5.2 63.7 -15.4 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -5.5 14.5 -13.5 25 -10 12.5 -26 23 -39 28.5 -14 6 -35 10 -42.4 6.2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+7% { d: path("M4.6 79.2c.4 2.4 11.2 33.8 40.7 41.8 29.4 8 55.1 -5.2 63.7 -15.4 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -5.5 14.5 -13.5 25 -10 12.5 -26 23 -39 28.5 -14 6 -35 10 -42.4 6.2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+18% { d: path("M4.4 78.9c.5 2.5 11.4 34.1 40.8 42 29.5 8.1 55.2 -5.1 63.8 -15.3 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -5.7 14.3 -14.4 23.7 -10.8 11.2 -27.5 20.6 -40.5 26.2 -13.3 7 -33 13 -40.2 9.5Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+23% { d: path("M5.4 80.4c.2 2.1 10.4 32.6 40.1 41 29.2 7.6 54.9 -5.6 63.5 -15.8 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -4.8 15.5 -9.8 30.7 -6.1 18.5 -19.1 33.5 -32.3 38.7 -17.1 1.3 -43.7 -3.3 -52 -8.5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+32% { d: path("M5.2 80.1c.3 2.2 10.6 32.9 40.3 41.2 29.2 7.7 54.9 -5.5 63.5 -15.7 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -5 15.3 -10.6 29.4 -7 17.1 -20.7 31.1 -33.9 36.4 -16.3 2.4 -41.7 -.3 -49.8 -5.2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+59% { d: path("M5.3 80.3c.3 2.1 10.5 32.7 40.2 41 29.2 7.7 54.9 -5.5 63.5 -15.7 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -4.9 15.4 -10.1 30.2 -6.5 17.9 -19.8 32.6 -33 37.7 -16.7 1.8 -42.9 -2 -51.1 -7.1Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+74% { d: path("M4.1 78.4c.5 2.6 11.7 34.6 41 42.3 29.6 8.3 55.3 -4.9 63.9 -15.1 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -5.9 13.8 -15.9 21.4 -12.5 8.7 -30.4 16.3 -43.2 22 -12.1 8.9 -29.5 18.4 -36.3 15.5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+81% { d: path("M4.7 79.4c.4 2.3 11.1 33.6 40.6 41.6 29.4 8 55.1 -5.2 63.7 -15.4 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -5.4 14.6 -13 25.8 -9.5 13.3 -25.1 24.4 -38.1 29.9 -14.4 5.3 -36.2 8.1 -43.7 4.2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+89% { d: path("M4.6 79.2c.4 2.4 11.2 33.8 40.7 41.8 29.4 8 55.1 -5.2 63.7 -15.4 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -5.5 14.5 -13.5 25 -10 12.5 -26 23 -39 28.5 -14 6 -35 10 -42.4 6.2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { d: path("M4.6 79.2c.4 2.4 11.2 33.8 40.7 41.8 29.4 8 55.1 -5.2 63.7 -15.4 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -5.5 14.5 -13.5 25 -10 12.5 -26 23 -39 28.5 -14 6 -35 10 -42.4 6.2Z") }
+}
+@keyframes kebab-spots-move {
+0% { translate: 0px 0px }
+7% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+18% { translate: -1.4px -2.1px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+23% { translate: 6px 9.1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+32% { translate: 4.6px 7.1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+59% { translate: 5.4px 8.3px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+74% { translate: -3.8px -5.8px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+81% { translate: 0.8px 1.2px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+89% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-spot-move {
+0% { translate: 0px 0px }
+7% { translate: 0px 0px }
+18% { translate: 0px 0px }
+23% { translate: 0px 0px }
+32% { translate: 0px 0px }
+59% { translate: 0px 0px }
+74% { translate: 0px 0px }
+81% { translate: 0px 0px }
+89% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-part-38-shape {
+0% { d: path("M6.6 80.8c-.2 2.1 2.8 3.3 8.1 2.8 5.2 -.4 22.4 -4.1 34.2 -9.6 10 -4.7 30.1 -20.2 34.7 -24.8 4.6 -4.5 17.6 -22.6 17 -27 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.4 2.1 -5.3 10.2 -14.8 20.2 -7.4 7.9 -25.1 22 -37.7 26.6 -12.6 4.6 -16.5 5.6 -19 6.3 -2.4 .6 -14 2.2 -14.6 2.2 -.7 0 -2.8 -1.6 -3 1Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+7% { d: path("M6.6 80.8c-.2 2.1 2.8 3.3 8.1 2.8 5.2 -.4 22.4 -4.1 34.2 -9.6 10 -4.7 30.1 -20.2 34.7 -24.8 4.6 -4.5 17.6 -22.6 17 -27 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.4 2.1 -5.3 10.2 -14.8 20.2 -7.4 7.9 -25.1 22 -37.7 26.6 -12.6 4.6 -16.5 5.6 -19 6.3 -2.4 .6 -14 2.2 -14.6 2.2 -.7 0 -2.8 -1.6 -3 1Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+18% { d: path("M6.4 80.5c-.1 2.2 2.8 3.2 7.8 2.3 4.9 -.8 21.1 -6.1 32.4 -12.4 9.9 -4.7 30.9 -18.9 35.9 -22.9 5 -3.9 18.7 -20.9 18.1 -25.3 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.4 2.1 -5.6 9.7 -16 18.4 -8.1 6.9 -26.5 19.9 -38.9 24.7 -11.9 5.7 -15.5 7.1 -17.9 8.1 -2.2 .8 -13.1 3.5 -13.7 3.5 -.6 .1 -2.7 -1.5 -2.8 1.3Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+23% { d: path("M7.6 82.2c-.5 1.7 2.9 3.5 9.3 4.7 6.5 1.6 28.1 4.7 42.2 2.7 10.3 -4.3 26.5 -25.7 29.4 -32.9 2.9 -7.2 12.7 -30.1 12.1 -34.5 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.3 2.2 -3.9 12.3 -9.6 28.1 -4.5 12.5 -19.1 31.3 -32.4 34.7 -15.6 .1 -20.6 -.7 -23.9 -1.2 -3.2 -.5 -17.8 -3.6 -18.6 -3.8 -.8 -.2 -3.1 -2.1 -3.6 -.1Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+32% { d: path("M7.3 81.9c-.4 1.8 2.9 3.4 9.1 4.3 6.2 1.1 26.8 2.7 40.4 -.1 10.2 -4.4 27.3 -24.5 30.6 -31.1 3.2 -6.6 13.8 -28.4 13.2 -32.8 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.3 2.2 -4.2 11.8 -10.8 26.3 -5.1 11.4 -20.4 29.2 -33.6 32.9 -14.9 1 -19.7 .7 -22.8 .5 -3 -.3 -16.9 -2.3 -17.6 -2.5 -.8 -.1 -3.1 -2 -3.6 .2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+59% { d: path("M7.5 82.1c-.5 1.8 2.9 3.5 9.2 4.5 6.4 1.4 27.6 3.9 41.5 1.6 10.2 -4.3 26.8 -25.2 29.9 -32.1 3 -7 13.1 -29.5 12.5 -33.9 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.3 2.2 -4.1 12.1 -10.1 27.4 -4.7 12 -19.6 30.4 -32.9 34 -15.3 .4 -20.2 -.2 -23.4 -.5 -3.1 -.5 -17.5 -3.2 -18.2 -3.3 -.8 -.2 -3.1 -2.1 -3.6 0Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+74% { d: path("M6 79.9c0 2.3 2.7 3.2 7.3 1.6 4.4 -1.7 18.8 -9.7 29.1 -17.4 9.8 -5 32.4 -16.8 38.1 -19.7 5.7 -2.8 20.7 -17.8 20.1 -22.2 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.5 2 -6.2 8.9 -18.1 15.2 -9.3 5 -29 16.1 -41.1 21.4 -10.7 7.5 -13.8 9.6 -15.8 11.1 -2 1.3 -11.6 5.9 -12.1 6 -.6 .1 -2.6 -1.3 -2.6 1.7Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+81% { d: path("M6.7 81c-.2 2 2.9 3.3 8.3 3.1 5.4 -.2 23.2 -2.9 35.3 -8 10 -4.6 29.6 -20.9 34 -25.9 4.3 -4.8 16.9 -23.6 16.3 -28 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.4 2.1 -5.1 10.5 -14.1 21.3 -7 8.5 -24.3 23.2 -37 27.7 -13 4 -17 4.7 -19.6 5.3 -2.5 .4 -14.6 1.4 -15.2 1.3 -.7 0 -2.8 -1.6 -3.1 .9Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+89% { d: path("M6.6 80.8c-.2 2.1 2.8 3.3 8.1 2.8 5.2 -.4 22.4 -4.1 34.2 -9.6 10 -4.7 30.1 -20.2 34.7 -24.8 4.6 -4.5 17.6 -22.6 17 -27 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.4 2.1 -5.3 10.2 -14.8 20.2 -7.4 7.9 -25.1 22 -37.7 26.6 -12.6 4.6 -16.5 5.6 -19 6.3 -2.4 .6 -14 2.2 -14.6 2.2 -.7 0 -2.8 -1.6 -3 1Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { d: path("M6.6 80.8c-.2 2.1 2.8 3.3 8.1 2.8 5.2 -.4 22.4 -4.1 34.2 -9.6 10 -4.7 30.1 -20.2 34.7 -24.8 4.6 -4.5 17.6 -22.6 17 -27 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.4 2.1 -5.3 10.2 -14.8 20.2 -7.4 7.9 -25.1 22 -37.7 26.6 -12.6 4.6 -16.5 5.6 -19 6.3 -2.4 .6 -14 2.2 -14.6 2.2 -.7 0 -2.8 -1.6 -3 1Z") }
+}
+@keyframes kebab-squeeze-size {
+0% { scale: 1 1 }
+6% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+12% { scale: 0.9 1.06; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+14.5% { scale: 0.93 1.05; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+18% { scale: 0.84 1.1; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+22% { scale: 1.07 0.94; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+29% { scale: 0.98 1.02; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+46% { scale: 1 1; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+49% { scale: 1.02 0.98; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+56% { scale: 1 1; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+59% { scale: 1.03 0.96; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+65% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+74% { scale: 0.93 1.06; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+81% { scale: 1.03 0.98; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+89% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+@keyframes kebab-rock-move {
+0% { translate: 0px 0px }
+12% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+18% { translate: 0px 3px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+22% { translate: 0px 8px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+31% { translate: 0px 5px }
+57% { translate: 0px 5px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+60% { translate: 0px 8px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+67% { translate: 0px 7px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+74% { translate: 0px -5px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+80% { translate: 0px 1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+86% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes kebab-rock-turn {
+0% { rotate: 0deg }
+7% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+16% { rotate: 5deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+21% { rotate: -7deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+30% { rotate: 3deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+44% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+48% { rotate: -4deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+55% { rotate: 1deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+59% { rotate: 4deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+72% { rotate: -5deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+81% { rotate: 2.4deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+88% { rotate: -0.8deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+94% { rotate: 0deg }
+100% { rotate: 0deg }
+}
+@keyframes kebab-camera-size {
+0% { scale: 1 1 }
+19% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+32% { scale: 0.84 0.84 }
+53% { scale: 0.84 0.84; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { scale: 1 1 }
+100% { scale: 1 1 }
+}
+</style>
+<defs><radialGradient id="kebab-light-1" cx="65.4371" cy="63.1627" r="62.4234" gradientUnits="userSpaceOnUse"><stop offset="0.599" class="kebab-shade"/><stop offset="0.881" class="kebab-shade-2"/></radialGradient></defs>
+<g class="kebab-camera"><g class="kebab-rock"><g transform="translate(0 0) rotate(-33.2) scale(1)"><g><g class="kebab-squeeze"><g transform="translate(0 0) rotate(33.2) scale(1)"><g><path class="kebab-part-1" d="M96.9 13.4c-3.3 -1.1 -30.7 -4.1 -59.3 15.7 -28.5 19.8 -33.4 47.4 -33.1 50 .4 2.5 11.3 33.9 40.8 41.9 29.4 8 55.1 -5.2 63.7 -15.4 10 -11.9 16.2 -28.2 15.1 -44.9 -2 -31.3 -27.2 -47.3 -27.2 -47.3Z"/><path class="kebab-inside" d="M7 80c-5 -22 27 -66 90 -62 7 22 -37 78 -73 74 -12 -2 -16 -8 -17 -12Z"/><g class="kebab-left"><path class="kebab-slice" d="M23 16.8c7.18 0 13 7.43 13 16.6 0 9.17 -5.82 16.6 -13 16.6 -7.18 0 -13 -7.43 -13 -16.6 0 -9.17 5.82 -16.6 13 -16.6Z"/><path class="kebab-slice-2" d="M23 21c6.08 0 11 6 11 13.4 0 7.4 -4.92 13.4 -11 13.4 -6.08 0 -11 -6 -11 -13.4 0 -7.4 4.92 -13.4 11 -13.4Z"/><path class="kebab-part-7" d="M24.4 17.2c0 0 -11.3 -.8 -15.9 10.9 -5.3 13.4 2.8 21.9 2.8 21.9 0 0 11.8 -4 11.9 -4.2 0 -.2 6.2 -16.1 6.2 -16.1 -1.7 -4.2 -3.3 -8.4 -5 -12.5Z"/><path class="kebab-part-8" d="M22.6 20.7c0 0 -6.7 .5 -10 9.4 -3.4 8.8 -.6 13.8 -.2 14.9 .4 1 1.9 3.4 1.9 3.4 0 0 8.6 -2.2 8.9 -2.6 .3 -.5 6.3 -15.6 6.2 -16.1 -.1 -.5 -3.5 -9 -3.5 -9 -1.1 0 -2.2 0 -3.3 0Z"/><path class="kebab-part-9" d="M21.3 22.8c0 0 -2.3 .2 -4.9 3.3 -1.8 2.3 -3.2 5.5 -2.6 6.3 .6 .8 6.6 4.4 6.6 4.4 .5 -.9 1.1 -1.7 1.6 -2.5 -.9 -1 -1.8 -2 -2.7 -3 0 0 1.4 -1.8 2.5 -2.6 1.1 -.9 2.1 -1.4 2.1 -1.4 -.9 -1.5 -1.7 -3 -2.6 -4.5Z"/><path class="kebab-part-9" d="M18 37.8c0 0 -4.7 .4 -5.2 1.2 -.4 .9 .5 3.8 1.1 5.1 .5 1.4 .9 2.9 .9 2.9 1.7 -.6 3.4 -1.2 5 -1.8 -.1 -2.4 -.2 -4.8 -.3 -7.3 0 0 -1.5 -.2 -1.5 -.1Z"/><path class="kebab-part-11" d="M20.7 28.7c-.8 .6 -1.7 .4 -2.5 -.7 -.8 -1.2 -1 -2.5 -.2 -3.2 .8 -.6 1.7 -.3 2.6 1.1 .6 .9 .7 2.3 .1 2.8Z"/><path class="kebab-part-11" d="M15.4 28.7c-.8 .9 -.6 2.1 .5 2.8 1.1 .8 2.1 .8 2.6 0 .6 -.7 .2 -1.7 -.7 -2.4 -.7 -.6 -1.9 -1 -2.4 -.4Z"/><path class="kebab-part-11" d="M13.5 41c.1 1 .8 1.5 2.2 1.3 1.5 -.2 2 -.6 2 -1.6 0 -1 -1.1 -1.4 -2.2 -1.2 -1.1 .1 -2 .5 -2 1.5Z"/></g><g class="kebab-meat"><path class="kebab-part-14" d="M23.9 33.9c0 0 -2.3 .3 -2.3 0 -.1 -.3 -.9 -6 -1 -10.5 -.1 -3.9 -.3 -5.5 0 -6.3 .3 -.8 3.5 -4.8 5.8 -6.2 2.3 -1.5 4.4 -2.5 5.7 -2.5 1.3 -.1 5.9 .5 6.2 .9 .3 .3 -9 19.8 -9 19.8 -1.8 1.6 -3.6 3.2 -5.4 4.8Z"/><path class="kebab-part-15" d="M24.8 34.6c0 0 .1 -12.1 1.3 -15.3 1.1 -3.3 2.8 -4.6 4.6 -6.1 1.7 -1.4 6 -4.2 6.3 -4.3 .3 0 2.9 .2 4.8 1.3 1.8 1.1 4.4 3.8 4.4 3.8 -3 7.8 -6 15.6 -9 23.5 -4.2 -.4 -8.4 -.7 -12.6 -1 .1 -.6 .1 -1.3 .2 -1.9Z"/></g><g class="kebab-left-2"><path class="kebab-bit" d="M19.1 45.2c0 0 -2.1 -3.9 -2 -7.4 .1 -3.5 1.1 -4.4 3.8 -4.9 2.6 -.5 6.2 -.5 9.5 1.1 1.4 .8 3.2 2 3.2 2 -.9 3.4 -1.9 6.8 -2.8 10.1 -3.9 -.3 -7.8 -.6 -11.7 -.9Z"/><path class="kebab-part-14" d="M28.1 45.5c0 0 -4.8 -2.8 -11.6 -.7 -6.9 2 -11.7 10.1 -11.9 12.4 -.3 2.3 1.4 6.2 1.9 7.2 .4 1 1.1 3.6 1.9 3.7 .9 .2 2.8 .7 2.8 -.2 0 -.9 4.5 -14.3 6.6 -14.9 2 -.6 7.3 -3.8 7.6 -4.4 .4 -.6 2.8 -3.2 2.7 -3.1Z"/><path class="kebab-part-18" d="M13.4 72.8c-.4 -.2 -3.2 -2 -4.5 -3.2 -.4 -.4 -1.1 -2.1 -1.1 -2.1 0 0 .2 .5 1.1 .4 .9 -.1 1 -1.3 .8 -3 -.2 -1.7 -1 -6.4 -.5 -7.2 .5 -.8 5.5 -7.4 7.2 -8.1 1.8 -.6 8.7 -2.1 11.1 -2.2 2.3 -.1 4.8 3.3 4.8 3.3 1.3 3.5 2.5 7 3.8 10.5 -7.6 3.9 -15.1 7.8 -22.7 11.6Z"/></g><path class="kebab-deep" d="M8.6 79c15.4 -29 57.4 -49 75.4 -39 2 30 -24 52 -54 52 -16 0 -22 -6 -21.4 -13Z"/><path class="kebab-part-19" d="M8.2 80.5c0 0 -.2 -2.4 .4 -4 .4 -1.1 .7 -2.9 2.7 -4.4 1.3 -.9 2.7 -.6 2.7 -.6 0 0 -2.2 -6.4 .9 -9.4 2.9 -2.8 5.9 -1 5.9 -1 0 0 -.9 -4.2 3 -5.8 3.8 -1.5 10 3.4 10 3.4 .7 -1.5 1.5 -3.1 2.2 -4.6 -.7 -7.4 -1.5 -14.8 -2.2 -22.2 0 0 -.6 -4.1 .2 -6.4 .9 -2.2 1.7 -3.1 1.7 -3.1 0 0 -1 -5.2 2.4 -8.6 3.3 -3.4 9 -1.9 9 -1.9 0 0 -1.3 -6.6 2.4 -8.4 2.7 -1.2 4.9 .5 4.9 .5 0 0 2.6 -2.6 8.1 -1.8 7 .9 10.8 8.7 10.8 8.7 0 0 2.9 -3.8 8.2 -2.2 5.6 1.7 5.7 8.1 5.7 8.1 -2.3 3.4 -4.7 6.9 -7 10.3 -.7 7.9 -1.4 15.7 -2.1 23.6 0 0 -26.6 19.7 -27 19.9 -.3 .1 -21.4 8.8 -23.4 8.8 -2.1 0 -17.5 3 -17.5 3 -.7 -.7 -1.4 -1.3 -2 -1.9Z"/><g class="kebab-meat-2"><path class="kebab-part-20" d="M66.2 22.1c-.2 -.1 -7.5 -4.9 -7.5 -4.9 -2.1 1.3 -4.2 2.6 -6.3 3.9 -1.5 4.3 -3 8.6 -4.5 12.9 0 0 -.7 7 -.4 8 .4 1 1.1 4.3 1.3 4.3 .2 0 18.4 .4 17.7 -4.2 -.7 -4.5 -3.4 -8.9 -3 -9.6 .3 -.7 2.7 -10.4 2.7 -10.4Z"/><path class="kebab-part-14" d="M59.3 19c-.9 -.1 -8.5 6.9 -9.3 9.4 -.9 2.5 1 12.9 .1 13.3 -.9 .4 -2.2 .8 -2.5 .4 -.4 -.5 -3 -11.7 -2.8 -13.6 .3 -1.9 2.2 -5.1 4.1 -7.8 1.2 -1.6 4.8 -4.6 5.4 -4.9 .7 -.4 3.6 -.2 4.8 .2 1.3 .3 3.8 2 4.9 2.8 1 .7 3.8 2.7 3 3.7 -.9 1 -6.4 -3.4 -7.7 -3.5Z"/></g><g class="kebab-meat-3"><path class="kebab-part-27" d="M83.5 19.5c-.7 1 -5 -.7 -10.7 2.8 -6.2 3.8 -6 15.1 -1.8 19.5 2.9 3.1 4.1 3.1 4.8 3.9 .6 .8 .1 3.1 -.2 2.8 -.2 -.2 -6.3 -2.1 -6.7 -3 -.3 -1 -5.2 -8.2 -5.3 -9.5 0 -1.4 -.1 -9.2 2.1 -12.4 2.2 -3.2 6.4 -6.7 7.7 -6.7 1.2 0 10.3 .4 10.3 .4 0 0 .4 1.5 -.2 2.2Z"/><path class="kebab-part-28" d="M62.8 27.2c-1.7 7 -.6 14.2 4.8 18.7 5.4 4.6 8.2 3.2 8.2 3.2 .1 -.5 .2 -.9 .2 -1.4 0 0 -11.7 -4 -10.2 -17.3 1.6 -13.4 17.9 -13.1 17.9 -13.1 0 0 .1 -1.4 -.6 -1.9 -.6 -.6 -16.9 -2 -20.3 11.8Z"/></g><g class="kebab-ring-side-2"><g class="kebab-ring-fly"><g class="kebab-ring-turn"><g class="kebab-own"><path class="kebab-part-27" d="M61.8 35.7c0 0 -.1 2.3 -2 2.2 -1.1 0 -5.1 -6.3 -12.2 -6.2 -8.3 .1 -12.6 6.7 -11.8 14.5 .8 7.8 6.5 10.3 6.5 11 0 .6 -1.2 3.1 -1.2 3.1 -1.8 -.9 -3.6 -1.8 -5.3 -2.6 -1.2 -2.6 -2.4 -5.1 -3.6 -7.7 .1 -4.1 .1 -8.3 .2 -12.4 2.6 -3.1 5.1 -6.2 7.6 -9.3 2.1 -.3 4.2 -.6 6.4 -.9 2.6 .4 5.3 .7 7.9 1.1 1.7 1.2 3.4 2.3 5.1 3.5 0 0 2 2.7 2.4 3.7Z"/><path class="kebab-part-28" d="M34.9 30.5c6.9 -7.3 17 -5.1 22.5 -1.6 2 1.2 5.2 4.7 5 5.3 -.2 .5 -.3 2.2 -.7 2.1 -.4 -.1 -3.9 -4.2 -7.4 -5.9 -3.5 -1.7 -11 -3.1 -16.6 1.9 -6.8 6 -5.4 18.7 -1.7 22.7 3.8 4.1 5.8 3.9 5.5 4.5 -.3 .9 -.5 1.6 -1.3 1.8 -.8 .2 -11 -4.5 -10.5 -17.6 .4 -7.4 2.4 -10.2 5.2 -13.2Z"/></g><g class="kebab-whole"><g class="kebab-ring-slip"><g class="kebab-ring-3"><path class="kebab-ring-side" d="M47 27.55c8.53 0 15.45 6.92 15.45 15.45 0 8.53 -6.92 15.45 -15.45 15.45 -8.53 0 -15.45 -6.92 -15.45 -15.45 0 -8.53 6.92 -15.45 15.45 -15.45Z"/></g></g><g class="kebab-ring-3"><path class="kebab-ring" d="M47 25.6c9.61 0 17.4 7.79 17.4 17.4 0 9.61 -7.79 17.4 -17.4 17.4 -9.61 0 -17.4 -7.79 -17.4 -17.4 0 -9.61 7.79 -17.4 17.4 -17.4Z"/><path class="kebab-ring-2" d="M47 29.19c7.63 0 13.81 6.18 13.81 13.81 0 7.63 -6.18 13.81 -13.81 13.81 -7.63 0 -13.81 -6.18 -13.81 -13.81 0 -7.63 6.18 -13.81 13.81 -13.81Z"/></g></g></g></g></g><g class="kebab-small-ring-side"><g class="kebab-small-ring-fly"><g class="kebab-small-ring-turn"><g class="kebab-own"><path class="kebab-part-27" d="M20.4 62.5c0 0 1.7 .4 2.1 .2 .4 -.3 -1 -9.2 6.9 -12.3 7.9 -3.1 11.4 3 12.5 3 1.1 0 2.1 -2.9 2.1 -2.9 0 0 -7.1 -5.1 -7.2 -5.1 -.2 -.1 -8.9 .6 -9.1 .7 -.1 .1 -5.6 2.6 -6.4 6 -.9 3.4 -.9 10.4 -.9 10.4Z"/><path class="kebab-part-28" d="M18.5 62.1c0 0 -1.7 -12.4 7.8 -17.1 10.5 -5.3 18.4 3.9 18.4 3.9 0 0 -.4 2.4 -.8 2.6 -.5 .1 -6.9 -7.2 -15.5 -3.6 -8.7 3.7 -7.5 14.7 -7.5 14.7 0 0 -1.9 -.4 -2.4 -.5Z"/></g><g class="kebab-whole"><g class="kebab-small-ring-slip"><g class="kebab-small-ring"><path class="kebab-ring-side-3" d="M33 43.5c6.9 0 12.5 5.6 12.5 12.5 0 6.9 -5.6 12.5 -12.5 12.5 -6.9 0 -12.5 -5.6 -12.5 -12.5 0 -6.9 5.6 -12.5 12.5 -12.5Z"/></g></g><g class="kebab-small-ring"><path class="kebab-ring-4" d="M33 41.8c7.84 0 14.2 6.36 14.2 14.2 0 7.84 -6.36 14.2 -14.2 14.2 -7.84 0 -14.2 -6.36 -14.2 -14.2 0 -7.84 6.36 -14.2 14.2 -14.2Z"/><path class="kebab-ring-5" d="M33 44.93c6.12 0 11.07 4.95 11.07 11.07 0 6.12 -4.95 11.07 -11.07 11.07 -6.12 0 -11.07 -4.95 -11.07 -11.07 0 -6.12 4.95 -11.07 11.07 -11.07Z"/></g></g></g></g></g><g class="kebab-meat-3"><path class="kebab-part-14" d="M92.3 17.8c0 0 -1.8 -1.2 -3.9 -1.4 -2.2 -.2 -6.4 1.9 -8.1 4.1 -1.8 2.3 -4.6 9.3 -5 12.6 -.3 2.3 -.3 13.8 .5 16 .8 2.3 .8 2.3 .8 2.3 0 0 11.1 -9.4 11.1 -11 .1 -1.6 4.6 -22.6 4.6 -22.6Z"/><path class="kebab-part-30" d="M97.8 23.8c0 0 -4.2 -6.6 -6.6 -6.3 -2.5 .3 -6.1 4.7 -8.1 8.6 -1.9 4 -1.8 5.1 -2.3 8.1 -.6 2.9 -1.4 14 -1.4 14 4.4 -4.9 8.7 -9.8 13.1 -14.7 1.8 -3.2 3.5 -6.5 5.3 -9.7Z"/></g><g class="kebab-tomato-side"><g class="kebab-tomato-fly"><g class="kebab-tomato-turn"><g class="kebab-own"><path class="kebab-slice" d="M42.3 73.1c-.3 0 -4.7 -6.5 -1.5 -18 3.3 -12 13.8 -14.2 20.6 -13.7 8.1 .5 10.2 4 10.2 4 2.1 1.2 4.2 2.5 6.3 3.7 -7 6.5 -14 13 -21 19.5 0 0 -14.2 4.5 -14.6 4.5Z"/><path class="kebab-slice-2" d="M73.6 53c0 0 -9.4 -12.8 -22.9 -4.2 -10.5 6.6 -4.9 23 -4.9 23 2.1 -1.4 4.2 -2.8 6.3 -4.1 7.1 -4.9 14.3 -9.8 21.5 -14.7Z"/><path class="kebab-cell" d="M47.3 67.6c-.8 -.8 -.7 -7.1 .1 -10 .9 -2.9 3.2 -7 5 -7.1 1.7 0 7.6 8.4 7.6 8.4 0 0 .4 1 0 1.5 -.5 .6 -1.7 -.1 -2.1 -.3 -.3 -.3 -3.4 -3.1 -3.4 -3.1 0 0 -.9 1.3 -1.4 3.4 -.4 2.1 -.2 3.8 -.2 3.8 1.9 .1 3.8 .3 5.7 .4 -1.5 1.3 -3.1 2.7 -4.6 4.1 0 0 -5.8 -.2 -6.7 -1.1Z"/><path class="kebab-cell" d="M64.4 48.6c-1.1 .3 -2.1 2.6 -2.8 4.8 -.8 2.7 -1 5 -.8 5.5 .2 .5 1.1 1.1 1.8 .5 .7 -.7 1.9 -4.7 1.9 -4.7 0 0 1.5 .9 2.4 1.7 .9 .9 1.5 1.4 1.5 1.4 1.3 -1 2.6 -2 4 -3.1 0 0 -1.7 -2 -3.4 -3.5 -1.6 -1.6 -3.8 -2.8 -4.6 -2.6Z"/><path class="kebab-part-11" d="M48.2 58.2c-.6 1 -.2 2.1 1 2.6 1.3 .6 2.2 .4 2.6 -.5 .5 -.8 -.2 -1.6 -1.1 -2.2 -.9 -.5 -2.1 -.6 -2.5 .1Z"/><path class="kebab-part-11" d="M51.3 53.3c-.7 .8 -.4 2 .3 2.6 .7 .6 1.7 1 2.5 .3 1 -1 .2 -2.2 -.3 -2.6 -.5 -.4 -1.6 -1.1 -2.5 -.3Z"/><path class="kebab-part-11" d="M64.5 51.6c-.3 .8 -.3 2 .5 2.3 .7 .3 1.7 -.2 2 -1.1 .3 -.9 .4 -1.9 -.4 -2.2 -.7 -.4 -1.5 -.2 -2.1 1Z"/><path class="kebab-part-11" d="M47.9 63.4c-.5 .8 0 2 1.4 2.4 1.3 .4 1.7 -.3 1.9 -.9 .2 -.6 -.3 -1.4 -1.3 -1.8 -.9 -.4 -1.7 -.3 -2 .3Z"/></g><g class="kebab-whole"><g class="kebab-tomato"><path class="kebab-slice" d="M60 41.6c11.27 0 20.4 9.13 20.4 20.4 0 11.27 -9.13 20.4 -20.4 20.4 -11.27 0 -20.4 -9.13 -20.4 -20.4 0 -11.27 9.13 -20.4 20.4 -20.4Z"/><path class="kebab-slice-2" d="M60 45.27c9.24 0 16.73 7.49 16.73 16.73 0 9.24 -7.49 16.73 -16.73 16.73 -9.24 0 -16.73 -7.49 -16.73 -16.73 0 -9.24 7.49 -16.73 16.73 -16.73Z"/><g transform="translate(60 62) rotate(-52) scale(1.02)"><g><path class="kebab-cell" d="M3 0c3 -5 8 -7 10 -4.6 2 2.6 2 7.2 0 9.8 -2 2.2 -7 -.6 -10 -5.2Z"/><path class="kebab-part-11" d="M11.4 -3.9c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/><path class="kebab-part-11" d="M10.4 1.1c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/></g></g><g transform="translate(60 62) rotate(20) scale(1.02)"><g><path class="kebab-cell" d="M3 0c3 -5 8 -7 10 -4.6 2 2.6 2 7.2 0 9.8 -2 2.2 -7 -.6 -10 -5.2Z"/><path class="kebab-part-11" d="M11.4 -3.9c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/><path class="kebab-part-11" d="M10.4 1.1c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/></g></g><g transform="translate(60 62) rotate(92) scale(1.02)"><g><path class="kebab-cell" d="M3 0c3 -5 8 -7 10 -4.6 2 2.6 2 7.2 0 9.8 -2 2.2 -7 -.6 -10 -5.2Z"/><path class="kebab-part-11" d="M11.4 -3.9c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/><path class="kebab-part-11" d="M10.4 1.1c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/></g></g><g transform="translate(60 62) rotate(146) scale(1.02)"><g><path class="kebab-cell" d="M3 0c3 -5 8 -7 10 -4.6 2 2.6 2 7.2 0 9.8 -2 2.2 -7 -.6 -10 -5.2Z"/><path class="kebab-part-11" d="M11.4 -3.9c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/><path class="kebab-part-11" d="M10.4 1.1c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/></g></g><g transform="translate(60 62) rotate(208) scale(1.02)"><g><path class="kebab-cell" d="M3 0c3 -5 8 -7 10 -4.6 2 2.6 2 7.2 0 9.8 -2 2.2 -7 -.6 -10 -5.2Z"/><path class="kebab-part-11" d="M11.4 -3.9c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/><path class="kebab-part-11" d="M10.4 1.1c.94 0 1.7 .76 1.7 1.7 0 .94 -.76 1.7 -1.7 1.7 -.94 0 -1.7 -.76 -1.7 -1.7 0 -.94 .76 -1.7 1.7 -1.7Z"/></g></g></g></g></g></g></g><path class="kebab-front" d="M4.6 79.2c.4 2.4 11.2 33.8 40.7 41.8 29.4 8 55.1 -5.2 63.7 -15.4 10 -11.9 16.2 -28.2 15.1 -44.9 -1.2 -20.7 -13.1 -33.7 -24.6 -41.2 -2.5 6.5 -5.5 14.5 -13.5 25 -10 12.5 -26 23 -39 28.5 -14 6 -35 10 -42.4 6.2Z"/><path class="kebab-part-5" d="M56.1 102.7c.3 2.5 2.9 3.5 6.8 2.9 2 -.4 4.3 -3 4.1 -4.9 -.1 -2.2 -3.1 -3.3 -3.9 -3.7 -2.8 -1.2 -7.3 3 -7 5.7Z"/><path class="kebab-part-5" d="M70.1 107.8c1.5 2.6 6 1.4 6.5 -1.6 .4 -2.3 -2.1 -3.7 -3.3 -3.8 -1.2 -.1 -4.4 3.2 -3.2 5.4Z"/><g class="kebab-spots"><path class="kebab-part-3" d="M80.2 57.6c-.4 1 .5 2 1.6 2.2 1.1 .2 2.4 -.1 2.4 -1.4 .1 -1.3 -1 -1.7 -1.9 -1.8 -.9 -.1 -1.8 .2 -2.1 1Z"/><path class="kebab-part-5" d="M71.9 78.6c.4 1.5 2.3 3.1 3 3.7 .7 .6 3.1 .2 4.3 -.3 1.4 -.4 2.9 -1.2 3 -2.6 .1 -1.4 -2 -3.8 -5.7 -4.1 -3.7 -.4 -5 2.2 -4.6 3.3Z"/></g><g class="kebab-spot"><path class="kebab-part-3" d="M103.9 47.2c.3 3.1 4.3 4.6 6.5 4.5 2.1 -.1 3.5 -3.9 3.2 -6.8 -.4 -3 -1.5 -4.4 -2.9 -4.9 -1.3 -.5 -2.5 -.2 -3.1 .6 -.5 .6 -3.9 4.7 -3.7 6.6Z"/></g><path class="kebab-part-38" d="M6.6 80.8c-.2 2.1 2.8 3.3 8.1 2.8 5.2 -.4 22.4 -4.1 34.2 -9.6 10 -4.7 30.1 -20.2 34.7 -24.8 4.6 -4.5 17.6 -22.6 17 -27 -.5 -3 -3.3 -2.5 -4.2 -1.3 -.9 1.2 .7 1.5 -.7 3.6 -1.4 2.1 -5.3 10.2 -14.8 20.2 -7.4 7.9 -25.1 22 -37.7 26.6 -12.6 4.6 -16.5 5.6 -19 6.3 -2.4 .6 -14 2.2 -14.6 2.2 -.7 0 -2.8 -1.6 -3 1Z"/><g class="kebab-bit-side"><g class="kebab-bit-fly"><g class="kebab-bit-size"><path class="kebab-bit" d="M68 40c1 -6 5 -5 6 -4 3 -3 7 2 6 6 -4 0 -6 4 -12 -2Z"/></g></g></g></g></g></g></g></g></g></g>
+</svg>

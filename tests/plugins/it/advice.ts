@@ -1,10 +1,13 @@
 import { it as base } from 'vitest'
-import { DEFAULT_ENERGY_CONFIG as C } from '@/config/settings/energy'
-import type { ModelResult } from '@/rules/energy/estimate/model'
-import { type Advice, advise, type Situation } from '@/rules/energy/plan/advice'
+import { energyConfig } from '@/shared/calculations/energy/energyConfig'
+import type { ModelResult } from '@/backend/utils/energy/model'
+import type { Advice } from '@/shared/schemas/energy/energy'
+import { advise, type Situation } from '@/backend/utils/energy/advice'
 import { MEASURED_MAN } from '../builders/bodies'
 import { paceOf } from '../builders/energy'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const it = base
   .extend(
     'ask',
@@ -35,7 +38,7 @@ export const it = base
           body: MEASURED_MAN,
           current,
           phaseDays: 60,
-          cfg: C,
+          cfg: energyConfig(),
           ...more,
         }),
   )

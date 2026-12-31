@@ -1,0 +1,46 @@
+import { z } from 'zod'
+import { LETTERS } from '@/shared/config/foods/limits'
+import { FOOD_ICONS } from '@/shared/enums/foodIcons'
+import { CLOCK, MEAL_ID } from './checks'
+import { own, type Specs } from '@/shared/utils/defineSettings'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const MEAL_NAMES = {
+  breakfast: { en: 'Breakfast', fr: 'Petit-déjeuner' },
+  lunch: { en: 'Lunch', fr: 'Déjeuner' },
+  dinner: { en: 'Dinner', fr: 'Dîner' },
+  snacks: { en: 'Snacks', fr: 'En-cas' },
+} as const
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const MOST_MEALS = 10
+
+export const DRINKS_SLOT = 'drinks'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const MEAL = z.object({
+  id: MEAL_ID,
+  name: z.string().trim().min(1).max(LETTERS.mealSlot),
+  from: CLOCK.optional(),
+  icon: z.enum(FOOD_ICONS).optional(),
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const MEALS = {
+  mealSlots: own<z.infer<typeof MEAL>[]>({
+    default: Object.entries(MEAL_NAMES).map(([id, { en }]) => ({ id, name: en })),
+    check: z
+      .array(MEAL)
+      .min(1)
+      .max(MOST_MEALS)
+      .refine((meals) => new Set(meals.map(({ id }) => id)).size === meals.length, 'Meal slot ids must be unique'),
+  }),
+  dayStartHour: { kind: 'number', default: 0, min: 0, max: 6, step: 1, whole: true },
+  weekStart: { kind: 'choice', options: ['monday', 'saturday', 'sunday'], default: 'monday' },
+  glassSmall: { kind: 'auto', default: null, min: 30, max: 2000, step: 10, unit: 'ml' },
+  glassLarge: { kind: 'auto', default: null, min: 30, max: 2000, step: 10, unit: 'ml' },
+} as const satisfies Specs

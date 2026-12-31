@@ -1,0 +1,26 @@
+import { describe, expect, it, vi } from 'vitest'
+import { uiChoices } from '@/frontend/utils/ui/uiChoices'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('uiChoices, several of which one is chosen', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('lights the chosen one and hands on the value of the one tapped', () => {
+    const onPick = vi.fn()
+    const choices = uiChoices(
+      [
+        { value: 'metric', label: 'kg' },
+        { value: 'imperial', label: 'lb' },
+      ],
+      'imperial',
+      onPick,
+    )
+    expect(choices.map(({ label, isOn }) => ({ label, isOn }))).toEqual([
+      { label: 'kg', isOn: false },
+      { label: 'lb', isOn: true },
+    ])
+    choices[0]?.onPick()
+    expect(onPick).toHaveBeenCalledExactlyOnceWith('metric')
+  })
+})

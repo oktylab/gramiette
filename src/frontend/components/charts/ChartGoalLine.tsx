@@ -1,0 +1,29 @@
+import type { ReactElement } from 'react'
+import type { ChartGeometry } from '@/frontend/utils/charts/chartGeometry'
+import type { ChartGoal } from '@/frontend/schemas/chartFrame'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface ChartGoalLineProps {
+  goal: ChartGoal
+  g: ChartGeometry
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function ChartGoalLine({ goal, g }: ChartGoalLineProps): ReactElement {
+  const y = g.y(goal.value)
+  return (
+    <>
+      <line x1={g.left} x2={g.right} y1={y} y2={y} className="stroke-label-3 stroke-[1.5]" />
+      <text
+        x={g.left}
+        y={y - 6}
+        fontSize={g.font}
+        className="fill-label-2 stroke-page stroke-4 [paint-order:stroke] [stroke-linejoin:round]"
+      >
+        {goal.name}
+      </text>
+    </>
+  )
+}

@@ -1,8 +1,10 @@
-import { activities, type Activity, type GoingActivity } from '@/contracts/activities'
-import type { ActivityClock, Fixes } from '@/domain/activity'
+import type { Fixes } from '@/shared/schemas/activity/activityTrack'
+import { activities, type Activity, type GoingActivity, type ActivityClock } from '@/shared/schemas/activity/activities'
 import { fixesOf } from '../builders/fixes'
 import { it as base } from '../it'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const it = base
   .extend('date', '2026-11-02')
   .extend(

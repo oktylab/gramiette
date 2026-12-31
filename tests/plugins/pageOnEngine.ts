@@ -1,9 +1,11 @@
 import { vi } from 'vitest'
-import { answerRequest } from '@/entrypoints/api/router'
-import { engine } from '@/page/api/engine'
+import { router } from '@/backend/entrypoints/api/http/Router'
+import { apiEngine } from '@/frontend/services/api/ApiEngine'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function pageOnEngine(): void {
-  vi.spyOn(engine, 'fetch').mockImplementation((path, init) =>
-    answerRequest(new Request(`http://localhost${path}`, init)),
+  vi.spyOn(apiEngine, 'fetch').mockImplementation((path, init) =>
+    router.answer(new Request(`http://localhost${path}`, init)),
   )
 }

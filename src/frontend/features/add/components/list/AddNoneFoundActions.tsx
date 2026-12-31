@@ -1,0 +1,25 @@
+import type { ReactElement } from 'react'
+import { type FoodWhere, whereQuery } from '@/frontend/utils/foods/foodEntry'
+import { UiButton } from '@/frontend/components/ui'
+import { useApp } from '@/frontend/hooks/app/useApp'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface AddNoneFoundActionsProps {
+  at: FoodWhere
+  words: string
+  onQuick: () => void
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function AddNoneFoundActions({ at, words, onQuick }: AddNoneFoundActionsProps): ReactElement {
+  const { t } = useApp()
+  const name = words ? `&name=${encodeURIComponent(words)}` : ''
+  return (
+    <>
+      <UiButton href={`/contribute?${whereQuery(at)}${name}`}>{t('food.create')}</UiButton>
+      <UiButton onClick={onQuick}>{t('food.quickEntry')}</UiButton>
+    </>
+  )
+}

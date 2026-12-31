@@ -1,1 +1,0 @@
-export const FORECAST_DAYS_SHOWN = 730

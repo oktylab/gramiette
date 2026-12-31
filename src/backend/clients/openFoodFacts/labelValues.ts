@@ -1,0 +1,113 @@
+import type { NutrientCode } from '@/shared/enums/nutrients'
+import type { NutrientFlags, NutrientMap, NutrientValues } from '@/shared/schemas/nutrients/nutrientMap'
+import { kjToKcal } from '@/shared/utils/units'
+import { SALT_PER_SODIUM } from '@/shared/config/nutrients/nutrients'
+import { energyLooksInconsistent } from '@/backend/utils/nutrients/plausible'
+import type { LabelSet, Nutriments, OffProduct } from '@/backend/schemas/foods/openFoodFacts'
+import { LABEL_NUTRIENTS, OFF_LABEL, UNITS_IN_GRAM } from '@/backend/config/foods/openFoodFacts'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+type Preparation = 'as_sold' | 'prepared'
+
+type Per = '100g' | 'serving'
+
+type StatedFor = Per | `prepared_${Per}`
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function isEmpty({ nutrients }: NutrientValues): boolean {
+  return Object.keys(nutrients).length === 0
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function valuesFor(stated: Nutriments, per: StatedFor): NutrientValues {
+  const nutrients: NutrientMap = {}
+  const flags: NutrientFlags = {}
+  for (const [theirs, ours, perGram] of LABEL_NUTRIENTS) {
+    const value = stated[`${theirs}_${per}`]
+    if (typeof value === 'number') nutrients[ours] = value * perGram
+  }
+  const derive = (ours: NutrientCode, theirs: string, workOut: (value: number) => number): void => {
+    const value = stated[`${theirs}_${per}`]
+    if (typeof value !== 'number' || nutrients[ours] !== undefined) return
+    nutrients[ours] = workOut(value)
+    flags[ours] = 'derived'
+  }
+  derive('energy', 'energy-kj', kjToKcal)
+  derive('energy', 'energy', kjToKcal)
+  derive('sodium', 'salt', (grams) => (grams / SALT_PER_SODIUM) * 1000)
+  return { nutrients, flags }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function nutriments(product: OffProduct, preparation: Preparation): Nutriments {
+  if (Object.keys(product.nutriments).length) return product.nutriments
+  const sets = labelSets(product, preparation)
+  const per = (unit: string): LabelSet[] => sets.filter((set) => set.per === unit)
+  const base = bestSet(per('100g').filter(possible)) ?? bestSet(per('100ml').filter(possible))
+  const prefix = preparation === 'prepared' ? 'prepared_' : ''
+  return {
+    ...inOldFormat(base, `${prefix}100g`),
+    ...inOldFormat(bestSet(per('serving')), `${prefix}serving`),
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function labelSets({ nutrition }: OffProduct, preparation: Preparation): LabelSet[] {
+  return nutrition.filter(
+    (set) => OFF_LABEL.sources.includes(set.source) && (set.preparation || 'as_sold') === preparation,
+  )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function inOldFormat(set: LabelSet | undefined, per: string): Nutriments {
+  const stated = Object.entries(set?.nutrients ?? {}).map(([name, { value, unit: written }]) => {
+    const unit = written.toLowerCase()
+    return [`${oldName(name, unit)}_${per}`, value === null ? null : value / (UNITS_IN_GRAM[unit] ?? 1)] as const
+  })
+  return Object.fromEntries(stated.filter(([, value]) => value !== null))
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function oldName(name: string, unit: string): string {
+  if (name === 'energy-kcal' || unit === 'kcal') return 'energy-kcal'
+  return name === 'energy' || unit === 'kj' ? 'energy-kj' : name
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function valuesOf(set: LabelSet): NutrientValues {
+  return valuesFor(inOldFormat(set, '100g'), '100g')
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function possible(set: LabelSet): boolean {
+  return (valuesOf(set).nutrients.energy ?? 0) <= OFF_LABEL.mostKcal
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function bestSet(sets: LabelSet[]): LabelSet | undefined {
+  const rank = new Map(sets.map((set) => [set, doubt(valuesOf(set).nutrients)]))
+  return sets.toSorted(
+    (a, b) =>
+      (rank.get(a) ?? 0) - (rank.get(b) ?? 0) ||
+      OFF_LABEL.sources.indexOf(a.source) - OFF_LABEL.sources.indexOf(b.source),
+  )[0]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function doubt(nutrients: NutrientMap): number {
+  if (nutrients.energy === undefined) return 2
+  if (energyLooksInconsistent(nutrients)) return 3
+  const whole = [nutrients.protein, nutrients.carbohydrate, nutrients.fat].every((value) => value !== undefined)
+  return whole ? 0 : 1
+}

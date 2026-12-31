@@ -1,4 +1,9 @@
 'use client'
-import { ScreenError } from '@/components/shell/pages/ScreenError'
+import type { ReactElement } from 'react'
+import { ShellScreenError } from '@/frontend/features/shell/components/pages/ShellScreenError'
 
-export default ScreenError
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export default function PageError({ error, reset }: { error: Error; reset: () => void }): ReactElement {
+  return <ShellScreenError error={error} onReset={reset} />
+}

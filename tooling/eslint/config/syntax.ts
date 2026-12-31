@@ -1,0 +1,119 @@
+import type { Fixed } from '@/shared/core/fixed'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface RefusedSyntax {
+  selector: string
+  message: string
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const EMPTY_STORE = 'NewExpression[callee.name=/^(Map|Set|WeakMap)$/][arguments.length=0]'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const NO_STATE =
+  'No state in a module: it hides and outlives a test. Give it to a class that the scope or the page holds.'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const STATE: Fixed<RefusedSyntax[]> = [
+  { selector: 'Program > VariableDeclaration[kind="let"]', message: NO_STATE },
+  { selector: 'Program > ExportNamedDeclaration > VariableDeclaration[kind="let"]', message: NO_STATE },
+  { selector: `Program > VariableDeclaration > VariableDeclarator > ${EMPTY_STORE}`, message: NO_STATE },
+  {
+    selector: `Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > ${EMPTY_STORE}`,
+    message: NO_STATE,
+  },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const FORM: Fixed<RefusedSyntax[]> = [
+  {
+    selector: 'FunctionDeclaration[id.name=/^use[A-Z]/] > TSTypeAnnotation > TSTypeLiteral',
+    message: 'Name what a hook answers: an interface above it.',
+  },
+  {
+    selector: 'FunctionDeclaration[id.name=/^use[A-Z]/] > TSTypeAnnotation > TSTupleType[elementTypes.length>2]',
+    message: 'A tuple is [value, set]: for more, name what the hook answers with an interface above it.',
+  },
+  {
+    selector:
+      'JSXAttribute[name.name="style"] Property[key.type="Identifier"] > Literal.value, JSXAttribute[name.name="style"] Property[key.value=/^(?!--)/] > Literal.value',
+    message: 'A fixed value belongs into the stylesheet.',
+  },
+  {
+    selector: 'JSXOpeningElement[name.name="UiSheet"]:not(:has(JSXAttribute[name.name=/^(title|labelledBy)$/]))',
+    message: 'A sheet says what it is: give it a title, or labelledBy with the id of what names it inside.',
+  },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const DATA: Fixed<RefusedSyntax[]> = [
+  {
+    selector:
+      'ObjectExpression:has(> Property[key.name="mutationFn"]):not(:has(> Property[key.name=/^(meta|onSettled)$/]))',
+    message: 'Say what this change makes old: meta: { invalidates: QUERY_OUTDATES.… }, or QUERY_OUTDATES.nothing.',
+  },
+  {
+    selector:
+      'BlockStatement > :not(FunctionDeclaration):has(CallExpression[callee.name=/^useSuspenseQuer(y|ies)$/]) ~ :not(FunctionDeclaration) CallExpression[callee.name=/^useSuspenseQuer(y|ies)$/]',
+    message: 'The second question waits for the first: ask both in one useSuspenseQueries.',
+  },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const COLOUR: Fixed<RefusedSyntax> = {
+  selector: 'Literal[value=/#[0-9a-fA-F]{3,8}\\b|\\brgba?\\(|\\bhsla?\\(/]',
+  message: 'Use a variable of globals.css instead of a colour of its own.',
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const DRESS: Fixed<RefusedSyntax> = {
+  selector: 'JSXAttribute[name.name="className"]',
+  message: 'Move the look into a screen or a component of shell or setup.',
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const COLUMN_WAY =
+  'A column of data names its shape: take typed of src/backend/core/jsonColumns.ts, or checkedOnWrite where reading would cost too much.'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const COLUMNS: Fixed<RefusedSyntax[]> = [
+  {
+    selector: 'ImportDeclaration[source.value=/^drizzle-orm/] ImportSpecifier[imported.name=/^(jsonb?|customType)$/]',
+    message: COLUMN_WAY,
+  },
+  { selector: 'CallExpression[callee.property.name=/^(jsonb|customType)$/]', message: COLUMN_WAY },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const MARKS: Fixed<RefusedSyntax> = {
+  selector: 'TaggedTemplateExpression[tag.name="sql"] Identifier[name="qualityFlags"]',
+  message: 'Ask for a mark of a food with isMarked of src/backend/core/Repository.ts: it takes only a mark there is.',
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const BUTTONS: Fixed<RefusedSyntax[]> = [
+  {
+    selector:
+      'JSXOpeningElement[name.name="button"]:not(:has(JSXAttribute[name.name="className"] Identifier[name=/^(?!UI_)[A-Z][A-Z0-9_]*_LOOKS?$/])):not(JSXAttribute[name.name="as"] JSXOpeningElement)',
+    message:
+      'Take UiButton or UiIconButton for a button; one that is a thing of its own, as a pin or a handle, has its look in the config of its feature.',
+  },
+  {
+    selector:
+      'CallExpression[callee.property.name=/^(map|flatMap|from)$/] JSXOpeningElement[name.name="button"]:has(> JSXAttribute[name.name=/^(role|aria-(checked|pressed|selected))$/])',
+    message:
+      'Take UiChoice for one or several of many, with a look of UI_CHOICE_LOOKS; an option that is a thing of its own is a component of its own.',
+  },
+]

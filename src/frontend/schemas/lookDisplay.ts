@@ -1,0 +1,13 @@
+import { z } from 'zod'
+import { LOOK_TEXT_SIZE } from '@/frontend/config/look/look'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const LookDisplay = z
+  .object({
+    text: z.enum(LOOK_TEXT_SIZE.order).catch('default'),
+    motion: z.enum(['system', 'less']).catch('system'),
+  })
+  .catch({ text: 'default', motion: 'system' })
+
+export type LookDisplay = z.infer<typeof LookDisplay>

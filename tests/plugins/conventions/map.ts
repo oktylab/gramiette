@@ -1,14 +1,33 @@
 import { imports, list, placeFile } from './tree'
 
-export const guide = 'docs/guides/map.md'
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const guide = 'docs/guides/ways.md'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const rules = [
-  'Lazy: no ordinary import leads from src/app to src/map or to maplibre-gl; a screen reaches the map by import()',
-  'Alone: maplibre-gl is taken by src/map only, but for its stylesheet',
-  'No page: src/map holds no React and no texts',
+  'Lazy: no ordinary import leads from src/app to what draws in src/frontend/services/map; a screen reaches it by import()',
+  'Alone: maplibre-gl is taken by src/frontend/services/map only, but for its stylesheet',
+  'No page: src/frontend/services/map holds no React and no texts',
 ]
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  {
+    'src/app/page.tsx': "import '@/frontend/services/map/canvas/mapCanvas'\n",
+    'src/frontend/services/map/canvas/mapCanvas.ts': '',
+  },
+  { 'src/frontend/utils/charts/chartEdge.ts': "import 'maplibre-gl'\n" },
+  { 'src/frontend/services/map/line/mapLine.ts': "import 'react'\n" },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 const LIBRARY = 'node_modules/maplibre-gl'
+
+const DRAWS = /^src\/frontend\/services\/map\/(areas|camera|canvas|ground|houses|line|style)\//
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -16,15 +35,15 @@ export function problems(root: string): string[] {
   const files = list(root, 'src/**/*.{ts,tsx}')
   return [
     ...files
-      .filter((file) => !file.startsWith('src/map/'))
+      .filter((file) => !file.startsWith('src/frontend/services/map/'))
       .flatMap((file) =>
         imports(root, file)
           .filter(({ to }) => to === LIBRARY)
-          .map(({ line }) => `${file}:${line}: maplibre-gl is for src/map only`),
+          .map(({ line }) => `${file}:${line}: maplibre-gl is for src/frontend/services/map only`),
       ),
-    ...list(root, 'src/map/**/*.ts').flatMap((file) =>
+    ...list(root, 'src/frontend/services/map/**/*.ts').flatMap((file) =>
       imports(root, file)
-        .filter(({ to }) => /^(node_modules\/react|src\/i18n)/.test(to))
+        .filter(({ to }) => /^(node_modules\/react|src\/shared\/i18n)/.test(to))
         .map(({ to, line }) => `${file}:${line}: takes ${to}: let the screen hand it over`),
     ),
     ...waysTo(root),
@@ -42,8 +61,7 @@ function waysTo(root: string): string[] {
       const next = placeFile(root, to)
       if (type || isLazy || !next || from.has(next)) continue
       from.set(next, file)
-      if (next.startsWith('src/map/'))
-        return [`${wayOf(from, next).join(' -> ')}: loads the map with the page: use import()`]
+      if (DRAWS.test(next)) return [`${wayOf(from, next).join(' -> ')}: loads the map with the page: use import()`]
       open.push(next)
     }
   }

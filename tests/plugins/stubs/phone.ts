@@ -1,13 +1,17 @@
 import { vi } from 'vitest'
-import type { Bridge } from '@/page/native/bridge'
+import type { PhoneBridge } from '@/frontend/services/phone/phoneBridge'
 import { stubLocalStorage } from './localStorage'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export interface PhoneCall {
   plugin: string
   method: string
   options: object
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export interface StubbedPhone {
   calls: PhoneCall[]
   methods: () => string[]
@@ -21,7 +25,7 @@ export function stubPhone(...plugins: string[]): StubbedPhone {
   const calls: PhoneCall[] = []
   let answerTo: (call: PhoneCall) => unknown = () => ({})
 
-  const bridge: Bridge = {
+  const bridge: PhoneBridge = {
     isNativePlatform: () => true,
     PluginHeaders: plugins.map((name) => ({ name })),
     nativePromise: (plugin, method, options = {}) => {
@@ -30,7 +34,9 @@ export function stubPhone(...plugins: string[]): StubbedPhone {
       return Promise.resolve().then(() => answerTo(call))
     },
   }
-  vi.stubGlobal('window', { location: { origin: 'https://localhost', port: '' }, Capacitor: bridge })
+  const drawn: unknown = Reflect.get(globalThis, 'window')
+  if (typeof drawn === 'object' && drawn) Reflect.set(drawn, 'Capacitor', bridge)
+  else vi.stubGlobal('window', { location: { origin: 'https://localhost', port: '' }, Capacitor: bridge })
   return {
     calls,
     methods: () => calls.map(({ method }) => method),

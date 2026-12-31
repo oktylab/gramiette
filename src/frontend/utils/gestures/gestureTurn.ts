@@ -1,0 +1,19 @@
+import { GESTURE_TURN } from '@/frontend/config/gestures/gesturePages'
+import { GESTURE_SLOP } from '@/frontend/config/gestures/gesture'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function gestureTurn(x: number, width: number, speed: number, canNext = true): -1 | 0 | 1 {
+  const to = x < 0 ? 1 : -1
+  if (Math.abs(x) < GESTURE_SLOP.fingerPx || (to === 1 && !canNext)) return 0
+  const along = to === 1 ? -speed : speed
+  if (along < -GESTURE_TURN.flick) return 0
+  return along > GESTURE_TURN.flick || Math.abs(x) > width * GESTURE_TURN.pulled ? to : 0
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function leanOf(by: number): number {
+  const { mostPx, soon } = GESTURE_TURN.lean
+  return -Math.sign(by) * mostPx * (1 - Math.exp(-soon * Math.abs(by)))
+}

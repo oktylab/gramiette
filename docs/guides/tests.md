@@ -1,147 +1,93 @@
 # Tests
 
-## What runs
+## Running
 
-**Source:** `tooling/vitest.config.ts`, `tests/plugins/conventions/setup.ts`.
+**Source:** `tooling/settings/vitest.config.ts`, `tests/plugins/`, `tests/setup.ts`
 
-`npm test` runs everything, the checks of the code's own rules (`npm run conventions`) with it. Nothing stops it: what the
-rules found stands at the end, after every test that failed. `npm test tests/services/diary/EntryService.test.ts` runs one file, a folder in its place runs that folder,
-and both go without those checks. `npx vitest related src/rules/meals/water.ts --run --config tooling/vitest.config.ts`
-runs what a file you changed can break.
-No test opens a browser. `tests/tooling/build/draw/drawAll.test.ts` draws every page without one, in both languages, and
-fails for a page that shows nothing while it waits, or moves when its answers come.
+The commands are in `AGENTS.md`. A whole run also checks every convention of `tests/plugins/conventions/` and prints what it found after the tests that failed; a run of one file or folder does not.
 
-## Writing one
+A worker opens one real Postgres, from a copy in `.build/tests/` that is made again when a migration changes, and keeps it and the loaded app for all the files it runs. After a test the clock, the globals, the network, the drawn page and the database are as they were, so nothing has to be put back. The tests of a file run in another order each time; the run prints its seed, and `--sequence.seed=<number>` repeats it. A module that remembers between calls and a replaced package need a worker of their own, and each loads the app again.
 
-**Source:** `tests/plugins/it.ts`, `tests/plugins/app.ts`.
+A test starts at midday of `TODAY` in `tests/plugins/clock.ts`, and the clock goes on from there. An address no test named fails the test.
 
-Look for the test that exists and extend it first: `src/services/diary/EntryService.ts` is tested by
-`tests/services/diary/EntryService.test.ts`, and a topic of its own by `EntryService.last.test.ts` beside it. A new case
-is often one more row of a table. There are three kinds, and the folder says which:
+What never ends is ended: a page that still waits after ten seconds fails its test and says what for, and a run in which no file is done for a minute, or which takes more than 8 GB, stops and names the files it was at (`tests/plugins/runLimits.ts`).
 
-| Kind | Folders of `tests/` | How | Copy from |
-| --- | --- | --- | --- |
-| the app | `services` | take `app`, then `ask` an endpoint, or its `refusal` | `tests/services/days/DayService.test.ts` |
-| one function | `rules`, `domain`, `config`, `core`, `i18n`, `features`, `components`, `page`, `app`, `tests/entrypoints/api/`, `tests/entrypoints/mark/` | call it with values, a table of cases with `it.each` | `tests/rules/foods/measure.toBasis.test.ts` |
-| the boundary | `clients`, `models`, `tooling`, `tests/page/native/`, `tests/entrypoints/worker/` | a recorded answer, a stand-in of the phone, an older phone's data | `tests/page/native/nativeReminders.test.ts` |
+## Where a behaviour is tested
 
-A test file is laid out like this, and holds nothing else: imports and types, what its tests ask for by name, and one
-`describe` for each behaviour, never one inside another, each group and each test under two lines of slashes (the fixer of
-ESLint draws them). No constant, no function and no variable stands beside the tests.
+**Source:** `tests/plugins/onPages.ts`, `tests/plugins/screen/`, `tests/plugins/it.ts`, `tests/plugins/ruledFunctions.json`
 
-```ts
-import { describe, expect } from 'vitest'
-import { days } from '@/contracts/days'
-import { it as base } from '../../plugins/it'
-
-const it = base.extend('date', '2026-10-16').extend('save', ({ app, date }) => async (body: { note: string }) => {
-  const { day } = await app.ask(days.save, { params: { date }, body })
-  return day
-})
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-describe('save', () => {
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it('takes the spaces off a note', async ({ save }) => {
-    expect((await save({ note: '  Dinner out  ' })).note).toBe('Dinner out')
-  })
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  it.for(['soon', '2026-02-30'])('refuses the date %s', async (date, { app }) => {
-    expect(await app.refusal(days.get, { params: { date } })).toBe('invalid_input')
-  })
-})
-```
-
-`app` comes from `tests/plugins/it.ts`: the engine, on a database that is empty at the start of the test. `ask` checks
-each answer against its contract. A test starts at midday of `TODAY` in `tests/plugins/clock.ts`, and the clock goes on
-from there. Nothing has to be put back: after a test the clock, the globals, the network and the database are as they
-were. The tests of a file run in another order each time; the run prints its seed, and `--sequence.seed=<number>`
-repeats it. An address no test named fails the test. A table of cases is `it.each`, or `it.for` when its tests ask for
-something.
-
-## Where things live
-
-**Source:** `tests/plugins/it.ts`, `tests/plugins/builders/`, `tests/plugins/stubs/`.
-
-A test file has nothing of its own but tests, so what one test needs, the next one finds. Search `tests/plugins/` first.
-
-| Kind | Lives in | Examples |
+| What somebody would notice | Tested at | Stands in |
 | --- | --- | --- |
-| a builder: makes a person, a food, an entry, a day | the file of its subject in `tests/plugins/builders/` | `plain` and `record` in `foods.ts`, `entryOf` in `diary.ts` |
-| a boundary: answers in place of what is not ours | `tests/plugins/stubs/`, recorded answers in `tests/plugins/stubs/answers/` | `network()`, `stubPhone()`, `emptyStorage()` |
-| the engine: opens, feeds or updates the app | `tests/plugins/` | `app` in `it.ts`, `app.stored(food)` for the id of a food, `updatedPhone()`, `startWorker()` |
-| what several tests of a file share, a value or a thing they do | a fixture there, `const it = base.extend('name', …)` | `save` above |
-| what the files of one subject share, once it is split by topic | `Name.it.ts` beside them, an `it` for the subject | `tests/services/diary/EntryService.it.ts` |
-| what tests of several subjects share | `tests/plugins/it/` | `tests/plugins/it/profile.ts` |
-| a check of the code or the tests | `tests/plugins/conventions/` | `layout.ts` |
+| What a person sees, taps, types or is told | the whole page on the real engine: `page` and `app` of `tests/plugins/onPages.ts` | `tests/frontend/pages/<area>/` |
+| What the engine keeps, answers or refuses, when no page shows it in a line or two | the endpoint: `app` of `tests/plugins/it.ts` | `tests/backend/<area>/` |
+| A number or a format somebody outside the app decided, or a rule with more cases than a page can show | the function, with a line in `tests/plugins/ruledFunctions.json` | the path of the function |
+| What the app does with the phone, the network or the disk | the folder that alone knows it, with a stand-in of `tests/plugins/stubs/` | the path of that folder |
 
-## Why it is fast
+`page` finds a button by its role and the name a screen reader says, and a field by its label, taps and types as a hand does, event by event (Testing Library), and goes on when nothing on the page is grey, asked or unsaved. An open sheet covers the page: what lies under it cannot be tapped until the sheet is closed. `pull` takes a function that checks what is shown before the finger is lifted. Pages change without motion, unless `wantsMotion` asks for it. With `tests/plugins/slowEngine.ts` answers come late, and a page that draws itself again and again while it waits fails its test.
 
-**Source:** `tests/plugins/database.ts`, `tests/setup.ts`.
+A component, a hook, a query, a repository, a helper and a table of settings have no test of their own. A drawn page has no sizes and no graphics chip, so a rule about those is a function of the third row.
 
-A worker opens one real Postgres, from a finished copy in `.build/tests/`, and keeps it and the loaded app for all the
-files it runs. The copy is made again when a migration changes. The files with a worker of their own are the longest and
-start first. Three things a test needs its own for: tables it alters
-(`copyOf`), a module that remembers between calls, and a replaced package. The files of the last two stand with a reason
-in `tooling/ownWorker.json`, and each loads the app again.
+What a test needs is made by `tests/plugins/builders/`; what several tests of a file share is a fixture there, `const it = base.extend('name', ...)`; what files share is `Name.it.ts` beside them.
 
-## What the checks hold
-
-**Source:** `tests/plugins/conventions/run.ts`, `tooling/eslint/tests.mjs`.
-
-| Check | What it refuses |
-| --- | --- |
-| `tests/plugins/conventions/kinds.ts` | an import that the kind of test has no business with, SQL included |
-| `tests/plugins/conventions/names.ts` | a test not named after the file it tests, a file that never runs because of its name |
-| `tests/plugins/conventions/layout.ts` | a constant, a function or a variable in a test file, anything but tests and their fixtures in a group |
-| `tests/plugins/conventions/expected.ts` | an expected value made with the app's own code or constants, a check that passes whatever the app does |
-| `tests/plugins/conventions/helpers.ts` | two helpers of one name, one that nobody uses, one that checks or decides |
-| `tests/plugins/conventions/fixtures.ts` | a fixture that stands twice, that checks something, or that lives too far from its tests or too near |
-| `tests/plugins/conventions/ownEndpoint.ts` | a service whose tests go past its own endpoint |
-| `tests/plugins/conventions/untested.ts` | a calculation in `src/rules/` that only a screen calls and no test |
-| `tests/plugins/conventions/shape.ts` | a test over 30 lines, a file over 150 |
-| `tests/plugins/conventions/suite.ts` | a mock or a spy on our own code, a stubbed `fetch`, a worker of its own without a reason |
-| `tests/plugins/conventions/asked.ts` | an endpoint nobody asks, an error code nobody sees; only after a whole run |
-| `tooling/eslint/tests.mjs` | snapshots, `toBeTruthy` and its like, counted calls, an `if` or `try`, the real clock (also in `tests/plugins/`), an unnamed error, a group in a group |
-| `tooling/eslint/separators.mjs` | a group or a test without its two lines of slashes |
+An area whose tests still stand as they stood before this guide has a line in `tests/plugins/notReworked.json` with the number of things left to change. The number only goes down: a test that is new there stands as the table says.
 
 ## Rules
 
-### 1. Test what a caller can see
+### 1. Test what somebody would notice
 
-**Do:** Drive the engine through its endpoints, or a rule through its exported function, and check what comes back and what a second call then says. Give a rule a file of its own only for cases that its service cannot show in a line or two. Check: `kinds.ts`.
-**Why:** A test that looks inside breaks when the code is moved, and passes when the answer is wrong. The same case tested at two levels is changed twice.
+**Do:** Say in one sentence who notices what when it breaks, and make that sentence the name of the test. When the sentence needs a function, a field, a class or a table, go up a row of the table above until it does not. When nobody would notice, write no test: a default, a copied field, that one function called another.
+**Why:** 244 of 379 tests of the screens called a function one component used, and every such function that was renamed broke them, while a button that did nothing broke none.
 
-### 2. More than the good path
+### 2. A test walks through one behaviour, to its end
 
-**Do:** For each behaviour also test the refusal, the limit on both sides, the empty state, a missing value and the outside service that fails. Check: `asked.ts`, for the codes.
+**Do:** Extend the test of a behaviour before beginning another. Go on as a person does: what is there, what is changed, what follows at once, what is kept, what undoing leaves, and check whole answers and whole sentences where they come. Begin a new test with another person, another state at the start or another reason to fail, not with another check.
+**Why:** What somebody says about a day stood in 17 tests, one for a note of 1000 letters, one for the day life changed, one for each tag once; each made the day again, and the walk was read nowhere.
+
+```ts
+it('takes the goal with the weight that is typed, and refuses what no plan can reach', async ({ app, page }) => {
+  await planned(app)
+  await page.open('/settings/plan')
+  await page.type('Goal weight', '80')
+  expect(page.row('Goal'), 'above the weight of today').toBe('Gain weight')
+
+  await page.type('Goal weight', '45')
+  expect(page.text(), 'too light for the height').toContain('At least 50.4 kg for your height')
+  await page.tap('Save')
+  expect((await app.ask(goals.list, {})).current?.targetKg, 'which cannot be saved').toBe(60)
+})
+```
+
+### 3. A failure says what broke
+
+**Do:** Give a check a second argument where its line does not say why the value is right, and take `expect.soft` for outcomes that do not depend on each other.
+**Why:** A long test stops at its first failure, and whoever reads it has only that line.
+
+### 4. A table is for cases somebody outside decided
+
+**Do:** Take `it.for` for a formula, a unit, a barcode or a label of another program, one row for each case that can fail alone. Put the ways to be refused into one test with a loop, and leave out a row that the same line of the app decides as the row above it.
+**Why:** Rows are free to write: the date 2026-02-30 was refused in five files, and a missing id in 22, where `Router.sweep.test.ts` sends both to every endpoint.
+
+### 5. More than the good path
+
+**Do:** In the test of the behaviour also go through the refusal, the limit on both sides, the empty state, a missing value and the source that fails.
 **Why:** The good path works on the day it is written; a diary is lost on the others.
 
-### 3. Expected values are written by hand
+### 6. Expected values are written by hand
 
-**Do:** Write the expected number as a literal, worked out from the source of the rule, and give each step of the working a name when it is not obvious. Check: `expected.ts`.
+**Do:** Write the expected number as a literal, worked out from the source of the rule, and give each step of the working a name when it is not obvious.
 **Why:** A number copied from the code's own output can only prove that the code has not changed.
 
-### 4. Nothing of ours is faked
+### 7. Nothing of ours is faked
 
-**Do:** Stub only the network, the phone and the clock, with an answer recorded from the real service. Check: `suite.ts`.
+**Do:** Stub only the network, the phone and the clock, with an answer recorded from the real service.
 **Why:** A faked query or service agrees with whoever wrote it, and that is the part most likely to be wrong.
 
-### 5. A test stands alone
+### 8. A slow test is looked into
 
-**Do:** Make what a test needs in the test or in a fixture, and share something made once only when no test changes it. `npx vitest run --config tooling/vitest.config.ts --sequence.shuffle` has to pass.
-**Why:** A test that needs the one before it fails for a reason that is not its own, and hides the fault of the other.
-
-### 6. A slow test is looked into
-
-**Do:** Keep a test under a tenth of a second and the whole suite under twenty: write many rows with one statement, open what is slow once per file, and never wait for a real clock.
+**Do:** Keep a test of the engine under a tenth of a second, one of a page under half a second and the whole suite under half a minute: write many rows with one statement, open what is slow once per file, and never wait for a real clock.
 **Why:** A suite that takes minutes is run once a day, and a fault is then looked for among the changes of a day.
 
-### 7. A fixed fault leaves a test
+### 9. A fixed fault leaves a check
 
-**Do:** Before fixing a fault, write the test that shows it, and keep it.
+**Do:** Before fixing a fault, make the test of its behaviour fail on it, where somebody noticed it, name the cause, fix it where it starts, and keep the check.
 **Why:** The faults that came back are the ones nobody could see coming back.

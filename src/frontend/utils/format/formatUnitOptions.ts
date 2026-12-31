@@ -1,0 +1,56 @@
+import type { NutritionBasis, Serving } from '@/shared/schemas/foods/food'
+import { tenths } from '@/shared/utils/numbers'
+import type { T } from '@/shared/i18n/language/translator'
+import { isMeasure } from '@/shared/calculations/foods/measure'
+import { FOOD_UNITS } from '@/frontend/config/foods/foodUnits'
+import { formatUnitWord } from './formatUnitWord'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface UnitOption {
+  value: string
+  label: string
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function formatUnitOptions(basis: NutritionBasis, t: T, imperial: boolean): UnitOption[] {
+  const system = imperial ? 'imperial' : 'metric'
+  const optionsOf = (units: readonly string[]): UnitOption[] =>
+    units.map((unit) => ({ value: unit, label: spokenUnit(unit, t) }))
+  const weights = canMeasure(basis, 'g') ? optionsOf(FOOD_UNITS.weights[system]) : []
+  const volumes = canMeasure(basis, 'ml') ? optionsOf(FOOD_UNITS.volumes[system]) : []
+  const counted = [...(basis.servings ?? []).map((serving) => ofServing(serving, t)), ...ofPackage(basis, t)]
+  if (basis.basisUnit === 'serving') return [...counted, ...weights, ...volumes]
+  return basis.basisUnit === 'ml' ? [...volumes, ...weights, ...counted] : [...weights, ...volumes, ...counted]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function spokenUnit(unit: string, t: T): string {
+  const spoken = FOOD_UNITS.spoken.find((name) => name === unit)
+  return spoken ? t(`food.unit.${spoken}`) : unit
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function canMeasure({ basisUnit, density, servings = [] }: NutritionBasis, unit: 'g' | 'ml'): boolean {
+  if (basisUnit === unit) return true
+  return basisUnit === 'serving' ? servings.some((serving) => serving.unit === unit) : Boolean(density)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function ofServing({ id, label, quantity, unit }: Serving, t: T): UnitOption {
+  const value = `serving:${id}`
+  if (unit === 'serving') return { value, label: formatUnitWord(label, t) }
+  const size = `${tenths(quantity)} ${unit}`
+  return { value, label: isMeasure(label) ? size : `${formatUnitWord(label, t)} (${size})` }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function ofPackage({ packageQuantity: pack }: NutritionBasis, t: T): UnitOption[] {
+  if (!pack) return []
+  return [{ value: 'package', label: `${t('food.packageUnit')} (${tenths(pack.quantity)} ${pack.unit})` }]
+}

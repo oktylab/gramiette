@@ -1,11 +1,15 @@
-import { cellsOf, type Doc, isDivider, isGone, isRow, type Line, proseOf, ticked } from './text'
+import { cellsOf, type Doc, isDivider, isRow, type Line, namedIn, proseOf, ticked } from './text'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 const RULE = /^### (\d+)\. \S/
 
 const NEXT_PART: Record<string, string> = { '': 'do', do: 'why', why: 'code' }
 
-const SHAPE = 'a rule holds one **Do:** line, one **Why:** line, then at most one code block'
+const SHAPE = 'a rule holds one `**Do:**` line, one `**Why:**` line, then at most one code block'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 interface Section {
   head: Line
   name: string
@@ -15,17 +19,18 @@ interface Section {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function guideProblems(root: string, { file, lines }: Doc): string[] {
-  const prose = proseOf(lines).slice(1)
-  const sections = sectionsOf(prose)
-  const [first] = prose.filter(({ text }) => text)
-  if (!sections.length || !first?.text.startsWith('## ')) return [`${file}: after the title come its ## sections`]
+  const prose = proseOf(lines)
+  const sections = sectionsOf(prose.slice(1))
+  const [first] = prose.slice(1).filter(({ text }) => text)
+  if (!sections.length) return [`${file}: hold at least one \`## Section\``]
+  if (!first?.text.startsWith('## ')) return [`${first?.at}: only \`## Section\`s belong after the title`]
   const at = sections.findIndex(({ name }) => name === 'Rules')
   const rules = sections[at]
   return [
-    ...(rules && at < sections.length - 1 ? [`${rules.head.at}: ## Rules comes last`] : []),
+    ...(rules && at < sections.length - 1 ? [`${rules.head.at}: put \`## Rules\` last`] : []),
     ...sections.filter(({ name }) => name !== 'Rules').flatMap((section) => sourceProblems(root, section)),
-    ...(rules ? ruleProblems(lines.slice(rules.head.number)) : []),
-    ...tableProblems(prose),
+    ...(rules ? ruleProblems(rules.head, lines.slice(rules.head.number)) : []),
+    ...tableProblems(root, prose),
   ]
 }
 
@@ -42,22 +47,16 @@ function sectionsOf(prose: Line[]): Section[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function sourceProblems(root: string, { head, name, lines: [first] }: Section): string[] {
-  if (!first?.text.startsWith('**Source:** ')) {
-    return [`${head.at}: open "${name}" with a **Source:** line that names the files its facts come from`]
-  }
-  const named = ticked(first.text)
-  return named.length
-    ? named.filter((path) => isGone(root, path)).map((path) => `${first.at}: \`${path}\` does not exist`)
-    : [`${first.at}: names no file in backticks`]
-}
+const sourceProblems = (root: string, { head, name, lines: [first] }: Section): string[] =>
+  first?.text.startsWith('**Source:** ')
+    ? namedIn(root, first)
+    : [`${head.at}: open \`## ${name}\` with a \`**Source:**\` line naming the files its facts come from`]
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function ruleProblems(lines: Line[]): string[] {
+function ruleProblems(head: Line, lines: Line[]): string[] {
   const problems: string[] = []
-  let count = 0
-  let last = ''
+  const rules: { at: string; last: string }[] = []
   let isCode = false
   for (const { at, text } of lines) {
     const isFence = text.startsWith('```')
@@ -66,20 +65,21 @@ function ruleProblems(lines: Line[]): string[] {
       continue
     }
     const number = RULE.exec(text)?.[1]
+    const rule = rules.at(-1)
     if (number) {
-      if (count && !['why', 'code'].includes(last)) problems.push(`${at}: the rule before it lacks a line: ${SHAPE}`)
-      count += 1
-      last = ''
-      if (Number(number) !== count) problems.push(`${at}: number this rule ${count}`)
-      continue
-    }
-    const part = partOf(text)
-    if (!count || part !== NEXT_PART[last]) problems.push(`${at}: ${SHAPE}, under a "### ${count || 1}. Title"`)
-    else last = part
+      rules.push({ at, last: '' })
+      if (Number(number) !== rules.length) problems.push(`${at}: number this rule ${rules.length}`)
+    } else if (!rule) return [...problems, `${at}: only \`### N. Title\` rules belong in \`## Rules\``]
+    else if (partOf(text) === NEXT_PART[rule.last]) rule.last = partOf(text)
+    else problems.push(`${at}: ${SHAPE}`)
     isCode = isFence
   }
-  const end = lines.at(-1)?.at ?? ''
-  return ['why', 'code'].includes(last) ? problems : [...problems, `${end}: the last rule lacks a line: ${SHAPE}`]
+  return [
+    ...problems,
+    ...rules.filter(({ last }) => !last).map(({ at }) => `${at}: this rule has no \`**Do:**\` line`),
+    ...rules.filter(({ last }) => last === 'do').map(({ at }) => `${at}: this rule has no \`**Why:**\` line`),
+    ...(rules.length ? [] : [`${head.at}: hold at least one \`### 1. Title\` rule under \`## Rules\``]),
+  ]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -92,25 +92,22 @@ function partOf(text: string): string {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function tableProblems(prose: Line[]): string[] {
+function tableProblems(root: string, prose: Line[]): string[] {
   let columns: string[] = []
-  return prose.flatMap((line, i) => {
-    if (!isRow(line.text)) columns = []
-    if (!isRow(line.text) || isDivider(line.text)) return []
-    if (!columns.length) {
-      const isHead = isDivider(prose[i + 1]?.text ?? '')
-      if (isHead) columns = cellsOf(line.text)
-      return isHead ? [] : [`${line.at}: a table starts with a row of titles`]
+  return prose.flatMap(({ at, number, text }, i) => {
+    if (!isRow(text)) columns = []
+    if (!isRow(text) || isDivider(text)) return []
+    if (isDivider(prose[i + 1]?.text ?? '')) {
+      columns = cellsOf(text)
+      return []
     }
-    const cells = cellsOf(line.text)
-    const run = cells[columns.indexOf('Run')]
-    const entry = cells[columns.indexOf('Entry point')]
-    return [
-      ...(cells.length === columns.length ? [] : [`${line.at}: ${cells.length} cells under ${columns.length} titles`]),
-      ...(run === undefined || ticked(run).length ? [] : [`${line.at}: the Run cell holds the command in backticks`]),
-      ...(entry === undefined || entry === `\`${ticked(entry)[0]}\``
-        ? []
-        : [`${line.at}: the Entry point cell holds one path`]),
-    ]
+    return cellsOf(text).flatMap((cell, i) => {
+      if (columns[i] === 'Run' && !ticked(cell).length)
+        return [`${at}: the \`Run\` cell holds the command in backticks`]
+      if (columns[i] !== 'Entry point') return []
+      return cell === `\`${ticked(cell)[0]}\``
+        ? namedIn(root, { at, number, text: cell })
+        : [`${at}: the \`Entry point\` cell holds one backticked path, nothing else`]
+    })
   })
 }

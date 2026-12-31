@@ -1,0 +1,31 @@
+import { food } from '../tools/stage.mjs'
+import { text } from '../tools/cubic.mjs'
+const f = food('jar', { seconds: 3.4, story: 'The dipper is pulled out of the honey, a thick thread hangs from it, thins and swings as it circles, then it dives back in, the honey swells over the lip and the long drip runs down the jar.' })
+const tenth = (x) => Math.round(x * 10) / 10, rad = Math.PI / 180
+const poses = (list, opts) => { const base = list[0][1]; return f.outline(text([{ v: base.map(tenth), closed: true }]), { ...opts, shape: list.map(([at, v, c]) => { let i = 0; return [at, () => { const q = [tenth(v[i]), tenth(v[i + 1])]; i = (i + 2) % v.length; return q }, ...(c ? [c] : [])] }) }) }
+// a smooth closed outline through points
+const smooth = (p, t = 1 / 6) => { const n = p.length, v = [...p[0]]; for (let i = 0; i < n; i++) { const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n], d = p[(i + 2) % n]; v.push(b[0] + (c[0] - a[0]) * t, b[1] + (c[1] - a[1]) * t, c[0] - (d[0] - b[0]) * t, c[1] - (d[1] - b[1]) * t, ...c) } return v }
+// the dipper. home: where its head sits at rest, unseen in the jar; its handle points up and right at 45 degrees
+const home = [57.4, 56.4]
+const disc = (x, h) => f.outline(`M${x - 2.1} ${-h + 2}C${x - 2.1} ${-h - .6} ${x + 2.1} ${-h - .6} ${x + 2.1} ${-h + 2}L${x + 2.1} ${h - 2}C${x + 2.1} ${h + .6} ${x - 2.1} ${h + .6} ${x - 2.1} ${h - 2}Z`, { fill: '#ae5614', hint: 'disc' })
+const head = f.group('head', { place: [...home, -45, 1] }, f.outline('M9 -4.1L42 -4.4L42 4L9 4Z', { fill: '#ae5614', hint: 'stick' }), f.outline('M-13 -5C-8 -8.4 8 -8.4 13 -4.6L13 5L-13 5Z', { fill: '#8a460a', hint: 'core' }), disc(-12.4, 6.4), disc(-6.2, 10.2), disc(0, 11.6), disc(6.2, 10.6), disc(12.4, 7.4))
+const coat = f.group('coat', { place: [...home, -45, 1] }, f.outline('M-15.4 1C-15 -2 -11 -2.4 -10 0C-9.4 1.6 -8.8 0 -8.4 -2C-7.6 -4.6 -4.4 -4.4 -4 -1.8C-3.6 .4 -2.6 -.6 -2 -3C-1 -6 2 -5.6 2.2 -2.6C2.4 -.2 3.8 0 4.4 -1.6C5.4 -3.8 8.2 -3.2 8.6 -.8C9 1.4 10.4 .4 11.2 -.2C13.4 -1.6 15.6 .4 15.2 3.4C14.6 8 10 11.6 4 13C-3 14.4 -10 13 -13.4 9.4C-15.6 7 -15.8 3.8 -15.4 1Z', { fill: '#ffb803', hint: 'coat' }), f.outline('M-11.4 4.6C-10.4 8 -6.8 10 -4 9.8C-2.2 9.6 -2.4 7.6 -4.2 7C-6.6 6.2 -7.8 5 -8.8 3.4C-10 1.8 -12 2.6 -11.4 4.6Z', { fill: '#ffffff', hint: 'gloss' }))
+// when, head x, y, turn; the thread below it: how wide it is at the top, in the middle, below, how far its middle and its foot lag, curve
+const D = [
+  [0, 57.4, 56.4, 0, 9, 9, 9, 0, 0], [7, 57.4, 56.4, 0, 9, 9, 9, 0, 0], [13, 55.5, 60, 0, 12, 12, 12, 0, 0, 'rise'], [21, 60, 8, 14, 15, 12, 13, 0, 0], [28, 61, -4, 24, 12, 6.4, 10, 0, 0], [35, 51, -2, 28, 10, 4.6, 7.4, 6, 3],
+  [42.5, 72, 0, 18, 9, 4, 6.6, -9, -5], [50, 54, -3, 26, 8, 3.6, 6, 8, 4], [57, 65, -7, 20, 7.6, 3.2, 5, -4, -2, 'fall'], [62.5, 59, 40, 4, 10, 9, 10, 0, 0], [65.5, 55, 60, 0, 12, 12, 12, 0, 0, 'rise'], [71, 59, 56, 0, 9, 9, 9, 0, 0], [78, 57.4, 56.4, 0, 9, 9, 9, 0, 0], [100, 57.4, 56.4, 0, 9, 9, 9, 0, 0]]
+const c = (k) => (typeof k.at(-1) === 'string' ? [k.at(-1)] : [])
+const lift = (...kids) => f.group('dipper', { pivot: home, move: D.map((k) => [k[0], k[1] - home[0], k[2] - home[1], ...c(k)]), turn: D.map((k) => [k[0], k[3], ...c(k)]) }, ...kids)
+const thread = (side) => ([, x, y, , a, b, w, m, e]) => { const top = [x - 1, y + 9], low = [64 + e, Math.max(50, top[1] + 12)], at = (t) => [top[0] + (low[0] - top[0]) * t + Math.sin(t * Math.PI) * m, top[1] + (low[1] - top[1]) * t], W = [a, a * .55 + b * .45, b, b, (b + w) / 2, w], T = [0, .16, .34, .58, .8, 1]
+  return side ? smooth([.3, .5, .72].map((t, i) => { const q = at(t); return [q[0] - b * .28, q[1]] }).concat([.72, .5, .3].map((t) => { const q = at(t); return [q[0] - b * .28 + b * .22, q[1]] }))) : smooth([...T.map((t, i) => { const q = at(t); return [q[0] - W[i] / 2, q[1]] }), ...T.map((t, i) => { const q = at(t); return [q[0] + W[i] / 2, q[1]] }).reverse()]) }
+const strand = f.group('strand', { fade: [[0, 0, 'hold'], [13, 1, 'hold'], [65, 0, 'hold'], [100, 0]] }, poses(D.map((k) => [k[0], thread(false)(k), ...c(k)]), { fill: '#ffb803', hint: 'thread' }), poses(D.map((k) => [k[0], thread(true)(k), ...c(k)]), { fill: '#ffe265', hint: 'thread-shine' }))
+// what stands above the lip can be seen, the rest is behind the front wall
+const mouth = f.outline('M-80 -120L210 -120L210 31L93 33.5C92 36.5 77 39.4 66.5 39.4C56 39.4 42 37.4 41.6 34L-80 31Z', { fill: '#ffffff', hint: 'mouth' })
+// the honey over the lip: lift of the lip, length of the three drips
+const honey = (b, k1, k2, k3, s = 0) => (x, y) => { if (y > 50) { const k = x < 36 ? k1 : x < 60 ? k2 : k3; return [tenth(x + s * (y - 50) / 50), tenth(50 + (y - 50) * k)] } const g = Math.exp(-(((x - 66) / 24) ** 2)) * Math.max(0, Math.min(1, (y - 30) / 4)); return [tenth(x), tenth(y - b * g)] }
+const H = [[0, 0, 1, 1, 1], [8, 0, 1, 1, 1], [13, 3.4, 1.05, 1.06, 1.02, 'rise'], [21, -1.5, .9, .8, .95], [32, 0, .84, .72, .84], [60, 0, .88, .78, .8, 'fall'], [65.5, 5.4, .84, .74, .82, 'rise'], [70, 1.6, 1.2, 1.3, 1.02], [76, 2.2, 1.12, 1.2, 1.12], [84, 0, 1.03, 1.08, 1.06], [96, 0, 1, 1, 1], [100, 0, 1, 1, 1]]
+const flow = H.map((k) => [k[0], honey(...k.slice(1, 5)), ...c(k)]), ride = (i) => { const b = f.parts[i].box; return f.part(i, { shape: H.map((k) => { const h = honey(...k.slice(1, 5)), to = h(b.cx, b.cy), d = to[1] - b.cy; return [k[0], (x, y) => [x, tenth(y + d)], ...c(k)] }) }) }
+const rock = [[0, 0], [8, 0], [13, 1.4, 'rise'], [21, -3.4], [28, 1.6], [35, -.8], [42, .6], [50, -.6], [57, 0], [62.5, 0, 'rise'], [66.5, 3.6], [72, -2.2], [78, 1.2], [85, -.4], [92, 0], [100, 0]]
+const size = [[0, 1, 1], [8, 1, 1], [13, 1.015, .975, 'rise'], [20, .985, 1.025], [28, 1, 1], [62, 1, 1, 'rise'], [66, 1.03, .955], [71, .99, 1.015], [78, 1, 1], [100, 1, 1]]
+const camera = [[0, 1, 1], [4, 1, 1], [17, .79, .79], [60, .79, .79], [76, 1, 1], [100, 1, 1]]
+f.save(f.group('camera', { pivot: [64, 122], size: camera }, f.group('rock', { pivot: [64, 124], turn: rock }, f.group('squash', { pivot: [64, 124], size }, f.part([0, 1, 2]), f.window('mouth', mouth, [lift(head, f.part([3, 4])), strand, lift(coat)]), f.part([5, 6]), f.part(7, { shape: flow }), [8, 9, 10, 11].map((i) => f.part(i)), [12, 13, 14].map(ride)))))

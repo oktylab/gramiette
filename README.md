@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src/data/brand/logo/icon-512.png" width="96" alt="">
+<img src="data/brand/logo/icon-512.png" width="96" alt="">
 
 # Gramiette
 
@@ -16,7 +16,7 @@ Free and open source, for Android.
 </div>
 
 Calorie targets start from a formula for what you burn at rest. Even a good formula is more than 10 percent off for
-[at least one person in five](src/data/wiki/resting-energy.en.md).
+[at least one person in five](data/wiki/resting-energy.en.md).
 
 Gramiette starts with a formula too, then corrects it with your own data. Log your meals and step on the scale. After
 7 logged days and 4 weigh-ins, it compares the two and starts to learn your own number. A weekly check-in tells you if
@@ -68,11 +68,11 @@ You need Android 8 or newer, with Android System WebView 117 or newer.
 1. Download the APK from the [latest release](https://github.com/oktylab/gramiette/releases/latest).
 2. Open it on your phone and allow the install when Android asks.
 
-Until version 1.1.1 the app was called Portion. Updates install over the old version and keep everything. Uninstalling deletes your data, so make a backup first.
+A version after 2.0.2 stands beside an older one on the phone, begins with an empty diary and does not open its exports and backups. Uninstalling deletes your data, so make a backup first.
 
 ## Build it yourself
 
-You need Node 20.9 or newer. The APK also needs JDK 17 and the Android SDK.
+You need Node 22.15 or newer. The APK also needs JDK 17 and the Android SDK.
 
 ```sh
 git clone https://github.com/oktylab/gramiette
@@ -82,7 +82,7 @@ npm run dev    # open it in a browser at http://localhost:3000
 npm run apk    # build the Android app
 ```
 
-The [setup guide](docs/guides/setup.md) has the other commands.
+[AGENTS.md](AGENTS.md) lists the other commands.
 
 ## Licence
 

@@ -1,0 +1,28 @@
+import type { ReactElement, ReactNode } from 'react'
+import { UiRowText, UiRowFrame } from '@/frontend/components/ui'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface FoodFieldRowProps {
+  label: string
+  isPart?: boolean | undefined
+  color?: string | undefined
+  children: ReactNode
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function FoodFieldRow({ label, isPart, color, children }: FoodFieldRowProps): ReactElement {
+  const title = (
+    <>
+      {label}
+      {color && <i className="ms-8 inline-block size-8 rounded-[3px]" style={{ background: color }} />}
+    </>
+  )
+  return (
+    <UiRowFrame look="field">
+      <UiRowText title={isPart ? <span className="block ps-14 text-label-2">{title}</span> : title} />
+      {children}
+    </UiRowFrame>
+  )
+}

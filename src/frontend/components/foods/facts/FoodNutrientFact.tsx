@@ -1,0 +1,24 @@
+import type { ReactElement, ReactNode } from 'react'
+import type { NutrientCode } from '@/shared/enums/nutrients'
+import { useApp } from '@/frontend/hooks/app/useApp'
+import { uiLooks } from '@/frontend/utils/ui/uiLooks'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface FoodNutrientFactProps {
+  code: NutrientCode
+  isPart?: boolean
+  children: ReactNode
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function FoodNutrientFact({ code, isPart, children }: FoodNutrientFactProps): ReactElement {
+  const { t } = useApp()
+  return (
+    <div className="flex items-baseline gap-10 border-t border-t-hairline py-9">
+      <dt className={uiLooks('min-w-0 flex-1', isPart && 'ps-14 text-label-2')}>{t(`nutrient.${code}`)}</dt>
+      {children}
+    </div>
+  )
+}

@@ -1,0 +1,29 @@
+import type { ReactElement, ReactNode } from 'react'
+import { UI_VALUE_LOOK, UI_VALUE_LOOKS } from '@/frontend/config/ui/uiFieldLooks'
+import { uiLooks } from '@/frontend/utils/ui/uiLooks'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface UiValueButtonProps {
+  look?: keyof typeof UI_VALUE_LOOKS | undefined
+  label?: string
+  onClick?: (() => void) | undefined
+  children: ReactNode
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function UiValueButton({ look = 'plain', label, onClick, children }: UiValueButtonProps): ReactElement {
+  return (
+    <button
+      type="button"
+      className={uiLooks(UI_VALUE_LOOK, UI_VALUE_LOOKS[look])}
+      data-value=""
+      aria-haspopup="dialog"
+      aria-label={label}
+      onClick={onClick}
+    >
+      {children}
+    </button>
+  )
+}

@@ -1,17 +1,19 @@
 import { expect } from 'vitest'
 import { z } from 'zod'
-import { type EndpointSpec, pathTo, type Sent } from '@/core/endpoint'
-import { answerRequest } from '@/entrypoints/api/router'
+import { type EndpointSpec, pathTo, type Sent } from '@/shared/core/endpoint'
+import { router } from '@/backend/entrypoints/api/http/Router'
 import { noteAsked } from './asked'
 
-const Refusal = z.object({ error: z.object({ code: z.string() }) })
-
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 interface Parts {
   params?: Record<string, string>
   query?: Record<string, string>
   body?: unknown
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export interface TestApp {
   ask: <E extends EndpointSpec, A extends z.ZodType>(endpoint: E & { answer: A }, sent: Sent<E>) => Promise<z.output<A>>
   file: (endpoint: EndpointSpec, sent: Parts) => Promise<{ name: string; type: string; text: string }>
@@ -43,7 +45,7 @@ export function asking(send: (request: Request) => Promise<Response>): TestApp {
 
     refusal: async (endpoint, sent) => {
       const response = await send(requestTo(endpoint, sent))
-      const { code } = Refusal.parse(await response.json()).error
+      const { code } = z.object({ error: z.object({ code: z.string() }) }).parse(await response.json()).error
       expect(endpoint.errors).toContain(code)
       noteAsked(endpoint, code)
       return code
@@ -51,11 +53,13 @@ export function asking(send: (request: Request) => Promise<Response>): TestApp {
   }
 }
 
-export const app = asking(answerRequest)
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const app = asking((request) => router.answer(request))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function requestTo(endpoint: EndpointSpec, sent: Parts): Request {
-  const body = sent.body === undefined ? undefined : JSON.stringify(sent.body)
+  const body = sent.body === undefined ? null : JSON.stringify(sent.body)
   return new Request(`http://localhost${pathTo(endpoint, sent)}`, { method: endpoint.method, body })
 }

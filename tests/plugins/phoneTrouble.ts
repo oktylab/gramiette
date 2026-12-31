@@ -1,17 +1,17 @@
 import { onTestFinished } from 'vitest'
-import { openScope, setDb } from '@/entrypoints/api/database'
+import { openDatabase } from '@/backend/entrypoints/api/http/OpenDatabase'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function restarted(): Promise<void> {
-  const { db } = await openScope()
-  setDb({ db, close: () => Promise.resolve() })
+  const { db } = await openDatabase.scope()
+  openDatabase.set({ db, close: () => Promise.resolve() })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function noRoomLeft(): Promise<void> {
-  const { db } = await openScope()
+  const { db } = await openDatabase.scope()
   await db.execute('set default_transaction_read_only = on')
   onTestFinished(async () => void (await db.execute('set default_transaction_read_only = off')))
 }

@@ -1,0 +1,75 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface TodayBlock {
+  el: HTMLElement
+  group: HTMLElement
+  isHead: boolean
+  top: number
+  height: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface LiftedPlace {
+  row: HTMLElement
+  blocks: TodayBlock[]
+  index: number
+  after: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function blocksOf(list: HTMLElement, rows: string): TodayBlock[] {
+  const base = list.getBoundingClientRect().top
+  return [...list.children].flatMap((group) => {
+    if (!(group instanceof HTMLElement)) return []
+    const [head] = group.children
+    const parts = [head, ...group.querySelectorAll(rows)]
+    return parts.flatMap((el) => {
+      if (!(el instanceof HTMLElement)) return []
+      const { top, height } = el.getBoundingClientRect()
+      return { el, group, isHead: el === head, top: top - base, height }
+    })
+  })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function landingAfter(blocks: TodayBlock[], lifted: number, after: number): number {
+  const { top, height } = blocks[after] ?? { top: 0, height: 0 }
+  return top + height - (after > lifted ? (blocks[lifted]?.height ?? 0) : 0)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function nearestLanding(blocks: TodayBlock[], lifted: number, top: number): number {
+  let nearest = lifted - 1
+  let least = Infinity
+  for (const [after, { group }] of blocks.entries()) {
+    if (after === lifted || (group.dataset.closed !== undefined && group !== blocks[lifted]?.group)) continue
+    const away = Math.abs(landingAfter(blocks, lifted, after) - top)
+    if (away >= least) continue
+    least = away
+    nearest = after
+  }
+  return nearest
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function makeRoom({ row, blocks, index, after }: LiftedPlace): void {
+  const height = blocks[index]?.height ?? 0
+  const target = blocks[after]?.group
+  const first = new Map<HTMLElement, number>()
+  for (const [i, { el, group }] of blocks.entries()) {
+    if (el === row) continue
+    const by = (i > index && i <= after ? -height : 0) + (i < index && i > after ? height : 0)
+    el.style.transform = by ? `translateY(${by}px)` : ''
+    if (!first.has(group)) first.set(group, by)
+  }
+  for (const [group, by] of first) {
+    group.style.setProperty('--by', `${by}px`)
+    if (group === target) group.dataset.takes = ''
+    else delete group.dataset.takes
+  }
+}

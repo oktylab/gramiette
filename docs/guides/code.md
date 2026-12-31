@@ -1,113 +1,73 @@
 # Code
 
-## Where a thing goes
-
-**Source:** `tooling/eslint/layers.json`, `tests/plugins/conventions/places.ts`
-
-Find the first line that fits, and read the guide of that folder before writing there.
-
-| What it is | Folder | Guide |
-| --- | --- | --- |
-| a word, a closed list or the shape of a thing the whole app speaks of | `src/domain/` | `docs/guides/rules.md` |
-| a number or a default somebody could want to change | `src/config/` | `docs/guides/rules.md` |
-| a calculation that takes and gives only words and numbers of the app | `src/rules/<area>/` | `docs/guides/rules.md` |
-| what may be asked, what is answered, what is refused | `src/contracts/` | `docs/guides/api.md` |
-| which service answers it | `src/entrypoints/api/routes/` | `docs/guides/api.md` |
-| what the app does, in the order it happens | `src/services/<area>/` | `docs/guides/services.md` |
-| a question to a table, and the table | `src/repositories/<area>/`, `src/models/` | `docs/guides/database.md` |
-| one outside service or published table | `src/clients/<provider>/` | `docs/guides/data.md` |
-| the worker, its storage, the moving mark | `src/entrypoints/`, `src/core/` | `docs/guides/engine.md` |
-| something every page needs and only a page has: storage, gestures, the phone, asking | `src/page/<system>/` | `docs/guides/page.md` |
-| a drawing on the map | `src/map/` | `docs/guides/map.md` |
-| a part two features show | `src/components/<family>/` | `docs/guides/components.md` |
-| a screen, and all that only this screen has | `src/features/<feature>/` | `docs/guides/screens.md` |
-| an address | `src/app/` | `docs/guides/screens.md` |
-
-## What a file is
-
-**Source:** `tooling/eslint/file-kind.mjs`
-
-The name of a file says its kind, and its kind says what it may show to other files:
-
-| Name | Shows | Keeps to itself |
-| --- | --- | --- |
-| `Part.tsx` | one component of that name, and its props where another file needs them | the hooks, functions and numbers only it uses, never a second component |
-| `useThing.ts` | one hook of that name, and the types of its answer | its helpers and numbers |
-| `Thing.ts` | one class of that name, and the one object of it the app shares | its helpers and numbers |
-| `subject.ts` | the functions, types and numbers of one subject, without React | what only they use |
-| `messages.ts` | the texts of a feature or a family, each a pair of English and French | nothing |
-| `index.ts` | the parts of a family in `src/components/` that others may take | nothing |
-| `pages.tsx` | a table from an address to its screen | nothing |
-
-## What the checks hold
-
-**Source:** `tests/plugins/conventions/run.ts`, `tooling/eslint/config.mjs`
-
-| Check | What it refuses |
-| --- | --- |
-| `tests/plugins/conventions/places.ts` | a file or a folder where `src/` has no place for it, a folder over 15 files |
-| `tests/plugins/conventions/circles.ts` | files that import each other in a circle |
-| `tests/plugins/conventions/origins.ts` | code or data of others that `NOTICE.md` does not name |
-| `tooling/eslint/file-kind.mjs` | a file that shows more than its kind, a name that could stand in any folder, a second component or class in a file, a component that asks for more than seven hooks |
-| `tooling/eslint/layers.mjs` | an import up the layers, from another feature, past the `index.ts` of a family, or by `../` |
-| `tooling/eslint/comments.mjs` | a comment |
-| `tooling/eslint/separators.mjs` | a class, a method or one of several functions without its two lines of slashes |
-| `tooling/eslint/no-dash.mjs` | a dash in a text |
-| `tooling/eslint/strict.mjs` | a cast, `any`, `!`, a file over 400 lines, a function over 60, a fourth level, a fifth argument, state in a module |
-
 ## Rules
 
-### 1. What one file uses lives in that file
+### 1. Copy the example, in layer order
 
-**Do:** Keep a constant, a type, a helper or a hook in the file of its only user, without `export`; give it a file of its own when a second file needs it, a test calls it, or its file passes 250 lines. A component and a class always have a file of their own.
-**Why:** 908 of 981 shared constants had one user, so whoever read a screen had to open four files to learn one number, and the next one was put wherever there was room.
+**Do:** Build a feature as schema (`src/shared/schemas/body/readings.ts`), shape (`src/backend/schemas/body/readingData.ts`), table (`src/backend/database/tables/records.ts`), repository (`src/backend/repositories/profile/RecordRepository.ts`), service (`src/backend/services/body/ReadingService.ts`), route (`src/backend/entrypoints/api/routes/body/readings.ts`), then its screens (`src/frontend/features/progress/`), each in the shape of the file named here.
+**Why:** Each layer uses the one before it, so every step runs and can be tested as it lands, and an example shows a whole layout at once where a list of rules is half read.
 
-### 2. A file is called after its subject
+### 2. Calls go one way
 
-**Do:** Name a file after what it is about (`readings to keep`, `day line`), and a class, a hook or a component file exactly like what it shows; never `utils`, `helpers`, `logic`, `hooks`, `constants`, `types`, `common` or `shared`.
-**Why:** A name every folder could have says nothing about what belongs in it, so such a file takes everything, and is searched by nobody before the same thing is written again.
+**Do:** Let a screen reach the engine only through an endpoint, a route take its input apart and call one service, a service decide and store, a repository only ask, and a calculation be given everything; pass what a lower layer needs from above in as an argument.
+**Why:** What is decided in a route or hidden in a query is missing for the next caller of the service, a formula in a service can only be tested through a database, and a call back up is a circle, which is why something breaks in a place nobody touched.
 
-### 3. Imports go one way
+### 3. A calculation is given everything
 
-**Do:** Import only from the layers below, by `@/`, and from a file beside this one by `./`; what a lower layer needs from above is passed in as an argument.
-**Why:** A call back up is a circle, and a circle is why something breaks in a place nobody touched.
+**Do:** Pass a function of `src/shared/calculations/` or `src/backend/utils/` the day, the person's facts and the numbers, let it take and give kept shapes or its own and never the type of an answer, and give `null` for what cannot be said.
+**Why:** The engine, a screen and a test call the same function; one that took the type of an answer changed whenever a screen wanted another field, and a zero for "not known" goes into the next average as if somebody had measured it.
 
-### 4. No comments
+### 4. The owner comes first in a name
 
-**Do:** Give a thing a name that says what it is, and write a reason, a unit or a source into the guide of its folder. Only the lines of slashes and a switch for a tool, with its reason, stand in the code.
-**Why:** Three of four comments here repeated the code, so nobody read the fourth.
+**Do:** Begin a file of the front end, and what it exports, with its owner, the feature, family or system it belongs to, and add a new owner to `tooling/eslint/config/owners.ts` before its first file; in the back end and in shared the layer stands last instead (`ReadingService`).
+**Why:** One search for a word then finds a feature with its parts, its hooks and its classes, and two features never have two things of one name.
 
-### 5. One thing is said once
+### 5. A name says what comes back
 
-**Do:** Search for the thing before writing it, by what it does and not by its name, and extend the one that nearly fits; a second copy is replaced by the first in the same change.
+**Do:** Call a file and a function after what they give, never after how they are called (`wayOf`) and never `utils`, `helpers`, `logic` or `common`; when two things would share a name, use the one that is there if the subject is the same, else say in both what is different.
+**Why:** A name every folder could have takes everything in, one that ends in a small word has to be opened to be understood, and with two functions of one name an import from the wrong place compiles and answers something else.
+
+### 6. Where a value stands
+
+**Do:** Write a value where it is used when the place names it already (a property, a prop, a default, an argument of `max`); put it into the `config` of its nearest owner when a reader would ask why it is this number, when one reason uses it twice or when somebody may tune it, one object for each subject with the unit in the name (`PRODUCT_SEARCH.kept.ms`), which `as const` or the type `Fixed` of `src/shared/core/fixed.ts` keeps from being changed; and a closed list that is stored, sent or chosen from into `src/shared/enums/`.
+**Why:** Seventeen hundred values stood at the tops of files, a thousand of them read by one line, and the next file wrote the same number again under another name.
+
+### 7. The same number is not the same value
+
+**Do:** Write a number twice when two places only happen to agree, and make it one value when changing it in one place would be a mistake in the other, as the limit a schema, a table and a service all hold.
+**Why:** Two tables of food cut a label after 80 letters each for a reason of its own, and one constant would tie them together; the limits 20 and 400 stood in a schema and again in its service.
+
+### 8. A setting is one entry of a table
+
+**Do:** Add a setting to the file of its subject in `src/shared/config/settings/` with its default and its limits, and read it from `user.settings`, which always has every one.
+**Why:** Only what a person changed is stored, so a better default reaches everybody else, and a default repeated in a screen would show one time and remind at another.
+
+### 9. No comments
+
+**Do:** Give a thing a name that says what it is, prefer the longer way that reads from top to bottom, and write a reason, a unit or a source into the guide of its folder.
+**Why:** Three of four comments here repeated the code, so nobody read the fourth, and the owner reads the code once, like a pull request.
+
+### 10. Extend what nearly fits
+
+**Do:** Search for a thing by what it does before writing it, extend the one that nearly fits, and replace a second copy by the first in the same change.
 **Why:** The energy left today was worked out in three places, and a fault put right in one of three copies stays in the other two.
-
-### 6. Narrow instead of casting
-
-**Do:** Let a check, a schema or a default prove the type: `row ?? null`, `Map.get`, `find`, `safeParse`. The few casts stand in `src/core/`, each with its reason.
-**Why:** A cast is a promise the compiler stops checking, and it still holds when the thing under it has changed.
-
-### 7. Nothing before somebody uses it
-
-**Do:** Add a helper, a field, a base class or an export in the change that needs it, and delete it with its last user.
-**Why:** The base class for services was first written two steps early, where no test and no caller could say whether it fits.
-
-### 8. No clever line
-
-**Do:** Prefer the longer way that reads from top to bottom, give a step its own name, and put what matters first: imports, types, numbers, the thing the file is named after, its helpers.
-**Why:** The person who has to trust the code reads it once, like a pull request.
-
-### 9. No state in a module
-
-**Do:** Hold what outlives a call in an object of a class with a name, kept by its file; a screen reads it with `useSyncExternalStore`.
-**Why:** A variable of a module is seen by nobody, and it carries one test into the next.
-
-### 10. A move leaves nothing behind
-
-**Do:** After moving or renaming, search the whole repository for the old path and the old name, with and without `src/`, and move the test with its file.
-**Why:** A moved file was still named in a guide, a rule file and a test that reads the sources.
 
 ### 11. A change of shape changes nothing else
 
-**Do:** Keep codes, fields, their order, the order of a sum and every text as they were, compare old and new on real input, and give a fault you find a change of its own with a test.
+**Do:** When moving or renaming, keep codes, fields, texts and the order of a sum as they were, compare old and new on real input, and give a fault you find a change of its own with a test.
 **Why:** Two sums of the same numbers in another order differed in their last digit, and among a hundred changed files nobody sees which one did it.
+
+### 12. Nothing about a person leaves the phone
+
+**Do:** Use the network only for a lookup the person makes, words typed into the food search included, for the map and for the pictures of products; send the thing looked up and the name of the app, never who asks, and write a new request into `PRIVACY.md` in the same edit.
+**Why:** That promise is why there is no account, and it has to hold in every feature, not in most.
+
+### 13. A key without a value is left out
+
+**Do:** Leave the key out of the object where there is no value, write `null` where "nothing" is itself the answer, and give an optional field `| undefined` only when it hands on what another optional prop, argument or field gave.
+**Why:** A spread takes over a key that says undefined: a target without water wiped out the water that had just been worked out for the plan.
+
+### 14. A folder is a group somebody looks for
+
+**Do:** In the front end, give a subject a folder with its second file and let a single file stand beside the folders (`src/frontend/config/phone.ts`), with its owner as the first word of its name; the folders of a feature (`config`, `screens` and the others) and the subjects of the back end stay, even around one file. A config about the app or the phone and about no subject (its version, its units, its database) stands in `src/backend/config/system/` or `src/shared/config/system/`. The name of a folder is true of everything in it and a file is named by what it is or shows, without a mark for the exceptions: `public/emoji/` holds the apple and the bed, and `UiEmoji` lists both.
+**Why:** Twenty-four folders of the front end held one file each and only added a step, while those that stay are the same everywhere, so they are found without looking. The pictures stood in a folder named after foods, and the twelve that are no food began with an underscore that the code had to put back in front; three of them were copies of others.

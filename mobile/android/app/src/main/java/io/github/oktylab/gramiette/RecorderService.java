@@ -1,0 +1,230 @@
+package io.github.oktylab.gramiette;
+
+import android.app.Notification;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ServiceInfo;
+import android.location.Location;
+import android.os.Build;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.ServiceCompat;
+import androidx.core.content.ContextCompat;
+import java.io.IOException;
+import java.util.Locale;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+public class RecorderService extends Service {
+    private static final String PAUSE = "pause";
+    private static final String RESUME = "resume";
+
+    private static RouteRun asked;
+    private static RecorderService running;
+
+    private RouteRun run;
+    private RouteLog log;
+    private RouteMeter meter;
+    private RoutePlaces places;
+    private Notices notices;
+    private final RouteClock clock = new RouteClock();
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private boolean isBreak;
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    static void start(Context context, RouteRun run) {
+        asked = run;
+        if (running != null) running.take(run);
+        else ContextCompat.startForegroundService(context, new Intent(context, RecorderService.class));
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    static RecorderService of(String id) {
+        return running != null && running.run != null && running.run.id.equals(id) ? running : null;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    static RecorderService now() {
+        return running;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    RouteLog log() {
+        return log;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    RouteClock clock() {
+        return clock;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        notices = new Notices(this, "gramiette:route");
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    public int onStartCommand(Intent intent, int flags, int id) {
+        String action = intent == null ? null : intent.getAction();
+        if (PAUSE.equals(action)) pause();
+        else if (RESUME.equals(action)) resume();
+        else if (asked == null) stopSelf();
+        else take(asked);
+        return START_NOT_STICKY;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private void take(RouteRun next) {
+        boolean isSame = run != null && run.id.equals(next.id);
+        if (!isSame) pause();
+        run = next;
+        running = this;
+        try {
+            show();
+            if (!isSame) {
+                log = RouteLog.open(getFilesDir(), run.id);
+                meter = new RouteMeter(run.rules);
+                for (String line : log.lines()) RouteLine.measure(line, meter);
+            }
+        } catch (IOException | RuntimeException e) {
+            end();
+            return;
+        }
+        if (!clock.isGoing()) {
+            clock.set(run.seconds);
+            resume();
+        }
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    void resume() {
+        if (run == null || clock.isGoing()) return;
+        clock.start(System.currentTimeMillis());
+        isBreak = true;
+        if (places == null) places = new RoutePlaces(this, this::place);
+        places.start();
+        notices.stayAwake(10 * 60 * 1000);
+        handler.post(tick);
+        show();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    void pause() {
+        if (!clock.isGoing()) return;
+        clock.stop(System.currentTimeMillis());
+        places.stop();
+        handler.removeCallbacks(tick);
+        notices.sleep();
+        show();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    void end() {
+        pause();
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
+        stopSelf();
+        running = null;
+        asked = null;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    public void onDestroy() {
+        if (clock.isGoing()) {
+            places.stop();
+            handler.removeCallbacks(tick);
+            notices.sleep();
+        }
+        if (running == this) running = null;
+        super.onDestroy();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private void place(Location at, long time, Double height, Float pressure, Double heading) {
+        String line = RouteLine.of(
+            time - run.startedAt,
+            at.getLatitude(),
+            at.getLongitude(),
+            height,
+            at.hasAccuracy() ? at.getAccuracy() : null,
+            pressure,
+            isBreak,
+            at.hasSpeed() ? at.getSpeed() : null,
+            heading
+        );
+        try {
+            log.add(line);
+        } catch (IOException e) {
+            return;
+        }
+        isBreak = false;
+        RouteLine.measure(line, meter);
+        notices.stayAwake(10 * 60 * 1000);
+    }
+
+    private final Runnable tick = new Runnable() {
+        @Override
+        public void run() {
+            handler.postDelayed(this, 1000);
+            show();
+        }
+    };
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private void show() {
+        int type = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ? ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION : 0;
+        ServiceCompat.startForeground(this, 7001, notice(), type);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private Notification notice() {
+        boolean isGoing = clock.isGoing();
+        double far = meter == null ? 0 : meter.metres() / run.unitM;
+        String distance = String.format(Locale.forLanguageTag(run.language), "%.2f %s", far, run.unit);
+        NotificationCompat.Builder notice = notices.going("route", run.title)
+            .setContentTitle(distance)
+            .setContentText(isGoing ? run.title : run.paused)
+            .setCategory(NotificationCompat.CATEGORY_WORKOUT)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setShowWhen(true)
+            .setWhen(run.startedAt)
+            .addAction(0, isGoing ? run.pause : run.resume, order(isGoing ? PAUSE : RESUME));
+        return notice.build();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private PendingIntent order(String action) {
+        Intent order = new Intent(this, RecorderService.class).setAction(action);
+        return PendingIntent.getService(this, 0, order, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+}

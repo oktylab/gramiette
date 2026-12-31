@@ -1,86 +1,218 @@
-import { execFileSync } from 'node:child_process'
-import { exists } from '../tree'
-import { agentsProblems } from './agents'
-import { decisionProblems, numberOf } from './decisions'
+import { exists, list, read } from '../tree'
 import { guideProblems } from './guides'
-import { archiveProblems, planProblems } from './plans'
-import { checkProblems } from './checks'
-import { orderedBy, pointerProblems, pointersIn } from './pointers'
-import { type Doc, docOf } from './text'
-import { wordProblems } from './words'
+import { agentsProblems, conventionProblems, FIRST, type Pointer, pointerProblems, pointersIn } from './pointers'
+import { archiveProblems, decisionProblems, planProblems } from './records'
+import { type Doc, docOf, goneIn, isDivider, leadNowhere, proseOf, ticked } from './text'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const guide = 'docs/guides/docs.md'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const rules = [
-  'Place: docs/ holds guides/, decisions/, active/ and archive/, each file in lowercase-words.md',
-  'Guides: sections that open with the files their facts come from, then numbered rules, each with one Do and one Why',
-  'Checks: every convention and every lint rule of our own is named in a guide',
-  'AGENTS.md: a title and one table of what to read and when; what .claude/rules/ points to does not stand there',
-  'Pointers: a file of .claude/rules/ gives one order that names its guide and each of its folders',
-  'Decisions: numbered, dated, with a status, and replaced by a new one instead of rewritten',
-  'Plans: tasks with an outcome, what to learn and what was found; a finished one goes to docs/archive/',
-  'Words: no path, no command and no name of the code that is not there',
+  'Place: docs/ holds guides/, decisions/, active/ and archive/, each file in lowercase-words.md, and nothing else',
+  'Guides: a title, sections that open with a Source line, then Rules, each with a number, one Do, one Why and at most one code block',
+  'Tables: a Run cell holds a command in backticks, an Entry point cell one path',
+  'AGENTS.md: at most 200 lines, a title, a table with one guide or folder a row and when to read it, as an order, and the table of commands',
+  'Pointers: a guide is pointed to from .claude/rules/ or from AGENTS.md, never from both, and a file of rules names every folder it covers',
+  'Nothing stale: every path in backticks exists, and every name of the code in a guide is a word of the code',
+  'One place: no line is written twice',
+  'Decisions: a number, a date and a status, then Decision and Why',
+  'Plans: Goal, Sources, Requirements, Open questions, Tasks and Done when; a task says what to read, prove and decide, names no code until it is done, and then what was found',
+  'Archive: a plan that is over stands there under its stamp, and nothing points to it',
+  'Words: no dash as punctuation',
+  'Conventions: each one names the guide with its reasons',
+  'Links: one that leads to a file here finds it, also in the README and what else is read first',
 ]
 
-const PLACE = /^docs\/(guides|decisions|active|archive)\/[a-z0-9]+(-[a-z0-9]+)*\.md$/
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const AGENTS = `# A\n\n| File | Read when |\n| --- | --- |\n| \`docs/guides/a.md\` | ${FIRST} |\n`
 
-const OF_FOLDER: Record<string, (root: string, doc: Doc, numbers: ReadonlySet<string>) => string[]> = {
-  guides: guideProblems,
-  decisions: (_, doc, numbers) => decisionProblems(doc, numbers),
-  active: (_, doc) => planProblems(doc),
-  archive: (_, doc) => archiveProblems(doc),
-}
+const RULES = '# A\n\n## Rules\n\n### 1. B\n\n**Do:** This.\n**Why:** That.\n'
+
+const FINE = { 'AGENTS.md': AGENTS, 'docs/guides/a.md': RULES }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const PLAN = `# B
+
+**Started:** 2026-01-01
+
+## Goal
+
+This.
+
+## Sources
+
+- The owner.
+
+## Requirements
+
+- **R1.** It is so.
+
+## Open questions
+
+None.
+
+## Tasks
+
+- [ ] T1. It is so (R1)
+  - Read: \`a\`
+  - Prove: that
+  - Decide: which
+  - Found:
+
+## Done when
+
+So.
+`
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  { ...FINE, 'docs/notes.md': '# A\n' },
+  { ...FINE, 'docs/guides/a.md': RULES.replace('**Why:** That.\n', '') },
+  { ...FINE, 'docs/guides/a.md': '# A\n\n## B\n\n**Source:** `AGENTS.md`\n\n| Run |\n| --- |\n| this |\n' },
+  { ...FINE, 'AGENTS.md': AGENTS.replace(FIRST, 'When it is needed') },
+  { ...FINE, '.claude/rules/a.md': '---\npaths:\n  - "docs/**"\n---\n\nRead `docs/guides/a.md` before any work.\n' },
+  { ...FINE, 'docs/guides/a.md': RULES.replace('This.', 'Write `src/gone.ts`.') },
+  { ...FINE, 'docs/guides/a.md': `${RULES}\n### 2. C\n\n**Do:** This.\n**Why:** So.\n` },
+  {
+    ...FINE,
+    'AGENTS.md': `${AGENTS}| \`docs/decisions/\` | Read it with the Read tool when it matters |\n`,
+    'docs/decisions/0001-b.md':
+      '# 0001. B\n\n**Date:** 2026-01-01\n\n**Status:** Open\n\n## Decision\n\nIt.\n\n## Why\n\nSo.\n',
+  },
+  {
+    ...FINE,
+    'AGENTS.md': `${AGENTS}| \`docs/active/\` | Read it with the Read tool when it goes on |\n`,
+    'docs/active/b.md': PLAN,
+  },
+  { ...FINE, 'docs/archive/b.md': '# B\n\nThis.\n' },
+  { ...FINE, 'docs/guides/a.md': RULES.replace('This.', 'This - and that.') },
+  { ...FINE, 'tests/plugins/conventions/b.ts': 'export const problems = () => []\n' },
+  { ...FINE, 'README.md': '# A\n\n[B](docs/guides/b.md)\n' },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const PLACE = /^docs\/(guides|decisions|active|archive)\/[^/]+\.md$/
+
+const NAME = /\/[a-z0-9]+(-[a-z0-9]+)*\.md$/
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const CODE = [
+  '{src,tests,tooling,.claude}/**/*.{ts,tsx,mjs,mts,json,css,sql,py,sh}',
+  'mobile/android/app/src/main/**/*.{java,xml}',
+  'mobile/{android,scripts}/**/*.{gradle,sh}',
+  '*.{json,mjs,ts}',
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const CODE_NAME = /^\.?([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)(?:\(\))?$/
+
+const FIELDS = /^(\*\*(Date|Status|Started|Source):\*\*|> DO NOT FOLLOW)/
+
+const SAID_OFTEN = ['none.', '- found:']
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function problems(root: string): string[] {
-  const files = filesOf(root, 'docs')
-  const stray = files.filter((file) => !PLACE.test(file))
-  const docs = files.filter((file) => PLACE.test(file)).map((file) => docOf(root, file))
+  const files = list(root, 'docs/**/*').filter((file) => /\.\w+$/.test(file))
   const agents = docOf(root, 'AGENTS.md')
-  const followed = [agents, ...docs.filter(({ file }) => folderOf(file) !== 'archive')]
+  const docs = files.filter((file) => PLACE.test(file)).map((file) => docOf(root, file))
+  const followed = [agents, ...docs.filter(({ file }) => !file.startsWith('docs/archive/'))]
   const pointers = pointersIn(root)
-  const numbers = new Set(files.map(numberOf))
   return [
-    ...stray.map(
-      (file) => `${file}: docs/ holds guides/, decisions/, active/ and archive/, each file in lowercase-words.md`,
-    ),
-    ...agentsProblems(root, agents, wantedIn(files), orderedBy(pointers)),
-    ...docs.flatMap((doc) => [...untitled(doc), ...(OF_FOLDER[folderOf(doc.file)]?.(root, doc, numbers) ?? [])]),
-    ...pointerProblems(root, pointers),
-    ...checkProblems(
+    ...files
+      .filter((file) => !PLACE.test(file))
+      .map((file) => `${file}: not a place for docs: docs/ holds guides/, decisions/, active/ and archive/`),
+    ...agentsProblems(root, agents, files, pointers),
+    ...docs.flatMap((doc) => shapeProblems(root, doc, files)),
+    ...followed.flatMap((doc) => commonProblems(root, doc)),
+    ...repeated(followed),
+    ...staleNames(
       root,
-      docs.filter(({ file }) => folderOf(file) === 'guides'),
+      docs.filter(({ file }) => file.startsWith('docs/guides/')),
     ),
-    ...wordProblems(root, followed),
-    ...toArchive([agents, ...docs.filter(({ file }) => /\/(guides|active)\//.test(file))]),
-    ...pointers.filter(({ order }) => order.includes('docs/archive')).map(({ file }) => `${file}: ${FROZEN}`),
+    ...conventionProblems(root),
+    ...[...list(root, '*.md').map((file) => docOf(root, file)), ...followed.slice(1)].flatMap((doc) =>
+      leadNowhere(root, doc),
+    ),
+    ...pointerProblems(root, pointers),
+    ...archiveLinks(
+      followed.filter(({ file }) => !file.startsWith('docs/decisions/')),
+      pointers,
+    ),
   ]
 }
 
-const FROZEN = 'points into docs/archive/: a finished plan is no instruction'
-
-const folderOf = (file: string): string => file.split('/').at(1) ?? ''
-
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function filesOf(root: string, folder: string): string[] {
-  const args = ['ls-files', '--cached', '--others', '--exclude-standard', folder]
-  const files = execFileSync('git', args, { cwd: root, encoding: 'utf8' }).split('\n')
-  return files.filter((file) => file && exists(root, file))
+function shapeProblems(root: string, doc: Doc, files: string[]): string[] {
+  if (doc.file.startsWith('docs/guides/')) return guideProblems(root, doc)
+  if (doc.file.startsWith('docs/decisions/')) return decisionProblems(doc, files)
+  return doc.file.startsWith('docs/active/') ? planProblems(doc) : archiveProblems(doc)
 }
 
-const wantedIn = (files: string[]): string[] => [
-  ...files.filter((file) => folderOf(file) === 'guides'),
-  ...['decisions', 'active']
-    .filter((folder) => files.some((file) => folderOf(file) === folder))
-    .map((folder) => `docs/${folder}/`),
-]
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function commonProblems(root: string, { file, lines }: Doc): string[] {
+  const isNumbered = !file.startsWith('docs/decisions/') || /\/\d{4}-[a-z]/.test(file)
+  return [
+    ...(file === 'AGENTS.md' || (NAME.test(file) && isNumbered)
+      ? []
+      : [`${file}: name it with lowercase words joined by hyphens, a decision after a four digit number`]),
+    ...(lines[0]?.text.startsWith('# ') ? [] : [`${file}:1: start with a \`# Title\` line`]),
+    ...proseOf(lines).flatMap((line) => [
+      ...goneIn(root, line),
+      ...(/[\u2013\u2014]/.test(line.text) || line.text.replace(/^[- ]+/, '').includes(' - ')
+        ? [`${line.at}: a dash used as punctuation; use a comma, colon or new sentence`]
+        : []),
+    ]),
+  ]
+}
 
-const untitled = ({ file, lines }: Doc): string[] =>
-  lines[0]?.text.startsWith('# ') ? [] : [`${file}:1: starts with a "# Title"`]
-
-const toArchive = (docs: Doc[]): string[] =>
-  docs.flatMap(({ lines }) =>
-    lines.filter(({ text }) => text.includes('docs/archive')).map(({ at }) => `${at}: ${FROZEN}`),
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function repeated(docs: Doc[]): string[] {
+  const seen = new Map<string, string>()
+  return docs.flatMap(({ lines }) =>
+    proseOf(lines).flatMap(({ at, number, text }) => {
+      const words = text.trim().replace(/\s+/g, ' ').toLowerCase()
+      const isHead = isDivider(text) || isDivider(lines[number]?.text ?? '')
+      if (!words || words.startsWith('#') || isHead || FIELDS.test(text) || SAID_OFTEN.includes(words)) return []
+      const first = seen.get(words)
+      if (first) return [`${at}: repeats ${first}; keep the fact in one file and link to it`]
+      seen.set(words, at)
+      return []
+    }),
   )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function staleNames(root: string, guides: Doc[]): string[] {
+  const words = new Set(list(root, ...CODE).flatMap((file) => read(root, file).match(/[A-Za-z_]\w*/g) ?? []))
+  return guides.flatMap(({ lines }) =>
+    proseOf(lines).flatMap(({ at, text }) =>
+      ticked(text).flatMap((token) => {
+        const parts = CODE_NAME.exec(token)?.[1]?.split('.') ?? []
+        const gone = exists(root, token) ? undefined : parts.find((part) => !words.has(part))
+        return gone ? [`${at}: \`${token}\` names \`${gone}\`, which nothing in the code defines: fix or drop it`] : []
+      }),
+    ),
+  )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const archiveLinks = (docs: Doc[], pointers: Pointer[]): string[] =>
+  [
+    ...docs.flatMap(({ lines }) => lines.filter(({ text }) => text.includes('docs/archive')).map(({ at }) => at)),
+    ...pointers.filter(({ order }) => order.includes('docs/archive')).map(({ file }) => file),
+  ].map((at) => `${at}: points into \`docs/archive/\`; finished plans are not instructions`)

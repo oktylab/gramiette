@@ -1,0 +1,60 @@
+import { z } from 'zod'
+import { endpoint } from '@/shared/core/endpoint'
+import { DECISIONS } from '@/shared/enums/energy'
+import { MacroTargets } from './targets'
+import { Today, CalendarDay } from '@/shared/schemas/profile/fields'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const CheckIn = z.object({
+  id: z.guid(),
+  date: CalendarDay,
+  modelVersion: z.number(),
+  expenditure: z.number(),
+  expenditureSd: z.number(),
+  tissueKg: z.number().nullable(),
+  waterKg: z.number().nullable(),
+  kgPerWeek: z.number().nullable(),
+  verdict: z.string(),
+  previous: MacroTargets,
+  proposed: MacroTargets,
+  applied: MacroTargets.nullable(),
+  basis: z.record(z.string(), z.unknown()),
+  status: z.enum(DECISIONS),
+})
+
+export type CheckIn = z.infer<typeof CheckIn>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const CheckInRecord = CheckIn.omit({ id: true, date: true })
+
+export type CheckInRecord = z.infer<typeof CheckInRecord>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const CheckInInput = z.object({
+  action: z.enum(['accept', 'skip']),
+})
+
+export type CheckInInput = z.infer<typeof CheckInInput>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const checkIns = {
+  list: endpoint({
+    method: 'GET',
+    path: '/api/v1/check-ins',
+    answer: z.object({ items: z.array(CheckIn) }),
+    errors: [],
+  }),
+  add: endpoint({
+    method: 'POST',
+    path: '/api/v1/check-ins',
+    query: Today,
+    body: CheckInInput,
+    answer: z.object({ item: CheckIn }),
+    status: 201,
+    errors: ['invalid_json', 'invalid_input', 'not_ready', 'already_checked_in'],
+  }),
+}

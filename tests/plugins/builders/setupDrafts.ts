@@ -1,9 +1,13 @@
-import { APP_SETTINGS } from '@/config/settings/app'
-import type { Draft, Known } from '@/features/setup/draft/draft'
+import { APP_SETTINGS } from '@/shared/config/settings/app'
+import type { SetupDraft, SetupKnown } from '@/frontend/features/setup/schemas/setupDraft'
 
-export const NEW_USER: Known = { measuredRestingKcal: null, lifeStage: 'none', settings: APP_SETTINGS.defaults }
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const NEW_USER: SetupKnown = { measuredRestingKcal: null, lifeStage: 'none', settings: APP_SETTINGS.defaults }
 
-export const setupDraft = (over: Partial<Draft> = {}): Draft => ({
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const setupDraft = (over: Partial<SetupDraft> = {}): SetupDraft => ({
   sex: 'male',
   calcAs: null,
   birthYear: 1998,

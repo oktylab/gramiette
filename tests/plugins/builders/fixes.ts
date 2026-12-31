@@ -1,7 +1,7 @@
-import type { Fixes, StreetLine } from '@/domain/activity'
+import type { Fixes, StreetLine } from '@/shared/schemas/activity/activityTrack'
 
-const DEGREE = 111_195
-
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 interface At {
   north: number
   east?: number
@@ -15,13 +15,17 @@ interface At {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const degrees = (metres: number): number => metres / 111_195
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function fixesOf(seconds: number, at: (t: number) => At): Fixes {
   const t = Array.from({ length: seconds }, (_, second) => second)
   const places = t.map(at)
   return {
     t,
-    lat: places.map(({ north }) => north / DEGREE),
-    lon: places.map(({ east = 0 }) => east / DEGREE),
+    lat: places.map(({ north }) => degrees(north)),
+    lon: places.map(({ east = 0 }) => degrees(east)),
     h: places.map(({ h = 100 }) => h),
     acc: places.map(({ acc = 5 }) => acc),
     air: places.map(({ air = null }) => air),
@@ -75,7 +79,7 @@ export function upTo(
 export function streetOf(kind: string, ...corners: [number, number][]): StreetLine {
   return {
     kind,
-    lat: corners.map(([north]) => north / DEGREE),
-    lon: corners.map(([, east]) => east / DEGREE),
+    lat: corners.map(([north]) => degrees(north)),
+    lon: corners.map(([, east]) => degrees(east)),
   }
 }

@@ -1,0 +1,13 @@
+import { z } from 'zod'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const ApiRefusal = z.object({
+  error: z
+    .object({ code: z.string().optional(), message: z.string().optional(), details: z.unknown().optional() })
+    .optional()
+    .catch(undefined),
+  status: z.string().optional().catch(undefined),
+})
+
+export type ApiRefusal = z.infer<typeof ApiRefusal>

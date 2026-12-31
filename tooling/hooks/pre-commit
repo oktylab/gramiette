@@ -1,3 +1,2 @@
-#!/usr/bin/env bash
-# No commit while the check finds something.
-exec node "$(git rev-parse --show-toplevel)/tooling/check.mjs"
+#!/bin/sh
+exec npm run --silent check

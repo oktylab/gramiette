@@ -1,0 +1,12 @@
+import { z } from 'zod'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const PhoneHealthRead = z.object({
+  on: z.boolean().default(false),
+  blocked: z.boolean().default(false),
+  sources: z.array(z.object({ id: z.string(), app: z.string() })).default([]),
+  only: z.string().nullable().default(null),
+})
+
+export type PhoneHealthRead = z.infer<typeof PhoneHealthRead>

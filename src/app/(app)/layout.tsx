@@ -1,33 +1,24 @@
-import { type ReactElement, type ReactNode, Suspense } from 'react'
-import { AddressProvider } from '@/components/shell/boot/AddressProvider'
-import { AppProvider } from '@/components/shell/boot/AppProvider'
-import { OnboardGate } from '@/components/shell/boot/OnboardGate'
-import { DocTitle } from '@/components/shell/DocTitle'
-import { PhoneJobs } from '@/components/shell/jobs/PhoneJobs'
-import { TabBar } from '@/components/shell/TabBar'
-import { ConfirmHost, SumKeys, Toaster } from '@/components/ui'
-import { MapAhead } from '@/features/activity/picture/MapAhead'
-import { AddSheet } from '@/features/add/AddSheet'
-import { Screens } from './Screens'
+import type { ReactElement, ReactNode } from 'react'
+import { ActivityMapAhead } from '@/frontend/features/activity/components/map/ActivityMapAhead'
+import { AddSheet } from '@/frontend/features/add/components/find/AddSheet'
+import { ShellTabBar } from '@/frontend/features/shell/components/bar/ShellTabBar'
+import { ShellOnboardGate } from '@/frontend/features/shell/components/boot/ShellOnboardGate'
+import { ShellFrame } from '@/frontend/features/shell/components/boot/ShellFrame'
+import { ShellPhoneJobs } from '@/frontend/features/shell/components/jobs/ShellPhoneJobs'
+import { ShellPageStack } from '@/frontend/features/shell/components/pages/ShellPageStack'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export default function AppLayout({ children }: { children: ReactNode }): ReactElement {
   return (
-    <AppProvider>
-      <Suspense>
-        <AddressProvider>
-          <OnboardGate>
-            <Screens>{children}</Screens>
-            <AddSheet />
-            <TabBar />
-            <PhoneJobs />
-            <MapAhead />
-          </OnboardGate>
-          <SumKeys />
-          <Toaster />
-          <ConfirmHost />
-          <DocTitle />
-        </AddressProvider>
-      </Suspense>
-    </AppProvider>
+    <ShellFrame>
+      <ShellOnboardGate>
+        <ShellPageStack>{children}</ShellPageStack>
+        <AddSheet />
+        <ShellTabBar />
+        <ShellPhoneJobs />
+        <ActivityMapAhead />
+      </ShellOnboardGate>
+    </ShellFrame>
   )
 }

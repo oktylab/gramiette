@@ -1,7 +1,7 @@
-import type { LoggedFood } from '@/contracts/foods'
+import type { LoggedFood } from '@/shared/schemas/foods/foods'
 
-const DAY = '2026-03-01T08:00:00.000Z'
-
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function listedFood(over: Partial<LoggedFood> = {}): LoggedFood {
   return {
     id: 'food',
@@ -21,6 +21,7 @@ export function listedFood(over: Partial<LoggedFood> = {}): LoggedFood {
     defaultServingId: null,
     packageQuantity: null,
     packageUnit: null,
+    recipe: null,
     ingredientsText: null,
     imageUrl: null,
     imageLicense: null,
@@ -34,10 +35,10 @@ export function listedFood(over: Partial<LoggedFood> = {}): LoggedFood {
     qualityFlags: [],
     createdBy: null,
     archivedAt: null,
-    importedAt: DAY,
+    importedAt: '2026-03-01T08:00:00.000Z',
     sourceUpdatedAt: null,
-    createdAt: DAY,
-    updatedAt: DAY,
+    createdAt: '2026-03-01T08:00:00.000Z',
+    updatedAt: '2026-03-01T08:00:00.000Z',
     last: null,
     ...over,
   }

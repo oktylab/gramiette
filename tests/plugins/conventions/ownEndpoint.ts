@@ -2,18 +2,30 @@ import ts from 'typescript'
 import { placeOf } from './names'
 import { list, nodesOf, parse, read } from './tree'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const guide = 'docs/guides/tests.md'
 
 export const rules = ['Own question: a test of a service asks an endpoint this service answers']
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  {
+    'src/backend/entrypoints/api/routes/diary/days.ts':
+      'export default routes(days, {\n  get: ({ scope }) => scope.use(DayService).get(),\n})\n',
+    'tests/backend/services/diary/DayService.test.ts': 'app.ask(foods.get)\n',
+  },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function problems(root: string): string[] {
   const answered = Map.groupBy(
-    list(root, 'src/entrypoints/api/routes/*.ts').flatMap((file) => answersIn(parse(root, file))),
+    list(root, 'src/backend/entrypoints/api/routes/**/*.ts').flatMap((file) => answersIn(parse(root, file))),
     ({ service }) => service,
   )
-  return list(root, 'tests/services/**/*.test.ts').flatMap((file) => {
+  return list(root, 'tests/backend/services/**/*.test.ts').flatMap((file) => {
     const service = placeOf(file).split('/').at(-1) ?? ''
     const own = (answered.get(service) ?? []).map(({ endpoint }) => endpoint)
     const shared = list(root, `${file.slice(0, file.lastIndexOf('/'))}/${service}.it.ts`)

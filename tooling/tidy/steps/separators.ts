@@ -1,0 +1,36 @@
+import { type Kind, kindOf, startsOf } from './sectionStarts'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function separated(file: string, text: string): string {
+  const kind = kindOf(file)
+  if (!kind) return text
+  const lines = withoutPairs(text)
+  const starts = startsOf(kind, lines)
+  const out: string[] = []
+  for (const [i, line] of lines.entries()) {
+    if (starts[i]) {
+      const last = out.at(-1)?.trim()
+      const pair = pairLine(kind, /^\s*/.exec(line)?.[0] ?? '')
+      if (last && !last.endsWith('{')) out.push('')
+      out.push(pair, pair)
+    }
+    out.push(line)
+  }
+  return `${out.join('\n').trimEnd()}\n`
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function withoutPairs(text: string): string[] {
+  const lines = text.split('\n').filter((line) => !/^\s*(\/{20,}|#{20,}|\/\*\/{20,}\*\/)$/.test(line))
+  return lines.filter((line, i) => line.trim() || lines[i - 1]?.trim())
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function pairLine(kind: Kind, indent: string): string {
+  const room = 120 - indent.length
+  if (kind === 'css') return `${indent}/*${'/'.repeat(room - 4)}*/`
+  return indent + (kind === 'py' || kind === 'sh' ? '#' : '/').repeat(room)
+}

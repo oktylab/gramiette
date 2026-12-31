@@ -1,0 +1,53 @@
+import { describe, expect, it as base } from 'vitest'
+import type { FoodItem } from '@/frontend/utils/foods/foodItem'
+import { addQuickItems } from '@/frontend/features/add/utils/addQuickItems'
+import { listedFood } from '../../../../plugins/builders/listedFoods'
+import { recipeOf } from '../../../../plugins/builders/recipes'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const it = base
+  .extend(
+    'foods',
+    () =>
+      (...ids: string[]): FoodItem[] =>
+        ids.map((id) => listedFood({ id })),
+  )
+  .extend('used', ({ foods }) => {
+    const last = { amount: 1, unit: 'serving:portion' }
+    return {
+      recent: [...foods('a', 'b'), recipeOf({}, { id: 'soup' }), ...foods('c', 'd')],
+      often: foods('c', 'e'),
+      own: [
+        ...foods('mine'),
+        recipeOf({}, { id: 'breakfast', last: { ...last, mealSlot: 'breakfast' } }),
+        recipeOf({}, { id: 'soup', last: { ...last, mealSlot: 'dinner' } }),
+        recipeOf({}, { id: 'new' }),
+      ],
+    }
+  })
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('quickItems, what is quick to reach', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has on top what was used at this meal, then the first foods, each once', ({ used }) => {
+    const ids = addQuickItems(used, 'breakfast').map(({ id }) => id)
+    expect(ids).toEqual(['breakfast', 'c', 'e', 'a', 'soup', 'new', 'b', 'd'])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has the recent foods where nothing was logged at this meal', ({ used }) => {
+    const ids = addQuickItems({ ...used, often: [] }, 'breakfast').map(({ id }) => id)
+    expect(ids).toEqual(['breakfast', 'a', 'b', 'c', 'soup', 'new', 'd'])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is thirty things long at most', ({ foods, used }) => {
+    const recent = foods(...Array.from({ length: 40 }, (_, index) => String(index)))
+    expect(addQuickItems({ ...used, recent }, 'breakfast')).toHaveLength(30)
+  })
+})

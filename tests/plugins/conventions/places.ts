@@ -1,112 +1,160 @@
 import { list } from './tree'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const guide = 'docs/guides/code.md'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const rules = [
-  'Folders: every file of src/ stands where its layer has a place for it',
-  'Depth: a feature and a family have topics, one level deep; a system of src/page, src/map and src/rules may have two',
-  'Size: a folder holds at most 15 files',
-  'Names: no folder is called utils, helpers, common, shared, misc, lib or types',
+  'Sides: src/ holds app, frontend, backend and shared, and only the folders this check names',
+  'Names: a feature holds screens, components, hooks, services, utils, schemas, config and styles, and nothing else',
+  'Areas: what is split by subject has the same seven areas on both sides, and a config of no area stands in system',
+  'Either: a folder holds files or folders, never both, but for a single file of the front end',
+  'Alone: no subject of the front end has a folder for one file',
+  'Together: two files of one subject have a folder',
+  'Size: a folder holds at most 20 files, stylesheets apart',
 ]
 
-interface Place {
-  files: RegExp
-  says: string
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  { 'src/lib/sum.ts': '' },
+  { 'src/frontend/features/today/lib/sum.ts': '' },
+  { 'src/backend/services/system/SystemService.ts': '' },
+  { 'src/backend/utils/sum.ts': '', 'src/backend/utils/foods/share.ts': '' },
+  { 'src/frontend/config/wiki/wiki.ts': '' },
+  { 'src/frontend/config/phone.ts': '', 'src/frontend/config/phoneKeys.ts': '', 'src/frontend/config/ui/uiA.ts': '' },
+  Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`src/shared/core/part${i}.ts`, ''])),
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const MOST = 20
+
+const AREA = '(activity|body|diary|energy|foods|nutrients|profile)'
+const NAME = '[a-z][A-Za-z0-9]*'
+const VALUES = '[a-z][A-Za-z0-9]*(\\.gen)?\\.(ts|json)'
+const CODE = '[A-Za-z][A-Za-z0-9]*(\\.(worker|shader|gen))?\\.ts'
+const PART = '[A-Z][A-Za-z0-9]*\\.tsx'
+const HOOK = 'use[A-Z][A-Za-z0-9]*\\.ts'
+const LEVEL = `(${NAME}/)?`
+const SUBJECT = /^frontend\/(features\/\w+\/)?(components|hooks|services|utils|schemas|config)\//
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const FEATURE: Record<string, string> = {
+  screens: '[A-Z][A-Za-z0-9]*Screen\\.tsx',
+  components: `${NAME}/${PART}`,
+  hooks: LEVEL + HOOK,
+  services: LEVEL + CODE,
+  utils: LEVEL + CODE,
+  schemas: LEVEL + CODE,
+  config: LEVEL + CODE,
+  styles: `${LEVEL}${NAME}\\.css`,
 }
 
-const PART = '[A-Z][A-Za-z0-9]*'
-const SUBJECT = '[a-z][A-Za-z0-9]*'
-const CODE = `(${PART}|${SUBJECT}|${SUBJECT}\\.worker)\\.ts`
-const SCREEN = `(${PART}\\.tsx|${CODE}|${SUBJECT}\\.css)`
-const TOPIC = `(${SUBJECT}/)?`
-
-const PLACES: Record<string, Place> = {
-  app: {
-    files: new RegExp(
-      `^(globals\\.css|styles/${SUBJECT}\\.css|(\\([a-z]+\\)/)?(${PART}|pages)\\.tsx|([a-z()[\\]-]+/)*(page|layout|error|not-found)\\.tsx)$`,
-    ),
-    says: 'the files Next asks for, pages.tsx, and the styles of the whole app in styles/',
-  },
-  features: {
-    files: new RegExp(`^${SUBJECT}/(${TOPIC}${SCREEN}|pages\\.tsx)$`),
-    says: '<feature>/ and one level of topics, with Part.tsx, useThing.ts, Thing.ts, subject.ts, messages.ts and css',
-  },
-  components: {
-    files: new RegExp(
-      `^(${SUBJECT}\\.d\\.ts|(ui|charts)/index\\.ts|${SUBJECT}/(${TOPIC}${SCREEN}|${TOPIC}${SUBJECT}\\.gen\\.ts))$`,
-    ),
-    says: '<family>/ and one level of topics, and an index.ts only in ui/ and charts/',
-  },
-  page: {
-    files: new RegExp(`^(${SUBJECT}\\.d\\.ts|${SUBJECT}/${TOPIC}${CODE})$`),
-    says: '<system>/ and one level of topics',
-  },
-  map: { files: new RegExp(`^${TOPIC}${TOPIC}${CODE}$`), says: 'the map, and a folder for each thing drawn on it' },
-  rules: { files: new RegExp(`^${SUBJECT}/${TOPIC}${CODE}$`), says: '<area>/ and one level of topics' },
-  clients: { files: new RegExp(`^${SUBJECT}/${CODE}$`), says: '<provider>/' },
-  services: { files: new RegExp(`^${SUBJECT}/${PART}Service\\.ts$`), says: '<area>/<Name>Service.ts' },
-  repositories: {
-    files: new RegExp(`^${SUBJECT}/${PART}(Repository|Memory)\\.ts$`),
-    says: '<area>/<Name>Repository.ts, or <Name>Memory.ts for what is kept only while the app is open',
-  },
-  models: {
-    files: new RegExp(`^(${SUBJECT}\\.ts|migrations/(\\d{4}_[a-z0-9_]+\\.sql|meta/[a-z0-9_]+\\.json))$`),
-    says: '<table>.ts, and what `npm run db:generate` writes into migrations/',
-  },
-  contracts: { files: new RegExp(`^${SUBJECT}\\.ts$`), says: '<resource>.ts' },
-  domain: { files: new RegExp(`^${SUBJECT}\\.ts$`), says: '<subject>.ts' },
-  config: {
-    files: new RegExp(`^((energy|settings)/)?${SUBJECT}\\.ts$`),
-    says: '<subject>.ts, in energy/ for the energy model and in settings/ for what a person chooses',
-  },
-  core: { files: new RegExp(`^${CODE}$`), says: '<Class>.ts or <subject>.ts' },
-  entrypoints: {
-    files: new RegExp(
-      `^(api/(${SUBJECT}|routes\\.gen|routes/${SUBJECT})|worker/(${PART}|${SUBJECT}|migrations\\.gen)|mark/(moves/)?(${PART}|${SUBJECT}))\\.ts$`,
-    ),
-    says: 'api/ with routes/<resource>.ts, worker/ and mark/ with the code of their thread',
-  },
-  i18n: {
-    files: new RegExp(`^(${SUBJECT}|messages/(${SUBJECT}|messages\\.gen))\\.ts$`),
-    says: 'the languages, and messages/ with the texts no single feature owns',
-  },
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const PLACES: Record<string, string> = {
+  app: '(\\([a-z]+\\)/)?([a-z]+/|\\[[a-zA-Z]+\\]/)*(page|layout|error|not-found)\\.tsx',
+  'shared/core': CODE,
+  'shared/enums': CODE,
+  'shared/utils': CODE,
+  'shared/config': `(${AREA}|settings|system)/${VALUES}`,
+  'shared/schemas': `${AREA}/${CODE}`,
+  'shared/calculations': `${AREA}/${LEVEL}${CODE}`,
+  'shared/i18n': `(language|messages/(app|screens|settings))/${CODE}`,
+  'backend/core': CODE,
+  'backend/config': `(${AREA}|system)/${VALUES}`,
+  'backend/schemas': `${AREA}/${CODE}`,
+  'backend/utils': `(${AREA}/)?${CODE}`,
+  'backend/database/tables': CODE,
+  'backend/database/postgres': CODE,
+  'backend/database/phone': CODE,
+  'backend/database/migrations': '(\\d{4}_[a-z0-9_]+\\.sql|meta/[a-z0-9_]+\\.json)',
+  'backend/repositories': `${AREA}/[A-Z][A-Za-z0-9]*Repository\\.ts`,
+  'backend/services': `${AREA}/[A-Z][A-Za-z0-9]*Service\\.ts`,
+  'backend/clients': `${NAME}/${CODE}`,
+  'backend/entrypoints/api': `(http|routes/${AREA})/${CODE}`,
+  'backend/entrypoints/worker': CODE,
+  'frontend/components': `ui/index\\.ts|${NAME}/${LEVEL}${PART}`,
+  'frontend/queries': CODE,
+  'frontend/hooks': LEVEL + LEVEL + HOOK,
+  'frontend/services': LEVEL + LEVEL + CODE,
+  'frontend/utils': LEVEL + CODE,
+  'frontend/schemas': LEVEL + CODE,
+  'frontend/config': LEVEL + VALUES,
+  'frontend/styles': `${NAME}\\.css`,
+  'frontend/types': `${NAME}\\.d\\.ts`,
+  ...Object.fromEntries(Object.entries(FEATURE).map(([kind, files]) => [`frontend/features/*/${kind}`, files])),
 }
-
-const NO_CODE = ['data']
-
-const MOST = 15
-
-const CROWDED = /^src\/(app|features|components|page|map|rules)\//
-
-const UNCOUNTED = /\/(index|messages|pages)\.tsx?$|\.(gen|d)\.ts$|\.css$/
-
-const VAGUE = /\/(utils?|helpers?|types|common|misc|shared|lib|stuff|new|old)\//
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function problems(root: string): string[] {
-  const files = list(root, 'src/**/*.*').filter((file) => !NO_CODE.includes(layerOf(file)))
-  return [...files.flatMap(misplaced), ...tooFull(files)]
-}
-
-const layerOf = (file: string): string => file.split('/').at(1) ?? ''
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function misplaced(file: string): string[] {
-  const layer = layerOf(file)
-  const place = PLACES[layer]
-  if (!place) return [`${file}: src/ has no folder ${layer}/: put it into ${Object.keys(PLACES).join(', ')}`]
-  if (VAGUE.test(file)) return [`${file}: name its folder after what it is about`]
-  if (place.files.test(file.slice(`src/${layer}/`.length))) return []
-  return [`${file}: src/${layer}/ holds ${place.says}`]
+  const files = list(root, 'src/**/*.*').map((file) => file.slice('src/'.length))
+  return [...files.flatMap(strayIn), ...mixed(files), ...lonely(files), ...sizes(files)]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function tooFull(files: string[]): string[] {
-  const parts = files.filter((file) => CROWDED.test(file) && !UNCOUNTED.test(file))
-  return [...Map.groupBy(parts, (file) => file.slice(0, file.lastIndexOf('/')))]
+function strayIn(file: string): string[] {
+  const folder = Object.keys(PLACES).find((place) => new RegExp(`^${place.replace('*', NAME)}/`).test(file))
+  if (!folder) return [`src/${file}: src has no such folder: ${Object.keys(PLACES).join(', ')}`]
+  const depth = folder.split('/').length
+  const rest = file.split('/').slice(depth).join('/')
+  const files = PLACES[folder] ?? ''
+  return new RegExp(`^(${files})$`).test(rest) ? [] : [`src/${file}: src/${folder} holds files like ${files}`]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function mixed(files: string[]): string[] {
+  const inside = files.filter((file) => !/^app\/|\/ui\/index\.ts$|^backend\/database\/migrations\//.test(file))
+  const holders = Map.groupBy(inside, folderOf)
+  const parents = new Set([...holders.keys()].flatMap((folder) => above(folder)))
+  return [...holders]
+    .filter(([folder]) => parents.has(folder))
+    .flatMap(([folder, beside]) => {
+      if (!folder.startsWith('frontend/'))
+        return [`src/${folder}: holds files and folders: give the files a folder too`]
+      return [...Map.groupBy(beside, subjectOf)]
+        .filter(([, same]) => same.length > 1)
+        .map(([subject, same]) => `src/${folder}: ${same.length} files are about ${subject}: give them a folder`)
+    })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function lonely(files: string[]): string[] {
+  return [...Map.groupBy(files, folderOf)]
+    .filter(([folder, inside]) => inside.length === 1 && SUBJECT.test(folder))
+    .filter(([folder]) => !files.some((file) => folderOf(file).startsWith(`${folder}/`)))
+    .map(
+      ([folder]) => `src/${folder}: a folder for one file: put it beside the folders, or into the group it belongs to`,
+    )
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function sizes(files: string[]): string[] {
+  const byFolder = Map.groupBy(
+    files.filter((file) => !file.endsWith('.css')),
+    folderOf,
+  )
+  return [...byFolder]
     .filter(([, inside]) => inside.length > MOST)
-    .map(([folder, inside]) => `${folder}: ${inside.length} files, ${MOST} are the most: give a topic its own folder`)
+    .map(([folder, inside]) => `src/${folder}: ${inside.length} files, ${MOST} at most: divide it by subject`)
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const subjectOf = (file: string): string =>
+  /^(use)?([A-Z]?[a-z0-9]+)/.exec(file.slice(file.lastIndexOf('/') + 1))?.[2]?.toLowerCase() ?? file
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const folderOf = (file: string): string => file.slice(0, file.lastIndexOf('/'))
+
+const above = (folder: string): string[] => folder.split('/').map((_, i, parts) => parts.slice(0, i).join('/'))

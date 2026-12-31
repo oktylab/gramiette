@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="food olive" data-story="The twig is flicked, the leaves whip, one olive is torn off, drops, bounces over the floor and leaps back up onto its stem.">
+<style>
+.food.olive { overflow: visible }
+.olive { --loop: 3.2s; --time: calc(var(--loop) * var(--food-tempo)) }
+.olive-shade { stop-color: #57bb8a }
+.olive-shade-2 { stop-color: #87ceac }
+.olive-part-1 { fill: url(#olive-light-1); animation: olive-part-1-shape var(--time) linear }
+.olive-shade-3 { stop-color: #0d904f }
+.olive-shade-4 { stop-color: #097138 }
+.olive-part-9 { fill: url(#olive-light-2); animation: olive-part-9-shape var(--time) linear }
+.olive-part-10 { fill: #212121; opacity: 0.37; animation: olive-part-10-shape var(--time) linear }
+.olive-pit { fill: #7d8c12 }
+.olive-wood { fill: #87a194 }
+.olive-part-3 { fill: #c0ca33 }
+.olive-part-4 { fill: #a3b523 }
+.olive-right { transform-origin: 63px 47px; animation: olive-right-turn var(--time) linear }
+.olive-held { animation: olive-held-fade var(--time) linear }
+.olive-part-7 { fill: #69937d }
+.olive-right-stem { transform-origin: 63px 47px; animation: olive-right-turn var(--time) linear, olive-right-stem-size var(--time) linear }
+.olive-left { transform-origin: 47px 38px; animation: olive-left-turn var(--time) linear }
+.olive-twig { transform-origin: 15px 12px; animation: olive-twig-turn var(--time) linear }
+.olive-tumble { transform-origin: 74px 91.5px; animation: olive-tumble-turn var(--time) linear }
+.olive-squash { transform-origin: 74px 115.5px; animation: olive-squash-size var(--time) linear }
+.olive-bounce { animation: olive-bounce-move var(--time) linear }
+.olive-side { animation: olive-side-move var(--time) linear }
+.olive-free { animation: olive-free-fade var(--time) linear }
+.olive-free-2 { animation: olive-free-fade-2 var(--time) linear }
+.olive-free-3 { animation: olive-free-fade-3 var(--time) linear }
+.olive-camera { transform-origin: 40px 70px; animation: olive-camera-size var(--time) linear }
+@keyframes olive-part-1-shape {
+0% { d: path("M50.66 39.14c9.56 5.65 27.38 10.18 38.31 8.17 10 -1.84 17.53 -6.58 23.35 -14.18 5.67 -7.4 6.89 -15.87 4.53 -15.67 -3.19 .27 -6.94 2.5 -11.35 5.38 -16.15 10.54 -35.17 17.39 -54.84 16.3"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+9% { d: path("M50.66 39.14c9.56 5.65 27.38 10.18 38.31 8.17 10 -1.84 17.53 -6.58 23.35 -14.18 5.67 -7.4 6.89 -15.87 4.53 -15.67 -3.19 .27 -6.94 2.5 -11.35 5.38 -16.15 10.54 -35.17 17.39 -54.84 16.3"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { d: path("M50.6 39.8c9.9 5 28.4 7.7 39.3 4 9.8 -3.8 16.4 -10.3 20.4 -19.3 3.5 -8.8 2.2 -17.3 0 -16.4 -3 1.2 -5.9 4.4 -9.3 8.3 -13.1 13.6 -30.8 23 -50.4 23.4"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+21% { d: path("M51.1 37.7c8.5 7.1 24.1 15.3 34.2 16.9 9.1 2.3 17.2 1.7 25.5 -1.5 8.4 -2.6 14.7 -8.3 12.8 -9.6 -2.6 -1.9 -7.1 -2.5 -12.6 -2.8 -20 1.2 -40.7 1.5 -59.9 -3"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+28% { d: path("M50.5 40.1c10.1 4.6 29 6.4 39.7 1.7 9.5 -4.8 15.4 -12.1 18.3 -21.7 2.2 -9.4 -.4 -17.6 -2.5 -16.3 -2.7 1.7 -5 5.2 -7.8 9.5 -11.3 15 -28.1 25.6 -47.7 26.8"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+35% { d: path("M50.8 38.4c9.1 6.4 25.8 13 36.4 13 9.8 .5 17.9 -2.1 25.4 -7.5 7.5 -5 11.7 -12.4 9.4 -13.1 -3 -.9 -7.4 -.1 -12.6 1.2 -18.8 5.8 -39 9.3 -58.6 6.4"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+42% { d: path("M50.6 39.5c9.8 5.3 28.1 8.7 39 5.7 9.9 -3.1 16.9 -8.9 21.7 -17.4 4.4 -8.4 4 -16.9 1.7 -16.3 -3 .9 -6.3 3.7 -10.1 7.2 -14.4 12.6 -32.6 21 -52.3 20.8"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+50% { d: path("M50.7 38.9c9.4 5.9 26.8 11.2 37.7 10 10 -1 17.8 -4.9 24.3 -11.7 6.5 -6.6 8.9 -14.8 6.5 -14.9 -3.2 -.2 -7.2 1.5 -12 3.8 -17.3 8.9 -36.8 14.5 -56.5 12.8"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { d: path("M50.66 39.14c9.56 5.65 27.38 10.18 38.31 8.17 10 -1.84 17.53 -6.58 23.35 -14.18 5.67 -7.4 6.89 -15.87 4.53 -15.67 -3.19 .27 -6.94 2.5 -11.35 5.38 -16.15 10.54 -35.17 17.39 -54.84 16.3"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+70% { d: path("M50.6 39.8c9.9 5 28.5 7.6 39.3 3.7 9.8 -3.9 16.3 -10.5 20.1 -19.6 3.4 -8.9 1.9 -17.4 -.3 -16.4 -2.9 1.2 -5.7 4.5 -9.1 8.4 -12.9 13.8 -30.4 23.4 -50 23.9"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+76% { d: path("M50.8 38.4c9.1 6.4 25.9 12.8 36.6 12.7 9.8 .4 17.8 -2.3 25.2 -7.9 7.5 -5.1 11.5 -12.6 9.2 -13.3 -3.1 -.8 -7.4 .1 -12.6 1.5 -18.7 6.1 -38.8 9.8 -58.4 7"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+83% { d: path("M50.6 39.4c9.7 5.4 27.9 9.1 38.8 6.3 10 -2.7 17.2 -8.3 22.2 -16.6 4.7 -8.1 4.8 -16.7 2.5 -16.2 -3.2 .8 -6.6 3.4 -10.5 6.8 -14.9 12.1 -33.3 20.1 -53 19.7"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+92% { d: path("M50.66 39.14c9.56 5.65 27.38 10.18 38.31 8.17 10 -1.84 17.53 -6.58 23.35 -14.18 5.67 -7.4 6.89 -15.87 4.53 -15.67 -3.19 .27 -6.94 2.5 -11.35 5.38 -16.15 10.54 -35.17 17.39 -54.84 16.3"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { d: path("M50.66 39.14c9.56 5.65 27.38 10.18 38.31 8.17 10 -1.84 17.53 -6.58 23.35 -14.18 5.67 -7.4 6.89 -15.87 4.53 -15.67 -3.19 .27 -6.94 2.5 -11.35 5.38 -16.15 10.54 -35.17 17.39 -54.84 16.3") }
+}
+@keyframes olive-part-9-shape {
+0% { d: path("M58.89 42.2c0 0 17.24 43.05 46.36 52.23 10 3.15 16.83 2.8 18.31 -.92 2.59 -6.49 -6.79 -20.81 -13.54 -27.48 -16.02 -15.86 -51.13 -23.83 -51.13 -23.83Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+9% { d: path("M58.89 42.2c0 0 17.24 43.05 46.36 52.23 10 3.15 16.83 2.8 18.31 -.92 2.59 -6.49 -6.79 -20.81 -13.54 -27.48 -16.02 -15.86 -51.13 -23.83 -51.13 -23.83Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+16% { d: path("M58.9 42.2c0 0 21.6 42 52.9 47.1 10.6 1.2 17.2 -.5 17.9 -4.5 1.2 -6.8 -10.5 -19 -18.1 -24.3 -17.5 -13.3 -52.7 -18.3 -52.7 -18.3Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+22% { d: path("M58.9 42.2c0 0 12.8 43.7 39.3 56.3 9.1 4.9 15.8 6 18.1 2.7 3.8 -5.8 -2.8 -21.9 -8.5 -29.8 -14.2 -18.3 -48.9 -29.2 -48.9 -29.2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+29.5% { d: path("M58.9 42.2c0 0 31.6 37.6 65.4 31.7 10.5 -3.6 15.5 -8.3 14.2 -12.1 -2.1 -6.5 -17.2 -12.3 -25.6 -14.3 -19.5 -7 -54 -5.3 -54 -5.3Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+38% { d: path("M58.9 42.2c0 0 12.3 43.7 38.5 56.7 8.9 5.1 15.7 6.4 18 3.1 4 -5.8 -2.3 -22 -7.9 -30 -14 -18.5 -48.6 -29.8 -48.6 -29.8Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+46% { d: path("M58.9 42.2c0 0 20.2 42.4 50.8 48.9 10.4 1.9 17.1 .6 18.1 -3.3 1.7 -6.8 -9.3 -19.7 -16.6 -25.4 -17.1 -14.2 -52.3 -20.2 -52.3 -20.2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+53% { d: path("M58.9 42.2c0 0 16.2 43.2 44.8 53.2 9.8 3.6 16.7 3.6 18.3 -.1 2.9 -6.4 -5.9 -21.1 -12.4 -28.1 -15.7 -16.4 -50.7 -25 -50.7 -25Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+60% { d: path("M58.9 42.2c0 0 29.7 38.6 63.4 35 10.7 -2.7 16 -6.9 15.1 -10.8 -1.4 -6.7 -16.1 -13.8 -24.5 -16.5 -19.2 -8.1 -54 -7.7 -54 -7.7Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { d: path("M58.9 42.2c0 0 26.9 40 60 39.6 10.8 -1.3 16.7 -4.7 16.4 -8.7 -.5 -6.9 -14.4 -15.8 -22.6 -19.4 -18.8 -10 -53.8 -11.5 -53.8 -11.5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+72% { d: path("M58.9 42.2c0 0 9.4 43.8 33.6 58.8 8.1 6.1 14.6 8.3 17.3 5.4 4.8 -5.2 .5 -22.3 -4.2 -31 -12.5 -20 -46.7 -33.2 -46.7 -33.2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+79% { d: path("M58.9 42.2c0 0 21.6 42 52.9 47.1 10.6 1.2 17.2 -.5 17.9 -4.5 1.2 -6.8 -10.5 -19 -18.1 -24.3 -17.5 -13.3 -52.7 -18.3 -52.7 -18.3Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+87% { d: path("M58.9 42.2c0 0 15.3 43.4 43.3 54.2 9.6 3.9 16.4 4.2 18.3 .7 3.1 -6.3 -5.1 -21.4 -11.4 -28.7 -15.2 -16.9 -50.2 -26.2 -50.2 -26.2Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+95% { d: path("M58.89 42.2c0 0 17.24 43.05 46.36 52.23 10 3.15 16.83 2.8 18.31 -.92 2.59 -6.49 -6.79 -20.81 -13.54 -27.48 -16.02 -15.86 -51.13 -23.83 -51.13 -23.83Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { d: path("M58.89 42.2c0 0 17.24 43.05 46.36 52.23 10 3.15 16.83 2.8 18.31 -.92 2.59 -6.49 -6.79 -20.81 -13.54 -27.48 -16.02 -15.86 -51.13 -23.83 -51.13 -23.83Z") }
+}
+@keyframes olive-part-10-shape {
+0% { d: path("M58.92 42.27c.59 1.46 17.72 43.14 46.33 52.16 8.29 2.62 14.39 2.81 17.09 .68 -3.56 -3.62 -10.55 -10.44 -21.73 -20.21 -14.55 -12.71 -35.43 -28.08 -41.69 -32.63Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+9% { d: path("M58.92 42.27c.59 1.46 17.72 43.14 46.33 52.16 8.29 2.62 14.39 2.81 17.09 .68 -3.56 -3.62 -10.55 -10.44 -21.73 -20.21 -14.55 -12.71 -35.43 -28.08 -41.69 -32.63Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+16% { d: path("M58.9 42.3c.7 1.4 22.3 42.1 52.9 47 8.8 1 14.8 0 17 -2.7 -4.2 -2.8 -12.4 -8.1 -25.1 -15.9 -16.1 -10.7 -38.3 -24.2 -44.8 -28.4Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+22% { d: path("M58.9 42.3c.5 1.5 13.2 43.6 39.3 56.2 7.5 4.1 13.4 5.5 16.5 4 -2.7 -4.3 -8.2 -12.3 -17.6 -23.8 -12.7 -14.5 -32.2 -31.6 -38.2 -36.4Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+29.5% { d: path("M59 42.3c.8 1.3 32.6 37.5 65.3 31.6 8.6 -2.9 13.6 -6.7 14.3 -10 -5.1 -.5 -14.8 -1.8 -29.6 -4.1 -18.7 -5.2 -43.1 -14.1 -50 -17.5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+38% { d: path("M58.9 42.3c.5 1.5 12.7 43.7 38.5 56.6 7.4 4.3 13.3 5.8 16.4 4.4 -2.6 -4.4 -8 -12.5 -17.1 -24.2 -12.5 -14.7 -31.8 -31.9 -37.8 -36.8Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+46% { d: path("M58.9 42.3c.7 1.4 20.8 42.5 50.8 48.8 8.6 1.6 14.7 1 17.1 -1.5 -4 -3.1 -11.9 -9 -24.1 -17.5 -15.6 -11.3 -37.4 -25.5 -43.8 -29.8Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+53% { d: path("M58.9 42.3c.6 1.4 16.7 43.3 44.8 53.1 8.2 3 14.2 3.5 17 1.5 -3.3 -3.8 -10 -10.9 -20.8 -21.1 -14.2 -13.1 -34.8 -28.9 -41 -33.5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+60% { d: path("M59 42.3c.7 1.3 30.7 38.6 63.3 34.9 8.8 -2.2 14 -5.5 15 -8.8 -5 -.9 -14.6 -3 -29.1 -6.4 -18.3 -6.4 -42.4 -16.1 -49.2 -19.7Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { d: path("M58.9 42.3c.8 1.4 27.8 40 60 39.5 8.9 -1 14.6 -3.6 16 -6.7 -4.8 -1.6 -14 -4.9 -28.1 -9.9 -17.7 -8 -41.1 -19.1 -47.9 -22.9Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+72% { d: path("M58.9 42.3c.5 1.5 9.6 43.7 33.6 58.7 6.8 5.1 12.3 7.4 15.6 6.4 -2 -4.6 -6.2 -13.4 -14 -26 -11.1 -15.7 -29.4 -34 -35.2 -39.1Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+79% { d: path("M58.9 42.3c.7 1.4 22.3 42.1 52.9 47 8.8 1 14.8 0 17 -2.7 -4.2 -2.8 -12.4 -8.1 -25.1 -15.9 -16.1 -10.7 -38.3 -24.2 -44.8 -28.4Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+87% { d: path("M58.9 42.3c.6 1.4 15.7 43.4 43.3 54.1 8 3.3 14 4 16.9 2.1 -3.2 -3.9 -9.6 -11.3 -20 -21.9 -13.8 -13.5 -34 -29.6 -40.2 -34.3Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+95% { d: path("M58.92 42.27c.59 1.46 17.72 43.14 46.33 52.16 8.29 2.62 14.39 2.81 17.09 .68 -3.56 -3.62 -10.55 -10.44 -21.73 -20.21 -14.55 -12.71 -35.43 -28.08 -41.69 -32.63Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { d: path("M58.92 42.27c.59 1.46 17.72 43.14 46.33 52.16 8.29 2.62 14.39 2.81 17.09 .68 -3.56 -3.62 -10.55 -10.44 -21.73 -20.21 -14.55 -12.71 -35.43 -28.08 -41.69 -32.63Z") }
+}
+@keyframes olive-right-turn {
+0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+9% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { rotate: -7deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+19% { rotate: 13deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+21% { rotate: 17deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+26% { rotate: -30deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+31% { rotate: 26deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+36% { rotate: -18deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+42% { rotate: 12deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+48% { rotate: -6deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+56% { rotate: 2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { rotate: 5deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+72% { rotate: -9deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+78% { rotate: 8deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+85% { rotate: -4deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+93% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { rotate: 0deg }
+}
+@keyframes olive-held-fade {
+0% { opacity: 1; animation-timing-function: steps(1, end) }
+21% { opacity: 0; animation-timing-function: steps(1, end) }
+66% { opacity: 1; animation-timing-function: steps(1, end) }
+100% { opacity: 1 }
+}
+@keyframes olive-right-stem-size {
+0% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+21% { scale: 1 1.05; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+25% { scale: 1.1 0.8; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+31% { scale: 0.96 1.08; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+38% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { scale: 1 1; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+69% { scale: 1 0.9; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+74% { scale: 1 1.04; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+80% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { scale: 1 1 }
+}
+@keyframes olive-left-turn {
+0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+9% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+16% { rotate: -9deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+23% { rotate: 22deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+31% { rotate: -13deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+39% { rotate: 15deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+47% { rotate: -5deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+55% { rotate: 7deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+64% { rotate: 2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+69% { rotate: 5deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+75% { rotate: -10deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+82% { rotate: 7deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+89% { rotate: -2.5deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+96% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { rotate: 0deg }
+}
+@keyframes olive-twig-turn {
+0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+8% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+14% { rotate: 5deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+19% { rotate: -12deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+21% { rotate: -13deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+27% { rotate: 3deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+34% { rotate: -9deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+41% { rotate: -2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+48% { rotate: -6.5deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+56% { rotate: -4deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { rotate: -5deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+71% { rotate: 7deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+77% { rotate: -3.5deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+84% { rotate: 1.6deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+91% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { rotate: 0deg }
+}
+@keyframes olive-tumble-turn {
+0% { rotate: 4deg; animation-timing-function: steps(1, end) }
+21% { rotate: 4deg }
+29% { rotate: 12deg }
+41% { rotate: 112deg }
+48% { rotate: 94deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+53% { rotate: 109deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+57% { rotate: 104deg }
+66% { rotate: 360deg; animation-timing-function: steps(1, end) }
+100% { rotate: 364deg }
+}
+@keyframes olive-squash-size {
+0% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+21% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+26% { scale: 0.95 1.06; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+28.9% { scale: 0.94 1.08; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+31% { scale: 1.19 0.78; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+35% { scale: 1.2 1.2; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+40.9% { scale: 0.986 1.02; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+42.5% { scale: 1.111 0.86; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+45% { scale: 0.986 1.02; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+47.9% { scale: 1 1; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+49.5% { scale: 1.044 0.94; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+52% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+56% { scale: 1.169 0.8; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+60% { scale: 1.02 1.2; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { scale: 1 1 }
+}
+@keyframes olive-bounce-move {
+0% { translate: 0px -11.04px; animation-timing-function: steps(1, end) }
+21% { translate: 0px -11.04px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+29% { translate: 0px 3.01px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+35% { translate: 0px -34.99px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+41% { translate: 0px 12.47px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+44.5% { translate: 0px 4.7px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+48% { translate: 0px 12.57px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+57% { translate: 0px 12.7px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+66% { translate: 0px -4.32px; animation-timing-function: steps(1, end) }
+100% { translate: 0px -11.04px }
+}
+@keyframes olive-side-move {
+0% { translate: 3.51px 0px; animation-timing-function: steps(1, end) }
+21% { translate: 3.51px 0px }
+29% { translate: 6.51px 0px }
+41% { translate: 16px 0px }
+48% { translate: 21px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+57% { translate: 16px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+66% { translate: 2.87px 0px; animation-timing-function: steps(1, end) }
+100% { translate: 3.51px 0px }
+}
+@keyframes olive-free-fade {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+21% { opacity: 1; animation-timing-function: steps(1, end) }
+29.5% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes olive-free-fade-2 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+64% { opacity: 1; animation-timing-function: steps(1, end) }
+66% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes olive-free-fade-3 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+29.5% { opacity: 1; animation-timing-function: steps(1, end) }
+64% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes olive-camera-size {
+0% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+6% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+17% { scale: 0.93 0.93; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { scale: 0.93 0.93; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+82% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { scale: 1 1 }
+}
+</style>
+<defs><linearGradient id="olive-light-1" gradientUnits="userSpaceOnUse" x1="51.6307" y1="50.0541" x2="99.5191" y2="32.8634"><stop offset="0" class="olive-shade"/><stop offset="1" class="olive-shade-2"/></linearGradient><linearGradient id="olive-light-2" gradientUnits="userSpaceOnUse" x1="124.5378" y1="72.6143" x2="81.9823" y2="89.1525" gradientTransform="matrix(0.5338 0.8456 -0.8456 0.5338 108.8133 -58.0302)"><stop offset="0" class="olive-shade-3"/><stop offset="0.955" class="olive-shade-4"/></linearGradient></defs>
+<g class="olive-camera"><g class="olive-twig"><path class="olive-part-1" d="M50.66 39.14c9.56 5.65 27.38 10.18 38.31 8.17 10 -1.84 17.53 -6.58 23.35 -14.18 5.67 -7.4 6.89 -15.87 4.53 -15.67 -3.19 .27 -6.94 2.5 -11.35 5.38 -16.15 10.54 -35.17 17.39 -54.84 16.3"/><g class="olive-left"><path class="olive-part-3" d="M7.27 64.52c-6.68 15.67 -2.05 33.58 4.46 36.91 6.51 3.33 23.5 -2.98 32.52 -18.03 12.65 -21.11 5.75 -31.7 -4.46 -36.91 -10.21 -5.21 -24.07 -1.8 -32.52 18.03Z"/><path class="olive-part-4" d="M39.78 46.49c-4.76 -2.43 -10.32 -2.98 -15.75 -.87 .49 -.03 .97 -.05 1.45 -.05 2.7 .01 5.67 .42 7.48 2.42 1.08 1.19 1.63 2.83 2.9 3.82 .62 .48 1.37 .77 2.07 1.13 4.26 2.2 6.54 7.03 7.45 11.74 1.11 5.77 .62 11.64 -.4 17.46 11.62 -20.27 4.81 -30.54 -5.2 -35.65Z"/></g><g class="olive-held"><g class="olive-right"><path class="olive-part-3" d="M54.7 96.43c4.77 16.05 19.52 26.7 26.54 25.13 7.02 -1.57 15.91 -17.01 13.29 -34.04 -3.67 -23.92 -15.54 -27.59 -26.54 -25.13 -10.99 2.46 -19.33 13.74 -13.29 34.04Z"/><path class="olive-part-4" d="M67.99 62.39c-8.32 1.86 -15.1 8.77 -15.31 20.8 2.87 -3.38 7.5 -5.42 12.02 -5.42 6.43 0 12.46 3.39 17.14 7.79 5.55 5.22 9.59 12 11.61 19.35 1.46 -5.19 2.03 -11.18 1.08 -17.39 -3.67 -23.92 -15.54 -27.59 -26.54 -25.13Z"/></g></g></g><g class="olive-free"><g class="olive-side"><g class="olive-bounce"><g class="olive-squash"><g class="olive-tumble"><path class="olive-part-3" d="M54.7 96.43c4.77 16.05 19.52 26.7 26.54 25.13 7.02 -1.57 15.91 -17.01 13.29 -34.04 -3.67 -23.92 -15.54 -27.59 -26.54 -25.13 -10.99 2.46 -19.33 13.74 -13.29 34.04Z"/><path class="olive-part-4" d="M67.99 62.39c-8.32 1.86 -15.1 8.77 -15.31 20.8 2.87 -3.38 7.5 -5.42 12.02 -5.42 6.43 0 12.46 3.39 17.14 7.79 5.55 5.22 9.59 12 11.61 19.35 1.46 -5.19 2.03 -11.18 1.08 -17.39 -3.67 -23.92 -15.54 -27.59 -26.54 -25.13Z"/><path class="olive-pit" d="M63.5 70.5c.3 -2.7 4.5 -3.9 6.5 -1.9 1.8 2 0 5 -3 5 -2 0 -3.8 -1.2 -3.5 -3.1Z"/></g></g></g></g></g><g class="olive-free-2"><g class="olive-side"><g class="olive-bounce"><g class="olive-squash"><g class="olive-tumble"><path class="olive-part-3" d="M54.7 96.43c4.77 16.05 19.52 26.7 26.54 25.13 7.02 -1.57 15.91 -17.01 13.29 -34.04 -3.67 -23.92 -15.54 -27.59 -26.54 -25.13 -10.99 2.46 -19.33 13.74 -13.29 34.04Z"/><path class="olive-part-4" d="M67.99 62.39c-8.32 1.86 -15.1 8.77 -15.31 20.8 2.87 -3.38 7.5 -5.42 12.02 -5.42 6.43 0 12.46 3.39 17.14 7.79 5.55 5.22 9.59 12 11.61 19.35 1.46 -5.19 2.03 -11.18 1.08 -17.39 -3.67 -23.92 -15.54 -27.59 -26.54 -25.13Z"/><path class="olive-pit" d="M63.5 70.5c.3 -2.7 4.5 -3.9 6.5 -1.9 1.8 2 0 5 -3 5 -2 0 -3.8 -1.2 -3.5 -3.1Z"/></g></g></g></g></g><g class="olive-twig"><path class="olive-wood" d="M58.12 47.46c-23.92 -11.76 -42.79 -27.9 -46.61 -31.7 -5.45 -5.43 4.55 -15.17 12.26 -5.11 5.3 6.92 19.95 20.9 39.54 31.59 10.69 8.76 10.69 11.76 -5.19 5.22Z"/><g class="olive-right-stem"><path class="olive-part-7" d="M67.01 71.16c.58 .21 1.3 -.1 1.75 -.83 1.06 -1.71 -.39 -2.34 -.98 -3.3 -.89 -1.46 -1.32 -3.44 -1.51 -5.34 -.26 -2.52 -.1 -5.16 .05 -7.79 .07 -1.11 .12 -2.28 -.26 -3.19 -.64 -1.52 -4.17 -5.25 -4.65 -2.92 -1.99 9.63 1.55 20.04 5.28 23.18 .1 .08 .21 .15 .32 .19Z"/></g><g class="olive-left"><path class="olive-wood" d="M37.04 51.76c-.69 0 -1.33 -.47 -1.52 -1.18 -.45 -1.69 1.32 -1.76 2.31 -2.37 1.5 -.91 2.72 -2.37 3.67 -3.85 1.25 -1.95 2.11 -4.13 2.97 -6.29 .36 -.92 .76 -1.87 1.51 -2.49 1.26 -1.03 4.79 -.06 4.4 1.96 -1.02 5.33 -7.78 12.73 -12.92 14.16 -.14 .04 -.28 .06 -.42 .06Z"/></g><path class="olive-part-9" d="M58.89 42.2c0 0 17.24 43.05 46.36 52.23 10 3.15 16.83 2.8 18.31 -.92 2.59 -6.49 -6.79 -20.81 -13.54 -27.48 -16.02 -15.86 -51.13 -23.83 -51.13 -23.83Z"/><path class="olive-part-10" d="M58.92 42.27c.59 1.46 17.72 43.14 46.33 52.16 8.29 2.62 14.39 2.81 17.09 .68 -3.56 -3.62 -10.55 -10.44 -21.73 -20.21 -14.55 -12.71 -35.43 -28.08 -41.69 -32.63Z"/></g><g class="olive-free-3"><g class="olive-side"><g class="olive-bounce"><g class="olive-squash"><g class="olive-tumble"><path class="olive-part-3" d="M54.7 96.43c4.77 16.05 19.52 26.7 26.54 25.13 7.02 -1.57 15.91 -17.01 13.29 -34.04 -3.67 -23.92 -15.54 -27.59 -26.54 -25.13 -10.99 2.46 -19.33 13.74 -13.29 34.04Z"/><path class="olive-part-4" d="M67.99 62.39c-8.32 1.86 -15.1 8.77 -15.31 20.8 2.87 -3.38 7.5 -5.42 12.02 -5.42 6.43 0 12.46 3.39 17.14 7.79 5.55 5.22 9.59 12 11.61 19.35 1.46 -5.19 2.03 -11.18 1.08 -17.39 -3.67 -23.92 -15.54 -27.59 -26.54 -25.13Z"/><path class="olive-pit" d="M63.5 70.5c.3 -2.7 4.5 -3.9 6.5 -1.9 1.8 2 0 5 -3 5 -2 0 -3.8 -1.2 -3.5 -3.1Z"/></g></g></g></g></g></g>
+</svg>

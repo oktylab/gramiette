@@ -1,0 +1,21 @@
+import type { ReactElement } from 'react'
+import { UiButton } from '@/frontend/components/ui'
+import { useApp } from '@/frontend/hooks/app/useApp'
+import { recorderWhereabouts } from '@/frontend/services/recorder/RecorderWhereabouts'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface ActivityPlaceButtonProps {}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function ActivityPlaceButton(_props: ActivityPlaceButtonProps): ReactElement {
+  const { t } = useApp()
+  return (
+    <div className="absolute inset-0 z-1 grid place-items-center bg-page/72 px-20 pt-safe-t pb-(--shown) backdrop-blur-[6px]">
+      <UiButton look="primary" size="roomy" icon="gps" onClick={() => void recorderWhereabouts.wake()}>
+        {t('activity.place.turnOn')}
+      </UiButton>
+    </div>
+  )
+}

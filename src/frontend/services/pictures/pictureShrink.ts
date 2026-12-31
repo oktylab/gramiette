@@ -1,0 +1,56 @@
+import type { UiSize } from '@/frontend/schemas/uiShapes'
+import { PHOTO } from '@/shared/config/foods/photos'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const jpegSource = (data: string): string => `data:image/jpeg;base64,${data}`
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function sizeWithin({ width, height }: UiSize, side: number): UiSize {
+  const scale = Math.min(1, side / Math.max(width, height))
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function shrink(picture: CanvasImageSource, size: UiSize): string {
+  if (!size.width || !size.height) throw new Error('nothing to draw')
+  const { width, height } = sizeWithin(size, PHOTO.side)
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('no canvas')
+  context.fillStyle = '#fff'
+  context.fillRect(0, 0, width, height)
+  context.drawImage(picture, 0, 0, width, height)
+  for (const quality of [0.8, 0.6, 0.4, 0.2]) {
+    const data = canvas.toDataURL('image/jpeg', quality).slice(jpegSource('').length)
+    if (data && data.length <= PHOTO.letters) return data
+  }
+  throw new Error('too large')
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export async function shrinkFile(file: Blob): Promise<string> {
+  const address = URL.createObjectURL(file)
+  try {
+    const picture = await load(address)
+    return shrink(picture, { width: picture.naturalWidth, height: picture.naturalHeight })
+  } finally {
+    URL.revokeObjectURL(address)
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function load(address: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const picture = new Image()
+    picture.onload = () => resolve(picture)
+    picture.onerror = () => reject(new Error('not a picture'))
+    picture.src = address
+  })
+}

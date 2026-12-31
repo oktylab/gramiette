@@ -2,13 +2,27 @@ import ts from 'typescript'
 import { ticked } from './docs/text'
 import { list, parse, read } from './tree'
 
-export const guide = 'docs/guides/rules.md'
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const guide = 'docs/guides/code.md'
 
 export const rules = ['Explained: every number of the energy model and of the ways has a row in its guide']
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  {
+    'docs/guides/energy.md': '',
+    'docs/guides/ways.md': '',
+    'src/shared/config/energy/burn.ts': 'export const MOST = 3\n',
+  },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 const EXPLAINED: Record<string, string> = {
-  'src/config/energy/*.ts': 'docs/guides/energy.md',
-  'src/config/{activity,height,smooth}.ts': 'docs/guides/ways.md',
+  'src/shared/config/energy/*.ts': 'docs/guides/energy.md',
+  'src/shared/config/activity/*.ts': 'docs/guides/ways.md',
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -33,6 +47,7 @@ function numbersOf(source: ts.SourceFile): { whole: string; name: string }[] {
     declarationList.declarations.flatMap(({ name, initializer }) => {
       const whole = name.getText()
       const value = initializer && plain(initializer)
+      if (whole.startsWith('NO_')) return []
       if (!value || !ts.isObjectLiteralExpression(value)) return [{ whole, name: whole }]
       return value.properties.map((one) => ({ whole, name: `${whole}.${one.name?.getText() ?? ''}` }))
     }),

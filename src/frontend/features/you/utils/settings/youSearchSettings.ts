@@ -1,0 +1,49 @@
+import { plainText } from '@/shared/utils/text'
+import type { MessageKey, T } from '@/shared/i18n/language/translator'
+import { YOU_PAGES, YOU_SEARCH } from '@/frontend/features/you/config/youPages'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface FoundSetting {
+  href: string
+  title: MessageKey
+  page?: MessageKey
+  words: string
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function searchSettings(query: string, t: T): FoundSetting[] {
+  const words = plainText(query).split(/\s+/).filter(Boolean)
+  const byRank: FoundSetting[][] = [[], [], []]
+  for (const setting of words.length ? searchedSettings() : []) byRank[rankOf(setting, words, t)]?.push(setting)
+  return byRank.flat().slice(0, 20)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function searchedSettings(): FoundSetting[] {
+  return YOU_SEARCH.flatMap((one) => {
+    if ('href' in one) return [one]
+    const { page, words, rows = [] } = one
+    const href = `/settings/${page}`
+    const { title } = YOU_PAGES[page]
+    const onPage = rows.map(([row, name, also = '']) => ({
+      href: `${href}#${row}`,
+      title: name,
+      page: title,
+      words: also,
+    }))
+    return [{ href, title, words }, ...onPage]
+  })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function rankOf({ title, words: also, page }: FoundSetting, words: string[], t: T): number {
+  const said = [t(title), also, page ? t(page) : ''].map(plainText)
+  return said.findIndex((_, i) => {
+    const soFar = said.slice(0, i + 1).join(' ')
+    return words.every((word) => soFar.includes(word))
+  })
+}

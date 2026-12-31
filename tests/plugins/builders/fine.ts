@@ -1,6 +1,9 @@
-import { MAP_FINE, type MapFine } from '@/config/mapFine'
+import { MAP_FINE, type MapFine } from '@/frontend/config/map/mapFine'
 
-const PLAIN = Object.fromEntries(Object.entries(MAP_FINE).map(([key, { first }]) => [key, first]))
-
-// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- it has every key of MAP_FINE
-export const fine = (over: Partial<MapFine> = {}): MapFine => Object.assign(structuredClone(PLAIN), over) as MapFine
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function fine(over: Partial<MapFine> = {}): MapFine {
+  const plain = Object.fromEntries(Object.entries(MAP_FINE).map(([key, { first }]) => [key, structuredClone(first)]))
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- it has every key of MAP_FINE
+  return { ...plain, ...over } as MapFine
+}

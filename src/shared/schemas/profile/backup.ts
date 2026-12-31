@@ -1,0 +1,14 @@
+import { endpoint } from '@/shared/core/endpoint'
+import { Done } from './fields'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const backup = {
+  get: endpoint({ method: 'GET', path: '/api/v1/backup', answer: 'file', errors: [] }),
+  restore: endpoint({
+    method: 'POST',
+    path: '/api/v1/backup/restore',
+    answer: Done,
+    errors: ['not_a_backup', 'older_version'],
+  }),
+}

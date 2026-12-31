@@ -1,6 +1,8 @@
-import type { SheetFood } from '@/components/food/item/sheetFood'
+import type { FoodSheetFood } from '@/frontend/utils/foods/foodSheetFood'
 
-export function sheetFood(over: Partial<SheetFood> = {}): SheetFood {
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function sheetFood(over: Partial<FoodSheetFood> = {}): FoodSheetFood {
   return {
     foodId: 'f1',
     name: 'Oats',

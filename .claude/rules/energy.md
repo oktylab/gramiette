@@ -1,8 +1,9 @@
 ---
 paths:
-  - "src/rules/energy/**"
-  - "src/services/energy/**"
-  - "src/config/energy/**"
+  - "src/shared/calculations/energy/**"
+  - "src/shared/config/energy/**"
+  - "src/backend/services/energy/**"
+  - "src/backend/utils/energy/**"
 ---
 
-Read `docs/guides/energy.md` with the Read tool before any work in `src/rules/energy/`, `src/services/energy/` or `src/config/energy/`, questions included.
+Read `docs/guides/energy.md` with the Read tool before any work in `src/shared/calculations/energy/`, `src/shared/config/energy/`, `src/backend/services/energy/` or `src/backend/utils/energy/`, questions included.

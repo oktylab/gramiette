@@ -1,0 +1,35 @@
+import { EventAfterPause } from '@/frontend/services/events/EventAfterPause'
+import { isNativeApp } from './phoneBridge'
+import { phoneAutoBackup } from './PhoneAutoBackup'
+import { phoneScale } from './PhoneScale'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function startPhoneJobs(): () => void {
+  if (!isNativeApp()) return () => undefined
+  const jobs = new EventAfterPause(() => void readThenBackUp(), 5000)
+  const soon = (): void => (document.visibilityState === 'visible' ? jobs.soon() : jobs.stop())
+  soon()
+  document.addEventListener('visibilitychange', soon)
+  window.addEventListener('online', soon)
+  return () => {
+    jobs.stop()
+    document.removeEventListener('visibilitychange', soon)
+    window.removeEventListener('online', soon)
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export async function forgetPhone(): Promise<void> {
+  if (!isNativeApp()) return
+  phoneScale.disable()
+  if (phoneAutoBackup.isAvailable) await phoneAutoBackup.setEvery('off').catch(() => null)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+async function readThenBackUp(): Promise<void> {
+  await phoneScale.sync()
+  await phoneAutoBackup.run()
+}

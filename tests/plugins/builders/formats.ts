@@ -1,4 +1,6 @@
-import { type Fmt, makeFormat, type Prefs } from '@/page/format/makeFormat'
+import { type FormatFmt, makeFormat, type FormatPrefs } from '@/frontend/utils/format/formatMakeFormat'
 
-export const formatOf = (over: Partial<Prefs> = {}): Fmt =>
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const formatOf = (over: Partial<FormatPrefs> = {}): FormatFmt =>
   makeFormat({ locale: 'en', energyUnit: 'kcal', unitSystem: 'metric', ...over })

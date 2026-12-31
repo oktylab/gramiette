@@ -1,0 +1,13 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const GOAL_KINDS = ['lose', 'maintain', 'gain', 'recomp'] as const
+
+export type GoalKind = (typeof GOAL_KINDS)[number]
+
+export const PACE_NAMES = ['easy', 'normal', 'fast'] as const
+
+export type Pace = (typeof PACE_NAMES)[number]
+
+export const PACE_CHOICES = [...PACE_NAMES, 'custom'] as const
+
+export type PaceChoice = (typeof PACE_CHOICES)[number]

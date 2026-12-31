@@ -68,8 +68,7 @@
 
 ## 2.0.0
 
-Portion is called **Gramiette** from now on, with a new icon and a new design. It installs over the old app, and your diary,
-your foods and the ways you recorded stay.
+**Gramiette** has its name from this version on, with a new icon and a new design.
 
 **The look**
 
@@ -121,14 +120,14 @@ Maps are downloaded once and then work without a connection.
 
 ## 1.1.0
 
-Portion records what you do, with your route on a map, and everything is logged from one plus.
+Gramiette records what you do, with your route on a map, and everything is logged from one plus.
 
 **Activity**
 
 - A new tab records walks, runs, rides and hikes with their route, the gym with its sets, push-ups and the like, rounds,
   lengths in a pool, and a treadmill. One tap starts it, and it goes on with the screen off.
 - While it goes on, a pill above the bar shows its time on every other page, and one tap brings you back to it.
-- The route lies on a map of OpenStreetMap in Portion's own ink, with houses and hills, light by day and dark by night. Two
+- The route lies on a map of OpenStreetMap in Gramiette's own ink, with houses and hills, light by day and dark by night. Two
   fingers turn and lean it, and 3D, names and colours are yours to choose. A place you saw once is there without a
   connection.
 - A dot shows where you are and which way you face. While the signal is still finding you, it is faint and nothing counts
@@ -183,7 +182,7 @@ Portion records what you do, with your route on a map, and everything is logged 
 
 **Fixed**
 
-- When something is refused, Portion says why. Often it had only said that something went wrong.
+- When something is refused, Gramiette says why. Often it had only said that something went wrong.
 - A file with a recipe that makes no portions is refused. Taking it in had left the list of recipes unable to open.
 - After the clock of the phone was set back, the diary could in very rare cases refuse to open until the next start.
 
@@ -223,7 +222,7 @@ Fewer screens, fewer settings, and every number open to a look.
 
 **Gone**
 
-- Supplements, with what was logged of them. Portion counts food and drinks.
+- Supplements, with what was logged of them. Gramiette counts food and drinks.
 - Shares per meal, ready-made ways of eating, training days and days to swap, and seven settings behind the formulas,
   which keep their usual values.
 - Reminders for logging and protein, the weekly summary, and quiet hours. What quiet hours silenced stays silent.
@@ -232,12 +231,12 @@ Your diary moves over by itself, and export files of 1.0.0 can still be read.
 
 ## 1.0.0
 
-The first version of Portion, a nutrition diary for one person on one Android phone, in English and French.
+The first version of Gramiette, a nutrition diary for one person on one Android phone, in English and French.
 
 - Log food by search, by barcode, from your own foods and recipes, or as a number.
 - Seven national food tables are on the phone. Packaged foods come from Open Food Facts.
 - Calories, protein, carbs, fat, fibre, vitamins and minerals, held against published reference values.
-- Pick a goal weight and a pace: Portion shows the calories and the date.
+- Pick a goal weight and a pace: Gramiette shows the calories and the date.
 - What you burn is learned from your own log and your own weight. A check-in proposes new calories, and you decide.
 - Every food has an icon of its kind, and one of your own can have a photo. A flag shows where a product is sold.
 - Weight, body measurements, drinks and supplements, with reminders for each day.

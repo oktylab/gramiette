@@ -1,7 +1,9 @@
-import { type DrinkKind, DRINKS } from '@/config/drinks'
+import { type FoodDrinkKind, FOOD_DRINKS } from '@/frontend/config/foods/foodDrinks'
 
-export function drinkOf(id: string): DrinkKind {
-  const drink = DRINKS.find((one) => one.id === id)
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function drinkOf(id: string): FoodDrinkKind {
+  const drink = FOOD_DRINKS.find((one) => one.id === id)
   if (!drink) throw new Error(`${id} is not in the list`)
   return drink
 }

@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="food sandwich" data-story="Pressed down and cut from corner to corner, the front half slides off towards you and bares the layers, the other half follows; then a new one is built from above, slice, ham, lettuce, tomatoes and cheese, until the lid lands and pushes it all out at the sides.">
+<style>
+.sandwich { --loop: 3.2s; --time: calc(var(--loop) * var(--food-tempo)) }
+.sandwich-low-face-crust { fill: #e38211 }
+.sandwich-low-face-crumb { fill: #f3cb8c }
+.sandwich-ham-shade { fill: #d45e51 }
+.sandwich-ham-face { fill: #ec8b7a }
+.sandwich-leaf-face { fill: #96a819 }
+.sandwich-leaf-ribbon { fill: #b7d019 }
+.sandwich-tomato-skin { fill: #dc0d2a }
+.sandwich-tomato-flesh { fill: #ff4b3e }
+.sandwich-cheese-shade { fill: #f2b83e }
+.sandwich-cheese-face { fill: #fedf64 }
+.sandwich-low-side { fill: #d46f1e }
+.sandwich-part-2 { fill: #e48216 }
+.sandwich-low-top { fill: #fadfb1 }
+.sandwich-low-knock { transform-origin: 24px 104px; animation: sandwich-low-knock-turn var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-low { animation: sandwich-low-move var(--time) cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+.sandwich-ham-edge { fill: #d45e51; animation: sandwich-ham-edge-shape var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-ham-under { animation: sandwich-ham-under-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-ham { fill: #ec8b7a; animation: sandwich-ham-edge-shape var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-ham-front { animation: sandwich-ham-front-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-ham-2 { animation: sandwich-ham-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-leaf-edge { fill: #96a819; animation: sandwich-leaf-edge-shape var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-leaf-under { animation: sandwich-leaf-under-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-leaf { fill: #b7d019; animation: sandwich-leaf-edge-shape var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-vein { fill: #d3e45c }
+.sandwich-seen { fill: #ffffff }
+.sandwich-leaf-shade { animation: sandwich-leaf-shade-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-leaf-2 { animation: sandwich-leaf-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-lid-shade { animation: sandwich-lid-shade-move var(--time) linear }
+.sandwich-cell { fill: #ff8d78 }
+.sandwich-tomato-turn { transform-origin: 66px 50.5px; animation: sandwich-tomato-turn-turn var(--time) linear }
+.sandwich-tomato { animation: sandwich-tomato-move var(--time) linear }
+.sandwich-tomato-turn-2 { transform-origin: 107px 48.2px; animation: sandwich-tomato-turn-turn-2 var(--time) linear }
+.sandwich-tomato-2 { animation: sandwich-tomato-move-2 var(--time) linear }
+.sandwich-tomato-turn-3 { transform-origin: 29.2px 65px; animation: sandwich-tomato-turn-turn-3 var(--time) linear }
+.sandwich-tomato-3 { animation: sandwich-tomato-move-3 var(--time) linear }
+.sandwich-tomato-turn-4 { transform-origin: 82px 75px; animation: sandwich-tomato-turn-turn-4 var(--time) linear }
+.sandwich-tomato-4 { animation: sandwich-tomato-move-4 var(--time) linear }
+.sandwich-tomato-turn-5 { transform-origin: 54px 74.9px; animation: sandwich-tomato-turn-turn-5 var(--time) linear }
+.sandwich-tomato-5 { animation: sandwich-tomato-move-5 var(--time) linear }
+.sandwich-tomatoes { animation: sandwich-tomatoes-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-cheese-edge { fill: #f2b83e; animation: sandwich-cheese-edge-shape var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-cheese-under { animation: sandwich-cheese-under-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-cheese { fill: #fedf64; animation: sandwich-cheese-edge-shape var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-cheese-2 { animation: sandwich-cheese-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-lid-knock { transform-origin: 78px 78px; animation: sandwich-lid-knock-turn var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-lid { animation: sandwich-lid-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-back-ham { animation: sandwich-back-ham-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-back-leaf { animation: sandwich-back-leaf-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-back-tomato { animation: sandwich-back-tomato-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-back-cheese { animation: sandwich-back-cheese-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-back-lid { animation: sandwich-back-lid-move var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-back-tip { transform-origin: 100px 90px; animation: sandwich-back-tip-turn var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-back-side { animation: sandwich-back-side-move var(--time) cubic-bezier(0.5, 0, 0.9, 0.5) }
+.sandwich-back { animation: sandwich-back-fade var(--time) linear }
+.sandwich-front-tip { transform-origin: 8px 60px; animation: sandwich-front-tip-turn var(--time) cubic-bezier(0.4, 0, 0.5, 1) }
+.sandwich-front-side { animation: sandwich-front-side-move var(--time) cubic-bezier(0.15, 0.6, 0.5, 1) }
+.sandwich-front { animation: sandwich-front-fade var(--time) linear }
+@keyframes sandwich-low-knock-turn {
+0% { rotate: 0deg; animation-timing-function: steps(1, end) }
+12.52% { rotate: -7deg; animation-timing-function: steps(1, end) }
+41.67% { rotate: -5.6deg; animation-timing-function: linear }
+44.17% { rotate: 0deg }
+45.63% { rotate: -0.91deg }
+47.08%, 100% { rotate: 0deg }
+}
+@keyframes sandwich-low-move {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px; animation-timing-function: linear }
+35.42% { translate: 0px -140px }
+42.71%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-ham-edge-shape {
+0% { d: path("M14.8 74.7c0 0 -5.1 .3 -5.1 3.8 0 3.5 1.9 6.5 6.7 8.7 4.9 2.2 15.3 5 23.5 6.9 8.3 1.9 21 9.1 28.5 9.8 7.2 .7 13 -5.6 16.4 -8.7 3.4 -3 20.1 -15.9 23.9 -19.8 3.7 -3.6 7.9 -7.6 8.7 -10 .8 -2.6 -1.4 -3.6 -4.4 -4.4 -4 -1 -8 -1.8 -12 -3.4 -7 -2.7 -13 -1.6 -21 -4.6 -8 -2.8 -19 -4.4 -24 -2.8 -6 2 -12 9.2 -20 12.6 -7 3 -14 8.7 -21.2 11.9Z"); animation-timing-function: steps(1, end) }
+41.67% { d: path("M14.8 66.3c0 0 -5.1 -1.6 -5.1 1.9 0 3.5 1.9 7.3 6.7 11.2 4.9 3.7 15.3 9.3 23.5 12.8 8.3 3 21 11 28.5 11.6 7.2 .2 13 -6.7 16.4 -10.3 3.4 -3.6 20.1 -20.5 23.9 -25.6 3.7 -4.9 7.9 -10.5 8.7 -13.2 .8 -2.9 -1.4 -3 -4.4 -2.7 -4 .4 -8 .8 -12 .4 -7 -1 -13 1.3 -21 -.4 -8 -2.1 -19 -3.4 -24 -2 -6 1.6 -12 8.1 -20 10.2 -7 1.4 -14 5.2 -21.2 6.1Z") }
+48.96% { d: path("M14.8 68.9c0 0 -5.1 -1 -5.1 2.5 0 3.5 1.9 7 6.7 10.4 4.9 3.3 15.3 8 23.5 11 8.3 2.7 21 10.4 28.5 11 7.2 .4 13 -6.3 16.4 -9.8 3.4 -3.4 20.1 -19.1 23.9 -23.8 3.7 -4.5 7.9 -9.6 8.7 -12.2 .8 -2.8 -1.4 -3.2 -4.4 -3.2 -4 -.1 -8 0 -12 -.8 -7 -1.5 -13 .4 -21 -1.7 -8 -2.3 -19 -3.7 -24 -2.2 -6 1.7 -12 8.4 -20 10.9 -7 1.9 -14 6.3 -21.2 7.9Z"); animation-timing-function: linear }
+51.04% { d: path("M14.8 75.7c0 0 -5.1 .6 -5.1 4.1 0 3.5 1.9 6.4 6.7 8.4 4.9 2 15.3 4.4 23.5 6.1 8.3 1.8 21 8.9 28.5 9.6 7.2 .8 13 -5.4 16.4 -8.5 3.4 -2.9 20.1 -15.3 23.9 -19.1 3.7 -3.4 7.9 -7.2 8.7 -9.6 .8 -2.5 -1.4 -3.7 -4.4 -4.6 -4 -1.2 -8 -2.1 -12 -3.9 -7 -2.9 -13 -1.9 -21 -5.1 -8 -2.9 -19 -4.5 -24 -2.9 -6 2.1 -12 9.4 -20 12.9 -7 3.2 -14 9.1 -21.2 12.6Z") }
+54.17%, 100% { d: path("M14.8 74.7c0 0 -5.1 .3 -5.1 3.8 0 3.5 1.9 6.5 6.7 8.7 4.9 2.2 15.3 5 23.5 6.9 8.3 1.9 21 9.1 28.5 9.8 7.2 .7 13 -5.6 16.4 -8.7 3.4 -3 20.1 -15.9 23.9 -19.8 3.7 -3.6 7.9 -7.6 8.7 -10 .8 -2.6 -1.4 -3.6 -4.4 -4.4 -4 -1 -8 -1.8 -12 -3.4 -7 -2.7 -13 -1.6 -21 -4.6 -8 -2.8 -19 -4.4 -24 -2.8 -6 2 -12 9.2 -20 12.6 -7 3 -14 8.7 -21.2 11.9Z") }
+}
+@keyframes sandwich-ham-under-move {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px 2.4px; animation-timing-function: steps(1, end) }
+48.96% { translate: 0px 2.4px }
+51.56%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-ham-front-move {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+41.67% { translate: 0px -5px }
+48.96% { translate: 0px -3px; animation-timing-function: linear }
+51.04% { translate: 0px 0.4px }
+54.17%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-ham-move {
+0% { translate: 0px 0px }
+3.13% { translate: 0px 0px }
+5.73% { translate: -0.4px 0.63px }
+8.33% { translate: 0.4px 0.57px }
+10.63% { translate: -0.28px 0.77px }
+12.5% { translate: 0px 0.8px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px; animation-timing-function: linear }
+41.67% { translate: 0px -140px; animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+48.96%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-leaf-edge-shape {
+0% { d: path("M12.7 57.6c0 0 -4.9 9.2 -6.6 8.8 -1.6 -.4 -2.4 -1.5 -3.1 -.5 -.7 .9 -.8 7.9 3.1 9 3.8 1.1 4.3 -.3 6.6 .7 2.3 1.1 5.3 2.7 5.3 2.7 0 0 -1.8 1.6 -1.5 2.1 .2 .4 3.2 1.9 4.5 3.1 1.4 1.3 1.7 2.8 7.9 3.8 6.3 1 7.8 .9 10.1 .6 2.3 -.2 3.2 -1.3 3.2 -1.3 0 0 3.3 4.4 6.6 4.6 3.3 .1 4.3 -1 5.4 -1 1.1 0 -.6 1.1 2.9 1.1 3.5 0 7.5 .4 12.1 1.6 3.3 .9 6.4 4.2 8.5 5 2.1 .7 5.3 .1 6.2 -1 .9 -1 .9 -3.4 2.6 -5.2 1.8 -1.9 6.3 -4.2 7.9 -5.8 1.5 -1.7 2.5 -6.9 2.5 -6.9 0 0 2.2 1.7 4 1.3 1.8 -.4 4 -3.6 5.6 -3.9 1.7 -.2 3.3 -.7 4.9 -2.3 1.6 -1.5 .9 -5.7 1.9 -6.4 1 -.7 4.9 1.6 6.9 1 2 -.5 4 -3.5 3.5 -5.4 -.4 -1.9 -.9 -2.2 -.9 -3.3 0 -1.1 1.2 -3 -.3 -4.8 -3 -3 -9.5 -2.8 -14.5 -5.4 -6 -3.2 -11.5 -2.2 -18 -4.8 -6.5 -2.6 -13 -.4 -19 -3 -7 -3 -13 .6 -19 .2 -7 -.4 -10 5.4 -17 7.4 -8 2.4 -11.5 5.8 -22.3 8Z"); animation-timing-function: steps(1, end) }
+47.92% { d: path("M12.7 43.5c0 0 -4.9 6.4 -6.6 4.9 -1.6 -1.4 -2.4 -3 -3.1 -2.5 -.7 .4 -.8 7.4 3.1 11 3.8 3.4 4.3 2.3 6.6 4.6 2.3 2.4 5.3 5.6 5.3 5.6 0 0 -1.8 .6 -1.5 1.3 .2 .5 3.2 3.5 4.5 5.3 1.4 1.9 1.7 3.6 7.9 7.1 6.3 3.2 7.8 3.6 10.1 3.9 2.3 .4 3.2 -.5 3.2 -.5 0 0 3.3 5.1 6.6 5.9 3.3 .5 4.3 -.4 5.4 -.3 1.1 .1 -.6 1 2.9 1.3 3.5 .2 7.5 .6 12.1 1.6 3.3 .6 6.4 3.5 8.5 4 2.1 .3 5.3 -.9 6.2 -2.2 .9 -1.2 .9 -3.6 2.6 -5.9 1.8 -2.4 6.3 -6 7.9 -8.2 1.5 -2.2 2.5 -7.8 2.5 -7.8 0 0 2.2 .9 4 -.3 1.8 -1.2 4 -5.4 5.6 -6.4 1.7 -1.1 3.3 -2.4 4.9 -4.8 1.6 -2.4 .9 -6.2 1.9 -7.5 1 -1.2 4.9 -1.2 6.9 -3.1 2 -1.8 4 -6.1 3.5 -7.7 -.4 -1.6 -.9 -1.6 -.9 -2.7 0 -1.1 1.2 -3.8 -.3 -4.6 -3 -1 -9.5 3 -14.5 3.1 -6 -.4 -11.5 2.8 -18 2.4 -6.5 -.9 -13 2.5 -19 .6 -7 -2.6 -13 .9 -19 -.1 -7 -1.5 -10 3.7 -17 3.7 -8 -.4 -11.5 1.5 -22.3 -1.7Z") }
+55.21% { d: path("M12.7 47.1c0 0 -4.9 7 -6.6 5.8 -1.6 -1.2 -2.4 -2.7 -3.1 -2 -.7 .5 -.8 7.5 3.1 10.5 3.8 2.9 4.3 1.7 6.6 3.7 2.3 2 5.3 4.8 5.3 4.8 0 0 -1.8 .9 -1.5 1.5 .2 .5 3.2 3.1 4.5 4.8 1.4 1.7 1.7 3.3 7.9 6.3 6.3 2.6 7.8 2.8 10.1 3 2.3 .2 3.2 -.7 3.2 -.7 0 0 3.3 4.9 6.6 5.6 3.3 .4 4.3 -.6 5.4 -.5 1.1 .1 -.6 1 2.9 1.3 3.5 .1 7.5 .5 12.1 1.5 3.3 .7 6.4 3.7 8.5 4.3 2.1 .4 5.3 -.7 6.2 -1.9 .9 -1.2 .9 -3.6 2.6 -5.7 1.8 -2.3 6.3 -5.6 7.9 -7.6 1.5 -2.1 2.5 -7.6 2.5 -7.6 0 0 2.2 1.1 4 .1 1.8 -1 4 -4.9 5.6 -5.8 1.7 -.8 3.3 -1.9 4.9 -4.2 1.6 -2.1 .9 -6 1.9 -7.1 1 -1.2 4.9 -.6 6.9 -2.1 2 -1.5 4 -5.5 3.5 -7.2 -.4 -1.7 -.9 -1.7 -.9 -2.8 0 -1.1 1.2 -3.6 -.3 -4.7 -3 -1.5 -9.5 1.6 -14.5 1 -6 -1.1 -11.5 1.5 -18 .6 -6.5 -1.4 -13 1.8 -19 -.3 -7 -2.7 -13 .8 -19 0 -7 -1.3 -10 4.1 -17 4.6 -8 .3 -11.5 2.6 -22.3 .8Z"); animation-timing-function: linear }
+57.71% { d: path("M12.7 61.1c0 0 -4.9 9.9 -6.6 9.8 -1.6 -.1 -2.4 -1.1 -3.1 0 -.7 1 -.8 8 3.1 8.5 3.8 .5 4.3 -1 6.6 -.3 2.3 .8 5.3 2 5.3 2 0 0 -1.8 1.8 -1.5 2.3 .2 .4 3.2 1.5 4.5 2.6 1.4 1.1 1.7 2.6 7.9 2.9 6.3 .5 7.8 .3 10.1 -.2 2.3 -.3 3.2 -1.5 3.2 -1.5 0 0 3.3 4.2 6.6 4.3 3.3 0 4.3 -1.2 5.4 -1.2 1.1 0 -.6 1.1 2.9 1 3.5 0 7.5 .4 12.1 1.7 3.3 .9 6.4 4.3 8.5 5.2 2.1 .8 5.3 .4 6.2 -.7 .9 -.9 .9 -3.3 2.6 -5 1.8 -1.8 6.3 -3.8 7.9 -5.2 1.5 -1.6 2.5 -6.7 2.5 -6.7 0 0 2.2 1.9 4 1.7 1.8 -.2 4 -3.2 5.6 -3.3 1.7 0 3.3 -.3 4.9 -1.6 1.6 -1.3 .9 -5.6 1.9 -6.2 1 -.5 4.9 2.3 6.9 2 2 -.1 4 -2.8 3.5 -4.8 -.4 -1.9 -.9 -2.3 -.9 -3.4 0 -1.1 1.2 -2.8 -.3 -4.9 -3 -3.5 -9.5 -4.2 -14.5 -7.5 -6 -3.9 -11.5 -3.4 -18 -6.6 -6.5 -3 -13 -1.1 -19 -3.9 -7 -3.1 -13 .5 -19 .3 -7 -.1 -10 5.8 -17 8.3 -8 3.1 -11.5 6.9 -22.3 10.4Z") }
+74.48% { d: path("M12.7 57.6c0 0 -4.9 9.2 -6.6 8.8 -1.6 -.4 -2.4 -1.5 -3.1 -.5 -.7 .9 -.8 7.9 3.1 9 3.8 1.1 4.3 -.3 6.6 .7 2.3 1.1 5.3 2.7 5.3 2.7 0 0 -1.8 1.6 -1.5 2.1 .2 .4 3.2 1.9 4.5 3.1 1.4 1.3 1.7 2.8 7.9 3.8 6.3 1 7.8 .9 10.1 .6 2.3 -.2 3.2 -1.3 3.2 -1.3 0 0 3.3 4.4 6.6 4.6 3.3 .1 4.3 -1 5.4 -1 1.1 0 -.6 1.1 2.9 1.1 3.5 0 7.5 .4 12.1 1.6 3.3 .9 6.4 4.2 8.5 5 2.1 .7 5.3 .1 6.2 -1 .9 -1 .9 -3.4 2.6 -5.2 1.8 -1.9 6.3 -4.2 7.9 -5.8 1.5 -1.7 2.5 -6.9 2.5 -6.9 0 0 2.2 1.7 4 1.3 1.8 -.4 4 -3.6 5.6 -3.9 1.7 -.2 3.3 -.7 4.9 -2.3 1.6 -1.5 .9 -5.7 1.9 -6.4 1 -.7 4.9 1.6 6.9 1 2 -.5 4 -3.5 3.5 -5.4 -.4 -1.9 -.9 -2.2 -.9 -3.3 0 -1.1 1.2 -3 -.3 -4.8 -3 -3 -9.5 -2.8 -14.5 -5.4 -6 -3.2 -11.5 -2.2 -18 -4.8 -6.5 -2.6 -13 -.4 -19 -3 -7 -3 -13 .6 -19 .2 -7 -.4 -10 5.4 -17 7.4 -8 2.4 -11.5 5.8 -22.3 8Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+77.4% { d: path("M12.7 51.3c0 0 -4.9 7.9 -6.6 7 -1.6 -.9 -2.4 -2.2 -3.1 -1.4 -.7 .7 -.8 7.7 3.1 9.9 3.8 2.2 4.3 .9 6.6 2.5 2.3 1.6 5.3 3.9 5.3 3.9 0 0 -1.8 1.2 -1.5 1.8 .2 .4 3.2 2.6 4.5 4.1 1.4 1.6 1.7 3.1 7.9 5.3 6.3 2 7.8 2.1 10.1 2.1 2.3 0 3.2 -1 3.2 -1 0 0 3.3 4.7 6.6 5.2 3.3 .3 4.3 -.7 5.4 -.7 1.1 .1 -.6 1.1 2.9 1.2 3.5 .1 7.5 .5 12.1 1.6 3.3 .8 6.4 3.9 8.5 4.6 2.1 .5 5.3 -.4 6.2 -1.6 .9 -1.1 .9 -3.5 2.6 -5.5 1.8 -2.1 6.3 -5 7.9 -6.9 1.5 -1.9 2.5 -7.3 2.5 -7.3 0 0 2.2 1.3 4 .6 1.8 -.7 4 -4.4 5.6 -5 1.7 -.6 3.3 -1.5 4.9 -3.5 1.6 -1.8 .9 -5.9 1.9 -6.8 1 -1 4.9 .3 6.9 -.9 2 -1.1 4 -4.7 3.5 -6.4 -.4 -1.8 -.9 -1.9 -.9 -3 0 -1.1 1.2 -3.4 -.3 -4.8 -3 -2.1 -9.5 -.1 -14.5 -1.6 -6 -1.9 -11.5 .1 -18 -1.5 -6.5 -1.9 -13 .9 -19 -1.4 -7 -2.8 -13 .7 -19 .1 -7 -.9 -10 4.6 -17 5.7 -8 1.2 -11.5 3.9 -22.3 3.7Z") }
+80.73% { d: path("M12.7 60c0 0 -4.9 9.7 -6.6 9.5 -1.6 -.3 -2.4 -1.3 -3.1 -.2 -.7 1 -.8 8 3.1 8.7 3.8 .7 4.3 -.8 6.6 0 2.3 .9 5.3 2.2 5.3 2.2 0 0 -1.8 1.8 -1.5 2.2 .2 .4 3.2 1.7 4.5 2.8 1.4 1.2 1.7 2.6 7.9 3.2 6.3 .6 7.8 .5 10.1 0 2.3 -.3 3.2 -1.4 3.2 -1.4 0 0 3.3 4.3 6.6 4.4 3.3 0 4.3 -1.1 5.4 -1.1 1.1 0 -.6 1.1 2.9 1 3.5 0 7.5 .4 12.1 1.6 3.3 1 6.4 4.3 8.5 5.2 2.1 .8 5.3 .3 6.2 -.8 .9 -1 .9 -3.4 2.6 -5.1 1.8 -1.8 6.3 -3.9 7.9 -5.4 1.5 -1.6 2.5 -6.7 2.5 -6.7 0 0 2.2 1.8 4 1.6 1.8 -.3 4 -3.3 5.6 -3.5 1.7 -.1 3.3 -.4 4.9 -1.9 1.6 -1.3 .9 -5.6 1.9 -6.2 1 -.6 4.9 2.1 6.9 1.7 2 -.3 4 -3.1 3.5 -5 -.4 -2 -.9 -2.3 -.9 -3.4 0 -1.1 1.2 -2.9 -.3 -4.9 -3 -3.3 -9.5 -3.7 -14.5 -6.8 -6 -3.7 -11.5 -3 -18 -6 -6.5 -2.9 -13 -.9 -19 -3.6 -7 -3.1 -13 .5 -19 .2 -7 -.2 -10 5.7 -17 8 -8 2.9 -11.5 6.6 -22.3 9.7Z") }
+84.38%, 100% { d: path("M12.7 57.6c0 0 -4.9 9.2 -6.6 8.8 -1.6 -.4 -2.4 -1.5 -3.1 -.5 -.7 .9 -.8 7.9 3.1 9 3.8 1.1 4.3 -.3 6.6 .7 2.3 1.1 5.3 2.7 5.3 2.7 0 0 -1.8 1.6 -1.5 2.1 .2 .4 3.2 1.9 4.5 3.1 1.4 1.3 1.7 2.8 7.9 3.8 6.3 1 7.8 .9 10.1 .6 2.3 -.2 3.2 -1.3 3.2 -1.3 0 0 3.3 4.4 6.6 4.6 3.3 .1 4.3 -1 5.4 -1 1.1 0 -.6 1.1 2.9 1.1 3.5 0 7.5 .4 12.1 1.6 3.3 .9 6.4 4.2 8.5 5 2.1 .7 5.3 .1 6.2 -1 .9 -1 .9 -3.4 2.6 -5.2 1.8 -1.9 6.3 -4.2 7.9 -5.8 1.5 -1.7 2.5 -6.9 2.5 -6.9 0 0 2.2 1.7 4 1.3 1.8 -.4 4 -3.6 5.6 -3.9 1.7 -.2 3.3 -.7 4.9 -2.3 1.6 -1.5 .9 -5.7 1.9 -6.4 1 -.7 4.9 1.6 6.9 1 2 -.5 4 -3.5 3.5 -5.4 -.4 -1.9 -.9 -2.2 -.9 -3.3 0 -1.1 1.2 -3 -.3 -4.8 -3 -3 -9.5 -2.8 -14.5 -5.4 -6 -3.2 -11.5 -2.2 -18 -4.8 -6.5 -2.6 -13 -.4 -19 -3 -7 -3 -13 .6 -19 .2 -7 -.4 -10 5.4 -17 7.4 -8 2.4 -11.5 5.8 -22.3 8Z") }
+}
+@keyframes sandwich-leaf-under-move {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px 2.4px; animation-timing-function: steps(1, end) }
+73.96% { translate: 0px 2.4px }
+76.56%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-leaf-shade-move {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -70px; animation-timing-function: steps(1, end) }
+65.1% { translate: 0px -70px }
+68.23%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-leaf-move {
+0% { translate: 0px 0px }
+3.13% { translate: 0px 0px }
+5.73% { translate: -0.7px 1.39px }
+8.33% { translate: 0.7px 1.31px }
+10.63% { translate: -0.49px 1.71px }
+12.5% { translate: 0px 1.8px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px; animation-timing-function: linear }
+47.92% { translate: 0px -140px; animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+55.21% { translate: 0px -2.8px }
+62.5% { translate: 0px -2.8px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+64.58% { translate: 0px -1.6px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+67.19% { translate: 0px -2.6px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+68.75% { translate: 0px -1.2px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+74.48% { translate: 0px -2px; animation-timing-function: linear }
+75.94% { translate: 0px 2px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+80.73%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-lid-shade-move {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -90px; animation-timing-function: steps(1, end) }
+70.31% { translate: 0px -90px }
+74.48%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-tomato-turn-turn {
+0% { rotate: 0deg; animation-timing-function: steps(1, end) }
+12.52% { rotate: 14deg }
+55.21% { rotate: 14deg }
+60.42%, 100% { rotate: 0deg }
+}
+@keyframes sandwich-tomato-move {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px }
+54.17% { translate: 0px -140px; animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+60.42% { translate: 0px 0.8px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+62.92% { translate: 0px 0px }
+74.48% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+76.35% { translate: 0px -1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+80.73%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-tomato-turn-turn-2 {
+0% { rotate: 0deg; animation-timing-function: steps(1, end) }
+12.52% { rotate: -18deg }
+56.88% { rotate: -18deg }
+62.08%, 100% { rotate: 0deg }
+}
+@keyframes sandwich-tomato-move-2 {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px }
+55.83% { translate: 0px -140px; animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+62.08% { translate: 0px 0.8px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+64.58% { translate: 0px 0px }
+74.48% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+76.35% { translate: 4px 0.6px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+81.46%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-tomato-turn-turn-3 {
+0% { rotate: 0deg; animation-timing-function: steps(1, end) }
+12.52% { rotate: 11deg }
+55.83% { rotate: 11deg }
+61.04%, 100% { rotate: 0deg }
+}
+@keyframes sandwich-tomato-move-3 {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px }
+54.79% { translate: 0px -140px; animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+61.04% { translate: 0px 0.8px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+63.54% { translate: 0px 0px }
+74.48% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+76.35% { translate: -3.6px 1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+82.19%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-tomato-turn-turn-4 {
+0% { rotate: 0deg; animation-timing-function: steps(1, end) }
+12.52% { rotate: -12deg }
+58.12% { rotate: -12deg }
+63.33%, 100% { rotate: 0deg }
+}
+@keyframes sandwich-tomato-move-4 {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px }
+57.08% { translate: 0px -140px; animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+63.33% { translate: 0px 0.8px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+65.83% { translate: 0px 0px }
+74.48% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+76.35% { translate: 2.4px 1.6px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+82.92%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-tomato-turn-turn-5 {
+0% { rotate: 0deg; animation-timing-function: steps(1, end) }
+12.52% { rotate: 16deg }
+59.17% { rotate: 16deg }
+64.38%, 100% { rotate: 0deg }
+}
+@keyframes sandwich-tomato-move-5 {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px }
+58.12% { translate: 0px -140px; animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+64.38% { translate: 0px 0.8px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66.88% { translate: 0px 0px }
+74.48% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+76.35% { translate: -1.4px 2.4px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+83.65%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-tomatoes-move {
+0% { translate: 0px 0px }
+3.13% { translate: 0px 0px }
+5.73% { translate: -1px 2px }
+8.33% { translate: 1px 1.9px }
+10.63% { translate: -0.7px 2.47px }
+12.5% { translate: 0px 2.6px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -3.4px }
+67.71% { translate: 0px -3.4px; animation-timing-function: linear }
+69.17% { translate: 0px -1.6px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+74.48% { translate: 0px -2.8px; animation-timing-function: linear }
+76.04% { translate: 0px 2px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+80.73%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-cheese-edge-shape {
+0% { d: path("M22 67.1c0 0 7.9 10.4 11 10.7 3.1 .3 14 -2.2 18.6 -2.8 3.4 -.4 6.9 1.8 9.6 3.9 0 0 9.6 7.8 14 7.5 3.4 -.3 7.7 -6.3 13.4 -9.3 5.6 -3 14.1 -5.3 15.5 -6.4 2.9 -2.1 6.9 -13.9 8.9 -16.7 1.9 -2.8 6.7 -9.1 6.8 -10.1 .1 -1.5 -2.2 -3 -5.8 -3.9 -16 -3.8 -36 -8.4 -52 -11.2 -2.4 -.4 -4.4 0 -6.4 1.6 -11.6 9.8 -23.6 21.6 -34 33.8 -.8 1 -.5 1.8 .4 2.9Z"); animation-timing-function: steps(1, end) }
+60.42% { d: path("M22 62c0 0 7.9 12.2 11 13.1 3.1 .8 14 -.3 18.6 -.5 3.4 -.2 6.9 2.1 9.6 4.3 0 0 9.6 7.6 14 7 3.4 -.5 7.7 -7 13.4 -10.8 5.6 -4 14.1 -8.1 15.5 -9.6 2.9 -2.8 6.9 -15.7 8.9 -19.1 1.9 -3.4 6.7 -11.3 6.8 -12.4 .1 -1.5 -2.2 -2.2 -5.8 -1.9 -16 .4 -36 -1.2 -52 -3.3 -2.4 -.4 -4.4 -.1 -6.4 1.4 -11.6 8.9 -23.6 18.9 -34 28.8 -.8 .8 -.5 1.6 .4 3Z") }
+67.71% { d: path("M22 63.4c0 0 7.9 11.7 11 12.4 3.1 .7 14 -.8 18.6 -1.1 3.4 -.2 6.9 2.1 9.6 4.2 0 0 9.6 7.7 14 7.2 3.4 -.5 7.7 -6.9 13.4 -10.5 5.6 -3.7 14.1 -7.3 15.5 -8.7 2.9 -2.6 6.9 -15.2 8.9 -18.5 1.9 -3.2 6.7 -10.6 6.8 -11.7 .1 -1.5 -2.2 -2.4 -5.8 -2.5 -16 -.7 -36 -3.1 -52 -5.4 -2.4 -.4 -4.4 -.1 -6.4 1.5 -11.6 9.1 -23.6 19.6 -34 30.1 -.8 .8 -.5 1.7 .4 3Z"); animation-timing-function: linear }
+70.21% { d: path("M22 68.2c0 0 7.9 10 11 10.2 3.1 .2 14 -2.6 18.6 -3.3 3.4 -.5 6.9 1.7 9.6 3.8 0 0 9.6 7.8 14 7.6 3.4 -.2 7.7 -6.1 13.4 -9 5.6 -2.8 14.1 -4.6 15.5 -5.7 2.9 -1.9 6.9 -13.5 8.9 -16.1 1.9 -2.7 6.7 -8.7 6.8 -9.6 .1 -1.5 -2.2 -3.2 -5.8 -4.4 -16 -4.7 -36 -9.9 -52 -12.9 -2.4 -.4 -4.4 0 -6.4 1.6 -11.6 10 -23.6 22.2 -34 34.9 -.8 1.1 -.5 1.9 .4 2.9Z") }
+74.48% { d: path("M22 67.1c0 0 7.9 10.4 11 10.7 3.1 .3 14 -2.2 18.6 -2.8 3.4 -.4 6.9 1.8 9.6 3.9 0 0 9.6 7.8 14 7.5 3.4 -.3 7.7 -6.3 13.4 -9.3 5.6 -3 14.1 -5.3 15.5 -6.4 2.9 -2.1 6.9 -13.9 8.9 -16.7 1.9 -2.8 6.7 -9.1 6.8 -10.1 .1 -1.5 -2.2 -3 -5.8 -3.9 -16 -3.8 -36 -8.4 -52 -11.2 -2.4 -.4 -4.4 0 -6.4 1.6 -11.6 9.8 -23.6 21.6 -34 33.8 -.8 1 -.5 1.8 .4 2.9Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+76.56% { d: path("M22 68.5c0 0 7.9 9.9 11 10.1 3.1 .1 14 -2.8 18.6 -3.5 3.4 -.4 6.9 1.7 9.6 3.8 0 0 9.6 7.9 14 7.6 3.4 -.2 7.7 -6.1 13.4 -8.9 5.6 -2.7 14.1 -4.5 15.5 -5.5 2.9 -1.9 6.9 -13.4 8.9 -16 1.9 -2.7 6.7 -8.5 6.8 -9.5 .1 -1.5 -2.2 -3.2 -5.8 -4.4 -16 -5 -36 -10.4 -52 -13.4 -2.4 -.4 -4.4 0 -6.4 1.6 -11.6 10.1 -23.6 22.4 -34 35.2 -.8 1.1 -.5 1.9 .4 2.9Z") }
+80.73%, 100% { d: path("M22 67.1c0 0 7.9 10.4 11 10.7 3.1 .3 14 -2.2 18.6 -2.8 3.4 -.4 6.9 1.8 9.6 3.9 0 0 9.6 7.8 14 7.5 3.4 -.3 7.7 -6.3 13.4 -9.3 5.6 -3 14.1 -5.3 15.5 -6.4 2.9 -2.1 6.9 -13.9 8.9 -16.7 1.9 -2.8 6.7 -9.1 6.8 -10.1 .1 -1.5 -2.2 -3 -5.8 -3.9 -16 -3.8 -36 -8.4 -52 -11.2 -2.4 -.4 -4.4 0 -6.4 1.6 -11.6 9.8 -23.6 21.6 -34 33.8 -.8 1 -.5 1.8 .4 2.9Z") }
+}
+@keyframes sandwich-cheese-under-move {
+0% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px 2px; animation-timing-function: steps(1, end) }
+73.96% { translate: 0px 2px }
+76.56%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-cheese-move {
+0% { translate: 0px 0px }
+3.13% { translate: 0px 0px }
+5.73% { translate: -1.4px 2.63px }
+8.33% { translate: 1.4px 2.47px }
+10.63% { translate: -0.98px 3.24px }
+12.5% { translate: 0px 3.4px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px; animation-timing-function: linear }
+60.42% { translate: 0px -140px; animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+67.71% { translate: 0px -3.6px }
+69.79% { translate: 0px -4.4px }
+74.48% { translate: 0px -3.6px; animation-timing-function: linear }
+75.94% { translate: 0px 3.4px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+79.27% { translate: 0px -1px }
+82.4%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-lid-knock-turn {
+0% { rotate: 0deg; animation-timing-function: steps(1, end) }
+12.52% { rotate: 8deg; animation-timing-function: steps(1, end) }
+73.44% { rotate: 6.4deg; animation-timing-function: linear }
+75.94% { rotate: 0deg }
+77.4% { rotate: 1.04deg }
+78.85%, 100% { rotate: 0deg }
+}
+@keyframes sandwich-lid-move {
+0% { translate: 0px 0px }
+3.13% { translate: 0px 0px }
+5.73% { translate: -1.9px 3.42px }
+8.33% { translate: 1.9px 3.18px }
+10.63% { translate: -1.33px 4.21px }
+12.5% { translate: 0px 4.4px; animation-timing-function: steps(1, end) }
+12.52% { translate: 0px -140px; animation-timing-function: linear }
+67.19% { translate: 0px -140px; animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.55) }
+74.48% { translate: 0px 0px; animation-timing-function: linear }
+75.94% { translate: 0px 4px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+79.27% { translate: 0px -1.4px }
+82.4%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-back-ham-move {
+0% { translate: 0px 0.8px; animation-timing-function: steps(1, end) }
+12.5% { translate: 0px 0.8px }
+19.79% { translate: 0px -0.44px }
+25% { translate: 0px 0.16px }
+29.17% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+98.96%, 100% { translate: 0px 0.8px }
+}
+@keyframes sandwich-back-leaf-move {
+0% { translate: 0px 1.8px; animation-timing-function: steps(1, end) }
+12.5% { translate: 0px 1.8px }
+20.83% { translate: 0px -0.99px }
+26.04% { translate: 0px 0.36px }
+30.21% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+98.96%, 100% { translate: 0px 1.8px }
+}
+@keyframes sandwich-back-tomato-move {
+0% { translate: 0px 2.6px; animation-timing-function: steps(1, end) }
+12.5% { translate: 0px 2.6px }
+19.79% { translate: 0px -1.43px }
+25% { translate: 0px 0.52px }
+29.17% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+98.96%, 100% { translate: 0px 2.6px }
+}
+@keyframes sandwich-back-cheese-move {
+0% { translate: 0px 3.4px; animation-timing-function: steps(1, end) }
+12.5% { translate: 0px 3.4px }
+19.27% { translate: 0px -1.87px }
+24.48% { translate: 0px 0.68px }
+28.65% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+98.96%, 100% { translate: 0px 3.4px }
+}
+@keyframes sandwich-back-lid-move {
+0% { translate: 0px 4.4px; animation-timing-function: steps(1, end) }
+12.5% { translate: 0px 4.4px }
+18.75% { translate: 0px -2.42px }
+23.96% { translate: 0px 0.88px }
+28.13% { translate: 0px 0px; animation-timing-function: steps(1, end) }
+98.96%, 100% { translate: 0px 4.4px }
+}
+@keyframes sandwich-back-tip-turn {
+0% { rotate: 0deg }
+29.17% { rotate: 0deg }
+32.29% { rotate: 1.4deg; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5) }
+39.06% { rotate: -9deg; animation-timing-function: steps(1, end) }
+98.96%, 100% { rotate: 0deg }
+}
+@keyframes sandwich-back-side-move {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+32.29% { translate: 0px 0px }
+39.06% { translate: 22px 130px; animation-timing-function: steps(1, end) }
+98.96%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-back-fade {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+12.5% { opacity: 1; animation-timing-function: steps(1, end) }
+39.06%, 100% { opacity: 0 }
+}
+@keyframes sandwich-front-tip-turn {
+0% { rotate: 0deg }
+12.5% { rotate: 0deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+14.58% { rotate: 3deg }
+17.71% { rotate: 1.6deg; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5) }
+23.96% { rotate: 7deg; animation-timing-function: steps(1, end) }
+98.96%, 100% { rotate: 0deg }
+}
+@keyframes sandwich-front-side-move {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+12.5% { translate: 0px 0px }
+15.63% { translate: 3px 7px; animation-timing-function: linear }
+17.71% { translate: 4px 10px; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5) }
+23.96% { translate: 24px 118px; animation-timing-function: steps(1, end) }
+98.96%, 100% { translate: 0px 0px }
+}
+@keyframes sandwich-front-fade {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+12.5% { opacity: 1; animation-timing-function: steps(1, end) }
+23.96%, 100% { opacity: 0 }
+}
+</style>
+<defs><mask id="sandwich-leaf-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="sandwich-seen" d="M12 60c16 -4.7 32 -9.3 48 -14 12.7 0 25.3 0 38 0 8 3.3 16 6.7 24 10 -3 4 -6 8 -9 12 -6 5.3 -12 10.7 -18 16 -4.7 3.7 -9.3 7.3 -14 11 -7 -1.7 -14 -3.3 -21 -5 -8 -1.3 -16 -2.7 -24 -4 -6 -3 -12 -6 -18 -9Z"/></mask><mask id="sandwich-face-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="sandwich-seen" d="M107 40c8.6 0 15.5 3.7 15.5 8.2 0 4.5 -6.9 8.2 -15.5 8.2 -8.6 0 -15.5 -3.7 -15.5 -8.2 0 -4.5 6.9 -8.2 15.5 -8.2Z"/></mask><mask id="sandwich-face-window-2" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="sandwich-seen" d="M29.2 57.1c8.4 0 15.2 3.5 15.2 7.9 0 4.4 -6.8 7.9 -15.2 7.9 -8.4 0 -15.2 -3.5 -15.2 -7.9 0 -4.4 6.8 -7.9 15.2 -7.9Z"/></mask><mask id="sandwich-face-window-3" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="sandwich-seen" d="M82 67c8.1 0 14.6 3.6 14.6 8 0 4.4 -6.5 8 -14.6 8 -8.1 0 -14.6 -3.6 -14.6 -8 0 -4.4 6.5 -8 14.6 -8Z"/></mask><mask id="sandwich-face-window-4" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="sandwich-seen" d="M54 66.2c9.3 0 16.9 3.9 16.9 8.7 0 4.8 -7.6 8.7 -16.9 8.7 -9.3 0 -16.9 -3.9 -16.9 -8.7 0 -4.8 7.6 -8.7 16.9 -8.7Z"/></mask></defs>
+<g class="sandwich-back"><g class="sandwich-back-side"><g class="sandwich-back-tip"><path class="sandwich-low-face-crust" d="M9.2 85.5c37.3 -6.8 74.5 -13.7 111.8 -20.5 .3 3.3 .2 9.1 -.5 11.6 -.4 1.4 -.9 1.8 -2.1 2 -34.4 6.3 -68.8 12.6 -103.2 18.9 -4 .7 -6.4 -3.9 -6 -12Z"/><path class="sandwich-low-face-crumb" d="M13 84.8c35.1 -6.4 70.3 -12.9 105.4 -19.3 .3 3.3 .2 9.1 -.4 13.2 -33.8 6.2 -67.6 12.3 -101.4 18.5 -2.6 -1.1 -4 -4.3 -3.6 -12.4Z"/><g class="sandwich-back-ham"><path class="sandwich-ham-shade" d="M14 77.1c8.1 -2.5 29 -6.3 46 -9.4 17 -3.1 46.2 -8.5 56 -9.3 9.8 -.7 3 3 3 4.5 0 1.5 6.8 2.1 -3 4.5 -9.8 2.5 -39.2 7.2 -56 10.3 -16.8 3 -36.9 7.4 -45 8.2 -8.1 .8 -3.2 -1.9 -3.4 -3.4 -.2 -1.5 -5.7 -3 2.4 -5.4Z"/><path class="sandwich-ham-face" d="M10 78.8c2.2 -1.8 8.3 -4 14 -5.4 5.7 -1.3 13 -1.5 20 -2.8 7 -1.3 14.3 -3.8 22 -5.2 7.7 -1.4 17 -2 24 -3.2 7 -1.2 12.9 -3.8 18 -4.3 5.1 -.5 10.6 .3 12.6 1.3 2 1 1.7 3.4 -.4 4.9 -2.1 1.5 -6.5 2.8 -12.2 4 -5.7 1.2 -14.3 1.6 -22 3 -7.7 1.5 -16.3 4.2 -24 5.6 -7.7 1.4 -15.3 1.4 -22 2.6 -6.7 1.2 -13.2 3.9 -18 4.7 -4.8 .8 -9 .9 -11 0 -2 -.8 -3.2 -3.4 -1 -5.2Z"/><path class="sandwich-ham-shade" d="M17 81.3c0 -.2 9.2 -2.8 15 -3.9 5.8 -1.1 13 -1.2 20 -2.5 7 -1.3 14.7 -4 22 -5.4 7.3 -1.3 15.5 -1.4 22 -2.6 6.5 -1.2 16.8 -4.5 17 -4.3 .2 .2 -9.5 3.9 -16 5.3 -6.5 1.4 -15.5 1.7 -23 3.1 -7.5 1.4 -15 4 -22 5.3 -7 1.3 -14.2 1.8 -20 2.6 -5.8 .8 -15 2.7 -15 2.4Z"/></g><g class="sandwich-back-leaf"><path class="sandwich-leaf-face" d="M13 64.3c3.2 -2 9.2 -2.6 17 -4.1 7.8 -1.6 20 -3.7 30 -5.5 10 -1.9 20.7 -4 30 -5.5 9.3 -1.5 21.1 -3.9 26 -3.8 4.9 .1 3.4 2.4 3.6 4.4 .2 2 -1 6 -2.6 7.5 -1.6 1.4 -4.3 .3 -7 1.2 -2.7 1 -5.8 3.7 -9 4.5 -3.2 .8 -6.5 -.5 -10 .2 -3.5 .8 -7.2 3.5 -11 4.2 -3.8 .8 -8.2 -.4 -12 .2 -3.8 .6 -7.2 2.6 -11 3.2 -3.8 .7 -8 -.3 -12 .6 -4 .9 -8 4.2 -12 4.8 -4 .6 -8.8 -1.4 -12 -1.2 -3.2 .2 -5.3 3.2 -7 2.7 -1.7 -.6 -2.8 -3.8 -3 -6.1 -.2 -2.2 -1.2 -5.4 2 -7.3Z"/><path class="sandwich-leaf-ribbon" d="M2.8 67.5c.4 -1 1.1 -2 2 -2.1 .9 -.2 1.4 .5 3.6 1.3 2.2 .8 5.8 2.5 9.6 3.2 3.8 .8 8.7 2.3 13 1.5 4.3 -.8 8.7 -5.3 13 -6.2 4.3 -.9 8.8 1.7 13 1 4.2 -.7 8 -4.7 12 -5.4 4 -.6 8.2 2.3 12 1.6 3.8 -.7 7.5 -5 11 -5.8 3.5 -.7 6.8 2.1 10 1.4 3.2 -.7 6.2 -4.3 9 -5.6 2.8 -1.4 5.8 -2.4 8 -2.7 2.2 -.3 4.4 .2 5 1.1 .6 .9 -.1 3.3 -1.4 4.4 -1.3 1.1 -4.1 2.2 -6.2 2.2 -2.1 0 -3.8 -2.7 -6.4 -2.1 -2.6 .7 -5.8 5.2 -9 5.9 -3.2 .7 -6.5 -2.5 -10 -1.8 -3.5 .8 -7.2 5.5 -11 6.2 -3.8 .8 -8.2 -2.4 -12 -1.8 -3.8 .6 -7.2 4.6 -11 5.2 -3.8 .7 -8 -2.3 -12 -1.4 -4 .9 -8 5.9 -12 6.8 -4 .9 -8.5 -1.7 -12 -1.4 -3.5 .3 -6.4 3.2 -9 3.4 -2.6 .3 -5 -.9 -6.6 -1.8 -1.6 -.8 -2.6 -1.8 -3 -3 -.4 -1.2 0 -3 .4 -4.1Z"/></g><g class="sandwich-back-tomato"><path class="sandwich-tomato-skin" d="M14.6 68c0 -4.1 .5 -4.3 3.2 -5 7.7 -1.4 15.3 -2.8 23 -4.2 3.3 -.4 4.2 -.1 4.2 2.7 0 3.9 -.9 4.7 -4.2 5.3 -7.7 1.4 -15.3 2.8 -23 4.2 -2.7 .5 -3.2 .2 -3.2 -3Z"/>,<path class="sandwich-tomato-flesh" d="M16.5 67.2c0 -2.5 .9 -3.1 4.2 -3.9 6.4 -1.2 12.8 -2.4 19.2 -3.6 2.7 -.3 3.2 -.2 3.2 2 0 2.8 -.5 3.2 -3.2 3.7 -6.4 1.2 -12.8 2.4 -19.2 3.6 -3.3 .6 -4.2 .1 -4.2 -1.8Z"/><path class="sandwich-tomato-skin" d="M50 61.1c0 -2.5 .7 -2.9 3.7 -3.7 5.7 -1 11.3 -2.1 17 -3.1 3 -.3 3.7 -.1 3.7 3.5 0 2.5 -.7 3.2 -3.7 3.7 -5.7 1 -11.3 2.1 -17 3.1 -3 .6 -3.7 .2 -3.7 -3.5Z"/>,<path class="sandwich-tomato-flesh" d="M51.9 60.6c0 -1.7 .5 -1.9 3.2 -2.6 4.4 -.8 8.8 -1.6 13.2 -2.4 3.3 -.4 4.2 -.1 4.2 2 0 1.4 -.9 2.3 -4.2 2.9 -4.4 .8 -8.8 1.6 -13.2 2.4 -2.7 .5 -3.2 .2 -3.2 -2.3Z"/><path class="sandwich-tomato-skin" d="M78 56.6c0 -3.8 .9 -4.4 4.2 -5.2 6.1 -1.1 12.1 -2.2 18.2 -3.3 2.7 -.3 3.2 -.2 3.2 2.8 0 4.1 -.5 4.5 -3.2 5 -6.1 1.1 -12.1 2.2 -18.2 3.3 -3.3 .6 -4.2 .1 -4.2 -2.6Z"/>,<path class="sandwich-tomato-flesh" d="M79.9 55.7c0 -2.5 .7 -3 3.7 -3.7 4.8 -.9 9.6 -1.8 14.4 -2.7 3 -.3 3.7 -.1 3.7 1.8 0 2.5 -.7 3.2 -3.7 3.7 -4.8 .9 -9.6 1.8 -14.4 2.7 -3 .5 -3.7 .1 -3.7 -1.8Z"/><path class="sandwich-tomato-skin" d="M107.4 49.8c0 -2.4 .5 -2.7 3.2 -3.4 2.2 -.4 4.4 -.8 6.6 -1.2 3.3 -.4 4.2 -.1 4.2 3.1 0 2.1 -.9 2.9 -4.2 3.5 -2.2 .4 -4.4 .8 -6.6 1.2 -2.7 .5 -3.2 .3 -3.2 -3.2Z"/>,<path class="sandwich-tomato-flesh" d="M109.3 49.3c0 -1.2 .9 -1.8 4.2 -2.6 .9 -.2 1.9 -.3 2.8 -.5 2.7 -.3 3.2 -.2 3.2 1.9 0 1.4 -.5 1.9 -3.2 2.4 -.9 .2 -1.9 .3 -2.8 .5 -3.3 .6 -4.2 .1 -4.2 -1.7Z"/></g><g class="sandwich-back-cheese"><path class="sandwich-cheese-shade" d="M14 59.1c7.7 -2.3 28.9 -5.3 46 -8.4 17.1 -3.1 46.9 -9.4 56.4 -10.3 9.5 -1 1.3 3.3 .6 4.5 -.7 1.2 -3.2 1.7 -5 2.7 -1.8 1 -4 3 -6 3.3 -2 .3 -2.3 -1.7 -6 -1.5 -3.7 .1 -12.2 1.4 -16 2.5 -3.8 1.1 -5 3.6 -7 4.1 -2 .4 -1.5 -1.5 -5 -1.3 -3.5 .2 -12 1.2 -16 2.5 -4 1.3 -5.7 4.6 -8 5.1 -2.3 .4 -2.7 -2.3 -6 -2.3 -3.3 -.1 -10 1.2 -14 2.1 -4 1 -7.7 3.3 -10 3.6 -2.3 .4 -3.3 -.5 -4 -1.6 -.7 -1.1 -7.7 -2.8 0 -5Z"/><path class="sandwich-cheese-face" d="M14 59.1c7.7 -2.1 29 -5.3 46 -8.4 17 -3.1 46.8 -9.1 56.2 -10.3 9.4 -1.2 .9 2.2 .2 3.2 -.7 .9 -2.7 1.5 -4.4 2.5 -1.7 .9 -4 2.9 -6 3.2 -2 .3 -2.3 -1.5 -6 -1.3 -3.7 .2 -12.2 1.4 -16 2.5 -3.8 1.1 -5 3.5 -7 4 -2 .4 -1.5 -1.4 -5 -1.2 -3.5 .2 -12 1.3 -16 2.5 -4 1.2 -5.7 4.4 -8 4.9 -2.3 .4 -2.7 -2.1 -6 -2.1 -3.3 0 -10 1.2 -14 2.1 -4 1 -7.7 3.2 -10 3.5 -2.3 .4 -3.3 -.5 -4 -1.3 -.7 -.9 -7.7 -1.8 0 -3.8Z"/></g><g class="sandwich-back-lid"><path class="sandwich-low-face-crust" d="M6.2 50.2c38.4 -7 76.7 -14 115.1 -21 .3 3.2 .2 8.6 -.5 11.2 -.4 1.3 -.9 1.7 -2.1 2 -35.5 6.5 -71 12.9 -106.5 19.4 -4 .7 -6.4 -3.8 -6 -11.6Z"/><path class="sandwich-low-face-crumb" d="M10 49.5c36.2 -6.6 72.5 -13.2 108.7 -19.8 .3 3.2 .2 8.6 -.4 12.7 -34.9 6.4 -69.8 12.7 -104.7 19.1 -2.6 -1.1 -4 -4.2 -3.6 -12Z"/><path class="sandwich-low-side" d="M121.1 29.5c-.3 -1.9 -1.5 -2.3 -1.5 -2.3 -1.6 1.2 -3.3 2.3 -4.9 3.5Z"/><path class="sandwich-low-face-crust" d="M6.2 50.5c.1 -2.6 .6 -5 1.7 -6.2 1.3 -1.4 18.1 -15.4 21.7 -18.3 3.6 -2.8 19.6 -14.6 22.1 -15.1 2.5 -.4 23.8 3.7 31 5.4 7.2 1.6 28 7.1 31.6 8.4 3.6 1.4 5.8 2.3 5.9 3.3 .1 .5 -.2 1.1 -.7 1.8 0 0 -13.9 2.6 -13.9 2.6 -7.1 .3 -15.1 .9 -17 3Z"/><path class="sandwich-low-top" d="M52.1 13.3c-2.7 .5 -18.5 12.9 -22.9 16.4 -4.5 3.6 -15.9 12.9 -17.9 14.7 -1.1 .9 -2.2 3.3 -1.4 5.9 0 0 108.6 -19.8 108.6 -19.8 -.5 -3.5 -27.2 -9.3 -38.5 -11.9 -10.3 -2.4 -25.4 -5.7 -27.9 -5.3Z"/></g></g></g></g><g class="sandwich-front"><g class="sandwich-front-side"><g class="sandwich-front-tip"><path class="sandwich-low-side" d="M120.8 78.8c-1 2.1 -14.6 13.8 -23.1 21.1 -8.5 7.4 -18.2 13.8 -18.2 13.8 -2.5 -.1 -5 -.3 -7.5 -.4 .4 -15 .7 -30 1 -45 0 0 34.4 -6.3 34.4 -6.3 4 1.4 8.1 2.7 12.2 4 0 0 1.3 1 1.5 3.2 .1 2.2 .6 7.8 -.3 9.6Z"/><path class="sandwich-part-2" d="M12.2 81.7c-.9 .2 -2.5 .3 -3.1 3.6 -.6 3.2 0 9.7 2.3 12.1 5.1 5 11.9 6.5 17.2 7.1 4.7 .5 7.4 0 8.7 .7 2.3 1.4 2.3 4 8.2 7.5 4.5 2.6 12.3 5 17.7 5 9.1 0 16.3 -4 16.3 -4 -.1 -4.1 -.1 -8.3 -.2 -12.5 -1.7 -9.5 -3.5 -19 -5.2 -28.6 -20.7 3.1 -41.3 6.1 -61.9 9.1Z"/><path class="sandwich-low-top" d="M18.2 92.5c9.9 3.7 22.1 2.3 22.1 2.3 0 0 2.8 6.2 12.7 9.4 9.8 3.2 21.8 1.6 29.6 -3.8 7.8 -5.4 21.1 -17.9 25.7 -21.7 4.5 -3.8 10.8 -9.6 11 -11 0 -.5 -3 -3.2 -6.9 -6.6 0 0 -84.9 15.5 -84.9 15.5 -8.9 4.1 -15.2 7.1 -15.7 7.4 -1.3 .8 .2 6.1 6.4 8.5Z"/><g class="sandwich-back-ham"><path class="sandwich-ham-face" d="M14.8 74.7c0 0 -5.1 .3 -5.1 3.8 0 3.5 1.9 6.5 6.7 8.7 4.9 2.2 15.3 5 23.5 6.9 8.3 1.9 21 9.1 28.5 9.8 7.2 .7 13 -5.6 16.4 -8.7 3.4 -3 20.1 -15.9 23.9 -19.8 3.8 -3.8 11.9 -12.4 11.9 -12.4 -8.2 -3 -16.3 -5.9 -24.5 -8.9 0 0 -68.3 12.5 -68.3 12.5 -4.4 2.7 -8.7 5.4 -13 8.1Z"/><path class="sandwich-ham-shade" d="M19 80c0 0 -2 -.1 -3.3 -.3 -1.3 -.3 -3.6 -1.2 -3.3 -.2 .3 1 2.4 3.1 6.6 5 4.5 2.1 10.4 2.5 10.3 2.3 0 0 3 2.3 6.3 3.4 4 1.3 8.3 2.5 11.5 2.8 3 .2 3.6 -.4 2.5 -1.5 -1.1 -1.1 -4.1 -2.9 -4.1 -2.9 -5.2 -3.1 -10.4 -6.2 -15.6 -9.3 -3.6 .2 -7.3 .5 -10.9 .7Z"/><path class="sandwich-ham-shade" d="M53.5 93.6c-.1 1.1 4.7 3.6 8.2 5.1 3.5 1.5 9.7 3.4 9.3 -1 -.2 -3 -4 -3.3 -8.3 -3.8 -4.5 -.4 -9.1 -1.1 -9.2 -.3Z"/></g><g class="sandwich-back-leaf"><path class="sandwich-leaf-ribbon" d="M12.7 57.6c0 0 -4.9 9.2 -6.6 8.8 -1.6 -.4 -2.4 -1.5 -3.1 -.5 -.7 .9 -.8 7.9 3.1 9 3.8 1.1 4.3 -.3 6.6 .7 2.3 1.1 5.3 2.7 5.3 2.7 0 0 -1.8 1.6 -1.5 2.1 .2 .4 3.2 1.9 4.5 3.1 1.4 1.3 1.7 2.8 7.9 3.8 6.3 1 7.8 .9 10.1 .6 2.3 -.2 3.2 -1.3 3.2 -1.3 0 0 3.3 4.4 6.6 4.6 3.3 .1 4.3 -1 5.4 -1 1.1 0 -.6 1.1 2.9 1.1 3.5 0 7.5 .4 12.1 1.6 3.3 .9 6.4 4.2 8.5 5 2.1 .7 5.3 .1 6.2 -1 .9 -1 .9 -3.4 2.6 -5.2 1.8 -1.9 6.3 -4.2 7.9 -5.8 1.5 -1.7 2.5 -6.9 2.5 -6.9 0 0 2.2 1.7 4 1.3 1.8 -.4 4 -3.6 5.6 -3.9 1.7 -.2 3.3 -.7 4.9 -2.3 1.6 -1.5 .9 -5.7 1.9 -6.4 1 -.7 4.9 1.6 6.9 1 2 -.5 4 -3.5 3.5 -5.4 -.4 -1.9 -.9 -2.2 -.9 -3.3 0 -1.1 1.2 -3 -.3 -4.8 -1.5 -1.8 -26.7 -11.9 -26.7 -11.9 -27.7 4.8 -55.4 9.5 -83.1 14.3Z"/><path class="sandwich-leaf-face" d="M21 72.9c0 0 -1.2 2.6 -.7 3.2 .5 .5 7.3 6.1 8.9 6.3 1.7 .2 13.6 -.3 13.6 -.3 -1.7 -3.1 -3.4 -6.2 -5.1 -9.2 -5.6 0 -11.1 0 -16.7 0Z"/><path class="sandwich-leaf-face" d="M64.3 74.5c0 0 -5.3 11.5 -4.6 12.5 .6 1 5.8 1.2 10.2 2.4 4.4 1.2 5.7 1.9 7.2 1.8 1.4 -.1 7.5 -3.5 7.6 -4.6 .1 -1.1 -4.7 -6.7 -4.7 -6.7 -5.2 -1.8 -10.5 -3.6 -15.7 -5.4Z"/><path class="sandwich-leaf-face" d="M94.7 71c-.6 1.6 -1.2 3.2 -1.8 4.8 0 0 8.6 .5 12.4 -1.3 3.9 -1.8 6.7 -8.5 7.9 -10.5 1.6 -2.8 4 -5.2 3.8 -6.2 -.2 -1 -6.1 -4.9 -6.1 -4.9 -5.4 6 -10.8 12.1 -16.2 18.1Z"/></g><g class="sandwich-back-tomato"><path class="sandwich-tomato-skin" d="M95.5 72c0 0 -9.3 2.4 -9.5 3 -.2 .5 -8.7 9.8 -8.7 9.8 0 0 6.3 3 13.3 -.9 7 -4 4.9 -11.9 4.9 -11.9Z"/><path class="sandwich-tomato-skin" d="M118.2 44.6c0 0 5.1 1.4 4.2 7.7 -.9 7.3 -13.3 6.9 -13.3 6.9 0 0 -3.3 -8.8 -2.8 -9.2 .6 -.5 11.9 -5.4 11.9 -5.4Z"/><path class="sandwich-tomato-skin" d="M44.8 72.8c-2.5 1.2 -5 2.5 -7.5 3.8 0 0 1.2 7.8 13.6 10 12.5 2.1 19.4 -8.7 19.4 -8.7 -8.5 -1.7 -17 -3.4 -25.5 -5.1Z"/><path class="sandwich-tomato-skin" d="M22.4 64.8c-2.7 .1 -5.4 .2 -8.2 .3 0 0 -.3 5.3 4 8.4 5.3 3.8 13.1 2 13.1 2 -3 -3.6 -5.9 -7.2 -8.9 -10.7Z"/></g><g class="sandwich-back-cheese"><path class="sandwich-cheese-face" d="M37.6 63.1c-5.2 1.3 -10.4 2.6 -15.6 4 0 0 7.9 10.5 11 10.7 3.1 .3 18.6 -2.9 18.6 -2.9 -4.7 -3.9 -9.3 -7.9 -14 -11.8Z"/><path class="sandwich-cheese-face" d="M61.2 78.9c0 0 9.6 7.8 14 7.5 3.4 -.3 7.7 -6.3 13.4 -9.3 5.6 -3 14.1 -5.3 15.5 -6.4 2.9 -2.1 6.9 -13.9 8.9 -16.7 1.9 -2.8 6.7 -9.1 6.8 -10.1 .1 -1 -.9 -4.3 -.9 -4.3 -12.1 9.7 -24.3 19.4 -36.5 29 -7.1 3.5 -14.2 6.9 -21.2 10.3Z"/></g><g class="sandwich-back-lid"><path class="sandwich-low-side" d="M69 77.5c.4 -.1 9.4 .9 9.4 .9 0 0 7.2 -5.6 18.2 -14.7 11 -9.1 21.3 -19 23.6 -23 .7 -1.1 1 -8.1 1 -9.9 0 -.5 0 -.9 -.1 -1.3 0 0 -6.4 1.2 -6.4 1.2 -14.9 10.6 -29.8 21.4 -44.7 32 -.4 4.9 -.7 9.8 -1 14.8Z"/><path class="sandwich-low-face-crust" d="M78.5 64.7c0 .9 .6 13.1 -.1 13.7 -1.7 1.4 -16.2 5.4 -28.6 -.2 -11.8 -5.4 -13.9 -10.2 -13.9 -10.2 0 0 -15 1.7 -23.9 -3.3 -5.7 -3.2 -6 -9.5 -5.9 -12.7 0 -.5 0 -1 .1 -1.5 0 0 113.3 -20.7 113.3 -20.7 -.4 .6 -1 1.3 -1.6 1.8 -.6 .5 -6.1 .5 -12.3 .8 0 0 -17 3 -17 3 -.2 .3 -.4 .6 -.4 .9 -.7 5.1 -9.7 28.4 -9.7 28.4Z"/><path class="sandwich-low-top" d="M9.7 49.5c.4 2.3 2.2 4.8 7 6.7 9.6 3.6 22.9 1.9 22.9 1.9 0 0 4.7 9.3 16.1 10.5 11.4 1.2 19.2 .8 24.2 -3.2 4.9 -4 21.5 -18.1 25.3 -21.6 3.8 -3.4 13.5 -12.1 13.3 -13.3 0 -.3 -.2 -.5 -.5 -.8Z"/></g></g></g></g><g class="sandwich-low"><g class="sandwich-low-knock"><path class="sandwich-low-face-crust" d="M9.1 86c0 -3.4 .7 -5 1.9 -6.2 7 -6.6 15.8 -14 19.6 -17.1 3.6 -2.7 19.6 -14.4 22.1 -14.9 2.5 -.4 23.8 3.7 31 5.4 7.2 1.6 27.7 7 31.6 8.5 3.3 1.3 4.6 2.5 5.3 5.5 -2.2 2.9 -4.4 5.9 -6.6 8.8 -18 6.7 -36 13.3 -54 20 -14.7 -1.3 -29.3 -2.7 -44 -4Z"/><path class="sandwich-low-side" d="M120.8 78.8c-1 2.1 -14.6 13.8 -23.1 21.1 -8.5 7.4 -18.2 13.8 -18.2 13.8 -2.5 -.1 -5 -.3 -7.5 -.4 .6 -11.3 1 -22.3 1.3 -33.3 15.7 -4.6 30.7 -9.2 46.3 -14 0 0 1.3 1 1.5 3.2 .1 2.2 .6 7.8 -.3 9.6Z"/><path class="sandwich-part-2" d="M12.2 81.7c-.9 .2 -2.5 .3 -3.1 3.6 -.6 3.2 0 9.7 2.3 12.1 5.1 5 11.9 6.5 17.2 7.1 4.7 .5 7.4 0 8.7 .7 2.3 1.4 2.3 4 8.2 7.5 4.5 2.6 12.3 5 17.7 5 9.1 0 16.3 -4 16.3 -4 -.1 -4.1 -.1 -8.3 -.2 -12.5 -1.7 -9.5 -3.5 -19 -5.2 -28.6 -20.7 3.1 -41.3 6.1 -61.9 9.1Z"/><path class="sandwich-low-top" d="M18.2 92.5c9.9 3.7 22.1 2.3 22.1 2.3 0 0 2.8 6.2 12.7 9.4 9.8 3.2 21.8 1.6 29.6 -3.8 7.8 -5.4 21.1 -17.9 25.7 -21.7 4.5 -3.8 10.8 -9.6 11 -11 -.7 -3.8 -27 -9.8 -38.3 -12.4 -10.3 -2.4 -25.4 -5.7 -27.9 -5.2 -2.7 .5 -18.5 12.9 -22.9 16.4 -4.5 3.6 -12.8 10.5 -16.6 13.7 -1 .8 -1.4 3.4 -1.8 3.8 -1.3 .8 .2 6.1 6.4 8.5Z"/></g></g><g class="sandwich-ham-2"><g class="sandwich-ham-under"><path class="sandwich-ham-edge" d="M14.8 74.7c0 0 -5.1 .3 -5.1 3.8 0 3.5 1.9 6.5 6.7 8.7 4.9 2.2 15.3 5 23.5 6.9 8.3 1.9 21 9.1 28.5 9.8 7.2 .7 13 -5.6 16.4 -8.7 3.4 -3 20.1 -15.9 23.9 -19.8 3.7 -3.6 7.9 -7.6 8.7 -10 .8 -2.6 -1.4 -3.6 -4.4 -4.4 -4 -1 -8 -1.8 -12 -3.4 -7 -2.7 -13 -1.6 -21 -4.6 -8 -2.8 -19 -4.4 -24 -2.8 -6 2 -12 9.2 -20 12.6 -7 3 -14 8.7 -21.2 11.9Z"/></g><path class="sandwich-ham" d="M14.8 74.7c0 0 -5.1 .3 -5.1 3.8 0 3.5 1.9 6.5 6.7 8.7 4.9 2.2 15.3 5 23.5 6.9 8.3 1.9 21 9.1 28.5 9.8 7.2 .7 13 -5.6 16.4 -8.7 3.4 -3 20.1 -15.9 23.9 -19.8 3.7 -3.6 7.9 -7.6 8.7 -10 .8 -2.6 -1.4 -3.6 -4.4 -4.4 -4 -1 -8 -1.8 -12 -3.4 -7 -2.7 -13 -1.6 -21 -4.6 -8 -2.8 -19 -4.4 -24 -2.8 -6 2 -12 9.2 -20 12.6 -7 3 -14 8.7 -21.2 11.9Z"/><path class="sandwich-ham-shade" d="M38 69c8 -4 20 -8.5 25 -7.6 4 .8 -3 4.6 -11 7.2 -7 2.4 -18 2.8 -14 .4ZM78 72.4c6 -5 17 -10.4 20.4 -9 3 1.4 -5.4 8.2 -11.4 11.6 -6 3 -12.6 .6 -9 -2.6Z"/><g class="sandwich-ham-front"><path class="sandwich-ham-shade" d="M12.2 79.3c.1 1.2 2.4 3.2 6.6 5.2 4.5 2.1 10.4 2.5 10.3 2.3 0 0 2.9 2.3 6.3 3.4 4 1.3 8.2 2.5 11.5 2.8 3 .2 3.6 -.4 2.5 -1.5 -1.1 -1.1 -4.1 -2.9 -4.1 -2.9 -5.3 -1.8 -11.3 -2.8 -15.7 -5.6 -4.2 -2.6 -7.6 -3.3 -10.6 -3 -3 .2 -7 -1.6 -6.8 -.7Z"/></g><path class="sandwich-ham-shade" d="M53.5 93.6c-.1 1.1 4.7 3.6 8.2 5.1 3.5 1.5 9.7 3.4 9.3 -1 -.2 -3 -4 -3.3 -8.3 -3.8 -4.5 -.4 -9.1 -1.1 -9.2 -.3Z"/></g><g class="sandwich-leaf-2"><g class="sandwich-leaf-under"><path class="sandwich-leaf-edge" d="M12.7 57.6c0 0 -4.9 9.2 -6.6 8.8 -1.6 -.4 -2.4 -1.5 -3.1 -.5 -.7 .9 -.8 7.9 3.1 9 3.8 1.1 4.3 -.3 6.6 .7 2.3 1.1 5.3 2.7 5.3 2.7 0 0 -1.8 1.6 -1.5 2.1 .2 .4 3.2 1.9 4.5 3.1 1.4 1.3 1.7 2.8 7.9 3.8 6.3 1 7.8 .9 10.1 .6 2.3 -.2 3.2 -1.3 3.2 -1.3 0 0 3.3 4.4 6.6 4.6 3.3 .1 4.3 -1 5.4 -1 1.1 0 -.6 1.1 2.9 1.1 3.5 0 7.5 .4 12.1 1.6 3.3 .9 6.4 4.2 8.5 5 2.1 .7 5.3 .1 6.2 -1 .9 -1 .9 -3.4 2.6 -5.2 1.8 -1.9 6.3 -4.2 7.9 -5.8 1.5 -1.7 2.5 -6.9 2.5 -6.9 0 0 2.2 1.7 4 1.3 1.8 -.4 4 -3.6 5.6 -3.9 1.7 -.2 3.3 -.7 4.9 -2.3 1.6 -1.5 .9 -5.7 1.9 -6.4 1 -.7 4.9 1.6 6.9 1 2 -.5 4 -3.5 3.5 -5.4 -.4 -1.9 -.9 -2.2 -.9 -3.3 0 -1.1 1.2 -3 -.3 -4.8 -3 -3 -9.5 -2.8 -14.5 -5.4 -6 -3.2 -11.5 -2.2 -18 -4.8 -6.5 -2.6 -13 -.4 -19 -3 -7 -3 -13 .6 -19 .2 -7 -.4 -10 5.4 -17 7.4 -8 2.4 -11.5 5.8 -22.3 8Z"/></g><path class="sandwich-leaf" d="M12.7 57.6c0 0 -4.9 9.2 -6.6 8.8 -1.6 -.4 -2.4 -1.5 -3.1 -.5 -.7 .9 -.8 7.9 3.1 9 3.8 1.1 4.3 -.3 6.6 .7 2.3 1.1 5.3 2.7 5.3 2.7 0 0 -1.8 1.6 -1.5 2.1 .2 .4 3.2 1.9 4.5 3.1 1.4 1.3 1.7 2.8 7.9 3.8 6.3 1 7.8 .9 10.1 .6 2.3 -.2 3.2 -1.3 3.2 -1.3 0 0 3.3 4.4 6.6 4.6 3.3 .1 4.3 -1 5.4 -1 1.1 0 -.6 1.1 2.9 1.1 3.5 0 7.5 .4 12.1 1.6 3.3 .9 6.4 4.2 8.5 5 2.1 .7 5.3 .1 6.2 -1 .9 -1 .9 -3.4 2.6 -5.2 1.8 -1.9 6.3 -4.2 7.9 -5.8 1.5 -1.7 2.5 -6.9 2.5 -6.9 0 0 2.2 1.7 4 1.3 1.8 -.4 4 -3.6 5.6 -3.9 1.7 -.2 3.3 -.7 4.9 -2.3 1.6 -1.5 .9 -5.7 1.9 -6.4 1 -.7 4.9 1.6 6.9 1 2 -.5 4 -3.5 3.5 -5.4 -.4 -1.9 -.9 -2.2 -.9 -3.3 0 -1.1 1.2 -3 -.3 -4.8 -3 -3 -9.5 -2.8 -14.5 -5.4 -6 -3.2 -11.5 -2.2 -18 -4.8 -6.5 -2.6 -13 -.4 -19 -3 -7 -3 -13 .6 -19 .2 -7 -.4 -10 5.4 -17 7.4 -8 2.4 -11.5 5.8 -22.3 8Z"/><path class="sandwich-vein" d="M20 61.5c20 -1.5 42 -3.9 64 -6.1 12 -1 22 -.4 30 2 -9 -.8 -18 -.8 -29 .4 -23 2.6 -45 4.6 -65 3.7ZM44 60c5 5 8 10 8 17 -2.4 -6.4 -6 -11.6 -12 -16.6ZM70 57.6c6 5.4 11 13.4 12 23.4 -3.4 -9 -8.6 -17 -15.6 -23ZM60 58.8c2 -4.8 6 -9.8 12 -12.4 -3.4 3.6 -6 7.6 -7.6 12ZM90 56c2 -4 6 -6 10 -6.2 -3 1.8 -4.6 3.6 -6 6.2Z"/><g mask="url(#sandwich-leaf-window)"><g class="sandwich-leaf-shade"><path class="sandwich-leaf-face" d="M21 72.9c0 0 -1.2 2.6 -.7 3.2 .5 .5 7.3 6.1 8.9 6.3 1.7 .2 13.6 -.3 13.6 -.3 -1.7 -3.1 -3.4 -6.2 -5.1 -9.2 -5.6 0 -11.1 0 -16.7 0Z"/><path class="sandwich-leaf-face" d="M64.3 74.5c0 0 -5.3 11.5 -4.6 12.5 .6 1 5.8 1.2 10.2 2.4 4.4 1.2 5.7 1.9 7.2 1.8 1.4 -.1 7.5 -3.5 7.6 -4.6 .1 -1.1 -4.7 -6.7 -4.7 -6.7 -5.2 -1.8 -10.5 -3.6 -15.7 -5.4Z"/><path class="sandwich-leaf-face" d="M94.7 71c-.6 1.6 -1.2 3.2 -1.8 4.8 0 0 8.6 .5 12.4 -1.3 3.9 -1.8 6.7 -8.5 7.9 -10.5 1.6 -2.8 4 -5.2 3.8 -6.2 -.2 -1 -6.1 -4.9 -6.1 -4.9 -5.4 6 -10.8 12.1 -16.2 18.1Z"/></g></g></g><g class="sandwich-tomatoes"><g class="sandwich-tomato"><g class="sandwich-tomato-turn"><path class="sandwich-tomato-skin" d="M50 50.5c0 -4.6 7.2 -8.4 16 -8.4 8.8 0 16 3.8 16 8.4 0 .9 0 1.8 0 2.7 0 4.6 -7.2 8.4 -16 8.4 -8.8 0 -16 -3.8 -16 -8.4Z"/><path class="sandwich-tomato-flesh" d="M66 42.1c8.7 0 15.8 3.8 15.8 8.4 0 4.6 -7.1 8.4 -15.8 8.4 -8.7 0 -15.8 -3.8 -15.8 -8.4 0 -4.6 7.1 -8.4 15.8 -8.4Z"/><path class="sandwich-cell" d="M68.3 52.5c1.7 -.2 6 1 7.6 1.8 1.3 1.3 -8.6 3.8 -9.7 2.4 -.2 -1.1 .6 -3.6 2.1 -4.2ZM63.8 52.1c.6 .6 -.8 3.1 -2 4.1 -2.2 .9 -7.7 -2.1 -5.9 -3.2 2 -.6 6.7 -1.2 7.9 -.9ZM63.3 49.7c-1.2 .8 -6 1.1 -8.2 1 -2.5 -.7 3.8 -6.2 6.1 -5.3 1.3 .9 3 3.3 2.1 4.3ZM67.5 48.7c-.9 -.3 -2.1 -2.8 -2 -4 1 -1.4 7.5 -.6 7.2 .9 -.9 1.1 -4.1 3 -5.2 3.1ZM70.4 50.3c.1 -.8 3.6 -2.5 5.6 -3.1 2.7 -.2 4.5 4.6 1.8 4.9 -2.2 -.1 -6.8 -1 -7.4 -1.8Z"/></g></g><g class="sandwich-tomato-2"><g class="sandwich-tomato-turn-2"><path class="sandwich-tomato-skin" d="M91.5 48.2c0 -4.4 6.9 -8 15.5 -8 8.6 0 15.5 3.6 15.5 8 0 .9 0 1.8 0 2.7 0 4.4 -6.9 8 -15.5 8 -8.6 0 -15.5 -3.6 -15.5 -8Z"/><path class="sandwich-tomato-skin" d="M118.2 44.6c0 0 5.1 1.4 4.2 7.7 -.9 7.3 -13.3 6.9 -13.3 6.9 0 0 -3.3 -8.8 -2.8 -9.2 .6 -.5 11.9 -5.4 11.9 -5.4Z"/><path class="sandwich-tomato-flesh" d="M107 40.2c8.5 0 15.3 3.6 15.3 8 0 4.4 -6.8 8 -15.3 8 -8.5 0 -15.3 -3.6 -15.3 -8 0 -4.4 6.8 -8 15.3 -8Z"/><path class="sandwich-cell" d="M104.2 49.2c.4 .8 -1.9 3 -3.4 3.8 -2.5 .6 -6.8 -4.4 -4.3 -5 2.2 -.1 6.8 .5 7.7 1.2ZM105.1 47c-1.2 .2 -5.7 -.5 -7.5 -1.1 -1.6 -1.2 4.1 -3.9 6.1 -2.9 1 1 2 3.4 1.4 4ZM109.6 46.8c-1.5 -.6 -2 -3 -1.6 -4.2 1.3 -1.2 11.3 2.1 9.6 3.3 -1.8 .6 -6.3 1.3 -8 .9ZM111.2 48.9c.7 -.4 5.4 -1 7.5 -.9 2.5 .6 .9 3.8 -1.8 3.6 -2 -.5 -5.5 -2.1 -5.7 -2.7ZM108.2 50.3c1.5 .1 4.6 1.9 5.6 2.9 .4 1.4 -8.6 2.1 -9.2 .8 .4 -1.2 2.2 -3.4 3.6 -3.7Z"/><g mask="url(#sandwich-face-window)"><g class="sandwich-lid-shade"><path class="sandwich-tomato-skin" d="M-10 -60c50 0 100 0 150 0 0 33.3 0 66.7 0 100 -20.7 18.7 -41.3 37.3 -62 56 -19.3 -4 -38.7 -8 -58 -12 -10 -4.7 -20 -9.3 -30 -14Z"/></g></g></g></g><g class="sandwich-tomato-3"><g class="sandwich-tomato-turn-3"><path class="sandwich-tomato-skin" d="M14 65c0 -4.2 6.8 -7.7 15.2 -7.7 8.4 0 15.2 3.5 15.2 7.7 0 .9 0 1.8 0 2.7 0 4.3 -6.8 7.7 -15.2 7.7 -8.4 0 -15.2 -3.4 -15.2 -7.7Z"/><path class="sandwich-tomato-skin" d="M22.4 64.8c-2.7 .1 -5.4 .2 -8.2 .3 0 0 -.3 5.3 4 8.4 5.3 3.8 13.1 2 13.1 2 -3 -3.6 -5.9 -7.2 -8.9 -10.7Z"/><path class="sandwich-tomato-flesh" d="M29.2 57.3c8.3 0 15 3.4 15 7.7 0 4.3 -6.7 7.7 -15 7.7 -8.3 0 -15 -3.4 -15 -7.7 0 -4.3 6.7 -7.7 15 -7.7Z"/><path class="sandwich-cell" d="M27.5 63.8c-1.5 .4 -6 -.2 -7.8 -.7 -1.8 -1 6.2 -4.4 7.9 -3.3 .7 1 1 3.3 -.1 4ZM31.8 63.6c-.8 -.5 -.6 -2.8 0 -3.8 1.6 -1.1 8.1 1 6.9 2.2 -1.6 .7 -5.7 1.8 -6.9 1.6ZM33.3 65.8c.7 -.9 5 -1.8 7.1 -1.9 2.6 .3 -.8 5.9 -3.3 5.4 -1.6 -.7 -4.2 -2.6 -3.8 -3.5ZM29.8 67.1c1.1 .2 3.2 2.3 3.7 3.3 -.4 1.4 -6.7 1.4 -7.1 .1 .4 -1.1 2.4 -3.2 3.4 -3.4ZM26.5 66c.3 .7 -2.2 2.7 -3.8 3.4 -2.5 .5 -6.2 -3.6 -3.8 -4.2 2.1 -.1 6.7 .2 7.6 .8Z"/><g mask="url(#sandwich-face-window-2)"><g class="sandwich-lid-shade"><path class="sandwich-tomato-skin" d="M-10 -60c50 0 100 0 150 0 0 33.3 0 66.7 0 100 -20.7 18.7 -41.3 37.3 -62 56 -19.3 -4 -38.7 -8 -58 -12 -10 -4.7 -20 -9.3 -30 -14Z"/></g></g></g></g><g class="sandwich-tomato-4"><g class="sandwich-tomato-turn-4"><path class="sandwich-tomato-skin" d="M67.4 75c0 -4.3 6.5 -7.8 14.6 -7.8 8.1 0 14.6 3.5 14.6 7.8 0 .9 0 1.8 0 2.7 0 4.3 -6.5 7.8 -14.6 7.8 -8.1 0 -14.6 -3.5 -14.6 -7.8Z"/><path class="sandwich-tomato-skin" d="M95.5 72c0 0 -9.3 2.4 -9.5 3 -.2 .5 -8.7 9.8 -8.7 9.8 0 0 6.3 3 13.3 -.9 7 -4 4.9 -11.9 4.9 -11.9Z"/><path class="sandwich-tomato-flesh" d="M82 67.2c8 0 14.4 3.5 14.4 7.8 0 4.3 -6.4 7.8 -14.4 7.8 -8 0 -14.4 -3.5 -14.4 -7.8 0 -4.3 6.4 -7.8 14.4 -7.8Z"/><path class="sandwich-cell" d="M85.7 74.4c-.4 -.9 1.6 -3 3 -3.8 2.3 -.6 6.7 4.2 4.4 4.8 -2 .1 -6.4 -.3 -7.4 -1ZM85.1 76.5c1.1 -.2 5.4 .4 7.1 1 1.7 1 -3.6 3.8 -5.5 2.9 -1.1 -1 -2.2 -3.3 -1.6 -3.9ZM80.8 76.8c1.5 .6 2.1 2.9 1.9 4 -1.1 1.2 -10.8 -1.8 -9.3 -2.9 1.7 -.7 5.8 -1.5 7.4 -1.1ZM79.2 74.8c-.7 .5 -5 1 -7 1 -2.4 -.5 -1.1 -3.6 1.4 -3.5 1.9 .4 5.3 1.9 5.6 2.5ZM81.9 73.4c-1.4 -.1 -4.5 -1.8 -5.5 -2.7 -.4 -1.4 8 -2.3 8.6 -1 -.2 1.1 -1.8 3.3 -3.1 3.7Z"/><g mask="url(#sandwich-face-window-3)"><g class="sandwich-lid-shade"><path class="sandwich-tomato-skin" d="M-10 -60c50 0 100 0 150 0 0 33.3 0 66.7 0 100 -20.7 18.7 -41.3 37.3 -62 56 -19.3 -4 -38.7 -8 -58 -12 -10 -4.7 -20 -9.3 -30 -14Z"/></g></g></g></g><g class="sandwich-tomato-5"><g class="sandwich-tomato-turn-5"><path class="sandwich-tomato-skin" d="M37.1 74.9c0 -4.7 7.6 -8.5 16.9 -8.5 9.3 0 16.9 3.8 16.9 8.5 0 .9 0 1.8 0 2.7 0 4.7 -7.6 8.5 -16.9 8.5 -9.3 0 -16.9 -3.8 -16.9 -8.5Z"/><path class="sandwich-tomato-skin" d="M44.8 72.8c-2.5 1.2 -5 2.5 -7.5 3.8 0 0 1.2 7.8 13.6 10 12.5 2.1 19.4 -8.7 19.4 -8.7 -8.5 -1.7 -17 -3.4 -25.5 -5.1Z"/><path class="sandwich-tomato-flesh" d="M54 66.4c9.2 0 16.7 3.8 16.7 8.5 0 4.7 -7.5 8.5 -16.7 8.5 -9.2 0 -16.7 -3.8 -16.7 -8.5 0 -4.7 7.5 -8.5 16.7 -8.5Z"/><path class="sandwich-cell" d="M53.6 77.1c1.7 .4 3.6 2.8 3.9 3.9 -.7 1.5 -11.9 .1 -11.1 -1.4 1.4 -1 5.3 -2.6 7.2 -2.5ZM50.6 75.2c-.4 .7 -4.7 2.2 -7 2.5 -2.9 0 -3.5 -4.3 -.6 -4.5 2.4 .2 7 1.4 7.6 2ZM53.3 73.2c-2 .2 -6.4 -1.2 -8 -2.1 -1.1 -1.3 11.1 -3.4 11.9 -2 -.2 1.2 -2 3.6 -3.9 4.1ZM57.9 73.9c-.3 -.6 2 -2.9 3.6 -3.8 2.6 -.8 6.8 2.1 4.7 3.1 -2.2 .5 -7.2 1 -8.3 .7ZM58.1 76.1c1.2 -.6 6.3 -.8 8.6 -.5 2.6 .8 -2.3 5.1 -4.9 4.4 -1.6 -.8 -4.1 -3.1 -3.7 -3.9Z"/><g mask="url(#sandwich-face-window-4)"><g class="sandwich-lid-shade"><path class="sandwich-tomato-skin" d="M-10 -60c50 0 100 0 150 0 0 33.3 0 66.7 0 100 -20.7 18.7 -41.3 37.3 -62 56 -19.3 -4 -38.7 -8 -58 -12 -10 -4.7 -20 -9.3 -30 -14Z"/></g></g></g></g></g><g class="sandwich-cheese-2"><g class="sandwich-cheese-under"><path class="sandwich-cheese-edge" d="M22 67.1c0 0 7.9 10.4 11 10.7 3.1 .3 14 -2.2 18.6 -2.8 3.4 -.4 6.9 1.8 9.6 3.9 0 0 9.6 7.8 14 7.5 3.4 -.3 7.7 -6.3 13.4 -9.3 5.6 -3 14.1 -5.3 15.5 -6.4 2.9 -2.1 6.9 -13.9 8.9 -16.7 1.9 -2.8 6.7 -9.1 6.8 -10.1 .1 -1.5 -2.2 -3 -5.8 -3.9 -16 -3.8 -36 -8.4 -52 -11.2 -2.4 -.4 -4.4 0 -6.4 1.6 -11.6 9.8 -23.6 21.6 -34 33.8 -.8 1 -.5 1.8 .4 2.9Z"/></g><path class="sandwich-cheese" d="M22 67.1c0 0 7.9 10.4 11 10.7 3.1 .3 14 -2.2 18.6 -2.8 3.4 -.4 6.9 1.8 9.6 3.9 0 0 9.6 7.8 14 7.5 3.4 -.3 7.7 -6.3 13.4 -9.3 5.6 -3 14.1 -5.3 15.5 -6.4 2.9 -2.1 6.9 -13.9 8.9 -16.7 1.9 -2.8 6.7 -9.1 6.8 -10.1 .1 -1.5 -2.2 -3 -5.8 -3.9 -16 -3.8 -36 -8.4 -52 -11.2 -2.4 -.4 -4.4 0 -6.4 1.6 -11.6 9.8 -23.6 21.6 -34 33.8 -.8 1 -.5 1.8 .4 2.9Z"/></g><g class="sandwich-lid"><g class="sandwich-lid-knock"><path class="sandwich-low-side" d="M69 77.5c.4 -.1 9.4 .9 9.4 .9 0 0 7.2 -5.6 18.2 -14.7 11 -9.1 21.3 -19 23.6 -23 .7 -1.1 1 -8.1 1 -9.9 .1 -3 -1.6 -3.6 -1.6 -3.6 -16.6 11.8 -33.1 23.7 -49.6 35.5 -.4 4.9 -.7 9.8 -1 14.8Z"/><path class="sandwich-low-face-crust" d="M78.5 64.7c0 .9 .6 13.1 -.1 13.7 -1.7 1.4 -16.2 5.4 -28.6 -.2 -11.8 -5.4 -13.9 -10.2 -13.9 -10.2 0 0 -15 1.7 -23.9 -3.3 -5.7 -3.2 -6 -9.5 -5.9 -12.7 .1 -3.2 .5 -6.3 1.8 -7.7 1.3 -1.4 18.1 -15.4 21.7 -18.3 3.6 -2.8 19.6 -14.6 22.1 -15.1 2.5 -.4 23.8 3.7 31 5.4 7.2 1.6 28 7.1 31.6 8.4 3.6 1.4 5.8 2.3 5.9 3.3 .1 1 -1 2.5 -2.3 3.6 -1.3 1.1 -29 -.3 -29.7 4.7 -.7 5.1 -9.7 28.4 -9.7 28.4Z"/><path class="sandwich-low-top" d="M52.1 13.3c-2.7 .5 -18.5 12.9 -22.9 16.4 -4.5 3.6 -15.9 12.9 -17.9 14.7 -1.9 1.7 -4.1 8.1 5.4 11.8 9.6 3.6 22.9 1.9 22.9 1.9 0 0 4.7 9.3 16.1 10.5 11.4 1.2 19.2 .8 24.2 -3.2 4.9 -4 21.5 -18.1 25.3 -21.6 3.8 -3.4 13.5 -12.1 13.3 -13.3 -.5 -3.5 -27.2 -9.3 -38.5 -11.9 -10.3 -2.4 -25.4 -5.7 -27.9 -5.3Z"/></g></g>
+</svg>

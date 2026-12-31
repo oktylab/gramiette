@@ -1,19 +1,15 @@
-import type { CheckIn } from '@/contracts/checkIns'
-import type { ReadyEnergy } from '@/contracts/energy'
-import type { Goal } from '@/contracts/goals'
-import { NO_OWN_PACE } from '@/domain/goals'
-import type { PaceNow } from '@/rules/energy/plan/goal'
+import { NO_OWN_PACE } from '@/shared/config/energy/pace'
+import type { CheckIn } from '@/shared/schemas/energy/checkIns'
+import type { ReadyEnergy } from '@/shared/schemas/energy/energy'
+import type { Goal } from '@/shared/schemas/energy/goals'
+import type { PaceNow } from '@/shared/calculations/energy/pace'
 import { TODAY } from '../clock'
 
-const ID = '00000000-0000-4000-8000-000000000001'
-
-const AT = '2026-12-01T12:00:00.000Z'
-
-const TARGETS = { energy: 1900, protein: 110, carbohydrate: 215, fat: 65 }
-
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const goalOf = (over: Partial<Goal> = {}): Goal => ({
-  id: ID,
-  userId: ID,
+  id: '00000000-0000-4000-8000-000000000001',
+  userId: '00000000-0000-4000-8000-000000000001',
   kind: 'lose',
   pctPerWeek: -0.75,
   startKg: 72,
@@ -23,10 +19,12 @@ export const goalOf = (over: Partial<Goal> = {}): Goal => ({
   ...NO_OWN_PACE,
   startedOn: '2026-12-01',
   endedOn: null,
-  createdAt: AT,
+  createdAt: '2026-12-01T12:00:00.000Z',
   ...over,
 })
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const paceOf = (over: Partial<PaceNow> = {}): PaceNow => ({
   kgPerWeek: -0.4,
   reached: false,
@@ -37,8 +35,10 @@ export const paceOf = (over: Partial<PaceNow> = {}): PaceNow => ({
   ...over,
 })
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const checkInOf = (over: Partial<CheckIn> = {}): CheckIn => ({
-  id: ID,
+  id: '00000000-0000-4000-8000-000000000001',
   date: TODAY,
   modelVersion: 2,
   expenditure: 2150,
@@ -47,20 +47,22 @@ export const checkInOf = (over: Partial<CheckIn> = {}): CheckIn => ({
   waterKg: 0,
   kgPerWeek: -0.5,
   verdict: 'onTrack',
-  previous: TARGETS,
-  proposed: TARGETS,
-  applied: TARGETS,
+  previous: targetsOf(),
+  proposed: targetsOf(),
+  applied: targetsOf(),
   basis: {},
   status: 'accepted',
   ...over,
 })
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const energyOf = (over: Partial<ReadyEnergy> = {}): ReadyEnergy => ({
   ready: true,
   today: TODAY,
   missing: [],
   goal: goalOf(),
-  current: TARGETS,
+  current: targetsOf(),
   last: null,
   phaseDays: 27,
   due: false,
@@ -110,10 +112,10 @@ export const energyOf = (over: Partial<ReadyEnergy> = {}): ReadyEnergy => ({
     trust: 0.5,
     notes: [],
   },
-  proposed: TARGETS,
-  planned: TARGETS,
+  proposed: targetsOf(),
+  planned: targetsOf(),
   ruled: {
-    targets: TARGETS,
+    targets: targetsOf(),
     reasons: {
       weightKg: 70,
       protein: { by: 'rate', perKg: 2, kg: 55, basis: 'lean', trains: false, extra: 0 },
@@ -128,4 +130,13 @@ export const energyOf = (over: Partial<ReadyEnergy> = {}): ReadyEnergy => ({
   forecast: { date: null, stop: null, days: [], asNow: null },
   points: [],
   ...over,
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const targetsOf = (): { energy: number; protein: number; carbohydrate: number; fat: number } => ({
+  energy: 1900,
+  protein: 110,
+  carbohydrate: 215,
+  fat: 65,
 })

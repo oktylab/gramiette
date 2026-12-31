@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="food yoghurt" data-story="The spoon stirs the thick yoghurt and drags the berries round with it, then pulls it up into a long peak that tears off, falls back and curls over.">
+<style>
+.food.yoghurt { overflow: visible }
+.yoghurt { --loop: 3.4s; --time: calc(var(--loop) * var(--food-tempo)) }
+.yoghurt-groove { fill: none; stroke: #cddcec; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: yoghurt-groove-shape var(--time) linear }
+.yoghurt-berry { fill: #ff2a23 }
+.yoghurt-berry-2 { fill: #dc0d27 }
+.yoghurt-berry-3 { fill: #98b715 }
+.yoghurt-berry-4 { fill: #ffebca }
+.yoghurt-tumble { transform-origin: 0px 4px; animation: yoghurt-tumble-turn var(--time) linear }
+.yoghurt-lip { fill: #ffffff }
+.yoghurt-rider { animation: yoghurt-rider-move var(--time) linear }
+.yoghurt-far { animation: yoghurt-far-fade var(--time) linear }
+.yoghurt-near { animation: yoghurt-near-fade var(--time) linear }
+.yoghurt-tumble-2 { transform-origin: 0px 4px; animation: yoghurt-tumble-turn-2 var(--time) linear }
+.yoghurt-rider-2 { animation: yoghurt-rider-move-2 var(--time) linear }
+.yoghurt-far-2 { animation: yoghurt-far-fade-2 var(--time) linear }
+.yoghurt-near-2 { animation: yoghurt-near-fade-2 var(--time) linear }
+.yoghurt-blue { fill: #3f51b5 }
+.yoghurt-blue-shade { fill: #283593 }
+.yoghurt-blue-shine { fill: none; stroke: #9fa8da; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round }
+.yoghurt-rider-3 { animation: yoghurt-rider-move-3 var(--time) linear }
+.yoghurt-far-3 { animation: yoghurt-far-fade-3 var(--time) linear }
+.yoghurt-near-3 { animation: yoghurt-near-fade-3 var(--time) linear }
+.yoghurt-rider-4 { animation: yoghurt-rider-move-4 var(--time) linear }
+.yoghurt-far-4 { animation: yoghurt-far-fade-4 var(--time) linear }
+.yoghurt-near-4 { animation: yoghurt-near-fade-4 var(--time) linear }
+.yoghurt-rider-5 { animation: yoghurt-rider-move-5 var(--time) linear }
+.yoghurt-far-5 { animation: yoghurt-far-fade-5 var(--time) linear }
+.yoghurt-near-5 { animation: yoghurt-near-fade-5 var(--time) linear }
+.yoghurt-peak-shade { fill: #cddcec; animation: yoghurt-peak-shade-shape var(--time) linear }
+.yoghurt-peak { fill: #ffffff; animation: yoghurt-peak-shape var(--time) linear }
+.yoghurt-handle { fill: #9d9c9c }
+.yoghurt-handle-2 { fill: #e0e0e0 }
+.yoghurt-handle-3 { fill: #c8c8c8 }
+.yoghurt-load-shade { fill: #cddcec }
+.yoghurt-head-shine { fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.yoghurt-line { animation: yoghurt-line-move var(--time) linear }
+.yoghurt-head { animation: yoghurt-head-fade var(--time) linear }
+.yoghurt-spoon-turn { transform-origin: 73px 60px; animation: yoghurt-spoon-turn-turn var(--time) linear }
+.yoghurt-spoon-move { animation: yoghurt-spoon-move-move var(--time) linear }
+.yoghurt-part-1 { fill: #6bb8fe }
+.yoghurt-part-3 { fill: #e0ebf6 }
+.yoghurt-part-4 { fill: #1d89fe }
+.yoghurt-sink { transform-origin: 64px 115px; animation: yoghurt-sink-size var(--time) linear }
+.yoghurt-rock { transform-origin: 64px 114px; animation: yoghurt-rock-turn var(--time) linear }
+.yoghurt-sway { animation: yoghurt-sway-move var(--time) linear }
+.yoghurt-camera { transform-origin: 64px 115px; animation: yoghurt-camera-size var(--time) linear }
+@keyframes yoghurt-groove-shape {
+0% { d: path("M81.8 51.5c-.3 .4 .2 1.7 -1.9 2.5 -2.1 .7 -6.4 1.5 -10.8 1.8 -4.5 .4 -11 .5 -16 .2 -4.9 -.3 -10.8 -1 -13.7 -1.9 -2.9 -.9 -4.7 -2.3 -3.7 -3.4 1.1 -1.1 4.9 -2.5 10 -3.3 5.2 -.8 13.7 -1.4 21 -1.4 7.4 0 16.9 .5 23.2 1.5 6.2 .9 12.2 2.6 14.1 4.2 1.8 1.5 .9 3.7 -3.1 5.2 -4.1 1.5 -17.5 3.3 -21.1 4") }
+15% { d: path("M81.8 51.5c-.3 .4 .2 1.7 -1.9 2.5 -2.1 .7 -6.4 1.5 -10.8 1.8 -4.5 .4 -11 .5 -16 .2 -4.9 -.3 -10.8 -1 -13.7 -1.9 -2.9 -.9 -4.7 -2.3 -3.7 -3.4 1.1 -1.1 4.9 -2.5 10 -3.3 5.2 -.8 13.7 -1.4 21 -1.4 7.4 0 16.9 .5 23.2 1.5 6.2 .9 12.2 2.6 14.1 4.2 1.8 1.5 .9 3.7 -3.1 5.2 -4.1 1.5 -17.5 3.3 -21.1 4") }
+21% { d: path("M79.5 53.1c-1.3 .3 -4.3 1.6 -7.9 2 -3.7 .4 -9.4 .7 -14.1 .6 -4.6 -.1 -10.5 -.6 -13.9 -1.3 -3.4 -.7 -6.3 -1.9 -6.3 -2.9 0 -1.1 2.2 -2.4 6.3 -3.3 4 -.8 11.1 -1.7 17.8 -1.9 6.7 -.2 16 0 22.4 .7 6.5 .7 13.4 2.1 16.4 3.5 2.9 1.4 3.8 3.4 1.3 5 -2.5 1.5 -8.9 3.3 -16.4 4.3 -7.5 .9 -23.7 1.2 -28.4 1.4") }
+25.5% { d: path("M69.3 54.6c-2.1 .1 -8.5 .6 -12.6 .4 -4.1 -.1 -9.2 -.6 -12 -1.3 -2.7 -.7 -5 -1.8 -4.6 -2.7 .4 -.9 2.9 -2.1 7 -2.9 4 -.7 10.8 -1.4 17.1 -1.5 6.3 -.1 14.7 .3 20.5 1 5.7 .7 11.7 2.1 13.9 3.5 2.2 1.3 2.2 3.2 -.7 4.6 -3 1.4 -9.7 3 -17.1 3.8 -7.3 .8 -18.4 1.3 -27.2 1 -8.8 -.3 -21.2 -2.2 -25.4 -2.6") }
+31% { d: path("M50.8 53.5c-1 -.3 -5.6 -1.2 -6.1 -1.9 -.6 -.8 .2 -1.8 2.7 -2.5 2.6 -.7 7.5 -1.5 12.5 -1.7 5 -.3 12.2 -.3 17.6 .2 5.4 .4 11.6 1.4 14.6 2.4 3 1.1 4.7 2.7 3.4 4 -1.3 1.3 -5.6 2.9 -11.3 3.8 -5.7 .9 -14.9 1.7 -22.8 1.7 -7.9 .1 -18 -.5 -24.5 -1.4 -6.5 -1 -12.7 -2.7 -14.5 -4.3 -1.7 -1.5 3.4 -4.4 4 -5.2") }
+36% { d: path("M49.2 50c1.3 -.3 4 -1.4 7.6 -1.8 3.6 -.3 9.2 -.6 13.9 -.4 4.7 .1 10.7 .7 14.2 1.5 3.5 .7 6.7 2 6.9 3.1 .2 1.2 -1.8 2.6 -5.6 3.6 -3.9 1 -10.8 2 -17.5 2.3 -6.7 .3 -15.9 .3 -22.5 -.3 -6.6 -.6 -13.8 -1.8 -17 -3.1 -3.2 -1.3 -4.4 -3.2 -2.2 -4.7 2.2 -1.5 8.3 -3.2 15.6 -4.1 7.3 -.9 23.5 -1.1 28.1 -1.4") }
+41% { d: path("M64.5 48.3c2.1 .1 8.9 0 12.5 .5 3.7 .4 7.8 1.2 9.4 2.1 1.6 .9 2 2.2 .2 3.1 -1.8 1 -6.1 2.1 -11.1 2.7 -5 .6 -12.7 1 -19 .8 -6.2 -.1 -13.9 -.8 -18.4 -1.7 -4.4 -.9 -8.2 -2.4 -8.4 -3.8 -.2 -1.3 2.5 -3 7.3 -4.1 4.9 -1.1 13.6 -2.2 21.8 -2.5 8.2 -.3 19.5 -.1 27.5 .7 7.9 .8 17 3.4 20.4 4") }
+47% { d: path("M78.7 49.6c.9 .4 5.2 1.5 5.6 2.3 .3 .8 -.8 2 -3.5 2.7 -2.7 .8 -7.9 1.6 -13 1.9 -5 .3 -12.3 .3 -17.5 -.1 -5.3 -.4 -11.2 -1.3 -13.9 -2.4 -2.7 -1 -4.1 -2.5 -2.4 -3.7 1.7 -1.2 6.4 -2.6 12.4 -3.4 5.9 -.8 15.3 -1.3 23.1 -1.2 7.9 .1 17.9 .8 24.1 1.9 6.2 1.1 11.9 3 13.2 4.7 1.2 1.7 -4.6 4.6 -5.5 5.5") }
+54% { d: path("M81.7 51.2c-.1 .4 1.2 1.7 -.6 2.5 -1.7 .7 -5.5 1.6 -9.8 2 -4.2 .5 -10.7 .7 -15.8 .5 -5.1 -.2 -11.4 -.8 -14.8 -1.6 -3.4 -.9 -6 -2.2 -5.7 -3.3 .4 -1.2 3.4 -2.6 8.1 -3.5 4.6 -.9 12.7 -1.7 20 -1.8 7.3 -.2 17.1 .2 23.7 1 6.7 .8 13.7 2.4 16.4 3.9 2.6 1.5 2.9 3.7 -.3 5.3 -3.1 1.6 -15.6 3.6 -18.7 4.3") }
+60% { d: path("M81.8 51.5c-.3 .4 .2 1.7 -1.9 2.5 -2.1 .7 -6.4 1.5 -10.8 1.8 -4.5 .4 -11 .5 -16 .2 -4.9 -.3 -10.8 -1 -13.7 -1.9 -2.9 -.9 -4.7 -2.3 -3.7 -3.4 1.1 -1.1 4.9 -2.5 10 -3.3 5.2 -.8 13.7 -1.4 21 -1.4 7.4 0 16.9 .5 23.2 1.5 6.2 .9 12.2 2.6 14.1 4.2 1.8 1.5 .9 3.7 -3.1 5.2 -4.1 1.5 -17.5 3.3 -21.1 4") }
+100% { d: path("M81.8 51.5c-.3 .4 .2 1.7 -1.9 2.5 -2.1 .7 -6.4 1.5 -10.8 1.8 -4.5 .4 -11 .5 -16 .2 -4.9 -.3 -10.8 -1 -13.7 -1.9 -2.9 -.9 -4.7 -2.3 -3.7 -3.4 1.1 -1.1 4.9 -2.5 10 -3.3 5.2 -.8 13.7 -1.4 21 -1.4 7.4 0 16.9 .5 23.2 1.5 6.2 .9 12.2 2.6 14.1 4.2 1.8 1.5 .9 3.7 -3.1 5.2 -4.1 1.5 -17.5 3.3 -21.1 4") }
+}
+@keyframes yoghurt-tumble-turn {
+0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+24% { rotate: 9deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+35% { rotate: -6.3deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+46% { rotate: 7.2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+60% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { rotate: 0deg }
+}
+@keyframes yoghurt-rider-move {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { translate: 0px 0px }
+21% { translate: 2.33px 3.8px }
+25.5% { translate: -11.53px 8.6px }
+31% { translate: -52.81px 9.18px }
+36% { translate: -71.1px 2px }
+41% { translate: -48.17px -4.09px }
+47% { translate: -14.15px -3.43px }
+54% { translate: -1.64px -0.7px }
+60% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes yoghurt-far-fade {
+0% { opacity: 1; animation-timing-function: steps(1, end) }
+19.5% { opacity: 0; animation-timing-function: steps(1, end) }
+35.6% { opacity: 1; animation-timing-function: steps(1, end) }
+100% { opacity: 1 }
+}
+@keyframes yoghurt-near-fade {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+19.5% { opacity: 1; animation-timing-function: steps(1, end) }
+35.6% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes yoghurt-tumble-turn-2 {
+0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+24% { rotate: -9deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+35% { rotate: 6.3deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+46% { rotate: -7.2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+60% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { rotate: 0deg }
+}
+@keyframes yoghurt-rider-move-2 {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { translate: 0px 0px }
+21% { translate: 1px -3.83px }
+25.5% { translate: 18.82px -8.07px }
+31% { translate: 59.97px -7.21px }
+36% { translate: 71.76px 0.5px }
+41% { translate: 43.88px 5.7px }
+47% { translate: 10.96px 3.87px }
+54% { translate: 1px 0.75px }
+60% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes yoghurt-far-fade-2 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+17.5% { opacity: 1; animation-timing-function: steps(1, end) }
+34.8% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes yoghurt-near-fade-2 {
+0% { opacity: 1; animation-timing-function: steps(1, end) }
+17.5% { opacity: 0; animation-timing-function: steps(1, end) }
+34.8% { opacity: 1; animation-timing-function: steps(1, end) }
+100% { opacity: 1 }
+}
+@keyframes yoghurt-rider-move-3 {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { translate: 0px 0px }
+21% { translate: -7.48px 3.53px }
+25.5% { translate: -31.49px 6.3px }
+31% { translate: -68.68px 2.67px }
+36% { translate: -66.57px -5.38px }
+41% { translate: -31.49px -8.36px }
+47% { translate: -3.67px -4.39px }
+54% { translate: 0.34px -0.77px }
+60% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes yoghurt-far-fade-3 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+33.3% { opacity: 1; animation-timing-function: steps(1, end) }
+53.6% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes yoghurt-near-fade-3 {
+0% { opacity: 1; animation-timing-function: steps(1, end) }
+33.3% { opacity: 0; animation-timing-function: steps(1, end) }
+53.6% { opacity: 1; animation-timing-function: steps(1, end) }
+100% { opacity: 1 }
+}
+@keyframes yoghurt-rider-move-4 {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { translate: 0px 0px }
+21% { translate: -9.29px -3.35px }
+25.5% { translate: -5.43px -8.84px }
+31% { translate: 31.76px -12.47px }
+36% { translate: 62.18px -7.18px }
+41% { translate: 52.32px 0.18px }
+47% { translate: 19.56px 2.12px }
+54% { translate: 2.83px 0.53px }
+60% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes yoghurt-far-fade-4 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+22.5% { opacity: 1; animation-timing-function: steps(1, end) }
+37.3% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes yoghurt-near-fade-4 {
+0% { opacity: 1; animation-timing-function: steps(1, end) }
+22.5% { opacity: 0; animation-timing-function: steps(1, end) }
+37.3% { opacity: 1; animation-timing-function: steps(1, end) }
+100% { opacity: 1 }
+}
+@keyframes yoghurt-rider-move-5 {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { translate: 0px 0px }
+21% { translate: -17.07px -1.74px }
+25.5% { translate: -29.22px -6.72px }
+31% { translate: -8.53px -13.89px }
+36% { translate: 31.48px -12.91px }
+41% { translate: 43.88px -5.7px }
+47% { translate: 22.15px -0.43px }
+54% { translate: 3.83px 0.12px }
+60% { translate: 0px 0px }
+100% { translate: 0px 0px }
+}
+@keyframes yoghurt-far-fade-5 {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+25.9% { opacity: 1; animation-timing-function: steps(1, end) }
+40.1% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes yoghurt-near-fade-5 {
+0% { opacity: 1; animation-timing-function: steps(1, end) }
+25.9% { opacity: 0; animation-timing-function: steps(1, end) }
+40.1% { opacity: 1; animation-timing-function: steps(1, end) }
+100% { opacity: 1 }
+}
+@keyframes yoghurt-peak-shade-shape {
+0% { d: path("M56 22c2.8 .2 7.1 3.4 8 5 .9 1.6 -1.7 3 -2.5 4.5 -.8 1.5 -3.2 2.1 -2.5 4.5 .8 2.4 4 6.7 7 10 3 3.3 13.3 7.5 11 10 -8.33 1.67 -16.67 3.33 -25 5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+10% { d: path("M56 22c2.8 .2 7.1 3.4 8 5 .9 1.6 -1.7 3 -2.5 4.5 -.8 1.5 -3.2 2.1 -2.5 4.5 .8 2.4 4 6.7 7 10 3 3.3 13.3 7.5 11 10 -8.33 1.67 -16.67 3.33 -25 5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+14% { d: path("M52 19c2.7 -.5 6.8 1.5 8 3 1.2 1.5 -.7 3.7 -1 6 -.3 2.3 -2 5 -1 8 1 3 3.8 6.7 7 10 3.2 3.3 14.2 7.5 12 10 -8.33 1.67 -16.67 3.33 -25 5Z"); animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+20% { d: path("M54 52.2c2.2 0 4.5 .1 6 .2 1.5 .1 2 .3 3 .4 1 .1 1.8 .2 3 .4 1.2 .2 2.2 .3 4 .8 1.8 .5 10 .8 7 2 -8.33 1.67 -16.67 3.33 -25 5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+50% { d: path("M54 52.2c2.2 0 4.5 .1 6 .2 1.5 .1 2 .3 3 .4 1 .1 1.8 .2 3 .4 1.2 .2 2.2 .3 4 .8 1.8 .5 10 .8 7 2 -8.33 1.67 -16.67 3.33 -25 5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+55% { d: path("M53 42.4c1.5 0 3 .3 4 .6 1 .3 1.2 .5 2 1 .8 .5 1.3 1 3 2 1.7 1 4.2 2.3 7 4 2.8 1.7 12.8 4.2 10 6 -9 1.67 -18 3.33 -27 5Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+61% { d: path("M46 22c2.2 -1.2 11.9 -1.2 14 0 2.1 1.2 -1.4 4.5 -1.6 7 -.2 2.5 -.9 4.8 .2 8 1.1 3.2 3.2 7.8 6.4 11 3.2 3.2 15.2 5.8 13 8 -8.67 1.67 -17.33 3.33 -26 5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+65.5% { d: path("M49.4 15c1.1 -1.8 7 -1.8 8 0 1 1.8 -1.9 7.5 -2 11 -.1 3.5 0 6.3 1.6 10 1.6 3.7 4.8 8.7 8 12 3.2 3.3 13.2 5.8 11 8 -8 1.67 -16 3.33 -24 5Z"); animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+66.5% { d: path("M52.6 23c.6 -1.2 .7 -1.2 1.2 0 .5 1.2 1 4.5 1.6 7 .6 2.5 .6 5 2.2 8 1.6 3 4.3 7 7.4 10 3.1 3 13.2 5.8 11 8 -8 1.67 -16 3.33 -24 5Z"); animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+70% { d: path("M54 37.5c2.2 .2 4.7 1.8 6 2.5 1.3 .8 1.3 1.3 2 2 .7 .7 .3 .7 2 2 1.7 1.3 5.3 4 8 6 2.7 2 11.3 4.2 8 6 -9.33 1.67 -18.67 3.33 -28 5Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+76% { d: path("M52 19c2.7 -.5 6.8 1.5 8 3 1.2 1.5 -.7 3.7 -1 6 -.3 2.3 -2 5 -1 8 1 3 3.8 6.7 7 10 3.2 3.3 14.2 7.5 12 10 -8.33 1.67 -16.67 3.33 -25 5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+82% { d: path("M58 28c3 .7 8 5.2 9 7 1 1.8 -2 3 -3 4 -1 1 -3.7 .5 -3 2 .7 1.5 4.2 4.5 7 7 2.8 2.5 12.7 5.8 10 8 -8.67 1.67 -17.33 3.33 -26 5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+87.5% { d: path("M52 19c2.7 -.5 6.8 1.5 8 3 1.2 1.5 -.7 3.7 -1 6 -.3 2.3 -2 5 -1 8 1 3 3.8 6.7 7 10 3.2 3.3 14.2 7.5 12 10 -8.33 1.67 -16.67 3.33 -25 5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+93% { d: path("M56 22c2.8 .2 7.1 3.4 8 5 .9 1.6 -1.7 3 -2.5 4.5 -.8 1.5 -3.2 2.1 -2.5 4.5 .8 2.4 4 6.7 7 10 3 3.3 13.3 7.5 11 10 -8.33 1.67 -16.67 3.33 -25 5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { d: path("M56 22c2.8 .2 7.1 3.4 8 5 .9 1.6 -1.7 3 -2.5 4.5 -.8 1.5 -3.2 2.1 -2.5 4.5 .8 2.4 4 6.7 7 10 3 3.3 13.3 7.5 11 10 -8.33 1.67 -16.67 3.33 -25 5Z") }
+}
+@keyframes yoghurt-peak-shape {
+0% { d: path("M26 56c-3 -2.3 5.7 -5.7 8 -9 2.3 -3.3 3.8 -7.5 6 -11 2.2 -3.5 4.3 -7.7 7 -10 2.7 -2.3 6.4 -4.1 9 -4 2.6 .1 6 2.8 6.4 4.4 .4 1.6 -2.8 3.5 -3.9 5.1 -1.1 1.6 -3.1 2.1 -2.5 4.5 .6 2.4 2.5 6.7 6 10 3.5 3.3 16.7 7.5 15 10 -1.7 2.5 -16.5 5 -25 5 -8.5 0 -23 -2.7 -26 -5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+10% { d: path("M26 56c-3 -2.3 5.7 -5.7 8 -9 2.3 -3.3 3.8 -7.5 6 -11 2.2 -3.5 4.3 -7.7 7 -10 2.7 -2.3 6.4 -4.1 9 -4 2.6 .1 6 2.8 6.4 4.4 .4 1.6 -2.8 3.5 -3.9 5.1 -1.1 1.6 -3.1 2.1 -2.5 4.5 .6 2.4 2.5 6.7 6 10 3.5 3.3 16.7 7.5 15 10 -1.7 2.5 -16.5 5 -25 5 -8.5 0 -23 -2.7 -26 -5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+14% { d: path("M26 56c-3 -2.3 5.8 -5.7 8 -9 2.2 -3.3 3.3 -7.3 5 -11 1.7 -3.7 2.8 -8.2 5 -11 2.2 -2.8 5.6 -5.4 8 -6 2.4 -.6 5.7 .9 6.4 2.4 .7 1.5 -1.8 4.2 -2.4 6.6 -.6 2.4 -1.8 5 -1 8 .8 3 2.3 6.7 6 10 3.7 3.3 17.5 7.5 16 10 -1.5 2.5 -16.5 5 -25 5 -8.5 0 -23 -2.7 -26 -5Z"); animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+20% { d: path("M26 56c-3 -1.2 5.5 -1.5 8 -2 2.5 -.5 4.8 -.7 7 -1 2.2 -.3 3.8 -.5 6 -.6 2.2 -.1 4.8 -.1 7 -.2 2.2 -.1 4.5 -.5 5.9 -.4 1.5 .1 2 .8 3 1 1 .2 1.8 .2 3 .4 1.2 .2 2.1 .3 4 .8 1.8 .5 10.1 .8 7.1 2 -3 1.2 -16.5 5 -25 5 -8.5 0 -23 -3.8 -26 -5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+50% { d: path("M26 56c-3 -1.2 5.5 -1.5 8 -2 2.5 -.5 4.8 -.7 7 -1 2.2 -.3 3.8 -.5 6 -.6 2.2 -.1 4.8 -.1 7 -.2 2.2 -.1 4.5 -.5 5.9 -.4 1.5 .1 2 .8 3 1 1 .2 1.8 .2 3 .4 1.2 .2 2.1 .3 4 .8 1.8 .5 10.1 .8 7.1 2 -3 1.2 -16.5 5 -25 5 -8.5 0 -23 -3.8 -26 -5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+55% { d: path("M25 56c-2.8 -2 7 -5.2 10 -7 3 -1.8 5.8 -3 8 -4 2.2 -1 3.3 -1.6 5 -2 1.7 -.4 3.6 -.5 5 -.6 1.4 -.1 2.5 -.3 3.3 0 .8 .3 .6 1 1.4 1.6 .7 .6 1.4 1 3 2 1.6 1 3.5 2.3 6.5 4 3.1 1.7 14.3 4.2 11.8 6 -2.5 1.8 -18 5 -27 5 -9 0 -24.2 -3 -27 -5Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+61% { d: path("M26 56c-2.2 -2.2 9.7 -4.8 13 -8 3.3 -3.2 5.7 -7.8 7 -11 1.3 -3.2 1 -5.5 1 -8 0 -2.5 -2.9 -5.7 -1 -7 1.9 -1.3 10.8 -1.8 12.4 -.6 1.6 1.2 -2.5 5 -3 7.6 -.5 2.6 -.7 4.8 .2 8 .9 3.2 1.7 7.8 5.4 11 3.7 3.2 18.5 5.8 17 8 -1.5 2.2 -17.3 5 -26 5 -8.7 0 -23.8 -2.8 -26 -5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+65.5% { d: path("M28 56c-2 -2.2 8.6 -4.7 12 -8 3.4 -3.3 6.6 -8.3 8.4 -12 1.8 -3.7 2 -6.5 2.2 -10 .2 -3.5 -2.1 -9.1 -1.2 -11 .9 -1.9 5.9 -2.4 6.4 -.6 .5 1.8 -3.1 8 -3.4 11.6 -.3 3.6 .2 6.3 1.6 10 1.4 3.7 3.3 8.7 7 12 3.7 3.3 16.5 5.8 15 8 -1.5 2.2 -16 5 -24 5 -8 0 -22 -2.8 -24 -5Z"); animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+66.5% { d: path("M28 56c-2.2 -2.2 7.8 -5 11 -8 3.2 -3 6.1 -7 8 -10 1.9 -3 2.5 -5.5 3.4 -8 .9 -2.5 1.9 -5.7 2.2 -7 .3 -1.3 -.4 -1.8 -.4 -.6 0 1.2 -.2 5 .2 7.6 .4 2.6 .8 5 2.2 8 1.4 3 2.8 7 6.4 10 3.6 3 16.5 5.8 15 8 -1.5 2.2 -16 5 -24 5 -8 0 -21.8 -2.8 -24 -5Z"); animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+70% { d: path("M24 56c-3.3 -2 5.3 -4.8 8 -7 2.7 -2.2 5.5 -4.3 8 -6 2.5 -1.7 4.7 -3.1 7 -4 2.3 -.9 5 -1.6 7 -1.5 2 .1 4 1.1 5 1.9 1 .7 .5 1.8 1.1 2.6 .5 .8 .4 .7 2 2 1.5 1.3 4.3 4 7.3 6 3 2 13.5 4.2 10.6 6 -2.9 1.8 -18.7 5 -28 5 -9.3 0 -24.7 -3 -28 -5Z"); animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+76% { d: path("M26 56c-3 -2.3 5.8 -5.7 8 -9 2.2 -3.3 3.3 -7.3 5 -11 1.7 -3.7 2.8 -8.2 5 -11 2.2 -2.8 5.6 -5.4 8 -6 2.4 -.6 5.7 .9 6.4 2.4 .7 1.5 -1.8 4.2 -2.4 6.6 -.6 2.4 -1.8 5 -1 8 .8 3 2.3 6.7 6 10 3.7 3.3 17.5 7.5 16 10 -1.5 2.5 -16.5 5 -25 5 -8.5 0 -23 -2.7 -26 -5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+82% { d: path("M26 56c-3 -2.2 5.5 -5.2 8 -8 2.5 -2.8 4.5 -6.2 7 -9 2.5 -2.8 5.2 -6.2 8 -8 2.8 -1.8 6.3 -3.6 9 -3 2.7 .6 6.9 4.6 7.4 6.4 .5 1.8 -3.2 3.5 -4.4 4.6 -1.2 1.1 -3.5 .5 -3 2 .5 1.5 2.7 4.5 6 7 3.3 2.5 16 5.8 14 8 -2 2.2 -17.3 5 -26 5 -8.7 0 -23 -2.8 -26 -5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+87.5% { d: path("M26 56c-3 -2.3 5.8 -5.7 8 -9 2.2 -3.3 3.3 -7.3 5 -11 1.7 -3.7 2.8 -8.2 5 -11 2.2 -2.8 5.6 -5.4 8 -6 2.4 -.6 5.7 .9 6.4 2.4 .7 1.5 -1.8 4.2 -2.4 6.6 -.6 2.4 -1.8 5 -1 8 .8 3 2.3 6.7 6 10 3.7 3.3 17.5 7.5 16 10 -1.5 2.5 -16.5 5 -25 5 -8.5 0 -23 -2.7 -26 -5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+93% { d: path("M26 56c-3 -2.3 5.7 -5.7 8 -9 2.3 -3.3 3.8 -7.5 6 -11 2.2 -3.5 4.3 -7.7 7 -10 2.7 -2.3 6.4 -4.1 9 -4 2.6 .1 6 2.8 6.4 4.4 .4 1.6 -2.8 3.5 -3.9 5.1 -1.1 1.6 -3.1 2.1 -2.5 4.5 .6 2.4 2.5 6.7 6 10 3.5 3.3 16.7 7.5 15 10 -1.7 2.5 -16.5 5 -25 5 -8.5 0 -23 -2.7 -26 -5Z"); animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { d: path("M26 56c-3 -2.3 5.7 -5.7 8 -9 2.3 -3.3 3.8 -7.5 6 -11 2.2 -3.5 4.3 -7.7 7 -10 2.7 -2.3 6.4 -4.1 9 -4 2.6 .1 6 2.8 6.4 4.4 .4 1.6 -2.8 3.5 -3.9 5.1 -1.1 1.6 -3.1 2.1 -2.5 4.5 .6 2.4 2.5 6.7 6 10 3.5 3.3 16.7 7.5 15 10 -1.7 2.5 -16.5 5 -25 5 -8.5 0 -23 -2.7 -26 -5Z") }
+}
+@keyframes yoghurt-line-move {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+9% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+14% { translate: 7px -4px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+21% { translate: -12.84px 0.41px }
+26% { translate: -32.65px -3.95px }
+31% { translate: -26.18px -9.74px }
+36% { translate: 0.05px -11.14px }
+41% { translate: 16.26px -6.34px }
+46% { translate: 4px -0.3px }
+51% { translate: -2px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+55% { translate: 0px -4px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+61% { translate: 0px -4px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+65.5% { translate: 0px -4px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+68.5% { translate: 0px -4px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+74.5% { translate: 0px -4px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+81% { translate: 0px -4px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+86% { translate: 0px -1px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+91% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { translate: 0px 0px }
+}
+@keyframes yoghurt-head-fade {
+0% { opacity: 0; animation-timing-function: steps(1, end) }
+53% { opacity: 1; animation-timing-function: steps(1, end) }
+84% { opacity: 0; animation-timing-function: steps(1, end) }
+100% { opacity: 0 }
+}
+@keyframes yoghurt-spoon-turn-turn {
+0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+9% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+14% { rotate: 5deg; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+21% { rotate: 6.42deg }
+26% { rotate: 16.32deg }
+31% { rotate: 13.09deg }
+36% { rotate: -0.03deg }
+41% { rotate: -8.13deg }
+46% { rotate: -2deg }
+51% { rotate: 4deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+55% { rotate: 10deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+61% { rotate: 27deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+65.5% { rotate: 28deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+68.5% { rotate: 31deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+74.5% { rotate: 12deg; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+81% { rotate: -7deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+86% { rotate: 1.4deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+91% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { rotate: 0deg }
+}
+@keyframes yoghurt-spoon-move-move {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+9% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+14% { translate: 7px -4px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+21% { translate: -12.84px 0.41px }
+26% { translate: -32.65px -3.95px }
+31% { translate: -26.18px -9.74px }
+36% { translate: 0.05px -11.14px }
+41% { translate: 16.26px -6.34px }
+46% { translate: 4px -0.3px }
+51% { translate: -2px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+55% { translate: -6px 2px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+61% { translate: -4px -33px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+65.5% { translate: -4px -40px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+68.5% { translate: 1px -48px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+74.5% { translate: 19px -39px; animation-timing-function: cubic-bezier(0.55, 0, 0.83, 0.43) }
+81% { translate: 7px 3px; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+86% { translate: -0.6px -1.4px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+91% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { translate: 0px 0px }
+}
+@keyframes yoghurt-sink-size {
+0% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+50% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+55% { scale: 1.025 0.965; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+65% { scale: 0.98 1.03; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+70% { scale: 1.022 0.97; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+80% { scale: 1.011 0.985; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+90% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { scale: 1 1 }
+}
+@keyframes yoghurt-rock-turn {
+0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+10% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { rotate: 1.6deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+21% { rotate: -1.8deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+35% { rotate: 1.2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+42% { rotate: 2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+50% { rotate: -0.6deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+58% { rotate: 1.8deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+66% { rotate: 2.4deg; animation-timing-function: cubic-bezier(0.17, 0.67, 0.45, 1) }
+70% { rotate: -2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+76% { rotate: 1.2deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+85% { rotate: 0deg; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { rotate: 0deg }
+}
+@keyframes yoghurt-sway-move {
+0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+15% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+22% { translate: -2.4px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+40% { translate: 2.4px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+52% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { translate: 0px 0px }
+}
+@keyframes yoghurt-camera-size {
+0% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+12% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+24% { scale: 0.9 0.9; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+50% { scale: 0.9 0.9; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+62% { scale: 0.8 0.8; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+76% { scale: 0.8 0.8; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+86% { scale: 1 1; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1) }
+100% { scale: 1 1 }
+}
+</style>
+<defs><mask id="yoghurt-sunk-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="yoghurt-lip" d="M-14 -20c9.33 0 18.67 0 28 0 0 7.8 0 15.6 0 23.4 -.67 0 -1.33 0 -2 0 -2.4 2.6 -7.2 1.6 -12 2.4 -4.8 -1 -8.4 .4 -12 -2.4 -.67 0 -1.33 0 -2 0Z"/></mask><mask id="yoghurt-sunk-window-2" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="yoghurt-lip" d="M-14 -20c9.33 0 18.67 0 28 0 0 7.67 0 15.33 0 23 -2.47 0 -4.93 0 -7.4 0 -1.32 2.6 -3.96 1.6 -6.6 2.4 -2.64 -1 -4.62 .4 -6.6 -2.4 -2.47 0 -4.93 0 -7.4 0Z"/></mask><mask id="yoghurt-yoghurt-line-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><g class="yoghurt-line"><path class="yoghurt-lip" d="M-60 -160c93.33 0 186.67 0 280 0 0 72.33 0 144.67 0 217 -44 0 -88 0 -132 0 -6 3 -22 3 -28 0 -40 0 -80 0 -120 0Z"/></g></mask><mask id="yoghurt-bowl-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="yoghurt-lip" d="M-60 -160c93.33 0 186.67 0 280 0 0 66 0 132 0 198 -34.27 0 -68.53 0 -102.8 0 0 5.57 0 11.13 0 16.7 -.2 5.8 -21.2 10.2 -52.7 10.1 -31.5 -.1 -52 -4.8 -52.7 -10.7 0 -5.37 0 -10.73 0 -16.1 -23.93 0 -47.87 0 -71.8 0Z"/></mask></defs>
+<g class="yoghurt-camera"><g class="yoghurt-sway"><g class="yoghurt-rock"><g class="yoghurt-sink"><path class="yoghurt-part-1" d="M5.01 52.21c-1.14 2.55 -2.24 27.27 12.35 44.04 10.89 12.51 25.62 17.63 45.02 18.36 19.4 .73 38.13 -5.78 47.13 -16.09 16.25 -18.63 14.55 -41.06 13.7 -44.4 -2.15 -8.46 -19.07 -14.44 -58.56 -14.44 -36.72 .02 -56.72 6 -59.64 12.53Z"/><path class="yoghurt-part-3" d="M33.39 100.91c-1.57 1.89 -10.9 -3.51 -17.11 -16.13 -5.44 -11.05 -5.3 -17.05 -4.28 -18 1.34 -1.25 5.26 -.09 6.15 2.76 1.2 3.84 1.16 8.29 5.35 16.49 6.37 12.47 11.23 13.27 9.89 14.88Z"/><path class="yoghurt-part-4" d="M12.27 54.07c.56 6.06 20.79 9.72 52.79 10.26 32 .54 52.25 -3.92 52.25 -9.59 0 -5.67 -21.2 -9.72 -50.9 -9.99 -29.7 -.27 -54.68 3.52 -54.14 9.32Z"/><g mask="url(#yoghurt-bowl-window)"><path class="yoghurt-lip" d="M11 56c0 -8 9 -10.5 19 -12 20 -2.6 50 -2.8 70 0 10 1.5 18 4 18 12 0 14 -107 14 -107 0Z"/><path class="yoghurt-groove" d="M81.8 51.5c-.3 .4 .2 1.7 -1.9 2.5 -2.1 .7 -6.4 1.5 -10.8 1.8 -4.5 .4 -11 .5 -16 .2 -4.9 -.3 -10.8 -1 -13.7 -1.9 -2.9 -.9 -4.7 -2.3 -3.7 -3.4 1.1 -1.1 4.9 -2.5 10 -3.3 5.2 -.8 13.7 -1.4 21 -1.4 7.4 0 16.9 .5 23.2 1.5 6.2 .9 12.2 2.6 14.1 4.2 1.8 1.5 .9 3.7 -3.1 5.2 -4.1 1.5 -17.5 3.3 -21.1 4"/><g transform="translate(98.81 48.73)"><g class="yoghurt-far"><g class="yoghurt-rider"><g mask="url(#yoghurt-sunk-window)"><g class="yoghurt-tumble"><path class="yoghurt-berry" d="M2.7 -11.8c0 -.1 -2.8 -.6 -2.8 -.6 -2.6 2 -5.1 4 -7.7 6 0 0 -.5 2 -.5 2.9 0 .5 .1 1.5 .6 2.6 .4 .9 .7 1.2 .7 1.2 1.2 .8 2.4 1.6 3.5 2.4 2.1 .5 4.2 1.1 6.3 1.7 1.4 -.6 2.8 -1.1 4.2 -1.7 0 0 .4 -1.1 .5 -1.9 0 -.9 0 -1.5 .1 -2 .1 -.6 .8 -2.7 .6 -4.3 -.2 -1.4 -1.2 -3.6 -2.7 -4.8 -1.5 -1.3 -2.8 -1.5 -2.8 -1.5Z"/><path class="yoghurt-berry-2" d="M-1.1 4.3c.9 .4 2.5 1.5 3.2 1.8 .8 .2 1.9 .4 3.2 -.2 1.2 -.6 1.8 -1.4 2 -2 .2 -1 .2 -1.9 .2 -2.3 .1 -.4 0 -1.3 0 -1.3 0 0 -.9 1.3 -1.8 1.8 -1 .6 -3.1 1.1 -5.1 .8 -1.9 -.2 -3.2 -.4 -4.6 -1 -1.3 -.6 -3.4 -2.2 -3.4 -2.2 0 0 .6 1.4 2.1 2.6 1 .8 1.7 1.2 2.2 1.3 .7 .4 1.3 .5 2 .7Z"/><path class="yoghurt-berry-3" d="M-4.6 -11.4c1.2 -.8 2.4 -1.4 4.1 -1.5 1.8 -.2 2.9 .2 3.1 .3 .3 .1 1.1 .4 1 .5 0 0 -.7 .2 -1.3 .5 -.7 .3 -.9 .3 -1.1 .4 -.3 .1 -.6 .2 -.6 .4 -.1 .3 .3 .4 .7 .6 .3 .3 .8 .7 1.1 1.1 .3 .4 .4 .5 .5 .7 0 .1 -1.3 .5 -2.1 .4 -.8 -.2 -1.1 -.6 -1.4 -.4 -.2 .3 .3 1.1 .3 1.9 0 .9 -.1 1.7 -.1 1.7 0 0 -1.3 -.2 -1.8 -.5 -.8 -.4 -.8 -1.1 -1.3 -1.1 -.6 0 -.2 1.2 -.9 2.4 -.6 1.1 -.9 1.1 -.9 1.1 0 0 -.5 -.7 -.6 -1 -.1 -.3 -.3 -.5 -.3 -1.2 .1 -.6 .3 -1.5 0 -1.5 -.3 -.1 -.5 .5 -.9 .8 -.4 .3 -1 .3 -1.3 .5 -.3 .2 -.6 .5 -.6 .5 0 0 0 -1.1 .7 -2.5 .8 -1.4 1.9 -3 3.7 -4.1Z"/><path class="yoghurt-berry-3" d="M-6 -14.9c.1 -.2 .9 -.5 1.2 -.4 .3 .1 .3 .2 .3 .3 0 .1 -.4 1.3 -.2 2.1 .2 .7 .5 1 1.2 1.1 .7 .1 -1.2 1.9 -1.2 1.9 0 0 -1.2 -1 -1.5 -2.4 -.3 -1.5 .1 -2.4 .2 -2.6Z"/><path class="yoghurt-berry-4" d="M5.7 -4.5c-.4 0 -.4 .6 -.4 .9 0 .3 .2 .6 .5 .6 .3 -.1 .5 -.5 .5 -.8 0 -.3 -.2 -.7 -.6 -.7ZM4.2 -8.7c-.3 .2 -.2 .7 0 1 .2 .3 .5 .5 .8 .3 .2 -.1 .2 -.7 0 -1 -.2 -.3 -.5 -.4 -.8 -.3ZM2.2 -5.5c-.3 .1 -.3 .6 -.1 1 .2 .3 .6 .6 .8 .4 .3 -.3 .2 -.8 .1 -1.1 -.2 -.3 -.6 -.5 -.8 -.3ZM-2.8 .5c-.3 .3 -.1 .8 .1 1 .3 .3 .8 .3 1 .1 .1 -.3 0 -.7 -.2 -1 -.3 -.2 -.7 -.3 -.9 -.1ZM-5.9 -2.1c-.4 .3 -.2 .9 0 1.1 .2 .2 .5 .5 .9 .2 .3 -.2 .1 -.8 0 -1 -.2 -.2 -.5 -.4 -.9 -.3Z"/></g></g></g></g></g>,<g transform="translate(28.31 53.04)"><g class="yoghurt-far-2"><g class="yoghurt-rider-2"><g mask="url(#yoghurt-sunk-window)"><g class="yoghurt-tumble-2"><path class="yoghurt-berry" d="M-.7 -12.8c-.1 0 -3 .7 -3 .7 -1.6 3 -3.3 6.1 -4.9 9.1 0 0 .3 2.2 .8 3.1 .2 .5 .7 1.3 1.7 2.3 .7 .6 1.2 .8 1.2 .8 1.5 .2 3 .5 4.4 .7 2.3 -.3 4.6 -.6 6.9 -.9 1 -1.2 2.1 -2.4 3.2 -3.5 0 0 0 -1.3 -.3 -2.1 -.3 -.8 -.6 -1.4 -.8 -2 -.1 -.6 -.3 -2.9 -1.2 -4.4 -.9 -1.3 -2.7 -2.9 -4.7 -3.5 -2 -.6 -3.3 -.3 -3.3 -.3Z"/><path class="yoghurt-berry-2" d="M2.5 4.6c1 0 3.1 .3 3.9 .3 .8 -.1 2 -.4 3 -1.6 .9 -1.1 1.2 -2.1 1.1 -2.8 -.2 -1.1 -.6 -1.9 -.8 -2.3 -.1 -.4 -.6 -1.3 -.6 -1.3 0 0 -.3 1.7 -1 2.6 -.7 .9 -2.5 2.4 -4.5 3 -2 .5 -3.4 .9 -4.9 .9 -1.5 0 -4.3 -.6 -4.3 -.6 0 0 1.2 1 3.1 1.6 1.5 .4 2.3 .4 2.8 .3 .8 0 1.5 -.1 2.2 -.1Z"/><path class="yoghurt-berry-3" d="M-7.7 -9.2c.9 -1.3 1.7 -2.4 3.4 -3.2 1.6 -.9 2.9 -1 3.2 -1 .3 -.1 1.1 -.1 1.1 0 0 0 -.6 .5 -1.1 1 -.5 .6 -.7 .8 -.9 .9 -.2 .2 -.4 .5 -.4 .7 .1 .2 .5 .2 1 .3 .4 .1 1 .3 1.5 .5 .5 .3 .7 .3 .8 .5 .1 .1 -1 1.1 -1.9 1.3 -.8 .2 -1.3 -.1 -1.4 .2 -.2 .4 .7 1 1 1.8 .4 .7 .6 1.6 .6 1.6 0 0 -1.2 .4 -1.9 .3 -.9 -.1 -1.2 -.7 -1.7 -.5 -.6 .3 .3 1.2 .1 2.7 -.1 1.3 -.4 1.5 -.4 1.5 0 0 -.7 -.5 -1 -.7 -.3 -.3 -.5 -.4 -.7 -1.1 -.3 -.7 -.4 -1.5 -.7 -1.5 -.4 .1 -.3 .8 -.6 1.2 -.3 .5 -.8 .8 -1 1.1 -.2 .3 -.4 .7 -.4 .7 0 0 -.5 -1.1 -.4 -2.8 .2 -1.6 .6 -3.6 1.8 -5.5Z"/><path class="yoghurt-berry-3" d="M-10.5 -12c0 -.2 .6 -.8 1 -.9 .3 0 .3 .1 .4 .2 .1 .1 .1 1.4 .7 2.1 .5 .5 .9 .8 1.6 .6 .7 -.2 -.3 2.3 -.3 2.3 0 0 -1.6 -.4 -2.5 -1.7 -.9 -1.3 -.9 -2.3 -.9 -2.6Z"/><path class="yoghurt-berry-4" d="M5.4 -6.9c-.4 .2 -.3 .7 -.1 1 .2 .3 .5 .4 .8 .3 .2 -.1 .3 -.6 .1 -.9 -.1 -.4 -.5 -.6 -.8 -.4ZM2.1 -10.4c-.3 .4 0 .8 .3 1 .4 .2 .8 .2 .9 0 .2 -.2 0 -.8 -.3 -1 -.4 -.2 -.7 -.2 -.9 0ZM1.5 -6.4c-.2 .3 -.1 .7 .3 1 .4 .3 .8 .3 1 0 .1 -.3 -.2 -.8 -.5 -1.1 -.3 -.2 -.7 -.2 -.8 .1ZM-.8 1.6c-.1 .4 .2 .8 .6 .9 .3 .2 .9 0 .9 -.3 .1 -.4 -.2 -.7 -.6 -.9 -.3 -.1 -.8 0 -.9 .3ZM-4.9 .4c-.3 .5 .1 .9 .4 1 .4 .2 .8 .3 1 -.1 .3 -.4 -.2 -.9 -.4 -1 -.2 -.1 -.7 -.2 -1 .1Z"/></g></g></g></g></g>,<g transform="translate(101.14 52.53)"><g class="yoghurt-far-3"><g class="yoghurt-rider-3"><g mask="url(#yoghurt-sunk-window-2)"><g class="yoghurt-tumble"><g transform="translate(0 0) rotate(14)"><path class="yoghurt-blue" d="M0 -6.3c3.48 0 6.3 2.82 6.3 6.3 0 3.48 -2.82 6.3 -6.3 6.3 -3.48 0 -6.3 -2.82 -6.3 -6.3 0 -3.48 2.82 -6.3 6.3 -6.3Z"/><path class="yoghurt-blue-shade" d="M-6.2 1.2c3.2 3.2 9.2 3 12.4 -.4 .2 7.4 -11.8 7.8 -12.4 .4Z"/><path class="yoghurt-blue-shade" d="M-.6 -3.4c.53 -.47 1.07 -.93 1.6 -1.4 .27 .6 .53 1.2 .8 1.8 .73 .13 1.47 .27 2.2 .4 -.47 .47 -.93 .93 -1.4 1.4 .13 .6 .27 1.2 .4 1.8 -.73 -.2 -1.47 -.4 -2.2 -.6 -.6 .4 -1.2 .8 -1.8 1.2 -.13 -.67 -.27 -1.33 -.4 -2 -.67 -.27 -1.33 -.53 -2 -.8 .53 -.33 1.07 -.67 1.6 -1 -.2 -.6 -.4 -1.2 -.6 -1.8Z"/><path class="yoghurt-blue-shine" d="M-4.8 -.6c0 -1.4 .6 -2.4 1.4 -3.2"/></g></g></g></g></g></g>,<g transform="translate(37.88 56.64)"><g class="yoghurt-far-4"><g class="yoghurt-rider-4"><g mask="url(#yoghurt-sunk-window-2)"><g class="yoghurt-tumble-2"><path class="yoghurt-blue" d="M0 -6.3c3.48 0 6.3 2.82 6.3 6.3 0 3.48 -2.82 6.3 -6.3 6.3 -3.48 0 -6.3 -2.82 -6.3 -6.3 0 -3.48 2.82 -6.3 6.3 -6.3Z"/><path class="yoghurt-blue-shade" d="M-6.2 1.2c3.2 3.2 9.2 3 12.4 -.4 .2 7.4 -11.8 7.8 -12.4 .4Z"/><path class="yoghurt-blue-shade" d="M-.6 -3.4c.53 -.47 1.07 -.93 1.6 -1.4 .27 .6 .53 1.2 .8 1.8 .73 .13 1.47 .27 2.2 .4 -.47 .47 -.93 .93 -1.4 1.4 .13 .6 .27 1.2 .4 1.8 -.73 -.2 -1.47 -.4 -2.2 -.6 -.6 .4 -1.2 .8 -1.8 1.2 -.13 -.67 -.27 -1.33 -.4 -2 -.67 -.27 -1.33 -.53 -2 -.8 .53 -.33 1.07 -.67 1.6 -1 -.2 -.6 -.4 -1.2 -.6 -1.8Z"/><path class="yoghurt-blue-shine" d="M-4.8 -.6c0 -1.4 .6 -2.4 1.4 -3.2"/></g></g></g></g></g>,<g transform="translate(56.81 58.74)"><g class="yoghurt-far-5"><g class="yoghurt-rider-5"><g mask="url(#yoghurt-sunk-window-2)"><g class="yoghurt-tumble"><g transform="translate(0 0) rotate(-20)"><path class="yoghurt-blue" d="M0 -6.3c3.48 0 6.3 2.82 6.3 6.3 0 3.48 -2.82 6.3 -6.3 6.3 -3.48 0 -6.3 -2.82 -6.3 -6.3 0 -3.48 2.82 -6.3 6.3 -6.3Z"/><path class="yoghurt-blue-shade" d="M-6.2 1.2c3.2 3.2 9.2 3 12.4 -.4 .2 7.4 -11.8 7.8 -12.4 .4Z"/><path class="yoghurt-blue-shade" d="M-.6 -3.4c.53 -.47 1.07 -.93 1.6 -1.4 .27 .6 .53 1.2 .8 1.8 .73 .13 1.47 .27 2.2 .4 -.47 .47 -.93 .93 -1.4 1.4 .13 .6 .27 1.2 .4 1.8 -.73 -.2 -1.47 -.4 -2.2 -.6 -.6 .4 -1.2 .8 -1.8 1.2 -.13 -.67 -.27 -1.33 -.4 -2 -.67 -.27 -1.33 -.53 -2 -.8 .53 -.33 1.07 -.67 1.6 -1 -.2 -.6 -.4 -1.2 -.6 -1.8Z"/><path class="yoghurt-blue-shine" d="M-4.8 -.6c0 -1.4 .6 -2.4 1.4 -3.2"/></g></g></g></g></g></g><path class="yoghurt-peak-shade" d="M56 22c2.8 .2 7.1 3.4 8 5 .9 1.6 -1.7 3 -2.5 4.5 -.8 1.5 -3.2 2.1 -2.5 4.5 .8 2.4 4 6.7 7 10 3 3.3 13.3 7.5 11 10 -8.33 1.67 -16.67 3.33 -25 5Z"/><path class="yoghurt-peak" d="M26 56c-3 -2.3 5.7 -5.7 8 -9 2.3 -3.3 3.8 -7.5 6 -11 2.2 -3.5 4.3 -7.7 7 -10 2.7 -2.3 6.4 -4.1 9 -4 2.6 .1 6 2.8 6.4 4.4 .4 1.6 -2.8 3.5 -3.9 5.1 -1.1 1.6 -3.1 2.1 -2.5 4.5 .6 2.4 2.5 6.7 6 10 3.5 3.3 16.7 7.5 15 10 -1.7 2.5 -16.5 5 -25 5 -8.5 0 -23 -2.7 -26 -5Z"/><g mask="url(#yoghurt-yoghurt-line-window)"><g class="yoghurt-spoon-move"><g class="yoghurt-spoon-turn"><path class="yoghurt-handle" d="M78.09 64.11c0 0 19.91 -16.48 28.62 -25.5 8.71 -9.02 16.4 -15.86 16.55 -18.52 .19 -3.42 -6.34 -4.91 -6.34 -4.91 -13.73 15.26 -27.45 30.53 -43.11 45.79 -.22 1.09 -.45 2.18 -.68 3.27 0 0 1.84 .08 2.75 0 .93 -.08 2.21 -.13 2.21 -.13Z"/><path class="yoghurt-handle-2" d="M116.78 15.12c0 0 4.79 1.05 4.58 2.87 -.27 2.36 -2.18 4.35 -4.52 6.76 -2.34 2.41 -40.96 39.48 -40.96 39.48 -.69 .03 -1.39 .07 -2.09 .1 -.08 -.57 -.16 -1.15 -.25 -1.72 15.59 -15.83 29.42 -31.66 43.24 -47.49Z"/><path class="yoghurt-handle-3" d="M69.12 64.36c0 0 11.79 -15.86 22.92 -29.09 11.13 -13.23 16.53 -20.44 18.09 -20.91 1.56 -.47 9.33 .99 9.61 1.98 .4 1.38 -.12 2.77 -4.17 6.97 -4.05 4.2 -41.29 41 -41.29 41 0 0 -1.12 .06 -2.22 .07 -1.1 .01 -2.94 -.02 -2.94 -.02Z"/><path class="yoghurt-lip" d="M110.57 16.88c-2.3 .83 -9.94 9.08 -7.93 9.94 1.62 .7 6.58 -4.72 9.22 -6.22 2.64 -1.5 4.22 -.79 4.5 -2 .29 -1.22 -3.43 -2.58 -5.79 -1.72Z"/><g class="yoghurt-head"><g transform="translate(73 60) rotate(-27)"><path class="yoghurt-handle-3" d="M-8 -2c3.67 .67 7.33 1.33 11 2 -.67 1.67 -1.33 3.33 -2 5 -4 1.4 -7 3 -9 4.4Z"/><path class="yoghurt-handle" d="M.7 4.7c.7 .47 1.4 .93 2.1 1.4 -3.8 1.5 -7.8 3.7 -11.8 5.2 0 -.97 0 -1.93 0 -2.9 4 -1.4 7 -2.6 9.7 -3.7Z"/><path class="yoghurt-handle-2" d="M-16 -6.6c10.16 0 18.4 2.51 18.4 5.6 0 3.09 -8.24 5.6 -18.4 5.6 -10.16 0 -18.4 -2.51 -18.4 -5.6 0 -3.09 8.24 -5.6 18.4 -5.6Z"/><path class="yoghurt-load-shade" d="M-33 -1c0 -7 6 -7 9 -10 4 -5 13 -4 15 1 3 2 10 3 10 9 -3 6 -31 6 -34 0Z"/><path class="yoghurt-lip" d="M-33 -1c0 -7 6 -7 9 -10 4 -5 10 -4 11 1 1 4 7 4 8 9 -3 6 -25 6 -28 0Z"/><path class="yoghurt-handle-3" d="M-34.3 -.4c6.3 5.2 26.3 5.8 35.3 1.8 -1 5.6 -11 9.2 -19 9 -9 -.4 -14.6 -3.4 -15.6 -8.8Z"/><path class="yoghurt-handle" d="M-30.6 7c4.6 4 16.6 4 24.6 1.4 -4 4 -11 4.6 -16 3.6 -4 -.8 -7 -2.6 -8.6 -5Z"/><path class="yoghurt-head-shine" d="M-29 5.4c3 2.6 7 3.4 11 3.4"/></g></g></g></g></g><g transform="translate(98.81 48.73)"><g class="yoghurt-near"><g class="yoghurt-rider"><g mask="url(#yoghurt-sunk-window)"><g class="yoghurt-tumble"><path class="yoghurt-berry" d="M2.7 -11.8c0 -.1 -2.8 -.6 -2.8 -.6 -2.6 2 -5.1 4 -7.7 6 0 0 -.5 2 -.5 2.9 0 .5 .1 1.5 .6 2.6 .4 .9 .7 1.2 .7 1.2 1.2 .8 2.4 1.6 3.5 2.4 2.1 .5 4.2 1.1 6.3 1.7 1.4 -.6 2.8 -1.1 4.2 -1.7 0 0 .4 -1.1 .5 -1.9 0 -.9 0 -1.5 .1 -2 .1 -.6 .8 -2.7 .6 -4.3 -.2 -1.4 -1.2 -3.6 -2.7 -4.8 -1.5 -1.3 -2.8 -1.5 -2.8 -1.5Z"/><path class="yoghurt-berry-2" d="M-1.1 4.3c.9 .4 2.5 1.5 3.2 1.8 .8 .2 1.9 .4 3.2 -.2 1.2 -.6 1.8 -1.4 2 -2 .2 -1 .2 -1.9 .2 -2.3 .1 -.4 0 -1.3 0 -1.3 0 0 -.9 1.3 -1.8 1.8 -1 .6 -3.1 1.1 -5.1 .8 -1.9 -.2 -3.2 -.4 -4.6 -1 -1.3 -.6 -3.4 -2.2 -3.4 -2.2 0 0 .6 1.4 2.1 2.6 1 .8 1.7 1.2 2.2 1.3 .7 .4 1.3 .5 2 .7Z"/><path class="yoghurt-berry-3" d="M-4.6 -11.4c1.2 -.8 2.4 -1.4 4.1 -1.5 1.8 -.2 2.9 .2 3.1 .3 .3 .1 1.1 .4 1 .5 0 0 -.7 .2 -1.3 .5 -.7 .3 -.9 .3 -1.1 .4 -.3 .1 -.6 .2 -.6 .4 -.1 .3 .3 .4 .7 .6 .3 .3 .8 .7 1.1 1.1 .3 .4 .4 .5 .5 .7 0 .1 -1.3 .5 -2.1 .4 -.8 -.2 -1.1 -.6 -1.4 -.4 -.2 .3 .3 1.1 .3 1.9 0 .9 -.1 1.7 -.1 1.7 0 0 -1.3 -.2 -1.8 -.5 -.8 -.4 -.8 -1.1 -1.3 -1.1 -.6 0 -.2 1.2 -.9 2.4 -.6 1.1 -.9 1.1 -.9 1.1 0 0 -.5 -.7 -.6 -1 -.1 -.3 -.3 -.5 -.3 -1.2 .1 -.6 .3 -1.5 0 -1.5 -.3 -.1 -.5 .5 -.9 .8 -.4 .3 -1 .3 -1.3 .5 -.3 .2 -.6 .5 -.6 .5 0 0 0 -1.1 .7 -2.5 .8 -1.4 1.9 -3 3.7 -4.1Z"/><path class="yoghurt-berry-3" d="M-6 -14.9c.1 -.2 .9 -.5 1.2 -.4 .3 .1 .3 .2 .3 .3 0 .1 -.4 1.3 -.2 2.1 .2 .7 .5 1 1.2 1.1 .7 .1 -1.2 1.9 -1.2 1.9 0 0 -1.2 -1 -1.5 -2.4 -.3 -1.5 .1 -2.4 .2 -2.6Z"/><path class="yoghurt-berry-4" d="M5.7 -4.5c-.4 0 -.4 .6 -.4 .9 0 .3 .2 .6 .5 .6 .3 -.1 .5 -.5 .5 -.8 0 -.3 -.2 -.7 -.6 -.7ZM4.2 -8.7c-.3 .2 -.2 .7 0 1 .2 .3 .5 .5 .8 .3 .2 -.1 .2 -.7 0 -1 -.2 -.3 -.5 -.4 -.8 -.3ZM2.2 -5.5c-.3 .1 -.3 .6 -.1 1 .2 .3 .6 .6 .8 .4 .3 -.3 .2 -.8 .1 -1.1 -.2 -.3 -.6 -.5 -.8 -.3ZM-2.8 .5c-.3 .3 -.1 .8 .1 1 .3 .3 .8 .3 1 .1 .1 -.3 0 -.7 -.2 -1 -.3 -.2 -.7 -.3 -.9 -.1ZM-5.9 -2.1c-.4 .3 -.2 .9 0 1.1 .2 .2 .5 .5 .9 .2 .3 -.2 .1 -.8 0 -1 -.2 -.2 -.5 -.4 -.9 -.3Z"/></g></g></g></g></g>,<g transform="translate(28.31 53.04)"><g class="yoghurt-near-2"><g class="yoghurt-rider-2"><g mask="url(#yoghurt-sunk-window)"><g class="yoghurt-tumble-2"><path class="yoghurt-berry" d="M-.7 -12.8c-.1 0 -3 .7 -3 .7 -1.6 3 -3.3 6.1 -4.9 9.1 0 0 .3 2.2 .8 3.1 .2 .5 .7 1.3 1.7 2.3 .7 .6 1.2 .8 1.2 .8 1.5 .2 3 .5 4.4 .7 2.3 -.3 4.6 -.6 6.9 -.9 1 -1.2 2.1 -2.4 3.2 -3.5 0 0 0 -1.3 -.3 -2.1 -.3 -.8 -.6 -1.4 -.8 -2 -.1 -.6 -.3 -2.9 -1.2 -4.4 -.9 -1.3 -2.7 -2.9 -4.7 -3.5 -2 -.6 -3.3 -.3 -3.3 -.3Z"/><path class="yoghurt-berry-2" d="M2.5 4.6c1 0 3.1 .3 3.9 .3 .8 -.1 2 -.4 3 -1.6 .9 -1.1 1.2 -2.1 1.1 -2.8 -.2 -1.1 -.6 -1.9 -.8 -2.3 -.1 -.4 -.6 -1.3 -.6 -1.3 0 0 -.3 1.7 -1 2.6 -.7 .9 -2.5 2.4 -4.5 3 -2 .5 -3.4 .9 -4.9 .9 -1.5 0 -4.3 -.6 -4.3 -.6 0 0 1.2 1 3.1 1.6 1.5 .4 2.3 .4 2.8 .3 .8 0 1.5 -.1 2.2 -.1Z"/><path class="yoghurt-berry-3" d="M-7.7 -9.2c.9 -1.3 1.7 -2.4 3.4 -3.2 1.6 -.9 2.9 -1 3.2 -1 .3 -.1 1.1 -.1 1.1 0 0 0 -.6 .5 -1.1 1 -.5 .6 -.7 .8 -.9 .9 -.2 .2 -.4 .5 -.4 .7 .1 .2 .5 .2 1 .3 .4 .1 1 .3 1.5 .5 .5 .3 .7 .3 .8 .5 .1 .1 -1 1.1 -1.9 1.3 -.8 .2 -1.3 -.1 -1.4 .2 -.2 .4 .7 1 1 1.8 .4 .7 .6 1.6 .6 1.6 0 0 -1.2 .4 -1.9 .3 -.9 -.1 -1.2 -.7 -1.7 -.5 -.6 .3 .3 1.2 .1 2.7 -.1 1.3 -.4 1.5 -.4 1.5 0 0 -.7 -.5 -1 -.7 -.3 -.3 -.5 -.4 -.7 -1.1 -.3 -.7 -.4 -1.5 -.7 -1.5 -.4 .1 -.3 .8 -.6 1.2 -.3 .5 -.8 .8 -1 1.1 -.2 .3 -.4 .7 -.4 .7 0 0 -.5 -1.1 -.4 -2.8 .2 -1.6 .6 -3.6 1.8 -5.5Z"/><path class="yoghurt-berry-3" d="M-10.5 -12c0 -.2 .6 -.8 1 -.9 .3 0 .3 .1 .4 .2 .1 .1 .1 1.4 .7 2.1 .5 .5 .9 .8 1.6 .6 .7 -.2 -.3 2.3 -.3 2.3 0 0 -1.6 -.4 -2.5 -1.7 -.9 -1.3 -.9 -2.3 -.9 -2.6Z"/><path class="yoghurt-berry-4" d="M5.4 -6.9c-.4 .2 -.3 .7 -.1 1 .2 .3 .5 .4 .8 .3 .2 -.1 .3 -.6 .1 -.9 -.1 -.4 -.5 -.6 -.8 -.4ZM2.1 -10.4c-.3 .4 0 .8 .3 1 .4 .2 .8 .2 .9 0 .2 -.2 0 -.8 -.3 -1 -.4 -.2 -.7 -.2 -.9 0ZM1.5 -6.4c-.2 .3 -.1 .7 .3 1 .4 .3 .8 .3 1 0 .1 -.3 -.2 -.8 -.5 -1.1 -.3 -.2 -.7 -.2 -.8 .1ZM-.8 1.6c-.1 .4 .2 .8 .6 .9 .3 .2 .9 0 .9 -.3 .1 -.4 -.2 -.7 -.6 -.9 -.3 -.1 -.8 0 -.9 .3ZM-4.9 .4c-.3 .5 .1 .9 .4 1 .4 .2 .8 .3 1 -.1 .3 -.4 -.2 -.9 -.4 -1 -.2 -.1 -.7 -.2 -1 .1Z"/></g></g></g></g></g>,<g transform="translate(101.14 52.53)"><g class="yoghurt-near-3"><g class="yoghurt-rider-3"><g mask="url(#yoghurt-sunk-window-2)"><g class="yoghurt-tumble"><g transform="translate(0 0) rotate(14)"><path class="yoghurt-blue" d="M0 -6.3c3.48 0 6.3 2.82 6.3 6.3 0 3.48 -2.82 6.3 -6.3 6.3 -3.48 0 -6.3 -2.82 -6.3 -6.3 0 -3.48 2.82 -6.3 6.3 -6.3Z"/><path class="yoghurt-blue-shade" d="M-6.2 1.2c3.2 3.2 9.2 3 12.4 -.4 .2 7.4 -11.8 7.8 -12.4 .4Z"/><path class="yoghurt-blue-shade" d="M-.6 -3.4c.53 -.47 1.07 -.93 1.6 -1.4 .27 .6 .53 1.2 .8 1.8 .73 .13 1.47 .27 2.2 .4 -.47 .47 -.93 .93 -1.4 1.4 .13 .6 .27 1.2 .4 1.8 -.73 -.2 -1.47 -.4 -2.2 -.6 -.6 .4 -1.2 .8 -1.8 1.2 -.13 -.67 -.27 -1.33 -.4 -2 -.67 -.27 -1.33 -.53 -2 -.8 .53 -.33 1.07 -.67 1.6 -1 -.2 -.6 -.4 -1.2 -.6 -1.8Z"/><path class="yoghurt-blue-shine" d="M-4.8 -.6c0 -1.4 .6 -2.4 1.4 -3.2"/></g></g></g></g></g></g>,<g transform="translate(37.88 56.64)"><g class="yoghurt-near-4"><g class="yoghurt-rider-4"><g mask="url(#yoghurt-sunk-window-2)"><g class="yoghurt-tumble-2"><path class="yoghurt-blue" d="M0 -6.3c3.48 0 6.3 2.82 6.3 6.3 0 3.48 -2.82 6.3 -6.3 6.3 -3.48 0 -6.3 -2.82 -6.3 -6.3 0 -3.48 2.82 -6.3 6.3 -6.3Z"/><path class="yoghurt-blue-shade" d="M-6.2 1.2c3.2 3.2 9.2 3 12.4 -.4 .2 7.4 -11.8 7.8 -12.4 .4Z"/><path class="yoghurt-blue-shade" d="M-.6 -3.4c.53 -.47 1.07 -.93 1.6 -1.4 .27 .6 .53 1.2 .8 1.8 .73 .13 1.47 .27 2.2 .4 -.47 .47 -.93 .93 -1.4 1.4 .13 .6 .27 1.2 .4 1.8 -.73 -.2 -1.47 -.4 -2.2 -.6 -.6 .4 -1.2 .8 -1.8 1.2 -.13 -.67 -.27 -1.33 -.4 -2 -.67 -.27 -1.33 -.53 -2 -.8 .53 -.33 1.07 -.67 1.6 -1 -.2 -.6 -.4 -1.2 -.6 -1.8Z"/><path class="yoghurt-blue-shine" d="M-4.8 -.6c0 -1.4 .6 -2.4 1.4 -3.2"/></g></g></g></g></g>,<g transform="translate(56.81 58.74)"><g class="yoghurt-near-5"><g class="yoghurt-rider-5"><g mask="url(#yoghurt-sunk-window-2)"><g class="yoghurt-tumble"><g transform="translate(0 0) rotate(-20)"><path class="yoghurt-blue" d="M0 -6.3c3.48 0 6.3 2.82 6.3 6.3 0 3.48 -2.82 6.3 -6.3 6.3 -3.48 0 -6.3 -2.82 -6.3 -6.3 0 -3.48 2.82 -6.3 6.3 -6.3Z"/><path class="yoghurt-blue-shade" d="M-6.2 1.2c3.2 3.2 9.2 3 12.4 -.4 .2 7.4 -11.8 7.8 -12.4 .4Z"/><path class="yoghurt-blue-shade" d="M-.6 -3.4c.53 -.47 1.07 -.93 1.6 -1.4 .27 .6 .53 1.2 .8 1.8 .73 .13 1.47 .27 2.2 .4 -.47 .47 -.93 .93 -1.4 1.4 .13 .6 .27 1.2 .4 1.8 -.73 -.2 -1.47 -.4 -2.2 -.6 -.6 .4 -1.2 .8 -1.8 1.2 -.13 -.67 -.27 -1.33 -.4 -2 -.67 -.27 -1.33 -.53 -2 -.8 .53 -.33 1.07 -.67 1.6 -1 -.2 -.6 -.4 -1.2 -.6 -1.8Z"/><path class="yoghurt-blue-shine" d="M-4.8 -.6c0 -1.4 .6 -2.4 1.4 -3.2"/></g></g></g></g></g></g></g></g></g></g></g>
+</svg>

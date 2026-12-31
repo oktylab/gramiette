@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest'
+import { activityViewAhead } from '@/frontend/features/activity/utils/view/activityViewAhead'
+import { storageValues } from '@/frontend/services/storage/StorageValues'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('viewAhead', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it.each([
+    { name: 'on a phone the panel covers the lower half', right: 0, bottom: 422 },
+    { name: 'on a wide screen the panel stands beside the map', right: 420, bottom: 0 },
+  ])('$name', ({ right, bottom }) => {
+    const view = activityViewAhead(
+      { ...storageValues.map.atStart(), right, theme: 'dark', fine: storageValues.fineMap.atStart() },
+      844,
+    )
+    expect(view.covered).toMatchObject({ right, bottom })
+  })
+})

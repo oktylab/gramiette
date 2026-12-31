@@ -1,62 +1,66 @@
-import type { ListedRecipe, recipes } from '@/contracts/recipes'
-import type { Sent } from '@/core/endpoint'
-
-type Ingredient = ListedRecipe['ingredients'][number]
-
-type Snapshot = Ingredient['snapshot']
-
-export type SentIngredient = Sent<typeof recipes.save>['body']['ingredients'][number]
-
-const CREATED = '2026-03-01T08:00:00.000Z'
+import { assert } from 'vitest'
+import type { FoodSnapshot, Ingredient, Recipe } from '@/shared/schemas/foods/food'
+import type { LoggedFood, RecipeFood } from '@/shared/schemas/foods/foods'
+import type { recipes } from '@/shared/schemas/foods/recipes'
+import { nutrientsFor } from '@/shared/calculations/nutrients/amounts'
+import { recipeRow } from '@/backend/utils/foods/recipeRow'
+import { snapshotOf } from './diary'
+import { listedFood } from './listedFoods'
+import type { Sent } from '@/shared/core/endpoint'
+import type { diaryEntries, Entry, Unpacked } from '@/shared/schemas/diary/diaryEntries'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function energySnapshot(name: string, energy: number): Snapshot {
-  return {
-    foodId: null,
-    source: 'usda',
-    sourceId: null,
-    name,
-    brand: null,
-    basisUnit: 'g',
-    nutrients: { energy },
-    flags: {},
-    density: null,
-    servings: [],
-    defaultServingId: null,
-    packageQuantity: null,
-    license: null,
-    attribution: null,
-    capturedFrom: null,
-  }
+type RecipeListed = LoggedFood & RecipeFood
+
+export type SentIngredient = Sent<typeof recipes.add>['body']['ingredients'][number]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function energySnapshot(name: string, energy: number): FoodSnapshot {
+  return snapshotOf({ source: 'usda', name, nutrients: { energy } })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function ingredient(name: string, energy: number, grams: number, over: Partial<Ingredient> = {}): Ingredient {
-  return { foodId: name, recipeId: null, amount: grams, unit: 'g', snapshot: energySnapshot(name, energy), ...over }
+  return { foodId: name, amount: grams, unit: 'g', snapshot: energySnapshot(name, energy), ...over }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function listedRecipe(over: Partial<ListedRecipe> = {}): ListedRecipe {
-  return {
-    id: 'recipe',
-    name: 'Recipe',
-    icon: null,
-    servings: 4,
-    cookedWeightG: null,
-    split: false,
-    notes: null,
-    createdAt: CREATED,
-    updatedAt: CREATED,
-    ingredients: [],
-    nutrition: { total: {}, perServing: {}, flags: {}, missing: {}, rawWeightG: null, weightG: null },
-    last: null,
-    ...over,
-  }
+export function recipeOf(recipe: Partial<Recipe> = {}, over: Partial<LoggedFood> = {}): RecipeListed {
+  const made = { servings: 4, cookedWeightG: null, split: false, notes: null, ingredients: [], ...recipe }
+  const { name = 'Recipe' } = over
+  const { basisUnit, nutrients, nutrientFlags = {}, servings = [], icon = 'dish' } = recipeRow({ name, recipe: made })
+  const food = { id: 'recipe', source: 'recipe', name, icon, basisUnit, nutrients, nutrientFlags, servings } as const
+  return { ...listedFood({ ...food, defaultServingId: 'portion', license: null, ...over }), recipe: made }
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const grams = (foodId: string, amount: number): SentIngredient => ({ foodId, amount, unit: 'g' })
 
-export const part = (recipeId: string, amount: number, unit = 'g'): SentIngredient => ({ recipeId, amount, unit })
+export const portions = (foodId: string, amount: number): SentIngredient => ({ foodId, amount, unit: 'serving' })
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function energyFor({ nutrients, nutrientFlags, servings, basisUnit }: RecipeFood, amount = 1): number {
+  const basis = { nutrients, flags: nutrientFlags, servings, basisUnit }
+  return nutrientsFor(basis, { amount, unit: 'serving' }).nutrients.energy ?? NaN
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function undoOf({ was, entries }: Unpacked): Sent<typeof diaryEntries.pack>['body'] {
+  assert(was.snapshot.source === 'recipe' && was.snapshot.foodId, 'only a recipe was unpacked')
+  const { foodId } = was.snapshot
+  const snapshot = { ...was.snapshot, foodId, source: 'recipe' as const, packageQuantity: null }
+  return { was: { ...was, snapshot }, entryIds: entries.map(({ id }) => id) }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function amountsOf(entries: Entry[]): string[] {
+  return entries.map(({ name, amount, unit }) => `${name} ${amount} ${unit}`)
+}

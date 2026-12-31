@@ -1,0 +1,1897 @@
+{
+  "updated": "2026-12-28",
+  "systems": {
+    "dri": {
+      "name": "US/Canada Dietary Reference Intakes",
+      "sources": ["hc2025vitamins", "hc2025elements", "hc2026macros"]
+    },
+    "efsa": {
+      "name": "EFSA Dietary Reference Values",
+      "sources": ["efsa2017drv", "efsa2025ul", "efsa2019sodium", "efsa2019chloride", "efsa2015caffeine"]
+    }
+  },
+  "nutrients": {
+    "vitamin_a": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 600, "basis": "PRI", "ar": 480 },
+          { "from": 15, "value": 750, "basis": "PRI", "ar": 580 },
+          { "from": 18, "value": 750, "basis": "PRI", "ar": 570 }
+        ],
+        "female": [
+          { "from": 14, "value": 600, "basis": "PRI", "ar": 480 },
+          { "from": 15, "value": 650, "basis": "PRI", "ar": 490 },
+          { "from": 18, "value": 650, "basis": "PRI", "ar": 490 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 700, "basis": "PRI", "ar": 540 },
+          { "from": 15, "value": 700, "basis": "PRI", "ar": 540 },
+          { "from": 18, "value": 700, "basis": "PRI", "ar": 540 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1300, "basis": "PRI", "ar": 1020 },
+          { "from": 15, "value": 1300, "basis": "PRI", "ar": 1020 },
+          { "from": 18, "value": 1300, "basis": "PRI", "ar": 1020 }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 900, "basis": "RDA", "ar": 630 },
+          { "from": 19, "value": 900, "basis": "RDA", "ar": 625 }
+        ],
+        "female": [
+          { "from": 14, "value": 700, "basis": "RDA", "ar": 485 },
+          { "from": 19, "value": 700, "basis": "RDA", "ar": 500 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 750, "basis": "RDA", "ar": 530 },
+          { "from": 19, "value": 770, "basis": "RDA", "ar": 550 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1200, "basis": "RDA", "ar": 885 },
+          { "from": 19, "value": 1300, "basis": "RDA", "ar": 900 }
+        ]
+      },
+      "judge": { "minDays": 90, "cvWithin": 2.23, "assumed": false },
+      "note": [
+        "N",
+        "o",
+        " ",
+        "U",
+        "L",
+        " ",
+        "h",
+        "e",
+        "r",
+        "e",
+        ":",
+        " ",
+        "i",
+        "t",
+        " ",
+        "c",
+        "o",
+        "v",
+        "e",
+        "r",
+        "s",
+        " ",
+        "p",
+        "r",
+        "e",
+        "f",
+        "o",
+        "r",
+        "m",
+        "e",
+        "d",
+        " ",
+        "r",
+        "e",
+        "t",
+        "i",
+        "n",
+        "o",
+        "l",
+        " ",
+        "o",
+        "n",
+        "l",
+        "y",
+        ",",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "r",
+        "e",
+        "g",
+        "i",
+        "s",
+        "t",
+        "r",
+        "y",
+        " ",
+        "v",
+        "a",
+        "l",
+        "u",
+        "e",
+        " ",
+        "i",
+        "s",
+        " ",
+        "R",
+        "A",
+        "E",
+        " ",
+        "(",
+        "r",
+        "e",
+        "t",
+        "i",
+        "n",
+        "o",
+        "l",
+        " ",
+        "+",
+        " ",
+        "c",
+        "a",
+        "r",
+        "o",
+        "t",
+        "e",
+        "n",
+        "o",
+        "i",
+        "d",
+        "s",
+        ")",
+        ".",
+        " ",
+        "E",
+        "F",
+        "S",
+        "A",
+        " ",
+        "u",
+        "s",
+        "e",
+        "s",
+        " ",
+        "R",
+        "E",
+        ",",
+        " ",
+        "w",
+        "h",
+        "e",
+        "r",
+        "e",
+        " ",
+        "6",
+        " ",
+        "µ",
+        "g",
+        " ",
+        "b",
+        "e",
+        "t",
+        "a",
+        "-",
+        "c",
+        "a",
+        "r",
+        "o",
+        "t",
+        "e",
+        "n",
+        "e",
+        " ",
+        "=",
+        " ",
+        "1",
+        " ",
+        "µ",
+        "g",
+        ";",
+        " ",
+        "R",
+        "A",
+        "E",
+        " ",
+        "u",
+        "s",
+        "e",
+        "s",
+        " ",
+        "1",
+        "2",
+        "."
+      ]
+    },
+    "vitamin_c": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 70, "basis": "PRI", "ar": 60 },
+          { "from": 15, "value": 100, "basis": "PRI", "ar": 85 },
+          { "from": 18, "value": 110, "basis": "PRI", "ar": 90 }
+        ],
+        "female": [
+          { "from": 14, "value": 70, "basis": "PRI", "ar": 60 },
+          { "from": 15, "value": 90, "basis": "PRI", "ar": 75 },
+          { "from": 18, "value": 95, "basis": "PRI", "ar": 80 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 105, "basis": "PRI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 155, "basis": "PRI", "ar": 145 }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 75, "basis": "RDA", "ar": 63, "ul": 1800 },
+          { "from": 19, "value": 90, "basis": "RDA", "ar": 75, "ul": 2000 }
+        ],
+        "female": [
+          { "from": 14, "value": 65, "basis": "RDA", "ar": 56, "ul": 1800 },
+          { "from": 19, "value": 75, "basis": "RDA", "ar": 60, "ul": 2000 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 80, "basis": "RDA", "ar": 66, "ul": 1800 },
+          { "from": 19, "value": 85, "basis": "RDA", "ar": 70, "ul": 2000 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 115, "basis": "RDA", "ar": 96, "ul": 1800 },
+          { "from": 19, "value": 120, "basis": "RDA", "ar": 100, "ul": 2000 }
+        ]
+      },
+      "judge": { "minDays": 14, "cvWithin": 0.53, "assumed": false },
+      "note": "Smokers: +35 mg/day (DRI)."
+    },
+    "vitamin_d": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 15, "basis": "AI", "ul": 100 }
+        ],
+        "female": [
+          { "from": 14, "value": 15, "basis": "AI", "ul": 100 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 15, "basis": "AI", "ul": 100 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 15, "basis": "AI", "ul": 100 }
+        ],
+        "ulKind": "UL"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 15, "basis": "RDA", "ar": 10, "ul": 100 },
+          { "from": 71, "value": 20, "basis": "RDA", "ar": 10, "ul": 100 }
+        ],
+        "female": [
+          { "from": 14, "value": 15, "basis": "RDA", "ar": 10, "ul": 100 },
+          { "from": 71, "value": 20, "basis": "RDA", "ar": 10, "ul": 100 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 15, "basis": "RDA", "ar": 10, "ul": 100 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 15, "basis": "RDA", "ar": 10, "ul": 100 }
+        ]
+      },
+      "judge": {
+        "minDays": 90,
+        "cvWithin": 1.06,
+        "assumed": false,
+        "neverSayLow": "sun is a second source the diary cannot see"
+      }
+    },
+    "vitamin_e": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 13, "basis": "AI", "ul": 220 },
+          { "from": 15, "value": 13, "basis": "AI", "ul": 260 },
+          { "from": 18, "value": 13, "basis": "AI", "ul": 300 }
+        ],
+        "female": [
+          { "from": 14, "value": 11, "basis": "AI", "ul": 220 },
+          { "from": 15, "value": 11, "basis": "AI", "ul": 260 },
+          { "from": 18, "value": 11, "basis": "AI", "ul": 300 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 11, "basis": "AI", "ul": 220 },
+          { "from": 15, "value": 11, "basis": "AI", "ul": 260 },
+          { "from": 18, "value": 11, "basis": "AI", "ul": 300 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 11, "basis": "AI", "ul": 220 },
+          { "from": 15, "value": 11, "basis": "AI", "ul": 260 },
+          { "from": 18, "value": 11, "basis": "AI", "ul": 300 }
+        ],
+        "ulKind": "UL"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 15, "basis": "RDA", "ar": 12 },
+          { "from": 19, "value": 15, "basis": "RDA", "ar": 12 }
+        ],
+        "female": [
+          { "from": 14, "value": 15, "basis": "RDA", "ar": 12 },
+          { "from": 19, "value": 15, "basis": "RDA", "ar": 12 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 15, "basis": "RDA", "ar": 12 },
+          { "from": 19, "value": 15, "basis": "RDA", "ar": 12 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 19, "basis": "RDA", "ar": 16 },
+          { "from": 19, "value": 19, "basis": "RDA", "ar": 16 }
+        ]
+      },
+      "judge": { "minDays": 7, "cvWithin": 0.39, "assumed": false },
+      "note": [
+        "N",
+        "o",
+        " ",
+        "D",
+        "R",
+        "I",
+        " ",
+        "U",
+        "L",
+        " ",
+        "h",
+        "e",
+        "r",
+        "e",
+        ":",
+        " ",
+        "i",
+        "t",
+        " ",
+        "i",
+        "s",
+        " ",
+        "f",
+        "o",
+        "r",
+        " ",
+        "s",
+        "u",
+        "p",
+        "p",
+        "l",
+        "e",
+        "m",
+        "e",
+        "n",
+        "t",
+        "s",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "f",
+        "o",
+        "r",
+        "t",
+        "i",
+        "f",
+        "i",
+        "e",
+        "d",
+        " ",
+        "f",
+        "o",
+        "o",
+        "d",
+        " ",
+        "o",
+        "n",
+        "l",
+        "y",
+        ".",
+        " ",
+        "E",
+        "F",
+        "S",
+        "A",
+        " ",
+        "U",
+        "L",
+        " ",
+        "2",
+        "0",
+        "2",
+        "4",
+        ":",
+        " ",
+        "a",
+        "l",
+        "p",
+        "h",
+        "a",
+        "-",
+        "t",
+        "o",
+        "c",
+        "o",
+        "p",
+        "h",
+        "e",
+        "r",
+        "o",
+        "l",
+        " ",
+        "f",
+        "r",
+        "o",
+        "m",
+        " ",
+        "a",
+        "l",
+        "l",
+        " ",
+        "s",
+        "o",
+        "u",
+        "r",
+        "c",
+        "e",
+        "s",
+        "."
+      ]
+    },
+    "vitamin_k": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 45, "basis": "AI" },
+          { "from": 15, "value": 65, "basis": "AI" },
+          { "from": 18, "value": 70, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 45, "basis": "AI" },
+          { "from": 15, "value": 65, "basis": "AI" },
+          { "from": 18, "value": 70, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 70, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 70, "basis": "AI" }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 75, "basis": "AI" },
+          { "from": 19, "value": 120, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 75, "basis": "AI" },
+          { "from": 19, "value": 90, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 75, "basis": "AI" },
+          { "from": 19, "value": 90, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 75, "basis": "AI" },
+          { "from": 19, "value": 90, "basis": "AI" }
+        ]
+      },
+      "judge": { "minDays": 28, "cvWithin": 0.65, "assumed": false },
+      "note": "DRI: total vitamin K. EFSA: phylloquinone only."
+    },
+    "vitamin_b1": {
+      "kind": "target",
+      "efsa": {
+        "formula": { "per": "MJ", "value": 0.1, "ar": 0.072, "basis": "PRI" }
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 1.2, "basis": "RDA", "ar": 1 }
+        ],
+        "female": [
+          { "from": 14, "value": 1, "basis": "RDA", "ar": 0.9 },
+          { "from": 19, "value": 1.1, "basis": "RDA", "ar": 0.9 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1.4, "basis": "RDA", "ar": 1.2 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1.4, "basis": "RDA", "ar": 1.2 }
+        ]
+      },
+      "judge": { "minDays": 14, "cvWithin": 0.43, "assumed": false }
+    },
+    "vitamin_b2": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 1.4, "basis": "PRI", "ar": 1.1 },
+          { "from": 15, "value": 1.6, "basis": "PRI", "ar": 1.4 },
+          { "from": 18, "value": 1.6, "basis": "PRI", "ar": 1.3 }
+        ],
+        "female": [
+          { "from": 14, "value": 1.4, "basis": "PRI", "ar": 1.1 },
+          { "from": 15, "value": 1.6, "basis": "PRI", "ar": 1.4 },
+          { "from": 18, "value": 1.6, "basis": "PRI", "ar": 1.3 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1.9, "basis": "PRI", "ar": 1.5 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 2.0, "basis": "PRI", "ar": 1.7 }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 1.3, "basis": "RDA", "ar": 1.1 }
+        ],
+        "female": [
+          { "from": 14, "value": 1, "basis": "RDA", "ar": 0.9 },
+          { "from": 19, "value": 1.1, "basis": "RDA", "ar": 0.9 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1.4, "basis": "RDA", "ar": 1.2 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1.6, "basis": "RDA", "ar": 1.3 }
+        ]
+      },
+      "judge": { "minDays": 7, "cvWithin": 0.37, "assumed": false }
+    },
+    "vitamin_b3": {
+      "kind": "target",
+      "efsa": {
+        "formula": { "per": "MJ", "value": 1.6, "ar": 1.3, "basis": "PRI" }
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 16, "basis": "RDA", "ar": 12 },
+          { "from": 19, "value": 16, "basis": "RDA", "ar": 12 }
+        ],
+        "female": [
+          { "from": 14, "value": 14, "basis": "RDA", "ar": 11 },
+          { "from": 19, "value": 14, "basis": "RDA", "ar": 11 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 18, "basis": "RDA", "ar": 14 },
+          { "from": 19, "value": 18, "basis": "RDA", "ar": 14 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 17, "basis": "RDA", "ar": 13 },
+          { "from": 19, "value": 17, "basis": "RDA", "ar": 13 }
+        ]
+      },
+      "judge": {
+        "minDays": 7,
+        "cvWithin": 0.39,
+        "assumed": false,
+        "neverSayLow": "food tables leave out the niacin the body makes from protein"
+      },
+      "note": [
+        "B",
+        "o",
+        "t",
+        "h",
+        " ",
+        "s",
+        "y",
+        "s",
+        "t",
+        "e",
+        "m",
+        "s",
+        " ",
+        "c",
+        "o",
+        "u",
+        "n",
+        "t",
+        " ",
+        "n",
+        "i",
+        "a",
+        "c",
+        "i",
+        "n",
+        " ",
+        "e",
+        "q",
+        "u",
+        "i",
+        "v",
+        "a",
+        "l",
+        "e",
+        "n",
+        "t",
+        "s",
+        ";",
+        " ",
+        "f",
+        "o",
+        "o",
+        "d",
+        " ",
+        "d",
+        "a",
+        "t",
+        "a",
+        " ",
+        "g",
+        "i",
+        "v",
+        "e",
+        "s",
+        " ",
+        "p",
+        "r",
+        "e",
+        "f",
+        "o",
+        "r",
+        "m",
+        "e",
+        "d",
+        " ",
+        "n",
+        "i",
+        "a",
+        "c",
+        "i",
+        "n",
+        " ",
+        "o",
+        "n",
+        "l",
+        "y",
+        ",",
+        " ",
+        "s",
+        "o",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "d",
+        "i",
+        "a",
+        "r",
+        "y",
+        " ",
+        "u",
+        "n",
+        "d",
+        "e",
+        "r",
+        "c",
+        "o",
+        "u",
+        "n",
+        "t",
+        "s",
+        "."
+      ]
+    },
+    "vitamin_b5": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 5, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 5, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 5, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 7, "basis": "AI" }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 5, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 5, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 6, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 7, "basis": "AI" }
+        ]
+      },
+      "judge": { "minDays": 14, "cvWithin": 0.4, "assumed": true }
+    },
+    "vitamin_b6": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 1.4, "basis": "PRI", "ar": 1.2, "ul": 8.6 },
+          { "from": 15, "value": 1.7, "basis": "PRI", "ar": 1.5, "ul": 10.7 },
+          { "from": 18, "value": 1.7, "basis": "PRI", "ar": 1.5, "ul": 12 }
+        ],
+        "female": [
+          { "from": 14, "value": 1.4, "basis": "PRI", "ar": 1.2, "ul": 8.6 },
+          { "from": 15, "value": 1.6, "basis": "PRI", "ar": 1.3, "ul": 10.7 },
+          { "from": 18, "value": 1.6, "basis": "PRI", "ar": 1.3, "ul": 12 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1.8, "basis": "PRI", "ar": 1.5, "ul": 8.6 },
+          { "from": 15, "value": 1.8, "basis": "PRI", "ar": 1.5, "ul": 10.7 },
+          { "from": 18, "value": 1.8, "basis": "PRI", "ar": 1.5, "ul": 12 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1.7, "basis": "PRI", "ar": 1.4, "ul": 8.6 },
+          { "from": 15, "value": 1.7, "basis": "PRI", "ar": 1.4, "ul": 10.7 },
+          { "from": 18, "value": 1.7, "basis": "PRI", "ar": 1.4, "ul": 12 }
+        ],
+        "ulKind": "UL"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 1.3, "basis": "RDA", "ar": 1.1, "ul": 80 },
+          { "from": 19, "value": 1.3, "basis": "RDA", "ar": 1.1, "ul": 100 },
+          { "from": 51, "value": 1.7, "basis": "RDA", "ar": 1.4, "ul": 100 }
+        ],
+        "female": [
+          { "from": 14, "value": 1.2, "basis": "RDA", "ar": 1, "ul": 80 },
+          { "from": 19, "value": 1.3, "basis": "RDA", "ar": 1.1, "ul": 100 },
+          { "from": 51, "value": 1.5, "basis": "RDA", "ar": 1.3, "ul": 100 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1.9, "basis": "RDA", "ar": 1.6, "ul": 80 },
+          { "from": 19, "value": 1.9, "basis": "RDA", "ar": 1.6, "ul": 100 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 2, "basis": "RDA", "ar": 1.7, "ul": 80 },
+          { "from": 19, "value": 2, "basis": "RDA", "ar": 1.7, "ul": 100 }
+        ]
+      },
+      "judge": { "minDays": 7, "cvWithin": 0.34, "assumed": false }
+    },
+    "vitamin_b7": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 35, "basis": "AI" },
+          { "from": 18, "value": 40, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 35, "basis": "AI" },
+          { "from": 18, "value": 40, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 40, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 45, "basis": "AI" }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 25, "basis": "AI" },
+          { "from": 19, "value": 30, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 25, "basis": "AI" },
+          { "from": 19, "value": 30, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 30, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 35, "basis": "AI" }
+        ]
+      },
+      "judge": { "minDays": 14, "cvWithin": 0.4, "assumed": true }
+    },
+    "vitamin_b9": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 270, "basis": "PRI", "ar": 210 },
+          { "from": 15, "value": 330, "basis": "PRI", "ar": 250 },
+          { "from": 18, "value": 330, "basis": "PRI", "ar": 250 }
+        ],
+        "female": [
+          { "from": 14, "value": 270, "basis": "PRI", "ar": 210 },
+          { "from": 15, "value": 330, "basis": "PRI", "ar": 250 },
+          { "from": 18, "value": 330, "basis": "PRI", "ar": 250 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 600, "basis": "AI" },
+          { "from": 15, "value": 600, "basis": "AI" },
+          { "from": 18, "value": 600, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 500, "basis": "PRI", "ar": 380 },
+          { "from": 15, "value": 500, "basis": "PRI", "ar": 380 },
+          { "from": 18, "value": 500, "basis": "PRI", "ar": 380 }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 400, "basis": "RDA", "ar": 330 },
+          { "from": 19, "value": 400, "basis": "RDA", "ar": 320 }
+        ],
+        "female": [
+          { "from": 14, "value": 400, "basis": "RDA", "ar": 330 },
+          { "from": 19, "value": 400, "basis": "RDA", "ar": 320 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 600, "basis": "RDA", "ar": 520 },
+          { "from": 19, "value": 600, "basis": "RDA", "ar": 520 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 500, "basis": "RDA", "ar": 450 },
+          { "from": 19, "value": 500, "basis": "RDA", "ar": 450 }
+        ]
+      },
+      "judge": { "minDays": 14, "cvWithin": 0.53, "assumed": false },
+      "note": [
+        "D",
+        "F",
+        "E",
+        ":",
+        " ",
+        "f",
+        "o",
+        "o",
+        "d",
+        " ",
+        "f",
+        "o",
+        "l",
+        "a",
+        "t",
+        "e",
+        " ",
+        "+",
+        " ",
+        "1",
+        ".",
+        "7",
+        " ",
+        "x",
+        " ",
+        "f",
+        "o",
+        "l",
+        "i",
+        "c",
+        " ",
+        "a",
+        "c",
+        "i",
+        "d",
+        ".",
+        " ",
+        "W",
+        "o",
+        "m",
+        "e",
+        "n",
+        " ",
+        "w",
+        "h",
+        "o",
+        " ",
+        "c",
+        "o",
+        "u",
+        "l",
+        "d",
+        " ",
+        "b",
+        "e",
+        "c",
+        "o",
+        "m",
+        "e",
+        " ",
+        "p",
+        "r",
+        "e",
+        "g",
+        "n",
+        "a",
+        "n",
+        "t",
+        ":",
+        " ",
+        "4",
+        "0",
+        "0",
+        " ",
+        "µ",
+        "g",
+        " ",
+        "f",
+        "o",
+        "l",
+        "i",
+        "c",
+        " ",
+        "a",
+        "c",
+        "i",
+        "d",
+        " ",
+        "a",
+        " ",
+        "d",
+        "a",
+        "y",
+        " ",
+        "o",
+        "n",
+        " ",
+        "t",
+        "o",
+        "p",
+        " ",
+        "o",
+        "f",
+        " ",
+        "f",
+        "o",
+        "o",
+        "d",
+        " ",
+        "(",
+        "D",
+        "R",
+        "I",
+        " ",
+        "n",
+        "o",
+        "t",
+        "e",
+        ")",
+        "."
+      ]
+    },
+    "vitamin_b12": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 3.5, "basis": "AI" },
+          { "from": 15, "value": 4, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 3.5, "basis": "AI" },
+          { "from": 15, "value": 4, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 4.5, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 5, "basis": "AI" }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 2.4, "basis": "RDA", "ar": 2 }
+        ],
+        "female": [
+          { "from": 14, "value": 2.4, "basis": "RDA", "ar": 2 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 2.6, "basis": "RDA", "ar": 2.2 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 2.8, "basis": "RDA", "ar": 2.4 }
+        ]
+      },
+      "judge": { "minDays": 90, "cvWithin": 1.0, "assumed": false },
+      "note": "Over 50: mostly from fortified food or a supplement (DRI note)."
+    },
+    "calcium": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 1150, "basis": "PRI", "ar": 960 },
+          { "from": 18, "value": 1000, "basis": "PRI", "ar": 860, "ul": 2500 },
+          { "from": 25, "value": 950, "basis": "PRI", "ar": 750, "ul": 2500 }
+        ],
+        "female": [
+          { "from": 14, "value": 1150, "basis": "PRI", "ar": 960 },
+          { "from": 18, "value": 1000, "basis": "PRI", "ar": 860, "ul": 2500 },
+          { "from": 25, "value": 950, "basis": "PRI", "ar": 750, "ul": 2500 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1150, "basis": "PRI", "ar": 960 },
+          { "from": 18, "value": 1000, "basis": "PRI", "ar": 860, "ul": 2500 },
+          { "from": 25, "value": 950, "basis": "PRI", "ar": 750, "ul": 2500 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1150, "basis": "PRI", "ar": 960 },
+          { "from": 18, "value": 1000, "basis": "PRI", "ar": 860, "ul": 2500 },
+          { "from": 25, "value": 950, "basis": "PRI", "ar": 750, "ul": 2500 }
+        ],
+        "ulKind": "UL"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 1300, "basis": "RDA", "ar": 1100, "ul": 3000 },
+          { "from": 19, "value": 1000, "basis": "RDA", "ar": 800, "ul": 2500 },
+          { "from": 51, "value": 1000, "basis": "RDA", "ar": 800, "ul": 2000 },
+          { "from": 71, "value": 1200, "basis": "RDA", "ar": 1000, "ul": 2000 }
+        ],
+        "female": [
+          { "from": 14, "value": 1300, "basis": "RDA", "ar": 1100, "ul": 3000 },
+          { "from": 19, "value": 1000, "basis": "RDA", "ar": 800, "ul": 2500 },
+          { "from": 51, "value": 1200, "basis": "RDA", "ar": 1000, "ul": 2000 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1300, "basis": "RDA", "ar": 1100, "ul": 3000 },
+          { "from": 19, "value": 1000, "basis": "RDA", "ar": 800, "ul": 2500 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1300, "basis": "RDA", "ar": 1100, "ul": 3000 },
+          { "from": 19, "value": 1000, "basis": "RDA", "ar": 800, "ul": 2500 }
+        ]
+      },
+      "judge": { "minDays": 7, "cvWithin": 0.4, "assumed": false },
+      "note": "EFSA sets no UL under 18."
+    },
+    "iron": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 11, "basis": "PRI", "ar": 8, "ul": 30 },
+          { "from": 15, "value": 11, "basis": "PRI", "ar": 8, "ul": 35 },
+          { "from": 18, "value": 11, "basis": "PRI", "ar": 6, "ul": 40 }
+        ],
+        "female": [
+          { "from": 14, "value": 13, "basis": "PRI", "ar": 7, "ul": 30 },
+          { "from": 15, "value": 13, "basis": "PRI", "ar": 7, "ul": 35 },
+          { "from": 18, "value": 16, "basis": "PRI", "ar": 7, "ul": 40 },
+          { "from": 51, "value": 11, "basis": "PRI", "ar": 6, "ul": 40 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 16, "basis": "PRI", "ul": 30 },
+          { "from": 15, "value": 16, "basis": "PRI", "ul": 35 },
+          { "from": 18, "value": 16, "basis": "PRI", "ul": 40 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 16, "basis": "PRI", "ul": 30 },
+          { "from": 15, "value": 16, "basis": "PRI", "ul": 35 },
+          { "from": 18, "value": 16, "basis": "PRI", "ul": 40 }
+        ],
+        "ulKind": "safe_level"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 11, "basis": "RDA", "ar": 7.7, "ul": 45 },
+          { "from": 19, "value": 8, "basis": "RDA", "ar": 6, "ul": 45 }
+        ],
+        "female": [
+          { "from": 14, "value": 15, "basis": "RDA", "ar": 7.9, "ul": 45 },
+          { "from": 19, "value": 18, "basis": "RDA", "ar": 8.1, "ul": 45 },
+          { "from": 51, "value": 8, "basis": "RDA", "ar": 5, "ul": 45 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 27, "basis": "RDA", "ar": 23, "ul": 45 },
+          { "from": 19, "value": 27, "basis": "RDA", "ar": 22, "ul": 45 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 10, "basis": "RDA", "ar": 7, "ul": 45 },
+          { "from": 19, "value": 9, "basis": "RDA", "ar": 6.5, "ul": 45 }
+        ]
+      },
+      "judge": { "minDays": 7, "cvWithin": 0.35, "assumed": false },
+      "note": "DRI: vegetarians x 1.8. Female 51+ row = after menopause: ask, do not assume by age."
+    },
+    "magnesium": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 300, "basis": "AI" },
+          { "from": 18, "value": 350, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 250, "basis": "AI" },
+          { "from": 18, "value": 300, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 300, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 300, "basis": "AI" }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 410, "basis": "RDA", "ar": 340 },
+          { "from": 19, "value": 400, "basis": "RDA", "ar": 330 },
+          { "from": 31, "value": 420, "basis": "RDA", "ar": 350 }
+        ],
+        "female": [
+          { "from": 14, "value": 360, "basis": "RDA", "ar": 300 },
+          { "from": 19, "value": 310, "basis": "RDA", "ar": 255 },
+          { "from": 31, "value": 320, "basis": "RDA", "ar": 265 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 400, "basis": "RDA", "ar": 335 },
+          { "from": 19, "value": 350, "basis": "RDA", "ar": 290 },
+          { "from": 31, "value": 360, "basis": "RDA", "ar": 300 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 360, "basis": "RDA", "ar": 300 },
+          { "from": 19, "value": 310, "basis": "RDA", "ar": 255 },
+          { "from": 31, "value": 320, "basis": "RDA", "ar": 265 }
+        ]
+      },
+      "judge": { "minDays": 7, "cvWithin": 0.28, "assumed": false },
+      "note": "No UL here: both systems set one for supplements only (350 DRI, 250 EFSA)."
+    },
+    "phosphorus": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 640, "basis": "AI" },
+          { "from": 18, "value": 550, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 640, "basis": "AI" },
+          { "from": 18, "value": 550, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 640, "basis": "AI" },
+          { "from": 18, "value": 550, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 640, "basis": "AI" },
+          { "from": 18, "value": 550, "basis": "AI" }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 1250, "basis": "RDA", "ar": 1055, "ul": 4000 },
+          { "from": 19, "value": 700, "basis": "RDA", "ar": 580, "ul": 4000 },
+          { "from": 71, "value": 700, "basis": "RDA", "ar": 580, "ul": 3000 }
+        ],
+        "female": [
+          { "from": 14, "value": 1250, "basis": "RDA", "ar": 1055, "ul": 4000 },
+          { "from": 19, "value": 700, "basis": "RDA", "ar": 580, "ul": 4000 },
+          { "from": 71, "value": 700, "basis": "RDA", "ar": 580, "ul": 3000 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1250, "basis": "RDA", "ar": 1055, "ul": 3500 },
+          { "from": 19, "value": 700, "basis": "RDA", "ar": 580, "ul": 3500 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1250, "basis": "RDA", "ar": 1055, "ul": 4000 },
+          { "from": 19, "value": 700, "basis": "RDA", "ar": 580, "ul": 4000 }
+        ]
+      },
+      "judge": { "minDays": 7, "cvWithin": 0.24, "assumed": false }
+    },
+    "potassium": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 2700, "basis": "AI" },
+          { "from": 15, "value": 3500, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 2700, "basis": "AI" },
+          { "from": 15, "value": 3500, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 3500, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 4000, "basis": "AI" }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 3000, "basis": "AI" },
+          { "from": 19, "value": 3400, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 2300, "basis": "AI" },
+          { "from": 19, "value": 2600, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 2600, "basis": "AI" },
+          { "from": 19, "value": 2900, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 2500, "basis": "AI" },
+          { "from": 19, "value": 2800, "basis": "AI" }
+        ]
+      },
+      "judge": { "minDays": 7, "cvWithin": 0.27, "assumed": false }
+    },
+    "zinc": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 10.7, "basis": "PRI", "ar": 8.9, "ul": 18 },
+          { "from": 15, "value": 14.2, "basis": "PRI", "ar": 11.8, "ul": 22 },
+          { "from": 18, "value": 11.7, "basis": "PRI", "ar": 9.3, "ul": 25 }
+        ],
+        "female": [
+          { "from": 14, "value": 10.7, "basis": "PRI", "ar": 8.9, "ul": 18 },
+          { "from": 15, "value": 11.9, "basis": "PRI", "ar": 9.9, "ul": 22 },
+          { "from": 18, "value": 9.3, "basis": "PRI", "ar": 7.6, "ul": 25 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 12.3, "basis": "PRI", "ul": 18 },
+          { "from": 15, "value": 13.5, "basis": "PRI", "ul": 22 },
+          { "from": 18, "value": 10.9, "basis": "PRI", "ul": 25 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 13.6, "basis": "PRI", "ul": 18 },
+          { "from": 15, "value": 14.8, "basis": "PRI", "ul": 22 },
+          { "from": 18, "value": 12.2, "basis": "PRI", "ul": 25 }
+        ],
+        "ulKind": "UL"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 11, "basis": "RDA", "ar": 8.5, "ul": 34 },
+          { "from": 19, "value": 11, "basis": "RDA", "ar": 9.4, "ul": 40 }
+        ],
+        "female": [
+          { "from": 14, "value": 9, "basis": "RDA", "ar": 7.3, "ul": 34 },
+          { "from": 19, "value": 8, "basis": "RDA", "ar": 6.8, "ul": 40 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 12, "basis": "RDA", "ar": 10.5, "ul": 34 },
+          { "from": 19, "value": 11, "basis": "RDA", "ar": 9.5, "ul": 40 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 13, "basis": "RDA", "ar": 10.9, "ul": 34 },
+          { "from": 19, "value": 12, "basis": "RDA", "ar": 10.4, "ul": 40 }
+        ]
+      },
+      "judge": { "minDays": 7, "cvWithin": 0.32, "assumed": false },
+      "note": [
+        "E",
+        "F",
+        "S",
+        "A",
+        " ",
+        "d",
+        "e",
+        "p",
+        "e",
+        "n",
+        "d",
+        "s",
+        " ",
+        "o",
+        "n",
+        " ",
+        "p",
+        "h",
+        "y",
+        "t",
+        "a",
+        "t",
+        "e",
+        ".",
+        " ",
+        "S",
+        "t",
+        "o",
+        "r",
+        "e",
+        "d",
+        ":",
+        " ",
+        "6",
+        "0",
+        "0",
+        " ",
+        "m",
+        "g",
+        "/",
+        "d",
+        "a",
+        "y",
+        ".",
+        " ",
+        "M",
+        "e",
+        "n",
+        " ",
+        "3",
+        "0",
+        "0",
+        "/",
+        "6",
+        "0",
+        "0",
+        "/",
+        "9",
+        "0",
+        "0",
+        "/",
+        "1",
+        "2",
+        "0",
+        "0",
+        ":",
+        " ",
+        "9",
+        ".",
+        "4",
+        "/",
+        "1",
+        "1",
+        ".",
+        "7",
+        "/",
+        "1",
+        "4",
+        ".",
+        "0",
+        "/",
+        "1",
+        "6",
+        ".",
+        "3",
+        ";",
+        " ",
+        "w",
+        "o",
+        "m",
+        "e",
+        "n",
+        " ",
+        "7",
+        ".",
+        "5",
+        "/",
+        "9",
+        ".",
+        "3",
+        "/",
+        "1",
+        "1",
+        ".",
+        "0",
+        "/",
+        "1",
+        "2",
+        ".",
+        "7",
+        ".",
+        " ",
+        "P",
+        "r",
+        "e",
+        "g",
+        "n",
+        "a",
+        "n",
+        "c",
+        "y",
+        " ",
+        "+",
+        "1",
+        ".",
+        "6",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "l",
+        "a",
+        "c",
+        "t",
+        "a",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "+",
+        "2",
+        ".",
+        "9",
+        " ",
+        "a",
+        "r",
+        "e",
+        " ",
+        "a",
+        "d",
+        "d",
+        "e",
+        "d",
+        " ",
+        "t",
+        "o",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "6",
+        "0",
+        "0",
+        " ",
+        "m",
+        "g",
+        " ",
+        "r",
+        "o",
+        "w",
+        ".",
+        " ",
+        "D",
+        "R",
+        "I",
+        ":",
+        " ",
+        "u",
+        "p",
+        " ",
+        "t",
+        "o",
+        " ",
+        "+",
+        "5",
+        "0",
+        " ",
+        "%",
+        " ",
+        "f",
+        "o",
+        "r",
+        " ",
+        "s",
+        "t",
+        "r",
+        "i",
+        "c",
+        "t",
+        " ",
+        "v",
+        "e",
+        "g",
+        "e",
+        "t",
+        "a",
+        "r",
+        "i",
+        "a",
+        "n",
+        "s",
+        "."
+      ]
+    },
+    "copper": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 1.3, "basis": "AI", "ul": 4 },
+          { "from": 18, "value": 1.6, "basis": "AI", "ul": 5 }
+        ],
+        "female": [
+          { "from": 14, "value": 1.1, "basis": "AI", "ul": 4 },
+          { "from": 18, "value": 1.3, "basis": "AI", "ul": 5 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1.5, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1.5, "basis": "AI" }
+        ],
+        "ulKind": "UL"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 0.89, "basis": "RDA", "ar": 0.685, "ul": 8 },
+          { "from": 19, "value": 0.9, "basis": "RDA", "ar": 0.7, "ul": 10 }
+        ],
+        "female": [
+          { "from": 14, "value": 0.89, "basis": "RDA", "ar": 0.685, "ul": 8 },
+          { "from": 19, "value": 0.9, "basis": "RDA", "ar": 0.7, "ul": 10 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1, "basis": "RDA", "ar": 0.785, "ul": 8 },
+          { "from": 19, "value": 1, "basis": "RDA", "ar": 0.8, "ul": 10 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1.3, "basis": "RDA", "ar": 0.985, "ul": 8 },
+          { "from": 19, "value": 1.3, "basis": "RDA", "ar": 1, "ul": 10 }
+        ]
+      },
+      "judge": { "minDays": 14, "cvWithin": 0.4, "assumed": true },
+      "note": "No EFSA UL in pregnancy and lactation."
+    },
+    "manganese": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 2.0, "basis": "AI", "ul": 7 },
+          { "from": 15, "value": 3.0, "basis": "AI", "ul": 7 },
+          { "from": 18, "value": 3.0, "basis": "AI", "ul": 8 }
+        ],
+        "female": [
+          { "from": 14, "value": 2.0, "basis": "AI", "ul": 7 },
+          { "from": 15, "value": 3.0, "basis": "AI", "ul": 7 },
+          { "from": 18, "value": 3.0, "basis": "AI", "ul": 8 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 3.0, "basis": "AI", "ul": 7 },
+          { "from": 18, "value": 3.0, "basis": "AI", "ul": 8 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 3.0, "basis": "AI", "ul": 7 },
+          { "from": 18, "value": 3.0, "basis": "AI", "ul": 8 }
+        ],
+        "ulKind": "safe_level"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 2.2, "basis": "AI", "ul": 9 },
+          { "from": 19, "value": 2.3, "basis": "AI", "ul": 11 }
+        ],
+        "female": [
+          { "from": 14, "value": 1.6, "basis": "AI", "ul": 9 },
+          { "from": 19, "value": 1.8, "basis": "AI", "ul": 11 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 2, "basis": "AI", "ul": 9 },
+          { "from": 19, "value": 2, "basis": "AI", "ul": 11 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 2.6, "basis": "AI", "ul": 9 },
+          { "from": 19, "value": 2.6, "basis": "AI", "ul": 11 }
+        ]
+      },
+      "judge": { "minDays": 14, "cvWithin": 0.4, "assumed": true }
+    },
+    "selenium": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 55, "basis": "AI", "ul": 180 },
+          { "from": 15, "value": 70, "basis": "AI", "ul": 230 },
+          { "from": 18, "value": 70, "basis": "AI", "ul": 255 }
+        ],
+        "female": [
+          { "from": 14, "value": 55, "basis": "AI", "ul": 180 },
+          { "from": 15, "value": 70, "basis": "AI", "ul": 230 },
+          { "from": 18, "value": 70, "basis": "AI", "ul": 255 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 70, "basis": "AI", "ul": 180 },
+          { "from": 15, "value": 70, "basis": "AI", "ul": 230 },
+          { "from": 18, "value": 70, "basis": "AI", "ul": 255 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 85, "basis": "AI", "ul": 180 },
+          { "from": 15, "value": 85, "basis": "AI", "ul": 230 },
+          { "from": 18, "value": 85, "basis": "AI", "ul": 255 }
+        ],
+        "ulKind": "UL"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 55, "basis": "RDA", "ar": 45, "ul": 400 }
+        ],
+        "female": [
+          { "from": 14, "value": 55, "basis": "RDA", "ar": 45, "ul": 400 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 60, "basis": "RDA", "ar": 49, "ul": 400 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 70, "basis": "RDA", "ar": 59, "ul": 400 }
+        ]
+      },
+      "judge": { "minDays": 28, "cvWithin": 0.4, "assumed": true }
+    },
+    "iodine": {
+      "kind": "target",
+      "efsa": {
+        "male": [
+          { "from": 14, "value": 120, "basis": "AI", "ul": 450 },
+          { "from": 15, "value": 130, "basis": "AI", "ul": 500 },
+          { "from": 18, "value": 150, "basis": "AI", "ul": 600 }
+        ],
+        "female": [
+          { "from": 14, "value": 120, "basis": "AI", "ul": 450 },
+          { "from": 15, "value": 130, "basis": "AI", "ul": 500 },
+          { "from": 18, "value": 150, "basis": "AI", "ul": 600 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 200, "basis": "AI", "ul": 450 },
+          { "from": 15, "value": 200, "basis": "AI", "ul": 500 },
+          { "from": 18, "value": 200, "basis": "AI", "ul": 600 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 200, "basis": "AI", "ul": 450 },
+          { "from": 15, "value": 200, "basis": "AI", "ul": 500 },
+          { "from": 18, "value": 200, "basis": "AI", "ul": 600 }
+        ],
+        "ulKind": "UL"
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 150, "basis": "RDA", "ar": 95, "ul": 900 },
+          { "from": 19, "value": 150, "basis": "RDA", "ar": 95, "ul": 1100 }
+        ],
+        "female": [
+          { "from": 14, "value": 150, "basis": "RDA", "ar": 95, "ul": 900 },
+          { "from": 19, "value": 150, "basis": "RDA", "ar": 95, "ul": 1100 }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 220, "basis": "RDA", "ar": 160, "ul": 900 },
+          { "from": 19, "value": 220, "basis": "RDA", "ar": 160, "ul": 1100 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 290, "basis": "RDA", "ar": 209, "ul": 900 },
+          { "from": 19, "value": 290, "basis": "RDA", "ar": 209, "ul": 1100 }
+        ]
+      },
+      "judge": {
+        "minDays": 28,
+        "cvWithin": 0.4,
+        "assumed": true,
+        "neverSayLow": "iodised salt used at home is almost never logged"
+      }
+    },
+    "omega3_ala": {
+      "kind": "target",
+      "efsa": {
+        "formula": { "per": "percent_energy", "value": 0.5, "basis": "AI" }
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 1.6, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 1.1, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1.4, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1.3, "basis": "AI" }
+        ]
+      },
+      "judge": { "minDays": 14, "cvWithin": 0.56, "assumed": false }
+    },
+    "sodium": {
+      "kind": "limit",
+      "efsa": {
+        "limit": [
+          { "from": 14, "value": 2000, "basis": "SAFE_ADEQUATE" }
+        ]
+      },
+      "dri": {
+        "male": [
+          { "from": 14, "value": 1500, "basis": "AI" }
+        ],
+        "female": [
+          { "from": 14, "value": 1500, "basis": "AI" }
+        ],
+        "pregnancy": [
+          { "from": 14, "value": 1500, "basis": "AI" }
+        ],
+        "lactation": [
+          { "from": 14, "value": 1500, "basis": "AI" }
+        ],
+        "limit": [
+          { "from": 14, "value": 2300, "basis": "CDRR" }
+        ]
+      },
+      "judge": {
+        "minDays": 7,
+        "cvWithin": 0.35,
+        "assumed": false,
+        "neverSayLow": "it is a ceiling: missing data can hide an excess, never prove a good value"
+      },
+      "note": [
+        "D",
+        "R",
+        "I",
+        ":",
+        " ",
+        "v",
+        "a",
+        "l",
+        "u",
+        "e",
+        " ",
+        "=",
+        " ",
+        "A",
+        "I",
+        ",",
+        " ",
+        "l",
+        "i",
+        "m",
+        "i",
+        "t",
+        " ",
+        "=",
+        " ",
+        "c",
+        "h",
+        "r",
+        "o",
+        "n",
+        "i",
+        "c",
+        " ",
+        "d",
+        "i",
+        "s",
+        "e",
+        "a",
+        "s",
+        "e",
+        " ",
+        "r",
+        "i",
+        "s",
+        "k",
+        " ",
+        "r",
+        "e",
+        "d",
+        "u",
+        "c",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "l",
+        "e",
+        "v",
+        "e",
+        "l",
+        " ",
+        "(",
+        "C",
+        "D",
+        "R",
+        "R",
+        ")",
+        ".",
+        " ",
+        "E",
+        "F",
+        "S",
+        "A",
+        ":",
+        " ",
+        "2",
+        "0",
+        "0",
+        "0",
+        " ",
+        "m",
+        "g",
+        " ",
+        "i",
+        "s",
+        " ",
+        "a",
+        " ",
+        "s",
+        "a",
+        "f",
+        "e",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "a",
+        "d",
+        "e",
+        "q",
+        "u",
+        "a",
+        "t",
+        "e",
+        " ",
+        "i",
+        "n",
+        "t",
+        "a",
+        "k",
+        "e",
+        ",",
+        " ",
+        "u",
+        "s",
+        "e",
+        "d",
+        " ",
+        "a",
+        "s",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "l",
+        "i",
+        "m",
+        "i",
+        "t",
+        ".",
+        " ",
+        "W",
+        "H",
+        "O",
+        ":",
+        " ",
+        "u",
+        "n",
+        "d",
+        "e",
+        "r",
+        " ",
+        "2",
+        "0",
+        "0",
+        "0",
+        " ",
+        "m",
+        "g",
+        "."
+      ]
+    },
+    "caffeine": {
+      "kind": "limit",
+      "efsa": {
+        "pregnancy": [
+          { "from": 14, "value": 200 }
+        ],
+        "lactation": [
+          { "from": 14, "value": 200 }
+        ],
+        "limit": [
+          { "from": 14, "perKg": 3 },
+          { "from": 18, "value": 400 }
+        ],
+        "referenceKg": [
+          { "from": 14, "value": 44.6 },
+          { "from": 15, "value": 60.3 }
+        ],
+        "referenceKgSource": "efsa2023selenium"
+      },
+      "dri": null,
+      "judge": { "minDays": 1, "cvWithin": 0.4, "assumed": false },
+      "note": "A limit for each day, so one finished day can show an excess."
+    }
+  }
+}

@@ -1,3 +1,5 @@
-import config from './tooling/eslint/config.mjs'
+import { tsImport } from 'tsx/esm/api'
 
-export default config
+const { allScopes } = await tsImport('./tooling/eslint/scopes/all.ts', import.meta.url)
+
+export default allScopes()

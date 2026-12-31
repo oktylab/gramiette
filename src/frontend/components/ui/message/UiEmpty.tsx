@@ -1,0 +1,25 @@
+import type { ReactElement, ReactNode } from 'react'
+import { UI_EMPTY_LOOK } from '@/frontend/config/ui/uiPageLooks'
+import { UiIcon } from '@/frontend/components/ui/icon/UiIcon'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface UiEmptyProps {
+  icon: string
+  title: ReactNode
+  children?: ReactNode
+  action?: ReactNode
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function UiEmpty({ icon, title, children, action }: UiEmptyProps): ReactElement {
+  return (
+    <div className={UI_EMPTY_LOOK}>
+      <UiIcon name={icon} look="tile" />
+      <b className="mb-4 block text-17 font-600 text-label">{title}</b>
+      {children && <div className="text-14/1.42">{children}</div>}
+      {action && <div className="mt-20 flex justify-center">{action}</div>}
+    </div>
+  )
+}

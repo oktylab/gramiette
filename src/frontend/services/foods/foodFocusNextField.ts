@@ -1,0 +1,10 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function foodFocusNextField(form: HTMLElement, field: HTMLElement): void {
+  const fields = [...form.querySelectorAll<HTMLInputElement>('input:not([type=file])')].filter(
+    (input) => !input.closest('[inert]'),
+  )
+  const next = fields[fields.findIndex((input) => input === field) + 1]
+  if (next) next.focus()
+  else field.blur()
+}

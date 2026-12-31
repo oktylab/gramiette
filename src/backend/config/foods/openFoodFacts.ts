@@ -1,0 +1,94 @@
+import type { Fixed } from '@/shared/core/fixed'
+import type { NutrientCode } from '@/shared/enums/nutrients'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const MG = 1e3
+
+const MICROGRAM = 1e6
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const LABEL_NUTRIENTS: Fixed<[theirs: string, ours: NutrientCode, perGram: number][]> = [
+  ['energy-kcal', 'energy', 1],
+  ['proteins', 'protein', 1],
+  ['carbohydrates', 'carbohydrate', 1],
+  ['sugars', 'sugars', 1],
+  ['starch', 'starch', 1],
+  ['fat', 'fat', 1],
+  ['saturated-fat', 'saturated_fat', 1],
+  ['monounsaturated-fat', 'monounsaturated_fat', 1],
+  ['polyunsaturated-fat', 'polyunsaturated_fat', 1],
+  ['trans-fat', 'trans_fat', 1],
+  ['alpha-linolenic-acid', 'omega3_ala', 1],
+  ['eicosapentaenoic-acid', 'omega3_epa', MG],
+  ['docosahexaenoic-acid', 'omega3_dha', MG],
+  ['cholesterol', 'cholesterol', MG],
+  ['fiber', 'fibre', 1],
+  ['sodium', 'sodium', MG],
+  ['potassium', 'potassium', MG],
+  ['calcium', 'calcium', MG],
+  ['magnesium', 'magnesium', MG],
+  ['phosphorus', 'phosphorus', MG],
+  ['iron', 'iron', MG],
+  ['zinc', 'zinc', MG],
+  ['copper', 'copper', MG],
+  ['manganese', 'manganese', MG],
+  ['selenium', 'selenium', MICROGRAM],
+  ['iodine', 'iodine', MICROGRAM],
+  ['vitamin-a', 'vitamin_a', MICROGRAM],
+  ['vitamin-b1', 'vitamin_b1', MG],
+  ['vitamin-b2', 'vitamin_b2', MG],
+  ['vitamin-pp', 'vitamin_b3', MG],
+  ['pantothenic-acid', 'vitamin_b5', MG],
+  ['vitamin-b6', 'vitamin_b6', MG],
+  ['biotin', 'vitamin_b7', MICROGRAM],
+  ['vitamin-b9', 'vitamin_b9', MICROGRAM],
+  ['vitamin-b12', 'vitamin_b12', MICROGRAM],
+  ['vitamin-c', 'vitamin_c', MG],
+  ['vitamin-d', 'vitamin_d', MICROGRAM],
+  ['vitamin-e', 'vitamin_e', MG],
+  ['vitamin-k', 'vitamin_k', MICROGRAM],
+  ['caffeine', 'caffeine', MG],
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const SOURCES: Fixed<string[]> = ['packaging', 'manufacturer']
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const OFF_LABEL = {
+  sources: SOURCES,
+  mostKcal: 900,
+  ingredientLetters: 4000,
+  servingLetters: 80,
+} as const
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const UNITS_IN_GRAM: Fixed<Partial<Record<string, number>>> = {
+  mg: MG,
+  µg: MICROGRAM,
+  mcg: MICROGRAM,
+  ug: MICROGRAM,
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const PACK_UNITS: Fixed<Partial<Record<string, 'g' | 'ml'>>> = { g: 'g', kg: 'g', ml: 'ml', cl: 'ml', l: 'ml' }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const SERVING_UNITS: Fixed<Partial<Record<string, readonly [unit: 'g' | 'ml', times: number]>>> = {
+  g: ['g', 1],
+  gr: ['g', 1],
+  gram: ['g', 1],
+  grams: ['g', 1],
+  gramme: ['g', 1],
+  grammes: ['g', 1],
+  ml: ['ml', 1],
+  cl: ['ml', 10],
+  dl: ['ml', 100],
+  l: ['ml', 1000],
+}
