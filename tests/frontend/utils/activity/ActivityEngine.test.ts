@@ -4,7 +4,7 @@ import { activityWhole } from '@/frontend/utils/activity/activityWhole'
 import { lengthOf, placesOf } from '@/shared/calculations/activity/line/line'
 import { fixesUntil } from '@/shared/calculations/activity/line/fixes'
 import type { Fixes } from '@/shared/schemas/activity/activityTrack'
-import { degrees } from '../../../plugins/builders/fixes'
+import { degrees, fixesOf, wandering } from '../../../plugins/builders/fixes'
 import { clockLine, fixesOfLines, placeLine } from '../../../plugins/builders/recording'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -22,7 +22,7 @@ const it = base
     const engine = new ActivityEngine()
     return Array.from({ length: seconds }, (_, now) => {
       const { path, ...live } = engine.at(fixesUntil(fixes, now), { now, goesSince: 0, clock: now })
-      return { now, ...live, line: path.way?.track, end: path.end }
+      return { now, ...live, line: path.way?.track, parts: path.way?.parts ?? [] }
     })
   })
 
@@ -70,6 +70,41 @@ describe('a way while it is recorded', () => {
     expect(shown.filter((metres, i) => metres < (shown[i - 1] ?? 0))).toEqual([])
     expect(shown.at(-1), 'who walked 900 m and stood for five minutes').toBeGreaterThan(900 * 0.85)
     expect(shown.at(-1)).toBeLessThan(900 * 1.15)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has one stop where the satellites shake around who stands until they are good, and goes only with who leaves', ({
+    live,
+  }) => {
+    const [stands, good, leaves] = [100, 130, 300]
+    const shakes = wandering(4)
+    const fixes = fixesOf(360, (t) => {
+      const isRough = t >= stands && t < good
+      const [{ north, east }, off] = [shakes(), isRough ? (good - t) / 2 : 1]
+      const gone = 1.4 * (Math.min(t, stands) + Math.max(0, t - leaves))
+      const felt = t % 60 > 54 ? 0.9 : 0
+      const speed = t < stands || t >= leaves ? 1.4 : felt
+      return { north: gone + north * off, east: east * off, acc: isRough ? 190 - 5 * (t - stands) : 18, speed }
+    })
+    const all = live(fixes, 360)
+    const motionIn = (from: number, to: number): Set<string> =>
+      new Set(all.filter(({ now }) => now >= from && now < to).map(({ motion }) => motion))
+    expect(motionIn(good + 10, leaves), 'while nobody left').toEqual(new Set(['still']))
+    expect(motionIn(leaves + 15, 360), 'once somebody left').toEqual(new Set(['foot']))
+    expect(all[leaves - 5]?.parts.map(({ is }) => is)).toEqual(['gone', 'stop'])
+    expect(all.at(-1)?.parts.map(({ is }) => is)).toEqual(['gone', 'stop', 'gone'])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says it guessed where somebody went on while the satellites were bad', ({ live }) => {
+    const fixes = fixesOf(240, (t) => ({ north: 1.4 * t, acc: t > 60 && t < 180 ? 70 : 5, speed: 1.4 }))
+    expect(
+      live(fixes, 240)
+        .at(-1)
+        ?.parts.map(({ is }) => is),
+    ).toEqual(['gone', 'unsure', 'gone'])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

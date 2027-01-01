@@ -12,7 +12,7 @@ export const phoneOn = ({ again }: Pick<MapView, 'again'>): RecorderWhereabout =
 export function dotOn(view: Pick<MapView, 'again' | 'unsure'>): RecorderWhereabout {
   const now = phoneOn(view)
   const { unsure } = view
-  return unsure ? { ...now, place: unsure.places.at(-1) ?? now.place, acc: unsure.acc } : now
+  return unsure ? { ...now, place: unsure.place ?? now.place, acc: unsure.acc } : now
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

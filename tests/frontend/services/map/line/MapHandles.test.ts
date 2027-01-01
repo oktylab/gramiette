@@ -39,6 +39,25 @@ describe('Handles, the dots under a finger', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('holds a moved dot where it was let go until the line is there, and gives it back when the line stays', ({
+    handles,
+    place,
+  }) => {
+    place()
+    handles.take({ x: 505, y: 95 })
+    handles.pull({ lat: 60, lon: 540 })
+    const bent = handles.bent
+    handles.letGo()
+    place()
+    expect(bent).not.toBeNull()
+    expect(handles.bent, 'the old line is not drawn there meanwhile').toEqual(bent)
+    handles.drop()
+    place()
+    expect(handles.bent).toBeNull()
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('shows from the start that a dot can go, on the outer side of its corner', ({ handles, place }) => {
     place()
     expect(handles.take({ x: 500 + 25, y: 100 - 25 })).toBe(true)

@@ -34,7 +34,7 @@ describe('a way that is put right', () => {
 
     await page.tap(/^Standing,/)
     await page.press('End', 'ArrowRight')
-    expect(page.text(), 'he stood 13 seconds longer, which were no walk').toContain('973 m 11:23')
+    expect(page.text(), 'he stood 13 seconds longer, which were no walk').toContain('975 m 11:23')
     await page.press('End', 'ArrowLeft')
     await page.tap('Undo')
     await page.tap('Undo')

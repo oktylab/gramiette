@@ -5,6 +5,7 @@ export interface StubbedPen {
   pictures: number
   areas: number
   rounds: number[]
+  circles: string[]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -28,10 +29,15 @@ export function stubbedPen(): StubbedPen {
           if (how === 'evenodd') pen.areas++
           if (path && 'rounds' in path) pen.rounds.push(Number(path.rounds))
         }
+      if (name === 'stroke')
+        return (path?: object) => {
+          if (path && 'isClosed' in path && path.isClosed) pen.circles.push(String(kept.strokeStyle))
+        }
       return () => undefined
     },
   })
+  const nothing = { pictures: 0, areas: 0, rounds: [], circles: [] }
   // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- nobody writes a whole canvas
-  const pen: StubbedPen = { context: context as unknown as CanvasRenderingContext2D, pictures: 0, areas: 0, rounds: [] }
+  const pen: StubbedPen = { context: context as unknown as CanvasRenderingContext2D, ...nothing }
   return pen
 }

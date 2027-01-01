@@ -13,7 +13,7 @@ import { STORAGE_KEYS } from '@/frontend/config/storageKeys'
 import { StorageStoredValue } from '@/frontend/services/storage/StorageStoredValue'
 import type { LinePlace } from '@/shared/calculations/activity/line/line'
 import { type MapArea, isInArea, packsOf } from '@/frontend/utils/map/mapArea'
-import { MapAreaLoad } from './MapAreaLoad'
+import type { MapAreaLoad } from './MapAreaLoad'
 import { keysOf, percentOf, soFar, unneeded } from '@/frontend/utils/map/mapAreaNow'
 import { phoneDownloadNotice } from '@/frontend/services/phone/PhoneDownloadNotice'
 
@@ -137,12 +137,13 @@ class MapOffline {
   private async bring(map: MapKeptArea): Promise<void> {
     const { id } = map
     const name = map.name || (await this.nameOf(map).catch(() => ''))
+    const loads = await import('./MapAreaLoad')
     if (this.find(id)?.isStopped !== false) return
     const packs = this.sharedWith(map)
     this.change({ waiting: this.now().waiting.filter((one) => one !== id) })
     this.edit(id, { name, packs })
     mapPackStore.show(keysOf(map))
-    this.load = new MapAreaLoad(
+    this.load = new loads.MapAreaLoad(
       packsOf(map),
       new Set(Object.keys(packs)),
       (key, size) => this.keep(id, key, size),

@@ -38,6 +38,7 @@ export function ActivitySensorChart({ chart, way, plot, moment, hand }: Activity
   const name = t(chart.name)
   const value = one && words[chart.says](one.value)
   const ago = quiet === null ? null : t('activity.sensor.ago', { seconds: quiet })
+  const isToCome = chart.leads.every((who) => !chart[who].length)
   const isDotted = !!one && (chart.look === 'hill' || chart.look === 'line')
   return (
     <section className="snap-start pb-16">
@@ -48,9 +49,10 @@ export function ActivitySensorChart({ chart, way, plot, moment, hand }: Activity
         hand={hand}
       >
         <p className="flex h-28 items-center justify-between text-16/1 whitespace-nowrap text-label-2 tabular-nums">
-          {name}
+          <span>{name}</span>
           {value && <b className="font-600 text-label">{value}</b>}
-          {!value && (ago ?? <i className="h-8 w-44 rounded-pill bg-card-3" />)}
+          {ago && <span>{ago}</span>}
+          {isToCome && <i className="h-8 w-44 rounded-pill bg-card-3" />}
         </p>
         <svg className="block overflow-visible" width={width} height={heightPx} aria-hidden="true">
           <ActivitySensorDrawing {...{ chart, way, plot }} />

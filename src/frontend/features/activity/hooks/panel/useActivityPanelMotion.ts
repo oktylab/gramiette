@@ -12,6 +12,7 @@ interface ActivityPanelMoved {
   page: RefObject<HTMLElement | null>
   panel: RefObject<HTMLElement | null>
   heights: ActivityPanelHeights
+  ground: number
   stops: ActivityPanelStop[]
   stop: ActivityPanelStop
   onStop: (stop: ActivityPanelStop) => void
@@ -19,10 +20,11 @@ interface ActivityPanelMoved {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function useActivityPanelMotion({ page, panel, heights, stops, stop, onStop }: ActivityPanelMoved): void {
+export function useActivityPanelMotion(moved: ActivityPanelMoved): void {
+  const { page, panel, heights, ground, stops, stop, onStop } = moved
   const isWide = useUiWide()
   const motion = useRef<ActivityPanelMotion | null>(null)
-  const placed = useRef(false)
+  const placedOn = useRef<number | null>(null)
   const settled = useEffectEvent(onStop)
   const { up, half } = heights
   const at = up - heights[stop]
@@ -35,16 +37,15 @@ export function useActivityPanelMotion({ page, panel, heights, stops, stop, onSt
     return () => {
       unfollow()
       motion.current = null
-      placed.current = false
+      placedOn.current = null
     }
   }, [page, panel, isWide])
   useLayoutEffect(() => {
     motion.current?.place(
-      at,
-      stops.map((one) => ({ stop: one, at: up - heights[one] })),
-      !placed.current,
+      { at, up, stops: stops.map((one) => ({ stop: one, at: up - heights[one] })) },
+      placedOn.current !== ground,
     )
-    placed.current = half > 0
+    placedOn.current = half > 0 ? ground : null
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the panel moves when its stops change, not when a height is measured again
-  }, [at, ways, isWide])
+  }, [at, up, ways, ground, isWide])
 }

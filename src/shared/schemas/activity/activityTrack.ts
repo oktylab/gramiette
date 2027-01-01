@@ -81,6 +81,9 @@ export const Heard = z.object({
   places: z.array(RecordingLocation),
   compass: HeardEvents,
   pressure: HeardEvents,
+  stepDetector: HeardEvents,
+  stepCounter: HeardEvents,
+  begins: z.array(z.number()),
   geomagneticField: RecordingField.optional(),
 })
 

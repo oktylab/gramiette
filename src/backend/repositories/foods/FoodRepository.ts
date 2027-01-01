@@ -102,7 +102,7 @@ export class FoodRepository extends Repository {
       .from(foods)
       .where(inArray(source, tables))
       .groupBy(category)
-      .orderBy(desc(count()))
+      .orderBy(desc(count()), category)
     return rows.flatMap((row) => (row.name === null ? [] : { ...row, name: row.name }))
   }
 

@@ -1,4 +1,4 @@
-import { LOG_PIECE_MS } from '@/frontend/config/log'
+import { LOG_FILE, LOG_PIECE_MS } from '@/frontend/config/log'
 import { callUnseen, listenUnseen } from '@/frontend/services/phone/phoneBridge'
 import type { UiSpan } from '@/frontend/schemas/uiShapes'
 import type { PhoneFile } from '@/frontend/services/phone/phoneShare'
@@ -21,7 +21,7 @@ class LogPhonePlaces implements LogPlaces {
 
   readonly make = async (part: LogPart): Promise<PhoneFile> => {
     const { bytes } = await callUnseen<{ bytes: number }>('Log', 'make', part)
-    return { name: part.name, mime: 'text/plain', bytes, content: null }
+    return { name: part.name, mime: LOG_FILE.mime, bytes, content: null }
   }
 
   readonly remove = ({ from, to }: UiSpan): Promise<void> => callUnseen('Log', 'remove', { from, to })

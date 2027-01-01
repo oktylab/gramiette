@@ -1,15 +1,14 @@
-import type {
-  ActivityChartName,
-  ActivityReading,
-  ActivitySensed,
-} from '@/frontend/features/activity/schemas/activityCharts'
+import type { ActivityChartName, ActivitySensed } from '@/frontend/features/activity/schemas/activityCharts'
 import type { Headings } from '@/shared/schemas/activity/recordings'
 import { activityProfile } from '@/frontend/features/activity/utils/graph/activityProfile'
 import type { MapShownWay } from '@/frontend/schemas/map/mapView'
-import { alongAt, metresAlong, placeOn } from '@/shared/calculations/activity/line/line'
-import { readingsKnown } from '@/shared/calculations/activity/recording/readingsKnown'
+import { alongAt, metresAlong } from '@/shared/calculations/activity/line/line'
+import { type KnownReading, readingsKnown } from '@/shared/calculations/activity/recording/readingsKnown'
 import { pressuresFelt } from '@/shared/calculations/activity/height/pressuresFelt'
+import { activityStepsHeard } from './activityStepsHeard'
 import { KMH } from '@/shared/config/system/units'
+import { RECORDER_SENSORS } from '@/frontend/config/recorder/recorderSensors'
+import { activityHeardPlaces } from './activityHeardPlaces'
 import { ACTIVITY_SENSORS } from '@/frontend/features/activity/config/activitySensors'
 import type { Fixes } from '@/shared/schemas/activity/activityTrack'
 
@@ -19,6 +18,7 @@ export interface ActivityRecorded {
   fixes: Fixes
   headings: Headings
   isGrowing: boolean
+  sensors: readonly string[]
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -26,10 +26,11 @@ export interface ActivityRecorded {
 export function activitySensed(
   { fixes, headings }: ActivityRecorded,
   way: MapShownWay | null,
-): Record<ActivityChartName, ActivitySensed> {
+): Partial<Record<ActivityChartName, ActivitySensed>> {
   const track = way?.track ?? null
-  const places = placesOf(fixes)
+  const places = activityHeardPlaces(fixes)
   const heights = track ? readingsKnown(track.t, track.h) : []
+  const steps = activityStepsHeard(fixes.heard)
   const speeds = track ? readingsKnown(track.t, activityProfile(track).speeds) : []
   return {
     route: { worked: track ? readingsKnown(track.t, metresAlong(track)) : [], heard: [] },
@@ -41,24 +42,16 @@ export function activitySensed(
       worked: withStops(heights, way, (at) => valueAt(...columnsOf(heights), at)),
       heard: readingsKnown(fixes.t, fixes.h),
     },
-    gps: { worked: [], heard: fixes.line ? [] : places.filter(({ place }) => !place?.isOfNetworks) },
-    network: { worked: [], heard: places.filter(({ place }) => place?.isOfNetworks) },
     compass: { worked: [], heard: turnedOn(readingsKnown(headings.t, headings.degrees)) },
     pressure: { worked: [], heard: pressuresFelt(fixes) },
+    steps: { worked: [], heard: steps.all, single: steps.single },
+    ...Object.fromEntries(
+      RECORDER_SENSORS.map(({ provider }) => {
+        const said = places.filter((place) => place.provider === provider)
+        return [provider, { worked: [], heard: said.map(({ t, acc }) => ({ t, value: acc })) }]
+      }),
+    ),
   }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function placesOf(fixes: Fixes): ActivityReading[] {
-  const others = new Set(fixes.networks)
-  const said = fixes.heard?.places.map(({ accuracy }) => accuracy) ?? fixes.acc
-  return fixes.t.flatMap((t, i) => {
-    const acc = said[i]
-    return typeof acc === 'number'
-      ? [{ t, value: acc, place: { ...placeOn(fixes, i), acc, isOfNetworks: others.has(i) } }]
-      : []
-  })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -68,18 +61,14 @@ const valueAt = (t: number[], values: number[], at: number): number =>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-const columnsOf = (all: ActivityReading[]): [t: number[], values: number[]] => [
+const columnsOf = (all: KnownReading[]): [t: number[], values: number[]] => [
   all.map(({ t }) => t),
   all.map(({ value }) => value),
 ]
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function withStops(
-  all: ActivityReading[],
-  way: MapShownWay | null,
-  valueThen: (at: number) => number,
-): ActivityReading[] {
+function withStops(all: KnownReading[], way: MapShownWay | null, valueThen: (at: number) => number): KnownReading[] {
   if (!all.length || !way) return all
   const stood = way.parts.flatMap(({ is, began, ended }) => {
     if (is !== 'stop') return []
@@ -93,7 +82,7 @@ function withStops(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function turnedOn(all: ActivityReading[]): ActivityReading[] {
+function turnedOn(all: KnownReading[]): KnownReading[] {
   let before = 0
   return all.map(({ t, value }) => ({ t, value: (before = nearestTurn(value, before)) }))
 }

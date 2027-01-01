@@ -25,7 +25,7 @@ export function useActivityClockMatch(
       const { clock: known, fixes } = await recorder.settled({ id, startedAt })
       const item = client.getQueryData(activityQueries.going().queryKey)?.item
       if (item?.id !== id || !!item.goingSince === !!known?.goingSince) return
-      if (!known && (await recorder.places.allowed()) !== 'yes') return
+      if (!known && (await recorder.places.allowed('place')) !== 'yes') return
       const right = known ?? lostClock(item, fixes.t.at(-1))
       await putRight({ seconds: Math.round(right.seconds), goingSince: right.goingSince }).catch(() => undefined)
     }

@@ -20,7 +20,7 @@ const it = base
   .extend('glide', ({ goOn, tail }) => {
     const glide = new MapGlide()
     goOn(5000)
-    glide.to({ place: null, heading: null, acc: 5, isOff: false }, tail(0))
+    glide.to({ place: null, heading: null }, tail(0))
     goOn(5000)
     return glide
   })
@@ -31,7 +31,7 @@ describe('Glide', () => {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('goes around the corner with the line, and not across it', ({ glide, tail, goOn }) => {
-    glide.to({ place: null, heading: null, acc: 5, isOff: false }, tail(0, 1, 2))
+    glide.to({ place: null, heading: null }, tail(0, 1, 2))
     goOn(550)
     const { place, end } = glide.now()
     expect(place?.lat).toBeCloseTo(1e-5, 9)
@@ -45,10 +45,7 @@ describe('Glide', () => {
     'keeps up when a place comes every %i ms, and never waits for the next',
     (every, { glide, tail, goOn }) => {
       for (const t of [1, 2, 3, 4, 5, 6]) {
-        glide.to(
-          { place: null, heading: null, acc: 5, isOff: false },
-          tail(...Array.from({ length: t + 1 }, (_, i) => i)),
-        )
+        glide.to({ place: null, heading: null }, tail(...Array.from({ length: t + 1 }, (_, i) => i)))
         goOn(every)
       }
       const { place, isGliding } = glide.now()
@@ -64,11 +61,11 @@ describe('Glide', () => {
     tail,
     goOn,
   }) => {
-    glide.to({ place: null, heading: null, acc: 5, isOff: false }, tail(0, 1, 2, 3))
+    glide.to({ place: null, heading: null }, tail(0, 1, 2, 3))
     goOn(2000)
     const before = glide.now().end
     const moved = tail(0, 1, 2, 3, 4).map((place) => ({ ...place, lat: place.lat + 2e-5 }))
-    glide.to({ place: null, heading: null, acc: 5, isOff: false }, moved)
+    glide.to({ place: null, heading: null }, moved)
     const after = glide.now().end
     expect(after.at(-1)?.lat).toBeCloseTo(before.at(-1)?.lat ?? 0, 9)
     expect(after[1]?.lat).toBeCloseTo(before[1]?.lat ?? 0, 9)

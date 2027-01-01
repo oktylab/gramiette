@@ -71,7 +71,7 @@ export class MapWayFinger {
     if (event.originalEvent.cancelable) event.originalEvent.preventDefault()
     this.isHeld = false
     const shaped = this.drawing.letGo()
-    if (shaped) this.touch()?.shaped(shaped)
+    if (shaped && !this.touch()?.shaped(shaped)) this.drawing.drop()
   }
 
   private readonly drop = (): void => {

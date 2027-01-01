@@ -1,16 +1,80 @@
 import { describe, expect, vi } from 'vitest'
-import { compassLine } from '../../../plugins/builders/recording'
-import { networkLines } from '../../../plugins/builders/recorderLines'
+import { clockLine, compassLine, lineOf, stepLines } from '../../../plugins/builders/recording'
+import { HEARD_FROM, networkLines } from '../../../plugins/builders/recorderLines'
 import { it as base } from '../../../plugins/it/recordingPages'
+import { allDrawnAndQuiet } from '../../../plugins/screen/screenProbe'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-const it = base.extend(
-  'said',
-  () =>
-    (name: string): string | null | undefined =>
-      document.querySelector(`[role=slider][aria-label="${name}"]`)?.getAttribute('aria-valuetext'),
-)
+const it = base
+  .extend(
+    'said',
+    () =>
+      (name: string): string | null | undefined =>
+        document.querySelector(`[role=slider][aria-label="${name}"]`)?.getAttribute('aria-valuetext'),
+  )
+  .extend('pathsOf', () => (name: string): { line: number[][]; ghost: number[][]; now: number } => {
+    const chart = document.querySelector(`[role=slider][aria-label="${name}"]`)
+    const pointsOf = (path: Element | undefined): number[][] =>
+      (path?.getAttribute('d') ?? '')
+        .replace('M', '')
+        .split('L')
+        .map((point) => point.split(' ').map(Number))
+    const lines = [...(chart?.querySelectorAll('path.fill-none') ?? [])]
+    const hand = chart?.querySelector('g[style]')?.getAttribute('style') ?? ''
+    return {
+      line: pointsOf(lines.findLast((path) => !path.closest('.text-card-3'))),
+      ghost: pointsOf(lines.find((path) => path.closest('.text-card-3'))),
+      now: Number(/translateX\(([\d.]+)px/.exec(hand)?.[1]),
+    }
+  })
+  .extend('circlesAfter', ({ pen }) => async (act: () => unknown): Promise<string[]> => {
+    pen.circles.length = 0
+    await act()
+    await allDrawnAndQuiet()
+    await vi.waitUntil(() => pen.circles.length)
+    const inks = { gps: '#5c5b58', network: '#178f78' }
+    return Object.entries(inks).flatMap(([name, ink]) => (pen.circles.includes(ink) ? [name] : []))
+  })
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('what the sensors say on the map', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is a circle for each that gives a place, before a start, in a recording and in the history', async ({
+    page,
+    phone,
+    walker,
+    hasMap,
+    circlesAfter,
+  }) => {
+    hasMap()
+    const hears = (): void => {
+      phone.notice({ provider: 'gps', ...HEARD_FROM, acc: 25 })
+      phone.notice({ provider: 'network', lat: HEARD_FROM.lat + 2e-4, lon: HEARD_FROM.lon, acc: 45, isBeside: true })
+      phone.notice({ provider: 'passive', ...HEARD_FROM, acc: 90, isBeside: true })
+    }
+    await page.open('/activity')
+    await walker.isThere(25)
+    expect(await circlesAfter(hears), 'before the start').toEqual(['gps', 'network'])
+    await page.tap('Start')
+    phone.lines.push(...networkLines([20, 50], { off: 30 }, phone.startedAt))
+    await walker.goes(60)
+    expect(await circlesAfter(hears), 'while it is recorded').toEqual(['gps', 'network'])
+    await page.tap('Sensors')
+    expect(await circlesAfter(hears), 'with the technical view').toEqual(['gps', 'network'])
+    expect(await circlesAfter(() => page.press('Speed', 'ArrowLeft')), 'a moment ago').toEqual(['gps', 'network'])
+    await page.tap('Sensors')
+    await page.tap('Pause')
+    await page.tap('Finish')
+    await page.tap('Sensors')
+    expect(await circlesAfter(() => page.press('Speed', 'ArrowLeft')), 'afterwards').toEqual(['gps', 'network'])
+    await page.swipe('Speed', -400)
+    await page.press('Speed', 'ArrowRight')
+    expect(await circlesAfter(() => page.press('Speed', 'ArrowLeft')), 'only what was heard by then').toEqual(['gps'])
+  })
+})
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -77,6 +141,128 @@ describe('the technical view of a recording', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has a chart for each sensor of the phone from the first second, and none for one it lacks', async ({
+    page,
+    phone,
+    walker,
+    hasMap,
+  }) => {
+    hasMap()
+    const names = (): (string | null)[] =>
+      [...document.querySelectorAll('[role=slider]')].map((chart) => chart.getAttribute('aria-label'))
+    const sensor = { name: 'made up', vendor: 'test', type: 0, stringType: 'test' }
+    await page.open('/activity')
+    await walker.isThere()
+    await page.tap('Start')
+    phone.lines.push(lineOf('sensors', { compass: sensor, stepDetector: sensor, stepCounter: sensor }))
+    await walker.goes(5)
+    await page.tap('Sensors')
+    const usual = ['Route', 'Speed', 'Height', 'GPS']
+    expect(names(), 'nothing was heard of the last three yet').toEqual([...usual, 'Network', 'Compass', 'Steps'])
+    await page.tap('Sensors')
+    await page.tap('Pause')
+    await page.tap('Finish')
+    await page.tap('Sensors')
+    expect(names(), 'afterwards only what said something').toEqual(usual)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('counts the steps of the walk up to the moment that is looked at', async ({
+    page,
+    phone,
+    walker,
+    hasMap,
+    said,
+  }) => {
+    hasMap()
+    await page.open('/activity')
+    await walker.isThere()
+    await page.tap('Start')
+    const { startedAt } = phone
+    for (let i = 0; i < 180; i++) phone.lines.push(...stepLines(10 + i / 2, 8000 + i, startedAt))
+    await walker.goes(120)
+    await page.tap('Sensors')
+    expect(said('Steps'), 'not those since the phone was started').toBe('Steps 180')
+    await page.swipe('Steps', -400)
+    expect(said('Steps'), 'no step was felt yet').toBe('Steps')
+    await page.tap('Sensors')
+    await page.tap('Pause')
+    await page.tap('Finish')
+    await page.tap('Sensors')
+    expect(said('Steps'), 'the saved recording says the same').toBe('Steps 180')
+    await page.swipe('Steps', -400)
+    for (let i = 0; i < 3; i++) await page.press('Steps', 'ArrowRight')
+    expect(said('Steps'), 'those of the first half minute').toMatch(/^Steps [1-6]\d$/)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('counts what the counter of the phone counted, and shows apart which steps came one by one', async ({
+    page,
+    phone,
+    walker,
+    hasMap,
+    said,
+  }) => {
+    hasMap()
+    await page.open('/activity')
+    await walker.isThere()
+    await page.tap('Start')
+    const counted = (t: number, sinceBoot: number): string => stepLines(t, sinceBoot, phone.startedAt)[1]
+    const bars = (): { light: number; strong: number } => {
+      const all = [...document.querySelectorAll('[role=slider][aria-label="Steps"] rect')]
+      const light = all.filter((bar) => bar.hasAttribute('opacity')).length
+      return {
+        light,
+        strong: all.filter((bar) => bar.closest('g')?.getAttribute('fill')?.includes('label')).length - light,
+      }
+    }
+    const sensor = { name: 'made up', vendor: 'test', type: 19, stringType: 'test' }
+    phone.lines.push(lineOf('sensors', { stepCounter: sensor }), counted(0.1, 5000))
+    await walker.goes(5)
+    await page.tap('Sensors')
+    expect(said('Steps'), 'the count since the phone was started says nothing yet').toBe('Steps')
+    phone.lines.push(...stepLines(20, 5012, phone.startedAt), ...stepLines(21, 5013, phone.startedAt))
+    await walker.goes(25)
+    expect(said('Steps'), 'eleven were walked before the phone spoke of the first').toBe('Steps 13')
+    expect(bars().light, 'light up to the whole count').toBeGreaterThan(0)
+    expect(bars().strong, 'and strong up to those that were told').toBe(bars().light)
+    phone.lines.push(clockLine('pause', 26, phone.startedAt), clockLine('resume', 28, phone.startedAt))
+    phone.lines.push(counted(28.1, 5100), ...stepLines(29, 5101, phone.startedAt))
+    await walker.goes(5)
+    expect(said('Steps'), 'without those of the pause').toBe('Steps 14')
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('draws the line up to now, and dims only what is still to come, which stands where it is', async ({
+    page,
+    walker,
+    hasMap,
+    pathsOf,
+  }) => {
+    hasMap()
+    await page.open('/activity')
+    await walker.isThere()
+    await page.tap('Start')
+    await page.tap('Sensors')
+    const whole = pathsOf('Height').ghost
+    expect(whole.length).toBeGreaterThan(20)
+    await walker.goes(20)
+    const soon = pathsOf('Height')
+    expect(soon.line.at(-1)?.[0], 'no gap before the dot').toBeCloseTo(soon.now, 0)
+    expect(soon.ghost[0]?.[0], 'apart from the line').toBeGreaterThan(soon.now + 5)
+    await walker.goes(15)
+    const later = pathsOf('Height')
+    expect(later.line.at(-1)?.[0], 'still none').toBeCloseTo(later.now, 0)
+    expect(later.ghost.length).toBeGreaterThan(5)
+    const stood = later.ghost.slice(1).map(String)
+    expect(stood, 'no point of it has moved').toEqual(whole.slice(-stood.length).map(String))
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('has no chart for what was not heard, and says since when a sensor is silent', async ({
     page,
     went,
@@ -87,10 +273,11 @@ describe('the technical view of a recording', () => {
     await page.tap('Sensors')
     expect(said('Compass'), 'the phone had none').toBeUndefined()
     expect(said('Pressure')).toBeUndefined()
+    expect(said('Steps'), 'nor asked for them').toBeUndefined()
     expect(said('GPS')).toMatch(/^GPS \d+ m$/)
     for (let i = 0; i < 30; i++) await page.press('Speed', 'ArrowLeft')
     expect(said('GPS'), 'fifty seconds into the pause').toBe('GPS 50 s ago')
-    expect(said('Speed')).toBe('Speed')
+    expect(said('Speed'), 'every chart says it the same way').toBe('Speed 50 s ago')
     await page.swipe('Speed', -40)
     expect(said('Speed'), 'where somebody stood').toBe('Speed 0 km/h')
     expect(said('Height')).toMatch(/^Height 10\d m$/)

@@ -9,6 +9,7 @@ Quiet, ink on paper with one colour, one thing at a time. If a screen needs expl
 - **Ink:** `--color-label` for text, `--color-label-2` for a second voice, `--color-label-3` for chevrons and "~". No coloured icons or tiles, no gradients, no pills or dots as decoration; only a flag, the picture of a food and the map have colours of their own.
 - **The one colour** is picked by the person, the yellow of the icon until then. `--color-accent` fills the one thing to do, a switch and what is chosen; a line or a dot is `--color-accent-line` and a word `--color-accent-text`, because yellow is too light for those on a white page and is ink there. What only shows how far something is, as the rings of a download, is ink.
 - **Food:** `--color-protein`, `--color-carbs` and `--color-fat`, always in that order with their word beside them. They were made equally bright, so check all three side by side for colour-blind eyes before changing one. A second line of a chart is grey or dashed, never a new colour.
+- **Logs:** `--color-packed`, a blue, marks on the timeline of the logs what is compressed. It stands there without a word, as an export and a deletion treat both alike (decision 0034).
 - **Red** only for deleting, a failure and an allergen the person listed. Over a target is no mistake: the part is full, with a gap where the target was, and the number stays ink.
 - **Type:** Hanken Grotesk with tabular figures, 16 px for everything, 14 for second lines and nothing smaller, 20 and 30 for titles, 24 to 52 for the one number that matters, 76 for that of a running activity, which is read at arm's length. No capitals for emphasis.
 - **Motion:** what a finger moved goes on as a spring with the speed of the finger and can be caught again; what a tap started leaves the way it came, faster. Only `transform` and `opacity` move, nothing loops but the tray of the welcome screen, which stays in balance while somebody looks at it and rests after 75 seconds in which nobody touched or tipped it, input is never blocked, and less motion turns movement into a short fade.
@@ -60,7 +61,7 @@ Quiet, ink on paper with one colour, one thing at a time. If a screen needs expl
 
 ### 1. One screen, one job
 
-**Do:** Give a screen one filled button and at most five blocks, and put more one level down.
+**Do:** Give a screen one filled button and at most five blocks, and put more one level down. Where two things are needed before one can begin, as the permissions for location and steps, they are two round buttons of one look over the map, and each has a tick once it is given.
 **Why:** The owner wants one thing at a time, and a second filled button says that both are the thing to do.
 
 ### 2. No paragraphs
@@ -85,7 +86,7 @@ Quiet, ink on paper with one colour, one thing at a time. If a screen needs expl
 
 ### 6. One home for each thing
 
-**Do:** Give a function one place; only a swipe with the button that does the same, the round button with the plus of a meal, and the way out of a dead end stand twice.
+**Do:** Give a function one place; only a swipe with the button that does the same, the round button with the plus of a meal, the export of one activity on its own page, which the owner asked for, and the way out of a dead end stand twice.
 **Why:** The owner found 33 functions that opened from several places under other names, and could not tell which one was meant for what.
 
 ### 7. A sheet does not ask what the screen under it says
@@ -130,7 +131,7 @@ Quiet, ink on paper with one colour, one thing at a time. If a screen needs expl
 
 ### 15. A sheet is as high as what it holds
 
-**Do:** Let a sheet end under its last button; keep the whole height for a list that is searched. A form has a sheet of its own, which lies over the bar of the app and ends in its own button.
+**Do:** Let a sheet end under its last button; keep the whole height for a list that is searched. The sheet over the map of Activity goes up to its last row, or until only `ACTIVITY_PANEL.leastPicturePx` of the map are left, and has no place to go up to when the middle shows everything. When something else comes into it, it is measured first and then goes to its new height once, up or down from where its edge is. A form has a sheet of its own, which lies over the bar of the app and ends in its own button.
 **Why:** When one sheet held foods, drinks and the weight in turn, half of it was empty under the weight, and under the drinks the bar of the app covered the sizes.
 
 ### 16. Buttons are few, and the list begins early

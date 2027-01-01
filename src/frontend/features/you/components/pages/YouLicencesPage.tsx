@@ -24,9 +24,7 @@ export function YouLicencesPage(_props: YouLicencesPageProps): ReactElement {
       </UiSection>
       {(['map', 'app'] as const).map((part) => (
         <UiSection key={part} title={t(`you.licences.${part}`)}>
-          {part === 'app' && (
-            <UiRow title={APP.name} value="AGPL-3.0" hasChevron href="https://github.com/oktylab/gramiette" />
-          )}
+          {part === 'app' && <UiRow title={APP.name} value="AGPL-3.0" hasChevron href={APP.home} />}
           {YOU_LICENCES[part].map(({ key, licence, href }) => (
             <UiRow key={key} title={t(key)} value={licence} hasChevron href={href} />
           ))}

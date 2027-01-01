@@ -27,5 +27,6 @@ export function youFtbRoute({ workout, pauses, samples }: YouFtbActivity): YouFi
     kind: kindNamed(workoutTypeId ?? ''),
     distanceM: distance,
     fixes: youFixesOfPlaces(pieces, start),
+    own: {},
   }
 }

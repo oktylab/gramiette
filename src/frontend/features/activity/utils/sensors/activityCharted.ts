@@ -1,4 +1,5 @@
 import { ACTIVITY_CHARTS } from '@/frontend/features/activity/config/activityCharts'
+import type { ActivityRecorded } from './activitySensed'
 import type {
   ActivityChart,
   ActivityCharted,
@@ -10,15 +11,20 @@ import type {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function activityCharted(
-  sensed: Record<ActivityChartName, ActivitySensed>,
-  isGrowing: boolean,
+  sensed: Partial<Record<ActivityChartName, ActivitySensed>>,
+  { isGrowing, sensors }: Pick<ActivityRecorded, 'isGrowing' | 'sensors'>,
 ): ActivityCharted[] {
   const all = ACTIVITY_CHARTS.map((chart) => {
-    const { worked, heard } = sensed[chart.of]
+    const said = sensed[chart.of] ?? { worked: [], heard: [] }
+    const { worked, heard } = said
     const values = [...worked, ...heard].map(({ value }) => value)
-    return { ...chart, worked, heard, range: rangeOf(chart.axis, values) }
+    return { ...chart, ...said, range: rangeOf(chart.axis, values) }
   })
-  return all.filter((chart) => (isGrowing && chart.isAwaited) || chart.leads.some((who) => chart[who].length))
+  return all.filter(
+    (chart) =>
+      (isGrowing && (chart.sensors?.some((one) => sensors.includes(one)) ?? true)) ||
+      chart.leads.some((who) => chart[who].length),
+  )
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

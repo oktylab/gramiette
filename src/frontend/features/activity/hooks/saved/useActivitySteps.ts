@@ -21,7 +21,7 @@ interface Step extends ActivityLook {
 interface Steps extends ActivityLook {
   begin: (look?: Partial<ActivityLook>) => void
   mark: (chosen: UiSpan) => void
-  change: (change: ActivityChange) => void
+  change: (change: ActivityChange) => boolean
   takeBack: (() => void) | null
 }
 
@@ -33,16 +33,17 @@ export function useActivitySteps(way: ActivitySavedWay | null, { all, add, undo 
   const [steps, setSteps] = useState<Step[]>([])
   const { borders, made } = look
 
-  function change({ said, before, ends, made: next = made }: ActivityChange): void {
+  function change({ said, before, ends, made: next = made }: ActivityChange): boolean {
     if (way && said && !isLeft(way.fixes, [...all, said])) {
       phoneHaptics.feel('failed')
       noticeToasts.show(t('activity.edit.nothing'), { bad: true })
-      return
+      return false
     }
     phoneHaptics.feel('done')
     setSteps([...steps, { ...look, said }])
     setLook({ borders: movedTo(borders, before, ends), chosen: ends, made: next })
     if (said) add(said)
+    return true
   }
   function takeBack(): void {
     const [step, said] = [steps.at(-1), all.at(-1)]

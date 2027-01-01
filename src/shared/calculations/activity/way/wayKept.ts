@@ -1,7 +1,7 @@
-import type { NewActivityRow } from '@/backend/database/tables/activities'
-import type { Come } from '@/shared/calculations/activity/way/arrival'
 import type { WayKind } from '@/shared/enums/activity'
+import type { ActivityData, ActivityDetail } from '@/shared/schemas/activity/activityData'
 import type { Correction, Fixes, ReadFrom } from '@/shared/schemas/activity/activityTrack'
+import type { Come } from './arrival'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -14,11 +14,17 @@ export interface Way extends Omit<Come, 'kind' | 'readFrom'> {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-type WayRow = Pick<NewActivityRow, 'startedAt' | 'finishedAt' | 'seconds' | 'data' | 'detail'>
+export interface WayKept {
+  startedAt: Date
+  finishedAt: Date
+  seconds: number
+  data: ActivityData
+  detail: ActivityDetail
+}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function wayRow({ startedAt, finishedAt, seconds, ...way }: Way): WayRow {
+export function wayKept({ startedAt, finishedAt, seconds, ...way }: Way): WayKept {
   const { kind, distanceM, climbM, outline, stretches } = way
   const { track, fixes, readFrom, corrections, startMoved, endMoved } = way
   return {

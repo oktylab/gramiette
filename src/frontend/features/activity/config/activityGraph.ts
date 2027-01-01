@@ -13,7 +13,7 @@ export const ACTIVITY_GRAPH = {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const ACTIVITY_GHOST = {
   stepPx: 6,
-  blendPx: 48,
+  gapPx: 10,
   middle: 0.48,
   waves: [
     { share: 0.15, turns: 8.5 },

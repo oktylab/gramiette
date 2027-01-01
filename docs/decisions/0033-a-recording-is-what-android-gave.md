@@ -6,7 +6,7 @@
 
 ## Decision
 
-A recorded way is saved in two parts. The recording is one list for each source, satellites, networks, compass, pressure of the air and the lines of the receiver, and each reading in it has every field Android gives, under Android's own name. Its clock says when it was started, paused and ended. The result is what was worked out of it: the line, the distance and the climb. What the person corrected stands beside them. Nothing of the map is saved with a walk. Another sensor is another list.
+A recorded way is saved in two parts. The recording is one list for each source, satellites, networks, compass, pressure of the air, each step, the count of steps and the lines of the receiver, and each reading in it has every field Android gives, under Android's own name. Its clock says when it was started, paused and ended. The result is what was worked out of it: the line, the distance and the climb. What the person corrected stands beside them. Nothing of the map is saved with a walk. Another sensor is another list.
 
 ## Why
 

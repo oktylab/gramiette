@@ -7,6 +7,7 @@ export type ActivityPanelStop = 'up' | 'half' | 'down'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 interface Needs {
+  whole: number
   half: number
   down: number
 }
@@ -28,9 +29,8 @@ export function heightsIn(screen: number, size: ActivityPanelSize, needs: Needs)
   const most = Math.max(0, screen - ACTIVITY_PANEL.leastPicturePx)
   const half = Math.min(needs.half, most)
   const down = size === 'editing' ? half : Math.min(needs.down, half)
-  const wanted = ACTIVITY_PANEL.heightsPx[size]
-  if (!wanted) return { up: half, half, down }
-  return { up: Math.max(half + ACTIVITY_PANEL.leastPullPx, Math.min(wanted, most)), half, down }
+  const isMore = needs.whole - half >= ACTIVITY_PANEL.slopPx
+  return { up: isMore ? Math.min(needs.whole, Math.max(most, half + ACTIVITY_PANEL.leastPullPx)) : half, half, down }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -3,7 +3,14 @@ import { FASTEST_KMH, LIVE, TRACK } from '@/shared/config/activity/activity'
 import { ROUGH, SMOOTH, STANDING } from '@/shared/config/activity/smooth'
 import type { Bytes } from '@/shared/utils/packed'
 import { callNative, listenNative, readFile } from '@/frontend/services/phone/phoneBridge'
-import type { RecorderAllowed, RecorderNoticed, RecorderPlaces, RecorderRead, RecorderRun } from './recorderPlaces'
+import type {
+  RecorderAllowed,
+  RecorderAsked,
+  RecorderNoticed,
+  RecorderPlaces,
+  RecorderRead,
+  RecorderRun,
+} from './recorderPlaces'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -18,10 +25,11 @@ interface Answer {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class RecorderPhonePlaces implements RecorderPlaces {
-  readonly allowed = async (): Promise<RecorderAllowed> =>
-    (await this.call<{ allowed: RecorderAllowed }>('allowed')).allowed
+  readonly allowed = async (of: RecorderAsked): Promise<RecorderAllowed> =>
+    (await this.call<{ allowed: RecorderAllowed }>('allowed', { of })).allowed
 
-  readonly ask = async (): Promise<boolean> => (await this.call<{ allowed: RecorderAllowed }>('ask')).allowed === 'yes'
+  readonly ask = async (of: RecorderAsked): Promise<boolean> =>
+    (await this.call<{ allowed: RecorderAllowed }>('ask', { of })).allowed === 'yes'
 
   readonly watch = (onNoticed: (noticed: RecorderNoticed) => void): (() => void) => {
     listenNative('Recorder', 'watch', onNoticed)

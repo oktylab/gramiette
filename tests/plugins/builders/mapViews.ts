@@ -1,5 +1,5 @@
 import type { ActivityPart } from '@/frontend/schemas/activityParts'
-import type { MapView } from '@/frontend/schemas/map/mapView'
+import type { MapShownWay, MapView } from '@/frontend/schemas/map/mapView'
 import { fine } from './fine'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -37,7 +37,6 @@ export function mapView(over: Partial<MapView>): MapView {
     track: { lat: part.places.map(({ lat }) => lat), lon: part.places.map(({ lon }) => lon) },
     parts: [part],
     raw: [],
-    heard: [],
     marks: [],
     levels: null,
     marked: null,
@@ -51,4 +50,36 @@ export function mapView(over: Partial<MapView>): MapView {
     isEdited: false,
     ...over,
   }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const north = (metres: number): number => metres / 111_195
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function walked(steps: number, breakAfter = steps): MapShownWay {
+  const at = Array.from({ length: steps }, (_, i) => i)
+  const part = (from: number, to: number): MapShownWay['parts'][number] => ({
+    ...unsurePart(),
+    is: 'gone',
+    from,
+    to,
+    ids: at.slice(from, to + 1),
+    places: at.slice(from, to + 1).map((i) => ({ lat: north(i), lon: 0 })),
+  })
+  const parts = [
+    part(0, Math.min(breakAfter, steps - 1)),
+    ...(breakAfter < steps ? [part(breakAfter + 1, steps - 1)] : []),
+  ]
+  const track: MapShownWay['track'] = {
+    v: 1,
+    t: at,
+    lat: at.map(north),
+    lon: at.map(() => 0),
+    h: at.map(() => null),
+    after: [],
+    air: false,
+  }
+  return { at, parts, track }
 }

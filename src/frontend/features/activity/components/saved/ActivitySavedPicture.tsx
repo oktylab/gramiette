@@ -18,9 +18,7 @@ interface ActivitySavedPictureProps {
 export function ActivitySavedPicture({ covered, way, editing, seen }: ActivitySavedPictureProps): ReactElement {
   if (seen?.then) {
     const { way: gone, raw, unsure } = seen.then
-    return (
-      <ActivityRoutePicture {...{ covered, raw, unsure }} way={gone} heard={seen.heard} again={seen.again} isLive />
-    )
+    return <ActivityRoutePicture {...{ covered, raw, unsure }} way={gone} again={seen.again} isSensed isLive />
   }
   if (!way) return <ActivityRoutePicture covered={covered} way={null} />
   const { isOpen, shown } = editing
@@ -30,7 +28,7 @@ export function ActivitySavedPicture({ covered, way, editing, seen }: ActivitySa
       way={way}
       raw={way.raw}
       began={way.recordedAt}
-      heard={seen?.heard ?? null}
+      isSensed={!!seen}
       {...(isOpen && shown)}
     />
   )

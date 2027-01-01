@@ -10,4 +10,4 @@ The app has one logger. It stands at the doors everything passes, requests, call
 
 ## Why
 
-Something that went wrong on a phone could only be guessed at from a picture, as nobody had seen what the sensors, the services and the database said in that second. Lines written by each feature would be forgotten by the next one and would fill the code with what is not its business. What is given up: an hour of walking writes about 18 MB, so the phone keeps 200 MB and lets the oldest go, and what Java catches and drops by itself is not in the logs.
+Something that went wrong on a phone could only be guessed at from a picture, as nobody had seen what the sensors, the services and the database said in that second. Lines written by each feature would be forgotten by the next one and would fill the code with what is not its business. What is given up: an hour of walking writes about 18 MB, so every 5 MB become one compressed piece, the phone keeps 200 MB of them and lets the oldest piece go, and what Java catches and drops by itself is not in the logs.

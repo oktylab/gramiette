@@ -4,7 +4,7 @@ import type { LinePlace } from './line'
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export interface RawPlace extends LinePlace {
-  isOfNetworks: boolean
+  provider: string
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -95,22 +95,31 @@ export function fixesUntil(fixes: Fixes, second: number): Fixes {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function heardUntil(
-  { places, compass, pressure, ...rest }: Heard,
+  { places, compass, pressure, stepDetector, stepCounter, ...rest }: Heard,
   { count, second }: { count: number; second: number },
 ): Heard {
   const until = ({ t, events }: HeardEvents): HeardEvents => {
     const next = t.findIndex((moment) => moment > second)
     return next < 0 ? { t, events } : { t: t.slice(0, next), events: events.slice(0, next) }
   }
-  return { ...rest, places: places.slice(0, count), compass: until(compass), pressure: until(pressure) }
+  return {
+    ...rest,
+    places: places.slice(0, count),
+    compass: until(compass),
+    pressure: until(pressure),
+    stepDetector: until(stepDetector),
+    stepCounter: until(stepCounter),
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function rawOf({ lat, lon, line, networks, room = 0 }: Fixes): RawPlace[] {
+export function rawOf({ lat, lon, line, networks, heard, room = 0 }: Fixes): RawPlace[] {
   if (line) return []
   const others = new Set(networks)
-  return lat
-    .map((north, i) => ({ lat: north, lon: lon[i] ?? 0, isOfNetworks: others.has(i) }))
-    .slice(room, lat.length - room)
+  return lat.slice(room, lat.length - room).map((north, i) => ({
+    lat: north,
+    lon: lon[i + room] ?? 0,
+    provider: heard?.places[i]?.provider ?? (others.has(i + room) ? 'network' : 'gps'),
+  }))
 }

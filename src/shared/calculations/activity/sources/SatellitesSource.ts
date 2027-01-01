@@ -9,11 +9,12 @@ import type { LineMoment, LinePlaced, LineSource, LineUnknown } from './lineSour
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class SatellitesSource implements LineSource {
   private readonly drift = { off: 1, lasts: SMOOTH.driftFor }
+  private readonly slow = { off: SMOOTH.slow, lasts: Infinity }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   errors({ place }: LineMoment): ReturnType<LineSource['errors']> {
-    return !place || place.isOfNetworks ? {} : { driftEast: this.drift, driftNorth: this.drift }
+    return !place || place.isOfNetworks ? {} : { driftEast: this.drift, driftNorth: this.drift, slow: this.slow }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -39,7 +40,7 @@ export class SatellitesSource implements LineSource {
       const [east, north] = [Math.sin(bearing * DEGREE), Math.cos(bearing * DEGREE)]
       const turned = speed * clamp(bearingOff * DEGREE, SMOOTH.bearingLeast, SMOOTH.bearingMost)
       return [
-        { ...pace, of: { eastward: east, northward: north }, value: speed },
+        { ...pace, of: { eastward: east, northward: north, slow: -speed }, value: speed },
         { ...pace, of: { eastward: north, northward: -east }, value: 0, off: Math.hypot(turned, pace.off) },
       ]
     }
@@ -47,6 +48,6 @@ export class SatellitesSource implements LineSource {
     const [eastward, northward] = [now('eastward'), now('northward')]
     const going = Math.hypot(eastward, northward)
     if (going <= SMOOTH.turnsFrom) return []
-    return [{ ...pace, of: { eastward: eastward / going, northward: northward / going }, value: speed }]
+    return [{ ...pace, of: { eastward: eastward / going, northward: northward / going, slow: -speed }, value: speed }]
   }
 }

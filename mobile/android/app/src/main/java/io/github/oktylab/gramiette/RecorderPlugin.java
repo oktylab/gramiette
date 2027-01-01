@@ -23,7 +23,8 @@ import org.json.JSONObject;
     name = "Recorder",
     permissions = {
         @Permission(alias = "place", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION }),
-        @Permission(alias = "notice", strings = { "android.permission.POST_NOTIFICATIONS" })
+        @Permission(alias = "notice", strings = { "android.permission.POST_NOTIFICATIONS" }),
+        @Permission(alias = "steps", strings = { "android.permission.ACTIVITY_RECOGNITION" })
     }
 )
 
@@ -37,15 +38,15 @@ public class RecorderPlugin extends Plugin {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @PluginMethod
     public void allowed(PluginCall call) {
-        call.resolve(new JSObject().put("allowed", allowed()));
+        call.resolve(new JSObject().put("allowed", allowedOf(call)));
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @PluginMethod
     public void ask(PluginCall call) {
-        if (allowed().equals("yes")) allowed(call);
-        else requestPermissionForAliases(new String[] { "place", "notice" }, call, "answered");
+        if (allowedOf(call).equals("yes")) allowed(call);
+        else requestPermissionForAliases(isOfSteps(call) ? new String[] { "steps" } : new String[] { "place", "notice" }, call, "answered");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -83,7 +84,7 @@ public class RecorderPlugin extends Plugin {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @PluginMethod(returnType = PluginMethod.RETURN_CALLBACK)
     public void watch(PluginCall call) {
-        if (!allowed().equals("yes")) {
+        if (!placeAllowed().equals("yes")) {
             call.reject("no location", "permission");
             return;
         }
@@ -98,12 +99,15 @@ public class RecorderPlugin extends Plugin {
                 }
 
                 @Override
-                public void place(Location at, boolean isOld) {
-                    call.resolve(new JSObject()
+                public void place(Location at, boolean isOld, boolean isBeside) {
+                    JSObject place = new JSObject()
+                        .put("provider", at.getProvider())
                         .put("lat", at.getLatitude())
                         .put("lon", at.getLongitude())
-                        .put("acc", at.hasAccuracy() ? at.getAccuracy() : 999)
-                        .put("isOld", isOld));
+                        .put("isOld", isOld)
+                        .put("isBeside", isBeside);
+                    if (at.hasAccuracy()) place.put("acc", at.getAccuracy());
+                    call.resolve(place);
                 }
 
                 @Override
@@ -142,14 +146,14 @@ public class RecorderPlugin extends Plugin {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @Override
     protected void handleOnResume() {
-        if (whereabouts != null && allowed().equals("yes")) whereabouts.start();
+        if (whereabouts != null && placeAllowed().equals("yes")) whereabouts.start();
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @PluginMethod
     public void start(PluginCall call) {
-        if (!allowed().equals("yes")) {
+        if (!placeAllowed().equals("yes")) {
             call.reject("no location", "permission");
             return;
         }
@@ -192,7 +196,7 @@ public class RecorderPlugin extends Plugin {
         long from = call.getData().optLong("from", 0);
         withRecording(call, id, recording -> {
             RecorderService running = RecorderService.of(id);
-            JSObject answer = new JSObject().put("isOff", !allowed().equals("yes") || !Places.isOn(getContext()));
+            JSObject answer = new JSObject().put("isOff", !placeAllowed().equals("yes") || !Places.isOn(getContext()));
             RecordingFile.Piece piece = recording == null ? null : recording.read(from);
             answer.put("text", piece == null ? "" : piece.text).put("to", piece == null ? from : piece.to);
             answer.put("isAll", piece == null || piece.to >= recording.length());
@@ -242,9 +246,29 @@ public class RecorderPlugin extends Plugin {
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    private String allowed() {
+    private static boolean isOfSteps(PluginCall call) {
+        return "steps".equals(call.getString("of"));
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private String allowedOf(PluginCall call) {
+        return isOfSteps(call) ? stepsAllowed() : placeAllowed();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private String placeAllowed() {
         if (getContext().checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) return "yes";
         return getPermissionState("place") == PermissionState.PROMPT ? "unasked" : "no";
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private String stepsAllowed() {
+        if (Steps.sensors(new Senses(getContext())).isEmpty()) return "absent";
+        if (Steps.areAllowed(getContext())) return "yes";
+        return getPermissionState("steps") == PermissionState.PROMPT ? "unasked" : "no";
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

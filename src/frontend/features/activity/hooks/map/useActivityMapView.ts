@@ -7,7 +7,6 @@ import { useActivityLineTells } from '@/frontend/features/activity/hooks/map/use
 import type {
   MapAgain,
   MapBendable,
-  MapHeard,
   MapView,
   MapShownWay,
   MapUnsure,
@@ -24,7 +23,6 @@ export interface ActivityPictureSource {
   covered: number
   way: MapShownWay | null
   raw?: readonly RawPlace[]
-  heard?: readonly MapHeard[] | null
   at?: LinePlace | null
   again?: MapAgain | null
   unsure?: MapUnsure | null
@@ -33,6 +31,7 @@ export interface ActivityPictureSource {
   bendable?: MapBendable | null
   touch?: MapWayTouch | null
   isLive?: boolean
+  isSensed?: boolean
   began?: number | null
 }
 
@@ -49,8 +48,7 @@ interface Viewed {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function useActivityMapView(picture: ActivityPictureSource): Viewed {
   const { covered, way, raw: places, again, unsure, isLive, ...rest } = { ...ACTIVITY_VIEW.nothing, ...picture }
-  const { at, marked, focus, bendable, touch, began } = rest
-  const heard = picture.heard ?? ACTIVITY_VIEW.nothing.heard
+  const { at, marked, focus, bendable, touch, began, isSensed } = rest
   const isEdited = !!touch
   const looks = useActivityMapLooks(isEdited)
   const line = isEdited ? 'plain' : looks.line
@@ -61,7 +59,7 @@ export function useActivityMapView(picture: ActivityPictureSource): Viewed {
     again,
   })
   const { track = null, parts = ACTIVITY_VIEW.noWay.parts } = way ?? {}
-  const raw = looks.hasRaw || picture.heard ? places : ACTIVITY_VIEW.nothing.raw
+  const raw = looks.hasRaw || isSensed ? places : ACTIVITY_VIEW.nothing.raw
   const onIt = useMemo(() => ({ track, parts, raw, marks, levels, again }), [track, parts, raw, marks, levels, again])
   const view = useMemo(() => {
     const { theme, right, is3d, hasNames, hasHouses, fine } = looks
@@ -79,10 +77,9 @@ export function useActivityMapView(picture: ActivityPictureSource): Viewed {
       at,
       unsure,
       isLive,
-      heard,
       isEdited,
       is3d: is3d && !isEdited,
     }
-  }, [looks, onIt, covered, marked, focus, bendable, touch, at, unsure, isLive, heard, isEdited])
+  }, [looks, onIt, covered, marked, focus, bendable, touch, at, unsure, isLive, isEdited])
   return { view, line, theme: looks.theme, scale }
 }

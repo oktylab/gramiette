@@ -3,19 +3,20 @@ import type { Map as Canvas } from 'maplibre-gl'
 import type { MapInk } from '@/frontend/config/map/map'
 import { MAP_STYLE } from '@/frontend/config/map/mapLook'
 import { beforeTheEye, flatOf, screenOf } from '@/frontend/services/map/camera/mapEye'
-import type { MapDrawn, MapMark, MapUnsure } from '@/frontend/schemas/map/mapView'
-import { endOf, stroke, wayLook } from '@/frontend/services/map/line/mapStrokes'
-import type { RecorderWhereabout } from '@/frontend/services/recorder/RecorderWhereabouts'
+import type { MapDrawn, MapMark } from '@/frontend/schemas/map/mapView'
+import { slantOf, stroke, wayLook } from '@/frontend/services/map/line/mapStrokes'
 import type { LinePlace } from '@/shared/calculations/activity/line/line'
 import { activityAlong } from '@/frontend/utils/activity/activityAlong'
 import { inkAlong, tunedInk } from '@/frontend/utils/map/mapInk'
+import type { MapPassed } from '@/frontend/utils/map/mapPassed'
 import { type MapGround, mapGround } from '@/frontend/utils/map/mapGround'
 import { mapDrawGround } from './mapDrawGround'
-import { groundHere } from './mapDrawHere'
 import { mapDrawMarks, type MapMarkBox } from './mapDrawMarks'
 import { mapDrawScatter } from './mapDrawScatter'
+import type { MapShownDot } from './MapGlide'
 import { MapRawPoints } from './MapRawPoints'
 import { asideOf, type MapPainted, paintWay } from './mapWayPaint'
+import { mapJoined, mapOnward, type MapOnward } from '@/frontend/utils/map/mapOnward'
 import { type MapWayLine, mapWayAhead, mapWayLines } from '@/frontend/utils/map/mapWayLines'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -26,14 +27,14 @@ type Projected = (place: LinePlace) => UiPoint | null
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class MapWayOnScreen {
   isWrapped = false
+  grounds: MapGround[] = []
   private readonly map: Canvas
   private drawn: MapDrawn
   private lines: { quiet: MapWayLine[]; ink: MapWayLine[] } = { quiet: [], ink: [] }
   private painted: MapPainted | null = null
   private readonly raw = new MapRawPoints()
-  private known: MapGround[] = []
-  private live: { now: RecorderWhereabout; unsure: MapUnsure | null; grounds: MapGround[] } | null = null
   private bent: UiSpan | null = null
+  private onward: MapOnward = { path: [], until: 0 }
   private along: ReadonlyMap<number, number> = new Map()
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -49,24 +50,15 @@ export class MapWayOnScreen {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   show(drawn: MapDrawn): void {
-    const { parts, marked, fine } = this.drawn
+    const { parts, marked, fine, again } = this.drawn
     const isOther = (['levels', 'theme', 'fine', 'isEdited'] as const).some((key) => drawn[key] !== this.drawn[key])
     this.drawn = drawn
     this.raw.show(drawn.raw)
     if (drawn.parts !== parts) this.along = drawn.again?.along ?? activityAlong(drawn.parts)
-    if (drawn.parts !== parts || drawn.marked !== marked || drawn.fine.areaMelt !== fine.areaMelt) this.sort()
+    const isLater = drawn.again?.second !== again?.second
+    if (isLater || drawn.parts !== parts || drawn.marked !== marked || drawn.fine.areaMelt !== fine.areaMelt)
+      this.sort()
     if (isOther) this.painted = null
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  noteHere(now: RecorderWhereabout): void {
-    const { unsure, isLive } = this.drawn
-    const { live } = this
-    const isSame = (['place', 'acc', 'isOff'] as const).every((key) => live?.now[key] === now[key])
-    if (!isLive || (live && isSame && live.unsure === unsure)) return
-    this.live = { now, unsure, grounds: groundHere(now, unsure, this.drawn.fine) }
-    this.map.triggerRepaint()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -86,12 +78,6 @@ export class MapWayOnScreen {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  get grounds(): MapGround[] {
-    return this.drawn.isLive && this.live ? [...this.known, ...this.live.grounds] : this.known
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   get look(): Pick<MapDrawn, 'theme' | 'fine'> {
     return this.drawn
   }
@@ -104,18 +90,20 @@ export class MapWayOnScreen {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  draw(pen: CanvasRenderingContext2D, end: LinePlace[]): MapMarkBox[] {
+  draw(pen: CanvasRenderingContext2D, { place, end }: Pick<MapShownDot, 'place' | 'end'>): MapMarkBox[] {
     const { theme, fine } = this.drawn
     const project = this.projected
     if (!this.isWrapped || !this.map.getLayer(MAP_STYLE.unsure))
       mapDrawGround(pen, this.grounds, { ink: tunedInk(theme, fine), much: fine.areaColour / 100, project })
     const isBefore = beforeTheEye(this.map)
     const [ink, way] = [tunedInk(theme, fine), wayLook(fine)]
-    const colors = { satellites: ink.words, networks: ink.networks }
-    this.raw.draw(pen, this.map, { colors, flat: flatOf(this.map.getPitch()), isBefore })
-    const path = endOf(end.filter(isBefore).map(screenOf(this.map)), asideOf(this.drawn))
-    stroke(pen, path, { color: ink.halo, width: way.halo, alpha: way.haloAlpha })
+    this.raw.draw(pen, this.map, { ink, flat: flatOf(this.map.getPitch()), isBefore })
+    const slant = (places: LinePlace[], aside: [number, number]): Path2D =>
+      slantOf(places.filter(isBefore).map(screenOf(this.map)), asideOf(this.drawn), aside)
+    const [path, ahead] = [slant(end, [1, 0]), slant(this.aheadOf(place), [0, 1])]
+    for (const one of [path, ahead]) stroke(pen, one, { color: ink.halo, width: way.halo, alpha: way.haloAlpha })
     this.drawLine(pen)
+    stroke(pen, ahead, { color: ink.wayQuiet, width: way.width })
     stroke(pen, path, { color: this.endInk(ink), width: way.width })
     return this.drawMarks(pen, project)
   }
@@ -138,15 +126,25 @@ export class MapWayOnScreen {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private aheadOf(dot: MapPassed | null): LinePlace[] {
+    const { again, unsure } = this.drawn
+    return again && dot ? mapJoined(this.onward.path, dot, unsure?.tail.length ? dot.t : again.second) : []
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private sort(): void {
     this.painted = null
     const { parts, marked, fine, again } = this.drawn
     this.lines = mapWayLines(parts, marked, this.bent)
-    if (again) this.lines.quiet = mapWayAhead(again.whole.parts, parts.at(-1)?.to ?? 0)
-    this.known = mapGround(
+    if (again) {
+      this.onward = mapOnward(again.whole, this.drawn.unsure?.tail.at(-1)?.t ?? again.second)
+      this.lines.quiet = mapWayAhead(again.whole.parts, this.onward.until)
+    }
+    this.grounds = mapGround(
       parts.filter(({ is, from, to }) => is === 'unsure' && (!marked || (from < marked.to && to > marked.from))),
       fine,
-      this.known,
+      this.grounds,
     )
     this.map.triggerRepaint()
   }

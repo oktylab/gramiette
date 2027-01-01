@@ -20,6 +20,7 @@ export interface RecorderRecorded {
   id: string | null
   fixes: Fixes
   headings: () => Headings
+  sensors: readonly string[]
   lines: number
   clock: ActivityClock | null
   isOff: boolean
@@ -30,6 +31,7 @@ export interface RecorderRecorded {
 interface Reading extends Pick<RecorderRead, 'clock' | 'isOff'> {
   lines: number
   headings: () => Headings
+  sensors: readonly string[]
   fixes: Fixes | null
 }
 
@@ -40,6 +42,7 @@ class Recorder {
     id: null,
     fixes: noFixes(),
     headings: () => ({ t: [], degrees: [] }),
+    sensors: [],
     lines: 0,
     clock: null,
     isOff: false,
@@ -67,7 +70,7 @@ class Recorder {
 
   readonly start = (run: RecorderRun): Promise<void> =>
     this.change(async () => {
-      if ((await this.places.allowed()) === 'yes') await this.places.start(run)
+      if ((await this.places.allowed('place')) === 'yes') await this.places.start(run)
     })
 
   readonly pause = (): Promise<void> => this.change(() => this.places.pause()).catch(() => undefined)
@@ -122,12 +125,12 @@ class Recorder {
   private async readNew(going: RecorderGoing): Promise<RecorderRecorded> {
     const { id } = going
     const before = this.recorded.id === id ? this.recorded : { ...this.nothing, id }
-    const { lines, clock, isOff: isSilent, fixes: heard, headings } = await this.newLines(going)
-    const isOff = isSilent || (!clock && (await this.places.allowed()) !== 'yes')
+    const { lines, clock, isOff: isSilent, fixes: heard, headings, sensors } = await this.newLines(going)
+    const isOff = isSilent || (!clock && (await this.places.allowed('place')) !== 'yes')
     const isSame = isOff === before.isOff && JSON.stringify(clock) === JSON.stringify(before.clock)
     if (before === this.recorded && !lines && isSame) return before
     const fixes = heard ? withSameAlong(heard, before.fixes) : before.fixes
-    this.recorded = { id, clock, isOff, fixes, headings, lines: before.lines + lines }
+    this.recorded = { id, clock, isOff, fixes, headings, sensors, lines: before.lines + lines }
     if (lines) this.mapping = this.mapping.then(() => this.alongMap(id))
     await Promise.race([this.mapping, new Promise((done) => setTimeout(done, 0))])
     this.listeners.tell()
@@ -151,7 +154,14 @@ class Recorder {
       if (read.isAll) {
         const { clock, isOff } = read
         const { reading } = heardOf
-        return { clock, isOff, lines, fixes: lines ? reading.fixes() : null, headings: () => reading.headings() }
+        return {
+          clock,
+          isOff,
+          lines,
+          fixes: lines ? reading.fixes() : null,
+          headings: () => reading.headings(),
+          sensors: reading.sensors(),
+        }
       }
     }
   }

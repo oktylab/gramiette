@@ -11,7 +11,6 @@ import { ActivityPast, type ActivityPastSeen } from '@/frontend/features/activit
 import { ActivityPlayer } from '@/frontend/features/activity/services/ActivityPlayer'
 import { type ActivityGraphSpan, graphSpan } from '@/frontend/features/activity/utils/graph/activityRouteBars'
 import { activityCharted } from '@/frontend/features/activity/utils/sensors/activityCharted'
-import { activityHeardPlaces } from '@/frontend/features/activity/utils/sensors/activityHeardPlaces'
 import { activitySensed } from '@/frontend/features/activity/utils/sensors/activitySensed'
 import { useApp } from '@/frontend/hooks/app/useApp'
 import { intlLocale } from '@/shared/utils/locales'
@@ -42,14 +41,12 @@ export function useActivityMoment(of: ActivitySensorsOf, onSeen: ActivitySensors
   const over = useMemo(() => graphSpan(t, end), [t, end])
   const { from, span } = over
 
-  const charts = useMemo(() => activityCharted(activitySensed(recorded, way), isGrowing), [recorded, way, isGrowing])
+  const charts = useMemo(() => activityCharted(activitySensed(recorded, way), recorded), [recorded, way])
   const isBack = second !== null
   const at = second ?? end
   const then = isBack ? drawn : null
-  const drawnAt = then?.second ?? end
   const clock = useMemo(() => new Intl.DateTimeFormat(intlLocale(user.locale), { timeStyle: 'medium' }), [user.locale])
   const time = isBack ? clock.format(began + second * 1000) : null
-  const heard = useMemo(() => activityHeardPlaces(charts, drawnAt), [charts, drawnAt])
   const tell = useEffectEvent(onSeen)
 
   useEffect(() => player.goesFrom(from, end), [player, from, end])
@@ -70,8 +67,8 @@ export function useActivityMoment(of: ActivitySensorsOf, onSeen: ActivitySensors
     return () => clearTimeout(timer)
   }, [past, recorded, track, second, leaps])
   useEffect(() => {
-    tell({ time, heard, again: then?.again ?? null, then: then?.then ?? null })
-  }, [time, heard, then])
+    tell({ time, again: then?.again ?? null, then: then?.then ?? null })
+  }, [time, then])
   useEffect(() => () => tell(null), [])
 
   const hand = {

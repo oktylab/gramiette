@@ -61,6 +61,41 @@ describe('the ways somebody went', () => {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('keeps the row of each other one where the newest is deleted', async ({ page, went, at }) => {
+    await went(at(1.9))
+    await went(at(2.1), '2026-12-27', '17')
+    await page.open('/activity')
+    await page.tap('This week')
+    const rows = (): Element[] => [...document.querySelectorAll('[data-swipe]')]
+    const [, other] = rows()
+    await page.swipe(/^Morning walk/, -300)
+    expect(rows(), 'not that of the deleted one with another in it, which would fold and open again').toEqual([other])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('has nothing to pull up for a single one, which is seen', async ({ page, went, at }) => {
+    await went(at(1.9))
+    await page.open('/activity')
+    expect(page.text()).toContain('This week 1 activity')
+    expect([page.has('Show more'), page.has('This week')]).toEqual([false, false])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('comes down when the last ones of a pulled up list are deleted', async ({ page, went, at }) => {
+    await went(at(1.9))
+    await went(at(2.1), '2026-12-27', '17')
+    await page.open('/activity')
+    await page.tap('This week')
+    expect(page.has('Show less')).toBe(true)
+    for (const name of [/^Evening run/, /^Morning walk/]) await page.swipe(name, -300)
+    expect(page.text()).toContain('This week 0 activities')
+    expect(page.has('Show less'), 'nothing is there to be up for').toBe(false)
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   it('speaks French, and counts in miles, feet and kilojoules for whoever wants that', async ({
     app,
     page,

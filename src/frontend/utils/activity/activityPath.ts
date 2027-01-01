@@ -1,5 +1,6 @@
 import { type RawPlace, rawOf } from '@/shared/calculations/activity/line/fixes'
 import { type LinePlace, placeOn } from '@/shared/calculations/activity/line/line'
+import type { Track } from '@/shared/schemas/activity/activityTrack'
 import type { ActivityMotion } from './activityNow'
 import type { ActivityShownWay, ActivityWhole } from './activityWhole'
 
@@ -9,37 +10,44 @@ export type ActivityHeard = 'now' | 'before' | 'never'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface ActivityHere extends LinePlace {
+  acc: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export interface ActivityPath {
   way: ActivityShownWay | null
   raw: RawPlace[]
   heard: ActivityHeard
-  end: { places: LinePlace[]; doubts: number[] } | null
+  here: ActivityHere | null
+  isSettling: boolean
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function activityPath(whole: ActivityWhole, heard: ActivityHeard): ActivityPath {
   const { fixes, shown, way } = whole
-  const { trusts } = way
-  const known = { way: shown, raw: rawOf(fixes), heard }
-  if (heard !== 'now' || trusts.findLast((trust) => trust !== 'beside') === 'sure') return { ...known, end: null }
-  const { track, at } = way
-  const step = at.at(-1) ?? -1
-  const last = shown?.parts.at(-1)
-  if (shown && last?.is === 'unsure' && trusts[step] === 'rough') {
-    const { places, doubts } = last
-    return { ...known, way: { ...shown, parts: shown.parts.slice(0, -1) }, end: { places, doubts } }
-  }
-  const begin = fixes.after.at(-1) ?? 0
-  const later = [...trusts.keys()].filter((i) => i > step && i >= begin && trusts[i] !== 'beside')
-  const places = later.map((i) => placeOn(fixes, i))
-  const doubts = later.map((i) => fixes.acc[i] ?? 0)
-  if (!track || step < begin) return { ...known, end: { places, doubts } }
-  return {
-    ...known,
-    end: { places: [placeOn(track, track.t.length - 1), ...places], doubts: [0, ...doubts] },
-  }
+  const last = way.trusts.findLastIndex((trust) => trust !== 'beside')
+  const isSettling = heard === 'now' && way.trusts[last] !== 'sure'
+  const place = isSettling ? guessedHere(whole, last) : endOf(way.track)
+  const here = place && { ...place, acc: fixes.acc[last] ?? 0 }
+  return { way: shown, raw: rawOf(fixes), heard, here, isSettling }
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function guessedHere({ fixes, shown, way }: ActivityWhole, last: number): LinePlace | null {
+  const { track, at, trusts } = way
+  const step = at.at(-1) ?? -1
+  const part = shown?.parts.at(-1)
+  if (part?.is === 'unsure' && trusts[step] === 'rough') return part.places.at(-1) ?? null
+  return last > step && last >= (fixes.after.at(-1) ?? 0) ? placeOn(fixes, last) : endOf(track)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const endOf = (track: Track | null): LinePlace | null => track && placeOn(track, track.t.length - 1)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

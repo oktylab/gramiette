@@ -219,6 +219,7 @@ public class RecorderService extends AppService {
         public void run() {
             handler.postDelayed(this, 1000);
             notices.stayAwake(10 * 60 * 1000);
+            places.feelSteps();
             flush();
             show();
         }

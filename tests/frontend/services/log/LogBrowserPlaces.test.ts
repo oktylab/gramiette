@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib'
 import { describe, expect, it, vi } from 'vitest'
 import { stubKeyedStore } from '../../../plugins/stubs/keyedStore'
 
@@ -25,18 +26,18 @@ describe('the logs in a browser', () => {
     await places.add('three\n')
     expect(heard).toEqual(['large\nlast\n', 'one\n', 'two\n'])
     expect(await places.pieces()).toEqual([
-      { at: day - 600_000, bytes: 49_999_995 },
-      { at: day, bytes: 4 },
-      { at: day + 600_000, bytes: 10 },
+      { at: day - 600_000, bytes: 49_999_995, written: 49_999_995, packed: 0 },
+      { at: day, bytes: 4, written: 4, packed: 0 },
+      { at: day + 600_000, bytes: 10, written: 10, packed: 0 },
     ])
     await places.remove({ from: day, to: day + 600_000 })
     expect(await places.pieces()).toEqual([
-      { at: day - 600_000, bytes: 49_999_995 },
-      { at: day + 600_000, bytes: 10 },
+      { at: day - 600_000, bytes: 49_999_995, written: 49_999_995, packed: 0 },
+      { at: day + 600_000, bytes: 10, written: 10, packed: 0 },
     ])
-    const { content, ...file } = await places.make({ name: 'a.txt', head: '{}', from: day, to: day + 1_200_000 })
-    expect(file).toEqual({ name: 'a.txt', mime: 'text/plain', bytes: 13 })
-    expect(await content?.text()).toBe('{}\ntwo\nthree\n')
+    const { content, ...file } = await places.make({ name: 'a.jsonl.gz', head: '{}', from: day, to: day + 1_200_000 })
+    expect(file).toMatchObject({ name: 'a.jsonl.gz', mime: 'application/gzip' })
+    expect(gunzipSync((await content?.arrayBuffer()) ?? '').toString()).toBe('{}\ntwo\nthree\n')
     await places.forget()
     expect(await places.pieces()).toEqual([])
   })

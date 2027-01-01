@@ -8,15 +8,29 @@ One function, `src/shared/calculations/activity/engine/activityEngine.ts`, is gi
 
 It is one line of steps: `placeTrusts` says how far off each place is, `unbrokenPieces` cuts where the signal jumped, `standing` tells who stood, `worked` solves the line, pulls it to the streets and solves it again, `drawn` picks the steps, and `heightsAlong` adds the heights. The line and the heights are solved by the same equations (`src/shared/calculations/activity/equations/followed.ts`), to which each source says what it heard, how far off that may be, and how its own error lasts (`src/shared/calculations/activity/sources/`). The places of satellites and of networks, the speed and the direction that satellites feel, the compass, a place put by hand, standing still and the streets are sources of the line; the pressure, the satellites and the map are those of the heights.
 
-A new sensor is a list in the recording, one class in `src/shared/calculations/activity/sources/` and one line in the list of sources of `src/shared/calculations/activity/engine/worked.ts` or `src/shared/calculations/activity/height/heights.ts`, and a new unknown where it errs in its own way. Nothing else knows of it. An old walk that was saved in columns is read by the same two functions as the lists (`headingsFelt`, `pressuresFelt`).
+A new sensor is a list in the recording, one class in `src/shared/calculations/activity/sources/` and one line in the list of sources of `src/shared/calculations/activity/engine/worked.ts` or `src/shared/calculations/activity/height/heights.ts`, and a new unknown where it errs in its own way. Nothing else knows of it. The steps are recorded as the two lists Android has for them, `stepDetector`, an event for each step, and `stepCounter`, the count since the phone was started. Their chart shows both, as `activityStepsHeard` adds them up, and no equation reads them yet. When somebody sets off, the counter goes up by several steps at once together with the first event, so only the counter has those; what it says is counted from its first reading after Start and after each Resume. An old walk that was saved in columns is read by the same two functions as the lists (`headingsFelt`, `pressuresFelt`).
 
 The compass says where the phone points and not where somebody goes, so the angle between the two is an unknown of its own that the equations work out and let drift. That angle can only be read where the way is surely known, so the compass says nothing before the first good place. It helps where satellites get rough between good ones: on two measured walks made 60 m rough every other three minutes, the line came from 10.8 to 9.2 m off. Where they are good it changes nothing, and beside networks next to nothing.
+
+The speed that satellites feel is wrong by a share that stays the same for the whole way, so that share is an unknown too. On the walks measured in the streets of Nantes the phones said 0.83 of the real speed, and where that was taken for a shake of each second the dot fell behind the places, second by second, in the direction somebody went. The places of the way itself tell the share, so in the first minutes it is not known well, and some metres of the lag stay. Trusting that speed less in every second pulled the dot closer still, but made the line and the speeds of the measured walks worse.
 
 Three say how high somebody was, each wrong in its own way. The pressure of the air tells a flight of stairs but drifts with the weather, satellites wander by some metres for minutes, and the map never drifts but may have the roofs of a city in it and knows no bridge. Whoever is missing says nothing, and how far each can be trusted is read from the way itself. While somebody goes, the last two minutes are worked out again each second, and Finish reads the whole way once more.
 
 The numbers were chosen on walks whose true way is known to a few centimetres (Nantes and Hong Kong) and on made-up ones, and judged on others.
 
 Open: where satellites and map contradict each other by much, the climb comes out below both of them, and short steep rises count too little. Over ten ways whose map heights were filled in later it was a seventh below the ground of the map. No walk in the hills with a measured height is at hand, and a pressure that was worked out and not felt by a sensor proves nothing about it: look at how it goes with the weather before judging by it.
+
+## The file of a way
+
+**Source:** `src/shared/calculations/activity/file/`, `src/frontend/utils/export/exportGpx.ts`, `src/frontend/features/you/utils/import/youGpxRoutes.ts`
+
+A GPX file says everything twice, each time in one form. The fields of GPX 1.1 hold the line the app shows, one `trkseg` for each part without a break, so that any program draws the same way; a field the phone said nothing about is left out. The element `activity` in the extensions of the track holds the activity as the JSON export has it, every reading of its recording included.
+
+Import takes the first of three that can be read: the whole activity, which comes back as it was; its recording, from which the way is worked out anew, without the readings that do not fit; the places any program knows. What the file leaves out is taken from the next one.
+
+A new source of a recording is a name in `RECORDING_SOURCES` and a shape in `RecordingReadings`; both files and the import then have it without a change.
+
+Left out of the file on purpose: who made it (`author`), as somebody sends a walk on without thinking of the name in it.
 
 ## Numbers
 
@@ -33,6 +47,7 @@ All of them are ours, but for the one with a study behind it.
 | `SMOOTH.lostAfter`, `SMOOTH.lostSpeed` | seconds without a place until nothing is known of how somebody moved meanwhile, and the m/s they may have gone then |
 | `SMOOTH.startsWithin`, `SMOOTH.startsAt` | metres a line may be off its first place, and m/s somebody may already go there |
 | `SMOOTH.pace`, `SMOOTH.turnsFrom` | m/s by which the speed that satellites feel is off, and m/s from which somebody goes in a direction at all |
+| `SMOOTH.slow` | the share by which that speed is usually too low or too high, the same for a whole way |
 | `SMOOTH.bearingUsual`, `SMOOTH.bearingLeast`, `SMOOTH.bearingMost` | degrees the direction of a satellite is off where the phone does not say it, and the least and the most it is taken to be off, in radians |
 | `SMOOTH.stands`, `SMOOTH.fixed` | m/s somebody who stands may still go, and metres a place put by hand may be off |
 | `SMOOTH.tiny` | the least a doubt is divided by |
@@ -58,6 +73,7 @@ All of them are ours, but for the one with a study behind it.
 | `STANDING.feltSpread`, `STANDING.feltMost` | m/s that are still felt while standing, and how much one second of it can say; a satellite feels how fast the phone goes much better than where it is |
 | `STANDING.placesSpread`, `STANDING.placesSpreadAlone`, `STANDING.placesMost`, `STANDING.over` | the same for how fast the places go on, where the phone says how fast it goes and where it does not, over so many seconds |
 | `STANDING.walks`, `STANDING.walksSpread`, `STANDING.change` | m/s of a walk, the middle and the spread, and how much it takes until somebody has stopped or gone on |
+| `STANDING.leftMost` | metres from where somebody stood that are always a way, whatever the signal says of itself. Nearer, they went only when they are farther away than the place may be off, and than `TRACK.leastStep`; else the signal shook and they still stand. It is less than people walk in `DRAWN.hold`, after which a line stays |
 | `DRAWN.hold`, `DRAWN.back`, `DRAWN.blend` | seconds after which what is drawn stays, seconds that are looked back at, and what is left after a second of the step between what is drawn and what is known better now |
 | `HEIGHT.metres`, `HEIGHT.seconds` | what is read as one: the middle of what was said in it, so that one odd number says nothing |
 | `HEIGHT.steepLeast`, `HEIGHT.steepMost`, `HEIGHT.steep`, `HEIGHT.steepFor`, `HEIGHT.read` | how steep a way is as a share, its limits, what it is when it cannot be told, the metres over which it changes, and the two lengths in metres over which it is read |
@@ -92,7 +108,7 @@ All of them are ours, but for the one with a study behind it.
 | `ROUGH.felt` | m/s by which the speed of rough satellites is off |
 | `ROUGH.overLeast`, `ROUGH.overMost` | seconds before and after a place that are read to tell standing from walking, longer the rougher the places are; what is estimated stays open for the longer one while somebody goes, where a good line stays after `DRAWN.hold` |
 | `LIVE.barStill`, `LIVE.barFull` | the bars of the route: the km/h that stand still and that fill a bar |
-| `PARTS.stopFrom`, `PARTS.sameStop` | seconds somebody stands until it is a stop, as a kerb or a door is none, and metres and seconds of a step between two stops that is still the wandering of one |
+| `PARTS.stopFrom`, `PARTS.sameStop` | seconds somebody stands until it is a stop, as a kerb or a door is none, also where the places were rough while they stood, as only a way somebody went is a guess, and metres and seconds of a step between two stops that is still the wandering of one |
 | `PARTS.vagueFrom`, `PARTS.movesFrom` | places in a row that are not believed until it is a part of its own, and m/s felt by the satellites from which somebody moved in it |
 | `ADDED` | a part the phone never recorded: how many seconds it is at first, and by how many places it can be shaped |
 | `FASTEST_KMH` | a faster step is a jump of the signal or somebody was driven; `slow` is for who never got faster than people walk, as the wandering is as large for them and easier to see |
@@ -133,7 +149,7 @@ All of them are ours, but for the one with a study behind it.
 
 ### 4. Live, replayed and saved are one calculation
 
-**Do:** Let a way that is going, one that is played again and one that is over go through the same functions, with only the second they are read up to between them, and change the Java that counts for the notice in the same edit, held to the same cases. The technical view is one component for a way that is going and one that is over, with one clock for now, looking back and playing; only a way that is over can be played. A sensor is its readings in `activitySensed` and one entry in `src/frontend/features/activity/config/activityCharts.ts`; the charts do not know it.
+**Do:** Let a way that is going, one that is played again and one that is over go through the same functions, with only the second they are read up to between them, and change the Java that counts for the notice in the same edit, held to the same cases. The technical view is one component for a way that is going and one that is over, with one clock for now, looking back and playing; only a way that is over can be played. What says places is one entry in `src/frontend/config/recorder/recorderSensors.ts`, with its name, its colour and how long a place of it counts, and has its circle and its chart from that. Any other sensor is its readings in `activitySensed` and one entry in `src/frontend/features/activity/config/activityCharts.ts`; neither the map nor the charts know it.
 **Why:** With code of its own for each, a walk ended with another distance than the one it had shown a second before; and the page sleeps while the screen is off, so the notice counts by itself and somebody sees both numbers one after the other.
 
 ### 5. The map is loaded when it is needed
@@ -158,7 +174,7 @@ All of them are ours, but for the one with a study behind it.
 
 ### 9. What is known of a moment stands in the charts
 
-**Do:** Let the dot on the map show where, and the charts of the technical view what was known then; play, pause and the paces are one row under them. The card has the bars of the route and the numbers, the same while a way is recorded and afterwards. Every other chart is in the technical view: one sheet to scroll, each chart with its name on the left and its value on the right, and no other words. GPS, network, compass and pressure show only what the phone said: for a place, how far off the phone says it may be. Route, speed and height show what the app worked out, with the readings of the phone as grey dots in speed and height. What is not there yet is drawn dimmed.
+**Do:** Let the dot on the map show where, and the charts of the technical view what was known then; play, pause and the paces are one row under them. The card has the bars of the route and the numbers, the same while a way is recorded and afterwards. While a way is played again, what is still ahead lies grey under it: it begins at the dot, which is where the app knew somebody to be at that second, and is the finished line from `MAP_LINE.joinsWithinM` on. Every other chart is in the technical view: one sheet to scroll, each chart with its name on the left and its value on the right, and no other words. GPS, network, compass, pressure and steps show only what the phone said: for a place, how far off the phone says it may be, and for steps how many the phone told of in the ten seconds around each bar, strong up to those it told one by one and light up to what its counter added, with the whole count as the value. While a way is recorded there is a chart for each sensor the phone has, from the first second, dimmed until it says something; a sensor the phone lacks has none, and afterwards only what said something is there. Route, speed and height show what the app worked out, with the readings of the phone as grey dots in speed and height. What is not there yet is drawn dimmed, beside what is known and never joined to it, and does not move while the chart grows. A sensor that fell silent says how long ago it was heard, in the place of its value.
 **Why:** A replay with a screen of its own showed the same walk a second time, in other places and other words, and each new sensor would have had to be drawn in both. A reading measured against our line says as much about the line as about the sensor, and the line is itself worked out from the readings.
 
 ### 10. What lies over the map belongs to the card
@@ -168,5 +184,10 @@ All of them are ours, but for the one with a study behind it.
 
 ### 11. Only the screen of now turns on GPS and the compass
 
-**Do:** Call `recorderWhereabouts.watch` only from the screen that shows where somebody is now, and let everything else listen with `subscribe`. A recording has its own places and compass and goes on whatever is open.
+**Do:** Call `recorderWhereabouts.watch` only from the screen that shows where somebody is now, and let everything else listen with `subscribe`. A recording has its own places and compass and goes on whatever is open. It starts once location and steps are both allowed; a phone without a sensor for steps is asked for location alone.
 **Why:** An old walk kept GPS and the compass on for nothing, and a screen that turned them off could have taken them from a recording.
+
+### 12. The map is one view before, during and after
+
+**Do:** Draw around the person only what each sensor said last, one circle as large as the phone says it may be off, in the colour of that sensor: before Start, while recording, with the technical view open or not, and at a moment of a saved way. Purple circles lie only on a stretch of the line that somebody went and the app had to guess, and end where the circles around the person begin.
+**Why:** The map before Start and the one of a recording were drawn by code of their own, and the same signal looked like two things: circles of each source before, one purple cloud after. Nobody could tell what the phone had said from what the app made of it.

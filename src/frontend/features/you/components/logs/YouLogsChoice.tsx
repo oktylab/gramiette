@@ -5,7 +5,7 @@ import { LOG_MINUTE_MS } from '@/frontend/config/log'
 import { YouSpanScale } from '@/frontend/features/you/components/data/YouSpanScale'
 import type { YouExportChoice, YouExportWanted } from '@/frontend/features/you/schemas/youExport'
 import { logMomentAt, logPlaceOf, logSpanOf, logSpanWords } from '@/frontend/features/you/utils/data/youLogSpan'
-import { youSizeText } from '@/frontend/features/you/utils/data/youSizeText'
+import { exportSizeText } from '@/frontend/utils/export/exportSizeText'
 import { spanPulled, sumOfSpan } from '@/frontend/features/you/utils/data/youSpan'
 import { useApp } from '@/frontend/hooks/app/useApp'
 import { logMutations } from '@/frontend/queries/logMutations'
@@ -36,7 +36,7 @@ export function YouLogsChoice({ span: chosen, onPick, onMake }: YouLogsChoicePro
   const places = { from: logPlaceOf(pieces, span.from), to: logPlaceOf(pieces, span.to) }
   const bytes = sumOfSpan(amounts, places)
   const isCut = !Number.isInteger(places.from) || !Number.isInteger(places.to)
-  const size = `${isCut ? '~' : ''}${youSizeText(bytes, t, fmt)}`
+  const size = `${isCut ? '~' : ''}${exportSizeText(bytes, t, fmt)}`
   const isWhole = places.from === 0 && places.to === pieces.length
   const isOff = isRemoving || !bytes
 
@@ -69,14 +69,15 @@ export function YouLogsChoice({ span: chosen, onPick, onMake }: YouLogsChoicePro
         ))}
       </div>
       <YouSpanScale
-        amounts={amounts}
+        amounts={pieces.map(({ written }) => written)}
+        packed={pieces.map(({ packed }) => packed)}
         span={places}
         onPull={(side, place) => setEnd(side, logMomentAt(pieces, side, place))}
       />
       <p className="mt-12 text-center text-14 text-label-2 tabular-nums">
         {isWhole
           ? size
-          : t('you.count', { n: size, of: youSizeText(sumOfSpan(amounts, { from: 0, to: pieces.length }), t, fmt) })}
+          : t('you.count', { n: size, of: exportSizeText(sumOfSpan(amounts, { from: 0, to: pieces.length }), t, fmt) })}
       </p>
       <UiSheetFoot label={t('you.export.button')} isOff={isOff} onGo={() => onMake({ is: 'logs', span })}>
         <UiButton isOff={isOff} onClick={() => void askToRemove()}>

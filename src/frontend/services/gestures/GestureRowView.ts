@@ -91,6 +91,7 @@ export class GestureRowView {
     const way = { duration: 160, easing: 'cubic-bezier(.32,.72,0,1)', fill: 'forwards' } as const
     const folding = this.outer.animate(heights, way)
     this.folding = folding
+    this.outer.dataset.folds = ''
     folding.addEventListener('finish', () => folded(() => this.folding === folding))
   }
 
@@ -99,5 +100,6 @@ export class GestureRowView {
   unfold(): void {
     this.folding?.cancel()
     this.folding = null
+    delete this.outer.dataset.folds
   }
 }

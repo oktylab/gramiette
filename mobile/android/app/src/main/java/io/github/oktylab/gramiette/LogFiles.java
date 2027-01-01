@@ -6,66 +6,129 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
+import java.util.zip.GZIPOutputStream;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 final class LogFiles {
-    static final long FULL = 100_000_000;
+    static final long FULL = 5_000_000;
+    static final long MOST = 200_000_000;
+    private static final int TAIL = 64 * 1024;
+    private static final int DIGITS = 8;
 
     private final File folder;
     private final File now;
-    private final File before;
     private final long full;
+    private final long most;
     private FileOutputStream out;
     private long written;
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    LogFiles(File folder, long full) {
+    LogFiles(File folder, long full, long most) {
         this.folder = folder;
         this.full = full;
+        this.most = most;
         now = new File(folder, "log.jsonl");
-        before = new File(folder, "before.jsonl");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    void add(String lines) throws IOException {
+    void tidy() {
+        File[] all = folder.listFiles();
+        if (all == null) return;
+        for (File file : all) {
+            String name = file.getName();
+            if (name.endsWith(".part") || name.endsWith(".cut") || packedOf(file).exists()) file.delete();
+        }
+        new File(folder, "before.jsonl").renameTo(numbered(0));
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    boolean add(String lines) throws IOException {
         byte[] bytes = lines.getBytes(StandardCharsets.UTF_8);
-        if (out != null && written + bytes.length > full) beginAgain();
         if (out == null) open();
+        boolean isFull = written > 0 && written + bytes.length > full;
+        if (isFull) beginAgain();
         out.write(bytes);
         written += bytes.length;
+        return isFull;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    NavigableMap<Long, Long> pieces(long every) throws IOException {
-        NavigableMap<Long, Long> pieces = new TreeMap<>();
-        for (File file : new File[] { before, now }) new LogFile(file).pieces(every, pieces);
+    LogPacking packing() {
+        for (LogFile file : older()) if (!file.isPacked()) return new LogPacking(file.file);
+        return null;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    NavigableMap<Long, LogPiece> pieces(long every) throws IOException {
+        NavigableMap<Long, LogPiece> pieces = new TreeMap<>();
+        for (LogFile file : all()) {
+            NavigableMap<Long, Long> minutes = file.minutes();
+            long whole = 0;
+            for (long text : minutes.values()) whole += text;
+            long stored = file.isPacked() ? file.file.length() : whole;
+            long before = 0;
+            for (Map.Entry<Long, Long> minute : minutes.entrySet()) {
+                long at = minute.getKey() - Math.floorMod(minute.getKey(), every);
+                long text = minute.getValue();
+                LogPiece piece = pieces.get(at);
+                if (piece == null) pieces.put(at, piece = new LogPiece());
+                piece.add((stored * (before + text)) / whole - (stored * before) / whole, text, file.isPacked());
+                before += text;
+            }
+        }
         return pieces;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    void copy(long from, long to, OutputStream copy) throws IOException {
-        for (File file : new File[] { before, now }) new LogFile(file).copy(from, to, copy);
+    void copy(String head, long from, long to, OutputStream copy) throws IOException {
+        GZIPOutputStream first = new GZIPOutputStream(copy);
+        first.write(head.getBytes(StandardCharsets.UTF_8));
+        first.finish();
+        LogSpan span = new LogSpan(from, to);
+        for (LogFile file : all()) file.copy(span, copy);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     void remove(long from, long to) throws IOException {
         close();
-        for (File file : new File[] { before, now }) new LogFile(file).remove(from, to);
+        LogSpan span = new LogSpan(from, to);
+        for (LogFile file : all()) file.remove(span);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     String tail() throws IOException {
-        ByteArrayOutputStream tail = new ByteArrayOutputStream();
-        new LogFile(now).tail(tail);
+        List<LogFile> files = all();
+        int count = now.length() < TAIL ? 2 : 1;
+        ArrayDeque<byte[]> last = new ArrayDeque<>();
+        int size = 0;
+        for (LogFile file : files.subList(Math.max(0, files.size() - count), files.size())) {
+            try (LogLines lines = file.lines()) {
+                for (byte[] line = lines.next(); line != null; line = lines.next()) {
+                    last.add(line);
+                    size += line.length;
+                    while (size > TAIL && last.size() > 1) size -= last.remove().length;
+                }
+            }
+        }
+        ByteArrayOutputStream tail = new ByteArrayOutputStream(size);
+        for (byte[] line : last) tail.write(line);
         return tail.toString("UTF-8");
     }
 
@@ -75,6 +138,37 @@ final class LogFiles {
         close();
         File[] all = folder.listFiles();
         if (all != null) for (File file : all) file.delete();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    static File packedOf(File file) {
+        return new File(file.getPath() + ".gz");
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private List<LogFile> older() {
+        List<LogFile> older = new ArrayList<>();
+        File[] all = folder.listFiles((place, name) -> name.matches("\\d+\\.jsonl(\\.gz)?"));
+        if (all == null) return older;
+        Arrays.sort(all);
+        for (File file : all) older.add(new LogFile(file));
+        return older;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private List<LogFile> all() {
+        List<LogFile> all = older();
+        if (now.exists()) all.add(new LogFile(now));
+        return all;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private File numbered(int number) {
+        return new File(folder, String.format(Locale.ROOT, "%0" + DIGITS + "d.jsonl", number));
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -89,8 +183,24 @@ final class LogFiles {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     private void beginAgain() throws IOException {
         close();
-        before.delete();
-        now.renameTo(before);
+        List<LogFile> older = older();
+        String last = older.isEmpty() ? "0" : older.get(older.size() - 1).file.getName().substring(0, DIGITS);
+        if (!now.renameTo(numbered(Integer.parseInt(last) + 1))) throw new IOException("the logs stay as they were");
+        letOldestGo();
+        open();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private void letOldestGo() {
+        List<LogFile> older = older();
+        long size = full;
+        for (LogFile file : older) size += file.file.length();
+        for (LogFile file : older) {
+            if (size <= most) return;
+            size -= file.file.length();
+            file.file.delete();
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

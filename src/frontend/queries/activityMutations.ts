@@ -4,6 +4,7 @@ import {
   type ActivityClock,
   type ActivityInput,
   type ActivityKindInput,
+  type ActivityLine,
   type ActivityReopenInput,
   type ActivityStartInput,
   type GoingActivity,
@@ -50,6 +51,19 @@ export const activityMutations = {
         const { item } = await ask(activities.get, { params: { id } })
         await ask(activities.remove, { params: { id } })
         return item
+      },
+      onMutate: async (id, { client }) => {
+        const queryKey = ['activities', 'list'] as const
+        await client.cancelQueries({ queryKey })
+        const before = client.getQueriesData({ queryKey })
+        client.setQueriesData<{ items: ActivityLine[] }>(
+          { queryKey },
+          (now) => now && { ...now, items: now.items.filter((item) => item.id !== id) },
+        )
+        return { before }
+      },
+      onError: (_error, _id, shown, { client }) => {
+        for (const [queryKey, list] of shown?.before ?? []) client.setQueryData(queryKey, list)
       },
     }),
   restore: () => mutationOptions({ meta, mutationFn: (body: ActivityInput) => ask(activities.restore, { body }) }),

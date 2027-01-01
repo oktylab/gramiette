@@ -6,6 +6,8 @@ import type { PhoneFile } from '@/frontend/services/phone/phoneShare'
 export interface LogPiece {
   at: number
   bytes: number
+  written: number
+  packed: number
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

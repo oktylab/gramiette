@@ -20,6 +20,7 @@ export function useActivityChartWords(): Words {
     speed: (kmh) => `${units.speed(kmh)} ${units.speedUnit}`,
     height: units.height,
     turn: (degrees) => turns[((Math.round(degrees / 45) % 8) + 8) % 8] ?? '',
+    count: (all) => fmt.num(all, 0),
     pressure: (hPa) => `${fmt.num(hPa, 1, 1)} hPa`,
   }
 }

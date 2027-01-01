@@ -1,9 +1,10 @@
 import type { Map as Canvas } from 'maplibre-gl'
 import type { MapInk } from '@/frontend/config/map/map'
 import { MAP_HEARD } from '@/frontend/config/map/mapLine'
-import type { MapHeard } from '@/frontend/schemas/map/mapView'
+import { RECORDER_SENSORS } from '@/frontend/config/recorder/recorderSensors'
 import { beforeTheEye, screenOf } from '@/frontend/services/map/camera/mapEye'
 import { drawDot } from '@/frontend/services/map/line/mapPen'
+import type { RecorderHeard } from '@/frontend/services/recorder/RecorderWhereabouts'
 import { EARTH_M, DEGREE } from '@/shared/config/system/units'
 import type { LinePlace } from '@/shared/calculations/activity/line/line'
 
@@ -19,15 +20,17 @@ interface Look {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function mapDrawHeard(
   pen: CanvasRenderingContext2D,
-  heard: readonly MapHeard[],
+  heard: readonly RecorderHeard[],
   { map, ink, from }: Look,
 ): void {
   const [isBefore, onScreen] = [beforeTheEye(map), screenOf(map)]
   if (!isBefore(from)) return
   const { radiusPx, edgePx, linePx, corners, groundAlpha } = MAP_HEARD
   const start = onScreen(from)
-  for (const one of heard.filter(isBefore)) {
-    const color = one.isOfNetworks ? ink.networks : ink.words
+  for (const sensor of RECORDER_SENSORS.toReversed()) {
+    const one = heard.find(({ provider }) => provider === sensor.provider)
+    if (!one || !isBefore(one)) continue
+    const color = ink[sensor.ink]
     const at = onScreen(one)
     const ring = new Path2D()
     for (let i = 0; i < corners; i++) {

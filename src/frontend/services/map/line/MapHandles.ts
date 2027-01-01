@@ -8,6 +8,15 @@ import { drawCross, drawHandle, drawHeld, drawPulled, type MapHandleLook } from 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface Held {
+  dot: MapHandle
+  to: LinePlace | null
+  off: UiPoint
+  isLeft: boolean
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 interface Ground {
   project: MapProject
   room: MapRoom
@@ -17,7 +26,7 @@ interface Ground {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export class MapHandles {
   private dots: MapHandle[] = []
-  private held: { dot: MapHandle; to: LinePlace | null; off: UiPoint } | null = null
+  private held: Held | null = null
   private chosen: number | null = null
   private line = ''
   private isTouched = false
@@ -36,7 +45,7 @@ export class MapHandles {
       const far = mapApart(dot, at)
       if (far > least) continue
       least = far
-      this.held = { dot, to: null, off: { x: dot.x - at.x, y: dot.y - at.y } }
+      this.held = { dot, to: null, off: { x: dot.x - at.x, y: dot.y - at.y }, isLeft: false }
     }
     return !!this.held
   }
@@ -66,7 +75,7 @@ export class MapHandles {
   letGo(): MapShaped | null {
     const { held, isOnCross, chosen } = this
     this.isTouched ||= isOnCross || !!held
-    this.held = null
+    this.held = held?.to ? { ...held, isLeft: true } : null
     this.isOnCross = false
     if (isOnCross) {
       const dot = this.dots.find(({ id }) => id === chosen)
@@ -77,6 +86,12 @@ export class MapHandles {
     this.chosen = held.to || held.dot.isNew || chosen !== held.dot.id ? held.dot.id : null
     if (held.to) return { did: 'moved', dot: held.dot, to: held.to }
     return held.dot.isNew ? { did: 'added', dot: held.dot } : null
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  isOn(shown: MapBendable | null): boolean {
+    return this.lineOf(shown) === this.line
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -110,21 +125,27 @@ export class MapHandles {
     const { held, over: to } = this
     if (held && to) drawPulled(pen, { dot: held.dot, to }, look)
     for (const dot of this.dots) if (dot !== held?.dot) drawHandle(pen, dot, look.ink)
-    if (held) drawHeld(pen, to ?? held.dot, look.ink)
+    if (held?.isLeft && to) drawHandle(pen, { ...held.dot, ...to, isNew: false }, look.ink)
+    else if (held) drawHeld(pen, to ?? held.dot, look.ink)
     if (this.cross) drawCross(pen, this.cross, look.ink)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private crossed(shown: MapBendable | null): MapHandle | undefined {
-    const line = `${shown?.line[0]?.id} ${shown?.line.at(-1)?.id}`
-    if (line !== this.line) this.isTouched = false
-    this.line = line
+    if (!this.isOn(shown)) this.isTouched = false
+    this.line = this.lineOf(shown)
     const all = this.dots.filter(canGo)
     const chosen = all.find(({ id }) => id === this.chosen)
     if (chosen || this.isTouched) return chosen
     const first = all[all.length >> 1]
     this.chosen = first?.id ?? null
     return first
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private lineOf(shown: MapBendable | null): string {
+    return `${shown?.line[0]?.id} ${shown?.line.at(-1)?.id}`
   }
 }

@@ -1,13 +1,13 @@
-import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
-import { QUERY_OUTDATES } from '@/frontend/config/query/queryOutdates'
-import type { YouExportChoice, YouExportStage, YouExportWanted } from '@/frontend/features/you/schemas/youExport'
-import { type YouExportCall, youExportFile } from '@/frontend/features/you/services/youExportFile'
+import type { YouExportChoice, YouExportWanted } from '@/frontend/features/you/schemas/youExport'
+import { youExportFile } from '@/frontend/features/you/services/youExportFile'
+import { type ExportWork, useExport } from '@/frontend/hooks/export/useExport'
+import { useExportActivities } from '@/frontend/hooks/export/useExportActivities'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 interface YouExport {
-  stage: YouExportStage
+  stage: YouExportChoice | ExportWork<YouExportWanted>
   choose: (choice: YouExportChoice) => void
   make: (wanted: YouExportWanted) => void
   back: () => void
@@ -17,42 +17,19 @@ interface YouExport {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function useYouExport(begin: YouExportChoice, onClose: () => void): YouExport {
-  const [stage, setStage] = useState<YouExportStage>(begin)
-  const { mutate } = useMutation({
-    meta: { invalidates: QUERY_OUTDATES.nothing },
-    scope: { id: 'export' },
-    mutationFn: (call: YouExportCall) => youExportFile(call),
-  })
-  const halt = (): void => void (stage.is === 'making' && stage.stop.abort())
-
-  function make(wanted: YouExportWanted): void {
-    if (stage.is === 'making' || stage.is === 'made') return
-    const before = stage
-    const stop = new AbortController()
-    const whileMaking = (next: (now: Extract<YouExportStage, { is: 'making' }>) => YouExportStage): void =>
-      setStage((now) => (now.is === 'making' && now.stop === stop ? next(now) : now))
-    setStage({ is: 'making', wanted, done: 0, stop, before })
-    mutate(
-      { wanted, signal: stop.signal, onDone: (done) => whileMaking((now) => ({ ...now, done })) },
-      {
-        onSuccess: (file) => whileMaking(() => (file ? { is: 'made', wanted, file, before } : before)),
-        onError: () => whileMaking(() => before),
-      },
-    )
-  }
-
-  function back(): void {
-    halt()
-    setStage('before' in stage ? stage.before : begin)
-  }
+  const [choice, setChoice] = useState(begin)
+  const ofActivities = useExportActivities()
+  const { work, make, drop } = useExport<YouExportWanted>(({ wanted, ...call }) =>
+    wanted.is === 'activities' ? ofActivities({ wanted: wanted.picked, ...call }) : youExportFile({ wanted, ...call }),
+  )
 
   return {
-    stage,
-    choose: setStage,
+    stage: work ?? choice,
+    choose: setChoice,
     make,
-    back,
+    back: () => (work ? drop() : setChoice(begin)),
     close: () => {
-      halt()
+      drop()
       onClose()
     },
   }

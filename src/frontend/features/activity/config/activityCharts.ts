@@ -1,5 +1,17 @@
+import { RECORDER_SENSORS } from '@/frontend/config/recorder/recorderSensors'
 import type { Fixed } from '@/shared/core/fixed'
 import type { ActivityChart } from '@/frontend/features/activity/schemas/activityCharts'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const PLACE_CHARTS: Fixed<ActivityChart[]> = RECORDER_SENSORS.map(({ provider, ...sensor }) => ({
+  ...sensor,
+  of: provider,
+  look: 'spots',
+  says: 'height',
+  leads: ['heard'],
+  axis: { upTo: [10, 20, 40, 60, 80, 100, 150, 200, 300, 500, 1000] },
+}))
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -11,7 +23,6 @@ export const ACTIVITY_CHARTS: Fixed<ActivityChart[]> = [
     says: 'far',
     leads: ['worked'],
     quietAfter: Infinity,
-    isAwaited: true,
   },
   {
     of: 'speed',
@@ -20,7 +31,6 @@ export const ACTIVITY_CHARTS: Fixed<ActivityChart[]> = [
     says: 'speed',
     leads: ['worked', 'heard'],
     quietAfter: 20,
-    isAwaited: true,
     axis: { upTo: [8, 10, 15, 20, 30, 40, 60, 100, 200] },
     wave: 2.1,
   },
@@ -31,34 +41,13 @@ export const ACTIVITY_CHARTS: Fixed<ActivityChart[]> = [
     says: 'height',
     leads: ['worked', 'heard'],
     quietAfter: 20,
-    isAwaited: true,
     axis: { least: 20 },
     wave: 4.4,
   },
-  {
-    of: 'gps',
-    name: 'activity.sensor.gps',
-    look: 'spots',
-    says: 'height',
-    leads: ['heard'],
-    quietAfter: 10,
-    isAwaited: true,
-    axis: { upTo: [10, 20, 40, 60, 80, 100, 150, 200, 300, 500, 1000] },
-    wave: 5.6,
-  },
-  {
-    of: 'network',
-    name: 'activity.sensor.network',
-    look: 'spots',
-    says: 'height',
-    leads: ['heard'],
-    quietAfter: 30,
-    ink: 'networks',
-    axis: { upTo: [10, 20, 40, 60, 80, 100, 150, 200, 300, 500, 1000] },
-    wave: 1.2,
-  },
+  ...PLACE_CHARTS,
   {
     of: 'compass',
+    sensors: ['compass'],
     name: 'activity.sensor.compass',
     look: 'line',
     says: 'turn',
@@ -69,6 +58,7 @@ export const ACTIVITY_CHARTS: Fixed<ActivityChart[]> = [
   },
   {
     of: 'pressure',
+    sensors: ['pressure'],
     name: 'activity.sensor.pressure',
     look: 'line',
     says: 'pressure',
@@ -76,5 +66,16 @@ export const ACTIVITY_CHARTS: Fixed<ActivityChart[]> = [
     quietAfter: 10,
     axis: { least: 2 },
     wave: 0.7,
+  },
+  {
+    of: 'steps',
+    sensors: ['stepDetector', 'stepCounter'],
+    name: 'activity.sensor.steps',
+    look: 'spots',
+    says: 'count',
+    leads: ['heard'],
+    quietAfter: Infinity,
+    isCounted: true,
+    wave: 2.8,
   },
 ]

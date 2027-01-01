@@ -26,7 +26,7 @@ describe('a way that is recorded in a browser', () => {
     expect(page.text(), 'without what was walked in the pause').toMatch(/On foot 5 km\/h .*Distance 33\d m/)
     browser.places.fails(1)
     await browser.walks(0)
-    expect(page.has('Turn on location'), 'the browser took the place away').toBe(true)
+    expect(page.has('Location'), 'the browser took the place away').toBe(true)
     await page.tap('Pause')
     await page.tap('Finish')
     expect(page.text()).toMatch(/Afternoon walk .*Distance 33\d m .*Saved/)
@@ -37,9 +37,10 @@ describe('a way that is recorded in a browser', () => {
   it('cannot start where the browser may not say the place', async ({ page, browser }) => {
     browser.places.isAllowed = false
     await page.open('/activity')
-    expect([page.has('Turn on location'), page.has('Start')]).toEqual([true, false])
+    expect([page.has('Location'), page.has('Start')]).toEqual([true, false])
+    expect(page.has('Steps'), 'a browser counts none').toBe(false)
     browser.places.isAllowed = true
-    await page.tap('Turn on location')
+    await page.tap('Location')
     expect(browser.places.watched).toBe(1)
   })
 })

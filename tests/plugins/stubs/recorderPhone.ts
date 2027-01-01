@@ -8,6 +8,7 @@ import { type PhoneCall, type StubbedPhone, stubPhone } from './phone'
 export interface StubbedRecorder {
   phone: StubbedPhone
   allowed: RecorderAllowed
+  steps: RecorderAllowed
   clock: ActivityClock | null
   isOff: boolean
   isWatched: boolean
@@ -26,6 +27,7 @@ export function stubRecorderPhone(): StubbedRecorder {
   const recorder: StubbedRecorder = {
     phone,
     allowed: 'yes',
+    steps: 'yes',
     clock: null,
     isOff: false,
     isWatched: false,
@@ -50,10 +52,11 @@ export function stubRecorderPhone(): StubbedRecorder {
 function answerOf(recorder: StubbedRecorder, { method, options }: PhoneCall): unknown {
   const { clock } = recorder
   const now = new Date(recorder.now)
+  const asked = Reflect.get(options, 'of') === 'steps' ? 'steps' : 'allowed'
   const goes = { seconds: clock?.seconds ?? 0, goingSince: now.toISOString() }
   const answers: Record<string, () => unknown> = {
-    allowed: () => ({ allowed: recorder.allowed }),
-    ask: () => ({ allowed: (recorder.allowed = recorder.allowed === 'no' ? 'no' : 'yes') }),
+    allowed: () => ({ allowed: recorder[asked] }),
+    ask: () => ({ allowed: (recorder[asked] = recorder[asked] === 'no' ? 'no' : 'yes') }),
     unwatch: () => void (recorder.isWatched = false),
     turnOn: () => ({ isOn: true }),
     start: () => {

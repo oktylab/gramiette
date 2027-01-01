@@ -2,7 +2,7 @@ import { tileChoiceOf } from '@/frontend/features/activity/utils/edit/activityTi
 import type { ActivityEditing } from '@/frontend/features/activity/schemas/activityEditing'
 import type { ActivitySavedWay } from '@/frontend/features/activity/schemas/activitySavedWay'
 import type { ReactElement } from 'react'
-import { UiIconButton, UiChoice } from '@/frontend/components/ui'
+import { UiButton, UiIconButton, UiChoice } from '@/frontend/components/ui'
 import { ActivityEditStrip } from './ActivityEditStrip'
 import { useApp } from '@/frontend/hooks/app/useApp'
 import { uiChoices } from '@/frontend/utils/ui/uiChoices'
@@ -18,11 +18,11 @@ interface ActivityEditPanelProps {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function ActivityEditPanel({ way, editing }: ActivityEditPanelProps): ReactElement {
   const { t } = useApp()
-  const { tile, say, undo } = editing
+  const { tile, say, undo, close } = editing
   const is = tile && tileChoiceOf(tile)
   return (
     <div
-      className="grid grid-cols-1 gap-2 low:grid-cols-[minmax(0,1fr)_max-content] low:items-end"
+      className="grid grid-cols-1 gap-2 low:grid-cols-[minmax(0,1fr)_max-content_max-content] low:items-end"
       data-seen
       data-editing=""
     >
@@ -45,6 +45,13 @@ export function ActivityEditPanel({ way, editing }: ActivityEditPanelProps): Rea
         </div>
         {undo && <UiIconButton look="open" icon="undo" label={t('common.undo')} onClick={undo} />}
       </div>
+      <UiButton
+        look="primary"
+        as={<button type="button" className="mt-8 low:mt-0 low:ml-20 low:w-auto low:px-32" />}
+        onClick={close}
+      >
+        {t('common.done')}
+      </UiButton>
     </div>
   )
 }

@@ -2,31 +2,31 @@ import { type ReactElement, useState } from 'react'
 import { ChartScaleBars } from '@/frontend/components/charts/ChartScaleBars'
 import { ChartScaleEnd } from '@/frontend/components/charts/ChartScaleEnd'
 import { CHART_SCALE, CHART_SCALE_FRAME_LOOK } from '@/frontend/config/charts/chartScale'
-import { spanBars } from '@/frontend/features/you/utils/data/youSpan'
+import { YOU_SPAN_INKS } from '@/frontend/features/you/config/youLook'
+import { spanBars, type YouSpanAmounts } from '@/frontend/features/you/utils/data/youSpan'
 import { useApp } from '@/frontend/hooks/app/useApp'
 import { useUiSize } from '@/frontend/hooks/ui/useUiSize'
 import type { UiSpan } from '@/frontend/schemas/uiShapes'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-interface YouSpanScaleProps {
-  amounts: number[]
+interface YouSpanScaleProps extends YouSpanAmounts {
   span: UiSpan
   onPull: (side: keyof UiSpan, place: number) => void
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function YouSpanScale({ amounts, span, onPull }: YouSpanScaleProps): ReactElement {
+export function YouSpanScale({ amounts, packed, span, onPull }: YouSpanScaleProps): ReactElement {
   const { t } = useApp()
   const [box, { width }] = useUiSize()
   const [isHeld, setIsHeld] = useState(false)
-  const bars = spanBars(amounts, Math.max(1, Math.floor(width / CHART_SCALE.apartPx)))
+  const bars = spanBars({ amounts, packed }, Math.max(1, Math.floor(width / CHART_SCALE.apartPx)))
   const xOf = (place: number): number => (place * width) / amounts.length
   const [left, right] = [xOf(span.from), xOf(span.to)]
-  const inked = bars.map(({ share, at }) => ({
+  const inked = bars.map(({ share, at, isPacked }) => ({
     share: share * 0.6,
-    ink: at > span.from && at < span.to ? 'var(--color-label)' : 'var(--color-card-3)',
+    ink: at > span.from && at < span.to ? YOU_SPAN_INKS[isPacked ? 'packed' : 'open'] : YOU_SPAN_INKS.left,
   }))
   return (
     <div className="mx-10 overflow-visible rounded-[9px] bg-soft">

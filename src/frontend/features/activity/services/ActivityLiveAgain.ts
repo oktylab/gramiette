@@ -1,8 +1,10 @@
 import type { Fixes } from '@/shared/schemas/activity/activityTrack'
 import type { Headings } from '@/shared/schemas/activity/recordings'
 import type { ActivityShown } from '@/frontend/config/activity'
+import { activityHeardPlaces } from '@/frontend/features/activity/utils/sensors/activityHeardPlaces'
 import { drawnLive, type ActivityDrawnLive } from '@/frontend/features/activity/utils/view/activityDrawnLive'
-import type { RecorderWhereabout } from '@/frontend/services/recorder/RecorderWhereabouts'
+import type { RecorderHeard, RecorderWhereabout } from '@/frontend/services/recorder/RecorderWhereabouts'
+import { activityFreshPlaces } from '@/frontend/utils/activity/activityFreshPlaces'
 import { ActivityEngine } from '@/frontend/utils/activity/ActivityEngine'
 import type { ActivityNow } from '@/frontend/utils/activity/activityNow'
 import type { ActivityPath } from '@/frontend/utils/activity/activityPath'
@@ -29,6 +31,7 @@ interface Read {
 export class ActivityLiveAgain {
   private readonly fixes: Fixes
   private readonly headings: Headings
+  private readonly places: RecorderHeard[]
   private readonly engine = new ActivityEngine()
   private read: Read | null = null
   private drawn: { path: ActivityPath; motion: ActivityShown; is: ActivityDrawnLive } | null = null
@@ -38,6 +41,7 @@ export class ActivityLiveAgain {
   constructor(fixes: Fixes, headings: Headings) {
     this.fixes = fixes
     this.headings = headings
+    this.places = activityHeardPlaces(fixes)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -49,7 +53,7 @@ export class ActivityLiveAgain {
     const motion = isPaused ? 'paused' : live.motion
     if (this.drawn?.path !== path || this.drawn.motion !== motion)
       this.drawn = { path, motion, is: drawnLive(path, { motion, acc: live.acc }) }
-    return { ...this.drawn.is, here, live, motion }
+    return { ...this.drawn.is, here: { ...here, heard: activityFreshPlaces(this.places, second) }, live, motion }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -64,7 +68,7 @@ export class ActivityLiveAgain {
     if (isSame && read.here.heading === heading) return read
     const fixes = isSame ? read.fixes : until
     const [lat = 0, lon = 0, acc = null] = [fixes.lat.at(-1), fixes.lon.at(-1), fixes.acc.at(-1)]
-    this.read = { fixes, isPaused, here: { place: { lat, lon }, acc, heading, isOff: false } }
+    this.read = { fixes, isPaused, here: { place: { lat, lon }, acc, heading, isOff: false, heard: [] } }
     return this.read
   }
 

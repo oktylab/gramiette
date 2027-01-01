@@ -9,8 +9,6 @@ import { drawDot } from '@/frontend/services/map/line/mapPen'
 import { blink } from '@/frontend/services/map/line/mapStrokes'
 import type { RecorderWhereabout } from '@/frontend/services/recorder/RecorderWhereabouts'
 import type { LinePlace } from '@/shared/calculations/activity/line/line'
-import { type MapGround, mapGround } from '@/frontend/utils/map/mapGround'
-import { mapDrawScatter } from './mapDrawScatter'
 import type { MapShownDot } from './MapGlide'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -51,7 +49,7 @@ function drawBeam(
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function drawHere(pen: CanvasRenderingContext2D, here: Here): boolean {
+export function mapDrawHere(pen: CanvasRenderingContext2D, here: Here): boolean {
   const { map, color, fine, shown, now, isBefore } = here
   const { place, heading } = shown
   if (!place || now.isOff || !isBefore(place)) return false
@@ -65,26 +63,6 @@ export function drawHere(pen: CanvasRenderingContext2D, here: Here): boolean {
   drawDot(pen, at, color, MAP_DOT.radiusPx * size)
   pen.restore()
   return !isSure(here)
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function groundHere(
-  { place, isOff, acc }: RecorderWhereabout,
-  unsure: MapUnsure | null,
-  fine: MapFine,
-): MapGround[] {
-  if (!place || isOff || (unsure ? !unsure.isSettling : (acc ?? 0) <= MAP_DOT.sureM)) return []
-  const { places = [], doubts = [] } = unsure ?? {}
-  return mapGround([{ places, doubts }, ...(acc === null ? [] : [{ places: [place], doubts: [acc] }])], fine)
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function drawLoose(pen: CanvasRenderingContext2D, { map, color, fine, unsure, isBefore }: Here): void {
-  if (!unsure?.isSettling) return
-  const dots = unsure.places.filter(isBefore).map(screenOf(map))
-  mapDrawScatter(pen, dots, { color, fine, flat: flatOf(map.getPitch()) })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

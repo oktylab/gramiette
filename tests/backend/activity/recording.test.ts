@@ -13,6 +13,7 @@ import {
   lineOf,
   placeLine,
   pressureLine,
+  stepLines,
 } from '../../plugins/builders/recording'
 import { it as base } from '../../plugins/it/activity'
 import { installed } from '../../plugins/shippedTables'
@@ -241,17 +242,87 @@ describe('a recorded way', () => {
     takenIn,
   }) => {
     const reading = { message: '$GPGGA,"1",\n', timestamp: 5, later: { more: [1] } }
-    const done = await kept([clockLine('start', 0, at(0)), lineOf('nmea', reading), ...walk(1, 300)])
+    const steps = [...stepLines(1, 52_341, at(0)), ...stepLines(1.5, 52_342, at(0))]
+    const done = await kept([clockLine('start', 0, at(0)), lineOf('nmea', reading), ...steps, ...walk(1, 300)])
     const { name, type } = await app.file(dataFiles.export, {})
     expect([name.endsWith('.json.gz'), type.startsWith('application/gzip')]).toEqual([true, true])
     const file = await exported()
     expect(file.split('\n')).toContain(JSON.stringify(reading))
+    for (const source of ['stepDetector', 'stepCounter']) {
+      const start = `{"${source}":`
+      const said = steps.filter((line) => line.startsWith(start)).map((line) => line.slice(start.length, -1))
+      expect(said, 'two steps').toHaveLength(2)
+      expect(file, 'each in the list of its sensor').toContain(`"${source}": [\n${said.join(',\n')}\n]`)
+    }
     const inOneLine = JSON.stringify(JSON.parse(file))
     for (const [how, text] of Object.entries({ file, inOneLine })) {
       expect(await takenIn(text, done.id), how).toEqual(done)
       const again = (all: string): string => all.replace(/"(exportedAt|createdAt|updatedAt)": ".*"/g, '')
       expect(again(await exported()), how).toBe(again(file))
     }
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('goes into a file of its own with every source, and comes back from it with all that fits', async ({
+    app,
+    at,
+    date,
+    walk,
+    kept,
+  }) => {
+    const sensor = { name: 'Compass', vendor: 'x', type: 11, stringType: 'rotation', power: 0.5 }
+    const { id } = await kept([
+      clockLine('start', 0, at(0)),
+      lineOf('sensors', { compass: sensor }),
+      lineOf('geomagneticField', { declination: 2, inclination: 60, fieldStrength: 47_000 }),
+      lineOf('nmea', { message: '$GPGGA,<1>,&\r\n', timestamp: 5, later: { more: [1] } }),
+      compassLine(1, 90, at(0)),
+      pressureLine(1, 1000, at(0)),
+      ...stepLines(1, 52_341, at(0)),
+      placeLine({ t: 50.5, lat: degrees(70), lon: 0, acc: 20, isOfNetworks: true }, at(0)),
+      ...walk(1, 300),
+      clockLine('finish', 300, at(0)),
+    ])
+    const params = { id }
+    const corrections = [{ from: 100, to: 200, is: 'stop' as const }]
+    const { item: done } = await app.ask(activities.correct, { params, body: { corrections } })
+    await app.ask(activities.fill, { params, body: { unmapped: ['12/1/2'], way: null } })
+    const { text } = await app.file(activities.file, { params })
+    const own = z.looseObject({ recording: z.looseObject({}) }).parse(JSON.parse(text))
+    expect(Object.keys(own.recording)).toEqual([
+      'clock',
+      'sensors',
+      'geomagneticField',
+      'gps',
+      'network',
+      'compass',
+      'pressure',
+      'stepDetector',
+      'stepCounter',
+      'nmea',
+    ])
+    expect(Object.keys(own)).not.toEqual(expect.arrayContaining(['userId', 'goingSince']))
+
+    const fixes = { ...fixesOf(300, (t) => ({ north: t })), line: 'satellites' as const }
+    const other = { id: crypto.randomUUID(), date: '2026-11-05', startedAt: at(20), finishedAt: at(25) }
+    const bring = async (what: object, of = id): Promise<Activity> => {
+      await app.ask(activities.remove, { params }).catch(() => null)
+      const body = { ...other, kind: null, fromApp: 'gpx', fixes, own: { ...own, ...what } } as const
+      expect((await app.ask(activities.import, { body })).item?.id).toBe(of)
+      return (await app.ask(activities.get, { params: { id: of } })).item
+    }
+    expect(await bring({}), 'the same, and it says that it was brought').toEqual({ ...done, fromApp: 'gramiette' })
+    const { text: whole } = await app.file(activities.file, { params })
+    expect(whole.replace('"fromApp":"gramiette"', '"fromApp":null')).toBe(text)
+
+    const again = await bring({ result: { path: 'broken' }, recording: { ...own.recording, compass: [{ x: 1 }] } })
+    expect(again, 'worked out anew from what the phone heard').toMatchObject({ date, track: done.track, corrections })
+    expect((await app.ask(recordings.headings, { params })).item.t, 'without the source that is broken').toEqual([])
+    const standard = await bring({ id: 7, result: 1, recording: null }, other.id)
+    expect(standard, 'else from the places every program knows').toMatchObject({ startedAt: at(20), corrections: [] })
+    expect(standard.distanceM).toBeCloseTo(299, -1)
+    expect(await app.refusal(activities.file, { params: { id: crypto.randomUUID() } })).toBe('not_found')
   })
 })
 

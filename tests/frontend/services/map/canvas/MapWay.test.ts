@@ -46,24 +46,20 @@ describe('the map', () => {
     screen,
     open,
   }) => {
-    const areas = async (): Promise<number> => {
+    const circles = async (): Promise<string[]> => {
       await screen.frames(3)
-      screen.pen.areas = 0
+      Object.assign(screen.pen, { areas: 0, circles: [] })
       await screen.frames(5)
-      return screen.pen.areas
+      expect.soft(screen.pen.areas, 'the phone says how far off it is, and the app adds nothing').toBe(0)
+      return [...new Set(screen.pen.circles)]
     }
-    const nothing = { isSettling: false, places: [], doubts: [], tail: [] }
-    const over = { is3d: false, isLive: true, parts: [] }
-    const map = await open(MapWay, over, 60)
-    expect(await areas(), 'how far off it is, as it was just heard').toBeGreaterThan(0)
-    await map.show({ unsure: { ...nothing, acc: null } })
-    expect(await areas(), 'a recording that heard nothing').toBe(0)
-    await map.show({ unsure: { ...nothing, acc: 60, isSettling: true } })
-    expect(await areas(), 'a recording that heard it').toBeGreaterThan(0)
-    await map.show({})
-    expect(await areas()).toBeGreaterThan(0)
-    vi.advanceTimersByTime(16_000)
-    expect(await areas(), 'sixteen seconds later').toBe(0)
+    const unsure = { acc: 60, isSettling: true, place: { lat: 48.85, lon: 2.35 }, tail: [] }
+    const map = await open(MapWay, { is3d: false, isLive: true, parts: [] }, 60)
+    expect(await circles(), 'as it was just heard').toEqual(['#bfbdbb'])
+    await map.show({ unsure })
+    expect(await circles(), 'the same in a recording').toEqual(['#bfbdbb'])
+    vi.advanceTimersByTime(11_000)
+    expect(await circles(), 'eleven seconds later').toEqual([])
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -7,7 +7,7 @@ import { YouHealthSection } from '@/frontend/features/you/components/data/YouHea
 import { YouRestoreRow } from '@/frontend/features/you/components/data/YouRestoreRow'
 import { YouFileJobRow } from '@/frontend/features/you/components/data/YouFileJobRow'
 import { YouImportLazy } from '@/frontend/features/you/components/import/YouImportLazy'
-import { youSizeText } from '@/frontend/features/you/utils/data/youSizeText'
+import { exportSizeText } from '@/frontend/utils/export/exportSizeText'
 import { YouPageRow } from '@/frontend/features/you/components/settings/YouPageRow'
 import { logQueries } from '@/frontend/queries/logQueries'
 import { useApp } from '@/frontend/hooks/app/useApp'
@@ -27,7 +27,7 @@ export function YouDataPage(_props: YouDataPageProps): ReactElement {
   const logs = useQuery(logQueries.pieces()).data
   const logsSize =
     logs &&
-    youSizeText(
+    exportSizeText(
       logs.reduce((sum, { bytes }) => sum + bytes, 0),
       t,
       fmt,

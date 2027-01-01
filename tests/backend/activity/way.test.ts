@@ -15,7 +15,7 @@ const it = base
   .extend('fromFile', ({ at, date, straight }): ActivityFileInput => {
     const id = '6f1c2b9e-3a54-4d2f-9f0e-1b7a5c8d2e10'
     const fixes = { ...straight(500), line: 'satellites' as const }
-    return { id, date, startedAt: at(0), finishedAt: at(9), kind: null, fromApp: 'gpx', fixes }
+    return { id, date, startedAt: at(0), finishedAt: at(9), kind: null, fromApp: 'gpx', fixes, own: {} }
   })
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

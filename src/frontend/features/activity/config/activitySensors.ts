@@ -11,6 +11,7 @@ export const ACTIVITY_PLAY = { speeds: SPEEDS, firstSpeed: 10, tickMs: 250, endS
 export const ACTIVITY_SENSORS = {
   lineGap: 20,
   stopEvery: 10,
+  counted: { seconds: 10, perSecond: 2 },
   everySeconds: [1, 2, 5, 10, 15, 20, 30, 60, 120, 300, 600],
   heading: { reachM: 5, leastM: 2 },
 } as const
@@ -25,5 +26,5 @@ export const ACTIVITY_SENSOR_CHART = {
   dotPx: 1.4,
   seenPx: 5,
   linePx: 2,
-  spot: { barPx: 2, apartPx: 4 },
+  spot: { barPx: 2, apartPx: 4, moreOpacity: 0.45 },
 } as const

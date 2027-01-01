@@ -1,3 +1,4 @@
+import { TRACK } from '@/shared/config/activity/activity'
 import { ROUGH, STANDING } from '@/shared/config/activity/smooth'
 import type { XY } from '@/shared/calculations/activity/equations/Plane'
 import { apart } from '@/shared/calculations/activity/equations/xy'
@@ -30,18 +31,44 @@ export function standing(felt: Felt[]): boolean[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function stayed(line: XY[], isStanding: boolean[], felt: Pick<Felt, 'off'>[]): boolean[] {
+  const isNear = (at: XY, i: number, spot: XY): boolean =>
+    apart(at, spot) < clamp(felt[i]?.off ?? 0, TRACK.leastStep, STANDING.leftMost)
+  const stays = [...isStanding]
+  let first = 0
+  let spot: XY = line[0] ?? [0, 0]
+  for (let from = 0; from < line.length; from++) {
+    let to = from
+    while (to + 1 < line.length && isStanding[to + 1] === isStanding[from]) to++
+    const isThere = isStanding[from] || line.slice(from, to + 1).every((at, k) => isNear(at, from + k, spot))
+    if (isThere) {
+      stays.fill(true, from, to + 1)
+      spot = middleOf(line.slice(first, to + 1))
+    } else {
+      first = to + 1
+    }
+    from = to
+  }
+  return stays
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function together(line: XY[], isStanding: boolean[]): XY[] {
   const made = [...line]
   for (let from = 0; from < line.length; from++) {
     if (!isStanding[from]) continue
     let to = from
     while (isStanding[to + 1]) to++
-    const all = line.slice(from, to + 1)
-    made.fill([mean(all.map(([east]) => east)), mean(all.map(([, north]) => north))], from, to + 1)
+    made.fill(middleOf(line.slice(from, to + 1)), from, to + 1)
     from = to
   }
   return made
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const middleOf = (all: XY[]): XY => [mean(all.map(([east]) => east)), mean(all.map(([, north]) => north))]
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

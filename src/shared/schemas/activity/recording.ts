@@ -78,6 +78,8 @@ export const RecordingReadings = z.object({
   network: RecordingLocation,
   compass: RecordingEvent,
   pressure: RecordingEvent,
+  stepDetector: RecordingEvent,
+  stepCounter: RecordingEvent,
   nmea: RecordingNmea,
   sensors: z.record(z.string(), RecordingSensor),
   geomagneticField: RecordingField,
@@ -93,6 +95,8 @@ export const Recording = z.object({
   network: z.array(RecordingLocation).default([]),
   compass: z.array(RecordingEvent).default([]),
   pressure: z.array(RecordingEvent).default([]),
+  stepDetector: z.array(RecordingEvent).default([]),
+  stepCounter: z.array(RecordingEvent).default([]),
   nmea: z.array(RecordingNmea).default([]),
 })
 

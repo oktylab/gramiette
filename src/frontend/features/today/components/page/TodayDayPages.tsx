@@ -17,7 +17,7 @@ interface TodayDayPagesProps {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function TodayDayPages({ pages, ids, isWaiting, onOpen }: TodayDayPagesProps): ReactElement {
   return (
-    <div className="relative" data-day-pages="">
+    <div className="relative not-last:mb-group" data-day-pages="">
       {pages.map(({ date, place }) => (
         <div key={date} className={TODAY_PAGE_LOOKS[place]} inert={place !== 'here'}>
           <TodayDayCards ids={ids} date={date} isWaiting={isWaiting && place === 'here'} onOpen={onOpen} />

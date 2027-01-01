@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import type { ReactElement } from 'react'
 import { UiRow, UiSelectRow, UiPanel } from '@/frontend/components/ui'
+import { ActivityExportRow } from './ActivityExportRow'
 import type { Activity } from '@/shared/schemas/activity/activities'
 import { ACTIVITY_KINDS } from '@/shared/enums/activity'
 import { activityMutations } from '@/frontend/queries/activityMutations'
@@ -33,6 +34,7 @@ export function ActivitySavedChanges({ item, onEdit, onRemove }: ActivitySavedCh
         )}
       />
       {onEdit && <UiRow icon="pencil" title={t('activity.edit')} hasChevron onClick={onEdit} />}
+      <ActivityExportRow item={item} />
       <UiRow icon="trash" title={t('common.delete')} isDanger onClick={onRemove} />
     </UiPanel>
   )

@@ -43,7 +43,7 @@ export function ActivityGoingCard({ going, sensors, children }: ActivityGoingCar
       </ActivityMotionTitle>
       {sensors.isOpen ? (
         <ActivitySensorsPanel
-          of={{ id, began: Date.parse(startedAt), end: now, fixes, way: path.way, headings }}
+          of={{ id, began: Date.parse(startedAt), end: now, fixes, way: path.way, headings, sensors: going.sensors }}
           onSeen={sensors.onSeen}
         />
       ) : (

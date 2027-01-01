@@ -1,4 +1,4 @@
-import type { RecordedInFile } from '@/backend/schemas/activity/activityData'
+import type { RecordedInFile } from '@/shared/schemas/activity/activityData'
 import type { ExportFile } from '@/shared/schemas/profile/dataFiles'
 import type { PersonalKind } from '@/shared/enums/dataFiles'
 

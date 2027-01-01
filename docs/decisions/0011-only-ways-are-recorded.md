@@ -6,7 +6,7 @@
 
 ## Decision
 
-An activity is a way somebody went, on foot or by bike. It starts with one tap and no question; which of the two it was is told from the speed and can be changed, and whether somebody walked or ran is not saved. The gym, counted sets, rounds, lengths and the treadmill are not recorded yet, and steps, health services and heart rate straps are not read. The table is ready for other kinds (0029).
+An activity is a way somebody went, on foot or by bike. It starts with one tap and no question; which of the two it was is told from the speed and can be changed, and whether somebody walked or ran is not saved. The gym, counted sets, rounds, lengths and the treadmill are not recorded yet, and health services and heart rate straps are not read. Steps are recorded with a way and nothing is worked out of them yet (0033). The table is ready for other kinds (0029).
 
 ## Why
 

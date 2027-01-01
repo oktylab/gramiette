@@ -1,6 +1,6 @@
 import type { ActivityShown } from '@/frontend/config/activity'
 import type { ActivityDrawnLive } from '@/frontend/features/activity/utils/view/activityDrawnLive'
-import type { MapAgain, MapHeard, MapShownWay } from '@/frontend/schemas/map/mapView'
+import type { MapAgain, MapShownWay } from '@/frontend/schemas/map/mapView'
 import type { Headings } from '@/shared/schemas/activity/recordings'
 import type { Fixes } from '@/shared/schemas/activity/activityTrack'
 
@@ -13,13 +13,13 @@ export interface ActivitySensorsOf {
   fixes: Fixes
   way: MapShownWay | null
   headings: (() => Headings) | null
+  sensors: readonly string[] | null
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export interface ActivitySeenThen {
   time: string | null
-  heard: MapHeard[]
   again: MapAgain | null
   then: (ActivityDrawnLive & { motion: ActivityShown }) | null
 }

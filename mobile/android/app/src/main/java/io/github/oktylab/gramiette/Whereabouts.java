@@ -9,7 +9,11 @@ import android.location.Location;
 final class Whereabouts implements Places.Taker {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    interface Taker extends Compass.Taker, Places.Taker {}
+    interface Taker extends Compass.Taker {
+        void off(boolean isOff);
+
+        void place(Location place, boolean isOld, boolean isBeside);
+    }
 
     private static final long SILENT = 10_000_000_000L;
 
@@ -52,12 +56,20 @@ final class Whereabouts implements Places.Taker {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @Override
     public void place(Location place, boolean isOld) {
+        boolean isBeside = isBeside(place);
+        if (!isBeside) {
+            shownAt = place.getElapsedRealtimeNanos();
+            if (Places.isOfSatellites(place)) satellitesAt = shownAt;
+            compass.isAt(place);
+        }
+        taker.place(place, isOld, isBeside);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private boolean isBeside(Location place) {
         long measuredAt = place.getElapsedRealtimeNanos();
-        if (measuredAt < shownAt) return;
-        if (Places.isOfSatellites(place)) satellitesAt = measuredAt;
-        else if (satellitesAt != 0 && measuredAt - satellitesAt < SILENT) return;
-        shownAt = measuredAt;
-        compass.isAt(place);
-        taker.place(place, isOld);
+        if (measuredAt < shownAt) return true;
+        return !Places.isOfSatellites(place) && satellitesAt != 0 && measuredAt - satellitesAt < SILENT;
     }
 }

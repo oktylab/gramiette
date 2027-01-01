@@ -47,7 +47,8 @@ final class Senses {
     void feel(Sensor sensor, int every, SensorEventListener listener, Handler handler) {
         if (sensor == null) return;
         SensorEventListener heard = felt.computeIfAbsent(listener, Felt::new);
-        sensors.registerListener(heard, sensor, every, handler);
+        boolean isFelt = sensors.registerListener(heard, sensor, every, handler);
+        if (!isFelt) AppLog.note("sensor", sensor.getStringType(), "now", "refused");
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

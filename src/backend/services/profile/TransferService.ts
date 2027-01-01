@@ -6,11 +6,11 @@ import { APP_SETTINGS } from '@/shared/config/settings/app'
 import { ZodError } from 'zod'
 import { ExportFile, type Imported, OlderExportFile, PersonalRows } from '@/shared/schemas/profile/dataFiles'
 import { ProfileInput } from '@/shared/schemas/profile/profile'
-import { ActivityInFile, RecordedInFile } from '@/backend/schemas/activity/activityData'
-import { packsOfFile, recordedFromFile, recordedInFile } from '@/backend/utils/activity/recordedInFile'
+import { ActivityInFile, RecordedInFile } from '@/shared/schemas/activity/activityData'
+import { packsOfFile, recordedFromFile, recordedInFile } from '@/shared/calculations/activity/file/recordedInFile'
 import { ExportReading } from '@/backend/utils/profile/ExportReading'
 import { RecordingRepository } from '@/backend/repositories/activity/RecordingRepository'
-import type { RecordingPacks } from '@/shared/calculations/activity/recording/RecordingPacks'
+import { RecordingService } from '@/backend/services/activity/RecordingService'
 import { eachLine } from '@/shared/utils/eachLine'
 import { jsonRead } from '@/shared/utils/jsonRead'
 import { isPacked } from '@/shared/utils/packed'
@@ -31,6 +31,7 @@ import { hasLoop, usesIn } from '@/backend/utils/foods/recipeTree'
 export class TransferService extends Service {
   private readonly transfer = this.scope.use(TransferRepository)
   private readonly recordings = this.scope.use(RecordingRepository)
+  private readonly recorded = this.scope.use(RecordingService)
   private readonly foods = this.scope.use(FoodRepository)
   private readonly profiles = this.scope.use(ProfileRepository)
 
@@ -78,8 +79,10 @@ export class TransferService extends Service {
           await tx.transfer.add(kind, rows)
           imported[kind] = rows.length
         }
-        for (const { id, recording } of file.recorded)
-          await tx.keep(userId, id, typeof recording === 'string' ? recordings.get(recording) : packsOfFile(recording))
+        for (const { id, recording } of file.recorded) {
+          const packs = typeof recording === 'string' ? recordings.get(recording) : packsOfFile(recording)
+          if (packs) await tx.recorded.replace(userId, id, packs)
+        }
         await tx.profiles.change(userId, { ...profile, recentSearches: file.recentSearches })
         return { imported, ignored }
       })
@@ -101,13 +104,6 @@ export class TransferService extends Service {
     const input = jsonRead(reading.text())
     if (input === undefined) throw new AppError('invalid_json', 'The file must be JSON')
     return { input, recordings: reading.recordings }
-  }
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  private async keep(userId: string, activityId: string, packs: RecordingPacks | undefined): Promise<void> {
-    for (const [source, readings] of (await packs?.whole()) ?? [])
-      await this.recordings.save({ userId, activityId, source, readings })
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

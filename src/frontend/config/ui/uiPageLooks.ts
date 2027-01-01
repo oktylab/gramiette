@@ -1,7 +1,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 const PAGE_LOOK =
-  'mx-auto max-w-[calc(620px+var(--spacing-rail))] pt-[calc(var(--spacing-safe-t)+10px)] pr-[calc(var(--spacing-edge)+var(--spacing-safe-r))] pb-[calc(var(--spacing-bar)+28px)] pl-[calc(var(--spacing-edge)+var(--spacing-safe-l)+var(--spacing-rail))] wide:max-w-1080'
+  'mx-auto max-w-[calc(620px+var(--spacing-rail))] pt-[calc(var(--spacing-safe-t)+10px)] pr-[calc(var(--spacing-edge)+var(--spacing-safe-r))] pb-[calc(var(--spacing-bar)+12px)] pl-[calc(var(--spacing-edge)+var(--spacing-safe-l)+var(--spacing-rail))] *:last:mb-0 wide:max-w-1080'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -12,7 +12,7 @@ const TURNED_LOOK =
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const UI_PAGE_LOOKS = {
   alone: PAGE_LOOK,
-  plain: `${PAGE_LOOK} ${TURNED_LOOK} has-data-form-foot:pb-[calc(var(--spacing-bar)+12px)] has-data-form-foot:[--spacing-bar:var(--spacing-safe-b)] data-task:[--spacing-bar:var(--spacing-safe-b)]`,
+  plain: `${PAGE_LOOK} ${TURNED_LOOK} has-data-form-foot:[--spacing-bar:var(--spacing-safe-b)] data-task:[--spacing-bar:var(--spacing-safe-b)]`,
   whole: TURNED_LOOK,
 } as const
 

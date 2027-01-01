@@ -73,13 +73,13 @@ export const TODAY_MEAL_NAME_LOOKS = {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const TODAY_LINE_LOOK = 'flex min-w-0 flex-1 flex-wrap items-center gap-x-12 text-start'
 
-const BESIDE_LOOK = 'absolute top-0 w-full *:mb-group in-data-leans:invisible'
+const BESIDE_LOOK = 'absolute top-0 w-full *:not-last:mb-group in-data-leans:invisible'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const TODAY_PAGE_LOOKS = {
   prev: `${BESIDE_LOOK} left-[calc(-100cqw-40px)]`,
-  here: '*:mb-group',
+  here: '*:not-last:mb-group',
   next: `${BESIDE_LOOK} left-[calc(100cqw+40px)]`,
 } as const
 

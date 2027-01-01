@@ -12,7 +12,6 @@ export const ACTIVITY_VIEW = {
   noWay: { parts: [] },
   nothing: {
     raw: [],
-    heard: [],
     at: null,
     again: null,
     unsure: null,
@@ -21,6 +20,7 @@ export const ACTIVITY_VIEW = {
     bendable: null,
     touch: null,
     isLive: false,
+    isSensed: false,
     began: null,
   },
 } as const

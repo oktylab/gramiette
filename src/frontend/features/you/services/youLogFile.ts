@@ -1,3 +1,4 @@
+import { LOG_FILE } from '@/frontend/config/log'
 import { APP } from '@/shared/config/system/app'
 import { log } from '@/shared/core/Log'
 import { dayOf } from '@/shared/utils/days'
@@ -19,5 +20,6 @@ export async function youLogFile({ from, to }: UiSpan): Promise<PhoneFile> {
     browser: navigator.userAgent,
     reading: 'One line is one thing that happened, its time is UTC. Lines with the same id belong together.',
   }
-  return places.make({ name: `${APP.id}-logs-${dayOf(new Date())}.txt`, head: JSON.stringify(head), from, to })
+  const name = `${APP.id}-logs-${dayOf(new Date())}.${LOG_FILE.ending}`
+  return places.make({ name, head: JSON.stringify(head), from, to })
 }

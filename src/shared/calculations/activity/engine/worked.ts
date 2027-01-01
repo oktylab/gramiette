@@ -16,7 +16,7 @@ import { square } from '@/shared/utils/numbers'
 import { headingsFelt } from './headingsFelt'
 import { lineMoments, lostAfter } from './lineMoments'
 import type { Place } from './places'
-import { standing, together } from './standing'
+import { standing, stayed, together } from './standing'
 import { streetPulls } from './streetPulls'
 import type { Streets } from './Streets'
 
@@ -58,7 +58,8 @@ export function worked(places: Place[], { plane, streets, fixes }: LineGiven): W
       )
     }
   }
-  return { line: together(line, isStanding), isStanding }
+  const stays = stayed(line, isStanding, felt)
+  return { line: together(line, stays), isStanding: stays }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

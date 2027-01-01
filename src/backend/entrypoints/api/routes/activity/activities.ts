@@ -1,4 +1,5 @@
 import { activities } from '@/shared/schemas/activity/activities'
+import { file } from '@/backend/entrypoints/api/http/responses'
 import { routes } from '@/backend/entrypoints/api/http/routeGroup'
 import { ActivityFileService } from '@/backend/services/activity/ActivityFileService'
 import { ActivityMapService } from '@/backend/services/activity/ActivityMapService'
@@ -30,6 +31,8 @@ export default routes(activities, {
   get: async ({ scope, user, params }) => ({
     item: await scope.use(ActivityService).get(user.id, params.id),
   }),
+
+  file: async ({ scope, user, params }) => file(await scope.use(ActivityFileService).file(user.id, params.id)),
 
   start: async ({ scope, user, body }) => ({
     item: await scope.use(ActivityService).start(user.id, body),

@@ -25,6 +25,7 @@ export const OWNERS: Fixed<{ features: Record<string, string>; root: Record<stri
     diary: 'Diary',
     energy: 'Energy',
     events: 'Event',
+    export: 'Export',
     foods: 'Food',
     format: 'Format',
     gestures: 'Gesture',

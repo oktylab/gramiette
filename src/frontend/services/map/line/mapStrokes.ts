@@ -55,12 +55,12 @@ function bendAlong(path: Path2D, piece: MapDot[]): void {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function endOf(points: UiPoint[], aside: number): Path2D {
+export function slantOf(points: UiPoint[], aside: number, [first, end]: [number, number]): Path2D {
   const dots = points.map((point, id) => ({ ...point, id }))
   const [middle, beside] = [toTheRight(dots, 0), toTheRight(dots, aside)]
   const last = middle.length - 1
   const piece = middle.map((dot, i) => {
-    const share = last ? 1 - i / last : 0
+    const share = last ? first + ((end - first) * i) / last : end
     const to = beside[i] ?? dot
     return { ...dot, x: dot.x + (to.x - dot.x) * share, y: dot.y + (to.y - dot.y) * share }
   })

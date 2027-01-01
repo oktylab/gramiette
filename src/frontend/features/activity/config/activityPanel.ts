@@ -1,7 +1,6 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const ACTIVITY_PANEL = {
-  heightsPx: { ready: 640, going: 0, saved: 600, editing: 0 },
   handlePx: 20,
   leastPicturePx: 200,
   leastPullPx: 90,
@@ -13,7 +12,7 @@ export const ACTIVITY_PANEL = {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export type ActivityPanelSize = keyof typeof ACTIVITY_PANEL.heightsPx
+export type ActivityPanelSize = 'ready' | 'going' | 'saved' | 'editing'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -44,13 +43,13 @@ export const ACTIVITY_BOTTOM_LOOKS = {
       'z-3 grid gap-14 bg-[linear-gradient(transparent,var(--color-layer)_12px)] px-20 pt-group pb-[calc(var(--spacing-bar)+28px)] *:pointer-events-auto *:touch-none wide:inset-s-auto wide:w-panel wide:pb-[calc(var(--spacing-safe-b)+28px)]',
   },
   free: {
-    body: 'pb-[calc(var(--spacing-bar)+24px)]',
+    body: 'pb-[calc(var(--spacing-bar)+20px)]',
     bottom:
       'z-2 h-[calc(var(--spacing-bar)+20px)] bg-[linear-gradient(transparent,var(--color-layer)_24px)] wide:inset-s-auto wide:w-panel',
   },
   editing: {
-    body: 'wide:pb-[max(10px,var(--spacing-safe-b))]',
-    bottom: 'z-2 wide:h-[max(10px,var(--spacing-safe-b))]',
+    body: 'pb-[calc(12px+var(--spacing-safe-b))]',
+    bottom: 'z-2 h-[calc(12px+var(--spacing-safe-b))]',
   },
 } as const
 

@@ -12,7 +12,12 @@ const it = base.extend('phone', ({ page: _page }) => {
   stubElement(HTMLElement, 'clientWidth', { value: 400 })
   const phone = stubPhone('Log', 'Files')
   const eight = Date.parse(`${TODAY}T07:00:00Z`)
-  let pieces = Array.from({ length: 10 }, (_, i) => ({ at: eight + i * 600_000, bytes: i === 9 ? 600_000 : 100_000 }))
+  let pieces = Array.from({ length: 10 }, (_, i) => ({
+    at: eight + i * 600_000,
+    bytes: i === 9 ? 600_000 : 100_000,
+    written: i < 5 ? 900_000 : 600_000,
+    packed: i < 5 ? 900_000 : i === 5 ? 300_000 : 0,
+  }))
   phone.answers(({ method }) => {
     if (method === 'remove') pieces = pieces.slice(0, 2)
     if (method === 'make') return { bytes: 1_234_000 }
@@ -45,7 +50,14 @@ describe('the logs of this phone', () => {
     expect(page.sheet()).toBe(
       'Logs With your meals, your weight and your places 28 Dec 08:00 28 Dec 09:40 1.5 MB Delete Export',
     )
+    const inks = (): (string | undefined)[] => {
+      const all = [...document.querySelectorAll('[role=dialog] rect')].map((bar) => bar.getAttribute('fill') ?? '')
+      return all.filter((_, i) => i % 5 === 2).map((ink) => /--color-([\w-]+)/.exec(ink)?.[1])
+    }
+    const [packed, open] = [Array<string>(5).fill('packed'), Array<string>(5).fill('label')]
+    expect(inks(), 'what is compressed has a colour, and where a part is not it has none').toEqual([...packed, ...open])
     await page.swipe('Start', 3 * 40)
+    expect(inks(), 'what is not chosen is grey').toEqual(['card-3', 'card-3', 'card-3', 'packed', 'packed', ...open])
     expect(page.sheet()).toContain('28 Dec 08:30 28 Dec 09:40 1.2 MB of 1.5 MB')
     await page.swipe('Start', 12)
     expect(page.sheet(), 'between two bars too').toContain('28 Dec 08:33 28 Dec 09:40 ~1.2 MB of 1.5 MB')
@@ -55,13 +67,13 @@ describe('the logs of this phone', () => {
     expect(page.sheet()).toContain('28 Dec 08:33 28 Dec 09:27 ~540 KB of 1.5 MB')
 
     await page.tap('Export')
-    await expect.poll(page.sheet, { timeout: 3000 }).toBe('Logs gramiette-logs-2026-12-28.txt 1.2 MB Share Save')
+    await expect.poll(page.sheet, { timeout: 3000 }).toBe('Logs gramiette-logs-2026-12-28.jsonl.gz 1.2 MB Share Save')
     expect(phone.toldTo('make')).toEqual([['2026-12-28T07:33:00.000Z', '2026-12-28T08:27:00.000Z']])
     await page.tap('Share')
     expect(phone.calls.at(-1)).toMatchObject({
       plugin: 'Files',
       method: 'share',
-      options: { name: 'gramiette-logs-2026-12-28.txt', mime: 'text/plain' },
+      options: { name: 'gramiette-logs-2026-12-28.jsonl.gz', mime: 'application/gzip' },
     })
     await page.tap('Back')
     expect(page.sheet(), 'the chosen time is there again').toContain('28 Dec 08:33 28 Dec 09:27')

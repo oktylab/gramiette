@@ -36,7 +36,7 @@ export const it = base
       at,
       waits,
       isThere: async (acc = 5): Promise<void> => {
-        phone.notice({ isOff: false, ...HEARD_FROM, acc })
+        phone.notice({ isOff: false, provider: 'gps', ...HEARD_FROM, acc })
         await withMap()
       },
       goes: async (seconds: number, step: HeardStep = {}): Promise<void> => {

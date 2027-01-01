@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { YouWaiting } from '@/frontend/features/you/components/data/YouWaiting'
+import { ExportWaiting } from '@/frontend/components/export/ExportWaiting'
 import type { YouExportWanted } from '@/frontend/features/you/schemas/youExport'
 import { logSpanWords } from '@/frontend/features/you/utils/data/youLogSpan'
 import { useApp } from '@/frontend/hooks/app/useApp'
@@ -24,5 +24,5 @@ export function YouExportMaking({ wanted, done }: YouExportMakingProps): ReactEl
     const { from, to } = wanted.days
     return from === to ? day(from) : t('progress.range.span', { from: day(from), to: day(to) })
   }
-  return <YouWaiting says={t('you.export.running')} what={what()} />
+  return <ExportWaiting says={t('you.export.running')} what={what()} />
 }

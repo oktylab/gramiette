@@ -27,12 +27,7 @@ export function ActivityLiveView({ item }: ActivityLiveViewProps): ReactElement 
     <ActivityPanelLayout
       size="going"
       picture={(covered) => (
-        <ActivityRoutePicture
-          {...{ covered, way, raw, unsure }}
-          heard={seen?.heard ?? null}
-          again={seen?.again ?? null}
-          isLive
-        />
+        <ActivityRoutePicture {...{ covered, way, raw, unsure }} again={seen?.again ?? null} isSensed={isOpen} isLive />
       )}
       foot={!isOpen && <ActivityGoingFoot going={going} onEnd={canFinish ? finish : null} isBusy={isFinishing} />}
     >

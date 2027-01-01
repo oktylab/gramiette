@@ -18,7 +18,9 @@ import org.junit.rules.TemporaryFolder;
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 public class RecordingFileTest {
     private static final String PLACE = "{\"gps\":{\"latitude\":38.7}}";
-    private static final String TURN = "{\"compass\":{\"values\":[0.1]}}";
+    private static final String TURN = turnAt("7100000000");
+    private static final String STEP = "{\"stepDetector\":{\"values\":[1]}}";
+    private static final String STEPS = "{\"stepCounter\":{\"values\":[52341]}}";
     private static final String SEA = "{\"nmea\":{\"message\":\"$GPGGA,1,2\"}}";
     private static final String OTHER = "{\"nmea\":{\"message\":\"$GPGSV,1,2\"}}";
 
@@ -28,15 +30,15 @@ public class RecordingFileTest {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @Test
-    public void keepsEveryLineAndGivesThePageOnlyWhatItDrawsWith() throws IOException {
+    public void keepsEveryLineAndGivesThePageAllItDrawsWith() throws IOException {
         RecordingFile recording = RecordingFile.open(folder.getRoot(), "a");
-        for (String line : new String[] { PLACE, TURN, SEA, OTHER }) recording.add(line);
+        for (String line : new String[] { PLACE, TURN, STEP, STEPS, SEA, OTHER }) recording.add(line);
         RecordingFile.Piece first = recording.read(0);
-        assertEquals(PLACE + "\n" + SEA + "\n", first.text);
+        assertEquals(String.join("\n", PLACE, TURN, STEP, STEPS, SEA, ""), first.text);
         assertEquals(recording.length(), first.to);
         recording.add(PLACE);
         assertEquals(PLACE + "\n", recording.read(first.to).text);
-        assertEquals(List.of(PLACE, TURN, SEA, OTHER, PLACE), linesOf(recording));
+        assertEquals(List.of(PLACE, TURN, STEP, STEPS, SEA, OTHER, PLACE), linesOf(recording));
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -67,6 +69,23 @@ public class RecordingFileTest {
         assertFalse(old.exists());
         assertNull(RecordingFile.known(folder.getRoot(), "a"));
         assertEquals("", RecordingFile.known(folder.getRoot(), "b").read(0).text);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Test
+    public void givesThePageTheLastTurnOfEachSecondAndEveryStep() throws IOException {
+        RecordingFile recording = RecordingFile.open(folder.getRoot(), "a");
+        String last = turnAt("7900000000");
+        String next = turnAt("8000000000");
+        for (String line : new String[] { TURN, STEP, turnAt("7500000000"), STEP, last, next }) recording.add(line);
+        assertEquals(String.join("\n", STEP, STEP, last, next, ""), recording.read(0).text);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private static String turnAt(String timestamp) {
+        return "{\"compass\":{\"values\":[0.1],\"accuracy\":3,\"timestamp\":" + timestamp + "}}";
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

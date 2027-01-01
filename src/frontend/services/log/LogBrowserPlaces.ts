@@ -1,4 +1,4 @@
-import { LOG_BROWSER, LOG_PIECE_MS } from '@/frontend/config/log'
+import { LOG_BROWSER, LOG_FILE, LOG_PIECE_MS } from '@/frontend/config/log'
 import type { UiSpan } from '@/frontend/schemas/uiShapes'
 import { keepFile, type PhoneFile } from '@/frontend/services/phone/phoneShare'
 import type { LogPart, LogPiece, LogPlaces } from './logPlaces'
@@ -40,12 +40,13 @@ class LogBrowserPlaces implements LogPlaces {
       const piece = Math.floor(at / LOG_PIECE_MS) * LOG_PIECE_MS
       pieces.set(piece, (pieces.get(piece) ?? 0) + bytes)
     }
-    return [...pieces].map(([at, bytes]) => ({ at, bytes }))
+    return [...pieces].map(([at, bytes]) => ({ at, bytes, written: bytes, packed: 0 }))
   }
 
   readonly make = async ({ name, head, from, to }: LogPart): Promise<PhoneFile> => {
     const lines = await this.ask('readonly', (store) => store.getAll(IDBKeyRange.bound([from], [to])))
-    return keepFile({ name, content: new Blob([`${head}\n`, ...lines.map(String)], { type: 'text/plain' }) })
+    const packed = new Blob([`${head}\n`, ...lines.map(String)]).stream().pipeThrough(new CompressionStream('gzip'))
+    return keepFile({ name, content: new Blob([await new Response(packed).arrayBuffer()], { type: LOG_FILE.mime }) })
   }
 
   readonly remove = async ({ from, to }: UiSpan): Promise<void> =>

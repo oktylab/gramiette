@@ -10,6 +10,8 @@ import android.location.LocationManager;
 import android.location.OnNmeaMessageListener;
 import android.os.Handler;
 import android.os.HandlerThread;
+import java.util.ArrayList;
+import java.util.List;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -25,19 +27,26 @@ final class RoutePlaces implements Places.Taker, SensorEventListener, OnNmeaMess
     private final Places places;
     private final PlacesHeard heard = new PlacesHeard();
     private final Senses senses;
-    private final Sensor compass;
-    private final Sensor pressure;
+    private final Context context;
+    private final List<Sensor> usual = new ArrayList<>();
+    private final List<Sensor> steps;
     private final Taker taker;
     private HandlerThread thread;
+    private Handler handler;
+    private boolean areStepsFelt;
     private boolean isFieldKnown;
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     RoutePlaces(Context context, Taker taker) {
+        this.context = context;
         places = Places.of(context);
         senses = new Senses(context);
-        compass = senses.of(Sensor.TYPE_ROTATION_VECTOR);
-        pressure = senses.of(Sensor.TYPE_PRESSURE);
+        for (int type : new int[] { Sensor.TYPE_ROTATION_VECTOR, Sensor.TYPE_PRESSURE }) {
+            Sensor sensor = senses.of(type);
+            if (sensor != null) usual.add(sensor);
+        }
+        steps = Steps.sensors(senses);
         this.taker = taker;
     }
 
@@ -46,8 +55,8 @@ final class RoutePlaces implements Places.Taker, SensorEventListener, OnNmeaMess
     void introduce() {
         tell("sensors", () -> {
             JSONObject all = new JSONObject();
-            if (compass != null) all.put("compass", RecordingLine.of(compass));
-            if (pressure != null) all.put("pressure", RecordingLine.of(pressure));
+            for (Sensor sensor : usual) all.put(sourceOf(sensor), RecordingLine.of(sensor));
+            for (Sensor sensor : steps) all.put(sourceOf(sensor), RecordingLine.of(sensor));
             return all;
         });
     }
@@ -57,12 +66,25 @@ final class RoutePlaces implements Places.Taker, SensorEventListener, OnNmeaMess
     void start() {
         thread = new HandlerThread("recording");
         thread.start();
-        Handler handler = new Handler(thread.getLooper());
-        for (Sensor sensor : new Sensor[] { compass, pressure }) {
-            senses.feel(sensor, SensorManager.SENSOR_DELAY_NORMAL, this, handler);
-        }
+        handler = new Handler(thread.getLooper());
+        feel(usual);
+        feelSteps();
         senses.hearSatellites(this, handler);
         places.tell(this);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    void feelSteps() {
+        if (areStepsFelt || !Steps.areAllowed(context)) return;
+        areStepsFelt = true;
+        feel(steps);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private void feel(List<Sensor> sensors) {
+        for (Sensor sensor : sensors) senses.feel(sensor, SensorManager.SENSOR_DELAY_NORMAL, this, handler);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -71,6 +93,7 @@ final class RoutePlaces implements Places.Taker, SensorEventListener, OnNmeaMess
         places.leave(this);
         senses.hearSatellitesNoMore(this);
         senses.feelNoMore(this);
+        areStepsFelt = false;
         thread.quitSafely();
     }
 
@@ -102,13 +125,28 @@ final class RoutePlaces implements Places.Taker, SensorEventListener, OnNmeaMess
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @Override
     public void onSensorChanged(SensorEvent event) {
-        tell(event.sensor.getType() == Sensor.TYPE_PRESSURE ? "pressure" : "compass", () -> RecordingLine.of(event));
+        tell(sourceOf(event.sensor), () -> RecordingLine.of(event));
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @Override
     public void onAccuracyChanged(Sensor sensor, int accuracy) {}
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private static String sourceOf(Sensor sensor) {
+        switch (sensor.getType()) {
+            case Sensor.TYPE_PRESSURE:
+                return "pressure";
+            case Sensor.TYPE_STEP_DETECTOR:
+                return "stepDetector";
+            case Sensor.TYPE_STEP_COUNTER:
+                return "stepCounter";
+            default:
+                return "compass";
+        }
+    }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -31,9 +31,10 @@ your calories should change, and you decide.
 - **See what your food is made of:** protein, carbs, fat, fibre, vitamins and minerals, next to how much you need.
 - **Record where you go, on foot or by bike,** on a map that works offline once you have downloaded the area. The line
   shows what was estimated, and you can correct it, times included.
-- **See what the phone heard on the way,** in the technical view: route, speed, height, satellites, networks, compass and
-  the pressure of the air, on charts that play the way again on the map.
-- **Bring your activities along** from FitoTrack or as GPX, and take them out again as GPX.
+- **See what the phone heard on the way,** in the technical view: route, speed, height, satellites, networks, compass, the
+  pressure of the air and your steps, on charts that play the way again on the map.
+- **Bring your activities along** from FitoTrack or as GPX, and take them out again as GPX. Your own GPX files hold the whole
+  activity, every reading of the phone included, and bring it back as it was.
 - **Look things up** in a built-in wiki on food, weight and energy, with its sources.
 
 The app is in English and French.
@@ -71,9 +72,9 @@ You need Android 8 or newer, with Android System WebView 117 or newer.
 1. Download the APK from the [latest release](https://github.com/oktylab/gramiette/releases/latest).
 2. Open it on your phone and allow the install when Android asks.
 
-**Coming from 2.0.2 or before?** Version 3.0.0 is a new app for Android. It is installed beside the one you have, starts
-empty, and does not open the old one's backups and JSON exports. Your activities can come along as GPX files. The
-[changelog](CHANGELOG.md#300) says what to do.
+**Coming from 2.0.2 or before?** Since version 3.0.0 this is a new app for Android. It is installed beside the one you
+have, starts empty, and does not open the old one's backups and JSON exports. Your activities can come along as GPX
+files. The [changelog](CHANGELOG.md#300) says what to do.
 
 Uninstalling deletes your data, so export everything first.
 

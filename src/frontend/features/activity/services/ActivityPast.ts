@@ -46,7 +46,7 @@ export class ActivityPast {
     if (!this.kept) return null
     const { live, whole, along } = this.kept
     const then = live.at(second)
-    this.seen = { second, leaps, then, again: { here: then.here, leaps, along, whole } }
+    this.seen = { second, leaps, then, again: { here: then.here, second, leaps, along, whole } }
     return this.seen
   }
 

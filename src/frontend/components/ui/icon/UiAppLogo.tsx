@@ -27,7 +27,7 @@ export function UiAppLogo({ app, isAlone = false, hasName }: UiAppLogoProps): Re
   return (
     <Image
       unoptimized
-      src={`/apps/${app}.webp`}
+      src={app === 'gramiette' ? '/icons/icon-192.png' : `/apps/${app}.webp`}
       alt={label}
       width={24}
       height={24}

@@ -19,6 +19,7 @@ interface Moving {
   path: ActivityPath
   fixes: Fixes
   headings: () => Headings
+  sensors: readonly string[]
   now: number
 }
 
@@ -51,5 +52,13 @@ export function useActivityMotion(item: GoingActivity): Moving {
     return () => clearInterval(timer)
   }, [isPaused])
 
-  return { motion: isPaused ? 'paused' : live.motion, live, path, fixes, headings: recorded.headings, now: at }
+  return {
+    motion: isPaused ? 'paused' : live.motion,
+    live,
+    path,
+    fixes,
+    headings: recorded.headings,
+    sensors: recorded.sensors,
+    now: at,
+  }
 }

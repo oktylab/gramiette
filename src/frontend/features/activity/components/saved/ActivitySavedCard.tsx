@@ -29,7 +29,7 @@ export function ActivitySavedCard({ item, way, sensors, onEdit }: ActivitySavedC
   const head = <ActivitySavedHead item={item} sensors={way && sensors} />
   const end = fixes.t.at(-1) ?? 0
   if (way && sensors.isOpen) {
-    const of = { id: item.id, began: way.recordedAt, end, fixes, way, headings: null }
+    const of = { id: item.id, began: way.recordedAt, end, fixes, way, headings: null, sensors: null }
     return (
       <>
         {head}

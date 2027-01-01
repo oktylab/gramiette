@@ -8,6 +8,7 @@ import type { RawPlace } from '@/shared/calculations/activity/line/fixes'
 import type { ActivityNow } from '@/frontend/utils/activity/activityNow'
 import type { ActivityPart } from '@/frontend/schemas/activityParts'
 import type { ActivityPath } from '@/frontend/utils/activity/activityPath'
+import { activityPartsBehind } from './activityPartsBehind'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -20,6 +21,7 @@ export interface ActivityGoingWay extends ActivityDrawnLive {
   path: ActivityPath
   fixes: Fixes
   headings: () => Headings
+  sensors: readonly string[]
   now: number
   isPaused: boolean
   pause: () => void
@@ -37,16 +39,15 @@ export interface ActivityDrawnLive {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function drawnLive(
-  { way, raw, heard, end }: ActivityPath,
+  { way: whole, raw, heard, here, isSettling }: ActivityPath,
   { motion, acc: off }: { motion: ActivityShown; acc: number | null },
 ): ActivityDrawnLive {
+  const way = whole && here ? { ...whole, parts: activityPartsBehind(here, whole.parts) } : whole
   if (motion === 'paused') return { way, raw, unsure: null }
-  const acc = heard === 'now' ? off : null
-  const nothing = { acc, isSettling: false, places: [], doubts: [], tail: [] }
-  if (end) return { way, raw, unsure: { ...nothing, isSettling: true, ...end } }
-  if (heard === 'never' || !way) return { way, raw, unsure: nothing }
+  const unsure = { acc: heard === 'now' ? off : null, isSettling, place: isSettling ? here : null, tail: [] }
+  if (isSettling || heard === 'never' || !way) return { way, raw, unsure }
   const { way: kept, tail } = tailOf(way)
-  return { way: kept, raw, unsure: { ...nothing, tail } }
+  return { way: kept, raw, unsure: { ...unsure, tail } }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

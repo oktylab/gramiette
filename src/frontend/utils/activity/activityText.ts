@@ -27,11 +27,16 @@ export function resultText({ distanceM }: Pick<ActivityLine, 'distanceM'>, way: 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function titleOf({ kind, startedAt, distanceM, seconds }: Gone, t: T): string {
-  const isFast = distanceM * KMH >= seconds * BY_SPEED.walksBelow
-  const onFoot = isFast ? 'run' : 'walk'
-  const what = t(`activity.name.${kind === 'bike' ? 'ride' : onFoot}`)
-  const hour = new Date(startedAt).getHours()
+export function wentAs({ kind, distanceM, seconds }: Omit<Gone, 'startedAt'>): 'ride' | 'run' | 'walk' {
+  if (kind === 'bike') return 'ride'
+  return distanceM * KMH >= seconds * BY_SPEED.walksBelow ? 'run' : 'walk'
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function titleOf(gone: Gone, t: T): string {
+  const what = t(`activity.name.${wentAs(gone)}`)
+  const hour = new Date(gone.startedAt).getHours()
   const { part } = ACTIVITY_DAY_PARTS.find(({ until }) => hour < until) ?? ACTIVITY_DAY_PARTS[0]
   const title = t(`activity.at.${part}`, { what: what.toLowerCase() })
   return title.charAt(0).toUpperCase() + title.slice(1)

@@ -22,7 +22,7 @@ import { fixesOfLine, withAlong } from '@/shared/calculations/activity/line/fixe
 import { isDone } from '@/backend/utils/activity/doneRow'
 import { measureTrack } from '@/shared/calculations/activity/line/measureTrack'
 import { wayAgain } from '@/backend/utils/activity/wayAgain'
-import { wayRow } from '@/backend/utils/activity/wayRow'
+import { wayKept } from '@/shared/calculations/activity/way/wayKept'
 import { RecordingService } from './RecordingService'
 import { type DatedWeight, weightOn } from '@/shared/calculations/body/weight'
 
@@ -87,7 +87,7 @@ export class ActivityService extends Service {
       await this.remove(userId, id)
       return null
     }
-    const way = wayRow({ ...come, kind: come.kind ?? 'foot', fixes: null, corrections })
+    const way = wayKept({ ...come, kind: come.kind ?? 'foot', fixes: null, corrections })
     return this.toActivity(await this.activities.change(userId, id, { ...way, goingSince: null, unmapped: null }))
   }
 
@@ -145,7 +145,7 @@ export class ActivityService extends Service {
       const [startedAt, finishedAt] = [new Date(activity.startedAt), new Date(activity.finishedAt)]
       const { stretches } = measureTrack(activity.track)
       const fixes = activity.readFrom ? null : activity.fixes
-      const way = wayRow({ ...activity, startedAt, finishedAt, stretches, fixes })
+      const way = wayKept({ ...activity, startedAt, finishedAt, stretches, fixes })
       await tx.activities.add({ ...way, id, userId, date, fromApp })
     })
   }

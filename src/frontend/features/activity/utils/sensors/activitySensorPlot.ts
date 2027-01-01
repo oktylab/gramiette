@@ -1,10 +1,7 @@
+import type { KnownReading } from '@/shared/calculations/activity/recording/readingsKnown'
 import { ACTIVITY_SENSOR_CHART, ACTIVITY_SENSORS } from '@/frontend/features/activity/config/activitySensors'
 import type { ActivityGraphSpan } from '@/frontend/features/activity/utils/graph/activityRouteBars'
-import type {
-  ActivityCharted,
-  ActivityChartRange,
-  ActivityReading,
-} from '@/frontend/features/activity/schemas/activityCharts'
+import type { ActivityCharted, ActivityChartRange } from '@/frontend/features/activity/schemas/activityCharts'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -16,8 +13,15 @@ export interface ActivitySensorPlot extends ActivityGraphSpan {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface ActivitySensorBar {
+  all: number
+  single: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 interface Seen {
-  one: ActivityReading | null
+  one: KnownReading | null
   quiet: number | null
 }
 
@@ -29,12 +33,18 @@ export function plotOf(width: number, { from, span, end }: ActivityGraphSpan): A
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const ghostFrom = ({ end, isShort, width, x }: ActivitySensorPlot, isKnown: boolean): number => {
+  if (!isKnown) return 0
+  return isShort ? x(end) : width
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function seenAt(chart: ActivityCharted, at: number): Seen {
   const last = chart.leads.map((who) => chart[who].findLast(({ t }) => t <= at) ?? null)
   const one = last.find((reading) => reading && at - reading.t <= chart.quietAfter) ?? null
-  const [lead] = last
-  const isSilent = !one && !!lead && chart.leads[0] === 'heard'
-  return { one, quiet: isSilent ? Math.round(at - lead.t) : null }
+  const newest = Math.max(...last.map((reading) => reading?.t ?? -Infinity))
+  return { one, quiet: one || newest < 0 ? null : Math.round(at - newest) }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -46,18 +56,68 @@ function everyOf({ span, width }: ActivitySensorPlot): number {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function mostOver(all: ActivityReading[], { from, span }: ActivitySensorPlot, count: number): (number | null)[] {
+export function sensorBars(
+  chart: ActivityCharted,
+  plot: ActivitySensorPlot,
+  count: number,
+): (ActivitySensorBar | null)[] {
+  const { heard, range, isCounted } = chart
+  const bars = isCounted ? countedOver(chart, plot, count) : mostOver(heard, plot, count)
+  const usual = ACTIVITY_SENSORS.counted.perSecond * wideOf(plot.span, count)
+  const high = isCounted ? Math.max(usual, ...bars.map((bar) => bar?.all ?? 0)) : range.high
+  return bars.map((bar) => bar && { all: bar.all / high, single: bar.single / high })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function mostOver(
+  all: KnownReading[],
+  { from, span }: ActivitySensorPlot,
+  count: number,
+): (ActivitySensorBar | null)[] {
   const most = Array.from({ length: count }, (): number | null => null)
   for (const { t, value } of all) {
     const i = Math.min(count - 1, Math.floor(((t - from) / span) * count))
     if (i >= 0) most[i] = Math.max(most[i] ?? 0, value)
   }
-  return most
+  return most.map((value) => (value === null ? null : { all: value, single: value }))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function extremesOf(all: ActivityReading[], plot: ActivitySensorPlot): ActivityReading[] {
+function countedOver(
+  { heard, single = [] }: ActivityCharted,
+  { from, span, end }: ActivitySensorPlot,
+  count: number,
+): (ActivitySensorBar | null)[] {
+  const wide = wideOf(span, count)
+  const [allIn, singleIn] = [risenIn(heard, wide), risenIn(single, wide)]
+  return Array.from({ length: count }, (_, i) => {
+    const middle = from + ((i + 0.5) * span) / count
+    const since = Math.max(from, Math.min(middle - wide / 2, end - wide))
+    const bar = { all: Math.max(allIn(since), singleIn(since)), single: singleIn(since) }
+    return middle <= end && bar.all ? bar : null
+  })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function risenIn(all: KnownReading[], wide: number): (since: number) => number {
+  let [first, next] = [0, 0]
+  return (since) => {
+    while ((all[first]?.t ?? Infinity) < since) first++
+    while ((all[next]?.t ?? Infinity) <= since + wide) next++
+    return (all[next - 1]?.value ?? 0) - (all[first - 1]?.value ?? 0)
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const wideOf = (span: number, count: number): number => Math.max(ACTIVITY_SENSORS.counted.seconds, span / count)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function extremesOf(all: KnownReading[], plot: ActivitySensorPlot): KnownReading[] {
   return groupsOf(all, everyOf(plot)).flatMap((group) => {
     const least = group.reduce((low, one) => (one.value < low.value ? one : low))
     const most = group.reduce((high, one) => (one.value > high.value ? one : high))
@@ -89,8 +149,8 @@ export const sensorYOf = ({ low, high }: ActivityChartRange, value: number): num
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function piecesOf(all: ActivityReading[]): ActivityReading[][] {
-  const pieces: ActivityReading[][] = []
+export function piecesOf(all: KnownReading[]): KnownReading[][] {
+  const pieces: KnownReading[][] = []
   for (const one of all) {
     const before = pieces.at(-1)?.at(-1)
     const isOn = before && one.t - before.t <= ACTIVITY_SENSORS.lineGap && Math.abs(one.value - before.value) < 180
@@ -98,4 +158,12 @@ export function piecesOf(all: ActivityReading[]): ActivityReading[][] {
     else pieces.push([one])
   }
   return pieces
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function heldUntil(end: number, quietAfter: number, pieces: KnownReading[][]): KnownReading[][] {
+  const last = pieces.at(-1)?.at(-1)
+  if (!last || end <= last.t || end - last.t > quietAfter) return pieces
+  return pieces.with(-1, [...(pieces.at(-1) ?? []), { ...last, t: end }])
 }

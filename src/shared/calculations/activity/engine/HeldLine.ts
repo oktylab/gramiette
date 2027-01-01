@@ -45,6 +45,7 @@ export class HeldLine {
     let off = before && again ? ([before.at[0] - again[0], before.at[1] - again[1]] as const) : ([0, 0] as const)
     let t = before?.t ?? 0
     const all = [...known]
+    const isGuessed = this.guessedIn(piece)
     for (const [k, seen] of piece.slice(first).entries()) {
       const [east = 0, north = 0] = line[first + k - from] ?? plane.toMetres(seen)
       const left = before ? DRAWN.blend ** (seen.t - t) : 0
@@ -54,7 +55,7 @@ export class HeldLine {
         t,
         at: [east + off[0], north + off[1]],
         isStanding: !!isStanding[first + k - from],
-        isGuessed: seen.isRough && !seen.isBeside,
+        isGuessed: !!isGuessed[first + k],
       }
       this.newest.set(this.momentOf(seen), drawn)
       all.push(drawn)
@@ -97,6 +98,19 @@ export class HeldLine {
   private backFrom({ t: last, isGuessed }: Drawn, piece: Place[]): number {
     const back = isGuessed ? ROUGH.overMost : DRAWN.back
     return piece.findIndex(({ t }) => t >= last - back)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private guessedIn(piece: Place[]): boolean[] {
+    let isRoughNext = true
+    return piece
+      .toReversed()
+      .map(({ isRough, isBeside, isOfNetworks }) => {
+        if (!isBeside) isRoughNext = isRough
+        return isRough && isRoughNext && !(isBeside && isOfNetworks)
+      })
+      .toReversed()
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

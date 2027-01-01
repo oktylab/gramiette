@@ -1,5 +1,5 @@
 import type { UiSpan } from '@/frontend/schemas/uiShapes'
-import type { PhoneFile } from '@/frontend/services/phone/phoneShare'
+import type { ActivityLine } from '@/shared/schemas/activity/activities'
 import type { CsvKind } from '@/shared/enums/dataFiles'
 import type { DayRange } from '@/shared/schemas/profile/fields'
 
@@ -8,7 +8,7 @@ import type { DayRange } from '@/shared/schemas/profile/fields'
 export type YouExportWanted =
   | { is: 'everything' }
   | { is: 'table'; kind: CsvKind; days: DayRange }
-  | { is: 'activities'; picked: { id: string; startedAt: string }[] }
+  | { is: 'activities'; picked: ActivityLine[] }
   | { is: 'logs'; span: UiSpan }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -18,10 +18,3 @@ export type YouExportChoice =
   | { is: 'table'; kind: CsvKind; days: DayRange | null }
   | { is: 'activities'; picked: ReadonlySet<string> | null }
   | { is: 'logs'; span: UiSpan | null }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export type YouExportStage =
-  | YouExportChoice
-  | { is: 'making'; wanted: YouExportWanted; done: number; stop: AbortController; before: YouExportChoice }
-  | { is: 'made'; wanted: YouExportWanted; file: PhoneFile; before: YouExportChoice }

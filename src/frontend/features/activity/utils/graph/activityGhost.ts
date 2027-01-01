@@ -4,14 +4,6 @@ import { sum } from '@/shared/utils/numbers'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-interface GhostRoom {
-  width: number
-  isShort: boolean
-  yOf: (share: number) => number
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function ghostWave(share: number, begins = 0): number {
   const { middle, waves } = ACTIVITY_GHOST
   return middle + sum(waves.map((wave) => wave.share * Math.sin(begins + share * wave.turns)))
@@ -19,35 +11,12 @@ export function ghostWave(share: number, begins = 0): number {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function ghostLines(
+export function ghostLine(
   begins: number | undefined,
-  known: UiPoint[],
-  { width, isShort, yOf }: GhostRoom,
-): UiPoint[][] {
-  const [first, last] = [known[0], known.at(-1)]
-  const yAt = (x: number): number => yOf(ghostWave(x / width, begins))
-  if (!first || !last) return [spotsOver(0, width, yAt)]
-  if (!isShort) return []
-  return [
-    spotsOver(0, first.x, (x) => blended(first, x, yAt(x))),
-    spotsOver(last.x, width, (x) => blended(last, x, yAt(x))),
-  ].filter((spots) => spots.length > 1)
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function spotsOver(from: number, to: number, yAt: (x: number) => number): UiPoint[] {
-  const count = Math.floor((to - from) / ACTIVITY_GHOST.stepPx)
-  if (count < 1) return []
-  return Array.from({ length: count + 1 }, (_, i) => {
-    const x = from + (i * (to - from)) / count
-    return { x, y: yAt(x) }
-  })
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function blended(known: UiPoint, x: number, y: number): number {
-  const share = Math.min(1, Math.abs(x - known.x) / ACTIVITY_GHOST.blendPx)
-  return known.y + (y - known.y) * share * share * (3 - 2 * share)
+  { from, width, yOf }: { from: number; width: number; yOf: (share: number) => number },
+): UiPoint[] {
+  const { stepPx } = ACTIVITY_GHOST
+  const count = Math.ceil(width / stepPx)
+  const all = Array.from({ length: count + 1 }, (_, i) => Math.min(width, i * stepPx)).filter((x) => x > from)
+  return all.length ? [from, ...all].map((x) => ({ x, y: yOf(ghostWave(x / width, begins)) })) : []
 }

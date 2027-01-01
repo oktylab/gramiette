@@ -10,7 +10,11 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.function.Consumer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -30,6 +34,7 @@ final class RecordingFile {
     private static final String NAME = "recording.ndjson";
     private static final String OLD_NAME = "route.csv";
     private static final int PIECE = 2 * 1024 * 1024;
+    private static final Pattern MOMENT = Pattern.compile("\"timestamp\":(\\d+)\\d{9}\\D");
 
     final File file;
     final boolean isNew;
@@ -115,11 +120,7 @@ final class RecordingFile {
         }
         int whole = bytes.length;
         while (whole > 0 && bytes[whole - 1] != '\n') whole--;
-        StringBuilder text = new StringBuilder();
-        for (String line : new String(bytes, 0, whole, StandardCharsets.UTF_8).split("\n")) {
-            if (isForPage(line)) text.append(line).append('\n');
-        }
-        return new Piece(text.toString(), start + whole);
+        return new Piece(forPage(new String(bytes, 0, whole, StandardCharsets.UTF_8).split("\n")), start + whole);
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -133,9 +134,27 @@ final class RecordingFile {
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    private static boolean isForPage(String line) {
-        if (line.startsWith("{\"nmea\"")) return line.contains("GGA,");
-        return !line.isEmpty() && !line.startsWith("{\"compass\"");
+    private static String forPage(String[] lines) {
+        Deque<String> kept = new ArrayDeque<>();
+        String after = "";
+        for (int i = lines.length - 1; i >= 0; i--) {
+            String line = lines[i];
+            if (line.isEmpty() || (line.startsWith("{\"nmea\"") && !line.contains("GGA,"))) continue;
+            if (line.startsWith("{\"compass\"")) {
+                String second = secondOf(line);
+                if (second.equals(after)) continue;
+                after = second;
+            }
+            kept.addFirst(line + "\n");
+        }
+        return String.join("", kept);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private static String secondOf(String line) {
+        Matcher moment = MOMENT.matcher(line);
+        return moment.find() ? moment.group(1) : line;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

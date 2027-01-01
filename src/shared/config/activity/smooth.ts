@@ -19,6 +19,7 @@ export const SMOOTH = {
   fixed: 0.1,
   tiny: 1e-9,
   pace: 0.5,
+  slow: 0.2,
   turnsFrom: 0.3,
   bearingUsual: 30,
   bearingLeast: 0.3,
@@ -78,6 +79,7 @@ export const STANDING = {
   over: 10,
   walks: 1.1,
   walksSpread: 0.6,
+  leftMost: 12,
   change: 6,
 } as const
 
@@ -128,6 +130,7 @@ export const LINE_UNKNOWNS = [
   'northward',
   'driftEast',
   'driftNorth',
+  'slow',
   'networkEast',
   'networkNorth',
   'side',

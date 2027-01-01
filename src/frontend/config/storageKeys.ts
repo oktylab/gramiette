@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
   offlineMaps: 'gramiette.maps',
   recording: 'gramiette.recording',
   lastPlace: 'gramiette.lastPlace',
+  steps: 'gramiette.steps',
   addView: 'gramiette.addView',
   range: 'app-range',
   rangeDates: 'app-range-dates',

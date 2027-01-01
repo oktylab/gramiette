@@ -1,5 +1,5 @@
 import { RECORDING } from '@/shared/config/activity/recording'
-import type { Fixes, HeardEvents } from '@/shared/schemas/activity/activityTrack'
+import type { Fixes, Heard, HeardEvents } from '@/shared/schemas/activity/activityTrack'
 import type { Recording, RecordingLocation } from '@/shared/schemas/activity/recording'
 import { tenths } from '@/shared/utils/numbers'
 import { type RecordingSpan, secondsIn, spansIn } from './recordingTimes'
@@ -16,6 +16,8 @@ interface Placed {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 type Said = Pick<RecordingLocation, 'altitude' | 'mslAltitudeMeters'>
 
+type FeltList = Exclude<keyof Heard, 'places' | 'begins' | 'geomagneticField'>
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function fixesOfRecording(recording: Recording, startedAt: Date): Fixes {
@@ -23,7 +25,7 @@ export function fixesOfRecording(recording: Recording, startedAt: Date): Fixes {
   const places = placesIn(recording, startedAt, spans)
   const networks = places.flatMap(({ place }, i) => (place.provider === 'gps' ? [] : [i]))
   const heightOf = heightsIn(recording)
-  const events = (list: 'compass' | 'pressure'): HeardEvents => eventsIn(recording, startedAt, { spans, list })
+  const events = (list: FeltList): HeardEvents => eventsIn(recording, startedAt, { spans, list })
   return {
     t: places.map(({ t }) => t),
     lat: places.map(({ place }) => place.latitude),
@@ -38,6 +40,9 @@ export function fixesOfRecording(recording: Recording, startedAt: Date): Fixes {
       places: places.map(({ place }) => place),
       compass: events('compass'),
       pressure: events('pressure'),
+      stepDetector: events('stepDetector'),
+      stepCounter: events('stepCounter'),
+      begins: spans.map(({ since }) => tenths(since)),
       geomagneticField: recording.geomagneticField,
     },
   }
@@ -87,10 +92,11 @@ function seaIn(message: string): number | null {
 function eventsIn(
   recording: Recording,
   startedAt: Date,
-  { spans, list }: { spans: RecordingSpan[]; list: 'compass' | 'pressure' },
+  { spans, list }: { spans: RecordingSpan[]; list: FeltList },
 ): HeardEvents {
   const secondsOf = secondsIn(recording, startedAt)
-  const all = recording[list].map((event, i) => ({ event, t: secondsOf(list, i, event.timestamp) }))
+  const least = list === 'stepCounter' ? (spans[0]?.since ?? 0) : -Infinity
+  const all = recording[list].map((event, i) => ({ event, t: Math.max(least, secondsOf(list, i, event.timestamp)) }))
   const heard = all.filter(({ t }) => spans.some(({ since, until }) => t >= since && t <= until))
   return { t: heard.map(({ t }) => tenths(t)), events: heard.map(({ event }) => event) }
 }

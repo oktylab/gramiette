@@ -1,10 +1,13 @@
-import type { ActivityCharted } from '@/frontend/features/activity/schemas/activityCharts'
-import type { MapHeard } from '@/frontend/schemas/map/mapView'
-import { seenAt } from './activitySensorPlot'
+import type { RecorderHeard } from '@/frontend/services/recorder/RecorderWhereabouts'
+import { rawOf } from '@/shared/calculations/activity/line/fixes'
+import type { Fixes } from '@/shared/schemas/activity/activityTrack'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function activityHeardPlaces(charts: ActivityCharted[], second: number): MapHeard[] {
-  const places = charts.map((chart) => seenAt(chart, second).one?.place)
-  return places.filter((place) => place !== undefined).toReversed()
+export function activityHeardPlaces(fixes: Fixes): RecorderHeard[] {
+  const said = fixes.heard?.places.map(({ accuracy }) => accuracy) ?? fixes.acc
+  return rawOf(fixes).flatMap((place, i) => {
+    const acc = said[i]
+    return typeof acc === 'number' ? [{ ...place, acc, t: fixes.t[i] ?? 0 }] : []
+  })
 }

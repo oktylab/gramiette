@@ -9,7 +9,9 @@
 - **The pressure of the air:** it is smoothed, as air trembles more than a phone moves up in a second. No place waits for it: the first ones may come without.
 - **The time:** the clock of the satellites and that of the phone can be apart, so the age of a place counts and not its time.
 - **The heading:** the top of a flat phone and the back of an upright one, added, so that nothing jumps while it is lifted.
-- **The place:** the receiver runs before Start is tapped, so that the first places are good ones. Satellites, masts and wireless networks are listened to all the time, and every place is written and drawn; those of networks count for the way only when the satellites have been silent for 10 seconds.
+- **The steps:** one sensor says when each step was, the other how many there were since the phone was started. Android may tell them some seconds late, so the last ones before Pause or Finish can be missing. Where the permission is given in the middle of a recording, they are written from then on.
+- **What the page is told while a recording goes on:** all that was written, but for two: of the compass, which speaks a hundred times a second, the last turn of each second, and of the receiver only its GGA lines. `RecordingFile.read` picks them. The trials in a browser do not pass through it, so the tests of Java hold what it picks.
+- **The place:** the receiver runs before Start is tapped, so that the first places are good ones. Satellites, masts and wireless networks are listened to all the time, and every place is written and drawn, with the source that gave it; those of networks count for the way only when the satellites have been silent for 10 seconds, and until then the page is told that they are beside the place of the person (`isBeside`).
 - **The notice of a recording** counts the distance by itself and without the streets, the rough places too, and never goes back by more than a metre. Once the page wakes, its number takes that place, because it knows more.
 
 ## What Android demands
@@ -21,6 +23,7 @@
 | 7 has no `java.time` and 8 no Health Connect, while Capacitor looks at every method of a plugin when the app starts | what needs either stands in `HealthStore` and `HealthDay`, which are not touched before Android 9 |
 | Health Connect is an app up to 13 and a part of the phone from 14 | the manifest names it to be able to see it |
 | up to 10 it calls `onStatusChanged`, `onProviderEnabled` and `onProviderDisabled` of a listener of places | every listener has them, also when they are empty |
+| from 10 the step sensors say nothing, and no failure either, without the permission for physical activity | the map asks for it beside location, and a recording starts only with both |
 | 12 grants the first of the two permissions for exact alarms by itself, newer ones the second | the manifest asks for each up to or from that version |
 | 13 shows its own way home while nobody waits for Back | the page says whether Back has something to do, and lets go of it on the first page |
 | a service that waits too long with its notice is ended | the notice is shown before anything that takes time |

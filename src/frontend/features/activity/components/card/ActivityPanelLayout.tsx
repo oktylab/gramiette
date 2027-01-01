@@ -23,28 +23,29 @@ interface ActivityPanelLayoutProps {
   picture: (coveredPx: number) => ReactNode
   over?: ReactNode
   foot?: ReactNode
+  head?: (onUp: ((isUp: boolean) => void) | undefined) => ReactNode
   children: ReactNode
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function ActivityPanelLayout(props: ActivityPanelLayoutProps): ReactElement {
-  const { size, isUp = false, onUp, picture, over, foot, children } = props
+  const { size, isUp, onUp, picture, over, foot, head, children } = props
   const { t } = useApp()
   const isEdited = size === 'editing'
   const isWide = useUiWide() && !isEdited
-  const { page, panel, bottom, heights } = useActivityPanelSize(size)
-  const { stops, stop, goTo, tap, isMore } = useActivityPanelStops(heights, isUp, onUp)
+  const { page, panel, bottom, heights, ground } = useActivityPanelSize(size)
+  const { stops, stop, goTo, tap, isMore, onMore } = useActivityPanelStops(heights, isUp, onUp)
   const covered = isWide ? 0 : heights[stop]
   const [slot, setSlot] = useState<HTMLElement | null>(null)
-  useActivityPanelMotion({ page, panel, heights, stops, stop, onStop: goTo })
+  useActivityPanelMotion({ page, panel, heights, ground, stops, stop, onStop: goTo })
   const usual = foot ? 'foot' : 'free'
   const end = isEdited ? 'editing' : usual
 
   return (
     <div
       ref={page}
-      className="group/act relative h-dvh overflow-hidden [--beside:calc(14px+var(--spacing-safe-r))] wide:not-data-[size=editing]:[--beside:calc(var(--spacing-panel)+12px)]"
+      className="group/act relative h-dvh overflow-clip [--beside:calc(14px+var(--spacing-safe-r))] wide:not-data-[size=editing]:[--beside:calc(var(--spacing-panel)+12px)]"
       data-size={size}
       data-up={isUp || isWide ? '' : undefined}
       style={{ '--high': `${heights.up}px`, '--shown': `${covered}px` }}
@@ -56,7 +57,7 @@ export function ActivityPanelLayout(props: ActivityPanelLayoutProps): ReactEleme
       <section
         ref={panel}
         className={uiLooks(
-          'group/card peer/card absolute inset-x-0 bottom-0 z-2 flex h-(--high) touch-none flex-col bg-layer [--ground:var(--color-layer)] group-data-up/act:touch-auto data-[floor=under]:pointer-events-none data-[floor=under]:bg-transparent',
+          'group/card peer/card absolute inset-x-0 bottom-0 z-2 flex h-(--high) touch-none flex-col bg-layer [--ground:var(--color-layer)] group-data-up/act:touch-auto after:absolute after:inset-x-0 after:top-full after:h-dvh after:bg-layer data-[floor=under]:pointer-events-none data-[floor=under]:bg-transparent data-[floor=under]:after:hidden',
           ACTIVITY_PANEL_LOOKS[size].card,
         )}
         data-carries={isWide ? undefined : ''}
@@ -78,6 +79,7 @@ export function ActivityPanelLayout(props: ActivityPanelLayoutProps): ReactEleme
           )}
           data-panel-body=""
         >
+          {head?.(onMore)}
           {children}
         </div>
         <div

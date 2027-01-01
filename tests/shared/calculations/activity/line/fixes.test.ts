@@ -30,15 +30,22 @@ describe('a way that is gone again', () => {
     expect(fixesUntil(above, 1).ground).toEqual([10, 11])
     const event = { values: [1000], accuracy: 3, timestamp: 0 }
     const felt = { t: [0.5, 5.2, 7.5], events: [event, event, event] }
-    const { heard } = fixesUntil({ ...fixes, heard: { places: [], compass: felt, pressure: felt } }, 5.5)
-    expect([heard?.compass.t, heard?.pressure.events], 'and what the sensors said').toEqual([
+    const { heard } = fixesUntil(
+      {
+        ...fixes,
+        heard: { places: [], compass: felt, pressure: felt, stepDetector: felt, stepCounter: felt, begins: [0] },
+      },
+      5.5,
+    )
+    expect([heard?.compass.t, heard?.pressure.events, heard?.stepDetector.t], 'and what the sensors said').toEqual([
       [0.5, 5.2],
       [event, event],
+      [0.5, 5.2],
     ])
     expect(fixesUntil(fixes, -1).t, 'the first place from the beginning on').toEqual([0])
 
     expect(rawOf({ ...fixes, networks: [4] })).toEqual(
-      fixes.lat.map((north, i) => ({ lat: north, lon: 0, isOfNetworks: i === 4 })),
+      fixes.lat.map((north, i) => ({ lat: north, lon: 0, provider: i === 4 ? 'network' : 'gps' })),
     )
     expect(rawOf({ ...fixes, room: 1 }), 'without the room at both ends').toHaveLength(8)
     expect(rawOf({ ...fixes, line: 'air' }), 'only the line was kept').toEqual([])

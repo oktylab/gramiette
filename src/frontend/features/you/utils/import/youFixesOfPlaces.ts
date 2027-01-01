@@ -12,7 +12,6 @@ export interface YouFilePlace {
   speed?: number | undefined
   air?: number | undefined
   heading?: number | undefined
-  ground?: number | undefined
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -22,11 +21,10 @@ export function youFixesOfPlaces(pieces: YouFilePlace[][], start: number): Fixes
   const fixes: Fixes = { t: [], lat: [], lon: [], h: [], acc: [], air: [], speed: [], after: [] }
   if (!pieces.flat().every(({ acc }) => acc)) fixes.line = 'satellites'
   if (pieces.flat().some(({ heading }) => heading !== undefined)) fixes.heading = []
-  if (pieces.flat().some(({ ground }) => ground !== undefined)) fixes.ground = []
   let last = -1
   for (const piece of pieces) {
     let isFirst = true
-    for (const { at, lat, lon, h, acc = 0, speed, air, heading, ground } of piece) {
+    for (const { at, lat, lon, h, acc = 0, speed, air, heading } of piece) {
       const t = (at - start) / 1000
       if (t < 0 || t <= last || !isOnEarth(lat, lon)) continue
       if (isFirst && fixes.t.length) fixes.after.push(fixes.t.length)
@@ -40,7 +38,6 @@ export function youFixesOfPlaces(pieces: YouFilePlace[][], start: number): Fixes
       fixes.air.push(within(airHpa, air))
       fixes.speed.push(within(speedMps, speed))
       fixes.heading?.push(within(headingDegrees, heading))
-      fixes.ground?.push(within(heightM, ground))
     }
   }
   return fixes

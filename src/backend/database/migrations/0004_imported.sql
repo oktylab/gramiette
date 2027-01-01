@@ -1,0 +1,2 @@
+ALTER TABLE "activities" DROP CONSTRAINT "activities_from_app_ck";--> statement-breakpoint
+ALTER TABLE "activities" ADD CONSTRAINT "activities_from_app_ck" CHECK ("activities"."from_app" in ('gramiette', 'fitotrack', 'gpx'));

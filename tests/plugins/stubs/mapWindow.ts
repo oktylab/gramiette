@@ -99,10 +99,11 @@ export function stubMapCanvas(pen: StubbedPen, areas: unknown[] = []): void {
   }
   class Path {
     rounds = 0
+    isClosed = false
     moveTo = (): void => undefined
     lineTo = (): void => undefined
     quadraticCurveTo = (): void => undefined
-    closePath = (): void => undefined
+    closePath = (): void => void (this.isClosed = true)
     ellipse = (): void => void this.rounds++
     arc = (): void => undefined
   }

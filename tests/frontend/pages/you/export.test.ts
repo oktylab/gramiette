@@ -1,5 +1,8 @@
 import { describe, expect } from 'vitest'
 import { readings } from '@/shared/schemas/body/readings'
+import { activities } from '@/shared/schemas/activity/activities'
+import { fixesOf } from '../../../plugins/builders/fixes'
+import { finishWith, keepLines, stepLines } from '../../../plugins/builders/recording'
 import { gpxOf } from '../../../plugins/builders/gpx'
 import { newcomer } from '../../../plugins/builders/planned'
 import { it as base } from '../../../plugins/onPages'
@@ -83,6 +86,46 @@ describe('an export', () => {
     expect(given()).toContain('<time>2026-03-11T09:00:00.000Z</time>')
     await page.tap('Back')
     expect(page.sheet(), 'what was picked is there again').toContain('Export 1')
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('holds the whole activity in its GPX, which brings it back as it was', async ({ app, page, given }) => {
+    await newcomer(app)
+    const at = (minute: number): string => new Date(Date.UTC(2026, 11, 20, 8, minute)).toISOString()
+    const { item: begun } = await app.ask(activities.start, { body: { date: '2026-12-20', at: at(0) } })
+    const fixes = {
+      ...fixesOf(400, (t) => ({ north: 1.4 * t, h: 20 + t / 20, acc: 4, air: 1010, speed: 1.4 })),
+      after: [200],
+    }
+    await keepLines(app, begun.id, stepLines(1, 52_341, begun.startedAt))
+    await finishWith(app, { id: begun.id, at: at(8), startedAt: begun.startedAt }, fixes)
+    const params = { id: begun.id }
+    const { item: done } = await app.ask(activities.get, { params })
+    const { text: whole } = await app.file(activities.file, { params })
+    await page.open('/settings/data')
+    await page.tap('Export')
+    await page.tap('Activities')
+    await page.tap('Export 1')
+    await expect.poll(page.sheet, { timeout: 3000 }).toMatch(/\.gpx \d+ KB Share Save$/)
+    await page.tap('Close')
+    const file = new File([given()], 'walk.gpx')
+    await app.ask(activities.remove, { params })
+
+    await page.tap('Import')
+    await page.tap('GPX')
+    await page.give(file)
+    expect(page.sheet()).toBe('GPX Morning walk 20 Dec, 7 min 557 m Import 1')
+    await page.tap('Import 1')
+    const { item: brought } = await app.ask(activities.get, { params })
+    expect(brought, 'the same, with the logo of Gramiette').toEqual({ ...done, fromApp: 'gramiette' })
+    const again = await app.file(activities.file, { params })
+    expect(again.text.replace(/("fromApp": ?)"gramiette"/, '$1null')).toBe(whole)
+    expect(whole, 'the steps too, as the phone counted them').toMatch(/"stepDetector": .*"stepCounter": .*52341/s)
+    await page.tap('Import')
+    await page.tap('GPX')
+    await page.give(file)
+    expect(page.sheet(), 'the second time it is there').toContain('already here')
   })
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

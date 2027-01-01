@@ -46,15 +46,14 @@ export class ActivityJudge {
     if (this.breaks.has(step)) return this.over(from, to, steps)
     if (from === to) return [{ is: 'straight', from, to, steps, began: this.track.t[step - 1] ?? 0 }]
     const ends = { is: 'gone' as const, from, to, steps, places: steps.map((i) => this.stepAt(i)), ids: [from, to] }
-    const told = this.toldBetween(ends) ?? this.guessedBetween(ends)
+    const told = this.toldBetween(ends)
     if (told) return [told]
 
+    const stood = this.stoodBetween(from, to, step)
+    const guessed = stood?.isSure ? null : this.guessedBetween(ends)
+    if (guessed) return [guessed]
+    if (stood) return [{ ...ends, is: stood.is }]
     const vague = this.vagueIn(from, to)
-    const took = this.secondsTo(from, to)
-    const metres = metresBetween(this.stepAt(step - 1), this.stepAt(step))
-    const isStill = took > TRACK.standsAfter && metres < (TRACK.leastStep / TRACK.standsAfter) * took
-    if (isStill && !this.isWandering(from, vague, to))
-      return [{ ...ends, is: took >= PARTS.stopFrom ? 'stop' : 'gone' }]
     if (vague.length >= PARTS.vagueFrom) return [{ ...ends, is: 'unsure', ...this.through(from, vague, to, steps) }]
     return [{ ...ends, is: this.isLost(from, to) ? 'straight' : 'gone' }]
   }
@@ -73,7 +72,8 @@ export class ActivityJudge {
       return [{ is: 'break', from, to, ...this.trace(from, to, []), isSaid: true }]
     const vague = this.vagueIn(from - 1, to + 1)
     const steps = { steps: step === null ? null : ([step, step] satisfies [number, number]) }
-    if (vague.length >= PARTS.vagueFrom) {
+    const isOpen = step === null || this.isWandering(from - 1, vague, to + 1)
+    if (isOpen && vague.length >= PARTS.vagueFrom) {
       const ends = step === null || isBefore ? [null, step ?? 0] : [step, null]
       return [{ is: 'unsure', from, to, ...steps, ...this.through(from, vague, to, ends) }]
     }
@@ -108,6 +108,17 @@ export class ActivityJudge {
     const left = before.length ? first - 1 : from
     const back = later.length ? last : to
     return [...before, { is: 'break', from: left, to: back, ...ends }, ...later]
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private stoodBetween(from: number, to: number, step: number): { is: 'stop' | 'gone'; isSure: boolean } | null {
+    const took = this.secondsTo(from, to)
+    const metres = metresBetween(this.stepAt(step - 1), this.stepAt(step))
+    const isSlow = took > TRACK.standsAfter && metres < (TRACK.leastStep / TRACK.standsAfter) * took
+    if (!isSlow || this.isWandering(from, this.vagueIn(from, to), to)) return null
+    const isStop = took >= PARTS.stopFrom
+    return { is: isStop ? 'stop' : 'gone', isSure: isStop || (metres < TRACK.leastStep && !this.isGuessed(to)) }
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

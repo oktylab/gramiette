@@ -119,7 +119,7 @@ describe('a way that is being recorded', () => {
     expect.soft(page.text(), 'after twelve').toMatch(/No signal Distance 16\d m Time 1:59 /)
     walker.at.isAgain = true
     await walker.goes(1)
-    expect.soft(page.text(), 'the first place').toMatch(/On foot 5 km\/h .*Distance 16\d m Time 1:59 /)
+    expect.soft(page.text(), 'the first place').toMatch(/Standing still Distance 16\d m Time 1:59 /)
     await walker.goes(10)
     expect.soft(page.text(), 'ten seconds later').toMatch(/On foot 5 km\/h .*Distance 1[78]\d m Time 2:09 /)
 

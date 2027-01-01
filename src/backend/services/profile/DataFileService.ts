@@ -40,8 +40,8 @@ export class DataFileService extends Service {
   private async withRecordings(userId: string, pieces: string[]): Promise<Blob> {
     const packing = new Packing()
     for (const [i, piece] of pieces.entries()) {
-      if (i % 2) await this.recordings.packedInto(packing, userId, piece)
-      else packing.add(piece)
+      packing.add(i % 2 ? await this.recordings.inFile(userId, piece) : piece)
+      await packing.ready
     }
     return new Blob([await packing.whole()])
   }

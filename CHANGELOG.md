@@ -1,5 +1,43 @@
 # Changelog
 
+## 3.0.1
+
+- This goes over 3.0.0 as an update, and everything you have stays.
+- A GPX file you export now holds the whole activity. Every field of GPX the phone can fill is there, for other apps: the
+  line as you see it, with times, heights, the satellites of each place and how sure they were. Beside that the file holds
+  all the app keeps of the activity, every reading of the satellites, networks, compass and pressure included. Import takes
+  that and brings the activity back as it was, your corrections too. A file of another app comes in as before.
+- Such a file is larger: an hour can take 10 MB and more. Several activities are packed into one zip.
+- A recording keeps your steps: when each one was, and the count of the phone. They are in the GPX and come back with Import,
+  they have a chart, and no distance is worked out of them yet. Before the first recording the map asks for location and for
+  steps, which Android calls physical activity. Both are needed, except on a phone without a sensor for steps.
+- The sheet under the map goes down again when you delete the last activity of a list that was pulled up.
+- The sheet under the map moves with the log panel when you drag that, and what is in it stays visible.
+- Who stays in one place while the satellites get better has one stop, where the whole wait was marked as a guess before. A
+  recording says "Walking" once you have really left, not when the signal shakes.
+- The map looks the same before you start, while you record and afterwards: around you is one circle for GPS and one for the
+  network, each as large as the phone says it may be off. Purple is only on a stretch the app had to guess.
+- The technical view has a chart of your steps. Its number is what the counter of your phone says. In each bar the steps
+  the phone told one by one are strong, and those the counter added afterwards light. While you record, it shows a chart
+  for every sensor your phone has from the first second, grey until the sensor says something. Its charts no longer jump
+  while a recording grows, and the seconds since a sensor was last heard stand on the right.
+- Every page ends at the same height over the bar, and closer to it.
+- A point you drag while you edit a route stays where you let it go, and no longer jumps back for a moment. Done is the
+  button at the bottom of the card.
+- The sheet of Activity goes up as far as there is something in it, and no further.
+- When you open the technical view or edit a route, the sheet of Activity goes to its new height in one movement. It shrank
+  first and grew again before.
+- While an activity is played again, the grey line of what is still ahead begins at your dot and joins the finished line. It
+  began some metres behind the dot before.
+- While you record, your dot stays closer to where GPS says you are. Many phones feel less speed than you have, and the dot
+  fell behind by that much. An activity you already have keeps its line, unless you edit it.
+- When you delete an activity from the list under the map, the sheet no longer flickers.
+- One activity can be exported from its own page, under Edit route.
+- An activity that is imported from a file of Gramiette shows the logo of Gramiette, as those of other apps show theirs.
+- Logs are compressed on the phone, so 200 MB hold many times more of them. Every 5 MB become one compressed piece, and when
+  the room is full the oldest piece goes, no longer half of everything. On the timeline what is compressed is blue.
+- Exported logs are one compressed file, `.jsonl.gz`, in place of a text file.
+
 ## 3.0.0
 
 **What breaks**

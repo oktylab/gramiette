@@ -18,7 +18,7 @@ export const it = base
   .extend('open', ({ screen }) => async (Way: typeof MapWay, over: Partial<MapView> = {}, acc = 5) => {
     screen.place.acc = acc
     Object.assign(recorderWhereabouts, { known: null, leave: null, watching: 0 })
-    if (over.isLive) vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    if (over.isLive) vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
     if (over.isLive && !over.again) onTestFinished(recorderWhereabouts.watch())
     const box = document.body.appendChild(document.createElement('div'))
     let hand: MapHandState = 'off'

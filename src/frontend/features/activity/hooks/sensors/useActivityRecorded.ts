@@ -8,7 +8,7 @@ import { withAlong } from '@/shared/calculations/activity/line/fixes'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function useActivityRecorded({ id, fixes, headings }: ActivitySensorsOf): ActivityRecorded {
+export function useActivityRecorded({ id, fixes, headings, sensors }: ActivitySensorsOf): ActivityRecorded {
   const isSaved = !headings
   const { data: along } = useQuery({ ...mapAlongQueries.saved(id), enabled: isSaved && !fixes.line })
   const { data: saved } = useQuery({ ...activityQueries.headings(id), enabled: isSaved })
@@ -17,7 +17,8 @@ export function useActivityRecorded({ id, fixes, headings }: ActivitySensorsOf):
     return {
       fixes: along ? withAlong(fixes, along) : fixes,
       isGrowing: !isSaved,
+      sensors: sensors ?? [],
       headings: pointed?.t.length ? pointed : { t: fixes.t, degrees: fixes.heading ?? [] },
     }
-  }, [fixes, headings, along, saved, isSaved])
+  }, [fixes, headings, sensors, along, saved, isSaved])
 }

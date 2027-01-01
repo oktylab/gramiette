@@ -21,7 +21,7 @@ export function ActivitySavedView({ id }: ActivitySavedViewProps): ReactElement 
   const sensors = useActivitySensors()
   const [isUp, setIsUp] = useState(false)
 
-  const { isOpen, open, close } = editing
+  const { isOpen, open } = editing
   const canPull = !isOpen && !sensors.isOpen
   const size = sensors.isOpen ? 'going' : 'saved'
 
@@ -31,7 +31,7 @@ export function ActivitySavedView({ id }: ActivitySavedViewProps): ReactElement 
       isUp={isUp && canPull}
       onUp={canPull ? setIsUp : undefined}
       picture={(covered) => <ActivitySavedPicture {...{ covered, way, editing }} seen={sensors.seen} />}
-      over={isOpen ? <ActivityEditHead item={item} onDone={close} /> : <ActivityBackButton />}
+      over={isOpen ? <ActivityEditHead item={item} /> : <ActivityBackButton />}
     >
       {isOpen && way && <ActivityEditPanel way={way} editing={editing} />}
       {!isOpen && <ActivitySavedCard {...{ item, way, sensors }} onEdit={open} />}

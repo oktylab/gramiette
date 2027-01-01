@@ -3,6 +3,13 @@ import { clamp } from '@/shared/utils/numbers'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface YouSpanAmounts {
+  amounts: number[]
+  packed?: number[] | undefined
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const sumOfSpan = (amounts: number[], { from, to }: UiSpan): number =>
   amounts
     .slice(Math.floor(from), Math.ceil(to))
@@ -10,11 +17,21 @@ export const sumOfSpan = (amounts: number[], { from, to }: UiSpan): number =>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export function spanBars(amounts: number[], count: number): { share: number; at: number }[] {
+export function spanBars(
+  { amounts, packed = [] }: YouSpanAmounts,
+  count: number,
+): { share: number; at: number; isPacked: boolean }[] {
   const wide = amounts.length / count
-  const sums = Array.from({ length: count }, (_, i) => sumOfSpan(amounts, { from: i * wide, to: (i + 1) * wide }))
+  const sumsOf = (each: number[]): number[] =>
+    Array.from({ length: count }, (_, i) => sumOfSpan(each, { from: i * wide, to: (i + 1) * wide }))
+  const sums = sumsOf(amounts)
+  const open = sumsOf(amounts.map((amount, i) => amount - (packed[i] ?? 0)))
   const most = Math.max(1, ...sums)
-  return sums.map((sum, i) => ({ share: sum / most, at: (i + 0.5) * wide }))
+  return sums.map((sum, i) => ({
+    share: sum / most,
+    at: (i + 0.5) * wide,
+    isPacked: sum > 0 && Math.round(open[i] ?? 0) === 0,
+  }))
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

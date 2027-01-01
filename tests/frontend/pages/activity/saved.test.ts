@@ -54,4 +54,19 @@ describe('a way afterwards', () => {
     await page.tap('Undo')
     expect(page.text()).toMatch(/This week 1 activity .*Morning ride Today 2\.52 km/)
   })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('is exported alone from its page, without a list to pick it from', async ({ page, went, at, withMap }) => {
+    await went(at(1.4), '2026-12-27')
+    await page.open(`/activity?id=${await went(at(1.4))}`)
+    await withMap()
+    await page.tap('Export')
+    await expect
+      .poll(page.sheet, { timeout: 3000 })
+      .toMatch(/^Export gramiette-2026-12-28-0900-[\da-f]{4}\.gpx \d+ KB Save$/)
+    await page.tap('Close')
+    expect(page.sheet()).toBe('')
+    expect(page.text()).toContain('Morning walk')
+  })
 })

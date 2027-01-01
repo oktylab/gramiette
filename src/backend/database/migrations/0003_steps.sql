@@ -1,0 +1,2 @@
+ALTER TABLE "recordings" DROP CONSTRAINT "recordings_source_ck";--> statement-breakpoint
+ALTER TABLE "recordings" ADD CONSTRAINT "recordings_source_ck" CHECK ("recordings"."source" in ('clock', 'sensors', 'geomagneticField', 'gps', 'network', 'compass', 'pressure', 'stepDetector', 'stepCounter', 'nmea'));

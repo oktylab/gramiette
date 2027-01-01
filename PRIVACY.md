@@ -23,7 +23,11 @@ who could look at it, the makers of the app included.
   places on the phone like the others; to find them, Android's own location service may ask its maker. Pause and
   Finish stop the recording, and leaving the map stops the dot. The compass turns the arrow. A recorded route keeps
   every reading of the satellites, the networks, the compass and the pressure of the air, as Android gives it. The route is
-  part of your exports. Refuse the permission, and Gramiette counts the time alone.
+  part of your exports. Take the permission away while a route is recorded, and Gramiette counts the time alone.
+- **Your steps** are read only while a route is being recorded, from the phone's own step sensors: when each step was, and
+  the phone's count of steps since it was started. Android asks you for this as physical activity, and a recording starts only once
+  it and location are allowed, unless the phone has no such sensor. The steps are kept with the route, are in the logs, and are
+  part of your exports.
 - **A photo** you take or choose for a food or an entry stays in the app, made small, and without the place and time
   the camera wrote into it. It is part of your exports.
 - **Health Connect** stays on your phone, and has two switches, both off. One writes what a day adds up to and the
@@ -35,6 +39,7 @@ who could look at it, the makers of the app included.
   stay on the phone, the oldest go when 200 MB are full, you can delete any stretch of time under You, Data, Logs, and Erase
   everything deletes them all. They leave the phone only when you export them there and share or save the file. That file is not encrypted.
 - **Exports** go nowhere by themselves: the app is left out of Android's cloud backup. An export is a file you make and
-  put where you want. It is not encrypted, so whoever has the file can read it.
+  put where you want. It is not encrypted, so whoever has the file can read it. The GPX file of an activity holds
+  all the phone recorded on it, and the times you made and last changed it, but not your name.
 - **Deleting:** You, Data, Erase everything, deletes all of it, the downloaded maps included. Each map can also be deleted alone, under Maps. Files you exported before stay. Uninstalling the app
   deletes what is on the phone.

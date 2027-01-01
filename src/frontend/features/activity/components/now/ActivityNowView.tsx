@@ -6,6 +6,7 @@ import { ActivityLiveLazy } from './ActivityLiveLazy'
 import { ActivityReadyPanel } from './ActivityReadyPanel'
 import { activityQueries } from '@/frontend/queries/activityQueries'
 import { bodyQueries } from '@/frontend/queries/bodyQueries'
+import { activitySteps } from '@/frontend/features/activity/services/ActivitySteps'
 import { recorderWhereabouts } from '@/frontend/services/recorder/RecorderWhereabouts'
 import { bodyWeightsAsked } from '@/frontend/utils/body/bodyWeightsAsked'
 
@@ -25,6 +26,7 @@ export function ActivityNowView(_props: ActivityNowViewProps): ReactElement {
     ],
   })
   useEffect(() => recorderWhereabouts.watch(), [])
+  useEffect(() => activitySteps.watch(), [])
   const { item } = going.data
   const loaded = useDeferredValue(item?.id)
   if (!item || item.id !== loaded) return <ActivityReadyPanel list={past.data.items} />

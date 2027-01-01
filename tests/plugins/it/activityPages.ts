@@ -33,7 +33,8 @@ export const it = base
     await newcomer(app)
     return app
   })
-  .extend('page', ({ page }) => {
+  .extend('pen', () => stubbedPen())
+  .extend('page', ({ page, pen }) => {
     network({
       '/planet': { body: { tiles: ['https://tiles/ways/{z}/{x}/{y}'] } },
       '/ways/10/': () => new Response(placeTile('Paris')),
@@ -50,7 +51,12 @@ export const it = base
           return this.isConnected ? long : 0
         },
       })
-    stubMapCanvas(stubbedPen())
+    stubElement(HTMLElement, 'offsetHeight', {
+      get(this: HTMLElement) {
+        return this.matches('[data-seen], [data-panel-body] > *') ? 62 * this.querySelectorAll('a, button').length : 0
+      },
+    })
+    stubMapCanvas(pen)
     const forget = (): void => {
       Object.assign(recorder, { source: null, recorded: recorder.atStart() })
       Object.assign(recorderWhereabouts, { known: null, leave: null })

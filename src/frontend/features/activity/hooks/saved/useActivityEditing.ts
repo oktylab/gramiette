@@ -68,7 +68,7 @@ export function useActivityEditing(
           const next = tileAt(tiles, { from: id, to: id + 1 })
           if (next && next !== tile) choose(next)
         },
-        shaped: (shaped) => tile && change({ ...shape(shaped), before: tile, ends: tile }),
+        shaped: (shaped) => !!tile && change({ ...shape(shaped), before: tile, ends: tile }),
       },
     },
     open,

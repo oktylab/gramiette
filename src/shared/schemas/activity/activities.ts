@@ -103,6 +103,7 @@ export const ActivityFileInput = z.object({
   kind: Kind.nullable(),
   fromApp: FromApp,
   fixes: Fixes,
+  own: z.record(z.string(), z.unknown()).default({}),
 })
 
 export type ActivityFileInput = z.infer<typeof ActivityFileInput>
@@ -156,6 +157,13 @@ export const activities = {
     path: '/api/v1/activities/[id]',
     params: ActivityId,
     answer: z.object({ item: Activity }),
+    errors: ['not_found'],
+  }),
+  file: endpoint({
+    method: 'GET',
+    path: '/api/v1/activities/[id]/file',
+    params: ActivityId,
+    answer: 'file',
     errors: ['not_found'],
   }),
   start: endpoint({

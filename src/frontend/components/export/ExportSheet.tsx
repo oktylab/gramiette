@@ -1,0 +1,28 @@
+import type { ReactElement, ReactNode } from 'react'
+import { UiSheet } from '@/frontend/components/ui'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface ExportSheetProps {
+  title: string
+  isLow?: boolean
+  onBack?: (() => void) | undefined
+  onClose: () => void
+  children: ReactNode
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function ExportSheet({ title, isLow = false, onBack, onClose, children }: ExportSheetProps): ReactElement {
+  return (
+    <UiSheet isOpen size={isLow ? 'plain' : 'full'} title={title} onBack={onBack} onClose={onClose}>
+      <div
+        className={
+          isLow ? 'bg-inherit' : 'flex min-h-[calc(100%-81px)] flex-col gap-16 bg-inherit *:data-sheet-foot:mt-auto'
+        }
+      >
+        {children}
+      </div>
+    </UiSheet>
+  )
+}

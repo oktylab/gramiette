@@ -10,8 +10,9 @@ import { wayLook } from '@/frontend/services/map/line/mapStrokes'
 import { MapHandles } from '@/frontend/services/map/line/MapHandles'
 import { mapPick } from '@/frontend/utils/map/mapPick'
 import { reducedMotion } from '@/frontend/services/look/lookReducedMotion'
+import { activityFreshPlaces } from '@/frontend/utils/activity/activityFreshPlaces'
 import { tunedInk } from '@/frontend/utils/map/mapInk'
-import { drawHere, drawLoose } from './mapDrawHere'
+import { mapDrawHere } from './mapDrawHere'
 import { mapDrawHeard } from './mapDrawHeard'
 import type { MapMarkBox } from './mapDrawMarks'
 import { MapGlide, type MapShownDot } from './MapGlide'
@@ -36,6 +37,7 @@ export class MapWayDrawing {
   private readonly page: MapDrawnOn
   private glide = new MapGlide()
   private frame = 0
+  private quiet: ReturnType<typeof setTimeout> | undefined
   private boxes: MapMarkBox[] = []
   private readonly handles = new MapHandles()
 
@@ -56,9 +58,9 @@ export class MapWayDrawing {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   show(drawn: MapDrawn): void {
     if (drawn.again?.leaps !== this.drawn.again?.leaps) this.glide = new MapGlide()
+    if (drawn.parts !== this.drawn.parts || !this.handles.isOn(drawn.bendable)) this.handles.drop()
     this.drawn = drawn
-    this.handles.drop()
-    this.way.bend(null)
+    this.way.bend(this.handles.bent)
     this.way.show(drawn)
     this.free.show(drawn.marks)
     this.notice()
@@ -67,11 +69,7 @@ export class MapWayDrawing {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   notice(): void {
-    if (this.drawn.isLive) {
-      const now = dotOn(this.drawn)
-      this.glide.to(now, this.drawn.unsure?.tail ?? [])
-      this.way.noteHere(now)
-    }
+    if (this.drawn.isLive) this.glide.to(dotOn(this.drawn), this.drawn.unsure?.tail ?? [])
     this.next()
   }
 
@@ -79,6 +77,7 @@ export class MapWayDrawing {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   remove(): void {
     cancelAnimationFrame(this.frame)
+    clearTimeout(this.quiet)
     this.frame = -1
   }
 
@@ -110,7 +109,7 @@ export class MapWayDrawing {
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   letGo(): MapShaped | null {
     const pulled = this.handles.letGo()
-    this.way.bend(null)
+    this.way.bend(this.handles.bent)
     this.next()
     return pulled
   }
@@ -139,13 +138,13 @@ export class MapWayDrawing {
   private draw(): void {
     const pen = freshSheet(this.map, this.sheet)
     if (!pen) return
-    const { theme, isLive, is3d, fine, unsure } = this.drawn
+    const { theme, isLive, is3d, fine, unsure, again } = this.drawn
     const ink = tunedInk(theme, fine)
     if (is3d && fine.haze) drawHaze(pen, this.map, ink.ground, fine.haze / 100)
     pen.lineCap = 'round'
     pen.lineJoin = 'round'
     const shown = this.glide.now()
-    this.boxes = this.way.draw(pen, isLive && unsure ? shown.end : [])
+    this.boxes = this.way.draw(pen, { place: shown.place, end: isLive && unsure ? shown.end : [] })
     this.drawPoints(pen, ink)
     if (!isLive) return
     const here = {
@@ -157,10 +156,12 @@ export class MapWayDrawing {
       unsure,
       isBefore: beforeTheEye(this.map),
     }
-    if (shown.place) mapDrawHeard(pen, this.drawn.heard, { map: this.map, ink, from: shown.place })
-    drawLoose(pen, here)
-    const isBlinking = drawHere(pen, here)
+    const heard = again ? here.now.heard : activityFreshPlaces(here.now.heard, Date.now() / 1000)
+    if (shown.place) mapDrawHeard(pen, heard, { map: this.map, ink, from: shown.place })
+    const isBlinking = mapDrawHere(pen, here)
     if (here.shown.isGliding || (isBlinking && !reducedMotion())) this.next()
+    clearTimeout(this.quiet)
+    if (heard.length && !again) this.quiet = setTimeout(() => this.next(), 1000)
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

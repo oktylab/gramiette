@@ -9,7 +9,6 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.BufferedOutputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.Callable;
 
@@ -54,7 +53,10 @@ public class LogPlugin extends Plugin {
     public void pieces(PluginCall call) {
         answer(call, () -> {
             JSArray pieces = new JSArray();
-            for (Map.Entry<Long, Long> piece : AppLog.files().pieces(call.getInt("every", 600_000)).entrySet()) pieces.put(new JSObject().put("at", piece.getKey()).put("bytes", piece.getValue()));
+            for (Map.Entry<Long, LogPiece> entry : AppLog.files().pieces(call.getInt("every", 600_000)).entrySet()) {
+                LogPiece piece = entry.getValue();
+                pieces.put(new JSObject().put("at", entry.getKey()).put("bytes", piece.bytes).put("written", piece.written).put("packed", piece.packed));
+            }
             return new JSObject().put("pieces", pieces);
         });
     }
@@ -67,8 +69,8 @@ public class LogPlugin extends Plugin {
             Draft draft = new Draft(getContext(), "export.part");
             String phone = LogLine.of(System.currentTimeMillis(), "app", "phone", AppFacts.of(getContext()));
             try (OutputStream out = new BufferedOutputStream(new FileOutputStream(draft.file))) {
-                out.write((call.getString("head", "{}") + "\n" + phone + "\n").getBytes(StandardCharsets.UTF_8));
-                AppLog.files().copy(call.getLong("from", 0L), call.getLong("to", 0L), out);
+                String head = call.getString("head", "{}") + "\n" + phone + "\n";
+                AppLog.files().copy(head, call.getLong("from", 0L), call.getLong("to", 0L), out);
             }
             return new JSObject().put("bytes", FilesPlugin.keepOnly(getContext(), draft, call.getString("name", "")).length());
         });
