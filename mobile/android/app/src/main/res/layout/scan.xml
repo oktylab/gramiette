@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The barcode scanner and the camera for photos (ScanActivity): the picture, and under it a panel with everything there
-     is to press, within reach of a thumb. The page names the buttons below. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -18,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <io.github.oktylab.portion.ScanFrame
+        <io.github.oktylab.gramiette.ScanFrame
             android:id="@+id/scan_frame"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -40,7 +38,6 @@
         </FrameLayout>
     </FrameLayout>
 
-    <!-- over the end of the picture, so that its round corners have the picture behind them -->
     <FrameLayout
         android:id="@+id/scan_panel"
         android:layout_width="match_parent"
@@ -67,7 +64,6 @@
                 android:layout_marginHorizontal="10dp"
                 android:layout_weight="1">
 
-                <!-- looks like the field that it leads to -->
                 <Button
                     android:id="@+id/scan_type"
                     style="@style/Widget.AppCompat.Button.Borderless"
@@ -83,7 +79,6 @@
                     android:textSize="17sp"
                     android:visibility="gone" />
 
-                <!-- in its place when a photo is taken -->
                 <ImageButton
                     android:id="@+id/scan_shutter"
                     android:layout_width="72dp"

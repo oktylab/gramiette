@@ -1,0 +1,464 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji fireworks">
+<style>
+.fireworks { --loop: 2.067s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.667; }
+.fireworks-shade { stop-color: var(--emoji-blue-122) }
+.fireworks-shade-2 { stop-color: var(--emoji-blue-76) }
+.fireworks-shade-3 { stop-color: var(--emoji-purple-56) }
+.fireworks-bg { fill: url(#fireworks-light) }
+.fireworks-shade-4 { stop-color: var(--emoji-red-31) }
+.fireworks-shade-5 { stop-color: var(--emoji-pink-37) }
+.fireworks-shade-6 { stop-color: var(--emoji-pink-10) }
+.fireworks-shade-7 { stop-color: var(--emoji-orange-61) }
+.fireworks-shade-8 { stop-color: var(--emoji-yellow) }
+.fireworks-spark { fill: url(#fireworks-light-2); animation: fireworks-spark-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-shade-9 { stop-color: var(--emoji-pink-38) }
+.fireworks-shade-10 { stop-color: var(--emoji-pink-39) }
+.fireworks-shade-11 { stop-color: var(--emoji-purple-57) }
+.fireworks-spark-2 { fill: url(#fireworks-light-3); animation: fireworks-spark-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-spark-fade-2 { animation: fireworks-spark-fade var(--time) cubic-bezier(.33,0,.83,.83) }
+.fireworks-spark-3 { fill: var(--emoji-grey); animation: fireworks-spark-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-spark-fade-4 { animation: fireworks-spark-fade-3 var(--time) cubic-bezier(.17,.17,.67,1) }
+.fireworks-spark-4 { animation: fireworks-spark-translate var(--time) linear }
+.fireworks-spark-shown-2 { animation: fireworks-spark-shown var(--time) steps(1, end) }
+.fireworks-burst-out { fill: url(#fireworks-light-4) }
+.fireworks-burst-out-2 { translate: 0px -20px; animation: fireworks-burst-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-burst-out-shown-2 { animation: fireworks-burst-out-shown var(--time) steps(1, end) }
+.fireworks-burst-in { fill: url(#fireworks-light-5) }
+.fireworks-burst-in-2 { translate: 0px -20px; animation: fireworks-burst-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-burst-star { fill: var(--emoji-grey) }
+.fireworks-burst-star-2 { translate: 0px -20px; animation: fireworks-burst-star-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-star { translate: 5.5px -29.2px; animation: fireworks-star-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-star-shown-2 { animation: fireworks-star-shown var(--time) steps(1, end) }
+.fireworks-star-2 { translate: 5.5px -29.2px; animation: fireworks-star-scale-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-star-mask { fill: #000000 }
+.fireworks-star-mask-2 { translate: 5.5px -29.2px; animation: fireworks-star-mask-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-star-shown-4 { animation: fireworks-star-shown-3 var(--time) steps(1, end) }
+.fireworks-star-stroke { fill: none; stroke: var(--emoji-grey); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2.7 51.3 0.9 28.2; stroke-dashoffset: 74.5; animation: fireworks-star-stroke-dash var(--time) linear, fireworks-star-stroke-dash-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.fireworks-star-stroke-fade-2 { animation: fireworks-star-stroke-fade var(--time) cubic-bezier(.33,0,.83,.83) }
+.fireworks-star-stroke-2 { translate: 5.5px -29.2px; animation: fireworks-star-stroke-scale var(--time) linear }
+.fireworks-star-stroke-shown-2 { animation: fireworks-star-stroke-shown var(--time) steps(1, end) }
+.fireworks-fire-out-light { translate: 472px 432px; animation: fireworks-fire-out-light-size var(--time) linear, fireworks-fire-out-light-turn var(--time) linear }
+.fireworks-ground { fill: url(#fireworks-light-6) }
+.fireworks-fire-out { fill: #ffffff; animation: fireworks-fire-out-shape var(--time) linear }
+.fireworks-fire-out-fade-2 { animation: fireworks-fire-out-fade var(--time) linear }
+.fireworks-fire-out-2 { animation: fireworks-fire-out-translate var(--time) cubic-bezier(.17,.17,.67,1), fireworks-fire-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-fire-out-shown-2 { animation: fireworks-fire-out-shown var(--time) steps(1, end) }
+.fireworks-dots-out { fill: var(--emoji-yellow-89); animation: fireworks-dots-out-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-2 { translate: 631.3px 814.6px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-3 { fill: var(--emoji-yellow-84); animation: fireworks-dots-out-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-4 { translate: 142px 141.6px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-5 { fill: var(--emoji-yellow-89); animation: fireworks-dots-out-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-6 { translate: 176.9px 854.5px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-7 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-8 { translate: 716.5px 23.1px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-9 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-10 { translate: 808.6px 91.5px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-11 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-12 { translate: 876.2px 309.2px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-13 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-7 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-14 { translate: 857.9px 495.4px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-15 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-8 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-16 { translate: 863.6px 624px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-17 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-9 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-18 { translate: 739.9px 850.3px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-19 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-10 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-20 { translate: 540px 854px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-21 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-11 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-22 { translate: 314.9px 846.9px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-23 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-12 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-24 { translate: 116.7px 692.3px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-25 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-13 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-26 { translate: 38.4px 725.7px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-27 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-14 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-28 { translate: 36px 442.9px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-29 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-15 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-30 { translate: 24.9px 235.8px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-31 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-16 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-32 { translate: 141.7px 46.3px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-33 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-17 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-34 { translate: 337.2px 46.1px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-35 { fill: var(--emoji-grey); animation: fireworks-dots-out-shape-18 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-36 { translate: 508px 24px; animation: fireworks-dots-out-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-out-37 { animation: fireworks-dots-out-translate var(--time) cubic-bezier(.17,.17,.67,1), fireworks-dots-out-scale-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-fire-in { fill: url(#fireworks-light-7); animation: fireworks-fire-in-shape var(--time) linear }
+.fireworks-fire-in-fade-2 { animation: fireworks-fire-in-fade var(--time) cubic-bezier(.33,0,.83,.83) }
+.fireworks-fire-in-2 { animation: fireworks-fire-in-translate var(--time) cubic-bezier(.17,.17,.83,.83), fireworks-fire-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-fire-in-shown-2 { animation: fireworks-fire-in-shown var(--time) steps(1, end) }
+.fireworks-dots-in { fill: var(--emoji-grey); animation: fireworks-dots-in-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-2 { translate: 378px 23.5px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-3 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-4 { translate: 470.7px 150.8px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-5 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-6 { translate: 177.6px 17.6px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-7 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-8 { translate: 48.6px 124.2px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-9 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-10 { translate: 18.1px 229.1px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-11 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-12 { translate: 66.3px 306.9px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-13 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-7 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-14 { translate: 122.2px 379.1px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-15 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-8 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-16 { translate: 217.1px 405.2px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-17 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-9 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-18 { translate: 318.1px 439.3px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-19 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-10 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-20 { translate: 425.2px 313.1px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-21 { fill: var(--emoji-grey); animation: fireworks-dots-in-shape-11 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-22 { translate: 497.3px 277.1px; animation: fireworks-dots-in-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fireworks-dots-in-23 { animation: fireworks-dots-in-translate var(--time) cubic-bezier(.17,.17,.67,1), fireworks-dots-in-scale-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+@keyframes fireworks-spark-shape {
+0%,7.26%{d:path("M8 58c14 0 18 9 18 17 0 8-4 19-17 19-13 0-18-10-18-18-1-9 6-18 17-18Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+14.52%{d:path("M6-59c12 2 18 16 5 47-12 31 9 63 1 68-8 5-32-33-34-66-2-28 12-51 28-49Z")}
+16.94%{d:path("M-1-60c17 4 15 27 11 59-5 32 3 67-8 69-10 2-27-37-26-70 1-33 6-62 23-58Z")}
+20.97%{d:path("M25-62c26 9 11 37-7 80-19 43-10 74-25 70-12-4-15-36-10-77 5-41 22-81 42-73Z")}
+25%{d:path("M31-91c25-1 25 59 12 102-16 52-37 95-48 91-12-4 7-39 13-96 6-56-1-97 23-97Z")}
+29.03%{d:path("M10-121c23-10 41 23 38 112-3 98-33 138-41 136-12-3 10-45 6-136-4-78-30-100-3-112Z")}
+31.45%{d:path("M6-80c21-10 47 14 49 76 1 67-14 102-26 103-14 1-9-33-15-96-6-54-31-72-8-83Z")}
+34.68%{d:path("M12-51c18-9 34 5 42 31 8 26 2 53-14 58-17 5-24-17-34-42-9-24-12-39 6-47Z");animation-timing-function:linear}
+36.29%{d:path("M13-44c18-9 32 4 38 22 6 18 4 40-13 46-18 7-27-9-35-27-7-18-7-33 10-41Z");animation-timing-function:linear}
+37.1%{d:path("M13-42c19-9 32 4 37 19 6 15 5 36-13 43-17 7-28-7-35-22-7-16-5-32 11-40Z");animation-timing-function:linear}
+39.52%,100%{d:path("M14-39c18-8 30 3 35 16 5 11 5 30-13 37-17 8-29-4-35-16-6-13-3-30 13-37Z")}
+}
+@keyframes fireworks-spark-fade {
+15.32%,0%,7.26%{opacity:1}
+26.61%,100%{opacity:0}
+}
+@keyframes fireworks-spark-fade-3 {
+29.03%,0%,7.26%{opacity:0}
+39.52%,100%{opacity:1}
+}
+@keyframes fireworks-spark-translate {
+14.52%,0%,7.26%{translate:-26.3px 362.4px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+29.03%{translate:-26.3px 92.4px}
+29.84%{translate:-26.3px 85.6px}
+30.65%{translate:-26.3px 76.7px}
+32.26%{translate:-26.3px 57.4px}
+33.06%{translate:-26.3px 48.3px}
+33.87%{translate:-26.3px 39.8px}
+34.68%{translate:-26.3px 32px}
+35.48%{translate:-26.3px 25px}
+36.29%{translate:-26.3px 18.8px}
+37.1%{translate:-26.3px 13.4px}
+37.9%{translate:-26.3px 8.7px}
+38.71%{translate:-26.3px 4.6px}
+39.52%,100%{translate:-26.3px 1.2px}
+}
+@keyframes fireworks-spark-shown {
+0%,39.52%,100%{opacity:0}
+7.26%{opacity:1}
+}
+@keyframes fireworks-burst-out-scale {
+0%,45.16%{scale:0.7 0.7}
+54.03%,100%{scale:2.2 2.2}
+}
+@keyframes fireworks-burst-out-shown {
+0%,54.03%,100%{opacity:0}
+45.16%{opacity:1}
+}
+@keyframes fireworks-burst-in-scale {
+0%,45.16%{scale:0.7 0.7}
+54.03%,100%{scale:1.4 1.4}
+}
+@keyframes fireworks-burst-star-scale {
+0%,45.16%{scale:0.8 0.8}
+54.03%,100%{scale:0.7 0.7}
+}
+@keyframes fireworks-star-scale {
+0%,58.06%{scale:0.4 0.4}
+68.55%,100%{scale:1 1}
+}
+@keyframes fireworks-star-shown {
+0%,68.55%,100%{opacity:0}
+58.06%{opacity:1}
+}
+@keyframes fireworks-star-scale-2 {
+0%,68.55%{scale:1 1}
+79.84%,100%{scale:1.34 1.34}
+}
+@keyframes fireworks-star-mask-scale {
+0%,68.55%{scale:0.28 0.28}
+79.84%,100%{scale:1.145 1.145}
+}
+@keyframes fireworks-star-shown-3 {
+0%,79.84%,100%{opacity:0}
+68.55%{opacity:1}
+}
+@keyframes fireworks-star-stroke-dash {
+0%,79.84%{stroke-dasharray:30 15 10 10}
+80.65%{stroke-dasharray:27.9 17.8 9.3 11.4}
+81.45%{stroke-dasharray:23.6 23.6 7.9 14.3}
+82.26%{stroke-dasharray:18.4 30.4 6.1 17.7}
+83.06%{stroke-dasharray:14.6 35.5 4.9 20.3}
+83.87%{stroke-dasharray:11.8 39.2 3.9 22.1}
+84.68%{stroke-dasharray:9.7 42 3.2 23.5}
+86.29%{stroke-dasharray:6.7 46.1 2.2 25.6}
+88.71%{stroke-dasharray:3.7 50 1.2 27.5}
+91.94%{stroke-dasharray:1.5 53 0.5 29}
+95.97%{stroke-dasharray:0.3 54.7 0.1 29.8}
+100%{stroke-dasharray:0 55 0 30}
+}
+@keyframes fireworks-star-stroke-dash-2 {
+0%,79.84%{stroke-dashoffset:20}
+99.19%,100%{stroke-dashoffset:80}
+}
+@keyframes fireworks-star-stroke-fade {
+0%,79.84%{opacity:1}
+99.19%,100%{opacity:0}
+}
+@keyframes fireworks-star-stroke-scale {
+0%,79.84%{scale:1.3 1.3}
+81.45%{scale:1.32 1.32}
+87.9%{scale:1.407 1.407}
+90.32%{scale:1.437 1.437}
+91.94%{scale:1.455 1.455}
+94.35%{scale:1.477 1.477}
+95.97%{scale:1.489 1.489}
+97.58%{scale:1.497 1.497}
+99.19%,100%{scale:1.5 1.5}
+}
+@keyframes fireworks-star-stroke-shown {
+0%{opacity:0}
+79.84%,100%{opacity:1}
+}
+@keyframes fireworks-fire-out-light-size {
+60.48%,0%,55.65%{scale:0.203 0.203}
+61.29%{scale:0.289 0.289}
+62.9%{scale:0.466 0.466}
+66.94%{scale:0.92 0.92}
+68.55%{scale:0.958 0.958}
+75%{scale:1.127 1.127}
+78.23%{scale:1.204 1.204}
+81.45%{scale:1.269 1.269}
+83.06%{scale:1.296 1.296}
+84.68%,100%{scale:1.317 1.317}
+}
+@keyframes fireworks-fire-out-light-turn {
+60.48%,0%,55.65%{rotate:-20.12deg}
+61.29%{rotate:-12.24deg}
+62.1%{rotate:-8deg}
+62.9%{rotate:-5.37deg}
+63.71%{rotate:-3.59deg}
+64.52%{rotate:-2.31deg}
+66.94%{rotate:0.01deg}
+84.68%,100%{rotate:-0.03deg}
+}
+@keyframes fireworks-fire-out-shape {
+60.48%,0%,55.65%{d:path("M563 355c6 3 10-3 15-7 5-5 8-7 14-11 6-4 14-12 7-20-5-7-14 2-21 8-6 6-8 10-11 14-2 5-8 14-4 16ZM560 307c5 4 14-7 18-11 4-4 5-5 13-14s14-17 4-23c-11-6-15 2-22 12-7 10-9 16-11 19-2 4-7 14-2 17ZM539 259c5 3 13-8 18-15 5-6 9-15 1-19-8-4-13 3-16 9-4 6-5 9-5 15-1 6-1 9 2 10ZM487 264c5 1 13-16 16-25s3-19-6-20-12 5-14 17c-1 12-1 27 4 28ZM452 250c-6 1-8 7-7 15 1 9 3 19 8 20s9-15 9-20c1-6-2-17-10-15ZM388 226c-5 4-7 7-6 11 2 6 3 9 6 12 3 6 8 12 10 15 4 4 9 10 12 7s2-11 0-17-2-10-7-19c-4-7-10-12-15-9ZM405 313c-3 5-10 3-22-7-8-6-10-14-6-19 4-6 13-6 19 2 7 9 12 20 9 24ZM344 334c-3 5-6 4-12 3-7-1-15-2-22-5s-13-7-11-15c1-9 10-11 19-8 9 3 12 6 18 11 7 5 10 9 8 14ZM377 368c-1 7-16 8-24 6-8-1-19-1-18-10 1-9 10-9 18-8s25 5 24 12ZM306 399c0 6 3 10 10 11 6 2 14 1 19 1 8 0 15-4 15-8-1-5-11-13-27-13-13-1-17 3-17 9ZM337 457c4 6-3 13-15 22-13 8-26 16-31 3-6-13 7-20 18-25 10-4 24-5 28 0ZM372 475c-6-7-20-1-27 4-8 5-7 9-5 13 2 5 7 9 16 3 10-6 21-12 16-20ZM393 507c-4-6-19 4-22 6-2 3-11 10-15 17-3 7-3 11 4 17 7 7 14 1 18-4 5-7 8-12 12-19 3-7 7-11 3-17ZM443 507c-10-1-21 14-27 28-6 13-16 37 1 41 18 5 18-15 23-29 5-14 13-39 3-40ZM465 507c-6-2-11 10-14 22-4 14-5 25 6 27 11 2 11-12 12-25 1-18 0-24-4-24ZM530 527c-6 3-8 10-7 24 2 14 1 26 19 21 18-5 10-23 5-32-4-6-10-16-17-13ZM548 490c-3 5-2 9-1 14s3 11 5 16c1 5 3 6 6 12 5 9 9 12 20 8 7-2 11-9 7-20-4-11-7-14-11-18-4-3-9-7-13-10-2-2-10-7-13-2ZM598 493c-3 5 1 10 3 13 2 5 5 9 7 14 4 8 8 15 11 19 4 6 10 9 21 4 9-4 10-11 5-20-5-10-9-12-16-19-5-6-13-10-17-12-4-2-11-4-14 1ZM593 467c-2 1 1 6 4 7s8 6 10 7c3 2 7 2 10-2s1-6-2-8c-3-3-8-5-13-6-3 0-8 1-9 2ZM616 461c0 4 5 8 13 11 9 4 16 7 24 9 8 2 12 2 16-5 4-8-8-16-17-17-5 0-13-2-20-2-7 1-16 1-16 4ZM591 424c-1 5 7 5 17 7s17 1 23 2 18 1 20-11c1-14-13-14-20-13-6 1-11 1-22 4-13 3-17 5-18 11ZM585 386c3 6 11 4 21 4 9-1 22-2 21-14s-12-9-25-4-19 8-17 14ZM611 352c3 3 19 2 27-1 8-2 25-5 22-17-4-13-18-7-27-3-12 6-26 16-22 21Z")}
+66.94%{d:path("M646 278c11 8 21-16 49-35 25-17 44-29 71-37 22-7 58-6 51-26-5-17-40-17-68-7-26 10-51 28-71 48-16 17-39 51-32 57ZM616 207c8 6 31-24 54-42 30-25 63-41 99-52s64-8 60-32c-4-25-46-16-76-5-40 16-76 35-103 66-22 25-40 60-34 65ZM565 188c12 7 24-47 67-87 58-54 112-50 104-78-5-16-48-14-86 13-39 28-56 54-72 89-11 23-22 58-13 63ZM488 242c16 2 16-59 34-116s41-86 17-95-42 22-53 79c-9 52-11 130 2 132ZM394 63c-14 10-3 28 9 48 13 21 31 65 45 61s-10-66-15-82c-5-16-19-41-39-27ZM199 37c-7 17 5 32 29 37 26 7 55 25 78 44 26 21 46 45 59 64 9 14 19 29 25 27s5-17-1-33-26-65-80-110c-42-35-94-66-110-29ZM358 259c-10 7-38-32-75-56-24-15-67-18-59-47 8-29 45-15 78 12 40 33 68 82 56 91ZM272 282c-6 6-20-11-54-24-32-11-53-18-90-19s-61 18-70-5c-9-23 12-37 67-36 63 2 99 26 121 42 16 12 33 35 26 42ZM226 323c-2 10-30-7-91 0-54 6-108 46-119 18-16-39 58-54 110-53s104 18 100 35ZM85 427c9 12 27 6 37-3 10-8 27-20 46-28 20-8 36-5 35-18-1-9-43-11-86 6-39 15-39 32-32 43ZM244 480c7 11-38 24-90 96-52 72-38 133-72 128-34-5-7-79 38-140 48-66 117-94 124-84ZM217 562c-9-6-35 22-50 44-15 23-36 61-13 70 28 11 29-29 39-51 16-35 32-57 24-63ZM321 554c-7-9-57 27-84 81-25 47-34 88-39 125-3 27 4 50 25 49 16-1 20-19 21-61 3-56 19-99 37-134 16-29 46-53 40-60ZM394 620c-8-6-58 41-68 111-8 59-5 124 26 119 31-5 4-57 13-124 9-77 38-98 29-106ZM421 665c-11-1-25 28-31 60-7 34-8 60 11 62 18 2 19-30 20-63 2-44 7-57 0-59ZM593 697c-9 0-8 23-15 62-6 38-20 68 6 75 26 6 25-48 24-77-1-20-4-61-15-60ZM585 525c-8 4 0 15 7 28s30 60 39 97c10 41 12 65 13 85 1 13 5 26 22 26 21-1 20-32 14-63-7-48-24-84-42-115-15-25-21-34-31-45-9-10-17-16-22-13ZM669 556c-4 5 5 10 16 26 12 17 28 37 44 91 17 57 19 101 21 113 2 18 8 32 25 32 14 0 20-18 18-44-1-29-9-76-31-123-26-56-55-79-61-84-10-8-25-21-32-11ZM764 562c-6 7 7 15 16 26s25 39 31 47c10 13 23 10 29 5s8-18 1-30c-11-16-32-31-48-40-11-6-23-13-29-8ZM758 483c1 7 16 9 34 24 22 18 36 36 56 65 14 20 25 47 44 40 23-8 8-39-16-65-20-23-33-36-61-53-23-14-57-24-57-11ZM693 410c0 9 30 1 66 12s53 23 71 38 38 37 52 21c16-19-12-41-33-55-18-12-46-26-88-29-44-3-69 4-68 13ZM728 359c3 8 28-3 53 3 21 5 43 22 50 4s-12-35-46-36-62 17-57 29ZM691 305c9 10 43-14 103-13 53 0 80 23 91-3 10-25-28-38-90-33-59 4-115 36-104 49Z")}
+80.65%,84.68%,100%{d:path("M761 197c0 2 4 0 20 1 15 0 26 1 39 5 12 3 24 10 27 3 2-3-10-7-24-11-14-3-28-2-42-2-14 0-21 2-20 4ZM751 100c4 3 18-4 30-8 17-5 35-7 54-7s29 3 28-5c-1-8-18-8-34-7-22 1-41 4-57 11-13 5-24 14-21 16ZM706 26c3 2 14-5 29-9 20-5 31-4 30-10-1-3-4-8-17-6-13 2-23 7-30 12-4 3-15 12-12 13ZM524 83c6 1 7-19 15-37s16-27 8-30-16 6-21 24c-4 17-6 42-2 43ZM377 39c-2 6 7 11 14 21 7 9 21 26 22 24s-7-21-15-34c-5-7-19-20-21-11ZM171 31c-4 2-2 9 10 12 13 4 27 7 39 11 13 6 22 8 28 12 5 3 9 6 12 6s3-2 0-4-11-12-38-23c-20-9-42-17-51-14ZM273 168c0 4-21-7-55-17-20-6-49-2-47-15 2-13 25-3 47 3 32 10 55 25 55 29ZM202 246c-6 1-24-6-58-8-31-1-45-2-60-2s-39 6-40-2c-2-10 18-10 41-10 26 1 71 4 92 10 16 4 32 12 25 12ZM99 312c-1 2-14 1-42 5-25 5-48 20-54 16-8-6 25-18 49-21s48-3 47 0ZM53 448c6 8 18-9 37-19 6-4 16-9 28-14 12-5 22-6 21-9-1-2-29 1-55 14-23 12-35 23-31 28ZM121 608c3 4-17 34-41 80-24 46-21 66-30 61-6-4-1-31 20-71 22-42 49-73 51-70ZM188 610c-4 1-24 27-37 50-18 32-22 51-16 56 7 4 17-25 27-47 16-35 30-59 26-59ZM256 647c-1-1-35 74-44 114-10 41-13 52-19 80-6 28-9 45 4 45 13 1 9-20 12-42 3-23 7-38 16-82 8-39 34-111 31-115ZM368 720c-4-2-21 57-26 98-6 40-13 60 4 61 9 1 11-27 14-62 3-35 12-94 8-97ZM395 790c-2-1-6 15-7 31-2 19-2 32 3 33 4 1 4-16 4-33 1-23 2-30 0-31ZM589 709c-4 1-3 60-5 97-1 41-5 78 5 78 15 0 11-43 10-81-1-43-5-95-10-94ZM665 713c-2 3 0 8 2 16s7 32 9 51c3 22 3 36 3 46 1 7 2 14 6 14 5 0 5-17 3-34-2-26-6-45-10-62-4-13-5-18-8-24-2-5-4-8-5-7ZM779 773c-1 2 1 4 3 11 3 7 6 16 10 39 3 24 4 42 4 47 0 8 2 14 5 14 3 0 4-7 4-19 0-12-2-32-7-51-5-24-11-34-12-36-2-3-6-9-7-5ZM808 629c0 5 4 10 9 17s15 25 18 30c5 8 7 5 7 1s-4-13-8-20c-6-10-14-19-19-24-4-4-8-8-7-4ZM875 583c-1 3 6 8 13 15 8 9 13 15 22 26 5 9 10 20 17 17 7-3 2-14-8-24-8-9-14-15-24-23-9-7-19-14-20-11ZM857 464c0 2 14 7 23 12s18 13 23 17 11 11 15 8c6-4-2-10-8-15-6-4-15-11-27-15-13-5-25-9-26-7ZM810 358c2 2 20 5 38 10 15 4 30 13 36 11s-7-11-32-17-45-7-42-4ZM851 292c3 4 17 0 48 7 29 6 35 16 41 11 7-5-5-13-38-19-31-5-53-1-51 1Z")}
+}
+@keyframes fireworks-fire-out-fade {
+80.65%,0%,55.65%{opacity:1}
+81.45%{opacity:0.974}
+82.26%{opacity:0.907}
+83.06%{opacity:0.814}
+84.68%,100%{opacity:0.571}
+}
+@keyframes fireworks-fire-out-translate {
+0%,55.65%,66.94%{translate:5.2px -30.2px}
+60.48%{translate:5.2px -48.2px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+80.65%{translate:5.2px -30.2px;animation-timing-function:linear}
+84.68%,100%{translate:5.2px -21.3px}
+}
+@keyframes fireworks-fire-out-scale {
+0%,55.65%{scale:0.17 0.17}
+60.48%,66.94%,100%{scale:1 1}
+}
+@keyframes fireworks-fire-out-shown {
+0%,84.68%,100%{opacity:0}
+55.65%{opacity:1}
+}
+@keyframes fireworks-dots-out-shape {
+0%,55.65%{d:path("M-175-403c-16-2-23 14-24 24-1 13 6 24 20 25 16 1 22-12 22-26 1-8 0-21-18-23Z")}
+60.48%{d:path("M-77-241c-17-2-24 14-24 24-1 14 6 25 19 26 17 1 22-12 23-26 0-8-1-21-18-24Z")}
+66.94%,100%{d:path("M3-24c-16-2-23 14-24 24-1 13 6 24 20 25 16 1 22-12 22-26 1-8 0-21-18-23Z")}
+}
+@keyframes fireworks-dots-out-scale {
+68.55%,0%,55.65%{scale:1 1}
+83.87%,100%{scale:0 0}
+}
+@keyframes fireworks-dots-out-shape-2 {
+0%,55.65%{d:path("M236 220c-7 11-3 24 10 33 10 7 27 13 37-1 8-14 4-29-12-38-12-7-26-8-35 6Z")}
+60.48%{d:path("M136 134c-5 11 2 24 16 29 11 4 28 6 34-9 6-15-2-28-19-33-13-4-26-2-31 13Z")}
+66.94%,100%{d:path("M-28-1c-1 13 9 23 25 24 12 0 30-2 31-20 1-16-10-26-29-26-14 0-26 5-27 22Z")}
+}
+@keyframes fireworks-dots-out-shape-3 {
+0%,55.65%{d:path("M236-434c-17 0-20 16-20 25 1 13 10 22 24 21 15-1 18-14 17-27-1-8-6-20-21-19Z")}
+60.48%{d:path("M112-281c-17 1-20 17-19 26 1 13 9 22 23 21 15-1 19-14 17-27-1-8-6-20-21-20Z")}
+66.94%,100%{d:path("M-1-23c-17 0-20 16-20 25 1 13 10 22 24 21 15-1 18-14 17-27-1-8-6-20-21-19Z")}
+}
+@keyframes fireworks-dots-out-shape-4 {
+0%,55.65%{d:path("M-274 332c-2 17 7 25 22 25 17 0 24-12 23-23 0-10-5-21-22-22-12-1-22 6-23 20Z")}
+60.48%{d:path("M-203 187c-2 18 7 26 22 26 17 0 24-12 23-24 0-9-5-20-22-21-13-1-22 6-23 19Z")}
+66.94%,100%{d:path("M-22-2c-2 17 7 25 22 25 17 0 24-12 23-23 0-10-5-21-22-22-12-1-22 6-23 20Z")}
+}
+@keyframes fireworks-dots-out-shape-5 {
+0%,55.65%{d:path("M-334 273c-15-5-24-1-28 11-5 14 4 23 14 26 9 2 20 1 25-12 4-10-1-21-11-25Z")}
+60.48%{d:path("M-221 148c-15-6-23-1-28 11-5 13 4 22 14 25 9 3 20 2 25-11 4-10-1-22-11-25Z")}
+66.94%,100%{d:path("M9-17c-15-5-24-1-28 11-5 14 4 23 14 26 9 2 20 1 25-12 4-10-1-21-11-25Z")}
+}
+@keyframes fireworks-dots-out-shape-6 {
+0%,55.65%{d:path("M-404 70c-3 14 6 21 16 21 12 0 19-10 18-20-1-7-5-15-16-16-9 0-16 5-18 15Z")}
+66.94%,100%{d:path("M-16-3c-3 14 6 21 16 21 12 0 19-10 18-20-1-7-5-15-16-16-9 0-16 5-18 15Z")}
+}
+@keyframes fireworks-dots-out-shape-7 {
+0%,55.65%{d:path("M-380-92c-8 11-6 24 2 29 12 7 24 1 29-8 4-7 5-18-5-25-9-6-19-6-26 4Z")}
+66.94%,100%{d:path("M-14-13c-8 11-6 24 2 29 12 7 24 1 29-8 4-7 5-18-5-25-9-6-19-6-26 4Z")}
+}
+@keyframes fireworks-dots-out-shape-8 {
+0%,55.65%{d:path("M-398-183c-1 13 5 19 16 19 13 0 17-11 17-19 0-8-4-16-16-17-9 0-16 7-17 17Z")}
+60.48%{d:path("M-224-116c-1 14 6 20 17 20 12 0 17-11 16-20 0-7-4-16-16-16-9-1-16 6-17 16Z")}
+66.94%,100%{d:path("M-16-1c-1 13 5 19 16 19 13 0 17-11 17-19 0-8-4-16-16-17-9 0-16 7-17 17Z")}
+}
+@keyframes fireworks-dots-out-shape-9 {
+0%,55.65%{d:path("M-267-407c-14-1-20 8-19 19 0 13 11 16 20 15 8 0 17-5 17-17 0-9-7-17-18-17Z")}
+60.48%{d:path("M-120-272c-14-1-20 8-20 20 1 12 12 15 21 15 8-1 16-5 16-18 0-9-6-16-17-17Z")}
+66.94%,100%{d:path("M1-17c-14-1-20 8-19 19 0 13 11 16 20 15 8 0 17-5 17-17 0-9-7-17-18-17Z")}
+}
+@keyframes fireworks-dots-out-shape-10 {
+0%,55.65%{d:path("M-113-390c-2 15 6 22 18 22 13 0 18-12 18-21-1-8-5-17-18-18-10-1-17 6-18 17Z")}
+60.48%{d:path("M-51-224c-1 15 6 22 18 22 13 0 18-12 18-21 0-8-5-17-17-18-10 0-18 6-19 17Z")}
+66.94%,100%{d:path("M-17-2c-2 15 6 22 18 22 13 0 18-12 18-21-1-8-5-17-18-18-10-1-17 6-18 17Z")}
+}
+@keyframes fireworks-dots-out-shape-11 {
+0%,55.65%{d:path("M72-382c2 15 13 21 25 18 14-3 16-16 13-26-2-8-8-17-21-14-11 1-18 10-17 22Z")}
+60.48%{d:path("M33-207c2 16 12 21 24 18 14-3 17-16 14-26-2-8-8-16-22-14-10 1-17 10-16 22Z")}
+66.94%,100%{d:path("M-20 2c2 15 13 21 25 18 14-3 16-16 13-26-2-8-8-17-21-14-11 1-18 10-17 22Z")}
+}
+@keyframes fireworks-dots-out-shape-12 {
+0%,55.65%{d:path("M303-282c-6 12-2 21 8 25 11 5 19-3 21-11 3-6 2-15-8-20-8-4-16-2-21 6Z")}
+60.48%{d:path("M141-169c-6 11-2 21 8 25 11 4 19-4 22-11 2-7 2-16-9-21-8-4-16-2-21 7Z")}
+66.94%,100%{d:path("M-13-10c-6 12-2 21 8 25 11 5 19-3 21-11 3-6 2-15-8-20-8-4-16-2-21 6Z")}
+}
+@keyframes fireworks-dots-out-shape-13 {
+0%,55.65%{d:path("M326-273c3 15 16 19 26 16 14-5 16-18 13-28-2-8-11-17-25-14-10 2-16 14-14 26Z")}
+60.48%{d:path("M156-197c3 16 17 20 27 16 13-5 16-17 13-27-3-8-11-18-25-15-11 3-17 14-15 26Z")}
+66.94%,100%{d:path("M-20 5c3 15 16 19 26 16 14-5 16-18 13-28-2-8-11-17-25-14-10 2-16 14-14 26Z")}
+}
+@keyframes fireworks-dots-out-shape-14 {
+0%,55.65%{d:path("M323-40c-13 10-11 24-3 30 9 8 22 4 29-4 5-7 9-19 0-28-6-6-17-6-26 2Z")}
+66.94%,100%{d:path("M-11-15c-13 10-11 24-3 30 9 8 22 4 29-4 5-7 9-19 0-28-6-6-17-6-26 2Z")}
+}
+@keyframes fireworks-dots-out-shape-15 {
+0%,55.65%{d:path("M331 144c-8 11-3 25 9 31s25-2 29-12c4-8 4-19-9-26-10-6-22-3-29 7Z")}
+66.94%,100%{d:path("M-17-12c-8 11-3 25 9 31s25-2 29-12c4-8 4-19-9-26-10-6-22-3-29 7Z")}
+}
+@keyframes fireworks-dots-out-shape-16 {
+0%,55.65%{d:path("M236 295c-4 17 4 26 17 28 15 2 23-10 24-21 1-9-2-20-16-23-11-2-22 4-25 16Z")}
+60.48%{d:path("M169 166c-4 17 4 26 17 28 15 2 23-10 24-21 2-9-2-20-16-23-11-2-22 4-25 16Z")}
+66.94%,100%{d:path("M-19-6c-4 17 4 26 17 28 15 2 23-10 24-21 1-9-2-20-16-23-11-2-22 4-25 16Z")}
+}
+@keyframes fireworks-dots-out-shape-17 {
+0%,55.65%{d:path("M70 318c-1 14 8 21 19 21 12 0 20-7 20-18 0-7-5-18-18-19-10-1-20 6-21 16Z")}
+60.48%{d:path("M53 192c-1 14 8 21 19 21 12 0 20-8 20-18 0-8-5-18-18-20-10-1-20 6-21 17Z")}
+66.94%,100%{d:path("M-19-2c-1 14 8 21 19 21 12 0 20-7 20-18 0-7-5-18-18-19-10-1-20 6-21 16Z")}
+}
+@keyframes fireworks-dots-out-shape-18 {
+0%,55.65%{d:path("M-80 321c-2 15 8 23 20 23 14 0 20-11 19-20 0-9-4-19-17-19-11-1-21 5-22 16Z")}
+60.48%{d:path("M-69 182c-1 15 8 23 21 23 14 0 19-11 19-20-1-8-5-19-18-19-11-1-21 5-22 16Z")}
+66.94%,100%{d:path("M-19-3c-2 15 8 23 20 23 14 0 20-11 19-20 0-9-4-19-17-19-11-1-21 5-22 16Z")}
+}
+@keyframes fireworks-dots-out-translate {
+0%,55.65%{translate:5.3px -29.1px}
+60.48%{translate:5.3px -69.1px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+66.94%{translate:5.3px -29.1px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+83.87%,100%{translate:5.3px -9.1px}
+}
+@keyframes fireworks-dots-out-scale-2 {
+0%,55.65%{scale:0.9 0.9}
+66.94%{scale:1 1}
+83.87%,100%{scale:1.1 1.1}
+}
+@keyframes fireworks-fire-in-shape {
+62.1%,0%,58.06%{d:path("M173-29c-17 6-13 20-9 34 3 13 27 67 47 64s2-66-2-82c-4-16-14-24-36-16ZM152 104c11-17-40-59-52-69-12-11-36-13-42 9-5 22 2 34 14 42 11 8 70 36 80 18ZM11 175c-7 23 23 28 49 33 27 5 71-3 72-16 2-13-42-33-62-34-20-2-51-7-59 17ZM141 235c9 11-22 47-43 63-21 16-32 16-42 4s-1-26 11-39c12-13 65-38 74-28ZM166 281c-12-9-51 35-62 50-12 15-21 26 0 43 23 18 34 1 39-14 6-14 42-66 23-79ZM231 297c-18-3-30 39-36 50-6 10-16 50 6 53 29 4 29-24 33-35 6-16 14-64-3-68ZM304 298c-9 2-16 9-18 34-2 25-3 48-3 65-1 17-1 29 26 29 28-1 26-24 25-36 0-11-1-34-8-60-6-22-12-35-22-32ZM359 257c-8 12 9 36 17 45s19 17 29 17c10 0 17-8 22-14 7-9 6-24-4-33-5-4-15-9-28-14s-29-13-36-1ZM382 197c0 10 29 12 43 13s65 4 66-15-49-19-66-18c-17 1-43 10-43 20ZM366 121c8 17 62-1 82-2 3-1 18-18 12-37-8-27-29-20-40-13-16 10-62 37-54 52ZM301 66c19 12 47-45 55-55 8-11 10-34-16-42-22-8-24 17-29 30-5 14-23 59-10 67Z")}
+66.94%{d:path("M172 12c-9 8-6 23 22 42 28 18 28 57 37 56s9-45-8-73c-15-24-39-36-51-25ZM204 150c10-4-6-80-78-84-65-3-86 44-73 59 11 12 38-24 72-24 61 0 67 54 79 49ZM21 222c17 10 24-36 64-40 39-3 78 10 81 1 3-7-41-30-88-23-49 6-78 48-57 62ZM157 216c3 6-21 21-40 40-19 18-39 49-50 38s-4-31 17-54c27-28 69-32 73-24ZM218 225c-12-9-57 22-80 56-25 37-46 93-19 95 30 2 25-38 47-78 26-49 57-69 52-73ZM241 263c-10-2-21 20-32 55-11 37-17 69 5 72 29 4 26-35 28-67 2-26 5-59-1-60ZM281 231c-5 1 1 16 5 38 3 14 6 25 9 72 3 53-6 78 21 78 28 1 17-58 11-88-5-34-12-56-20-72-7-14-20-31-26-28ZM338 233c-5 6 1 10 21 32s31 34 40 42c9 8 20 10 26 5 9-8-4-24-13-34-14-14-35-30-45-36s-24-15-29-9ZM331 190c1 6 51 4 86 28s43 52 64 47 9-40-33-67c-47-30-120-29-117-8ZM321 148c9 8 29-30 71-29 34 1 49 37 67 21 21-19-9-51-55-55-62-4-93 54-83 63ZM283 119c11 3 7-45 41-66 28-17 60-8 57-34-2-18-48-19-81 10-32 28-25 87-17 90Z")}
+83.06%,93.55%,100%{d:path("M166 12c-1 3 5 9 9 14 9 11 22 25 24 24s-11-22-17-29c-7-7-14-11-16-9ZM92 82c0 0-20-2-47 11-25 11-35 28-29 29 6 1 21-17 33-23 23-12 43-16 43-17ZM-21 242c5 3 7-6 13-16 11-20 47-36 45-37-1-2-39 9-53 34-7 13-9 15-5 19ZM87 258c3 2-24 16-39 42-11 19-11 37-17 33s1-22 12-39c12-18 42-38 44-36ZM125 308c-4 0-18 24-26 52-10 37-12 55-3 56 8 0 2-17 11-52 9-38 21-56 18-56ZM222 335c-2 0-9 47-13 68-4 21-9 42-2 43 7 1 6-16 9-41 4-30 10-71 6-70ZM318 333c-1 2-2 32-2 54 1 14 0 29 1 54 0 28 1 43 5 43 5 1 5-34 4-50-1-17-2-42-3-57-1-15-4-46-5-44ZM412 290c-1 2 8 11 13 20s8 15 12 21c1 3 4 11 9 10 4-1 0-7-4-15-3-6-8-13-13-21s-16-17-17-15ZM499 250c-1 2 11 24 17 34s10 19 12 15 0-13-7-25c-8-12-22-28-22-24ZM433 108c0 3 22 10 38 22 12 9 18 25 23 23 5-3 1-15-16-27-23-18-46-21-45-18ZM321 33c3 2 20-9 44-14 9-2 20-1 20-5-1-3-14-5-26-2-23 6-40 20-38 21Z")}
+}
+@keyframes fireworks-fire-in-fade {
+83.06%,0%,58.06%{opacity:1}
+90.32%,100%{opacity:0}
+}
+@keyframes fireworks-fire-in-translate {
+0%,58.06%,83.06%,66.94%{translate:2px -21px}
+62.1%{translate:2px -38px}
+90.32%,100%{translate:2px -13px}
+}
+@keyframes fireworks-fire-in-scale {
+0%,58.06%{scale:0.13 0.13}
+62.1%{scale:0.495 0.495}
+66.94%,100%{scale:1 1}
+}
+@keyframes fireworks-fire-in-shown {
+0%,93.55%,100%{opacity:0}
+58.06%{opacity:1}
+}
+@keyframes fireworks-dots-in-shape {
+0%,58.06%{d:path("M-134 130c-1 13 6 19 16 19 12 0 17-9 17-17-1-7-4-16-16-16-9-1-16 4-17 14Z")}
+62.1%{d:path("M-89 58c-1 13 5 18 16 18 12 0 17-8 16-17 0-7-4-15-15-16-9 0-16 5-17 15Z")}
+66.94%,100%{d:path("M-16-2c-1 13 6 19 16 19 12 0 17-9 17-17-1-7-4-16-16-16-9-1-16 4-17 14Z")}
+}
+@keyframes fireworks-dots-in-scale {
+68.55%,0%,58.06%{scale:1 1}
+93.55%,100%{scale:0 0}
+}
+@keyframes fireworks-dots-in-shape-2 {
+0%,58.06%{d:path("M-209 16c-1 11 5 21 16 21 12 0 17-10 17-19-1-7-3-17-15-18-9-1-17 6-18 16Z")}
+62.1%{d:path("M-124-15c-1 11 5 21 16 21 12 0 17-10 17-19-1-7-3-17-15-18-9 0-17 6-18 16Z")}
+66.94%,100%{d:path("M-16-2c-1 11 5 21 16 21 12 0 17-10 17-19-1-7-3-17-15-18-9-1-17 6-18 16Z")}
+}
+@keyframes fireworks-dots-in-shape-3 {
+0%,58.06%{d:path("M46 130c-1 11 5 19 16 19 13-1 17-10 17-19 0-7-6-15-15-15s-16 4-18 15Z")}
+62.1%{d:path("M24 64c-2 11 5 20 15 19 13-1 18-10 17-19 0-7-5-15-15-15s-15 5-17 15Z")}
+66.94%,100%{d:path("M-16-2c-1 11 5 19 16 19 13-1 17-10 17-19 0-7-6-15-15-15s-16 4-18 15Z")}
+}
+@keyframes fireworks-dots-in-shape-4 {
+0%,58.06%{d:path("M157 37c-1 14 7 21 19 21 13 0 18-11 18-20-1-8-5-16-17-17-10-1-19 6-20 16Z")}
+62.1%{d:path("M87-7c-1 13 7 20 19 20 13 0 18-11 18-20-1-8-5-16-17-17-10 0-19 6-20 17Z")}
+66.94%,100%{d:path("M-18-2c-1 14 7 21 19 21 13 0 18-11 18-20-1-8-5-16-17-17-10-1-19 6-20 16Z")}
+}
+@keyframes fireworks-dots-in-shape-5 {
+0%,58.06%{d:path("M192-44c-1 15 7 21 17 21 13 0 18-10 18-19-1-8-5-18-17-18-9-1-17 5-18 16Z")}
+62.1%{d:path("M100-41c-1 15 6 21 17 21 13 0 17-10 17-19 0-8-4-18-16-18-9-1-17 5-18 16Z")}
+66.94%,100%{d:path("M-17-2c-1 15 7 21 17 21 13 0 18-10 18-19-1-8-5-18-17-18-9-1-17 5-18 16Z")}
+}
+@keyframes fireworks-dots-in-shape-6 {
+0%,58.06%{d:path("M154-112c-6 11-4 21 4 25 10 5 19-4 22-11 3-7 4-17-5-22-7-4-16-1-21 8Z")}
+66.94%,100%{d:path("M-12-9c-6 11-4 21 4 25 10 5 19-4 22-11 3-7 4-17-5-22-7-4-16-1-21 8Z")}
+}
+@keyframes fireworks-dots-in-shape-7 {
+0%,58.06%{d:path("M86-166c-1 13 6 19 16 19 12 0 17-8 17-17-1-7-5-17-16-17-9 0-16 5-17 15Z")}
+66.94%,100%{d:path("M-16-2c-1 13 6 19 16 19 12 0 17-8 17-17-1-7-5-17-16-17-9 0-16 5-17 15Z")}
+}
+@keyframes fireworks-dots-in-shape-8 {
+0%,58.06%{d:path("M9-195c-2 12 4 21 15 22 12 1 17-8 18-17 1-8-2-18-14-19-9-1-16 4-19 14Z")}
+66.94%,100%{d:path("M-16-4c-2 12 4 21 15 22 12 1 17-8 18-17 1-8-2-18-14-19-9-1-16 4-19 14Z")}
+}
+@keyframes fireworks-dots-in-shape-9 {
+0%,58.06%{d:path("M-76-235c-2 15 6 22 18 22 13 0 18-10 17-20 0-7-2-19-17-20-10 0-17 7-18 18Z")}
+66.94%,100%{d:path("M-17-2c-2 15 6 22 18 22 13 0 18-10 17-20 0-7-2-19-17-20-10 0-17 7-18 18Z")}
+}
+@keyframes fireworks-dots-in-shape-10 {
+0%,58.06%{d:path("M-160-102c-2 12 6 18 15 18 12 1 17-8 16-16 0-7-4-17-15-17-9 1-15 5-16 15Z")}
+66.94%,100%{d:path("M-15-2c-2 12 6 18 15 18 12 1 17-8 16-16 0-7-4-17-15-17-9 1-15 5-16 15Z")}
+}
+@keyframes fireworks-dots-in-shape-11 {
+0%,58.06%{d:path("M-225-90c0 12 6 19 18 18s15-10 13-20c-1-9-7-17-18-15-8 1-14 7-13 17Z")}
+62.1%{d:path("M-131-76c1 12 7 18 18 17s15-10 14-20c-1-8-7-16-18-15-8 1-14 7-14 18Z")}
+66.94%,100%{d:path("M-16 0c0 12 6 19 18 18s15-10 13-20c-1-9-7-17-18-15-8 1-14 7-13 17Z")}
+}
+@keyframes fireworks-dots-in-translate {
+0%,58.06%{translate:5.3px -29.1px}
+62.1%{translate:5.3px -49.1px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+66.94%{translate:5.3px -29.1px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+93.55%,100%{translate:5.3px -5.1px}
+}
+@keyframes fireworks-dots-in-scale-2 {
+0%,58.06%{scale:0.8 0.8}
+66.94%{scale:1 1}
+93.55%,100%{scale:1.2 1.2}
+}
+</style>
+<defs><radialGradient id="fireworks-light" gradientUnits="userSpaceOnUse" cx="485.6" cy="455.6" r="650.9"><stop offset="0.28" class="fireworks-shade"/><stop offset="0.735" class="fireworks-shade-2"/><stop offset="0.97" class="fireworks-shade-3"/></radialGradient><radialGradient id="fireworks-light-2" gradientUnits="userSpaceOnUse" cx="32" cy="223" r="337"><stop offset="0.718" class="fireworks-shade-4"/><stop offset="0.779" class="fireworks-shade-5"/><stop offset="0.84" class="fireworks-shade-6"/><stop offset="0.907" class="fireworks-shade-7"/><stop offset="0.974" class="fireworks-shade-8"/></radialGradient><radialGradient id="fireworks-light-3" gradientUnits="userSpaceOnUse" cx="3" cy="-70" r="153.3"><stop offset="0.398" class="fireworks-shade-9"/><stop offset="0.699" class="fireworks-shade-10"/><stop offset="1" class="fireworks-shade-11"/></radialGradient><radialGradient id="fireworks-light-4" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="35.7"><stop offset="0.718" class="fireworks-shade-4"/><stop offset="0.779" class="fireworks-shade-5"/><stop offset="0.84" class="fireworks-shade-6"/><stop offset="0.907" class="fireworks-shade-7"/><stop offset="0.974" class="fireworks-shade-8"/></radialGradient><radialGradient id="fireworks-light-5" gradientUnits="userSpaceOnUse" cx="1" cy="1" r="41.2"><stop offset="0.398" class="fireworks-shade-9"/><stop offset="0.699" class="fireworks-shade-10"/><stop offset="1" class="fireworks-shade-11"/></radialGradient><mask id="fireworks-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-star-mask-2"><g transform="translate(-63.3 -52.9)"><path class="fireworks-star-mask" d="M0 54c0 8 28 8 40 18 16 15 17 33 24 33s12-27 25-38 37-10 37-17-29-7-43-20c-13-11-15-30-21-30-6 0-4 20-23 34-19 16-39 12-39 20Z"/></g></g></g></mask><radialGradient id="fireworks-light-6" gradientUnits="userSpaceOnUse" cx="472" cy="432" r="478.3"><stop offset="0.718" class="fireworks-shade-4"/><stop offset="0.779" class="fireworks-shade-5"/><stop offset="0.84" class="fireworks-shade-6"/><stop offset="0.907" class="fireworks-shade-7"/><stop offset="0.974" class="fireworks-shade-8"/></radialGradient><mask id="fireworks-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="fireworks-fire-out" d="M563 355c6 3 10-3 15-7 5-5 8-7 14-11 6-4 14-12 7-20-5-7-14 2-21 8-6 6-8 10-11 14-2 5-8 14-4 16ZM560 307c5 4 14-7 18-11 4-4 5-5 13-14s14-17 4-23c-11-6-15 2-22 12-7 10-9 16-11 19-2 4-7 14-2 17ZM539 259c5 3 13-8 18-15 5-6 9-15 1-19-8-4-13 3-16 9-4 6-5 9-5 15-1 6-1 9 2 10ZM487 264c5 1 13-16 16-25s3-19-6-20-12 5-14 17c-1 12-1 27 4 28ZM452 250c-6 1-8 7-7 15 1 9 3 19 8 20s9-15 9-20c1-6-2-17-10-15ZM388 226c-5 4-7 7-6 11 2 6 3 9 6 12 3 6 8 12 10 15 4 4 9 10 12 7s2-11 0-17-2-10-7-19c-4-7-10-12-15-9ZM405 313c-3 5-10 3-22-7-8-6-10-14-6-19 4-6 13-6 19 2 7 9 12 20 9 24ZM344 334c-3 5-6 4-12 3-7-1-15-2-22-5s-13-7-11-15c1-9 10-11 19-8 9 3 12 6 18 11 7 5 10 9 8 14ZM377 368c-1 7-16 8-24 6-8-1-19-1-18-10 1-9 10-9 18-8s25 5 24 12ZM306 399c0 6 3 10 10 11 6 2 14 1 19 1 8 0 15-4 15-8-1-5-11-13-27-13-13-1-17 3-17 9ZM337 457c4 6-3 13-15 22-13 8-26 16-31 3-6-13 7-20 18-25 10-4 24-5 28 0ZM372 475c-6-7-20-1-27 4-8 5-7 9-5 13 2 5 7 9 16 3 10-6 21-12 16-20ZM393 507c-4-6-19 4-22 6-2 3-11 10-15 17-3 7-3 11 4 17 7 7 14 1 18-4 5-7 8-12 12-19 3-7 7-11 3-17ZM443 507c-10-1-21 14-27 28-6 13-16 37 1 41 18 5 18-15 23-29 5-14 13-39 3-40ZM465 507c-6-2-11 10-14 22-4 14-5 25 6 27 11 2 11-12 12-25 1-18 0-24-4-24ZM530 527c-6 3-8 10-7 24 2 14 1 26 19 21 18-5 10-23 5-32-4-6-10-16-17-13ZM548 490c-3 5-2 9-1 14s3 11 5 16c1 5 3 6 6 12 5 9 9 12 20 8 7-2 11-9 7-20-4-11-7-14-11-18-4-3-9-7-13-10-2-2-10-7-13-2ZM598 493c-3 5 1 10 3 13 2 5 5 9 7 14 4 8 8 15 11 19 4 6 10 9 21 4 9-4 10-11 5-20-5-10-9-12-16-19-5-6-13-10-17-12-4-2-11-4-14 1ZM593 467c-2 1 1 6 4 7s8 6 10 7c3 2 7 2 10-2s1-6-2-8c-3-3-8-5-13-6-3 0-8 1-9 2ZM616 461c0 4 5 8 13 11 9 4 16 7 24 9 8 2 12 2 16-5 4-8-8-16-17-17-5 0-13-2-20-2-7 1-16 1-16 4ZM591 424c-1 5 7 5 17 7s17 1 23 2 18 1 20-11c1-14-13-14-20-13-6 1-11 1-22 4-13 3-17 5-18 11ZM585 386c3 6 11 4 21 4 9-1 22-2 21-14s-12-9-25-4-19 8-17 14ZM611 352c3 3 19 2 27-1 8-2 25-5 22-17-4-13-18-7-27-3-12 6-26 16-22 21Z"/></mask><radialGradient id="fireworks-light-7" gradientUnits="userSpaceOnUse" cx="252" cy="196" r="174.6"><stop offset="0.398" class="fireworks-shade-9"/><stop offset="0.699" class="fireworks-shade-10"/><stop offset="1" class="fireworks-shade-11"/></radialGradient></defs>
+<g transform="matrix(1 0 0 1 30.2 30.7)"><path class="fireworks-bg" d="M60 0c-33 0-60 27-60 60l0 843c0 33 27 60 60 60l843 0c33 0 60-27 60-60l0-843c0-33-27-60-60-60l-843 0Z"/></g><g class="fireworks-spark-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-spark-4"><g transform="translate(2.1 1.3)"><path class="fireworks-spark" d="M8 58c14 0 18 9 18 17 0 8-4 19-17 19-13 0-18-10-18-18-1-9 6-18 17-18Z"/><g class="fireworks-spark-fade-2"><path class="fireworks-spark-2" d="M8 58c14 0 18 9 18 17 0 8-4 19-17 19-13 0-18-10-18-18-1-9 6-18 17-18Z"/></g><g class="fireworks-spark-fade-4"><path class="fireworks-spark-3" d="M8 58c14 0 18 9 18 17 0 8-4 19-17 19-13 0-18-10-18-18-1-9 6-18 17-18Z"/></g></g></g></g></g><g class="fireworks-burst-out-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-burst-out-2"><path class="fireworks-burst-out" d="M38 0c0 21-17 38-38 38s-38-17-38-38 17-38 38-38 38 17 38 38Z"/></g></g></g><g class="fireworks-burst-out-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-burst-in-2"><path class="fireworks-burst-in" d="M38 0c0 21-17 38-38 38s-38-17-38-38 17-38 38-38 38 17 38 38Z"/></g></g></g><g class="fireworks-burst-out-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-burst-star-2"><path class="fireworks-burst-star" d="M38 0c0 21-17 38-38 38s-38-17-38-38 17-38 38-38 38 17 38 38Z"/></g></g></g><g class="fireworks-star-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-star"><g transform="translate(-63.3 -52.9)"><path class="fireworks-burst-star" d="M0 54c0 8 28 8 40 18 16 15 17 33 24 33s12-27 25-38 37-10 37-17-29-7-43-20c-13-11-15-30-21-30-6 0-4 20-23 34-19 16-39 12-39 20Z"/></g></g></g></g><g class="fireworks-star-shown-4"><g mask="url(#fireworks-window)"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-star-2"><g transform="translate(-63.3 -52.9)"><path class="fireworks-burst-star" d="M0 54c0 8 28 8 40 18 16 15 17 33 24 33s12-27 25-38 37-10 37-17-29-7-43-20c-13-11-15-30-21-30-6 0-4 20-23 34-19 16-39 12-39 20Z"/></g></g></g></g></g><g class="fireworks-star-stroke-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-star-stroke-2"><g transform="translate(-63.3 -52.9)"><g class="fireworks-star-stroke-fade-2"><path class="fireworks-star-stroke" d="M0 54c1 3 30 5 42 16 16 14 19 36 22 35s9-30 23-40 39-13 39-15-32-4-46-17c-13-12-15-33-18-33s-2 22-20 37c-20 16-42 14-42 17Z"/></g></g></g></g></g><g class="fireworks-fire-out-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-fire-out-2"><g transform="translate(-479.8 -398.4)"><g class="fireworks-fire-out-fade-2"><g mask="url(#fireworks-window-2)"><g class="fireworks-fire-out-light"><g transform="translate(-472 -432)"><rect x="-8192" y="-8192" width="16384" height="16384" class="fireworks-ground"/></g></g></g></g></g></g></g></g><g class="fireworks-fire-out-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-dots-out-37"><g transform="translate(-441.1 -403.9)"><g class="fireworks-dots-out-2"><path class="fireworks-dots-out" d="M-175-403c-16-2-23 14-24 24-1 13 6 24 20 25 16 1 22-12 22-26 1-8 0-21-18-23Z"/></g><g class="fireworks-dots-out-4"><path class="fireworks-dots-out-3" d="M236 220c-7 11-3 24 10 33 10 7 27 13 37-1 8-14 4-29-12-38-12-7-26-8-35 6Z"/></g><g class="fireworks-dots-out-6"><path class="fireworks-dots-out-5" d="M236-434c-17 0-20 16-20 25 1 13 10 22 24 21 15-1 18-14 17-27-1-8-6-20-21-19Z"/></g><g class="fireworks-dots-out-8"><path class="fireworks-dots-out-7" d="M-274 332c-2 17 7 25 22 25 17 0 24-12 23-23 0-10-5-21-22-22-12-1-22 6-23 20Z"/></g><g class="fireworks-dots-out-10"><path class="fireworks-dots-out-9" d="M-334 273c-15-5-24-1-28 11-5 14 4 23 14 26 9 2 20 1 25-12 4-10-1-21-11-25Z"/></g><g class="fireworks-dots-out-12"><path class="fireworks-dots-out-11" d="M-404 70c-3 14 6 21 16 21 12 0 19-10 18-20-1-7-5-15-16-16-9 0-16 5-18 15Z"/></g><g class="fireworks-dots-out-14"><path class="fireworks-dots-out-13" d="M-380-92c-8 11-6 24 2 29 12 7 24 1 29-8 4-7 5-18-5-25-9-6-19-6-26 4Z"/></g><g class="fireworks-dots-out-16"><path class="fireworks-dots-out-15" d="M-398-183c-1 13 5 19 16 19 13 0 17-11 17-19 0-8-4-16-16-17-9 0-16 7-17 17Z"/></g><g class="fireworks-dots-out-18"><path class="fireworks-dots-out-17" d="M-267-407c-14-1-20 8-19 19 0 13 11 16 20 15 8 0 17-5 17-17 0-9-7-17-18-17Z"/></g><g class="fireworks-dots-out-20"><path class="fireworks-dots-out-19" d="M-113-390c-2 15 6 22 18 22 13 0 18-12 18-21-1-8-5-17-18-18-10-1-17 6-18 17Z"/></g><g class="fireworks-dots-out-22"><path class="fireworks-dots-out-21" d="M72-382c2 15 13 21 25 18 14-3 16-16 13-26-2-8-8-17-21-14-11 1-18 10-17 22Z"/></g><g class="fireworks-dots-out-24"><path class="fireworks-dots-out-23" d="M303-282c-6 12-2 21 8 25 11 5 19-3 21-11 3-6 2-15-8-20-8-4-16-2-21 6Z"/></g><g class="fireworks-dots-out-26"><path class="fireworks-dots-out-25" d="M326-273c3 15 16 19 26 16 14-5 16-18 13-28-2-8-11-17-25-14-10 2-16 14-14 26Z"/></g><g class="fireworks-dots-out-28"><path class="fireworks-dots-out-27" d="M323-40c-13 10-11 24-3 30 9 8 22 4 29-4 5-7 9-19 0-28-6-6-17-6-26 2Z"/></g><g class="fireworks-dots-out-30"><path class="fireworks-dots-out-29" d="M331 144c-8 11-3 25 9 31s25-2 29-12c4-8 4-19-9-26-10-6-22-3-29 7Z"/></g><g class="fireworks-dots-out-32"><path class="fireworks-dots-out-31" d="M236 295c-4 17 4 26 17 28 15 2 23-10 24-21 1-9-2-20-16-23-11-2-22 4-25 16Z"/></g><g class="fireworks-dots-out-34"><path class="fireworks-dots-out-33" d="M70 318c-1 14 8 21 19 21 12 0 20-7 20-18 0-7-5-18-18-19-10-1-20 6-21 16Z"/></g><g class="fireworks-dots-out-36"><path class="fireworks-dots-out-35" d="M-80 321c-2 15 8 23 20 23 14 0 20-11 19-20 0-9-4-19-17-19-11-1-21 5-22 16Z"/></g></g></g></g></g><g class="fireworks-fire-in-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-fire-in-2"><g transform="translate(-249.6 -185)"><g class="fireworks-fire-in-fade-2"><path class="fireworks-fire-in" d="M173-29c-17 6-13 20-9 34 3 13 27 67 47 64s2-66-2-82c-4-16-14-24-36-16ZM152 104c11-17-40-59-52-69-12-11-36-13-42 9-5 22 2 34 14 42 11 8 70 36 80 18ZM11 175c-7 23 23 28 49 33 27 5 71-3 72-16 2-13-42-33-62-34-20-2-51-7-59 17ZM141 235c9 11-22 47-43 63-21 16-32 16-42 4s-1-26 11-39c12-13 65-38 74-28ZM166 281c-12-9-51 35-62 50-12 15-21 26 0 43 23 18 34 1 39-14 6-14 42-66 23-79ZM231 297c-18-3-30 39-36 50-6 10-16 50 6 53 29 4 29-24 33-35 6-16 14-64-3-68ZM304 298c-9 2-16 9-18 34-2 25-3 48-3 65-1 17-1 29 26 29 28-1 26-24 25-36 0-11-1-34-8-60-6-22-12-35-22-32ZM359 257c-8 12 9 36 17 45s19 17 29 17c10 0 17-8 22-14 7-9 6-24-4-33-5-4-15-9-28-14s-29-13-36-1ZM382 197c0 10 29 12 43 13s65 4 66-15-49-19-66-18c-17 1-43 10-43 20ZM366 121c8 17 62-1 82-2 3-1 18-18 12-37-8-27-29-20-40-13-16 10-62 37-54 52ZM301 66c19 12 47-45 55-55 8-11 10-34-16-42-22-8-24 17-29 30-5 14-23 59-10 67Z"/></g></g></g></g></g><g class="fireworks-fire-in-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="fireworks-dots-in-23"><g transform="translate(-258.1 -179.8)"><g class="fireworks-dots-in-2"><path class="fireworks-dots-in" d="M-134 130c-1 13 6 19 16 19 12 0 17-9 17-17-1-7-4-16-16-16-9-1-16 4-17 14Z"/></g><g class="fireworks-dots-in-4"><path class="fireworks-dots-in-3" d="M-209 16c-1 11 5 21 16 21 12 0 17-10 17-19-1-7-3-17-15-18-9-1-17 6-18 16Z"/></g><g class="fireworks-dots-in-6"><path class="fireworks-dots-in-5" d="M46 130c-1 11 5 19 16 19 13-1 17-10 17-19 0-7-6-15-15-15s-16 4-18 15Z"/></g><g class="fireworks-dots-in-8"><path class="fireworks-dots-in-7" d="M157 37c-1 14 7 21 19 21 13 0 18-11 18-20-1-8-5-16-17-17-10-1-19 6-20 16Z"/></g><g class="fireworks-dots-in-10"><path class="fireworks-dots-in-9" d="M192-44c-1 15 7 21 17 21 13 0 18-10 18-19-1-8-5-18-17-18-9-1-17 5-18 16Z"/></g><g class="fireworks-dots-in-12"><path class="fireworks-dots-in-11" d="M154-112c-6 11-4 21 4 25 10 5 19-4 22-11 3-7 4-17-5-22-7-4-16-1-21 8Z"/></g><g class="fireworks-dots-in-14"><path class="fireworks-dots-in-13" d="M86-166c-1 13 6 19 16 19 12 0 17-8 17-17-1-7-5-17-16-17-9 0-16 5-17 15Z"/></g><g class="fireworks-dots-in-16"><path class="fireworks-dots-in-15" d="M9-195c-2 12 4 21 15 22 12 1 17-8 18-17 1-8-2-18-14-19-9-1-16 4-19 14Z"/></g><g class="fireworks-dots-in-18"><path class="fireworks-dots-in-17" d="M-76-235c-2 15 6 22 18 22 13 0 18-10 17-20 0-7-2-19-17-20-10 0-17 7-18 18Z"/></g><g class="fireworks-dots-in-20"><path class="fireworks-dots-in-19" d="M-160-102c-2 12 6 18 15 18 12 1 17-8 16-16 0-7-4-17-15-17-9 1-15 5-16 15Z"/></g><g class="fireworks-dots-in-22"><path class="fireworks-dots-in-21" d="M-225-90c0 12 6 19 18 18s15-10 13-20c-1-9-7-17-18-15-8 1-14 7-13 17Z"/></g></g></g></g></g>
+</svg>

@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest'
+import { metresAt } from '@/frontend/utils/map/mapHeights'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('the height at a place of a picture', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('lies between the four pixels around it, and is not known without a picture', () => {
+    const picture = { metres: new Float32Array([10, 20, 30, 40]), width: 2, height: 2 }
+    for (const [x, y, metres] of [
+      [0.25, 0.25, 10],
+      [0.75, 0.25, 20],
+      [0.5, 0.25, 15],
+      [0.5, 0.5, 25],
+      [0, 0, 10],
+      [0.99, 0.99, 40],
+    ] as const)
+      expect.soft(metresAt(picture, x, y), `at ${x}, ${y}`).toBe(metres)
+    expect(metresAt({ metres: new Float32Array(0), width: 0, height: 0 }, 0.5, 0.5)).toBeNull()
+  })
+})

@@ -1,0 +1,616 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji sparkling-water">
+<style>
+.sparkling-water { --loop: 3s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.sparkling-water-part-7 { fill: var(--emoji-orange-11) }
+.sparkling-water-part-8 { fill: var(--emoji-yellow-11) }
+.sparkling-water-part-9 { fill: var(--emoji-yellow-22) }
+.sparkling-water-part-10 { fill: var(--emoji-yellow-170) }
+.sparkling-water-part-11 { fill: var(--emoji-yellow) }
+.sparkling-water-turn { transform-origin: 88px 31px; animation: sparkling-water-turn-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.sparkling-water-slice { animation: sparkling-water-slice-move var(--time) linear }
+.sparkling-water-top { fill: var(--emoji-blue-40); animation: sparkling-water-top-shape var(--time) linear }
+.sparkling-water-body { fill: var(--emoji-blue-7); animation: sparkling-water-body-shape var(--time) linear }
+.sparkling-water-veil { fill: var(--emoji-blue-46); opacity: 0.24; animation: sparkling-water-veil-shape var(--time) linear }
+.sparkling-water-inside { fill: #ffffff }
+.sparkling-water-part-17 { fill: var(--emoji-blue-51) }
+.sparkling-water-part-18 { fill: var(--emoji-grey-20) }
+.sparkling-water-bubble { animation: sparkling-water-bubble-move var(--time) linear }
+.sparkling-water-bubble-2 { animation: sparkling-water-bubble-move-2 var(--time) linear }
+.sparkling-water-bubble-3 { animation: sparkling-water-bubble-move-3 var(--time) linear }
+.sparkling-water-swell { transform-origin: 80px 83px; animation: sparkling-water-swell-size var(--time) cubic-bezier(.4,0,.5,1) }
+.sparkling-water-bubble-4 { animation: sparkling-water-bubble-move-4 var(--time) linear }
+.sparkling-water-bubble-5 { animation: sparkling-water-bubble-move-5 var(--time) linear }
+.sparkling-water-bubble-6 { animation: sparkling-water-bubble-move-6 var(--time) linear }
+.sparkling-water-bubble-7 { animation: sparkling-water-bubble-move-7 var(--time) linear }
+.sparkling-water-fizz { animation: sparkling-water-fizz-move var(--time) linear }
+.sparkling-water-fizz-2 { animation: sparkling-water-fizz-move-2 var(--time) linear }
+.sparkling-water-fizz-3 { animation: sparkling-water-fizz-move-3 var(--time) linear }
+.sparkling-water-fizz-4 { animation: sparkling-water-fizz-move-4 var(--time) linear }
+.sparkling-water-fizz-5 { animation: sparkling-water-fizz-move-5 var(--time) linear }
+.sparkling-water-fizz-6 { animation: sparkling-water-fizz-move-6 var(--time) linear }
+.sparkling-water-drop { fill: var(--emoji-blue-40) }
+.sparkling-water-fly-turn { transform-origin: 66px 48px; animation: sparkling-water-fly-turn-turn var(--time) linear }
+.sparkling-water-fly-fly { animation: sparkling-water-fly-fly-move var(--time) cubic-bezier(.17,.67,.45,1) }
+.sparkling-water-fly-side { animation: sparkling-water-fly-side-move var(--time) linear }
+.sparkling-water-drop-2 { opacity: 0; animation: sparkling-water-drop-fade var(--time) steps(1, end) }
+.sparkling-water-fly-turn-2 { transform-origin: 38px 46px; animation: sparkling-water-fly-turn-turn-2 var(--time) linear }
+.sparkling-water-fly-fly-2 { animation: sparkling-water-fly-fly-move-2 var(--time) cubic-bezier(.17,.67,.45,1) }
+.sparkling-water-fly-side-2 { animation: sparkling-water-fly-side-move-2 var(--time) linear }
+.sparkling-water-drop-3 { opacity: 0; animation: sparkling-water-drop-fade-2 var(--time) steps(1, end) }
+.sparkling-water-fly-turn-3 { transform-origin: 72px 46px; animation: sparkling-water-fly-turn-turn-3 var(--time) linear }
+.sparkling-water-fly-fly-3 { animation: sparkling-water-fly-fly-move-3 var(--time) cubic-bezier(.17,.67,.45,1) }
+.sparkling-water-fly-side-3 { animation: sparkling-water-fly-side-move-3 var(--time) linear }
+.sparkling-water-drop-4 { opacity: 0; animation: sparkling-water-drop-fade-3 var(--time) steps(1, end) }
+.sparkling-water-fly-turn-4 { transform-origin: 37px 40px; animation: sparkling-water-fly-turn-turn-4 var(--time) linear }
+.sparkling-water-fly-fly-4 { animation: sparkling-water-fly-fly-move-4 var(--time) cubic-bezier(.17,.67,.45,1) }
+.sparkling-water-fly-side-4 { animation: sparkling-water-fly-side-move-4 var(--time) linear }
+.sparkling-water-drop-5 { opacity: 0; animation: sparkling-water-drop-fade-4 var(--time) steps(1, end) }
+.sparkling-water-part-1 { fill: var(--emoji-grey-5); opacity: 0.7 }
+.sparkling-water-part-2 { fill: var(--emoji-grey-29); opacity: 0.8 }
+.sparkling-water-part-3 { fill: var(--emoji-grey-22) }
+.sparkling-water-part-5 { fill: var(--emoji-blue-52) }
+.sparkling-water-part-38 { fill: var(--emoji-grey-11) }
+.sparkling-water-part-39 { fill: var(--emoji-grey-7) }
+.sparkling-water-glass { transform-origin: 56px 123px; animation: sparkling-water-glass-turn var(--time) cubic-bezier(.4,0,.5,1) }
+@keyframes sparkling-water-turn-turn {
+6.67%,0%,86.67%,100%{rotate:0deg}
+10%{rotate:4deg}
+14.44%{rotate:8deg}
+15.56%{rotate:7deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+22.22%{rotate:-72deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+33.33%{rotate:-168deg}
+38.89%{rotate:-160deg}
+44.44%{rotate:-176deg}
+51.11%{rotate:-164deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+61.11%{rotate:-110deg;animation-timing-function:linear}
+71.11%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+73.89%{rotate:11deg}
+78.33%{rotate:-6deg}
+82.78%{rotate:2.5deg}
+}
+@keyframes sparkling-water-slice-move {
+6.67%,0%,71.11%,100%{translate:0px 0px}
+7.78%{translate:-0.2px -0.8px}
+8.89%{translate:-0.4px -2.2px}
+10%{translate:-0.6px -3px}
+11.11%{translate:-0.6px -2.7px}
+12.22%{translate:-0.8px -3.8px}
+13.33%{translate:-1.2px -5.9px}
+14.44%{translate:-1.4px -7px}
+15.56%{translate:-1.5px -6.6px}
+16.67%{translate:-4.1px -7.5px}
+17.78%{translate:-8.2px -7.2px}
+18.89%{translate:-13.1px -5.8px}
+20%{translate:-18.6px -3.3px}
+21.11%{translate:-24.6px 0.3px}
+22.22%{translate:-31px 5px}
+23.33%{translate:-32.3px 10px}
+24.44%{translate:-33.7px 15.1px}
+25.56%{translate:-35px 20px}
+26.67%{translate:-36.4px 24.6px}
+27.78%{translate:-38px 29.1px}
+28.89%{translate:-39.3px 33.8px}
+30%{translate:-40px 39px}
+31.11%{translate:-38.8px 47px}
+32.22%{translate:-37px 54px}
+33.33%{translate:-36.2px 56.2px}
+34.44%{translate:-35.6px 56.6px}
+35.56%{translate:-35px 57px}
+37.78%{translate:-35.3px 54px}
+40%{translate:-35.3px 53.7px}
+42.22%{translate:-34.8px 52.9px}
+44.44%{translate:-33.5px 48.5px}
+46.67%{translate:-33.9px 50.7px}
+48.89%{translate:-33.4px 48.6px}
+51.11%{translate:-32.5px 45px}
+52.22%{translate:-32.3px 44.4px}
+53.33%{translate:-32.2px 42.9px}
+54.44%{translate:-32px 40.5px}
+55.56%{translate:-31.8px 37.3px}
+56.67%{translate:-31.7px 33.2px}
+57.78%{translate:-31.5px 28.3px}
+58.89%{translate:-31.3px 22.7px}
+60%{translate:-31.2px 16.2px}
+61.11%{translate:-31px 9px}
+62.22%{translate:-27.6px 3.4px}
+63.33%{translate:-24.1px -1.1px}
+64.44%{translate:-20.7px -4.5px}
+65.56%{translate:-17.2px -6.6px}
+66.67%{translate:-13.8px -7.6px}
+67.78%{translate:-10.3px -7.5px}
+68.89%{translate:-6.9px -6.1px}
+70%{translate:-3.4px -3.6px}
+}
+@keyframes sparkling-water-top-shape {
+6.67%,53.33%,0%,100%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.6-.3 16.6-1 9.2-1.6 12.2-2.8 4.4-2.5 4.4-3.8-1.5-2.6-4.4-3.8-7.1-2.1-12.2-2.8-10.8-1-16.6-1-11.5.4-16.6 1-9.2 1.6-12.1 2.8-4.5 2.5-4.5 3.8Z")}
+10%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.5-1.3 16.5-3 9.2-1.8 12.1-2.3 4.5-1.6 4.5-2.9-1.6-2.4-4.5-3.8-7-2.7-12.1-2.9-10.7-.3-16.5-.3-11.5.3-16.6 1-9.2 1.6-12.1 2.8-4.5 2.5-4.5 3.8Z")}
+13.33%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1.1 16.6 1 11.5-2.3 16.5-4.9 9.1-2 12-1.9 4.4-.8 4.4-2.1-1.5-2.5-4.4-4.6-7-4.1-12-3.4-10.7 1.6-16.5 1.7-11.5.3-16.6 1-9.2 1.6-12.1 2.8-4.5 2.5-4.5 3.8Z")}
+16.67%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.5-1.4 16.5-3.1 9.2-1.8 12.1-2.3 4.5-1.6 4.5-2.9-1.6-3.2-4.5-5.3-7-4.3-12.1-3.5-10.7 1.8-16.5 1.9-11.5.3-16.6 1-9.2 1.6-12.1 2.8-4.5 2.5-4.5 3.8Z")}
+20%{d:path("M22.8 50c0 1.3 1.5 2.6 4.4 3.8s7.1 2.1 12.2 2.8 10.8 1 16.6 1 11.6.8 16.7 1.3 9.2-1.4 12.1-3.3 4.5-3.5 4.5-4.8-1.5-2.4-4.5-2.8-7.1-.4-12.1-2.2-10.9-3.3-16.7-3.4-11.6.4-16.6 1-9.2 1.6-12.2 2.8-4.4 2.5-4.4 3.8Z")}
+23.33%{d:path("M23.7 45.8c0 1.4 1.5 1.9 4.3 3s6.9 3.5 11.8 7 10.2 9.5 16.2 9.9 11.2-5.7 16.2-9.5 8.9-6.3 11.8-7.4 4.3-1.6 4.3-3-1.5.3-4.3-.9-6.9-1.7-11.8-1.6-10.2 1.3-16.2 1.2-11.2-1.2-16.2-1.3-8.9.5-11.8 1.7-4.3-.4-4.3.9Z")}
+26.67%{d:path("M22.8 50.3c0 1.3 1.5 2.6 4.4 3.8s7.1 2 12.2 2.5 10.8.5 16.6.5 11.6 0 16.6-.5 9.3-1.3 12.2-2.5 4.4-2.5 4.4-3.8-1.5-6.3-4.4-7.5-7.1-1.1-12.2.4-10.8 5-16.6 4.7-11.6-3.7-16.6-5-9.3-1.4-12.2-.1-4.4 6.1-4.4 7.5Z")}
+30%{d:path("M22.2 54.7c0 1.3 1.5 3.5 4.5 4.8s7.2.5 12.4-2.1 11.4-8.4 16.9-8.9 11.8 5.6 16.9 8.5 9.4 3.7 12.4 2.4 4.5-3.4 4.5-4.7-1.5-1.9-4.5-3-7.2-3.7-12.4-7.9-11.4-10.8-16.9-10.4-11.8 7-16.9 10.8-9.4 6.5-12.4 7.5-4.5 1.7-4.5 3Z")}
+33.33%{d:path("M23.5 46.9c0 1.4 1.5 2.1 4.3 3.2s7 3.2 11.9 5.9 10.3 7.2 16.3 7.6 11.3-4.3 16.3-7.3 9-5.1 11.9-6.2 4.3-1.8 4.3-3.2-1.5-1-4.3-2.2-7-1.6-11.9-1.4-10.3 1.6-16.3 1.5-11.3-1.4-16.3-1.6-9 .3-11.9 1.5-4.3.9-4.3 2.2Z")}
+36.67%{d:path("M22.7 50.8c0 1.3 1.5 2.8 4.5 4s7.1 1.8 12.1 1.9 10.9-.6 16.7-.7 11.6.7 16.7.7 9.2-.7 12.1-1.9 4.5-2.7 4.5-4-1.5-4.1-4.5-5.3-7.1-1.9-12.1-2.1-10.9.2-16.7.1-11.6-.5-16.7-.2-9.2 1-12.1 2.2-4.5 4-4.5 5.3Z")}
+40%{d:path("M22.7 50.5c0 1.3 1.6 2.7 4.5 3.9s7.1 2 12.2 2.3 10.8 0 16.6-.1 11.6.3 16.6 0 9.3-1 12.2-2.2 4.5-2.6 4.5-3.9-1.6-2.1-4.5-3.2-7.1-2.4-12.2-3.8-10.8-3-16.6-2.9-11.6 1.7-16.6 3-9.3 2.6-12.2 3.7-4.5 1.9-4.5 3.2Z")}
+43.33%{d:path("M22.9 49.6c0 1.3 1.5 2.5 4.4 3.7s7.1 2.2 12.1 3.2 10.8 1.9 16.6 1.9 11.5-.9 16.6-1.9 9.2-2.1 12.1-3.2 4.4-2.4 4.4-3.7-1.5-2.7-4.4-3.9-7.1-1.9-12.1-2.3-10.8-.2-16.6-.3-11.5-.2-16.6.3-9.2 1.2-12.1 2.3-4.4 2.5-4.4 3.9Z")}
+46.67%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.6-.3 16.6-1 9.2-1.6 12.2-2.8 4.4-2.5 4.4-3.8-1.5-2.7-4.4-3.9-7.1-2.1-12.2-2.7-10.8-.9-16.6-.9-11.5.3-16.6.9-9.2 1.6-12.1 2.7-4.5 2.6-4.5 3.9Z")}
+56.67%{d:path("M22.6 51.4c0 1.4 1.5 2.9 4.5 4.1s7.1 1.6 12.2 1.3 11-1.8 16.7-2.5 11.6.7 16.7 1.4 9.3.7 12.2-.3 4.5-2.5 4.5-3.8-1.5-3.8-4.5-5-7.1-2.4-12.2-3.4-11-1.7-16.7-1.6-11.6 1-16.7 1.9-9.3 2-12.2 3.1-4.5 3.5-4.5 4.8Z")}
+60%{d:path("M22.3 53.4c0 1.4 1.6 3.3 4.5 4.6s7.2.8 12.4-.9 11.3-5.6 16.8-7.4 11.7 2.1 16.9 4.8 9.3 4 12.3 3.2 4.5-2.6 4.5-3.9-1.5-3.7-4.5-5.1-7.2-3.7-12.3-6.6-11.4-5.7-16.9-4.6-11.7 4.1-16.8 6.3-9.4 3.9-12.4 5-4.5 3.3-4.5 4.6Z")}
+63.33%{d:path("M22.1 55.4c0 1.4 1.5 3.7 4.5 5s7.3.1 12.4-2.9 11.6-9.6 17-12.3 11.8 3.4 17 8.2 9.5 7.1 12.5 6.6 4.5-2.7 4.5-4-1.6-3.4-4.5-5-7.3-5.2-12.5-10.1-11.6-10.2-17-8.1-11.8 7.8-17 11.3-9.4 6.1-12.4 7.2-4.5 2.8-4.5 4.1Z")}
+66.67%{d:path("M23.3 47.5c0 1.3 1.5 2.2 4.4 3.3s7 3 12 5.4 10.3 5.9 16.3 7.1 11.3-2.1 16.3-5.2 9.1-5.7 11.9-7.2 4.4-2.3 4.4-3.7-1.5.4-4.4-.8-6.9-2.2-11.9-3.1-10.3-1.4-16.3-1.3-11.4.7-16.3 1.5-9.1 1.8-12 2.9-4.4-.2-4.4 1.1Z")}
+70%{d:path("M23 49c0 1.3 1.5 2.4 4.4 3.6s7.1 2.4 12.1 3.8 10.6 3 16.5 3.5 11.5-1 16.5-2.7 9.2-3.3 12-4.6 4.5-2.4 4.5-3.7-1.6-4.2-4.5-5.2-7-.5-12 1-10.6 3.7-16.5 2.6-11.5-3.4-16.5-4.2-9.2-.7-12.1.5-4.4 4-4.4 5.4Z")}
+73.33%{d:path("M22.1 55c0 1.3 1.6 2.7 4.6 3.6s7.2.8 12.4 0 11.2-2.6 16.9-3.9 11.4-.8 16.4-.7 9.1-.6 11.9-1.9 4.4-3.1 4.4-4.4-1.5.3-4.4-.9-7-2.8-11.9-4.6-10.7-3.4-16.4-2.6-11.8 2.9-16.9 4.5-9.5 3.2-12.4 4.4-4.6 5.2-4.6 6.5Z")}
+76.67%{d:path("M22.9 49.6c0 1.4 1.5 2.5 4.4 3.7s7.1 2.3 12.1 3.3 10.7 2.1 16.6 2.4 11.5-.9 16.5-2.2 9.2-2.7 12.1-3.9 4.4-2.5 4.4-3.8-1.5-4.5-4.4-5.4-7.1-1.4-12.1-1.5-10.6.3-16.5.7-11.5.9-16.6 1.8-9.2 2.1-12.1 3.5-4.4.1-4.4 1.4Z")}
+80%{d:path("M23.5 46.5c0 1.3 1.5 2.8 4.4 4.2s6.9 2.9 11.9 4.2 10.4 2.3 16.2 2.9 11.7.8 16.8.5 9.4-.8 12.3-1.7 4.5-2 4.5-3.3-1.5-3-4.5-4.4-7.2-2.7-12.3-3.7-11-1.6-16.8-2.3-11.3-1.2-16.2-1.2-9.1.4-11.9 1.3-4.4 2.2-4.4 3.5Z")}
+83.33%{d:path("M22.4 52.6c0 1.3 1.6 2.5 4.5 3.5s7.2 1.5 12.3 1.8 11 .2 16.8-.3 11.4-1.3 16.3-2.3 9.1-2.4 12-3.8 4.3-2.8 4.3-4.1-1.5-1.1-4.3-2.2-7-1.8-12-2.3-10.5-.7-16.3-.5-11.7.7-16.8 1.6-9.3 1.9-12.3 3.2-4.5 4.1-4.5 5.4Z")}
+86.67%{d:path("M22.9 49.4c0 1.3 1.6 2.7 4.5 3.9s7 2.2 12.1 3 10.7 1.2 16.5 1.3 11.6-.1 16.6-.7 9.3-1.5 12.2-2.6 4.5-2.4 4.5-3.7-1.6-3.7-4.5-4.9-7.1-2-12.2-2.5-10.8-.9-16.6-.8-11.5.5-16.5 1.3-9.2 1.7-12.1 3-4.5 1.4-4.5 2.7Z")}
+90%{d:path("M22.9 49.4c0 1.3 1.6 2.7 4.5 3.9s7 2.2 12.1 3 10.7 1.2 16.5 1.3 11.6-.1 16.6-.7 9.3-1.5 12.2-2.6 4.5-2.4 4.5-3.7-1.6-2.5-4.5-3.7-7.1-2.3-12.2-3.1-10.8-1.3-16.6-1.4-11.5.1-16.5.6-9.2 1.4-12.1 2.5-4.5 2.6-4.5 3.9Z")}
+92.22%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.6-.3 16.6-1 9.2-1.6 12.2-2.8 4.4-2.5 4.4-3.8-1.5-2.5-4.4-3.7-7.1-2.1-12.2-2.8-10.8-1.1-16.6-1.1-11.5.3-16.6.9-9.2 1.6-12.1 2.8-4.5 2.6-4.5 3.9Z")}
+}
+@keyframes sparkling-water-body-shape {
+6.67%,53.33%,0%,46.67%,92.22%,100%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.6-.3 16.6-1 9.2-1.6 12.2-2.8 4.4-2.5 4.4-3.8c8.9 26.7 17.9 53.3 26.8 80l-120 0Z")}
+10%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.5-1.3 16.5-3 9.2-1.8 12.1-2.3 4.5-1.6 4.5-2.9c8.9 28 18 53.9 26.9 80.6l-120 0Z")}
+13.33%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1.1 16.6 1 11.5-2.3 16.5-4.9 9.1-2 12-1.9 4.4-.8 4.4-2.1c8.9 29.4 18.2 54.6 27.1 81.3l-120 0Z")}
+16.67%{d:path("M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.5-1.4 16.5-3.1 9.2-1.8 12.1-2.3 4.5-1.6 4.5-2.9c8.8 28.1 18 54 26.9 80.7l-120 0Z")}
+20%{d:path("M22.8 50c0 1.3 1.5 2.6 4.4 3.8s7.1 2.1 12.2 2.8 10.8 1 16.6 1 11.6.8 16.7 1.3 9.2-1.4 12.1-3.3 4.5-3.5 4.5-4.8c9 25 17.8 52.5 26.7 79.2l-120 0Z")}
+23.33%{d:path("M23.7 45.8c0 1.4 1.5 1.9 4.3 3s6.9 3.5 11.8 7 10.2 9.5 16.2 9.9 11.2-5.7 16.2-9.5 8.9-6.3 11.8-7.4 4.3-1.6 4.3-3c8.7 29.6 18.8 57.5 27.7 84.2l-120 0Z")}
+26.67%{d:path("M22.8 50.3c0 1.3 1.5 2.6 4.4 3.8s7.1 2 12.2 2.5 10.8.5 16.6.5 11.6 0 16.6-.5 9.3-1.3 12.2-2.5 4.4-2.5 4.4-3.8c9 26.4 17.9 53 26.8 79.7l-120 0Z")}
+30%{d:path("M22.2 54.7c0 1.3 1.5 3.5 4.5 4.8s7.2.5 12.4-2.1 11.4-8.4 16.9-8.9 11.8 5.6 16.9 8.5 9.4 3.7 12.4 2.4 4.5-3.4 4.5-4.7c9.1 23.4 17.3 48.6 26.2 75.3l-120 0Z")}
+33.33%{d:path("M23.5 46.9c0 1.4 1.5 2.1 4.3 3.2s7 3.2 11.9 5.9 10.3 7.2 16.3 7.6 11.3-4.3 16.3-7.3 9-5.1 11.9-6.2 4.3-1.8 4.3-3.2c8.8 28.8 18.6 56.4 27.5 83.1l-120 0Z")}
+36.67%{d:path("M22.7 50.8c0 1.3 1.5 2.8 4.5 4s7.1 1.8 12.1 1.9 10.9-.6 16.7-.7 11.6.7 16.7.7 9.2-.7 12.1-1.9 4.5-2.7 4.5-4c9 26.1 17.8 52.5 26.7 79.2l-120 0Z")}
+40%{d:path("M22.7 50.5c0 1.3 1.6 2.7 4.5 3.9s7.1 2 12.2 2.3 10.8 0 16.6-.1 11.6.3 16.6 0 9.3-1 12.2-2.2 4.5-2.6 4.5-3.9c8.9 26.3 17.8 52.8 26.7 79.5l-120 0Z")}
+43.33%{d:path("M22.9 49.6c0 1.3 1.5 2.5 4.4 3.7s7.1 2.2 12.1 3.2 10.8 1.9 16.6 1.9 11.5-.9 16.6-1.9 9.2-2.1 12.1-3.2 4.4-2.4 4.4-3.7c8.9 26.9 18 53.7 26.9 80.4l-120 0Z")}
+56.67%{d:path("M22.6 51.4c0 1.4 1.5 2.9 4.5 4.1s7.1 1.6 12.2 1.3 11-1.8 16.7-2.5 11.6.7 16.7 1.4 9.3.7 12.2-.3 4.5-2.5 4.5-3.8c9 26 17.7 51.7 26.6 78.4l-120 0Z")}
+60%{d:path("M22.3 53.4c0 1.4 1.6 3.3 4.5 4.6s7.2.8 12.4-.9 11.3-5.6 16.8-7.4 11.7 2.1 16.9 4.8 9.3 4 12.3 3.2 4.5-2.6 4.5-3.9c9.1 25 17.4 49.5 26.3 76.2l-120 0Z")}
+63.33%{d:path("M22.1 55.4c0 1.4 1.5 3.7 4.5 5s7.3.1 12.4-2.9 11.6-9.6 17-12.3 11.8 3.4 17 8.2 9.5 7.1 12.5 6.6 4.5-2.7 4.5-4c9.2 24.1 17.1 47.3 26 74l-120 0Z")}
+66.67%{d:path("M23.3 47.5c0 1.3 1.5 2.2 4.4 3.3s7 3 12 5.4 10.3 5.9 16.3 7.1 11.3-2.1 16.3-5.2 9.1-5.7 11.9-7.2 4.4-2.3 4.4-3.7c8.8 27.9 18.5 56.1 27.4 82.8l-120 0Z")}
+70%{d:path("M23 49c0 1.3 1.5 2.4 4.4 3.6s7.1 2.4 12.1 3.8 10.6 3 16.5 3.5 11.5-1 16.5-2.7 9.2-3.3 12-4.6 4.5-2.4 4.5-3.7c8.8 27.1 18.1 54.4 27 81.1l-120 0Z")}
+73.33%{d:path("M22.1 55c0 1.3 1.6 2.7 4.6 3.6s7.2.8 12.4 0 11.2-2.6 16.9-3.9 11.4-.8 16.4-.7 9.1-.6 11.9-1.9 4.4-3.1 4.4-4.4c8.8 25.1 18.4 55.6 27.3 82.3l-120 0Z")}
+76.67%{d:path("M22.9 49.6c0 1.4 1.5 2.5 4.4 3.7s7.1 2.3 12.1 3.3 10.7 2.1 16.6 2.4 11.5-.9 16.5-2.2 9.2-2.7 12.1-3.9 4.4-2.5 4.4-3.8c8.9 26.9 18.1 54.2 27 80.9l-120 0Z")}
+80%{d:path("M23.5 46.5c0 1.3 1.5 2.8 4.4 4.2s6.9 2.9 11.9 4.2 10.4 2.3 16.2 2.9 11.7.8 16.8.5 9.4-.8 12.3-1.7 4.5-2 4.5-3.3c9.1 27.6 17.5 50 26.4 76.7l-120 0Z")}
+83.33%{d:path("M22.4 52.6c0 1.3 1.6 2.5 4.5 3.5s7.2 1.5 12.3 1.8 11 .2 16.8-.3 11.4-1.3 16.3-2.3 9.1-2.4 12-3.8 4.3-2.8 4.3-4.1c8.8 26 18.5 55.9 27.4 82.6l-120 0Z")}
+90%,86.67%{d:path("M22.9 49.4c0 1.3 1.6 2.7 4.5 3.9s7 2.2 12.1 3 10.7 1.2 16.5 1.3 11.6-.1 16.6-.7 9.3-1.5 12.2-2.6 4.5-2.4 4.5-3.7c8.9 26.8 17.8 52.7 26.7 79.4l-120 0Z")}
+}
+@keyframes sparkling-water-veil-shape {
+6.67%,46.67%,0%,100%{d:path("M22.8 50c0 .3 1.5.5 4.5.8s7.1.4 12.1.5 10.8.2 16.6.2 11.6-.1 16.6-.2 9.2-.3 12.2-.5 4.4-.5 4.4-.8c8.9 26.7 17.9 53.3 26.8 80l-120 0Z")}
+13.33%{d:path("M22.8 50c0 .3 1.5.5 4.5.7s7.1.5 12.1.6 10.8.3 16.6.2 11.5-2 16.5-4.1 9.1-.6 12 .4 4.4 1.2 4.4.9c8.9 29.4 18.2 54.6 27.1 81.3l-120 0Z")}
+20%{d:path("M22.8 50c0 .3 1.5.5 4.4.8s7.1.4 12.2.5 10.8.2 16.6.2 11.6 1.1 16.7 2.1 9.2-.1 12.1-1.1 4.5-1.5 4.5-1.7c9 25 17.8 52.5 26.7 79.2l-120 0Z")}
+26.67%{d:path("M22.8 50.3c0 .2 1.5.5 4.4.8s7.1.3 12.2.2 10.8-.3 16.6-.3 11.6.3 16.6.3 9.3 0 12.2-.2 4.4-.6 4.4-.8c9 26.4 17.9 53 26.8 79.7l-120 0Z")}
+33.33%{d:path("M23.5 46.9c0 .3 1.5 0 4.3.2s7 1.4 11.9 3.7 10.3 6.3 16.3 6.7 11.3-4 16.3-6.5 9-3.8 11.9-3.9 4.3.1 4.3-.2c8.8 28.8 18.6 56.4 27.5 83.1l-120 0Z")}
+40%{d:path("M22.7 50.5c0 .3 1.6.6 4.5.9s7.1.2 12.2 0 10.8-.8 16.6-.9 11.6.6 16.6.8 9.3.3 12.2.1 4.5-.6 4.5-.9c8.9 26.3 17.8 52.8 26.7 79.5l-120 0Z")}
+56.67%{d:path("M22.6 51.4c0 .3 1.5.8 4.5 1.1s7.1-.1 12.2-1 11-2.6 16.7-3.3 11.6.9 16.7 2.3 9.3 2 12.2 1.9 4.5-.6 4.5-.8c9 26 17.7 51.7 26.6 78.4l-120 0Z")}
+63.33%{d:path("M22.1 55.4c0 .3 1.5 1.6 4.5 1.9s7.3-1.5 12.4-5.1 11.6-10.4 17-13.1 11.8 3.7 17 9 9.5 8.5 12.5 8.9 4.5-.8 4.5-1c9.2 24.1 17.1 47.3 26 74l-120 0Z")}
+70%{d:path("M23 49c0 .2 1.5.3 4.4.5s7.1.8 12.1 1.6 10.6 2.2 16.5 2.7 11.5-.7 16.5-1.9 9.2-2 12-2.3 4.5-.5 4.5-.7c8.8 27.1 18.1 54.4 27 81.1l-120 0Z")}
+76.67%{d:path("M22.9 49.6c0 .3 1.5.4 4.4.6s7.1.6 12.1 1.1 10.7 1.3 16.6 1.6 11.5-.6 16.5-1.4 9.2-1.3 12.1-1.7 4.4-.5 4.4-.7c8.9 26.9 18.1 54.2 27 80.9l-120 0Z")}
+83.33%{d:path("M22.4 52.6c0 .3 1.6.4 4.5.4s7.2-.1 12.3-.4 11-.6 16.8-1.1 11.4-1 16.3-1.5 9.1-1 12-1.5 4.3-.8 4.3-1.1c8.8 26 18.5 55.9 27.4 82.6l-120 0Z")}
+90%{d:path("M22.9 49.4c0 .3 1.6.5 4.5.8s7 .6 12.1.8 10.7.4 16.5.5 11.6.1 16.6.1 9.3-.2 12.2-.3 4.5-.4 4.5-.7c8.9 26.8 17.8 52.7 26.7 79.4l-120 0Z")}
+}
+@keyframes sparkling-water-bubble-move {
+6.67%,0%,84.44%,100%{translate:0px 0px}
+10%{translate:-0.5px -3.2px}
+13.33%{translate:-0.2px -9.1px}
+16.67%{translate:1.7px -16.6px}
+17.78%{translate:0px -19.5px;animation-timing-function:steps(1, end)}
+18.89%{translate:0px 50px}
+34.44%{translate:-11px 50px}
+37.78%{translate:-8.8px 30.1px}
+41.11%{translate:-7.7px 21.6px}
+43.33%{translate:-6.4px 17.2px}
+45.56%{translate:-6.2px 16.6px}
+47.78%{translate:-6.4px 17.9px}
+50%{translate:-5.3px 13.4px}
+52.22%{translate:-4.8px 11.6px}
+53.33%{translate:-4.7px 10.1px}
+54.44%{translate:-4.5px 7.7px}
+55.56%{translate:-4.3px 4.5px}
+56.67%{translate:-4.2px 0.4px}
+57.78%{translate:-4px -4.5px}
+58.89%{translate:-3.8px -10.1px}
+60%{translate:-3.7px -16.6px}
+61.11%{translate:-4.2px -17.2px}
+62.22%{translate:-4.8px -17.7px}
+63.33%{translate:-5.4px -18.3px}
+64.44%{translate:-5.9px -18.8px}
+65.56%{translate:-6.5px -19.4px;animation-timing-function:steps(1, end)}
+70%,66.67%{translate:3px 50px}
+73.33%{translate:2.8px 31.2px}
+76.67%{translate:-0.1px 16.4px}
+80%{translate:2px 6px}
+83.33%{translate:0.2px 0.5px}
+}
+@keyframes sparkling-water-bubble-move-2 {
+1.11%,0%,76.67%,100%{translate:0px 0px}
+4.44%{translate:0px -5.2px}
+7.78%{translate:0px -14.6px;animation-timing-function:steps(1, end)}
+8.89%{translate:0px 55px}
+27.78%{translate:-21.6px 55px}
+31.11%{translate:-22.2px 41.4px}
+34.44%{translate:-19.6px 41.3px}
+36.67%{translate:-18.9px 39.3px}
+38.89%{translate:-19.2px 36.3px}
+41.11%{translate:-19px 37.7px}
+43.33%{translate:-17.7px 33.3px}
+45.56%{translate:-17.5px 32.7px}
+47.78%{translate:-17.7px 34px}
+50%{translate:-16.6px 29.5px}
+52.22%{translate:-16.1px 27.7px}
+53.33%{translate:-16px 26.2px}
+54.44%{translate:-15.8px 23.8px}
+55.56%{translate:-15.6px 20.6px}
+56.67%{translate:-15.5px 16.5px}
+57.78%{translate:-15.3px 11.6px}
+58.89%{translate:-15.1px 6px}
+60%{translate:-15px -0.5px}
+61.11%{translate:-15.2px -8.1px}
+62.22%{translate:-15.5px -15.7px}
+63.33%{translate:-15.7px -23.3px;animation-timing-function:steps(1, end)}
+64.44%{translate:3px 55px}
+67.78%{translate:3.4px 31px}
+71.11%{translate:-0.1px 13.3px}
+74.44%{translate:0.7px 2.6px}
+}
+@keyframes sparkling-water-bubble-move-3 {
+11.11%,0%,87.78%,100%{translate:0px 0px}
+14.44%{translate:0.2px -5.1px}
+17.78%{translate:0.7px -14.3px}
+21.11%{translate:-2px -26.3px}
+22.22%{translate:0px -30.8px;animation-timing-function:steps(1, end)}
+23.33%{translate:0px 36px}
+31.11%{translate:3.7px 36px}
+34.44%{translate:2.6px 26.8px}
+37.78%{translate:2.3px 19.2px}
+38.89%{translate:2.2px 17.5px}
+41.11%{translate:2.4px 18.9px}
+43.33%{translate:3.6px 14.5px}
+45.56%{translate:3.9px 13.9px}
+47.78%{translate:3.6px 15.2px}
+50%{translate:4.8px 10.7px}
+52.22%{translate:5.2px 8.9px}
+53.33%{translate:5.4px 7.4px}
+54.44%{translate:5.6px 5px}
+55.56%{translate:5.7px 1.8px}
+56.67%{translate:5.9px -2.3px}
+57.78%{translate:6.1px -7.2px}
+58.89%{translate:6.2px -12.8px}
+60%{translate:6.4px -19.3px}
+61.11%{translate:6.6px -20.3px}
+62.22%{translate:6.8px -21.3px}
+63.33%{translate:7px -22.3px}
+64.44%{translate:7.2px -23.3px}
+65.56%{translate:7.4px -24.3px}
+66.67%{translate:7.6px -25.4px}
+67.78%{translate:7.8px -26.4px;animation-timing-function:steps(1, end)}
+72.22%,68.89%{translate:3px 36px}
+75.56%{translate:1.6px 23.3px}
+78.89%{translate:1.5px 13.1px}
+82.22%{translate:2.4px 5.6px}
+85.56%{translate:-0.3px 1.1px}
+}
+@keyframes sparkling-water-swell-size {
+0%,16.67%,100%{scale:1 1}
+6.67%{scale:1.143 1.143}
+11.11%,10%{scale:1.357 1.289}
+14.44%{scale:1.595 1.515}
+15.56%{scale:1.619 1.538;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-bubble-move-4 {
+1.11%,0%,93.33%,100%{translate:0px 0px}
+2.22%{translate:-0.2px -1.8px}
+3.33%{translate:-0.4px -5px}
+4.44%{translate:-0.6px -9.2px}
+5.56%{translate:-0.8px -14.2px}
+6.67%{translate:-1px -19.8px}
+7.78%{translate:-1.3px -20.1px}
+8.89%{translate:-1.7px -20.7px}
+10%{translate:-2px -21px}
+11.11%{translate:-2.3px -20.8px}
+12.22%{translate:-2.6px -21.4px}
+13.33%{translate:-3px -22.5px}
+14.44%{translate:-3.3px -23.1px}
+15.56%{translate:-3.6px -22.5px;animation-timing-function:steps(1, end)}
+16.67%{translate:0px 43px}
+37.78%{translate:-40.3px 43px}
+41.11%{translate:-39px 31.2px}
+44.44%{translate:-36.5px 18.8px}
+45.56%{translate:-36.6px 18.8px}
+47.78%{translate:-36.8px 20.1px}
+50%{translate:-35.7px 15.6px}
+52.22%{translate:-35.2px 13.8px}
+53.33%{translate:-35.1px 12.3px}
+54.44%{translate:-34.9px 9.9px}
+55.56%{translate:-34.7px 6.7px}
+56.67%{translate:-34.6px 2.6px}
+57.78%{translate:-34.4px -2.3px}
+58.89%{translate:-34.2px -7.9px}
+60%{translate:-34.1px -14.4px}
+61.11%{translate:-34.6px -19.9px}
+62.22%{translate:-35.1px -25.3px}
+63.33%{translate:-35.6px -30.8px;animation-timing-function:steps(1, end)}
+77.78%,64.44%{translate:3px 43px}
+81.11%{translate:1.3px 27.9px}
+84.44%{translate:2.3px 15.7px}
+87.78%{translate:1.9px 6.7px}
+91.11%{translate:-0.3px 1.3px}
+}
+@keyframes sparkling-water-bubble-move-5 {
+13.33%,0%,80%,100%{translate:0px 0px}
+16.67%{translate:0.7px -7.2px}
+20%{translate:-0.8px -20.3px}
+23.33%{translate:-0.5px -37.2px}
+24.44%{translate:0px -43.6px;animation-timing-function:steps(1, end)}
+25.56%{translate:0px 29px}
+26.67%{translate:38.1px 29px}
+30%{translate:33px 5.6px}
+33.33%{translate:33.2px 6.1px}
+35.56%{translate:33.8px 4.5px}
+37.78%{translate:33.5px 1.6px}
+40%{translate:33.5px 1.2px}
+42.22%{translate:34.1px 0.4px}
+44.44%{translate:35.3px -4px}
+46.67%{translate:34.9px -1.7px}
+48.89%{translate:35.4px -3.8px}
+51.11%{translate:36.3px -7.5px}
+52.22%{translate:36.5px -8px}
+53.33%{translate:36.7px -9.5px}
+54.44%{translate:36.8px -11.9px}
+55.56%{translate:37px -15.2px}
+56.67%{translate:37.2px -19.2px}
+57.78%{translate:37.3px -24.1px}
+58.89%{translate:37.5px -29.8px}
+60%{translate:37.7px -36.2px}
+61.11%{translate:38.1px -36.8px}
+62.22%{translate:38.6px -37.4px}
+63.33%{translate:39px -38px}
+64.44%{translate:39.5px -38.6px}
+65.56%{translate:39.9px -39.2px}
+66.67%{translate:40.4px -39.8px;animation-timing-function:steps(1, end)}
+67.78%{translate:3px 29px}
+71.11%{translate:2.9px 16.3px}
+74.44%{translate:1.9px 7px}
+77.78%{translate:-0.3px 1.3px}
+}
+@keyframes sparkling-water-bubble-move-6 {
+15.56%,0%,73.33%,100%{translate:0px 0px}
+18.89%{translate:-0.1px -7.7px}
+22.22%{translate:1.1px -21.7px}
+25.56%{translate:-1.6px -39.9px}
+27.78%{translate:0px -53.9px;animation-timing-function:steps(1, end)}
+28.89%{translate:0px 22px}
+38.89%{translate:3.5px 22px}
+42.22%{translate:2.9px 5.3px}
+44.44%{translate:4px -3.5px}
+46.67%{translate:3.6px -1.3px}
+48.89%{translate:4.1px -3.4px}
+51.11%{translate:5px -7px}
+52.22%{translate:5.2px -7.6px}
+53.33%{translate:5.3px -9.1px}
+54.44%{translate:5.5px -11.5px}
+55.56%{translate:5.7px -14.7px}
+56.67%{translate:5.8px -18.8px}
+57.78%{translate:6px -23.7px}
+58.89%{translate:6.2px -29.3px}
+60%{translate:6.3px -35.8px}
+61.11%{translate:6.4px -48.2px}
+62.22%{translate:6.5px -60.6px;animation-timing-function:steps(1, end)}
+63.89%,63.33%{translate:3px 22px}
+67.22%{translate:3.2px 10px}
+70.56%{translate:0.8px 2.4px}
+}
+@keyframes sparkling-water-bubble-move-7 {
+7.78%,0%,86.67%,100%{translate:0px 0px}
+11.11%{translate:-0.4px -6px}
+14.44%{translate:-0.3px -16.9px}
+17.78%{translate:1.6px -31px}
+20%{translate:0px -41.9px;animation-timing-function:steps(1, end)}
+21.11%{translate:0px 25px}
+40%{translate:-6.5px 25px}
+43.33%{translate:-8.1px 9.9px}
+46.67%{translate:-9.1px 1.9px}
+47.78%{translate:-9.1px 1px}
+50%{translate:-8px -3.5px}
+52.22%{translate:-7.5px -5.2px}
+53.33%{translate:-7.4px -6.8px}
+54.44%{translate:-7.2px -9.2px}
+55.56%{translate:-7px -12.4px}
+56.67%{translate:-6.9px -16.5px}
+57.78%{translate:-6.7px -21.4px}
+58.89%{translate:-6.5px -27px}
+60%{translate:-6.4px -33.5px}
+61.11%{translate:-5.9px -37.5px}
+62.22%{translate:-5.5px -41.6px}
+63.33%{translate:-5.1px -45.6px}
+64.44%{translate:-4.6px -49.6px;animation-timing-function:steps(1, end)}
+74.44%,65.56%{translate:3px 25px}
+77.78%{translate:0.9px 14.1px}
+81.11%{translate:2.6px 6px}
+84.44%{translate:0.6px 1.2px}
+}
+@keyframes sparkling-water-fizz-move {
+0%,23.33%,41.11%,60%,76.67%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+5.56%{translate:60px 118px}
+11.56%{translate:58.5px 99.7px}
+17.22%{translate:61.7px 77.7px}
+22.22%{translate:60.5px 57px;animation-timing-function:steps(1, end)}
+24.44%{translate:78px 118px}
+30.04%{translate:77.2px 99.7px}
+35.33%{translate:81.1px 77.7px}
+40%{translate:80.6px 57px;animation-timing-function:steps(1, end)}
+42.22%{translate:33px 118px}
+48.22%{translate:30.6px 99.7px}
+53.89%{translate:32.6px 77.7px}
+58.89%{translate:30.2px 57px;animation-timing-function:steps(1, end)}
+61.11%{translate:66px 118px}
+66.31%{translate:64.8px 99.7px}
+71.22%{translate:68.2px 77.7px}
+75.56%{translate:67.2px 57px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fizz-move-2 {
+0%,27.78%,44.44%,64.44%,82.22%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+8.89%{translate:44px 118px}
+15.29%{translate:45.2px 99.7px}
+21.33%{translate:41.6px 77.7px}
+26.67%{translate:42.6px 57px;animation-timing-function:steps(1, end)}
+28.89%{translate:30px 118px}
+34.09%{translate:30.7px 99.7px}
+39%{translate:26.5px 77.7px}
+43.33%{translate:26.9px 57px;animation-timing-function:steps(1, end)}
+46.67%{translate:80px 118px}
+52.67%{translate:82.5px 99.7px}
+58.33%{translate:80.5px 77.7px}
+63.33%{translate:82.9px 57px;animation-timing-function:steps(1, end)}
+65.56%{translate:40px 118px}
+71.16%{translate:41px 99.7px}
+76.44%{translate:37.3px 77.7px}
+81.11%{translate:38.1px 57px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fizz-move-3 {
+0%,30%,48.89%,65.56%,83.33%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+13.33%{translate:70px 118px}
+18.93%{translate:68.9px 99.7px}
+24.22%{translate:72.5px 77.7px}
+28.89%{translate:71.7px 57px;animation-timing-function:steps(1, end)}
+31.11%{translate:74px 118px}
+37.11%{translate:73px 99.7px}
+42.78%{translate:76.8px 77.7px}
+47.78%{translate:76.2px 57px;animation-timing-function:steps(1, end)}
+52.22%{translate:62px 118px}
+56.62%{translate:60.6px 99.7px}
+60.78%{translate:63.9px 77.7px}
+64.44%{translate:62.7px 57px;animation-timing-function:steps(1, end)}
+66.67%{translate:78px 118px}
+72.27%{translate:77.2px 99.7px}
+77.56%{translate:81.1px 77.7px}
+82.22%{translate:80.6px 57px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fizz-move-4 {
+0%,33.33%,51.11%,68.89%,85.56%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+16.67%{translate:36px 118px}
+22.27%{translate:36.9px 99.7px}
+27.56%{translate:33px 77.7px}
+32.22%{translate:33.6px 57px;animation-timing-function:steps(1, end)}
+34.44%{translate:80px 118px}
+40.04%{translate:82.5px 99.7px}
+45.33%{translate:80.5px 77.7px}
+50%{translate:82.9px 57px;animation-timing-function:steps(1, end)}
+54.44%{translate:45px 118px}
+59.24%{translate:46.2px 99.7px}
+63.78%{translate:42.7px 77.7px}
+67.78%{translate:43.7px 57px;animation-timing-function:steps(1, end)}
+70%{translate:56px 118px}
+75.2%{translate:57.6px 99.7px}
+80.11%{translate:54.6px 77.7px}
+84.44%{translate:56px 57px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fizz-move-5 {
+0%,35.56%,54.44%,71.11%,86.67%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+20%{translate:79px 118px}
+25.2%{translate:78.2px 99.7px}
+30.11%{translate:82.2px 77.7px}
+34.44%{translate:81.8px 57px;animation-timing-function:steps(1, end)}
+37.78%{translate:33px 118px}
+43.38%{translate:30.6px 99.7px}
+48.67%{translate:32.6px 77.7px}
+53.33%{translate:30.2px 57px;animation-timing-function:steps(1, end)}
+56.67%{translate:72px 118px}
+61.47%{translate:71px 99.7px}
+66%{translate:74.7px 77.7px}
+70%{translate:73.9px 57px;animation-timing-function:steps(1, end)}
+72.22%{translate:34px 118px}
+77.02%{translate:31.6px 99.7px}
+81.56%{translate:33.7px 77.7px}
+85.56%{translate:31.4px 57px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fizz-move-6 {
+0%,37.78%,56.67%,74.44%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+22.22%{translate:64px 118px}
+27.42%{translate:65.9px 99.7px}
+32.33%{translate:63.2px 77.7px}
+36.67%{translate:65px 57px;animation-timing-function:steps(1, end)}
+40%{translate:81px 118px}
+45.6%{translate:83.5px 99.7px}
+50.89%{translate:81.6px 77.7px}
+55.56%{translate:84px 57px;animation-timing-function:steps(1, end)}
+58.89%{translate:34px 118px}
+64.09%{translate:34.8px 99.7px}
+69%{translate:30.9px 77.7px}
+73.33%{translate:31.4px 57px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fly-turn-turn {
+15.56%,0%,98.89%,100%{rotate:0deg}
+24.44%{rotate:-120deg;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fly-fly-move {
+15.56%,0%,98.89%,100%{translate:0px 0px}
+19.68%{translate:0px -24px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+24.44%{translate:0px 8px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fly-side-move {
+15.56%,0%,98.89%,100%{translate:0px 0px}
+24.44%{translate:-43px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-drop-fade {
+0%,24.44%,100%{opacity:0}
+15.56%{opacity:1}
+}
+@keyframes sparkling-water-fly-turn-turn-2 {
+25.56%,0%,98.89%,100%{rotate:0deg}
+36.67%{rotate:-70deg;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fly-fly-move-2 {
+25.56%,0%,98.89%,100%{translate:0px 0px}
+30.77%{translate:0px -28px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+36.67%{translate:0px 8px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fly-side-move-2 {
+25.56%,0%,98.89%,100%{translate:0px 0px}
+36.67%{translate:-6px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-drop-fade-2 {
+0%,36.67%,100%{opacity:0}
+25.56%{opacity:1}
+}
+@keyframes sparkling-water-fly-turn-turn-3 {
+26.67%,0%,98.89%,100%{rotate:0deg}
+35.56%{rotate:90deg;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fly-fly-move-3 {
+26.67%,0%,98.89%,100%{translate:0px 0px}
+30.69%{translate:0px -17px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+35.56%{translate:0px 8px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fly-side-move-3 {
+26.67%,0%,98.89%,100%{translate:0px 0px}
+35.56%{translate:3px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-drop-fade-3 {
+0%,35.56%,100%{opacity:0}
+26.67%{opacity:1}
+}
+@keyframes sparkling-water-fly-turn-turn-4 {
+63.33%,0%,98.89%,100%{rotate:0deg}
+74.44%{rotate:-80deg;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fly-fly-move-4 {
+63.33%,0%,98.89%,100%{translate:0px 0px}
+68.2%{translate:0px -22px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+74.44%{translate:0px 14px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-fly-side-move-4 {
+63.33%,0%,98.89%,100%{translate:0px 0px}
+74.44%{translate:-5px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes sparkling-water-drop-fade-4 {
+0%,74.44%,100%{opacity:0}
+63.33%{opacity:1}
+}
+@keyframes sparkling-water-glass-turn {
+71.11%,0%,85.56%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+73.89%{rotate:3.4deg}
+78.33%{rotate:-2deg}
+82.22%{rotate:1deg}
+}
+</style>
+<defs><mask id="sparkling-water-water-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="sparkling-water-inside" d="M27-20l0 56c-4.4 13-7 30-7 46 0 12 5 20 9.5 24.5 5.5 5 16.5 6.5 26.5 6.5s21-1.5 26.5-6.5c4.5-4.5 9.5-12.5 9.5-24.5 0-16-2.6-33-7-46l0-56Z"/></mask><mask id="sparkling-water-water-window-2" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="sparkling-water-inside" d="M27-20l0 56c-4.4 13-7 30-7 46 0 12 5 20 9.5 24.5 5.5 5 16.5 6.5 26.5 6.5s21-1.5 26.5-6.5c4.5-4.5 9.5-12.5 9.5-24.5 0-16-2.6-33-7-46l0-56Z"/></mask><mask id="sparkling-water-dip-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><g class="sparkling-water-slice"><path class="sparkling-water-inside" d="M88 8.5c12.43 0 22.5 10.07 22.5 22.5s-10.07 22.5-22.5 22.5-22.5-10.07-22.5-22.5 10.07-22.5 22.5-22.5ZM89 10.4c12.43 0 22.5 10.07 22.5 22.5s-10.07 22.5-22.5 22.5-22.5-10.07-22.5-22.5 10.07-22.5 22.5-22.5Z"/></g></mask><mask id="sparkling-water-water-window-3" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="sparkling-water-inside" d="M27-20l0 56c-4.4 13-7 30-7 46 0 12 5 20 9.5 24.5 5.5 5 16.5 6.5 26.5 6.5s21-1.5 26.5-6.5c4.5-4.5 9.5-12.5 9.5-24.5 0-16-2.6-33-7-46l0-56Z"/></mask></defs>
+<g class="sparkling-water-glass"><path class="sparkling-water-part-1" d="M88 33c5 15 8.5 30 8.5 48 0 14-3.9 25-8.1 32.4-4.4 7.6-17.4 10.6-32.4 10.6s-28-3-32.4-10.6c-4.2-7.4-8.1-18.4-8.1-32.4 0-18 3.5-33 8.5-48 0-11 64-11 64 0Z"/><path class="sparkling-water-part-2" d="M56 27.2c15.74 0 28.5 2.6 28.5 5.8s-12.76 5.8-28.5 5.8-28.5-2.6-28.5-5.8 12.76-5.8 28.5-5.8Z"/><path class="sparkling-water-part-3" d="M24 33c0-11.2 64-11.2 64 0l-3.5 0c0-7.6-57-7.6-57 0Z"/><g mask="url(#sparkling-water-water-window)"><path class="sparkling-water-body" d="M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.6-.3 16.6-1 9.2-1.6 12.2-2.8 4.4-2.5 4.4-3.8c8.9 26.7 17.9 53.3 26.8 80l-120 0Z"/><path class="sparkling-water-part-5" d="M89.6 53c1.8 9 2.4 17 2.4 29s-5 20-9.5 24.5c-5.5 5-16.5 6.5-26.5 6.5-9 0-18-1-23-4 17 .5 36-2 44-13 8-12 9-26 12.6-43Z"/><path class="sparkling-water-top" d="M22.8 50c0 1.3 1.5 2.6 4.5 3.8s7.1 2.1 12.1 2.8 10.8 1 16.6 1 11.6-.3 16.6-1 9.2-1.6 12.2-2.8 4.4-2.5 4.4-3.8-1.5-2.6-4.4-3.8-7.1-2.1-12.2-2.8-10.8-1-16.6-1-11.5.4-16.6 1-9.2 1.6-12.1 2.8-4.5 2.5-4.5 3.8Z"/><g class="sparkling-water-fizz"><path class="sparkling-water-part-17" d="M0-3.6c1.99 0 3.6 1.61 3.6 3.6s-1.61 3.6-3.6 3.6-3.6-1.61-3.6-3.6 1.61-3.6 3.6-3.6Z"/><path class="sparkling-water-part-18" d="M-.1-3c1.55 0 2.8 1.25 2.8 2.8s-1.25 2.8-2.8 2.8-2.8-1.25-2.8-2.8 1.25-2.8 2.8-2.8Z"/></g>,<g class="sparkling-water-fizz-2"><path class="sparkling-water-part-17" d="M0-3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3Z"/><path class="sparkling-water-part-18" d="M-.1-2.4c1.22 0 2.2.98 2.2 2.2s-.98 2.2-2.2 2.2-2.2-.98-2.2-2.2.98-2.2 2.2-2.2Z"/></g>,<g class="sparkling-water-fizz-3"><path class="sparkling-water-part-17" d="M0-4c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4Z"/><path class="sparkling-water-part-18" d="M-.1-3.4c1.77 0 3.2 1.43 3.2 3.2s-1.43 3.2-3.2 3.2-3.2-1.43-3.2-3.2 1.43-3.2 3.2-3.2Z"/></g><g class="sparkling-water-bubble"><path class="sparkling-water-part-17" d="M41 69.4c3.65 0 6.6 2.95 6.6 6.6s-2.95 6.6-6.6 6.6-6.6-2.95-6.6-6.6 2.95-6.6 6.6-6.6Z"/><path class="sparkling-water-part-18" d="M40.8 70.1c3.09 0 5.6 2.51 5.6 5.6s-2.51 5.6-5.6 5.6-5.6-2.51-5.6-5.6 2.51-5.6 5.6-5.6Z"/><path class="sparkling-water-inside" d="M37.61 72.25c.97-.88 2.16-1.16 2.65-.61s.09 1.69-.88 2.57-2.17 1.15-2.66.61-.08-1.7.89-2.57Z"/></g>,<g class="sparkling-water-bubble-2"><path class="sparkling-water-part-17" d="M66 66.2c2.65 0 4.8 2.15 4.8 4.8s-2.15 4.8-4.8 4.8-4.8-2.15-4.8-4.8 2.15-4.8 4.8-4.8Z"/><path class="sparkling-water-part-18" d="M65.8 66.9c2.1 0 3.8 1.7 3.8 3.8s-1.7 3.8-3.8 3.8-3.8-1.7-3.8-3.8 1.7-3.8 3.8-3.8Z"/><path class="sparkling-water-inside" d="M63.53 68.27c.71-.64 1.58-.84 1.93-.44s.06 1.23-.64 1.87-1.58.84-1.93.44-.06-1.23.64-1.87Z"/></g>,<g class="sparkling-water-bubble-3"><path class="sparkling-water-part-17" d="M59 82.6c4.09 0 7.4 3.31 7.4 7.4s-3.31 7.4-7.4 7.4-7.4-3.31-7.4-7.4 3.31-7.4 7.4-7.4Z"/><path class="sparkling-water-part-18" d="M58.8 83.3c3.53 0 6.4 2.87 6.4 6.4s-2.87 6.4-6.4 6.4-6.4-2.87-6.4-6.4 2.87-6.4 6.4-6.4Z"/><path class="sparkling-water-inside" d="M55.2 85.79c1.09-.98 2.42-1.29 2.96-.68s.11 1.9-.98 2.88-2.42 1.29-2.97.68-.1-1.89.99-2.88Z"/></g></g><g class="sparkling-water-drop-2"><g class="sparkling-water-fly-side"><g class="sparkling-water-fly-fly"><g class="sparkling-water-fly-turn"><path class="sparkling-water-drop" d="M65.4 44c2 .6 4 3.4 3.4 5.6-.8 2.4-4.6 2.4-5.6 0-.8-2.2.4-6 2.2-5.6Z"/></g></g></g></g><g class="sparkling-water-slice"><path class="sparkling-water-part-7" d="M89 10.4c12.43 0 22.5 10.07 22.5 22.5s-10.07 22.5-22.5 22.5-22.5-10.07-22.5-22.5 10.07-22.5 22.5-22.5Z"/><g class="sparkling-water-turn"><path class="sparkling-water-part-8" d="M87.84 30.01l5.15 22.93c11.84-2.7 19.4-14.28 17.11-26.2s-13.64-19.86-25.62-17.96-20.3 12.95-18.81 25 12.27 20.72 24.36 19.63Z"/><path class="sparkling-water-part-9" d="M87.84 30.01l4.62 19.56c9.97-2.39 16.28-12.24 14.28-22.3s-11.59-16.74-21.73-15.13-17.18 10.92-15.98 21.11 10.25 17.6 20.47 16.79Z"/><path class="sparkling-water-part-10" d="M86.6 34.96l1.53 11.14c-.13 2-.13 2-1.79 2.12-2.28.24-6.27-1.17-7.89-2.8-1.21-1.13-1.21-1.13-.05-2.76Z"/><path class="sparkling-water-part-11" d="M84.11 32.57l-7.42 8.43c-1.59 1.22-1.59 1.22-2.77.05-1.63-1.48-3.18-5.3-3.03-7.49.03-1.67.03-1.67 2.03-1.9Z"/><path class="sparkling-water-part-11" d="M84.24 29.13l-11.24.16c-1.97-.37-1.97-.37-1.89-2.03.04-2.3 1.93-6.09 3.73-7.5 1.28-1.06 1.28-1.06 2.77.29Z"/><path class="sparkling-water-part-10" d="M86.98 26.93l-7.53-8.38c-1.02-1.73-1.02-1.73.3-2.76 1.85-1.5 6.06-2.56 8.41-2.09 1.63.29 1.63.29 1.55 2.3Z"/><path class="sparkling-water-part-10" d="M90.43 27.58l1.6-11.13c.69-1.89.69-1.89 2.31-1.55 2.26.4 5.71 2.86 6.81 4.86.86 1.43.86 1.43-.7 2.69Z"/><path class="sparkling-water-part-10" d="M92.18 30.6l9.45-6.1c1.87-.72 1.87-.72 2.68.73 1.18 1.96 1.58 6.18.8 8.32-.52 1.59-.52 1.59-2.49 1.23Z"/><path class="sparkling-water-part-10" d="M90.81 34.12l11.04 2.9c1.77.93 1.77.93 1.21 2.5-1.28 2.91-5.14 6.38-8.16 7.35-1.61.39-1.61.39-2.36-1.47Z"/></g></g><g class="sparkling-water-drop-3"><g class="sparkling-water-fly-side-2"><g class="sparkling-water-fly-fly-2"><g class="sparkling-water-fly-turn-2"><path class="sparkling-water-drop" d="M37.4 42c2 .6 4 3.4 3.4 5.6-.8 2.4-4.6 2.4-5.6 0-.8-2.2.4-6 2.2-5.6Z"/></g></g></g></g><g class="sparkling-water-drop-4"><g class="sparkling-water-fly-side-3"><g class="sparkling-water-fly-fly-3"><g class="sparkling-water-fly-turn-3"><path class="sparkling-water-drop" d="M69.4 44.6c1.2-1.4 4.4-.4 5.2 1.8.4 1.6-1.8 2.2-3.6 1.2-1.4-.8-2.4-2-1.6-3Z"/></g></g></g></g><g class="sparkling-water-drop-5"><g class="sparkling-water-fly-side-4"><g class="sparkling-water-fly-fly-4"><g class="sparkling-water-fly-turn-4"><path class="sparkling-water-drop" d="M36.4 36c2 .6 4 3.4 3.4 5.6-.8 2.4-4.6 2.4-5.6 0-.8-2.2.4-6 2.2-5.6Z"/></g></g></g></g><g mask="url(#sparkling-water-dip-window)"><g mask="url(#sparkling-water-water-window-2)"><path class="sparkling-water-veil" d="M22.8 50c0 .3 1.5.5 4.5.8s7.1.4 12.1.5 10.8.2 16.6.2 11.6-.1 16.6-.2 9.2-.3 12.2-.5 4.4-.5 4.4-.8c8.9 26.7 17.9 53.3 26.8 80l-120 0Z"/></g></g><g mask="url(#sparkling-water-water-window-3)"><g class="sparkling-water-fizz-4"><path class="sparkling-water-part-17" d="M0-3.4c1.88 0 3.4 1.52 3.4 3.4s-1.52 3.4-3.4 3.4-3.4-1.52-3.4-3.4 1.52-3.4 3.4-3.4Z"/><path class="sparkling-water-part-18" d="M-.1-2.8c1.44 0 2.6 1.16 2.6 2.6s-1.16 2.6-2.6 2.6-2.6-1.16-2.6-2.6 1.16-2.6 2.6-2.6Z"/></g>,<g class="sparkling-water-fizz-5"><path class="sparkling-water-part-17" d="M0-3.8c2.1 0 3.8 1.7 3.8 3.8s-1.7 3.8-3.8 3.8-3.8-1.7-3.8-3.8 1.7-3.8 3.8-3.8Z"/><path class="sparkling-water-part-18" d="M-.1-3.2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3Z"/></g>,<g class="sparkling-water-fizz-6"><path class="sparkling-water-part-17" d="M0-3.1c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1-3.1-1.39-3.1-3.1 1.39-3.1 3.1-3.1Z"/><path class="sparkling-water-part-18" d="M-.1-2.5c1.27 0 2.3 1.03 2.3 2.3s-1.03 2.3-2.3 2.3-2.3-1.03-2.3-2.3 1.03-2.3 2.3-2.3Z"/></g><g class="sparkling-water-bubble-4"><g class="sparkling-water-swell"><path class="sparkling-water-part-17" d="M80 74.6c4.64 0 8.4 3.76 8.4 8.4s-3.76 8.4-8.4 8.4-8.4-3.76-8.4-8.4 3.76-8.4 8.4-8.4Z"/><path class="sparkling-water-part-18" d="M79.8 75.3c4.09 0 7.4 3.31 7.4 7.4s-3.31 7.4-7.4 7.4-7.4-3.31-7.4-7.4 3.31-7.4 7.4-7.4Z"/><path class="sparkling-water-inside" d="M75.68 78.22c1.24-1.11 2.75-1.46 3.37-.77s.12 2.15-1.12 3.27-2.74 1.46-3.37.77-.12-2.15 1.12-3.27Z"/></g></g>,<g class="sparkling-water-bubble-5"><path class="sparkling-water-part-17" d="M36.5 91.2c3.2 0 5.8 2.6 5.8 5.8s-2.6 5.8-5.8 5.8-5.8-2.6-5.8-5.8 2.6-5.8 5.8-5.8Z"/><path class="sparkling-water-part-18" d="M36.3 91.9c2.65 0 4.8 2.15 4.8 4.8s-2.15 4.8-4.8 4.8-4.8-2.15-4.8-4.8 2.15-4.8 4.8-4.8Z"/><path class="sparkling-water-inside" d="M33.52 93.7c.85-.77 1.9-1.01 2.33-.53s.08 1.49-.78 2.26-1.9 1.01-2.33.53-.07-1.49.78-2.26Z"/></g>,<g class="sparkling-water-bubble-6"><path class="sparkling-water-part-17" d="M50.5 100c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4Z"/><path class="sparkling-water-part-18" d="M50.3 100.7c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3Z"/><path class="sparkling-water-inside" d="M48.44 101.73c.6-.54 1.32-.7 1.61-.37s.06 1.02-.53 1.55-1.32.7-1.61.37-.06-1.02.53-1.55Z"/></g>,<g class="sparkling-water-bubble-7"><path class="sparkling-water-part-17" d="M74 95.4c3.09 0 5.6 2.51 5.6 5.6s-2.51 5.6-5.6 5.6-5.6-2.51-5.6-5.6 2.51-5.6 5.6-5.6Z"/><path class="sparkling-water-part-18" d="M73.8 96.1c2.54 0 4.6 2.06 4.6 4.6s-2.06 4.6-4.6 4.6-4.6-2.06-4.6-4.6 2.06-4.6 4.6-4.6Z"/><path class="sparkling-water-inside" d="M71.12 97.82c.83-.75 1.84-.98 2.25-.52s.08 1.44-.75 2.18-1.83.98-2.25.52-.07-1.44.75-2.18Z"/></g></g><path class="sparkling-water-part-38" d="M88 33c5 15 8.5 30 8.5 48 0 14-3.9 25-8.1 32.4-2.8 4.8-9.4 7.8-16.8 9.2 8.4-4 20.8-18.6 20.8-41.6 0-17-3-32-7.4-44Z"/><path class="sparkling-water-part-39" d="M24 33c-5 15-8.5 30-8.5 48 0 14 3.9 25 8.1 32.4 1.4 2.4 3.8 1 2.4-2.4-3.6-8-6.2-16-6.2-30 0-17 2.8-32 7.2-44Z"/><path class="sparkling-water-inside" d="M31 113.6c1 5 13 8 23 7.8 5-.2 4-3.4 0-3.8-9-.6-15-2.2-19-4.8-2-1.2-4.4-1-4 .8Z"/><path class="sparkling-water-inside" d="M25.4 64c-2 8-2 18 .2 25 1.4 4.4 6.8 3.6 6.4-1-.8-8-.4-15 1-22 1-5.4-6-7.4-7.6-2Z"/><path class="sparkling-water-part-3" d="M24 33c0 11.2 64 11.2 64 0l-3.5 0c0 7.6-57 7.6-57 0Z"/><path class="sparkling-water-inside" d="M25.6 33.6c2.4 8.8 58.4 8.8 60.8 0-3.4 6.8-57.4 6.8-60.8 0Z"/></g>
+</svg>

@@ -1,0 +1,506 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji microbe">
+<style>
+.microbe { --loop: 1.2s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.microbe-pilus { fill: var(--emoji-green-9) }
+.microbe-pilus-2 { animation: microbe-pilus-translate var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate var(--time) cubic-bezier(.33,0,.42,.82) }
+.microbe-pilus-3 { fill: var(--emoji-green-21) }
+.microbe-pilus-4 { animation: microbe-pilus-translate-2 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-2 var(--time) cubic-bezier(.33,0,.42,1.41) }
+.microbe-pilus-5 { animation: microbe-pilus-translate-3 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-3 var(--time) cubic-bezier(.33,0,.42,1.12) }
+.microbe-pilus-6 { animation: microbe-pilus-translate-4 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-4 var(--time) cubic-bezier(.33,0,.42,1.16) }
+.microbe-pilus-7 { animation: microbe-pilus-translate-5 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-5 var(--time) cubic-bezier(.33,0,.42,1.06) }
+.microbe-pilus-8 { animation: microbe-pilus-translate-6 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-6 var(--time) cubic-bezier(.33,0,.42,1.08) }
+.microbe-pilus-9 { animation: microbe-pilus-translate-7 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-7 var(--time) cubic-bezier(.33,0,.42,.45) }
+.microbe-pilus-10 { animation: microbe-pilus-translate-8 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-8 var(--time) cubic-bezier(.33,0,.67,1) }
+.microbe-pilus-11 { animation: microbe-pilus-translate-9 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-9 var(--time) cubic-bezier(.33,0,.42,.67) }
+.microbe-pilus-12 { animation: microbe-pilus-translate-10 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-10 var(--time) cubic-bezier(.33,0,.42,.89) }
+.microbe-pilus-13 { animation: microbe-pilus-translate-11 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-11 var(--time) cubic-bezier(.33,0,.42,.93) }
+.microbe-pilus-14 { animation: microbe-pilus-translate-12 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-12 var(--time) cubic-bezier(.33,0,.42,.92) }
+.microbe-pilus-15 { animation: microbe-pilus-translate-13 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-13 var(--time) cubic-bezier(.33,0,.42,.88) }
+.microbe-pilus-16 { animation: microbe-pilus-translate-14 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-14 var(--time) cubic-bezier(.33,0,.65,1) }
+.microbe-pilus-17 { animation: microbe-pilus-translate-15 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-15 var(--time) cubic-bezier(.33,0,.65,1) }
+.microbe-pilus-18 { animation: microbe-pilus-translate-16 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-16 var(--time) cubic-bezier(.33,0,.42,.59) }
+.microbe-pilus-19 { animation: microbe-pilus-translate-17 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-17 var(--time) cubic-bezier(.33,0,.42,1.13) }
+.microbe-pilus-20 { animation: microbe-pilus-translate-18 var(--time) cubic-bezier(.33,0,.39,1), microbe-pilus-rotate-18 var(--time) cubic-bezier(.33,0,.42,1.09) }
+.microbe-pilus-21 { animation: microbe-pilus-translate-19 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-19 var(--time) cubic-bezier(.33,0,.42,1.1) }
+.microbe-pilus-22 { animation: microbe-pilus-translate-20 var(--time) cubic-bezier(.41,0,.67,.84), microbe-pilus-rotate-20 var(--time) cubic-bezier(.33,0,.42,1.07) }
+.microbe-pilus-23 { animation: microbe-pilus-translate-21 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-21 var(--time) cubic-bezier(.33,0,.42,1.12) }
+.microbe-pilus-24 { animation: microbe-pilus-translate-22 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-22 var(--time) cubic-bezier(.33,0,.42,1.41) }
+.microbe-pilus-25 { animation: microbe-pilus-translate-23 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-23 var(--time) cubic-bezier(.33,0,.42,1.27) }
+.microbe-pilus-26 { animation: microbe-pilus-translate-24 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-24 var(--time) cubic-bezier(.33,0,.42,.9) }
+.microbe-pilus-27 { animation: microbe-pilus-translate-25 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-25 var(--time) cubic-bezier(.33,0,.42,.92) }
+.microbe-pilus-28 { animation: microbe-pilus-translate-26 var(--time) cubic-bezier(.33,0,.42,1), microbe-pilus-rotate-26 var(--time) cubic-bezier(.33,0,.42,.93) }
+.microbe-capsule { fill: none; stroke: var(--emoji-green-21); stroke-width: 88; animation: microbe-capsule-shape var(--time) cubic-bezier(.33,0,.3,1) }
+.microbe-capsule-2 { fill: var(--emoji-green-9); animation: microbe-capsule-shape var(--time) cubic-bezier(.33,0,.3,1) }
+.microbe-capsule-3 { fill: none; stroke: var(--emoji-green-21); stroke-width: 88; animation: microbe-capsule-shape-2 var(--time) cubic-bezier(.33,0,.3,1) }
+.microbe-capsule-4 { fill: var(--emoji-green-9); animation: microbe-capsule-shape-2 var(--time) cubic-bezier(.33,0,.3,1) }
+.microbe-ribosomes { fill: var(--emoji-green-21) }
+.microbe-ribosomes-2 { animation: microbe-ribosomes-translate var(--time) linear, microbe-ribosomes-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.microbe-ribosomes-3 { animation: microbe-ribosomes-translate-2 var(--time) linear, microbe-ribosomes-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.microbe-ribosomes-4 { animation: microbe-ribosomes-translate-3 var(--time) linear, microbe-ribosomes-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.microbe-ribosomes-5 { animation: microbe-ribosomes-translate-4 var(--time) linear, microbe-ribosomes-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.microbe-ribosomes-6 { animation: microbe-ribosomes-translate-5 var(--time) linear, microbe-ribosomes-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.microbe-nucleoid { fill: var(--emoji-yellow-11); animation: microbe-nucleoid-shape var(--time) cubic-bezier(.17,.17,.36,1) }
+.microbe-microbe { animation: microbe-microbe-translate var(--time) linear, microbe-microbe-scale var(--time) linear }
+@keyframes microbe-pilus-translate {
+0%,100%{translate:218px 148.1px}
+41.67%{translate:336px 207.1px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:218.4px 94.3px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate {
+0%,100%{rotate:0deg}
+41.67%{rotate:-9deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:11.02deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-2 {
+0%,100%{translate:159.7px 202.2px}
+41.67%{translate:290.7px 255.2px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:148.8px 163.4px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-2 {
+0%,100%{rotate:0deg}
+41.67%{rotate:4deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:-6.34deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-3 {
+0%,100%{translate:132.1px 277.8px}
+41.67%{translate:254.1px 307.8px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:120.1px 263.7px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-3 {
+0%,100%{rotate:0deg}
+41.67%{rotate:14deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:-7.7deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-4 {
+0%,100%{translate:124.6px 374.9px}
+41.67%{translate:214.6px 374.9px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:136.4px 365.9px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-4 {
+0%,100%{rotate:0deg}
+41.67%{rotate:10deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:-14.36deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-5 {
+0%,100%{translate:167.6px 470px}
+41.67%{translate:197.6px 460px;animation-timing-function:cubic-bezier(.35,0,.69,.8)}
+61.11%{translate:185.6px 465.4px;animation-timing-function:cubic-bezier(.35,.28,.69,.74)}
+72.22%{translate:179.8px 463.6px;animation-timing-function:cubic-bezier(.45,.41,.8,.78)}
+}
+@keyframes microbe-pilus-rotate-5 {
+0%,100%{rotate:0deg}
+41.67%{rotate:27deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:-13.03deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-6 {
+0%,100%{translate:227.6px 526.9px}
+41.67%{translate:238.6px 551.9px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:243.9px 531.5px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-6 {
+0%,100%{rotate:0deg}
+41.67%{rotate:21deg;animation-timing-function:cubic-bezier(.37,0,.7,1.06)}
+69.44%{rotate:8.34deg;animation-timing-function:cubic-bezier(.45,-.15,.8,1.06)}
+}
+@keyframes microbe-pilus-translate-7 {
+0%,100%{translate:345px 590.4px}
+41.67%{translate:335px 610.4px;animation-timing-function:cubic-bezier(.56,0,.75,.76)}
+63.89%{translate:329.9px 616.8px;animation-timing-function:cubic-bezier(.32,.05,.65,.95)}
+66.67%{translate:325.9px 621.7px;animation-timing-function:cubic-bezier(.31,.04,.64,1)}
+69.44%{translate:331.4px 616.7px;animation-timing-function:cubic-bezier(.33,0,.67,.75)}
+77.78%{translate:339.9px 606.9px;animation-timing-function:cubic-bezier(.33,.49,.67,1)}
+}
+@keyframes microbe-pilus-rotate-7 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-3deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:3.01deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes microbe-pilus-translate-8 {
+0%,100%{translate:439.9px 651.5px}
+41.67%{translate:429.9px 661.5px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+66.67%{translate:404.2px 689.1px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes microbe-pilus-rotate-8 {
+0%,100%{rotate:0deg}
+66.67%{rotate:-1deg}
+}
+@keyframes microbe-pilus-translate-9 {
+0%,100%{translate:499px 740.2px}
+41.67%{translate:429px 773.2px;animation-timing-function:cubic-bezier(.58,0,.71,.77)}
+66.67%{translate:446.7px 776.2px;animation-timing-function:cubic-bezier(.31,.06,.64,1)}
+69.44%{translate:452.5px 770.1px;animation-timing-function:cubic-bezier(.3,0,.66,.69)}
+83.33%{translate:478px 752.8px;animation-timing-function:cubic-bezier(.35,.37,.69,.79)}
+91.67%{translate:491.6px 744.8px;animation-timing-function:cubic-bezier(.43,.54,.79,.63)}
+}
+@keyframes microbe-pilus-rotate-9 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-5deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:-11.32deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-10 {
+0%,100%{translate:535.8px 802.6px}
+41.67%{translate:485.8px 892.6px;animation-timing-function:cubic-bezier(.47,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-10 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-15deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:-18.97deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-11 {
+0%,100%{translate:597px 859.8px}
+41.67%{translate:587px 916.8px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:588.4px 914.7px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-11 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-22deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:-23.62deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-12 {
+0%,100%{translate:670.7px 889.7px}
+41.67%{translate:670.7px 900.7px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+66.67%{translate:669.7px 924px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-12 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-20deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+66.67%{rotate:-22.29deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-13 {
+0%,100%{translate:729.8px 896.2px}
+41.67%{translate:729.8px 886.2px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:738.8px 912.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes microbe-pilus-rotate-13 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-14deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:-17.3deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes microbe-pilus-translate-14 {
+0%,100%{translate:796.2px 874.8px}
+41.67%{translate:786.2px 844.8px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:799.5px 871.9px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-14 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-13deg;animation-timing-function:cubic-bezier(.64,0,.67,1)}
+69.44%{rotate:-18.5deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes microbe-pilus-translate-15 {
+0%,100%{translate:853.6px 825.4px}
+41.67%{translate:823.6px 795.4px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:828.6px 807.4px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-15 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-1deg;animation-timing-function:cubic-bezier(.64,0,.67,1)}
+69.44%{rotate:-15.65deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-16 {
+0%,100%{translate:889.9px 747.3px}
+41.67%{translate:856.9px 737.3px;animation-timing-function:cubic-bezier(.58,0,.71,.86)}
+66.67%{translate:840.4px 748.3px;animation-timing-function:cubic-bezier(.31,.07,.64,1)}
+69.44%{translate:845px 748.7px;animation-timing-function:cubic-bezier(.33,0,.67,.72)}
+77.78%{translate:862.2px 752.4px;animation-timing-function:cubic-bezier(.33,.46,.67,1)}
+}
+@keyframes microbe-pilus-rotate-16 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-4deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:-9.35deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-17 {
+0%,100%{translate:896.8px 684.2px}
+41.67%{translate:866.8px 684.2px;animation-timing-function:cubic-bezier(.58,0,.72,.84)}
+63.89%{translate:833px 688px;animation-timing-function:cubic-bezier(.31,.19,.64,1)}
+66.67%{translate:830.9px 691.2px;animation-timing-function:cubic-bezier(.3,0,.65,.74)}
+77.78%{translate:859.1px 689.9px;animation-timing-function:cubic-bezier(.34,.28,.69,.77)}
+88.89%{translate:884.2px 687px;animation-timing-function:cubic-bezier(.43,.61,.8,.65)}
+}
+@keyframes microbe-pilus-rotate-17 {
+0%,100%{rotate:0deg}
+41.67%{rotate:13deg;animation-timing-function:cubic-bezier(.47,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-18 {
+0%,100%{translate:868.5px 603.8px}
+41.67%{translate:858.7px 608.6px;animation-timing-function:cubic-bezier(.48,0,.75,.45)}
+58.33%{translate:832.5px 626.5px;animation-timing-function:cubic-bezier(.31,.39,.61,1)}
+66.67%{translate:807.5px 639.8px;animation-timing-function:cubic-bezier(.31,0,.65,.76)}
+75%{translate:825.5px 629.7px;animation-timing-function:cubic-bezier(.33,.23,.68,.73)}
+86.11%{translate:849.3px 617px;animation-timing-function:cubic-bezier(.43,.52,.81,.76)}
+}
+@keyframes microbe-pilus-rotate-18 {
+0%,100%{rotate:0deg}
+41.67%{rotate:19deg;animation-timing-function:cubic-bezier(.36,0,.7,.78)}
+66.67%{rotate:7.84deg;animation-timing-function:cubic-bezier(.46,.63,.81,.73)}
+}
+@keyframes microbe-pilus-translate-19 {
+0%,100%{translate:807.7px 547.1px}
+41.67%{translate:821.7px 530.1px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+66.67%{translate:767px 569.8px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-19 {
+0%,100%{rotate:0deg}
+41.67%{rotate:17deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+66.67%{rotate:20.3deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-20 {
+0%,100%{translate:731px 486.5px}
+16.67%{translate:737.9px 481.5px;animation-timing-function:cubic-bezier(.23,.15,.51,1)}
+41.67%{translate:735px 490.5px;animation-timing-function:cubic-bezier(.52,0,.81,0)}
+58.33%{translate:718px 493px;animation-timing-function:cubic-bezier(.31,.26,.59,1)}
+66.67%{translate:670.6px 521.2px;animation-timing-function:cubic-bezier(.3,0,.65,.68)}
+80.56%{translate:697.9px 501.8px;animation-timing-function:cubic-bezier(.42,.49,.82,.8)}
+}
+@keyframes microbe-pilus-rotate-20 {
+0%,100%{rotate:0deg}
+41.67%{rotate:22deg;animation-timing-function:cubic-bezier(.47,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-21 {
+0%,100%{translate:656.5px 413.9px}
+41.67%{translate:664.5px 394.9px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+66.67%{translate:613.8px 429.2px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-21 {
+0%,100%{rotate:0deg}
+41.67%{rotate:14deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+66.67%{rotate:21.3deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-22 {
+0%,100%{translate:590.8px 324.5px}
+41.67%{translate:660.8px 283.5px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:589.3px 320.3px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-22 {
+0%,100%{rotate:0deg}
+41.67%{rotate:4deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+66.67%{rotate:8.66deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-23 {
+0%,100%{translate:534.9px 232.1px}
+41.67%{translate:626.9px 190.1px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:556px 231.2px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-23 {
+0%,100%{rotate:0deg}
+41.67%{rotate:6deg;animation-timing-function:cubic-bezier(.47,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-24 {
+0%,100%{translate:469px 158.9px}
+41.67%{translate:549px 148.9px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:505.1px 166.3px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-24 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-17deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:18.7deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-25 {
+0%,100%{translate:379.7px 116.7px}
+41.67%{translate:469.7px 141.7px;animation-timing-function:cubic-bezier(.53,0,.77,.6)}
+61.11%{translate:434.2px 106.7px;animation-timing-function:cubic-bezier(.3,.63,.59,1)}
+69.44%{translate:418.9px 97.3px;animation-timing-function:cubic-bezier(.3,0,.65,.56)}
+80.56%{translate:410.4px 106.5px;animation-timing-function:cubic-bezier(.35,.3,.7,.68)}
+91.67%{translate:393.3px 113.2px;animation-timing-function:cubic-bezier(.43,.45,.79,.82)}
+}
+@keyframes microbe-pilus-rotate-25 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-21deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:16.04deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-translate-26 {
+0%,100%{translate:283.1px 131.6px}
+41.67%{translate:408.1px 170.6px;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{translate:312.2px 93.5px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-pilus-rotate-26 {
+0%,100%{rotate:0deg}
+41.67%{rotate:-24deg;animation-timing-function:cubic-bezier(.59,0,.67,1)}
+69.44%{rotate:10.05deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes microbe-capsule-shape {
+0%,100%{d:path("M71 63c-78 84-72 210 51 289 95 60 166 62 221 123 47 52 66 139 112 181 77 70 165 46 206-3 39-48 88-140-30-214-115-73-155-135-178-169-46-68-76-158-146-221-67-59-174-53-236 14Z")}
+41.67%{d:path("M198 117c-78 84-152 216-34 281 77 42 102 17 154 70 65 66-31 145 22 223 50 74 212 32 278-40 39-43 81-111 64-192-20-97-135-44-192-138-57-94 6-166-45-238-53-72-185-33-247 34Z");animation-timing-function:cubic-bezier(.67,0,.83,.83)}
+66.67%{d:path("M62 17c-78 84-34 208 53 310 73 85 102 100 169 186 53 68 90 167 147 205 76 51 142 16 181-33 40-52 50-147-62-224-112-78-125-111-146-179-26-86-23-192-99-251-71-54-181-81-243-14Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes microbe-capsule-shape-2 {
+0%,100%{d:path("M78 67c-78 84-67 205 49 278 95 59 140 51 216 130 64 67 70 141 118 181 70 60 150 39 197-3 48-44 72-142-38-222-110-80-144-127-167-161-46-68-80-146-150-209-67-59-163-61-225 6Z")}
+41.67%{d:path("M211 119c-78 84-165 214-47 279 77 42 102 17 154 70 65 66-23 142 30 220 50 74 194 29 260-43 39-43 75-97 58-178-20-97-119-52-176-146-57-94 6-166-45-238-53-72-172-31-234 36Z");animation-timing-function:cubic-bezier(.67,0,.83,.83)}
+66.67%{d:path("M62 17c-78 84-34 208 53 310 73 85 102 100 169 186 53 68 90 167 147 205 76 51 142 16 181-33 40-52 50-147-62-224-112-78-125-111-146-179-26-86-23-192-99-251-71-54-181-81-243-14Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes microbe-ribosomes-translate {
+0%,100%{translate:739.7px 726.3px}
+4.17%{translate:741px 723.5px}
+9.72%{translate:741.3px 719.7px}
+15.28%{translate:740.5px 716px}
+22.22%{translate:738.4px 711.6px}
+30.56%{translate:734.6px 706.7px}
+37.5%{translate:730.4px 702.7px}
+43.06%{translate:726.2px 699.4px}
+47.22%{translate:721.7px 696.3px}
+48.61%{translate:718.7px 694.4px}
+50%{translate:714.8px 692px}
+52.78%{translate:705.8px 686.9px}
+58.33%{translate:685.8px 676.8px}
+62.5%{translate:669.8px 670.4px}
+63.89%{translate:664.3px 669px}
+65.28%{translate:658.8px 668.6px}
+66.67%{translate:654.7px 671.3px}
+68.06%{translate:656.1px 675.5px}
+69.44%{translate:659px 678.9px}
+72.22%{translate:665.5px 684.8px}
+76.39%{translate:675.9px 692.6px}
+81.94%{translate:690.3px 702.2px}
+88.89%{translate:708.6px 713.1px}
+94.44%{translate:723.7px 721.1px}
+98.61%{translate:735.6px 726px}
+}
+@keyframes microbe-ribosomes-rotate {
+0%{rotate:0deg}
+100%{rotate:-360deg}
+}
+@keyframes microbe-ribosomes-translate-2 {
+0%,100%{translate:623.3px 689.1px}
+6.94%{translate:618.1px 683.6px}
+13.89%{translate:611.9px 679.6px}
+22.22%{translate:603.7px 676.1px}
+29.17%{translate:596.2px 674.4px}
+34.72%{translate:589.8px 674.1px}
+37.5%{translate:586.5px 674.6px}
+40.28%{translate:583.1px 675.6px}
+44.44%{translate:578.3px 678.6px}
+47.22%{translate:575.3px 682.1px}
+48.61%{translate:574.3px 685.2px}
+50%{translate:574.1px 689.2px}
+51.39%{translate:574.7px 693.5px}
+54.17%{translate:576.9px 702.3px}
+58.33%{translate:582.2px 715.5px}
+61.11%{translate:586.6px 724.2px}
+63.89%{translate:591.7px 732.5px}
+68.06%{translate:600.7px 743.9px}
+69.44%{translate:604.2px 747px}
+70.83%{translate:608.2px 749.4px}
+72.22%{translate:612.3px 750.1px}
+73.61%{translate:615.7px 748.6px}
+75%{translate:618.3px 746.1px}
+76.39%{translate:620.2px 743.3px}
+77.78%{translate:621.8px 740.2px}
+80.56%{translate:624.2px 733.9px}
+84.72%{translate:626.5px 724.2px}
+88.89%{translate:627.6px 714.5px}
+93.06%{translate:627.6px 704.7px}
+97.22%{translate:626px 695px}
+}
+@keyframes microbe-ribosomes-rotate-2 {
+0%{rotate:0deg}
+100%{rotate:360deg}
+}
+@keyframes microbe-ribosomes-translate-3 {
+0%,100%{translate:604.2px 552.8px}
+8.33%{translate:609.2px 557.3px}
+23.61%{translate:616.9px 566.4px}
+31.94%{translate:620.6px 572.3px}
+38.89%{translate:622.9px 578.5px}
+41.67%{translate:623.1px 581.4px}
+44.44%{translate:622.2px 584.4px}
+47.22%{translate:619.6px 587.1px}
+48.61%{translate:617.7px 588px}
+50%{translate:615.2px 588.8px}
+51.39%{translate:610.9px 588.6px}
+54.17%{translate:599.3px 586.1px}
+56.94%{translate:586.6px 582.2px}
+59.72%{translate:573.5px 577.3px}
+62.5%{translate:560.6px 571.4px}
+63.89%{translate:554.3px 568px}
+66.67%{translate:542.5px 560px}
+68.06%{translate:537.5px 555.1px}
+69.44%{translate:533.9px 549.2px}
+70.83%{translate:533px 542.8px}
+72.22%{translate:535.2px 537.3px}
+73.61%{translate:538.2px 533.6px}
+75%{translate:541.7px 531px}
+76.39%{translate:545.5px 529.2px}
+77.78%{translate:549.4px 528.3px}
+79.17%{translate:553.5px 528px}
+81.94%{translate:561.3px 528.9px}
+86.11%{translate:572.3px 532.4px}
+90.28%{translate:582.6px 537.4px}
+95.83%{translate:595.4px 545.5px}
+}
+@keyframes microbe-ribosomes-translate-4 {
+0%,100%{translate:470.3px 512.1px}
+23.61%{translate:473.7px 525px}
+34.72%{translate:474.5px 532px}
+37.5%{translate:474.2px 534.1px}
+40.28%{translate:473.2px 536.1px}
+43.06%{translate:471px 537.7px}
+44.44%{translate:469.3px 538.1px}
+45.83%{translate:466.6px 538.2px}
+48.61%{translate:459.8px 537.5px}
+52.78%{translate:448.4px 535.3px}
+56.94%{translate:436.5px 532.5px}
+61.11%{translate:424.4px 529.3px}
+65.28%{translate:412.6px 525.5px}
+68.06%{translate:405.1px 522.4px}
+69.44%{translate:402.3px 520.1px}
+70.83%{translate:405.1px 518.5px}
+76.39%{translate:417.7px 516.4px}
+}
+@keyframes microbe-ribosomes-translate-5 {
+0%,100%{translate:528.5px 447.8px}
+22.22%{translate:550.2px 454.5px}
+31.94%{translate:560.1px 457.6px}
+40.28%{translate:569.5px 460.4px}
+45.83%{translate:577.1px 462.6px}
+47.22%{translate:578.5px 462.8px}
+48.61%{translate:575.1px 461.5px}
+50%{translate:571px 459.9px}
+52.78%{translate:561.9px 456.6px}
+68.06%{translate:507.5px 437.2px}
+70.83%{translate:498.3px 434px}
+72.22%{translate:494.5px 432.8px}
+73.61%{translate:494.7px 433.4px}
+76.39%{translate:499.1px 435.3px}
+81.94%{translate:506.6px 438.6px}
+}
+@keyframes microbe-nucleoid-shape {
+0%,100%{d:path("M33 42c29-30 88-22 128 15 46 43 69 112 35 142-32 29-104 14-152-30-49-46-40-98-11-127Z")}
+41.67%{d:path("M141 55c34-23 125-47 157-2 37 50-3 138-42 162-37 22-132 44-170-9-40-55 21-128 55-151Z");animation-timing-function:cubic-bezier(.71,0,.64,1)}
+69.44%{d:path("M29-41c34-23 101 7 119 59 20 56 26 120-13 144-37 22-82-4-120-57-40-55-20-123 14-146Z");animation-timing-function:cubic-bezier(.4,0,.83,.83)}
+}
+@keyframes microbe-microbe-translate {
+0%,100%{translate:514px 512px}
+2.78%{translate:510.5px 511.4px}
+6.94%{translate:505.8px 509px}
+19.44%{translate:493.7px 498.4px}
+20.83%{translate:492.3px 499.2px}
+23.07%{translate:492px 502px}
+26.39%{translate:492.4px 506.2px}
+29.17%{translate:493.4px 509.7px}
+31.94%{translate:494.9px 512.9px}
+34.72%{translate:496.9px 515.8px}
+38.89%{translate:500.7px 519.5px}
+43.06%{translate:505.3px 522.2px}
+47.22%{translate:510.5px 523.7px}
+50%{translate:514px 524px}
+52.78%{translate:517.5px 523.7px}
+56.94%{translate:522.7px 522.2px}
+61.11%{translate:527.3px 519.5px}
+65.28%{translate:531.1px 515.8px}
+68.06%{translate:533.1px 512.9px}
+70.83%{translate:534.6px 509.7px}
+73.61%{translate:535.6px 506.2px}
+76.93%{translate:536px 502px}
+79.17%{translate:535.7px 499.2px}
+80.56%{translate:534.3px 498.4px}
+93.06%{translate:522.2px 509px}
+97.22%{translate:517.5px 511.4px}
+}
+@keyframes microbe-microbe-scale {
+0%,97.22%,100%{scale:1.01 1.01}
+40.28%,76.39%{scale:0.979 0.979}
+52.78%,69.44%{scale:0.972 0.972}
+63.89%{scale:0.97 0.97}
+}
+</style>
+<g class="microbe-microbe"><g transform="translate(-512 -512)"><g class="microbe-pilus-2"><g transform="translate(-47.5 -64.8)"><path class="microbe-pilus" d="M71 101c-4 0-8-2-11-5l-55-72c-5-6-4-14 2-19s15-4 20 2l55 72c5 6 4 15-3 19-2 2-5 3-8 3Z"/></g></g><g class="microbe-pilus-4"><g transform="translate(-68 -56.9)"><path class="microbe-pilus-3" d="M104 90c-3 0-5-1-8-3l-88-59c-6-5-8-13-3-20s12-8 19-3l88 59c6 4 8 13 3 19-2 4-7 7-11 7Z"/></g></g><g class="microbe-pilus-5"><g transform="translate(-86 -30.5)"><path class="microbe-pilus" d="M100 49l-3-1-85-19c-7-2-12-9-10-17s9-12 17-10l85 19c7 2 12 9 10 17-2 6-7 11-14 11Z"/></g></g><g class="microbe-pilus-6"><g transform="translate(-80.7 -18.2)"><path class="microbe-pilus-3" d="M15 36c-7 0-13-5-14-13s5-14 13-15l87-7c8-1 15 5 15 13s-5 14-12 15l-88 7-1 0Z"/></g></g><g class="microbe-pilus-7"><g transform="translate(-83.4 -28.3)"><path class="microbe-pilus" d="M16 76c-5 0-10-2-12-7-4-7-1-15 6-19l86-46c7-4 15-1 19 6s1 15-6 18l-86 47c-2 1-5 1-7 1Z"/></g></g><g class="microbe-pilus-8"><g transform="translate(-59.8 -31.3)"><path class="microbe-pilus-3" d="M16 110c-3 0-6-1-8-2-6-5-8-14-3-20l59-80c5-6 14-8 20-3s7 13 3 19l-60 81c-3 3-7 5-11 5Z"/></g></g><g class="microbe-pilus-9"><g transform="translate(-57.9 -36.5)"><path class="microbe-pilus" d="M16 109c-3 0-6-1-9-3-6-5-7-14-2-20l64-79c5-6 14-7 20-2s7 14 2 20l-64 79c-3 3-7 5-11 5Z"/></g></g><g class="microbe-pilus-10"><g transform="translate(-70.8 -32)"><path class="microbe-pilus-3" d="M16 100c-4 0-8-2-11-5-5-6-4-15 2-20l82-70c5-5 14-4 19 2s5 14-1 19l-82 70c-3 3-6 4-9 4Z"/></g></g><g class="microbe-pilus-11"><g transform="translate(-84 -25.7)"><path class="microbe-pilus" d="M16 79c-5 0-9-2-12-7-4-7-1-15 5-19l88-49c7-4 15-1 19 5s1 15-5 19l-88 49c-2 2-5 2-7 2Z"/></g></g><g class="microbe-pilus-12"><g transform="translate(-77.4 -22.3)"><path class="microbe-pilus-3" d="M16 92c-4 0-8-1-11-5-5-6-4-15 2-19l79-63c6-5 15-4 20 2s3 15-2 20l-79 62c-3 2-6 3-9 3Z"/></g></g><g class="microbe-pilus-13"><g transform="translate(-59.9 -35.1)"><path class="microbe-pilus" d="M16 130c-2 0-5-1-7-2-7-4-9-13-5-19l60-100c4-7 12-9 19-5s9 13 5 19l-60 100c-3 4-7 7-12 7Z"/></g></g><g class="microbe-pilus-14"><g transform="translate(-35.8 -38.9)"><path class="microbe-pilus-3" d="M15 134l-2-1c-8-1-13-8-11-16l21-104c1-8 9-13 16-11s12 9 11 16l-21 104c-1 7-7 12-14 12Z"/></g></g><g class="microbe-pilus-15"><g transform="translate(-20.6 -48.4)"><path class="microbe-pilus" d="M38 137c-7 0-12-5-14-11l-22-108c-2-7 3-15 11-16s14 3 16 11l22 107c2 7-3 15-10 16l-3 1Z"/></g></g><g class="microbe-pilus-16"><g transform="translate(-34 -48.6)"><path class="microbe-pilus-3" d="M64 121c-5 0-10-3-13-8l-47-90c-4-7-1-16 6-19s15-1 18 6l48 91c4 6 1 15-6 18-2 1-4 2-6 2Z"/></g></g><g class="microbe-pilus-17"><g transform="translate(-26.8 -32.8)"><path class="microbe-pilus" d="M90 105c-3 0-7-1-10-4l-74-76c-6-5-6-14 0-19s14-6 19 0l75 76c5 5 5 14 0 19-3 3-6 4-10 4Z"/></g></g><g class="microbe-pilus-18"><g transform="translate(-36.8 -24)"><path class="microbe-pilus-3" d="M106 84c-3 0-5-1-8-2l-89-54c-7-4-9-12-5-19s13-9 19-5l90 54c6 4 8 12 4 19-2 4-7 7-11 7Z"/></g></g><g class="microbe-pilus-19"><g transform="translate(-26.4 -25.3)"><path class="microbe-pilus" d="M15 42c-7 0-12-5-14-11-1-8 4-15 12-16l86-14c8-1 15 4 16 12s-4 15-11 16l-87 13-2 0Z"/></g></g><g class="microbe-pilus-20"><g transform="translate(-42.3 -54.7)"><path class="microbe-pilus-3" d="M16 85c-4 0-9-2-11-6-5-6-3-15 3-19l81-55c6-5 15-3 19 3s3 15-4 19l-80 56c-2 1-5 2-8 2Z"/></g></g><g class="microbe-pilus-21"><g transform="translate(-30.3 -84.2)"><path class="microbe-pilus" d="M16 116c-3 0-7-1-9-3-6-5-7-14-2-20l73-86c5-6 14-7 20-2s6 14 1 20l-73 86c-2 3-6 5-10 5Z"/></g></g><g class="microbe-pilus-22"><g transform="translate(-23.9 -99.8)"><path class="microbe-pilus-3" d="M16 131c-2 0-5 0-7-2-7-3-9-12-5-19l60-101c4-7 12-9 19-5s9 13 5 19l-60 101c-3 5-7 7-12 7Z"/></g></g><g class="microbe-pilus-23"><g transform="translate(-25.1 -91)"><path class="microbe-pilus" d="M16 118c-3 0-7-1-9-4-6-5-7-13-2-19l75-88c5-6 13-7 19-2s7 14 2 20l-75 88c-2 3-6 5-10 5Z"/></g></g><g class="microbe-pilus-24"><g transform="translate(-26.7 -71.9)"><path class="microbe-pilus-3" d="M16 96c-4 0-9-2-11-6-5-6-3-15 3-20l89-65c6-5 15-3 20 3s3 15-3 19l-90 66c-2 2-5 3-8 3Z"/></g></g><g class="microbe-pilus-25"><g transform="translate(-24.3 -73)"><path class="microbe-pilus" d="M16 94c-4 0-8-2-11-5-5-6-4-15 2-20l73-64c5-5 14-4 19 2s5 14-1 19l-73 64c-3 3-6 4-9 4Z"/></g></g><g class="microbe-pilus-26"><g transform="translate(-27.2 -103.1)"><path class="microbe-pilus-3" d="M16 130c-2 0-5-1-7-2-7-4-9-12-5-19l58-100c4-6 13-9 19-5s9 13 5 19l-58 100c-2 4-7 7-12 7Z"/></g></g><g class="microbe-pilus-27"><g transform="translate(-12.6 -73)"><path class="microbe-pilus" d="M15 102l-2 0c-7-1-13-8-12-16l8-73c0-7 7-13 15-12s13 8 12 15l-7 73c-1 7-7 13-14 13Z"/></g></g><g class="microbe-pilus-28"><g transform="translate(-26.7 -92.7)"><path class="microbe-pilus-3" d="M30 117c-7 0-12-5-14-11l-14-88c-2-8 3-15 11-16s15 3 16 11l15 88c1 7-4 15-12 16l-2 0Z"/></g></g><g transform="matrix(1 0 0 1 147.8 147.6)"><path class="microbe-capsule" d="M71 63c-78 84-72 210 51 289 95 60 166 62 221 123 47 52 66 139 112 181 77 70 165 46 206-3 39-48 88-140-30-214-115-73-155-135-178-169-46-68-76-158-146-221-67-59-174-53-236 14Z"/><path class="microbe-capsule-2" d="M71 63c-78 84-72 210 51 289 95 60 166 62 221 123 47 52 66 139 112 181 77 70 165 46 206-3 39-48 88-140-30-214-115-73-155-135-178-169-46-68-76-158-146-221-67-59-174-53-236 14Z"/></g><g transform="matrix(1 0 0 1 147.8 147.6)"><path class="microbe-capsule-3" d="M78 67c-78 84-67 205 49 278 95 59 140 51 216 130 64 67 70 141 118 181 70 60 150 39 197-3 48-44 72-142-38-222-110-80-144-127-167-161-46-68-80-146-150-209-67-59-163-61-225 6Z"/><path class="microbe-capsule-4" d="M78 67c-78 84-67 205 49 278 95 59 140 51 216 130 64 67 70 141 118 181 70 60 150 39 197-3 48-44 72-142-38-222-110-80-144-127-167-161-46-68-80-146-150-209-67-59-163-61-225 6Z"/></g><g class="microbe-ribosomes-2"><g transform="translate(-31 -33.9)"><path class="microbe-ribosomes" d="M60 32c2 17-8 32-27 34-22 2-33-16-33-34s11-32 31-31c17 1 27 16 29 31Z"/></g></g><g class="microbe-ribosomes-3"><g transform="translate(-39.3 -41.4)"><path class="microbe-ribosomes" d="M68 24c10 19 3 39-7 46-17 13-39 7-50-12s-7-40 12-50c14-8 34-2 45 16Z"/></g></g><g class="microbe-ribosomes-4"><g transform="translate(-44.7 -44.5)"><path class="microbe-ribosomes" d="M86 40c3 25-9 46-39 47-23 2-47-22-47-44 1-28 18-43 41-43s41 17 45 40Z"/></g></g><g class="microbe-ribosomes-5"><g transform="translate(-24.7 -25.8)"><path class="microbe-ribosomes" d="M41 13c8 10 8 25-1 32s-25 3-32-7-6-24 3-31 23-4 30 6Z"/></g></g><g class="microbe-ribosomes-6"><g transform="translate(-31.8 -34.5)"><path class="microbe-ribosomes" d="M58 25c5 16 1 32-13 37-16 7-32-2-39-22-6-16 4-31 18-35s29 4 34 20Z"/></g></g><g transform="matrix(1 0 0 1 256 235.6)"><path class="microbe-nucleoid" d="M33 42c29-30 88-22 128 15 46 43 69 112 35 142-32 29-104 14-152-30-49-46-40-98-11-127Z"/></g></g></g>
+</svg>

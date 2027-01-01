@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji ping-pong">
+<style>
+.ping-pong { --loop: 1.567s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.ping-pong-racket-detail { fill: var(--emoji-orange-10) }
+.ping-pong-racket-detail-2 { animation: ping-pong-racket-detail-translate var(--time) linear }
+.ping-pong-racket { animation: ping-pong-racket-translate var(--time) linear, ping-pong-racket-scale var(--time) linear }
+.ping-pong-racket-detail-shown-2 { animation: ping-pong-racket-detail-shown var(--time) steps(1, end) }
+.ping-pong-racket-shadow { fill: var(--emoji-red-119); animation: ping-pong-racket-shadow-shape var(--time) cubic-bezier(1,0,.83,.83) }
+.ping-pong-racket-shadow-shown-2 { animation: ping-pong-racket-shadow-shown var(--time) steps(1, end) }
+.ping-pong-racket-2 { fill: var(--emoji-yellow-39); animation: ping-pong-racket-shape var(--time) cubic-bezier(.33,0,.2,1) }
+.ping-pong-racket-3 { fill: var(--emoji-orange-10); animation: ping-pong-racket-shape-2 var(--time) cubic-bezier(.33,0,.2,1) }
+.ping-pong-racket-4 { fill: var(--emoji-yellow-39); animation: ping-pong-racket-shape-3 var(--time) cubic-bezier(.33,0,.2,1) }
+.ping-pong-racket-5 { fill: var(--emoji-red-40); animation: ping-pong-racket-shape-4 var(--time) cubic-bezier(.33,0,.2,1) }
+.ping-pong-racket-6 { animation: ping-pong-racket-translate-2 var(--time) linear, ping-pong-racket-scale-2 var(--time) linear }
+.ping-pong-shadow { fill: var(--emoji-red-13) }
+.ping-pong-shadow-2 { animation: ping-pong-shadow-translate var(--time) linear, ping-pong-shadow-scale var(--time) linear }
+.ping-pong-racket-mask { fill: #ffffff; animation: ping-pong-racket-shape var(--time) cubic-bezier(.33,0,.2,1) }
+.ping-pong-racket-mask-2 { fill: #ffffff; animation: ping-pong-racket-shape-2 var(--time) cubic-bezier(.33,0,.2,1) }
+.ping-pong-racket-mask-3 { fill: #ffffff; animation: ping-pong-racket-mask-shape var(--time) cubic-bezier(.33,0,.2,1) }
+.ping-pong-racket-mask-4 { fill: #ffffff; animation: ping-pong-racket-shape-4 var(--time) cubic-bezier(.33,0,.2,1) }
+.ping-pong-shadow-shown-2 { animation: ping-pong-shadow-shown var(--time) steps(1, end) }
+.ping-pong-ball { fill: var(--emoji-grey-62) }
+.ping-pong-ball-2 { fill: var(--emoji-grey-2) }
+.ping-pong-ball-3 { fill: var(--emoji-grey) }
+.ping-pong-ball-4 { animation: ping-pong-ball-translate var(--time) linear, ping-pong-ball-scale var(--time) linear }
+.ping-pong-ball-shown-2 { animation: ping-pong-ball-shown var(--time) steps(1, end) }
+@keyframes ping-pong-racket-detail-translate {
+0%,4.26%{translate:335.4px 615.8px}
+6.38%{translate:332.1px 614.9px}
+7.45%{translate:331px 614.6px}
+9.57%{translate:329.8px 614.3px}
+12.77%,100%{translate:329.3px 614.2px}
+}
+@keyframes ping-pong-racket-translate {
+0%,4.26%{translate:547.1px 501.9px}
+5.32%{translate:550.6px 506.4px}
+6.38%{translate:553.1px 509.5px}
+7.45%{translate:554.8px 511.7px}
+9.57%{translate:556.8px 514.3px}
+10.64%{translate:557.3px 514.9px}
+12.77%{translate:557.7px 515.4px}
+13.83%{translate:557.5px 515.1px}
+14.89%{translate:556.9px 514.2px}
+15.96%{translate:555.7px 512.3px}
+17.02%{translate:553.3px 508.7px}
+18.09%{translate:547.9px 500.9px}
+19.15%,36.17%,51.06%,100%{translate:535.7px 487.4px}
+20.21%{translate:533.1px 492.5px}
+22.34%{translate:531.9px 504.9px}
+23.4%{translate:531.7px 510px}
+24.47%{translate:531.7px 513.8px}
+25.53%{translate:531.7px 515.4px}
+26.6%{translate:531.8px 514.7px}
+27.66%{translate:532px 512.9px}
+28.72%{translate:532.4px 510.3px}
+30.85%{translate:533.4px 503.7px}
+34.04%{translate:535px 492.5px}
+35.11%{translate:535.4px 489.2px}
+}
+@keyframes ping-pong-racket-scale {
+0%,4.26%{scale:0.961 0.961}
+8.51%{scale:0.889 0.889}
+9.57%{scale:0.873 0.873}
+10.64%{scale:0.861 0.861}
+11.7%{scale:0.853 0.853}
+12.77%{scale:0.85 0.85}
+13.83%{scale:0.858 0.858}
+14.89%{scale:0.878 0.878}
+15.96%{scale:0.904 0.904}
+19.15%,36.17%,100%{scale:1 1}
+}
+@keyframes ping-pong-racket-detail-shown {
+0%{opacity:0}
+4.26%,100%{opacity:1}
+}
+@keyframes ping-pong-racket-shadow-shape {
+12.77%,0%,4.26%{d:path("M13 493l10-18 290 228c0 0-10 18-10 18s80 14 133-9c52-22 110-57 166-155 58-98 111-281-70-420-187-145-368-19-422 34-56 53-108 119-116 205-6 78 19 117 19 117Z")}
+19.15%{d:path("M0 494l29 7 272 217c0 0-7 11-3 12s77 13 126-8c53-22 94-68 152-166 59-100 133-275-52-419-192-150-358-9-412 45-55 54-111 115-117 201-6 78 5 111 5 111Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+21.28%{d:path("M-10 497l78 59 216 179c0 0 5 9 18 11s70 10 110-6c54-19 105-58 167-156 65-103 158-310-41-469-203-162-398 0-452 57-53 57-105 122-109 210-4 78 13 115 13 115Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+25.53%{d:path("M-24 499l142 129 143 129c0 0 20 6 47 10s61 6 88-2c56-17 120-46 187-145 72-107 150-324-67-502-218-179-410-19-463 42-52 59-98 130-99 220-2 80 22 119 22 119Z");animation-timing-function:cubic-bezier(.33,0,0,1)}
+53.19%,100%{d:path("M-1 538l145 106 146 106c0 0 19 2 45 1s59-6 87-19c55-27 121-84 180-194 62-116 102-298-91-430-200-135-387 41-438 104-51 63-94 137-95 225-2 80 21 101 21 101Z")}
+}
+@keyframes ping-pong-racket-shadow-shown {
+0%,63.83%,100%{opacity:0}
+4.26%{opacity:1}
+}
+@keyframes ping-pong-racket-shape {
+0%,51.06%,100%{d:path("M224 522c0 0-74 32-72 40s15 30 23 47c6 13 16 34 14 53s-12 52-12 52l110 93c0 0 21-22 52-31 31-10 55-4 67-3 20 2 49 4 53 2 9-4-115-164-115-164l-120-89Z")}
+12.77%{d:path("M258 467c0 0-78 23-76 32s15 30 22 48c6 13 16 35 13 53s-14 50-14 50l112 99c0 0 21-20 53-27 32-7 55 0 67 1 20 3 49 7 53 6 8-4-111-166-111-166l-119-96Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+19.15%{d:path("M224 522c0 0-74 32-72 40s15 30 23 47c6 13 16 34 14 53s-12 52-12 52l110 93c0 0 21-22 52-31 31-10 55-4 67-3 20 2 49 4 53 2 9-4-115-164-115-164l-120-89Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+25.53%{d:path("M180 527c0 0-70 22-67 30s16 31 25 50c6 13 17 35 16 53s-8 47-8 47l110 104c0 0 18-18 49-23 29-4 52 5 64 7 19 5 48 11 52 10 9-3-118-175-118-175l-123-103Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+36.17%{d:path("M208 532c0 0-73 30-70 38s15 30 24 47c5 13 16 34 15 53s-11 51-11 51l112 95c0 0 20-21 51-30 31-9 55-2 67-1 20 2 50 5 54 3 9-4-120-166-120-166l-122-90Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes ping-pong-racket-shape-2 {
+0%,51.06%,100%{d:path("M234 611c0 0-65 107-108 167-43 61-80 105-85 111s-33 28-31 40c1 13 32 33 62 55s56 44 68 40c11-4 42-61 62-89 36-52 169-239 169-239l-137-85Z")}
+12.77%{d:path("M266 554c0 0-72 100-119 157-47 58-88 100-94 106s-32 27-35 39c-10 32 21 63 53 86s64 31 83 15c10-8 47-59 69-86 38-50 179-224 179-224l-136-93Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+19.15%{d:path("M234 611c0 0-65 107-108 167-43 61-80 105-85 111s-33 28-31 40c1 13 32 33 62 55s56 44 68 40c11-4 42-61 62-89 36-52 169-239 169-239l-137-85Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+25.53%{d:path("M195 616c0 0-57 94-93 145-36 50-67 85-71 90s-25 20-25 31c0 17 12 50 41 73s60 34 83 30c10-2 35-48 52-70 30-42 150-198 150-198l-137-101Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+36.17%{d:path("M220 620c0 0-62 105-102 163-40 59-74 101-79 107s-31 26-29 38c2 12 17 37 48 59s70 41 81 37c11-4 40-58 58-85 34-50 161-232 161-232l-138-87Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes ping-pong-racket-shape-3 {
+0%,51.06%,100%{d:path("M226 686c3 0 1 26 26 41s43 11 46 15c1 1-27 42-60 88-42 60-88 122-92 129-6 9-23 23-41 12-18-12-37-26-43-37-7-11 0-21 10-35 6-7 47-63 86-119 33-46 66-94 68-94Z")}
+12.77%{d:path("M255 626c3 1 1 26 25 43s44 14 47 17c1 1-29 39-63 83-45 57-85 104-89 110-7 9-23 32-38 14-16-21-35-34-52-43-12-6 1-21 13-34 6-7 40-48 84-102 36-43 71-88 73-88Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+19.15%{d:path("M226 686c3 0 1 26 26 41s43 11 46 15c1 1-27 42-60 88-42 60-88 122-92 129-6 9-23 23-41 12-18-12-37-26-43-37-7-11 0-21 10-35 6-7 47-63 86-119 33-46 66-94 68-94Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+25.53%{d:path("M191 687c3 1 3 26 27 43s42 17 45 20c1 2-24 36-53 75-36 48-82 108-86 113-4 7-19 18-36 5-17-13-36-28-42-39-7-11-2-19 7-30 5-5 46-61 79-107 29-39 57-80 59-80Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+36.17%{d:path("M214 694c3 0 2 26 27 42s43 12 46 15c1 1-26 41-57 86-39 58-86 124-90 130-6 9-22 22-40 11-18-12-37-27-44-38-6-10 0-20 10-33 5-7 47-67 84-121 31-45 62-92 64-92Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes ping-pong-racket-shape-4 {
+0%,51.06%,100%{d:path("M152 562l294 215c0 0 82 10 136-18 55-28 116-69 176-179 61-114 117-322-85-451-202-129-382 32-434 94-53 62-101 136-106 224-4 80 19 115 19 115Z")}
+12.77%{d:path("M182 499l292 230c0 0 80 15 133-8 52-23 110-58 166-155 57-99 110-282-70-421-187-145-368-19-422 34-56 53-109 119-116 205-6 78 17 115 17 115Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+19.15%{d:path("M152 562l294 215c0 0 82 10 136-18 55-28 116-69 176-179 61-114 117-322-85-451-202-129-382 32-434 94-53 62-101 136-106 224-4 80 19 115 19 115Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+25.53%{d:path("M113 558l295 246c0 0 81 22 135 3 55-19 118-50 182-152 68-109 137-329-87-499-224-170-410-4-461 59-49 62-93 134-91 225 2 79 27 118 27 118Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+36.17%{d:path("M138 570l298 219c0 0 83 12 138-14 56-27 118-68 178-178 62-116 118-331-97-465-212-132-391 35-442 98-51 63-97 137-98 225-1 80 23 115 23 115Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes ping-pong-racket-translate-2 {
+0%,19.15%,36.17%,51.06%,100%{translate:535.7px 487.4px}
+1.06%{translate:536.2px 488.1px}
+2.13%{translate:538.4px 490.8px}
+3.19%{translate:542.5px 496.1px}
+4.26%{translate:547.1px 501.9px}
+5.32%{translate:550.6px 506.4px}
+6.38%{translate:553.1px 509.5px}
+7.45%{translate:554.8px 511.7px}
+9.57%{translate:556.8px 514.3px}
+10.64%{translate:557.3px 514.9px}
+12.77%{translate:557.7px 515.4px}
+13.83%{translate:557.5px 515.1px}
+14.89%{translate:556.9px 514.2px}
+15.96%{translate:555.7px 512.3px}
+17.02%{translate:553.3px 508.7px}
+18.09%{translate:547.9px 500.9px}
+20.21%{translate:533.1px 492.5px}
+22.34%{translate:531.9px 504.9px}
+23.4%{translate:531.7px 510px}
+24.47%{translate:531.7px 513.8px}
+25.53%{translate:531.7px 515.4px}
+26.6%{translate:531.8px 514.7px}
+27.66%{translate:532px 512.9px}
+28.72%{translate:532.4px 510.3px}
+30.85%{translate:533.4px 503.7px}
+34.04%{translate:535px 492.5px}
+35.11%{translate:535.4px 489.2px}
+}
+@keyframes ping-pong-racket-scale-2 {
+0%,19.15%,36.17%,100%{scale:1 1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12.77%{scale:0.85 0.85}
+13.83%{scale:0.858 0.858}
+14.89%{scale:0.878 0.878}
+15.96%{scale:0.904 0.904}
+}
+@keyframes ping-pong-shadow-translate {
+6.38%,0%{translate:39px 337.4px}
+7.45%{translate:90.4px 339.1px}
+9.57%{translate:204.3px 343.7px}
+10.64%{translate:259.3px 345.7px}
+11.7%{translate:311px 347.3px}
+12.77%{translate:358.2px 348.4px}
+13.83%{translate:399.6px 348.7px}
+14.89%{translate:433.4px 348.2px}
+15.96%{translate:456.9px 346.7px}
+17.02%{translate:466.1px 345.4px}
+18.09%{translate:446.1px 302.5px}
+19.15%{translate:329.5px 274.6px}
+20.21%{translate:265.1px 274.9px}
+21.28%{translate:200.7px 278.3px}
+22.34%{translate:136.3px 283.1px}
+23.4%{translate:72.1px 288.5px}
+26.6%{translate:-120.5px 307px}
+27.66%,100%{translate:-184.8px 312.7px}
+}
+@keyframes ping-pong-shadow-scale {
+17.02%,0%{scale:0.8 0.8}
+18.09%{scale:0.873 0.873}
+19.15%{scale:1 1;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+27.66%,100%{scale:1.49 1.49}
+}
+@keyframes ping-pong-racket-mask-shape {
+0%,51.06%,100%{d:path("M226 686c3 0 1 26 26 41s43 11 46 15c1 1-27 42-60 88-42 60-88 122-92 129-6 9-23 23-41 12s-37-26-43-37 0-21 10-35c6-7 47-63 86-119 33-46 66-94 68-94Z")}
+12.77%{d:path("M255 626c3 1 1 26 25 43s44 14 47 17c1 1-29 39-63 83-45 57-96 117-100 123-7 9-29 27-44 10s-39-27-46-39 1-21 12-34c7-7 52-61 96-115 36-43 71-88 73-88Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+19.15%{d:path("M226 686c3 0 1 26 26 41s43 11 46 15c1 1-27 42-60 88-42 60-88 122-92 129-6 9-23 23-41 12s-37-26-43-37 0-21 10-35c6-7 47-63 86-119 33-46 66-94 68-94Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+25.53%{d:path("M191 687c3 1 3 26 27 43s42 17 45 20c1 2-24 36-53 75-36 48-79 103-82 108-5 7-19 18-37 5s-35-28-42-39-1-19 7-30c5-5 43-56 76-102 29-39 57-80 59-80Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+36.17%{d:path("M214 694c3 0 2 26 27 42s43 12 46 15c1 1-26 41-57 86-39 58-82 118-86 124-6 8-22 22-40 10s-37-26-44-37 0-21 10-33c5-7 43-61 80-115 31-45 62-92 64-92Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes ping-pong-shadow-shown {
+0%{opacity:1}
+63.83%,100%{opacity:0}
+}
+@keyframes ping-pong-ball-translate {
+0%{translate:-311.4px 150.5px}
+1.06%{translate:-245.2px 142.2px}
+2.13%{translate:-171.2px 137.6px}
+3.19%{translate:-94.8px 137.8px}
+4.26%{translate:-18.3px 142.8px}
+5.32%{translate:56.9px 152px}
+6.38%{translate:129.9px 165.1px}
+7.45%{translate:200px 181.2px}
+8.51%{translate:266.6px 199.7px}
+9.57%{translate:329.1px 219.9px}
+10.64%{translate:387px 241.1px}
+11.7%{translate:439.6px 262.4px}
+12.77%{translate:486.2px 283px}
+13.83%{translate:525.9px 301.9px}
+14.89%{translate:557.2px 317.8px}
+15.96%{translate:578.6px 328.9px}
+17.02%{translate:586.6px 332.5px}
+18.09%{translate:526.7px 245.1px}
+19.15%{translate:404.6px 170.5px}
+20.21%{translate:353.4px 136.9px}
+21.28%{translate:297.7px 102.8px}
+22.34%{translate:240.4px 71.6px}
+23.4%{translate:181.6px 43.1px}
+24.47%{translate:121.6px 17.4px}
+25.53%{translate:60.4px -5.4px}
+26.6%{translate:-1.8px -25.2px}
+27.66%{translate:-65px -42px}
+28.72%{translate:-128.8px -55.7px}
+29.79%{translate:-193.3px -66.2px}
+30.85%{translate:-258.2px -73.5px}
+31.91%,100%{translate:-323.4px -77.5px}
+}
+@keyframes ping-pong-ball-scale {
+0%{scale:2.26 2.26}
+1.06%{scale:2.155 2.155}
+2.13%{scale:2.036 2.036}
+5.32%{scale:1.671 1.671}
+6.38%{scale:1.553 1.553}
+7.45%{scale:1.439 1.439}
+8.51%{scale:1.33 1.33}
+9.57%{scale:1.227 1.227}
+10.64%{scale:1.131 1.131}
+11.7%{scale:1.044 1.044}
+12.77%{scale:0.966 0.966}
+13.83%{scale:0.9 0.9}
+14.89%{scale:0.848 0.848}
+15.96%{scale:0.813 0.813}
+17.02%{scale:0.8 0.8}
+18.09%{scale:0.873 0.873}
+19.15%{scale:1 1;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+31.91%,100%{scale:2.42 2.42}
+}
+@keyframes ping-pong-ball-shown {
+0%{opacity:1}
+59.57%,100%{opacity:0}
+}
+</style>
+<defs><mask id="ping-pong-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="ping-pong-racket-6"><g transform="translate(-433.9 -514.1)"><path class="ping-pong-racket-mask" d="M224 522c0 0-74 32-72 40s15 30 23 47c6 13 16 34 14 53s-12 52-12 52l110 93c0 0 21-22 52-31 31-10 55-4 67-3 20 2 49 4 53 2 9-4-115-164-115-164l-120-89Z"/><path class="ping-pong-racket-mask-2" d="M234 611c0 0-65 107-108 167-43 61-80 105-85 111s-33 28-31 40c1 13 32 33 62 55s56 44 68 40c11-4 42-61 62-89 36-52 169-239 169-239l-137-85Z"/><path class="ping-pong-racket-mask-3" d="M226 686c3 0 1 26 26 41s43 11 46 15c1 1-27 42-60 88-42 60-88 122-92 129-6 9-23 23-41 12s-37-26-43-37 0-21 10-35c6-7 47-63 86-119 33-46 66-94 68-94Z"/><path class="ping-pong-racket-mask-4" d="M152 562l294 215c0 0 82 10 136-18 55-28 116-69 176-179 61-114 117-322-85-451-202-129-382 32-434 94-53 62-101 136-106 224-4 80 19 115 19 115Z"/></g></g></mask></defs>
+<g class="ping-pong-racket-detail-shown-2"><g class="ping-pong-racket"><g transform="translate(-433.9 -514.1)"><g class="ping-pong-racket-detail-2"><g transform="translate(-158.3 -153.1)"><path class="ping-pong-racket-detail" d="M54 0c0 0-54 47-52 56s15 30 23 48c5 13 15 35 13 53s-15 50-15 50l112 99c0 0 21-20 53-28 32-7 55 0 67 2 20 3 49 7 53 5 8-3-111-166-111-166l-143-119Z"/></g></g></g></g></g><g class="ping-pong-racket-shadow-shown-2"><g class="ping-pong-racket"><g transform="translate(-433.9 -514.1)"><g transform="matrix(1 0 0 1 159.8 25.2)"><path class="ping-pong-racket-shadow" d="M13 493l10-18 290 228c0 0-10 18-10 18s80 14 133-9c52-22 110-57 166-155 58-98 111-281-70-420-187-145-368-19-422 34-56 53-108 119-116 205-6 78 19 117 19 117Z"/></g></g></g></g><g class="ping-pong-racket-6"><g transform="translate(-433.9 -514.1)"><path class="ping-pong-racket-2" d="M224 522c0 0-74 32-72 40s15 30 23 47c6 13 16 34 14 53s-12 52-12 52l110 93c0 0 21-22 52-31 31-10 55-4 67-3 20 2 49 4 53 2 9-4-115-164-115-164l-120-89Z"/><path class="ping-pong-racket-3" d="M234 611c0 0-65 107-108 167-43 61-80 105-85 111s-33 28-31 40c1 13 32 33 62 55s56 44 68 40c11-4 42-61 62-89 36-52 169-239 169-239l-137-85Z"/><path class="ping-pong-racket-4" d="M226 686c3 0 1 26 26 41s43 11 46 15c1 1-27 42-60 88-42 60-88 122-92 129-6 9-23 23-41 12-18-12-37-26-43-37-7-11 0-21 10-35 6-7 47-63 86-119 33-46 66-94 68-94Z"/><path class="ping-pong-racket-5" d="M152 562l294 215c0 0 82 10 136-18 55-28 116-69 176-179 61-114 117-322-85-451-202-129-382 32-434 94-53 62-101 136-106 224-4 80 19 115 19 115Z"/></g></g><g class="ping-pong-shadow-shown-2"><g mask="url(#ping-pong-window)"><g class="ping-pong-racket-6"><g transform="translate(-433.9 -514.1)"><g class="ping-pong-shadow-2"><g transform="translate(-142.7 -134)"><path class="ping-pong-shadow" d="M141 268c89 0 144-79 134-169s-121-99-121-99-70-11-115 36-39 115-39 115 8 117 141 117Z"/></g></g></g></g></g></g><g class="ping-pong-ball-shown-2"><g class="ping-pong-ball-4"><g transform="translate(-157.7 -151.2)"><path class="ping-pong-ball" d="M75 37c-51 37-75 118-32 182 37 56 134 83 201 25 71-61 46-157 9-194-49-50-129-50-178-13Z"/><path class="ping-pong-ball-2" d="M86 60c-33 33-41 97 1 129 39 29 93 26 124-11 32-38 17-103-13-123-24-16-75-31-112 5Z"/><path class="ping-pong-ball-3" d="M78 168c15-2 17-15 20-41 4-23 26-51 47-55 21-5 34-5 34-19 0-16-32-29-69-13-37 17-55 61-55 90 0 30 9 39 23 38Z"/></g></g></g>
+</svg>

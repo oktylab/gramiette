@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji moon-face-full">
+<style>
+.moon-face-full { --loop: 3.2s; --time: calc(var(--loop) * var(--emoji-tempo)); }
+.moon-face-full-shade { stop-color: var(--emoji-blue-193) }
+.moon-face-full-shade-2 { stop-color: var(--emoji-blue-26) }
+.moon-face-full-shade-3 { stop-color: var(--emoji-blue-194) }
+.moon-face-full-shade-4 { stop-color: var(--emoji-blue-167) }
+.moon-face-full-shade-5 { stop-color: var(--emoji-blue-114) }
+.moon-face-full-shade-6 { stop-color: var(--emoji-blue-67) }
+.moon-face-full-shade-7 { stop-color: var(--emoji-blue-195) }
+.moon-face-full-moon { fill: url(#moon-face-full-light) }
+.moon-face-full-shade-8 { stop-color: var(--emoji-blue-139); stop-opacity: 0 }
+.moon-face-full-shade-9 { stop-color: var(--emoji-blue-196); stop-opacity: 0.5 }
+.moon-face-full-shade-10 { stop-color: var(--emoji-grey-20) }
+.moon-face-full-moon-2 { fill: url(#moon-face-full-light-2) }
+.moon-face-full-shade-11 { stop-color: var(--emoji-grey) }
+.moon-face-full-shade-12 { stop-color: var(--emoji-yellow-79); stop-opacity: 0.5 }
+.moon-face-full-shade-13 { stop-color: var(--emoji-yellow-81); stop-opacity: 0 }
+.moon-face-full-cheek-night { fill: url(#moon-face-full-light-3) }
+.moon-face-full-move-face { animation: moon-face-full-move-face-translate var(--time) linear }
+.moon-face-full-cheek-night-2 { fill: url(#moon-face-full-light-4) }
+.moon-face-full-nose { fill: var(--emoji-blue-166) }
+.moon-face-full-mouth { fill: var(--emoji-brown-23); animation: moon-face-full-mouth-shape var(--time) linear }
+.moon-face-full-mouth-2 { fill: var(--emoji-grey-38); animation: moon-face-full-mouth-shape var(--time) linear }
+.moon-face-full-eye-rigth { fill: var(--emoji-grey-38); animation: moon-face-full-eye-rigth-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.moon-face-full-eye-rigth-2 { animation: moon-face-full-eye-rigth-translate var(--time) linear }
+.moon-face-full-eyebrown-right { fill: var(--emoji-grey-38); animation: moon-face-full-eyebrown-right-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.moon-face-full-eye-left { fill: var(--emoji-grey-38); animation: moon-face-full-eye-left-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.moon-face-full-eye-left-2 { animation: moon-face-full-eye-left-translate var(--time) linear }
+.moon-face-full-eyebrown-left { fill: var(--emoji-grey-38); animation: moon-face-full-eyebrown-left-shape var(--time) cubic-bezier(.17,0,.83,1) }
+.moon-face-full-night-shown-2 { animation: moon-face-full-night-shown var(--time) steps(1, end) }
+.moon-face-full-shade-14 { stop-color: var(--emoji-yellow-81) }
+.moon-face-full-shade-15 { stop-color: var(--emoji-yellow-81) }
+.moon-face-full-shade-16 { stop-color: var(--emoji-yellow-81) }
+.moon-face-full-shade-17 { stop-color: var(--emoji-yellow-1) }
+.moon-face-full-shade-18 { stop-color: var(--emoji-yellow-82) }
+.moon-face-full-shade-19 { stop-color: var(--emoji-yellow-117) }
+.moon-face-full-shade-20 { stop-color: var(--emoji-yellow-91) }
+.moon-face-full-shade-21 { stop-color: var(--emoji-yellow-116) }
+.moon-face-full-shade-22 { stop-color: var(--emoji-yellow-116) }
+.moon-face-full-shade-23 { stop-color: var(--emoji-yellow-83) }
+.moon-face-full-shade-24 { stop-color: var(--emoji-yellow-11) }
+.moon-face-full-moon-3 { fill: url(#moon-face-full-light-5) }
+.moon-face-full-shade-25 { stop-color: var(--emoji-yellow-11); stop-opacity: 0.5 }
+.moon-face-full-shade-26 { stop-color: var(--emoji-yellow-11); stop-opacity: 0 }
+.moon-face-full-cheek { fill: url(#moon-face-full-light-6) }
+.moon-face-full-move-face-2 { animation: moon-face-full-move-face-translate-2 var(--time) linear }
+.moon-face-full-cheek-2 { fill: url(#moon-face-full-light-7) }
+.moon-face-full-chin { fill: var(--emoji-yellow-56) }
+.moon-face-full-nose-2 { fill: var(--emoji-yellow-118) }
+.moon-face-full-mouth-3 { fill: var(--emoji-brown-23); animation: moon-face-full-mouth-shape-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.moon-face-full-eye-left-3 { fill: var(--emoji-brown-23); animation: moon-face-full-eye-left-shape-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.moon-face-full-eye-left-4 { animation: moon-face-full-eye-left-translate-2 var(--time) linear }
+.moon-face-full-eyebrown-left-2 { fill: var(--emoji-brown-23); animation: moon-face-full-eyebrown-left-shape-2 var(--time) cubic-bezier(1,0,.67,1) }
+.moon-face-full-eye-right { fill: var(--emoji-brown-23); animation: moon-face-full-eye-right-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.moon-face-full-eye-right-2 { animation: moon-face-full-eye-right-translate var(--time) linear }
+.moon-face-full-eyebrown-right-2 { fill: var(--emoji-brown-23); animation: moon-face-full-eyebrown-right-shape-2 var(--time) cubic-bezier(1,0,.67,1) }
+.moon-face-full-mask { fill: #000000; animation: moon-face-full-mask-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.moon-face-full-mask-shown-2 { animation: moon-face-full-mask-shown var(--time) steps(1, end) }
+@keyframes moon-face-full-move-face-translate {
+52.08%,83.33%,0%,47.92%,66.67%{translate:512px 512px}
+53.65%{translate:512px 512.8px}
+54.69%{translate:512px 514.4px}
+55.73%{translate:512px 517.2px}
+57.81%{translate:512px 525.4px}
+58.33%{translate:512px 526.9px}
+58.85%,59.9%{translate:512px 527.7px}
+59.38%{translate:512px 528px}
+60.42%{translate:512px 527px}
+60.94%{translate:512px 525.6px}
+63.02%{translate:512px 517.9px}
+64.06%{translate:512px 514.8px}
+65.1%{translate:512px 512.9px}
+84.9%{translate:512px 511.4px}
+85.94%{translate:512px 510.1px}
+86.98%{translate:512px 507.9px}
+89.06%,92.71%{translate:512px 501.8px}
+89.58%{translate:512px 500.8px}
+90.63%{translate:512px 500px}
+91.67%{translate:512px 500.5px}
+95.83%{translate:512px 508.2px}
+96.88%{translate:512px 509.9px}
+97.92%,100%{translate:512px 511.1px}
+}
+@keyframes moon-face-full-mouth-shape {
+55.21%,0%,47.92%{d:path("M264 4l-1-1c-5-3-11-2-15 1-13 11-65 31-112 32-48-1-100-21-112-32-4-3-11-4-16-1l-1 1c-6 3-7 11-3 16 17 21 61 52 132 53 71-1 114-32 131-53 5-5 3-13-3-16Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+86.46%,59.38%{d:path("M256 23l-1 0c-4-5-10-6-15-3-15 6-61 15-100 16-39-1-85-10-100-16-6-2-12 0-15 4l-1 1c-5 5-3 13 2 16 23 15 56 31 114 32 58-1 93-18 114-33 6-4 7-11 2-17Z")}
+89.58%{d:path("M257 21l-1 0c-4-4-10-5-15-3-15 7-62 17-101 18-40-1-87-11-102-17-5-3-11-1-15 3l-1 1c-5 5-3 12 2 16 22 15 56 33 116 34 59-1 94-19 115-35 6-4 7-12 2-17Z")}
+94.27%{d:path("M263 7l-1 0c-5-3-11-3-15 0-13 10-64 28-110 29-46-1-97-19-110-29-5-3-11-3-16 0l-1 0c-5 4-6 12-2 17 18 20 60 48 129 49 68-1 110-29 128-49 4-5 4-13-2-17Z")}
+97.92%,100%{d:path("M264 4l-1-1c-5-3-11-2-15 2-13 10-65 30-112 31-48-1-100-21-112-31-4-4-11-5-15-2l-1 1c-7 4-8 11-3 17 16 20 60 51 131 52 71-1 114-32 131-52 4-6 3-13-3-17Z")}
+}
+@keyframes moon-face-full-eye-rigth-shape {
+53.13%,0%,47.92%{d:path("M26 37c0 0-26 35 11 65 13 10 34 11 52 4 21-9 31-24 31-46 0-16-8-34-25-45-11-8-46-15-69 22Z")}
+95.83%,57.29%{d:path("M22 34c0 0-22 38 15 68 13 10 34 13 52 5 21-9 31-27 31-49 0-16-8-32-25-43-11-8-50-17-73 19Z");animation-timing-function:linear}
+97.92%,100%{d:path("M22 34c0 0-22 38 15 68 13 10 34 12 52 5 21-9 31-26 31-48 0-17-8-33-25-44-11-8-50-17-73 19Z")}
+}
+@keyframes moon-face-full-eye-rigth-translate {
+53.13%,0%,47.92%{translate:125.7px -78.9px}
+53.65%{translate:127.2px -78.9px}
+54.17%{translate:130.9px -78.9px}
+54.69%{translate:136.2px -78.9px}
+55.73%{translate:148.3px -78.9px}
+56.25%{translate:153.6px -78.9px}
+56.77%{translate:157.3px -78.9px}
+95.83%,57.29%{translate:158.7px -78.9px}
+96.88%{translate:159.6px -78.9px}
+97.4%{translate:160.9px -78.9px}
+97.92%,100%{translate:163.1px -78.9px}
+}
+@keyframes moon-face-full-eyebrown-right-shape {
+53.13%,0%,47.92%{d:path("M171 74c1-27-44-66-89-69-74-5-79 53-80 55-2 5-1 10 16 1 50-27 61-21 61-21s18-4 40 5c25 9 52 40 52 29Z")}
+95.83%,57.29%{d:path("M170 76c5-22-33-74-87-72-74 2-82 61-83 64-2 5 2 14 14-1 37-45 68-35 68-35s15-1 37 12c23 12 45 41 51 32Z");animation-timing-function:linear}
+97.92%,100%{d:path("M170 75c5-23-31-72-84-71-74 1-85 61-86 64-2 5 2 14 15 0 38-44 66-35 66-35s16-1 39 11c23 12 45 40 50 31Z")}
+}
+@keyframes moon-face-full-eye-left-shape {
+53.13%,0%,47.92%{d:path("M26 37c0 0-26 35 11 65 13 10 34 11 52 4 21-9 31-24 31-46 0-16-8-34-25-45-11-8-46-15-69 22Z")}
+95.83%,57.29%{d:path("M22 34c0 0-22 38 15 68 13 10 35 12 53 4 21-9 30-25 31-47 0-16-9-33-26-44-11-8-50-17-73 19Z");animation-timing-function:linear}
+97.92%,100%{d:path("M24 36c0 0-24 36 13 66 13 10 34 11 52 4 22-9 31-24 31-46 0-17-8-34-25-45-11-8-48-16-71 21Z")}
+}
+@keyframes moon-face-full-eye-left-translate {
+53.13%,0%,47.92%{translate:-212.1px -78.9px}
+53.65%{translate:-210.6px -78.9px}
+54.17%{translate:-206.7px -78.9px}
+54.69%{translate:-201.1px -78.9px}
+55.73%{translate:-188.3px -78.9px}
+56.25%{translate:-182.8px -78.9px}
+56.77%{translate:-178.8px -78.9px}
+95.83%,57.29%{translate:-177.4px -78.9px}
+96.88%{translate:-176.5px -78.9px}
+97.4%{translate:-175.3px -78.9px}
+97.92%,100%{translate:-173.2px -78.9px}
+}
+@keyframes moon-face-full-eyebrown-left-shape {
+53.13%,0%,47.92%{d:path("M82 5c-74-5-79 54-80 57-2 5-1 10 16 1 49-29 63-25 63-25s17 0 39 8c24 9 51 40 51 28 1-27-44-66-89-69Z")}
+95.83%,57.29%{d:path("M85 3c-75 1-83 61-83 64-2 5 4 14 15-2 28-40 64-27 64-27s17 0 39 8c24 9 50 41 51 29 3-19-29-72-86-72Z");animation-timing-function:linear}
+97.92%,100%{d:path("M87 4c-75 0-85 61-85 63-2 5 4 14 15-1 30-40 64-27 64-27s17-2 39 7c25 9 50 39 52 27 2-19-29-70-85-69Z")}
+}
+@keyframes moon-face-full-night-shown {
+0%,97.92%,100%{opacity:0}
+47.92%{opacity:1}
+}
+@keyframes moon-face-full-move-face-translate-2 {
+52.08%,83.33%,0%,66.67%,100%{translate:512px 512px}
+53.65%{translate:512px 512.8px}
+54.69%{translate:512px 514.4px}
+55.73%{translate:512px 517.2px}
+57.81%{translate:512px 525.4px}
+58.33%{translate:512px 526.9px}
+58.85%,59.9%{translate:512px 527.7px}
+59.38%{translate:512px 528px}
+60.42%{translate:512px 527px}
+60.94%{translate:512px 525.6px}
+63.02%{translate:512px 517.9px}
+64.06%{translate:512px 514.8px}
+65.1%{translate:512px 512.9px}
+84.9%{translate:512px 511.4px}
+85.94%{translate:512px 510.1px}
+86.98%{translate:512px 507.9px}
+89.06%,92.71%{translate:512px 501.8px}
+89.58%{translate:512px 500.8px}
+90.63%{translate:512px 500px}
+91.67%{translate:512px 500.5px}
+95.83%{translate:512px 508.2px}
+96.88%{translate:512px 509.9px}
+98.44%{translate:512px 511.5px}
+}
+@keyframes moon-face-full-mouth-shape-2 {
+55.21%,0%,98.96%,100%{d:path("M264 4l-1-1c-5-3-11-2-15 1-13 11-65 31-112 32-48-1-100-21-112-32-4-3-11-4-16-1l-1 1c-6 3-7 11-3 16 17 21 61 52 132 53 71-1 114-32 131-53 5-5 3-13-3-16Z")}
+86.46%,59.38%{d:path("M256 23l-1 0c-4-5-10-6-15-3-15 6-61 15-100 16-39-1-85-10-100-16-6-2-12 0-15 4l-1 1c-5 5-3 13 2 16 23 15 56 31 114 32 58-1 93-18 114-33 6-4 7-11 2-17Z");animation-timing-function:cubic-bezier(.56,0,.34,1)}
+}
+@keyframes moon-face-full-eye-left-shape-2 {
+53.13%,0%,100%{d:path("M26 37c0 0-26 35 11 65 13 10 34 11 52 4 21-9 31-24 31-46 0-16-8-34-25-45-11-8-46-15-69 22Z")}
+95.83%,57.29%{d:path("M22 34c0 0-22 38 15 68 13 10 34 13 52 5 21-9 31-27 31-49 0-16-8-32-25-43-11-8-50-17-73 19Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+}
+@keyframes moon-face-full-eye-left-translate-2 {
+12.5%,39.58%,0%,30.21%,100%{translate:194.7px -78.9px}
+13.02%,40.1%{translate:194.3px -78.9px}
+13.54%,40.63%{translate:193px -78.9px}
+14.06%,41.15%{translate:190.3px -78.9px}
+14.58%,41.67%{translate:185.6px -78.9px}
+15.1%,42.19%{translate:177.3px -78.9px}
+15.63%,42.71%{translate:160.3px -78.9px}
+16.15%,43.23%{translate:131.4px -78.9px}
+26.04%,53.13%,16.67%,43.75%{translate:125.7px -78.9px}
+26.56%{translate:126.1px -78.9px}
+27.08%{translate:127.4px -78.9px}
+27.6%{translate:129.9px -78.9px}
+28.13%{translate:134px -78.9px}
+28.65%{translate:140.6px -78.9px}
+29.17%{translate:151.6px -78.9px}
+53.65%{translate:127.2px -78.9px}
+54.17%{translate:130.9px -78.9px}
+54.69%{translate:136.2px -78.9px}
+55.73%{translate:148.3px -78.9px}
+56.25%{translate:153.6px -78.9px}
+56.77%{translate:157.3px -78.9px}
+95.83%,57.29%{translate:158.7px -78.9px}
+96.88%{translate:159.6px -78.9px}
+97.4%{translate:160.9px -78.9px}
+97.92%{translate:163.1px -78.9px}
+98.44%{translate:166.5px -78.9px}
+98.96%{translate:172.2px -78.9px}
+}
+@keyframes moon-face-full-eyebrown-left-shape-2 {
+12.5%,39.58%,0%,30.21%,100%{d:path("M173 64c0-27-23-56-68-59-74-5-102 62-103 64-2 5 1 13 16 1 45-36 61-30 61-30s22-4 44 5c24 9 50 31 50 19Z")}
+26.04%,16.67%,43.75%{d:path("M171 74c1-27-44-66-89-69-74-5-79 53-80 55-2 5-1 10 16 1 50-27 61-21 61-21s18-4 40 5c25 9 52 40 52 29Z");animation-timing-function:cubic-bezier(1,0,.83,1)}
+53.13%{d:path("M171 74c1-27-44-66-89-69-74-5-79 53-80 55-2 5-1 10 16 1 50-27 61-21 61-21s18-4 40 5c25 9 52 40 52 29Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+95.83%,57.29%{d:path("M170 76c5-22-33-74-87-72-74 2-82 61-83 64-2 5 2 14 14-1 37-45 68-35 68-35s15-1 37 12c23 12 45 41 51 32Z");animation-timing-function:cubic-bezier(1,0,.83,1)}
+}
+@keyframes moon-face-full-eye-right-shape {
+53.13%,0%,100%{d:path("M26 37c0 0-26 35 11 65 13 10 34 11 52 4 21-9 31-24 31-46 0-16-8-34-25-45-11-8-46-15-69 22Z")}
+95.83%,57.29%{d:path("M22 34c0 0-22 38 15 68 13 10 35 12 53 4 21-9 30-25 31-47 0-16-9-33-26-44-11-8-50-17-73 19Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes moon-face-full-eye-right-translate {
+12.5%,39.58%,0%,30.21%,100%{translate:-143.1px -78.9px}
+13.02%,40.1%{translate:-143.5px -78.9px}
+13.54%,40.63%{translate:-144.8px -78.9px}
+14.06%,41.15%{translate:-147.5px -78.9px}
+14.58%,41.67%{translate:-152.2px -78.9px}
+15.1%,42.19%{translate:-160.6px -78.9px}
+15.63%,42.71%{translate:-177.6px -78.9px}
+16.15%,43.23%{translate:-206.4px -78.9px}
+26.04%,53.13%,16.67%,43.75%{translate:-212.1px -78.9px}
+26.56%{translate:-211.7px -78.9px}
+27.08%{translate:-210.4px -78.9px}
+27.6%{translate:-207.9px -78.9px}
+28.13%{translate:-203.8px -78.9px}
+28.65%{translate:-197.2px -78.9px}
+29.17%{translate:-186.2px -78.9px}
+53.65%{translate:-210.6px -78.9px}
+54.17%{translate:-206.7px -78.9px}
+54.69%{translate:-201.1px -78.9px}
+55.73%{translate:-188.3px -78.9px}
+56.25%{translate:-182.8px -78.9px}
+56.77%{translate:-178.8px -78.9px}
+95.83%,57.29%{translate:-177.4px -78.9px}
+96.88%{translate:-176.5px -78.9px}
+97.4%{translate:-175.3px -78.9px}
+97.92%{translate:-173.2px -78.9px}
+98.44%{translate:-170px -78.9px}
+98.96%{translate:-164.5px -78.9px}
+}
+@keyframes moon-face-full-eyebrown-right-shape-2 {
+12.5%,39.58%,0%,30.21%,100%{d:path("M105 5c-74-5-102 62-103 64-2 5 1 13 16 1 45-36 61-30 61-30s22-4 44 5c24 9 50 31 50 19 0-27-23-56-68-59Z")}
+26.04%,16.67%,43.75%{d:path("M82 5c-74-5-79 54-80 57-2 5-1 10 16 1 49-29 63-25 63-25s17 0 39 8c24 9 51 40 51 28 1-27-44-66-89-69Z");animation-timing-function:cubic-bezier(1,0,.83,1)}
+53.13%{d:path("M82 5c-74-5-79 54-80 57-2 5-1 10 16 1 49-29 63-25 63-25s17 0 39 8c24 9 51 40 51 28 1-27-44-66-89-69Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+95.83%,57.29%{d:path("M85 3c-75 1-83 61-83 64-2 5 4 14 15-2 28-40 64-27 64-27s17 0 39 8c24 9 50 41 51 29 3-19-29-72-86-72Z");animation-timing-function:cubic-bezier(1,0,.83,1)}
+}
+@keyframes moon-face-full-mask-shape {
+0%,47.92%{d:path("M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28-72-2-172-30-258-90-102-71-187-188-187-362-1-63 10-118 28-167 18-47 43-88 73-122 104-121 263-167 349-164-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z");animation-timing-function:cubic-bezier(.7,0,.83,.83)}
+53.13%{d:path("M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28-68-2-163-30-245-90-98-71-178-188-179-362 0-63 10-118 27-167 17-47 41-88 70-122 99-121 250-167 332-164-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z")}
+55.21%{d:path("M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28-52-2-126-29-190-90-76-71-140-188-141-362 0-63 8-118 22-167 13-47 32-88 54-122 79-121 199-167 260-164-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z")}
+59.38%{d:path("M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28-4-1-107-82-82-276 16-121 133-42 133-143 0-31-55-66-33-120 34-85-43-76-57-168-31-211 43-201 44-198-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z")}
+61.46%{d:path("M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28 47-5 97-155 93-212-3-57 8-156 86-213 39-28 66-88 36-142-30-55-105-29-135-122-52-173-46-219-75-216-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z")}
+63.54%{d:path("M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28 55-1 118-65 154-125 43-67 72-140 92-238 21-96 8-145 3-197-4-49-34-155-73-208-40-54-111-139-171-137-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z")}
+64.58%{d:path("M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28 59 1 127-26 182-87 66-72 116-191 115-366 0-62-6-118-17-166-10-47-25-88-42-122-61-121-158-166-233-164-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z")}
+67.71%{d:path("M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28 84 2 177-25 260-87 99-72 181-191 181-366-1-62-10-118-26-166-16-47-49-88-76-122-93-121-228-166-334-164-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z");animation-timing-function:cubic-bezier(.17,.17,.37,1)}
+71.88%{d:path("M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28 88 2 193-25 281-87 103-72 183-191 182-366 0-62-10-118-27-166-17-47-40-88-68-122-98-121-252-166-363-164-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z");animation-timing-function:cubic-bezier(.17,0,.27,.99)}
+78.13%{d:path("M71 480c0 84 21 162 58 231 82 148 229 225 371 223 6 0 13 43 19 43 88 2 193-70 281-132 103-72 183-191 182-366 0-62-10-118-27-166-17-47-40-88-68-122-98-121-253-203-363-201-17-2-7 42-24 42-110 2-285 67-367 212-40 70-62 150-62 236Z");animation-timing-function:cubic-bezier(.36,0,.83,.83)}
+82.29%{d:path("M203 480c0 84 15 164 42 231 57 148 157 226 256 223 4 0 14 43 20 43 89 2 191-70 279-132 103-72 186-191 185-365 0-63-10-118-27-166-17-48-43-89-71-123-98-121-249-209-363-203-14-13-8 43-20 43-77 2-200 64-257 213-28 70-44 150-44 236Z")}
+85.42%{d:path("M629 456c0 83-185 69-175 254 14 149 28 227 48 223 1 0 18 45 24 44 88 3 186-70 274-132 103-72 191-191 190-365 0-63-10-118-27-166-16-47-48-89-76-123-98-121-243-219-363-207-8-33-10 46-13 46-18 1-26 72-50 173-32 131 166 72 168 253Z")}
+88.54%{d:path("M788 432c0 84-116 168-125 278-30 148-102 228-160 223-2 0 21 45 27 45 89 2 182-71 270-133 103-72 197-190 196-364 0-63-10-118-27-166-17-48-54-90-82-124-98-121-237-229-363-211-3-53-12 49-6 50 42 0 116 59 145 197 3 95 124 81 125 205Z")}
+90.63%{d:path("M844 479c0 84-20 172-42 231-58 148-188 228-299 222-4 0 24 47 30 46 88 2 179-71 267-133 103-72 200-190 199-364 0-63-10-118-26-166-17-47-58-90-86-124-98-121-233-236-363-214 1-66-13 52-1 52 82 0 210 51 275 215 26 70 46 149 46 235Z")}
+92.71%{d:path("M932 479c0 84-24 173-53 231-75 148-236 228-375 222-6 0 25 47 31 46 88 3 177-71 265-133 103-72 202-190 201-364 0-63-10-118-26-166-17-47-60-90-88-124-98-121-231-240-363-215 3-74-14 53 1 52 104 0 267 50 348 216 35 70 59 149 59 235Z");animation-timing-function:cubic-bezier(.17,.17,.64,1)}
+97.92%,100%{d:path("M979 479c0 84-27 173-59 231-83 148-261 228-416 222-6 0 26 47 32 47 88 2 176-72 264-134 103-72 203-189 202-364 0-63-10-118-26-166-17-47-61-90-89-124-98-121-230-242-363-216 4-78-15 53 2 53 116 0 297 49 388 216 38 70 65 149 65 235Z")}
+}
+@keyframes moon-face-full-mask-shown {
+0%{opacity:0}
+47.92%,100%{opacity:1}
+}
+</style>
+<defs><radialGradient id="moon-face-full-light" gradientUnits="userSpaceOnUse" cx="452.3" cy="414.3" r="593"><stop offset="0.306" class="moon-face-full-shade"/><stop offset="0.389" class="moon-face-full-shade-2"/><stop offset="0.472" class="moon-face-full-shade-3"/><stop offset="0.61" class="moon-face-full-shade-4"/><stop offset="0.748" class="moon-face-full-shade-5"/><stop offset="0.795" class="moon-face-full-shade-6"/><stop offset="0.842" class="moon-face-full-shade-7"/></radialGradient><radialGradient id="moon-face-full-light-2" gradientUnits="userSpaceOnUse" cx="468.3" cy="368.3" r="696"><stop offset="0.762" class="moon-face-full-shade-8"/><stop offset="0.881" class="moon-face-full-shade-9"/><stop offset="1" class="moon-face-full-shade-10"/></radialGradient><radialGradient id="moon-face-full-light-3" gradientUnits="userSpaceOnUse" cx="-32.4" cy="-60.4" r="132"><stop offset="0" class="moon-face-full-shade-11"/><stop offset="0.5" class="moon-face-full-shade-12"/><stop offset="1" class="moon-face-full-shade-13"/></radialGradient><radialGradient id="moon-face-full-light-4" gradientUnits="userSpaceOnUse" cx="36.6" cy="-76.4" r="143.7"><stop offset="0" class="moon-face-full-shade-11"/><stop offset="0.5" class="moon-face-full-shade-12"/><stop offset="1" class="moon-face-full-shade-13"/></radialGradient><radialGradient id="moon-face-full-light-5" gradientUnits="userSpaceOnUse" cx="470.3" cy="414.3" r="552"><stop offset="0.299" class="moon-face-full-shade-14"/><stop offset="0.349" class="moon-face-full-shade-15"/><stop offset="0.4" class="moon-face-full-shade-16"/><stop offset="0.484" class="moon-face-full-shade-17"/><stop offset="0.568" class="moon-face-full-shade-18"/><stop offset="0.675" class="moon-face-full-shade-19"/><stop offset="0.782" class="moon-face-full-shade-20"/><stop offset="0.812" class="moon-face-full-shade-21"/><stop offset="0.842" class="moon-face-full-shade-22"/><stop offset="0.921" class="moon-face-full-shade-23"/><stop offset="1" class="moon-face-full-shade-24"/></radialGradient><radialGradient id="moon-face-full-light-6" gradientUnits="userSpaceOnUse" cx="22.6" cy="-50.4" r="118.5"><stop offset="0" class="moon-face-full-shade-24"/><stop offset="0.5" class="moon-face-full-shade-25"/><stop offset="1" class="moon-face-full-shade-26"/></radialGradient><radialGradient id="moon-face-full-light-7" gradientUnits="userSpaceOnUse" cx="-27.4" cy="-59.4" r="127.7"><stop offset="0" class="moon-face-full-shade-24"/><stop offset="0.5" class="moon-face-full-shade-25"/><stop offset="1" class="moon-face-full-shade-26"/></radialGradient><mask id="moon-face-full-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="moon-face-full-mask-shown-2"><g transform="matrix(1.07 0 0 1.07 -51.1 -1.9)"><path class="moon-face-full-mask" d="M20 480c0 84 22 162 59 231 82 148 240 249 421 249 6 0 13-28 19-28-72-2-172-30-258-90-102-71-187-188-187-362-1-63 10-118 28-167 18-47 43-88 73-122 104-121 263-167 349-164-16-2-7-27-24-27-179 0-335 98-418 244-39 70-62 150-62 236Z"/></g></g></mask></defs>
+<g class="moon-face-full-night-shown-2"><g transform="matrix(0.998 0 0 0.998 1 1)"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="moon-face-full-moon" d="M0 480c0 265 215 480 480 480s480-215 480-480-215-480-480-480-480 215-480 480Z"/><path class="moon-face-full-moon-2" d="M0 480c0 265 215 480 480 480s480-215 480-480-215-480-480-480-480 215-480 480Z"/></g><g class="moon-face-full-move-face"><g transform="matrix(1 0 0 1 234.8 35.7)"><g opacity="0.3"><path class="moon-face-full-cheek-night" d="M-86 36c12 30 61 38 108 18s77-60 64-90-61-38-108-18-77 60-64 90Z"/></g></g></g><g class="moon-face-full-move-face"><g transform="matrix(1 0 0 1 -202.8 35.7)"><g opacity="0.3"><path class="moon-face-full-cheek-night-2" d="M86 36c-12 30-61 38-108 18s-77-60-64-90 61-38 108-18 77 60 64 90Z"/></g></g></g><g class="moon-face-full-move-face"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="moon-face-full-nose" d="M463 714c-6 2-13 6-11 12 0 2 1 3 3 5 4 4 10 6 16 8 17 4 35 1 50-7 9-5 37-25 31-39-5-10-25 5-32 8-18 7-38 8-57 13Z"/><path class="moon-face-full-nose" d="M438 546c-12-13-1-19 11-16 16 5 42 3 49-11 12-28-4-44-23-91-21-50 5-105 35-108 23-2 16 10 8 16-14 10-30 44-6 83 40 66 43 97 19 128-15 19-61 36-93-1Z"/></g></g><g class="moon-face-full-move-face"><g transform="matrix(1 0 0 1 -135.9 107.7)"><path class="moon-face-full-mouth" d="M264 4l-1-1c-5-3-11-2-15 1-13 11-65 31-112 32-48-1-100-21-112-32-4-3-11-4-16-1l-1 1c-6 3-7 11-3 16 17 21 61 52 132 53 71-1 114-32 131-53 5-5 3-13-3-16Z"/><path class="moon-face-full-mouth-2" d="M264 4l-1-1c-5-3-11-2-15 1-13 11-65 31-112 32-48-1-100-21-112-32-4-3-11-4-16-1l-1 1c-6 3-7 11-3 16 17 21 61 52 132 53 71-1 114-32 131-53 5-5 3-13-3-16Z"/></g></g><g class="moon-face-full-move-face"><g class="moon-face-full-eye-rigth-2"><g transform="translate(-60.3 -56.8)"><path class="moon-face-full-eye-rigth" d="M26 37c0 0-26 35 11 65 13 10 34 11 52 4 21-9 31-24 31-46 0-16-8-34-25-45-11-8-46-15-69 22Z"/></g></g></g><g class="moon-face-full-move-face"><g transform="matrix(1 0 0 1 81.8 -139.4)"><path class="moon-face-full-eyebrown-right" d="M171 74c1-27-44-66-89-69-74-5-79 53-80 55-2 5-1 10 16 1 50-27 61-21 61-21s18-4 40 5c25 9 52 40 52 29Z"/></g></g><g class="moon-face-full-move-face"><g class="moon-face-full-eye-left-2"><g transform="translate(-60.3 -56.8)"><path class="moon-face-full-eye-left" d="M26 37c0 0-26 35 11 65 13 10 34 11 52 4 21-9 31-24 31-46 0-16-8-34-25-45-11-8-46-15-69 22Z"/></g></g></g><g class="moon-face-full-move-face"><g transform="matrix(1 0 0 1 -256 -139.4)"><path class="moon-face-full-eyebrown-left" d="M82 5c-74-5-79 54-80 57-2 5-1 10 16 1 49-29 63-25 63-25s17 0 39 8c24 9 51 40 51 28 1-27-44-66-89-69Z"/></g></g></g></g><g mask="url(#moon-face-full-window)"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="moon-face-full-moon-3" d="M0 480c0 265 215 480 480 480s480-215 480-480-215-480-480-480-480 215-480 480Z"/></g><g class="moon-face-full-move-face-2"><g transform="matrix(1 0 0 1 -202.8 35.7)"><path class="moon-face-full-cheek" d="M86 36c-12 30-61 38-108 18s-77-60-64-90 61-38 108-18 77 60 64 90Z"/></g></g><g class="moon-face-full-move-face-2"><g transform="matrix(1 0 0 1 234.8 35.7)"><path class="moon-face-full-cheek-2" d="M-86 36c12 30 61 38 108 18s77-60 64-90-61-38-108-18-77 60-64 90Z"/></g></g><g class="moon-face-full-move-face-2"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="moon-face-full-chin" d="M463 714c-6 2-13 6-11 12 0 2 1 3 3 5 4 4 10 6 16 8 17 4 35 1 50-7 9-5 37-25 31-39-5-10-25 5-32 8-18 7-38 8-57 13Z"/></g></g><g class="moon-face-full-move-face-2"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="moon-face-full-nose-2" d="M438 546c-12-13-1-19 11-16 16 5 42 3 49-11 12-28-4-44-23-91-21-50 5-105 35-108 23-2 16 10 8 16-14 10-30 44-6 83 40 66 43 97 19 128-15 19-61 36-93-1Z"/></g></g><g class="moon-face-full-move-face-2"><g transform="matrix(1 0 0 1 -135.9 107.7)"><path class="moon-face-full-mouth-3" d="M264 4l-1-1c-5-3-11-2-15 1-13 11-65 31-112 32-48-1-100-21-112-32-4-3-11-4-16-1l-1 1c-6 3-7 11-3 16 17 21 61 52 132 53 71-1 114-32 131-53 5-5 3-13-3-16Z"/></g></g><g class="moon-face-full-move-face-2"><g class="moon-face-full-eye-left-4"><g transform="translate(-60.3 -56.8)"><path class="moon-face-full-eye-left-3" d="M26 37c0 0-26 35 11 65 13 10 34 11 52 4 21-9 31-24 31-46 0-16-8-34-25-45-11-8-46-15-69 22Z"/></g></g></g><g class="moon-face-full-move-face-2"><g transform="matrix(1 0 0 1 81.8 -139.4)"><path class="moon-face-full-eyebrown-left-2" d="M173 64c0-27-23-56-68-59-74-5-102 62-103 64-2 5 1 13 16 1 45-36 61-30 61-30s22-4 44 5c24 9 50 31 50 19Z"/></g></g><g class="moon-face-full-move-face-2"><g class="moon-face-full-eye-right-2"><g transform="translate(-60.3 -56.8)"><path class="moon-face-full-eye-right" d="M26 37c0 0-26 35 11 65 13 10 34 11 52 4 21-9 31-24 31-46 0-16-8-34-25-45-11-8-46-15-69 22Z"/></g></g></g><g class="moon-face-full-move-face-2"><g transform="matrix(1 0 0 1 -256 -139.4)"><path class="moon-face-full-eyebrown-right-2" d="M105 5c-74-5-102 62-103 64-2 5 1 13 16 1 45-36 61-30 61-30s22-4 44 5c24 9 50 31 50 19 0-27-23-56-68-59Z"/></g></g></g>
+</svg>

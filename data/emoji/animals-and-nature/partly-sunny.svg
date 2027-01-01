@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji partly-sunny">
+<style>
+.partly-sunny { --loop: 1.5s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.partly-sunny-sun { fill: var(--emoji-orange-8); animation: partly-sunny-sun-shape var(--time) linear }
+.partly-sunny-sun-2 { fill: var(--emoji-orange-8) }
+.partly-sunny-sun-fade-2 { animation: partly-sunny-sun-fade var(--time) steps(1, end) }
+.partly-sunny-sun-3 { translate: 392.9px 487.7px; animation: partly-sunny-sun-rotate var(--time) linear }
+.partly-sunny-sun-4 { fill: var(--emoji-yellow-11) }
+.partly-sunny-sun-5 { fill: var(--emoji-yellow) }
+.partly-sunny-cloud { fill: var(--emoji-grey-2) }
+.partly-sunny-cloud-2 { fill: var(--emoji-grey-8) }
+.partly-sunny-cloud-3 { animation: partly-sunny-cloud-translate var(--time) linear }
+@keyframes partly-sunny-sun-shape {
+82.3%,0%{d:path("M358 115c-5 10-3 18 8 21s78 13 84 14c8 0 11-6 10-13l-19-118c-1-9-11-19-21-6s-57 94-62 102Z")}
+100%{d:path("M358 114c-5 11-3 19 8 21s80 15 86 15c8 1 11-6 10-13l-18-122c-1-9-11-19-20-6s-61 98-66 105Z")}
+}
+@keyframes partly-sunny-sun-fade {
+60.06%,0%{opacity:1}
+62.29%,100%{opacity:0}
+}
+@keyframes partly-sunny-sun-rotate {
+0%{rotate:0deg}
+100%{rotate:-44.96deg}
+}
+@keyframes partly-sunny-cloud-translate {
+0%,100%{translate:572px 585.4px}
+2.22%,97.78%{translate:572.2px 585.4px}
+5.56%{translate:573.2px 585.4px}
+8.89%{translate:574.9px 585.4px}
+12.22%{translate:577.3px 585.4px}
+17.78%{translate:582.2px 585.4px}
+32.22%{translate:596.8px 585.4px}
+38.89%{translate:602.2px 585.4px}
+44.44%{translate:605.2px 585.4px}
+48.94%{translate:606px 585.4px}
+51.11%{translate:605.8px 585.4px}
+54.44%{translate:604.9px 585.4px}
+60%{translate:601.9px 585.4px}
+66.67%{translate:596.5px 585.4px}
+81.11%{translate:582.5px 585.4px}
+87.78%{translate:576.9px 585.4px}
+91.11%{translate:574.7px 585.4px}
+94.44%{translate:573.1px 585.4px}
+}
+</style>
+<g class="partly-sunny-sun-3"><g transform="translate(-364.6 -368.4)"><path class="partly-sunny-sun" d="M358 115c-5 10-3 18 8 21s78 13 84 14c8 0 11-6 10-13l-19-118c-1-9-11-19-21-6s-57 94-62 102Z"/><path class="partly-sunny-sun-2" d="M534 185c-11 4-11 10-5 19s45 68 49 72 10 5 15-1 69-97 74-103c8-9 3-19-9-16-9 3-118 27-124 29Z"/><g class="partly-sunny-sun-fade-2"><path class="partly-sunny-sun-2" d="M130 461c8-12 17-9 24 2 4 8 43 60 47 66s5 16-6 19-104 27-119 29-23-8-13-21c5-7 63-89 67-95Z"/></g><path class="partly-sunny-sun-2" d="M111 371c13 5 19 3 22-6 4-13 15-69 15-82 0-9-3-17-16-15s-106 15-118 19c-14 5-13 20-4 25 11 6 92 54 101 59Z"/><path class="partly-sunny-sun-2" d="M272 153c7-5 5-14-2-19s-90-64-100-73c-10-7-21-4-18 12 2 12 29 116 31 123 2 9 8 13 15 8s66-44 74-51Z"/><path class="partly-sunny-sun-2" d="M597 463c-14 3-18-6-14-19 3-8 14-72 16-79s9-15 18-8 91 58 103 66 9 23-7 25c-9 1-108 14-116 15Z"/></g></g><g transform="matrix(1 0 0 1 178.9 262.7)"><path class="partly-sunny-sun-4" d="M57 99c-57 74-56 204 17 269 83 73 200 72 273 5 88-81 83-216 5-292-78-77-218-81-295 18Z"/><path class="partly-sunny-sun-5" d="M149 74c-23-10-47 17-58 36s-21 55 2 64 40-6 56-33 26-55 0-67Z"/></g><g class="partly-sunny-cloud-3"><g transform="translate(-422.4 -252.6)"><path class="partly-sunny-cloud" d="M723 317c0 0 12-228-172-272s-238 134-238 134-62-14-119 33c-44 37-51 93-51 93s-58-9-107 39c-36 34-32 78-32 78l71 63 725-20 38-41c0 0 6-45-36-79s-79-28-79-28Z"/><path class="partly-sunny-cloud-2" d="M176 405c0 0 28 33 120 31s116-27 116-27 40 43 156 34 149-34 149-34 29 20 65 21 56-6 56-6-3 29-16 47-33 32-66 32-133 1-235 0-392 2-435 0c-33-1-56-21-67-37-18-26-15-54-15-54s33 26 77 24c61-2 95-31 95-31Z"/></g></g>
+</svg>

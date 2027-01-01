@@ -1,0 +1,11 @@
+import { reminders } from '@/shared/schemas/profile/reminders'
+import { routes } from '@/backend/entrypoints/api/http/routeGroup'
+import { ReminderService } from '@/backend/services/profile/ReminderService'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export default routes(reminders, {
+  list: async ({ scope, user }) => ({
+    items: await scope.use(ReminderService).plan(user),
+  }),
+})

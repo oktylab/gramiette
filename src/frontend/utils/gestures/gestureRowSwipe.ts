@@ -1,0 +1,57 @@
+import { GESTURE_ROW } from '@/frontend/config/gestures/gesture'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export type GestureSide = 'start' | 'end'
+
+export type GestureSides = Record<GestureSide, boolean>
+
+export const sideOf = (offset: number): GestureSide => (offset < 0 ? 'end' : 'start')
+
+export const awayTo = (side: GestureSide, px: number): number => (side === 'end' ? -px : px)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function inEdgeZone(x: number, width: number): boolean {
+  return x < GESTURE_ROW.edgePx || x > width - GESTURE_ROW.edgePx
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function shapeOffset(raw: number, width: number, can: GestureSides = { start: true, end: true }): number {
+  const { bandPx, resistance, actsAt } = GESTURE_ROW
+  const side = sideOf(raw)
+  const gone = Math.abs(raw)
+  if (!can[side]) return Math.sign(raw) * Math.min(bandPx, gone * resistance)
+  const acts = actsAt[side].held * width
+  return Math.sign(raw) * Math.min(width, gone <= acts ? gone : acts + (gone - acts) * resistance)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function armedFor(
+  offset: number,
+  width: number,
+  can: GestureSides = { start: true, end: true },
+): GestureSide | null {
+  const side = sideOf(offset)
+  const isThere = Math.abs(offset) >= GESTURE_ROW.actsAt[side].held * width - 0.5
+  return offset !== 0 && can[side] && isThere ? side : null
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function commitFor(
+  offset: number,
+  width: number,
+  speed = 0,
+  can: GestureSides = { start: true, end: true },
+): GestureSide | 'open' | 'close' {
+  const { flick, openFromPx, actsAt } = GESTURE_ROW
+  const side = sideOf(offset)
+  const gone = Math.abs(offset)
+  const outward = offset < 0 ? -speed : speed
+  if (offset === 0 || !can[side]) return 'close'
+  if (armedFor(offset, width, can) || (gone >= actsAt[side].flung * width && outward > flick)) return side
+  return outward >= -flick && gone >= openFromPx ? 'open' : 'close'
+}

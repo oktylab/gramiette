@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji pensive">
+<style>
+.pensive { --loop: 2.633s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.pensive-shade { stop-color: var(--emoji-yellow-50) }
+.pensive-shade-2 { stop-color: var(--emoji-yellow-51) }
+.pensive-shade-3 { stop-color: var(--emoji-yellow-11) }
+.pensive-shade-4 { stop-color: var(--emoji-yellow-16) }
+.pensive-shade-5 { stop-color: var(--emoji-orange-73) }
+.pensive-base { fill: url(#pensive-light) }
+.pensive-null-all { animation: pensive-null-all-translate var(--time) cubic-bezier(.17,.17,.67,1) }
+.pensive-base-shadow { fill: var(--emoji-orange-74) }
+.pensive-base-matte { fill: #000000 }
+.pensive-mouth { fill: var(--emoji-brown-39); animation: pensive-mouth-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.pensive-mouth-2 { animation: pensive-mouth-translate var(--time) cubic-bezier(.33,0,.55,.77) }
+.pensive-null-face { animation: pensive-null-face-translate var(--time) cubic-bezier(.33,0,.67,1) }
+.pensive-eyes { fill: var(--emoji-brown-39) }
+.pensive-eyes-2 { animation: pensive-eyes-translate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.pensive-eyebrows { fill: var(--emoji-brown-39); animation: pensive-eyebrows-shape var(--time) linear }
+@keyframes pensive-null-all-translate {
+0%,75.95%,100%{translate:512px 512px}
+6.33%{translate:512px 534.5px;animation-timing-function:cubic-bezier(.33,0,.38,.76)}
+11.08%{translate:512px 496px;animation-timing-function:cubic-bezier(.2,.76,.67,1)}
+25.32%,18.99%{translate:512px 489.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+36.39%{translate:512px 524px;animation-timing-function:cubic-bezier(.33,0,.27,1)}
+}
+@keyframes pensive-mouth-shape {
+6.33%,0%,36.39%,100%{d:path("M88 32l-176 0c-18 0-32-14-32-32s14-32 32-32l176 0c18 0 32 14 32 32s-14 32-32 32Z")}
+25.32%,18.99%{d:path("M98 32l-196 0c-18 0-32-14-32-32s14-32 32-32l196 0c18 0 32 14 32 32s-14 32-32 32Z")}
+}
+@keyframes pensive-mouth-translate {
+0%,36.39%,75.95%,100%{translate:-4px 245.9px}
+6.33%{translate:-4px 215.9px;animation-timing-function:cubic-bezier(.2,.64,.67,1)}
+25.32%,18.99%{translate:-4px 205.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes pensive-null-face-translate {
+0%,75.95%,100%{translate:4px 8px}
+6.33%{translate:4px 60px;animation-timing-function:cubic-bezier(.63,0,.29,.65)}
+11.08%{translate:4px 0px;animation-timing-function:cubic-bezier(.2,.65,.67,1)}
+25.32%,18.99%{translate:4px -14.9px}
+36.39%{translate:4px 28.5px;animation-timing-function:cubic-bezier(.33,0,.25,1)}
+}
+@keyframes pensive-eyes-translate {
+0%,75.95%,100%{translate:-4px 38.2px}
+36.39%{translate:-4px 54.2px;animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes pensive-eyebrows-shape {
+0%,100%{d:path("M-325 23c-18 3-19 28 1 29 42 1 83-15 114-44 12-10 22-22 30-36 4-6 3-16-4-20s-16-3-20 3l-1 1c-32 35-74 59-120 67ZM204-45c-5-6-14-8-21-3s-8 14-3 20c7 14 17 26 29 36 31 29 72 45 115 44 20-1 18-26 0-29-46-8-89-32-120-68l0 0Z")}
+6.33%{d:path("M-218 45c-17 6-14 31 5 29 42-5 81-27 107-60 10-12 19-25 24-40 4-7 1-16-6-20s-16 0-20 7l-1 1c-25 39-64 68-109 83ZM117-38c-3-7-11-11-19-8s-11 11-8 19c4 15 11 29 20 42 23 35 59 60 100 70 20 4 25-21 8-28-43-19-79-52-101-95l0 0Z")}
+25.32%{d:path("M-220 45c-17 6-14 31 5 29 42-5 81-27 107-60 10-12 19-25 24-40 4-7 1-16-6-20s-16 0-20 7l-1 1c-25 39-64 68-109 83ZM119-38c-3-7-11-11-19-8s-11 11-8 19c4 15 11 29 20 42 23 35 59 60 100 70 20 4 25-21 8-28-43-19-79-52-101-95l0 0Z")}
+26.58%{d:path("M-222 45c-17 5-14 31 5 29 42-5 81-26 107-59 11-12 19-25 25-40 4-7 1-16-6-19s-16-1-20 6l-1 1c-26 39-65 68-110 82ZM120-37c-3-7-11-11-19-8s-11 12-8 19c5 15 12 29 21 42 23 35 59 59 101 69 19 4 24-22 7-29-44-18-79-51-102-93l0 0Z")}
+27.85%{d:path("M-226 45c-18 5-15 30 4 29 42-4 80-24 108-56 10-12 19-25 25-39 4-7 1-16-6-20s-16-1-20 6l0 1c-27 38-67 66-111 79ZM123-34c-3-8-12-11-19-8s-11 12-8 19c5 15 12 29 22 41 24 34 61 58 102 66 20 4 23-22 7-28-44-17-81-49-104-90l0 0Z")}
+29.75%{d:path("M-237 44c-18 4-17 30 2 29 42-2 82-19 111-50 11-10 20-23 27-37 4-7 2-16-5-20s-16-2-20 5l-1 1c-29 36-69 62-114 72ZM129-29c-3-7-12-10-19-7s-10 13-6 20c5 14 13 28 23 39 26 33 64 54 105 60 20 2 22-23 5-29-44-14-82-44-108-83l0 0Z")}
+36.08%{d:path("M-287 42c-18 0-24 25-5 29 41 9 84 1 120-21 14-8 26-18 36-30 6-6 6-15 0-21s-15-6-20 0l-1 1c-38 28-84 43-130 42ZM159-5c-6-6-15-6-21-1s-7 15-1 21c9 13 21 23 34 32 34 24 76 35 118 30 20-4 15-29-3-30-47-2-92-20-127-52l0 0Z")}
+36.71%{d:path("M-290 42c-18-1-24 24-5 29 41 9 85 2 121-21 13-7 26-17 36-29 6-6 6-15 0-21s-14-6-20 0l-1 0c-38 29-84 43-131 42ZM160-4c-5-6-14-6-20-1s-7 15-1 21c9 12 21 23 34 32 34 24 77 34 119 28 19-3 14-28-3-29-48-2-93-20-129-51l0 0Z")}
+38.61%{d:path("M-293 40c-18 0-24 25-5 29 42 8 85 0 120-23 14-8 26-18 36-30 5-6 5-15 0-21s-15-5-21 0l-1 1c-37 29-83 44-129 44ZM165-8c-6-6-15-6-21-1s-7 14-1 21c9 12 20 23 33 32 35 24 77 35 119 30 20-3 15-29-3-30-47-2-92-20-127-52l0 0Z")}
+42.41%{d:path("M-306 33c-18 1-22 26-3 29 42 5 84-6 118-31 13-9 24-20 33-33 5-6 5-15-1-20s-16-5-21 1l-1 1c-34 31-79 50-125 53ZM181-23c-6-6-15-7-21-2s-7 14-2 20c9 13 19 25 32 34 33 26 75 39 117 36 19-2 16-28-2-30-47-4-91-25-124-58l0 0Z")}
+45.57%{d:path("M-313 29c-17 2-20 28-1 30 42 3 84-9 117-36 12-9 23-20 32-33 5-7 4-16-2-21s-16-4-21 2l-1 1c-33 33-77 53-124 57ZM188-30c-5-6-14-8-20-3s-8 14-3 21c8 13 19 25 31 34 33 27 74 41 116 39 20-2 17-27 0-30-47-5-91-27-124-61l0 0Z")}
+53.16%{d:path("M-320 25c-18 3-19 29 0 30 42 2 84-13 115-41 12-9 23-21 31-35 5-6 3-15-3-20s-16-3-21 3l0 1c-33 34-76 56-122 62ZM197-39c-5-6-14-7-20-3s-8 14-3 21c8 13 18 25 30 35 32 28 73 43 115 42 20-1 18-27 0-30-47-7-90-29-122-65l0 0Z")}
+63.29%{d:path("M-324 23c-18 3-19 29 1 30 42 1 83-15 114-43 12-10 22-22 30-36 5-7 3-16-3-20s-16-4-21 3l-1 1c-31 35-74 58-120 65ZM202-43c-5-7-14-8-20-4s-9 14-4 21c8 13 18 25 30 36 31 28 72 44 114 43 20-1 19-26 1-30-47-7-90-31-121-66l0 0Z")}
+}
+</style>
+<defs><radialGradient id="pensive-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="pensive-shade"/><stop offset="0.691" class="pensive-shade-2"/><stop offset="0.902" class="pensive-shade-3"/><stop offset="0.966" class="pensive-shade-4"/><stop offset="1" class="pensive-shade-5"/></radialGradient><mask id="pensive-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="pensive-null-all"><g transform="matrix(8 0 0 8 0 0)"><g transform="matrix(1 0 0 1 -2 -3)"><path class="pensive-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g></mask></defs>
+<g class="pensive-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="pensive-base" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g mask="url(#pensive-window)"><g class="pensive-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="pensive-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g><g class="pensive-null-all"><g class="pensive-null-face"><g class="pensive-mouth-2"><path class="pensive-mouth" d="M88 32l-176 0c-18 0-32-14-32-32s14-32 32-32l176 0c18 0 32 14 32 32s-14 32-32 32Z"/></g></g></g><g class="pensive-null-all"><g class="pensive-null-face"><g class="pensive-eyes-2"><g transform="translate(0.5 -1.2)"><path class="pensive-eyes" d="M-114-39l-2 1-4 4c-1 2-3 3-5 5l-8 6-10 5-11 5c-4 1-8 2-12 3s-9 1-13 1l-7 0c-2 0-4 0-6-1-4-1-8-2-12-3s-7-3-11-5l-9-5-14-11-5-5-1-1c-11-10-26-10-37-2-8 6-11 17-7 26l2 2 3 7c5 8 11 15 18 22 4 5 10 9 15 13 6 4 13 8 20 11 8 3 16 6 24 8l14 2c2 0 5 1 6 1l6 0c9 0 18-1 27-2s16-5 24-8c7-3 13-7 20-11 5-4 10-8 15-13 4-4 7-8 10-12 2-2 3-4 4-6s3-3 4-5c1-2 2-4 3-6l1-2c4-11-1-24-12-29l-3-1c-9-4-20-2-27 6Z"/><path class="pensive-eyes" d="M245-39l-1 1-4 4c-2 2-4 3-6 5l-8 6-10 5-11 5c-4 1-8 2-12 3s-8 1-13 1l-7 0c-2 0-4 0-5-1-5-1-9-2-12-3s-8-3-12-5l-9-5-14-11-5-5-1-1c-11-10-26-10-37-2-8 6-10 17-6 26l1 2 3 7c5 8 11 15 18 22 5 5 10 9 15 13 6 4 13 8 20 11 8 3 16 6 24 8l14 2c2 0 5 1 6 1l7 0c8 0 17-1 26-2s16-5 24-8c7-3 14-7 20-11 6-4 11-8 15-13 4-4 8-8 11-12 1-2 2-4 4-6s2-3 3-5c1-2 2-4 3-6l1-2c5-11 0-24-12-29l-3-1c-9-4-20-2-27 6Z"/></g></g></g></g><g class="pensive-null-all"><g class="pensive-null-face"><g transform="matrix(1 0 0 1 -3.8 -163)"><path class="pensive-eyebrows" d="M-325 23c-18 3-19 28 1 29 42 1 83-15 114-44 12-10 22-22 30-36 4-6 3-16-4-20s-16-3-20 3l-1 1c-32 35-74 59-120 67ZM204-45c-5-6-14-8-21-3s-8 14-3 20c7 14 17 26 29 36 31 29 72 45 115 44 20-1 18-26 0-29-46-8-89-32-120-68l0 0Z"/></g></g></g>
+</svg>

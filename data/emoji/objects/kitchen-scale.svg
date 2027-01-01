@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji kitchen-scale">
+<style>
+.kitchen-scale { --loop: 2.2s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.kitchen-scale-part-19 { fill: var(--emoji-blue-23) }
+.kitchen-scale-part-20 { fill: var(--emoji-blue-37) }
+.kitchen-scale-part-21 { fill: var(--emoji-grey-4) }
+.kitchen-scale-part-24 { fill: #ffffff }
+.kitchen-scale-part-1 { fill: var(--emoji-blue-291) }
+.kitchen-scale-part-3 { fill: var(--emoji-blue-292) }
+.kitchen-scale-part-4 { fill: var(--emoji-blue-29) }
+.kitchen-scale-part-5 { fill: var(--emoji-blue-293) }
+.kitchen-scale-part-6 { fill: var(--emoji-blue-294) }
+.kitchen-scale-part-7 { fill: var(--emoji-blue-27) }
+.kitchen-scale-part-8 { fill: var(--emoji-blue-26) }
+.kitchen-scale-plunge { animation: kitchen-scale-plunge-move var(--time) cubic-bezier(.4,0,.5,1) }
+.kitchen-scale-part-12 { fill: var(--emoji-grey-4) }
+.kitchen-scale-part-13 { fill: var(--emoji-yellow-36) }
+.kitchen-scale-part-14 { fill: var(--emoji-grey-21) }
+.kitchen-scale-part-15 { fill: var(--emoji-brown-51) }
+.kitchen-scale-part-16 { fill: var(--emoji-brown-52) }
+.kitchen-scale-part-25 { fill: var(--emoji-blue-295) }
+.kitchen-scale-part-17 { fill: var(--emoji-red-38); animation: kitchen-scale-part-17-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.kitchen-scale-needle { transform-origin: 64px 88px; animation: kitchen-scale-needle-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.kitchen-scale-rock-left { transform-origin: 24px 124px; animation: kitchen-scale-rock-left-turn var(--time) cubic-bezier(.17,.67,.45,1) }
+.kitchen-scale-rock-right { transform-origin: 104px 124px; animation: kitchen-scale-rock-right-turn var(--time) cubic-bezier(.17,.67,.45,1) }
+.kitchen-scale-hop { animation: kitchen-scale-hop-move var(--time) cubic-bezier(.17,.67,.45,1) }
+.kitchen-scale-lean { transform-origin: 64px 28px; animation: kitchen-scale-lean-turn var(--time) linear }
+.kitchen-scale-fly { animation: kitchen-scale-fly-move var(--time) linear }
+.kitchen-scale-ride-left { transform-origin: 24px 124px; animation: kitchen-scale-ride-left-turn var(--time) cubic-bezier(.17,.67,.45,1) }
+.kitchen-scale-ride-right { transform-origin: 104px 124px; animation: kitchen-scale-ride-right-turn var(--time) cubic-bezier(.2,0,0,1) }
+@keyframes kitchen-scale-plunge-move {
+4.55%,0%,78.03%,100%{translate:0px 0px;animation-timing-function:linear}
+7.58%{translate:0px 1.2px;animation-timing-function:linear}
+10.61%{translate:0px 4.6px;animation-timing-function:linear}
+13.64%{translate:0px 8px;animation-timing-function:linear}
+16.67%{translate:0px 9.8px;animation-timing-function:linear}
+19.7%{translate:0px 10.6px;animation-timing-function:linear}
+22.73%{translate:0px 11.4px;animation-timing-function:linear}
+25.76%{translate:0px 12px;animation-timing-function:linear}
+27.27%{translate:0px 12.4px;animation-timing-function:linear}
+28.79%{translate:0px 12.6px;animation-timing-function:linear}
+30.3%{translate:0px 12px}
+31.82%{translate:0px 6px}
+33.33%{translate:0px -5px}
+35.61%,64.39%{translate:0px -0.5px}
+37.88%{translate:0px -4.6px}
+40.15%,62.12%{translate:0px -2px}
+42.42%{translate:0px -3.4px}
+54.55%,45.45%{translate:0px -3px}
+56.06%{translate:0px 4.5px}
+57.58%{translate:0px 7px}
+59.85%{translate:0px 3.5px}
+66.67%{translate:0px 2px}
+70.45%{translate:0px -1px}
+74.24%{translate:0px 0.5px}
+}
+@keyframes kitchen-scale-part-17-shape {
+4.55%,30.3%,54.55%,0%,18.18%,48.48%,80.3%,100%{d:path("M61.2 69c.4-2.8 5.2-2.8 5.6 0 1.1 6.3 2.1 12.7 3.2 19l-1.6 8c-.6 2.6-8.2 2.6-8.8 0l-1.6-8Z")}
+10.61%{d:path("M58 69.8c-1.2-2.5 3.5-3.6 5.5-1 3.3 6.3 5.2 12.7 6.5 19.2l-1.6 8c-.6 2.6-8.2 2.6-8.8 0l-1.6-8Z")}
+33.33%{d:path("M66.3 68.9c2.9-2.2 7.4-.6 5.4 1.5-2.3 5.5-2.5 11.5-1.7 17.6l-1.6 8c-.6 2.6-8.2 2.6-8.8 0l-1.6-8Z")}
+37.88%,62.12%{d:path("M64.8 68.8c2.1-2.5 6.8-1.4 5.5 1-1.3 5.9-1.2 12-.3 18.2l-1.6 8c-.6 2.6-8.2 2.6-8.8 0l-1.6-8Z")}
+40.91%{d:path("M58.7 69.5c-.8-2.6 3.9-3.4 5.6-.7 2.8 6.3 4.5 12.8 5.7 19.2l-1.6 8c-.6 2.6-8.2 2.6-8.8 0l-1.6-8Z")}
+44.7%,73.48%{d:path("M62.5 68.9c1-2.8 5.8-2.4 5.6.3.2 6.3.9 12.5 1.9 18.8l-1.6 8c-.6 2.6-8.2 2.6-8.8 0l-1.6-8Z")}
+56.82%{d:path("M56.3 70.4c-2-2.1 2.5-3.7 5.4-1.5 4.5 6 6.9 12.5 8.3 19.1l-1.6 8c-.6 2.6-8.2 2.6-8.8 0l-1.6-8Z")}
+68.18%{d:path("M59.2 69.4c-.6-2.7 4.2-3.3 5.6-.6 2.4 6.4 4 12.8 5.2 19.2l-1.6 8c-.6 2.6-8.2 2.6-8.8 0l-1.6-8Z")}
+}
+@keyframes kitchen-scale-needle-turn {
+4.55%,0%,86.36%,100%{rotate:0deg;animation-timing-function:linear}
+7.58%{rotate:26deg;animation-timing-function:linear}
+10.61%{rotate:108deg;animation-timing-function:linear}
+13.64%{rotate:200deg;animation-timing-function:linear}
+16.67%{rotate:256deg;animation-timing-function:linear}
+19.7%{rotate:284deg;animation-timing-function:linear}
+22.73%{rotate:304deg;animation-timing-function:linear}
+25.76%{rotate:318deg}
+27.27%{rotate:312deg}
+28.79%{rotate:324deg}
+30.3%{rotate:320deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+33.33%{rotate:190deg;animation-timing-function:linear}
+36.36%{rotate:10deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+39.39%{rotate:-92deg}
+43.18%{rotate:-40deg}
+46.97%{rotate:-66deg}
+50%{rotate:-56deg}
+54.55%{rotate:-60deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+59.85%{rotate:168deg}
+65.15%{rotate:-48deg}
+70.45%{rotate:38deg}
+75.76%{rotate:-20deg}
+81.06%{rotate:9deg}
+}
+@keyframes kitchen-scale-rock-left-turn {
+41.67%,63.64%,0%,46.21%,70.45%,100%{rotate:0deg}
+43.94%{rotate:-1.4deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+66.67%{rotate:-2.2deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes kitchen-scale-rock-right-turn {
+31.82%,0%,41.67%,63.64%,100%{rotate:0deg}
+36.36%{rotate:4deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+54.55%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+58.33%{rotate:4.5deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes kitchen-scale-hop-move {
+31.82%,0%,40.15%,100%{translate:0px 0px}
+36.36%{translate:0px -6px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes kitchen-scale-lean-turn {
+7.58%,57.58%,63.64%,68.18%,72.73%,0%,4.55%,75.76%,78.03%,100%{rotate:0deg}
+10.61%{rotate:-0.17deg}
+13.64%{rotate:-0.51deg}
+16.67%{rotate:-0.86deg}
+19.7%{rotate:-1.2deg}
+22.73%{rotate:-1.54deg}
+25.76%{rotate:-1.89deg}
+27.27%{rotate:-2.06deg}
+28.79%{rotate:-2.23deg}
+30.3%{rotate:-2.4deg}
+31.82%{rotate:-3.9deg}
+33.33%{rotate:-5.4deg}
+34.85%{rotate:-6.9deg}
+36.36%{rotate:-8.4deg}
+37.88%{rotate:-9.9deg}
+39.39%{rotate:-11.4deg}
+40.91%{rotate:-12.9deg}
+43.94%{rotate:-15.9deg}
+46.97%{rotate:8.43deg}
+48.48%{rotate:9.14deg}
+50%{rotate:9.86deg}
+51.52%{rotate:10.57deg}
+53.03%{rotate:11.29deg}
+54.55%{rotate:12deg}
+56.06%{rotate:9deg}
+59.09%,62.12%{rotate:-6.01deg}
+60.61%{rotate:-8.5deg}
+65.91%{rotate:5deg}
+70.45%{rotate:-2.6deg}
+74.24%{rotate:1deg}
+}
+@keyframes kitchen-scale-fly-move {
+4.55%,0%,78.03%,100%{translate:0px 0px}
+7.58%{translate:0px 1.2px}
+10.61%{translate:-0.03px 4.54px}
+13.64%{translate:-0.1px 7.81px}
+16.67%{translate:-0.17px 9.49px}
+19.7%{translate:-0.24px 10.16px}
+22.73%{translate:-0.31px 10.84px}
+25.76%{translate:-0.39px 11.32px}
+27.27%{translate:-0.42px 11.65px}
+28.79%{translate:-0.46px 11.79px}
+30.3%{translate:-0.5px 11.13px}
+31.82%{translate:-0.82px 4.6px}
+33.33%{translate:-1.17px -6.93px}
+34.85%{translate:-1.24px -18.9px}
+36.36%{translate:-1.31px -29.03px}
+37.88%{translate:-1.38px -37.33px}
+39.39%{translate:-1.45px -43.78px}
+40.91%{translate:-1.52px -48.39px}
+43.94%{translate:-1.67px -52.1px}
+46.97%{translate:-1.81px -48.45px}
+48.48%{translate:-1.88px -43.86px}
+50%{translate:-1.96px -37.44px}
+51.52%{translate:-2.03px -29.17px}
+53.03%{translate:-2.1px -19.06px}
+54.55%{translate:-2.17px -7.12px}
+56.06%{translate:-2.46px 1.36px}
+57.58%{translate:-4px 7px}
+59.09%{translate:-4.31px 2.53px}
+60.61%{translate:-3.92px -1.31px}
+62.12%{translate:-2.31px -4.14px}
+63.64%{translate:0px -1px}
+65.91%{translate:1.07px -0.62px}
+68.18%{translate:0px 0.8px}
+70.45%{translate:-0.54px -1.94px}
+72.73%{translate:0px -0.1px}
+74.24%{translate:0.2px 0.14px}
+75.76%{translate:0px 0.3px}
+}
+@keyframes kitchen-scale-ride-left-turn {
+63.64%,0%,70.45%,100%{rotate:0deg}
+66.67%{rotate:-2.2deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes kitchen-scale-ride-right-turn {
+54.55%,0%,63.64%,100%{rotate:0deg}
+58.33%{rotate:4.5deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+</style>
+<defs><mask id="kitchen-scale-slot-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="kitchen-scale-part-24" d="M40-90l48 0 0 140.4-10.5 0c0 2.4-5.5 3.8-13.5 3.8s-13.5-1.4-13.5-3.8l-10.5 0Z"/></mask></defs>
+<g class="kitchen-scale-hop"><g class="kitchen-scale-rock-right"><g class="kitchen-scale-rock-left"><path class="kitchen-scale-part-1" d="M22 114l20 0-1 7.5c-.4 2.8-2 3.5-4.5 3.5l-8.5 0c-2.5 0-4.4-.7-4.8-3.5Z"/><path class="kitchen-scale-part-1" d="M86 114l20 0-1.2 7.5c-.4 2.8-2.3 3.5-4.8 3.5l-8.5 0c-2.5 0-4.1-.7-4.5-3.5Z"/><path class="kitchen-scale-part-3" d="M30 53.1c2-8.4 16-10.6 34-10.6s32 2.2 34 10.6c3 15.5 9 35.5 14.5 53.3 3 10.6 0 13.7-6.5 14.3-14 1-28 1.3-42 1.3s-28-.3-42-1.3c-6.5-.6-9.5-3.7-6.5-14.3 5.5-17.8 11.5-37.8 14.5-53.3Z"/><path class="kitchen-scale-part-4" d="M98 53.1c3 15.5 9 35.5 14.5 53.3 3 10.6 0 13.7-6.5 14.3-14 1-28 1.3-42 1.3s-28-.3-42-1.3c-3.5-.4-6-1.4-7.1-3.8 17.1 1.3 59.1 2.4 76.1-2.7 10.5-3.3 12.5-12.2 11-23.3-1.6-12.3-6-25.6-4-37.8Z"/><path class="kitchen-scale-part-5" d="M30 52c2-7.5 16-9.5 34-9.5s32 2 34 9.5c-4 4.6-18 6.3-34 6.3s-30-1.7-34-6.3Z"/><path class="kitchen-scale-part-6" d="M50.5 50.4c0-2.4 5.5-3.8 13.5-3.8s13.5 1.4 13.5 3.8-5.5 3.8-13.5 3.8-13.5-1.4-13.5-3.8Z"/><g mask="url(#kitchen-scale-slot-window)"><g class="kitchen-scale-plunge"><path class="kitchen-scale-part-7" d="M55 37l18 0 0 43-18 0Z"/><path class="kitchen-scale-part-8" d="M66.5 37l6.5 0 0 43-6.5 0Z"/></g></g><path class="kitchen-scale-part-6" d="M35.3 89.7c0-16.8 13.6-30.4 30.4-30.4s30.4 13.6 30.4 30.4-13.6 30.4-30.4 30.4-30.4-13.6-30.4-30.4Z"/><path class="kitchen-scale-part-12" d="M33 88c0-17.1 13.9-31 31-31s31 13.9 31 31-13.9 31-31 31-31-13.9-31-31Z"/><path class="kitchen-scale-part-13" d="M37.5 88c0-14.7 11.8-26.5 26.5-26.5s26.5 11.8 26.5 26.5-11.8 26.5-26.5 26.5-26.5-11.8-26.5-26.5Z"/><path class="kitchen-scale-part-14" d="M40.3 89.7c0-13.9 11.1-24.9 25.1-24.9 13.9 0 25 10.2 25.1 23.2 0 14.7-11.8 26.5-26.5 26.5-13.1 0-23.7-11.4-23.7-24.8Z"/><path class="kitchen-scale-part-15" d="M61.5 65.2l5 0-.5 7.6-4 0ZM86.8 85.5l0 5-7.6-.5 0-4ZM66.5 110.8l-5 0 .5-7.6 4 0ZM41.2 90.5l0-5 7.6.5 0 4Z"/><path class="kitchen-scale-part-16" d="M78.4 70.8l2.8 2.8-3.4 3-2.4-2.4ZM81.2 102.4l-2.8 2.8-3-3.4 2.4-2.4ZM49.6 105.2l-2.8-2.8 3.4-3 2.4 2.4ZM46.8 73.6l2.8-2.8 3 3.4-2.4 2.4Z"/><path class="kitchen-scale-part-25" d="M33.6 57.4c2-1.6 4.4-.2 3.4 3.4-1.4 5-4.2 11.2-6.2 17.6-1.2 3.6-5.2 2.4-4.4-1.4 1.4-6.2 4.6-17.2 7.2-19.6Z"/><g class="kitchen-scale-needle"><path class="kitchen-scale-part-17" d="M61.2 69c.4-2.8 5.2-2.8 5.6 0 1.1 6.3 2.1 12.7 3.2 19l-1.6 8c-.6 2.6-8.2 2.6-8.8 0l-1.6-8Z"/></g><path class="kitchen-scale-part-1" d="M58.8 88c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2-2.3 5.2-5.2 5.2-5.2-2.3-5.2-5.2Z"/><g class="kitchen-scale-plunge"><path class="kitchen-scale-part-8" d="M42 36.5l44 0 0 3c0 2.9-10 4.5-22 4.5s-22-1.6-22-4.5Z"/><path class="kitchen-scale-part-19" d="M42 36.5c0-2.7 10-4.5 22-4.5s22 1.8 22 4.5-10 4.5-22 4.5-22-1.8-22-4.5Z"/></g></g></g></g><g class="kitchen-scale-ride-right"><g class="kitchen-scale-ride-left"><g class="kitchen-scale-fly"><g class="kitchen-scale-lean"><path class="kitchen-scale-part-19" d="M8 17c1 13 18 22 36 22.4l40 0c18-.4 35-9.4 36-22.4Z"/><path class="kitchen-scale-part-20" d="M120 17c-1 13-18 22-36 22.4l-40 0c-7-.2-14-1.7-19.8-4.2 20.8 2.8 49.8 1.8 65.8-3.2 13-4 21-8.5 24-15Z"/><path class="kitchen-scale-part-21" d="M7 16.5c0-6.1 25-10.5 57-10.5s57 4.4 57 10.5-25 10.5-57 10.5-57-4.4-57-10.5Z"/><path class="kitchen-scale-part-20" d="M12.5 16c0-4.2 22.5-7.2 51.5-7.2s51.5 3 51.5 7.2-22.5 7.2-51.5 7.2-51.5-3-51.5-7.2Z"/><path class="kitchen-scale-part-19" d="M24 20.54c9-4.14 24-5.54 42-5.54s31 1.6 38.6 5.43c-9.76 1.75-24.74 2.77-40.6 2.77-15.52 0-30.22-.98-40-2.66Z"/><path class="kitchen-scale-part-24" d="M17.5 27.6c2-1 4.5.4 8.5 2.4s8.5 3 8 5c-.5 1.8-6 .6-10.5-1.6s-7.9-4.8-6-5.8Z"/></g></g></g></g>
+</svg>

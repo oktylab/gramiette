@@ -1,0 +1,64 @@
+import { describe, expect } from 'vitest'
+import { drawAll } from '../../../../tooling/draw/steps/drawAll'
+import { onFileEngine } from '../../../plugins/fileEngine'
+import { clashesOf } from '../../../plugins/tailwind'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const it = onFileEngine.extend('drawn', { scope: 'file' }, ({ answer }) => drawAll(answer))
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+describe('the app, drawn without a browser', () => {
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('draws every page', ({ drawn: { pages } }) => {
+    expect(pages.flatMap(({ path, locale, errors }) => errors.map((error) => `${locale} ${path}: ${error}`))).toEqual(
+      [],
+    )
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('leaves nothing grey once the answers are there, but for the pictures a browser paints', ({
+    drawn: { pages },
+  }) => {
+    const unpainted = /<div role="progressbar".*?<\/div>/gs
+    const grey = pages.filter(({ there }) => there.replaceAll(unpainted, '').includes('react-loading-skeleton'))
+    expect(grey.map(({ path, locale }) => `${locale} ${path}`)).toEqual([])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('gives the first card of Today the same frame while it waits', ({ drawn: { pages } }) => {
+    const looks = (html: string): string[] => {
+      const card = /<section class="[^"]*\bbg-field\b.*?<\/section>/s.exec(html)?.[0] ?? ''
+      return [...card.matchAll(/ class="([^"]*)"/g)].map(([, look = '']) => look)
+    }
+    for (const { there, waiting, locale } of pages.filter(({ path }) => path === '/')) {
+      const frame = looks(waiting).filter((look) => !/react-loading-skeleton|leading-none/.test(look))
+      expect.soft(frame, locale).toHaveLength(14)
+      expect
+        .soft(
+          looks(there).filter((look) => frame.includes(look)),
+          locale,
+        )
+        .toEqual(frame)
+    }
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('sets no look of an element twice, by its part and by its variant', ({ drawn: { pages } }) => {
+    const all = pages.flatMap(({ there, waiting }) => [...`${there}${waiting}`.matchAll(/ class="([^"]*)"/g)])
+    const looks = new Set(all.map(([, text = '']) => text.replaceAll('&amp;', '&').replaceAll('&gt;', '>')))
+    expect([...looks].flatMap((text) => clashesOf(text.split(' ')).map((clash) => `${clash}: ${text}`))).toEqual([])
+  })
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  it('says on every page which it is before any answer', ({ drawn: { pages } }) => {
+    const nameless = pages.filter(({ waiting }) => /<h1[^>]*>(<[^>]*>)*<\/h1>/.test(waiting))
+    expect(nameless.map(({ path, locale }) => `${locale} ${path}`)).toEqual([])
+  })
+})

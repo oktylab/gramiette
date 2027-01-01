@@ -1,0 +1,404 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji cookie">
+<style>
+.cookie { --loop: 2.6s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.cookie-cut { fill: var(--emoji-brown-9) }
+.cookie-part-1 { fill: var(--emoji-orange-30) }
+.cookie-shade { stop-color: var(--emoji-orange-10) }
+.cookie-shade-2 { stop-color: var(--emoji-orange-10) }
+.cookie-shade-3 { stop-color: var(--emoji-orange-15) }
+.cookie-shade-4 { stop-color: var(--emoji-orange-19) }
+.cookie-shade-5 { stop-color: var(--emoji-orange-107) }
+.cookie-shade-6 { stop-color: var(--emoji-orange-107) }
+.cookie-part-2 { fill: url(#cookie-light-1) }
+.cookie-part-3 { fill: var(--emoji-yellow-10) }
+.cookie-part-10 { fill: var(--emoji-orange-28) }
+.cookie-part-24 { fill: var(--emoji-brown-50) }
+.cookie-there { animation: cookie-there-fade var(--time) steps(1, end) }
+.cookie-there-2 { animation: cookie-there-fade-2 var(--time) steps(1, end) }
+.cookie-part-20 { fill: var(--emoji-brown-50) }
+.cookie-cookie-bite { fill: var(--emoji-orange-70) }
+.cookie-cookie-mouth { animation: cookie-cookie-mouth-move var(--time) linear }
+.cookie-cookie-mouth-2 { animation: cookie-cookie-mouth-move-2 var(--time) linear }
+.cookie-seen { fill: #ffffff }
+.cookie-cookie-bite-2 { fill: #000000 }
+.cookie-cookie-mouth-3 { animation: cookie-cookie-mouth-move-3 var(--time) linear }
+.cookie-cookie-mouth-4 { animation: cookie-cookie-mouth-move-4 var(--time) linear }
+.cookie-cookie-flesh { fill: var(--emoji-orange-22) }
+.cookie-jolt { transform-origin: 64px 60px; animation: cookie-jolt-move var(--time) cubic-bezier(.4,0,.5,1), cookie-jolt-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-old { animation: cookie-old-fade var(--time) steps(1, end) }
+.cookie-crumb { fill: var(--emoji-orange-22); stroke: var(--emoji-orange-22); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.cookie-crumb-turn { transform-origin: 44px 84px; animation: cookie-crumb-turn-turn var(--time) linear }
+.cookie-crumb-fly { animation: cookie-crumb-fly-move var(--time) cubic-bezier(.17,.67,.45,1) }
+.cookie-crumb-side { animation: cookie-crumb-side-move var(--time) linear }
+.cookie-crumbs { opacity: 0; animation: cookie-crumbs-fade var(--time) steps(1, end) }
+.cookie-crumb-2 { fill: var(--emoji-orange-10); stroke: var(--emoji-orange-10); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.cookie-crumb-turn-2 { transform-origin: 26px 78px; animation: cookie-crumb-turn-turn-2 var(--time) linear }
+.cookie-crumb-fly-2 { animation: cookie-crumb-fly-move-2 var(--time) cubic-bezier(.17,.67,.45,1) }
+.cookie-crumb-side-2 { animation: cookie-crumb-side-move-2 var(--time) linear }
+.cookie-crumbs-2 { opacity: 0; animation: cookie-crumbs-fade-2 var(--time) steps(1, end) }
+.cookie-crumb-turn-3 { transform-origin: 86px 66px; animation: cookie-crumb-turn-turn-3 var(--time) linear }
+.cookie-crumb-fly-3 { animation: cookie-crumb-fly-move-3 var(--time) cubic-bezier(.17,.67,.45,1) }
+.cookie-crumb-side-3 { animation: cookie-crumb-side-move-3 var(--time) linear }
+.cookie-crumbs-3 { opacity: 0; animation: cookie-crumbs-fade-3 var(--time) steps(1, end) }
+.cookie-crumb-turn-4 { transform-origin: 22px 60px; animation: cookie-crumb-turn-turn-4 var(--time) linear }
+.cookie-crumb-fly-4 { animation: cookie-crumb-fly-move-4 var(--time) cubic-bezier(.17,.67,.45,1) }
+.cookie-crumb-side-4 { animation: cookie-crumb-side-move-4 var(--time) linear }
+.cookie-crumbs-4 { opacity: 0; animation: cookie-crumbs-fade-4 var(--time) steps(1, end) }
+.cookie-rim { fill: var(--emoji-orange-30); animation: cookie-rim-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-raw-shade { fill: var(--emoji-orange-43); opacity: 0; animation: cookie-rim-shape var(--time) cubic-bezier(.4,0,.5,1), cookie-raw-shade-fade var(--time) steps(1, end) }
+.cookie-face { fill: url(#cookie-light-1); animation: cookie-face-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-raw { fill: var(--emoji-yellow-10); animation: cookie-face-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-raw-2 { opacity: 0; animation: cookie-raw-fade var(--time) steps(1, end) }
+.cookie-face-in { fill: #000000; animation: cookie-face-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-patch { transform-origin: 71.31px 59.13px; animation: cookie-patch-size var(--time) steps(1, end) }
+.cookie-patch-2 { transform-origin: 25.03px 41.95px; animation: cookie-patch-size-2 var(--time) steps(1, end) }
+.cookie-patch-3 { transform-origin: 67.1px 23.13px; animation: cookie-patch-size-3 var(--time) steps(1, end) }
+.cookie-patch-4 { transform-origin: 105.33px 41.26px; animation: cookie-patch-size-4 var(--time) steps(1, end) }
+.cookie-toss { transform-origin: 59px 46px; animation: cookie-toss-move var(--time) linear, cookie-toss-turn var(--time) linear }
+.cookie-tossed { opacity: 0; animation: cookie-tossed-fade var(--time) steps(1, end) }
+.cookie-ride { animation: cookie-ride-move var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-pit { opacity: 0; animation: cookie-pit-fade var(--time) steps(1, end) }
+.cookie-bakes { opacity: 0; animation: cookie-bakes-fade var(--time) steps(1, end) }
+.cookie-ride-2 { transform-origin: 40.3px 30.81px; animation: cookie-ride-move-2 var(--time) cubic-bezier(.4,0,.5,1), cookie-ride-turn var(--time) steps(1, end) }
+.cookie-ride-3 { transform-origin: 89.08px 38.81px; animation: cookie-ride-move-3 var(--time) cubic-bezier(.4,0,.5,1), cookie-ride-turn-2 var(--time) steps(1, end) }
+.cookie-pit-2 { transform-origin: 26.85px 77.17px; animation: cookie-pit-size var(--time) steps(1, end) }
+.cookie-rise { animation: cookie-rise-move var(--time) steps(1, end) }
+.cookie-ride-4 { animation: cookie-ride-move-4 var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-up { opacity: 0; animation: cookie-up-fade var(--time) steps(1, end) }
+.cookie-pit-3 { transform-origin: 40.03px 64.52px; animation: cookie-pit-size-2 var(--time) steps(1, end) }
+.cookie-rise-2 { animation: cookie-rise-move-2 var(--time) steps(1, end) }
+.cookie-ride-5 { animation: cookie-ride-move-5 var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-up-2 { opacity: 0; animation: cookie-up-fade-2 var(--time) steps(1, end) }
+.cookie-pit-4 { transform-origin: 101.73px 70.59px; animation: cookie-pit-size-3 var(--time) steps(1, end) }
+.cookie-rise-3 { animation: cookie-rise-move-3 var(--time) steps(1, end) }
+.cookie-ride-6 { animation: cookie-ride-move-6 var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-up-3 { opacity: 0; animation: cookie-up-fade-3 var(--time) steps(1, end) }
+.cookie-ride-7 { animation: cookie-ride-move-7 var(--time) cubic-bezier(.4,0,.5,1) }
+.cookie-ride-8 { transform-origin: 82.25px 90.36px; animation: cookie-ride-move-8 var(--time) cubic-bezier(.4,0,.5,1), cookie-ride-turn-3 var(--time) steps(1, end) }
+.cookie-fall { animation: cookie-fall-move var(--time) steps(1, end) }
+.cookie-new { opacity: 0; animation: cookie-new-fade var(--time) steps(1, end) }
+@keyframes cookie-there-fade {
+0%,100%{opacity:1}
+11.15%{opacity:0}
+}
+@keyframes cookie-there-fade-2 {
+0%,100%{opacity:1}
+21.41%{opacity:0}
+}
+@keyframes cookie-cookie-mouth-move {
+8.97%,0%,76.92%,100%{translate:-70px 80px}
+11.53%{translate:1.58px -1.81px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-cookie-mouth-move-2 {
+19.23%,0%,76.92%,100%{translate:14px 95px}
+21.79%{translate:-0.35px -2.37px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-cookie-mouth-move-3 {
+8.97%,0%,76.92%,100%{translate:-70px 80px}
+11.53%{translate:0px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-cookie-mouth-move-4 {
+19.23%,0%,76.92%,100%{translate:14px 95px}
+21.79%{translate:0px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-jolt-move {
+3.85%,16.67%,0%,26.92%,100%{translate:0px 0px}
+8.97%{translate:-2.5px 2px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+12.82%{translate:1.5px -1px}
+19.23%{translate:2.5px 2px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+23.08%{translate:-1.5px -1px}
+}
+@keyframes cookie-jolt-turn {
+3.85%,16.67%,0%,26.92%,100%{rotate:0deg}
+8.97%{rotate:-3deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+12.82%{rotate:2deg}
+19.23%{rotate:4deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+23.08%{rotate:-2.5deg}
+}
+@keyframes cookie-old-fade {
+0%,100%{opacity:1}
+29.49%{opacity:0}
+}
+@keyframes cookie-crumb-turn-turn {
+11.28%,0%,57.69%,100%{rotate:0deg}
+22.82%{rotate:-200deg;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumb-fly-move {
+11.28%,0%,57.69%,100%{translate:0px 0px}
+13.77%{translate:0px -5px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+22.82%{translate:0px 61px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumb-side-move {
+11.28%,0%,57.69%,100%{translate:0px 0px}
+22.82%{translate:-13px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumbs-fade {
+0%,22.82%,100%{opacity:0}
+11.28%{opacity:1}
+}
+@keyframes cookie-crumb-turn-turn-2 {
+11.28%,0%,57.69%,100%{rotate:0deg}
+24.1%{rotate:160deg;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumb-fly-move-2 {
+11.28%,0%,57.69%,100%{translate:0px 0px}
+13.95%{translate:0px -5px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+24.1%{translate:0px 67px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumb-side-move-2 {
+11.28%,0%,57.69%,100%{translate:0px 0px}
+24.1%{translate:6px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumbs-fade-2 {
+0%,24.1%,100%{opacity:0}
+11.28%{opacity:1}
+}
+@keyframes cookie-crumb-turn-turn-3 {
+21.54%,0%,57.69%,100%{rotate:0deg}
+31.79%{rotate:190deg;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumb-fly-move-3 {
+21.54%,0%,57.69%,100%{translate:0px 0px}
+22.93%{translate:0px -2px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+31.79%{translate:0px 79px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumb-side-move-3 {
+21.54%,0%,57.69%,100%{translate:0px 0px}
+31.79%{translate:9px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumbs-fade-3 {
+0%,31.79%,100%{opacity:0}
+21.54%{opacity:1}
+}
+@keyframes cookie-crumb-turn-turn-4 {
+29.49%,0%,57.69%,100%{rotate:0deg}
+38.46%{rotate:-170deg;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumb-fly-move-4 {
+29.49%,0%,57.69%,100%{translate:0px 0px}
+30.36%{translate:0px -1px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+38.46%{translate:0px 85px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumb-side-move-4 {
+29.49%,0%,57.69%,100%{translate:0px 0px}
+38.46%{translate:-17px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes cookie-crumbs-fade-4 {
+0%,38.46%,100%{opacity:0}
+29.49%{opacity:1}
+}
+@keyframes cookie-rim-shape {
+0%,92.31%,100%{d:path("M16 35.8l-4.2 1c0 0-6 9-7.2 18.8-.8 6-1 14-.4 18 .6 4 2.6 12.4 5.8 18.2 3.2 5.8 6.2 8 9.4 10 1.4 1 2.8 3.8 5 5.2 2 1.4 4.8 1.6 4.8 1.6s7.4 11.8 23.8 13.8c19 2.4 28.4-6.2 28.4-6.2s7.6 0 14.8-3c8-3.6 12.4-10.8 12.4-10.8s10.2-8.6 13.4-19.2c2.6-8.2 2.6-24.2.6-31.8-2-7.4-5.8-13.8-8.8-17.8-2.4-3.2-29.4-17.6-32.8-19-3.2-1.2-33.4-3.2-34.6-2.4s-30.4 23.6-30.4 23.6Z");animation-timing-function:steps(1, end)}
+33.33%,22.44%{d:path("M36.4 52.4l-2.2.8c0 0-2.4 5.6-2.8 11-.4 3.4-.6 7.6-.4 9.8.2 2.2.6 7.2 1.8 10.8.8 3.8 2.2 5.6 3.8 7 .6.8 1.2 2.8 2.2 4 1.2 1 2.8 1.2 2.8 1.2s4.4 8.6 14.8 11c13.4 3.8 20-2.4 20-2.4s5-1 9-4.6c4.4-3.2 6.6-8.4 6.6-8.4s4.8-6.2 5.4-12.8c1-4.8.8-14 0-18.2-.6-4.4-2.2-8.6-3.6-11.2-1-2.4-15-17-17.2-18.6-2.4-1.2-24.2-.4-24.8.4s-15.4 20.2-15.4 20.2Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{d:path("M31.2 60l-3.8.2c0 0-7.4 5-11.4 11.8-2.4 4.8-3.2 11.4-2.6 14.8 1 3.2 4.2 9.8 8.2 14 3.8 3.8 6.6 5 9.8 6 1.2.4 2.6 2.2 4.6 2.8 1.6.6 3.8.6 3.8.6s6.6 5.4 17.6 3.8c11.4 2.8 18-.4 18-.4s5.4 1 10.8-.6c6.4-1.6 11-5.4 11-5.4s11-4.8 16-12.6c3.8-7 2.8-20.8-1.2-26.6-4.2-5-9.4-8.6-13-10.6-2.6-1.6-22.6-7.8-24.8-8-2-.2-19.6 0-20.2.4s-22.8 9.8-22.8 9.8Z")}
+40.38%{d:path("M36.2 52l-2.2.8c0 0-2.2 6.2-2 12-.2 3.6-.2 8.2.2 10.4.2 2.2.6 7.2 1.6 11 1 4 2.4 5.6 4 7.2.6.8 1.2 2.8 2.4 4 1.2 1 2.8 1.4 2.8 1.4s4.6 8.4 15.4 10.4c13.4 3.4 20-2.8 20-2.8s5-1 9-4.4c4.4-3.2 6.6-8.4 6.6-8.4s5.2-6 6-12.6c1.2-5 1.6-14.4 1.2-19-.4-4.8-1.8-9.2-3-12.2-1-2.6-16.8-17.2-19.2-18.6-2.4-1.2-25-.4-25.8.4s-17 20.4-17 20.4Z")}
+46.15%{d:path("M32.6 54l-2.8.6c0 0-4.2 5.8-5.6 12-1 4.2-1.4 9.4-1.2 12.2.2 2.8 1 8.8 2.6 13.2 1.6 4.4 3.4 6.2 5.6 8 1 .6 1.8 2.8 3.4 4 1.4 1 3.6 1.2 3.6 1.2s6.2 7.4 18.2 6.8c13.2 3 20.2-1.6 20.2-1.6s5.8.2 11-2.2c5.8-2.8 9-8 9-8s7-6.6 8.4-14.4c1.6-6 .6-17-1.4-22-2.2-4.8-5.2-8.6-7.4-11.2-1.6-2-19-11.2-21.2-11.8-2.2-.6-21.2-1-22-.6s-20.4 13.8-20.4 13.8Z");animation-timing-function:linear}
+55.13%{d:path("M27.8 49.6l-3.6.6c0 0-5.8 6.4-8 13.8-1.6 4.8-2.4 11.4-2.2 14.6.2 3.4 1.6 10.6 4 15.8 2.2 5.2 4.6 7.2 7.4 9 1.2.8 2.2 3.4 4 4.6 2 1 4.4 1.2 4.4 1.2s7.6 8.2 21.6 7c15 3.2 23-2.2 23-2.2s6.6.4 12.4-2.2c6.8-3 10.8-8.8 10.8-8.8s9-7.2 11.6-16c2.4-7.2 1.2-20.6-1.6-26.4-2.8-5.6-6.8-10-9.8-12.8-2-2.2-23.2-11.2-25.6-11.6-2.6-.6-23.4-.6-24.2-.2s-24.2 13.6-24.2 13.6Z");animation-timing-function:linear}
+67.95%{d:path("M21.6 42.6l-3.8.8c0 0-5.8 7.8-8 16.2-1.4 5.6-2 12.8-1.8 16.6.2 3.8 1.6 11.8 4.2 17.8 2.2 6 4.8 8.4 7.8 10.4 1.2 1 2.4 4 4.4 5.4 2.2 1.4 4.8 1.6 4.8 1.6s8.4 10.2 24.6 9.4c17.8 4 27.2-2.6 27.2-2.6s7.4 0 14.2-3.6c7.4-3.6 11.8-10.4 11.8-10.4s9.6-8.4 12.2-18.6c2.4-8 1.4-23-1.2-29.8-2.8-6.6-6.8-12-9.8-15.4-2.4-2.8-26.4-15-29.4-15.8-3-.6-28.6-.8-29.4-.2s-27.8 18.2-27.8 18.2Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{d:path("M16.4 36l-4 1c0 0-5.8 9.2-7.2 18.8-1 5.8-1.4 13.8-1 17.8.6 4 2.4 12.4 5 18.6 2.6 6.2 5.2 8.8 8.4 11 1.4 1 2.6 4.2 4.8 5.8 2 1.4 4.8 1.8 4.8 1.8s8.4 11.6 25.6 12.4c19.6 5.2 30-2.6 30-2.6s8.4-.2 15.4-4.6c8-4.2 12.4-12 12.4-12s10-9.4 12.2-20.4c2.4-8.6 1.6-24.6-.8-32-2.4-7.2-6.4-13.2-9.4-17.2-2.2-3.4-28.4-18.2-31.8-19.2-3.2-1-32.6-1.4-33.8-.8s-30.6 21.6-30.6 21.6Z")}
+}
+@keyframes cookie-raw-shade-fade {
+0%,82.05%,100%{opacity:0}
+51.28%,22.44%{opacity:1;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes cookie-face-shape {
+0%,92.31%,100%{d:path("M26.6 19.8c-7.2 5.6-10.8 8.6-14.4 15.8-3.6 7.2-2.6 16.8-1.8 20.4.6 3.4 1.8 10.2 2.4 13.6.6 3.4 2.4 11.4 7.2 16.4 6.8 7 12.8 9.4 12.8 9.4s5 7.6 16.8 12c15.6 5.8 22.8-2.6 28.8-4.8 6-2.2 13.2-2.4 19.2-6.6 6.2-4.4 13-9.6 17.4-20.6 4.4-10.8 3.6-15.8 3.6-18.4.2-2.8-.2-16-5.2-24-5.2-8.2-11.2-13-13.6-14.6-5.2-3.4-24-11.4-28.6-12.4-4.6-.8-21.4.6-28.2 3.2-6.6 2.8-16.4 10.6-16.4 10.6Z");animation-timing-function:steps(1, end)}
+33.33%,22.44%{d:path("M38.8 39.6c-3.2 4.8-4.8 7-5.8 11.8-1.6 4.4-.6 9.8-.2 11.8.4 2 1.4 5.8 2 7.6.6 1.8 1.8 6 4.4 8.8 3.2 4.2 6.6 5.4 6.6 5.4s2.8 4 9.6 5.8c8.4 4 12.4.4 16-.4 3.4-1.4 7.4-1.8 10.4-4.6 3.2-2.8 6.8-5.6 9.4-11.8 2.8-6 2.6-8.6 3-10.2.2-1.6 1.2-9.4-.8-14.8-2-6-5-9.8-6.4-11.2-3-3.2-15.4-10.8-18.8-11.6-3.4-.8-15.4 1.4-19.8 4.2-4.2 2.6-9.6 9.2-9.6 9.2Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{d:path("M39 52c-5.4 2.8-8.4 4.4-12.6 8.6-4.8 4.4-6.4 11.2-6.4 14 .2 2.8 1.8 8.2 3 10.6 1.4 2.4 5.4 7.4 10.6 9.8 6.2 3.2 11 3.6 11 3.6s4.4 2 11.8.4c7.2 1.2 10.4-.8 13.8-.2 3.8.6 8.6 2 13.2.6 5-1.4 11.8-3.4 18.4-9.8 6.2-8.2 6-12 6.2-14.2 0-2.4-2.8-12.4-9.2-17.4-5.4-4.4-10.6-6.8-12.4-7.4-4-1.6-16.6-3-19.4-3-2.6 0-12 0-16.2.6-4.4.6-11.8 3.8-11.8 3.8Z")}
+40.38%{d:path("M39.8 37.6c-3.4 5-5 7.6-6 13-1.2 4.6.2 10.6.8 12.6.6 2 1.8 6 2.4 7.8.8 1.8 2.4 6 5 8.8 3.4 4 6.8 5.2 6.8 5.2s3 3.8 9.8 5c8 3.8 12 .2 15.6-.2 3.4-1.2 7.4-1.4 10.6-4.2 3.2-2.4 6.8-5.6 9.2-11.6 3-6 2.8-8.6 3.2-10.2.4-1.6 2.4-9.8 1-15.8-1.6-6.6-4.8-11-6.2-12.6-3.2-3.2-16.8-10.6-20.4-11.2-3.6-.8-16.4 1-21.2 3.8-4.6 2.6-10.6 9.6-10.6 9.6Z")}
+46.15%{d:path("M38.2 42c-4.2 4.2-6.4 6.2-8.4 11-2.4 4.6-2.2 10.6-2 13 .4 2.2 1.4 6.8 2 8.8.8 2.2 2.8 7 6 10 4.2 4.2 8.4 5.2 8.4 5.2s3.8 3.2 11.4 3c8 2.6 12 0 15.8.2 4 0 8.8.6 13-1.8 4-2.4 8.6-5.8 11.8-12.8 3.2-7 2.6-10.2 2.8-12 .2-1.8-.2-10.4-3.6-15.8-3.2-5.4-7.2-8.6-8.8-9.6-3.4-2.2-16-6.2-19.2-6.2-2.8-.4-13.4 0-17.8 1.2-4.6 1.2-11.4 5.8-11.4 5.8Z");animation-timing-function:linear}
+55.13%{d:path("M37.6 38.4c-4.6 4-7 6-9.4 10.8-3.2 4.8-3.4 11.2-3.2 13.6.2 2.4 1 7.4 1.6 9.8.6 2.2 2.4 7.8 6 11.2 4.4 4.8 9 6.2 9 6.2s4.2 3.8 12.8 4c9.4 3 13.8-.4 18-.4 4.4-.4 9.6 0 14-2.8 4.4-3 9.2-6.6 12.6-14.2 3.4-7.6 2.8-11.2 3-13 0-2-.6-11.2-4.4-16.8-3.6-5.6-8-9-9.6-10.2-3.8-2.2-17.2-5.8-20.4-5.8-3-.2-13.8.4-18.4 1.6-4.6 1.2-11.6 6-11.6 6Z");animation-timing-function:linear}
+67.95%{d:path("M31.4 26.8c-5.6 5.2-8.4 7.8-11.4 13.8-3.6 5.8-4 13.6-4 16.6.2 3.2 1 9.2 1.4 12.2.6 3 2.4 10.2 6.2 14.8 5.2 7 10.8 9.2 10.8 9.2s5 6.2 16.4 7.8c13.4 5.2 19.6-.4 25.4-1.4 5.6-1.6 12-2.2 17-6.6 5.2-4.2 11-9 14.6-18.8 3.8-9.6 3-13.8 3.2-16.2 0-2.4-1-13.8-5.6-20.6-4.4-7-9.4-11.4-11.4-12.8-4.4-3-20.8-9.4-24.8-9.8-4-.6-18.2.8-23.8 3-5.8 2.2-14 8.8-14 8.8Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{d:path("M27 15.2c-6.6 6-10 9-13.2 16.2-4.2 6.8-4.4 16-4.2 19.4.2 3.6 1 10.6 1.4 14.2.8 3.4 2.6 11.8 7 17.4 5.8 8.2 12.2 11 12.2 11s5.8 7.6 19.2 10.2c16 6.8 23.6 0 30.6-1.2 6.6-2.2 14.4-2.8 20.4-8.4 5.8-5.4 12.2-11.4 15.8-23.2 3.8-11.2 2.6-16.2 2.8-18.8 0-2.8-1.2-15.8-6.4-23.8-4.8-8-10.8-13-13-14.4-5.2-3.4-24.2-9.6-28.8-9.8-4.4-.6-20.4.2-27 2.2-6.8 1.8-16.8 9-16.8 9Z")}
+}
+@keyframes cookie-raw-fade {
+0%,51.28%,100%{opacity:0}
+22.44%{opacity:1}
+}
+@keyframes cookie-patch-size {
+0%,87.18%,100%{scale:1 1}
+51.28%{scale:5 5;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes cookie-patch-size-2 {
+0%,84.62%,100%{scale:1 1}
+51.28%{scale:6 6;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes cookie-patch-size-3 {
+0%,88.46%,100%{scale:1 1}
+51.28%{scale:5 5;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes cookie-patch-size-4 {
+0%,82.05%,100%{scale:1 1}
+51.28%{scale:7 7;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes cookie-toss-move {
+29.49%,0%,92.31%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+34.62%{translate:0.99px 21.37px}
+37.18%{translate:0.99px 13.37px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+41.67%{translate:4.87px -38px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+46.15%{translate:0.75px 14.46px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+50%{translate:0.71px 10.39px}
+55.13%{translate:0.67px 8.83px}
+67.95%{translate:-0.23px 2.31px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:0.11px -4.81px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes cookie-toss-turn {
+29.49%,0%{rotate:0deg}
+37.18%{rotate:25deg}
+46.15%,100%{rotate:360deg}
+}
+@keyframes cookie-tossed-fade {
+0%,100%{opacity:0}
+29.49%{opacity:1}
+}
+@keyframes cookie-ride-move {
+0%,92.31%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+33.33%,22.44%{translate:0.61px 8.72px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{translate:0.99px 21.37px}
+40.38%{translate:3.35px 8.28px}
+46.15%{translate:0.75px 11.96px;animation-timing-function:linear}
+55.13%{translate:0.67px 8.83px;animation-timing-function:linear}
+67.95%{translate:-0.23px 2.31px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:0.11px -4.81px}
+}
+@keyframes cookie-pit-fade {
+0%,100%{opacity:0}
+46.15%{opacity:1}
+}
+@keyframes cookie-bakes-fade {
+0%,100%{opacity:0}
+51.28%{opacity:1}
+}
+@keyframes cookie-ride-move-2 {
+0%,92.31%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+33.33%,22.44%{translate:3.18px 15.73px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{translate:3.77px 28.43px}
+40.38%{translate:4.87px 14.17px}
+46.15%{translate:3.05px 18.58px;animation-timing-function:linear}
+55.13%{translate:3.86px 15.11px;animation-timing-function:linear}
+67.95%{translate:1.66px 5.35px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:0.25px -4.7px}
+}
+@keyframes cookie-ride-turn {
+0%,79.49%,100%{rotate:0deg}
+51.28%,22.44%{rotate:-24deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes cookie-ride-move-3 {
+0%,92.31%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+33.33%,22.44%{translate:-10.88px 24.15px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{translate:-10px 35.44px}
+40.38%{translate:-6.61px 23.13px}
+46.15%{translate:-10.52px 26.86px;animation-timing-function:linear}
+55.13%{translate:-9.24px 19.77px;animation-timing-function:linear}
+67.95%{translate:-4.72px 6.54px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:-0.22px -4.82px}
+}
+@keyframes cookie-ride-turn-2 {
+0%,79.49%,100%{rotate:0deg}
+51.28%,22.44%{rotate:18deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes cookie-pit-size {
+0%,76.28%,100%{scale:1 1}
+71.79%{scale:0.3 0.2;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes cookie-rise-move {
+0%,85.9%,100%{translate:0px 0px}
+74.36%,71.79%{translate:0px 20px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:0px -1.8px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes cookie-ride-move-4 {
+0%,92.31%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+33.33%,22.44%{translate:15.99px -0.22px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{translate:8.84px 14.4px}
+40.38%{translate:18.64px -0.09px}
+46.15%{translate:12.66px 4px;animation-timing-function:linear}
+55.13%{translate:10.12px 1.93px;animation-timing-function:linear}
+67.95%{translate:3.18px -0.53px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:-1.24px -4.54px}
+}
+@keyframes cookie-up-fade {
+0%,100%{opacity:0}
+71.79%{opacity:1}
+}
+@keyframes cookie-pit-size-2 {
+0%,64.74%,100%{scale:1 1}
+60.26%{scale:0.3 0.2;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes cookie-rise-move-2 {
+0%,74.36%,100%{translate:0px 0px}
+62.82%,60.26%{translate:0px 20px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+69.23%{translate:0px -1.8px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes cookie-ride-move-5 {
+0%,92.31%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+33.33%,22.44%{translate:9.49px 6.08px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{translate:3.66px 18.04px}
+40.38%{translate:12.03px 6.08px}
+46.15%{translate:7.25px 9.07px;animation-timing-function:linear}
+55.13%{translate:5.91px 6.05px;animation-timing-function:linear}
+67.95%{translate:1.87px 1.02px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:-0.49px -5px}
+}
+@keyframes cookie-up-fade-2 {
+0%,100%{opacity:0}
+60.26%{opacity:1}
+}
+@keyframes cookie-pit-size-3 {
+0%,71.15%,100%{scale:1 1}
+66.67%{scale:0.3 0.2;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes cookie-rise-move-3 {
+0%,80.77%,100%{translate:0px 0px}
+69.23%,66.67%{translate:0px 20px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+75.64%{translate:0px -1.8px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes cookie-ride-move-6 {
+0%,92.31%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+33.33%,22.44%{translate:-17.8px 2.79px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{translate:-8.72px 16.53px}
+40.38%{translate:-14.93px 2.77px}
+46.15%{translate:-14.12px 6.5px;animation-timing-function:linear}
+55.13%{translate:-12px 3.9px;animation-timing-function:linear}
+67.95%{translate:-5.66px 0.11px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:0.48px -4.91px}
+}
+@keyframes cookie-up-fade-3 {
+0%,100%{opacity:0}
+66.67%{opacity:1}
+}
+@keyframes cookie-ride-move-7 {
+0%,92.31%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+33.33%,22.44%{translate:-2.53px -5.85px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{translate:-1.95px 4.91px}
+40.38%{translate:0.63px -6.19px}
+46.15%{translate:-2.64px -2.61px;animation-timing-function:linear}
+55.13%{translate:-1.41px -3.71px;animation-timing-function:linear}
+67.95%{translate:-1.26px -2.22px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:-0.67px -3.58px}
+}
+@keyframes cookie-ride-move-8 {
+0%,92.31%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+33.33%,22.44%{translate:0.26px -2.31px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.9%{translate:-0.04px 9.19px}
+40.38%{translate:3.13px -2.52px}
+46.15%{translate:1.02px 2px;animation-timing-function:linear}
+55.13%{translate:-0.42px -0.33px;animation-timing-function:linear}
+67.95%{translate:-0.26px -0.35px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+80.77%{translate:2px -1.56px}
+}
+@keyframes cookie-ride-turn-3 {
+0%,79.49%,100%{rotate:0deg}
+51.28%,22.44%{rotate:-12deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes cookie-fall-move {
+0%,33.33%,100%{translate:0px 0px}
+22.44%{translate:0px -112px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes cookie-new-fade {
+0%,100%{opacity:0}
+22.44%{opacity:1}
+}
+</style>
+<defs><radialGradient id="cookie-light-1" cx="64.1644" cy="57.5964" r="53.202" gradientUnits="userSpaceOnUse"><stop offset="0.507" class="cookie-shade"/><stop offset="0.715" class="cookie-shade-2"/><stop offset="0.826" class="cookie-shade-3"/><stop offset="0.914" class="cookie-shade-4"/><stop offset="0.99" class="cookie-shade-5"/><stop offset="1" class="cookie-shade-6"/></radialGradient><mask id="cookie-cookie-in-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="cookie-seen" d="M16 35.76l-4.26.98c0 0-5.92 9.12-7.2 18.82-.82 6.08-.84 14.04-.28 18s2.6 12.4 5.82 18.34c3.08 5.72 6.1 7.96 9.38 9.96 1.42.84 2.68 3.76 4.88 5.16 2.06 1.32 4.78 1.58 4.78 1.58s7.52 11.82 23.78 13.86c19.1 2.4 28.44-6.22 28.44-6.22s7.64-.02 14.84-3.1c8.1-3.48 12.42-10.7 12.42-10.7s10.12-8.72 13.34-19.16c2.58-8.38 2.64-24.3.66-31.8s-5.8-13.86-8.84-17.94c-2.42-3.24-29.44-17.6-32.7-18.88s-33.52-3.24-34.66-2.4l-30.4 23.5Z"/></mask><mask id="cookie-cookie-skin-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: luminance"><rect x="-512" y="-512" width="1152" height="1152" fill="#ffffff"/><g class="cookie-cookie-mouth-3"><path class="cookie-cookie-bite-2" d="M-4 74c2.02-5.94 18.82-11.54 24-8 9.88-12.76 36.48-5.06 38 11 10.34 3.82 18.04 32.52 11 41l-9 42-100 0 0-86Z"/></g><g class="cookie-cookie-mouth-4"><path class="cookie-cookie-bite-2" d="M46 86c-3.62-5 1.62-21.1 7.5-23 2.04-15.3 31.1-24.4 41.5-13 2.26-10.8 29.56-22.7 39-17l46 27-10 110-120 0Z"/></g></mask><mask id="cookie-cookie-eaten-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: luminance"><rect x="-512" y="-512" width="1152" height="1152" fill="#ffffff"/><g class="cookie-cookie-mouth-3"><path class="cookie-cookie-bite-2" d="M-4 84c2.02-5.94 18.82-11.54 24-8 9.88-12.76 36.48-5.06 38 11 10.34 3.82 18.04 32.52 11 41l-9 42-100 0 0-86Z"/></g><g class="cookie-cookie-mouth-4"><path class="cookie-cookie-bite-2" d="M46 96c-3.62-5 1.62-21.1 7.5-23 2.04-15.3 31.1-24.4 41.5-13 2.26-10.8 29.56-22.7 39-17l46 27-10 110-120 0Z"/></g></mask><mask id="cookie-face-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="cookie-face-in" d="M26.6 19.8c-7.2 5.6-10.8 8.6-14.4 15.8-3.6 7.2-2.6 16.8-1.8 20.4.6 3.4 1.8 10.2 2.4 13.6.6 3.4 2.4 11.4 7.2 16.4 6.8 7 12.8 9.4 12.8 9.4s5 7.6 16.8 12c15.6 5.8 22.8-2.6 28.8-4.8 6-2.2 13.2-2.4 19.2-6.6 6.2-4.4 13-9.6 17.4-20.6 4.4-10.8 3.6-15.8 3.6-18.4.2-2.8-.2-16-5.2-24-5.2-8.2-11.2-13-13.6-14.6-5.2-3.4-24-11.4-28.6-12.4-4.6-.8-21.4.6-28.2 3.2-6.6 2.8-16.4 10.6-16.4 10.6Z"/></mask><mask id="cookie-lip-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="cookie-cookie-bite-2" d="M14.02 32.6l25.66 0 0 38c-6 7.58-19.66 7.58-25.66 0Z"/></mask><mask id="cookie-lip-window-2" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="cookie-cookie-bite-2" d="M26.28 18.82l27.52 0 0 38c-6 8.7-21.52 8.7-27.52 0Z"/></mask><mask id="cookie-lip-window-3" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="cookie-cookie-bite-2" d="M87.72 26.2l28.02 0 0 38c-6 7.4-22.02 7.4-28.02 0Z"/></mask></defs>
+<g class="cookie-crumbs-4"><g class="cookie-crumb-side-4"><g class="cookie-crumb-fly-4"><g class="cookie-crumb-turn-4"><path class="cookie-crumb-2" d="M18 59l4-3 4.5 3-2.5 4.5-5-.5Z"/></g></g></g></g><g class="cookie-new"><g class="cookie-fall"><path class="cookie-rim" d="M16 35.8l-4.2 1c0 0-6 9-7.2 18.8-.8 6-1 14-.4 18 .6 4 2.6 12.4 5.8 18.2 3.2 5.8 6.2 8 9.4 10 1.4 1 2.8 3.8 5 5.2 2 1.4 4.8 1.6 4.8 1.6s7.4 11.8 23.8 13.8c19 2.4 28.4-6.2 28.4-6.2s7.6 0 14.8-3c8-3.6 12.4-10.8 12.4-10.8s10.2-8.6 13.4-19.2c2.6-8.2 2.6-24.2.6-31.8-2-7.4-5.8-13.8-8.8-17.8-2.4-3.2-29.4-17.6-32.8-19-3.2-1.2-33.4-3.2-34.6-2.4s-30.4 23.6-30.4 23.6Z"/><path class="cookie-raw-shade" d="M16 35.8l-4.2 1c0 0-6 9-7.2 18.8-.8 6-1 14-.4 18 .6 4 2.6 12.4 5.8 18.2 3.2 5.8 6.2 8 9.4 10 1.4 1 2.8 3.8 5 5.2 2 1.4 4.8 1.6 4.8 1.6s7.4 11.8 23.8 13.8c19 2.4 28.4-6.2 28.4-6.2s7.6 0 14.8-3c8-3.6 12.4-10.8 12.4-10.8s10.2-8.6 13.4-19.2c2.6-8.2 2.6-24.2.6-31.8-2-7.4-5.8-13.8-8.8-17.8-2.4-3.2-29.4-17.6-32.8-19-3.2-1.2-33.4-3.2-34.6-2.4s-30.4 23.6-30.4 23.6Z"/><path class="cookie-face" d="M26.6 19.8c-7.2 5.6-10.8 8.6-14.4 15.8-3.6 7.2-2.6 16.8-1.8 20.4.6 3.4 1.8 10.2 2.4 13.6.6 3.4 2.4 11.4 7.2 16.4 6.8 7 12.8 9.4 12.8 9.4s5 7.6 16.8 12c15.6 5.8 22.8-2.6 28.8-4.8 6-2.2 13.2-2.4 19.2-6.6 6.2-4.4 13-9.6 17.4-20.6 4.4-10.8 3.6-15.8 3.6-18.4.2-2.8-.2-16-5.2-24-5.2-8.2-11.2-13-13.6-14.6-5.2-3.4-24-11.4-28.6-12.4-4.6-.8-21.4.6-28.2 3.2-6.6 2.8-16.4 10.6-16.4 10.6Z"/><g class="cookie-raw-2"><path class="cookie-raw" d="M26.6 19.8c-7.2 5.6-10.8 8.6-14.4 15.8-3.6 7.2-2.6 16.8-1.8 20.4.6 3.4 1.8 10.2 2.4 13.6.6 3.4 2.4 11.4 7.2 16.4 6.8 7 12.8 9.4 12.8 9.4s5 7.6 16.8 12c15.6 5.8 22.8-2.6 28.8-4.8 6-2.2 13.2-2.4 19.2-6.6 6.2-4.4 13-9.6 17.4-20.6 4.4-10.8 3.6-15.8 3.6-18.4.2-2.8-.2-16-5.2-24-5.2-8.2-11.2-13-13.6-14.6-5.2-3.4-24-11.4-28.6-12.4-4.6-.8-21.4.6-28.2 3.2-6.6 2.8-16.4 10.6-16.4 10.6Z"/></g><g class="cookie-bakes"><g mask="url(#cookie-face-window)"><g class="cookie-patch"><path class="cookie-part-3" d="M56.28 71.46c-1.1-.34-2.28-2-2.56-5.54-.38-5.02 3.32-6.42 3.32-6.42s4.42-1.16 7.52-2.28c2.9-1.02 4.98-2.34 4.98-2.34s.28-5.4 2.06-6.98 4.98-1.46 8.5-1.04 9.2 2.76 8.36 4.9-1.8 4.28-5.16 6.22-5.82 3.72-7.54 5.24-4.9 3.46-10.16 5.4-7.72 3.34-9.32 2.84Z"/></g><g class="cookie-patch-2"><path class="cookie-part-3" d="M26.56 26.48c-3.32-.68-8.02 6.5-8.88 8.88s-1.78 8.18-1.88 10.84c-.14 3.28-.2 6.38 1.18 8.88 1.06 1.94 3.64 3.04 5.94 1.04s6.32-7.48 7.38-8.26 4.16-1.78 2.94-6.82c-.5-2.06-5.56-6.32-5.82-6.9s1.02-7.28-.86-7.66Z"/></g><g class="cookie-patch-3"><path class="cookie-part-3" d="M50.02 17.44c.14 1.94 1.72 5.02 3.42 6.7 2.56 2.48 14.3 10.9 17.34 10.42s6.36-5.94 7.32-7.46 2.9-3.66 3.66-4.62 2.76-3.18 1.1-5.4-5.8-3.66-8.56-3.86-7.04-2-10.7-1.86-13.92 1.1-13.58 6.08Z"/></g><g class="cookie-patch-4"><path class="cookie-part-3" d="M98.34 43.2c.24 2.1 3.18 2.56 5.54 4.08s3.94 3.1 5.32 2.68 3.26-2.62 2.82-6.5c-.54-4.96-3.66-11.32-8-11.12-2.64.14-2.28 4.7-2.28 4.7s-3.54 4.92-3.4 6.16Z"/></g></g></g><g class="cookie-ride-2"><path class="cookie-part-10" d="M41.48 30.24c0 0-9.44-.06-9.26.88s1 4.04 3.46 4.14 5.62.36 7.14-.1 5.74-3.88 5.74-5.4-1.7-3.74-1.7-3.74l-5.38 4.22Z"/><path class="cookie-cut" d="M36.2 24.32l-4.82 3.32c0 0-.18 2.24.82 3.48s1.3 1.98 6 1.98 9.08-.64 9.9-3.98-.62-5.48-1.5-6.7-10.4 1.9-10.4 1.9Z"/><path class="cookie-part-20" d="M36.26 19.1c-1.08.46-3.64 3.94-4.22 5.46s-.72 3.14-.64 3.16c.96.24 6.68.76 9.2.36s4.56-1.52 5.38-3c.66-1.18.6-2.72.6-2.72s-1.7-3.08-4.06-4.02-5.86.58-6.26.76Z"/></g><g class="cookie-ride-3"><path class="cookie-part-10" d="M81.38 36.98c0 0-.24 4.9 6.38 4.74 9.26-.22 8.1-5.98 8.1-5.98l-14.48 1.24Z"/><path class="cookie-cut" d="M85.66 30.82c0 0-4.34 2.7-4.82 3.82s-1.46 4.62 3.58 4.4 10.08-.42 11.78-2.46 1.28-3.94.58-5.46-4.64-7.26-7.76-7.2c-2.06.04-3.36 6.9-3.36 6.9Z"/><path class="cookie-part-24" d="M89 23.9c0 0-2.76-.36-5.16 3.94s-3.02 6.82-3.02 6.82 4.88.02 7.82-.32 4.92-2.18 4.92-2.18-2.4-7.72-4.56-8.26Z"/></g><g class="cookie-up"><g class="cookie-ride-4"><g class="cookie-pit-2"><path class="cookie-part-10" d="M21.78 70.74c0 0-1.76.4-1.58 1.58s2.18 4.86 5.34 4.44 8.14-4.04 8.14-5.44-2.52-3.28-2.52-3.28l-9.38 2.7Z"/></g><g mask="url(#cookie-lip-window)"><g class="cookie-rise"><path class="cookie-cut" d="M24.82 66.86c0 0-3.76.94-4 2.22s.3 2.6 1.6 3.82 2.22 2.52 3.22 2.4 3.62-2.46 4.44-3.22 2-2.1 1.88-3.22-.58-2.22-1.64-3.1-5.5 1.1-5.5 1.1Z"/><path class="cookie-part-24" d="M25.76 63.52c-1.76.04-3.1 2.18-3.68 2.94s-1.58 2.58-1.18 2.86 2.12.48 2.94 1 2.04 1.36 2.98.6 1.76-2.88 2.24-3.58 1.28-1.58 1.28-1.58-1.76-2.3-4.58-2.24Z"/></g></g></g></g><g class="cookie-up-2"><g class="cookie-ride-5"><g class="cookie-pit-3"><path class="cookie-part-10" d="M33.9 55.2c0 0-1.64.6-1.56 1.64s.46 3 2.56 5.04 5.22 2.64 8.04 1.88 4.86-2.86 4.64-5.68-2.94-4.98-2.94-4.98l-10.74 2.1Z"/></g><g mask="url(#cookie-lip-window-2)"><g class="cookie-rise-2"><path class="cookie-cut" d="M32.22 55.42c0 0-.38.62.36 1.78s2.26 2.58 4.48 3.22 3.82 1.52 5.28 1.36 4.34-1.36 4.44-5.4-.7-5.92-2.46-7.68-3.02-1.46-3.02-1.46l-9.08 8.18Z"/><path class="cookie-part-24" d="M32.74 51.68c-.62 1.04-1.08 4.42-.32 5.18s5.34.82 6.54.68 5.16-1.98 5.22-3.4-.7-3.28-.7-3.98.88-2.34-1.52-2.92-7.94 2.28-9.22 4.44Z"/></g></g></g></g><g class="cookie-up-3"><g class="cookie-ride-6"><g class="cookie-pit-4"><path class="cookie-part-10" d="M98.02 61.82c0 0-4.3 2.16-.98 5.92 2.54 2.86 8.32 2.28 10.7.66 1.54-1.04 2-2.9 1.42-3.84s-11.14-2.74-11.14-2.74Z"/></g><g mask="url(#cookie-lip-window-3)"><g class="cookie-rise-3"><path class="cookie-cut" d="M102.44 53.34c0 0 1.66.24 3.68 1.46 2.38 1.42 4.86 5.04 4.66 8s-2.76 4.28-5.88 4.32-6.2-.12-6.76-1.74 4.3-12.04 4.3-12.04Z"/><path class="cookie-part-24" d="M99.94 54.34c-.48.68-1.76 2.76-2.18 5.42s-.14 5.7.8 6.22 6.18-3.98 6.46-4.46-1.66-7.76-2.3-8.08-2.16.04-2.78.9Z"/></g></g></g></g><g class="cookie-ride-7"><path class="cookie-part-10" d="M43.34 85.38c0 0-.64 3.78 4.46 5.16 8.5 2.3 9.38-2.88 9.38-2.88l-13.84-2.28Z"/><path class="cookie-cut" d="M47.28 77.64c-.36.42-5.34 4.46-5.34 4.46s.18 3.52 1.3 4.34 4.56 1.98 6.8 2.46 6.2 1 7.2.58 2.06-2.58 2.12-5.38-.94-4.92-2.06-6.2-2-1.78-2-1.78l-8.02 1.52Z"/><path class="cookie-part-24" d="M53.9 82.92c.64-.74 1.4-6.8 1.4-6.8s-4.5-3.46-6.38-3.7-4.12-.06-4.76.64-3.16 3.22-2.92 4.86.7 4.16.7 4.16 10.6 2.36 11.96.84Z"/></g><g class="cookie-ride-8"><path class="cookie-part-10" d="M76.74 87.14c0 0-2.28 2.28.3 4.06s5.54 2.4 8.32 2.1 4.68-2.54 4.68-2.54l-13.3-3.62Z"/><path class="cookie-cut" d="M75.76 85.8c0 0-.58 3.8 3.6 4.52s7.66 1.66 9.46 1.28 3.62-2.8 3.8-4.56.3-4.3 0-4.98c-.76-1.84-4.28-6.86-5.98-7.38-.96-.3-1.88-.12-1.88-.12l-9 11.24Z"/><path class="cookie-part-24" d="M78.46 79.14c-1.88 2.06-2.82 5.06-2.74 6.64.1 1.5 7.2.84 8.04.34s2.68-2.8 2.74-3.56-.52-3.14-.64-4.6-.14-3.48-.94-3.42-3.8 1.66-6.46 4.6Z"/></g><g class="cookie-pit"><g class="cookie-ride"><path class="cookie-part-10" d="M54.94 47.52l-.28.2c-.46.4-1.36 1.3-1.02 2.32.48 1.36 3.22 3.88 5.92 3.88s4.16-2.52 4.64-4.16.22-2.64.22-2.64l-9.48.4Z"/></g></g></g></g><g class="cookie-old"><g class="cookie-jolt"><g mask="url(#cookie-cookie-eaten-window)"><path class="cookie-cookie-flesh" d="M16 35.76l-4.26.98c0 0-5.92 9.12-7.2 18.82-.82 6.08-.84 14.04-.28 18s2.6 12.4 5.82 18.34c3.08 5.72 6.1 7.96 9.38 9.96 1.42.84 2.68 3.76 4.88 5.16 2.06 1.32 4.78 1.58 4.78 1.58s7.52 11.82 23.78 13.86c19.1 2.4 28.44-6.22 28.44-6.22s7.64-.02 14.84-3.1c8.1-3.48 12.42-10.7 12.42-10.7s10.12-8.72 13.34-19.16c2.58-8.38 2.64-24.3.66-31.8s-5.8-13.86-8.84-17.94c-2.42-3.24-29.44-17.6-32.7-18.88s-33.52-3.24-34.66-2.4l-30.4 23.5Z"/><g mask="url(#cookie-cookie-in-window)"><g class="cookie-cookie-mouth"><path class="cookie-cookie-bite" d="M-4 84c2.02-5.94 18.82-11.54 24-8 9.88-12.76 36.48-5.06 38 11 10.34 3.82 18.04 32.52 11 41l-9 42-100 0 0-86Z"/></g><g class="cookie-cookie-mouth-2"><path class="cookie-cookie-bite" d="M46 96c-3.62-5 1.62-21.1 7.5-23 2.04-15.3 31.1-24.4 41.5-13 2.26-10.8 29.56-22.7 39-17l46 27-10 110-120 0Z"/></g></g><path class="cookie-cut" d="M43 60.5c2.5-1 6.5.5 8.5 3 1.3 2 1.5 5.5 0 7-2 1.5-6 0-8-2s-3-7-.5-8Z"/><path class="cookie-cut" d="M77 45.5c3-2 7.5-.5 8.5 2 .8 2.5-1 6.5-4 7s-7-7-4.5-9Z"/><g mask="url(#cookie-cookie-skin-window)"><path class="cookie-part-1" d="M16 35.76l-4.26.98c0 0-5.92 9.12-7.2 18.82-.82 6.08-.84 14.04-.28 18s2.6 12.4 5.82 18.34c3.08 5.72 6.1 7.96 9.38 9.96 1.42.84 2.68 3.76 4.88 5.16 2.06 1.32 4.78 1.58 4.78 1.58s7.52 11.82 23.78 13.86c19.1 2.4 28.44-6.22 28.44-6.22s7.64-.02 14.84-3.1c8.1-3.48 12.42-10.7 12.42-10.7s10.12-8.72 13.34-19.16c2.58-8.38 2.64-24.3.66-31.8s-5.8-13.86-8.84-17.94c-2.42-3.24-29.44-17.6-32.7-18.88s-33.52-3.24-34.66-2.4l-30.4 23.5Z"/><path class="cookie-part-2" d="M26.54 19.76c-7.06 5.74-10.7 8.74-14.36 15.92s-2.48 16.7-1.82 20.22 1.82 10.3 2.48 13.7 2.38 11.46 7.16 16.46c6.72 6.98 12.8 9.4 12.8 9.4s4.92 7.64 16.84 12c15.64 5.74 22.7-2.6 28.7-4.82s13.18-2.36 19.32-6.66 12.92-9.54 17.36-20.5 3.52-15.78 3.66-18.52-.26-15.92-5.36-24.02-11.2-12.94-13.56-14.48c-5.22-3.4-23.86-11.5-28.56-12.42s-21.46.52-28.1 3.26-16.56 10.46-16.56 10.46Z"/><path class="cookie-part-3" d="M56.28 71.46c-1.1-.34-2.28-2-2.56-5.54-.38-5.02 3.32-6.42 3.32-6.42s4.42-1.16 7.52-2.28c2.9-1.02 4.98-2.34 4.98-2.34s.28-5.4 2.06-6.98 4.98-1.46 8.5-1.04 9.2 2.76 8.36 4.9-1.8 4.28-5.16 6.22-5.82 3.72-7.54 5.24-4.9 3.46-10.16 5.4-7.72 3.34-9.32 2.84Z"/><path class="cookie-part-3" d="M26.56 26.48c-3.32-.68-8.02 6.5-8.88 8.88s-1.78 8.18-1.88 10.84c-.14 3.28-.2 6.38 1.18 8.88 1.06 1.94 3.64 3.04 5.94 1.04s6.32-7.48 7.38-8.26 4.16-1.78 2.94-6.82c-.5-2.06-5.56-6.32-5.82-6.9s1.02-7.28-.86-7.66Z"/><path class="cookie-part-3" d="M50.02 17.44c.14 1.94 1.72 5.02 3.42 6.7 2.56 2.48 14.3 10.9 17.34 10.42s6.36-5.94 7.32-7.46 2.9-3.66 3.66-4.62 2.76-3.18 1.1-5.4-5.8-3.66-8.56-3.86-7.04-2-10.7-1.86-13.92 1.1-13.58 6.08Z"/><path class="cookie-part-3" d="M98.34 43.2c.24 2.1 3.18 2.56 5.54 4.08s3.94 3.1 5.32 2.68 3.26-2.62 2.82-6.5c-.54-4.96-3.66-11.32-8-11.12-2.64.14-2.28 4.7-2.28 4.7s-3.54 4.92-3.4 6.16Z"/><g class="cookie-there"><path class="cookie-part-10" d="M21.78 70.74c0 0-1.76.4-1.58 1.58s2.18 4.86 5.34 4.44 8.14-4.04 8.14-5.44-2.52-3.28-2.52-3.28l-9.38 2.7Z"/><path class="cookie-cut" d="M24.82 66.86c0 0-3.76.94-4 2.22s.3 2.6 1.6 3.82 2.22 2.52 3.22 2.4 3.62-2.46 4.44-3.22 2-2.1 1.88-3.22-.58-2.22-1.64-3.1-5.5 1.1-5.5 1.1Z"/><path class="cookie-part-24" d="M25.76 63.52c-1.76.04-3.1 2.18-3.68 2.94s-1.58 2.58-1.18 2.86 2.12.48 2.94 1 2.04 1.36 2.98.6 1.76-2.88 2.24-3.58 1.28-1.58 1.28-1.58-1.76-2.3-4.58-2.24Z"/></g><g class="cookie-there"><path class="cookie-part-10" d="M43.34 85.38c0 0-.64 3.78 4.46 5.16 8.5 2.3 9.38-2.88 9.38-2.88l-13.84-2.28Z"/><path class="cookie-cut" d="M47.28 77.64c-.36.42-5.34 4.46-5.34 4.46s.18 3.52 1.3 4.34 4.56 1.98 6.8 2.46 6.2 1 7.2.58 2.06-2.58 2.12-5.38-.94-4.92-2.06-6.2-2-1.78-2-1.78l-8.02 1.52Z"/><path class="cookie-part-24" d="M53.9 82.92c.64-.74 1.4-6.8 1.4-6.8s-4.5-3.46-6.38-3.7-4.12-.06-4.76.64-3.16 3.22-2.92 4.86.7 4.16.7 4.16 10.6 2.36 11.96.84Z"/></g><g class="cookie-there-2"><path class="cookie-part-10" d="M76.74 87.14c0 0-2.28 2.28.3 4.06s5.54 2.4 8.32 2.1 4.68-2.54 4.68-2.54l-13.3-3.62Z"/><path class="cookie-cut" d="M75.76 85.8c0 0-.58 3.8 3.6 4.52s7.66 1.66 9.46 1.28 3.62-2.8 3.8-4.56.3-4.3 0-4.98c-.76-1.84-4.28-6.86-5.98-7.38-.96-.3-1.88-.12-1.88-.12l-9 11.24Z"/><path class="cookie-part-24" d="M78.46 79.14c-1.88 2.06-2.82 5.06-2.74 6.64.1 1.5 7.2.84 8.04.34s2.68-2.8 2.74-3.56-.52-3.14-.64-4.6-.14-3.48-.94-3.42-3.8 1.66-6.46 4.6Z"/></g><g class="cookie-there-2"><path class="cookie-part-10" d="M98.02 61.82c0 0-4.3 2.16-.98 5.92 2.54 2.86 8.32 2.28 10.7.66 1.54-1.04 2-2.9 1.42-3.84s-11.14-2.74-11.14-2.74Z"/><path class="cookie-cut" d="M102.44 53.34c0 0 1.66.24 3.68 1.46 2.38 1.42 4.86 5.04 4.66 8s-2.76 4.28-5.88 4.32-6.2-.12-6.76-1.74 4.3-12.04 4.3-12.04Z"/><path class="cookie-part-24" d="M99.94 54.34c-.48.68-1.76 2.76-2.18 5.42s-.14 5.7.8 6.22 6.18-3.98 6.46-4.46-1.66-7.76-2.3-8.08-2.16.04-2.78.9Z"/></g><path class="cookie-part-10" d="M81.38 36.98c0 0-.24 4.9 6.38 4.74 9.26-.22 8.1-5.98 8.1-5.98l-14.48 1.24Z"/><path class="cookie-cut" d="M85.66 30.82c0 0-4.34 2.7-4.82 3.82s-1.46 4.62 3.58 4.4 10.08-.42 11.78-2.46 1.28-3.94.58-5.46-4.64-7.26-7.76-7.2c-2.06.04-3.36 6.9-3.36 6.9Z"/><path class="cookie-part-24" d="M89 23.9c0 0-2.76-.36-5.16 3.94s-3.02 6.82-3.02 6.82 4.88.02 7.82-.32 4.92-2.18 4.92-2.18-2.4-7.72-4.56-8.26Z"/><path class="cookie-part-10" d="M41.48 30.24c0 0-9.44-.06-9.26.88s1 4.04 3.46 4.14 5.62.36 7.14-.1 5.74-3.88 5.74-5.4-1.7-3.74-1.7-3.74l-5.38 4.22Z"/><path class="cookie-cut" d="M36.2 24.32l-4.82 3.32c0 0-.18 2.24.82 3.48s1.3 1.98 6 1.98 9.08-.64 9.9-3.98-.62-5.48-1.5-6.7-10.4 1.9-10.4 1.9Z"/><path class="cookie-part-20" d="M36.26 19.1c-1.08.46-3.64 3.94-4.22 5.46s-.72 3.14-.64 3.16c.96.24 6.68.76 9.2.36s4.56-1.52 5.38-3c.66-1.18.6-2.72.6-2.72s-1.7-3.08-4.06-4.02-5.86.58-6.26.76Z"/><path class="cookie-part-10" d="M33.9 55.2c0 0-1.64.6-1.56 1.64s.46 3 2.56 5.04 5.22 2.64 8.04 1.88 4.86-2.86 4.64-5.68-2.94-4.98-2.94-4.98l-10.74 2.1Z"/><path class="cookie-cut" d="M32.22 55.42c0 0-.38.62.36 1.78s2.26 2.58 4.48 3.22 3.82 1.52 5.28 1.36 4.34-1.36 4.44-5.4-.7-5.92-2.46-7.68-3.02-1.46-3.02-1.46l-9.08 8.18Z"/><path class="cookie-part-24" d="M32.74 51.68c-.62 1.04-1.08 4.42-.32 5.18s5.34.82 6.54.68 5.16-1.98 5.22-3.4-.7-3.28-.7-3.98.88-2.34-1.52-2.92-7.94 2.28-9.22 4.44Z"/><path class="cookie-part-10" d="M54.94 47.52l-.28.2c-.46.4-1.36 1.3-1.02 2.32.48 1.36 3.22 3.88 5.92 3.88s4.16-2.52 4.64-4.16.22-2.64.22-2.64l-9.48.4Z"/></g></g><path class="cookie-cut" d="M55.72 43.9c0 0-2.4-.16-2.58.76s.34 3.34 1.16 4.38 3.28 3.4 5.74 2.94 3.92-2.88 4.34-3.72c.36-.78.76-1.62.06-2.66s-8.72-1.7-8.72-1.7Z"/><path class="cookie-part-24" d="M59.28 40.14c-2.04-.22-6.96 3.7-6.08 5.04.98 1.46 1.16.54 3.86 1.88 2.22 1.12 3.2 2.14 4.6 1.96s3.06-2.48 2.78-3.42-2.4-5.16-5.16-5.46Z"/></g></g><g class="cookie-tossed"><g class="cookie-toss"><path class="cookie-cut" d="M55.72 43.9c0 0-2.4-.16-2.58.76s.34 3.34 1.16 4.38 3.28 3.4 5.74 2.94 3.92-2.88 4.34-3.72c.36-.78.76-1.62.06-2.66s-8.72-1.7-8.72-1.7Z"/><path class="cookie-part-24" d="M59.28 40.14c-2.04-.22-6.96 3.7-6.08 5.04.98 1.46 1.16.54 3.86 1.88 2.22 1.12 3.2 2.14 4.6 1.96s3.06-2.48 2.78-3.42-2.4-5.16-5.16-5.46Z"/></g></g><g class="cookie-crumbs"><g class="cookie-crumb-side"><g class="cookie-crumb-fly"><g class="cookie-crumb-turn"><path class="cookie-crumb" d="M41 82l5-1.5 2 4.5-5 2Z"/></g></g></g></g><g class="cookie-crumbs-2"><g class="cookie-crumb-side-2"><g class="cookie-crumb-fly-2"><g class="cookie-crumb-turn-2"><path class="cookie-crumb-2" d="M24.5 76.5l3.5.5-1.5 3Z"/></g></g></g></g><g class="cookie-crumbs-3"><g class="cookie-crumb-side-3"><g class="cookie-crumb-fly-3"><g class="cookie-crumb-turn-3"><path class="cookie-crumb-2" d="M82.5 65l4.5-2.5 3 3.5-4 3.5Z"/></g></g></g></g>
+</svg>

@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji cricket-game">
+<style>
+.cricket-game { --loop: 1.4s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.cricket-game-cricket-bat { fill: var(--emoji-orange-28); animation: cricket-game-cricket-bat-shape var(--time) cubic-bezier(.33,0,0,1) }
+.cricket-game-cricket-bat-2 { fill: var(--emoji-orange-30); animation: cricket-game-cricket-bat-shape-2 var(--time) cubic-bezier(.33,0,0,1) }
+.cricket-game-cricket-bat-3 { fill: var(--emoji-orange-108); animation: cricket-game-cricket-bat-shape-3 var(--time) cubic-bezier(.33,0,0,1) }
+.cricket-game-cricket-bat-4 { fill: var(--emoji-grey-52); animation: cricket-game-cricket-bat-shape-4 var(--time) cubic-bezier(.33,0,0,1) }
+.cricket-game-cricket-bat-5 { fill: var(--emoji-grey-5); animation: cricket-game-cricket-bat-shape-5 var(--time) cubic-bezier(.33,0,0,1) }
+.cricket-game-cricket-bat-6 { fill: var(--emoji-grey-5); animation: cricket-game-cricket-bat-shape-6 var(--time) cubic-bezier(.33,0,0,1) }
+.cricket-game-cricket-bat-7 { fill: var(--emoji-orange-30); animation: cricket-game-cricket-bat-shape-7 var(--time) cubic-bezier(.33,0,0,1) }
+.cricket-game-cricket-bat-8 { animation: cricket-game-cricket-bat-translate var(--time) linear, cricket-game-cricket-bat-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.cricket-game-shadow { fill: var(--emoji-orange-30) }
+.cricket-game-shadow-2 { fill: none; stroke: var(--emoji-blue-115); stroke-width: 0 }
+.cricket-game-shadow-3 { animation: cricket-game-shadow-translate var(--time) linear, cricket-game-shadow-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.cricket-game-cricket-mask { fill: #ffffff; animation: cricket-game-cricket-mask-shape var(--time) cubic-bezier(1,0,.83,.83) }
+.cricket-game-cricket-mask-2 { fill: #ffffff; animation: cricket-game-cricket-mask-shape-2 var(--time) cubic-bezier(1,0,.83,.83) }
+.cricket-game-cricket-mask-3 { fill: #ffffff; animation: cricket-game-cricket-mask-shape-3 var(--time) cubic-bezier(1,0,.83,.83) }
+.cricket-game-cricket-mask-4 { fill: #ffffff; animation: cricket-game-cricket-mask-shape-4 var(--time) cubic-bezier(1,0,.83,.83) }
+.cricket-game-cricket-mask-5 { fill: #ffffff; animation: cricket-game-cricket-mask-shape-5 var(--time) cubic-bezier(1,0,.83,.83) }
+.cricket-game-cricket-mask-6 { fill: #ffffff; animation: cricket-game-cricket-mask-shape-6 var(--time) cubic-bezier(1,0,.83,.83) }
+.cricket-game-cricket-mask-7 { fill: #ffffff; animation: cricket-game-cricket-mask-shape-7 var(--time) cubic-bezier(1,0,.83,.83) }
+.cricket-game-cricket-mask-8 { animation: cricket-game-cricket-mask-translate var(--time) linear, cricket-game-cricket-mask-scale var(--time) cubic-bezier(.33,0,.83,.87) }
+.cricket-game-shadow-shown-2 { animation: cricket-game-shadow-shown var(--time) steps(1, end) }
+.cricket-game-layer-outlines { fill: var(--emoji-red-24) }
+.cricket-game-shape-layer { translate: 480.1px 544.1px; animation: cricket-game-shape-layer-rotate var(--time) linear }
+.cricket-game-layer-outlines-2 { fill: var(--emoji-red-12) }
+.cricket-game-layer-outlines-3 { fill: none; stroke: var(--emoji-red-25); stroke-width: 45; animation: cricket-game-layer-outlines-shape var(--time) linear }
+.cricket-game-layer-outlines-4 { fill: #ffffff }
+.cricket-game-layer-outlines-5 { translate: 480.1px 544.4px; animation: cricket-game-layer-outlines-rotate var(--time) linear }
+.cricket-game-layer-outlines-6 { fill: none; stroke: var(--emoji-orange-40); stroke-width: 26; animation: cricket-game-layer-outlines-shape-2 var(--time) linear }
+.cricket-game-layer-outlines-7 { fill: none; stroke: var(--emoji-orange-40); stroke-width: 26; animation: cricket-game-layer-outlines-shape-3 var(--time) linear }
+.cricket-game-layer-outlines-8 { translate: 480.1px 544.4px; animation: cricket-game-layer-outlines-rotate-2 var(--time) linear }
+.cricket-game-cricket-ball { animation: cricket-game-cricket-ball-translate var(--time) cubic-bezier(.17,.17,.83,.83), cricket-game-cricket-ball-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.cricket-game-cricket-ball-shown-2 { animation: cricket-game-cricket-ball-shown var(--time) steps(1, end) }
+@keyframes cricket-game-cricket-bat-shape {
+0%,78.57%,100%{d:path("M533 365l42-55c0 0 9-13 16-12s21 26 53 23c33-2 64-11 64-11l27 37-5 24c0 0-10 30-4 49 5 18 22 29 22 37 0 10-505 508-510 512s-58-4-63-6-91-101-91-101-3-43 1-51c0-1 4-4 6-6 37-28 174-84 280-188 46-45 162-252 162-252Z")}
+28.57%{d:path("M562 371l37-52c0 0 8-13 15-13s15 22 43 17c30-6 59-17 59-17l21 32-7 23c0 0-12 28-9 46 2 15 17 24 16 31-1 9-374 345-377 346s-31-5-34-7-51-60-51-60-3-25-1-29c0-1 2-3 3-4 18-15 96-45 162-113 31-32 123-200 123-200Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+45.24%{d:path("M533 365l42-55c0 0 9-13 16-12s21 26 53 23c33-2 64-11 64-11l27 37-5 24c0 0-10 30-4 49 5 18 22 29 22 37 0 10-505 508-510 512s-58-4-63-6-91-101-91-101-3-43 1-51c0-1 4-4 6-6 37-28 174-84 280-188 46-45 162-252 162-252Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{d:path("M584 298l38-51c0 0 7-11 15-10s25 28 57 29c33 1 63-4 63-4l31 38-1 23c0 0-6 28 3 48 7 17 25 29 27 37 2 11-515 572-522 577s-79-1-87-4-136-130-136-130-7-57-1-67c1-2 5-6 9-8 49-37 229-103 349-221 49-48 155-257 155-257Z");animation-timing-function:cubic-bezier(.69,0,.67,1)}
+71.43%{d:path("M534 365l42-55c0 0 8-13 16-12s21 26 52 23c33-3 65-11 65-11l26 36-5 25c0 0-10 29-4 49 4 17 21 28 22 36 0 10-501 504-506 508s-57-4-62-7-90-99-90-99-4-43 0-50c1-1 4-5 7-7 36-28 172-82 276-185 45-45 161-251 161-251Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cricket-game-cricket-bat-shape-2 {
+0%,78.57%,100%{d:path("M894 133l0-37c0 0 17-35 21-40s36-12 59 13 19 48 17 52c-3 4-44 29-44 29l-53-17Z")}
+28.57%{d:path("M871 156l8-46c0 0 28-48 34-56s50-25 73 1 11 58 7 63c-4 6-63 47-63 47l-59-9Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+45.24%{d:path("M894 133l0-37c0 0 17-35 21-40s36-12 59 13 19 48 17 52c-3 4-44 29-44 29l-53-17Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{d:path("M911 115l-5-33c0 0 9-27 12-31s30-5 54 19 23 44 22 47c-2 3-33 20-33 20l-50-22Z");animation-timing-function:cubic-bezier(.69,0,.67,1)}
+71.43%{d:path("M893 134l1-38c0 0 16-35 21-40s36-12 59 12 19 49 17 53c-3 4-45 30-45 30l-53-17Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cricket-game-cricket-bat-shape-3 {
+0%,78.57%,100%{d:path("M575 310c4-2 23 28 47 30s64-2 64-2l20 32-1 21c0 0-5 23 0 38s14 22 15 28-477 487-481 488-55 1-58-2-74-82-77-87-14-44-13-51 480-493 484-495Z")}
+28.57%{d:path("M595 324c3-2 18 24 38 23s56-7 56-7l16 27-4 20c0 0-6 21-3 34s9 18 10 23-349 332-352 332-29-3-32-5-41-49-43-52-9-26-8-30 319-363 322-365Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+45.24%{d:path("M575 310c4-2 23 28 47 30s64-2 64-2l20 32-1 21c0 0-5 23 0 38s14 22 15 28-477 487-481 488-55 1-58-2-74-82-77-87-14-44-13-51 480-493 484-495Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{d:path("M628 241c3-1 27 31 52 35s65 5 65 5l24 32 2 21c0 0-2 23 5 38s17 23 19 28-490 545-495 547-75 4-80 0-109-104-113-111-23-57-22-66 539-527 543-529Z");animation-timing-function:cubic-bezier(.69,0,.67,1)}
+71.43%{d:path("M576 310c3-1 23 29 47 30s63-2 63-2l20 32-1 21c0 0-5 23 0 38s13 22 15 27-473 483-478 484-54 1-57-2-73-81-76-86-14-43-13-50 476-490 480-492Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cricket-game-cricket-bat-shape-4 {
+0%,78.57%,100%{d:path("M673 316c0-2 217-216 217-216l53 55-216 220c0 0-67 11-66 8l12-67Z")}
+28.57%{d:path("M680 320c0-1 193-204 193-204l52 55-202 199c0 0-61 15-60 12l17-62Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+45.24%{d:path("M673 316c0-2 217-216 217-216l53 55-216 220c0 0-67 11-66 8l12-67Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{d:path("M729 258c0-2 174-172 174-172l55 55-167 179c0 0-66 5-66 2l4-64Z");animation-timing-function:cubic-bezier(.69,0,.67,1)}
+71.43%{d:path("M673 316c0-1 217-216 217-216l53 55-216 219c0 0-67 12-66 9l12-67Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cricket-game-cricket-bat-shape-5 {
+0%,78.57%,100%{d:path("M791 198l25-25c0 0 27 27 27 27s28 28 28 28l-25 26c0 0-28-29-28-29 0 0-27-27-27-27Z")}
+28.57%{d:path("M762 232l31-31c0 0-3 15 16 34s34 17 34 17l-32 32c0 0-12 5-34-17-22-22-15-35-15-35Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+45.24%{d:path("M791 198l25-25c0 0 27 27 27 27s28 28 28 28l-25 26c0 0-28-29-28-29 0 0-27-27-27-27Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{d:path("M827 161l19-20c0 0 19 4 37 22s22 34 22 34l-19 21c0 0-2-21-21-36-12-11-38-21-38-21Z");animation-timing-function:cubic-bezier(.69,0,.67,1)}
+71.43%{d:path("M790 199l26-25c0 0 26 27 26 27s29 28 29 28l-26 26c0 0-28-28-29-28 0-1-26-28-26-28Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cricket-game-cricket-bat-shape-6 {
+0%,78.57%,100%{d:path("M840 150c0 0 27 27 27 27s27 28 27 28l56-56c0 0-13-14-26-28-14-14-28-28-29-27l-55 56Z")}
+28.57%{d:path("M823 170c0 0-2 15 16 33s35 19 35 19l61-60c0 0-22-5-36-19-13-13-18-36-19-35l-57 62Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+45.24%{d:path("M840 150c0 0 27 27 27 27s27 28 27 28l56-56c0 0-13-14-26-28-14-14-28-28-29-27l-55 56Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{d:path("M865 123c0 0 18 1 37 20s20 36 20 36l41-43c0 0-8-22-22-36-14-13-34-19-35-19l-41 42Z");animation-timing-function:cubic-bezier(.69,0,.67,1)}
+71.43%{d:path("M839 151c0 0 26 26 27 27s28 27 28 27l56-56c0 0-14-13-27-27-14-14-28-28-29-28l-55 57Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cricket-game-cricket-bat-shape-7 {
+0%,78.57%,100%{d:path("M451 590c5 5 18-6 28-13 4-3 72-58 133-109 61-52 117-92 118-96 0-5-51-55-57-56-5 0-50 51-98 109-53 65-108 133-109 135-10 13-19 26-15 30Z")}
+28.57%{d:path("M489 556c3 4 13-4 20-10 3-2 55-44 106-88 55-47 110-87 111-91-30-1-50-14-46-47-5 1-48 51-92 105-44 54-87 108-88 109-7 10-13 20-11 22Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+45.24%{d:path("M451 590c5 5 18-6 28-13 4-3 72-58 133-109 61-52 117-92 118-96 0-5-51-55-57-56-5 0-50 51-98 109-53 65-108 133-109 135-10 13-19 26-15 30Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{d:path("M526 522c6 6 20-5 30-13 4-3 72-57 130-106 56-47 107-81 107-86-3-44-31-53-64-59-5-1-44 45-87 99-49 62-101 131-103 133-10 13-18 28-13 32Z");animation-timing-function:cubic-bezier(.69,0,.67,1)}
+71.43%{d:path("M452 589c5 5 18-6 28-13 4-3 71-57 132-109 61-51 117-91 118-96-1-4-52-53-57-55-5 0-50 51-97 109-53 65-108 132-109 134-10 13-18 26-15 30Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cricket-game-cricket-bat-translate {
+0%,45.24%,78.57%,100%{translate:946px 98px}
+1.19%{translate:945.6px 98.4px}
+2.38%{translate:944.2px 100px}
+3.57%{translate:940.9px 103.8px}
+4.76%{translate:934.2px 111.3px}
+5.95%{translate:924.1px 122.8px}
+7.14%{translate:915px 133px}
+8.33%{translate:908.4px 140.5px}
+9.52%{translate:903.5px 146px}
+10.71%{translate:899.7px 150.3px}
+11.9%{translate:896.7px 153.7px}
+13.1%{translate:894.2px 156.5px}
+15.48%{translate:890.5px 160.6px}
+16.67%{translate:889.1px 162.2px}
+19.05%{translate:887px 164.6px}
+21.43%{translate:885.6px 166.2px}
+23.81%{translate:884.6px 167.3px}
+28.57%{translate:884px 168px}
+32.14%{translate:884.9px 167px}
+34.52%{translate:886.8px 164.8px}
+35.71%{translate:888.4px 163.1px}
+36.9%{translate:890.4px 160.8px}
+38.1%{translate:893px 157.9px}
+39.29%{translate:896.5px 153.9px}
+40.48%{translate:901.2px 148.6px}
+41.67%{translate:908px 141px}
+42.86%{translate:918.6px 129px}
+44.05%{translate:936px 109.4px}
+46.43%{translate:945.8px 97.7px}
+47.62%{translate:941.2px 102.5px}
+48.81%{translate:937.6px 106.3px}
+50%{translate:936px 108px}
+55.95%{translate:936.5px 107.5px}
+60.71%{translate:937.7px 106.3px}
+64.29%{translate:939.3px 104.7px}
+73.81%{translate:945.1px 98.9px}
+}
+@keyframes cricket-game-cricket-bat-scale {
+0%,45.24%,78.57%,100%{scale:1 1}
+28.57%{scale:0.99 0.99;animation-timing-function:cubic-bezier(.33,0,.83,.87)}
+50%{scale:1 1;animation-timing-function:linear}
+58.33%{scale:0.999 0.999;animation-timing-function:linear}
+71.43%{scale:0.995 0.995}
+}
+@keyframes cricket-game-shadow-translate {
+0%,28.57%{translate:205px 572px}
+34.52%{translate:304.3px 636.8px}
+36.9%{translate:343.6px 663.3px}
+38.1%{translate:361px 678px}
+39.29%{translate:324.7px 662.4px}
+41.67%{translate:253.9px 627.4px}
+45.24%,100%{translate:148px 574px}
+}
+@keyframes cricket-game-shadow-scale {
+0%,28.57%{scale:3.14 3.14}
+38.1%{scale:1.58 1.58}
+45.24%,100%{scale:3.06 3.06}
+}
+@keyframes cricket-game-cricket-mask-shape {
+0%,28.57%{d:path("M562 371l37-52c0 0 8-13 15-13s15 22 43 17c30-6 59-17 59-17l21 32-7 23c0 0-12 28-9 46 2 15 17 24 16 31-1 9-374 345-377 346s-31-5-34-7-51-60-51-60-3-25-1-29c0-1 2-3 3-4 18-15 96-45 162-113 31-32 123-200 123-200Z")}
+45.24%{d:path("M533 365l42-55c0 0 9-13 16-12s21 26 53 23c33-2 64-11 64-11l27 37-5 24c0 0-10 30-4 49 5 18 22 29 22 37 0 10-505 508-510 512s-58-4-63-6-91-101-91-101-3-43 1-51c0-1 4-4 6-6 37-28 174-84 280-188 46-45 162-252 162-252Z");animation-timing-function:linear}
+47.62%,100%{d:path("M566 322l39-52c0 0 7-12 16-11s23 27 55 27c33 0 63-7 63-7l29 38-2 23c0 0-7 29 0 49 7 17 25 29 26 37 1 10-511 549-518 553s-71-2-78-5-119-119-119-119-6-52-1-61c1-1 5-5 8-8 45-33 209-96 324-209 48-46 158-255 158-255Z")}
+}
+@keyframes cricket-game-cricket-mask-shape-2 {
+0%,28.57%{d:path("M871 156l8-46c0 0 28-48 34-56s50-25 73 1 11 58 7 63c-4 6-63 47-63 47l-59-9Z")}
+45.24%{d:path("M894 133l0-37c0 0 17-35 21-40s36-12 59 13 19 48 17 52c-3 4-44 29-44 29l-53-17Z");animation-timing-function:linear}
+47.62%,100%{d:path("M905 122l-4-35c0 0 13-30 16-34s32-8 56 17 21 45 20 48c-2 4-37 24-37 24l-51-20Z")}
+}
+@keyframes cricket-game-cricket-mask-shape-3 {
+0%,28.57%{d:path("M595 324c3-2 18 24 38 23s56-7 56-7l16 27-4 20c0 0-6 21-3 34s9 18 10 23-349 332-352 332-29-3-32-5-41-49-43-52-9-26-8-30 319-363 322-365Z")}
+45.24%{d:path("M575 310c4-2 23 28 47 30s64-2 64-2l20 32-1 21c0 0-5 23 0 38s14 22 15 28-477 487-481 488-55 1-58-2-74-82-77-87-14-44-13-51 480-493 484-495Z");animation-timing-function:linear}
+47.62%,100%{d:path("M609 266c3-1 26 30 50 33s64 3 64 3l23 32 1 21c0 0-3 23 4 37s15 23 17 29-485 524-490 525-68 3-72 0-96-96-100-103-20-52-19-60 518-515 522-517Z")}
+}
+@keyframes cricket-game-cricket-mask-shape-4 {
+0%,28.57%{d:path("M680 320c0-1 193-204 193-204l52 55-202 199c0 0-61 15-60 12l17-62Z")}
+45.24%{d:path("M673 316c0-2 217-216 217-216l53 55-216 220c0 0-67 11-66 8l12-67Z");animation-timing-function:linear}
+47.62%,100%{d:path("M709 279c0-2 189-188 189-188l55 55-185 194c0 0-66 7-66 4l7-65Z")}
+}
+@keyframes cricket-game-cricket-mask-shape-5 {
+0%,28.57%{d:path("M762 232l31-31c0 0-3 15 16 34s34 17 34 17l-32 32c0 0-12 5-34-17-22-22-15-35-15-35Z")}
+45.24%{d:path("M791 198l25-25c0 0 27 27 27 27s28 28 28 28l-25 26c0 0-28-29-28-29 0 0-27-27-27-27Z");animation-timing-function:linear}
+47.62%,100%{d:path("M814 174l21-21c0 0 22 12 34 24s24 32 24 32l-22 22c0 0-11-24-23-33-8-7-34-24-34-24Z")}
+}
+@keyframes cricket-game-cricket-mask-shape-6 {
+0%,28.57%{d:path("M823 170c0 0-2 15 16 33s35 19 35 19l61-60c0 0-22-5-36-19-13-13-18-36-19-35l-57 62Z")}
+45.24%{d:path("M840 150c0 0 27 27 27 27s27 28 27 28l56-56c0 0-13-14-26-28-14-14-28-28-29-27l-55 56Z");animation-timing-function:linear}
+47.62%,100%{d:path("M856 133c0 0 21 10 33 23s23 32 23 32l46-48c0 0-9-18-23-32-14-14-32-23-33-22l-46 47Z")}
+}
+@keyframes cricket-game-cricket-mask-shape-7 {
+0%,28.57%{d:path("M489 556c3 4 13-4 20-10 3-2 55-44 106-88 55-47 110-87 111-91-30-1-50-14-46-47-5 1-48 51-92 105-44 54-87 108-88 109-7 10-13 20-11 22Z")}
+45.24%{d:path("M451 590c5 5 18-6 28-13 4-3 72-58 133-109 61-52 117-92 118-96 0-5-51-55-57-56-5 0-50 51-98 109-53 65-108 133-109 135-10 13-19 26-15 30Z");animation-timing-function:linear}
+47.62%,100%{d:path("M499 547c5 6 19-6 29-13 4-4 72-57 131-108 58-48 111-84 111-89-2-30-38-54-61-58-6 0-47 47-91 103-50 63-104 131-106 134-9 13-18 27-13 31Z")}
+}
+@keyframes cricket-game-cricket-mask-translate {
+0%,28.57%{translate:884px 168px}
+32.14%{translate:884.9px 167px}
+34.52%{translate:886.8px 164.8px}
+35.71%{translate:888.4px 163.1px}
+36.9%{translate:890.4px 160.8px}
+38.1%{translate:893px 157.9px}
+39.29%{translate:896.5px 153.9px}
+40.48%{translate:901.2px 148.6px}
+41.67%{translate:908px 141px}
+42.86%{translate:918.6px 129px}
+44.05%{translate:936px 109.4px}
+45.24%{translate:946px 98px}
+46.43%{translate:945.8px 97.7px}
+47.62%,100%{translate:941.2px 102.5px}
+}
+@keyframes cricket-game-cricket-mask-scale {
+0%,28.57%{scale:0.99 0.99}
+45.24%,47.62%,100%{scale:1 1}
+}
+@keyframes cricket-game-shadow-shown {
+0%,47.62%,100%{opacity:0}
+28.57%{opacity:1}
+}
+@keyframes cricket-game-shape-layer-rotate {
+0%{rotate:492.92deg}
+47.62%,100%{rotate:733.37deg}
+}
+@keyframes cricket-game-layer-outlines-shape {
+0%{d:path("M337 637c86 15 138-7 182-37 88-61 87-193 87-193")}
+42.86%{d:path("M337 639c80-13 117-33 161-63 87-60 108-167 108-167");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+45.24%{d:path("M334 646c80-14 122-38 166-69 88-60 112-157 112-157")}
+47.62%,100%{d:path("M334 645c84-10 126-33 170-64 87-60 107-162 107-162")}
+}
+@keyframes cricket-game-layer-outlines-rotate {
+45.24%,0%{rotate:0deg}
+47.62%,100%{rotate:12deg}
+}
+@keyframes cricket-game-layer-outlines-shape-2 {
+0%{d:path("M327 621c82 16 136-5 182-37 87-61 86-191 87-193")}
+45.24%{d:path("M327 621c0 0 76 0 159-65 84-65 102-130 110-165")}
+47.62%,100%{d:path("M326 619c0 0 81 6 164-57 85-65 98-140 105-172")}
+}
+@keyframes cricket-game-layer-outlines-shape-3 {
+0%{d:path("M614 481c0 4 6 68-79 138-75 62-194 48-195 48")}
+45.24%{d:path("M614 481c0 0-44 74-102 117-58 43-120 58-151 66")}
+47.62%,100%{d:path("M615 480c0 0-39 79-100 123-58 42-125 54-159 60")}
+}
+@keyframes cricket-game-layer-outlines-rotate-2 {
+0%{rotate:492deg}
+45.24%,100%{rotate:720deg}
+}
+@keyframes cricket-game-cricket-ball-translate {
+16.67%,0%{translate:-274px 28.5px}
+38.1%{translate:383.2px 652.8px}
+45.24%{translate:182px 316.5px;animation-timing-function:linear}
+47.62%,100%{translate:85px 207px}
+}
+@keyframes cricket-game-cricket-ball-scale {
+16.67%,0%{scale:2.32 2.32}
+38.1%{scale:0.46 0.46}
+45.24%{scale:1 1;animation-timing-function:linear}
+47.62%,100%{scale:1.295 1.295}
+}
+@keyframes cricket-game-cricket-ball-shown {
+0%{opacity:1}
+47.62%,100%{opacity:0}
+}
+</style>
+<defs><mask id="cricket-game-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="cricket-game-cricket-mask-8"><g transform="translate(-946 -98)"><path class="cricket-game-cricket-mask" d="M562 371l37-52c0 0 8-13 15-13s15 22 43 17c30-6 59-17 59-17l21 32-7 23c0 0-12 28-9 46 2 15 17 24 16 31-1 9-374 345-377 346s-31-5-34-7-51-60-51-60-3-25-1-29c0-1 2-3 3-4 18-15 96-45 162-113 31-32 123-200 123-200Z"/><path class="cricket-game-cricket-mask-2" d="M871 156l8-46c0 0 28-48 34-56s50-25 73 1 11 58 7 63c-4 6-63 47-63 47l-59-9Z"/><path class="cricket-game-cricket-mask-3" d="M595 324c3-2 18 24 38 23s56-7 56-7l16 27-4 20c0 0-6 21-3 34s9 18 10 23-349 332-352 332-29-3-32-5-41-49-43-52-9-26-8-30 319-363 322-365Z"/><path class="cricket-game-cricket-mask-4" d="M680 320c0-1 193-204 193-204l52 55-202 199c0 0-61 15-60 12l17-62Z"/><path class="cricket-game-cricket-mask-5" d="M762 232l31-31c0 0-3 15 16 34s34 17 34 17l-32 32c0 0-12 5-34-17-22-22-15-35-15-35Z"/><path class="cricket-game-cricket-mask-6" d="M823 170c0 0-2 15 16 33s35 19 35 19l61-60c0 0-22-5-36-19-13-13-18-36-19-35l-57 62Z"/><path class="cricket-game-cricket-mask-7" d="M489 556c3 4 13-4 20-10 3-2 55-44 106-88 55-47 110-87 111-91-30-1-50-14-46-47-5 1-48 51-92 105-44 54-87 108-88 109-7 10-13 20-11 22Z"/></g></g></mask><mask id="cricket-game-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="cricket-game-layer-outlines-5"><g transform="translate(-480.1 -544.4)"><path class="cricket-game-layer-outlines-4" d="M400 453c-46 40-57 121-4 175 44 46 117 52 171 1 48-46 36-129 7-163-43-50-124-58-174-13Z"/></g></g></mask><mask id="cricket-game-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="cricket-game-layer-outlines-8"><g transform="translate(-480.1 -544.4)"><path class="cricket-game-layer-outlines-4" d="M400 453c-46 40-57 121-4 175 44 46 117 52 171 1 48-46 36-129 7-163-43-50-124-58-174-13Z"/></g></g></mask></defs>
+<g class="cricket-game-cricket-bat-8"><g transform="translate(-946 -98)"><path class="cricket-game-cricket-bat" d="M533 365l42-55c0 0 9-13 16-12s21 26 53 23c33-2 64-11 64-11l27 37-5 24c0 0-10 30-4 49 5 18 22 29 22 37 0 10-505 508-510 512s-58-4-63-6-91-101-91-101-3-43 1-51c0-1 4-4 6-6 37-28 174-84 280-188 46-45 162-252 162-252Z"/><path class="cricket-game-cricket-bat-2" d="M894 133l0-37c0 0 17-35 21-40s36-12 59 13 19 48 17 52c-3 4-44 29-44 29l-53-17Z"/><path class="cricket-game-cricket-bat-3" d="M575 310c4-2 23 28 47 30s64-2 64-2l20 32-1 21c0 0-5 23 0 38s14 22 15 28-477 487-481 488-55 1-58-2-74-82-77-87-14-44-13-51 480-493 484-495Z"/><path class="cricket-game-cricket-bat-4" d="M673 316c0-2 217-216 217-216l53 55-216 220c0 0-67 11-66 8l12-67Z"/><path class="cricket-game-cricket-bat-5" d="M791 198l25-25c0 0 27 27 27 27s28 28 28 28l-25 26c0 0-28-29-28-29 0 0-27-27-27-27Z"/><path class="cricket-game-cricket-bat-6" d="M840 150c0 0 27 27 27 27s27 28 27 28l56-56c0 0-13-14-26-28-14-14-28-28-29-27l-55 56Z"/><path class="cricket-game-cricket-bat-7" d="M451 590c5 5 18-6 28-13 4-3 72-58 133-109 61-52 117-92 118-96 0-5-51-55-57-56-5 0-50 51-98 109-53 65-108 133-109 135-10 13-19 26-15 30Z"/></g></g><g class="cricket-game-shadow-shown-2"><g mask="url(#cricket-game-window)"><g class="cricket-game-shadow-3"><g transform="translate(250 -29)"><g opacity="0.5"><path class="cricket-game-shadow" d="M-251-4c20 0 36 16 36 36s-16 36-36 36-36-16-36-36 16-36 36-36Z"/><path class="cricket-game-shadow-2" d="M-251-4c20 0 36 16 36 36s-16 36-36 36-36-16-36-36 16-36 36-36Z"/></g></g></g></g></g><g class="cricket-game-cricket-ball-shown-2"><g class="cricket-game-cricket-ball"><g transform="translate(-512 -512)"><g class="cricket-game-shape-layer"><g transform="translate(31.9 -32.1)"><g transform="matrix(1 0 0 1 -512 -512)"><path class="cricket-game-layer-outlines" d="M400 453c-46 40-57 121-4 175 44 46 117 52 171 1 48-46 36-129 7-163-43-50-124-58-174-13Z"/></g></g></g><path class="cricket-game-layer-outlines-2" d="M464 441c-14-2-52 7-70 49-16 38-6 66 2 68 13 4 23-48 52-67s46-7 50-17c2-8-5-30-34-33Z"/><g mask="url(#cricket-game-window-2)"><g class="cricket-game-shape-layer"><g transform="translate(31.9 -32.1)"><g transform="matrix(1 0 0 1 -512 -512)"><path class="cricket-game-layer-outlines-3" d="M337 637c86 15 138-7 182-37 88-61 87-193 87-193"/></g></g></g></g><g mask="url(#cricket-game-window-3)"><g class="cricket-game-shape-layer"><g transform="translate(31.9 -32.1)"><g transform="matrix(1 0 0 1 -512 -512)"><path class="cricket-game-layer-outlines-6" d="M327 621c82 16 136-5 182-37 87-61 86-191 87-193"/><path class="cricket-game-layer-outlines-7" d="M614 481c0 4 6 68-79 138-75 62-194 48-195 48"/></g></g></g></g></g></g></g>
+</svg>

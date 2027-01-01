@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji jack-o-lantern">
+<style>
+.jack-o-lantern { --loop: 2.633s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.jack-o-lantern-steel { fill: var(--emoji-blue-97) }
+.jack-o-lantern-steel-2 { fill: var(--emoji-blue-291) }
+.jack-o-lantern-steel-3 { fill: var(--emoji-grey-7) }
+.jack-o-lantern-steel-4 { fill: var(--emoji-grey-44) }
+.jack-o-lantern-knife { transform-origin: 140px 46px; animation: jack-o-lantern-knife-move var(--time) cubic-bezier(.4,0,.5,1), jack-o-lantern-knife-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.jack-o-lantern-seen { fill: #ffffff }
+.jack-o-lantern-part-1 { fill: var(--emoji-orange-184) }
+.jack-o-lantern-part-2 { fill: var(--emoji-orange-14) }
+.jack-o-lantern-part-3 { fill: var(--emoji-orange-64) }
+.jack-o-lantern-part-4 { fill: var(--emoji-orange-185) }
+.jack-o-lantern-part-7 { fill: var(--emoji-orange-186) }
+.jack-o-lantern-part-9 { fill: var(--emoji-orange-65) }
+.jack-o-lantern-part-10 { fill: var(--emoji-yellow-27) }
+.jack-o-lantern-part-11 { fill: var(--emoji-green-47) }
+.jack-o-lantern-part-12 { fill: var(--emoji-green-19) }
+.jack-o-lantern-topples { transform-origin: 56px 123px; animation: jack-o-lantern-topples-move var(--time) cubic-bezier(.55,0,.83,.43), jack-o-lantern-topples-turn var(--time) cubic-bezier(.55,0,.83,.43), jack-o-lantern-topples-size var(--time) linear }
+.jack-o-lantern-front { opacity: 0; animation: jack-o-lantern-front-fade var(--time) steps(1, end) }
+.jack-o-lantern-inside { fill: var(--emoji-yellow-22) }
+.jack-o-lantern-seed-turn { transform-origin: 67.25px 102.4px; animation: jack-o-lantern-seed-turn-turn var(--time) linear }
+.jack-o-lantern-seed-fly { animation: jack-o-lantern-seed-fly-move var(--time) cubic-bezier(.17,.67,.45,1) }
+.jack-o-lantern-seed-side { animation: jack-o-lantern-seed-side-move var(--time) linear }
+.jack-o-lantern-seed { opacity: 0; animation: jack-o-lantern-seed-fade var(--time) steps(1, end) }
+.jack-o-lantern-seed-turn-2 { transform-origin: 67.25px 102.4px; animation: jack-o-lantern-seed-turn-turn-2 var(--time) linear }
+.jack-o-lantern-seed-fly-2 { animation: jack-o-lantern-seed-fly-move-2 var(--time) cubic-bezier(.17,.67,.45,1) }
+.jack-o-lantern-seed-side-2 { animation: jack-o-lantern-seed-side-move-2 var(--time) linear }
+.jack-o-lantern-seed-2 { opacity: 0; animation: jack-o-lantern-seed-fade-2 var(--time) steps(1, end) }
+.jack-o-lantern-seed-turn-3 { transform-origin: 67.25px 102.4px; animation: jack-o-lantern-seed-turn-turn-3 var(--time) linear }
+.jack-o-lantern-seed-fly-3 { animation: jack-o-lantern-seed-fly-move-3 var(--time) cubic-bezier(.17,.67,.45,1) }
+.jack-o-lantern-seed-side-3 { animation: jack-o-lantern-seed-side-move-3 var(--time) linear }
+.jack-o-lantern-seed-3 { opacity: 0; animation: jack-o-lantern-seed-fade-3 var(--time) steps(1, end) }
+.jack-o-lantern-inside-2 { fill: var(--emoji-orange-187) }
+.jack-o-lantern-inside-3 { fill: var(--emoji-yellow-33) }
+.jack-o-lantern-inside-4 { fill: var(--emoji-yellow-156) }
+.jack-o-lantern-inside-5 { fill: var(--emoji-orange-187) }
+.jack-o-lantern-inside-6 { fill: var(--emoji-orange-11) }
+.jack-o-lantern-inside-7 { fill: var(--emoji-yellow-12) }
+.jack-o-lantern-inside-8 { fill: var(--emoji-yellow-157) }
+.jack-o-lantern-inside-9 { opacity: 0; animation: jack-o-lantern-inside-fade var(--time) steps(1, end) }
+.jack-o-lantern-half { transform-origin: 60px 122px; animation: jack-o-lantern-half-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.jack-o-lantern-heaved { transform-origin: 24px 118px; animation: jack-o-lantern-heaved-move var(--time) cubic-bezier(.4,0,.5,1), jack-o-lantern-heaved-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.jack-o-lantern-shoved { transform-origin: 104px 121px; animation: jack-o-lantern-shoved-move var(--time) linear, jack-o-lantern-shoved-turn var(--time) linear }
+.jack-o-lantern-old { animation: jack-o-lantern-old-fade var(--time) steps(1, end) }
+.jack-o-lantern-rolls { transform-origin: 64px 80px; animation: jack-o-lantern-rolls-move var(--time) linear, jack-o-lantern-rolls-turn var(--time) linear }
+.jack-o-lantern-new { opacity: 0; animation: jack-o-lantern-new-fade var(--time) steps(1, end) }
+@keyframes jack-o-lantern-knife-move {
+1.9%,0%,100%{translate:10px -84px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+35.44%,7.59%{translate:0px -9px;animation-timing-function:linear}
+37.97%{translate:0px 34px}
+39.87%{translate:0px 47px}
+44.3%{translate:0px 46px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+50.63%{translate:16px -84px}
+}
+@keyframes jack-o-lantern-knife-turn {
+1.9%,0%,100%{rotate:16deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+35.44%,7.59%{rotate:4deg;animation-timing-function:linear}
+44.3%,37.97%{rotate:0deg}
+50.63%{rotate:12deg}
+}
+@keyframes jack-o-lantern-topples-move {
+37.97%,0%,100%{translate:0px 0px}
+46.84%{translate:-8px 76px;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-topples-turn {
+37.97%,0%,100%{rotate:0deg}
+46.84%{rotate:-10deg;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-topples-size {
+37.97%,0%,100%{scale:1 1}
+46.84%{scale:1.05 0.62;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-front-fade {
+0%,46.84%,100%{opacity:0}
+5.06%{opacity:1}
+}
+@keyframes jack-o-lantern-seed-turn-turn {
+39.87%,0%,96.2%,100%{rotate:0deg}
+59.49%{rotate:-260deg;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-seed-fly-move {
+39.87%,0%,96.2%,100%{translate:0px 0px}
+47.05%{translate:0px -25px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+59.49%{translate:0px 50px;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-seed-side-move {
+39.87%,0%,96.2%,100%{translate:0px 0px}
+59.49%{translate:-34px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-seed-fade {
+0%,59.49%,100%{opacity:0}
+39.87%{opacity:1}
+}
+@keyframes jack-o-lantern-seed-turn-turn-2 {
+41.77%,0%,96.2%,100%{rotate:0deg}
+56.96%{rotate:200deg;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-seed-fly-move-2 {
+41.77%,0%,96.2%,100%{translate:0px 0px}
+47.64%{translate:0px -33px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+56.96%{translate:0px 50px;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-seed-side-move-2 {
+41.77%,0%,96.2%,100%{translate:0px 0px}
+56.96%{translate:13px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-seed-fade-2 {
+0%,56.96%,100%{opacity:0}
+41.77%{opacity:1}
+}
+@keyframes jack-o-lantern-seed-turn-turn-3 {
+39.24%,0%,96.2%,100%{rotate:0deg}
+60.76%{rotate:310deg;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-seed-fly-move-3 {
+39.24%,0%,96.2%,100%{translate:0px 0px}
+46.1%{translate:0px -14px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+60.76%{translate:0px 50px;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-seed-side-move-3 {
+39.24%,0%,96.2%,100%{translate:0px 0px}
+60.76%{translate:37px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-seed-fade-3 {
+0%,60.76%,100%{opacity:0}
+39.24%{opacity:1}
+}
+@keyframes jack-o-lantern-inside-fade {
+0%,100%{opacity:0}
+37.97%{opacity:1}
+}
+@keyframes jack-o-lantern-half-turn {
+37.97%,0%,54.43%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+41.77%{rotate:3.5deg}
+46.84%{rotate:-2deg}
+50.63%{rotate:1deg}
+}
+@keyframes jack-o-lantern-heaved-move {
+12.03%,0%,36.71%,100%{translate:0px 0px}
+17.72%{translate:7px 0px}
+23.42%{translate:5px -15px}
+27.85%{translate:10px -12px}
+32.28%{translate:6px -15px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes jack-o-lantern-heaved-turn {
+7.59%,0%,36.71%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+9.49%{rotate:1.6deg}
+12.03%{rotate:0deg}
+17.72%{rotate:-9deg}
+22.78%{rotate:-4deg}
+27.85%{rotate:-12deg}
+32.28%{rotate:-7deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes jack-o-lantern-shoved-move {
+64.56%,0%,100%{translate:0px 0px}
+65.82%{translate:6px 0px}
+67.09%{translate:15px 0px}
+68.35%{translate:27px 0px}
+69.62%{translate:42px 0px}
+70.89%{translate:60px 0px}
+72.15%{translate:81px 0px}
+73.42%{translate:105px 0px}
+74.68%{translate:132px 0px}
+75.95%{translate:162px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-shoved-turn {
+64.56%,0%,100%{rotate:0deg}
+65.82%{rotate:1.8deg}
+67.09%{rotate:4.5deg}
+68.35%{rotate:8.1deg}
+69.62%{rotate:12.6deg}
+70.89%{rotate:18deg}
+72.15%{rotate:24.3deg}
+73.42%{rotate:31.5deg}
+74.68%{rotate:39.6deg}
+75.95%{rotate:40deg;animation-timing-function:steps(1, end)}
+}
+@keyframes jack-o-lantern-old-fade {
+0%,100%{opacity:1}
+75.95%{opacity:0}
+}
+@keyframes jack-o-lantern-rolls-move {
+0%,91.14%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+59.49%{translate:-186.25px -24.38px}
+60.76%{translate:-167.97px -24.49px}
+62.03%{translate:-150.28px -19.87px}
+63.29%{translate:-134.19px -14.21px}
+64.56%{translate:-119.86px -14.75px}
+65.82%{translate:-106.01px -16.81px}
+67.09%{translate:-93px -17.78px}
+68.35%{translate:-82.02px -17.76px}
+69.62%{translate:-72.27px -16.11px}
+70.89%{translate:-62.69px -16.53px}
+72.15%{translate:-51.92px -16.54px}
+73.42%{translate:-37.19px -13.43px}
+74.68%{translate:-19.02px -6.53px}
+75.95%,81.01%,86.08%{translate:0px 0px}
+77.22%,79.75%{translate:2.36px -0.3px}
+78.48%{translate:3.16px -0.38px}
+82.28%{translate:-1.97px -0.18px}
+83.54%{translate:-2.52px -0.21px}
+84.81%{translate:-1.57px -0.15px}
+87.34%{translate:0.79px -0.12px}
+88.61%{translate:0.94px -0.14px}
+89.87%{translate:0.47px -0.07px}
+}
+@keyframes jack-o-lantern-rolls-turn {
+0%,91.14%,100%{rotate:0deg;animation-timing-function:steps(1, end)}
+59.49%{rotate:-178deg}
+60.76%{rotate:-163deg}
+62.03%{rotate:-148deg}
+63.29%{rotate:-133deg}
+64.56%{rotate:-119deg}
+65.82%{rotate:-106deg}
+67.09%{rotate:-94deg}
+68.35%{rotate:-84deg}
+69.62%{rotate:-75deg}
+70.89%{rotate:-66deg}
+72.15%{rotate:-56deg}
+73.42%{rotate:-42deg}
+74.68%{rotate:-23deg}
+75.95%,81.01%,86.08%{rotate:0deg}
+77.22%,79.75%{rotate:3deg}
+78.48%{rotate:4deg}
+82.28%{rotate:-2.5deg}
+83.54%{rotate:-3.2deg}
+84.81%{rotate:-2deg}
+87.34%{rotate:1deg}
+88.61%{rotate:1.2deg}
+89.87%{rotate:0.6deg}
+}
+@keyframes jack-o-lantern-new-fade {
+0%,100%{opacity:0}
+59.49%{opacity:1}
+}
+</style>
+<defs><mask id="jack-o-lantern-front-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="jack-o-lantern-seen" d="M-9 90c11-26 29-39 48-39 11 0 17 4 25 4s15-4 26-4c19 0 36 15 47 39l0 60-146 0Z"/></mask></defs>
+<g class="jack-o-lantern-old"><g class="jack-o-lantern-shoved"><g class="jack-o-lantern-heaved"><g class="jack-o-lantern-half"><path class="jack-o-lantern-part-1" d="M44 48c0-12 12-16 20-11 7-6 21-2 22 11-2 12-40 12-42 0Z"/><path class="jack-o-lantern-part-2" d="M58 45c-14-14-33-10-44 6-10 14-13 30-9 43 5 16 19 25 35 24 14-2 20-34 18-73Z"/><path class="jack-o-lantern-part-3" d="M71 45c13-14 33-10 43 7 7.5 13 13 30 8 43-5 15-18 24-34 23-14-2-19-34-17-73Z"/><path class="jack-o-lantern-part-4" d="M60 45c-13-9-31 2-38 23-6 20 1 42 13 50 11 6 23 3 29-4Z"/><path class="jack-o-lantern-part-2" d="M61 45c-13-7-28 3-35 23-6 20 0 42 12 51 10 5 20 2 26-5Z"/><path class="jack-o-lantern-part-4" d="M68 45c14-9 31 3 37 24 6 20 0 42-12 50-11 5-23 2-29-5Z"/><path class="jack-o-lantern-part-7" d="M67 45c13-7 28 4 34 24s0 42-11 50c-10 5-20 2-26-5Z"/><path class="jack-o-lantern-part-4" d="M64 45c-11-3-21 12-24 33-2 22 4 40 12 44 7 3 19 3 25 0 9-5 14-22 11-44-3-21-13-36-24-33Z"/><path class="jack-o-lantern-part-9" d="M64 46c-9-3-16 11-19 32-2 22 3 40 10 44 6 3 14 3 19 0 7-5 12-22 10-44-3-22-11-35-20-32Z"/><path class="jack-o-lantern-part-10" d="M27 45c-8 4-15 15-16 26 0 7 6 8 8 1 2-9 6-15 11-21 4-5 2-8-3-6Z"/><path class="jack-o-lantern-part-11" d="M50 49c5-3 7-8 6-14s-5-10-9-13c-3-3 5-11 10-9 9 5 14 12 14 21 0 6 3 11 9 14-4 6-10 1-13 3-3 3-6 0-8 0-3 2-7 3-9-2Z"/><path class="jack-o-lantern-part-12" d="M50 49c5-3 7-8 6-14s-5-10-9-13c-2-3 2-9 6-9 7 5 11 12 11 21 0 7-2 12-5 17-3 2-7 3-9-2Z"/><g class="jack-o-lantern-inside-9"><path class="jack-o-lantern-inside-2" d="M3 84c1-20 17-33 36-33 11 0 17 4 25 4s15-4 26-4c19 0 34 15 34.5 35 0 15-9.5 30-27.5 34.5-8 1.5-13 0-19 2-8 3-18 3-26 0-6-2-12-.5-20-2.5-19-4-29-18-29-36Z"/><path class="jack-o-lantern-inside-3" d="M7 85c1-18 15-30 32-30 11 0 17 4 25 4s15-4 26-4c17 0 30 13 30 31 0 13-8 25-23 29-8 2-13 1-20 3s-17 2-24 0-13-1-20-3c-17-4-26-15-26-30Z"/><path class="jack-o-lantern-inside-4" d="M14 85c1-15 12-24 25-24 11 0 17 4 25 4s15-4 26-4c13 0 23 10 23 25 0 11-7 20-18 23-7 2-12 1-19 3s-15 2-22 0-12-1-19-3c-13-3-21-12-21-24Z"/><path class="jack-o-lantern-inside-5" d="M66 67c-18-1-38 4-42 19-3 14 14 23 36 23 23 1 43-6 44-21 0-14-18-21-38-21Z"/><path class="jack-o-lantern-inside-6" d="M65 74c-17-1-32 4-37 16-1 11 14 18 32 18 22 1 39-5 41-16-4-12-19-18-36-18Z"/><path class="jack-o-lantern-inside-7" d="M58 68c-1 8-9 11-17 8 5 6 2 12-14 12 11 3 15 7 10 16 10-6 15-4 18 4 4 1 8 1 12 1 2-8 9-11 20-4-4-8 1-13 15-14-13-3-17-8-12-17-8 6-15 4-17-6.5-5-.5-10-.5-15 .5Z"/><path class="jack-o-lantern-inside-8" d="M41.6 91.7c.4-3.6 3.1-7.4 6.8-9.3 4.3-1.7 8.4 5.4 4.5 7.8-3.5 2.3-8 3-11.3 1.5Z"/><path class="jack-o-lantern-inside-8" d="M86.9 94.5c-1 3.5-4.3 6.7-8.3 7.9-4.5 1-7.3-6.7-3.1-8.5 3.9-1.6 8.4-1.5 11.4.6Z"/><path class="jack-o-lantern-inside-8" d="M68.6 69c2.6 2.3 4.1 6.4 3.5 10.4-1 4.3-8.7 3.6-8.5-.8.1-4 2-7.8 5-9.6Z"/><path class="jack-o-lantern-inside" d="M59.4 84.3c-3.9-.7-7.7-4-9.4-8.3-1.6-4.9 6.6-8.7 8.9-4.2 2.2 4.1 2.4 9.1.5 12.5Z"/><path class="jack-o-lantern-inside" d="M45.1 85.2c-3.2 2.6-8.4 3.4-12.9 2-5-2.1-2.5-11.1 2.6-10 4.7 1 8.9 4.1 10.3 8Z"/><path class="jack-o-lantern-inside" d="M48.4 91.7c1.9 3.4 1.9 8.5-.3 12.6-2.7 4.3-10.9.5-8.9-4.2 1.7-4.3 5.3-7.7 9.2-8.4Z"/><path class="jack-o-lantern-inside" d="M60 100.2c-2.4-3.5-2.8-9-.9-13.6 2.6-4.9 11.8-1.6 10.1 3.7-1.5 4.8-5 8.8-9.2 9.9Z"/><path class="jack-o-lantern-inside" d="M70.1 82.1c3.4-2.3 8.7-2.7 13.1-.8 4.7 2.5 1.5 11.2-3.5 9.7-4.6-1.4-8.5-4.9-9.6-8.9Z"/><path class="jack-o-lantern-inside" d="M89.2 89.7c-1.6-3.5-1.1-8.3 1.3-12 3-3.8 10.4.5 8.2 4.8-2.1 3.9-5.8 6.8-9.5 7.2Z"/><path class="jack-o-lantern-inside" d="M86.6 93.3c3.3-1.5 7.9-1 11.4 1.3 3.7 2.8-.4 9.9-4.5 7.8-3.7-1.9-6.5-5.5-6.9-9.1Z"/><path class="jack-o-lantern-inside" d="M75.4 105c-2.9 2.4-7.6 3.2-11.8 1.8-4.5-1.9-2.3-10.2 2.4-9.1 4.3.9 8.1 3.7 9.4 7.3Z"/></g></g><g class="jack-o-lantern-seed"><g transform="translate(-22 -10) rotate(0) scale(1)"><g><g class="jack-o-lantern-seed-side"><g class="jack-o-lantern-seed-fly"><g class="jack-o-lantern-seed-turn"><path class="jack-o-lantern-inside" d="M75.4 105c-2.9 2.4-7.6 3.2-11.8 1.8-4.5-1.9-2.3-10.2 2.4-9.1 4.3.9 8.1 3.7 9.4 7.3Z"/></g></g></g></g></g></g><g class="jack-o-lantern-seed-2"><g transform="translate(4 -16) rotate(0) scale(1)"><g><g class="jack-o-lantern-seed-side-2"><g class="jack-o-lantern-seed-fly-2"><g class="jack-o-lantern-seed-turn-2"><path class="jack-o-lantern-inside" d="M75.4 105c-2.9 2.4-7.6 3.2-11.8 1.8-4.5-1.9-2.3-10.2 2.4-9.1 4.3.9 8.1 3.7 9.4 7.3Z"/></g></g></g></g></g></g><g class="jack-o-lantern-seed-3"><g transform="translate(27 -7) rotate(0) scale(1)"><g><g class="jack-o-lantern-seed-side-3"><g class="jack-o-lantern-seed-fly-3"><g class="jack-o-lantern-seed-turn-3"><path class="jack-o-lantern-inside" d="M75.4 105c-2.9 2.4-7.6 3.2-11.8 1.8-4.5-1.9-2.3-10.2 2.4-9.1 4.3.9 8.1 3.7 9.4 7.3Z"/></g></g></g></g></g></g><g class="jack-o-lantern-knife"><path class="jack-o-lantern-steel" d="M97 41c11-3 31-5 53-5l0 18c-20 0-38-1-52 0Z"/><path class="jack-o-lantern-steel-2" d="M98 48c14-1 32-1 52-1l0 7c-20 0-38-1-52 0Z"/><path class="jack-o-lantern-steel-3" d="M98 38c-28-2-60 2-81 13-5 3-10 8-12 14-1 3 1 4 4 4l86 0c4 0 6-2 6-6l0-22c0-2-1-3-3-3Z"/><path class="jack-o-lantern-steel-4" d="M5 65c-1 3 1 4 4 4l86 0c4 0 6-2 6-6-31-3-66-3-96 2Z"/></g><g class="jack-o-lantern-front"><g class="jack-o-lantern-topples"><g mask="url(#jack-o-lantern-front-window)"><path class="jack-o-lantern-part-1" d="M44 48c0-12 12-16 20-11 7-6 21-2 22 11-2 12-40 12-42 0Z"/><path class="jack-o-lantern-part-2" d="M58 45c-14-14-33-10-44 6-10 14-13 30-9 43 5 16 19 25 35 24 14-2 20-34 18-73Z"/><path class="jack-o-lantern-part-3" d="M71 45c13-14 33-10 43 7 7.5 13 13 30 8 43-5 15-18 24-34 23-14-2-19-34-17-73Z"/><path class="jack-o-lantern-part-4" d="M60 45c-13-9-31 2-38 23-6 20 1 42 13 50 11 6 23 3 29-4Z"/><path class="jack-o-lantern-part-2" d="M61 45c-13-7-28 3-35 23-6 20 0 42 12 51 10 5 20 2 26-5Z"/><path class="jack-o-lantern-part-4" d="M68 45c14-9 31 3 37 24 6 20 0 42-12 50-11 5-23 2-29-5Z"/><path class="jack-o-lantern-part-7" d="M67 45c13-7 28 4 34 24s0 42-11 50c-10 5-20 2-26-5Z"/><path class="jack-o-lantern-part-4" d="M64 45c-11-3-21 12-24 33-2 22 4 40 12 44 7 3 19 3 25 0 9-5 14-22 11-44-3-21-13-36-24-33Z"/><path class="jack-o-lantern-part-9" d="M64 46c-9-3-16 11-19 32-2 22 3 40 10 44 6 3 14 3 19 0 7-5 12-22 10-44-3-22-11-35-20-32Z"/><path class="jack-o-lantern-part-10" d="M27 45c-8 4-15 15-16 26 0 7 6 8 8 1 2-9 6-15 11-21 4-5 2-8-3-6Z"/><path class="jack-o-lantern-part-11" d="M50 49c5-3 7-8 6-14s-5-10-9-13c-3-3 5-11 10-9 9 5 14 12 14 21 0 6 3 11 9 14-4 6-10 1-13 3-3 3-6 0-8 0-3 2-7 3-9-2Z"/><path class="jack-o-lantern-part-12" d="M50 49c5-3 7-8 6-14s-5-10-9-13c-2-3 2-9 6-9 7 5 11 12 11 21 0 7-2 12-5 17-3 2-7 3-9-2Z"/></g></g></g></g></g></g><g class="jack-o-lantern-new"><g class="jack-o-lantern-rolls"><path class="jack-o-lantern-part-1" d="M44 48c0-12 12-16 20-11 7-6 21-2 22 11-2 12-40 12-42 0Z"/><path class="jack-o-lantern-part-2" d="M58 45c-14-14-33-10-44 6-10 14-13 30-9 43 5 16 19 25 35 24 14-2 20-34 18-73Z"/><path class="jack-o-lantern-part-3" d="M71 45c13-14 33-10 43 7 7.5 13 13 30 8 43-5 15-18 24-34 23-14-2-19-34-17-73Z"/><path class="jack-o-lantern-part-4" d="M60 45c-13-9-31 2-38 23-6 20 1 42 13 50 11 6 23 3 29-4Z"/><path class="jack-o-lantern-part-2" d="M61 45c-13-7-28 3-35 23-6 20 0 42 12 51 10 5 20 2 26-5Z"/><path class="jack-o-lantern-part-4" d="M68 45c14-9 31 3 37 24 6 20 0 42-12 50-11 5-23 2-29-5Z"/><path class="jack-o-lantern-part-7" d="M67 45c13-7 28 4 34 24s0 42-11 50c-10 5-20 2-26-5Z"/><path class="jack-o-lantern-part-4" d="M64 45c-11-3-21 12-24 33-2 22 4 40 12 44 7 3 19 3 25 0 9-5 14-22 11-44-3-21-13-36-24-33Z"/><path class="jack-o-lantern-part-9" d="M64 46c-9-3-16 11-19 32-2 22 3 40 10 44 6 3 14 3 19 0 7-5 12-22 10-44-3-22-11-35-20-32Z"/><path class="jack-o-lantern-part-10" d="M27 45c-8 4-15 15-16 26 0 7 6 8 8 1 2-9 6-15 11-21 4-5 2-8-3-6Z"/><path class="jack-o-lantern-part-11" d="M50 49c5-3 7-8 6-14s-5-10-9-13c-3-3 5-11 10-9 9 5 14 12 14 21 0 6 3 11 9 14-4 6-10 1-13 3-3 3-6 0-8 0-3 2-7 3-9-2Z"/><path class="jack-o-lantern-part-12" d="M50 49c5-3 7-8 6-14s-5-10-9-13c-2-3 2-9 6-9 7 5 11 12 11 21 0 7-2 12-5 17-3 2-7 3-9-2Z"/></g></g>
+</svg>

@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji yum">
+<style>
+.yum { --loop: 1.417s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.367; }
+.yum-shade { stop-color: var(--emoji-yellow-50) }
+.yum-shade-2 { stop-color: var(--emoji-yellow-51) }
+.yum-shade-3 { stop-color: var(--emoji-yellow-11) }
+.yum-shade-4 { stop-color: var(--emoji-yellow-16) }
+.yum-shade-5 { stop-color: var(--emoji-orange-73) }
+.yum-base { fill: url(#yum-light) }
+.yum-null-all { animation: yum-null-all-translate var(--time) linear }
+.yum-base-shadow { fill: var(--emoji-orange-74) }
+.yum-base-matte { fill: #000000 }
+.yum-mouth { fill: var(--emoji-brown-39) }
+.yum-null-mouth { animation: yum-null-mouth-translate var(--time) cubic-bezier(.33,0,0,1), yum-null-mouth-scale var(--time) linear }
+.yum-null-face { animation: yum-null-face-translate var(--time) linear, yum-null-face-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.yum-tongue-low { fill: var(--emoji-pink-46); animation: yum-tongue-low-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.yum-tongue-low-2 { animation: yum-tongue-low-translate var(--time) cubic-bezier(.6,0,.83,.83), yum-tongue-low-rotate var(--time) cubic-bezier(.6,0,.83,.83) }
+.yum-null-mouth-2 { animation: yum-null-mouth-translate-2 var(--time) linear, yum-null-mouth-scale-2 var(--time) linear }
+.yum-null-face-2 { animation: yum-null-face-translate-2 var(--time) linear, yum-null-face-rotate-2 var(--time) linear }
+.yum-null-all-2 { animation: yum-null-all-translate-2 var(--time) linear }
+.yum-tongue-low-shown-2 { animation: yum-tongue-low-shown var(--time) steps(1, end) }
+.yum-tongue-low-shadow { fill: var(--emoji-pink-106); animation: yum-tongue-low-shadow-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.yum-tongue-low-matte { fill: #ffffff; animation: yum-tongue-low-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.yum-base-tapa-top { fill: url(#yum-light-2) }
+.yum-mouth-low-mask { fill: #ffffff }
+.yum-tongue { fill: var(--emoji-pink-46); animation: yum-tongue-shape var(--time) cubic-bezier(.17,.17,0,1) }
+.yum-tongue-2 { fill: var(--emoji-pink-46); animation: yum-tongue-shape-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.yum-tongue-3 { fill: none; stroke: var(--emoji-pink-106); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; animation: yum-tongue-shape-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.yum-tongue-4 { animation: yum-tongue-translate var(--time) linear, yum-tongue-rotate var(--time) cubic-bezier(.17,.17,0,1) }
+.yum-null-mouth-3 { animation: yum-null-mouth-translate-3 var(--time) linear, yum-null-mouth-scale-3 var(--time) linear }
+.yum-null-face-3 { animation: yum-null-face-translate-3 var(--time) linear, yum-null-face-rotate-3 var(--time) linear }
+.yum-null-all-3 { animation: yum-null-all-translate-3 var(--time) linear }
+.yum-tongue-shown-2 { animation: yum-tongue-shown var(--time) steps(1, end) }
+.yum-mouth-shadow { fill: var(--emoji-red-101) }
+.yum-tongue-matte { fill: #ffffff; animation: yum-tongue-shape var(--time) cubic-bezier(.17,.17,0,1) }
+.yum-tongue-matte-2 { fill: #ffffff; animation: yum-tongue-shape-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.yum-tongue-matte-3 { fill: none; stroke: #ffffff; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; animation: yum-tongue-shape-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.yum-base-tapa-top-2 { fill: url(#yum-light-3) }
+@keyframes yum-null-all-translate {
+23.53%,0%,100%{translate:512px 486px}
+24.71%{translate:512px 486.3px}
+25.88%{translate:512px 487.3px}
+28.24%{translate:512px 490.7px}
+29.41%{translate:512px 493.1px}
+31.76%{translate:512px 498.9px}
+34.12%{translate:512px 505.7px}
+40%{translate:512px 524.1px}
+42.35%{translate:512px 530.7px}
+43.53%{translate:512px 533.6px}
+45.88%{translate:512px 538.4px}
+47.06%{translate:512px 540.1px}
+48.24%{translate:512px 541.3px}
+50.59%,49.41%{translate:512px 541.9px}
+51.76%{translate:512px 541.2px}
+52.94%{translate:512px 539.9px}
+55.29%{translate:512px 536.1px}
+60%{translate:512px 526.8px}
+62.35%{translate:512px 523.4px}
+63.53%{translate:512px 522.4px}
+72.94%,64.71%{translate:512px 522px}
+74.12%{translate:512px 520.9px}
+75.29%{translate:512px 517.6px}
+77.65%{translate:512px 509.3px}
+80%{translate:512px 502.1px}
+82.35%{translate:512px 496.7px}
+83.53%{translate:512px 494.6px}
+85.88%{translate:512px 491.3px}
+88.24%{translate:512px 489px}
+91.76%{translate:512px 486.9px}
+95.29%{translate:512px 486.1px}
+}
+@keyframes yum-null-mouth-translate {
+23.53%,0%,96.47%,100%{translate:-15px 19.2px}
+67.65%,44.12%{translate:0px 0px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+82.35%{translate:-16.9px 16.7px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+}
+@keyframes yum-null-mouth-scale {
+11.76%,0%,96.47%,100%{scale:0.9 0.9}
+15.29%{scale:0.904 0.904}
+17.65%{scale:0.912 0.912}
+20%{scale:0.924 0.924}
+24.71%{scale:0.954 0.954}
+27.06%{scale:0.966 0.966}
+29.41%{scale:0.977 0.977}
+31.76%{scale:0.985 0.985}
+34.12%{scale:0.991 0.991}
+37.65%{scale:0.996 0.996}
+67.65%,44.12%{scale:1 1}
+70.59%{scale:0.997 0.997}
+72.94%{scale:0.989 0.989}
+75.29%{scale:0.976 0.976}
+81.18%{scale:0.939 0.939}
+83.53%{scale:0.927 0.927}
+85.88%{scale:0.917 0.917}
+88.24%{scale:0.91 0.91}
+90.59%{scale:0.905 0.905}
+92.94%{scale:0.902 0.902}
+}
+@keyframes yum-null-face-translate {
+11.76%,0%,100%{translate:-4px -74px}
+12.94%{translate:-3.5px -73.3px}
+14.12%{translate:-3px -71.6px}
+15.29%{translate:-2.5px -69px}
+16.47%{translate:-1.9px -65.7px}
+17.65%{translate:-1.5px -61.9px}
+18.82%{translate:-1px -57.5px}
+21.18%{translate:-0.3px -47.3px}
+22.35%{translate:-0.1px -41.6px}
+24.71%{translate:0px -29.4px}
+27.06%{translate:0px -18.8px}
+29.41%{translate:0px -9.9px}
+31.76%{translate:0px -2.5px}
+32.94%{translate:0px 0.7px}
+35.29%{translate:0px 6.3px}
+37.65%{translate:0px 10.6px}
+38.82%,61.18%{translate:0px 12.3px}
+41.18%{translate:0px 14.8px}
+42.35%{translate:0px 15.6px}
+44.71%{translate:0px 16px}
+49.41%{translate:0px 15.3px}
+68.24%{translate:0px 11.8px}
+69.41%{translate:-0.2px 10.1px}
+70.59%{translate:-0.6px 7px}
+71.76%{translate:-1.1px 2.9px}
+72.94%{translate:-1.6px -2.2px}
+74.12%{translate:-2.3px -7.9px}
+75.29%{translate:-3px -14.1px}
+78.82%{translate:-5.3px -34px}
+80%{translate:-6.2px -40.4px}
+81.18%{translate:-7px -46.1px}
+82.35%{translate:-7.7px -50.9px}
+84.71%{translate:-6.9px -58px}
+85.88%{translate:-6.5px -60.9px}
+88.24%{translate:-5.7px -65.9px}
+90.59%{translate:-5px -69.7px}
+91.76%{translate:-4.7px -71.2px}
+94.12%{translate:-4.2px -73.3px}
+95.29%{translate:-4.1px -73.8px}
+}
+@keyframes yum-null-face-rotate {
+0%,100%{rotate:20deg}
+23.53%{rotate:-8.25deg;animation-timing-function:cubic-bezier(.33,0,.6,1)}
+67.65%,44.12%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.77,.5)}
+82.35%{rotate:12.29deg;animation-timing-function:cubic-bezier(.19,.79,.67,1)}
+}
+@keyframes yum-tongue-low-shape {
+0%{d:path("M196 170c0 0-132 36-132 36 0 0 5-12 73 42 38 31 113 33 176 13 10-4 16-6 24-8 54-16 5-71-44-133-31-39-97 50-97 50Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+9.41%{d:path("M189 132c0 0-167 86-169 114-1 15 40 25 104 82 43 38 121 38 174 3 9-6 13-10 20-14 46-29 39-123-15-180-53-46-114-5-114-5Z")}
+20.59%{d:path("M201 21c0 0-120 144-127 255-4 62 27 67 111 87 58 13 132-31 159-91 5-10 7-16 11-23 25-51 11-126-58-166-116-68-96-62-96-62Z")}
+23.53%{d:path("M215 18c0 0-116 136-125 261-4 63 19 102 74 111 38 6 95-14 121-77 4-10 7-17 10-25 21-52 11-124-57-164-117-68-23-106-23-106Z")}
+34.12%,100%{d:path("M224-1c0 0-102 173-112 307-5 62-37 105-3 107 25 1 61 7 87-57 4-10 7-19 10-26 18-53 5-133-63-173-117-68 81-158 81-158Z")}
+}
+@keyframes yum-tongue-low-translate {
+0%{translate:-267.3px 179.1px}
+20.59%,100%{translate:102.9px 208.6px}
+}
+@keyframes yum-tongue-low-rotate {
+0%{rotate:-112.99deg}
+20.59%,100%{rotate:-129.05deg}
+}
+@keyframes yum-null-mouth-translate-2 {
+23.53%,0%{translate:-15px 19.2px}
+24.71%{translate:-14.8px 19px}
+25.88%{translate:-14.1px 18px}
+27.06%{translate:-11.9px 15.3px}
+28.24%{translate:-8.6px 11px}
+29.41%{translate:-6.1px 7.8px}
+30.59%{translate:-4.5px 5.7px}
+32.94%{translate:-2.5px 3.2px}
+35.29%,100%{translate:-1.3px 1.7px}
+}
+@keyframes yum-null-mouth-scale-2 {
+11.76%,0%{scale:0.9 0.9}
+15.29%{scale:0.904 0.904}
+17.65%{scale:0.912 0.912}
+20%{scale:0.924 0.924}
+24.71%{scale:0.954 0.954}
+28.24%{scale:0.972 0.972}
+31.76%{scale:0.985 0.985}
+35.29%,100%{scale:0.993 0.993}
+}
+@keyframes yum-null-face-translate-2 {
+11.76%,0%{translate:-4px -74px}
+12.94%{translate:-3.5px -73.3px}
+14.12%{translate:-3px -71.6px}
+15.29%{translate:-2.5px -69px}
+16.47%{translate:-1.9px -65.7px}
+17.65%{translate:-1.5px -61.9px}
+20%{translate:-0.6px -52.6px}
+22.35%{translate:-0.1px -41.6px}
+24.71%{translate:0px -29.4px}
+25.88%{translate:0px -23.8px}
+28.24%{translate:0px -14.2px}
+29.41%{translate:0px -9.9px}
+31.76%{translate:0px -2.5px}
+32.94%{translate:0px 0.7px}
+35.29%,100%{translate:0px 6.3px}
+}
+@keyframes yum-null-face-rotate-2 {
+0%{rotate:20deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+23.53%{rotate:-8.25deg}
+25.88%{rotate:-7.94deg}
+28.24%{rotate:-7.09deg}
+30.59%{rotate:-5.83deg}
+35.29%,100%{rotate:-2.92deg}
+}
+@keyframes yum-null-all-translate-2 {
+23.53%,0%{translate:512px 486px}
+24.71%{translate:512px 486.3px}
+25.88%{translate:512px 487.3px}
+27.06%{translate:512px 488.7px}
+29.41%{translate:512px 493.1px}
+31.76%{translate:512px 498.9px}
+35.29%,100%{translate:512px 509.4px}
+}
+@keyframes yum-tongue-low-shown {
+0%{opacity:1}
+35.29%,100%{opacity:0}
+}
+@keyframes yum-tongue-low-shadow-shape {
+0%{d:path("M196 170c0 0-132 36-132 36 0 0 5-12 73 42 38 31 110 38 171 14 10-3 16-6 23-9 53-18 20-74-29-136-31-39-106 53-106 53Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+9.41%{d:path("M189 132c0 0-167 86-169 114-1 15 40 25 104 82 43 38 121 38 174 3 9-6 13-10 20-14 46-29 39-123-15-180-53-46-114-5-114-5Z")}
+20.59%{d:path("M201 21c0 0-120 144-127 255-4 62 27 67 111 87 58 13 132-31 159-91 5-10 7-16 11-23 25-51 11-126-58-166-116-68-96-62-96-62Z")}
+23.53%{d:path("M215 18c0 0-116 136-125 261-4 63 19 102 74 111 38 6 95-14 121-77 4-10 7-17 10-25 21-52 11-124-57-164-117-68-23-106-23-106Z")}
+35.29%,100%{d:path("M224 16c0 0-102 173-111 307-5 62-38 106-3 107 25 1 61 7 87-57 4-10 7-19 9-26 19-53 6-133-62-173-117-68 80-158 80-158Z")}
+}
+@keyframes yum-tongue-shape {
+0%,35.29%{d:path("M138-86c0 0-154 227-154 227 0 0 64 32 101 117 24 55 112 75 168 40 9-5 14-9 21-13 49-28 75-96 45-170-50-119-181-201-181-201Z")}
+67.65%,58.82%{d:path("M216 43c0 0-205 182-205 182 0 0 103 111 157 168 41 44 125 51 173 6 8-8 12-13 18-18 42-37 61-115 9-175-55-63-152-163-152-163Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+79.41%{d:path("M168 9c0 0-226 8-229 68-4 89 19 211 149 260 56 21 166-14 196-72 5-10 7-16 11-23 28-49 12-114-57-153-73-41-70-80-70-80Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+88.24%{d:path("M143-1c0 0-210 138-211 153-1 22 47 60 79 141 18 46 86 76 138 57 8-3 13-5 20-7 44-14 76-66 63-126-23-103-89-218-89-218Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+96.47%{d:path("M126-74c0 0-205 182-205 182 0 0 50 31 56 101 4 54 17 97 74 97 10 0 16-1 23-1 51-2 132-70 137-137 26-116-85-242-85-242Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+98.82%,100%{d:path("M126-74c0 0-205 182-205 182 0 0 40 31 46 101 4 54 1 74 59 74 9 0 16 0 23-1 49-7 157-47 162-114 26-116-85-242-85-242Z")}
+}
+@keyframes yum-tongue-shape-2 {
+0%,35.29%{d:path("M103 68c0 0 76 59 79 105")}
+67.65%,58.82%{d:path("M154 179c0 0 89 94 89 94");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+79.41%{d:path("M73 113c11 76 85 108 85 108");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+88.24%{d:path("M60 116c29 37 60 120 60 120");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+96.47%,100%{d:path("M47 48c35 23 52 123 52 123")}
+}
+@keyframes yum-tongue-translate {
+0%,35.29%{translate:98.6px 153.9px}
+36.47%{translate:102.9px 155.3px}
+37.65%{translate:111.1px 160.2px}
+38.82%{translate:118.3px 165.5px}
+40%{translate:123.1px 169px}
+41.18%{translate:126.6px 171.4px}
+42.35%{translate:129.5px 173px}
+43.53%{translate:131.8px 174px}
+44.71%{translate:133.7px 174.7px}
+47.06%{translate:136.8px 175.2px}
+50.59%{translate:139.6px 175px}
+54.12%{translate:141.1px 174.6px}
+67.65%,58.82%{translate:141.6px 174.3px}
+68.24%{translate:140.6px 175.1px}
+69.41%{translate:133.3px 180.6px}
+70.59%{translate:120.8px 189.7px}
+71.76%{translate:104.4px 201.3px}
+72.94%{translate:84.7px 214.4px}
+74.12%{translate:61.9px 227.7px}
+75.29%{translate:35.9px 239.3px}
+76.47%{translate:6.9px 246.6px}
+77.65%{translate:-23.5px 247.4px}
+78.82%{translate:-52.6px 242.2px}
+79.41%{translate:-64.9px 238.6px}
+80%{translate:-70.3px 236.8px}
+81.18%{translate:-82.4px 232.4px}
+82.35%{translate:-95px 227.5px}
+84.71%{translate:-120.1px 216.6px}
+85.88%{translate:-132px 211px}
+87.06%{translate:-143.4px 205.5px}
+88.24%{translate:-154.1px 200px}
+89.41%{translate:-164.1px 194.8px}
+90.59%{translate:-173.2px 189.9px}
+91.76%{translate:-181.3px 185.4px}
+92.94%{translate:-188.2px 181.6px}
+94.12%{translate:-193.7px 178.5px}
+95.29%{translate:-197.3px 176.4px}
+96.47%,100%{translate:-198.7px 175.6px}
+}
+@keyframes yum-tongue-rotate {
+0%,35.29%{rotate:19.57deg}
+67.65%,58.82%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+79.41%{rotate:29.4deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+96.47%,100%{rotate:69.9deg}
+}
+@keyframes yum-null-mouth-translate-3 {
+0%,35.29%{translate:-1.3px 1.7px}
+38.82%{translate:-0.4px 0.5px}
+67.65%,44.12%{translate:0px 0px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+82.35%{translate:-16.9px 16.7px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+96.47%,100%{translate:-15px 19.2px}
+}
+@keyframes yum-null-mouth-scale-3 {
+0%,35.29%{scale:0.993 0.993}
+40%{scale:0.999 0.999}
+67.65%,44.12%{scale:1 1}
+70.59%{scale:0.997 0.997}
+72.94%{scale:0.989 0.989}
+75.29%{scale:0.976 0.976}
+81.18%{scale:0.939 0.939}
+83.53%{scale:0.927 0.927}
+85.88%{scale:0.917 0.917}
+88.24%{scale:0.91 0.91}
+90.59%{scale:0.905 0.905}
+92.94%{scale:0.902 0.902}
+96.47%,100%{scale:0.9 0.9}
+}
+@keyframes yum-null-face-translate-3 {
+0%,35.29%{translate:0px 6.3px}
+37.65%{translate:0px 10.6px}
+40%{translate:0px 13.7px}
+42.35%{translate:0px 15.6px}
+43.53%{translate:0px 16px}
+49.41%{translate:0px 15.3px}
+61.18%{translate:0px 12.3px}
+68.24%{translate:0px 11.8px}
+69.41%{translate:-0.2px 10.1px}
+70.59%{translate:-0.6px 7px}
+71.76%{translate:-1.1px 2.9px}
+72.94%{translate:-1.6px -2.2px}
+74.12%{translate:-2.3px -7.9px}
+75.29%{translate:-3px -14.1px}
+78.82%{translate:-5.3px -34px}
+80%{translate:-6.2px -40.4px}
+81.18%{translate:-7px -46.1px}
+82.35%{translate:-7.7px -50.9px}
+84.71%{translate:-6.9px -58px}
+85.88%{translate:-6.5px -60.9px}
+88.24%{translate:-5.7px -65.9px}
+90.59%{translate:-5px -69.7px}
+91.76%{translate:-4.7px -71.2px}
+94.12%{translate:-4.2px -73.3px}
+95.29%{translate:-4.1px -73.8px}
+100%{translate:-4px -74px}
+}
+@keyframes yum-null-face-rotate-3 {
+0%,35.29%{rotate:-2.92deg}
+37.65%{rotate:-1.65deg}
+40%{rotate:-0.69deg}
+42.35%{rotate:-0.13deg}
+67.65%,44.12%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.77,.5)}
+82.35%{rotate:12.29deg;animation-timing-function:cubic-bezier(.19,.79,.67,1)}
+100%{rotate:20deg}
+}
+@keyframes yum-null-all-translate-3 {
+0%,35.29%{translate:512px 509.4px}
+38.82%{translate:512px 520.5px}
+41.18%{translate:512px 527.5px}
+43.53%{translate:512px 533.6px}
+44.71%{translate:512px 536.2px}
+47.06%{translate:512px 540.1px}
+48.24%{translate:512px 541.3px}
+50.59%,49.41%{translate:512px 541.9px}
+51.76%{translate:512px 541.2px}
+54.12%{translate:512px 538.2px}
+60%{translate:512px 526.8px}
+62.35%{translate:512px 523.4px}
+63.53%{translate:512px 522.4px}
+72.94%,64.71%{translate:512px 522px}
+74.12%{translate:512px 520.9px}
+75.29%{translate:512px 517.6px}
+77.65%{translate:512px 509.3px}
+80%{translate:512px 502.1px}
+82.35%{translate:512px 496.7px}
+83.53%{translate:512px 494.6px}
+85.88%{translate:512px 491.3px}
+88.24%{translate:512px 489px}
+91.76%{translate:512px 486.9px}
+95.29%{translate:512px 486.1px}
+100%{translate:512px 486px}
+}
+@keyframes yum-tongue-shown {
+0%{opacity:0}
+35.29%,100%{opacity:1}
+}
+</style>
+<defs><radialGradient id="yum-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="yum-shade"/><stop offset="0.691" class="yum-shade-2"/><stop offset="0.902" class="yum-shade-3"/><stop offset="0.966" class="yum-shade-4"/><stop offset="1" class="yum-shade-5"/></radialGradient><mask id="yum-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="yum-null-all"><g transform="matrix(8 0 0 8 0 0)"><g transform="matrix(1 0 0 1 -2 -3)"><path class="yum-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g></mask><mask id="yum-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="yum-null-all-2"><g class="yum-null-face-2"><g class="yum-null-mouth-2"><g class="yum-tongue-low-2"><g transform="translate(-207.6 -236.3)"><path class="yum-tongue-low-matte" d="M196 170c0 0-132 36-132 36 0 0 5-12 73 42 38 31 113 33 176 13 10-4 16-6 24-8 54-16 5-71-44-133-31-39-97 50-97 50Z"/></g></g></g></g></g></mask><radialGradient id="yum-light-2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="yum-shade"/><stop offset="0.691" class="yum-shade-2"/><stop offset="0.902" class="yum-shade-3"/><stop offset="0.966" class="yum-shade-4"/><stop offset="1" class="yum-shade-5"/></radialGradient><mask id="yum-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="yum-null-all-2"><g class="yum-null-face-2"><g class="yum-null-mouth-2"><g transform="matrix(1 0 0 1 -0.5 170.9)"><path class="yum-mouth-low-mask" d="M-200 191c171 69 379 21 478-64 132-113 141-223 141-223s-72-17-74-9c-13 35-31 67-54 96-70 89-177 141-290 141s-220-52-290-141c-23-29-41-61-54-96-1-3-34-119-34-119s-85 27-48 177c30 124 126 197 225 238Z"/></g></g></g></g></mask><mask id="yum-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="yum-null-all-3"><g class="yum-null-face-3"><g class="yum-null-mouth-3"><g class="yum-tongue-4"><g transform="translate(-141.6 -174.3)"><g opacity="0.3"><path class="yum-tongue-matte" d="M138-86c0 0-154 227-154 227 0 0 64 32 101 117 24 55 112 75 168 40 9-5 14-9 21-13 49-28 75-96 45-170-50-119-181-201-181-201Z"/><path class="yum-tongue-matte-2" d="M103 68c0 0 76 59 79 105"/><path class="yum-tongue-matte-3" d="M103 68c0 0 76 59 79 105"/></g></g></g></g></g></g></mask><radialGradient id="yum-light-3" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="yum-shade"/><stop offset="0.691" class="yum-shade-2"/><stop offset="0.902" class="yum-shade-3"/><stop offset="0.966" class="yum-shade-4"/><stop offset="1" class="yum-shade-5"/></radialGradient><mask id="yum-window-5" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="yum-null-all-3"><g class="yum-null-face-3"><g class="yum-null-mouth-3"><g transform="matrix(1 0 0 1 -0.5 170.9)"><path class="yum-mouth-low-mask" d="M-310-118c17 33 31 58 53 83s46 46 73 64 57 32 88 41c63 18 130 18 192 0 31-9 61-23 88-41 28-18 53-39 75-64s39-53 53-83l0 0c4-9-4-195-4-195s-63-132-308-125c-254 7-311 109-311 109s-51 94-59 137c-11 59 16 71 27 67s24-11 33 7Z"/></g></g></g></g></mask></defs>
+<g class="yum-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="yum-base" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g mask="url(#yum-window)"><g class="yum-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="yum-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g><g class="yum-null-all"><g class="yum-null-face"><g class="yum-null-mouth"><g transform="matrix(1 0 0 1 -0.5 170.9)"><path class="yum-mouth" d="M-310-118c14 30 31 58 53 83s46 46 73 64 57 32 88 41c63 18 130 18 192 0 31-9 61-23 88-41 28-18 53-39 75-64s39-53 53-83l0 0c4-9 15-12 24-7 7 4 11 12 9 20-13 35-31 67-54 96-70 89-177 141-290 141s-220-52-290-141c-23-29-41-61-54-96-4-9 0-20 10-23s19 0 23 9l0 1Z"/></g></g></g></g><g class="yum-tongue-low-shown-2"><g class="yum-null-all-2"><g class="yum-null-face-2"><g class="yum-null-mouth-2"><g class="yum-tongue-low-2"><g transform="translate(-207.6 -236.3)"><path class="yum-tongue-low" d="M196 170c0 0-132 36-132 36 0 0 5-12 73 42 38 31 113 33 176 13 10-4 16-6 24-8 54-16 5-71-44-133-31-39-97 50-97 50Z"/></g></g></g></g></g></g><g class="yum-tongue-low-shown-2"><g mask="url(#yum-window-2)"><g class="yum-null-all-2"><g class="yum-null-face-2"><g class="yum-null-mouth-2"><g class="yum-tongue-low-2"><g transform="translate(-207.6 -236.3)"><g transform="matrix(1.075 0.234 -0.234 1.075 -16 -57)"><path class="yum-tongue-low-shadow" d="M196 170c0 0-132 36-132 36 0 0 5-12 73 42 38 31 110 38 171 14 10-3 16-6 23-9 53-18 20-74-29-136-31-39-106 53-106 53Z"/></g></g></g></g></g></g></g></g><g class="yum-tongue-low-shown-2"><g mask="url(#yum-window-3)"><g class="yum-null-all-2"><g transform="matrix(8 0 0 8 0 0)"><path class="yum-base-tapa-top" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g></g><g class="yum-tongue-shown-2"><g class="yum-null-all-3"><g class="yum-null-face-3"><g class="yum-null-mouth-3"><g class="yum-tongue-4"><g transform="translate(-141.6 -174.3)"><path class="yum-tongue" d="M138-86c0 0-154 227-154 227 0 0 64 32 101 117 24 55 112 75 168 40 9-5 14-9 21-13 49-28 75-96 45-170-50-119-181-201-181-201Z"/><path class="yum-tongue-2" d="M103 68c0 0 76 59 79 105"/><path class="yum-tongue-3" d="M103 68c0 0 76 59 79 105"/></g></g></g></g></g></g><g class="yum-tongue-shown-2"><g mask="url(#yum-window-4)"><g class="yum-null-all-3"><g class="yum-null-face-3"><g class="yum-null-mouth-3"><g transform="matrix(1 0 0 1 -0.5 170.9)"><g transform="matrix(0.92 0 0 0.939 2 -3.7)"><path class="yum-mouth-shadow" d="M304-168c69-8 43 55 41 63-13 35-31 67-54 96-70 89-177 141-290 141s-220-52-290-141c-23-29-41-61-54-96-4-9-31-75 36-68 82 8 525 15 611 5Z"/></g></g></g></g></g></g></g><g class="yum-tongue-shown-2"><g mask="url(#yum-window-5)"><g class="yum-null-all-3"><g transform="matrix(8 0 0 8 0 0)"><path class="yum-base-tapa-top-2" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g></g><g class="yum-null-all"><g class="yum-null-face"><g transform="matrix(1 0 0 1 -3 -105)"><path class="yum-mouth" d="M-116 42c-33-44-74-44-107-1-25 30-64 0-44-34 19-47 74-77 124-62 35 9 63 38 74 72 10 28-29 48-47 25ZM231 42c-33-43-75-45-108-1-18 27-60 7-48-24 1-3 2-7 4-10 19-48 74-78 124-63 35 10 63 39 74 73 10 27-28 48-46 25l0 0Z"/></g></g></g>
+</svg>

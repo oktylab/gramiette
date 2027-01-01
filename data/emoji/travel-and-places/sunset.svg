@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji sunset">
+<style>
+.sunset { --loop: 4s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.567; }
+.sunset-shade { stop-color: var(--emoji-pink-95) }
+.sunset-shade-2 { stop-color: var(--emoji-pink-96) }
+.sunset-shade-3 { stop-color: var(--emoji-pink-97) }
+.sunset-sky { fill: url(#sunset-light) }
+.sunset-shade-4 { stop-color: var(--emoji-orange-65) }
+.sunset-shade-5 { stop-color: var(--emoji-orange-161); stop-opacity: 0.831 }
+.sunset-shade-6 { stop-color: var(--emoji-orange-64); stop-opacity: 0.662 }
+.sunset-shade-7 { stop-color: var(--emoji-orange-132); stop-opacity: 0.473 }
+.sunset-shade-8 { stop-color: var(--emoji-orange-88); stop-opacity: 0.283 }
+.sunset-shade-9 { stop-color: var(--emoji-orange-25); stop-opacity: 0.142 }
+.sunset-shade-10 { stop-color: var(--emoji-orange-25); stop-opacity: 0 }
+.sunset-sky-shine-light { translate: 169px 395px; animation: sunset-sky-shine-light-move var(--time) linear, sunset-sky-shine-light-size var(--time) linear, sunset-sky-shine-light-turn var(--time) linear }
+.sunset-ground { fill: url(#sunset-light-2) }
+.sunset-sky-shine { fill: #ffffff }
+.sunset-sky-shine-fade-2 { animation: sunset-sky-shine-fade var(--time) linear }
+.sunset-shade-11 { stop-color: var(--emoji-yellow-12) }
+.sunset-shade-12 { stop-color: var(--emoji-yellow-29) }
+.sunset-shade-13 { stop-color: var(--emoji-yellow-16) }
+.sunset-shade-14 { stop-color: var(--emoji-orange-95) }
+.sunset-shade-15 { stop-color: var(--emoji-orange-108) }
+.sunset-shade-16 { stop-color: var(--emoji-orange-171) }
+.sunset-shade-17 { stop-color: var(--emoji-orange-160) }
+.sunset-shade-18 { stop-color: var(--emoji-orange-160) }
+.sunset-shade-19 { stop-color: var(--emoji-orange-160) }
+.sunset-shade-20 { stop-color: var(--emoji-red-12); stop-opacity: 0.868 }
+.sunset-shade-21 { stop-color: var(--emoji-red-12); stop-opacity: 0.833 }
+.sunset-shade-22 { stop-color: var(--emoji-red-130); stop-opacity: 0.736 }
+.sunset-shade-23 { stop-color: var(--emoji-red-131); stop-opacity: 0.667 }
+.sunset-shade-24 { stop-color: var(--emoji-red-131); stop-opacity: 0.473 }
+.sunset-shade-25 { stop-color: var(--emoji-pink-98); stop-opacity: 0.333 }
+.sunset-shade-26 { stop-color: var(--emoji-pink-97); stop-opacity: 0 }
+.sunset-shine { fill: url(#sunset-light-3) }
+.sunset-shine-2 { animation: sunset-shine-translate var(--time) linear, sunset-shine-scale var(--time) linear }
+.sunset-sun-outlines { translate: -98px 994px; animation: sunset-sun-outlines-rotate var(--time) linear }
+.sunset-sky-2 { fill: url(#sunset-light-4) }
+.sunset-sky-fade-2 { animation: sunset-sky-fade var(--time) linear }
+.sunset-shade-27 { stop-color: var(--emoji-orange-160); stop-opacity: 0 }
+.sunset-shade-28 { stop-color: var(--emoji-red-132); stop-opacity: 0.325 }
+.sunset-shade-29 { stop-color: var(--emoji-red-131); stop-opacity: 0.651 }
+.sunset-shade-30 { stop-color: var(--emoji-pink-98); stop-opacity: 0.825 }
+.sunset-sky-3 { fill: url(#sunset-light-5) }
+.sunset-sky-fade-4 { animation: sunset-sky-fade-3 var(--time) linear }
+.sunset-sun-outlines-2 { fill: var(--emoji-yellow-81) }
+.sunset-back-buildings-outlines { fill: var(--emoji-orange-26) }
+.sunset-lights-building-back-outlines { fill: var(--emoji-yellow-84) }
+.sunset-shade-31 { stop-color: var(--emoji-pink-99) }
+.sunset-shade-32 { stop-color: var(--emoji-pink-100) }
+.sunset-shade-33 { stop-color: var(--emoji-pink-101) }
+.sunset-buildings-outlines { fill: url(#sunset-light-6) }
+.sunset-back-lights-outlines { fill: var(--emoji-orange-172) }
+.sunset-back-lights-outlines-2 { fill: var(--emoji-yellow-142) }
+.sunset-back-lights-outlines-3 { fill: var(--emoji-yellow-119) }
+.sunset-lights-front-building-outlines { fill: var(--emoji-yellow-45) }
+.sunset-lights-front-building-outlines-2 { fill: var(--emoji-red-30) }
+.sunset-lights-front-building-outlines-3 { fill: var(--emoji-orange-172) }
+.sunset-lights-front-building-outlines-4 { fill: var(--emoji-orange-53) }
+.sunset-lights-front-building-outlines-5 { fill: var(--emoji-yellow-143) }
+.sunset-lights-front-building-outlines-6 { fill: var(--emoji-yellow-45) }
+.sunset-lights-front-building-outlines-7 { fill: var(--emoji-orange-172) }
+.sunset-lights-front-building-outlines-8 { fill: var(--emoji-orange-173) }
+.sunset-lights-front-building-outlines-9 { fill: var(--emoji-orange-174) }
+.sunset-lights-front-building-outlines-10 { fill: var(--emoji-orange-87) }
+.sunset-lights-front-building-outlines-11 { fill: var(--emoji-red-90) }
+.sunset-lights-building-front-left-outlines { fill: var(--emoji-red-90) }
+.sunset-lights-building-front-left-outlines-2 { fill: var(--emoji-red-90) }
+.sunset-lights-building-front-left-outlines-3 { fill: var(--emoji-orange-175) }
+.sunset-lights-building-front-left-outlines-4 { fill: var(--emoji-orange-16) }
+.sunset-lights-building-front-left-outlines-5 { fill: var(--emoji-orange-53) }
+.sunset-lights-building-front-left-outlines-6 { fill: var(--emoji-orange-172) }
+.sunset-lights-building-left-outlines { fill: var(--emoji-yellow-81) }
+.sunset-shade-34 { stop-color: var(--emoji-yellow-81) }
+.sunset-shade-35 { stop-color: var(--emoji-yellow-81); stop-opacity: 0.5 }
+.sunset-shade-36 { stop-color: var(--emoji-yellow-81); stop-opacity: 0 }
+.sunset-sun-shine { fill: url(#sunset-light-7) }
+.sunset-sun-shine-fade-2 { animation: sunset-sun-shine-fade var(--time) linear }
+@keyframes sunset-sky-shine-light-move {
+0%{translate:169px 395px}
+60%{translate:169px 395.1px}
+63.33%{translate:176.7px 412.9px}
+67.5%{translate:187.4px 437.8px}
+82.5%{translate:228.9px 534.3px}
+82.92%{translate:233.3px 544.5px}
+84.58%{translate:253.8px 592.2px}
+86.25%{translate:273.6px 638.3px}
+87.5%{translate:287.8px 671.3px}
+88.33%{translate:296.9px 692.5px}
+89.58%{translate:309.9px 722.7px}
+90.83%{translate:322px 750.9px}
+92.08%{translate:333.1px 776.7px}
+92.92%{translate:339.8px 792.4px}
+94.17%{translate:348.8px 813.2px}
+95%{translate:353.9px 825.1px}
+95.83%{translate:358.2px 835.1px}
+96.67%{translate:361.5px 843px}
+97.5%{translate:363.9px 848.4px}
+97.92%{translate:364.6px 850px}
+98.33%{translate:364.9px 850.9px}
+100%{translate:365px 851px}
+}
+@keyframes sunset-sky-shine-light-size {
+60%,0%{scale:1 1}
+67.08%{scale:0.971 0.971}
+82.5%{scale:0.9 0.9}
+87.92%{scale:0.797 0.797}
+90.42%{scale:0.757 0.757}
+92.5%{scale:0.728 0.728}
+94.58%{scale:0.705 0.705}
+96.25%{scale:0.693 0.693}
+97.92%{scale:0.686 0.686}
+100%{scale:0.685 0.685}
+}
+@keyframes sunset-sky-shine-light-turn {
+60%,0%{rotate:0deg}
+68.33%{rotate:-0.93deg}
+82.5%{rotate:-2.9deg}
+91.67%{rotate:-9.51deg}
+94.58%{rotate:-11.35deg}
+97.08%{rotate:-12.37deg}
+100%{rotate:-12.57deg}
+}
+@keyframes sunset-sky-shine-fade {
+19.17%,0%{opacity:0}
+60%,100%{opacity:1}
+}
+@keyframes sunset-shine-translate {
+60%,0%{translate:731.8px 400.7px}
+60.83%{translate:732.2px 400.3px}
+61.67%{translate:733.5px 399.1px}
+62.92%{translate:736.8px 396.2px}
+63.75%{translate:739.8px 393.6px}
+64.58%{translate:743.3px 390.4px}
+66.25%{translate:751.7px 382.8px}
+67.92%{translate:761.9px 373.8px}
+69.58%{translate:773.4px 363.5px}
+71.67%{translate:789.4px 349.2px}
+73.75%{translate:806.9px 333.5px}
+76.25%{translate:829.6px 313.2px}
+79.17%{translate:857.8px 288px}
+82.5%{translate:891.3px 258px}
+82.92%{translate:907.3px 243.6px}
+83.33%{translate:925.7px 227.2px}
+83.75%,100%{translate:940.4px 214px}
+}
+@keyframes sunset-shine-scale {
+0%{scale:1.82 1.82}
+0.83%{scale:1.825 1.808}
+2.08%{scale:1.834 1.784}
+5.83%{scale:1.867 1.696}
+12.08%{scale:1.886 1.646}
+17.5%{scale:1.902 1.605}
+22.5%{scale:1.916 1.569}
+27.08%{scale:1.927 1.539}
+31.67%{scale:1.937 1.512}
+35.83%{scale:1.945 1.491}
+39.58%{scale:1.951 1.475}
+42.92%{scale:1.956 1.464}
+46.67%{scale:1.959 1.455}
+50.42%{scale:1.96 1.452}
+50.83%{scale:1.958 1.447}
+51.25%{scale:1.956 1.438}
+51.67%{scale:1.952 1.425}
+52.08%{scale:1.947 1.409}
+52.5%{scale:1.941 1.39}
+52.92%{scale:1.934 1.368}
+53.33%{scale:1.926 1.343}
+54.17%{scale:1.91 1.29}
+55.83%{scale:1.874 1.176}
+56.67%{scale:1.857 1.121}
+57.08%{scale:1.85 1.096}
+57.5%{scale:1.843 1.073}
+57.92%{scale:1.836 1.052}
+58.33%{scale:1.831 1.034}
+58.75%{scale:1.826 1.02}
+59.17%{scale:1.823 1.009}
+59.58%{scale:1.821 1.002}
+60%{scale:1.82 1}
+62.08%{scale:1.819 1.001}
+64.58%{scale:1.814 1.005}
+67.08%{scale:1.807 1.012}
+70%{scale:1.796 1.023}
+72.92%{scale:1.782 1.036}
+75.83%{scale:1.766 1.051}
+79.17%{scale:1.745 1.071}
+82.5%{scale:1.723 1.093}
+82.92%{scale:1.711 1.104}
+84.58%{scale:1.652 1.16}
+88.33%{scale:1.507 1.298}
+89.58%{scale:1.46 1.343}
+90.42%{scale:1.432 1.369}
+91.25%{scale:1.41 1.39}
+91.67%{scale:1.403 1.398}
+92.08%,100%{scale:1.4 1.4}
+}
+@keyframes sunset-sun-outlines-rotate {
+0%{rotate:-99deg}
+0.42%{rotate:-97.84deg}
+0.83%{rotate:-96.49deg}
+2.08%{rotate:-91.89deg}
+3.33%{rotate:-86.9deg}
+5.83%{rotate:-76.6deg}
+60%{rotate:0.02deg}
+68.75%{rotate:7.7deg}
+73.33%{rotate:12.1deg}
+75.83%{rotate:14.76deg}
+77.92%{rotate:17.13deg}
+80.42%{rotate:20.19deg}
+82.5%{rotate:22.92deg}
+82.92%{rotate:25.11deg}
+83.33%{rotate:27.81deg}
+85.83%{rotate:44.92deg}
+87.92%{rotate:58.73deg}
+89.17%{rotate:66.68deg}
+90.42%{rotate:74.22deg}
+91.25%{rotate:78.93deg}
+91.67%{rotate:81.14deg}
+92.5%{rotate:85.19deg}
+92.92%{rotate:86.95deg}
+93.33%{rotate:88.47deg}
+93.75%{rotate:89.66deg}
+94.17%{rotate:90.39deg}
+94.58%{rotate:90.47deg}
+95%{rotate:89.59deg}
+95.42%{rotate:87.41deg}
+95.83%{rotate:83.99deg}
+96.25%{rotate:80.15deg}
+96.67%{rotate:76.74deg}
+97.08%{rotate:74.02deg}
+97.5%{rotate:71.92deg}
+97.92%{rotate:70.33deg}
+98.33%{rotate:69.14deg}
+98.75%{rotate:68.26deg}
+99.17%{rotate:67.65deg}
+99.58%{rotate:67.26deg}
+100%{rotate:67.05deg}
+}
+@keyframes sunset-sky-fade {
+0%,92.08%,100%{opacity:0}
+41.25%{opacity:0.002}
+60.83%{opacity:0.998}
+82.5%{opacity:0.657}
+91.67%{opacity:0.011}
+}
+@keyframes sunset-sky-fade-3 {
+32.08%,0%,100%{opacity:0}
+60.83%{opacity:0.996}
+82.5%{opacity:0.256}
+84.17%{opacity:0.01}
+}
+@keyframes sunset-sun-shine-fade {
+0%{opacity:0.58}
+60.42%{opacity:0.578}
+62.08%{opacity:0.552}
+63.75%{opacity:0.499}
+71.67%{opacity:0.112}
+73.33%{opacity:0.049}
+75%{opacity:0.01}
+100%{opacity:0}
+}
+</style>
+<defs><radialGradient id="sunset-light" gradientUnits="userSpaceOnUse" cx="-4" cy="276" r="702.1"><stop offset="0.249" class="sunset-shade"/><stop offset="0.523" class="sunset-shade-2"/><stop offset="0.797" class="sunset-shade-3"/></radialGradient><radialGradient id="sunset-light-2" gradientUnits="userSpaceOnUse" cx="169" cy="395" r="941"><stop offset="0.411" class="sunset-shade-4"/><stop offset="0.51" class="sunset-shade-5"/><stop offset="0.61" class="sunset-shade-6"/><stop offset="0.722" class="sunset-shade-7"/><stop offset="0.833" class="sunset-shade-8"/><stop offset="0.917" class="sunset-shade-9"/><stop offset="1" class="sunset-shade-10"/></radialGradient><mask id="sunset-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="sunset-sky-shine" d="M421 482l-842 0c-34 0-61-27-61-60l0-842c0-34 27-61 61-61l842 0c33 0 60 27 60 61l0 842c0 33-27 60-60 60Z"/></mask><radialGradient id="sunset-light-3" gradientUnits="userSpaceOnUse" cx="194" cy="-77" r="493"><stop offset="0.158" class="sunset-shade-11"/><stop offset="0.18" class="sunset-shade-12"/><stop offset="0.201" class="sunset-shade-13"/><stop offset="0.265" class="sunset-shade-14"/><stop offset="0.328" class="sunset-shade-15"/><stop offset="0.38" class="sunset-shade-16"/><stop offset="0.432" class="sunset-shade-17"/><stop offset="0.466" class="sunset-shade-18"/><stop offset="0.5" class="sunset-shade-19"/><stop offset="0.63" class="sunset-shade-20"/><stop offset="0.664" class="sunset-shade-21"/><stop offset="0.76" class="sunset-shade-22"/><stop offset="0.828" class="sunset-shade-23"/><stop offset="0.875" class="sunset-shade-24"/><stop offset="0.909" class="sunset-shade-25"/><stop offset="0.99" class="sunset-shade-26"/></radialGradient><radialGradient id="sunset-light-4" gradientUnits="userSpaceOnUse" cx="190.2" cy="395.7" r="897.5"><stop offset="0.411" class="sunset-shade-4"/><stop offset="0.51" class="sunset-shade-5"/><stop offset="0.61" class="sunset-shade-6"/><stop offset="0.722" class="sunset-shade-7"/><stop offset="0.833" class="sunset-shade-8"/><stop offset="0.917" class="sunset-shade-9"/><stop offset="1" class="sunset-shade-10"/></radialGradient><radialGradient id="sunset-light-5" gradientUnits="userSpaceOnUse" cx="-306.8" cy="390.7" r="1124.6"><stop offset="0.817" class="sunset-shade-27"/><stop offset="0.877" class="sunset-shade-28"/><stop offset="0.936" class="sunset-shade-29"/><stop offset="0.968" class="sunset-shade-30"/><stop offset="1" class="sunset-shade-3"/></radialGradient><radialGradient id="sunset-light-6" gradientUnits="userSpaceOnUse" cx="439.3" cy="186.7" r="834.5"><stop offset="0.511" class="sunset-shade-31"/><stop offset="0.722" class="sunset-shade-32"/><stop offset="0.934" class="sunset-shade-33"/></radialGradient><radialGradient id="sunset-light-7" gradientUnits="userSpaceOnUse" cx="-3.8" cy="8.3" r="254.5"><stop offset="0.198" class="sunset-shade-34"/><stop offset="0.483" class="sunset-shade-35"/><stop offset="0.767" class="sunset-shade-36"/></radialGradient><mask id="sunset-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 511.8 512.7)"><path class="sunset-sky-shine" d="M421 481l-842 0c-33 0-60-27-60-60l0-842c0-33 27-60 60-60l842 0c33 0 60 27 60 60l0 842c0 33-27 60-60 60Z"/></g></mask></defs>
+<g mask="url(#sunset-window-2)"><g transform="matrix(1 0 0 1 511.8 512.7)"><path class="sunset-sky" d="M459 533l-918 0c-36 0-65-30-65-67l0-932c0-37 29-67 65-67l918 0c36 0 65 30 65 67l0 932c0 37-29 67-65 67Z"/></g><g transform="matrix(1 0 0 1 512 512)"><g class="sunset-sky-shine-fade-2"><g mask="url(#sunset-window)"><g class="sunset-sky-shine-light"><g transform="translate(-169 -395)"><rect x="-8192" y="-8192" width="16384" height="16384" class="sunset-ground"/></g></g></g></g></g><g class="sunset-sun-outlines"><g transform="translate(98 -994)"><g class="sunset-shine-2"><g transform="translate(-193.4 112)"><path class="sunset-shine" d="M623 1147l-1214-18c-33 0-60-27-60-60l56-2167c0-33 27-60 60-60l1191-4c33 0 60 27 60 60l-33 2189c0 33-27 60-60 60Z"/></g></g></g></g><g transform="matrix(1 0 0 1 511.8 512.7)"><g class="sunset-sky-fade-2"><path class="sunset-sky-2" d="M530 571l-1046-4c-33 0-60-27-60-60l0-1014c0-33 27-60 60-60l1046 4c34 0 60 27 60 60l0 1014c1 33-26 60-60 60Z"/></g></g><g transform="matrix(1 0 0 1 511.8 512.7)"><g class="sunset-sky-fade-4"><path class="sunset-sky-3" d="M484 553l-968 0c-38 0-69-31-69-69l0-968c0-38 31-69 69-69l968 0c38 0 69 31 69 69l0 968c0 38-31 69-69 69Z"/></g></g><g class="sunset-sun-outlines"><g transform="translate(98 -994)"><path class="sunset-sun-outlines-2" d="M735 287c59 0 106 48 106 106s-47 106-106 106-106-47-106-106 47-106 106-106Z"/></g></g><path class="sunset-back-buildings-outlines" d="M970 499l-152 0 0 175-336 0 0-523-253 0 0 523-36 0 0-281-94 0 0 341 76 0 0 204 777 0 0-89 18 0 0-350Z"/><path class="sunset-lights-building-back-outlines" d="M427 201l0 61 20 0 0-61-20 0ZM362 393l-19 0 0 61 19 0 0-61ZM300 393l19 0 0 61-19 0 0-61ZM259 393l19 0 0 61-19 0 0-61ZM362 297l-19 0 0 61 19 0 0-61ZM300 297l19 0 0 61-19 0 0-61ZM259 297l19 0 0 61-19 0 0-61ZM404 297l-21 0 0 61 20 0 1-61ZM362 201l-19 0 0 61 19 0 0-61ZM300 201l19 0 0 61-19 0 0-61ZM259 201l19 0 0 61-19 0 0-61ZM404 201l-21 0 0 61 20 0 1-61Z"/><path class="sunset-buildings-outlines" d="M920 395c-3 6 0 342 0 342l-127 0 0-192-41 0 0-62-36 0 0-52-65 0 0 55-42 0 0 57-43 0 0 280-40 0 0-312 19 0 0-59-19 0 0-124-21 0-29-89-57 0-29 89-22 0 0 124-20 0 0 59 20 0 0 312-57 0 0-280-173 0 0-315c0 0-147-2-148-1l0 706c0 33-27 101 7 101l1028 8c33 0 26-76 26-109l8-537-139-1Z"/><path class="sunset-back-lights-outlines" d="M844 650l23 0 0 31-23 0 0-31Z"/><path class="sunset-back-lights-outlines" d="M890 650l23 0 0 31-23 0 0-31Z"/><path class="sunset-back-lights-outlines-2" d="M844 591l23 0 0 31-23 0 0-31Z"/><path class="sunset-back-lights-outlines-2" d="M890 591l23 0 0 31-23 0 0-31Z"/><path class="sunset-back-lights-outlines-3" d="M844 535l23 0 0 31-23 0 0-31Z"/><path class="sunset-back-lights-outlines-3" d="M890 535l23 0 0 31-23 0 0-31Z"/><path class="sunset-lights-front-building-outlines" d="M398 516l19 0 0 38-19 0 0-38Z"/><path class="sunset-lights-front-building-outlines" d="M441 516l19 0 0 38-19 0 0-38Z"/><path class="sunset-lights-front-building-outlines" d="M483 516l18 0 0 38-18 0 0-38Z"/><path class="sunset-lights-front-building-outlines-2" d="M398 782l19 0 0 38-19 0 0-38Z"/><path class="sunset-lights-front-building-outlines-2" d="M441 782l19 0 0 38-19 0 0-38Z"/><path class="sunset-lights-front-building-outlines-2" d="M483 782l18 0 0 38-18 0 0-38Z"/><path class="sunset-lights-front-building-outlines-3" d="M398 588l19 0 0 38-19 0 0-38Z"/><path class="sunset-lights-front-building-outlines-3" d="M441 588l19 0 0 38-19 0 0-38Z"/><path class="sunset-lights-front-building-outlines-3" d="M483 588l18 0 0 38-18 0 0-38Z"/><path class="sunset-lights-front-building-outlines-4" d="M398 660l19 0 0 38-19 0 0-38Z"/><path class="sunset-lights-front-building-outlines-4" d="M441 660l19 0 0 38-19 0 0-38Z"/><path class="sunset-lights-front-building-outlines-4" d="M483 660l18 0 0 38-18 0 0-38Z"/><path class="sunset-lights-front-building-outlines-5" d="M432 432l37 0 0-56c0 0 2-20-18-21-19 0-20 21-20 21s2 56 1 56Z"/><path class="sunset-lights-front-building-outlines-6" d="M639 513l18 0 0 78-18 0 0-78Z"/><path class="sunset-lights-front-building-outlines-6" d="M707 513l18 0 0 78-18 0 0-78Z"/><path class="sunset-lights-front-building-outlines-6" d="M673 513l18 0 0 78-18 0 0-78Z"/><path class="sunset-lights-front-building-outlines-7" d="M611 621l18 0 0 24-18 0 0-24Z"/><path class="sunset-lights-front-building-outlines-7" d="M674 621l18 0 0 24-18 0 0-24Z"/><path class="sunset-lights-front-building-outlines-7" d="M736 621l18 0 0 24-18 0 0-24Z"/><path class="sunset-lights-front-building-outlines-8" d="M611 701l18 0 0 24-18 0 0-24Z"/><path class="sunset-lights-front-building-outlines-8" d="M674 701l18 0 0 24-18 0 0-24Z"/><path class="sunset-lights-front-building-outlines-8" d="M736 701l18 0 0 24-18 0 0-24Z"/><path class="sunset-lights-front-building-outlines-9" d="M611 776l18 0 0 25-18 0 0-25Z"/><path class="sunset-lights-front-building-outlines-9" d="M674 776l18 0 0 25-18 0 0-25Z"/><path class="sunset-lights-front-building-outlines-9" d="M736 776l18 0 0 25-18 0 0-25Z"/><path class="sunset-lights-front-building-outlines-10" d="M611 856l18 0 0 25-18 0 0-25Z"/><path class="sunset-lights-front-building-outlines-10" d="M674 856l18 0 0 25-18 0 0-25Z"/><path class="sunset-lights-front-building-outlines-10" d="M736 856l18 0 0 25-18 0 0-25Z"/><path class="sunset-lights-front-building-outlines-11" d="M611 932l18 0 0 25-18 0 0-25Z"/><path class="sunset-lights-front-building-outlines-11" d="M674 932l18 0 0 25-18 0 0-25Z"/><path class="sunset-lights-front-building-outlines-11" d="M736 932l18 0 0 25-18 0 0-25Z"/><path class="sunset-lights-building-front-left-outlines" d="M46 930l239 0 0 18-239 0 0-18Z"/><path class="sunset-lights-building-front-left-outlines-2" d="M46 863l239 0 0 19-239 0 0-19Z"/><path class="sunset-lights-building-front-left-outlines-3" d="M46 794l239 0 0 18-239 0 0-18Z"/><path class="sunset-lights-building-front-left-outlines-4" d="M46 727l239 0 0 19-239 0 0-19Z"/><path class="sunset-lights-building-front-left-outlines-5" d="M46 650l239 0 0 18-239 0 0-18Z"/><path class="sunset-lights-building-front-left-outlines-6" d="M46 583l239 0 0 19-239 0 0-19Z"/><path class="sunset-lights-building-left-outlines" d="M94 269l14 0 0 29-14 0 0-29ZM46 269l14 0 0 29-14 0 0-29ZM94 328l14 0 0 30-14 0 0-30ZM46 328l14 0 0 30-14 0 0-30ZM94 388l14 0 0 29-14 0 0-29ZM46 388l14 0 0 29-14 0 0-29ZM94 447l14 0 0 30-14 0 0-30ZM46 447l14 0 0 30-14 0 0-30ZM94 507l14 0 0 29-14 0 0-29ZM46 507l14 0 0 29-14 0 0-29Z"/><path class="sunset-lights-building-left-outlines" d="M542 823l-16 0 0-320 19 0 0-43-19 0 0-124-19 0-31-96 0-89 16 0 0 87 2 6 24 76 24 0 0 124 19 0 0 75-19 0 0 304ZM566 535l43 0 0 16-43 0 0-16ZM609 478l41 0 0 16-41 0 0-16ZM752 537l41 0 0 16-41 0 0-16ZM793 745l0-16 119 0 0-342 81 0 0 16-65 0 0 342-135 0ZM818 507l0-16 95 0 0 16-95 0ZM129 228l16 0 1 315-16 0-1-315ZM185 393l16 0 0 150-16 0 0-150Z"/><g transform="matrix(1 0 0 1 512 512)"><path class="sunset-lights-building-left-outlines" d="M139-97l65 0 0 16-65 0 0-16Z"/></g><g class="sunset-sun-outlines"><g transform="translate(98 -994)"><g transform="matrix(0.87 0 0 1 738.3 400.7)"><g class="sunset-sun-shine-fade-2"><path class="sunset-sun-shine" d="M0-241c125 0 227 108 227 241s-102 241-227 241-227-108-227-241 102-241 227-241Z"/></g></g></g></g></g>
+</svg>

@@ -1,14 +1,15 @@
 import type { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
-import { setDb } from '@/entrypoints/api/database'
+import { openDatabase } from '@/backend/entrypoints/api/http/OpenDatabase'
 import { emptyDatabase } from './database'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export type AddRow = (table: string, row: Record<string, unknown>) => Promise<unknown>
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Rows as an earlier version of the app left them. Our services would refuse some of them and complete others.
-export function addTo(pg: PGlite): AddRow {
+function addTo(pg: PGlite): AddRow {
   return (table, row) => {
     const columns = Object.keys(row)
     const values = Object.values(row).map((value) =>
@@ -21,10 +22,9 @@ export function addTo(pg: PGlite): AddRow {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The phone of the test has them and nothing else.
-export async function phoneWith(fill: (add: AddRow) => Promise<void>): Promise<PGlite> {
+export async function phoneWith(fill: (add: AddRow) => Promise<unknown>): Promise<PGlite> {
   const pg = await emptyDatabase()
   await fill(addTo(pg))
-  setDb({ db: drizzle(pg), close: () => pg.close() })
+  openDatabase.set({ db: drizzle(pg), close: () => pg.close() })
   return pg
 }

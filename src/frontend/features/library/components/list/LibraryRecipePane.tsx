@@ -1,0 +1,19 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
+import type { ReactElement } from 'react'
+import { LibraryRecipeView } from '@/frontend/features/library/components/recipe/LibraryRecipeView'
+import { isRecipe } from '@/shared/calculations/foods/recipeSums'
+import { foodQueries } from '@/frontend/queries/foodQueries'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface LibraryRecipePaneProps {
+  id: string
+  onGone: () => void
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function LibraryRecipePane({ id, onGone }: LibraryRecipePaneProps): ReactElement | null {
+  const food = useSuspenseQuery(foodQueries.own()).data.items.find((item) => item.id === id)
+  return food && isRecipe(food) ? <LibraryRecipeView key={food.updatedAt} isPane food={food} onGone={onGone} /> : null
+}

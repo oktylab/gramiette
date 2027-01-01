@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji egg">
+<style>
+.egg { --loop: 2.8s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.egg-shine { fill: var(--emoji-yellow-9); animation: egg-shine-shape var(--time) cubic-bezier(.55,0,.83,.43) }
+.egg-part-4 { fill: var(--emoji-orange-26) }
+.egg-spot { animation: egg-spot-move var(--time) cubic-bezier(.55,0,.83,.43) }
+.egg-spot-2 { animation: egg-spot-move-2 var(--time) cubic-bezier(.55,0,.83,.43) }
+.egg-part-1 { fill: var(--emoji-orange-10) }
+.egg-crack { fill: var(--emoji-brown-86) }
+.egg-crack-2 { opacity: 0; animation: egg-crack-fade var(--time) steps(1, end) }
+.egg-egg { transform-origin: 64px 78px; animation: egg-egg-turn var(--time) linear }
+.egg-egg-2 { animation: egg-egg-move var(--time) linear }
+.egg-whole { animation: egg-whole-fade var(--time) steps(1, end) }
+.egg-lid-edge { fill: var(--emoji-orange-181) }
+.egg-lid-spin { transform-origin: 64px 40px; animation: egg-lid-spin-turn var(--time) linear }
+.egg-lid { animation: egg-lid-move var(--time) linear }
+.egg-lid-2 { opacity: 0; animation: egg-lid-fade var(--time) steps(1, end) }
+.egg-yolk { fill: var(--emoji-yellow-11); animation: egg-yolk-shape var(--time) linear }
+.egg-gleam { fill: var(--emoji-yellow-155); animation: egg-gleam-shape var(--time) linear }
+.egg-white { fill: var(--emoji-grey-32); animation: egg-white-shape var(--time) linear }
+.egg-deep { fill: var(--emoji-orange-9) }
+.egg-back { opacity: 0; animation: egg-back-fade var(--time) steps(1, end) }
+.egg-pool { fill: var(--emoji-grey-32) }
+.egg-pool-2 { opacity: 0; animation: egg-pool-fade var(--time) steps(1, end) }
+.egg-inside { opacity: 0; animation: egg-inside-fade var(--time) steps(1, end) }
+.egg-edge { fill: var(--emoji-orange-40) }
+.egg-out { opacity: 0; animation: egg-out-fade var(--time) steps(1, end) }
+.egg-part-2 { fill: var(--emoji-yellow-9) }
+.egg-rocks { transform-origin: 64px 78px; animation: egg-rocks-turn var(--time) linear }
+.egg-fresh { animation: egg-fresh-move var(--time) linear }
+.egg-fresh-2 { opacity: 0; animation: egg-fresh-fade var(--time) steps(1, end) }
+.egg-outer { animation: egg-outer-fade var(--time) steps(1, end) }
+.egg-inner { opacity: 0; animation: egg-inner-fade var(--time) steps(1, end) }
+.egg-shard-spin { transform-origin: 66px 98px; animation: egg-shard-spin-turn var(--time) linear }
+.egg-shard { animation: egg-shard-move var(--time) linear }
+.egg-shard-spin-2 { transform-origin: 36px 92px; animation: egg-shard-spin-turn-2 var(--time) linear }
+.egg-shard-2 { animation: egg-shard-move-2 var(--time) linear }
+.egg-shard-spin-3 { transform-origin: 94px 94px; animation: egg-shard-spin-turn-3 var(--time) linear }
+.egg-shard-3 { animation: egg-shard-move-3 var(--time) linear }
+.egg-shards { opacity: 0; animation: egg-shards-fade var(--time) steps(1, end) }
+@keyframes egg-shine-shape {
+20.24%,0%,100%{d:path("M39.3 29c-3.8 6.1-7.7 13.7-8.5 20.1-1.5 11.7 7.1 13.1 10.2 7.2 3-5.8 6-11.7 10.9-19.5 6.8-10.8 17.9-18 12.4-22.7-5.4-4.7-17.1 2.2-25 14.9Z")}
+33.33%,27.38%{d:path("M33 101c5 8 15 15 23 16 8 1 10-7 3-9-9-2.5-14-8-17-14-3.5-7-2-18-9-19-8.5-1-7 15 0 26Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+69.05%,40.48%{d:path("M27 90c1 5 3 10 6 12.5 4 3 8-1.5 5-5.5-2-3-4-6-5-11-1-5 1-10-3.5-10-4.5 0-3.5 8-2.5 14Z");animation-timing-function:steps(1, end)}
+}
+@keyframes egg-spot-move {
+20.24%,0%,100%{translate:0px 0px}
+69.05%,27.38%{translate:13px -16px;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-spot-move-2 {
+20.24%,0%,100%{translate:0px 0px}
+69.05%,27.38%{translate:2px -7px;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-crack-fade {
+0%,33.33%,100%{opacity:0}
+27.38%{opacity:1}
+}
+@keyframes egg-egg-turn {
+4.76%,0%,69.05%,100%{rotate:0deg}
+10.71%{rotate:-5deg}
+17.26%{rotate:9deg}
+20.24%{rotate:11deg}
+22.62%{rotate:19deg}
+25%,53.57%{rotate:40deg}
+26.19%{rotate:60deg}
+27.38%{rotate:91deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+29.76%{rotate:84deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+33.33%{rotate:92deg}
+35.71%{rotate:62deg}
+38.1%{rotate:20deg}
+40.48%{rotate:-14deg}
+42.86%{rotate:-26deg}
+45.24%{rotate:-27deg}
+47.62%{rotate:-10deg}
+50%{rotate:22deg}
+51.19%{rotate:34deg}
+55.95%{rotate:33deg}
+59.52%{rotate:-8deg}
+61.9%{rotate:-12deg}
+65.48%{rotate:4deg}
+}
+@keyframes egg-egg-move {
+4.76%,0%,69.05%,100%{translate:0px 0px}
+10.71%{translate:-1px 0px}
+17.26%{translate:1px -0.18px}
+20.24%{translate:1px -0.25px}
+22.62%{translate:0px -0.5px}
+25%{translate:-4px -0.65px}
+26.19%{translate:-9px 0.3px}
+27.38%{translate:-14px 0.63px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+29.76%{translate:-14px -3.01px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+33.33%{translate:-14px 0.47px}
+35.71%{translate:-14px 0.44px}
+38.1%{translate:-12px -0.5px}
+40.48%{translate:-11px -0.03px}
+42.86%{translate:-11px -0.11px}
+45.24%{translate:-11px -0.1px}
+47.62%{translate:-12px -0.01px}
+50%{translate:-13px -0.59px}
+51.19%{translate:-13px -0.75px}
+53.57%{translate:-13px -0.65px}
+55.95%{translate:-10px -0.76px}
+59.52%{translate:-4px 0.02px}
+61.9%{translate:-2px -0.05px}
+65.48%{translate:0px -0.05px}
+}
+@keyframes egg-whole-fade {
+0%,100%{opacity:1}
+33.33%{opacity:0}
+}
+@keyframes egg-lid-spin-turn {
+33.33%,0%,100%{rotate:0deg}
+35.71%{rotate:25deg}
+38.1%{rotate:55deg}
+40.48%{rotate:90deg;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-lid-move {
+0%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+33.33%{translate:-14px 0.47px}
+35.71%{translate:6px -8.53px}
+38.1%{translate:30px -7.53px}
+40.48%{translate:58px 4.47px;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-lid-fade {
+0%,40.48%,100%{opacity:0}
+33.33%{opacity:1}
+}
+@keyframes egg-yolk-shape {
+0%,100%{d:path("M39 61c0-15 12-26 27-26s27 11 27 26-12 26-27 26-27-11-27-26Z");animation-timing-function:steps(1, end)}
+33.33%{d:path("M47 82c0-14.4 11.1-25 25-25s25 10.6 25 25-11.1 25-25 25-25-10.6-25-25Z")}
+35.71%{d:path("M53 72c0-15.6 11.1-27 25-27s25 11.4 25 27-11.1 27-25 27-25-11.4-25-27Z")}
+38.1%{d:path("M41 62c0-15.6 12-27 27-27s27 11.4 27 27-12 27-27 27-27-11.4-27-27Z")}
+40.48%{d:path("M20 59c0-15 12.4-26 28-26s28 11 28 26-12.4 26-28 26-28-11-28-26Z")}
+42.86%{d:path("M13 61c0-15 12-26 27-26s27 11 27 26-12 26-27 26-27-11-27-26Z")}
+45.24%{d:path("M12 62c0-15 12-26 27-26s27 11 27 26-12 26-27 26-27-11-27-26Z")}
+47.62%{d:path("M19 60c0-14.4 12.9-25 29-25s29 10.6 29 25-12.9 25-29 25-29-10.6-29-25Z")}
+50%{d:path("M39 60c0-15 12.9-26 29-26s29 11 29 26-12.9 26-29 26-29-11-29-26Z")}
+51.19%{d:path("M51 63c0-15 12.9-26 29-26s29 11 29 26-12.9 26-29 26-29-11-29-26Z")}
+53.57%{d:path("M72 75c0-16.2 11.1-28 25-28s25 11.8 25 28-11.1 28-25 28-25-11.8-25-28Z")}
+55.95%{d:path("M86 98c0-17.3 10.2-30 23-30s23 12.7 23 30-10.2 30-23 30-23-12.7-23-30Z")}
+58.33%{d:path("M92 128c0-17.3 10.2-30 23-30s23 12.7 23 30-10.2 30-23 30-23-12.7-23-30Z")}
+60.71%{d:path("M96 168c0-17.3 10.2-30 23-30s23 12.7 23 30-10.2 30-23 30-23-12.7-23-30Z");animation-timing-function:steps(1, end)}
+}
+@keyframes egg-gleam-shape {
+0%,100%{d:path("M50 48c4-6 11-9 15-7 3 2-1 5-5 7-5 3-6 9-10 9s-3-5 0-9Z");animation-timing-function:steps(1, end)}
+33.33%{d:path("M57.2 69.5c3.7-5.8 10.2-8.7 13.9-6.7 2.8 1.9-1 4.8-4.7 6.7-4.6 2.9-5.5 8.7-9.2 8.7s-2.8-4.9 0-8.7Z")}
+35.71%{d:path("M63.2 58.5c3.7-6.2 10.2-9.3 13.9-7.3 2.8 2.1-1 5.2-4.7 7.3-4.6 3.1-5.5 9.3-9.2 9.3s-2.8-5.1 0-9.3Z")}
+38.1%{d:path("M52 48.5c4-6.2 11-9.3 15-7.3 3 2.1-1 5.2-5 7.3-5 3.1-6 9.3-10 9.3s-3-5.1 0-9.3Z")}
+40.48%{d:path("M31.4 46c4.2-6 11.4-9 15.6-7 3.1 2-1.1 5-5.2 7-5.2 3-6.2 9-10.4 9s-3.1-5 0-9Z")}
+42.86%{d:path("M24 48c4-6 11-9 15-7 3 2-1 5-5 7-5 3-6 9-10 9s-3-5 0-9Z")}
+45.24%{d:path("M23 49c4-6 11-9 15-7 3 2-1 5-5 7-5 3-6 9-10 9s-3-5 0-9Z")}
+47.62%{d:path("M30.8 47.5c4.3-5.8 11.8-8.7 16.1-6.7 3.2 1.9-1 4.8-5.3 6.7-5.4 2.9-6.5 8.7-10.8 8.7s-3.2-4.9 0-8.7Z")}
+50%{d:path("M50.8 47c4.3-6 11.8-9 16.1-7 3.2 2-1 5-5.3 7-5.4 3-6.5 9-10.8 9s-3.2-5 0-9Z")}
+51.19%{d:path("M62.8 50c4.3-6 11.8-9 16.1-7 3.2 2-1 5-5.3 7-5.4 3-6.5 9-10.8 9s-3.2-5 0-9Z")}
+53.57%{d:path("M82.2 61c3.7-6.5 10.2-9.7 13.9-7.5 2.8 2.1-1 5.3-4.7 7.5-4.6 3.2-5.5 9.7-9.2 9.7s-2.8-5.4 0-9.7Z")}
+55.95%{d:path("M95.4 83c3.4-6.9 9.3-10.4 12.7-8.1 2.6 2.3-.8 5.8-4.2 8.1-4.3 3.5-5.1 10.4-8.5 10.4s-2.6-5.8 0-10.4Z")}
+58.33%{d:path("M101.4 113c3.4-6.9 9.3-10.4 12.7-8.1 2.6 2.3-.8 5.8-4.2 8.1-4.3 3.5-5.1 10.4-8.5 10.4s-2.6-5.8 0-10.4Z")}
+60.71%{d:path("M105.4 153c3.4-6.9 9.3-10.4 12.7-8.1 2.6 2.3-.8 5.8-4.2 8.1-4.3 3.5-5.1 10.4-8.5 10.4s-2.6-5.8 0-10.4Z");animation-timing-function:steps(1, end)}
+}
+@keyframes egg-white-shape {
+51.19%,0%,100%{d:path("M62 60c10-10 16-14 28-10 14 4 24 18 24 30 0 12-6 18-13 17-5-1-6-4-9-6-10-5-22-11-30-31Z")}
+53.57%{d:path("M72 64c6-12 16-22 30-20 18 3 28 20 27 40-1 16-9 28-19 27-9-1-13-10-18-19-6-6-16-14-20-28Z")}
+55.95%{d:path("M85 78c3-6 7-12 21-12 20 1 31 18 31 36 0 20-9 34-23 34-14-1-22-14-22-28-1-10-8-20-7-30Z")}
+58.33%{d:path("M97 92c1-8 10-7 15 3 18 3 30 19 30 37 0 20-10 32-26 32-16 0-26-14-25-32 1-16 5-32 6-40Z")}
+60.71%{d:path("M106 126c1-7 8-4 10 9 18 3 30 19 30 37 0 20-10 32-26 32-16 0-26-14-25-32 1-16 10-38 11-46Z");animation-timing-function:steps(1, end)}
+}
+@keyframes egg-back-fade {
+0%,69.05%,100%{opacity:0}
+33.33%{opacity:1}
+}
+@keyframes egg-pool-fade {
+0%,52.38%,100%{opacity:0}
+33.33%{opacity:1}
+}
+@keyframes egg-inside-fade {
+0%,51.19%,100%{opacity:0}
+33.33%{opacity:1}
+}
+@keyframes egg-out-fade {
+0%,60.71%,100%{opacity:0}
+51.19%{opacity:1}
+}
+@keyframes egg-rocks-turn {
+0%,89.29%,100%{rotate:0deg;animation-timing-function:steps(1, end)}
+63.1%{rotate:-7deg}
+64.29%{rotate:-6deg}
+65.48%{rotate:-5deg}
+66.67%{rotate:-4deg}
+67.86%{rotate:-2deg}
+69.05%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+72.02%{rotate:6deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+77.38%{rotate:-4deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+83.33%{rotate:2deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes egg-fresh-move {
+0%,69.05%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+63.1%{translate:0px -132px}
+64.29%{translate:0px -118px}
+65.48%{translate:0px -98px}
+66.67%{translate:0px -71px}
+67.86%{translate:0px -38px}
+}
+@keyframes egg-fresh-fade {
+0%,100%{opacity:0}
+63.1%{opacity:1}
+}
+@keyframes egg-outer-fade {
+0%,100%{opacity:1}
+71.43%{opacity:0}
+}
+@keyframes egg-inner-fade {
+0%,100%{opacity:0}
+71.43%{opacity:1}
+}
+@keyframes egg-shard-spin-turn {
+69.05%,0%,100%{rotate:0deg}
+71.43%{rotate:5deg}
+74.4%{rotate:12deg}
+79.76%,77.38%{rotate:18deg;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-shard-move {
+69.05%,0%,100%{translate:0px 0px}
+71.43%{translate:-1px 8px}
+74.4%{translate:-3px 34px}
+77.38%{translate:-5px 72px}
+79.76%{translate:-5px 74px;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-shard-spin-turn-2 {
+69.05%,0%,100%{rotate:0deg}
+71.43%{rotate:-14deg}
+74.4%{rotate:-34deg}
+77.38%{rotate:-58deg}
+79.76%{rotate:-80deg;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-shard-move-2 {
+69.05%,0%,100%{translate:0px 0px}
+71.43%{translate:-13px -4px}
+74.4%{translate:-35px 8px}
+77.38%{translate:-60px 42px}
+79.76%{translate:-84px 96px;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-shard-spin-turn-3 {
+69.05%,0%,100%{rotate:0deg}
+71.43%{rotate:20deg}
+74.4%{rotate:50deg}
+77.38%{rotate:84deg}
+79.76%{rotate:118deg;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-shard-move-3 {
+69.05%,0%,100%{translate:0px 0px}
+71.43%{translate:14px -8px}
+74.4%{translate:40px -4px}
+77.38%{translate:68px 22px}
+79.76%{translate:92px 66px;animation-timing-function:steps(1, end)}
+}
+@keyframes egg-shards-fade {
+0%,79.76%,100%{opacity:0}
+69.05%{opacity:1}
+}
+</style>
+<g class="egg-whole"><g class="egg-egg-2"><g class="egg-egg"><path class="egg-part-1" d="M63.43 4.51c31.68-.07 51.67 51.46 43.78 84.12-6.98 28.92-27.03 34.91-43.08 34.91s-35.54-7.78-43.08-33.79c-8.72-30.12 12.82-85.17 42.38-85.24Z"/><path class="egg-part-4" d="M91.4 41.52c1.12 0 2.02.92 2.02 2.06s-.9 2.06-2.02 2.06-2.02-.92-2.02-2.06.9-2.06 2.02-2.06Z"/><path class="egg-part-4" d="M96.41 60.17c1.51-.78 3.28-.34 3.97.98s.02 3.03-1.48 3.81-3.29.34-3.97-.98-.02-3.03 1.48-3.81Z"/><path class="egg-part-4" d="M89.64 93.23c.46-1.12 1.73-1.66 2.85-1.2s1.64 1.74 1.18 2.86-1.73 1.65-2.85 1.19-1.64-1.73-1.18-2.85Z"/><path class="egg-part-4" d="M67.28 87.01c1.51-.78 3.28-.34 3.97.99s.02 3.03-1.48 3.81-3.29.34-3.97-.99-.02-3.03 1.48-3.81Z"/><path class="egg-part-4" d="M62.68 102.64c1.11-1.39 2.96-1.77 4.13-.84s1.21 2.81.09 4.21-2.96 1.77-4.12.84-1.21-2.81-.1-4.21Z"/><g class="egg-spot"><path class="egg-part-4" d="M31.02 102.1c.43-1.04 1.62-1.54 2.66-1.11s1.54 1.62 1.11 2.66-1.62 1.54-2.66 1.11-1.54-1.62-1.11-2.66Z"/></g><g class="egg-spot-2"><path class="egg-part-4" d="M49.8 104.72c1.32-1.48 3.54-1.65 4.97-.38s1.52 3.5.21 4.97-3.54 1.65-4.97.38-1.52-3.5-.21-4.97Z"/></g><g class="egg-crack-2"><path class="egg-crack" d="M20.41 59l10.59 12.5 11-9 14 14.5 10-11 15 12.5 10-12 10 7 7.43-10.5 0 2-7.43 11.5-10-7-10 12.5-15-12-10 11-14-15.5-11 9Z"/></g><path class="egg-shine" d="M39.3 29c-3.8 6.1-7.7 13.7-8.5 20.1-1.5 11.7 7.1 13.1 10.2 7.2 3-5.8 6-11.7 10.9-19.5 6.8-10.8 17.9-18 12.4-22.7-5.4-4.7-17.1 2.2-25 14.9Z"/></g></g></g><g class="egg-back"><g class="egg-egg-2"><g class="egg-egg"><path class="egg-lid-edge" d="M20.4 60l9.6-9 9 5 12-11 12 8 14-9 11 9 10-5 10.4 16-7.4 13-10-7-10 12-15-12-10 11-14-15-11 9Z"/><path class="egg-deep" d="M22 63c12-6 26-1 40-1 16 0 30-5 45 4l-6 9-10-7-10 12-15-12-10 11-14-15-11 9Z"/></g></g></g><g class="egg-pool-2"><g class="egg-egg-2"><g class="egg-egg"><path class="egg-pool" d="M27 62c4-9 18-13 37-13 20 0 34 5 38 15 2 16-12 28-37 28s-41-12-38-30Z"/></g></g></g><g class="egg-inside"><path class="egg-yolk" d="M39 61c0-15 12-26 27-26s27 11 27 26-12 26-27 26-27-11-27-26Z"/><path class="egg-gleam" d="M50 48c4-6 11-9 15-7 3 2-1 5-5 7-5 3-6 9-10 9s-3-5 0-9Z"/></g><g class="egg-fresh-2"><g class="egg-fresh"><g class="egg-rocks"><path class="egg-part-1" d="M63.43 4.51c31.68-.07 51.67 51.46 43.78 84.12-6.98 28.92-27.03 34.91-43.08 34.91s-35.54-7.78-43.08-33.79c-8.72-30.12 12.82-85.17 42.38-85.24Z"/><path class="egg-part-2" d="M39.26 29.03c-3.8 6.07-7.63 13.71-8.45 20.08-1.5 11.73 7.13 13.05 10.14 7.23s6.09-11.71 10.98-19.52c6.76-10.79 17.83-18.02 12.39-22.71s-17.08 2.16-25.06 14.92Z"/><path class="egg-part-4" d="M91.4 41.52c1.12 0 2.02.92 2.02 2.06s-.9 2.06-2.02 2.06-2.02-.92-2.02-2.06.9-2.06 2.02-2.06Z"/><path class="egg-part-4" d="M89.64 93.23c.46-1.12 1.73-1.66 2.85-1.2s1.64 1.74 1.18 2.86-1.73 1.65-2.85 1.19-1.64-1.73-1.18-2.85Z"/><path class="egg-part-4" d="M31.02 102.1c.43-1.04 1.62-1.54 2.66-1.11s1.54 1.62 1.11 2.66-1.62 1.54-2.66 1.11-1.54-1.62-1.11-2.66Z"/><path class="egg-part-4" d="M96.41 60.17c1.51-.78 3.28-.34 3.97.98s.02 3.03-1.48 3.81-3.29.34-3.97-.98-.02-3.03 1.48-3.81Z"/><path class="egg-part-4" d="M67.28 87.01c1.51-.78 3.28-.34 3.97.99s.02 3.03-1.48 3.81-3.29.34-3.97-.99-.02-3.03 1.48-3.81Z"/><path class="egg-part-4" d="M62.68 102.64c1.11-1.39 2.96-1.77 4.13-.84s1.21 2.81.09 4.21-2.96 1.77-4.12.84-1.21-2.81-.1-4.21Z"/><path class="egg-part-4" d="M49.8 104.72c1.32-1.48 3.54-1.65 4.97-.38s1.52 3.5.21 4.97-3.54 1.65-4.97.38-1.52-3.5-.21-4.97Z"/></g></g></g><g class="egg-back"><g class="egg-egg-2"><g class="egg-egg"><path class="egg-edge" d="M20.4 60l10.6 9.5 11-9 14 15 10-11 15 12 10-12 10 7 7.4-7.5-7.4 11-10-7-10 12-15-12-10 11-14-15-11 9Z"/><path class="egg-part-1" d="M20.41 60l10.59 13 11-9 14 15 10-11 15 12 10-12 10 7 7.43-11c.93 8.64.59 17.13-1.22 24.63-6.98 28.92-27.03 34.91-43.08 34.91s-35.54-7.78-43.08-33.79c-2.47-8.52-2.51-19.04-.64-29.75Z"/><path class="egg-part-4" d="M89.64 93.23c.46-1.12 1.73-1.66 2.85-1.2s1.64 1.74 1.18 2.86-1.73 1.65-2.85 1.19-1.64-1.73-1.18-2.85Z"/><path class="egg-part-4" d="M67.28 87.01c1.51-.78 3.28-.34 3.97.99s.02 3.03-1.48 3.81-3.29.34-3.97-.99-.02-3.03 1.48-3.81Z"/><path class="egg-part-4" d="M62.68 102.64c1.11-1.39 2.96-1.77 4.13-.84s1.21 2.81.09 4.21-2.96 1.77-4.12.84-1.21-2.81-.1-4.21Z"/><g class="egg-spot"><path class="egg-part-4" d="M31.02 102.1c.43-1.04 1.62-1.54 2.66-1.11s1.54 1.62 1.11 2.66-1.62 1.54-2.66 1.11-1.54-1.62-1.11-2.66Z"/></g><g class="egg-spot-2"><path class="egg-part-4" d="M49.8 104.72c1.32-1.48 3.54-1.65 4.97-.38s1.52 3.5.21 4.97-3.54 1.65-4.97.38-1.52-3.5-.21-4.97Z"/></g><path class="egg-shine" d="M39.3 29c-3.8 6.1-7.7 13.7-8.5 20.1-1.5 11.7 7.1 13.1 10.2 7.2 3-5.8 6-11.7 10.9-19.5 6.8-10.8 17.9-18 12.4-22.7-5.4-4.7-17.1 2.2-25 14.9Z"/></g></g></g><g class="egg-out"><path class="egg-white" d="M62 60c10-10 16-14 28-10 14 4 24 18 24 30 0 12-6 18-13 17-5-1-6-4-9-6-10-5-22-11-30-31Z"/><path class="egg-yolk" d="M39 61c0-15 12-26 27-26s27 11 27 26-12 26-27 26-27-11-27-26Z"/><path class="egg-gleam" d="M50 48c4-6 11-9 15-7 3 2-1 5-5 7-5 3-6 9-10 9s-3-5 0-9Z"/></g><g class="egg-lid-2"><g class="egg-lid"><g transform="rotate(92 64 78)"><g class="egg-lid-spin"><path class="egg-lid-edge" d="M20.41 60l10.59 18 12-8 13 14 11-10 14 11 11-11 9 5 7.43-15Z"/><path class="egg-part-1" d="M20.41 60c4.75-27.12 21.83-55.44 43.02-55.49 24.41-.05 41.87 30.52 45 59.49l-7.43 11-10-7-10 12-15-12-10 11-14-15-11 9Z"/><path class="egg-part-4" d="M91.4 41.52c1.12 0 2.02.92 2.02 2.06s-.9 2.06-2.02 2.06-2.02-.92-2.02-2.06.9-2.06 2.02-2.06Z"/></g></g></g></g><g class="egg-shards"><g class="egg-shard"><g class="egg-shard-spin"><g class="egg-outer"><path class="egg-edge" d="M56 75.5l10-11 15 12 0 3.5-15-10-10 11Z"/><path class="egg-part-1" d="M56 79l10-11 15 12-6 17 9 10-4 14.21c-5.33 1.73-10.8 2.33-15.87 2.33-5.19 0-10.74-.81-16.13-2.79l10-16.75-9-12Z"/></g><g class="egg-inner"><path class="egg-part-1" d="M50 115c9 4 21 4 31 1l-1 5.21c-5.33 1.73-10.8 2.33-15.87 2.33-5.19 0-10.74-.81-16.13-2.79Z"/><path class="egg-edge" d="M56 79l10-11 15 12-6 17 9 10-3 10c-10 3-22 3-31-.5l8-12.5-9-12Z"/><path class="egg-lid-edge" d="M55 109l-5 7.5c9 3.5 21 3.5 31 .5l2-7c-9 3-19 3-28-1Z"/></g></g></g><g class="egg-shard-2"><g class="egg-shard-spin-2"><g class="egg-outer"><path class="egg-edge" d="M20.4 60l10.6 9.5 11-9 16.5 17-5.5 14.5 9 12-11 17.5-3-.75-17-47.75Z"/><path class="egg-part-1" d="M20.41 60l10.59 13 11-9 14 15-7 13 9 12-10 16.75c-11.28-4.15-21.85-13.4-26.95-31-2.47-8.52-2.51-19.04-.64-29.75Z"/></g><g class="egg-inner"><path class="egg-part-1" d="M20.41 60l4.09 6c-1.5 6-1 14 1.5 22 4 14 13 23 25 28l-3 4.75c-11.28-4.15-21.85-13.4-26.95-31-2.47-8.52-2.51-19.04-.64-29.75Z"/><path class="egg-edge" d="M23.5 65l7.5 8 11-9 14 15-7 13 9 12-8 13c-12-5-21-14-25-29-2.5-8-3-16-1.5-23Z"/><path class="egg-lid-edge" d="M23.5 65l5.5 6c-1 15 7 31 25 39l-4 7c-12-5-21-14-25-29-2.5-8-3-16-1.5-23Z"/></g></g></g><g class="egg-shard-3"><g class="egg-shard-spin-3"><g class="egg-outer"><path class="egg-edge" d="M78.5 79l12.5-14.5 10 7 7.4-7.5-7.4 13-21 44.2-3 .6 3-13.8-9-11Z"/><path class="egg-part-1" d="M81 80l10-12 10 7 7.43-11c.93 8.64.59 17.13-1.22 24.63-4.78 19.78-15.67 28.84-27.21 32.58l4-14.21-9-10Z"/></g><g class="egg-inner"><path class="egg-part-1" d="M108.43 64c.93 8.64.59 17.13-1.22 24.63-4.78 19.78-15.67 28.84-27.21 32.58l1-5.21c10-4 18-14 22-28 2-6 2.5-12 1.5-18Z"/><path class="egg-edge" d="M81 80l10-12 10 7 4.5-6c1 7 .5 13-1.5 19-4 15-13 25-23 29l3-10-9-10Z"/><path class="egg-lid-edge" d="M100 74.5l1 .5 4.5-6c1 7 .5 13-1.5 19-4 15-13 25-23 29l2-7c11-7 18-20 17-35.5Z"/></g></g></g></g>
+</svg>

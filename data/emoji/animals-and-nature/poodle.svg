@@ -1,0 +1,892 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji poodle">
+<style>
+.poodle { --loop: 2.8s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.poodle-tongue { fill: var(--emoji-pink-5) }
+.poodle-tongue-fade-2 { animation: poodle-tongue-fade var(--time) steps(1, end) }
+.poodle-tongue-2 { animation: poodle-tongue-translate var(--time) cubic-bezier(.33,0,.67,1), poodle-tongue-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head { animation: poodle-head-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-head-rotate var(--time) cubic-bezier(.33,0,.67,1), poodle-head-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-hair-back { fill: var(--emoji-grey-12) }
+.poodle-shade { stop-color: var(--emoji-grey-5) }
+.poodle-shade-2 { stop-color: var(--emoji-grey-129) }
+.poodle-shade-3 { stop-color: var(--emoji-grey-28) }
+.poodle-hair-back-2 { fill: url(#poodle-light) }
+.poodle-hair-back-3 { fill: var(--emoji-grey-28) }
+.poodle-hair-back-fade-2 { animation: poodle-hair-back-fade var(--time) steps(1, end) }
+.poodle-hair-back-4 { scale: 0.661 1; animation: poodle-hair-back-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-hair-back-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-2 { scale: 0.95 0.95; animation: poodle-head-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-head-rotate-2 var(--time) linear }
+.poodle-hair-back-shown-2 { animation: poodle-hair-back-shown var(--time) steps(1, end) }
+.poodle-hair-back-5 { fill: url(#poodle-light-2) }
+.poodle-hair-back-6 { scale: -0.75 1; animation: poodle-hair-back-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-hair-back-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-3 { scale: 0.95 0.95; animation: poodle-head-translate-3 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-head-rotate-3 var(--time) linear }
+.poodle-hair-back-shown-4 { animation: poodle-hair-back-shown-3 var(--time) steps(1, end) }
+.poodle-shade-4 { stop-color: var(--emoji-grey-50) }
+.poodle-shade-5 { stop-color: var(--emoji-grey-12) }
+.poodle-head-4 { fill: url(#poodle-light-3); animation: poodle-head-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-5 { fill: var(--emoji-grey-54); animation: poodle-head-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-fade-2 { animation: poodle-head-fade var(--time) steps(1, end) }
+.poodle-head-fill-patch-light { translate: 20.5px -54.7px; animation: poodle-head-fill-patch-light-move var(--time) linear, poodle-head-fill-patch-light-size var(--time) linear, poodle-head-fill-patch-light-turn var(--time) linear }
+.poodle-ground { fill: url(#poodle-light-4) }
+.poodle-head-fill-patch { fill: #ffffff; animation: poodle-head-fill-patch-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-6 { scale: 0.95 0.95; animation: poodle-head-translate-4 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-head-rotate-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.poodle-head-fill-patch-shown-2 { animation: poodle-head-fill-patch-shown var(--time) steps(1, end) }
+.poodle-head-flip { fill: url(#poodle-light-5); animation: poodle-head-flip-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-flip-2 { fill: var(--emoji-grey-54); animation: poodle-head-flip-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-flip-3 { translate: 312.5px 279.1px; scale: -1 1; animation: poodle-head-flip-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-7 { animation: poodle-head-translate-5 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-head-rotate-5 var(--time) linear, poodle-head-scale-2 var(--time) linear }
+.poodle-head-flip-shown-2 { animation: poodle-head-flip-shown var(--time) steps(1, end) }
+.poodle-leg-front-r { fill: var(--emoji-grey-12); animation: poodle-leg-front-r-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-front-r-2 { fill: var(--emoji-grey-5); animation: poodle-leg-front-r-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-front-r-3 { animation: poodle-leg-front-r-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-leg-front-r-rotate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-leg-front-r-scale var(--time) linear }
+.poodle-body-sit { fill: var(--emoji-grey-5); animation: poodle-body-sit-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-sit-2 { fill: var(--emoji-grey-5); animation: poodle-body-sit-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-sit-3 { fill: var(--emoji-grey); animation: poodle-body-sit-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-sit-4 { fill: var(--emoji-grey); animation: poodle-body-sit-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-sit-shown-2 { animation: poodle-body-sit-shown var(--time) steps(1, end) }
+.poodle-leg-front-l { fill: var(--emoji-grey-12); animation: poodle-leg-front-l-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-front-l-2 { fill: var(--emoji-grey-5); animation: poodle-leg-front-l-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-front-l-3 { animation: poodle-leg-front-l-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-leg-front-l-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-back { fill: var(--emoji-grey-12); animation: poodle-leg-back-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-back-2 { fill: var(--emoji-grey-5); animation: poodle-leg-back-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-back-3 { animation: poodle-leg-back-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-leg-back-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-tail { fill: var(--emoji-grey-5); animation: poodle-tail-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-shade-6 { stop-color: var(--emoji-grey-5) }
+.poodle-shade-7 { stop-color: var(--emoji-grey-129) }
+.poodle-shade-8 { stop-color: var(--emoji-grey-10) }
+.poodle-tail-2 { fill: url(#poodle-light-6); animation: poodle-tail-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-tail-3 { animation: poodle-tail-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-tail-rotate var(--time) cubic-bezier(.33,0,.67,1), poodle-head-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body { fill: var(--emoji-grey-5); animation: poodle-body-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-2 { fill: var(--emoji-grey-5); animation: poodle-body-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-3 { fill: var(--emoji-grey); animation: poodle-body-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-4 { fill: var(--emoji-grey); animation: poodle-body-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-5 { fill: var(--emoji-grey); animation: poodle-body-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-shown-2 { animation: poodle-body-shown var(--time) steps(1, end) }
+.poodle-body-transi { fill: var(--emoji-grey-5); animation: poodle-body-transi-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-transi-2 { fill: var(--emoji-grey-5); animation: poodle-body-transi-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-transi-3 { fill: var(--emoji-grey); animation: poodle-body-transi-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-transi-4 { fill: var(--emoji-grey); animation: poodle-body-transi-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-transi-5 { fill: var(--emoji-grey); animation: poodle-body-transi-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-transi-shown-2 { animation: poodle-body-transi-shown var(--time) steps(1, end) }
+.poodle-leg-patch-back { fill: var(--emoji-grey-12); animation: poodle-leg-patch-back-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-back-4 { animation: poodle-leg-back-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-leg-back-rotate-2 var(--time) linear }
+.poodle-leg-patch-front-l { fill: var(--emoji-grey-12); animation: poodle-leg-patch-front-l-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-front-l-4 { animation: poodle-leg-front-l-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-leg-front-l-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-6 { fill: var(--emoji-grey-5); animation: poodle-body-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-7 { fill: var(--emoji-grey-5); animation: poodle-body-shape-7 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-8 { fill: var(--emoji-grey); animation: poodle-body-shape-8 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-9 { fill: var(--emoji-grey); animation: poodle-body-shape-9 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-10 { fill: var(--emoji-grey); animation: poodle-body-shape-10 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-body-shown-4 { animation: poodle-body-shown-3 var(--time) steps(1, end) }
+.poodle-leg-patch-back-2 { fill: var(--emoji-grey-12); animation: poodle-leg-patch-back-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-back-5 { animation: poodle-leg-back-translate-3 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-leg-back-rotate-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-patch-back-shown-2 { animation: poodle-leg-patch-back-shown var(--time) steps(1, end) }
+.poodle-leg-patch-front-l-2 { fill: var(--emoji-grey-12); animation: poodle-leg-patch-front-l-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-leg-front-l-5 { animation: poodle-leg-front-l-translate-3 var(--time) cubic-bezier(.17,.17,.67,1), poodle-leg-front-l-rotate-3 var(--time) cubic-bezier(.17,.17,.67,1) }
+.poodle-head-frontal { fill: url(#poodle-light-7); animation: poodle-head-frontal-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-frontal-2 { fill: var(--emoji-grey-54); animation: poodle-head-frontal-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-frontal-shown-2 { animation: poodle-head-frontal-shown var(--time) steps(1, end) }
+.poodle-head-frontal-3 { fill: url(#poodle-light-8); animation: poodle-head-frontal-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-frontal-4 { fill: var(--emoji-grey-54); animation: poodle-head-frontal-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-frontal-5 { scale: -1 1; animation: poodle-head-frontal-translate var(--time) linear, poodle-head-frontal-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-hair { fill: url(#poodle-light-9) }
+.poodle-hair-2 { animation: poodle-hair-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-hair-rotate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-hair-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-hair-3 { fill: var(--emoji-grey-12); animation: poodle-hair-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-hair-4 { fill: url(#poodle-light-10); animation: poodle-hair-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-hair-5 { fill: var(--emoji-grey-28); animation: poodle-hair-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-hair-6 { fill: var(--emoji-grey-28); animation: poodle-hair-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-hair-7 { animation: poodle-hair-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-hair-rotate-2 var(--time) cubic-bezier(.17,.17,.67,1), poodle-hair-scale-2 var(--time) linear }
+.poodle-head-8 { animation: poodle-head-translate-6 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-head-rotate-6 var(--time) linear, poodle-head-scale-3 var(--time) linear }
+.poodle-hair-shown-2 { animation: poodle-hair-shown var(--time) steps(1, end) }
+.poodle-bun { fill: var(--emoji-grey-13) }
+.poodle-bun-2 { fill: url(#poodle-light-11) }
+.poodle-bun-3 { animation: poodle-bun-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-bun-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-eye { fill: var(--emoji-grey-130) }
+.poodle-eye-fade-2 { animation: poodle-eye-fade var(--time) steps(1, end) }
+.poodle-eye-2 { animation: poodle-eye-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-eye-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-eye-closed { fill: none; stroke: var(--emoji-grey-130); stroke-width: 15; stroke-linecap: round }
+.poodle-eye-closed-fade-2 { animation: poodle-eye-closed-fade var(--time) steps(1, end) }
+.poodle-eye-closed-2 { animation: poodle-eye-closed-translate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-eye-closed-rotate var(--time) cubic-bezier(.17,.17,.83,.83), poodle-eye-closed-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-eye-closed-3 { animation: poodle-eye-closed-translate-2 var(--time) linear, poodle-eye-closed-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-eye-closed-scale-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.poodle-head-9 { animation: poodle-head-translate-7 var(--time) cubic-bezier(.17,.17,.83,.83), poodle-head-rotate-7 var(--time) linear, poodle-head-scale-4 var(--time) linear }
+.poodle-eye-closed-shown-2 { animation: poodle-eye-closed-shown var(--time) steps(1, end) }
+@keyframes poodle-tongue-fade {
+2.38%,0%,78.57%,100%{opacity:1}
+6.55%{opacity:0}
+}
+@keyframes poodle-tongue-translate {
+2.38%,0%,100%{translate:53.9px 170.3px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+78.57%,6.55%{translate:104.7px 139.9px}
+92.86%{translate:45.4px 176.3px}
+}
+@keyframes poodle-tongue-rotate {
+2.38%,0%,92.86%,100%{rotate:0deg}
+78.57%,6.55%{rotate:22.96deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes poodle-head-translate {
+0%,92.86%,100%{translate:374.3px 422.8px}
+7.14%{translate:366.3px 447.8px}
+14.29%{translate:460.3px 421.8px}
+21.43%{translate:493.3px 399.8px}
+28.57%{translate:491.3px 455.8px}
+35.71%{translate:531.3px 390.8px}
+42.86%{translate:515.3px 392.8px}
+50%{translate:511.3px 396.8px}
+64.29%,57.14%{translate:514.3px 396.8px}
+71.43%{translate:525.3px 425.8px}
+78.57%{translate:359.3px 458.8px}
+85.71%{translate:373.3px 414.8px}
+}
+@keyframes poodle-head-rotate {
+0%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+7.14%,42.86%{rotate:-6.61deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+14.29%{rotate:-11.44deg}
+21.43%{rotate:-10.76deg}
+28.57%{rotate:-11.08deg}
+35.71%{rotate:6.95deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+50%{rotate:-7.74deg}
+57.14%{rotate:4.98deg}
+64.29%,59.52%{rotate:3.45deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+71.43%{rotate:10.81deg;animation-timing-function:cubic-bezier(.33,0,.49,1)}
+78.57%{rotate:-18.25deg;animation-timing-function:cubic-bezier(.46,0,.53,1)}
+85.71%{rotate:3.45deg;animation-timing-function:cubic-bezier(.54,0,.67,1)}
+92.86%{rotate:-2.15deg}
+}
+@keyframes poodle-head-scale {
+7.14%,0%,78.57%,100%{scale:1 1}
+71.43%,14.29%{scale:0.95 0.95}
+}
+@keyframes poodle-hair-back-fade {
+0%,28.57%{opacity:1}
+35.71%,100%{opacity:0}
+}
+@keyframes poodle-hair-back-translate {
+0%,28.57%{translate:394.6px 61.7px}
+35.71%,100%{translate:329.9px 105.6px}
+}
+@keyframes poodle-hair-back-rotate {
+0%,28.57%{rotate:-10.56deg}
+35.71%,100%{rotate:18.31deg}
+}
+@keyframes poodle-head-translate-2 {
+0%,28.57%{translate:491.3px 455.8px}
+35.71%{translate:531.3px 390.8px;animation-timing-function:linear}
+36.9%,100%{translate:528.6px 391.1px}
+}
+@keyframes poodle-head-rotate-2 {
+0%,28.57%{rotate:-11.08deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.71%{rotate:6.95deg}
+36.31%{rotate:6.74deg}
+36.9%,100%{rotate:6.2deg}
+}
+@keyframes poodle-hair-back-shown {
+0%,36.9%,100%{opacity:0}
+28.57%{opacity:1}
+}
+@keyframes poodle-hair-back-translate-2 {
+0%,21.43%{translate:288.2px 63.2px}
+28.57%,100%{translate:237.3px 32.1px}
+}
+@keyframes poodle-hair-back-rotate-2 {
+0%,21.43%{rotate:-22.95deg}
+28.57%,100%{rotate:31.9deg}
+}
+@keyframes poodle-head-translate-3 {
+0%,21.43%{translate:493.3px 399.8px}
+28.57%{translate:491.3px 455.8px;animation-timing-function:linear}
+29.76%,100%{translate:497.9px 444.9px}
+}
+@keyframes poodle-head-rotate-3 {
+0%,21.43%{rotate:-10.76deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+28.57%{rotate:-11.08deg}
+29.17%{rotate:-10.72deg}
+29.76%,100%{rotate:-9.74deg}
+}
+@keyframes poodle-hair-back-shown-3 {
+0%,29.76%,100%{opacity:0}
+21.43%{opacity:1}
+}
+@keyframes poodle-head-shape {
+21.43%,0%,85.71%,100%{d:path("M243 15c0 0 2 18-8 28s-44 11-99 13c-47 3-108 0-108 0s-19 52 2 87c31 51 60 61 132 75 45 9 61 16 64 27 3 10-2 73-2 73l213-2-53-316-141 15Z")}
+22.62%{d:path("M243 15c0 0-1 16-11 26s-7 89-12 91c-5 3-11 5-11 5s-1 11 2 18c3 9 5 11 13 14 4 2 0 76 3 85 1 9-3 64-3 64l208 1-48-319-141 15Z")}
+28.57%{d:path("M243 15c0 0-1 16-11 26s-7 89-12 91c-5 3-11 5-11 5s-1 11 2 18c3 9 5 11 13 14 4 2-15 84-13 93 2 9-3 64-3 64l208 1-32-327-141 15Z")}
+78.57%{d:path("M243 15c0 0 2 18-8 28s-56 33-110 46c-46 12-106 21-106 21s-8 56 20 86c40 43 70 47 144 47 46-1 40-9 43 2 3 10-2 73-2 73l213-2-53-316-141 15Z")}
+}
+@keyframes poodle-head-shape-2 {
+21.43%,0%,85.71%,100%{d:path("M11 55c-11 17 5 68 12 69 17 3 59-54 50-65-4-6-55-14-62-4Z")}
+28.57%,22.62%{d:path("M208 138c-1 3 1 13 2 13 2-1 5-14 4-16-1-1-6 0-6 3Z")}
+78.57%{d:path("M12 115c-8 19 8 64 16 64 17-1 59-41 48-50-1-19-60-25-64-14Z")}
+}
+@keyframes poodle-head-fade {
+0%,76.19%,100%{opacity:1}
+28.57%{opacity:0}
+}
+@keyframes poodle-head-fill-patch-light-move {
+0%,28.57%{translate:-165.5px -104.5px}
+32.14%{translate:20.5px -54.7px}
+35.71%,100%{translate:141.4px -172.8px}
+}
+@keyframes poodle-head-fill-patch-light-size {
+0%,28.57%{scale:0.94 0.94}
+29.17%{scale:0.88 0.88}
+29.76%{scale:0.847 0.847}
+30.36%{scale:0.843 0.843}
+30.95%{scale:0.87 0.87}
+31.55%{scale:0.923 0.923}
+32.14%{scale:1 1}
+32.74%{scale:0.919 0.919}
+33.33%{scale:0.862 0.862}
+33.93%{scale:0.834 0.834}
+34.52%{scale:0.838 0.838}
+35.12%{scale:0.873 0.873}
+35.71%,100%{scale:0.936 0.936}
+}
+@keyframes poodle-head-fill-patch-light-turn {
+0%,28.57%{rotate:59.24deg}
+29.17%{rotate:49.88deg}
+29.76%{rotate:39.47deg}
+30.95%{rotate:18.03deg}
+31.55%{rotate:8.38deg}
+32.74%{rotate:-8.54deg}
+33.33%{rotate:-18.47deg}
+34.52%{rotate:-40.69deg}
+35.12%{rotate:-51.45deg}
+35.71%,100%{rotate:-61.07deg}
+}
+@keyframes poodle-head-fill-patch-shape {
+0%,28.57%{d:path("M-4-269c-39-77-158-103-161 44s19 200 55 254 154 3 161-54c7-57 10-115-55-244Z")}
+30.95%{d:path("M6-268c-36-77-193-61-195 37s33 226 57 262 186-27 191-59c9-54 1-124-53-240Z")}
+35.71%,100%{d:path("M25-266c0 0-157-19-157-19s6 313 6 313 198-45 198-45c0 0-47-249-47-249Z")}
+}
+@keyframes poodle-head-translate-4 {
+0%,28.57%{translate:491.3px 455.8px}
+35.71%,100%{translate:531.3px 390.8px}
+}
+@keyframes poodle-head-rotate-4 {
+0%,28.57%{rotate:-11.08deg}
+35.71%,100%{rotate:6.95deg}
+}
+@keyframes poodle-head-fill-patch-shown {
+0%,35.71%,100%{opacity:0}
+28.57%{opacity:1}
+}
+@keyframes poodle-head-flip-shape {
+71.43%,0%,35.71%{d:path("M243 15c0 0 2 18-8 28s-44 11-99 13c-47 3-108 0-108 0s-19 52 2 87c31 51 60 61 132 75 45 9 61 16 64 27s-2 73-2 73l213-2-53-316-141 15Z")}
+75%,100%{d:path("M286 7c0 0 4 22-23 34s-75 66-125 89c-72 35-91 40-91 40s-6 63 31 81c37 17 103 16 129 16 8-1 17-3 20 7s-3 44-3 44l213-2 5-278-156-31Z")}
+}
+@keyframes poodle-head-flip-shape-2 {
+71.43%,0%,35.71%{d:path("M11 55c-11 17 5 68 12 69 17 3 59-54 50-65-4-6-55-14-62-4Z")}
+75%,100%{d:path("M46 172c-5 20-1 58 19 62 25 10 61-38 49-46-10-30-65-27-68-16Z")}
+}
+@keyframes poodle-head-flip-rotate {
+71.43%,0%,35.71%{rotate:0deg}
+75%,100%{rotate:17.7deg}
+}
+@keyframes poodle-head-translate-5 {
+0%,35.71%{translate:531.3px 390.8px}
+42.86%{translate:515.3px 392.8px}
+50%{translate:511.3px 396.8px}
+64.29%,57.14%{translate:514.3px 396.8px}
+71.43%{translate:525.3px 425.8px;animation-timing-function:linear}
+76.19%,100%{translate:414.6px 447.8px}
+}
+@keyframes poodle-head-rotate-5 {
+0%,35.71%{rotate:6.95deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+42.86%{rotate:-6.61deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{rotate:-7.74deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%{rotate:4.98deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+64.29%,59.52%{rotate:3.45deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+71.43%{rotate:10.81deg}
+72.02%{rotate:10.19deg}
+72.62%{rotate:8.31deg}
+73.21%{rotate:5.28deg}
+73.81%{rotate:1.42deg}
+75%{rotate:-6.86deg}
+75.6%{rotate:-10.46deg}
+76.19%,100%{rotate:-13.39deg}
+}
+@keyframes poodle-head-scale-2 {
+71.43%,0%,35.71%{scale:0.95 0.95}
+76.19%,100%{scale:0.983 0.983}
+}
+@keyframes poodle-head-flip-shown {
+0%,76.19%,100%{opacity:0}
+35.71%{opacity:1}
+}
+@keyframes poodle-leg-front-r-shape {
+21.43%,0%,85.71%,100%{d:path("M37 73c0 0-1 104-1 123 0 19-7 73-10 86-8 40 24 64 62 53 32-9 52-26 56-62 5-46 7-119 7-138 0-19 1-68 1-68 1-58-116-67-115 6Z")}
+28.57%{d:path("M37 73c0 0 62 29 78 89 10 37-6 94-8 107-8 40 23 64 62 53 31-9 52-26 55-62 5-46 7-119 7-138 0-19-38-80-38-80 1-59-157-42-156 31Z")}
+35.71%{d:path("M29 67c53 45 26 96 14 129-6 17-28 67-34 79-19 36 5 68 45 69 32 0 55-7 69-41 18-43 45-115 47-134 12-82-24-140-58-163-45-30-128 23-83 61Z")}
+42.86%{d:path("M37 73c0 0 13 152 13 171 0 19-8 73-10 86-8 40 23 64 62 53 31-9 52-26 56-62 5-46 7-119 7-138 0-19-13-116-13-116 1-58-116-67-115 6Z")}
+50%{d:path("M29 67c38 51 26 96 14 129-6 17-28 67-34 79-19 36 5 68 45 69 32 0 55-7 69-41 18-43 43-109 45-128 12-82-32-136-56-169-24-32-121 9-83 61Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+71.43%,57.14%{d:path("M35 33c0 0 1 144 1 163 0 19-7 73-10 86-8 40 24 64 62 53 32-9 52-26 56-62 5-46 7-119 7-138 0-19 1-68 1-68 1-58-118-107-117-34Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+79.76%{d:path("M37 73c0 0 5 110 5 129 0 19-13 67-16 80-8 40 24 64 62 53 32-9 58-20 62-56 5-46 7-119 7-138 0-19-5-74-5-74 1-58-116-67-115 6Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes poodle-leg-front-r-shape-2 {
+21.43%,0%,57.14%,85.71%,100%{d:path("M179 168c-9-20-28-26-28-26s-4 45-60 42c-60-3-54-41-54-41s-36 18-36 61c-1 34 17 71 71 82 70 14 100-35 100-35 19-30 15-67 7-83Z")}
+28.57%{d:path("M260 155c-10-20-28-26-28-26s-5 45-61 42c-60-3-65-29-65-29s-25 6-25 49c0 34 17 71 71 82 70 14 101-35 101-35 18-30 14-67 7-83Z")}
+32.14%{d:path("M224 182c-7-21-24-30-24-30s-11 44-65 34c-59-12-61-38-61-38s-24 2-30 44c-6 34 6 73 58 91 67 23 94-13 103-21 19-23 24-64 19-80Z")}
+35.71%{d:path("M188 209c-3-22-19-33-19-33s-17 42-71 24c-57-20-40-55-40-55s-39 7-52 48c-10 33-3 74 45 99 64 33 89 10 107-6 18-16 33-60 30-77Z")}
+42.86%{d:path("M193 216c-10-20-28-26-28-26s-5 45-61 42c-60-2-54-41-54-41s-36 18-36 61c0 34 17 72 71 82 70 14 101-35 101-35 18-30 14-67 7-83Z")}
+50%{d:path("M186 192c-9-20-18-20-18-20s-2 41-58 38c-61-3-55-47-55-47s-47 22-48 65c0 34 17 71 71 82 71 14 101-35 101-35 19-30 14-67 7-83Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+71.43%{d:path("M179 168c-9-20-28-26-28-26s-4 45-60 42c-60-3-54-41-54-41s-36 18-36 61c-1 34 17 71 71 82 70 14 100-35 100-35 19-30 15-67 7-83Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+79.76%{d:path("M185 174c-9-20-28-26-28-26s-4 45-60 42c-60-3-54-41-54-41s-36 18-36 61c-1 34 17 71 71 82 70 14 100-35 100-35 19-30 15-67 7-83Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes poodle-leg-front-r-translate {
+7.14%,0%,79.76%,85.71%,100%{translate:360.3px 725.2px}
+14.29%{translate:386.3px 535.2px}
+21.43%{translate:389.3px 510.2px}
+28.57%{translate:389.3px 541.2px}
+35.71%{translate:359.3px 430.2px}
+42.86%{translate:374.3px 473.2px}
+50%{translate:374.3px 505.2px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+57.14%{translate:386.3px 542.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+64.29%{translate:380.3px 541.2px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+71.43%{translate:380.3px 561.2px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes poodle-leg-front-r-rotate {
+7.14%,0%,79.76%,85.71%,100%{rotate:0deg}
+14.29%,64.29%{rotate:19.74deg}
+21.43%{rotate:66.02deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+35.71%{rotate:151.4deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+42.86%{rotate:130.53deg}
+50%{rotate:63.32deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+57.14%{rotate:17.72deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+71.43%{rotate:19.74deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+75%{rotate:48.3deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes poodle-leg-front-r-scale {
+7.14%,0%,79.76%,85.71%,100%{scale:1 1;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+71.43%,14.29%{scale:0.95 0.95}
+75%{scale:0.978 0.978}
+76.79%{scale:0.99 0.99}
+78.57%{scale:0.998 0.998}
+}
+@keyframes poodle-body-sit-shape {
+0%,14.29%{d:path("M412 213c-6-18-24-40-36-49-6-40-17-78-38-102-52-60-100-41-100-41s-146 20-169 20c-24 0-72-2-80 50s31 68 31 68-25 12-20 51 36 47 36 47-13 16-8 41 41 57 96 54c68-3 104-51 104-51s28 41 96 34c121-12 95-105 88-122Z")}
+21.43%,64.29%,42.86%{d:path("M417 219c-2-19-15-35-26-46-2-40-10-82-28-108-46-65-94-48-94-48s-148 4-171 2c-23-3-71-10-84 41s23 71 23 71-26 10-25 49 31 51 31 51-14 14-12 39 35 62 90 64c68 4 108-40 108-40s24 45 92 44c130-1 96-119 96-119Z")}
+28.57%{d:path("M417 243c-2-19-15-35-26-46-2-40-8-79-28-103-38-47-94-48-94-48s-148 4-171 2c-24-3-72-10-85 41s24 71 24 71-26 10-25 49 31 51 31 51-14 14-12 39 34 62 89 64c68 4 109-40 109-40s23 45 92 44c129-1 96-124 96-124Z")}
+35.71%{d:path("M424 234c-1-19-14-38-24-49 0-41-4-83-21-111-41-67-91-54-91-54s-147-6-170-10c-23-4-71-14-87 35s18 73 18 73-26 8-28 47 27 53 27 53-15 13-14 39 30 63 84 70c68 8 111-33 111-33s21 46 89 50c129 8 106-110 106-110Z")}
+71.43%,100%{d:path("M417 235c-2-19-15-35-26-46-2-40-8-79-29-103-38-47-94-48-94-48s-147 4-170 2c-24-3-72-10-85 41s23 71 23 71-25 10-25 49 31 51 31 51-14 14-11 39 34 62 89 64c68 4 109-40 109-40s23 45 91 44c130-1 97-124 97-124Z")}
+}
+@keyframes poodle-body-sit-shape-2 {
+0%,14.29%{d:path("M353 212l-215 125 54 110c0 0-23 19-18 56 13 81 130 85 182 82s127-17 138-109c10-76-38-118-38-118l-72-77-31-69Z")}
+21.43%,64.29%,42.86%{d:path("M364 219l-228 102 56 126c0 0-23 19-18 56 13 81 130 85 182 82s127-17 138-109c10-76-38-118-38-118l-69-67-23-72Z")}
+28.57%{d:path("M364 243l-228 107 56 97c0 0-23 19-18 56 13 81 130 85 182 82s127-17 138-109c10-76-38-118-38-118l-69-70-23-45Z")}
+35.71%{d:path("M369 229l-234 85 57 133c0 0-23 19-18 56 13 81 130 85 182 82s127-17 138-109c10-76-38-118-38-118l-67-64-20-65Z")}
+71.43%,100%{d:path("M363 252l-227 90 56 105c0 0-23 19-18 56 13 81 130 85 182 82s127-17 138-109c10-76-38-118-38-118l-69-61-24-45Z")}
+}
+@keyframes poodle-body-sit-shape-3 {
+0%,14.29%{d:path("M54 133c1 18 21 28 5 39-13 9-34-4-36-37-2-24 21-45 32-35 12 11-1 18-1 33Z")}
+21.43%,64.29%,42.86%{d:path("M74 109c-1 18 18 30 1 39-14 8-33-8-32-40 0-25 25-43 35-32 12 13-3 18-4 33Z")}
+28.57%{d:path("M74 138c-1 18 17 30 1 39-14 8-33-8-33-40 1-25 26-43 36-32 11 13-3 18-4 33Z")}
+35.71%{d:path("M88 98c-3 18 15 32-2 40-15 6-33-10-30-43 3-24 29-40 38-29 11 14-4 18-6 32Z")}
+71.43%,100%{d:path("M74 130c-2 18 17 30 0 39-14 8-33-8-32-40 1-25 26-43 36-32 11 13-3 18-4 33Z")}
+}
+@keyframes poodle-body-sit-shape-4 {
+0%,14.29%{d:path("M33 197c-15 3-20 23-7 42 12 17 35 20 40 9 6-13-9-16-17-27-8-10-1-27-16-24Z")}
+21.43%,64.29%,42.86%{d:path("M46 171c-15 1-22 21-11 40 11 19 33 24 39 14 8-12-7-17-14-29-7-11 1-26-14-25Z")}
+28.57%{d:path("M46 200c-15 1-23 21-11 40 10 19 33 24 39 14 7-12-8-17-15-29-6-11 2-26-13-25Z")}
+35.71%{d:path("M56 158c-15 0-24 19-15 40 10 19 32 26 39 16 8-12-7-17-13-29-6-12 4-27-11-27Z")}
+71.43%,100%{d:path("M46 192c-15 1-23 21-12 40 11 19 34 24 40 14 7-12-8-17-15-29-7-11 2-26-13-25Z")}
+}
+@keyframes poodle-body-sit-shown {
+0%,72.62%,100%{opacity:0}
+14.29%{opacity:1}
+}
+@keyframes poodle-leg-front-l-shape {
+7.14%,0%,85.71%,100%{d:path("M110 0c-26 1-67 15-67 70 0 49 2 124 0 144s-10 53-11 69-1 42 44 46 73-32 78-63c6-30 15-148 18-201 4-53-37-65-62-65Z")}
+71.43%,14.29%{d:path("M111-6c-26 0-56 17-56 72 0 49-10 128-12 148s-16 48-17 64-1 46 44 49 71-42 75-73c4-35 16-140 19-193 4-53-28-67-53-67Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+78.57%{d:path("M110 0c-26 1-71 15-67 70 5 59 8 129 6 149s-16 48-17 64-1 42 44 46 79-27 84-58c6-30 16-145 12-206-3-53-37-65-62-65Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes poodle-leg-front-l-shape-2 {
+7.14%,0%,85.71%,100%{d:path("M11 225c0 0 18 46 76 56 63 10 109-19 113-83 3-49-33-64-33-64s-6 44-73 34c-47-7-51-46-51-46s-15 7-25 20c-16 21-18 60-7 83Z")}
+71.43%,14.29%{d:path("M11 225c0 0 18 46 76 56 63 10 94-29 95-83 0-48-24-62-24-62s0 55-67 45c-48-7-43-53-43-53s-20 1-30 14c-16 21-18 60-7 83Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+78.57%{d:path("M17 230c0 0 18 46 76 56 63 10 109-19 113-83 3-49-33-64-33-64s-6 44-73 34c-47-7-51-46-51-46s-15 7-25 20c-16 21-18 60-7 83Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes poodle-leg-front-l-translate {
+7.14%,0%,78.57%,85.71%,100%{translate:535.3px 742.7px}
+14.29%{translate:426.3px 614.7px}
+21.43%{translate:432.3px 590.7px}
+28.57%{translate:432.3px 621.7px}
+35.71%{translate:486.3px 590.7px}
+64.29%,42.86%{translate:474.3px 594.7px}
+71.43%{translate:474.3px 614.7px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes poodle-leg-front-l-rotate {
+7.14%,0%,78.57%,85.71%,100%{rotate:0deg}
+14.29%{rotate:10.02deg}
+28.57%,21.43%{rotate:38.79deg}
+35.71%{rotate:9.54deg}
+71.43%,42.86%{rotate:12.23deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+75%{rotate:16.73deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes poodle-leg-back-shape {
+0%,85.71%,100%{d:path("M56 21c-36 20-56 60-13 100 13 12 32 28 46 54 13 27 9 96 8 111-1 16 2 59 54 59 57 0 48-74 48-86 0-33-3-90-15-108-13-18-19-38-28-56-15-32-17-41-24-61-8-20-40-34-76-13Z")}
+7.14%{d:path("M37 27c-35 23-58 63-13 100 14 11 41 27 56 52 14 26 15 95 15 111 0 15 5 58 58 55 57-4 43-78 42-89-2-33-10-90-24-107-10-22-18-45-28-62-17-31-23-43-32-55-12-18-39-28-74-5Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+14.29%{d:path("M55 61c-14 17-14 38-4 60 11 22 19 40 26 60 10 28 18 67 26 89 6 15 15 78 65 62 57-17 48-68 43-88-8-32-21-72-33-90-9-23-23-56-30-71-6-16-21-38-38-40-22-3-41 1-55 18Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+17.86%,28.57%{d:path("M55 61c-14 17-14 38-4 60 11 22 19 42 27 62 12 27 23 75 34 96 8 14 27 74 74 51 53-25 37-74 29-93-13-30-24-70-38-88-11-22-22-51-29-66-6-16-21-38-38-40-22-3-41 1-55 18Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+21.43%{d:path("M55 61c-14 17-14 38-4 60 11 22 19 40 26 60 10 28 18 67 26 89 6 15 15 78 65 62 57-17 48-68 43-88-8-32-21-72-33-90-9-23-23-56-30-71-6-16-21-38-38-40-22-3-41 1-55 18Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+71.43%{d:path("M55 61c-14 17-14 38-4 60 11 22 19 42 27 62 12 27 23 75 34 96 8 14 27 74 74 51 53-25 37-74 29-93-13-30-24-70-38-88-11-22-22-51-29-66-6-16-21-38-38-40-22-3-41 1-55 18Z")}
+78.57%{d:path("M52 21c-18 14-24 26-5 81 9 27 18 52 33 77 14 26 15 95 15 111 0 15 5 58 58 55 57-4 43-78 42-89-2-33-10-90-24-107-10-22-20-54-30-71-17-31-21-34-30-46-12-18-37-27-59-11Z")}
+}
+@keyframes poodle-leg-back-shape-2 {
+0%,85.71%,100%{d:path("M84 166c0 0-25 11-18 61 5 38 42 60 84 63 26 2 55-7 75-33 20-26 28-76-20-110-11-9-28-9-28-9s3 41-39 46c-42 5-54-18-54-18Z")}
+7.14%{d:path("M74 170c0 0-24 12-14 62 8 38 46 58 88 58 26 0 55-11 73-38 18-27 23-78-27-109-12-7-29-7-29-7s6 41-36 49c-42 8-55-15-55-15Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+14.29%{d:path("M75 180c0 0-24 1-17 51 6 38 40 56 74 56 33 1 63-3 85-28 22-24 23-86-20-114-11-7-25-8-25-8s-1 19-47 36c-31 11-50 7-50 7Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+17.86%,28.57%{d:path("M76 182c0 0-23 2-13 52 8 38 47 62 80 57 33-4 62-12 81-40 17-27 16-87-29-112-11-6-25-7-25-7s0 19-45 40c-29 13-49 10-49 10Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+21.43%{d:path("M75 180c0 0-24 1-17 51 6 38 40 56 74 56 33 1 63-3 85-28 22-24 23-86-20-114-11-7-25-8-25-8s-1 19-47 36c-31 11-50 7-50 7Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+71.43%{d:path("M76 182c0 0-23 2-13 52 8 38 47 62 80 57 33-4 62-12 81-40 17-27 16-87-29-112-11-6-25-7-25-7s0 19-45 40c-29 13-49 10-49 10Z")}
+78.57%{d:path("M74 170c0 0-24 12-14 62 8 38 46 58 88 58 26 0 55-11 73-38 18-27 23-78-27-109-12-7-29-7-29-7s6 41-36 49c-42 8-55-15-55-15Z")}
+}
+@keyframes poodle-leg-back-translate {
+7.14%,0%,85.71%,100%{translate:740px 587px}
+71.43%,14.29%{translate:621px 906px}
+78.57%{translate:705px 602px}
+}
+@keyframes poodle-leg-back-rotate {
+7.14%,0%,85.71%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+14.29%{rotate:123.38deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+71.43%,17.86%{rotate:114.61deg}
+78.57%{rotate:-8.19deg}
+}
+@keyframes poodle-tail-shape {
+7.14%,0%,86.9%,100%{d:path("M79 158c0 0 11 32 1 54-13 27-37 34-37 34l18 44c0 0 36-18 58-62 19-38 7-73 7-73l-47 3Z")}
+14.29%{d:path("M72 76c0 0-1 66-7 98-7 37-22 72-22 72l18 44c0 0 26-20 46-108 12-55 12-109 12-109l-47 3Z")}
+16.67%{d:path("M47 96c0 0 27 58 20 89-7 36-24 61-24 61l18 44c0 0 31-10 50-89 14-55-17-109-17-109l-47 4Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+20.24%{d:path("M97 122c0 0-13 36-26 66-13 29-28 58-28 58l21 52c0 0 19-38 47-96 24-51 33-83 33-83l-47 3Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+28.57%,42.86%{d:path("M74 120c0 0 8 46-1 78-8 31-30 48-30 48l18 44c0 0 35-22 54-84 16-54 6-89 6-89l-47 3Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.71%{d:path("M73 111c0 0-1 54-10 85-8 31-20 50-20 50l18 44c0 0 25-24 44-86 16-54 15-97 15-97l-47 4Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+71.43%,50%{d:path("M78 114c0 0 2 47-7 78-8 31-28 54-28 54l18 44c0 0 33-28 52-90 16-54 11-89 11-89l-46 3Z")}
+75%{d:path("M45 134c0 0-14 26-10 70-1 30 8 64 8 64l33 17c0 0-7-40 0-79 8-46 11-55 11-55l-42-17Z")}
+78.57%{d:path("M32 115c0 0-37 48-22 105 8 29 33 69 33 69l47-8c0 0-16-28-37-72-18-38 17-57 17-57l-38-37Z")}
+82.14%{d:path("M47 167c0 0-24 19-22 59-2 27 4 59 4 59l47 0c0 0-10-13-10-57 0-38 24-44 24-44l-43-17Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes poodle-tail-shape-2 {
+7.14%,0%,86.9%,100%{d:path("M102 3c-76-3-102 77-91 119 12 46 75 100 148 61 63-34 48-112 34-133-11-17-26-45-91-47Z")}
+10.71%{d:path("M97-67c-76 10-84 109-73 152 12 46 52 103 124 61 39-22 44-94 35-137-8-41-31-84-86-76Z")}
+14.29%{d:path("M95-79c-76-3-102 76-91 118 12 47 75 100 148 61 63-33 48-111 34-133-11-16-26-44-91-46Z")}
+16.67%{d:path("M70-60c-76-2-102 77-91 119 12 47 75 100 148 61 62-33 48-111 34-133-11-17-27-44-91-47Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+20.24%{d:path("M120-33c-76-3-102 76-91 119 12 46 75 99 148 60 63-33 48-111 34-132-11-17-27-45-91-47Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+28.57%,42.86%{d:path("M98-35c-77-3-103 76-92 118 12 47 75 100 149 61 62-33 47-111 33-132-11-17-26-45-90-47Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.71%{d:path("M97-45c-77-2-103 77-92 119 12 47 75 100 148 61 63-33 48-111 34-133-11-17-26-44-90-47Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+71.43%,50%{d:path("M101-41c-77-3-102 77-91 119 12 46 75 100 148 61 62-33 47-112 33-133-10-17-26-45-90-47Z")}
+75%{d:path("M61-3c-61-3-98 65-71 118 22 43 75 99 156 78 67-17 64-91 39-123-27-36-78-70-124-73Z")}
+78.57%{d:path("M87 7c-59 7-99 64-76 115 20 43 68 67 147 42 59-20 64-88 41-121-25-36-53-43-112-36Z")}
+82.14%{d:path("M86 35c-61 3-100 70-83 117 16 45 61 96 137 64 61-26 65-94 46-121-18-26-45-62-100-60Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes poodle-tail-translate {
+0%,86.9%,100%{translate:788.8px 346.5px}
+7.14%{translate:788.8px 366.5px}
+14.29%{translate:796.8px 803.5px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+71.43%,20.24%{translate:789.8px 810.5px}
+78.57%{translate:765.8px 347.5px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes poodle-tail-rotate {
+7.14%,0%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+14.29%{rotate:-0.84deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+20.24%{rotate:19.06deg}
+28.57%{rotate:-0.82deg}
+35.71%{rotate:13.37deg}
+42.86%{rotate:1.73deg}
+50%,64.29%{rotate:5.62deg}
+57.14%{rotate:8.41deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+71.43%{rotate:5.62deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+78.57%{rotate:97.43deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+86.9%{rotate:-9.05deg}
+95.24%{rotate:6.63deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes poodle-body-shape {
+0%{d:path("M146 184c0 0 131-19 188-47 57-28 62-87 62-87s47-50 127-37c97 16 110 95 111 151s-7 179-94 189c-39 5-59-21-59-21l-75 92-260-240Z")}
+7.14%,100%{d:path("M146 204c0 0 115-28 165-62 45-31 45-92 45-92s87-30 167-17c97 16 110 95 111 151s-7 179-94 189c-39 5-59-21-59-21l-75 92-260-240Z")}
+}
+@keyframes poodle-body-shape-2 {
+0%{d:path("M442 379c0 0 36 125-101 127-73 0-98-47-98-47s-43 46-115 43c-58-3-93-41-95-68s13-42 13-42-32-13-33-54 26-52 26-52-39-22-25-76 65-46 90-43c38 4 109 0 109 0 146-6 233 53 229 212Z")}
+7.14%,100%{d:path("M442 399c0 0 36 125-101 127-73 0-98-47-98-47s-43 46-115 43c-58-3-92-41-95-68s13-42 13-42-32-13-33-54 26-52 26-52-39-2-24-56 64-47 89-49c35-3 110-14 110-14 145-6 232 53 228 212Z")}
+}
+@keyframes poodle-body-shape-3 {
+0%{d:path("M147 285c-1 19 19 32 1 42-15 8-35-8-34-42 0-27 27-46 38-34 12 13-3 19-5 34Z")}
+7.14%,100%{d:path("M148 305c-2 19 18 32 0 42-14 8-35-8-34-42 1-27 27-46 38-34 12 13-3 19-4 34Z")}
+}
+@keyframes poodle-body-shape-4 {
+0%{d:path("M218 342c-20-12-34 22-28 41 8 26 35 37 45 24 10-14-13-24-15-35s11-21-2-30Z")}
+7.14%,100%{d:path("M218 362c-20-12-34 22-27 41 8 26 34 37 44 24 10-14-13-24-15-35s12-21-2-30Z")}
+}
+@keyframes poodle-body-shape-5 {
+0%{d:path("M118 351c-16 1-24 22-12 43 11 20 35 25 41 14 8-12-8-17-15-30-7-11 2-28-14-27Z")}
+7.14%,100%{d:path("M118 371c-16 1-24 22-12 43 11 20 35 25 42 14 7-12-9-17-16-30-7-11 2-28-14-27Z")}
+}
+@keyframes poodle-body-shown {
+0%{opacity:1}
+7.14%,100%{opacity:0}
+}
+@keyframes poodle-body-transi-shape {
+0%,7.14%{d:path("M146 204c0 0 115-28 165-62 45-31 45-92 45-92s87-30 167-17c97 16 110 95 111 151s-7 179-94 189c-39 5-59-21-59-21l-75 92-260-240Z")}
+14.29%,100%{d:path("M250 166c0 0 11 10 61-24 45-31 125 165 125 165s89 108 138 161c68 72 56 136 31 180s-94 67-184 55c-55-7-151-249-151-249l2-23-22-265Z")}
+}
+@keyframes poodle-body-transi-shape-2 {
+0%,7.14%{d:path("M442 399c0 0 36 125-101 127-73 0-98-47-98-47s-43 46-115 43c-58-3-92-41-95-68-2-28 13-42 13-42s-32-13-33-54 26-52 26-52-39-2-24-56 64-47 89-49c35-3 110-14 110-14 145-6 232 53 228 212Z")}
+14.29%,100%{d:path("M508 293c48 28 57 120 6 138-65 22-112-5-112-5s-89 39-160 36c-57-3-66-12-77-41-10-23 9-38 9-38s-43-14-44-52 19-43 19-43-43-27-29-78 64-45 89-46c34-3 107-14 107-14 125-28 177 36 192 143Z")}
+}
+@keyframes poodle-body-transi-shape-3 {
+0%,7.14%{d:path("M148 305c-2 19 18 32 0 42-14 8-35-8-34-42 1-27 27-46 38-34 12 13-3 19-4 34Z")}
+14.29%,100%{d:path("M188 255c0 18 20 29 3 39-14 9-35-5-36-38-1-24 24-44 35-33 12 11-2 18-2 32Z")}
+}
+@keyframes poodle-body-transi-shape-4 {
+0%,7.14%{d:path("M218 362c-20-12-34 22-27 41 8 26 34 37 44 24 10-14-13-24-15-35s12-21-2-30Z")}
+14.29%,100%{d:path("M260 304c-20-11-31 22-24 40 10 23 37 32 45 19 10-14-14-21-16-32s9-20-5-27Z")}
+}
+@keyframes poodle-body-transi-shape-5 {
+0%,7.14%{d:path("M118 371c-16 1-24 22-12 43 11 20 35 25 42 14 7-12-9-17-16-30-7-11 2-28-14-27Z")}
+14.29%,100%{d:path("M163 318c-16 2-22 23-10 41 13 18 37 21 42 11 7-13-9-16-17-27-7-11 0-27-15-25Z")}
+}
+@keyframes poodle-body-transi-shown {
+0%,15.48%,100%{opacity:0}
+7.14%{opacity:1}
+}
+@keyframes poodle-leg-patch-back-shape {
+0%,7.14%{d:path("M298 82c0 0-4 27-43 47-25 13-51 7-51 7 0 0 13 12 28 28 15 17 93-16 86-36s-20-46-20-46Z")}
+8.93%{d:path("M296 70c-5-9-16-6-55 14-25 13-46 31-43 38 3 10 22 27 33 45 9 15 96-21 89-42s-20-47-24-55Z")}
+10.71%,100%{d:path("M293 58c-9-17-29-36-67-20-27 10-34 42-26 61 7 19 23 50 30 71 4 13 100-26 92-47s-19-47-29-65Z")}
+}
+@keyframes poodle-leg-back-translate-2 {
+0%,7.14%{translate:740px 587px}
+14.29%,15.48%,100%{translate:621px 906px}
+}
+@keyframes poodle-leg-back-rotate-2 {
+0%,7.14%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+14.29%{rotate:123.38deg}
+14.88%{rotate:122.89deg}
+15.48%,100%{rotate:121.75deg}
+}
+@keyframes poodle-leg-patch-front-l-shape {
+0%,7.14%{d:path("M-37 275c0 0-5 13 4 27 28 47 99 29 109 15 10-14 11-39 11-39 0 0-23 13-63 13-40 0-61-16-61-16Z")}
+10.71%,100%{d:path("M-26 218c-1 23-5 85-6 99 19 47 100 33 104-2 3-27 8-65 10-96 1-30-14-57-53-57-40 0-53 33-55 56Z")}
+}
+@keyframes poodle-leg-front-l-translate-2 {
+0%,7.14%{translate:535.3px 742.7px}
+14.29%{translate:426.3px 614.7px;animation-timing-function:linear}
+15.48%,100%{translate:427.3px 610.7px}
+}
+@keyframes poodle-leg-front-l-rotate-2 {
+0%,7.14%{rotate:0deg}
+14.29%{rotate:10.02deg;animation-timing-function:linear}
+15.48%,100%{rotate:14.82deg}
+}
+@keyframes poodle-body-shape-6 {
+0%,71.43%{d:path("M279 167c0 0 22 12 83 17 55 5 85 145 85 145s78 86 127 139c68 72 56 136 31 180s-94 67-184 55c-55-7-156-248-156-248l4-22 10-266Z")}
+78.57%{d:path("M146 204c0 0 107-24 129-36 22-12 55-29 78-46s90-83 169-70c98 16 111 97 112 153s-8 179-94 189c-40 5-59-21-59-21l-75 60-260-229Z")}
+85.71%{d:path("M146 174c0 0 131-19 188-47 57-28 62-77 62-77s47-50 127-37c97 16 110 95 111 151s-7 179-94 189c-39 5-59-21-59-21l-75 82-260-240Z")}
+92.86%,100%{d:path("M146 184c0 0 131-19 188-47 57-28 62-87 62-87s47-50 127-37c97 16 110 95 111 151s-7 179-94 189c-39 5-59-21-59-21l-75 92-260-240Z")}
+}
+@keyframes poodle-body-shape-7 {
+0%,71.43%{d:path("M519 316c45 34 44 134-9 145-67 14-111-18-111-18s-93 28-163 17c-56-10-64-20-72-50-6-25 8-41 8-41s-36-15-32-53 26-44 26-44-41-28-21-77 69-37 94-36c34 2 108 0 108 0 127-13 170 49 172 157Z")}
+78.57%{d:path("M442 399c0 0 36 125-101 127-73 0-98-47-98-47s-43 46-115 43c-58-3-92-41-95-68-2-28 13-42 13-42s-32-13-33-54 26-52 26-52-39-2-24-56 64-47 89-49c35-3 110-14 110-14 145-6 232 53 228 212Z")}
+85.71%{d:path("M442 369c0 0 36 125-101 127-73 0-98-47-98-47s-43 46-115 43c-58-3-93-41-95-68-2-28 13-42 13-42s-32-13-33-54 26-52 26-52-39-22-25-76 65-46 90-43c38 4 109 0 109 0 146-6 233 53 229 212Z")}
+92.86%,100%{d:path("M442 379c0 0 36 125-101 127-73 0-98-47-98-47s-43 46-115 43c-58-3-93-41-95-68-2-28 13-42 13-42s-32-13-33-54 26-52 26-52-39-22-25-76 65-46 90-43c38 4 109 0 109 0 146-6 233 53 229 212Z")}
+}
+@keyframes poodle-body-shape-8 {
+0%,71.43%{d:path("M203 251c-1 18 19 30 2 39-15 8-35-7-35-39 0-25 27-43 37-32 12 12-3 18-4 32Z")}
+78.57%{d:path("M148 305c-2 19 18 32 0 42-14 8-35-8-34-42 1-27 27-46 38-34 12 13-3 19-4 34Z")}
+85.71%{d:path("M147 275c-1 19 19 32 1 42-15 8-35-8-34-42 0-27 27-46 38-34 12 13-3 19-5 34Z")}
+92.86%,100%{d:path("M147 285c-1 19 19 32 1 42-15 8-35-8-34-42 0-27 27-46 38-34 12 13-3 19-5 34Z")}
+}
+@keyframes poodle-body-shape-9 {
+0%,71.43%{d:path("M260 304c-20-11-31 22-24 40 10 23 37 32 45 19 10-14-14-21-16-32s9-20-5-27Z")}
+78.57%{d:path("M218 362c-20-12-34 22-27 41 8 26 34 37 44 24 10-14-13-24-15-35s12-21-2-30Z")}
+85.71%{d:path("M218 332c-20-12-34 22-28 41 8 26 35 37 45 24 10-14-13-24-15-35s11-21-2-30Z")}
+92.86%,100%{d:path("M218 342c-20-12-34 22-28 41 8 26 35 37 45 24 10-14-13-24-15-35s11-21-2-30Z")}
+}
+@keyframes poodle-body-shape-10 {
+0%,71.43%{d:path("M175 313c-16 1-23 21-11 41 11 18 35 22 41 12 8-12-8-16-16-27-7-11 2-27-14-26Z")}
+78.57%{d:path("M118 371c-16 1-24 22-12 43 11 20 35 25 42 14 7-12-9-17-16-30-7-11 2-28-14-27Z")}
+85.71%{d:path("M118 341c-16 1-24 22-12 43 11 20 35 25 41 14 8-12-8-17-15-30-7-11 2-28-14-27Z")}
+92.86%,100%{d:path("M118 351c-16 1-24 22-12 43 11 20 35 25 41 14 8-12-8-17-15-30-7-11 2-28-14-27Z")}
+}
+@keyframes poodle-body-shown-3 {
+0%{opacity:0}
+71.43%,100%{opacity:1}
+}
+@keyframes poodle-leg-patch-back-shape-2 {
+0%,71.43%{d:path("M293 58c-9-17-29-36-67-20-27 10-34 42-26 61 7 19 23 50 30 71 4 13 100-26 92-47s-19-47-29-65Z")}
+73.21%{d:path("M296 70c-5-9-16-6-55 14-25 13-46 31-43 38 3 10 22 27 33 45 9 15 96-21 89-42s-20-47-24-55Z")}
+75%,100%{d:path("M298 82c0 0-4 27-43 47-25 13-51 7-51 7 0 0 13 12 28 28 15 17 93-16 86-36s-20-46-20-46Z")}
+}
+@keyframes poodle-leg-back-translate-3 {
+0%,71.43%{translate:621px 906px}
+78.57%{translate:705px 602px;animation-timing-function:linear}
+79.76%,100%{translate:710.8px 599.5px}
+}
+@keyframes poodle-leg-back-rotate-3 {
+0%,71.43%{rotate:114.61deg}
+78.57%{rotate:-8.19deg;animation-timing-function:linear}
+79.76%,100%{rotate:-6.83deg}
+}
+@keyframes poodle-leg-patch-back-shown {
+0%,79.76%,100%{opacity:0}
+71.43%{opacity:1}
+}
+@keyframes poodle-leg-patch-front-l-shape-2 {
+0%,71.43%{d:path("M-26 218c-1 23-5 85-6 99 19 47 100 33 104-2 3-27 8-65 10-96 1-30-14-57-53-57-40 0-53 33-55 56Z")}
+75%,100%{d:path("M-37 275c0 0-5 13 4 27 28 47 99 29 109 15 10-14 11-39 11-39 0 0-23 13-63 13-40 0-61-16-61-16Z")}
+}
+@keyframes poodle-leg-front-l-translate-3 {
+0%,71.43%{translate:474.3px 614.7px}
+78.57%,79.76%,100%{translate:535.3px 742.7px}
+}
+@keyframes poodle-leg-front-l-rotate-3 {
+0%,71.43%{rotate:12.23deg}
+75%{rotate:16.73deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+78.57%,79.76%,100%{rotate:0deg}
+}
+@keyframes poodle-head-frontal-shape {
+0%,21.43%{d:path("M-12-309c0 0-99-42-112-20s-49 24-90 36-97 11-107 36-2 56 42 90c41 32 164 28 214 18 18-4 53-160 53-160Z")}
+25%{d:path("M-12-309c0 0-118-14-124-3s-50 62-68 117-43 114-19 132 55 20 99-5c43-26 62-36 96-42 17-2 16-199 16-199Z")}
+28.57%,100%{d:path("M-12-309c0 0-137 13-137 13s-24 47-11 153 11 143 38 147 53-29 65-46c12-17 47-28 65-29 18-1-20-238-20-238Z")}
+}
+@keyframes poodle-head-frontal-shape-2 {
+0%,21.43%{d:path("M-287-233c13-25 10-36 3-42s-49 0-56 14 16 59 24 61 16-8 29-33Z")}
+25%{d:path("M-193-95c-24-19-32-20-39-14s-11 54 2 65 64-3 68-11-7-20-31-40Z")}
+28.57%,100%{d:path("M-107-35c-28-6-37-1-42 7s12 48 28 52 53-31 54-39-13-14-40-20Z")}
+}
+@keyframes poodle-head-frontal-shown {
+0%,28.57%,100%{opacity:0}
+21.43%{opacity:1}
+}
+@keyframes poodle-head-frontal-shape-3 {
+0%,28.57%{d:path("M-12-309c0 0-137 13-137 13s-56 55 2 145c59 93 103 161 129 153s36-21 40-42 0-58-9-112c-7-40-25-157-25-157Z")}
+32.14%{d:path("M-48-322c-50-39-91-28-134 5s-23 76 35 166c59 93 95 163 122 159s43-25 49-44 13-54-5-116c-10-40-17-131-67-170Z")}
+35.71%,100%{d:path("M-10-284c-12-60-168-31-168-31s-27 74 31 164c59 93 87 164 114 166s50-30 60-48 25-49-1-119c-15-39-24-71-36-132Z")}
+}
+@keyframes poodle-head-frontal-shape-4 {
+0%,28.57%{d:path("M-22-40c-27 7-34 15-34 25s35 35 51 32c29-6 30-48 28-56s-18-7-45-1Z")}
+35.71%,100%{d:path("M-22-26c-28-3-37 3-41 12s17 46 33 48c16 2 49-36 49-44s-13-13-41-16Z")}
+}
+@keyframes poodle-head-frontal-translate {
+0%,28.57%{translate:436.5px 359.7px}
+29.17%{translate:457.5px 359.1px}
+29.76%{translate:478.5px 356.9px}
+30.36%{translate:499.2px 353.1px}
+30.95%{translate:519.6px 347.6px}
+31.55%{translate:539.4px 340.6px}
+32.14%{translate:558.7px 332.1px}
+32.74%{translate:577.3px 322.2px}
+33.33%{translate:595.1px 310.9px}
+33.93%{translate:612px 298.3px}
+34.52%{translate:628px 284.6px}
+35.12%{translate:642.9px 269.8px}
+35.71%,100%{translate:656.5px 253.7px}
+}
+@keyframes poodle-head-frontal-rotate {
+0%,28.57%{rotate:-11.71deg}
+35.71%,100%{rotate:-113.58deg}
+}
+@keyframes poodle-hair-translate {
+7.14%,85.71%,0%,100%{translate:378.5px 60.6px}
+14.29%{translate:387.6px 42.1px}
+21.43%,71.43%{translate:380.7px 55.7px}
+28.57%{translate:394.6px 61.7px}
+78.57%{translate:382.6px 59.5px}
+92.86%{translate:379.5px 65.6px}
+}
+@keyframes poodle-hair-rotate {
+0%,85.71%,100%{rotate:0deg}
+7.14%{rotate:-12.67deg}
+14.29%{rotate:26.98deg}
+21.43%,71.43%{rotate:0.5deg}
+28.57%{rotate:-10.56deg}
+78.57%{rotate:-10.05deg}
+92.86%{rotate:-7.08deg}
+}
+@keyframes poodle-hair-scale {
+21.43%,0%,82.14%,100%{scale:1 1}
+76.19%,28.57%{scale:0.661 1}
+}
+@keyframes poodle-hair-shape {
+0%,28.57%,75%,100%{d:path("M224 136c8 6 29 24-2 66-25 35-86 68-167 62-44-2-55-19-50-35s118-70 118-70l101-23Z")}
+35.71%{d:path("M225 132c9 5 30 21 3 66-22 37-78 74-160 75-44 1-51-13-48-29s101-88 101-88l104-24Z")}
+42.86%{d:path("M228 134c8 6 29 24-3 67-25 34-84 66-165 61-44-2-55-19-50-35s107-70 107-70l111-23Z")}
+71.43%,57.14%{d:path("M224 136c8 6 29 24-2 66-25 35-86 68-167 62-44-2-55-19-50-35s108-70 108-70l111-23Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes poodle-hair-shape-2 {
+0%,28.57%,75%,100%{d:path("M99-11c0 0 33 18 40 37 8 24 6 33 22 59s70 48 68 57c-1 3-28 58-94 80-65 21-127 24-129 12-1-5 23-68 38-130 7-31 18-99 18-99s37-16 37-16Z")}
+35.71%{d:path("M132-13c0 0 0 21 1 42 1 22 3 31 25 56s74 43 72 53c0 3-22 60-87 87-63 27-119 36-122 24-1-5-2-71-9-142-7-69 48-148 99-152s21 32 21 32Z")}
+42.86%{d:path("M107 3c0 0 8 0 22 19 17 24 9 37 29 63s77 46 75 56c-1 2-28 58-94 79-66 22-126 24-128 12-1-5-5-59-3-129 3-93 58-162 58-162s41 62 41 62Z")}
+50%{d:path("M99 0c0 0 17 5 31 24 17 24 8 35 28 61s73 48 71 57c-1 3-28 58-94 80-65 21-127 24-129 12-1-5-2-60 0-131 3-92 49-154 49-154s44 51 44 51Z")}
+71.43%,57.14%{d:path("M99 0c0 0 17 5 31 24 17 24 8 35 28 61s73 48 71 57c-1 3-28 58-94 80-65 21-127 24-129 12-1-5 6-72 6-123 1-31-8-105-8-105s95-6 95-6Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes poodle-hair-shape-3 {
+0%,28.57%,75%,100%{d:path("M175 211l-2-1c-1 0-21-6-26-26-4-13-3-23-2-32s1-16-2-26c-5-16-10-21-17-27-5-4-15-14-18-21-14-25-10-49-10-53 0-5 2-10 6-10s8 2 7 8c-1 6 0 26 6 45 2 5 11 14 16 17 7 6 16 14 23 36 4 13 3 23 3 33-1 8-1 15 1 25 3 11 16 15 17 15 4 2 7 6 6 10-1 4-5 7-8 7Z")}
+35.71%{d:path("M182 210l-2 0c-1 0-29-7-35-28-4-13-3-23-3-31s-2-15-6-25c-6-16-19-17-28-23-6-4-13-8-18-15-20-25-1-61 0-62 1-5 6-7 10-6s7 6 6 10c0 0-18 29-3 48 3 5 8 8 14 11 10 7 27 10 35 32 5 13 8 22 7 31 0 8-1 16 2 25 3 12 21 17 21 17 5 1 8 5 7 10 0 3-4 6-7 6Z")}
+42.86%{d:path("M178 209l-1 0c-2 0-26-6-32-27-4-13-3-23-3-31s-2-15-6-25c-6-16-14-21-23-27-7-4-13-8-19-15-20-25-1-60-1-62 1-4 6-7 10-5s7 5 6 10c0 0-16 28-2 47 4 5 9 8 15 11 10 6 22 14 30 36 5 13 8 22 7 31 0 8-1 16 2 25 3 12 19 16 20 16 4 1 7 5 6 10-1 4-5 6-9 6Z")}
+71.43%,57.14%{d:path("M175 211l-2-1c-1 0-26-6-32-26-4-13-3-23-2-32s1-16-3-26c-6-16-14-21-23-27-7-4-13-8-19-15-20-25-9-63-9-64 2-5 6-7 11-6s7 6 5 10c0 1-8 31 6 50 4 5 9 8 15 11 10 6 22 14 30 36 5 13 4 23 3 33 0 8-1 15 2 25 3 11 19 15 20 15 4 2 7 6 6 10-1 4-5 7-8 7Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes poodle-hair-shape-4 {
+0%,28.57%,75%,100%{d:path("M94 241c-2 0-3-1-5-2-1-1-11-12-14-33-1-11-1-16 4-31 6-16 11-22 14-32s2-19-3-27c-5-7-12-15-16-27-9-28 3-54 4-57 0-4 1-9 6-8s7 3 6 8c0 6-8 34-2 52 3 9 7 15 11 22 6 9 15 23 10 39-4 15-13 25-16 34-3 9-2 18-1 25 2 15 8 22 8 22 3 3 4 9 1 12-2 2-4 3-7 3Z")}
+35.71%{d:path("M108 246c-2 0-4 0-5-2-1 0-17-12-23-33-3-10-3-26 0-34 2-9 1-15-4-28s-16-19-24-27c-7-7-15-15-21-27-13-28 11-69 12-71 2-4 6-6 11-5s6 7 5 11c-4 10-22 40-13 58 5 9 11 15 17 22 10 9 21 16 28 33 7 16 8 29 5 39-2 7-2 19 0 25 4 15 16 24 16 24 4 3 5 8 2 11-1 2-4 4-6 4Z")}
+42.86%{d:path("M98 239c-2 0-4 0-5-2-1 0-16-13-20-34-2-11 0-19 3-27 2-9 1-17-2-30s-9-20-17-28c-7-7-15-15-20-27-14-28 9-68 9-70 2-4 7-7 11-5s7 6 5 11c-4 10-19 39-10 57 4 9 10 15 17 22 9 9 18 18 22 37 3 17 4 28 1 37-2 8-4 13-3 20 3 15 14 25 15 25 3 3 4 8 1 11-2 2-4 3-7 3Z")}
+71.43%,57.14%{d:path("M94 241c-2 0-3-1-5-2-1-1-16-13-20-35-2-10 1-18 3-27 2-8 5-18 2-31s-9-20-17-28c-7-7-15-15-20-27-14-28 1-71 2-72 1-5 6-7 10-5s7 6 5 10c-4 11-11 42-2 60 4 9 10 15 17 22 9 9 18 18 22 37 3 17 0 29-3 39-2 7-4 13-2 19 2 16 14 25 14 25 3 3 4 9 1 12-2 2-4 3-7 3Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes poodle-hair-translate-2 {
+0%,28.57%{translate:237.3px 32.1px}
+35.71%{translate:224.8px 103px}
+42.86%{translate:247.5px 106.6px}
+50%{translate:270px 81.8px}
+57.14%{translate:244.6px 49.7px}
+71.43%,64.29%{translate:244.9px 53.9px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+75%,100%{translate:273.7px 56.2px}
+}
+@keyframes poodle-hair-rotate-2 {
+0%,28.57%{rotate:31.9deg}
+35.71%{rotate:102.4deg;animation-timing-function:cubic-bezier(.61,0,.83,.83)}
+42.86%{rotate:74.01deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+50%{rotate:0deg}
+57.14%{rotate:-27.9deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+71.43%,64.29%{rotate:-19.35deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+75%,100%{rotate:20.07deg}
+}
+@keyframes poodle-hair-scale-2 {
+0%,28.57%,75%,100%{scale:-0.75 1;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+71.43%,35.71%{scale:-1 1}
+72.02%{scale:-0.986 1}
+72.62%{scale:-0.953 1}
+73.21%{scale:-0.909 1}
+73.81%{scale:-0.858 1}
+74.4%{scale:-0.802 1}
+}
+@keyframes poodle-head-translate-6 {
+0%,28.57%{translate:491.3px 455.8px}
+35.71%{translate:531.3px 390.8px}
+42.86%{translate:515.3px 392.8px}
+50%{translate:511.3px 396.8px}
+64.29%,57.14%{translate:514.3px 396.8px}
+71.43%{translate:525.3px 425.8px;animation-timing-function:linear}
+76.19%,100%{translate:414.6px 447.8px}
+}
+@keyframes poodle-head-rotate-6 {
+0%,28.57%{rotate:-11.08deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.71%{rotate:6.95deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+42.86%{rotate:-6.61deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{rotate:-7.74deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%{rotate:4.98deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+64.29%,59.52%{rotate:3.45deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+71.43%{rotate:10.81deg}
+72.02%{rotate:10.19deg}
+72.62%{rotate:8.31deg}
+73.21%{rotate:5.28deg}
+73.81%{rotate:1.42deg}
+75%{rotate:-6.86deg}
+75.6%{rotate:-10.46deg}
+76.19%,100%{rotate:-13.39deg}
+}
+@keyframes poodle-head-scale-3 {
+71.43%,0%,28.57%{scale:0.95 0.95}
+76.19%,100%{scale:0.983 0.983}
+}
+@keyframes poodle-hair-shown {
+0%,76.19%,100%{opacity:0}
+28.57%{opacity:1}
+}
+@keyframes poodle-bun-translate {
+28.57%,0%,78.57%,100%{translate:330.8px 54.3px}
+71.43%,35.71%{translate:302.6px 57.8px}
+}
+@keyframes poodle-bun-rotate {
+28.57%,0%,78.57%,100%{rotate:0deg}
+71.43%,35.71%{rotate:-7.08deg}
+}
+@keyframes poodle-eye-fade {
+0%,78.57%,100%{opacity:1}
+21.43%{opacity:0}
+}
+@keyframes poodle-eye-translate {
+21.43%,0%,78.57%,100%{translate:242.6px 117.4px}
+28.57%{translate:329.6px 124.8px}
+71.43%,35.71%{translate:462.6px 62.9px}
+75%{translate:494.3px 119.1px}
+76.19%{translate:372.4px 141.9px}
+}
+@keyframes poodle-eye-rotate {
+21.43%,0%,78.57%,100%{rotate:0deg}
+28.57%{rotate:6.86deg}
+71.43%,35.71%{rotate:-12.04deg}
+}
+@keyframes poodle-eye-closed-fade {
+0%,33.33%,78.57%,100%{opacity:0}
+21.43%,75%{opacity:1}
+}
+@keyframes poodle-eye-closed-translate {
+28.57%,0%,78.57%,100%{translate:26.8px 34.1px}
+33.33%{translate:15.6px 40.4px}
+75%{translate:3.7px 33.8px}
+76.19%{translate:-29.4px 31.4px}
+}
+@keyframes poodle-eye-closed-rotate {
+28.57%,0%,76.19%,100%{rotate:0deg}
+33.33%{rotate:-37.21deg}
+75%{rotate:-27.04deg}
+}
+@keyframes poodle-eye-closed-scale {
+28.57%,0%,76.19%,100%{scale:1 1}
+33.33%{scale:0.141 1}
+75%{scale:0.13 1}
+}
+@keyframes poodle-eye-closed-translate-2 {
+0%,25%{translate:173.7px 86.8px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+28.57%{translate:219.3px 112.1px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+71.43%,35.71%{translate:400.3px 111px}
+72.02%{translate:395px 121.7px}
+72.62%{translate:387.8px 131.1px}
+73.21%{translate:378.8px 139px}
+73.81%{translate:368.4px 144.7px}
+74.4%{translate:357px 147.9px}
+75%,100%{translate:345.1px 148.8px}
+}
+@keyframes poodle-eye-closed-rotate-2 {
+0%,25%{rotate:37.84deg}
+28.57%{rotate:25.54deg}
+71.43%,35.71%{rotate:-12.04deg}
+75%,100%{rotate:7.09deg}
+}
+@keyframes poodle-eye-closed-scale-2 {
+0%,25%{scale:0.041 1}
+28.57%{scale:0.6 1}
+35.71%,71.43%,100%{scale:1 1}
+}
+@keyframes poodle-head-translate-7 {
+0%,25%{translate:492.3px 427.8px;animation-timing-function:linear}
+28.57%{translate:491.3px 455.8px}
+35.71%{translate:531.3px 390.8px}
+42.86%{translate:515.3px 392.8px}
+50%{translate:511.3px 396.8px}
+64.29%,57.14%{translate:514.3px 396.8px}
+71.43%{translate:525.3px 425.8px;animation-timing-function:linear}
+76.19%,100%{translate:414.6px 447.8px}
+}
+@keyframes poodle-head-rotate-7 {
+0%,25%{rotate:-10.92deg}
+28.57%{rotate:-11.08deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.71%{rotate:6.95deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+42.86%{rotate:-6.61deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{rotate:-7.74deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%{rotate:4.98deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+64.29%,59.52%{rotate:3.45deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+71.43%{rotate:10.81deg}
+72.02%{rotate:10.19deg}
+72.62%{rotate:8.31deg}
+73.21%{rotate:5.28deg}
+73.81%{rotate:1.42deg}
+75%{rotate:-6.86deg}
+75.6%{rotate:-10.46deg}
+76.19%,100%{rotate:-13.39deg}
+}
+@keyframes poodle-head-scale-4 {
+71.43%,0%,25%{scale:0.95 0.95}
+76.19%,100%{scale:0.983 0.983}
+}
+@keyframes poodle-eye-closed-shown {
+0%,76.19%,100%{opacity:0}
+25%{opacity:1}
+}
+</style>
+<defs><linearGradient id="poodle-light" gradientUnits="userSpaceOnUse" x1="118.7" y1="211.1" x2="75.7" y2="64.1"><stop offset="0" class="poodle-shade"/><stop offset="0.5" class="poodle-shade-2"/><stop offset="1" class="poodle-shade-3"/></linearGradient><linearGradient id="poodle-light-2" gradientUnits="userSpaceOnUse" x1="118.7" y1="211.1" x2="75.7" y2="64.1"><stop offset="0" class="poodle-shade"/><stop offset="0.5" class="poodle-shade-2"/><stop offset="1" class="poodle-shade-3"/></linearGradient><linearGradient id="poodle-light-3" gradientUnits="userSpaceOnUse" x1="124.8" y1="192.1" x2="419.9" y2="158.1"><stop offset="0" class="poodle-shade-3"/><stop offset="0.5" class="poodle-shade-4"/><stop offset="1" class="poodle-shade-5"/></linearGradient><linearGradient id="poodle-light-4" gradientUnits="userSpaceOnUse" x1="20.5" y1="-54.7" x2="-150" y2="-309.1"><stop offset="0" class="poodle-shade-3"/><stop offset="0.5" class="poodle-shade-4"/><stop offset="1" class="poodle-shade-5"/></linearGradient><mask id="poodle-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="poodle-head-fill-patch" d="M-4-269c-39-77-158-103-161 44s19 200 55 254 154 3 161-54c7-57 10-115-55-244Z"/></mask><linearGradient id="poodle-light-5" gradientUnits="userSpaceOnUse" x1="124.8" y1="192.1" x2="419.9" y2="158.1"><stop offset="0" class="poodle-shade-3"/><stop offset="0.5" class="poodle-shade-4"/><stop offset="1" class="poodle-shade-5"/></linearGradient><radialGradient id="poodle-light-6" gradientUnits="userSpaceOnUse" cx="116" cy="-44.1" r="211.1"><stop offset="0.65" class="poodle-shade-6"/><stop offset="0.861" class="poodle-shade-7"/><stop offset="1" class="poodle-shade-8"/></radialGradient><linearGradient id="poodle-light-7" gradientUnits="userSpaceOnUse" x1="-209.5" y1="-160.5" x2="60" y2="-243.5"><stop offset="0" class="poodle-shade-3"/><stop offset="0.5" class="poodle-shade-4"/><stop offset="1" class="poodle-shade-5"/></linearGradient><linearGradient id="poodle-light-8" gradientUnits="userSpaceOnUse" x1="20.7" y1="-125.7" x2="-150.2" y2="-352.5"><stop offset="0" class="poodle-shade-3"/><stop offset="0.5" class="poodle-shade-4"/><stop offset="1" class="poodle-shade-5"/></linearGradient><linearGradient id="poodle-light-9" gradientUnits="userSpaceOnUse" x1="118.7" y1="211.1" x2="75.7" y2="64.1"><stop offset="0" class="poodle-shade"/><stop offset="0.5" class="poodle-shade-2"/><stop offset="1" class="poodle-shade-3"/></linearGradient><linearGradient id="poodle-light-10" gradientUnits="userSpaceOnUse" x1="118.7" y1="211.1" x2="75.7" y2="64.1"><stop offset="0" class="poodle-shade"/><stop offset="0.5" class="poodle-shade-2"/><stop offset="1" class="poodle-shade-3"/></linearGradient><radialGradient id="poodle-light-11" gradientUnits="userSpaceOnUse" cx="126.6" cy="-75" r="254.2"><stop offset="0.65" class="poodle-shade-6"/><stop offset="0.889" class="poodle-shade-7"/><stop offset="1" class="poodle-shade-8"/></radialGradient></defs>
+<g class="poodle-head"><g transform="translate(-312.5 -279.1)"><g class="poodle-tongue-2"><g transform="translate(-54.5 -24.7)"><g class="poodle-tongue-fade-2"><path class="poodle-tongue" d="M48-5c0 0-34 36-40 43s-8 20 1 29 29 7 36 0c6-6 41-41 41-41l-38-31Z"/></g></g></g></g></g><g class="poodle-hair-back-shown-2"><g class="poodle-head-2"><g transform="translate(-312.5 -279.1)"><g class="poodle-hair-back-4"><g transform="translate(-61 -14.5)"><g class="poodle-hair-back-fade-2"><path class="poodle-hair-back" d="M224 136c8 6 29 24-2 66-25 35-86 68-167 62-44-2-55-19-50-35s108-70 108-70l111-23Z"/><path class="poodle-hair-back-2" d="M99 0c0 0 17 5 31 24 17 24 8 35 28 61s73 48 71 57c-1 3-28 58-94 80-65 21-127 24-129 12-1-5 6-72 6-123 1-31-8-105-8-105l95-6Z"/><path class="poodle-hair-back-3" d="M175 211l-2-1c-1 0-26-6-32-26-4-13-3-23-2-32s1-16-3-26c-6-16-14-21-23-27-7-4-13-8-19-15-20-25-9-63-9-64 2-5 6-7 11-6s7 6 5 10c0 1-8 31 6 50 4 5 9 8 15 11 10 6 22 14 30 36 5 13 4 23 3 33 0 8-1 15 2 25 3 11 19 15 20 15 4 2 7 6 6 10-1 4-5 7-8 7Z"/><path class="poodle-hair-back-3" d="M94 241c-2 0-3-1-5-2-1-1-16-13-20-35-2-10 1-18 3-27 2-8 5-18 2-31s-9-20-17-28c-7-7-15-15-20-27-14-28 1-71 2-72 1-5 6-7 10-5s7 6 5 10c-4 11-11 42-2 60 4 9 10 15 17 22 9 9 18 18 22 37 3 17 0 29-3 39-2 7-4 13-2 19 2 16 14 25 14 25 3 3 4 9 1 12-2 2-4 3-7 3Z"/></g></g></g></g></g></g><g class="poodle-hair-back-shown-4"><g class="poodle-head-3"><g transform="translate(-312.5 -279.1)"><g class="poodle-hair-back-6"><g transform="translate(-61 -14.5)"><path class="poodle-hair-back" d="M224 136c8 6 29 24-2 66-25 35-86 68-167 62-44-2-55-19-50-35s118-70 118-70l101-23Z"/><path class="poodle-hair-back-5" d="M99-11c0 0 33 18 40 37 8 24 6 33 22 59s70 48 68 57c-1 3-28 58-94 80-65 21-127 24-129 12-1-5 23-68 38-130 7-31 18-99 18-99l37-16Z"/><path class="poodle-hair-back-3" d="M175 211l-2-1c-1 0-21-6-26-26-4-13-3-23-2-32s1-16-2-26c-5-16-10-21-17-27-5-4-15-14-18-21-14-25-10-49-10-53s2-10 6-10 8 2 7 8 0 26 6 45c2 5 11 14 16 17 7 6 16 14 23 36 4 13 3 23 3 33-1 8-1 15 1 25 3 11 16 15 17 15 4 2 7 6 6 10-1 4-5 7-8 7Z"/><path class="poodle-hair-back-3" d="M94 241c-2 0-3-1-5-2-1-1-11-12-14-33-1-11-1-16 4-31s11-22 14-32 2-19-3-27c-5-7-12-15-16-27-9-28 3-54 4-57s1-9 6-8 7 3 6 8-8 34-2 52c3 9 7 15 11 22 6 9 15 23 10 39s-13 25-16 34-2 18-1 25c2 15 8 22 8 22 3 3 4 9 1 12-2 2-4 3-7 3Z"/></g></g></g></g></g><g class="poodle-head"><g transform="translate(-312.5 -279.1)"><g class="poodle-head-fade-2"><path class="poodle-head-4" d="M243 15c0 0 2 18-8 28s-44 11-99 13c-47 3-108 0-108 0s-19 52 2 87c31 51 60 61 132 75 45 9 61 16 64 27 3 10-2 73-2 73l213-2-53-316-141 15Z"/><path class="poodle-head-5" d="M11 55c-11 17 5 68 12 69 17 3 59-54 50-65-4-6-55-14-62-4Z"/></g></g></g><g class="poodle-head-fill-patch-shown-2"><g class="poodle-head-6"><g transform="translate(-312.5 -279.1)"><g transform="matrix(1.033 0.202 -0.202 1.033 322.6 341.4)"><g mask="url(#poodle-window)"><g class="poodle-head-fill-patch-light"><g transform="translate(-20.5 54.7)"><rect x="-8192" y="-8192" width="16384" height="16384" class="poodle-ground"/></g></g></g></g></g></g></g><g class="poodle-head-flip-shown-2"><g class="poodle-head-7"><g transform="translate(-312.5 -279.1)"><g class="poodle-head-flip-3"><g transform="translate(-312.5 -279.1)"><path class="poodle-head-flip" d="M243 15c0 0 2 18-8 28s-44 11-99 13c-47 3-108 0-108 0s-19 52 2 87c31 51 60 61 132 75 45 9 61 16 64 27s-2 73-2 73l213-2-53-316-141 15Z"/><path class="poodle-head-flip-2" d="M11 55c-11 17 5 68 12 69 17 3 59-54 50-65-4-6-55-14-62-4Z"/></g></g></g></g></g><g class="poodle-leg-front-r-3"><g transform="translate(-92.6 -73.1)"><path class="poodle-leg-front-r" d="M37 73c0 0-1 104-1 123 0 19-7 73-10 86-8 40 24 64 62 53 32-9 52-26 56-62 5-46 7-119 7-138 0-19 1-68 1-68 1-58-116-67-115 6Z"/><path class="poodle-leg-front-r-2" d="M179 168c-9-20-28-26-28-26s-4 45-60 42c-60-3-54-41-54-41s-36 18-36 61c-1 34 17 71 71 82 70 14 100-35 100-35 19-30 15-67 7-83Z"/></g></g><g class="poodle-body-sit-shown-2"><g transform="matrix(1 0 0 1 327.4 395.6)"><path class="poodle-body-sit" d="M412 213c-6-18-24-40-36-49-6-40-17-78-38-102-52-60-100-41-100-41s-146 20-169 20c-24 0-72-2-80 50s31 68 31 68-25 12-20 51 36 47 36 47-13 16-8 41 41 57 96 54c68-3 104-51 104-51s28 41 96 34c121-12 95-105 88-122Z"/><path class="poodle-body-sit-2" d="M353 212l-215 125 54 110c0 0-23 19-18 56 13 81 130 85 182 82s127-17 138-109c10-76-38-118-38-118l-72-77-31-69Z"/><path class="poodle-body-sit-3" d="M54 133c1 18 21 28 5 39-13 9-34-4-36-37-2-24 21-45 32-35 12 11-1 18-1 33Z"/><path class="poodle-body-sit-4" d="M33 197c-15 3-20 23-7 42 12 17 35 20 40 9 6-13-9-16-17-27-8-10-1-27-16-24Z"/></g></g><g class="poodle-leg-front-l-3"><g transform="translate(-105.8 -65)"><path class="poodle-leg-front-l" d="M110 0c-26 1-67 15-67 70 0 49 2 124 0 144s-10 53-11 69-1 42 44 46 73-32 78-63c6-30 15-148 18-201 4-53-37-65-62-65Z"/><path class="poodle-leg-front-l-2" d="M11 225c0 0 18 46 76 56 63 10 109-19 113-83 3-49-33-64-33-64s-6 44-73 34c-47-7-51-46-51-46s-15 7-25 20c-16 21-18 60-7 83Z"/></g></g><g class="poodle-leg-back-3"><g transform="translate(-74.8 -84.5)"><path class="poodle-leg-back" d="M56 21c-36 20-56 60-13 100 13 12 32 28 46 54 13 27 9 96 8 111-1 16 2 59 54 59 57 0 48-74 48-86 0-33-3-90-15-108-13-18-19-38-28-56-15-32-17-41-24-61-8-20-40-34-76-13Z"/><path class="poodle-leg-back-2" d="M84 166c0 0-25 11-18 61 5 38 42 60 84 63 26 2 55-7 75-33 20-26 28-76-20-110-11-9-28-9-28-9s3 41-39 46c-42 5-54-18-54-18Z"/></g></g><g class="poodle-tail-3"><g transform="translate(-50 -267.3)"><path class="poodle-tail" d="M79 158c0 0 11 32 1 54-13 27-37 34-37 34l18 44c0 0 36-18 58-62 19-38 7-73 7-73l-47 3Z"/><path class="poodle-tail-2" d="M102 3c-76-3-102 77-91 119 12 46 75 100 148 61 63-34 48-112 34-133-11-17-26-45-91-47Z"/></g></g><g class="poodle-body-shown-2"><g transform="matrix(1 0 0 1 197.8 274.6)"><path class="poodle-body" d="M146 184c0 0 131-19 188-47 57-28 62-87 62-87s47-50 127-37c97 16 110 95 111 151s-7 179-94 189c-39 5-59-21-59-21l-75 92-260-240Z"/><path class="poodle-body-2" d="M442 379c0 0 36 125-101 127-73 0-98-47-98-47s-43 46-115 43c-58-3-93-41-95-68s13-42 13-42-32-13-33-54 26-52 26-52-39-22-25-76 65-46 90-43c38 4 109 0 109 0 146-6 233 53 229 212Z"/><path class="poodle-body-3" d="M147 285c-1 19 19 32 1 42-15 8-35-8-34-42 0-27 27-46 38-34 12 13-3 19-5 34Z"/><path class="poodle-body-4" d="M218 342c-20-12-34 22-28 41 8 26 35 37 45 24 10-14-13-24-15-35s11-21-2-30Z"/><path class="poodle-body-5" d="M118 351c-16 1-24 22-12 43 11 20 35 25 41 14 8-12-8-17-15-30-7-11 2-28-14-27Z"/></g></g><g class="poodle-body-transi-shown-2"><g transform="matrix(1 0 0 1 197.8 274.6)"><path class="poodle-body-transi" d="M146 204c0 0 115-28 165-62 45-31 45-92 45-92s87-30 167-17c97 16 110 95 111 151s-7 179-94 189c-39 5-59-21-59-21l-75 92-260-240Z"/><path class="poodle-body-transi-2" d="M442 399c0 0 36 125-101 127-73 0-98-47-98-47s-43 46-115 43c-58-3-92-41-95-68-2-28 13-42 13-42s-32-13-33-54 26-52 26-52-39-2-24-56 64-47 89-49c35-3 110-14 110-14 145-6 232 53 228 212Z"/><path class="poodle-body-transi-3" d="M148 305c-2 19 18 32 0 42-14 8-35-8-34-42 1-27 27-46 38-34 12 13-3 19-4 34Z"/><path class="poodle-body-transi-4" d="M218 362c-20-12-34 22-27 41 8 26 34 37 44 24 10-14-13-24-15-35s12-21-2-30Z"/><path class="poodle-body-transi-5" d="M118 371c-16 1-24 22-12 43 11 20 35 25 42 14 7-12-9-17-16-30-7-11 2-28-14-27Z"/></g></g><g class="poodle-body-transi-shown-2"><g class="poodle-leg-back-4"><g transform="translate(-74.8 -84.5)"><g transform="matrix(1 0 0 1 -153.2 9.6)"><path class="poodle-leg-patch-back" d="M298 82c0 0-4 27-43 47-25 13-51 7-51 7 0 0 13 12 28 28 15 17 93-16 86-36s-20-46-20-46Z"/></g></g></g></g><g class="poodle-body-transi-shown-2"><g class="poodle-leg-front-l-4"><g transform="translate(-105.8 -65)"><g transform="matrix(1 0 0 1 82.5 -165.7)"><path class="poodle-leg-patch-front-l" d="M-37 275c0 0-5 13 4 27 28 47 99 29 109 15 10-14 11-39 11-39 0 0-23 13-63 13-40 0-61-16-61-16Z"/></g></g></g></g><g class="poodle-body-shown-4"><g transform="matrix(1 0 0 1 197.8 274.6)"><path class="poodle-body-6" d="M279 167c0 0 22 12 83 17 55 5 85 145 85 145s78 86 127 139c68 72 56 136 31 180s-94 67-184 55c-55-7-156-248-156-248l4-22 10-266Z"/><path class="poodle-body-7" d="M519 316c45 34 44 134-9 145-67 14-111-18-111-18s-93 28-163 17c-56-10-64-20-72-50-6-25 8-41 8-41s-36-15-32-53 26-44 26-44-41-28-21-77 69-37 94-36c34 2 108 0 108 0 127-13 170 49 172 157Z"/><path class="poodle-body-8" d="M203 251c-1 18 19 30 2 39-15 8-35-7-35-39 0-25 27-43 37-32 12 12-3 18-4 32Z"/><path class="poodle-body-9" d="M260 304c-20-11-31 22-24 40 10 23 37 32 45 19 10-14-14-21-16-32s9-20-5-27Z"/><path class="poodle-body-10" d="M175 313c-16 1-23 21-11 41 11 18 35 22 41 12 8-12-8-16-16-27-7-11 2-27-14-26Z"/></g></g><g class="poodle-leg-patch-back-shown-2"><g class="poodle-leg-back-5"><g transform="translate(-74.8 -84.5)"><g transform="matrix(1 0 0 1 -153.2 9.6)"><path class="poodle-leg-patch-back-2" d="M293 58c-9-17-29-36-67-20-27 10-34 42-26 61 7 19 23 50 30 71 4 13 100-26 92-47s-19-47-29-65Z"/></g></g></g></g><g class="poodle-leg-patch-back-shown-2"><g class="poodle-leg-front-l-5"><g transform="translate(-105.8 -65)"><g transform="matrix(1 0 0 1 82.5 -165.7)"><path class="poodle-leg-patch-front-l-2" d="M-26 218c-1 23-5 85-6 99 19 47 100 33 104-2 3-27 8-65 10-96 1-30-14-57-53-57-40 0-53 33-55 56Z"/></g></g></g></g><g class="poodle-head-frontal-shown-2"><g transform="matrix(1 0 0 1 512 512)"><path class="poodle-head-frontal" d="M-12-309c0 0-99-42-112-20s-49 24-90 36-97 11-107 36-2 56 42 90c41 32 164 28 214 18 18-4 53-160 53-160Z"/><path class="poodle-head-frontal-2" d="M-287-233c13-25 10-36 3-42s-49 0-56 14 16 59 24 61 16-8 29-33Z"/></g></g><g class="poodle-head-fill-patch-shown-2"><g class="poodle-head-frontal-5"><g transform="translate(75.5 152.3)"><path class="poodle-head-frontal-3" d="M-12-309c0 0-137 13-137 13s-56 55 2 145c59 93 103 161 129 153s36-21 40-42 0-58-9-112c-7-40-25-157-25-157Z"/><path class="poodle-head-frontal-4" d="M-22-40c-27 7-34 15-34 25s35 35 51 32c29-6 30-48 28-56s-18-7-45-1Z"/></g></g></g><g class="poodle-head"><g transform="translate(-312.5 -279.1)"><g class="poodle-hair-2"><g transform="translate(-61 -14.5)"><g class="poodle-head-fade-2"><path class="poodle-hair-back" d="M224 136c8 6 29 24-2 66-25 35-86 68-167 62-44-2-55-19-50-35s108-70 108-70l111-23Z"/><path class="poodle-hair" d="M99 0c0 0 17 5 31 24 17 24 8 35 28 61s73 48 71 57c-1 3-28 58-94 80-65 21-127 24-129 12-1-5 6-72 6-123 1-31-8-105-8-105l95-6Z"/><path class="poodle-hair-back-3" d="M175 211l-2-1c-1 0-26-6-32-26-4-13-3-23-2-32s1-16-3-26c-6-16-14-21-23-27-7-4-13-8-19-15-20-25-9-63-9-64 2-5 6-7 11-6s7 6 5 10c0 1-8 31 6 50 4 5 9 8 15 11 10 6 22 14 30 36 5 13 4 23 3 33 0 8-1 15 2 25 3 11 19 15 20 15 4 2 7 6 6 10-1 4-5 7-8 7Z"/><path class="poodle-hair-back-3" d="M94 241c-2 0-3-1-5-2-1-1-16-13-20-35-2-10 1-18 3-27 2-8 5-18 2-31s-9-20-17-28c-7-7-15-15-20-27-14-28 1-71 2-72 1-5 6-7 10-5s7 6 5 10c-4 11-11 42-2 60 4 9 10 15 17 22 9 9 18 18 22 37 3 17 0 29-3 39-2 7-4 13-2 19 2 16 14 25 14 25 3 3 4 9 1 12-2 2-4 3-7 3Z"/></g></g></g></g></g><g class="poodle-hair-shown-2"><g class="poodle-head-8"><g transform="translate(-312.5 -279.1)"><g class="poodle-hair-7"><g transform="translate(-61 -14.5)"><path class="poodle-hair-3" d="M224 136c8 6 29 24-2 66-25 35-86 68-167 62-44-2-55-19-50-35s118-70 118-70l101-23Z"/><path class="poodle-hair-4" d="M99-11c0 0 33 18 40 37 8 24 6 33 22 59s70 48 68 57c-1 3-28 58-94 80-65 21-127 24-129 12-1-5 23-68 38-130 7-31 18-99 18-99s37-16 37-16Z"/><path class="poodle-hair-5" d="M175 211l-2-1c-1 0-21-6-26-26-4-13-3-23-2-32s1-16-2-26c-5-16-10-21-17-27-5-4-15-14-18-21-14-25-10-49-10-53 0-5 2-10 6-10s8 2 7 8c-1 6 0 26 6 45 2 5 11 14 16 17 7 6 16 14 23 36 4 13 3 23 3 33-1 8-1 15 1 25 3 11 16 15 17 15 4 2 7 6 6 10-1 4-5 7-8 7Z"/><path class="poodle-hair-6" d="M94 241c-2 0-3-1-5-2-1-1-11-12-14-33-1-11-1-16 4-31 6-16 11-22 14-32s2-19-3-27c-5-7-12-15-16-27-9-28 3-54 4-57 0-4 1-9 6-8s7 3 6 8c0 6-8 34-2 52 3 9 7 15 11 22 6 9 15 23 10 39-4 15-13 25-16 34-3 9-2 18-1 25 2 15 8 22 8 22 3 3 4 9 1 12-2 2-4 3-7 3Z"/></g></g></g></g></g><g class="poodle-head"><g transform="translate(-312.5 -279.1)"><g class="poodle-bun-3"><g transform="translate(-128.2 -183.4)"><path class="poodle-bun" d="M35 153c0 0 2 9 0 13-3 5 6 13 10 16s26 21 80 22c73 1 97-24 97-24l-4-30-183 3Z"/><path class="poodle-bun-2" d="M136 0c-56 0-136 31-133 96s52 89 124 92 144-13 148-92c4-77-81-96-139-96Z"/></g></g></g></g><g class="poodle-head"><g transform="translate(-312.5 -279.1)"><g class="poodle-eye-2"><g transform="translate(-26.6 -26.7)"><g class="poodle-eye-fade-2"><path class="poodle-eye" d="M20 4c13-4 26 4 29 16s-3 26-16 30-26-4-29-17 4-26 16-29Z"/></g></g></g></g></g><g class="poodle-head"><g transform="translate(-312.5 -279.1)"><g class="poodle-eye-2"><g transform="translate(-26.6 -26.7)"><g class="poodle-eye-closed-2"><g transform="translate(-60.5 -51.3)"><g class="poodle-eye-closed-fade-2"><path class="poodle-eye-closed" d="M82 38c2 12-7 23-19 25s-24-6-25-19"/></g></g></g></g></g></g></g><g class="poodle-eye-closed-shown-2"><g class="poodle-head-9"><g transform="translate(-312.5 -279.1)"><g class="poodle-eye-closed-3"><g transform="translate(-60.5 -51.3)"><path class="poodle-eye-closed" d="M82 38c2 12-7 23-19 25s-24-6-25-19"/></g></g></g></g></g>
+</svg>

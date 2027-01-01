@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji speech-bubble">
+<style>
+.speech-bubble { --loop: 4.067s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.speech-bubble-text-box { fill: var(--emoji-grey); animation: speech-bubble-text-box-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.speech-bubble-text-box-2 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 48; stroke-linejoin: round; animation: speech-bubble-text-box-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.speech-bubble-text-box-shown-2 { animation: speech-bubble-text-box-shown var(--time) steps(1, end) }
+.speech-bubble-text-box-3 { fill: var(--emoji-grey); animation: speech-bubble-text-box-shape-2 var(--time) cubic-bezier(.17,0,0,1) }
+.speech-bubble-text-box-4 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 48; stroke-linejoin: round; animation: speech-bubble-text-box-shape-2 var(--time) cubic-bezier(.17,0,0,1) }
+.speech-bubble-text-box-5 { translate: 180.5px 988.1px; animation: speech-bubble-text-box-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.speech-bubble-text-box-shown-4 { animation: speech-bubble-text-box-shown-3 var(--time) steps(1, end) }
+.speech-bubble-point { fill: var(--emoji-grey-108) }
+.speech-bubble-point-fade-2 { animation: speech-bubble-point-fade var(--time) steps(1, end) }
+.speech-bubble-null { translate: 192px 972px; animation: speech-bubble-null-scale var(--time) linear }
+.speech-bubble-point-fade-4 { animation: speech-bubble-point-fade-3 var(--time) steps(1, end) }
+.speech-bubble-point-fade-6 { animation: speech-bubble-point-fade-5 var(--time) steps(1, end) }
+@keyframes speech-bubble-text-box-shape {
+59.84%,0%{d:path("M604 122c-342 1-480 179-483 401-1 124 79 231 201 296 60 42-11 180-68 215 0 0 201-13 256-155 31 5 62 7 94 7 266 0 482-141 482-363 0-222-138-403-482-401Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+64.75%{d:path("M703 121c-272 2-381 143-384 319-1 99 63 183 160 235 47 34 37 58 26 94 0 0 43 10 123-46 25 4 49 6 75 6 212 0 383-113 383-289 0-176-110-320-383-319Z")}
+68.03%{d:path("M919 122c-79-1-130 58-130 124-1 45 22 79 61 102 12 8 21 11 28 14 6 1 17 5 39 4 13-1 31-3 42-7 44-8 93-39 94-113 1-62-39-123-134-124Z")}
+71.31%,100%{d:path("M1045 147c0 0 0-1 0-1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1Z")}
+}
+@keyframes speech-bubble-text-box-shown {
+0%{opacity:1}
+71.31%,100%{opacity:0}
+}
+@keyframes speech-bubble-text-box-shape-2 {
+0%,78.69%{d:path("M311 923c-23 1-43 17-44 42-1 15 2 21 11 31 7 4-17 35-24 39 0 0 25-4 40-10 11-5 21-14 24-15 19-3 36-17 36-44 0-25-24-43-43-43Z")}
+90.98%,100%{d:path("M604 122c-342 1-480 179-483 401-1 124 79 231 201 296 60 42-11 180-68 215 0 0 201-13 256-155 31 5 62 7 94 7 266 0 482-141 482-363 0-222-138-403-482-401Z")}
+}
+@keyframes speech-bubble-text-box-rotate {
+0%,78.69%,90.98%,100%{rotate:0deg}
+85.25%{rotate:-1deg}
+}
+@keyframes speech-bubble-text-box-shown-3 {
+0%{opacity:0}
+78.69%,100%{opacity:1}
+}
+@keyframes speech-bubble-point-fade {
+6.56%,30.33%,54.1%,0%,100%{opacity:1}
+10.66%,34.43%,60.66%{opacity:0}
+}
+@keyframes speech-bubble-null-scale {
+86.07%,0%,90.98%,100%{scale:1 1;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+86.89%{scale:0.95 0.95}
+89.34%{scale:0.987 0.987}
+90.16%{scale:0.996 0.996}
+}
+@keyframes speech-bubble-point-fade-3 {
+6.56%,23.77%,47.54%,0%,93.44%,100%{opacity:1}
+10.66%,34.43%,60.66%{opacity:0}
+}
+@keyframes speech-bubble-point-fade-5 {
+6.56%,17.21%,40.98%,0%,86.89%,100%{opacity:1}
+10.66%,34.43%,60.66%{opacity:0}
+}
+</style>
+<g class="speech-bubble-text-box-shown-2"><g transform="matrix(1 0 0 1 -94.3 -57.1)"><path class="speech-bubble-text-box" d="M604 122c-342 1-480 179-483 401-1 124 79 231 201 296 60 42-11 180-68 215 0 0 201-13 256-155 31 5 62 7 94 7 266 0 482-141 482-363 0-222-138-403-482-401Z"/><path class="speech-bubble-text-box-2" d="M604 122c-342 1-480 179-483 401-1 124 79 231 201 296 60 42-11 180-68 215 0 0 201-13 256-155 31 5 62 7 94 7 266 0 482-141 482-363 0-222-138-403-482-401Z"/></g></g><g class="speech-bubble-text-box-shown-4"><g class="speech-bubble-text-box-5"><g transform="translate(-274.8 -1045.2)"><path class="speech-bubble-text-box-3" d="M311 923c-23 1-43 17-44 42-1 15 2 21 11 31 7 4-17 35-24 39 0 0 25-4 40-10 11-5 21-14 24-15 19-3 36-17 36-44 0-25-24-43-43-43Z"/><path class="speech-bubble-text-box-4" d="M311 923c-23 1-43 17-44 42-1 15 2 21 11 31 7 4-17 35-24 39 0 0 25-4 40-10 11-5 21-14 24-15 19-3 36-17 36-44 0-25-24-43-43-43Z"/></g></g></g><g class="speech-bubble-null"><g transform="translate(320 -460)"><g transform="matrix(1 0 0 1 186.9 -120.3)"><g class="speech-bubble-point-fade-2"><path class="speech-bubble-point" d="M64 0c36 0 64 29 64 64s-28 64-64 64-64-28-64-64 29-64 64-64Z"/></g></g></g></g><g class="speech-bubble-null"><g transform="translate(320 -460)"><g transform="matrix(1 0 0 1 -59.5 -120.3)"><g class="speech-bubble-point-fade-4"><path class="speech-bubble-point" d="M64 0c36 0 64 29 64 64s-28 64-64 64-64-28-64-64 29-64 64-64Z"/></g></g></g></g><g class="speech-bubble-null"><g transform="translate(320 -460)"><g transform="matrix(1 0 0 1 -315.4 -120.3)"><g class="speech-bubble-point-fade-6"><path class="speech-bubble-point" d="M64 0c36 0 64 29 64 64s-28 64-64 64-64-28-64-64 29-64 64-64Z"/></g></g></g></g>
+</svg>

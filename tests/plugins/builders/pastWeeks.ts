@@ -1,73 +1,60 @@
-// What a person put in before today, written straight into the open database.
+import type { TargetSource } from '@/shared/enums/energy'
 import { eq } from 'drizzle-orm'
-import { energy, ReadyEnergy } from '@/contracts/energy'
-import { type GoalInput, goals } from '@/contracts/goals'
-import { targets } from '@/contracts/targets'
-import { addDays } from '@/domain/days'
-import type { FoodSnapshot } from '@/domain/food'
-import type { TargetSource } from '@/domain/targets'
-import { openScope } from '@/entrypoints/api/database'
-import { bodyReadings } from '@/models/bodyReadings'
-import { diaryEntries } from '@/models/diaryEntries'
-import { profiles } from '@/models/profiles'
-import { goalWith } from '@/rules/energy/ownPace'
-import { ProfileService } from '@/services/profile/ProfileService'
+import { energy, ReadyEnergy } from '@/shared/schemas/energy/energy'
+import { type GoalInput, goals } from '@/shared/schemas/energy/goals'
+import { targets } from '@/shared/schemas/energy/targets'
+import { addDays, yearOf } from '@/shared/utils/days'
+import { openDatabase } from '@/backend/entrypoints/api/http/OpenDatabase'
+import { diaryEntries } from '@/backend/database/tables/diaryEntries'
+import { profiles } from '@/backend/database/tables/profiles'
+import { records } from '@/backend/database/tables/records'
+import { goalWith } from '@/frontend/utils/energy/energyOwnPace'
+import type { DataOf } from '@/backend/schemas/profile/recordData'
+import { ProfileService } from '@/backend/services/profile/ProfileService'
 import type { TestApp } from '../app'
-import { type Life, live } from './people'
 import { TODAY } from '../clock'
-
-const THIRTY = Number(TODAY.slice(0, 4)) - 30
-
-// At 80 kg the first guess is 2670 kcal: 10 x 80 + 6.25 x 180 - 5 x 30 + 5 = 1780 at rest, x 1.5 for sitting.
-const SITTING_MAN = {
-  sex: 'male',
-  birthYear: THIRTY,
-  heightCm: 180,
-  everyday: 'sitting',
-  trainingDays: 0,
-  lifeStage: 'none',
-  measuredRestingKcal: null,
-} as const
-
-const MEAL: FoodSnapshot = {
-  foodId: null,
-  source: 'custom',
-  sourceId: null,
-  name: 'All of it',
-  brand: null,
-  basisUnit: 'serving',
-  nutrients: {},
-  flags: {},
-  density: null,
-  servings: [],
-  defaultServingId: null,
-  packageQuantity: null,
-  license: null,
-  attribution: null,
-  capturedFrom: null,
-}
+import { snapshotOf } from './diary'
+import { type Life, live } from './people'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function person(facts: Partial<typeof profiles.$inferInsert> = {}): Promise<string> {
-  const scope = await openScope()
+  const scope = await openDatabase.scope()
   const { id } = await scope.use(ProfileService).get()
   await scope.db
     .update(profiles)
-    .set({ ...SITTING_MAN, ...facts })
+    .set({
+      sex: 'male',
+      birthYear: yearOf(TODAY) - 30,
+      heightCm: 180,
+      everyday: 'sitting',
+      trainingDays: 0,
+      lifeStage: 'none',
+      measuredRestingKcal: null,
+      ...facts,
+    })
     .where(eq(profiles.id, id))
   return id
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const weightOf = (value: number): DataOf<'weight'> => ({
+  kind: 'weight',
+  value,
+  note: null,
+  source: 'typed',
+  sourceApp: null,
+})
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function weighed(userId: string, date: string, weightKg: number): Promise<void> {
-  await (await openScope()).db.insert(bodyReadings).values({ userId, date, kind: 'weight', value: weightKg })
+  await (await openDatabase.scope()).db.insert(records).values({ userId, date, data: weightOf(weightKg) })
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// One entry a day, the first on `from`; null is a day without any.
 export async function ate(userId: string, from: string, kcal: (number | null)[]): Promise<void> {
   const entries = kcal.flatMap((energy, i): (typeof diaryEntries.$inferInsert)[] =>
     energy === null
@@ -78,20 +65,19 @@ export async function ate(userId: string, from: string, kcal: (number | null)[])
             date: addDays(from, i),
             mealSlot: 'lunch',
             sourceKind: 'custom',
-            name: MEAL.name,
+            name: 'All of it',
             amount: 1,
             unit: 'serving',
             nutrients: { energy },
-            snapshot: { ...MEAL, nutrients: { energy } },
+            snapshot: snapshotOf({ source: 'custom', name: 'All of it', basisUnit: 'serving', nutrients: { energy } }),
           },
         ],
   )
-  await (await openScope()).db.insert(diaryEntries).values(entries)
+  await (await openDatabase.scope()).db.insert(diaryEntries).values(entries)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// The last weeks of a simulated person, today without food yet. Answers what they really burn by now.
 export async function lived(userId: string, life: Life & { days: number }): Promise<number> {
   const from = addDays(TODAY, 1 - life.days)
   const all = live(5, life)
@@ -100,24 +86,23 @@ export async function lived(userId: string, life: Life & { days: number }): Prom
     from,
     all.slice(0, -1).map(({ intake }) => (intake === undefined ? null : Math.round(intake))),
   )
-  const weights = all.flatMap(({ weightKg }, i): (typeof bodyReadings.$inferInsert)[] =>
-    weightKg === undefined ? [] : [{ userId, date: addDays(from, i), kind: 'weight', value: weightKg }],
+  const weights = all.flatMap(({ weightKg }, i): (typeof records.$inferInsert)[] =>
+    weightKg === undefined ? [] : [{ userId, date: addDays(from, i), data: weightOf(weightKg) }],
   )
-  await (await openScope()).db.insert(bodyReadings).values(weights)
+  await (await openDatabase.scope()).db.insert(records).values(weights)
   return all.at(-1)?.trueBurn ?? 0
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// What the app says of today, when it knows enough to say all.
 export async function energyToday(app: TestApp): Promise<ReadyEnergy> {
   return ReadyEnergy.parse(await app.ask(energy.get, { query: { date: TODAY } }))
 }
 
-// The owner's own case: a man of 25, 184 cm and 95 kg. 1980 kcal at rest: x 1.9 for heavy work is 3762, x 1.5 for sitting
-// 2970. 0.47 kg a week is half a percent of his weight: 0.47 x 7194 / 7 / 0.76 = 636 kcal less.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const HEAVY_WORKER = {
-  birthYear: Number(TODAY.slice(0, 4)) - 25,
+  birthYear: yearOf(TODAY) - 25,
   heightCm: 184,
   everyday: 'heavy',
   trainingDays: 0,
@@ -125,7 +110,6 @@ export const HEAVY_WORKER = {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Begins today at 95 kg, with the target the app gives for heavy work: down to 80 kg at the normal pace, or `own`.
 export async function heavyWorker(
   app: TestApp,
   own: Partial<GoalInput> = {},
@@ -133,8 +117,8 @@ export async function heavyWorker(
 ): Promise<ReadyEnergy> {
   await weighed(await person(HEAVY_WORKER), TODAY, 95)
   const normal = goalWith('normal', { kind: 'lose', targetKg: 80 }, 95, 'metric')
-  await app.ask(goals.save, { query: { date: TODAY }, body: { ...normal, ...own } })
+  await app.ask(goals.add, { query: { date: TODAY }, body: { ...normal, ...own } })
   const { planned } = await energyToday(app)
-  await app.ask(targets.save, { body: { effectiveFrom: TODAY, targets: planned, source } })
+  await app.ask(targets.save, { params: { date: TODAY }, body: { targets: planned, source } })
   return energyToday(app)
 }

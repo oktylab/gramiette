@@ -1,0 +1,62 @@
+import { HOUSE_WORK } from '@/frontend/config/houses/houseLook'
+import { mapHeightPicture } from '@/frontend/services/map/along/mapHeightPicture'
+import { type HouseBlock, blocksIn } from '@/frontend/utils/houses/houseBlocks'
+import { houseGroups } from '@/frontend/utils/houses/houseGroups'
+import { groundOver, groundSquareOf, type MapHeights, type MapMeshSite } from '@/frontend/utils/map/mapHeights'
+import { keyOf, metresAcross, type MapSquare } from '@/frontend/utils/map/mapSquare'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface MapHouseOrder {
+  id: number
+  square: MapSquare
+  bytes: { ways: ArrayBuffer; ground: ArrayBuffer } | null
+  near: { part: number; level: number } | null
+  dropped: string[]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface Read {
+  blocks: HouseBlock[][]
+  site: MapMeshSite
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export class MapHouseReader {
+  private readonly tiles = new Map<string, Promise<Read>>()
+  private readonly grounds = new Map<string, Promise<MapHeights>>()
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async tile({ square, bytes, dropped }: MapHouseOrder): Promise<Read> {
+    for (const key of dropped) this.tiles.delete(key)
+    const key = keyOf(square)
+    if (bytes) this.tiles.set(key, this.read(square, bytes))
+    const reading = this.tiles.get(key)
+    if (!reading) throw new Error('This tile was not sent.')
+    return reading
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private async read(square: MapSquare, { ways, ground }: { ways: ArrayBuffer; ground: ArrayBuffer }): Promise<Read> {
+    const groundAt = groundOver(square, await this.heights(square, ground))
+    const site = { across: metresAcross(square), groundAt, base: groundAt(0.5, 0.5) }
+    return { blocks: blocksIn(houseGroups(ways), site), site }
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private heights(square: MapSquare, bytes: ArrayBuffer): Promise<MapHeights> {
+    const { grounds } = this
+    const key = keyOf(groundSquareOf(square))
+    const reading = grounds.get(key) ?? mapHeightPicture(bytes)
+    grounds.delete(key)
+    grounds.set(key, reading)
+    reading.catch(() => grounds.delete(key))
+    for (const oldest of [...grounds.keys()].slice(0, -HOUSE_WORK.keptGrounds)) grounds.delete(oldest)
+    return reading
+  }
+}

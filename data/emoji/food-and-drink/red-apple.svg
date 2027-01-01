@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji red-apple">
+<style>
+.red-apple { --loop: 1s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.red-apple-red-apple { fill: var(--emoji-red); animation: red-apple-red-apple-shape var(--time) cubic-bezier(.17,.17,0,1) }
+.red-apple-red-apple-2 { fill: var(--emoji-red-8); animation: red-apple-red-apple-shape-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.red-apple-red-apple-3 { fill: var(--emoji-red-25); animation: red-apple-red-apple-shape-3 var(--time) cubic-bezier(.17,.17,0,1) }
+.red-apple-red-apple-4 { fill: var(--emoji-brown-60); animation: red-apple-red-apple-shape-4 var(--time) cubic-bezier(.17,.17,0,1) }
+.red-apple-red-apple-5 { fill: var(--emoji-orange-1); animation: red-apple-red-apple-shape-5 var(--time) cubic-bezier(.17,.17,0,1) }
+.red-apple-leaf { fill: var(--emoji-green-28) }
+.red-apple-leaf-2 { fill: var(--emoji-green-22) }
+.red-apple-leaf-3 { animation: red-apple-leaf-translate var(--time) cubic-bezier(.17,.17,0,1), red-apple-leaf-rotate var(--time) cubic-bezier(.17,.17,.36,1) }
+@keyframes red-apple-red-apple-shape {
+0%,100%{d:path("M342 532l-44-108 1-175c0 0 118-18 180-26s184-60 296-11c127 56 194 186 160 385s-182 359-316 376c-67 9-79-17-129-13-41 3-39 24-109 20s-130-29-165-73 126-375 126-375Z")}
+40%{d:path("M326 646l-48-87 1-142c0 0 130-14 198-21s203-49 327-9c140 46 215 151 177 312s-201 290-349 304c-74 7-87-14-143-11-45 2-43 20-120 17s-144-24-182-59 139-304 139-304Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+60%{d:path("M359 493l-39-121 1-196c0 0 105-20 160-29s165-68 265-12c114 63 174 209 144 431s-163 402-283 421c-60 10-70-19-116-15-36 4-34 28-97 24s-116-34-148-82 113-421 113-421Z");animation-timing-function:cubic-bezier(.17,.17,.11,1)}
+80%{d:path("M358 458l-46-101 2-165c0 0 123-17 187-25s193-57 311-10c133 53 203 176 168 363s-192 338-332 355c-69 8-82-17-135-13-43 3-41 23-114 19s-136-28-173-69 132-354 132-354Z");animation-timing-function:cubic-bezier(.86,0,1,1)}
+}
+@keyframes red-apple-red-apple-shape-2 {
+0%,100%{d:path("M148 283c-100 84-148 261-68 450 72 168 186 216 186 216s199-13 338-88 274-206 274-378-90-229-99-232-50 23-95 24-80-9-80-9l-141 47-133-31c0 0-4-19 11-26 29-16 91 11 117 10s47-36 47-36-59-6-80-10-159-35-277 63Z")}
+40%{d:path("M112 444c-111 68-164 212-75 364 79 136 205 175 205 175s220-10 374-71 302-166 302-305-99-186-110-188-54 19-104 19-88-7-88-7l-157 38-146-25c0 0-5-15 11-21 33-13 102 9 130 8s52-29 52-29-65-5-88-9-177-28-306 51Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+60%{d:path("M186 214c-90 94-133 292-61 504 64 188 166 242 166 242s178-14 303-98 245-231 245-423-80-258-89-260-45 25-85 27-71-11-71-11l-127 53-118-35c0 0-4-21 9-29 26-17 82 12 105 11s42-39 42-39-53-7-71-13-143-39-248 71Z");animation-timing-function:cubic-bezier(.17,.17,.11,1)}
+80%{d:path("M155 223c-105 80-155 247-71 425 75 158 194 204 194 204s209-13 355-83 286-194 286-356-93-217-103-219-52 21-99 22-84-9-84-9l-148 45-139-29c0 0-4-18 11-25 31-14 96 11 123 9s49-33 49-33-62-5-84-10-167-33-290 59Z");animation-timing-function:cubic-bezier(.86,0,1,1)}
+}
+@keyframes red-apple-red-apple-shape-3 {
+0%,100%{d:path("M475 284c-37 1-135-33-144-6-10 28 64 66 153 60 92-6 150-58 136-85s-75 27-145 31Z")}
+40%{d:path("M472 445c-40 2-149-26-158-4-11 23 70 53 168 48 103-5 167-46 151-69s-83 23-161 25Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+60%{d:path("M478 215c-33 2-121-37-129-6-8 32 57 74 137 67 83-7 135-65 122-96s-67 31-130 35Z");animation-timing-function:cubic-bezier(.17,.17,.11,1)}
+80%{d:path("M497 224c-38 2-141-31-150-5-10 27 66 63 160 57 97-6 157-55 142-81s-78 26-152 29Z");animation-timing-function:cubic-bezier(.86,0,1,1)}
+}
+@keyframes red-apple-red-apple-shape-4 {
+0%,100%{d:path("M387 122c0 0-16 0-24-4s-20-3-19-17c2-23 32-48 40-52 13-8 38-6 47 0 11 7 5 34 5 34s41 61 47 99c5 34 26 134-6 140-29 6-17-71-33-108-10-23-24-47-37-63-12-16-20-29-20-29Z")}
+40%{d:path("M409 261c0 0-14-5-21-11s-18-8-13-22c8-22 44-36 52-38 16-4 39 5 46 13 8 10-5 35-5 35s9 66 15 103c5 34 26 134-6 140-30 6-23-68-34-108-6-24-14-60-22-79-8-18-12-33-12-33Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+60%{d:path("M377 74c0 0-14 7-23 8s-18 7-24-5c-10-22 4-58 8-65 8-14 31-24 42-23 13 1 21 27 21 27s51 47 67 82c13 31 43 138 11 144-30 6-20-50-36-88-9-22-25-42-39-57-15-14-27-23-27-23Z");animation-timing-function:cubic-bezier(.17,.17,.11,1)}
+80%{d:path("M396 85c0 0-15 2-24 1s-20 0-22-14c-3-23 22-53 28-58 12-11 36-14 47-10 12 5 12 33 12 33s52 52 65 87c12 33 31 138-1 144-30 6-18-71-34-108-10-23-29-38-45-51-16-13-26-24-26-24Z");animation-timing-function:cubic-bezier(.86,0,1,1)}
+}
+@keyframes red-apple-red-apple-shape-5 {
+0%,100%{d:path("M279 306c-22-31-75-22-122 41-61 82-58 190-16 197s5-36 68-118c49-63 98-80 70-120Z")}
+40%{d:path("M307 463c-12-33-69-49-137-23-88 34-143 111-103 134s39-19 130-52c70-26 125-17 110-59Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+60%{d:path("M303 241c-20-36-67-26-109 45-55 92-52 213-15 220s4-39 61-131c44-71 88-90 63-134Z");animation-timing-function:cubic-bezier(.17,.17,.11,1)}
+80%{d:path("M270 245c-26-27-80-13-124 51-56 83-69 194-25 196s28-43 87-127c45-64 94-85 62-120Z");animation-timing-function:cubic-bezier(.86,0,1,1)}
+}
+@keyframes red-apple-leaf-translate {
+0%,100%{translate:514.3px 245.4px}
+40%{translate:512.3px 415.4px;animation-timing-function:cubic-bezier(1,0,.83,.91)}
+60%{translate:512.3px 175.4px;animation-timing-function:cubic-bezier(.17,.87,.67,1)}
+80%{translate:536.3px 183.4px;animation-timing-function:cubic-bezier(.28,0,.67,.11)}
+93.33%{translate:523.4px 199.7px;animation-timing-function:cubic-bezier(.41,.24,.83,.83)}
+}
+@keyframes red-apple-leaf-rotate {
+0%,100%{rotate:0deg}
+50%{rotate:-25deg;animation-timing-function:cubic-bezier(.51,0,.77,.75)}
+60%{rotate:12.46deg;animation-timing-function:cubic-bezier(.26,.61,.48,1)}
+76.67%{rotate:40.28deg;animation-timing-function:cubic-bezier(.58,0,.83,.83)}
+}
+</style>
+<g transform="matrix(1 0 0 1 21.6 13.3)"><path class="red-apple-red-apple" d="M342 532l-44-108 1-175c0 0 118-18 180-26s184-60 296-11c127 56 194 186 160 385s-182 359-316 376c-67 9-79-17-129-13-41 3-39 24-109 20s-130-29-165-73 126-375 126-375Z"/><path class="red-apple-red-apple-2" d="M148 283c-100 84-148 261-68 450 72 168 186 216 186 216s199-13 338-88 274-206 274-378-90-229-99-232-50 23-95 24-80-9-80-9l-141 47-133-31c0 0-4-19 11-26 29-16 91 11 117 10s47-36 47-36-59-6-80-10-159-35-277 63Z"/><path class="red-apple-red-apple-3" d="M475 284c-37 1-135-33-144-6-10 28 64 66 153 60 92-6 150-58 136-85s-75 27-145 31Z"/><path class="red-apple-red-apple-4" d="M387 122c0 0-16 0-24-4s-20-3-19-17c2-23 32-48 40-52 13-8 38-6 47 0 11 7 5 34 5 34s41 61 47 99c5 34 26 134-6 140-29 6-17-71-33-108-10-23-24-47-37-63-12-16-20-29-20-29Z"/><path class="red-apple-red-apple-5" d="M279 306c-22-31-75-22-122 41-61 82-58 190-16 197s5-36 68-118c49-63 98-80 70-120Z"/></g><g class="red-apple-leaf-3"><g transform="translate(-492.7 -232.1)"><path class="red-apple-leaf" d="M822 27c3-6-4-11-30-12s-174-15-257 89c-60 74-51 137-51 137l55 3 283-217Z"/><path class="red-apple-leaf-2" d="M642 129c49-34 180-108 180-108s0 18-8 35-36 97-148 155c-106 55-176 42-182 32s76-58 158-114Z"/></g></g>
+</svg>

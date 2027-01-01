@@ -1,0 +1,44 @@
+import type { UserSettings } from '@/shared/config/settings/app'
+import { minutesOf } from '@/shared/utils/clock'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+type MealDay = Pick<UserSettings, 'mealSlots' | 'dayStartHour'>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function usualStarts({ mealSlots, dayStartHour }: MealDay): Record<string, string> {
+  const ids = mealSlots.map(({ id }) => id)
+  const hours = [
+    ['breakfast', `0${dayStartHour}:00`],
+    ['lunch', '10:00'],
+    ['dinner', '15:00'],
+    ['snacks', '21:00'],
+  ] as const
+  const starts: Record<string, string> = {}
+  for (const [index, [usual, time]] of hours.entries()) {
+    const place = Math.round((index / (hours.length - 1)) * (ids.length - 1))
+    const id = ids.includes(usual) ? usual : ids[place]
+    if (id && !Object.hasOwn(starts, id)) starts[id] = time
+  }
+  return starts
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function mealStarts(day: MealDay): Record<string, string> {
+  const own = day.mealSlots.flatMap(({ id, from }) => (from ? [[id, from] as const] : []))
+  return { ...usualStarts(day), ...Object.fromEntries(own) }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function mealAt(day: MealDay, now = new Date()): string {
+  const minute = now.getHours() * 60 + now.getMinutes()
+  const inDay = 24 * 60
+  const sinceStart = (time: string): number => (minute - minutesOf(time) + inDay) % inDay
+  const [id] = Object.entries(mealStarts(day)).reduce((latest, meal) =>
+    sinceStart(meal[1]) <= sinceStart(latest[1]) ? meal : latest,
+  )
+  return id
+}

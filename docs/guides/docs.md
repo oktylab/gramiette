@@ -4,20 +4,15 @@
 
 ### 1. Only what the code cannot tell
 
-**Do:** Write into `docs/` only what the code cannot show (a command, a reason, a duty, an order no check catches), once, and link to it.
-**Why:** An overview of the code goes stale, and a rule the code contradicts makes the next reader pick one of the two at random.
+**Do:** Write a fact or rule into `docs/` only when the code cannot show it (a command, a reason, a unit, a source, an order no check catches) and no rule the code breaks; write each once and link to it.
+**Why:** Overviews the agent can read from the code do not help it and go stale, and a rule the code contradicts makes the agent pick one of the two at random.
 
-### 2. One guide per kind of work, one way to it
+### 2. Adding a convention
 
-**Do:** Put a guide in `docs/guides/`, with `## Rules` last, each rule with a **Do** and a **Why**, and point to it from either a file in `.claude/rules/` with the paths it covers or a row of `AGENTS.md`, never both.
-**Why:** The rule file sends whoever opens those paths to one short page; two pointers drift apart, and none means nobody reads it.
+**Do:** Add a rule about one file to `tooling/eslint/`, and a rule about folders, docs or tests as a module of `tests/plugins/conventions/` that exports the `guide` with its reasons, its `rules`, a set of `broken` files for each and `problems(root)`, and register it in `tests/plugins/conventions/run.ts`; no guide repeats what a check says itself.
+**Why:** A rule in a document is followed by whoever read it, a check by everyone, and after a move two checks met no file any more and nothing said so until each had to fail on its broken files.
 
-### 3. Decisions are kept, not edited
+### 3. Plans record what to learn, not what to do
 
-**Do:** Write a choice that shaped the code as a numbered file in `docs/decisions/` with its date, status, decision and why, and replace it with a new one when it changes.
-**Why:** The reason a road was not taken is lost from the code, and someone takes it again.
-
-### 4. Plans say what to learn
-
-**Do:** Write a task of a plan as an outcome, with what to read, prove and decide, naming no file or function, and archive the plan when it is done.
-**Why:** A plan is written before the code was read, so a step that names the change is a guess the next session takes for proven.
+**Do:** Write a task of a plan as an outcome as a whole, then what to read, what to prove and what to decide, naming a feature or a package and never a file, a line, a function or a change, with the owner's examples as the minimum and never as the list; the session that does the task fills its `Found:` line.
+**Why:** A plan is written before the code was read, so a step that names the change is a guess, and later sessions follow it as if it had been proven.

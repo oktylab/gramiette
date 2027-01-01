@@ -1,7 +1,6 @@
 # Activity
 
-**Written:** 2026-12-29. **Status:** ended on 2026-12-30. The ways, the map and the recording are in the app; the gym, the counted
-sets, the rounds, the lengths and the treadmill were taken out again (decision 0011). **Baseline:** 1dd5692.
+> DO NOT FOLLOW: dropped 2026-12-30, because the owner wanted only the ways recorded; the ways, the map and the recording stayed.
 
 ## Goal
 

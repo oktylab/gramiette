@@ -1,18 +1,53 @@
 import { exists, imports, list } from './tree'
 
-// What stands in tests/ and is neither a test nor what tests share.
-const NO_TEST = /^tests\/(plugins\/|sim\/|setup\.ts$|tooling\/eslint\/(ruleTester|rules\.d)\.ts$)/
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const guide = 'docs/guides/tests.md'
 
-// Tests of something that no file of ours is named after. The list is closed: most tests have a place beside others.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const rules = [
+  'Area: a test of a page or of the engine stands in the folder of its area',
+  'Same place: a test of a function is named after the file it tests, with a topic behind it',
+  'Runs: no test stands where vitest does not look',
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const NO_TEST = /^tests\/(plugins\/|sim\/|setup\.ts$|tooling\/eslint\/rules\/ruleTester\.ts$)/
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 const NAMED_BY_WHAT_THEY_SAY: Record<string, string> = {
-  'tests/app/designTokens.test.ts': 'reads the stylesheets, which are several files',
-  'tests/services/analytics/yearOfEntries.test.ts': 'opens every screen on a year of entries, to time them',
+  'tests/frontend/styles/designTokens.test.ts': 'reads the stylesheets, which are several files',
+  'tests/tooling/conventions.test.ts': 'breaks every convention on purpose, to see that each finds it',
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `Name.test.ts` or `Name.topic.test.ts` tests `Name` in the same folder of the code. So a second test of the same thing
-// stands beside the first, where it is seen.
+const AREAS: [RegExp, string, string][] = [
+  [/^tests\/frontend\/pages\/([^/]+)\//, 'src/frontend/features', 'the page it opens'],
+  [
+    /^tests\/backend\/(?!(?:clients|core|database|entrypoints|repositories|services|utils)\/)([^/]+)\//,
+    'src/shared/schemas',
+    'what it asks',
+  ],
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const THERE = Object.fromEntries(Object.keys(NAMED_BY_WHAT_THEY_SAY).map((file) => [file, '']))
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  { ...THERE, 'tests/frontend/pages/plans/goal.test.ts': '', 'src/frontend/features/you/youConfig.ts': '' },
+  { ...THERE, 'tests/shared/utils/sum.test.ts': '' },
+  { ...THERE, 'src/shared/utils/sum.test.ts': '' },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function problems(root: string): string[] {
   const files = list(root, 'tests/**/*.test.ts')
   const gone = Object.keys(NAMED_BY_WHAT_THEY_SAY).filter((file) => !files.includes(file))
@@ -25,7 +60,6 @@ export function problems(root: string): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Vitest passes by a file of any other name, and nobody would hear of it.
 function stray(root: string): string[] {
   const inTests = list(root, 'tests/**/*.*').filter((file) => !NO_TEST.test(file) && !/\.(test|it)\.ts$/.test(file))
   const elsewhere = list(root, '{src,tooling}/**/*.{test,spec}.*', 'tests/{plugins,sim}/**/*.{test,spec}.*')
@@ -37,14 +71,19 @@ function stray(root: string): string[] {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function misnamed(root: string, file: string): string[] {
+  for (const [folder, areas, what] of AREAS) {
+    const [, area] = folder.exec(file) ?? []
+    if (area)
+      return exists(root, `${areas}/${area}`)
+        ? []
+        : [`${file}: there is no ${areas}/${area}: put it under the area of ${what}`]
+  }
   const place = placeOf(file)
   const [name] = file.split('/').slice(-1)
   if (![place, `${place}.ts`, `${place}.tsx`, `${place}.mjs`].some((one) => exists(root, one))) {
     return [`${file}: there is no ${place}: name ${name} after the file it tests, with the topic behind it`]
   }
-  // an endpoint reaches a service, a builder reads a recorded answer, and a migration runs when a phone is opened
-  if (/^tests\/(services|clients|models|entrypoints\/worker)\//.test(file)) return []
-  // what the files of a folder make up is taken from its index
+  if (/^tests\/backend\/(clients|database|entrypoints\/worker|services)\//.test(file)) return []
   const isTested = imports(root, file).some(
     ({ to }) => to.replace(/\.(mjs|const)$/, '') === place || place.startsWith(`${to}/`) || to.startsWith(`${place}/`),
   )
@@ -52,6 +91,8 @@ function misnamed(root: string, file: string): string[] {
   return [`${file}: does not import ${place}: call that file, or name the test after the one it calls`]
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const placeOf = (file: string): string =>
   file
     .replace(/^tests\/(?!tooling)/, 'src/')

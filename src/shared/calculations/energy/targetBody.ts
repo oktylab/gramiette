@@ -1,0 +1,33 @@
+import { yearOf } from '@/shared/utils/days'
+import type { BodyFatSource } from '@/shared/enums/energy'
+import type { PersonBasics, RecordedBurn } from './person'
+import type { TargetBody } from './macroTargets'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export type BodyFacts = Pick<PersonBasics, 'sex' | 'calcAs' | 'birthYear' | 'heightCm' | 'lifeStage' | 'trainingDays'>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface BodyNow {
+  today: string
+  body: { trendKg: number; fat: { source: BodyFatSource; pct: number } }
+  burn: { recorded: Pick<RecordedBurn, 'isEnough' | 'trainingDays'> | null }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function targetBody(facts: BodyFacts, { body, burn, today }: BodyNow): TargetBody | null {
+  const { sex, calcAs, birthYear, heightCm, lifeStage, trainingDays } = facts
+  if (!sex || !birthYear || !heightCm) return null
+  return {
+    sex,
+    calcAs,
+    age: yearOf(today) - birthYear,
+    heightCm,
+    weightKg: body.trendKg,
+    lifeStage,
+    trainingDays: burn.recorded?.isEnough ? burn.recorded.trainingDays : (trainingDays ?? 0),
+    ...(body.fat.source !== 'bmi' && { measured: { bodyFatPct: body.fat.pct } }),
+  }
+}

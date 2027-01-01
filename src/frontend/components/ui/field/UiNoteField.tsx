@@ -1,0 +1,30 @@
+import type { ReactElement } from 'react'
+import { UI_FIELD_INPUT_LOOKS } from '@/frontend/config/ui/uiFieldLooks'
+import { UiFieldBox } from './UiFieldBox'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface UiNoteFieldProps {
+  label: string
+  value: string
+  maxLength: number
+  onChange: (text: string) => void
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function UiNoteField({ label, value, maxLength, onChange }: UiNoteFieldProps): ReactElement {
+  return (
+    <UiFieldBox canFloat name={label}>
+      <textarea
+        className={UI_FIELD_INPUT_LOOKS.note}
+        rows={1}
+        placeholder=" "
+        maxLength={maxLength}
+        aria-label={label}
+        value={value}
+        onChange={({ target }) => onChange(target.value)}
+      />
+    </UiFieldBox>
+  )
+}

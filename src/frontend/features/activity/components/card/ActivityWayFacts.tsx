@@ -1,0 +1,22 @@
+import type { ReactElement } from 'react'
+import { ActivityFacts } from './ActivityFacts'
+import { type ActivityGone, wayFacts } from '@/frontend/features/activity/utils/view/activityFacts'
+import { useActivityWayText } from '@/frontend/hooks/activity/useActivityWayText'
+import { useApp } from '@/frontend/hooks/app/useApp'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface ActivityWayFactsProps {
+  gone: ActivityGone
+  more?: string | undefined
+  isLive?: boolean
+  isQuiet?: boolean
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function ActivityWayFacts({ gone, more, ...looks }: ActivityWayFactsProps): ReactElement {
+  const { t, fmt } = useApp()
+  const way = useActivityWayText()
+  return <ActivityFacts facts={wayFacts(gone, { t, fmt, way }, more)} {...looks} />
+}

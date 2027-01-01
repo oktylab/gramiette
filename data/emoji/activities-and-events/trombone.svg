@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji trombone">
+<style>
+.trombone { --loop: 2.333s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.trombone-mouthpiece { fill: var(--emoji-grey-15) }
+.trombone-mouthpiece-2 { animation: trombone-mouthpiece-translate var(--time) linear }
+.trombone-trombone { animation: trombone-trombone-translate var(--time) cubic-bezier(.69,0,.41,1), trombone-trombone-rotate var(--time) cubic-bezier(.52,.22,.58,1) }
+.trombone-trombone-2 { fill: var(--emoji-orange-8); animation: trombone-trombone-shape var(--time) cubic-bezier(.52,0,.58,1) }
+.trombone-trombone-3 { fill: var(--emoji-yellow-56); animation: trombone-trombone-shape-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.trombone-trombone-4 { fill: var(--emoji-yellow-56); animation: trombone-trombone-shape-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.trombone-trombone-5 { fill: var(--emoji-orange-22); animation: trombone-trombone-shape-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.trombone-trombone-6 { fill: var(--emoji-orange-22); animation: trombone-trombone-shape-5 var(--time) cubic-bezier(.33,0,.67,1) }
+.trombone-bell { fill: var(--emoji-yellow-56); animation: trombone-bell-shape var(--time) cubic-bezier(.33,0,0,1) }
+.trombone-shine { fill: var(--emoji-yellow-88); animation: trombone-shine-shape var(--time) cubic-bezier(.17,.17,0,1) }
+.trombone-trombone-7 { animation: trombone-trombone-translate-2 var(--time) linear, trombone-trombone-rotate-2 var(--time) linear }
+.trombone-shine-shown-2 { animation: trombone-shine-shown var(--time) steps(1, end) }
+.trombone-shine-2 { fill: var(--emoji-yellow-88); animation: trombone-shine-shape-2 var(--time) cubic-bezier(.33,0,.83,.83) }
+.trombone-bell-2 { fill: var(--emoji-orange-160); animation: trombone-bell-shape-2 var(--time) cubic-bezier(.33,0,0,1) }
+@keyframes trombone-mouthpiece-translate {
+4.29%,0%,48.57%,100%{translate:702.7px 179.8px}
+5.71%{translate:702.7px 179.4px}
+6.43%{translate:702.8px 178.6px}
+7.14%{translate:703px 177.1px}
+8.57%{translate:703.5px 172.7px}
+9.29%{translate:703.7px 171.2px}
+11.43%{translate:704px 168.5px}
+13.57%{translate:704.1px 167.1px}
+15.71%{translate:704.2px 166.3px}
+38.57%,21.43%{translate:704.3px 165.6px}
+40.71%{translate:704.2px 166.1px}
+42.86%{translate:704px 167.9px}
+44.29%{translate:703.7px 170.5px}
+45%{translate:703.5px 172.4px}
+46.43%{translate:703px 177px}
+47.14%{translate:702.8px 178.7px}
+47.86%{translate:702.7px 179.6px}
+}
+@keyframes trombone-trombone-translate {
+0%,100%{translate:652px 401px;animation-timing-function:cubic-bezier(.33,0,.1,1)}
+4.29%{translate:661px 388px;animation-timing-function:cubic-bezier(.33,0,.01,1)}
+21.43%{translate:581px 532px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+38.57%{translate:587px 516px;animation-timing-function:cubic-bezier(.91,0,.67,1)}
+48.57%{translate:675px 388px;animation-timing-function:cubic-bezier(.33,0,.41,1)}
+57.14%,82.86%{translate:651px 402px}
+65.71%{translate:653px 402px}
+74.29%{translate:655px 408px}
+91.43%{translate:649px 400px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes trombone-trombone-rotate {
+4.29%,0%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.17,0,.33,1.02)}
+21.43%{rotate:30deg;animation-timing-function:cubic-bezier(1,0,.67,1)}
+38.57%{rotate:38deg;animation-timing-function:cubic-bezier(.74,0,.5,1)}
+48.57%{rotate:2deg;animation-timing-function:cubic-bezier(.17,0,.58,1)}
+57.14%,82.86%{rotate:0deg}
+65.71%{rotate:-1deg;animation-timing-function:cubic-bezier(.52,-.06,.58,1)}
+74.29%{rotate:3deg;animation-timing-function:cubic-bezier(.52,.07,.58,1)}
+91.43%{rotate:-1deg;animation-timing-function:cubic-bezier(.52,-.22,.58,1)}
+}
+@keyframes trombone-trombone-shape {
+0%,100%{d:path("M907 89c0 0-757 693-771 705s-32 32-47 14 9-34 24-49l565-513c0 0-3-14-15-26s-26-16-26-16-540 493-559 511-78 67-27 130c46 58 110 3 130-16 16-16 757-688 762-693s27-36 9-50-29-10-45 3l0 0Z");animation-timing-function:cubic-bezier(.33,0,.1,1)}
+4.29%{d:path("M907 89c0 0-789 721-803 734s-32 32-47 14 9-35 24-49l597-542c0 0-3-14-15-26s-26-16-26-16-573 522-591 540-78 66-28 129c47 59 111 4 130-15 16-16 790-717 795-722s27-36 9-50-29-10-45 3l0 0Z");animation-timing-function:cubic-bezier(.28,0,0,1)}
+21.43%{d:path("M903 83c0 0-548 506-562 519s-32 32-47 14 9-35 24-49l361-333c0 0-3-14-14-27s-27-15-27-15-337 312-355 330-78 67-27 130c46 58 110 4 130-15 16-16 549-502 554-507s26-36 9-50-29-10-46 3l0 0Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+38.57%{d:path("M903 83c0 0-514 466-528 479s-33 32-48 14 9-35 25-49l327-293c0 0-3-14-14-27s-27-15-27-15-303 272-321 290-78 67-28 130c46 58 110 4 130-16 16-15 516-461 521-466s26-36 9-50-29-10-46 3l0 0Z");animation-timing-function:cubic-bezier(.91,0,.67,1)}
+48.57%{d:path("M907 89c0 0-792 726-805 739s-33 32-48 14 9-35 25-49l599-547c0 0-3-14-15-26s-26-16-26-16-575 526-593 544-79 67-28 130c46 58 110 3 130-16 16-15 792-721 797-726s27-36 9-50-29-10-45 3l0 0Z");animation-timing-function:cubic-bezier(.33,0,.58,1)}
+57.14%{d:path("M907 89c0 0-752 690-765 703s-33 32-48 14 9-35 25-49l559-511c0 0-3-14-15-26s-26-16-26-16-535 490-553 508-79 67-28 130c46 58 110 3 130-16 16-15 752-685 757-690s27-36 9-50-29-10-45 3l0 0Z")}
+65.71%{d:path("M907 89c0 0-560 513-574 526s-33 32-48 14 9-35 25-49l368-334c0 0-3-14-15-26s-26-16-26-16-344 313-362 331-78 67-28 130c46 58 110 4 130-15 16-16 561-509 566-514s27-36 9-50-29-10-45 3l0 0Z")}
+74.29%{d:path("M907 89c0 0-675 617-689 630s-32 32-47 14 8-35 24-49l483-438c0 0-3-14-15-26s-26-16-26-16-459 418-477 436-78 66-28 129c47 59 110 4 130-15 16-16 676-613 681-618s27-36 9-50-29-10-45 3l0 0Z")}
+82.86%{d:path("M907 89c0 0-591 543-605 556s-32 32-48 14 9-35 25-49l399-364c0 0-3-14-15-26s-26-16-26-16-375 344-393 362-78 66-28 129c47 59 110 4 130-15 16-16 592-539 597-544s27-36 9-50-29-10-45 3l0 0Z")}
+91.43%{d:path("M907 89c0 0-555 507-569 520s-32 32-47 14 9-35 24-49l363-328c0 0-3-14-15-26s-26-16-26-16-339 307-357 325-78 67-28 130c47 58 110 4 130-15 16-16 556-503 561-508s27-36 9-50-29-10-45 3l0 0Z");animation-timing-function:cubic-bezier(.52,0,.67,1)}
+}
+@keyframes trombone-trombone-shape-2 {
+4.29%,0%{d:path("M607 273c-6 4-40 34-44 40s2 10 9 8 96-14 96-14l62-56c0 0-118 19-123 22Z")}
+38.57%,21.43%{d:path("M621 258c-6 4-40 35-44 40s2 10 9 8 72 4 72 4l61-56c0 0-93 1-98 4Z");animation-timing-function:cubic-bezier(.57,0,.83,1)}
+48.57%{d:path("M608 270c-6 4-40 35-45 40s2 10 10 8 97-12 97-12l61-56c0 0-119 17-123 20Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+65.71%,57.14%{d:path("M608 270c-6 4-40 35-45 40s2 10 10 8 98-12 98-12l61-56c0 0-120 17-124 20Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+74.29%{d:path("M608 270c-6 4-40 35-45 40s2 10 10 8 96-12 96-12l61-56c0 0-118 17-122 20Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+82.86%{d:path("M608 270c-6 4-40 35-45 40s2 10 10 8 100-12 100-12l61-56c0 0-122 17-126 20Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+91.43%,100%{d:path("M608 270c-6 4-40 35-45 40s2 10 10 8 101-12 101-12l61-56c0 0-123 17-127 20Z")}
+}
+@keyframes trombone-trombone-shape-3 {
+4.29%,0%{d:path("M836 162c6 4 51-37 46-44-8-10-107-118-107-118l-45 44c0 0 95 109 106 118Z")}
+38.57%,21.43%{d:path("M826 163c6 4 51-37 46-44-8-10-107-118-107-118l-45 44c0 0 95 109 106 118Z");animation-timing-function:cubic-bezier(.57,0,.83,1)}
+48.57%,100%{d:path("M836 161c6 5 51-36 46-43-8-11-107-118-107-118l-45 44c0 0 95 109 106 117Z")}
+}
+@keyframes trombone-trombone-shape-4 {
+4.29%,0%{d:path("M500 408l0 0c4 2 13 2 16 0l1-1c0 0 17-13 29-24s16-27 0-47c-12-15-21-22-26-25-2-1-8-5-21 6-4 3-29 26-34 31-5 7-7 11-4 17 9 6 30 17 39 43Z")}
+38.57%,21.43%{d:path("M522 379l0 0c4 2 13 2 16 0l0-1c0 0 13-5 25-17s16-26 0-46c-12-15-21-22-26-25-2-1-8-5-21 5-4 4-25 19-29 24-5 7-7 11-4 17 9 6 29 16 39 43Z");animation-timing-function:cubic-bezier(.57,0,.83,1)}
+48.57%,100%{d:path("M505 398l0 0c4 3 8 10 11 7l0 0c0 0 18-13 30-24s16-27 1-46c-13-15-22-22-27-26-1-1-8-4-20 6-5 4-26 19-30 24-5 6-7 11-4 16 9 6 30 17 39 43Z")}
+}
+@keyframes trombone-trombone-shape-5 {
+4.29%,0%{d:path("M676 336c-16-18-30-24-40-15s-26 21-30 27-1 15-1 15 11 5 22 17 18 29 18 29 12 4 22-5 18-16 23-21c10-11 5-26-14-47Z")}
+21.43%{d:path("M666 338c-17-18-30-24-40-15s-27 21-30 27-1 15-1 15 11 5 21 17 19 29 19 29 11 4 21-5 19-16 24-21c10-11 5-26-14-47Z")}
+38.57%{d:path("M664 336c-16-18-30-24-40-15s-26 21-30 27-1 15-1 15 11 5 22 17 18 29 18 29 12 4 22-5 18-16 23-21c11-11 5-26-14-47Z");animation-timing-function:cubic-bezier(.57,0,.83,1)}
+48.57%,100%{d:path("M677 334c-16-18-30-24-40-15s-26 21-30 27-1 15-1 15 11 5 22 17 18 29 18 29 11 4 21-5 19-16 24-21c10-11 5-26-14-47Z")}
+}
+@keyframes trombone-bell-shape {
+4.29%,0%,47.14%,100%{d:path("M793 208c9 10 15 26 15 26s16-15 29-38 28-76-27-134-121-62-171-22c-58 47-160 146-180 162s-117 80-229 82-160-39-199-20c-31 14-29 103 100 248s211 175 238 150c35-34-11-152 19-237 24-65 56-124 114-182s160-156 182-164 57-11 86 20c49 52-2 92-2 92s14 4 25 17l0 0Z")}
+38.57%,21.43%{d:path("M780 209c10 11 15 26 15 26s17-14 29-37 29-77-27-134-121-62-171-22c-57 46-159 145-180 161s-117 81-229 83-162-45-198-21c-18 11 9 74 138 219s183 193 198 179c40-36-10-152 20-236 24-65 56-125 114-182s160-156 183-164 57-11 85 20c49 52-2 92-2 92s14 4 25 16l0 0Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes trombone-shine-shape {
+0%,12.86%{d:path("M-12 80c-15 15-10 28 8 13 12-9 6-3 16-14 11-11 6-23-8-13-8 6-9 7-16 14Z")}
+27.14%,21.43%{d:path("M-17 83c-18 11-20 31 0 20 19-12 47-46 73-68 26-22 19-31-1-13-20 19-53 50-72 61Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+38.57%{d:path("M18 56c-18 10-20 30 0 19 19-11 24-23 50-45 26-22 19-31-1-13-20 18-30 28-49 39Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+45.71%,100%{d:path("M2 68c-15 15-11 29 7 14 6-4-2 2 11-9 13-13 6-23-9-11-10 7 0-2-9 6Z")}
+}
+@keyframes trombone-trombone-translate-2 {
+0%,12.86%{translate:591.8px 512.5px}
+13.57%{translate:589.6px 516.5px}
+14.29%{translate:587.8px 519.8px}
+15%{translate:586.2px 522.6px}
+16.43%{translate:583.9px 526.7px}
+17.14%{translate:583.1px 528.3px}
+18.57%{translate:581.9px 530.4px}
+20%{translate:581.2px 531.6px}
+21.43%{translate:581px 532px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+38.57%{translate:587px 516px}
+39.29%{translate:587.2px 515.7px}
+40%{translate:587.8px 514.8px}
+40.71%{translate:588.9px 513.2px}
+41.43%{translate:590.7px 510.6px}
+42.14%{translate:593.2px 507px}
+42.86%{translate:596.6px 502px}
+43.57%{translate:601.4px 495.1px}
+44.29%{translate:607.9px 485.5px}
+45%{translate:617.2px 472.1px}
+45.71%{translate:630.8px 452.3px}
+46.43%{translate:649.8px 424.6px}
+47.14%,100%{translate:666.2px 400.8px}
+}
+@keyframes trombone-trombone-rotate-2 {
+0%,12.86%{rotate:23.08deg}
+13.57%{rotate:24.36deg}
+15%{rotate:26.46deg}
+15.71%{rotate:27.3deg}
+17.14%{rotate:28.6deg}
+17.86%{rotate:29.08deg}
+19.29%{rotate:29.73deg}
+20%{rotate:29.91deg}
+21.43%{rotate:30deg;animation-timing-function:cubic-bezier(1,0,.67,1)}
+38.57%{rotate:38deg}
+39.29%{rotate:37.88deg}
+40%{rotate:37.49deg}
+40.71%{rotate:36.75deg}
+41.43%{rotate:35.56deg}
+42.14%{rotate:33.78deg}
+42.86%{rotate:31.15deg}
+43.57%{rotate:27.31deg}
+44.29%{rotate:21.78deg}
+45%{rotate:14.95deg}
+45.71%{rotate:9.06deg}
+46.43%{rotate:5.33deg}
+47.14%,100%{rotate:3.27deg}
+}
+@keyframes trombone-shine-shown {
+0%,47.14%,100%{opacity:0}
+12.86%{opacity:1}
+}
+@keyframes trombone-shine-shape-2 {
+4.29%,0%,47.14%,100%{d:path("M10 76c-10 12 14 31 29 42s39 26 61 22c112-24 207-119 210-125s-1-15-9-12-66 57-173 71c-61 9-111-6-118 2Z")}
+12.86%{d:path("M2 79c-10 12 12 27 27 39s49 12 72 8c112-24 210-106 213-112s-1-15-9-12-70 58-177 72c-61 9-119-3-126 5Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+38.57%,21.43%{d:path("M1 79c-10 12 13 31 28 43s39 26 62 21c112-24 177-94 180-100s-1-14-9-11-27 28-134 42c-61 9-121-3-127 5Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes trombone-bell-shape-2 {
+4.29%,0%,47.14%,100%{d:path("M18 16c-18 14 37 98 105 180s161 156 178 142-53-118-122-194-141-144-161-128Z")}
+38.57%,21.43%{d:path("M14 8c-10 9 50 82 118 163s157 170 163 163-74-108-142-184-128-152-139-142Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+</style>
+<g class="trombone-trombone"><g transform="translate(-648.9 -281.5)"><g class="trombone-mouthpiece-2"><g transform="translate(-69.4 -69.5)"><path class="trombone-mouthpiece" d="M5 97c0 0-5-10 2-18s21-17 22-25-6-28 3-39c12-15 44-9 72 23s35 56 21 69-32 2-38 6-22 20-27 23-20 0-20 0l-35-39 0 0Z"/></g></g></g></g><g class="trombone-trombone"><g transform="translate(-648.9 -281.5)"><path class="trombone-trombone-2" d="M907 89c0 0-757 693-771 705s-32 32-47 14 9-34 24-49l565-513c0 0-3-14-15-26s-26-16-26-16-540 493-559 511-78 67-27 130c46 58 110 3 130-16 16-16 757-688 762-693s27-36 9-50-29-10-45 3l0 0Z"/><path class="trombone-trombone-3" d="M607 273c-6 4-40 34-44 40s2 10 9 8 96-14 96-14l62-56c0 0-118 19-123 22Z"/><path class="trombone-trombone-4" d="M836 162c6 4 51-37 46-44-8-10-107-118-107-118l-45 44c0 0 95 109 106 118Z"/><path class="trombone-trombone-5" d="M500 408l0 0c4 2 13 2 16 0l1-1c0 0 17-13 29-24s16-27 0-47c-12-15-21-22-26-25-2-1-8-5-21 6-4 3-29 26-34 31-5 7-7 11-4 17 9 6 30 17 39 43Z"/><path class="trombone-trombone-6" d="M676 336c-16-18-30-24-40-15s-26 21-30 27-1 15-1 15 11 5 22 17 18 29 18 29 12 4 22-5 18-16 23-21c10-11 5-26-14-47Z"/></g></g><g class="trombone-trombone"><g transform="translate(-648.9 -281.5)"><g transform="matrix(1 0 0 1 138.9 -101.4)"><path class="trombone-bell" d="M793 208c9 10 15 26 15 26s16-15 29-38 28-76-27-134-121-62-171-22c-58 47-160 146-180 162s-117 80-229 82-160-39-199-20c-31 14-29 103 100 248s211 175 238 150c35-34-11-152 19-237 24-65 56-124 114-182s160-156 182-164 57-11 86 20c49 52-2 92-2 92s14 4 25 17l0 0Z"/></g></g></g><g class="trombone-shine-shown-2"><g class="trombone-trombone-7"><g transform="translate(-648.9 -281.5)"><g transform="matrix(1 0 0 1 588.9 47.7)"><path class="trombone-shine" d="M-12 80c-15 15-10 28 8 13 12-9 6-3 16-14 11-11 6-23-8-13-8 6-9 7-16 14Z"/></g></g></g></g><g class="trombone-trombone"><g transform="translate(-648.9 -281.5)"><g transform="matrix(1 0 0 1 273.5 128)"><path class="trombone-shine-2" d="M10 76c-10 12 14 31 29 42s39 26 61 22c112-24 207-119 210-125s-1-15-9-12-66 57-173 71c-61 9-111-6-118 2Z"/></g></g></g><g class="trombone-trombone"><g transform="translate(-648.9 -281.5)"><g transform="matrix(1 0 0 1 168.7 199)"><path class="trombone-bell-2" d="M18 16c-18 14 37 98 105 180s161 156 178 142-53-118-122-194-141-144-161-128Z"/></g></g></g>
+</svg>

@@ -1,0 +1,830 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji police-car-light">
+<style>
+.police-car-light { --loop: 1.667s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.police-car-light-shade { stop-color: var(--emoji-red-90) }
+.police-car-light-shade-2 { stop-color: var(--emoji-red-90); stop-opacity: 0.5 }
+.police-car-light-shade-3 { stop-color: var(--emoji-red-90); stop-opacity: 0 }
+.police-car-light-light-beam-back-light { translate: 324.8px 277.5px; animation: police-car-light-light-beam-back-light-move var(--time) linear, police-car-light-light-beam-back-light-size var(--time) linear }
+.police-car-light-ground { fill: url(#police-car-light-light) }
+.police-car-light-light-beam-back { fill: #ffffff; animation: police-car-light-light-beam-back-shape var(--time) cubic-bezier(.17,.17,.67,1) }
+.police-car-light-shade-4 { stop-color: var(--emoji-grey-25) }
+.police-car-light-shade-5 { stop-color: var(--emoji-grey-25); stop-opacity: 0.5 }
+.police-car-light-shade-6 { stop-color: var(--emoji-grey-25); stop-opacity: 0 }
+.police-car-light-light-beam-back-light-2 { translate: 376.8px 283.5px; animation: police-car-light-light-beam-back-light-move-2 var(--time) linear, police-car-light-light-beam-back-light-size-2 var(--time) linear }
+.police-car-light-ground-2 { fill: url(#police-car-light-light-2) }
+.police-car-light-light-beam-back-2 { fill: #ffffff; animation: police-car-light-light-beam-back-shape-2 var(--time) cubic-bezier(.17,.17,.67,1) }
+.police-car-light-light-beam-back-fade-2 { animation: police-car-light-light-beam-back-fade var(--time) cubic-bezier(.5,0,.5,1) }
+.police-car-light-light-beam-back-shown-2 { animation: police-car-light-light-beam-back-shown var(--time) steps(1, end) }
+.police-car-light-light-beam-back-light-3 { translate: 324.8px 277.5px; animation: police-car-light-light-beam-back-light-move-3 var(--time) linear, police-car-light-light-beam-back-light-size-3 var(--time) linear }
+.police-car-light-ground-3 { fill: url(#police-car-light-light-3) }
+.police-car-light-light-beam-back-3 { fill: #ffffff; animation: police-car-light-light-beam-back-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-light-beam-back-light-4 { translate: 376.8px 283.5px; animation: police-car-light-light-beam-back-light-move-4 var(--time) linear, police-car-light-light-beam-back-light-size-4 var(--time) linear }
+.police-car-light-ground-4 { fill: url(#police-car-light-light-4) }
+.police-car-light-light-beam-back-4 { fill: #ffffff; animation: police-car-light-light-beam-back-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-light-beam-back-fade-4 { animation: police-car-light-light-beam-back-fade-3 var(--time) cubic-bezier(.5,0,.5,1) }
+.police-car-light-light-beam-back-shown-4 { animation: police-car-light-light-beam-back-shown-3 var(--time) steps(1, end) }
+.police-car-light-siren-base-sides { fill: var(--emoji-blue-27) }
+.police-car-light-siren-base-top { fill: var(--emoji-blue-238); animation: police-car-light-siren-base-top-colour var(--time) cubic-bezier(.33,0,.83,1) }
+.police-car-light-siren-base-lighten { fill: var(--emoji-grey-5); animation: police-car-light-siren-base-lighten-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-siren-base-top-matte { fill: #ffffff }
+.police-car-light-siren-base-lighten-2 { fill: var(--emoji-grey-5); animation: police-car-light-siren-base-lighten-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-siren-capsule { fill: var(--emoji-red-29) }
+.police-car-light-siren-capsule-base { fill: var(--emoji-red-28) }
+.police-car-light-shade-7 { stop-color: var(--emoji-grey) }
+.police-car-light-shade-8 { stop-color: var(--emoji-grey-1); stop-opacity: 0.5 }
+.police-car-light-highlight-light { translate: 34px 8px; animation: police-car-light-highlight-light-move var(--time) linear, police-car-light-highlight-light-size var(--time) linear, police-car-light-highlight-light-turn var(--time) linear }
+.police-car-light-ground-5 { fill: url(#police-car-light-light-5) }
+.police-car-light-highlight { fill: #ffffff; animation: police-car-light-highlight-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-highlight-fade-2 { animation: police-car-light-highlight-fade var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-highlight-light-2 { translate: 34px 8px; animation: police-car-light-highlight-light-move-2 var(--time) linear, police-car-light-highlight-light-size-2 var(--time) linear, police-car-light-highlight-light-turn-2 var(--time) linear }
+.police-car-light-ground-6 { fill: url(#police-car-light-light-6) }
+.police-car-light-highlight-2 { fill: #ffffff; animation: police-car-light-highlight-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-highlight-fade-4 { animation: police-car-light-highlight-fade-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-star { fill: url(#police-car-light-light-7) }
+.police-car-light-star-2 { animation: police-car-light-star-translate var(--time) cubic-bezier(.17,.17,.83,.83), police-car-light-star-scale var(--time) linear }
+.police-car-light-light-beam-light { translate: 324.8px 277.5px; animation: police-car-light-light-beam-light-move var(--time) linear, police-car-light-light-beam-light-size var(--time) linear }
+.police-car-light-ground-7 { fill: url(#police-car-light-light-8) }
+.police-car-light-light-beam-light-2 { translate: 376.8px 283.5px; animation: police-car-light-light-beam-light-move-2 var(--time) linear, police-car-light-light-beam-back-light-size-2 var(--time) linear }
+.police-car-light-ground-8 { fill: url(#police-car-light-light-9) }
+.police-car-light-light-beam { fill: #ffffff; animation: police-car-light-light-beam-shape var(--time) cubic-bezier(.17,.17,.67,1) }
+.police-car-light-light-beam-fade-2 { animation: police-car-light-light-beam-fade var(--time) cubic-bezier(.5,0,.5,1) }
+.police-car-light-ground-9 { fill: url(#police-car-light-light-10) }
+.police-car-light-ground-10 { fill: url(#police-car-light-light-11) }
+.police-car-light-light-beam-2 { fill: #ffffff; animation: police-car-light-light-beam-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-light-beam-fade-4 { animation: police-car-light-light-beam-fade-3 var(--time) cubic-bezier(.5,0,.5,1) }
+.police-car-light-light-beam-circular { fill: url(#police-car-light-light-12) }
+.police-car-light-light-beam-circular-2 { fill: url(#police-car-light-light-13) }
+.police-car-light-light-beam-circular-fade-2 { animation: police-car-light-light-beam-circular-fade var(--time) cubic-bezier(.33,0,.83,.83) }
+.police-car-light-light-beam-circular-fade-4 { animation: police-car-light-light-beam-circular-fade-3 var(--time) cubic-bezier(.17,.17,0,1) }
+.police-car-light-light-beam-circular-3 { animation: police-car-light-light-beam-circular-translate var(--time) cubic-bezier(.33,0,.83,.83), police-car-light-light-beam-circular-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-light-beam-circular-4 { fill: url(#police-car-light-light-14) }
+.police-car-light-light-beam-circular-5 { fill: url(#police-car-light-light-15) }
+.police-car-light-light-beam-circular-fade-6 { animation: police-car-light-light-beam-circular-fade-5 var(--time) cubic-bezier(.17,.17,.67,1) }
+.police-car-light-light-beam-circular-fade-8 { animation: police-car-light-light-beam-circular-fade-7 var(--time) cubic-bezier(.17,.17,.83,1) }
+.police-car-light-light-beam-circular-6 { animation: police-car-light-light-beam-circular-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), police-car-light-light-beam-circular-scale-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-star-flare { fill: var(--emoji-brown-71) }
+.police-car-light-star-flare-2 { translate: 298.9px 295.6px; animation: police-car-light-star-flare-rotate var(--time) cubic-bezier(.33,0,.83,.83) }
+.police-car-light-star-flare-fade-2 { animation: police-car-light-star-flare-fade var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-star-flare-3 { animation: police-car-light-star-flare-translate var(--time) cubic-bezier(.17,.17,.67,1), police-car-light-star-flare-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-reflection-light { translate: 7.9px -492.7px; animation: police-car-light-reflection-light-move var(--time) linear, police-car-light-reflection-light-size var(--time) linear, police-car-light-reflection-light-turn var(--time) linear }
+.police-car-light-ground-11 { fill: url(#police-car-light-light-16) }
+.police-car-light-reflection { fill: #ffffff; animation: police-car-light-reflection-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-reflection-shown-2 { animation: police-car-light-reflection-shown var(--time) steps(1, end) }
+.police-car-light-reflection-light-2 { translate: -19px -495px; animation: police-car-light-reflection-light-move-2 var(--time) linear, police-car-light-reflection-light-size-2 var(--time) linear, police-car-light-reflection-light-turn-2 var(--time) linear }
+.police-car-light-ground-12 { fill: url(#police-car-light-light-17) }
+.police-car-light-reflection-2 { fill: #ffffff; animation: police-car-light-reflection-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.police-car-light-reflection-shown-4 { animation: police-car-light-reflection-shown-3 var(--time) steps(1, end) }
+@keyframes police-car-light-light-beam-back-light-move {
+6%,0%{translate:26.8px 277.5px}
+7%{translate:54.3px 277.5px}
+10%{translate:148.3px 277.5px}
+11%{translate:179.1px 277.5px}
+12%{translate:208.7px 277.5px}
+13%{translate:236.9px 277.5px}
+14%{translate:263.4px 277.5px}
+15%{translate:287.7px 277.5px}
+16%{translate:309.5px 277.5px}
+17%{translate:328.1px 277.5px}
+18%{translate:342.9px 277.5px}
+19%{translate:353px 277.5px}
+20%{translate:356.8px 277.5px}
+21%{translate:355.2px 277.5px}
+22%{translate:351px 277.5px}
+23%{translate:344.3px 277.5px}
+24%{translate:335.5px 277.5px}
+25%{translate:324.8px 277.5px}
+26%{translate:312.5px 277.5px}
+27%{translate:298.7px 277.5px}
+28%{translate:283.4px 277.5px}
+29%{translate:267px 277.5px}
+30%{translate:249.4px 277.5px}
+32%{translate:211.2px 277.5px}
+33%{translate:190.8px 277.5px}
+35%{translate:147.6px 277.5px}
+36%{translate:125px 277.5px}
+38%{translate:77.9px 277.5px}
+41%{translate:3.8px 277.5px}
+47%{translate:-149.9px 277.5px}
+48%{translate:-174.6px 277.5px}
+49%{translate:-198.1px 277.5px}
+50%,100%{translate:-219.2px 277.5px}
+}
+@keyframes police-car-light-light-beam-back-light-size {
+6%,0%{scale:1.25 1.25}
+7%{scale:1.221 1.221}
+12%{scale:1.061 1.061}
+14%{scale:1.005 1.005}
+16%{scale:0.957 0.957}
+18%{scale:0.922 0.922}
+19%,21%{scale:0.912 0.912}
+20%{scale:0.908 0.908}
+22%{scale:0.925 0.925}
+23%{scale:0.944 0.944}
+24%{scale:0.969 0.969}
+25%{scale:1 1}
+26%{scale:1.036 1.036}
+27%{scale:1.075 1.075}
+29%{scale:1.167 1.167}
+31%{scale:1.271 1.271}
+32%{scale:1.327 1.327}
+34%{scale:1.447 1.447}
+36%{scale:1.576 1.576}
+39%{scale:1.781 1.781}
+42%{scale:1.998 1.998}
+47%{scale:2.368 2.368}
+49%{scale:2.507 2.507}
+50%,100%{scale:2.568 2.568}
+}
+@keyframes police-car-light-light-beam-back-shape {
+10%,0%{d:path("M1 144l0 228 546 105 0-419-546 86Z")}
+20%{d:path("M-13 144l0 228 560 185 0-559-560 146Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+25%{d:path("M-29 144l0 228 576 165 0-619-576 226Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+50%,100%{d:path("M35 144l0 228 512 125 0-699-512 346Z")}
+}
+@keyframes police-car-light-light-beam-back-light-move-2 {
+6%,0%{translate:59.5px 283.5px}
+7%{translate:88.9px 283.5px}
+10%{translate:189.1px 283.5px}
+11%{translate:221.9px 283.5px}
+12%{translate:253.6px 283.5px}
+13%{translate:283.7px 283.5px}
+14%{translate:311.9px 283.5px}
+15%{translate:337.8px 283.5px}
+16%{translate:361px 283.5px}
+17%{translate:380.9px 283.5px}
+18%{translate:396.7px 283.5px}
+19%{translate:407.5px 283.5px}
+20%{translate:411.5px 283.5px}
+21%{translate:409.8px 283.5px}
+22%{translate:405.2px 283.5px}
+23%{translate:397.9px 283.5px}
+24%{translate:388.4px 283.5px}
+25%{translate:376.8px 283.5px}
+26%{translate:363.4px 283.5px}
+27%{translate:348.3px 283.5px}
+28%{translate:331.8px 283.5px}
+29%{translate:313.9px 283.5px}
+30%{translate:294.8px 283.5px}
+31%{translate:274.6px 283.5px}
+32%{translate:253.3px 283.5px}
+33%{translate:231.1px 283.5px}
+35%{translate:184.2px 283.5px}
+36%{translate:159.6px 283.5px}
+38%{translate:108.4px 283.5px}
+41%{translate:27.9px 283.5px}
+47%{translate:-139.2px 283.5px}
+48%{translate:-166px 283.5px}
+49%{translate:-191.5px 283.5px}
+50%,100%{translate:-214.5px 283.5px}
+}
+@keyframes police-car-light-light-beam-back-light-size-2 {
+20%,0%{scale:0.871 0.871}
+21%{scale:0.877 0.877}
+22%{scale:0.894 0.894}
+23%{scale:0.921 0.921}
+24%{scale:0.957 0.957}
+25%{scale:1 1}
+26%{scale:1.05 1.05}
+27%{scale:1.106 1.106}
+28%{scale:1.167 1.167}
+29%{scale:1.234 1.234}
+30%{scale:1.305 1.305}
+31%{scale:1.38 1.38}
+32%{scale:1.459 1.459}
+34%{scale:1.627 1.627}
+36%{scale:1.807 1.807}
+37%{scale:1.901 1.901}
+39%{scale:2.096 2.096}
+42%{scale:2.4 2.4}
+47%{scale:2.918 2.918}
+48%{scale:3.018 3.018}
+49%{scale:3.113 3.113}
+50%,100%{scale:3.198 3.198}
+}
+@keyframes police-car-light-light-beam-back-shape-2 {
+10%,0%{d:path("M37 162c131-17 510-58 510-58l0 339c0 0-345-58-517-86-84-13-101-181 7-195Z")}
+20%{d:path("M4 162c62-17 543-118 543-118l0 479c0 0-465-138-547-166-40-13-48-181 4-195Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+25%{d:path("M-12 162c62-17 559-198 559-198l0 539c0 0-481-118-563-146-40-13-48-181 4-195Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+50%,100%{d:path("M52 162c62-17 495-318 495-318l0 619c0 0-417-78-499-106-40-13-48-181 4-195Z")}
+}
+@keyframes police-car-light-light-beam-back-fade {
+20%,0%{opacity:0}
+30%,100%{opacity:1}
+}
+@keyframes police-car-light-light-beam-back-shown {
+0%{opacity:1}
+50%,100%{opacity:0}
+}
+@keyframes police-car-light-light-beam-back-light-move-3 {
+0%,50%{translate:-219.2px 277.5px}
+51%{translate:-198.1px 277.5px}
+52%{translate:-174.6px 277.5px}
+53%{translate:-149.9px 277.5px}
+59%{translate:3.8px 277.5px}
+62%{translate:77.9px 277.5px}
+64%{translate:125px 277.5px}
+65%{translate:147.6px 277.5px}
+67%{translate:190.8px 277.5px}
+68%{translate:211.2px 277.5px}
+70%{translate:249.4px 277.5px}
+71%{translate:267px 277.5px}
+72%{translate:283.4px 277.5px}
+73%{translate:298.7px 277.5px}
+74%{translate:312.5px 277.5px}
+75%{translate:324.8px 277.5px}
+76%{translate:335.5px 277.5px}
+77%{translate:344.3px 277.5px}
+78%{translate:351px 277.5px}
+79%{translate:355.2px 277.5px}
+80%{translate:356.8px 277.5px}
+81%{translate:353px 277.5px}
+82%{translate:342.9px 277.5px}
+83%{translate:328.1px 277.5px}
+84%{translate:309.5px 277.5px}
+85%{translate:287.7px 277.5px}
+86%{translate:263.4px 277.5px}
+87%{translate:236.9px 277.5px}
+88%{translate:208.7px 277.5px}
+89%{translate:179.1px 277.5px}
+90%{translate:148.3px 277.5px}
+93%{translate:54.3px 277.5px}
+94%,100%{translate:26.8px 277.5px}
+}
+@keyframes police-car-light-light-beam-back-light-size-3 {
+0%,50%{scale:2.568 2.568}
+51%{scale:2.507 2.507}
+53%{scale:2.368 2.368}
+58%{scale:1.998 1.998}
+61%{scale:1.781 1.781}
+64%{scale:1.576 1.576}
+66%{scale:1.447 1.447}
+68%{scale:1.327 1.327}
+69%{scale:1.271 1.271}
+71%{scale:1.167 1.167}
+73%{scale:1.075 1.075}
+74%{scale:1.036 1.036}
+75%{scale:1 1}
+76%{scale:0.969 0.969}
+77%{scale:0.944 0.944}
+78%{scale:0.925 0.925}
+79%,81%{scale:0.912 0.912}
+80%{scale:0.908 0.908}
+82%{scale:0.922 0.922}
+84%{scale:0.957 0.957}
+86%{scale:1.005 1.005}
+88%{scale:1.061 1.061}
+93%{scale:1.221 1.221}
+94%,100%{scale:1.25 1.25}
+}
+@keyframes police-car-light-light-beam-back-shape-3 {
+0%,50%{d:path("M35 144l0 228 512 125 0-699-512 346Z")}
+75%{d:path("M-29 144l0 228 576 165 0-619-576 226Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+80%{d:path("M-13 144l0 228 560 185 0-559-560 146Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+90%,100%{d:path("M1 144l0 228 546 105 0-419-546 86Z")}
+}
+@keyframes police-car-light-light-beam-back-light-move-4 {
+0%,50%{translate:-214.5px 283.5px}
+51%{translate:-191.5px 283.5px}
+52%{translate:-166px 283.5px}
+53%{translate:-139.2px 283.5px}
+59%{translate:27.9px 283.5px}
+62%{translate:108.4px 283.5px}
+64%{translate:159.6px 283.5px}
+65%{translate:184.2px 283.5px}
+67%{translate:231.1px 283.5px}
+68%{translate:253.3px 283.5px}
+69%{translate:274.6px 283.5px}
+70%{translate:294.8px 283.5px}
+71%{translate:313.9px 283.5px}
+72%{translate:331.8px 283.5px}
+73%{translate:348.3px 283.5px}
+74%{translate:363.4px 283.5px}
+75%{translate:376.8px 283.5px}
+76%{translate:388.4px 283.5px}
+77%{translate:397.9px 283.5px}
+78%{translate:405.2px 283.5px}
+79%{translate:409.8px 283.5px}
+80%{translate:411.5px 283.5px}
+81%{translate:407.5px 283.5px}
+82%{translate:396.7px 283.5px}
+83%{translate:380.9px 283.5px}
+84%{translate:361px 283.5px}
+85%{translate:337.8px 283.5px}
+86%{translate:311.9px 283.5px}
+87%{translate:283.7px 283.5px}
+88%{translate:253.6px 283.5px}
+89%{translate:221.9px 283.5px}
+90%{translate:189.1px 283.5px}
+93%{translate:88.9px 283.5px}
+94%,100%{translate:59.5px 283.5px}
+}
+@keyframes police-car-light-light-beam-back-light-size-4 {
+0%,50%{scale:3.198 3.198}
+51%{scale:3.113 3.113}
+52%{scale:3.018 3.018}
+53%{scale:2.918 2.918}
+58%{scale:2.4 2.4}
+61%{scale:2.096 2.096}
+63%{scale:1.901 1.901}
+64%{scale:1.807 1.807}
+66%{scale:1.627 1.627}
+68%{scale:1.459 1.459}
+69%{scale:1.38 1.38}
+70%{scale:1.305 1.305}
+71%{scale:1.234 1.234}
+72%{scale:1.167 1.167}
+73%{scale:1.106 1.106}
+74%{scale:1.05 1.05}
+75%{scale:1 1}
+76%{scale:0.957 0.957}
+77%{scale:0.921 0.921}
+78%{scale:0.894 0.894}
+79%{scale:0.877 0.877}
+80%,100%{scale:0.871 0.871}
+}
+@keyframes police-car-light-light-beam-back-shape-4 {
+0%,50%{d:path("M52 162c62-17 495-318 495-318l0 619c0 0-417-78-499-106-40-13-48-181 4-195Z")}
+75%{d:path("M-12 162c62-17 559-198 559-198l0 539c0 0-481-118-563-146-40-13-48-181 4-195Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+80%{d:path("M4 162c62-17 543-118 543-118l0 479c0 0-465-138-547-166-40-13-48-181 4-195Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+90%,100%{d:path("M37 162c131-17 510-58 510-58l0 339c0 0-345-58-517-86-84-13-101-181 7-195Z")}
+}
+@keyframes police-car-light-light-beam-back-fade-3 {
+70%,0%,50%{opacity:1}
+80%,100%{opacity:0}
+}
+@keyframes police-car-light-light-beam-back-shown-3 {
+0%{opacity:0}
+50%,100%{opacity:1}
+}
+@keyframes police-car-light-siren-base-top-colour {
+0%,100%{fill: var(--emoji-grey-127)}
+20%{fill: var(--emoji-grey-128);animation-timing-function:cubic-bezier(.17,0,.67,1)}
+50%{fill: var(--emoji-blue-238);animation-timing-function:cubic-bezier(.33,0,.83,.8)}
+80%{fill: var(--emoji-grey-128);animation-timing-function:cubic-bezier(.17,.2,.7,1)}
+}
+@keyframes police-car-light-siren-base-lighten-shape {
+0%{d:path("M-32 142l-497 79-55 183 1188 0-212-322-424 60Z")}
+13%{d:path("M-16 212l23 307 87 31 510-146-212-322-408 130Z")}
+25%{d:path("M-6 236l531 69 77-7-6-266-588-76-14 280Z")}
+40%,100%{d:path("M-6 236l438-130-54-40-30-62-430 20 76 212Z")}
+}
+@keyframes police-car-light-siren-base-lighten-shape-2 {
+60%,0%,50%{d:path("M-6 236l438-130-54-40-30-62-430 20 76 212Z")}
+75%{d:path("M-6 236l531 69 77-7-6-266-588-76-14 280Z")}
+87%{d:path("M-16 212l23 307 87 31 510-146-212-322-408 130Z")}
+100%{d:path("M-32 142l-497 79-55 183 1188 0-212-322-424 60Z")}
+}
+@keyframes police-car-light-highlight-light-move {
+0%{translate:-456px -2px}
+4%{translate:-212px -2px}
+25%{translate:34px 8px}
+36%{translate:55.5px 4.6px}
+41%{translate:63.9px 3.3px}
+46%{translate:70px 2.3px}
+50%,100%{translate:72px 2px}
+}
+@keyframes police-car-light-highlight-light-size {
+0%{scale:11.492 11.492}
+4%{scale:7.822 7.822}
+19%{scale:2.945 2.945}
+25%{scale:1 1}
+27%{scale:0.945 0.945}
+33%{scale:0.761 0.761}
+36%{scale:0.673 0.673}
+39%{scale:0.593 0.593}
+41%{scale:0.545 0.545}
+44%{scale:0.483 0.483}
+46%{scale:0.452 0.452}
+48%{scale:0.43 0.43}
+50%,100%{scale:0.422 0.422}
+}
+@keyframes police-car-light-highlight-light-turn {
+0%{rotate:7.06deg}
+4%{rotate:7.13deg}
+11%{rotate:6.7deg}
+16%{rotate:6.09deg}
+19%{rotate:5.41deg}
+21%{rotate:4.62deg}
+23%{rotate:3.22deg}
+24%{rotate:2deg}
+25%{rotate:0deg}
+34%{rotate:0.76deg}
+50%,100%{rotate:2.83deg}
+}
+@keyframes police-car-light-highlight-shape {
+0%{d:path("M-260-424c-124-2-236 18-281 138-65 178-140 768-140 768l811-67c0 0-88-654-115-713-61-134-275-126-275-126Z")}
+4%{d:path("M-260-424c16 18 41 80 39 138-3 104-44 768-44 768l395-67c0 0-88-654-115-713-61-134-275-126-275-126Z")}
+14%{d:path("M-228-384c62 18 114 40 111 98-4 92-28 768-28 768l275-67c0 0-88-654-115-713-61-134-243-86-243-86Z")}
+25%{d:path("M-90-362c51 43 73 127 85 218 13 91 60 506 60 506l35-27c0 0-41-578-75-633-34-56-105-64-105-64Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%,100%{d:path("M-90-370c51 43 84 44 101 134 21 108 88 594 88 594l35-27c0 0-85-582-119-637-34-56-105-64-105-64Z")}
+}
+@keyframes police-car-light-highlight-fade {
+0%{opacity:0}
+4%{opacity:0.1}
+25%,100%{opacity:1}
+}
+@keyframes police-car-light-highlight-light-move-2 {
+0%,50%{translate:72px 2px}
+54%{translate:70px 2.3px}
+59%{translate:63.9px 3.3px}
+64%{translate:55.5px 4.6px}
+75%{translate:34px 8px}
+96%{translate:-314px -2px}
+100%{translate:-456px -2px}
+}
+@keyframes police-car-light-highlight-light-size-2 {
+0%,50%{scale:0.422 0.422}
+52%{scale:0.43 0.43}
+54%{scale:0.452 0.452}
+56%{scale:0.483 0.483}
+59%{scale:0.545 0.545}
+61%{scale:0.593 0.593}
+64%{scale:0.673 0.673}
+67%{scale:0.761 0.761}
+73%{scale:0.945 0.945}
+75%{scale:1 1}
+80%{scale:3.572 3.572}
+96%{scale:11.823 11.823}
+100%{scale:11.492 11.492}
+}
+@keyframes police-car-light-highlight-light-turn-2 {
+0%,50%{rotate:2.83deg}
+66%{rotate:0.76deg}
+75%{rotate:0deg}
+76%{rotate:2.62deg}
+77%{rotate:3.91deg}
+78%{rotate:4.68deg}
+80%{rotate:5.56deg}
+87%{rotate:6.64deg}
+100%{rotate:7.06deg}
+}
+@keyframes police-car-light-highlight-shape-2 {
+0%,50%{d:path("M-90-370c51 43 84 44 101 134 21 108 88 594 88 594l35-27c0 0-85-582-119-637-34-56-105-64-105-64Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+75%{d:path("M-90-362c51 43 73 127 85 218 13 91 60 506 60 506l35-27c0 0-41-578-75-633-34-56-105-64-105-64Z")}
+86%{d:path("M-228-384c62 18 114 40 111 98-4 92-28 768-28 768l275-67c0 0-88-654-115-713-61-134-243-86-243-86Z")}
+96%{d:path("M-260-424c16 18 41 80 39 138-3 104-44 768-44 768l395-67c0 0-88-654-115-713-61-134-275-126-275-126Z")}
+100%{d:path("M-260-424c-124-2-236 18-281 138-65 178-140 768-140 768l811-67c0 0-88-654-115-713-61-134-275-126-275-126Z")}
+}
+@keyframes police-car-light-highlight-fade-3 {
+75%,0%,50%{opacity:1}
+96%{opacity:0.1}
+100%{opacity:0}
+}
+@keyframes police-car-light-star-translate {
+0%,50%,100%{translate:512px 424.9px}
+25%{translate:432px 424.9px}
+75%{translate:592px 424.9px}
+}
+@keyframes police-car-light-star-scale {
+0%,50%,100%{scale:1 1}
+2%,48%,52%,98%{scale:0.998 1}
+3%,47%,53%,97%{scale:0.996 1}
+5%,45%,55%,95%{scale:0.987 1}
+7%,43%,57%,93%{scale:0.974 1}
+8%,42%,58%,92%{scale:0.965 1}
+10%,40%,60%,90%{scale:0.941 1}
+11%,39%,61%,89%{scale:0.926 1}
+12%,38%,62%,88%{scale:0.908 1}
+13%,37%,63%,87%{scale:0.888 1}
+14%,36%,64%,86%{scale:0.864 1}
+15%,35%,65%,85%{scale:0.836 1}
+16%,34%,66%,84%{scale:0.803 1}
+17%,33%,67%,83%{scale:0.764 1}
+18%,32%,68%,82%{scale:0.717 1}
+19%,31%,69%,81%{scale:0.66 1}
+20%,30%,70%,80%{scale:0.589 1}
+21%,29%,71%,79%{scale:0.495 1}
+22%,28%,72%,78%{scale:0.367 1}
+23%,27%,73%,77%{scale:0.201 1}
+24%,26%,74%,76%{scale:0.065 1}
+25%,75%{scale:0 1}
+}
+@keyframes police-car-light-light-beam-light-move {
+10%,0%{translate:26.8px 277.5px}
+11%{translate:66.5px 277.5px}
+13%{translate:154.5px 277.5px}
+14%{translate:197px 277.5px}
+15%{translate:236.9px 277.5px}
+16%{translate:273.4px 277.5px}
+17%{translate:305.3px 277.5px}
+18%{translate:331.4px 277.5px}
+19%{translate:349.6px 277.5px}
+20%{translate:356.8px 277.5px}
+21%{translate:355.2px 277.5px}
+22%{translate:351px 277.5px}
+23%{translate:344.3px 277.5px}
+24%{translate:335.5px 277.5px}
+25%{translate:324.8px 277.5px}
+26%{translate:312.5px 277.5px}
+27%{translate:298.7px 277.5px}
+28%{translate:283.4px 277.5px}
+29%{translate:267px 277.5px}
+30%{translate:249.4px 277.5px}
+32%{translate:211.2px 277.5px}
+33%{translate:190.8px 277.5px}
+35%{translate:147.6px 277.5px}
+36%{translate:125px 277.5px}
+38%{translate:77.9px 277.5px}
+41%{translate:3.8px 277.5px}
+47%{translate:-149.9px 277.5px}
+48%{translate:-174.6px 277.5px}
+49%{translate:-198.1px 277.5px}
+50%,100%{translate:-219.2px 277.5px}
+}
+@keyframes police-car-light-light-beam-light-size {
+10%,0%{scale:1.25 1.25}
+11%{scale:1.209 1.209}
+13%{scale:1.117 1.117}
+15%{scale:1.032 1.032}
+16%{scale:0.994 0.994}
+17%{scale:0.961 0.961}
+18%{scale:0.934 0.934}
+19%{scale:0.915 0.915}
+20%{scale:0.908 0.908}
+21%{scale:0.912 0.912}
+22%{scale:0.925 0.925}
+23%{scale:0.944 0.944}
+24%{scale:0.969 0.969}
+25%{scale:1 1}
+26%{scale:1.036 1.036}
+27%{scale:1.075 1.075}
+29%{scale:1.167 1.167}
+31%{scale:1.271 1.271}
+32%{scale:1.327 1.327}
+34%{scale:1.447 1.447}
+36%{scale:1.576 1.576}
+39%{scale:1.781 1.781}
+42%{scale:1.998 1.998}
+47%{scale:2.368 2.368}
+49%{scale:2.507 2.507}
+50%,100%{scale:2.568 2.568}
+}
+@keyframes police-car-light-light-beam-light-move-2 {
+10%,0%{translate:59.5px 283.5px}
+11%{translate:101.9px 283.5px}
+13%{translate:195.8px 283.5px}
+14%{translate:241.1px 283.5px}
+15%{translate:283.7px 283.5px}
+16%{translate:322.6px 283.5px}
+17%{translate:356.6px 283.5px}
+18%{translate:384.4px 283.5px}
+19%{translate:403.9px 283.5px}
+20%{translate:411.5px 283.5px}
+21%{translate:409.8px 283.5px}
+22%{translate:405.2px 283.5px}
+23%{translate:397.9px 283.5px}
+24%{translate:388.4px 283.5px}
+25%{translate:376.8px 283.5px}
+26%{translate:363.4px 283.5px}
+27%{translate:348.3px 283.5px}
+28%{translate:331.8px 283.5px}
+29%{translate:313.9px 283.5px}
+30%{translate:294.8px 283.5px}
+31%{translate:274.6px 283.5px}
+32%{translate:253.3px 283.5px}
+33%{translate:231.1px 283.5px}
+35%{translate:184.2px 283.5px}
+36%{translate:159.6px 283.5px}
+38%{translate:108.4px 283.5px}
+41%{translate:27.9px 283.5px}
+47%{translate:-139.2px 283.5px}
+48%{translate:-166px 283.5px}
+49%{translate:-191.5px 283.5px}
+50%,100%{translate:-214.5px 283.5px}
+}
+@keyframes police-car-light-light-beam-shape {
+10%,0%{d:path("M37 162c131-17 510-58 510-58l0 339c0 0-345-58-517-86-84-13-101-181 7-195Z")}
+20%{d:path("M4 162c62-17 543-118 543-118l0 479c0 0-465-138-547-166-40-13-48-181 4-195Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+25%{d:path("M-20 166c62-19 567-202 567-202l0 539c0 0-481-122-568-148-12-3-8-186 1-189Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+50%,100%{d:path("M52 162c62-17 495-318 495-318l0 619c0 0-417-78-499-106-40-13-48-181 4-195Z")}
+}
+@keyframes police-car-light-light-beam-fade {
+20%,0%{opacity:1}
+30%,100%{opacity:0}
+}
+@keyframes police-car-light-light-beam-shape-2 {
+0%,50%{d:path("M52 162c62-17 495-318 495-318l0 619c0 0-417-78-499-106-40-13-48-181 4-195Z")}
+75%{d:path("M-20 166c62-19 567-202 567-202l0 539c0 0-481-122-568-148-12-3-8-186 1-189Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+80%{d:path("M4 162c62-17 543-118 543-118l0 479c0 0-465-138-547-166-40-13-48-181 4-195Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+90%,100%{d:path("M37 162c131-17 510-58 510-58l0 339c0 0-345-58-517-86-84-13-101-181 7-195Z")}
+}
+@keyframes police-car-light-light-beam-fade-3 {
+70%,0%,50%{opacity:0}
+80%,100%{opacity:1}
+}
+@keyframes police-car-light-light-beam-circular-fade {
+15%,0%{opacity:1}
+25%,100%{opacity:0}
+}
+@keyframes police-car-light-light-beam-circular-fade-3 {
+0%,25%,100%{opacity:0}
+9%{opacity:1;animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+}
+@keyframes police-car-light-light-beam-circular-translate {
+0%{translate:511.3px 428.3px}
+9%{translate:639.3px 428.3px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25%,100%{translate:679.3px 428.3px}
+}
+@keyframes police-car-light-light-beam-circular-scale {
+0%{scale:1 1}
+9%{scale:1.2 1.2}
+25%,100%{scale:1.4 1.7}
+}
+@keyframes police-car-light-light-beam-circular-fade-5 {
+75%,0%,50%{opacity:0}
+85%,100%{opacity:1}
+}
+@keyframes police-car-light-light-beam-circular-fade-7 {
+75%,0%,50%,100%{opacity:0}
+91%{opacity:1;animation-timing-function:cubic-bezier(1,0,.83,.83)}
+}
+@keyframes police-car-light-light-beam-circular-translate-2 {
+75%,0%,50%{translate:167.3px -83.7px}
+91%{translate:127.3px -83.7px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+100%{translate:-0.7px -83.7px}
+}
+@keyframes police-car-light-light-beam-circular-scale-2 {
+75%,0%,50%{scale:1.4 1.7}
+91%{scale:1.2 1.2}
+100%{scale:1 1}
+}
+@keyframes police-car-light-star-flare-rotate {
+0%,100%{rotate:0deg}
+15%{rotate:30deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+85%{rotate:-30deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes police-car-light-star-flare-fade {
+0%,100%{opacity:1}
+10%,90%{opacity:0.7}
+85%,15%{opacity:0}
+}
+@keyframes police-car-light-star-flare-translate {
+0%,100%{translate:510px 416px}
+15%{translate:650px 416px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+85%{translate:370px 416px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes police-car-light-star-flare-scale {
+0%,100%{scale:1 1}
+10%,90%{scale:0.405 0.878}
+85%,15%{scale:0 0.765}
+}
+@keyframes police-car-light-reflection-light-move {
+0%,5%{translate:-5px -291px}
+10%{translate:9.5px -466px}
+22%{translate:-19px -495px}
+36%,41%,100%{translate:358px -463px}
+}
+@keyframes police-car-light-reflection-light-size {
+0%,5%{scale:1.269 1.269}
+6%{scale:1.244 1.244}
+7%{scale:1.259 1.259}
+8%{scale:1.314 1.314}
+9%{scale:1.404 1.404}
+10%{scale:1.523 1.523}
+11%{scale:1.438 1.438}
+12%{scale:1.358 1.358}
+13%{scale:1.283 1.283}
+14%{scale:1.214 1.214}
+15%{scale:1.154 1.154}
+16%{scale:1.103 1.103}
+17%{scale:1.062 1.062}
+18%{scale:1.032 1.032}
+19%{scale:1.015 1.015}
+20%{scale:1.012 1.012}
+21%{scale:1.022 1.022}
+22%{scale:1.045 1.045}
+23%{scale:1 1}
+24%{scale:0.96 0.96}
+25%{scale:0.925 0.925}
+26%{scale:0.895 0.895}
+27%{scale:0.872 0.872}
+28%{scale:0.856 0.856}
+29%{scale:0.846 0.846}
+30%{scale:0.844 0.844}
+31%{scale:0.85 0.85}
+32%{scale:0.862 0.862}
+33%{scale:0.882 0.882}
+34%{scale:0.908 0.908}
+35%{scale:0.94 0.94}
+36%{scale:0.977 0.977}
+40%,41%,100%{scale:0.611 0.611}
+}
+@keyframes police-car-light-reflection-light-turn {
+0%,5%{rotate:106.05deg}
+7%{rotate:85.38deg}
+8%{rotate:75.56deg}
+9%{rotate:66.77deg}
+10%{rotate:59.19deg}
+12%{rotate:52.64deg}
+13%{rotate:48.75deg}
+14%{rotate:44.41deg}
+15%{rotate:39.58deg}
+16%{rotate:34.26deg}
+17%{rotate:28.47deg}
+18%{rotate:22.29deg}
+22%{rotate:-3.67deg}
+24%{rotate:3.99deg}
+26%{rotate:12.93deg}
+28%{rotate:22.97deg}
+31%{rotate:38.97deg}
+33%{rotate:49.25deg}
+35%{rotate:58.52deg}
+36%{rotate:62.69deg}
+38%{rotate:61.31deg}
+40%,41%,100%{rotate:59.09deg}
+}
+@keyframes police-car-light-reflection-shape {
+0%,5%{d:path("M-208-448c-2-3-32 15-47 36-18 25-40 118-31 118 5 0 12-35 22-66 7-21 11-30 19-41 8-13 13-19 19-26 7-8 19-19 18-21Z")}
+10%{d:path("M-206-447c-8-4-35 13-49 35-14 22-30 75-22 77 13 4 26-46 58-50 32-4 83 4 88-9 5-13-61-8-73-20-12-12 6-29-2-33Z")}
+15%{d:path("M-241-410c-11-4-12-2-14 0-4 5-2 8 11 14 16 8 49 10 65 10 114 2 129-6 128-11 0-6-16-2-127-6-17-1-49-3-63-7Z")}
+22%{d:path("M-120-404c-41-3-75-4-77 1-2 3 38 10 78 15 56 7 129 5 181 1 32-3 87-11 85-16-2-3-49-2-86 0-39 2-129 2-181-1Z")}
+30%{d:path("M83-401c-19-1-34-2-35 3 0 4 9 8 35 10 89 7 140-3 157-7 0 0-1-2-4-8-1-4-3-6-3-7-13 2-71 11-150 9Z")}
+36%{d:path("M203-411c-12 7-52 2-53 12 0 10 43 8 64 13 22 4 31 9 49 24-3-13-7-24-18-44-11-18-18-27-25-34 2 17-5 21-17 29Z")}
+40%,100%{d:path("M227-426c5 12 8 18 13 27 7 14 10 19 15 26 4 8 12 20 20 27-3-14-8-34-24-62-9-15-21-28-29-35 0 3 2 8 5 17Z")}
+}
+@keyframes police-car-light-reflection-shown {
+0%,41%,100%{opacity:0}
+5%{opacity:1}
+}
+@keyframes police-car-light-reflection-light-move-2 {
+64%,0%,60%{translate:358px -463px}
+78%{translate:-19px -495px}
+90%{translate:9.5px -466px}
+95%,96%,100%{translate:-5px -291px}
+}
+@keyframes police-car-light-reflection-light-size-2 {
+0%,60%{scale:0.585 0.585}
+64%{scale:0.936 0.936}
+65%{scale:0.9 0.9}
+66%{scale:0.869 0.869}
+67%{scale:0.844 0.844}
+68%{scale:0.825 0.825}
+69%{scale:0.813 0.813}
+70%{scale:0.808 0.808}
+71%{scale:0.81 0.81}
+72%{scale:0.819 0.819}
+73%{scale:0.835 0.835}
+74%{scale:0.857 0.857}
+75%{scale:0.885 0.885}
+76%{scale:0.919 0.919}
+77%{scale:0.957 0.957}
+78%{scale:1 1}
+79%{scale:0.978 0.978}
+80%{scale:0.969 0.969}
+81%{scale:0.972 0.972}
+82%{scale:0.988 0.988}
+83%{scale:1.016 1.016}
+84%{scale:1.055 1.055}
+85%{scale:1.105 1.105}
+86%{scale:1.163 1.163}
+87%{scale:1.228 1.228}
+88%{scale:1.3 1.3}
+89%{scale:1.377 1.377}
+90%{scale:1.458 1.458}
+91%{scale:1.344 1.344}
+92%{scale:1.258 1.258}
+93%{scale:1.205 1.205}
+94%{scale:1.191 1.191}
+95%,96%,100%{scale:1.215 1.215}
+}
+@keyframes police-car-light-reflection-light-turn-2 {
+0%,60%{rotate:62.76deg}
+62%{rotate:64.98deg}
+64%{rotate:66.36deg}
+65%{rotate:62.19deg}
+67%{rotate:52.91deg}
+69%{rotate:42.64deg}
+72%{rotate:26.64deg}
+74%{rotate:16.6deg}
+76%{rotate:7.66deg}
+78%{rotate:0deg}
+82%{rotate:25.96deg}
+83%{rotate:32.14deg}
+84%{rotate:37.93deg}
+85%{rotate:43.25deg}
+86%{rotate:48.08deg}
+87%{rotate:52.42deg}
+88%{rotate:56.3deg}
+90%{rotate:62.86deg}
+91%{rotate:70.44deg}
+92%{rotate:79.23deg}
+93%{rotate:89.04deg}
+95%,96%,100%{rotate:109.72deg}
+}
+@keyframes police-car-light-reflection-shape-2 {
+0%,60%{d:path("M227-426c5 12 8 18 13 27 7 14 10 19 15 26 4 8 12 20 20 27-3-14-8-34-24-62-9-15-21-28-29-35 0 3 2 8 5 17Z")}
+64%{d:path("M203-411c-12 7-52 2-53 12 0 10 43 8 64 13 22 4 31 9 49 24-3-13-7-24-18-44-11-18-18-27-25-34 2 17-5 21-17 29Z")}
+70%{d:path("M83-401c-19-1-34-2-35 3 0 4 9 8 35 10 89 7 140-3 157-7 0 0-1-2-4-8-1-4-3-6-3-7-13 2-71 11-150 9Z")}
+78%{d:path("M-120-404c-41-3-75-4-77 1-2 3 38 10 78 15 56 7 129 5 181 1 32-3 87-11 85-16-2-3-49-2-86 0-39 2-129 2-181-1Z")}
+85%{d:path("M-241-410c-11-4-12-2-14 0-4 5-2 8 11 14 16 8 49 10 65 10 114 2 129-6 128-11 0-6-16-2-127-6-17-1-49-3-63-7Z")}
+90%{d:path("M-206-447c-8-4-35 13-49 35-14 22-30 75-22 77 13 4 26-46 58-50 32-4 83 4 88-9 5-13-61-8-73-20-12-12 6-29-2-33Z")}
+95%,100%{d:path("M-208-448c-2-3-32 15-47 36-18 25-40 118-31 118 5 0 12-35 22-66 7-21 11-30 19-41 8-13 13-19 19-26 7-8 19-19 18-21Z")}
+}
+@keyframes police-car-light-reflection-shown-3 {
+0%,96%,100%{opacity:0}
+60%{opacity:1}
+}
+</style>
+<defs><linearGradient id="police-car-light-light" gradientUnits="userSpaceOnUse" x1="324.8" y1="277.5" x2="529.7" y2="277.5"><stop offset="0" class="police-car-light-shade"/><stop offset="0.5" class="police-car-light-shade-2"/><stop offset="1" class="police-car-light-shade-3"/></linearGradient><mask id="police-car-light-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-light-beam-back" d="M1 144l0 228 546 105 0-419-546 86Z"/></mask><linearGradient id="police-car-light-light-2" gradientUnits="userSpaceOnUse" x1="376.8" y1="283.5" x2="530.6" y2="283.5"><stop offset="0" class="police-car-light-shade-4"/><stop offset="0.5" class="police-car-light-shade-5"/><stop offset="1" class="police-car-light-shade-6"/></linearGradient><mask id="police-car-light-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-light-beam-back-2" d="M37 162c131-17 510-58 510-58l0 339c0 0-345-58-517-86-84-13-101-181 7-195Z"/></mask><linearGradient id="police-car-light-light-3" gradientUnits="userSpaceOnUse" x1="324.8" y1="277.5" x2="529.7" y2="277.5"><stop offset="0" class="police-car-light-shade"/><stop offset="0.5" class="police-car-light-shade-2"/><stop offset="1" class="police-car-light-shade-3"/></linearGradient><mask id="police-car-light-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-light-beam-back-3" d="M35 144l0 228 512 125 0-699-512 346Z"/></mask><linearGradient id="police-car-light-light-4" gradientUnits="userSpaceOnUse" x1="376.8" y1="283.5" x2="530.6" y2="283.5"><stop offset="0" class="police-car-light-shade-4"/><stop offset="0.5" class="police-car-light-shade-5"/><stop offset="1" class="police-car-light-shade-6"/></linearGradient><mask id="police-car-light-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-light-beam-back-4" d="M52 162c62-17 495-318 495-318l0 619c0 0-417-78-499-106-40-13-48-181 4-195Z"/></mask><mask id="police-car-light-window-5" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 72.2 31.8)"><path class="police-car-light-siren-base-top-matte" d="M25 720c0-47 186-85 415-85s414 38 414 85-185 93-414 93-415-46-415-93Z"/></g></mask><mask id="police-car-light-window-6" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 72.2 31.8)"><path class="police-car-light-siren-base-top-matte" d="M25 720c0-47 186-85 415-85s414 38 414 85-185 93-414 93-415-46-415-93Z"/></g></mask><linearGradient id="police-car-light-light-5" gradientUnits="userSpaceOnUse" x1="34" y1="8" x2="100" y2="0"><stop offset="0" class="police-car-light-shade-7"/><stop offset="0.5" class="police-car-light-shade-8"/><stop offset="1" class="police-car-light-shade-6"/></linearGradient><mask id="police-car-light-window-7" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-highlight" d="M-260-424c-124-2-236 18-281 138-65 178-140 768-140 768l811-67c0 0-88-654-115-713-61-134-275-126-275-126Z"/></mask><mask id="police-car-light-window-8" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 72.2 31.8)"><path class="police-car-light-siren-base-top-matte" d="M710 99c-23-73-98-99-270-99s-248 26-271 99c-45 146-86 605-86 605s35 60 357 60 357-59 357-59-41-460-87-606Z"/></g></mask><linearGradient id="police-car-light-light-6" gradientUnits="userSpaceOnUse" x1="34" y1="8" x2="100" y2="0"><stop offset="0" class="police-car-light-shade-7"/><stop offset="0.5" class="police-car-light-shade-8"/><stop offset="1" class="police-car-light-shade-6"/></linearGradient><mask id="police-car-light-window-9" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-highlight-2" d="M-90-370c51 43 84 44 101 134 21 108 88 594 88 594l35-27c0 0-85-582-119-637-34-56-105-64-105-64Z"/></mask><mask id="police-car-light-window-10" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 72.2 31.8)"><path class="police-car-light-siren-base-top-matte" d="M710 99c-23-73-98-99-270-99s-248 26-271 99c-45 146-86 605-86 605s35 60 357 60 357-59 357-59-41-460-87-606Z"/></g></mask><radialGradient id="police-car-light-light-7" gradientUnits="userSpaceOnUse" cx="341.8" cy="358.7" r="343.4"><stop offset="0" class="police-car-light-shade"/><stop offset="0.5" class="police-car-light-shade"/><stop offset="0.7" class="police-car-light-shade"/><stop offset="0.85" class="police-car-light-shade-2"/><stop offset="1" class="police-car-light-shade-3"/></radialGradient><linearGradient id="police-car-light-light-8" gradientUnits="userSpaceOnUse" x1="324.8" y1="277.5" x2="529.7" y2="277.5"><stop offset="0" class="police-car-light-shade"/><stop offset="0.5" class="police-car-light-shade-2"/><stop offset="1" class="police-car-light-shade-3"/></linearGradient><mask id="police-car-light-window-11" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-light-beam-back" d="M1 144l0 228 546 105 0-419-546 86Z"/></mask><linearGradient id="police-car-light-light-9" gradientUnits="userSpaceOnUse" x1="376.8" y1="283.5" x2="530.6" y2="283.5"><stop offset="0" class="police-car-light-shade-4"/><stop offset="0.5" class="police-car-light-shade-5"/><stop offset="1" class="police-car-light-shade-6"/></linearGradient><mask id="police-car-light-window-12" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-light-beam" d="M37 162c131-17 510-58 510-58l0 339c0 0-345-58-517-86-84-13-101-181 7-195Z"/></mask><linearGradient id="police-car-light-light-10" gradientUnits="userSpaceOnUse" x1="324.8" y1="277.5" x2="529.7" y2="277.5"><stop offset="0" class="police-car-light-shade"/><stop offset="0.5" class="police-car-light-shade-2"/><stop offset="1" class="police-car-light-shade-3"/></linearGradient><mask id="police-car-light-window-13" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-light-beam-back-3" d="M35 144l0 228 512 125 0-699-512 346Z"/></mask><linearGradient id="police-car-light-light-11" gradientUnits="userSpaceOnUse" x1="376.8" y1="283.5" x2="530.6" y2="283.5"><stop offset="0" class="police-car-light-shade-4"/><stop offset="0.5" class="police-car-light-shade-5"/><stop offset="1" class="police-car-light-shade-6"/></linearGradient><mask id="police-car-light-window-14" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-light-beam-2" d="M52 162c62-17 495-318 495-318l0 619c0 0-417-78-499-106-40-13-48-181 4-195Z"/></mask><radialGradient id="police-car-light-light-12" gradientUnits="userSpaceOnUse" cx="-0.5" cy="3.5" r="232.6"><stop offset="0" class="police-car-light-shade"/><stop offset="0.5" class="police-car-light-shade"/><stop offset="0.7" class="police-car-light-shade"/><stop offset="0.85" class="police-car-light-shade-2"/><stop offset="1" class="police-car-light-shade-3"/></radialGradient><radialGradient id="police-car-light-light-13" gradientUnits="userSpaceOnUse" cx="-1.2" cy="-0.5" r="162.8"><stop offset="0.7" class="police-car-light-shade-4"/><stop offset="0.85" class="police-car-light-shade-5"/><stop offset="1" class="police-car-light-shade-6"/></radialGradient><radialGradient id="police-car-light-light-14" gradientUnits="userSpaceOnUse" cx="-0.5" cy="3.5" r="232.6"><stop offset="0" class="police-car-light-shade"/><stop offset="0.5" class="police-car-light-shade"/><stop offset="0.7" class="police-car-light-shade"/><stop offset="0.85" class="police-car-light-shade-2"/><stop offset="1" class="police-car-light-shade-3"/></radialGradient><radialGradient id="police-car-light-light-15" gradientUnits="userSpaceOnUse" cx="-1.2" cy="-0.5" r="162.8"><stop offset="0.7" class="police-car-light-shade-4"/><stop offset="0.85" class="police-car-light-shade-5"/><stop offset="1" class="police-car-light-shade-6"/></radialGradient><radialGradient id="police-car-light-light-16" gradientUnits="userSpaceOnUse" cx="7.9" cy="-492.7" r="220.2"><stop offset="0.7" class="police-car-light-shade-4"/><stop offset="0.85" class="police-car-light-shade-5"/><stop offset="1" class="police-car-light-shade-6"/></radialGradient><mask id="police-car-light-window-15" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-reflection" d="M-208-448c-2-3-32 15-47 36-18 25-40 118-31 118 5 0 12-35 22-66 7-21 11-30 19-41 8-13 13-19 19-26 7-8 19-19 18-21Z"/></mask><radialGradient id="police-car-light-light-17" gradientUnits="userSpaceOnUse" cx="-19" cy="-495" r="230.1"><stop offset="0.7" class="police-car-light-shade-4"/><stop offset="0.85" class="police-car-light-shade-5"/><stop offset="1" class="police-car-light-shade-6"/></radialGradient><mask id="police-car-light-window-16" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><path class="police-car-light-reflection-2" d="M227-426c5 12 8 18 13 27 7 14 10 19 15 26 4 8 12 20 20 27-3-14-8-34-24-62-9-15-21-28-29-35 0 3 2 8 5 17Z"/></mask></defs>
+<g class="police-car-light-light-beam-back-shown-2"><g transform="matrix(1 0 0 1 477.3 164.3)"><g class="police-car-light-light-beam-back-fade-2"><g opacity="0.7"><g mask="url(#police-car-light-window)"><g class="police-car-light-light-beam-back-light"><g transform="translate(-324.8 -277.5)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground"/></g></g></g></g><g opacity="0.7"><g mask="url(#police-car-light-window-2)"><g class="police-car-light-light-beam-back-light-2"><g transform="translate(-376.8 -283.5)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-2"/></g></g></g></g></g></g></g><g class="police-car-light-light-beam-back-shown-4"><g transform="matrix(-1 0 0 1 512 512)"><g transform="matrix(1 0 0 1 -34.7 -347.7)"><g class="police-car-light-light-beam-back-fade-4"><g opacity="0.7"><g mask="url(#police-car-light-window-3)"><g class="police-car-light-light-beam-back-light-3"><g transform="translate(-324.8 -277.5)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-3"/></g></g></g></g><g opacity="0.7"><g mask="url(#police-car-light-window-4)"><g class="police-car-light-light-beam-back-light-4"><g transform="translate(-376.8 -283.5)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-4"/></g></g></g></g></g></g></g></g><g transform="matrix(1 0 0 1 72.2 31.8)"><path class="police-car-light-siren-base-sides" d="M875 867c-4-23-21-151-21-151l-828 0c0 0-17 128-21 151s45 93 435 93 439-70 435-93Z"/></g><g transform="matrix(1 0 0 1 72.2 31.8)"><path class="police-car-light-siren-base-top" d="M25 720c0-47 186-85 415-85s414 38 414 85-185 93-414 93-415-46-415-93Z"/></g><g class="police-car-light-light-beam-back-shown-2"><g mask="url(#police-car-light-window-5)"><g transform="matrix(1 0 0 1 512 512)"><g opacity="0.7"><path class="police-car-light-siren-base-lighten" d="M-32 142l-497 79-55 183 1188 0-212-322-424 60Z"/></g></g></g></g><g class="police-car-light-light-beam-back-shown-4"><g mask="url(#police-car-light-window-6)"><g transform="matrix(-1 0 0 1 512 512)"><g opacity="0.7"><path class="police-car-light-siren-base-lighten-2" d="M-6 236l438-130-54-40-30-62-430 20 76 212Z"/></g></g></g></g><g transform="matrix(1 0 0 1 72.2 31.8)"><path class="police-car-light-siren-capsule" d="M710 99c-23-73-98-99-270-99s-248 26-271 99c-45 146-86 605-86 605s35 60 357 60 357-59 357-59-41-460-87-606Z"/></g><g transform="matrix(1 0 0 1 72.2 31.8)"><g opacity="0.9"><path class="police-car-light-siren-capsule-base" d="M82 705c0-36 160-66 358-66s357 30 357 66-160 73-357 73-358-36-358-73Z"/></g></g><g class="police-car-light-light-beam-back-shown-2"><g mask="url(#police-car-light-window-8)"><g transform="matrix(1 0 0 1 784 402)"><g class="police-car-light-highlight-fade-2"><g opacity="0.7"><g mask="url(#police-car-light-window-7)"><g class="police-car-light-highlight-light"><g transform="translate(-34 -8)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-5"/></g></g></g></g></g></g></g></g><g class="police-car-light-light-beam-back-shown-4"><g mask="url(#police-car-light-window-10)"><g transform="matrix(-1 0 0 1 240 402)"><g class="police-car-light-highlight-fade-4"><g opacity="0.7"><g mask="url(#police-car-light-window-9)"><g class="police-car-light-highlight-light-2"><g transform="translate(-34 -8)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-6"/></g></g></g></g></g></g></g></g><g class="police-car-light-star-2"><g transform="translate(-341.8 -358.7)"><path class="police-car-light-star" d="M338 4l-29 208c-4 22-20 23-38 10l-178-155c-4-3-9 1-6 5l134 193c11 19 0 42-22 43l-167-3c-4 0-5 7-1 8l170 58c21 7 21 24 5 40l-203 168c-3 3 1 8 5 7l242-124c21-8 31-4 29 19l-59 230c0 4 6 6 8 2l113-213c10-20 26-16 38 2l118 209c2 3 8 1 7-4l-69-231c-4-22 6-33 27-27l214 88c4 1 7-4 4-7l-188-135c-18-14-13-36 7-45l151-59c4-1 3-7-2-7l-165 1c-23 1-31-12-21-32l130-209c1-4-4-8-7-5l-175 181c-16 14-33 8-39-14l-25-203c-1-2-3-3-4-3s-4 1-4 4Z"/></g></g><g class="police-car-light-light-beam-back-shown-2"><g transform="matrix(1 0 0 1 477.3 164.3)"><g class="police-car-light-light-beam-fade-2"><g opacity="0.7"><g mask="url(#police-car-light-window-11)"><g class="police-car-light-light-beam-light"><g transform="translate(-324.8 -277.5)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-7"/></g></g></g></g><g opacity="0.7"><g mask="url(#police-car-light-window-12)"><g class="police-car-light-light-beam-light-2"><g transform="translate(-376.8 -283.5)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-8"/></g></g></g></g></g></g></g><g class="police-car-light-light-beam-back-shown-4"><g transform="matrix(-1 0 0 1 512 512)"><g transform="matrix(1 0 0 1 -34.7 -347.7)"><g class="police-car-light-light-beam-fade-4"><g opacity="0.7"><g mask="url(#police-car-light-window-13)"><g class="police-car-light-light-beam-back-light-3"><g transform="translate(-324.8 -277.5)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-9"/></g></g></g></g><g opacity="0.7"><g mask="url(#police-car-light-window-14)"><g class="police-car-light-light-beam-back-light-4"><g transform="translate(-376.8 -283.5)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-10"/></g></g></g></g></g></g></g></g><g class="police-car-light-light-beam-back-shown-2"><g class="police-car-light-light-beam-circular-3"><g class="police-car-light-light-beam-circular-fade-4"><g opacity="0.7"><path class="police-car-light-light-beam-circular" d="M243 0c0 134-109 243-243 243s-243-109-243-243 109-243 243-243 243 109 243 243Z"/></g><g class="police-car-light-light-beam-circular-fade-2"><g opacity="0.7"><path class="police-car-light-light-beam-circular-2" d="M-170-2c0 99 76 180 170 180s171-81 171-180-77-180-171-180-170 80-170 180Z"/></g></g></g></g></g><g class="police-car-light-light-beam-back-shown-4"><g transform="matrix(-1 0 0 1 512 512)"><g class="police-car-light-light-beam-circular-6"><g class="police-car-light-light-beam-circular-fade-8"><g opacity="0.7"><path class="police-car-light-light-beam-circular-4" d="M243 0c0 134-109 243-243 243s-243-109-243-243 109-243 243-243 243 109 243 243Z"/></g><g class="police-car-light-light-beam-circular-fade-6"><g opacity="0.7"><path class="police-car-light-light-beam-circular-5" d="M-170-2c0 99 76 180 170 180s171-81 171-180-77-180-171-180-170 80-170 180Z"/></g></g></g></g></g></g><g class="police-car-light-star-flare-3"><g transform="translate(-296.9 -282.7)"><g class="police-car-light-star-flare-fade-2"><g class="police-car-light-star-flare-2"><path class="police-car-light-star-flare" d="M15-156l75-136c2-3 8-1 7 3l-23 148c-3 22 10 31 30 24l147-50c4-1 8 4 4 7l-115 98c-16 16-13 38 8 45l146 50c5 1 4 8-1 8l-156 3c-22 1-28 16-17 35l79 135c3 3-2 8-6 5l-117-98c-18-13-34-12-38 10l-28 160c0 4-7 4-8 0l-29-158c-5-22-16-23-33-9l-124 105c-3 2-8-1-6-5l73-134c10-20 4-36-19-36l-157 2c-4 0-6-6-2-8l138-53c20-8 24-33 7-48l-115-93c-4-3-1-9 3-7l146 43c21 7 36 0 32-22l-30-152c-1-4 5-6 7-3l80 130c12 19 31 20 42 1Z"/></g></g></g></g><g class="police-car-light-reflection-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g opacity="0.7"><g opacity="0.7"><g mask="url(#police-car-light-window-15)"><g class="police-car-light-reflection-light"><g transform="translate(-7.9 492.7)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-11"/></g></g></g></g></g></g></g><g class="police-car-light-reflection-shown-4"><g transform="matrix(-1 0 0 1 512 512)"><g opacity="0.7"><g opacity="0.7"><g mask="url(#police-car-light-window-16)"><g class="police-car-light-reflection-light-2"><g transform="translate(19 495)"><rect x="-8192" y="-8192" width="16384" height="16384" class="police-car-light-ground-12"/></g></g></g></g></g></g></g>
+</svg>

@@ -19,6 +19,7 @@
     "incremental": true,
     "tsBuildInfoFile": ".build/tsconfig.tsbuildinfo",
     "erasableSyntaxOnly": true,
+    "exactOptionalPropertyTypes": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
     "noImplicitReturns": true,
@@ -33,6 +34,9 @@
       }
     ],
     "paths": {
+      "@/data/*": [
+        "./data/*"
+      ],
       "@/*": [
         "./src/*"
       ]

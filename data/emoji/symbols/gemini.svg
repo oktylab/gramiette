@@ -1,0 +1,824 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji gemini">
+<style>
+.gemini { --loop: 5.7s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.gemini-group { fill: var(--emoji-blue-65); animation: gemini-group-shape var(--time) cubic-bezier(.17,.17,.34,1) }
+.gemini-group-2 { fill: var(--emoji-blue-66); animation: gemini-group-colour var(--time) cubic-bezier(.17,0,.34,1) }
+.gemini-group-3 { animation: gemini-group-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.gemini-null-scale { animation: gemini-null-scale-translate var(--time) cubic-bezier(.17,.17,.83,.83), gemini-null-scale-scale var(--time) linear }
+.gemini-group-4 { fill: var(--emoji-purple-15); animation: gemini-group-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.gemini-group-fade-2 { animation: gemini-group-fade var(--time) cubic-bezier(.17,.17,.34,1) }
+.gemini-disc-sky-shown-2 { animation: gemini-disc-sky-shown var(--time) steps(1, end) }
+.gemini-layer { fill: var(--emoji-grey) }
+.gemini-layer-2 { translate: 726.3px 285.3px; animation: gemini-layer-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.gemini-layer-3 { translate: 333.8px 792.3px; animation: gemini-layer-scale-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.gemini-star { translate: 333.8px 792.3px; animation: gemini-star-scale var(--time) linear }
+.gemini-star-shown-2 { animation: gemini-star-shown var(--time) steps(1, end) }
+.gemini-layer-4 { translate: 554.2px 742.8px; animation: gemini-layer-scale-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.gemini-layer-5 { translate: 544px 508px; animation: gemini-layer-scale-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.gemini-star-2 { translate: 544px 508px; animation: gemini-star-scale-2 var(--time) linear }
+.gemini-star-shown-4 { animation: gemini-star-shown-3 var(--time) steps(1, end) }
+.gemini-layer-6 { translate: 834px 390.6px; animation: gemini-layer-scale-5 var(--time) cubic-bezier(.33,0,.67,1) }
+.gemini-layer-7 { translate: 177.8px 440.8px; animation: gemini-layer-scale-6 var(--time) linear }
+.gemini-layer-8 { translate: 299.2px 233.6px; animation: gemini-layer-scale-7 var(--time) linear }
+.gemini-layer-9 { translate: 719.1px 732.6px; animation: gemini-layer-scale-8 var(--time) linear }
+.gemini-layer-10 { translate: 228.9px 642px; animation: gemini-layer-scale-9 var(--time) linear }
+.gemini-layer-11 { translate: 765.1px 605.1px; animation: gemini-layer-scale-10 var(--time) linear }
+.gemini-layer-12 { translate: 833.9px 499.5px; animation: gemini-layer-scale-11 var(--time) linear }
+.gemini-layer-13 { translate: 667.8px 434.2px; animation: gemini-layer-scale-9 var(--time) linear }
+.gemini-layer-14 { translate: 545.1px 629.4px; animation: gemini-layer-scale-9 var(--time) linear }
+.gemini-layer-15 { translate: 413.9px 595.1px; animation: gemini-layer-scale-12 var(--time) linear }
+.gemini-layer-16 { translate: 436.6px 778.7px; animation: gemini-layer-scale-13 var(--time) linear }
+.gemini-layer-17 { translate: 650.9px 881.3px; animation: gemini-layer-scale-10 var(--time) linear }
+.gemini-layer-18 { translate: 305.8px 508px; animation: gemini-layer-scale-14 var(--time) linear }
+.gemini-layer-19 { translate: 376.6px 440.9px; animation: gemini-layer-scale-15 var(--time) linear }
+.gemini-layer-20 { translate: 501.8px 303.6px; animation: gemini-layer-scale-16 var(--time) linear }
+.gemini-layer-21 { translate: 590.9px 119.8px; animation: gemini-layer-scale-17 var(--time) linear }
+.gemini-path { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: gemini-path-shape var(--time) linear }
+.gemini-path-drawn-2 { animation: gemini-path-drawn var(--time) steps(1, end) }
+.gemini-path-2 { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: gemini-path-shape-2 var(--time) linear }
+.gemini-path-3 { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: gemini-path-shape-3 var(--time) linear }
+.gemini-path-drawn-4 { animation: gemini-path-drawn-3 var(--time) steps(1, end) }
+.gemini-path-4 { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: gemini-path-shape-4 var(--time) linear }
+.gemini-path-5 { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: gemini-path-shape-5 var(--time) linear }
+.gemini-path-drawn-6 { animation: gemini-path-drawn-5 var(--time) steps(1, end) }
+.gemini-path-6 { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: gemini-path-shape-6 var(--time) linear }
+.gemini-path-drawn-8 { animation: gemini-path-drawn-7 var(--time) steps(1, end) }
+.gemini-constel-gemini-fade-2 { animation: gemini-constel-gemini-fade var(--time) cubic-bezier(.17,.17,.34,1) }
+.gemini-null-scale-2 { animation: gemini-null-scale-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), gemini-null-scale-scale var(--time) linear }
+.gemini-circle-outer { fill: var(--emoji-orange-64); animation: gemini-circle-outer-shape var(--time) cubic-bezier(.66,0,.83,.83), gemini-circle-outer-colour var(--time) cubic-bezier(.66,0,.83,1) }
+.gemini-circle-bevel { fill: var(--emoji-orange-8); animation: gemini-circle-bevel-colour var(--time) cubic-bezier(.66,0,.83,1) }
+.gemini-null-scale-3 { animation: gemini-null-scale-translate-3 var(--time) cubic-bezier(.63,0,.83,.83), gemini-null-scale-scale-2 var(--time) linear }
+.gemini-shine-back { fill: var(--emoji-yellow-20); animation: gemini-shine-back-shape var(--time) cubic-bezier(.17,0,.83,.83) }
+.gemini-shine-back-fade-2 { animation: gemini-shine-back-fade var(--time) cubic-bezier(.66,0,.83,.83) }
+.gemini-group-5 { fill: var(--emoji-grey-1) }
+.gemini-icon-gemini-fade-2 { animation: gemini-icon-gemini-fade var(--time) cubic-bezier(.33,0,.83,.83) }
+.gemini-shine-fade-2 { animation: gemini-shine-fade var(--time) cubic-bezier(.66,0,.83,.83) }
+.gemini-disc-gemini-shown-2 { animation: gemini-disc-gemini-shown var(--time) steps(1, end) }
+.gemini-circle-outer-2 { fill: var(--emoji-orange-64); animation: gemini-circle-outer-shape-2 var(--time) cubic-bezier(.17,.17,.34,1), gemini-circle-outer-colour-2 var(--time) linear }
+.gemini-circle-bevel-2 { fill: var(--emoji-orange-8); animation: gemini-circle-bevel-colour-2 var(--time) linear }
+.gemini-null-scale-4 { animation: gemini-null-scale-translate-4 var(--time) cubic-bezier(.17,.17,.83,.83), gemini-null-scale-scale-3 var(--time) linear }
+.gemini-shine-back-2 { fill: var(--emoji-yellow-20); animation: gemini-shine-back-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.gemini-shine-back-fade-4 { animation: gemini-shine-back-fade-3 var(--time) cubic-bezier(.17,.17,.12,1) }
+.gemini-group-6 { fill: var(--emoji-grey-1); animation: gemini-group-shape-3 var(--time) linear }
+.gemini-group-shown-2 { animation: gemini-group-shown var(--time) steps(1, end) }
+.gemini-h-v { fill: none; stroke: var(--emoji-grey-1); stroke-width: 64; stroke-linecap: round; stroke-linejoin: round; animation: gemini-h-v-shape var(--time) linear }
+.gemini-null-v { animation: gemini-null-v-translate var(--time) cubic-bezier(1,0,.83,.83) }
+.gemini-h-v-shown-2 { animation: gemini-h-v-shown var(--time) steps(1, end) }
+.gemini-h-v-2 { fill: none; stroke: var(--emoji-grey-1); stroke-width: 64; stroke-linecap: round; stroke-linejoin: round; animation: gemini-h-v-shape-2 var(--time) linear }
+.gemini-null { animation: gemini-null-translate var(--time) cubic-bezier(1,0,.83,.83) }
+.gemini-v { fill: none; stroke: var(--emoji-grey-1); stroke-width: 64 }
+.gemini-v-2 { translate: 383.5px 510px; animation: gemini-v-scale var(--time) linear }
+.gemini-v-shown-2 { animation: gemini-v-shown var(--time) steps(1, end) }
+.gemini-v-3 { translate: 640px 510px; animation: gemini-v-scale var(--time) linear }
+.gemini-shine-fade-4 { animation: gemini-shine-fade-3 var(--time) cubic-bezier(.17,.17,.12,1) }
+.gemini-disc-gemini-shown-4 { animation: gemini-disc-gemini-shown-3 var(--time) steps(1, end) }
+@keyframes gemini-group-shape {
+0%,17.54%,73.68%,100%{d:path("M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z")}
+65.5%,23.98%{d:path("M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z");animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+}
+@keyframes gemini-group-colour {
+0%,17.54%,73.68%,100%{fill: var(--emoji-purple-18)}
+65.5%,30.99%{fill: var(--emoji-blue-66);animation-timing-function:cubic-bezier(.33,0,.83,.71)}
+}
+@keyframes gemini-group-scale {
+0%,17.54%,73.39%,100%{scale:1 0.95}
+73.1%,18.42%{scale:1 1}
+}
+@keyframes gemini-null-scale-translate {
+0%,17.54%{translate:571px 512px}
+20.47%{translate:596px 512px;animation-timing-function:cubic-bezier(.17,.17,.31,.69)}
+23.98%{translate:529.8px 512px;animation-timing-function:cubic-bezier(.19,.63,.38,1)}
+65.5%,30.99%{translate:512px 512px;animation-timing-function:cubic-bezier(.63,0,.83,.83)}
+71.93%{translate:474px 512px}
+73.68%,100%{translate:453.8px 512px}
+}
+@keyframes gemini-null-scale-scale {
+0%,17.54%,73.68%,100%{scale:0 1}
+17.84%{scale:0.06 1}
+18.13%{scale:0.141 1}
+18.71%{scale:0.324 1}
+19.01%{scale:0.412 1}
+19.3%{scale:0.493 1}
+19.59%{scale:0.567 1}
+19.88%{scale:0.634 1}
+20.18%{scale:0.694 1}
+20.47%{scale:0.747 1}
+20.76%,69.59%{scale:0.793 1}
+21.05%{scale:0.834 1}
+21.35%{scale:0.869 1}
+21.64%{scale:0.899 1}
+21.93%{scale:0.925 1}
+22.22%{scale:0.946 1}
+22.51%{scale:0.963 1}
+22.81%{scale:0.977 1}
+23.1%{scale:0.987 1}
+23.39%{scale:0.995 1}
+23.68%{scale:0.999 1}
+65.5%,23.98%{scale:1 1}
+66.08%{scale:0.997 1}
+66.67%{scale:0.986 1}
+66.96%{scale:0.978 1}
+67.25%{scale:0.968 1}
+67.54%{scale:0.955 1}
+67.84%{scale:0.94 1}
+68.13%{scale:0.923 1}
+68.42%{scale:0.903 1}
+68.71%{scale:0.88 1}
+69.01%{scale:0.854 1}
+69.3%{scale:0.825 1}
+69.88%{scale:0.757 1}
+70.18%{scale:0.717 1}
+70.47%{scale:0.673 1}
+70.76%{scale:0.625 1}
+71.05%{scale:0.572 1}
+71.35%{scale:0.515 1}
+71.64%{scale:0.453 1}
+71.93%{scale:0.387 1}
+72.22%{scale:0.317 1}
+72.81%{scale:0.173 1}
+73.1%{scale:0.104 1}
+73.39%{scale:0.045 1}
+}
+@keyframes gemini-group-shape-2 {
+0%,17.54%{d:path("M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z")}
+18.13%{d:path("M121 284c109-186 260-203 373-188 102 14 178 56 225 105 70 72 113 155 104 262-12 129-52 212-136 281-65 54-139 90-268 84-63-3-163-31-245-112-122-122-126-308-53-432Z")}
+19.3%{d:path("M121 284c109-186 262-207 375-192 102 14 182 55 223 109 43 56 71 122-17 185-38 27-84 52-160 112-67 52-112 105-161 163-54 63-119 140-207 55-124-120-126-308-53-432Z")}
+21.05%{d:path("M149 228c65-91 183-150 272-156 44 1 90-3 114 17 21 19 36 46 6 73-15 16-39 24-88 38-49 14-181 107-219 160-39 53-95 143-140 107-58-47-10-149 55-239Z")}
+25.15%{d:path("M160 206c45-60 113-104 193-119 20-3 63-5 79 3 13 5 22 18 14 31-6 11-22 15-34 18-76 19-150 45-203 116-26 35-43 112-76 107-32-5-29-80 27-156Z");animation-timing-function:cubic-bezier(.17,.17,.12,1)}
+65.5%,30.99%{d:path("M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z");animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+73.68%,100%{d:path("M160 201c67-68 126-90 151-99 24-10 44-13 53-13 11 1 8 5-1 8-8 2-21 6-49 18-36 15-84 39-143 96-59 57-79 107-83 107-4 0-1-43 72-117Z")}
+}
+@keyframes gemini-group-fade {
+0%,17.54%{opacity:0.1}
+65.5%,23.98%{opacity:0.6;animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+73.68%,100%{opacity:0}
+}
+@keyframes gemini-disc-sky-shown {
+0%,73.68%,100%{opacity:0}
+17.54%{opacity:1}
+}
+@keyframes gemini-layer-scale {
+21.64%,0%,17.54%{scale:1.3 1.3}
+36.84%,27.49%,50.88%,100%{scale:1 1}
+43.27%,39.77%{scale:1.5 1.5}
+}
+@keyframes gemini-layer-scale-2 {
+39.77%,0%,17.54%,55.56%,100%{scale:1 1}
+50.29%,42.11%{scale:1.6 1.6}
+}
+@keyframes gemini-star-scale {
+0%,40.94%,50.88%,100%{scale:0 0}
+41.23%{scale:0.012 0.012}
+41.52%{scale:0.066 0.066}
+41.81%{scale:0.215 0.215}
+42.11%{scale:0.4 0.4}
+42.4%{scale:0.519 0.519}
+42.69%{scale:0.598 0.598}
+42.98%{scale:0.653 0.653}
+43.27%,48.25%{scale:0.694 0.694}
+43.57%{scale:0.725 0.725}
+43.86%{scale:0.749 0.749}
+44.15%{scale:0.767 0.767}
+44.44%{scale:0.78 0.78}
+44.74%{scale:0.789 0.789}
+45.03%{scale:0.795 0.795}
+45.32%{scale:0.799 0.799}
+45.61%{scale:0.8 0.8}
+46.2%{scale:0.796 0.796}
+46.49%{scale:0.792 0.792}
+46.78%{scale:0.784 0.784}
+47.08%{scale:0.774 0.774}
+47.37%{scale:0.761 0.761}
+47.66%{scale:0.744 0.744}
+47.95%{scale:0.722 0.722}
+48.54%{scale:0.658 0.658}
+48.83%{scale:0.611 0.611}
+49.12%{scale:0.549 0.549}
+49.42%{scale:0.46 0.46}
+49.71%{scale:0.326 0.326}
+50%{scale:0.152 0.152}
+50.29%{scale:0.048 0.048}
+50.58%{scale:0.009 0.009}
+}
+@keyframes gemini-star-shown {
+0%,17.54%,50.88%,100%{opacity:0}
+40.94%{opacity:1}
+}
+@keyframes gemini-layer-scale-3 {
+21.64%,38.6%,0%,17.54%,30.41%,56.14%,100%{scale:1 1}
+27.49%,23.98%{scale:1.3 1.3}
+45.03%,42.69%{scale:0.8 0.8}
+53.8%,48.54%{scale:1.4 1.4}
+}
+@keyframes gemini-layer-scale-4 {
+20.47%,36.26%,0%,17.54%,32.75%,57.89%,100%{scale:1 1}
+27.49%,52.63%,23.98%,49.12%{scale:1.4 1.4}
+}
+@keyframes gemini-star-scale-2 {
+0%,22.81%,32.75%,100%{scale:0 0}
+23.1%{scale:0.015 0.015}
+23.39%{scale:0.082 0.082}
+23.68%{scale:0.269 0.269}
+23.98%{scale:0.5 0.5}
+24.27%{scale:0.649 0.649}
+24.56%{scale:0.747 0.747}
+24.85%{scale:0.816 0.816}
+25.15%,30.12%{scale:0.868 0.868}
+25.44%{scale:0.906 0.906}
+25.73%{scale:0.936 0.936}
+26.02%{scale:0.958 0.958}
+26.32%{scale:0.975 0.975}
+26.61%{scale:0.987 0.987}
+26.9%{scale:0.994 0.994}
+27.19%,27.78%{scale:0.999 0.999}
+27.49%{scale:1 1}
+28.07%{scale:0.996 0.996}
+28.36%{scale:0.99 0.99}
+28.65%{scale:0.981 0.981}
+28.95%{scale:0.968 0.968}
+29.24%{scale:0.952 0.952}
+29.53%{scale:0.93 0.93}
+29.82%{scale:0.903 0.903}
+30.41%{scale:0.823 0.823}
+30.7%{scale:0.764 0.764}
+30.99%{scale:0.686 0.686}
+31.29%{scale:0.575 0.575}
+31.58%{scale:0.407 0.407}
+31.87%{scale:0.19 0.19}
+32.16%{scale:0.06 0.06}
+32.46%{scale:0.011 0.011}
+}
+@keyframes gemini-star-shown-3 {
+0%,17.54%,32.75%,100%{opacity:0}
+22.81%{opacity:1}
+}
+@keyframes gemini-layer-scale-5 {
+26.32%,43.27%,0%,17.54%,35.09%,53.22%,100%{scale:1 1}
+32.16%,28.65%{scale:1.3 1.3}
+49.71%,47.37%{scale:0.8 0.8}
+}
+@keyframes gemini-layer-scale-6 {
+19.88%,0%,17.54%{scale:0.2 0.2}
+20.18%{scale:0.308 0.308}
+20.76%{scale:0.548 0.548}
+21.05%{scale:0.664 0.664}
+21.35%{scale:0.773 0.773}
+21.64%{scale:0.873 0.873}
+21.93%{scale:0.96 0.96}
+22.22%{scale:1.031 1.031}
+22.51%{scale:1.08 1.08}
+22.81%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+28.65%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-7 {
+21.64%,0%,17.54%{scale:0.2 0.2}
+21.93%{scale:0.308 0.308}
+22.51%{scale:0.548 0.548}
+22.81%{scale:0.664 0.664}
+23.1%{scale:0.773 0.773}
+23.39%{scale:0.873 0.873}
+23.68%{scale:0.96 0.96}
+23.98%{scale:1.031 1.031}
+24.27%{scale:1.08 1.08}
+24.56%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+30.41%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-8 {
+40.94%,0%,17.54%{scale:0.2 0.2}
+41.23%{scale:0.265 0.265}
+41.52%{scale:0.338 0.338}
+42.4%{scale:0.563 0.563}
+42.69%{scale:0.636 0.636}
+42.98%{scale:0.706 0.706}
+43.27%{scale:0.773 0.773}
+43.57%{scale:0.837 0.837}
+43.86%{scale:0.896 0.896}
+44.15%{scale:0.95 0.95}
+44.44%{scale:0.998 0.998}
+44.74%{scale:1.038 1.038}
+45.03%{scale:1.07 1.07}
+45.32%{scale:1.092 1.092}
+45.61%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+51.46%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-9 {
+33.92%,0%,17.54%{scale:0.2 0.2}
+34.21%{scale:0.308 0.308}
+34.8%{scale:0.548 0.548}
+35.09%{scale:0.664 0.664}
+35.38%{scale:0.773 0.773}
+35.67%{scale:0.873 0.873}
+35.96%{scale:0.96 0.96}
+36.26%{scale:1.031 1.031}
+36.55%{scale:1.08 1.08}
+36.84%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.69%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-10 {
+43.27%,0%,17.54%{scale:0.2 0.2}
+43.57%{scale:0.308 0.308}
+44.15%{scale:0.548 0.548}
+44.44%{scale:0.664 0.664}
+44.74%{scale:0.773 0.773}
+45.03%{scale:0.873 0.873}
+45.32%{scale:0.96 0.96}
+45.61%{scale:1.031 1.031}
+45.91%{scale:1.08 1.08}
+46.2%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+52.05%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-11 {
+40.35%,0%,17.54%{scale:0.2 0.2}
+40.64%{scale:0.308 0.308}
+41.23%{scale:0.548 0.548}
+41.52%{scale:0.664 0.664}
+41.81%{scale:0.773 0.773}
+42.11%{scale:0.873 0.873}
+42.4%{scale:0.96 0.96}
+42.69%{scale:1.031 1.031}
+42.98%{scale:1.08 1.08}
+43.27%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+49.12%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-12 {
+30.41%,0%,17.54%{scale:0.2 0.2}
+30.7%{scale:0.308 0.308}
+31.29%{scale:0.548 0.548}
+31.58%{scale:0.664 0.664}
+31.87%{scale:0.773 0.773}
+32.16%{scale:0.873 0.873}
+32.46%{scale:0.96 0.96}
+32.75%{scale:1.031 1.031}
+33.04%{scale:1.08 1.08}
+33.33%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+39.18%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-13 {
+36.84%,0%,17.54%{scale:0.2 0.2}
+37.13%{scale:0.308 0.308}
+37.72%{scale:0.548 0.548}
+38.01%{scale:0.664 0.664}
+38.3%{scale:0.773 0.773}
+38.6%{scale:0.873 0.873}
+38.89%{scale:0.96 0.96}
+39.18%{scale:1.031 1.031}
+39.47%{scale:1.08 1.08}
+39.77%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+45.61%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-14 {
+24.56%,0%,17.54%{scale:0.2 0.2}
+24.85%{scale:0.308 0.308}
+25.44%{scale:0.548 0.548}
+25.73%{scale:0.664 0.664}
+26.02%{scale:0.773 0.773}
+26.32%{scale:0.873 0.873}
+26.61%{scale:0.96 0.96}
+26.9%{scale:1.031 1.031}
+27.19%{scale:1.08 1.08}
+27.49%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+33.33%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-15 {
+26.32%,0%,17.54%{scale:0.2 0.2}
+26.61%{scale:0.308 0.308}
+27.19%{scale:0.548 0.548}
+27.49%{scale:0.664 0.664}
+27.78%{scale:0.773 0.773}
+28.07%{scale:0.873 0.873}
+28.36%{scale:0.96 0.96}
+28.65%{scale:1.031 1.031}
+28.95%{scale:1.08 1.08}
+29.24%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.09%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-16 {
+28.65%,0%,17.54%{scale:0.2 0.2}
+28.95%{scale:0.308 0.308}
+29.53%{scale:0.548 0.548}
+29.82%{scale:0.664 0.664}
+30.12%{scale:0.773 0.773}
+30.41%{scale:0.873 0.873}
+30.7%{scale:0.96 0.96}
+30.99%{scale:1.031 1.031}
+31.29%{scale:1.08 1.08}
+31.58%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+37.43%,100%{scale:1 1}
+}
+@keyframes gemini-layer-scale-17 {
+35.09%,0%,17.54%{scale:0.2 0.2}
+35.38%{scale:0.308 0.308}
+35.96%{scale:0.548 0.548}
+36.26%{scale:0.664 0.664}
+36.55%{scale:0.773 0.773}
+36.84%{scale:0.873 0.873}
+37.13%{scale:0.96 0.96}
+37.43%{scale:1.031 1.031}
+37.72%{scale:1.08 1.08}
+38.01%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.86%,100%{scale:1 1}
+}
+@keyframes gemini-path-shape {
+21.64%,0%,17.54%{d:path("M168 46l0 0 0 0 0 0")}
+23.1%{d:path("M168 46l2 1 0 0 0 0")}
+24.27%{d:path("M168 46l11 4 0 0 0 0")}
+25.44%{d:path("M168 46l28 10 0 0 0 0")}
+26.32%{d:path("M168 46l48 17 0 0 0 0")}
+27.19%{d:path("M168 46l73 26 0 0 0 0")}
+28.07%{d:path("M168 46l104 36 0 0 0 0")}
+28.65%{d:path("M168 46l125 43 0 0 0 0")}
+29.53%{d:path("M168 46l156 54 0 0 0 0")}
+30.41%{d:path("M168 46l183 64 0 0 0 0")}
+31.29%{d:path("M168 46l200 69 0 0 0 0")}
+31.87%,31.58%{d:path("M168 46l202 70 0 0 0 0")}
+32.46%{d:path("M168 46l202 70 5 4 0 0")}
+33.04%{d:path("M168 46l202 70 16 13 0 0")}
+33.92%{d:path("M168 46l202 70 42 33 0 0")}
+34.8%{d:path("M168 46l202 70 73 58 0 0")}
+35.67%{d:path("M168 46l202 70 106 84 0 0")}
+36.55%{d:path("M168 46l202 70 136 107 0 0")}
+37.13%{d:path("M168 46l202 70 151 119 0 0")}
+37.72%{d:path("M168 46l202 70 161 127 0 0")}
+38.3%{d:path("M168 46l202 70 166 131 0 0")}
+38.6%{d:path("M168 46l202 70 166 131 1 0")}
+38.89%{d:path("M168 46l202 70 166 131 3 1")}
+39.47%{d:path("M168 46l202 70 166 131 13 5")}
+40.06%{d:path("M168 46l202 70 166 131 28 11")}
+40.94%{d:path("M168 46l202 70 166 131 56 22")}
+42.4%{d:path("M168 46l202 70 166 131 104 41")}
+43.27%{d:path("M168 46l202 70 166 131 128 50")}
+44.15%{d:path("M168 46l202 70 166 131 145 57")}
+45.03%{d:path("M168 46l202 70 166 131 157 61")}
+45.91%{d:path("M168 46l202 70 166 131 163 64")}
+46.78%,47.66%,48.25%,73.68%,100%{d:path("M168 46l202 70 166 131 166 65")}
+}
+@keyframes gemini-path-drawn {
+0%,17.54%{opacity:0}
+22.22%,100%{opacity:1}
+}
+@keyframes gemini-path-shape-2 {
+0%,17.54%{d:path("M46 253l0 0 0 0 0 0 0 0")}
+22.51%{d:path("M46 253l2 1 0 0 0 0 0 0")}
+23.68%{d:path("M46 253l9 5 0 0 0 0 0 0")}
+24.85%{d:path("M46 253l25 13 0 0 0 0 0 0")}
+26.02%{d:path("M46 253l53 28 0 0 0 0 0 0")}
+27.19%{d:path("M46 253l87 46 0 0 0 0 0 0")}
+27.78%{d:path("M46 253l104 55 0 0 0 0 0 0")}
+28.36%{d:path("M46 253l118 62 0 0 0 0 0 0")}
+28.95%{d:path("M46 253l127 67 0 0 0 0 0 0")}
+29.24%{d:path("M46 253l128 68 0 0 0 0 0 0")}
+29.53%{d:path("M46 253l128 68 1 0 0 0 0 0")}
+30.12%{d:path("M46 253l128 68 10 7 0 0 0 0")}
+30.7%{d:path("M46 253l128 68 25 19 0 0 0 0")}
+31.29%{d:path("M46 253l128 68 45 35 0 0 0 0")}
+31.87%{d:path("M46 253l128 68 66 53 0 0 0 0")}
+32.46%{d:path("M46 253l128 68 86 69 0 0 0 0")}
+33.04%{d:path("M46 253l128 68 102 81 0 0 0 0")}
+33.33%{d:path("M46 253l128 68 106 85 0 0 0 0")}
+33.63%{d:path("M46 253l128 68 108 87 0 0 0 0")}
+33.92%{d:path("M46 253l128 68 108 87 2 0 0 0")}
+34.21%{d:path("M46 253l128 68 108 87 6 1 0 0")}
+34.8%{d:path("M46 253l128 68 108 87 24 6 0 0")}
+35.38%{d:path("M46 253l128 68 108 87 49 13 0 0")}
+35.96%{d:path("M46 253l128 68 108 87 77 20 0 0")}
+36.55%{d:path("M46 253l128 68 108 87 103 27 0 0")}
+37.13%{d:path("M46 253l128 68 108 87 122 32 0 0")}
+37.43%{d:path("M46 253l128 68 108 87 128 33 0 0")}
+37.72%{d:path("M46 253l128 68 108 87 131 34 0 0")}
+38.01%{d:path("M46 253l128 68 108 87 132 34 0 0")}
+38.3%{d:path("M46 253l128 68 108 87 132 34 2 2")}
+38.89%{d:path("M46 253l128 68 108 87 132 34 12 7")}
+39.47%{d:path("M46 253l128 68 108 87 132 34 26 16")}
+40.35%{d:path("M46 253l128 68 108 87 132 34 53 32")}
+41.81%{d:path("M46 253l128 68 108 87 132 34 101 60")}
+42.69%{d:path("M46 253l128 68 108 87 132 34 126 75")}
+43.57%{d:path("M46 253l128 68 108 87 132 34 145 87")}
+44.74%{d:path("M46 253l128 68 108 87 132 34 162 97")}
+45.61%{d:path("M46 253l128 68 108 87 132 34 169 101")}
+46.49%{d:path("M46 253l128 68 108 87 132 34 172 103")}
+47.37%{d:path("M46 253l128 68 108 87 132 34 173 103")}
+48.25%,73.68%,100%{d:path("M46 253l128 68 108 87 132 34 174 103")}
+}
+@keyframes gemini-path-shape-3 {
+30.12%,0%,17.54%{d:path("M194 46l0 0 0 0")}
+30.99%{d:path("M194 46l-4 4 0 0")}
+31.58%{d:path("M194 46l-16 15 0 0")}
+32.16%{d:path("M194 46l-37 35 0 0")}
+32.75%{d:path("M194 46l-60 57 0 0")}
+33.04%{d:path("M194 46l-68 65 0 0")}
+33.33%{d:path("M194 46l-71 67 0 0")}
+33.63%{d:path("M194 46l-71 67-2 4")}
+33.92%{d:path("M194 46l-71 67-7 12")}
+34.5%{d:path("M194 46l-71 67-22 40")}
+35.38%{d:path("M194 46l-71 67-50 88")}
+35.96%{d:path("M194 46l-71 67-64 113")}
+36.55%{d:path("M194 46l-71 67-73 127")}
+37.13%{d:path("M194 46l-71 67-76 133")}
+37.72%,38.01%,73.68%,100%{d:path("M194 46l-71 67-77 134")}
+}
+@keyframes gemini-path-drawn-3 {
+0%,17.54%{opacity:0}
+30.7%,100%{opacity:1}
+}
+@keyframes gemini-path-shape-4 {
+30.12%,0%,17.54%{d:path("M46 361l0 0 0 0")}
+30.7%{d:path("M46 361l2-2 0 0")}
+30.99%{d:path("M46 361l5-5 0 0")}
+31.29%{d:path("M46 361l10-11 0 0")}
+31.58%{d:path("M46 361l19-21 0 0")}
+31.87%{d:path("M46 361l31-34 0 0")}
+32.46%{d:path("M46 361l64-69 0 0")}
+32.75%{d:path("M46 361l82-90 0 0")}
+33.04%{d:path("M46 361l100-109 0 0")}
+33.33%{d:path("M46 361l114-125 0 0")}
+33.63%{d:path("M46 361l123-135 0 0")}
+33.92%{d:path("M46 361l125-137 1-1")}
+34.21%{d:path("M46 361l125-137 5-9")}
+34.5%{d:path("M46 361l125-137 13-26")}
+34.8%{d:path("M46 361l125-137 24-47")}
+35.38%{d:path("M46 361l125-137 49-97")}
+35.67%{d:path("M46 361l125-137 60-119")}
+35.96%{d:path("M46 361l125-137 70-139")}
+36.26%{d:path("M46 361l125-137 78-154")}
+36.55%{d:path("M46 361l125-137 83-165")}
+36.84%{d:path("M46 361l125-137 87-172")}
+37.13%{d:path("M46 361l125-137 89-176")}
+37.43%{d:path("M46 361l125-137 89-177")}
+37.72%,38.01%,73.68%,100%{d:path("M46 361l125-137 90-178")}
+}
+@keyframes gemini-path-shape-5 {
+35.67%,0%,17.54%{d:path("M46 46l0 0 0 0")}
+36.84%{d:path("M46 46l1 4 0 0")}
+37.72%{d:path("M46 46l2 16 0 0")}
+38.3%{d:path("M46 46l4 32 0 0")}
+38.89%{d:path("M46 46l7 54 0 0")}
+39.47%{d:path("M46 46l10 81 0 0")}
+40.06%{d:path("M46 46l14 112 0 0")}
+40.64%{d:path("M46 46l18 142 0 0")}
+41.23%{d:path("M46 46l21 168 0 0")}
+41.52%{d:path("M46 46l22 177 0 0")}
+41.81%{d:path("M46 46l23 182 0 0")}
+42.11%{d:path("M46 46l23 184 0 0")}
+42.4%{d:path("M46 46l23 184 2 1")}
+42.98%{d:path("M46 46l23 184 15 7")}
+43.57%{d:path("M46 46l23 184 37 17")}
+44.15%{d:path("M46 46l23 184 64 31")}
+45.03%{d:path("M46 46l23 184 110 52")}
+45.61%{d:path("M46 46l23 184 138 66")}
+46.2%{d:path("M46 46l23 184 163 78")}
+47.08%{d:path("M46 46l23 184 191 91")}
+47.95%{d:path("M46 46l23 184 207 99")}
+48.54%{d:path("M46 46l23 184 212 101")}
+49.12%,49.71%,50.29%,73.68%,100%{d:path("M46 46l23 184 214 102")}
+}
+@keyframes gemini-path-drawn-5 {
+0%,17.54%{opacity:0}
+36.26%,100%{opacity:1}
+}
+@keyframes gemini-path-shape-6 {
+39.18%,0%,17.54%{d:path("M9 9l0 0")}
+40.64%{d:path("M9 9l2 3")}
+41.52%{d:path("M9 9l7 11")}
+42.11%{d:path("M9 9l12 21")}
+42.98%{d:path("M9 9l23 41")}
+43.86%{d:path("M9 9l38 67")}
+44.74%{d:path("M9 9l54 95")}
+45.61%{d:path("M9 9l70 122")}
+46.49%{d:path("M9 9l83 145")}
+47.08%{d:path("M9 9l89 156")}
+47.66%{d:path("M9 9l93 163")}
+48.83%{d:path("M9 9l97 170")}
+49.71%,50.29%,73.68%,100%{d:path("M9 9l98 171")}
+}
+@keyframes gemini-path-drawn-7 {
+0%,17.54%{opacity:0}
+40.06%,100%{opacity:1}
+}
+@keyframes gemini-constel-gemini-fade {
+0%,17.54%,73.68%,100%{opacity:0}
+65.5%,23.98%{opacity:1;animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+}
+@keyframes gemini-null-scale-translate-2 {
+0%,17.54%{translate:571px 512px}
+20.47%{translate:576px 512px;animation-timing-function:cubic-bezier(.17,.17,.31,.56)}
+23.98%{translate:528.4px 512px;animation-timing-function:cubic-bezier(.19,.69,.38,1)}
+65.5%,30.99%{translate:512px 512px;animation-timing-function:cubic-bezier(.63,0,.83,.83)}
+71.93%{translate:473.8px 512px}
+73.68%,100%{translate:453.8px 512px}
+}
+@keyframes gemini-circle-outer-colour {
+9.36%,0%{fill: var(--emoji-orange-64)}
+17.54%,100%{fill: var(--emoji-blue-65)}
+}
+@keyframes gemini-circle-outer-shape {
+9.36%,0%{d:path("M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z")}
+17.54%,100%{d:path("M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z")}
+}
+@keyframes gemini-circle-bevel-colour {
+9.36%,0%{fill: var(--emoji-orange-8)}
+17.54%,100%{fill: var(--emoji-purple-18)}
+}
+@keyframes gemini-null-scale-translate-3 {
+9.36%,0%{translate:512px 512px}
+15.79%,17.54%,100%{translate:453.8px 512px}
+}
+@keyframes gemini-null-scale-scale-2 {
+9.36%,0%{scale:1 1}
+9.94%{scale:0.997 1}
+10.53%{scale:0.986 1}
+10.82%{scale:0.978 1}
+11.11%{scale:0.968 1}
+11.4%{scale:0.955 1}
+11.7%{scale:0.94 1}
+11.99%{scale:0.923 1}
+12.28%{scale:0.903 1}
+12.57%{scale:0.88 1}
+12.87%{scale:0.854 1}
+13.16%{scale:0.825 1}
+13.45%{scale:0.793 1}
+13.74%{scale:0.757 1}
+14.04%{scale:0.717 1}
+14.33%{scale:0.673 1}
+14.62%{scale:0.625 1}
+14.91%{scale:0.572 1}
+15.2%{scale:0.515 1}
+15.5%{scale:0.453 1}
+15.79%{scale:0.387 1}
+16.08%{scale:0.317 1}
+16.67%{scale:0.173 1}
+16.96%{scale:0.104 1}
+17.25%{scale:0.045 1}
+17.54%,100%{scale:0 1}
+}
+@keyframes gemini-shine-back-shape {
+9.36%,0%{d:path("M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z")}
+17.54%,100%{d:path("M190 202c5-22 22-42 45-58 22-15 37-20 55-21 14-1 31 9 29 26-2 12-7 24-21 42-10 12-27 28-43 38-13 8-29 13-39 12-15-2-30-20-26-39Z")}
+}
+@keyframes gemini-shine-back-fade {
+9.36%,0%{opacity:0.6}
+17.54%,100%{opacity:0}
+}
+@keyframes gemini-icon-gemini-fade {
+12.28%,0%{opacity:1}
+17.54%,100%{opacity:0}
+}
+@keyframes gemini-shine-fade {
+9.36%,0%{opacity:0.3}
+17.54%,100%{opacity:0}
+}
+@keyframes gemini-disc-gemini-shown {
+0%{opacity:1}
+17.54%,100%{opacity:0}
+}
+@keyframes gemini-circle-outer-colour-2 {
+0%,73.68%{fill: var(--emoji-purple-58)}
+74.56%{fill: var(--emoji-brown-55)}
+75.15%{fill: var(--emoji-brown-98)}
+75.73%{fill: var(--emoji-orange-33)}
+76.61%{fill: var(--emoji-orange-28)}
+77.49%{fill: var(--emoji-orange-131)}
+78.36%{fill: var(--emoji-orange-132)}
+80.12%,100%{fill: var(--emoji-orange-64)}
+}
+@keyframes gemini-circle-outer-shape-2 {
+0%,73.68%{d:path("M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z")}
+80.12%,100%{d:path("M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z")}
+}
+@keyframes gemini-circle-bevel-colour-2 {
+0%,73.68%{fill: var(--emoji-purple-59)}
+74.56%{fill: var(--emoji-brown-85)}
+75.15%{fill: var(--emoji-orange-27)}
+76.61%{fill: var(--emoji-orange-133)}
+78.36%{fill: var(--emoji-orange-73)}
+80.12%,100%{fill: var(--emoji-orange-8)}
+}
+@keyframes gemini-null-scale-translate-4 {
+0%,73.68%{translate:571px 512px}
+76.61%{translate:596px 512px;animation-timing-function:cubic-bezier(.17,.17,.31,.69)}
+80.12%{translate:529.8px 512px;animation-timing-function:cubic-bezier(.19,.63,.38,1)}
+87.13%,100%{translate:512px 512px}
+}
+@keyframes gemini-null-scale-scale-3 {
+0%,73.68%{scale:0 1}
+73.98%{scale:0.06 1}
+74.27%{scale:0.141 1}
+74.85%{scale:0.324 1}
+75.15%{scale:0.412 1}
+75.44%{scale:0.493 1}
+75.73%{scale:0.567 1}
+76.02%{scale:0.634 1}
+76.32%{scale:0.694 1}
+76.61%{scale:0.747 1}
+76.9%{scale:0.793 1}
+77.19%{scale:0.834 1}
+77.49%{scale:0.869 1}
+77.78%{scale:0.899 1}
+78.07%{scale:0.925 1}
+78.36%{scale:0.946 1}
+78.65%{scale:0.963 1}
+78.95%{scale:0.977 1}
+79.24%{scale:0.987 1}
+79.53%{scale:0.995 1}
+79.82%{scale:0.999 1}
+80.12%,100%{scale:1 1}
+}
+@keyframes gemini-shine-back-shape-2 {
+0%,73.68%{d:path("M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z")}
+74.27%{d:path("M121 284c109-186 260-203 373-188 102 14 178 56 225 105 70 72 113 155 104 262-12 129-52 212-136 281-65 54-139 90-268 84-63-3-163-31-245-112-122-122-126-308-53-432Z")}
+75.44%{d:path("M121 284c109-186 262-207 375-192 102 14 182 55 223 109 43 56 71 122-17 185-38 27-84 52-160 112-67 52-112 105-161 163-54 63-119 140-207 55-124-120-126-308-53-432Z")}
+77.19%{d:path("M149 228c65-91 183-150 272-156 44 1 90-3 114 17 21 19 36 46 6 73-15 16-39 24-88 38-49 14-181 107-219 160-39 53-95 143-140 107-58-47-10-149 55-239Z")}
+81.29%{d:path("M160 206c45-60 113-104 193-119 20-3 63-5 79 3 13 5 22 18 14 31-6 11-22 15-34 18-76 19-150 45-203 116-26 35-43 112-76 107-32-5-29-80 27-156Z");animation-timing-function:cubic-bezier(.17,.17,.12,1)}
+87.13%,100%{d:path("M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z")}
+}
+@keyframes gemini-shine-back-fade-3 {
+0%,73.68%{opacity:0.1}
+80.12%,100%{opacity:0.6}
+}
+@keyframes gemini-group-shape-3 {
+0%,87.13%{d:path("M386 627l0-294c0-10 8-17 18-16 23 2 47 2 76 2s53 0 77-2c9-1 17 6 17 16l0 294c0 9-8 16-17 16-24-2-47-3-77-3s-53 1-76 3c-10 0-18-7-18-16ZM638 641l0-322c0-7 5-13 12-15 35-8 132-36 83-88-4-5-10-7-16-8-8 0-15 3-22 7-16 12-36 22-56 27-39 8-79 14-159 14s-120-6-159-14c-21-4-40-14-57-27-5-5-13-8-21-8-7 0-12 4-16 8-49 52 48 80 82 88 8 2 12 8 12 16l0 320c0 8-4 14-12 16-30 7-106 29-95 70 4 14 17 26 32 26 7 0 13-3 19-8 16-12 35-22 55-26 39-8 79-14 160-14s121 6 160 14c20 4 39 14 55 26 6 4 12 8 20 8 14 0 28-12 32-26 11-41-66-63-96-70-8 0-13-7-13-14Z")}
+88.3%{d:path("M388 633l0-306c0-9 8-17 17-16 24 2 46 3 75 3s52-1 75-3c10-1 18 7 18 16l0 306c0 9-8 16-18 16-23-2-45-3-75-3s-51 1-75 3c-9 0-17-7-17-16ZM637 647l0-333c0-8 5-13 12-15 40-9 133-37 84-89-4-4-10-7-16-8-8 0-15 3-22 7-16 13-36 22-56 27-39 8-79 14-159 14s-120-6-159-14c-21-4-40-14-57-27-5-5-13-7-21-7-7 0-12 3-16 8-49 51 41 78 84 88 7 2 12 8 12 15l0 332c0 8-5 13-12 15-41 7-108 30-97 71 4 14 17 26 32 26 7 0 13-3 19-8 16-12 35-22 55-26 39-8 79-14 160-14s121 6 160 14c20 4 39 14 55 26 6 4 12 8 20 8 14 0 28-12 32-26 11-41-58-61-97-71-8 0-13-6-13-13Z")}
+90.06%{d:path("M388 635l0-310c0-10 8-17 18-16 23 2 45 2 74 2s51 0 75-2c9-1 17 6 17 16l0 310c0 9-8 16-17 16-24-2-45-3-75-3s-51 1-74 3c-10 0-18-7-18-16ZM636 649l0-338c0-7 5-12 12-14 42-10 134-37 85-89-4-5-10-7-16-8-8 0-15 3-22 7-16 12-36 22-56 27-39 8-79 14-159 14s-120-6-159-14c-21-4-40-14-57-27-5-5-13-8-21-8-7 0-12 4-16 8-49 52 38 79 84 89 8 2 12 7 12 15l0 336c0 8-4 13-12 15-44 7-108 30-97 71 4 14 17 26 32 26 7 0 13-3 19-8 16-12 35-22 55-26 39-8 79-14 160-14s121 6 160 14c20 4 39 14 55 26 6 4 12 8 20 8 14 0 28-12 32-26 11-41-56-61-98-71-8 0-13-6-13-13Z")}
+93.86%{d:path("M384 627l0-294c0-10 8-17 18-16 23 2 49 2 78 2s55 0 79-2c9-1 17 6 17 16l0 294c0 9-8 17-17 16-24-2-49-3-79-3s-55 1-78 3c-10 1-18-7-18-16ZM640 641l0-322c0-7 5-13 12-15 35-8 130-36 81-88-4-5-10-7-16-8-8 0-15 3-22 7-16 12-36 22-56 27-39 8-79 14-159 14s-120-6-159-14c-21-4-40-14-57-27-5-5-13-8-21-8-7 0-12 4-16 8-49 52 46 80 81 88 7 2 12 8 12 16l0 321c0 7-5 13-12 15-31 7-105 29-94 70 4 14 17 26 32 26 7 0 13-3 19-7 16-13 35-23 55-27 39-8 79-14 160-14s121 6 160 14c20 4 39 14 55 27 6 4 12 7 20 7 14 1 28-11 32-26 11-41-63-63-94-70-8 0-13-7-13-14Z")}
+100%{d:path("M384 627l0-294c0-10 8-17 18-16 23 2 49 2 78 2s55 0 79-2c9-1 17 6 17 16l0 294c0 9-8 16-17 16-24-2-49-3-79-3s-55 1-78 3c-10 0-18-7-18-16ZM640 641l0-322c0-7 5-13 12-15 35-8 130-36 81-88-4-5-10-7-16-8-8 0-15 3-22 7-16 12-36 22-56 27-39 8-79 14-159 14s-120-6-159-14c-21-4-40-14-57-27-5-5-13-8-21-8-7 0-12 4-16 8-49 52 46 80 80 88 8 2 12 8 12 16l0 320c0 8-4 14-12 16-30 7-104 29-93 70 4 14 17 26 32 26 7 0 13-3 19-8 16-12 35-22 55-26 39-8 79-14 160-14s121 6 160 14c20 4 39 14 55 26 6 4 12 8 20 8 14 0 28-12 32-26 11-41-64-63-94-70-8 0-13-7-13-14Z")}
+}
+@keyframes gemini-group-shown {
+0%,73.68%{opacity:0}
+87.13%,100%{opacity:1}
+}
+@keyframes gemini-h-v-shape {
+0%,76.61%{d:path("M7 191l0 0c0 0 1 0 1 0")}
+77.19%{d:path("M7 191l0 0c2 0 4 0 6 0")}
+77.49%{d:path("M7 191l0 0c4 0 9 0 13 0")}
+78.07%{d:path("M7 191l0 0c12 0 23 0 34 1")}
+78.36%{d:path("M7 191l0 0c18 0 34 1 49 1")}
+78.95%{d:path("M7 191l0 0c32 0 59 2 83 4")}
+79.53%{d:path("M7 191l0 0c50 1 89 3 119 8")}
+80.12%{d:path("M7 191l0 0c70 1 118 6 151 13")}
+80.7%{d:path("M7 191l0 0c89 1 142 9 176 19")}
+81.58%{d:path("M7 191l0 0c114 1 170 15 199 28")}
+82.16%{d:path("M7 191l0 0c127 1 182 18 209 33")}
+82.75%{d:path("M7 191l0 0c138 1 192 21 215 37")}
+83.92%{d:path("M7 191l0 0c154 1 203 26 222 42")}
+85.38%{d:path("M7 191l0 0c165 2 209 30 226 46")}
+87.13%,100%{d:path("M7 191l0 0c169 2 211 31 227 47")}
+}
+@keyframes gemini-null-v-translate {
+79.53%,0%,76.61%{translate:511.8px 512px}
+87.13%,100%{translate:511.8px 703px}
+}
+@keyframes gemini-h-v-shown {
+0%,73.68%,87.13%,100%{opacity:0}
+76.61%{opacity:1}
+}
+@keyframes gemini-h-v-shape-2 {
+0%,76.61%{d:path("M7 191l-1 0c0 0 0 0 0 0")}
+77.19%{d:path("M7 191l-6 0c0 0 0 0 0 0")}
+77.49%{d:path("M7 191l-13 0c0 0 0 0 0 0")}
+77.78%{d:path("M7 191l-14 0c-3 0-6 0-9 0")}
+78.07%{d:path("M7 191l-14 0c-8 0-16 0-23 0")}
+78.65%{d:path("M7 191l-14 0c-21 0-41 0-58 1")}
+79.53%{d:path("M7 191l-14 0c-49 0-88 3-118 7")}
+80.12%{d:path("M7 191l-14 0c-71 0-119 5-152 13")}
+80.7%{d:path("M7 191l-14 0c-91 0-145 9-178 19")}
+81.29%{d:path("M7 191l-14 0c-110 0-166 13-195 26")}
+81.87%{d:path("M7 191l-14 0c-126 0-181 17-207 32")}
+82.46%{d:path("M7 191l-14 0c-139 0-191 21-214 36")}
+83.04%{d:path("M7 191l-14 0c-150 0-199 24-219 39")}
+83.92%{d:path("M7 191l-14 0c-162 0-206 28-223 43")}
+85.38%{d:path("M7 191l-14 0c-175 0-212 33-227 46")}
+87.13%,100%{d:path("M7 191l-14 0c-179 0-214 34-228 47")}
+}
+@keyframes gemini-null-translate {
+79.53%,0%,76.61%{translate:511.3px 512px}
+87.13%,100%{translate:511.3px 319px}
+}
+@keyframes gemini-v-scale {
+0%,83.63%{scale:1 0.123}
+83.92%{scale:1 0.147}
+84.21%{scale:1 0.176}
+84.5%{scale:1 0.21}
+84.8%{scale:1 0.249}
+85.09%{scale:1 0.297}
+85.38%{scale:1 0.355}
+85.67%{scale:1 0.427}
+85.96%{scale:1 0.522}
+86.26%{scale:1 0.65}
+86.55%{scale:1 0.812}
+86.84%{scale:1 0.939}
+87.13%,100%{scale:1 1}
+}
+@keyframes gemini-v-shown {
+0%,73.68%,87.13%,100%{opacity:0}
+83.63%{opacity:1}
+}
+@keyframes gemini-shine-fade-3 {
+0%,73.68%{opacity:0.1}
+80.12%,100%{opacity:0.3}
+}
+@keyframes gemini-disc-gemini-shown-3 {
+0%{opacity:0}
+73.68%,100%{opacity:1}
+}
+</style>
+<g class="gemini-disc-sky-shown-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="gemini-group" d="M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z"/></g><g class="gemini-null-scale"><g class="gemini-group-3"><g transform="translate(-480.3 -480.3)"><path class="gemini-group-2" d="M449 24c248 0 449 201 449 449s-201 449-449 449-449-201-449-449 201-449 449-449Z"/></g></g></g><g class="gemini-null-scale"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="gemini-group-fade-2"><path class="gemini-group-4" d="M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z"/></g></g></g></g><g class="gemini-disc-sky-shown-2"><g class="gemini-null-scale-2"><g transform="matrix(1 0 0 1 -512 -512)"><g class="gemini-constel-gemini-fade-2"><g class="gemini-layer-2"><g transform="translate(-13 -13)"><g opacity="0.5"><path class="gemini-layer" d="M26 13c0 7-6 13-13 13s-13-6-13-13 6-13 13-13 13 6 13 13Z"/></g><path class="gemini-layer" d="M20 13c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Z"/></g></g><g transform="matrix(1 0 0 1 222.9 746.4)"><g opacity="0.5"><path class="gemini-layer" d="M26 13c0 7-6 13-13 13s-13-6-13-13 6-13 13-13 13 6 13 13Z"/></g><path class="gemini-layer" d="M20 13c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Z"/></g><g transform="matrix(1 0 0 1 86.6 594.2)"><g opacity="0.5"><path class="gemini-layer" d="M33 16c0 10-7 17-17 17s-16-7-16-17 7-16 16-16 17 7 17 16Z"/></g><path class="gemini-layer" d="M25 16c0 5-4 9-9 9s-9-4-9-9 4-9 9-9 9 4 9 9Z"/></g><g transform="matrix(1 0 0 1 355.6 653.7)"><g opacity="0.5"><path class="gemini-layer" d="M32 16c0 8-8 16-16 16s-16-8-16-16 7-16 16-16 16 7 16 16Z"/></g><path class="gemini-layer" d="M24 16c0 5-3 8-8 8s-9-3-9-8 4-9 9-9 8 4 8 9Z"/></g><g class="gemini-layer-3"><g transform="translate(-14.6 -14.6)"><g opacity="0.5"><path class="gemini-layer" d="M29 15c0 8-6 14-14 14s-15-6-15-14 7-15 15-15 14 7 14 15Z"/></g><path class="gemini-layer" d="M23 15c0 4-4 8-8 8s-8-4-8-8 3-8 8-8 8 3 8 8Z"/></g></g><g class="gemini-star-shown-2"><g class="gemini-star"><g transform="translate(-31 -31)"><path class="gemini-layer" d="M65 25l19 6-22 9c-11 4-20 13-24 25l-7 19-6-19c-4-13-15-24-28-28l-19-6 18-5c12-4 23-14 27-27l8-21 7 20c4 13 14 23 27 27Z"/></g></g></g><g transform="matrix(1 0 0 1 488.2 849.2)"><g opacity="0.5"><path class="gemini-layer" d="M28 14c0 8-6 14-14 14s-14-6-14-14 6-14 14-14 14 6 14 14Z"/></g><path class="gemini-layer" d="M22 14c0 4-4 8-8 8s-8-4-8-8 4-8 8-8 8 4 8 8Z"/></g><g transform="matrix(1 0 0 1 483 385.9)"><g opacity="0.5"><path class="gemini-layer" d="M25 13c0 7-5 12-12 12s-13-5-13-12 6-13 13-13 12 6 12 13Z"/></g><path class="gemini-layer" d="M20 13c0 3-4 7-7 7s-7-4-7-7 3-7 7-7 7 3 7 7Z"/></g><g class="gemini-layer-4"><g transform="translate(-12.6 -12.6)"><g opacity="0.5"><path class="gemini-layer" d="M25 13c0 7-5 12-12 12s-13-5-13-12 6-13 13-13 12 6 12 13Z"/></g><path class="gemini-layer" d="M20 13c0 3-4 7-7 7s-7-4-7-7 3-7 7-7 7 3 7 7Z"/></g></g><g transform="matrix(1 0 0 1 605.3 222.3)"><g opacity="0.5"><path class="gemini-layer" d="M23 11c0 7-5 12-12 12s-11-5-11-12 5-11 11-11 12 5 12 11Z"/></g><path class="gemini-layer" d="M18 11c0 4-3 7-7 7s-6-3-6-7 3-6 6-6 7 3 7 6Z"/></g><g class="gemini-layer-5"><g transform="translate(-10.2 -10.2)"><g opacity="0.5"><path class="gemini-layer" d="M20 10c0 6-4 10-10 10s-10-4-10-10 5-10 10-10 10 5 10 10Z"/></g><path class="gemini-layer" d="M16 10c0 3-3 6-6 6s-5-3-5-6 2-5 5-5 6 2 6 5Z"/></g></g><g class="gemini-star-shown-4"><g class="gemini-star-2"><g transform="translate(-31 -31)"><path class="gemini-layer" d="M65 25l19 6-22 9c-11 4-20 13-24 25l-7 19-6-19c-4-13-15-24-28-28l-19-6 18-5c12-4 23-14 27-27l8-21 7 20c4 13 14 23 27 27Z"/></g></g></g><g class="gemini-layer-6"><g transform="translate(-10.2 -10.2)"><g opacity="0.5"><path class="gemini-layer" d="M20 10c0 6-4 10-10 10s-10-4-10-10 5-10 10-10 10 5 10 10Z"/></g><path class="gemini-layer" d="M16 10c0 3-3 6-6 6s-5-3-5-6 2-5 5-5 6 2 6 5Z"/></g></g><g class="gemini-layer-7"><g transform="translate(-97.6 -97.6)"><g opacity="0.5"><path class="gemini-layer" d="M195 98c0 53-44 97-97 97s-98-44-98-97 44-98 98-98 97 44 97 98Z"/></g><path class="gemini-layer" d="M151 98c0 29-24 53-53 53s-54-24-54-53 24-54 54-54 53 24 53 54Z"/></g></g><g class="gemini-layer-8"><g transform="translate(-97.6 -97.6)"><g opacity="0.5"><path class="gemini-layer" d="M195 98c0 53-44 97-97 97s-98-44-98-97 44-98 98-98 97 44 97 98Z"/></g><path class="gemini-layer" d="M151 98c0 29-24 53-53 53s-54-24-54-53 24-54 54-54 53 24 53 54Z"/></g></g><g class="gemini-layer-9"><g transform="translate(-67.3 -67.3)"><g opacity="0.5"><path class="gemini-layer" d="M134 67c0 37-30 67-67 67s-67-30-67-67 30-67 67-67 67 30 67 67Z"/></g><path class="gemini-layer" d="M104 67c0 21-16 37-37 37s-37-16-37-37 17-37 37-37 37 17 37 37Z"/></g></g><g class="gemini-layer-10"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-11"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-12"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-13"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-14"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-15"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-16"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-17"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-18"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-19"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-20"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="gemini-layer-21"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="gemini-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="gemini-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g transform="matrix(1 0 0 1 131.6 187.4)"><g class="gemini-path-drawn-2"><path class="gemini-path" d="M168 46l0 0 0 0 0 0"/></g><g class="gemini-path-drawn-2"><path class="gemini-path-2" d="M46 253l0 0 0 0 0 0 0 0"/></g></g><g transform="matrix(1 0 0 1 182.7 394.7)"><g class="gemini-path-drawn-4"><path class="gemini-path-3" d="M194 46l0 0 0 0"/></g></g><g transform="matrix(1 0 0 1 330.4 79.8)"><g class="gemini-path-drawn-4"><path class="gemini-path-4" d="M46 361l0 0 0 0"/></g></g><g transform="matrix(1 0 0 1 367.7 548.9)"><g class="gemini-path-drawn-6"><path class="gemini-path-5" d="M46 46l0 0 0 0"/></g></g><g transform="matrix(1 0 0 1 658.6 425)"><g class="gemini-path-drawn-8"><path class="gemini-path-6" d="M9 9l0 0"/></g></g></g></g></g></g><g class="gemini-disc-gemini-shown-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="gemini-circle-outer" d="M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z"/></g><g class="gemini-null-scale-3"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="gemini-circle-bevel" d="M449 24c248 0 449 201 449 449s-201 449-449 449-449-201-449-449 201-449 449-449Z"/></g></g><g class="gemini-null-scale-3"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="gemini-shine-back-fade-2"><path class="gemini-shine-back" d="M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z"/></g></g></g><g class="gemini-null-scale-3"><g transform="matrix(1 0 0 1 -512 -512)"><g class="gemini-icon-gemini-fade-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="gemini-group-5" d="M384 627l0-294c0-10 8-17 18-16 23 2 49 2 78 2s55 0 79-2c9-1 17 6 17 16l0 294c0 9-8 16-17 16-24-2-49-3-79-3s-55 1-78 3c-10 0-18-7-18-16ZM640 641l0-322c0-7 5-13 12-15 35-8 130-36 81-88-4-5-10-7-16-8-8 0-15 3-22 7-16 12-36 22-56 27-39 8-79 14-159 14s-120-6-159-14c-21-4-40-14-57-27-5-5-13-8-21-8-7 0-12 4-16 8-49 52 46 80 80 88 8 2 12 8 12 16l0 320c0 8-4 14-12 16-30 7-104 29-93 70 4 14 17 26 32 26 7 0 13-3 19-8 16-12 35-22 55-26 39-8 79-14 160-14s121 6 160 14c20 4 39 14 55 26 6 4 12 8 20 8 14 0 28-12 32-26 11-41-64-63-94-70-8 0-13-7-13-14Z"/></g></g></g></g><g class="gemini-null-scale-3"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="gemini-shine-fade-2"><path class="gemini-shine-back" d="M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z"/></g></g></g></g><g class="gemini-disc-gemini-shown-4"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="gemini-circle-outer-2" d="M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z"/></g><g class="gemini-null-scale-4"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="gemini-circle-bevel-2" d="M449 24c248 0 449 201 449 449s-201 449-449 449-449-201-449-449 201-449 449-449Z"/></g></g><g class="gemini-null-scale-4"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="gemini-shine-back-fade-4"><path class="gemini-shine-back-2" d="M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z"/></g></g></g><g class="gemini-null-scale-4"><g transform="matrix(1 0 0 1 -512 -512)"><g class="gemini-group-shown-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="gemini-group-6" d="M386 627l0-294c0-10 8-17 18-16 23 2 47 2 76 2s53 0 77-2c9-1 17 6 17 16l0 294c0 9-8 16-17 16-24-2-47-3-77-3s-53 1-76 3c-10 0-18-7-18-16ZM638 641l0-322c0-7 5-13 12-15 35-8 132-36 83-88-4-5-10-7-16-8-8 0-15 3-22 7-16 12-36 22-56 27-39 8-79 14-159 14s-120-6-159-14c-21-4-40-14-57-27-5-5-13-8-21-8-7 0-12 4-16 8-49 52 48 80 82 88 8 2 12 8 12 16l0 320c0 8-4 14-12 16-30 7-106 29-95 70 4 14 17 26 32 26 7 0 13-3 19-8 16-12 35-22 55-26 39-8 79-14 160-14s121 6 160 14c20 4 39 14 55 26 6 4 12 8 20 8 14 0 28-12 32-26 11-41-66-63-96-70-8 0-13-7-13-14Z"/></g></g><g class="gemini-h-v-shown-2"><g class="gemini-null-v"><g transform="matrix(1 0 0 1 0.3 -191)"><path class="gemini-h-v" d="M7 191l0 0c0 0 1 0 1 0"/></g></g></g><g class="gemini-h-v-shown-2"><g class="gemini-null-v"><g transform="matrix(1 0 0 1 0.3 -191)"><path class="gemini-h-v-2" d="M7 191l-1 0c0 0 0 0 0 0"/></g></g></g><g class="gemini-h-v-shown-2"><g class="gemini-null"><g transform="matrix(-1 0 0 -1 -0.2 191)"><path class="gemini-h-v" d="M7 191l0 0c0 0 1 0 1 0"/></g></g></g><g class="gemini-h-v-shown-2"><g class="gemini-null"><g transform="matrix(-1 0 0 -1 -0.2 191)"><path class="gemini-h-v-2" d="M7 191l-1 0c0 0 0 0 0 0"/></g></g></g><g class="gemini-v-shown-2"><g class="gemini-v-2"><g transform="translate(128 2)"><path class="gemini-v" d="M-128-194l0 384"/></g></g></g><g class="gemini-v-shown-2"><g class="gemini-v-3"><g transform="translate(128 2)"><path class="gemini-v" d="M-128-194l0 384"/></g></g></g></g></g><g class="gemini-null-scale-4"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="gemini-shine-fade-4"><path class="gemini-shine-back-2" d="M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z"/></g></g></g></g>
+</svg>

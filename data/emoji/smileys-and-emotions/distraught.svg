@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji distraught">
+<style>
+.distraught { --loop: 1.7s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.367; }
+.distraught-shade { stop-color: var(--emoji-yellow-50) }
+.distraught-shade-2 { stop-color: var(--emoji-yellow-51) }
+.distraught-shade-3 { stop-color: var(--emoji-yellow-11) }
+.distraught-shade-4 { stop-color: var(--emoji-yellow-16) }
+.distraught-shade-5 { stop-color: var(--emoji-orange-73) }
+.distraught-base-normal { fill: url(#distraught-light) }
+.distraught-base-normal-2 { animation: distraught-base-normal-translate var(--time) linear, distraught-base-normal-scale var(--time) linear }
+.distraught-null-all { animation: distraught-null-all-translate var(--time) cubic-bezier(.33,0,.67,1) }
+.distraught-base-shadow { fill: var(--emoji-orange-74) }
+.distraught-base-matte { fill: #000000 }
+.distraught-mouth { fill: var(--emoji-brown-39); animation: distraught-mouth-shape var(--time) cubic-bezier(.17,.17,.67,1) }
+.distraught-mouth-2 { fill: var(--emoji-grey); animation: distraught-mouth-shape-2 var(--time) cubic-bezier(.17,.17,.67,1) }
+.distraught-mouth-3 { fill: var(--emoji-orange-74); animation: distraught-mouth-shape-3 var(--time) cubic-bezier(.17,.17,.67,1) }
+.distraught-mouth-4 { animation: distraught-mouth-translate var(--time) cubic-bezier(.33,0,.83,.83) }
+.distraught-null-face { animation: distraught-null-face-translate var(--time) cubic-bezier(.33,0,0,1) }
+.distraught-eyes { fill: var(--emoji-brown-39) }
+.distraught-eyes-2 { fill: var(--emoji-yellow-52) }
+.distraught-eyes-fade-2 { animation: distraught-eyes-fade var(--time) steps(1, end) }
+.distraught-eyes-3 { scale: 8 8; animation: distraught-eyes-translate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.distraught-eyes-closed { fill: var(--emoji-brown-39); animation: distraught-eyes-closed-shape var(--time) linear }
+.distraught-eyes-closed-fade-2 { animation: distraught-eyes-closed-fade var(--time) linear }
+.distraught-eyes-closed-2 { animation: distraught-eyes-closed-translate var(--time) cubic-bezier(.33,0,.83,.83) }
+.distraught-null-face-2 { animation: distraught-null-face-translate-2 var(--time) linear }
+.distraught-null-all-2 { animation: distraught-null-all-translate-2 var(--time) linear }
+.distraught-eyes-closed-shown-2 { animation: distraught-eyes-closed-shown var(--time) steps(1, end) }
+.distraught-eyebrows { fill: var(--emoji-brown-39); animation: distraught-eyebrows-shape var(--time) cubic-bezier(.33,0,0,1) }
+.distraught-eyebrows-2 { fill: var(--emoji-brown-39); animation: distraught-eyebrows-shape-2 var(--time) cubic-bezier(.33,0,0,1) }
+@keyframes distraught-base-normal-translate {
+0%,36.27%,100%{translate:0px 0px}
+10.78%{translate:0px 0.1px}
+13.73%{translate:0px 1.9px}
+19.61%{translate:0px 7.2px}
+22.55%,21.57%{translate:0px 8px}
+25.49%{translate:0px 6.9px}
+33.33%{translate:0px 1.1px}
+}
+@keyframes distraught-base-normal-scale {
+0%,36.76%,100%{scale:8 8}
+3.92%{scale:7.948 8.052}
+5.88%{scale:7.925 8.075}
+7.84%{scale:7.908 8.092}
+8.82%{scale:7.902 8.098}
+9.8%{scale:7.9 8.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+22.06%{scale:8.2 7.9;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes distraught-null-all-translate {
+0%{translate:512px 512px;animation-timing-function:cubic-bezier(.33,0,0,1)}
+9.8%{translate:512px 492.3px;animation-timing-function:cubic-bezier(.49,0,.67,1)}
+22.06%{translate:512px 517.8px}
+41.67%{translate:512px 508.7px}
+56.37%,100%{translate:512px 512.7px}
+}
+@keyframes distraught-mouth-shape {
+0%{d:path("M134-25c-29-40-63-62-134-62s-104 22-136 63c-15 25-23 53-23 82 0 19 14 34 33 34 5 0 10 0 15-1 35-5 73-8 111-8 39 0 76 3 111 8 17 3 36-1 45-17 2-5 3-10 3-16 0-29-9-58-25-83Z");animation-timing-function:cubic-bezier(.33,0,0,1)}
+14.71%{d:path("M131-47c-29-46-60-73-131-73s-101 27-133 74c-15 28-26 75-26 104 0 19 14 34 33 34 5 0 10 0 15-1 35-5 73-8 111-8 39 0 76 3 111 8 17 3 36-1 45-17 2-5 3-10 3-16 0-29-11-77-28-105Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+19.61%{d:path("M203-40c-44-62-96-95-203-95s-158 33-206 96c-23 38-35 82-36 126 0 28 22 51 50 51 8 0 16-2 23-5 53-25 111-38 169-39 59 1 116 14 169 39 25 12 55 2 67-23 4-7 6-15 6-23-1-45-14-90-39-127Z")}
+29.41%,22.06%{d:path("M217-23c-47-62-108-95-217-95s-169 33-220 96c-25 38-38 65-38 110-1 28 23 51 53 52 8 0 17-2 25-6 56-25 118-38 180-40 62 2 124 15 180 40 27 13 59 3 73-23 3-7 5-15 5-23 0-46-15-73-41-111Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+34.31%{d:path("M206-43c-45-66-97-101-206-101s-160 35-209 103c-24 41-32 84-32 129-1 28 21 51 49 52 8 0 16-2 23-6 53-25 111-38 169-40 58 2 116 15 169 40 25 13 55 3 67-23 4-7 6-15 5-23 0-46-10-90-35-131Z")}
+41.67%{d:path("M206-43c-45-67-97-103-206-103s-160 36-209 104c-23 41-31 85-32 130 0 28 22 51 50 52 8 0 16-2 23-6 53-25 110-38 168-40 58 2 116 15 168 40 25 13 55 3 67-23 4-7 6-15 6-23-1-46-10-91-35-131Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{d:path("M206-40c-45-62-97-95-206-95s-160 33-209 96c-23 38-35 82-36 127 0 28 22 51 50 52 9 0 17-2 24-6 53-25 112-38 171-40 59 2 118 15 171 40 25 13 56 3 69-23 3-7 5-15 5-23-1-46-14-90-39-128Z")}
+}
+@keyframes distraught-mouth-shape-2 {
+0%{d:path("M134-24c-32-49-87-63-134-63-51 0-106 16-136 66 44-14 90-22 136-22 45 0 90 6 134 19Z");animation-timing-function:cubic-bezier(.33,0,0,1)}
+14.71%{d:path("M131-46c-31-57-84-74-131-74-51 0-103 20-133 77 44-15 87-25 133-24 45-1 88 6 131 21Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+19.61%{d:path("M203-40c-48-75-131-95-203-95-78 0-160 20-206 96 67-21 136-31 206-30 69-1 137 9 203 29Z")}
+29.41%,22.06%{d:path("M213-27c-51-76-140-91-213-91-79 0-167 16-216 92 71-21 142-29 216-28 73-1 143 7 213 27Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+34.31%{d:path("M200-49c-49-82-127-95-200-95-79 0-156 14-202 95 68-21 131-29 202-28 70-1 133 6 200 28Z")}
+41.67%{d:path("M199-50c-48-82-126-96-199-96-79 0-155 15-202 96 68-22 131-29 202-28 70-1 132 6 199 28Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{d:path("M206-40c-48-76-133-95-206-95-79 0-162 20-209 96 68-21 138-31 209-30 70-1 139 9 206 29Z")}
+}
+@keyframes distraught-mouth-shape-3 {
+0%{d:path("M162 55c-1-28-8-53-22-77-27-51-82-72-140-72s-113 21-140 72c-14 24-21 49-22 77-1 19 14 38 34 39 5 0 9 0 14 0 36-6 74-11 114-11-40 0-79 0-115 6-16 2-33-7-37-24-2-23 5-53 20-80 27-47 79-61 132-61s105 14 132 61c15 27 22 57 20 80-4 17-21 26-37 24-36-6-75-6-115-6 40 0 78 5 114 11 5 0 9 0 14 0 20-1 35-20 34-39Z");animation-timing-function:cubic-bezier(.33,0,0,1)}
+14.71%{d:path("M162 55c-1-28-11-71-24-99-27-58-80-83-138-83s-110 25-138 83c-13 28-23 71-24 99-1 19 14 38 34 39 5 0 9 0 14 0 36-6 74-11 114-11-40 0-79 0-115 6-16 2-33-7-37-24-2-23 7-70 23-101 26-53 76-73 129-73s103 20 129 73c16 31 25 78 23 101-4 17-21 26-37 24-36-6-75-6-115-6 40 0 78 5 114 11 5 0 9 0 14 0 20-1 35-20 34-39Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+19.61%{d:path("M245 81c0-42-12-83-32-120-42-77-125-107-213-107s-171 30-213 107c-20 37-32 78-32 120-3 30 20 59 50 60 7 0 15 0 22-3 55-25 112-43 173-44-61 0-120 15-175 38-24 8-52-7-58-32-6-45 10-92 33-131 41-71 119-92 200-92s159 21 200 92c23 39 39 86 33 131-6 25-34 40-58 32-55-23-114-38-175-38 61 1 118 19 173 44 7 3 15 3 22 3 30-1 53-30 50-60Z")}
+29.41%,22.06%{d:path("M262 82c0-42-13-67-34-103-45-79-139-109-228-109s-183 30-228 109c-21 36-34 61-34 103-3 30 22 59 54 61 8 0 15-1 23-3 59-26 120-44 185-46-65 0-128 16-187 40-26 8-56-7-62-32-6-46 11-77 35-116 44-72 132-92 214-92s170 20 214 92c24 39 41 70 35 116-6 25-36 40-62 32-59-24-122-40-187-40 65 2 126 20 185 46 8 2 15 3 23 3 32-2 57-31 54-61Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+34.31%{d:path("M245 82c0-42-8-84-28-123-43-84-128-116-217-116s-174 32-217 116c-20 39-28 81-28 123-3 30 20 59 50 61 8 0 15-1 22-3 55-26 112-44 173-46-61 0-119 16-175 40-24 8-52-7-58-32-6-46 7-93 30-135 41-77 121-99 203-99s162 22 203 99c23 42 36 89 30 135-6 25-34 40-58 32-56-24-114-40-175-40 61 2 118 20 173 46 7 2 14 3 22 3 30-2 53-31 50-61Z")}
+41.67%{d:path("M244 82c0-42-7-84-28-124-42-84-127-116-216-116s-174 32-216 116c-21 40-28 82-28 124-3 30 20 59 50 61 7 0 15-1 21-3 55-26 112-44 173-46-61 0-119 16-174 40-24 8-52-7-58-32-6-46 6-94 29-136 41-77 121-99 203-99s162 22 203 99c23 42 35 90 29 136-6 25-34 40-58 32-55-24-113-40-174-40 61 2 118 20 173 46 6 2 14 3 21 3 30-2 53-31 50-61Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{d:path("M249 82c-1-42-12-84-33-120-42-79-127-109-216-109s-174 30-216 109c-21 36-32 78-33 120-2 30 21 59 52 61 7 0 14-1 21-3 56-26 114-44 176-46-62 0-121 16-177 40-25 8-53-7-59-32-6-46 10-94 33-133 41-72 121-92 203-92s162 20 203 92c23 39 39 87 33 133-6 25-34 40-59 32-56-24-115-40-177-40 62 2 120 20 176 46 7 2 14 3 21 3 31-2 54-31 52-61Z")}
+}
+@keyframes distraught-mouth-translate {
+9.8%,0%{translate:0px 115.3px}
+17.16%{translate:0px 135.3px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22.06%{translate:0px 156.3px;animation-timing-function:cubic-bezier(.33,0,.67,.6)}
+29.41%{translate:0px 153.8px;animation-timing-function:cubic-bezier(.33,.22,.67,1)}
+41.67%{translate:0px 146.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{translate:0px 160.3px}
+}
+@keyframes distraught-null-face-translate {
+0%{translate:0px 0px}
+9.8%{translate:0px -52px;animation-timing-function:cubic-bezier(.69,0,.74,.9)}
+22.06%{translate:0px 16px;animation-timing-function:cubic-bezier(.06,1.25,.67,1)}
+41.67%{translate:0px 18px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{translate:0px 6px}
+}
+@keyframes distraught-eyes-fade {
+0%{opacity:1}
+22.06%,100%{opacity:0}
+}
+@keyframes distraught-eyes-translate {
+17.16%,0%{translate:0px -110.1px}
+22.06%,100%{translate:0px -70.1px}
+}
+@keyframes distraught-eyes-closed-shape {
+29.41%,0%,19.61%{d:path("M-245-65c0 0 112-18 184 58 8 8 7 21-1 29-3 3-7 5-12 6-28 2-79 8-135 41-23 14-46 19-57-4-12-24 1-38 21-46 10-4 40-14 40-14l-45 0c-10-1-19-6-26-12-9-8-12-21-8-32 6-16 22-26 39-26ZM245-65c0 0-111-18-183 58-8 8-8 21 0 29 4 3 8 5 12 6 28 2 74 8 135 43 7 4 42 20 57-3 16-24 0-42-20-50-11-4-41-13-41-13l45 0c10-1 19-6 26-12 9-8 13-21 8-32-6-15-21-26-39-26Z")}
+30.39%{d:path("M-244-69c0 0 111-15 183 61 8 8 7 21-1 29-3 3-7 5-12 6-28 3-78 9-135 43-21 12-44 19-57-4-12-24 2-39 21-47 10-3 41-16 44-16l-48-2c-10-1-19-5-26-12-9-8-13-20-8-31 6-16 22-27 39-27ZM244-69c0 0-110-15-182 61-8 8-8 21 0 29 4 3 8 5 12 6 28 3 73 9 135 44 6 4 41 21 57-3 16-24-2-42-20-49-11-4-41-15-45-15l48-3c10-1 19-5 26-12 9-8 13-20 8-31-6-16-21-27-39-27Z")}
+31.37%{d:path("M-242-77c0 0 109-9 181 67 8 8 7 21-1 29-3 4-7 6-12 6-28 3-77 10-133 46-19 10-43 21-58-4-13-23 5-40 21-47 8-3 40-19 52-20l-56-7c-9-2-18-6-25-13-9-7-13-20-8-31 6-16 22-26 39-26ZM242-77c0 0-108-9-180 67-8 8-8 21 0 29 4 4 8 6 12 6 28 3 73 10 134 47 5 3 39 23 57-2 16-24-4-44-20-50-8-4-41-19-52-20l55-7c9-2 18-6 25-13 9-7 13-20 8-31-6-16-22-26-39-26Z")}
+34.31%{d:path("M-232-112c0 0 99 18 171 94 8 8 7 21-1 29-3 3-7 5-12 6-28 2-70 16-128 59-3 1-33 29-57-1-19-24 14-50 17-50 1-1 41-36 86-38l-85-29c-10-2-18-7-25-14-8-8-11-21-6-32 7-16 23-25 40-24ZM233-112c0 0-99 18-171 94-8 8-8 21 0 29 4 3 8 5 12 6 28 2 70 16 129 59 1 0 33 29 57 0 19-24-15-51-17-51-1-1-42-36-86-38l84-29c10-2 18-7 25-14 9-8 11-21 6-32-7-15-22-25-39-24Z")}
+40.2%{d:path("M-231-117c0 0 98 22 170 98 8 8 7 21-1 29-3 3-7 5-12 5-28 3-69 17-128 61 0 0-31 30-56 0-20-24 16-51 16-51 0 0 42-38 91-40l-89-33c-10-1-18-6-25-13-8-9-11-21-6-32 7-16 23-25 40-24ZM231-117c0 0-97 22-169 98-8 8-8 21 0 29 4 3 8 5 12 5 28 3 70 17 129 61 0 0 31 30 56 0 20-24-16-51-16-51 0 0-42-38-92-40l89-32c10-2 18-7 25-14 8-9 11-21 6-32-7-15-23-25-40-24Z")}
+44.12%{d:path("M-231-116c0 0 98 21 170 97 8 8 7 21-1 29-3 3-7 5-12 5-28 3-69 17-128 61 0 0-31 30-56 0-20-24 16-51 16-51 0 0 42-38 92-40l-90-32c-10-2-18-7-25-14-8-8-11-21-6-32 7-15 23-25 40-23ZM232-116c0 0-98 21-170 97-8 8-8 21 0 29 4 3 8 5 12 5 28 3 70 17 128 61 0 0 32 30 57 0 20-24-16-51-16-51 0 0-42-38-92-40l90-32c9-2 17-7 24-14 9-8 11-21 6-32-7-15-22-24-39-23Z")}
+55.88%,100%{d:path("M-238-106c0 0 105 11 177 87 8 8 7 21-1 29-3 3-7 5-12 5-28 3-69 17-128 61 0 0-31 30-56 0-20-24 16-51 16-51 0 0 42-38 92-40l-93-21c-9-2-18-6-25-13-9-7-12-20-8-31 6-16 21-26 38-26ZM238-106c0 0-104 11-176 87-8 8-8 21 0 29 4 3 8 5 12 5 28 3 70 17 128 61 0 0 32 30 57 0 20-24-16-51-16-51 0 0-42-38-92-40l92-21c9-2 18-6 25-13 9-7 12-20 8-31-6-16-21-26-38-26Z")}
+}
+@keyframes distraught-eyes-closed-fade {
+21.57%,0%,19.61%{opacity:0}
+22.06%,100%{opacity:1}
+}
+@keyframes distraught-eyes-closed-translate {
+29.41%,0%,19.61%{translate:4px -71.7px}
+34.31%{translate:4px -98.6px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+41.67%{translate:4px -101.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{translate:4px -79.7px}
+}
+@keyframes distraught-null-face-translate-2 {
+0%,19.61%{translate:0px -1.8px}
+20.59%{translate:0px 8.1px}
+21.57%{translate:0px 14.4px}
+22.06%{translate:0px 16px;animation-timing-function:cubic-bezier(.06,1.25,.67,1)}
+41.67%{translate:0px 18px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{translate:0px 6px}
+}
+@keyframes distraught-null-all-translate-2 {
+0%,19.61%{translate:512px 514.7px}
+20.59%{translate:512px 516.6px}
+22.06%{translate:512px 517.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+41.67%{translate:512px 508.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{translate:512px 512.7px}
+}
+@keyframes distraught-eyes-closed-shown {
+0%{opacity:0}
+19.61%,100%{opacity:1}
+}
+@keyframes distraught-eyebrows-shape {
+0%{d:path("M17 103c-17 7-12 32 7 28 41-8 78-32 102-67 10-13 17-27 22-41 3-8-1-17-8-20s-16 1-20 8l0 1c-23 41-60 73-103 91Z")}
+9.8%{d:path("M37 73c-17 7-12 32 7 28 41-8 78-32 102-67 10-13 17-27 22-41 3-8-1-17-8-20s-16 1-20 8l0 1c-23 41-60 73-103 91Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+29.41%,22.06%{d:path("M0 162c-17 4-17 29 2 30 43-1 83-18 113-48 11-11 21-23 28-37 5-7 3-16-4-20s-16-3-20 4l-1 1c-30 36-72 61-118 70Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+31.86%{d:path("M17 103c-17 7-12 32 7 28 41-8 78-32 102-67 10-13 17-27 22-41 3-8-1-17-8-20s-16 1-20 8l0 1c-23 41-60 73-103 91Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+34.31%{d:path("M8 67c-17 4-17 30 2 29 42-1 82-19 111-50 11-11 21-23 27-37 5-7 3-16-4-20s-16-2-20 5l-1 1c-29 36-70 62-115 72Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+41.67%{d:path("M3 47c-18 3-20 28 0 30 42 1 83-13 115-41 12-10 23-22 31-35 5-6 4-15-3-20s-16-4-20 3l-1 0c-33 35-76 56-122 63Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{d:path("M3 75c-18 3-20 28 0 30 42 1 83-13 115-41 12-10 23-22 31-35 5-6 4-15-3-20s-16-4-20 3l-1 0c-33 35-76 56-122 63Z")}
+}
+@keyframes distraught-eyebrows-shape-2 {
+0%{d:path("M453 103c17 7 12 32-7 28-42-8-78-32-102-67-10-12-17-27-22-41-2-8 2-16 9-19 7-2 15 1 18 7l1 1c23 41 59 73 103 91Z")}
+9.8%{d:path("M433 73c17 7 12 32-7 28-42-8-78-32-102-67-10-12-17-27-22-41-2-8 2-16 9-19 7-2 15 1 18 7l1 1c23 41 59 73 103 91Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+29.41%,22.06%{d:path("M470 160c18 3 18 29-1 29-42 0-83-16-114-45-11-11-21-23-29-37-4-7-2-16 5-20 7-4 15-2 19 4l1 1c31 35 73 59 119 68Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+31.86%{d:path("M453 103c17 7 12 32-7 28-42-8-78-32-102-67-10-12-17-27-22-41-2-8 2-16 9-19 7-2 15 1 18 7l1 1c23 41 59 73 103 91Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+34.31%{d:path("M462 66c17 4 17 30-2 29-42-1-82-19-111-49-11-11-21-24-28-38-3-7-1-16 6-19 7-4 15-2 19 4l1 1c29 36 70 62 115 72Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+41.67%{d:path("M467 45c18 3 20 28 0 30-42 2-83-12-115-40-13-10-23-22-31-35-5-7-3-16 4-20 6-4 14-3 19 3l1 0c33 34 76 56 122 62Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+56.37%,100%{d:path("M467 73c18 3 20 28 0 30-42 2-83-12-115-40-13-10-23-22-31-35-5-7-3-16 4-20 6-4 14-3 19 3l1 0c33 34 76 56 122 62Z")}
+}
+</style>
+<defs><radialGradient id="distraught-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="distraught-shade"/><stop offset="0.691" class="distraught-shade-2"/><stop offset="0.902" class="distraught-shade-3"/><stop offset="0.966" class="distraught-shade-4"/><stop offset="1" class="distraught-shade-5"/></radialGradient><mask id="distraught-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="distraught-null-all"><g class="distraught-base-normal-2"><g transform="matrix(1 0 0 1 -2 -3)"><path class="distraught-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g></mask></defs>
+<g class="distraught-null-all"><g class="distraught-base-normal-2"><path class="distraught-base-normal" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g mask="url(#distraught-window)"><g class="distraught-null-all"><g class="distraught-base-normal-2"><path class="distraught-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g><g class="distraught-null-all"><g class="distraught-null-face"><g class="distraught-mouth-4"><g transform="translate(0 2)"><path class="distraught-mouth" d="M134-25c-29-40-63-62-134-62s-104 22-136 63c-15 25-23 53-23 82 0 19 14 34 33 34 5 0 10 0 15-1 35-5 73-8 111-8 39 0 76 3 111 8 17 3 36-1 45-17 2-5 3-10 3-16 0-29-9-58-25-83Z"/><path class="distraught-mouth-2" d="M134-24c-32-49-87-63-134-63-51 0-106 16-136 66 44-14 90-22 136-22 45 0 90 6 134 19Z"/><path class="distraught-mouth-3" d="M162 55c-1-28-8-53-22-77-27-51-82-72-140-72s-113 21-140 72c-14 24-21 49-22 77-1 19 14 38 34 39 5 0 9 0 14 0 36-6 74-11 114-11-40 0-79 0-115 6-16 2-33-7-37-24-2-23 5-53 20-80 27-47 79-61 132-61s105 14 132 61c15 27 22 57 20 80-4 17-21 26-37 24-36-6-75-6-115-6 40 0 78 5 114 11 5 0 9 0 14 0 20-1 35-20 34-39Z"/></g></g></g></g><g class="distraught-null-all"><g class="distraught-null-face"><g class="distraught-eyes-3"><g transform="translate(-27.4 -6.7)"><g class="distraught-eyes-fade-2"><path class="distraught-eyes" d="M8-3l0 0c-4 0-8 4-8 10s4 9 8 9 8-3 8-9-4-10-8-10Z"/><path class="distraught-eyes-2" d="M8 1l0 0c-2 0-3 0-4 2s0 2 1 3c1 1 3 0 3-1s1-3 0-4Z"/><path class="distraught-eyes" d="M47-3l0 0c-5 0-8 4-8 10s3 9 8 9 8-3 8-9-4-10-8-10Z"/><path class="distraught-eyes-2" d="M46 1l0 0c-1 0-3 0-4 2s0 2 1 3c1 1 3 0 4-1s0-3-1-4Z"/></g></g></g></g></g><g class="distraught-eyes-closed-shown-2"><g class="distraught-null-all-2"><g class="distraught-null-face-2"><g class="distraught-eyes-closed-2"><g transform="translate(0 8.2)"><g class="distraught-eyes-closed-fade-2"><path class="distraught-eyes-closed" d="M-245-65c0 0 112-18 184 58 8 8 7 21-1 29-3 3-7 5-12 6-28 2-79 8-135 41-23 14-46 19-57-4-12-24 1-38 21-46 10-4 40-14 40-14l-45 0c-10-1-19-6-26-12-9-8-12-21-8-32 6-16 22-26 39-26ZM245-65c0 0-111-18-183 58-8 8-8 21 0 29 4 3 8 5 12 6 28 2 74 8 135 43 7 4 42 20 57-3 16-24 0-42-20-50-11-4-41-13-41-13l45 0c10-1 19-6 26-12 9-8 13-21 8-32-6-15-21-26-39-26Z"/></g></g></g></g></g></g><g class="distraught-null-all"><g class="distraught-null-face"><g transform="matrix(1 0 0 1 -234.9 -339.6)"><path class="distraught-eyebrows" d="M17 103c-17 7-12 32 7 28 41-8 78-32 102-67 10-13 17-27 22-41 3-8-1-17-8-20s-16 1-20 8l0 1c-23 41-60 73-103 91Z"/><path class="distraught-eyebrows-2" d="M453 103c17 7 12 32-7 28-42-8-78-32-102-67-10-12-17-27-22-41-2-8 2-16 9-19 7-2 15 1 18 7l1 1c23 41 59 73 103 91Z"/></g></g></g>
+</svg>

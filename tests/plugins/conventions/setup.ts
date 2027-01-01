@@ -1,32 +1,35 @@
-// Around a whole run: the conventions, and what no test asked. Both are told after the last test, so that one run finds all
-// there is to fix. Reading all of the code takes a second, as long as one file of tests takes, so a run that names its files
-// goes without.
 import { rmSync } from 'node:fs'
 import type { TestProject } from 'vitest/node'
+import { ask } from '../../../tooling/system/tools/programs'
 import { ASKED } from '../asked'
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 const PART = /^(tests\/|src\/|related$|--?t(estNamePattern)?\b|--(project|shard|changed)\b)/
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-export default async function setup(project: TestProject): Promise<(() => Promise<void>) | undefined> {
+export default function setup(project: TestProject): (() => Promise<void>) | undefined {
   if (process.argv.some((word) => PART.test(word))) return undefined
-  const { ROOT, report } = await import('./run')
-  const found = report()
+  const conventions = ask('tsx', 'tests/plugins/conventions/report.ts')
   rmSync(ASKED, { recursive: true, force: true })
   return async () => {
-    const left = await unasked(project, ROOT)
-    const all = [found && `the conventions\n\n${found}`, left].filter(Boolean)
+    const { hasFailed, text } = await conventions
+    const all = [hasFailed && `the conventions\n\n${text}`, await missing(project)].filter(Boolean)
     if (all.length) throw new Error(`${all.join('\n\n')}\n`)
   }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-async function unasked(project: TestProject, root: string): Promise<string> {
-  // a test that failed may not have come to its question
+async function missing(project: TestProject): Promise<string> {
   if (!project.vitest.state.getTestModules().every((module) => module.ok())) return ''
-  const { problems } = await import('./asked')
-  const left = await problems(root)
-  return left.length ? `what tests ask: ${left.length} to fix\n  - ${left.join('\n  - ')}` : ''
+  const { AFTER_A_RUN, ROOT } = await import('./run')
+  const said = Object.entries({ asked: await import('./asked'), ...AFTER_A_RUN }).map(
+    async ([name, { guide, problems }]) => {
+      const left = await problems(ROOT)
+      return left.length ? `${name}: ${left.length} to fix, ${guide} says why\n  - ${left.join('\n  - ')}` : ''
+    },
+  )
+  return (await Promise.all(said)).filter(Boolean).join('\n\n')
 }

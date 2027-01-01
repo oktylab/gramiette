@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji shopping-cart">
+<style>
+.shopping-cart { --loop: 3.5s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.shopping-cart-wheel { fill: var(--emoji-grey-37) }
+.shopping-cart-wheel-2 { translate: 684.7px 950.2px; animation: shopping-cart-wheel-rotate var(--time) cubic-bezier(.33,0,.83,.83) }
+.shopping-cart-shopping-cart { animation: shopping-cart-shopping-cart-translate var(--time) cubic-bezier(1,0,.83,.83) }
+.shopping-cart-wheel-3 { translate: 198.7px 949.7px; animation: shopping-cart-wheel-rotate-2 var(--time) cubic-bezier(.33,0,.83,.83) }
+.shopping-cart-shopping-cart-2 { fill: var(--emoji-blue-27) }
+.shopping-cart-shopping-cart-3 { fill: var(--emoji-blue-89) }
+.shopping-cart-shopping-cart-4 { fill: var(--emoji-blue-29) }
+.shopping-cart-move-shopping-cart { fill: var(--emoji-red-29) }
+.shopping-cart-move-shopping-cart-2 { fill: none; stroke: var(--emoji-blue-27); stroke-width: 39.3; stroke-linecap: round }
+.shopping-cart-move-shopping-cart-3 { fill: none; stroke: var(--emoji-blue-27); stroke-width: 39.3 }
+.shopping-cart-move-shopping-cart-4 { fill: none; stroke: var(--emoji-blue-27); stroke-width: 23.6 }
+.shopping-cart-move-shopping-cart-5 { animation: shopping-cart-move-shopping-cart-translate var(--time) linear }
+.shopping-cart-shine { fill: var(--emoji-grey-70) }
+.shopping-cart-shine-2 { animation: shopping-cart-shine-translate var(--time) linear }
+.shopping-cart-shine-3 { animation: shopping-cart-shine-translate-2 var(--time) linear }
+@keyframes shopping-cart-wheel-rotate {
+0%{rotate:0deg}
+11.44%{rotate:751.3deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+38.13%{rotate:2504.35deg;animation-timing-function:cubic-bezier(.17,.17,.18,1)}
+76.27%{rotate:5848deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+92.47%,100%{rotate:5760deg}
+}
+@keyframes shopping-cart-shopping-cart-translate {
+0%,91.52%,100%{translate:496px 474.7px}
+36.23%,25.74%{translate:-664px 474.7px;animation-timing-function:steps(1, end)}
+38.13%,37.18%{translate:1536px 474.7px;animation-timing-function:cubic-bezier(.17,.17,0,1)}
+76.27%{translate:484px 474.7px;animation-timing-function:cubic-bezier(.17,0,.39,1)}
+}
+@keyframes shopping-cart-wheel-rotate-2 {
+0%{rotate:0deg}
+11.44%{rotate:751.3deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+38.13%{rotate:2504.35deg;animation-timing-function:cubic-bezier(.17,.17,.18,1)}
+76.27%{rotate:5848deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+91.52%,100%{rotate:5760deg}
+}
+@keyframes shopping-cart-move-shopping-cart-translate {
+0%,26.69%,26.19%,91.52%,100%{translate:538.4px 493.7px}
+0.48%{translate:538.4px 493.8px}
+0.95%,11.9%{translate:538.4px 494.4px}
+2.38%{translate:538.4px 497.1px}
+3.17%{translate:538.4px 496.6px}
+3.81%,20.48%{translate:538.4px 496.3px}
+5.71%,30.95%{translate:538.4px 493.1px}
+6.35%{translate:538.4px 493.5px}
+7.14%,22.86%{translate:538.4px 494px}
+9.05%{translate:538.4px 491.7px}
+9.52%{translate:538.4px 491.4px}
+10.48%{translate:538.4px 491px}
+12.7%{translate:538.4px 495.4px}
+13.81%{translate:538.4px 495.6px}
+15.24%,16.67%{translate:538.4px 493.2px}
+15.87%{translate:538.4px 492.8px}
+18.57%{translate:538.4px 495.7px}
+19.05%{translate:538.4px 496px}
+22.22%{translate:538.4px 495.1px}
+24.29%{translate:538.4px 490.5px}
+25.4%{translate:538.4px 491.2px}
+25.71%{translate:538.4px 491.9px}
+38.13%{translate:538.4px 493.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.04%{translate:538.4px 496.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+41.94%,60.99%{translate:538.4px 493.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.85%{translate:538.4px 492px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+45.75%,55.28%,67.69%{translate:538.4px 494.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+47.66%{translate:538.4px 496.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+49.56%,62.9%,87.71%{translate:538.4px 494.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+51.47%,74.32%{translate:538.4px 493.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+53.37%{translate:538.4px 494.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.18%{translate:538.4px 491px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+59.08%,64.8%{translate:538.4px 495.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+70.51%{translate:538.4px 496.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+77.22%{translate:538.4px 490.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+80.04%{translate:538.4px 494.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+83.89%{translate:538.4px 492.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes shopping-cart-shine-translate {
+2.86%,76.27%,0%,91.52%,100%{translate:684.2px 973px}
+5.19%,12.99%,51.95%,67.53%,80.77%{translate:684.2px 972.7px}
+7.79%,11.43%,18.18%,34.76%,41.56%,64.93%,78.17%{translate:684.2px 973.4px}
+9.52%,31.17%,45.24%,28.57%{translate:684.2px 972.8px}
+10.39%,19.05%,33.77%{translate:684.2px 973.1px}
+15.59%{translate:684.2px 973.7px}
+16.67%{translate:684.2px 974.2px}
+20.78%{translate:684.2px 974px}
+21.9%{translate:684.2px 974.3px}
+23.38%,54.55%{translate:684.2px 973.9px}
+24.76%{translate:684.2px 974.1px}
+25.97%,72.86%,88.1%{translate:684.2px 973.8px}
+36.36%{translate:684.2px 972.9px}
+38.1%{translate:684.2px 972px}
+38.96%,46.75%,62.34%,74.36%{translate:684.2px 972.1px}
+44.16%,43.33%{translate:684.2px 972.4px}
+48.1%{translate:684.2px 971.9px}
+49.35%{translate:684.2px 972.3px}
+57.14%,72.45%,86.75%{translate:684.2px 973.6px}
+59.74%{translate:684.2px 973.3px}
+70.13%,83.37%{translate:684.2px 972.2px}
+}
+@keyframes shopping-cart-shine-translate-2 {
+2.86%,10.39%,13.81%,76.27%,0%,91.52%,100%{translate:197.7px 973px}
+3.33%,54.55%,76.67%{translate:197.7px 972.6px}
+4.29%,19.05%,64.29%,65.71%,72.45%,86.75%{translate:197.7px 973.6px}
+5.19%,65.24%,88.57%{translate:197.7px 974.1px}
+6.19%,15.59%,18.18%,23.38%{translate:197.7px 974.3px}
+7.79%,12.99%,26.67%{translate:197.7px 973.2px}
+11.9%,42.38%,60.48%{translate:197.7px 973.5px}
+16.67%{translate:197.7px 974.9px}
+20%,56.19%,68.57%{translate:197.7px 972.2px}
+20.78%,66.67%{translate:197.7px 972px}
+23.81%{translate:197.7px 974.5px}
+25.97%,49.35%,25.24%{translate:197.7px 972.9px}
+28.57%,43.33%,62.34%,67.53%,80.77%{translate:197.7px 971.8px}
+31.17%,57.14%{translate:197.7px 972.4px}
+33.77%,64.93%,78.57%,78.17%{translate:197.7px 974px}
+36.36%,44.16%,67.14%{translate:197.7px 971.6px}
+38.96%,74.76%{translate:197.7px 973.9px}
+41.56%{translate:197.7px 974.2px}
+43.81%{translate:197.7px 971.4px}
+44.76%,70.13%,83.37%{translate:197.7px 972.1px}
+46.19%{translate:197.7px 974.7px}
+46.75%{translate:197.7px 974.4px}
+51.95%,74.36%{translate:197.7px 973.8px}
+59.74%{translate:197.7px 973.7px}
+62.86%{translate:197.7px 971.7px}
+80%{translate:197.7px 971.9px}
+81.9%{translate:197.7px 972.3px}
+}
+</style>
+<g class="shopping-cart-shopping-cart"><g transform="translate(-538.4 -493.7)"><g class="shopping-cart-wheel-2"><g transform="translate(-59.6 -60.1)"><path class="shopping-cart-wheel" d="M61 0c33 0 60 27 60 61s-27 60-60 60-61-27-61-60 27-61 61-61Z"/></g></g></g></g><g class="shopping-cart-shopping-cart"><g transform="translate(-538.4 -493.7)"><g class="shopping-cart-wheel-3"><g transform="translate(-60.1 -59.6)"><path class="shopping-cart-wheel" d="M61 0c33 0 60 27 60 61s-27 60-60 60-61-27-61-60 27-61 61-61Z"/></g></g></g></g><g class="shopping-cart-shopping-cart"><g transform="translate(-538.4 -493.7)"><path class="shopping-cart-shopping-cart-2" d="M647 868l78 0-19 80c-2 13-10 22-20 22s-19-9-21-22l-18-80Z"/><path class="shopping-cart-shopping-cart-3" d="M698 951c-1 5-4 11-9 13-20 5-22-43-13-51 6-5 19-6 24 0 7 8 1 29-2 38Z"/><path class="shopping-cart-shopping-cart-4" d="M687 896c-13 0-22-7-27-12-1-2 0-4 2-4l25-1 24 1c2 0 3 2 2 4-4 5-13 12-26 12Z"/><path class="shopping-cart-shopping-cart-2" d="M160 868l78 0-18 80c-2 13-11 22-21 22s-18-9-20-22l-19-80Z"/><path class="shopping-cart-shopping-cart-3" d="M212 951c-2 5-4 11-10 13-19 5-22-43-12-51 6-5 18-6 23 0 7 8 1 29-1 38Z"/><path class="shopping-cart-shopping-cart-4" d="M200 896c-13 0-22-7-26-12-2-2-1-4 1-4l25-1 25 1c2 0 3 2 2 4-5 5-14 12-27 12Z"/></g></g><g class="shopping-cart-shopping-cart"><g transform="translate(-538.4 -493.7)"><g class="shopping-cart-move-shopping-cart-5"><g transform="translate(-538.4 -493.7)"><path class="shopping-cart-move-shopping-cart" d="M981 51c25 0 46 20 46 46s-21 45-46 45-45-20-45-45 20-46 45-46Z"/><path class="shopping-cart-move-shopping-cart-2" d="M683 646c0 0 76 102 76 143s-33 73-73 73l-513-1c-48 0-75 28-75 28"/><path class="shopping-cart-move-shopping-cart-2" d="M513 636c0 0 85 112 85 153s-37 73-78 73"/><path class="shopping-cart-shopping-cart-4" d="M705 713c-16-28-30-44-50-72 0 0 5 1 20 1s26-5 26-5c21 30 27 38 38 58 0 0 0 13-11 20s-23-2-23-2Z"/><path class="shopping-cart-shopping-cart-4" d="M543 714c-22-34-40-60-40-60l48 1c0 0 21 29 34 52 0 0 1 10-12 16s-30-9-30-9Z"/><path class="shopping-cart-move-shopping-cart-3" d="M683 648l-559-37c-2 0-3-2-3-4l0-312c0-3 2-5 5-6l709-45c7 0 12 7 9 13l-150 385c-2 4-6 6-11 6Z"/><path class="shopping-cart-move-shopping-cart-4" d="M232 283l-15 332"/><path class="shopping-cart-move-shopping-cart-4" d="M359 275l-46 347"/><path class="shopping-cart-move-shopping-cart-4" d="M486 266l-78 363"/><path class="shopping-cart-move-shopping-cart-4" d="M613 258l-109 378"/><path class="shopping-cart-move-shopping-cart-4" d="M740 249l-140 394"/><path class="shopping-cart-move-shopping-cart-4" d="M109 407l684-24"/><path class="shopping-cart-move-shopping-cart-4" d="M115 516l635 0"/><path class="shopping-cart-move-shopping-cart-2" d="M841 265l37-90c15-37 26-46 48-56l53-21"/></g></g></g></g><g class="shopping-cart-shopping-cart"><g transform="translate(-538.4 -493.7)"><g class="shopping-cart-shine-2"><g transform="translate(-51 -29.7)"><path class="shopping-cart-shine" d="M34 28c5 6 13 9 21 8s15-6 20-12c2-4 4-8 7-12s9-6 13-4c6 2 7 11 5 17-4 13-13 23-25 29-8 4-19 5-28 4-17-2-35-17-41-32-3-9-6-26 11-22 8 2 10 17 17 24Z"/></g></g></g></g><g class="shopping-cart-shopping-cart"><g transform="translate(-538.4 -493.7)"><g class="shopping-cart-shine-3"><g transform="translate(-51 -29.7)"><path class="shopping-cart-shine" d="M34 28c5 6 13 9 21 8s15-6 20-12c2-4 4-8 7-12s9-6 13-4c6 2 7 11 5 17-4 13-13 23-25 29-8 4-19 5-28 4-17-2-35-17-41-32-3-9-6-26 11-22 8 2 10 17 17 24Z"/></g></g></g></g>
+</svg>

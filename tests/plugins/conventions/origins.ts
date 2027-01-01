@@ -1,46 +1,47 @@
-import { list, read } from './tree'
-
-const HOLDERS = ['src/**/*.{ts,tsx}', 'tooling/**/*.{ts,mjs}', 'mobile/android/app/src/main/res/**/*.xml']
-const NOTE = /(?:\/\/|\*|<!--) ?Origin: ([^,\n]+), ([^\n]+)/g
-const ROW = /^\| (?:\[([^\]]+)\]\([^)]+\)|([^|[]+?)) \| ([\w.-]+) \|/gm
-
-interface Note {
-  file: string
-  project: string
-  rest: string
-}
+import { cellsOf, isDivider, isRow, ticked } from './docs/text'
+import { exists, list, read } from './tree'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A note in the code and a row under "Third-party software" in the notice belong together.
+export const guide = 'docs/guides/data.md'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const rules = [
+  'Named: NOTICE.md names a licence, a source and files that are there for all that comes from others',
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const PLACE = '## Third-party software'
+
+const HEAD = '| Project | Licence | What stands here | Files |'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  { 'NOTICE.md': `${PLACE}\n\n${HEAD}\n| --- | --- | --- | --- |\n| Inter | OFL | the font | \`inter.woff2\` |\n` },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function problems(root: string): string[] {
-  const licences = licencesIn(read(root, 'NOTICE.md'))
-  const notes = list(root, ...HOLDERS).flatMap((file) => notesIn(file, read(root, file)))
-  const noted = new Set(notes.map(({ project }) => project))
-  const missing = [...licences.keys()].filter((project) => !noted.has(project))
+  const notice = read(root, 'NOTICE.md')
+  const rows = notice.slice(notice.indexOf(PLACE)).split('\n').filter(isRow)
+  const [head = '', , ...projects] = rows
+  if (!notice.includes(PLACE) || head !== HEAD) return [`NOTICE.md: "${PLACE}" has a table that starts with ${HEAD}`]
+  return projects.filter((row) => !isDivider(row)).flatMap((row) => problemsOf(root, row))
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function problemsOf(root: string, row: string): string[] {
+  const [project = '', licence = '', what = '', files = ''] = cellsOf(row)
+  const named = ticked(files)
+  const gone = named.filter((file) => !(file.includes('*') ? list(root, file).length : exists(root, file)))
   return [
-    ...notes.flatMap(({ file, project, rest }) => {
-      const licence = licences.get(project)
-      if (!licence) return [`${file}: NOTICE.md does not name ${project}: add it under "Third-party software"`]
-      if (rest.startsWith(licence)) return []
-      return [`${file}: NOTICE.md says ${project} is under ${licence}, this note not`]
-    }),
-    ...missing.map((project) => `NOTICE.md: no file has a note "Origin: ${project}, ...": bring it back`),
+    ...(licence && what ? [] : [`NOTICE.md: ${project} needs its licence and what of it stands here`]),
+    ...(named.length ? [] : [`NOTICE.md: ${project} names no file: say where it stands, or remove the row`]),
+    ...gone.map((file) => `NOTICE.md: ${project} names \`${file}\`, which is gone: name where it stands now`),
   ]
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function licencesIn(notice: string): Map<string, string> {
-  const rows = notice.slice(notice.indexOf('## Third-party software')).matchAll(ROW)
-  const licences = new Map([...rows].map((row) => [row.at(1) ?? row.at(2) ?? '', row.at(3) ?? '']))
-  // the head of the table
-  licences.delete('Project')
-  return licences
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function notesIn(file: string, text: string): Note[] {
-  return [...text.matchAll(NOTE)].map(([, project = '', rest = '']) => ({ file, project, rest }))
 }

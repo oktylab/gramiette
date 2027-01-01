@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji kissing-heart">
+<style>
+.kissing-heart { --loop: 1.75s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.5; }
+.kissing-heart-shade { stop-color: var(--emoji-yellow-50) }
+.kissing-heart-shade-2 { stop-color: var(--emoji-yellow-51) }
+.kissing-heart-shade-3 { stop-color: var(--emoji-yellow-11) }
+.kissing-heart-shade-4 { stop-color: var(--emoji-yellow-16) }
+.kissing-heart-shade-5 { stop-color: var(--emoji-orange-73) }
+.kissing-heart-base { fill: url(#kissing-heart-light) }
+.kissing-heart-base-2 { scale: 8 8; animation: kissing-heart-base-translate var(--time) linear }
+.kissing-heart-base-shadow { fill: var(--emoji-orange-74) }
+.kissing-heart-base-matte { fill: #000000 }
+.kissing-heart-eye-r { fill: var(--emoji-brown-39); animation: kissing-heart-eye-r-shape var(--time) linear }
+.kissing-heart-eye-r-2 { fill: var(--emoji-yellow-52); animation: kissing-heart-eye-r-shape-2 var(--time) linear }
+.kissing-heart-eye-r-fade-2 { animation: kissing-heart-eye-r-fade var(--time) steps(1, end) }
+.kissing-heart-null-face { animation: kissing-heart-null-face-translate var(--time) linear }
+.kissing-heart-eye-l { fill: var(--emoji-brown-39) }
+.kissing-heart-eye-l-2 { fill: var(--emoji-yellow-52) }
+.kissing-heart-eye-blink-fade-2 { animation: kissing-heart-eye-blink-fade var(--time) linear }
+.kissing-heart-eyebrow-l { scale: 8 8; animation: kissing-heart-eyebrow-l-translate var(--time) cubic-bezier(.32,0,.83,.83) }
+.kissing-heart-eyebrow-r-fade-2 { animation: kissing-heart-eyebrow-r-fade var(--time) linear }
+.kissing-heart-eyebrow-r { scale: 8 8; animation: kissing-heart-eyebrow-r-translate var(--time) cubic-bezier(.33,0,0,1) }
+.kissing-heart-heart-balloon { fill: var(--emoji-red-46); animation: kissing-heart-heart-balloon-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-balloon-2 { fill: var(--emoji-red-28); animation: kissing-heart-heart-balloon-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-balloon-3 { fill: var(--emoji-red-62); animation: kissing-heart-heart-balloon-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-balloon-4 { rotate: -30deg; scale: 0.125 0.125; animation: kissing-heart-heart-balloon-translate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart { translate: 820.2px 713.4px; rotate: 30deg; scale: 8 8 }
+.kissing-heart-heart-balloon-shown-2 { animation: kissing-heart-heart-balloon-shown var(--time) steps(1, end) }
+.kissing-heart-heart-2 { fill: var(--emoji-red-46); animation: kissing-heart-heart-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-3 { fill: var(--emoji-red-28); animation: kissing-heart-heart-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-4 { fill: var(--emoji-red-62); animation: kissing-heart-heart-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-5 { fill: var(--emoji-red-28); animation: kissing-heart-heart-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-6 { scale: 8 8; animation: kissing-heart-heart-translate var(--time) linear, kissing-heart-heart-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-shown-2 { animation: kissing-heart-heart-shown var(--time) steps(1, end) }
+.kissing-heart-mouth { fill: var(--emoji-brown-39); animation: kissing-heart-mouth-shape var(--time) cubic-bezier(.15,.59,0,1) }
+.kissing-heart-mouth-fade-2 { animation: kissing-heart-mouth-fade var(--time) linear }
+.kissing-heart-mouth-2 { scale: 8 8; animation: kissing-heart-mouth-translate var(--time) cubic-bezier(.33,0,0,1) }
+.kissing-heart-mouth-kiss { fill: var(--emoji-brown-39); animation: kissing-heart-mouth-kiss-shape var(--time) cubic-bezier(.17,.17,.67,1) }
+.kissing-heart-mouth-kiss-fade-2 { animation: kissing-heart-mouth-kiss-fade var(--time) linear }
+.kissing-heart-emoji-blowing-kiss-shown-2 { animation: kissing-heart-emoji-blowing-kiss-shown var(--time) steps(1, end) }
+.kissing-heart-base-3 { fill: url(#kissing-heart-light-2) }
+.kissing-heart-base-4 { scale: 8 8; animation: kissing-heart-base-translate-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.kissing-heart-null-face-2 { animation: kissing-heart-null-face-translate-2 var(--time) linear }
+.kissing-heart-null-face-3 { animation: kissing-heart-null-face-translate-3 var(--time) linear }
+.kissing-heart-eye-blink-shown-2 { animation: kissing-heart-eye-blink-shown var(--time) steps(1, end) }
+.kissing-heart-eyebrow-l-2 { scale: 8 8; animation: kissing-heart-eyebrow-l-translate-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.kissing-heart-eyebrow-r-2 { scale: 8 8; animation: kissing-heart-eyebrow-r-translate-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.kissing-heart-heart-particle { fill: var(--emoji-red-46); animation: kissing-heart-heart-particle-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-particle-2 { fill: var(--emoji-red-28); animation: kissing-heart-heart-particle-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-particle-3 { fill: var(--emoji-red-62); animation: kissing-heart-heart-particle-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-particle-4 { fill: var(--emoji-red-28); animation: kissing-heart-heart-particle-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.kissing-heart-heart-particle-5 { animation: kissing-heart-heart-particle-translate var(--time) linear, kissing-heart-heart-particle-rotate var(--time) cubic-bezier(.17,.17,.67,1), kissing-heart-heart-particle-scale var(--time) linear }
+.kissing-heart-heart-particle-shown-2 { animation: kissing-heart-heart-particle-shown var(--time) steps(1, end) }
+.kissing-heart-heart-particle-6 { animation: kissing-heart-heart-particle-translate-2 var(--time) linear, kissing-heart-heart-particle-rotate-2 var(--time) cubic-bezier(.17,.17,.67,1), kissing-heart-heart-particle-scale var(--time) linear }
+.kissing-heart-heart-particle-7 { animation: kissing-heart-heart-particle-translate-3 var(--time) linear, kissing-heart-heart-particle-rotate-3 var(--time) cubic-bezier(.18,.14,.67,1), kissing-heart-heart-particle-scale var(--time) linear }
+.kissing-heart-mouth-3 { translate: 21.5px 79px; scale: 8 8 }
+.kissing-heart-emoji-blowing-kiss-shown-4 { animation: kissing-heart-emoji-blowing-kiss-shown-3 var(--time) steps(1, end) }
+@keyframes kissing-heart-base-translate {
+0%{translate:512px 500.5px}
+3.81%{translate:512px 502.5px}
+5.71%{translate:512px 504.3px}
+7.62%{translate:512px 506.7px}
+10.48%{translate:512px 511.4px}
+16.19%{translate:512px 522.7px}
+18.1%{translate:512px 525.7px}
+20%{translate:512px 528.1px}
+21.9%{translate:512px 529.8px}
+23.81%{translate:512px 530.9px}
+27.62%{translate:512px 531.6px;animation-timing-function:cubic-bezier(.71,0,.67,1)}
+60.95%{translate:512px 504px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+72.86%,100%{translate:512px 512px}
+}
+@keyframes kissing-heart-eye-r-shape {
+0%,51.43%,100%{d:path("M20-9l0 0c-4 0-8 3-8 9s4 9 8 9l0 0c4 0 8-3 8-9s-4-9-8-9Z")}
+13.33%{d:path("M20-9l0 0c-4 0-8 3-8 7s4 8 8 8l0 0c4 0 8-3 8-8s-4-7-8-7Z");animation-timing-function:steps(1, end)}
+}
+@keyframes kissing-heart-eye-r-shape-2 {
+0%{d:path("M20-6l0 0c-2 0-3 0-4 2s0 2 1 3l0 0c1 1 3 0 3-1s1-3 0-4Z")}
+13.33%{d:path("M20-6l0 0c-2-1-3 0-4 1s0 3 1 3l0 0c1 1 3 0 3-1s1-2 0-3Z");animation-timing-function:steps(1, end)}
+51.43%,100%{d:path("M20-5l0 0c-2-1-3-1-4 1s0 2 1 3l0 0c1 1 3 0 3-1s1-3 0-3Z")}
+}
+@keyframes kissing-heart-eye-r-fade {
+13.33%,0%,51.43%,100%{opacity:1}
+15.71%{opacity:0}
+}
+@keyframes kissing-heart-null-face-translate {
+0%{translate:512px 484.1px}
+0.95%{translate:512px 485.4px}
+2.86%{translate:512px 489px}
+3.81%{translate:512px 491.2px}
+5.71%{translate:512px 496.6px}
+7.62%{translate:512px 502.9px}
+12.38%{translate:512px 521.1px}
+13.33%{translate:512px 524px;animation-timing-function:cubic-bezier(.23,.13,.83,.83)}
+15.71%{translate:512px 582.5px;animation-timing-function:cubic-bezier(.17,.17,.21,.79)}
+22.86%{translate:512px 608.8px;animation-timing-function:cubic-bezier(.4,-.83,.7,.15)}
+39.52%{translate:512px 600.8px;animation-timing-function:cubic-bezier(.1,.02,.52,.62)}
+51.43%{translate:512px 533.5px;animation-timing-function:cubic-bezier(.33,.35,.67,.75)}
+60.95%{translate:512px 493.6px;animation-timing-function:cubic-bezier(.36,-.75,.71,1)}
+72.86%,100%{translate:512px 512px}
+}
+@keyframes kissing-heart-eye-blink-fade {
+15.24%,0%,51.43%,100%{opacity:0}
+15.71%{opacity:1;animation-timing-function:steps(1, end)}
+}
+@keyframes kissing-heart-eyebrow-l-translate {
+3.81%,0%{translate:-224.9px -264.3px}
+18.1%,51.43%,100%{translate:-224.9px -208.3px}
+}
+@keyframes kissing-heart-eyebrow-r-fade {
+15.24%,0%,51.43%,100%{opacity:1}
+15.71%{opacity:0;animation-timing-function:steps(1, end)}
+}
+@keyframes kissing-heart-eyebrow-r-translate {
+3.81%,0%{translate:218.9px -264.3px}
+18.1%{translate:218.9px -224.3px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+32.38%{translate:218.9px -200.3px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+51.43%{translate:218.9px -176.3px;animation-timing-function:cubic-bezier(.17,.17,0,1)}
+65.71%,100%{translate:218.9px -208.3px}
+}
+@keyframes kissing-heart-heart-balloon-shape {
+0%,32.38%{d:path("M202 165c-13-1-29 5-39 16-12 14-13 25-12 38 0 21 12 24 21 30 8 5 5 9 39 4 25-3 37-17 38-37 1-22-10-50-47-51Z");animation-timing-function:linear}
+34.29%{d:path("M222 143c-18-1-40 5-54 19-16 16-18 34-17 52 1 30 17 35 29 43 11 7 15 15 63 9 34-5 43-28 44-57 1-32-15-65-65-66Z")}
+36.67%{d:path("M232 135c-49 4-49 32-71 64-13 18-25 31-32 38-5 5-10 7-1 10 9 3 55 42 115 39 44-3 67-28 72-60 4-35-22-95-83-91Z")}
+39.05%,100%{d:path("M235 126c-62 19-56 40-71 79-8 22-27 39-33 48-4 6-8 9 2 10 10 1 87 67 165 46 56-16 66-52 62-95-6-47-48-111-125-88Z")}
+}
+@keyframes kissing-heart-heart-balloon-shape-2 {
+0%,32.38%{d:path("M244 193c0 0 3 21-3 33-5 12-16 19-29 22-24 6-47-3-47-3s11 18 51 12c19-2 27-16 31-29 6-17-3-35-3-35Z");animation-timing-function:linear}
+34.29%{d:path("M279 176c0 0 4 34-2 51-5 17-15 27-33 31-33 8-74-6-74-6s25 27 79 19c28-3 36-26 39-45 4-26-9-50-9-50Z")}
+36.67%{d:path("M309 188c0 0 1 39-8 58-9 18-32 28-55 31-42 6-120-31-120-31s55 50 125 47c35-2 57-27 64-48 8-28-6-57-6-57Z")}
+39.05%,100%{d:path("M340 167c0 0 14 49 8 76-6 26-20 43-49 54-53 20-169-34-169-34s91 77 181 52c44-12 53-47 54-76 2-39-25-72-25-72Z")}
+}
+@keyframes kissing-heart-heart-balloon-shape-3 {
+0%,32.38%{d:path("M182 177c-10 4-15 13-19 21s7 25 24 14 39-18 39-27c0-9-34-13-44-8Z");animation-timing-function:linear}
+34.29%{d:path("M209 156c-21 2-29 16-34 26s7 34 30 21 43-28 43-38c-1-11-25-10-39-9Z")}
+36.67%{d:path("M216 160c-12 6-17 26-21 37s4 27 28 14 32-27 32-38c0-10-26-20-39-13Z")}
+39.05%,100%{d:path("M230 136c-14 12-32 35-35 50s9 28 35 5 53-21 53-51c0-13-38-16-53-4Z")}
+}
+@keyframes kissing-heart-heart-balloon-translate {
+0%,32.38%{translate:84.3px 88.7px}
+34.29%{translate:85.8px 87.1px}
+36.67%{translate:87.7px 82.7px}
+39.05%,100%{translate:86.7px 82.1px}
+}
+@keyframes kissing-heart-heart-balloon-shown {
+0%,39.05%,100%{opacity:0}
+32.38%{opacity:1}
+}
+@keyframes kissing-heart-heart-shape {
+0%,39.05%{d:path("M106 80c-1-4-1-5-5-7-1-1-3-2-3-2-2-2-5-2-10-2-2 0-5 2-6 4-2 4-2 8 0 12 0 3 0 4 0 6 15 3 19 1 23-5 1-2 1-4 1-6Z")}
+47.62%{d:path("M115 75c-1-5-6-9-12-8-1 1-2 1-2 1 0-5-4-10-10-11-3 0-7 2-9 5-4 5-3 13-1 19 1 4 0 8-3 10 20 4 30 0 36-8 1-2 2-5 1-8Z")}
+64.76%{d:path("M114 76c0-4-3-6-7-8-1 0-3 0-4 0 1-7-1-12-8-14-4 0-8 1-11 5-5 7-5 17-4 24 0 5 0 9 2 12 7-4 22-2 30-10 2-3 3-6 2-9Z")}
+75.24%,100%{d:path("M110 77c-1-3-3-5-7-6-1 0-3 0-4 0 0-3 0-7-7-8-2-1-5 0-8 2-4 5-2 10-1 14 1 6 3 8 4 10 6-3 14 2 21-5 2-2 2-4 2-7Z")}
+}
+@keyframes kissing-heart-heart-shape-2 {
+0%,39.05%{d:path("M90 92c-1 0-5 1-8-1 0 0 1 0 7 0 3 0 5 0 7 0 3-1 5-2 7-5 1-1 1-3 2-5 0-3-2-7-2-7 0 0 2 1 3 3 1 3 1 7-1 10-3 5-8 5-15 5Z")}
+47.62%{d:path("M93 94c-1 0-11-1-15-3 0 0 6 0 15 0 2 0 5 0 8-1 4-1 8-3 10-6 2-2 3-5 3-8-1-3-2-6-5-8 2 1 4 2 5 3 3 4 3 10 0 14-4 6-11 9-21 9Z")}
+64.76%{d:path("M94 92c-4 0-9 2-12 3 0 0 2-4 10-5 4-1 6-1 9-1 4-1 7-3 9-5 2-2 4-4 4-7 0-3-3-6-3-6 0 0 2 1 3 2 2 4 2 8-1 12-3 4-8 7-19 7Z")}
+75.24%,100%{d:path("M95 90c-3-1-5-1-8-1 0 0 2-2 4-3 4-1 6-1 8-2 3-1 5-2 6-3 2-1 2-3 3-4 0-2-1-4-1-4 0 0 2 1 2 2 2 3 2 7 0 10-4 5-8 5-14 5Z")}
+}
+@keyframes kissing-heart-heart-shape-3 {
+0%,39.05%{d:path("M84 72c3-3 6-2 6 0 0 1-1 2-2 4-1 2-1 4-2 5-1 1-2 2-3 0-2-2-1-6 1-9Z")}
+47.62%{d:path("M85 61c4-3 8-1 8 1 0 2-2 3-3 5-2 2-2 6-3 8-1 1-2 2-4 1-3-4-2-12 2-15Z")}
+64.76%{d:path("M87 59c4-4 9-4 10-1 2 5-4 5-7 9-2 3-2 5-4 5-2 1-3-1-3-3 0-1-1-6 4-10Z")}
+75.24%,100%{d:path("M86 65c3-2 6-2 7 0 1 3-1 3-3 6-2 3-2 6-4 7-1 0-2-2-3-3 0-1 0-7 3-10Z")}
+}
+@keyframes kissing-heart-heart-shape-4 {
+0%,39.05%{d:path("M98 72c0 0 0 0 0 0 0 0-1-1-1-1-1 0-1-1-2-1-2-1-5-1-5-1 0 0 1 0 2 0 2 0 5 1 5 1 1 1 1 1 1 1 0 0 0 0 0 1Z")}
+47.62%{d:path("M98 73c0 0-1-1-1-1 0-1 1-2 1-3 0-1 1-2 0-4 0-1-1-4-2-6 2 1 4 3 4 5 1 1 1 3 1 4 0 2-1 4-1 4-1 1-1 1-2 1Z")}
+64.76%{d:path("M99 72c-1-1-1-2 0-2 0-1 1-1 2-2 0-1 1-2 1-4 0-1 0-4-1-6 2 2 2 4 3 5 0 2 0 3 0 5-1 2-1 3-3 4-1 1-2 1-2 0Z")}
+75.24%,100%{d:path("M98 75c0 0-1 0 0-1 0 0 0-1 0-2 0-1 0-3 0-3 0-2-2-4-2-5 2 1 3 3 4 4 0 1 1 2 1 3 0 1 0 2-1 3 0 1-1 2-2 1Z")}
+}
+@keyframes kissing-heart-heart-translate {
+0%,39.05%{translate:820.2px 713.4px}
+47.62%{translate:822.2px 707.4px}
+48.57%{translate:827.4px 693.8px}
+49.52%{translate:829.9px 679.3px}
+51.43%{translate:833px 650.1px}
+55.24%{translate:836.8px 591.4px}
+63.81%{translate:842.9px 459.3px}
+68.57%{translate:847px 385.9px}
+72.38%{translate:851.5px 327.2px}
+75.24%,100%{translate:856.2px 283.4px}
+}
+@keyframes kissing-heart-heart-rotate {
+0%,39.05%{rotate:30deg}
+47.62%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.57,.78)}
+56.19%{rotate:-38.63deg;animation-timing-function:cubic-bezier(.32,1.52,.7,1)}
+75.24%,100%{rotate:-48.15deg}
+}
+@keyframes kissing-heart-heart-shown {
+0%{opacity:0}
+39.05%,100%{opacity:1}
+}
+@keyframes kissing-heart-mouth-shape {
+13.33%,0%,58.57%,63.33%,100%{d:path("M-8-1c1 0 3 0 4 0 1 0 3 0 4-1 1 0 2 0 4 0l3-2 0 0c1-1 3 0 3 1s1 2 0 3c-1 1-3 2-4 3s-3 1-5 1-3 1-5 1-3-1-5-1-2-2-2-3 2-2 3-2l0 0Z")}
+27.62%{d:path("M-8-1c1 0 3 0 5 0 3 0 5-1 7-1 3-2 4-2 5-3l3-3 0 0c1-1 3-1 4 0s1 3 0 3c-1 2-2 3-4 5s-4 2-6 3-5 2-8 2-5-1-7-1-2-2-2-3 2-2 3-2l0 0Z");animation-timing-function:cubic-bezier(.35,0,.83,.83)}
+32.38%{d:path("M5-1c0-1 1-1 1-1 1-1 1-1 2-1 0 0 1 0 1 0l1 1 0 0c1 0 1 1 1 2s1 2 0 2c0 1-1 1-1 1s-1 1-2 1-1 0-2 0 0-1-1-1-1-1-1-2 1-2 1-2l0 0Z");animation-timing-function:steps(1, end)}
+53.81%{d:path("M-1-1c0-1 1-1 1-1 1-1 1-1 2-1 0 0 1 0 1 0l1 1 0 0c1 0 1 1 1 2s0 2 0 2c0 1-1 1-1 2s-2 0-2 0-1 0-2 0-1-1-1-1-1-1-1-2 0-2 1-2l0 0Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes kissing-heart-mouth-fade {
+31.43%,0%,56.19%,100%{opacity:1}
+32.38%{opacity:0;animation-timing-function:steps(1, end)}
+}
+@keyframes kissing-heart-mouth-translate {
+13.33%,0%,58.57%,100%{translate:21.5px 79px}
+27.62%,15.71%{translate:21.5px 59px;animation-timing-function:cubic-bezier(.35,0,.83,.83)}
+32.38%{translate:21.5px 102.5px;animation-timing-function:steps(1, end)}
+53.81%{translate:21.5px 122.5px;animation-timing-function:cubic-bezier(.17,.17,.29,1)}
+}
+@keyframes kissing-heart-mouth-kiss-shape {
+30%,0%{d:path("M5-8c0 0 2-1 2-3 0-3-1-5-2-6-2-2-4-2-4-2-2 0-3 1-4 3 0 2 2 3 2 3 1 1 1 1 1 2s-2 1-2 3c0 2 2 2 2 3 1 1 1 1 0 1 0 0-2 1-2 2s-1 5 4 4c4 0 5-3 5-6 0-2-2-4-2-4Z")}
+32.38%{d:path("M13-3c2-2 3-4 3-6 1-4 0-5-1-7-3-3-14-4-14-4-2 0-5 1-5 3 0 1 1 3 3 3 3 1 11 2 11 5s-5 2-5 5c-1 4 5 3 5 5 0 2-5 1-8 1-1 0-5 0-6 2s0 4 5 5c7 1 16-1 16-5 0-3-1-6-4-7Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+58.57%,53.81%{d:path("M5-4c2-1 3-4 3-6 0-3 0-5-2-6-2-4-10-3-10-3-2 0-5 1-4 3 0 2 1 3 3 3 3 1 7 0 7 3s-5 2-5 6c-1 4 5 3 5 6 0 2-2 2-4 2-2 1-5 1-5 3s0 5 5 4c8-1 10-5 10-8 1-2-1-5-3-7Z")}
+63.33%,100%{d:path("M7-10c0 0 1-1 1-3 0-3-1-4-4-6-4-1-8-1-8-1-2 1-5 2-4 4 0 1 1 2 3 3 4 0 6 1 6 1s-1 0-1 3c-1 2 1 3 1 3 0 0-1 0-4 0-1 0-4 0-4 2s0 4 5 5c7 0 10-4 10-7 0-2-1-4-1-4Z")}
+}
+@keyframes kissing-heart-mouth-kiss-fade {
+31.43%,0%,56.19%,100%{opacity:0}
+32.38%{opacity:1;animation-timing-function:steps(1, end)}
+}
+@keyframes kissing-heart-emoji-blowing-kiss-shown {
+0%{opacity:1}
+75.24%,100%{opacity:0}
+}
+@keyframes kissing-heart-base-translate-2 {
+84.76%,0%,75.24%{translate:512px 512px}
+96.67%{translate:512px 500px;animation-timing-function:linear}
+100%{translate:512px 500.5px}
+}
+@keyframes kissing-heart-null-face-translate-2 {
+84.76%,0%,75.24%{translate:512px 512px;animation-timing-function:cubic-bezier(.33,0,.29,1)}
+96.67%{translate:512px 482px}
+98.1%{translate:512px 482.4px}
+100%{translate:512px 484.1px}
+}
+@keyframes kissing-heart-null-face-translate-3 {
+0%,94.29%{translate:512px 482.9px}
+96.67%{translate:512px 482px}
+98.1%{translate:512px 482.4px}
+100%{translate:512px 484.1px}
+}
+@keyframes kissing-heart-eye-blink-shown {
+0%,75.24%{opacity:0}
+94.29%,100%{opacity:1}
+}
+@keyframes kissing-heart-eyebrow-l-translate-2 {
+84.76%,0%,75.24%{translate:-224.9px -208.3px}
+96.67%,100%{translate:-224.9px -264.3px}
+}
+@keyframes kissing-heart-eyebrow-r-translate-2 {
+84.76%,0%,75.24%{translate:218.9px -208.3px}
+96.67%,100%{translate:218.9px -264.3px}
+}
+@keyframes kissing-heart-heart-particle-shape {
+0%,75.24%{d:path("M110 77c-1-3-3-5-7-6-2 0-4 0-5 1 1-3 1-8-6-9-2-1-5 0-8 2-4 5-2 10-1 14 1 5 3 8 4 10 8-5 14 2 21-5 1-2 2-4 2-7Z")}
+99.05%,100%{d:path("M103 76c0-1-1-2-2-2 0-1-1-1-1-1 0-1 0-3-3-3-1-1-2-1-3 0-2 2-3 5-3 7 1 2 1 2 2 3 3 1 6 1 8-1 1 0 2-1 2-3Z")}
+}
+@keyframes kissing-heart-heart-particle-shape-2 {
+0%,75.24%{d:path("M95 89c-5 0-6 0-8 0 0 0 1-2 3-3s4-1 8-1 6-3 7-4 2-3 3-4-1-4-1-4 2 1 2 2c3 4 2 8-1 11-4 4-10 3-13 3Z")}
+99.05%,100%{d:path("M97 82c-2-1-3-1-4-2 0 0 1 0 3-1s2 0 3 0 1 0 2-1 1-1 1-2 0-1 0-1 1 0 1 1c1 1 0 3-1 4-1 1-2 2-5 2Z")}
+}
+@keyframes kissing-heart-heart-particle-shape-3 {
+0%,75.24%{d:path("M86 65c3-2 6-2 7 0 1 3-1 3-3 6s-2 6-4 7c-1 0-2-2-2-3 0-1-1-7 2-10Z")}
+99.05%,100%{d:path("M94 71c2-1 4-1 4 0 0 2-1 2-2 3s-2 3-3 3c0 0-1-1-1-2 0-1 1-3 2-4Z")}
+}
+@keyframes kissing-heart-heart-particle-shape-4 {
+0%,75.24%{d:path("M97 76c-1 0-1 0-1-1l1-2 1-4c-1-1-1-4-3-5 2 1 4 4 4 5l1 3-1 3c-1 1-1 2-2 1Z")}
+99.05%,100%{d:path("M100 74c0 0-1 0 0 0l0-1 0-1c-1-1-1-1-1-2 0 1 1 1 1 2l0 1 0 1c0 0 0 0 0 0Z")}
+}
+@keyframes kissing-heart-heart-particle-translate {
+0%,75.24%{translate:32.2px -76.6px}
+76.19%{translate:29.6px -84.2px}
+77.14%{translate:27.9px -92px}
+78.1%{translate:26.8px -99.9px}
+79.05%{translate:26.5px -107.9px}
+80%{translate:26.7px -115.9px}
+80.95%{translate:27.5px -123.8px}
+82.38%{translate:29.8px -135.6px}
+84.76%{translate:32.2px -147.4px}
+86.67%{translate:33.4px -157px}
+88.57%{translate:33.9px -166.7px}
+90.48%{translate:33.7px -176.3px}
+92.38%{translate:32.8px -185.9px}
+94.29%{translate:31.1px -195.5px}
+96.19%{translate:28.7px -204.8px}
+99.05%,100%{translate:24.2px -218.6px}
+}
+@keyframes kissing-heart-heart-particle-rotate {
+0%,75.24%{rotate:-35.44deg}
+84.76%{rotate:-29.65deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+99.05%,100%{rotate:-48.06deg}
+}
+@keyframes kissing-heart-heart-particle-scale {
+0%,75.24%{scale:5 5}
+76.19%{scale:4.989 4.989}
+77.14%{scale:4.957 4.957}
+78.1%{scale:4.909 4.909}
+79.05%{scale:4.846 4.846}
+80%{scale:4.769 4.769}
+80.95%{scale:4.682 4.682}
+81.9%{scale:4.585 4.585}
+82.86%{scale:4.478 4.478}
+83.81%{scale:4.364 4.364}
+84.76%{scale:4.242 4.242}
+85.71%{scale:4.114 4.114}
+86.67%{scale:3.98 3.98}
+87.62%{scale:3.84 3.84}
+88.57%{scale:3.696 3.696}
+89.52%{scale:3.548 3.548}
+90.48%{scale:3.396 3.396}
+91.43%{scale:3.24 3.24}
+93.33%{scale:2.922 2.922}
+96.19%{scale:2.44 2.44}
+97.14%{scale:2.283 2.283}
+98.1%{scale:2.134 2.134}
+99.05%,100%{scale:2 2}
+}
+@keyframes kissing-heart-heart-particle-shown {
+0%,75.24%{opacity:1}
+99.05%,100%{opacity:0}
+}
+@keyframes kissing-heart-heart-particle-translate-2 {
+0%,75.24%{translate:-54.4px 2.4px}
+77.14%{translate:-70.9px -5.3px}
+79.05%{translate:-86.5px -14.6px}
+80%{translate:-93.8px -20.1px}
+80.95%{translate:-100.4px -26.3px}
+81.9%{translate:-106.1px -33.3px}
+82.38%{translate:-108.3px -37.3px}
+83.81%{translate:-111.3px -45.5px}
+84.76%{translate:-112.7px -51.2px}
+86.67%{translate:-114.8px -62.7px}
+88.57%{translate:-116.3px -74.3px}
+93.33%{translate:-118.7px -103.5px}
+99.05%,100%{translate:-119.8px -138.6px}
+}
+@keyframes kissing-heart-heart-particle-rotate-2 {
+0%,75.24%{rotate:-67.35deg}
+99.05%,100%{rotate:-25.35deg}
+}
+@keyframes kissing-heart-heart-particle-translate-3 {
+0%,75.24%{translate:69.6px 38.4px}
+77.14%{translate:82.3px 28.9px}
+79.05%{translate:93.7px 18px}
+80%{translate:98.7px 11.8px}
+80.95%{translate:103.1px 5.2px}
+81.9%{translate:106.6px -1.9px}
+82.38%{translate:108px -5.6px}
+83.81%{translate:109.6px -15.2px}
+84.76%{translate:109.7px -21.7px}
+86.67%{translate:108.7px -34.7px}
+91.43%{translate:104.8px -66.9px}
+94.29%{translate:104.1px -86.4px}
+96.19%{translate:104.8px -99.4px}
+97.14%{translate:105.7px -105.8px}
+99.05%,100%{translate:108.2px -118.6px}
+}
+@keyframes kissing-heart-heart-particle-rotate-3 {
+0%,75.24%{rotate:-17.35deg}
+89.52%{rotate:-45.75deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+99.05%,100%{rotate:-30.67deg}
+}
+@keyframes kissing-heart-emoji-blowing-kiss-shown-3 {
+0%{opacity:0}
+75.24%,100%{opacity:1}
+}
+</style>
+<defs><radialGradient id="kissing-heart-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="kissing-heart-shade"/><stop offset="0.691" class="kissing-heart-shade-2"/><stop offset="0.902" class="kissing-heart-shade-3"/><stop offset="0.966" class="kissing-heart-shade-4"/><stop offset="1" class="kissing-heart-shade-5"/></radialGradient><mask id="kissing-heart-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="kissing-heart-base-2"><g transform="matrix(1 0 0 1 -2 -3)"><path class="kissing-heart-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></mask><radialGradient id="kissing-heart-light-2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="kissing-heart-shade"/><stop offset="0.691" class="kissing-heart-shade-2"/><stop offset="0.902" class="kissing-heart-shade-3"/><stop offset="0.966" class="kissing-heart-shade-4"/><stop offset="1" class="kissing-heart-shade-5"/></radialGradient><mask id="kissing-heart-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="kissing-heart-base-4"><g transform="matrix(1 0 0 1 -2 -3)"><path class="kissing-heart-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></mask></defs>
+<g class="kissing-heart-emoji-blowing-kiss-shown-2"><g class="kissing-heart-base-2"><path class="kissing-heart-base" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g><g mask="url(#kissing-heart-window)"><g class="kissing-heart-base-2"><path class="kissing-heart-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g class="kissing-heart-null-face"><g transform="matrix(8 0 0 8 1 -101.3)"><g class="kissing-heart-eye-r-fade-2"><path class="kissing-heart-eye-r" d="M20-9l0 0c-4 0-8 3-8 9s4 9 8 9l0 0c4 0 8-3 8-9s-4-9-8-9Z"/><path class="kissing-heart-eye-r-2" d="M20-6l0 0c-2 0-3 0-4 2s0 2 1 3l0 0c1 1 3 0 3-1s1-3 0-4Z"/></g></g></g><g class="kissing-heart-null-face"><g transform="matrix(8 0 0 8 1 -101.3)"><path class="kissing-heart-eye-l" d="M-20-9l0 0c-4 0-8 3-8 9s4 9 8 9l0 0c4 0 8-3 8-9s-4-9-8-9Z"/><path class="kissing-heart-eye-l-2" d="M-21-5l0 0c-1-1-3-1-3 1s-1 2 0 3l0 0c2 1 3 0 4-1s0-3-1-3Z"/></g></g><g class="kissing-heart-null-face"><g transform="matrix(8 0 0 8 172 -103.5)"><g class="kissing-heart-eye-blink-fade-2"><path class="kissing-heart-eye-l" d="M12 5c-2-3-7-5-11-6 3-1 6-3 9-4 3-2 1-6-3-5-7 1-15 5-20 11 0 1-1 2-1 3 1 2 3 3 5 2 2 0 6-1 8 0s7 1 9 3 6-1 4-4l0 0Z"/></g></g></g><g class="kissing-heart-null-face"><g class="kissing-heart-eyebrow-l"><g transform="translate(27.7 0.4)"><path class="kissing-heart-eye-l" d="M-20-4l0 0c2-1 2-4-1-4-1 0-3 1-5 2-5 2-9 6-11 11-1 2 2 3 3 1 4-5 8-8 14-10Z"/></g></g></g><g class="kissing-heart-null-face"><g class="kissing-heart-eyebrow-r"><g transform="translate(-27.7 0.4)"><g class="kissing-heart-eyebrow-r-fade-2"><path class="kissing-heart-eye-l" d="M34 6c1 2 4 1 3-1-2-5-6-9-11-11-2-1-3-2-5-2-3 0-3 3-1 4l0 0c6 2 10 5 14 10Z"/></g></g></g></g><g class="kissing-heart-heart-balloon-shown-2"><g class="kissing-heart-heart"><g transform="translate(-97 -75.7)"><g class="kissing-heart-heart-balloon-4"><g transform="translate(-219.9 -208.7)"><path class="kissing-heart-heart-balloon" d="M202 165c-13-1-29 5-39 16-12 14-13 25-12 38 0 21 12 24 21 30 8 5 5 9 39 4 25-3 37-17 38-37 1-22-10-50-47-51Z"/><path class="kissing-heart-heart-balloon-2" d="M244 193c0 0 3 21-3 33-5 12-16 19-29 22-24 6-47-3-47-3s11 18 51 12c19-2 27-16 31-29 6-17-3-35-3-35Z"/><path class="kissing-heart-heart-balloon-3" d="M182 177c-10 4-15 13-19 21s7 25 24 14 39-18 39-27c0-9-34-13-44-8Z"/></g></g></g></g></g><g class="kissing-heart-heart-shown-2"><g class="kissing-heart-heart-6"><g transform="translate(-97 -75.7)"><path class="kissing-heart-heart-2" d="M106 80c-1-4-1-5-5-7-1-1-3-2-3-2-2-2-5-2-10-2-2 0-5 2-6 4-2 4-2 8 0 12 0 3 0 4 0 6 15 3 19 1 23-5 1-2 1-4 1-6Z"/><path class="kissing-heart-heart-3" d="M90 92c-1 0-5 1-8-1 0 0 1 0 7 0 3 0 5 0 7 0 3-1 5-2 7-5 1-1 1-3 2-5 0-3-2-7-2-7 0 0 2 1 3 3 1 3 1 7-1 10-3 5-8 5-15 5Z"/><path class="kissing-heart-heart-4" d="M84 72c3-3 6-2 6 0 0 1-1 2-2 4-1 2-1 4-2 5-1 1-2 2-3 0-2-2-1-6 1-9Z"/><path class="kissing-heart-heart-5" d="M98 72c0 0 0 0 0 0 0 0-1-1-1-1-1 0-1-1-2-1-2-1-5-1-5-1 0 0 1 0 2 0 2 0 5 1 5 1 1 1 1 1 1 1 0 0 0 0 0 1Z"/></g></g></g><g class="kissing-heart-null-face"><g class="kissing-heart-mouth-2"><g class="kissing-heart-mouth-fade-2"><path class="kissing-heart-mouth" d="M-8-1c1 0 3 0 4 0 1 0 3 0 4-1 1 0 2 0 4 0l3-2 0 0c1-1 3 0 3 1s1 2 0 3c-1 1-3 2-4 3s-3 1-5 1-3 1-5 1-3-1-5-1-2-2-2-3 2-2 3-2l0 0Z"/></g></g></g><g class="kissing-heart-null-face"><g transform="matrix(8 0 0 8 31 175)"><g class="kissing-heart-mouth-kiss-fade-2"><path class="kissing-heart-mouth-kiss" d="M5-8c0 0 2-1 2-3 0-3-1-5-2-6-2-2-4-2-4-2-2 0-3 1-4 3 0 2 2 3 2 3 1 1 1 1 1 2s-2 1-2 3c0 2 2 2 2 3 1 1 1 1 0 1 0 0-2 1-2 2s-1 5 4 4c4 0 5-3 5-6 0-2-2-4-2-4Z"/></g></g></g></g><g class="kissing-heart-emoji-blowing-kiss-shown-4"><g class="kissing-heart-base-4"><path class="kissing-heart-base-3" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g><g mask="url(#kissing-heart-window-2)"><g class="kissing-heart-base-4"><path class="kissing-heart-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g class="kissing-heart-null-face-2"><g transform="matrix(8 0 0 8 1 -101.3)"><path class="kissing-heart-eye-l" d="M20-9l0 0c-4 0-8 3-8 9s4 9 8 9l0 0c4 0 8-3 8-9s-4-9-8-9Z"/><path class="kissing-heart-eye-l-2" d="M20-5l0 0c-2-1-3-1-4 1s0 2 1 3l0 0c1 1 3 0 3-1s1-3 0-3Z"/></g></g><g class="kissing-heart-null-face-2"><g transform="matrix(8 0 0 8 1 -101.3)"><path class="kissing-heart-eye-l" d="M-20-9l0 0c-4 0-8 3-8 9s4 9 8 9l0 0c4 0 8-3 8-9s-4-9-8-9Z"/><path class="kissing-heart-eye-l-2" d="M-21-5l0 0c-1-1-3-1-3 1s-1 2 0 3l0 0c2 1 3 0 4-1s0-3-1-3Z"/></g></g><g class="kissing-heart-eye-blink-shown-2"><g class="kissing-heart-null-face-3"><g transform="matrix(8 0 0 8 172 -103.5)"></g></g></g><g class="kissing-heart-null-face-2"><g class="kissing-heart-eyebrow-l-2"><g transform="translate(27.7 0.4)"><path class="kissing-heart-eye-l" d="M-20-4l0 0c2-1 2-4-1-4-1 0-3 1-5 2-5 2-9 6-11 11-1 2 2 3 3 1 4-5 8-8 14-10Z"/></g></g></g><g class="kissing-heart-null-face-2"><g class="kissing-heart-eyebrow-r-2"><g transform="translate(-27.7 0.4)"><path class="kissing-heart-eye-l" d="M34 6c1 2 4 1 3-1-2-5-6-9-11-11-2-1-3-2-5-2-3 0-3 3-1 4l0 0c6 2 10 5 14 10Z"/></g></g></g><g class="kissing-heart-heart-particle-shown-2"><g transform="matrix(1.1 0 0 1.1 844 280)"><g class="kissing-heart-heart-particle-5"><g transform="translate(-97 -75.7)"><path class="kissing-heart-heart-particle" d="M110 77c-1-3-3-5-7-6-2 0-4 0-5 1 1-3 1-8-6-9-2-1-5 0-8 2-4 5-2 10-1 14 1 5 3 8 4 10 8-5 14 2 21-5 1-2 2-4 2-7Z"/><path class="kissing-heart-heart-particle-2" d="M95 89c-5 0-6 0-8 0 0 0 1-2 3-3s4-1 8-1 6-3 7-4 2-3 3-4-1-4-1-4 2 1 2 2c3 4 2 8-1 11-4 4-10 3-13 3Z"/><path class="kissing-heart-heart-particle-3" d="M86 65c3-2 6-2 7 0 1 3-1 3-3 6s-2 6-4 7c-1 0-2-2-2-3 0-1-1-7 2-10Z"/><path class="kissing-heart-heart-particle-4" d="M97 76c-1 0-1 0-1-1l1-2 1-4c-1-1-1-4-3-5 2 1 4 4 4 5l1 3-1 3c-1 1-1 2-2 1Z"/></g></g></g></g><g class="kissing-heart-heart-particle-shown-2"><g transform="matrix(1.1 0 0 1.1 844 280)"><g class="kissing-heart-heart-particle-6"><g transform="translate(-97 -75.7)"><path class="kissing-heart-heart-particle" d="M110 77c-1-3-3-5-7-6-2 0-4 0-5 1 1-3 1-8-6-9-2-1-5 0-8 2-4 5-2 10-1 14 1 5 3 8 4 10 8-5 14 2 21-5 1-2 2-4 2-7Z"/><path class="kissing-heart-heart-particle-2" d="M95 89c-5 0-6 0-8 0 0 0 1-2 3-3s4-1 8-1 6-3 7-4 2-3 3-4-1-4-1-4 2 1 2 2c3 4 2 8-1 11-4 4-10 3-13 3Z"/><path class="kissing-heart-heart-particle-3" d="M86 65c3-2 6-2 7 0 1 3-1 3-3 6s-2 6-4 7c-1 0-2-2-2-3 0-1-1-7 2-10Z"/><path class="kissing-heart-heart-particle-4" d="M97 76c-1 0-1 0-1-1l1-2 1-4c-1-1-1-4-3-5 2 1 4 4 4 5l1 3-1 3c-1 1-1 2-2 1Z"/></g></g></g></g><g class="kissing-heart-heart-particle-shown-2"><g transform="matrix(1.1 0 0 1.1 844 280)"><g class="kissing-heart-heart-particle-7"><g transform="translate(-97 -75.7)"><path class="kissing-heart-heart-particle" d="M110 77c-1-3-3-5-7-6-2 0-4 0-5 1 1-3 1-8-6-9-2-1-5 0-8 2-4 5-2 10-1 14 1 5 3 8 4 10 8-5 14 2 21-5 1-2 2-4 2-7Z"/><path class="kissing-heart-heart-particle-2" d="M95 89c-5 0-6 0-8 0 0 0 1-2 3-3s4-1 8-1 6-3 7-4 2-3 3-4-1-4-1-4 2 1 2 2c3 4 2 8-1 11-4 4-10 3-13 3Z"/><path class="kissing-heart-heart-particle-3" d="M86 65c3-2 6-2 7 0 1 3-1 3-3 6s-2 6-4 7c-1 0-2-2-2-3 0-1-1-7 2-10Z"/><path class="kissing-heart-heart-particle-4" d="M97 76c-1 0-1 0-1-1l1-2 1-4c-1-1-1-4-3-5 2 1 4 4 4 5l1 3-1 3c-1 1-1 2-2 1Z"/></g></g></g></g><g class="kissing-heart-null-face-2"><g class="kissing-heart-mouth-3"><path class="kissing-heart-eye-l" d="M-8-1l4 0 4-1 4 0 3-2 0 0c1-1 3 0 3 1s1 2 0 3c-1 1-3 2-4 3s-3 1-5 1l-5 1-5-1c-1-1-2-2-2-3s2-2 3-2l0 0Z"/></g></g><g class="kissing-heart-null-face-2"><g transform="matrix(8 0 0 8 31 175)"></g></g></g>
+</svg>

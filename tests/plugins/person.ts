@@ -1,24 +1,23 @@
-import { type Entry, EntryInput } from '@/contracts/diaryEntries'
-import type { NormalizedFood } from '@/domain/food'
-import type { Scope } from '@/core/Scope'
-import { openScope } from '@/entrypoints/api/database'
-import type { Profile } from '@/models/profiles'
-import { FoodService } from '@/services/foods/FoodService'
-import { EntryService } from '@/services/diary/EntryService'
-import { ProfileService } from '@/services/profile/ProfileService'
+import { type Entry, EntryInput } from '@/shared/schemas/diary/diaryEntries'
+import type { Scope } from '@/backend/core/Scope'
+import type { NormalizedFood } from '@/backend/schemas/foods/normalizedFood'
+import { openDatabase } from '@/backend/entrypoints/api/http/OpenDatabase'
+import type { Profile } from '@/backend/database/tables/profiles'
+import { EntryService } from '@/backend/services/diary/EntryService'
+import { FoodService } from '@/backend/services/foods/FoodService'
+import { ProfileService } from '@/backend/services/profile/ProfileService'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export async function owner(): Promise<{ scope: Scope; user: Profile }> {
-  const scope = await openScope()
+  const scope = await openDatabase.scope()
   return { scope, user: await scope.use(ProfileService).get() }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Into the catalogue; answers the id of each.
 export async function stored(...foods: NormalizedFood[]): Promise<string[]> {
-  const saved = await (await openScope()).use(FoodService).save(foods)
+  const saved = await (await openDatabase.scope()).use(FoodService).save(foods)
   return foods.map(({ sourceId }) => {
     const id = saved.find((row) => row.sourceId === sourceId)?.id
     if (!id) throw new Error(`${sourceId} was not stored`)

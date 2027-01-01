@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji head-nod">
+<style>
+.head-nod { --loop: 2s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.3; }
+.head-nod-line { fill: none; stroke: var(--emoji-grey-51); stroke-width: 40; stroke-linecap: round; animation: head-nod-line-shape var(--time) linear }
+.head-nod-line-shown-2 { animation: head-nod-line-shown var(--time) steps(1, end) }
+.head-nod-line-2 { fill: none; stroke: var(--emoji-grey-51); stroke-width: 40; stroke-linecap: round; animation: head-nod-line-shape-2 var(--time) linear }
+.head-nod-line-3 { fill: none; stroke: var(--emoji-grey-51); stroke-width: 40; stroke-linecap: round; animation: head-nod-line-shape-3 var(--time) linear }
+.head-nod-line-4 { fill: none; stroke: var(--emoji-grey-51); stroke-width: 40; stroke-linecap: round; animation: head-nod-line-shape-4 var(--time) linear }
+.head-nod-shade { stop-color: var(--emoji-yellow-50) }
+.head-nod-shade-2 { stop-color: var(--emoji-yellow-51) }
+.head-nod-shade-3 { stop-color: var(--emoji-yellow-11) }
+.head-nod-shade-4 { stop-color: var(--emoji-yellow-16) }
+.head-nod-shade-5 { stop-color: var(--emoji-orange-73) }
+.head-nod-base-normal { fill: url(#head-nod-light) }
+.head-nod-null-move { animation: head-nod-null-move-translate var(--time) linear }
+.head-nod-base-shadow { fill: var(--emoji-orange-74) }
+.head-nod-base-matte { fill: #000000 }
+.head-nod-mouth { fill: var(--emoji-brown-39) }
+.head-nod-mouth-2 { animation: head-nod-mouth-translate var(--time) linear }
+.head-nod-eyes { animation: head-nod-eyes-translate var(--time) linear, head-nod-eyes-scale var(--time) linear }
+@keyframes head-nod-line-shape {
+0%,87.5%{d:path("M54 62l34-42")}
+88.33%{d:path("M41 79l47-59")}
+89.17%{d:path("M26 97l62-77")}
+90%{d:path("M20 105l68-85")}
+91.67%{d:path("M20 105l64-80")}
+92.5%{d:path("M20 105l58-72")}
+94.17%{d:path("M20 105l40-50")}
+95%{d:path("M20 105l30-38")}
+96.67%{d:path("M20 105l13-17")}
+97.5%{d:path("M20 105l7-9")}
+98.33%{d:path("M20 105l3-4")}
+100%{d:path("M20 105l0 0")}
+}
+@keyframes head-nod-line-shown {
+0%{opacity:0}
+87.5%,100%{opacity:1}
+}
+@keyframes head-nod-line-shape-2 {
+0%,87.5%{d:path("M35 81l15-61")}
+88.33%{d:path("M29 104l21-84")}
+89.17%{d:path("M23 131l27-111")}
+90%{d:path("M20 142l30-122")}
+90.83%{d:path("M20 142l30-121")}
+91.67%{d:path("M20 142l29-115")}
+92.5%{d:path("M20 142l26-104")}
+94.17%{d:path("M20 142l18-72")}
+95%{d:path("M20 142l14-54")}
+96.67%{d:path("M20 142l6-24")}
+97.5%{d:path("M20 142l3-13")}
+98.33%{d:path("M20 142l1-5")}
+100%{d:path("M20 142l0 0")}
+}
+@keyframes head-nod-line-shape-3 {
+0%,87.5%{d:path("M35 81l-15-61")}
+88.33%{d:path("M41 104l-21-84")}
+89.17%{d:path("M48 131l-28-111")}
+90%{d:path("M50 142l-30-122")}
+90.83%{d:path("M50 142l-30-121")}
+91.67%{d:path("M50 142l-28-115")}
+92.5%{d:path("M50 142l-25-104")}
+94.17%{d:path("M50 142l-18-72")}
+95%{d:path("M50 142l-13-54")}
+96.67%{d:path("M50 142l-6-24")}
+97.5%{d:path("M50 142l-3-13")}
+98.33%{d:path("M50 142l-1-5")}
+100%{d:path("M50 142l0 0")}
+}
+@keyframes head-nod-line-shape-4 {
+0%,87.5%{d:path("M54 62l-34-42")}
+88.33%{d:path("M67 79l-47-59")}
+89.17%{d:path("M82 97l-62-77")}
+90%{d:path("M88 105l-68-85")}
+91.67%{d:path("M88 105l-64-80")}
+92.5%{d:path("M88 105l-58-72")}
+94.17%{d:path("M88 105l-40-50")}
+95%{d:path("M88 105l-30-38")}
+96.67%{d:path("M88 105l-13-17")}
+97.5%{d:path("M88 105l-7-9")}
+98.33%{d:path("M88 105l-3-4")}
+100%{d:path("M88 105l0 0")}
+}
+@keyframes head-nod-null-move-translate {
+0%{translate:512px 518.5px}
+0.83%{translate:512px 516.6px}
+1.67%{translate:512px 513.9px}
+2.5%{translate:512px 510.3px}
+3.33%{translate:512px 506.1px}
+6.67%{translate:512px 487.7px}
+8.33%{translate:512px 480.2px}
+9.17%{translate:512px 477.1px}
+10.83%{translate:512px 472.3px}
+12.5%{translate:512px 469px}
+14.17%{translate:512px 467px}
+16.67%{translate:512px 466px;animation-timing-function:cubic-bezier(.6,0,.4,1)}
+40%{translate:512px 518px;animation-timing-function:cubic-bezier(.6,0,.2,1)}
+66.67%{translate:512px 340px;animation-timing-function:cubic-bezier(.51,0,.83,.34)}
+82.5%{translate:512px 369.5px;animation-timing-function:cubic-bezier(.17,.07,.7,.92)}
+90%{translate:512px 512px;animation-timing-function:cubic-bezier(.15,1,.4,1)}
+100%{translate:512px 520px}
+}
+@keyframes head-nod-mouth-translate {
+40%,0%,90%,100%{translate:262.3px 219.8px}
+42.5%{translate:262.3px 219.6px}
+44.17%{translate:262.2px 219px}
+45.83%{translate:262.3px 217.8px}
+47.5%{translate:262.3px 215.6px}
+48.33%{translate:262.2px 213.7px}
+49.17%{translate:262.3px 210.9px}
+50.83%{translate:262.3px 203.9px}
+51.67%{translate:262.3px 201.3px}
+53.33%{translate:262.3px 197.9px}
+55%{translate:262.3px 195.8px}
+57.5%{translate:262.2px 193.9px}
+60%{translate:262.3px 192.8px}
+63.33%{translate:262.3px 192.1px}
+66.67%{translate:262.3px 191.8px}
+70.83%{translate:262.3px 192.3px}
+74.17%{translate:262.2px 193.4px}
+76.67%{translate:262.3px 195px}
+79.17%{translate:262.2px 197.5px}
+80.83%{translate:262.3px 200px}
+82.5%{translate:262.2px 203.6px}
+83.33%{translate:262.3px 206px}
+85.83%{translate:262.3px 214.9px}
+86.67%{translate:262.3px 217.1px}
+87.5%{translate:262.3px 218.5px}
+88.33%{translate:262.3px 219.3px}
+}
+@keyframes head-nod-eyes-translate {
+0%{translate:1.2px 195.7px}
+0.83%{translate:1.2px 191.1px}
+1.67%{translate:1.2px 184.4px}
+2.5%{translate:1.2px 175.9px}
+3.33%{translate:1.2px 165.8px}
+5.83%{translate:1.2px 132px}
+6.67%{translate:1.2px 121.4px}
+7.5%{translate:1.2px 111.9px}
+8.33%{translate:1.2px 103.4px}
+9.17%{translate:1.2px 96px}
+10%{translate:1.2px 89.7px}
+10.83%{translate:1.2px 84.3px}
+11.67%{translate:1.2px 80px}
+12.5%{translate:1.2px 76.4px}
+13.33%{translate:1.2px 73.7px}
+14.17%{translate:1.2px 71.6px}
+15%{translate:1.2px 70.3px}
+15.83%{translate:1.2px 69.5px}
+16.67%{translate:1.2px 69.2px;animation-timing-function:cubic-bezier(.6,0,.4,1)}
+40%{translate:1.2px 201.2px;animation-timing-function:cubic-bezier(.6,0,.2,1)}
+66.67%{translate:1.2px -170.8px;animation-timing-function:cubic-bezier(.8,0,.83,.88)}
+90%{translate:1.2px 177.2px;animation-timing-function:cubic-bezier(.17,.84,.4,1)}
+100%{translate:1.2px 199.2px}
+}
+@keyframes head-nod-eyes-scale {
+50.83%,0%,82.5%,100%{scale:1 1}
+53.33%{scale:0.998 1}
+55%{scale:0.994 1}
+55.83%{scale:0.991 1}
+56.67%{scale:0.984 1}
+58.33%{scale:0.968 1}
+59.17%,75.83%{scale:0.962 1}
+60.83%{scale:0.956 1}
+63.33%{scale:0.951 1}
+66.67%{scale:0.95 1}
+71.67%{scale:0.953 1}
+74.17%{scale:0.957 1}
+78.33%{scale:0.973 1}
+81.67%{scale:0.997 1}
+}
+</style>
+<defs><radialGradient id="head-nod-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="head-nod-shade"/><stop offset="0.691" class="head-nod-shade-2"/><stop offset="0.902" class="head-nod-shade-3"/><stop offset="0.966" class="head-nod-shade-4"/><stop offset="1" class="head-nod-shade-5"/></radialGradient><mask id="head-nod-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="head-nod-null-move"><g transform="matrix(7.18 0 0 7.18 -13.4 58.5)"><path class="head-nod-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></mask></defs>
+<g class="head-nod-line-shown-2"><g transform="matrix(1 0 0 1 759.2 106.4)"><path class="head-nod-line" d="M54 62l34-42"/></g></g><g class="head-nod-line-shown-2"><g transform="matrix(1 0 0 1 585.6 5.6)"><path class="head-nod-line-2" d="M35 81l15-61"/></g></g><g class="head-nod-line-shown-2"><g transform="matrix(1 0 0 1 368 5.6)"><path class="head-nod-line-3" d="M35 81l-15-61"/></g></g><g class="head-nod-line-shown-2"><g transform="matrix(1 0 0 1 156.8 106.4)"><path class="head-nod-line-4" d="M54 62l-34-42"/></g></g><g class="head-nod-null-move"><g transform="matrix(7.18 0 0 7.18 1 80)"><path class="head-nod-base-normal" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g mask="url(#head-nod-window)"><g class="head-nod-null-move"><g transform="matrix(7.18 0 0 7.18 1 80)"><path class="head-nod-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g><g class="head-nod-null-move"><g class="head-nod-eyes"><g transform="translate(-263.1 -45.5)"><g class="head-nod-mouth-2"><g transform="translate(-134.3 -36.6)"><path class="head-nod-mouth" d="M265 6c-3-6-10-6-20-3-30 10-74 13-110 13s-80-3-112-13c-10-3-16-3-20 3s-3 13 4 21c12 19 70 46 128 46s114-28 128-46c5-8 5-16 2-21Z"/></g></g></g></g></g><g class="head-nod-null-move"><g class="head-nod-eyes"><g transform="translate(-263.1 -45.5)"><path class="head-nod-mouth" d="M159 11l-2 2c-1 2-2 2-4 3l-5 4-7 5c-2 2-6 3-9 5s-6 3-9 4l-11 2c-4 1-7 1-11 1l-3 0-3 0-5-1-11-2c-3-2-6-3-9-5l-9-5c-4-3-8-5-12-9l-5-4-1-2c-9-8-24-9-33-2-7 6-10 16-6 24l1 2c1 2 2 4 3 6 7 12 18 24 30 32 5 4 12 7 18 10 7 3 15 6 22 7 4 1 8 2 13 2 2 0 4 1 5 1l6 0c8 0 16-1 24-3 7-1 14-4 21-7 7-2 12-6 19-10 9-7 17-14 23-23l3-5 3-4c1-2 3-4 3-6l1-2c4-10-1-22-12-26 0 0-1-1-2-1-10-2-20 0-26 7Z"/><path class="head-nod-mouth" d="M481 11l-2 2c0 2-2 2-4 3l-4 4-7 5c-2 2-5 3-9 5s-6 3-9 4l-11 2c-4 1-7 1-11 1l-3 0-3 0-5-1-10-2c-4-2-7-3-10-5l-9-5c-4-3-8-5-12-9l-5-4-1-2c-9-8-23-9-33-2-7 6-10 16-6 24l1 2c1 2 3 4 3 6 8 12 18 24 30 32 6 4 12 7 18 10 8 3 15 6 22 7 4 1 8 2 13 2 2 0 5 1 5 1l6 0c8 0 16-1 24-3 7-1 15-4 22-7 6-2 12-6 18-10 9-7 17-14 23-23l3-5 4-4c0-2 2-4 2-6l1-2c4-10-1-22-11-26-1 0-2-1-3-1-9-2-20 0-27 7Z"/></g></g></g>
+</svg>

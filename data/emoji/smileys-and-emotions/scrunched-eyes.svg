@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji scrunched-eyes">
+<style>
+.scrunched-eyes { --loop: 3.25s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.scrunched-eyes-shade { stop-color: var(--emoji-yellow-50) }
+.scrunched-eyes-shade-2 { stop-color: var(--emoji-yellow-51) }
+.scrunched-eyes-shade-3 { stop-color: var(--emoji-yellow-11) }
+.scrunched-eyes-shade-4 { stop-color: var(--emoji-yellow-16) }
+.scrunched-eyes-shade-5 { stop-color: var(--emoji-orange-73) }
+.scrunched-eyes-base { fill: url(#scrunched-eyes-light) }
+.scrunched-eyes-null-all { animation: scrunched-eyes-null-all-translate var(--time) cubic-bezier(.33,0,.67,1) }
+.scrunched-eyes-base-shadow { fill: var(--emoji-orange-74) }
+.scrunched-eyes-base-matte { fill: #000000 }
+.scrunched-eyes-mouth { fill: var(--emoji-brown-39); animation: scrunched-eyes-mouth-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.scrunched-eyes-mouth-2 { animation: scrunched-eyes-mouth-translate var(--time) cubic-bezier(1,0,.83,.83) }
+.scrunched-eyes-null-face { scale: 0.125 0.125; animation: scrunched-eyes-null-face-translate var(--time) cubic-bezier(.33,0,.67,1) }
+.scrunched-eyes-eyes { fill: var(--emoji-brown-39) }
+.scrunched-eyes-eyes-2 { animation: scrunched-eyes-eyes-translate var(--time) cubic-bezier(1,0,.83,.83) }
+.scrunched-eyes-eyes-top { fill: var(--emoji-brown-39); animation: scrunched-eyes-eyes-top-shape var(--time) linear }
+.scrunched-eyes-eyebrows { fill: var(--emoji-brown-39); animation: scrunched-eyes-eyebrows-shape var(--time) linear }
+.scrunched-eyes-eyebrows-2 { animation: scrunched-eyes-eyebrows-translate var(--time) cubic-bezier(.33,0,.83,.83) }
+@keyframes scrunched-eyes-null-all-translate {
+30.77%,0%,74.36%,100%{translate:512px 512px}
+41.03%{translate:512px 496px;animation-timing-function:cubic-bezier(.33,0,0,1)}
+52.56%{translate:512px 528px}
+60.26%{translate:512px 503.9px;animation-timing-function:cubic-bezier(.33,0,.48,1)}
+}
+@keyframes scrunched-eyes-mouth-shape {
+30.77%,0%,70.77%,100%{d:path("M0-60c86 0 142 63 158 92 5 12 5 21 0 25-5 3-9 5-16 0s-63-47-142-48-136 45-142 47-11 4-16 0c-5-4-5-13 0-24 16-29 72-92 158-92Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+41.03%{d:path("M0-63c96 0 151 37 172 72 8 13 9 20 5 26-5 5-10 7-19 3s-71-30-158-32-152 29-158 31-14 2-19-3c-4-7-3-12 5-25 21-35 76-72 172-72Z")}
+52.56%,43.59%{d:path("M0-61c105 0 173 52 188 72 6 9 10 18 5 24-6 5-10 7-20 3s-78-31-173-33-167 30-173 32-15 2-20-3c-5-7-3-15 5-23 17-21 83-72 188-72Z")}
+56.41%{d:path("M0-61c90 0 148 60 164 88 6 11 6 20 2 25-6 3-10 5-18 1s-66-44-148-45-143 41-148 44-13 3-18-1c-5-5-4-14 2-25 16-27 74-87 164-87Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes scrunched-eyes-mouth-translate {
+30.77%,0%,70.77%,100%{translate:-0.3px 215.5px}
+41.03%{translate:-0.3px 175.5px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+52.56%,43.59%{translate:-0.3px 225.8px;animation-timing-function:cubic-bezier(.31,.09,.83,.83)}
+56.41%{translate:-0.3px 217.3px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes scrunched-eyes-null-face-translate {
+30.77%,0%,74.36%,100%{translate:0.5px 1px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+35.9%{translate:0.5px 6px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+41.03%{translate:0.5px -4px;animation-timing-function:cubic-bezier(.33,0,0,1)}
+52.56%{translate:0.5px 2px}
+60.26%{translate:0.5px -0.5px}
+}
+@keyframes scrunched-eyes-eyes-translate {
+30.77%,0%,70.77%,100%{translate:-168px 1px}
+41.03%{translate:-168px -29px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+52.56%,43.59%{translate:-168px 22.4px;animation-timing-function:cubic-bezier(.31,.09,.83,.83)}
+56.41%{translate:-168px 4.8px;animation-timing-function:cubic-bezier(.17,.17,.53,1)}
+}
+@keyframes scrunched-eyes-eyes-top-shape {
+30.77%,0%,100%{d:path("M-55 6c-28-21-100-78-130-99-13-9-30-8-41 3-13 13-12 33 0 45l4 3 2 1 87 39c0 0 43 17 53 22 10 5 24 7 28 1 3-5 3-11-3-15ZM54 6c28-21 100-78 130-99 13-9 30-8 42 3 12 13 12 33-1 45l-3 3-3 1-87 39c0 0-43 17-53 22-9 5-23 7-28 1-3-5-3-11 3-15Z")}
+32.31%{d:path("M-56 5c-27-20-101-75-131-94-13-9-31-8-42 3-12 13-11 33 2 45l3 3 3 1 88 37c0 0 43 16 53 21 10 4 24 6 28-1 3-4 3-10-4-15ZM55 6c27-21 101-77 131-97 12-9 30-7 41 3 12 13 12 34-1 46l-4 2-2 2-88 37c0 0-43 17-53 21-10 5-24 7-28 1-3-5-3-11 4-15Z")}
+34.36%{d:path("M-56 5c-29-19-107-69-138-86-14-8-31-6-41 6-11 14-9 34 5 45l3 2 3 2 90 30c0 0 44 14 55 17 10 4 24 5 27-1 3-5 2-11-4-15ZM55 5c28-19 104-72 135-91 13-8 30-6 41 5 12 14 10 34-3 45l-3 3-3 1-89 34c0 0-44 15-54 19-10 4-24 5-28-1-3-5-2-11 4-15Z")}
+34.87%{d:path("M-56 5c-29-19-106-69-138-87-13-8-30-5-41 6-11 14-9 34 5 45l3 3 3 1 90 31c0 0 44 13 55 17 10 4 24 5 27-1 3-5 2-11-4-15ZM55 5c28-19 104-72 135-91 13-8 30-7 41 5 12 13 10 33-3 45l-4 3-2 1-89 34c0 0-44 15-54 19-10 4-24 5-28-1-3-5-2-11 4-15Z")}
+36.41%{d:path("M-55 6c-28-21-102-77-131-97-13-9-31-8-42 3-12 13-11 33 1 46l4 2 2 2 88 37c0 0 43 17 53 21 10 5 24 7 28 1 3-5 3-11-3-15ZM55 6c27-21 100-77 130-97 13-10 30-8 42 2 12 13 11 33-2 46l-3 2-2 2-88 38c0 0-43 17-53 21-9 5-23 7-28 1-3-5-3-11 4-15Z")}
+37.44%{d:path("M-55 6c-28-21-100-78-130-98-13-10-30-9-42 2-12 13-12 33 1 45l3 3 3 2 87 38c0 0 43 17 53 22 10 5 24 7 28 1 3-5 3-11-3-15ZM54 6c28-21 101-78 130-98 13-10 30-9 42 2 12 13 12 33-1 45l-3 3-3 2-87 38c0 0-43 17-53 22-9 5-23 7-28 1-3-5-3-11 3-15Z")}
+37.95%{d:path("M-55 6c-28-21-102-77-132-96-13-9-30-8-41 3-12 13-12 33 1 45l4 3 2 1 88 37c0 0 43 17 53 21 10 5 24 7 28 1 3-5 3-11-3-15ZM54 6c28-21 102-77 132-96 13-9 30-8 41 3 12 13 12 33-1 45l-3 3-3 1-87 37c0 0-44 17-54 21-9 5-23 7-28 1-3-5-3-11 3-15Z")}
+38.97%{d:path("M-55 6c-28-21-107-71-138-89-13-8-30-6-41 6-11 13-9 33 4 45l4 2 2 2 90 31c0 0 45 15 54 18 10 3 24 6 28 0 3-5 3-11-3-15ZM54 6c28-21 107-71 138-89 13-8 30-6 41 6 11 13 9 33-4 44l-4 3-2 1-89 32c0 0-44 14-55 18-10 4-23 6-28 0-3-5-3-11 3-15Z")}
+41.03%{d:path("M-55 6c-28-21-120-55-154-68-14-6-31-1-40 12-9 15-4 35 11 44l4 2 3 1 94 17c0 0 49 9 57 9 11 0 24 4 28-2 3-5 3-11-3-15ZM54 6c28-21 120-55 154-68 14-7 31-2 40 11 9 15 4 35-11 44l-4 2-3 1-93 18c0 0-45 7-58 9-10 1-23 4-28-2-3-5-3-11 3-15Z")}
+52.31%,43.59%{d:path("M-55 6c-28-21-125-47-159-57-15-5-31 1-39 15-8 16-1 35 15 43l4 2 2 0 95 10c0 0 46 4 57 5 12 2 24 3 28-3 3-5 3-11-3-15ZM54 6c28-21 125-45 160-56 15-5 31 2 39 15 8 16 1 35-15 43l-4 2-3 1-94 10c0 0-39 4-58 4-11 0-23 2-28-4-3-5-3-11 3-15Z")}
+52.82%{d:path("M-55 6c-28-21-124-48-158-59-14-5-31 1-39 14-8 16-1 35 14 43l4 2 3 1 94 11c0 0 46 4 57 6 12 2 24 3 28-3 3-5 3-11-3-15ZM54 6c28-21 124-47 158-58 15-5 31 1 39 15 8 15 2 34-14 43l-3 1-3 1-94 12c0 0-40 4-58 5-10 0-23 2-28-4-3-5-3-11 3-15Z")}
+56.41%{d:path("M-55 6c-28-21-106-71-137-89-13-9-30-6-41 5-11 13-9 33 4 45l4 2 2 2 89 32c0 0 44 14 54 18 10 4 24 6 28 0 3-5 3-11-3-15ZM54 6c28-21 106-71 137-89 13-8 30-6 41 5 11 13 9 34-4 45l-3 2-3 2-89 32c0 0-42 14-54 18-10 4-23 6-28 0-3-5-3-11 3-15Z")}
+60.51%{d:path("M-55 6c-28-21-102-76-132-96-12-9-30-8-41 3-12 13-11 33 1 45l4 3 2 1 88 37c0 0 43 17 53 21 10 5 24 7 28 1 3-5 3-11-3-15ZM54 6c28-21 102-76 132-96 13-9 30-8 41 3 12 13 12 33-1 45l-4 3-2 2-88 36c0 0-43 17-53 21-9 5-23 7-28 1-3-5-3-11 3-15Z")}
+68.72%{d:path("M-55 6c-28-21-100-78-130-99-13-9-30-8-42 3-12 13-11 33 1 45l4 3 2 1 87 39c0 0 43 17 53 22 10 5 24 7 28 1 3-5 3-11-3-15ZM54 6c28-21 101-78 130-99 13-9 30-8 42 3 12 13 12 33-1 45l-3 3-3 1-87 39c0 0-43 17-53 22-9 5-23 7-28 1-3-5-3-11 3-15Z")}
+}
+@keyframes scrunched-eyes-eyebrows-shape {
+31.79%,0%,100%{d:path("M-289 23c-18 3-19 28 1 29 42 1 83-15 114-44 12-10 22-22 30-36 4-6 3-16-4-20s-16-3-20 3l-1 1c-32 35-74 59-120 67ZM168-45c-5-6-14-8-21-3s-8 14-3 20c7 14 17 26 29 36 31 29 72 45 115 44 20-1 18-26 0-29-46-8-89-32-120-68l0 0Z")}
+32.82%,36.41%{d:path("M-289 23c-18 2-19 28 0 29 43 1 84-14 115-42 12-10 23-22 31-35 4-7 3-16-4-21s-15-3-20 4l-1 0c-32 35-75 57-121 65ZM166-42c-5-7-14-8-20-4s-8 14-3 21c8 13 18 25 30 35 32 28 73 43 115 42 20-1 18-27 0-29-47-7-90-30-122-65l0 0Z")}
+34.87%,34.36%{d:path("M-288 22c-18 1-21 27-2 30 42 4 84-7 118-33 13-9 24-20 33-33 5-6 5-15-1-20s-16-5-21 1l-1 1c-35 32-79 51-126 54ZM160-32c-5-6-15-7-21-1s-7 14-1 20c9 13 20 24 33 33 34 25 76 36 118 32 20-3 16-29-2-30-47-3-92-22-127-54l0 0Z")}
+37.44%{d:path("M-289 23c-18 3-18 29 1 29 42 1 83-15 114-44 12-10 22-22 30-36 4-6 3-15-4-20s-16-3-20 3l-1 1c-31 35-74 59-120 67ZM167-45c-4-6-13-8-20-3s-8 14-4 20c8 14 18 26 30 36 31 29 72 44 114 44 20 0 19-26 1-29-47-8-89-32-121-68l0 0Z")}
+38.97%{d:path("M-284 24c-17 5-15 31 4 29 42-4 81-22 107-45 16-11 25-22 34-35 5-6 5-15-2-20s-15-5-20 2l-1 0c-34 32-77 57-122 69ZM159-44c-5-6-14-7-21-2s-7 14-2 20c9 13 19 25 32 34 32 27 69 42 111 45 20 1 21-24 4-29-46-12-91-34-124-68l0 0Z")}
+41.03%{d:path("M-272 28c-16 8-8 33 10 27 41-13 75-36 92-46 23-14 32-23 43-34 6-5 7-14 2-20s-14-7-21-2l-1 0c-39 25-84 52-125 75ZM141-43c-6-6-15-6-21 0s-5 15 0 21c11 12 23 22 36 30 36 22 65 35 106 47 19 5 25-20 9-28-43-21-93-41-130-70l0 0Z")}
+52.31%,43.59%{d:path("M-261 9c-16 3-16 27 2 27 39 0 77-12 101-20 22-8 33-15 45-24 7-4 10-13 6-20s-13-9-20-5l-1 0c-43 18-90 33-133 42ZM124-32c-7-4-16-3-21 4s-3 15 4 20c12 10 25 18 40 23 38 16 71 23 112 23 19 0 18-24 1-28-44-8-95-19-136-42l0 0Z")}
+52.82%{d:path("M-262 10c-16 3-17 27 1 27 40 0 78-12 103-21 21-9 32-16 44-25 7-4 9-13 5-20s-13-9-20-5l-1 1c-42 18-89 34-132 43ZM125-32c-6-5-15-4-20 3s-3 15 4 20c11 10 24 18 39 24 38 17 71 24 112 24 19 0 18-25 1-28-45-8-95-20-136-43l0 0Z")}
+56.41%{d:path("M-277 20c-17 3-18 29 1 29 42 0 82-14 113-40 13-10 24-21 32-34 5-6 5-15-1-20s-16-4-21 2l-1 0c-33 32-77 55-123 63ZM152-44c-5-6-14-7-20-2s-8 14-3 21c9 12 19 24 32 33 31 27 72 42 114 42 19 0 18-26 1-29-46-8-90-32-124-65l0 0Z")}
+58.97%{d:path("M-283 21c-18 4-19 29 0 30 42 0 83-15 114-43 13-10 23-21 31-34 5-7 3-16-3-21s-15-3-20 3l-1 1c-33 33-76 56-121 64ZM160-44c-4-7-13-8-20-3s-8 14-3 20c8 14 18 25 31 35 31 28 72 43 114 43 19 0 18-26 1-29-47-8-90-32-123-66l0 0Z")}
+62.05%{d:path("M-287 22c-18 3-18 29 1 30 42 0 83-15 114-44 12-10 22-22 30-35 5-7 3-16-3-21s-16-3-21 4l-1 0c-31 35-74 58-120 66ZM165-44c-5-7-14-8-20-4s-8 14-4 21c8 13 18 25 30 35 31 28 72 44 114 44 20-1 19-26 1-30-46-7-89-31-121-66l0 0Z")}
+69.23%{d:path("M-289 23c-18 3-19 28 1 29 42 1 83-15 114-44 12-10 22-22 30-36 4-6 3-16-4-20s-16-3-20 3l-1 1c-32 35-74 59-120 67ZM168-45c-5-6-14-8-21-3s-8 14-3 20c7 14 17 26 29 36 31 29 72 45 115 44 20-1 18-26 0-29-47-8-89-32-120-68l0 0Z")}
+}
+@keyframes scrunched-eyes-eyebrows-translate {
+37.18%,0%,70.77%,100%{translate:-2.5px -190px}
+41.03%{translate:-2.5px -160px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+52.56%,43.59%{translate:-2.5px -73px;animation-timing-function:cubic-bezier(.31,.09,.83,.83)}
+56.41%{translate:-2.5px -169.4px;animation-timing-function:cubic-bezier(.17,.17,.53,1)}
+}
+</style>
+<defs><radialGradient id="scrunched-eyes-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="scrunched-eyes-shade"/><stop offset="0.691" class="scrunched-eyes-shade-2"/><stop offset="0.902" class="scrunched-eyes-shade-3"/><stop offset="0.966" class="scrunched-eyes-shade-4"/><stop offset="1" class="scrunched-eyes-shade-5"/></radialGradient><mask id="scrunched-eyes-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="scrunched-eyes-null-all"><g transform="matrix(8 0 0 8 0 0)"><g transform="matrix(1 0 0 1 -2 -3)"><path class="scrunched-eyes-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g></mask></defs>
+<g class="scrunched-eyes-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="scrunched-eyes-base" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g mask="url(#scrunched-eyes-window)"><g class="scrunched-eyes-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="scrunched-eyes-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g><g class="scrunched-eyes-null-all"><g transform="matrix(8 0 0 8 0 0)"><g class="scrunched-eyes-null-face"><g class="scrunched-eyes-mouth-2"><g transform="translate(0 0.4)"><path class="scrunched-eyes-mouth" d="M0-60c86 0 142 63 158 92 5 12 5 21 0 25-5 3-9 5-16 0s-63-47-142-48-136 45-142 47-11 4-16 0c-5-4-5-13 0-24 16-29 72-92 158-92Z"/></g></g></g></g></g><g class="scrunched-eyes-null-all"><g transform="matrix(8 0 0 8 0 0)"><g class="scrunched-eyes-null-face"><g class="scrunched-eyes-eyes-2"><g transform="translate(168 12)"><path class="scrunched-eyes-eyes" d="M-55 6l2 1 0 0c11 11 6 34-10 36-13 1-25 2-35 4-30 4-58 12-85 24-18 7-35 22-55 24-40 7-62-38-33-66 30-32 186-40 216-23ZM55 6l-2 1 0 0c-11 11-6 34 10 36 13 1 25 2 35 4 30 4 58 12 85 24 18 7 35 22 55 24 40 7 62-38 33-66-30-32-186-40-216-23Z"/></g></g></g></g></g><g class="scrunched-eyes-null-all"><g transform="matrix(8 0 0 8 0 0)"><g class="scrunched-eyes-null-face"><g class="scrunched-eyes-eyes-2"><g transform="translate(168 12)"><path class="scrunched-eyes-eyes-top" d="M-55 6c-28-21-100-78-130-99-13-9-30-8-41 3-13 13-12 33 0 45l4 3 2 1 87 39c0 0 43 17 53 22 10 5 24 7 28 1 3-5 3-11-3-15ZM54 6c28-21 100-78 130-99 13-9 30-8 42 3 12 13 12 33-1 45l-3 3-3 1-87 39c0 0-43 17-53 22-9 5-23 7-28 1-3-5-3-11 3-15Z"/></g></g></g></g></g><g class="scrunched-eyes-null-all"><g transform="matrix(8 0 0 8 0 0)"><g class="scrunched-eyes-null-face"><g class="scrunched-eyes-eyebrows-2"><g transform="translate(0.5 -3)"><path class="scrunched-eyes-eyebrows" d="M-289 23c-18 3-19 28 1 29 42 1 83-15 114-44 12-10 22-22 30-36 4-6 3-16-4-20s-16-3-20 3l-1 1c-32 35-74 59-120 67ZM168-45c-5-6-14-8-21-3s-8 14-3 20c7 14 17 26 29 36 31 29 72 45 115 44 20-1 18-26 0-29-46-8-89-32-120-68l0 0Z"/></g></g></g></g></g>
+</svg>

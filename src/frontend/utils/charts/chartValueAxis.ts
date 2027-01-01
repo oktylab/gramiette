@@ -1,0 +1,56 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface ChartValueAxis {
+  min: number
+  max: number
+  ticks: number[]
+  isBlank?: boolean
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface Options {
+  zero?: boolean | undefined
+  least?: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function niceTicks(min: number, max: number, count = 3): number[] {
+  if (!(max > min)) return [min]
+  const wanted = (max - min) / count
+  const power = 10 ** Math.floor(Math.log10(wanted))
+  const factor = [1, 2, 2.5, 5, 10].find((one) => wanted <= one * power * 1.0001) ?? 10
+  const step = factor * power
+  const first = Math.ceil(min / step - 1e-9)
+  const last = Math.floor(max / step + 1e-9)
+  return Array.from({ length: last - first + 1 }, (_, i) => Number(((first + i) * step).toPrecision(12)))
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function valueAxis(
+  values: (number | null | undefined)[],
+  { zero = false, least = 0 }: Options = {},
+): ChartValueAxis {
+  const known = values.filter((value): value is number => Number.isFinite(value))
+  if (!known.length) return { min: 0, max: 1, ticks: [0, 1 / 2, 1], isBlank: true }
+  const lowest = zero ? Math.min(0, ...known) : Math.min(...known)
+  const highest = Math.max(...known)
+  const needed = Math.max(least, highest === lowest ? Math.abs(highest) * 0.1 || 1 : 0)
+  const missing = Math.max(0, needed - (highest - lowest))
+  const low = zero ? lowest : lowest - missing / 2
+  const high = highest + (zero ? missing : missing / 2)
+  const air = (high - low) * 0.08
+  const min = zero ? low : low - air
+  const max = high + air
+  return { min, max, ticks: niceTicks(min, max) }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function isNear(goal: number, drawn: number[], least: number): boolean {
+  if (!drawn.length) return true
+  const [low, high] = [Math.min(...drawn), Math.max(...drawn)]
+  return Math.max(low - goal, goal - high) <= Math.max(high - low, least)
+}

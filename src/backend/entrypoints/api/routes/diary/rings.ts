@@ -1,0 +1,11 @@
+import { rings } from '@/shared/schemas/diary/rings'
+import { routes } from '@/backend/entrypoints/api/http/routeGroup'
+import { RingService } from '@/backend/services/diary/RingService'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export default routes(rings, {
+  list: async ({ scope, user, query: { from, to } }) => ({
+    items: await scope.use(RingService).list(user, from, to),
+  }),
+})

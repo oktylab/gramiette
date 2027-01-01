@@ -1,0 +1,527 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji ear-of-rice">
+<style>
+.ear-of-rice { --loop: 3s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.ear-of-rice-face { fill: var(--emoji-green-164) }
+.ear-of-rice-straw { fill: var(--emoji-yellow-11) }
+.ear-of-rice-hollow { fill: var(--emoji-brown-33) }
+.ear-of-rice-foot { opacity: 0; animation: ear-of-rice-foot-fade var(--time) steps(1, end) }
+.ear-of-rice-shape { fill: #ffffff }
+.ear-of-rice-part-1 { fill: var(--emoji-green-27) }
+.ear-of-rice-part-2 { fill: var(--emoji-green) }
+.ear-of-rice-joint { transform-origin: 108px 28.5px; animation: ear-of-rice-joint-turn var(--time) linear }
+.ear-of-rice-joint-2 { transform-origin: 97px 30px; animation: ear-of-rice-joint-turn-2 var(--time) linear }
+.ear-of-rice-joint-3 { transform-origin: 84px 34px; animation: ear-of-rice-joint-turn-3 var(--time) linear }
+.ear-of-rice-joint-4 { transform-origin: 70px 39.5px; animation: ear-of-rice-joint-turn-4 var(--time) linear }
+.ear-of-rice-joint-5 { transform-origin: 58.5px 46px; animation: ear-of-rice-joint-move var(--time) linear, ear-of-rice-joint-turn-5 var(--time) linear }
+.ear-of-rice-joint-6 { transform-origin: 103px 71px; animation: ear-of-rice-joint-turn-6 var(--time) linear }
+.ear-of-rice-joint-7 { transform-origin: 95px 66.5px; animation: ear-of-rice-joint-turn-7 var(--time) linear }
+.ear-of-rice-joint-8 { transform-origin: 85px 62.8px; animation: ear-of-rice-joint-turn-8 var(--time) linear }
+.ear-of-rice-joint-9 { transform-origin: 76px 61.8px; animation: ear-of-rice-joint-move var(--time) linear, ear-of-rice-joint-turn-9 var(--time) linear }
+.ear-of-rice-topple { transform-origin: 66px 106px; animation: ear-of-rice-topple-move var(--time) cubic-bezier(.2,0,0,1), ear-of-rice-topple-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.ear-of-rice-back { fill: var(--emoji-green-27); animation: ear-of-rice-back-shape var(--time) linear }
+.ear-of-rice-leaves { fill: var(--emoji-green); animation: ear-of-rice-leaves-shape var(--time) linear }
+.ear-of-rice-green { fill: var(--emoji-green-165); animation: ear-of-rice-green-shape var(--time) linear }
+.ear-of-rice-green-2 { opacity: 0; animation: ear-of-rice-green-fade var(--time) steps(1, end) }
+.ear-of-rice-gilt { fill: var(--emoji-yellow-11); animation: ear-of-rice-gilt-shape var(--time) linear }
+.ear-of-rice-gilt-2 { opacity: 0; animation: ear-of-rice-gilt-fade var(--time) steps(1, end) }
+.ear-of-rice-husk { fill: var(--emoji-green-165) }
+.ear-of-rice-husk-2 { opacity: 0; animation: ear-of-rice-husk-fade var(--time) steps(1, end) }
+.ear-of-rice-fill { transform-origin: 0px 0px; animation: ear-of-rice-fill-size var(--time) steps(1, end) }
+.ear-of-rice-swell { transform-origin: 0px 0px; animation: ear-of-rice-swell-size var(--time) steps(1, end) }
+.ear-of-rice-joint-10 { transform-origin: 108px 28.5px; animation: ear-of-rice-joint-turn-10 var(--time) linear }
+.ear-of-rice-fill-2 { transform-origin: 0px 0px; animation: ear-of-rice-fill-size-2 var(--time) steps(1, end) }
+.ear-of-rice-swell-2 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-2 var(--time) steps(1, end) }
+.ear-of-rice-fill-3 { transform-origin: 0px 0px; animation: ear-of-rice-fill-size-3 var(--time) steps(1, end) }
+.ear-of-rice-swell-3 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn-2 var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-3 var(--time) steps(1, end) }
+.ear-of-rice-joint-11 { transform-origin: 97px 30px; animation: ear-of-rice-joint-turn-11 var(--time) linear }
+.ear-of-rice-fill-4 { transform-origin: 0px 0px; animation: ear-of-rice-fill-size-4 var(--time) steps(1, end) }
+.ear-of-rice-swell-4 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-4 var(--time) steps(1, end) }
+.ear-of-rice-fill-5 { transform-origin: 0px 0px; animation: ear-of-rice-fill-size-5 var(--time) steps(1, end) }
+.ear-of-rice-swell-5 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn-2 var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-5 var(--time) steps(1, end) }
+.ear-of-rice-joint-12 { transform-origin: 84px 34px; animation: ear-of-rice-joint-turn-12 var(--time) linear }
+.ear-of-rice-fill-6 { transform-origin: 0px 0px; animation: ear-of-rice-fill-size-6 var(--time) steps(1, end) }
+.ear-of-rice-swell-6 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-6 var(--time) steps(1, end) }
+.ear-of-rice-fill-7 { transform-origin: 0px 0px; animation: ear-of-rice-fill-size-7 var(--time) steps(1, end) }
+.ear-of-rice-swell-7 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn-2 var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-7 var(--time) steps(1, end) }
+.ear-of-rice-joint-13 { transform-origin: 70px 39.5px; animation: ear-of-rice-joint-turn-13 var(--time) linear }
+.ear-of-rice-fill-8 { transform-origin: 0px 0px; animation: ear-of-rice-fill-size-8 var(--time) steps(1, end) }
+.ear-of-rice-swell-8 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-8 var(--time) steps(1, end) }
+.ear-of-rice-fill-9 { transform-origin: 0px 0px; animation: ear-of-rice-fill-size-9 var(--time) steps(1, end) }
+.ear-of-rice-swell-9 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn-2 var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-9 var(--time) steps(1, end) }
+.ear-of-rice-joint-14 { transform-origin: 58.5px 46px; animation: ear-of-rice-joint-move-2 var(--time) linear, ear-of-rice-joint-turn-14 var(--time) linear, ear-of-rice-joint-size var(--time) linear }
+.ear-of-rice-swell-10 { transform-origin: 0px 0px; animation: ear-of-rice-swell-size-3 var(--time) steps(1, end) }
+.ear-of-rice-joint-15 { transform-origin: 103px 71px; animation: ear-of-rice-joint-turn-15 var(--time) linear }
+.ear-of-rice-swell-11 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn-2 var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-4 var(--time) steps(1, end) }
+.ear-of-rice-swell-12 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-5 var(--time) steps(1, end) }
+.ear-of-rice-joint-16 { transform-origin: 95px 66.5px; animation: ear-of-rice-joint-turn-16 var(--time) linear }
+.ear-of-rice-joint-17 { transform-origin: 85px 62.8px; animation: ear-of-rice-joint-turn-17 var(--time) linear }
+.ear-of-rice-swell-13 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn-2 var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-8 var(--time) steps(1, end) }
+.ear-of-rice-swell-14 { transform-origin: 0px 0px; animation: ear-of-rice-swell-turn var(--time) cubic-bezier(.4,0,.5,1), ear-of-rice-swell-size-9 var(--time) steps(1, end) }
+.ear-of-rice-joint-18 { transform-origin: 76px 61.8px; animation: ear-of-rice-joint-move-3 var(--time) linear, ear-of-rice-joint-turn-18 var(--time) linear, ear-of-rice-joint-size-2 var(--time) linear }
+.ear-of-rice-new { opacity: 0; animation: ear-of-rice-new-fade var(--time) steps(1, end) }
+.ear-of-rice-steel { fill: var(--emoji-brown-12) }
+.ear-of-rice-steel-2 { fill: var(--emoji-brown-11) }
+.ear-of-rice-steel-3 { fill: var(--emoji-grey-151) }
+.ear-of-rice-steel-4 { fill: var(--emoji-grey-44) }
+.ear-of-rice-hook { animation: ear-of-rice-hook-move var(--time) linear }
+.ear-of-rice-sickle { animation: ear-of-rice-sickle-fade var(--time) steps(1, end) }
+.ear-of-rice-tug { transform-origin: 57px 120px; animation: ear-of-rice-tug-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.ear-of-rice-face-2 { opacity: 0; animation: ear-of-rice-face-fade var(--time) steps(1, end) }
+.ear-of-rice-old { animation: ear-of-rice-old-fade var(--time) steps(1, end) }
+.ear-of-rice-steel-5 { fill: var(--emoji-grey-152) }
+@keyframes ear-of-rice-foot-fade {
+0%,37.22%,100%{opacity:0}
+18.89%{opacity:1}
+}
+@keyframes ear-of-rice-joint-turn {
+15.56%,25.56%,0%,100%{rotate:0deg}
+18.89%,37.22%{rotate:-0.14deg}
+22.22%{rotate:0.1deg}
+31.11%{rotate:-0.21deg}
+}
+@keyframes ear-of-rice-joint-turn-2 {
+15.56%,25.56%,0%,100%{rotate:0deg}
+18.89%,37.22%{rotate:-0.83deg}
+22.22%{rotate:0.58deg}
+31.11%{rotate:-1.24deg}
+}
+@keyframes ear-of-rice-joint-turn-3 {
+15.56%,25.56%,0%,100%{rotate:0deg}
+18.89%,37.22%{rotate:-0.33deg}
+22.22%{rotate:0.23deg}
+31.11%{rotate:-0.5deg}
+}
+@keyframes ear-of-rice-joint-turn-4 {
+15.56%,25.56%,0%,100%{rotate:0deg}
+18.89%,37.22%{rotate:-0.7deg}
+22.22%{rotate:0.49deg}
+31.11%{rotate:-1.04deg}
+}
+@keyframes ear-of-rice-joint-move {
+0%,15.56%,18.89%,22.22%,25.56%,31.11%,37.22%,100%{translate:0px 0px}
+}
+@keyframes ear-of-rice-joint-turn-5 {
+15.56%,25.56%,0%,100%{rotate:0deg}
+18.89%,37.22%{rotate:-5.75deg}
+22.22%{rotate:4.03deg}
+31.11%{rotate:-8.52deg}
+}
+@keyframes ear-of-rice-joint-turn-6 {
+15.56%,0%,100%{rotate:0deg}
+18.89%{rotate:-2.48deg}
+22.22%{rotate:0.21deg}
+25.56%{rotate:0.89deg}
+31.11%{rotate:-5.01deg}
+37.22%{rotate:-2.79deg}
+}
+@keyframes ear-of-rice-joint-turn-7 {
+15.56%,0%,100%{rotate:0deg}
+18.89%{rotate:-0.98deg}
+22.22%{rotate:0.08deg}
+25.56%{rotate:0.35deg}
+31.11%{rotate:-1.98deg}
+37.22%{rotate:-1.11deg}
+}
+@keyframes ear-of-rice-joint-turn-8 {
+15.56%,0%,100%{rotate:0deg}
+18.89%{rotate:-1.42deg}
+22.22%{rotate:0.12deg}
+25.56%{rotate:0.51deg}
+31.11%{rotate:-2.86deg}
+37.22%{rotate:-1.6deg}
+}
+@keyframes ear-of-rice-joint-turn-9 {
+15.56%,0%,100%{rotate:0deg}
+18.89%{rotate:-7.14deg}
+22.22%{rotate:0.59deg}
+25.56%{rotate:2.55deg}
+31.11%{rotate:-14.4deg}
+37.22%{rotate:-8.03deg}
+}
+@keyframes ear-of-rice-topple-move {
+18.89%,0%,38.33%,100%{translate:0px 0px}
+22.22%{translate:2.4px 0.5px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+25.56%{translate:3px 0.7px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+37.22%{translate:32px 52px;animation-timing-function:steps(1, end)}
+}
+@keyframes ear-of-rice-topple-turn {
+20%,0%,38.33%,100%{rotate:0deg}
+25.56%{rotate:0.8deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+37.22%{rotate:104deg;animation-timing-function:steps(1, end)}
+}
+@keyframes ear-of-rice-back-shape {
+0%,62.22%,100%{d:path("M52 100.2l-10-19.6c0 0-1.8-11-.6-25.6 1-12.6 3.4-21.6 10-29.6 5.2-6.2 13.4-12.4 21.4-15.4 8.2-3 9-3 9-2 0 .8-12.6 6.6-21.6 19-8.8 12.2-8.2 24-8.8 31.6-.6 7.8.6 41.6.6 41.6Z")}
+34.44%{d:path("M50 200.2l-7.4-18.2c-1-8-.6-16 .4-26 1-11 2.6-24 5-34 1.6-6.4 4-13.4 5.6-15.4.8-1.2 2-1 2 .4.2 6-1 15-2 22-1.6 11-2 21-2.6 30-.6 13-.4 29-1 41.2Z")}
+38.33%{d:path("M51.6 146.4l-7.4-18.2c-1-8-.6-16 .4-26 1-11 2.6-24 5-34 1.6-6.6 4-13.6 5.6-15.6.8-1.2 2-.8 2 .6.2 6-1 15-2 22-1.6 11-2 21-2.6 30-.6 13-.4 29-1 41.2Z")}
+42.22%{d:path("M52.8 109.6l-7.6-18.2c-1-8-.4-16 .6-26 1-11 2.4-24 5-34 1.4-6.6 4-13.6 5.4-15.6.8-1.2 2.2-.8 2.2.6.2 6-1.2 15-2.2 22-1.4 11-2 21-2.4 30-.6 13-.6 29-1 41.2Z")}
+46.67%{d:path("M52.6 100.2l-8.4-18.6c-.6-5-1-14.2 0-25.8 1-11.8 2.8-23.2 7-32.4 2.8-6.4 7.6-13 11.6-15.4 3.6-2 4.8-1.8 4.8-.6.2 4-5.6 11.8-9.6 20.8-4.4 11.6-4.6 22.2-5 30.8-.6 10.8-.2 33.8-.4 41.2Z")}
+51.11%{d:path("M52 100.2l-10-19.6c0 0-1.6-11-.6-25.6 1-12.6 3.6-21.6 10-29.6 5.2-6.2 13.2-12.6 21.2-15.4 8-3 8.8-3 8.8-2 0 1-12.4 6.8-21.2 19-8.6 12.2-8.2 24-8.8 31.6-.6 7.8.6 41.4.6 41.6Z")}
+54.44%{d:path("M51.8 100.2l-10.2-19.6c.2.6-1.6-10.6-.6-25.6 1-12.8 3.6-21.6 10.6-29.4 5.4-6 14-12.2 22.6-15.4 8.6-3 9.4-3.2 9.4-2.2 0 .6-13.6 6-23 18.8-9.4 12.4-9 24.2-9.4 31.8-.6 7.4.6 42.6.6 41.6Z")}
+57.78%{d:path("M52 100.2l-9.8-19.6c-.2-.2-1.8-11.2-.6-25.6 1-12.6 3.4-21.6 9.8-29.8 5-6.2 13-12.4 20.8-15.4 7.8-2.8 8.6-3 8.6-2 0 1.2-12.2 7.2-20.6 19.2-8.6 12.2-8.2 24-8.8 31.8-.6 7.8.6 41 .6 41.4Z")}
+}
+@keyframes ear-of-rice-leaves-shape {
+0%,73.33%,62.22%,84.44%,100%{d:path("M19.4 48.2c5.4 9.6 10.4 27.4 16.4 41 5.4 12.6 11 22.2 16.2 27s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2 1.2-12.2 3.4-15.8 2-3.4 5.4-6.6 9.2-5.6 4.6 1.4 7.6 6 9 8 1.4 2.2 3.4 6.4 4.4 6.4 1 0-.6-10.8-5.2-17.2-4.6-6.2-11-7.6-17-5-13 5.8-13.4 23.2-13.4 23.2 0 0-8.4-7-14.2-25.4-1.4-4.4-5.8-20.4-10-26.8-6.8-10-14-12-18-13.4-4-1.4-9-2.8-9.2-2 0 .8 9.4 5.8 15.4 16.6Z")}
+34.44%{d:path("M49 134c1.6 12 2.6 23 5 35 2.6 12-7.2-57.6-2-52.8s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2-15 44.8-12.4 39.8 2.4-5.4 5-12.4 6.4-18 1-4 1.8-8.4 2.2-12 .4-2.4.4-5.4-.6-6.4-1.6-1-7 6.4-10.6 13.4-3 6-5.4 12-7 17-2 5.6 14-30 12.4-25.8-.8-6.2 10.2 54.8 8.6 46.8-1.4-9-4-20-6.4-29-2-7-4-13-6.6-18-1.4-3-3.4-6.4-4-5.4-.6 2.4 1 18.4 2 26.4Z")}
+37.78%{d:path("M41.6 83.6c1.6 12 2.6 23 5 35 2.6 12 .2-7.2 5.4-2.4s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2-10.6 31.4-8 26.4 2.4-5.6 5-12.6 6.4-18 1-4 1.8-8.6 2.2-12 .4-2.6.4-5.6-.6-6.6-1.6-1-7 6.6-10.6 13.6-3 6-5.4 12-7 17-2 5.4 9.6-25.2 8-21-.8-6.2 2.8 13 1.2 5-1.4-9-4-20-6.4-29-2-7-4-13-6.6-18-1.4-3-3.4-6.6-4-5.6-.6 2.6 1 18.6 2 26.6Z")}
+41.11%{d:path("M36.2 59.2c1.8 11.8 3.4 23.6 6.2 35.8 2.8 12 4.4 16.4 9.6 21.2s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2-1.6 4.8.8-.2 2.6-5.6 5-12.6 6.6-18 1-4 1.8-8.6 2.2-12 .2-2.6.4-5.6-.6-6.6-1.6-1-7.2 6.6-10.6 13.6-3 6-5.6 12-7 17-2 5.4.4-2.2-1 1.4-.8-5.4-1.6-6-3.4-15.2-1.6-8.4-4.4-20-7-28.8-2.6-7.2-5.2-12.8-7.8-17.4-1.8-2.8-4.2-6-4.6-5.2-.6 2.4 2 17.2 3.6 25.4Z")}
+44.44%{d:path("M27.4 50.4c3.6 10.6 6.8 25.4 11.2 38.2 4.2 12.4 8.2 22.8 13.4 27.6s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2 1.6-7.2 4-11.8 2.4-4.8 4.8-10.6 7.2-15.2 2-3.6 3.8-7.2 5.8-10 1.6-2 3.8-3.8 3.2-5-.8-1.2-7.2 2.6-12 7.6-4.2 4.2-7.8 9.8-10.4 15.2-3.2 6.2-6.8 11.4-7.4 13.2-.4-2.8-5.4-9.4-9.2-23-1.4-6.6-5-20.2-8.6-27.8-4.6-8.6-9.4-12.6-12.8-15.6-2.8-2-6.4-4.4-6.8-3.4-.4 1.6 5.6 11.4 9.4 21Z")}
+48.89%{d:path("M18.2 48c5.6 9.4 11 27.6 17 41.2 5.8 12.6 11.6 22.2 16.8 27s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2 1.4-11.6 3.6-15.4 2-3.6 5.2-7.2 8.8-7.8 4-.6 7.2 1 9.8 1.4 2.4.6 5.8 3 6.4 2.4.6-.8-3.6-7.4-9-10.2-5.2-2.8-11.2-1.4-16.4 2.6-9.6 6.4-12.8 21-12.8 21 0 0-8.8-6.6-14.8-25.6-1.4-4.2-6-20.4-10.4-26.8-7.2-10.2-14.6-12-18.8-13.2-4.2-1.2-9.4-2.4-9.4-1.6-.2.8 9.8 5 16.2 16Z")}
+53.33%{d:path("M19.8 48.2c5.2 9.6 10.2 27.4 16 40.8 5.4 12.6 11 22.4 16.2 27.2s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2 1.2-12.6 3.2-16.2 2-3 5.8-6.2 9.6-4 4.8 2.4 7.6 8.6 8.4 11.4 1 3 2.2 8.2 3.4 8.6 1.2.4 1-12.6-3-21-4.4-8.2-11.2-10.8-17.4-9.2-15.2 5.4-13.8 24.2-13.8 24.4 0-.2-8.2-7.2-14-25.4-1.4-4.4-5.6-20.2-10-26.8-6.6-10-13.8-12-17.8-13.6-4-1.4-8.8-2.8-9-2-.2 1 9.2 6.2 15.2 16.8Z")}
+57.78%{d:path("M19.6 48.2c5.2 9.6 10.4 27.4 16.2 41 5.4 12.4 11 22.2 16.2 27s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2 1.2-12 3.4-15.8 2-3.2 5.4-6.6 9.2-5.8 4.4 1 7.4 4.8 9.2 6.6 1.4 2 3.8 5.8 4.8 5.6.8 0-1.2-10.2-6-15.8-4.6-5.6-11.2-6.4-16.8-3.6-12.6 5.8-13.4 22.6-13.4 22.8 0-.2-8.4-7.2-14-25.4-1.4-4.4-5.8-20.4-10.2-26.8-6.6-10-13.8-12-17.8-13.4-4.2-1.6-9-3-9.2-2 0 .8 9.4 5.8 15.4 16.6Z")}
+76.67%{d:path("M19.4 48.2c5.4 9.6 10.4 27.4 16.4 41 5.4 12.6 11 22.2 16.2 27s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2 1.2-12.4 3.4-16 1.8-3.2 5.6-6.4 9.4-4.6 4.6 2 7.6 7.6 8.6 10.4 1 2.6 2.6 7.4 3.8 7.6 1 .4.4-12-4-19.6-4.2-7.6-11-9.8-17.2-7.8-14.4 5.4-13.6 24-13.6 24 0 0-8.4-7-14.2-25.4-1.4-4.4-5.8-20.4-10-26.8-6.8-10-14-12-18-13.4-4-1.4-9-2.8-9.2-2 0 .8 9.4 5.8 15.4 16.6Z")}
+81.11%{d:path("M19.4 48.2c5.4 9.6 10.4 27.4 16.4 41 5.4 12.6 11 22.2 16.2 27s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2 1.2-12.2 3.4-15.8 2-3.4 5.4-6.6 9.2-5.6 4.6 1.2 7.6 5.4 9 7.2 1.6 2 3.8 6 4.6 6 1 0-.8-10.6-5.4-16.6-4.8-5.8-11.2-6.8-17-4.2-12.8 5.8-13.4 23-13.4 23 0 0-8.4-7-14.2-25.4-1.4-4.4-5.8-20.4-10-26.8-6.8-10-14-12-18-13.4-4-1.4-9-2.8-9.2-2 0 .8 9.4 5.8 15.4 16.6Z")}
+}
+@keyframes ear-of-rice-green-shape {
+0%,100%{d:path("M43.4 191.6c-.4-2.8-1-7.4-.8-16.4.2-6.4.6-12.4 5.8-21.2 4.4-7 2.4-10.4 5-19.2 2.4-8-1.8-3.8-3 0-1 2.6-1.2 6.6-6.2 16.4-6 11.4 2.2 28.2 2.2 28.2s7.6-.6 7.8-9-2.4-13.8-3.8-12.8c-.4.4-.8 2-1.4 12.4-.4 11-.6 13.4-.2 18.6s.4 8.2.4 8.2 1.4 3 3.8 6.2c2.2 3-9.4-10.6-9.6-11.4Z")}
+38.89%{d:path("M43.4 191.6c-.4-2.8-1-7.4-.8-16.4.2-6.4.6-12.4 5.8-21.2 4.4-7 2.4-10.4 5-19.2 2.4-8-1.8-3.8-3 0-1 2.6-1.2 6.6-6.2 16.4-6 11.4 2.2 7.2 2.2 7.2s7.6-21.6 7.8-30.2-2.4-13.8-3.8-12.8c-.4.4-.8 2-1.4 12.4-.4 11.2-.6 13.4-.2 18.8s.4 8 .4 8 1.4 3 3.8 6.2c2.2 3-9.4 31.6-9.6 30.8Z")}
+43.33%{d:path("M54.4 132.8c-.4-2.8-1.2-7.4-.8-16.4.2-6.4.6-12.4 5.8-21.2 4.2-7 2.4-10.4 5-19.2 2.4-8-1.8-3.8-3.2 0-.8 2.6-1 6.6-6.2 16.4-5.8 11.4-3.2 12.6-3.2 12.6s2.2-16.4 2.4-24.8-2.4-14-3.8-12.8c-.4.4-.8 1.8-1.4 12.2-.4 11.2-.6 13.6-.2 18.8s.4 8 .4 8 1.4 3 3.8 6.2c2.2 3 1.4 21 1.4 20.2Z")}
+47.78%{d:path("M58.8 108.6c-.2-2.8-1-7.4-.8-16.4.4-6.4.6-12.4 6-21.2 4.2-7 2.2-10.4 4.8-19.2 2.4-8-1.8-3.8-3 0-1 2.6-1.2 6.6-6.2 16.4-6 11.4-5.6 17-5.6 17s0-12 .2-20.4-2.4-14-3.8-12.8c-.4.4-.8 1.8-1.4 12.2-.4 11.2-.6 13.6-.2 18.8s.4 8 .4 8 1.4 3 3.8 6.2c2.2 3 6 12.2 5.8 11.4Z")}
+52.22%{d:path("M59.8 103.6c-.4-2.8-1-7.2-.8-16.4.2-6.4.6-12.4 5.8-21.2 4.2-7 2.4-10.4 5-19.2 2.4-8-1.8-3.8-3.2 0-.8 2.6-1 6.6-6 16.4-6 11.4-6 19-6 19s-.6-9.8-.4-18.4-2.4-13.8-3.8-12.8c-.4.4-.8 2-1.4 12.4-.4 11.2-.6 13.6-.2 18.8s.4 8 .4 8 1.4 3 3.8 6.2c2.2 3 7 8.2 6.8 7.2Z")}
+56.67%{d:path("M59.6 105.2c-.4-2.6-1.2-7.2-.8-16.4.2-6.4.4-12.4 5.8-21.2 4.4-6.8 2.6-10.2 5.6-18.8 2.8-8-1.6-4-3-.2-1 2.6-1.6 6.4-6.8 16.2-6.2 11.4-6 19.4-6 19.4s-.6-9.4-.2-17.8-2.2-14-3.6-13c-.4.4-1 2-1.4 12.4-.6 11.2-.8 13.6-.4 18.8s.4 8.2.4 8.2 1.4 3 3.8 6.2c2.2 2.8 6.6 7.2 6.6 6.2Z")}
+61.11%{d:path("M59.4 105.6c-.4-2.8-1.2-7.8-.8-17 .2-6.4.6-13.2 6.8-21.4 4.8-6.6 4.2-10.8 8.8-18.6 4.4-7.2-.8-4.2-3-.8-1.4 2.4-3.6 6.8-9.8 16-7.2 10.8-7.2 19.8-7.2 19.8s-.6-10.6 0-19.2-1.8-14.6-3.2-13.6c-.6.4-1.4 2.6-2 13-.8 11.2-1 14.6-.4 19.8s.4 8.4.4 8.4 1.6 3.4 4 6.6c2.2 3 6.6 7.8 6.4 7Z")}
+64.44%{d:path("M59.4 105.6c-.4-2.8-1.2-8.6-.8-17.8.2-6.2.8-14 7.6-21.6 5.6-6.2 6.4-10.8 13-17.4 5.8-6 .2-4.2-2.8-1.4-2 2-6.6 6.6-13.8 15-8.2 10-8.6 20.2-8.6 20.2s-.8-12 .4-20.4.4-15.4-1-14.8c-.6.2-2.6 3.4-4.2 13.8-1.6 11-1.6 15.8-1.2 21s.6 9 .6 9 1.8 3.8 4.2 7c2.2 2.8 6.8 8.2 6.6 7.4Z")}
+67.78%{d:path("M59.4 105.6c-.4-2.8-1.4-9.2-1-18.4.4-6.4 1.2-15.6 10-21 6.8-4.4 11-7.4 20-8.4 8.4-.8 2.8-3-1.2-2.8-2.8.2-12 .6-21.2 6.6-10.8 7-12.2 19.8-12.2 19.8s-1-13.4.6-21.8 2.4-16 .6-15.6c-.6.2-3.6 4-5.6 14.4-2.2 10.8-2.2 17.2-1.8 22.4s.8 9.4.8 9.4 1.8 4.2 4.2 7.4c2.2 3 7 8.8 6.8 8Z")}
+}
+@keyframes ear-of-rice-green-fade {
+0%,65.56%,100%{opacity:0}
+34.44%{opacity:1}
+}
+@keyframes ear-of-rice-gilt-shape {
+0%,92.22%,100%{d:path("M59.4 105.6c-.4-2.8-1.6-10-1.2-19.2.4-6.4 2.2-16.8 11.8-20.4 7.8-2.8 13.8-2.8 22 1.2 7.6 3.6 4-1.2.4-3-2.6-1.4-13.2-6.8-23.6-3.2-12.2 4.2-15.6 18.8-15.6 18.8s-.8-15.8 2.4-23.8 9.2-14.2 7.6-14.8c-.6-.2-8 3-12.2 12.4-4.4 10.4-4.6 19.6-4.4 24.8s1 10.4 1 10.4 2.2 4.8 4.6 8c2.2 3 7.4 9.6 7.2 8.8Z")}
+52.22%{d:path("M59 103.8c-.2-1.8-3.4-7.2-3.4-8.6.2-1-1.4.6 0 0 1.2-.4-1.2-.6 0 0 1.2.6.6.4 0 0-.4-.2 1.6-.4 0 0-1.8.6-.2 1-.2 1s-.8 2-.2.8.2.2 0 0c-.2 0 .6-1.4 0 0-.8 1.6 0-.8 0 0s0 0 0 0-.4-.4 0 0c.2.6 3.8 7.4 3.8 6.8Z")}
+56.67%{d:path("M59.6 105.2c-.4-2.6-1.2-7.2-.8-16.4.2-6.4 2.4-18 4.6-21.2 1.6-2.8-.4-4.4.8-5.2 1-.8.6-.4 0 0-.4.2-.4.6-2 3.4-1.8 3.4-7.8 18.4-7.8 18.4s-3-9.6-2.8-11 .4 0 0 0c0 0 .4-1.4 0 0-.2 1.6-3 6.6-2.6 11.4s.2 8.2.2 8.2 1.4 3 3.8 6.2c2.2 2.8 6.6 7.2 6.6 6.2Z")}
+61.11%{d:path("M59.4 105.6c-.4-2.8-1.2-7.8-.8-17 .2-6.4.6-13.2 6.8-21.4 4.8-6.6 4.2-10.8 8.8-18.6 4.4-7.2-.8-4.2-3-.8-1.4 2.4-3.6 6.8-9.8 16-7.2 10.8-7.2 19.8-7.2 19.8s-.6-10.6 0-19.2-1.6-14-2.4-13.4c-.2 0-2.2 2.4-2.8 12.8-.8 11.2-1 14.6-.4 19.8s.4 8.4.4 8.4 1.6 3.4 4 6.6c2.2 3 6.6 7.8 6.4 7Z")}
+64.44%{d:path("M59.4 105.6c-.4-2.8-1.2-8.6-.8-17.8.2-6.2.8-14 7.6-21.6 5.6-6.2 6.4-10.8 13-17.4 5.8-6 .2-4.2-2.8-1.4-2 2-6.6 6.6-13.8 15-8.2 10-8.6 20.2-8.6 20.2s-.8-12 .4-20.4.4-15.4-1-14.8c-.6.2-2.6 3.4-4.2 13.8-1.6 11-1.6 15.8-1.2 21s.6 9 .6 9 1.8 3.8 4.2 7c2.2 2.8 6.8 8.2 6.6 7.4Z")}
+67.78%{d:path("M59.4 105.6c-.4-2.8-1.4-9.2-1-18.4.4-6.4 1.2-15.6 10-21 6.8-4.4 11-7.4 20-8.4 8.4-.8 2.8-3-1.2-2.8-2.8.2-12 .6-21.2 6.6-10.8 7-12.2 19.8-12.2 19.8s-1-13.4.6-21.8 2.4-16 .6-15.6c-.6.2-3.6 4-5.6 14.4-2.2 10.8-2.2 17.2-1.8 22.4s.8 9.4.8 9.4 1.8 4.2 4.2 7.4c2.2 3 7 8.8 6.8 8Z")}
+70.56%{d:path("M59.4 105.6c-.4-2.8-1.6-9.8-1.2-18.8.4-6.4 2-16.8 12-19.6 7.8-2.4 13.2-1.6 20.8 3.4 7 4.8 4-.6.8-2.8-2.2-1.8-12-8.6-22.6-5.8-12.4 3.4-15.6 18.6-15.6 18.6s-1-14.6 1.6-22.6 6-15.4 4.4-15.4c-.6-.2-6 3.6-9.4 13.4-3.4 10.6-3.4 18.4-3 23.6s.8 10 .8 10 2 4.4 4.4 7.6c2.2 3 7.2 9.2 7 8.4Z")}
+73.33%{d:path("M59.4 105.6c-.4-2.8-1.8-10-1.2-19.2.4-6.2 2.6-17.2 12.6-18.8 8.2-1.4 13.4 1.6 19 8.8 5 7 4 .8 1.6-2.4-1.6-2.4-9.6-12.8-20.8-11.6-12.8 1.4-17.2 17.6-17.2 17.6s-1-15.2 2.6-23 9.6-13.4 8.2-14c-.6-.2-8.4 2-12.8 11.4-4.8 10.2-5 19.2-4.8 24.4s1.2 10.4 1.2 10.4 2 4.6 4.4 7.8c2.4 2.8 7.4 9.4 7.2 8.6Z")}
+76.11%{d:path("M59.4 105.6c-.4-2.8-1.6-10-1.2-19.2.4-6.4 2.2-17 12-20 7.8-2.6 13.8-1.8 21.6 3 7.2 4.4 4-1 .8-3.2-2.4-1.4-12.8-8-23.4-5-12.4 3.6-16 18.6-16 18.6s-.8-15.8 3.2-23.2 11-12 9.6-13c-.4-.4-9 1-14 10.2-5.4 9.8-5.8 19.4-5.6 24.6s1.2 10.6 1.2 10.6 2 4.8 4.6 7.8c2.2 3 7.4 9.6 7.2 8.8Z")}
+78.89%{d:path("M59.4 105.6c-.4-2.8-1.6-10-1-19.2.2-6.4 1.8-16.6 11-21.2 7.4-3.6 13.4-5.4 22.4-3.8 8.2 1.4 3.4-2.2-.6-3-2.8-.6-13.6-2.8-23.6 2-11.6 5.6-14.4 19.4-14.4 19.4s-.8-15.8 2.6-23.6 9.6-13.8 8-14.4c-.6-.2-8.2 2.4-12.6 11.8-4.6 10.2-4.8 19.6-4.6 24.8s1 10.4 1 10.4 2.2 4.8 4.6 8c2.2 3 7.4 9.6 7.2 8.8Z")}
+81.67%{d:path("M59.4 105.6c-.4-2.8-1.6-10-1.2-19.2.4-6.4 2.2-16.8 11.6-20.6 7.6-3 13.8-3.6 22.2-.2 8 3 4-1.6.2-3.2-2.6-1-13.4-5.4-23.8-1.6-12 4.6-15 19-15 19s-1-16 1.8-24 8-15.2 6.2-15.6c-.6 0-7.2 3.8-10.8 13.4-4 10.6-4.2 19.6-3.8 24.8s1 10.4 1 10.4 2 4.8 4.4 8c2.2 2.8 7.4 9.6 7.2 8.8Z")}
+84.44%{d:path("M59.4 105.6c-.4-2.8-1.6-10-1.2-19.2.4-6.4 2.2-17 12-20 7.8-2.4 13.8-1.6 21.6 3.2 7.2 4.6 4-.6.8-3-2.4-1.6-12.6-8.2-23.4-5.2-12.4 3.4-15.8 18.4-15.8 18.4s-1-16 2.2-23.8 8.6-14.8 6.8-15.2c-.6-.2-7.6 3.2-11.6 12.8-4.2 10.4-4.4 19.6-4.2 24.8s1.2 10.4 1.2 10.4 2 4.8 4.4 8c2.2 2.8 7.4 9.6 7.2 8.8Z")}
+87.78%{d:path("M59.4 105.6c-.4-2.8-1.6-10-1.2-19.2.4-6.4 2.2-17 11.8-20.2 7.8-2.8 13.8-2.8 22 1.4 7.6 3.8 4-1.2.4-3-2.4-1.4-13-7-23.6-3.6-12.2 4.2-15.6 18.8-15.6 18.8s-.8-15.8 2.6-23.6 9.6-13.8 8-14.4c-.6-.4-8.2 2.4-12.6 11.8-4.6 10.2-4.8 19.6-4.6 24.8s1 10.4 1 10.4 2.2 4.8 4.6 8c2.2 3 7.4 9.6 7.2 8.8Z")}
+}
+@keyframes ear-of-rice-gilt-fade {
+0%,100%{opacity:0}
+52.22%{opacity:1}
+}
+@keyframes ear-of-rice-husk-fade {
+0%,78.89%,100%{opacity:0}
+34.44%{opacity:1}
+}
+@keyframes ear-of-rice-fill-size {
+0%,76.44%,100%{scale:1 1}
+72%,34.44%{scale:0.4 0;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes ear-of-rice-swell-size {
+0%,79.78%,100%{scale:1 1}
+72%,34.44%{scale:1 0.84;animation-timing-function:cubic-bezier(.2,0,0,1)}
+75.89%{scale:1.04 1.18;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes ear-of-rice-joint-turn-10 {
+0%,92.22%,100%{rotate:0deg}
+52.22%,34.44%,38.89%,43.33%,47.78%{rotate:-1.41deg}
+56.67%{rotate:-1.38deg}
+61.11%{rotate:-1.31deg}
+64.44%{rotate:-1.02deg}
+67.78%{rotate:-0.83deg}
+70.56%{rotate:-0.37deg}
+73.33%{rotate:0.12deg}
+76.11%{rotate:0.35deg}
+78.89%{rotate:0.08deg}
+81.67%{rotate:-0.2deg}
+84.44%{rotate:-0.08deg}
+87.78%{rotate:0.07deg}
+}
+@keyframes ear-of-rice-fill-size-2 {
+0%,72.89%,100%{scale:1 1}
+68.44%,34.44%{scale:0.4 0;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes ear-of-rice-swell-turn {
+0%,78.89%,100%{rotate:0deg;animation-timing-function:steps(1, end)}
+60%,34.44%{rotate:15deg}
+73.33%{rotate:-3deg}
+}
+@keyframes ear-of-rice-swell-size-2 {
+0%,76.22%,100%{scale:1 1}
+68.44%,34.44%{scale:1 0.84;animation-timing-function:cubic-bezier(.2,0,0,1)}
+72.33%{scale:1.04 1.18;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes ear-of-rice-fill-size-3 {
+0%,74.67%,100%{scale:1 1}
+70.22%,34.44%{scale:0.4 0;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes ear-of-rice-swell-turn-2 {
+0%,78.89%,100%{rotate:0deg;animation-timing-function:steps(1, end)}
+60%,34.44%{rotate:-15deg}
+73.33%{rotate:3deg}
+}
+@keyframes ear-of-rice-swell-size-3 {
+0%,78%,100%{scale:1 1}
+70.22%,34.44%{scale:1 0.84;animation-timing-function:cubic-bezier(.2,0,0,1)}
+74.11%{scale:1.04 1.18;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes ear-of-rice-joint-turn-11 {
+0%,92.22%,100%{rotate:0deg}
+52.22%,34.44%,38.89%,43.33%,47.78%{rotate:-8.34deg}
+56.67%{rotate:-8.17deg}
+61.11%{rotate:-7.78deg}
+64.44%{rotate:-6.06deg}
+67.78%{rotate:-4.93deg}
+70.56%{rotate:-2.19deg}
+73.33%{rotate:0.73deg}
+76.11%{rotate:2.08deg}
+78.89%{rotate:0.46deg}
+81.67%{rotate:-1.17deg}
+84.44%{rotate:-0.48deg}
+87.78%{rotate:0.42deg}
+}
+@keyframes ear-of-rice-fill-size-4 {
+0%,69.33%,100%{scale:1 1}
+64.89%,34.44%{scale:0.4 0;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes ear-of-rice-swell-size-4 {
+0%,72.67%,100%{scale:1 1}
+64.89%,34.44%{scale:1 0.84;animation-timing-function:cubic-bezier(.2,0,0,1)}
+68.78%{scale:1.04 1.18;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes ear-of-rice-fill-size-5 {
+0%,71.11%,100%{scale:1 1}
+66.67%,34.44%{scale:0.4 0;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes ear-of-rice-swell-size-5 {
+0%,74.44%,100%{scale:1 1}
+66.67%,34.44%{scale:1 0.84;animation-timing-function:cubic-bezier(.2,0,0,1)}
+70.56%{scale:1.04 1.18;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes ear-of-rice-joint-turn-12 {
+0%,92.22%,100%{rotate:0deg}
+52.22%,34.44%,38.89%,43.33%,47.78%{rotate:-3.35deg}
+56.67%{rotate:-3.28deg}
+61.11%{rotate:-3.12deg}
+64.44%{rotate:-2.43deg}
+67.78%{rotate:-1.98deg}
+70.56%{rotate:-0.88deg}
+73.33%{rotate:0.29deg}
+76.11%{rotate:0.84deg}
+78.89%{rotate:0.18deg}
+81.67%{rotate:-0.47deg}
+84.44%{rotate:-0.19deg}
+87.78%{rotate:0.17deg}
+}
+@keyframes ear-of-rice-fill-size-6 {
+0%,65.78%,100%{scale:1 1}
+61.33%,34.44%{scale:0.4 0;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes ear-of-rice-swell-size-6 {
+0%,69.11%,100%{scale:1 1}
+61.33%,34.44%{scale:1 0.84;animation-timing-function:cubic-bezier(.2,0,0,1)}
+65.22%{scale:1.04 1.18;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes ear-of-rice-fill-size-7 {
+0%,67.56%,100%{scale:1 1}
+63.11%,34.44%{scale:0.4 0;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes ear-of-rice-swell-size-7 {
+0%,70.89%,100%{scale:1 1}
+63.11%,34.44%{scale:1 0.84;animation-timing-function:cubic-bezier(.2,0,0,1)}
+67%{scale:1.04 1.18;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes ear-of-rice-joint-turn-13 {
+0%,92.22%,100%{rotate:0deg}
+52.22%,34.44%,38.89%,43.33%,47.78%{rotate:-7.03deg}
+56.67%{rotate:-6.89deg}
+61.11%{rotate:-6.56deg}
+64.44%{rotate:-5.11deg}
+67.78%{rotate:-4.16deg}
+70.56%{rotate:-1.84deg}
+73.33%{rotate:0.61deg}
+76.11%{rotate:1.76deg}
+78.89%{rotate:0.39deg}
+81.67%{rotate:-0.98deg}
+84.44%{rotate:-0.41deg}
+87.78%{rotate:0.35deg}
+}
+@keyframes ear-of-rice-fill-size-8 {
+0%,62.22%,100%{scale:1 1}
+57.78%,34.44%{scale:0.4 0;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes ear-of-rice-swell-size-8 {
+0%,65.56%,100%{scale:1 1}
+57.78%,34.44%{scale:1 0.84;animation-timing-function:cubic-bezier(.2,0,0,1)}
+61.67%{scale:1.04 1.18;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes ear-of-rice-fill-size-9 {
+0%,64%,100%{scale:1 1}
+59.56%,34.44%{scale:0.4 0;animation-timing-function:cubic-bezier(.2,0,0,1)}
+}
+@keyframes ear-of-rice-swell-size-9 {
+0%,67.33%,100%{scale:1 1}
+59.56%,34.44%{scale:1 0.84;animation-timing-function:cubic-bezier(.2,0,0,1)}
+63.44%{scale:1.04 1.18;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes ear-of-rice-joint-move-2 {
+0%,92.22%,100%{translate:0px 0px}
+34.44%{translate:-6.55px 116.33px}
+38.89%{translate:-6.55px 74.16px}
+43.33%{translate:-6.55px 26.04px}
+47.78%{translate:-6.55px 10.65px}
+52.22%{translate:-6.55px 9.8px}
+56.67%{translate:-6.43px 12.22px}
+61.11%{translate:-6.35px 9.91px}
+64.44%{translate:-5.18px 7.06px}
+67.78%{translate:-4.4px 3.9px}
+70.56%{translate:-2px 2.03px}
+73.33%{translate:0.62px 1.23px}
+76.11%{translate:1.84px 0.99px}
+78.89%{translate:0.41px 0.2px}
+81.67%{translate:-1.07px -0.46px}
+84.44%{translate:-0.44px -0.2px}
+87.78%{translate:0.38px 0.18px}
+}
+@keyframes ear-of-rice-joint-turn-14 {
+0%,92.22%,100%{rotate:0deg}
+52.22%,34.44%,38.89%,43.33%,47.78%{rotate:-57.52deg}
+56.67%{rotate:-56.37deg}
+61.11%{rotate:-53.67deg}
+64.44%{rotate:-41.82deg}
+67.78%{rotate:-34.02deg}
+70.56%{rotate:-15.1deg}
+73.33%{rotate:5.02deg}
+76.11%{rotate:14.38deg}
+78.89%{rotate:3.16deg}
+81.67%{rotate:-8.05deg}
+84.44%{rotate:-3.33deg}
+87.78%{rotate:2.88deg}
+}
+@keyframes ear-of-rice-joint-size {
+0%,78.89%,81.67%,84.44%,87.78%,92.22%,100%{scale:1 1}
+52.22%,34.44%,38.89%,43.33%,47.78%{scale:0.72 0.72}
+56.67%{scale:0.722 0.722}
+61.11%{scale:0.768 0.768}
+64.44%{scale:0.827 0.827}
+67.78%{scale:0.893 0.893}
+70.56%{scale:0.943 0.943}
+73.33%{scale:0.981 0.981}
+76.11%{scale:0.999 0.999}
+}
+@keyframes ear-of-rice-joint-turn-15 {
+0%,92.22%,100%{rotate:0deg}
+52.22%,34.44%,38.89%,43.33%,47.78%{rotate:-27.95deg}
+56.67%{rotate:-27.22deg}
+61.11%{rotate:-23.89deg}
+64.44%{rotate:-19.97deg}
+67.78%{rotate:-8.96deg}
+70.56%{rotate:2.4deg}
+73.33%{rotate:7.83deg}
+76.11%{rotate:1.68deg}
+78.89%{rotate:-4.47deg}
+81.67%{rotate:-1.26deg}
+84.44%{rotate:1.96deg}
+87.78%{rotate:0.31deg}
+}
+@keyframes ear-of-rice-joint-turn-16 {
+0%,92.22%,100%{rotate:0deg}
+52.22%,34.44%,38.89%,43.33%,47.78%{rotate:-11.05deg}
+56.67%{rotate:-10.77deg}
+61.11%{rotate:-9.45deg}
+64.44%{rotate:-7.9deg}
+67.78%{rotate:-3.54deg}
+70.56%{rotate:0.95deg}
+73.33%{rotate:3.09deg}
+76.11%{rotate:0.66deg}
+78.89%{rotate:-1.77deg}
+81.67%{rotate:-0.5deg}
+84.44%{rotate:0.77deg}
+87.78%{rotate:0.12deg}
+}
+@keyframes ear-of-rice-joint-turn-17 {
+0%,92.22%,100%{rotate:0deg}
+52.22%,34.44%,38.89%,43.33%,47.78%{rotate:-15.96deg}
+56.67%{rotate:-15.55deg}
+61.11%{rotate:-13.65deg}
+64.44%{rotate:-11.41deg}
+67.78%{rotate:-5.12deg}
+70.56%{rotate:1.37deg}
+73.33%{rotate:4.47deg}
+76.11%{rotate:0.96deg}
+78.89%{rotate:-2.55deg}
+81.67%{rotate:-0.72deg}
+84.44%{rotate:1.12deg}
+87.78%{rotate:0.17deg}
+}
+@keyframes ear-of-rice-joint-move-3 {
+0%,92.22%,100%{translate:0px 0px}
+38.89%,34.44%{translate:-27.63px 85.3px}
+43.33%{translate:-16.69px 26.5px}
+47.78%{translate:-12.19px 2.31px}
+52.22%{translate:-11.26px -2.66px}
+56.67%{translate:-11.27px -0.99px}
+61.11%{translate:-9.74px -1.61px}
+64.44%{translate:-7.8px -2.61px}
+67.78%{translate:-3.3px -1.39px}
+70.56%{translate:0.27px 1.62px}
+73.33%{translate:1.6px 3.27px}
+76.11%{translate:0.4px 0.67px}
+78.89%{translate:-1.22px -1.71px}
+81.67%{translate:-0.32px -0.49px}
+84.44%{translate:0.47px 0.78px}
+87.78%{translate:0.08px 0.12px}
+}
+@keyframes ear-of-rice-joint-turn-18 {
+0%,92.22%,100%{rotate:0deg}
+52.22%,34.44%,38.89%,43.33%,47.78%{rotate:-80.34deg}
+56.67%{rotate:-78.26deg}
+61.11%{rotate:-68.69deg}
+64.44%{rotate:-57.42deg}
+67.78%{rotate:-25.75deg}
+70.56%{rotate:6.89deg}
+73.33%{rotate:22.5deg}
+76.11%{rotate:4.82deg}
+78.89%{rotate:-12.85deg}
+81.67%{rotate:-3.62deg}
+84.44%{rotate:5.62deg}
+87.78%{rotate:0.88deg}
+}
+@keyframes ear-of-rice-joint-size-2 {
+0%,76.11%,78.89%,81.67%,84.44%,87.78%,92.22%,100%{scale:1 1}
+52.22%,34.44%,38.89%,43.33%,47.78%{scale:0.76 0.76}
+56.67%{scale:0.762 0.762}
+61.11%{scale:0.81 0.81}
+64.44%{scale:0.869 0.869}
+67.78%{scale:0.931 0.931}
+70.56%{scale:0.974 0.974}
+73.33%{scale:0.998 0.998}
+}
+@keyframes ear-of-rice-new-fade {
+0%,100%{opacity:0}
+34.44%{opacity:1}
+}
+@keyframes ear-of-rice-hook-move {
+4.44%,0%,22.78%,100%{translate:120px -4px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+12.22%{translate:-4px -4px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+15.56%{translate:3px -4px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+18.89%{translate:6px -4px}
+20%{translate:48px -4px}
+}
+@keyframes ear-of-rice-sickle-fade {
+0%,100%{opacity:1}
+24.44%{opacity:0}
+}
+@keyframes ear-of-rice-tug-turn {
+15.56%,0%,25.56%,100%{rotate:0deg}
+18.89%{rotate:5deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+22.22%{rotate:-1.5deg}
+}
+@keyframes ear-of-rice-face-fade {
+0%,48.33%,100%{opacity:0}
+18.89%{opacity:1}
+}
+@keyframes ear-of-rice-old-fade {
+0%,100%{opacity:1}
+37.22%{opacity:0}
+}
+</style>
+<defs><mask id="ear-of-rice-upper-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="ear-of-rice-shape" d="M-93.26 68.46l133.68 30.86c-.2 4.48 23.18 9.88 24.94 5.76l133.7 30.86 45-194.88-292.32-67.48Z"/></mask><mask id="ear-of-rice-slit-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="ear-of-rice-shape" d="M-93.26 68.46l133.68 30.86c-.2 4.48 23.18 9.88 24.94 5.76l133.7 30.86 45-194.88-292.32-67.48Z"/></mask><mask id="ear-of-rice-stub-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="ear-of-rice-shape" d="M-93.12 67.88l133.68 30.86c-.2 4.46 23.18 9.86 24.96 5.76l133.68 30.86-13.64 59.04-292.3-67.48Z"/></mask></defs>
+<g class="ear-of-rice-sickle"><g class="ear-of-rice-hook"><path class="ear-of-rice-steel" d="M99 84.5c2-1.9 5-1.7 8-.7 15 4.8 33 7.2 51 8.2 5 .4 6 11 .5 11.5-18.5 1-38.5-2.5-55-8-5.5-1.9-7-8.5-4.5-11Z"/><path class="ear-of-rice-steel-2" d="M97.9 90c1.1 3 3.1 4.7 5.6 5.5 16.5 5.5 36.5 9 55 8 2-.2 3.3-2 3.5-4.3-20 1.4-44-2.7-64.1-9.2Z"/><path class="ear-of-rice-steel-3" d="M103 85c-21-5.5-80-5-82.5 18.5l16.5 0c5-11.5 43-13 64-9 3.5.5 5-8.5 2-9.5Z"/><path class="ear-of-rice-steel-4" d="M37 103.5c5-11.5 43-13 61-9.5l-.4-2.4c-19.6-3.8-61.6-3.1-65.1 11.9Z"/></g></g><g class="ear-of-rice-tug"><g mask="url(#ear-of-rice-stub-window)"><path class="ear-of-rice-part-2" d="M35.72 89.14c5.46 12.58 11.16 22.28 16.18 27.02s9.62 4.34 11.62 2.66c2.98-2.52 1.42-9.5 1.4-13.56l-.02-16.26Z"/><path class="ear-of-rice-straw" d="M47.68 88.84c0 0 2.08 4.82 4.54 7.96 2.26 2.9 7.34 9.64 7.22 8.8-.4-2.78-1.66-10.06-1.16-19.18Z"/></g></g><g class="ear-of-rice-face-2"><path class="ear-of-rice-face" d="M53.26 98.9c6.72 1.56 11.84 4.26 11.44 6.02s-6.22 1.96-12.92.42-11.86-4.26-11.44-6.04 6.2-1.96 12.92-.4Z"/><path class="ear-of-rice-straw" d="M54.78 100.78c2.9.68 5.06 2.1 4.8 3.18s-2.8 1.4-5.7.72-5.06-2.08-4.82-3.16 2.8-1.4 5.72-.74Z"/><path class="ear-of-rice-hollow" d="M54.52 101.9c1.5.36 2.62 1.06 2.5 1.56s-1.42.64-2.94.3-2.62-1.04-2.5-1.56 1.42-.64 2.94-.3Z"/></g><g class="ear-of-rice-new"><g mask="url(#ear-of-rice-slit-window)"><path class="ear-of-rice-back" d="M52 100.2l-10-19.6c0 0-1.8-11-.6-25.6 1-12.6 3.4-21.6 10-29.6 5.2-6.2 13.4-12.4 21.4-15.4 8.2-3 9-3 9-2 0 .8-12.6 6.6-21.6 19-8.8 12.2-8.2 24-8.8 31.6-.6 7.8.6 41.6.6 41.6Z"/><path class="ear-of-rice-leaves" d="M19.4 48.2c5.4 9.6 10.4 27.4 16.4 41 5.4 12.6 11 22.2 16.2 27s9.6 4.2 11.6 2.6c3-2.4 1.4-9.4 1.4-13.6-.2-7.2 1.2-12.2 3.4-15.8 2-3.4 5.4-6.6 9.2-5.6 4.6 1.4 7.6 6 9 8 1.4 2.2 3.4 6.4 4.4 6.4 1 0-.6-10.8-5.2-17.2-4.6-6.2-11-7.6-17-5-13 5.8-13.4 23.2-13.4 23.2 0 0-8.4-7-14.2-25.4-1.4-4.4-5.8-20.4-10-26.8-6.8-10-14-12-18-13.4-4-1.4-9-2.8-9.2-2 0 .8 9.4 5.8 15.4 16.6Z"/><g class="ear-of-rice-green-2"><path class="ear-of-rice-green" d="M59.4 105.6c-.4-2.8-1.6-10-1.2-19.2.4-6.4 2.2-16.8 11.8-20.4 7.8-2.8 13.8-2.8 22 1.2 7.6 3.6 4-1.2.4-3-2.6-1.4-13.2-6.8-23.6-3.2-12.2 4.2-15.6 18.8-15.6 18.8s-.8-15.8 2.4-23.8 9.2-14.2 7.6-14.8c-.6-.2-8 3-12.2 12.4-4.4 10.4-4.6 19.6-4.4 24.8s1 10.4 1 10.4 2.2 4.8 4.6 8c2.2 3 7.4 9.6 7.2 8.8Z"/></g><g class="ear-of-rice-gilt-2"><path class="ear-of-rice-gilt" d="M59.4 105.6c-.4-2.8-1.6-10-1.2-19.2.4-6.4 2.2-16.8 11.8-20.4 7.8-2.8 13.8-2.8 22 1.2 7.6 3.6 4-1.2.4-3-2.6-1.4-13.2-6.8-23.6-3.2-12.2 4.2-15.6 18.8-15.6 18.8s-.8-15.8 2.4-23.8 9.2-14.2 7.6-14.8c-.6-.2-8 3-12.2 12.4-4.4 10.4-4.6 19.6-4.4 24.8s1 10.4 1 10.4 2.2 4.8 4.6 8c2.2 3 7.4 9.6 7.2 8.8Z"/></g><g class="ear-of-rice-joint-14"><g class="ear-of-rice-joint-13"><g class="ear-of-rice-joint-12"><g class="ear-of-rice-joint-11"><g class="ear-of-rice-joint-10"><g transform="translate(107.3 28) rotate(-2.7) scale(1)"><g><g class="ear-of-rice-swell"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c3-5.5 11-4.5 16 0-5 4.5-13 5.5-16 0Z"/></g><g class="ear-of-rice-fill"><path class="ear-of-rice-straw" d="M0 .04c.1.58 4.74 3.3 8.78 3.84s8.26-3.34 8.32-3.78-3.46-4.56-7.66-4.62c-5.54-.06-9.54 3.86-9.44 4.56Z"/></g></g></g></g></g><g transform="translate(94 28.7) rotate(-30.4) scale(1)"><g><g class="ear-of-rice-swell-2"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c4-5.5 13-4.5 18 0-5 4.5-14 5.5-18 0Z"/></g><g class="ear-of-rice-fill-2"><path class="ear-of-rice-straw" d="M.02.04c-.6 1.02 5.58 4.42 8.6 4.2s7.6-2.86 8.42-3.1 1.24-.76.34-1.74-6.2-4.32-10.7-3.84-6.54 4.28-6.66 4.48Z"/></g></g></g></g><g transform="translate(102 30.3) rotate(36.1) scale(1)"><g><g class="ear-of-rice-swell-3"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c4-5.5 13-4.5 18 0-5 4.5-14 5.5-18 0Z"/></g><g class="ear-of-rice-fill-3"><path class="ear-of-rice-straw" d="M-.04 0c-.3.7 1.24 1.12 2.24 1.66s4.8 2.92 8.8 2.24c3.82-.66 7.56-3.52 7.56-3.84s-4.24-4.4-8.66-4.46c-5.38-.06-9.34 3.14-9.94 4.4Z"/></g></g></g></g></g><g transform="translate(81.1 32.7) rotate(-47.3) scale(1)"><g><g class="ear-of-rice-swell-4"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c3-5.5 11-4.5 16 0-5 4.5-13 5.5-16 0Z"/></g><g class="ear-of-rice-fill-4"><path class="ear-of-rice-straw" d="M-.02.04c-.32 1.02 4.78 4.84 9.72 4.28 4.56-.52 7.3-3.72 7.5-4.3s-3.08-3.5-8.4-3.34c-4.4.14-8.52 2.42-8.82 3.36Z"/></g></g></g></g><g transform="translate(87.6 32.7) rotate(19.8) scale(1)"><g><g class="ear-of-rice-swell-5"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c3-5.5 11-4.5 16 0-5 4.5-13 5.5-16 0Z"/></g><g class="ear-of-rice-fill-5"><path class="ear-of-rice-straw" d="M.04.04c.26.82 3.94 3.32 7.22 3.58 4.92.42 9.9-2.68 9.88-3.5s-4.36-4.86-8.3-5.12c-4.64-.32-9.24 3.68-8.8 5.04Z"/></g></g></g></g></g><g transform="translate(69.2 37) rotate(-55.6) scale(1)"><g><g class="ear-of-rice-swell-6"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c4-5.5 13-4.5 19 0-6 4.5-15 5.5-19 0Z"/></g><g class="ear-of-rice-fill-6"><path class="ear-of-rice-straw" d="M-.04.04c-.08.6 3.42 4.64 8.14 5.12 4.98.5 12.14-4.34 11.58-5.16-.66-.96-2.12-.92-4.3-1.88s-7.3-1.98-10.18-1.2-5.18 2.52-5.24 3.12Z"/></g></g></g></g><g transform="translate(74.4 37.7) rotate(9.8) scale(1)"><g><g class="ear-of-rice-swell-7"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c3-5.5 12-4.5 17 0-5 4.5-14 5.5-17 0Z"/></g><g class="ear-of-rice-fill-7"><path class="ear-of-rice-straw" d="M0-.02c.32 1.12 5 4.2 9.52 3.62s8.18-2.96 8.08-3.64-3.86-5.18-8.9-4.82c-5.44.4-8.84 4.32-8.7 4.84Z"/></g></g></g></g></g><g transform="translate(58.5 46.5) rotate(-66.1) scale(1)"><g><g class="ear-of-rice-swell-8"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c4-5.5 14-4.5 20 0-6 4.5-16 5.5-20 0Z"/></g><g class="ear-of-rice-fill-8"><path class="ear-of-rice-straw" d="M21.5 0c-.1-.48-4.04-4.42-10.84-4.26s-10.64 4.28-10.64 4.28 8.4 3.94 12.4 3.6 9.24-2.96 9.08-3.62Z"/></g></g></g></g><g transform="translate(61.7 43.2) rotate(4.3) scale(1)"><g><g class="ear-of-rice-swell-9"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c4-5.5 13-4.5 18 0-5 4.5-14 5.5-18 0Z"/></g><g class="ear-of-rice-fill-9"><path class="ear-of-rice-straw" d="M18.68.04c.06-.32-5.64-4.42-9.76-4.18s-8.88 4.14-8.88 4.14 2.02 3.98 8.6 4.22c4.72.16 9.96-3.58 10.04-4.18Z"/></g></g></g></g></g><g class="ear-of-rice-joint-18"><g class="ear-of-rice-joint-17"><g class="ear-of-rice-joint-16"><g class="ear-of-rice-joint-15"><g transform="translate(102.6 70.6) rotate(55) scale(1)"><g><g class="ear-of-rice-swell-10"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c3-5.5 11-4.5 15 0-4 4.5-12 5.5-15 0Z"/></g><g class="ear-of-rice-fill-3"><path class="ear-of-rice-straw" d="M.08 0c.38.78 5.04 2.88 8.74 2.72 5.78-.24 9.14-4.42 9.24-5s-5.98-4.08-10.66-3.18c-4.52.86-7.66 4.74-7.32 5.46Z"/></g></g></g></g></g><g transform="translate(95.5 66.8) rotate(66.1) scale(1)"><g><g class="ear-of-rice-swell-11"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c3-5.5 12-4.5 17 0-5 4.5-14 5.5-17 0Z"/></g><g class="ear-of-rice-fill-4"><path class="ear-of-rice-straw" d="M-.02-.02c-.62.92 3.98 4.22 8.76 4.3s8.82-3.58 9.12-3.9c.94-.98-6.34-3.82-9.88-3.72-3.22.1-7.08 2.02-8 3.32Z"/></g></g></g></g><g transform="translate(94.3 65) rotate(1) scale(1)"><g><g class="ear-of-rice-swell-12"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c3-5.5 11-4.5 16 0-5 4.5-13 5.5-16 0Z"/></g><g class="ear-of-rice-fill-5"><path class="ear-of-rice-straw" d="M8.28-4.06c-4.16.24-8.22 2.68-8.3 4.02s3.64 4.18 8.78 4.1 8.26-3.58 8.26-4.08-3.02-4.38-8.74-4.04Z"/></g></g></g></g></g><g transform="translate(83.6 63) rotate(62.1) scale(1)"><g><g class="ear-of-rice-swell-7"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c3-5.5 11-4.5 15 0-4 4.5-12 5.5-15 0Z"/></g><g class="ear-of-rice-fill-7"><path class="ear-of-rice-straw" d="M0-.02c0 0 3.5 2.32 7.84 2.44 4.54.12 8.68-2.68 8.78-3.72s-4.48-2.94-6.86-3.46-7 .34-7 .34l-2.76 4.4Z"/></g></g></g></g><g transform="translate(83.5 61.8) rotate(-17.5) scale(1)"><g><g class="ear-of-rice-swell-6"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c4-5.5 13-4.5 19 0-6 4.5-15 5.5-19 0Z"/></g><g class="ear-of-rice-fill-6"><path class="ear-of-rice-straw" d="M-.16-.94c0 0 4.52-3.92 8.64-4.26 5.88-.5 11.66 4.24 11.38 5.24s-5.84 2.86-8.34 3-7.34-.52-7.34-.52l-4.34-3.46Z"/></g></g></g></g></g><g transform="translate(76 61.5) rotate(65.1) scale(1)"><g><g class="ear-of-rice-swell-13"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c3-5.5 10-4.5 14 0-4 4.5-11 5.5-14 0Z"/></g><g class="ear-of-rice-fill-8"><path class="ear-of-rice-straw" d="M15.44.04c.56-1.08-4.26-3.04-7.68-3.34-3.64-.3-7.24 1.66-7.24 1.66l-.94 4.1c0 0 3.74 1.62 7.78 1.32 5.32-.42 7.56-2.74 8.08-3.74Z"/></g></g></g></g><g transform="translate(75 61.5) rotate(-39.3) scale(1)"><g><g class="ear-of-rice-swell-14"><g class="ear-of-rice-husk-2"><path class="ear-of-rice-husk" d="M0 0c4-5.5 13-4.5 18 0-5 4.5-14 5.5-18 0Z"/></g><g class="ear-of-rice-fill-9"><path class="ear-of-rice-straw" d="M18.62-.02c.52-.78-5.26-5.72-10.8-5.04s-8.02 3.54-8.02 3.54l1 3.16c0 0 5.62 1.56 9.62 1.24 4.66-.38 7.56-1.98 8.2-2.9Z"/></g></g></g></g></g></g></g><g class="ear-of-rice-tug"><g class="ear-of-rice-old"><g class="ear-of-rice-topple"><g class="ear-of-rice-foot"><path class="ear-of-rice-face" d="M53.16 99.28c6.74 1.56 11.84 4.26 11.44 6.04s-6.2 1.96-12.92.4-11.86-4.26-11.44-6.02 6.2-1.96 12.92-.42Z"/></g><g mask="url(#ear-of-rice-upper-window)"><path class="ear-of-rice-part-1" d="M51.9 100.22l-9.92-19.58c0 0-1.68-11-.56-25.58.96-12.72 3.44-21.68 10.06-29.66 5.12-6.18 13.28-12.44 21.4-15.38s8.94-3.08 8.94-2.1-12.72 6.74-21.52 19.04-8.4 24.04-8.96 31.74.56 41.52.56 41.52Z"/><path class="ear-of-rice-part-2" d="M19.46 48.22c5.34 9.56 10.42 27.44 16.26 40.92 5.46 12.58 11.16 22.28 16.18 27.02s9.62 4.34 11.62 2.66c2.98-2.52 1.4-9.52 1.4-13.56-.06-7.24 1.34-12.24 3.5-15.94 1.9-3.24 5.44-6.54 9.22-5.42 4.54 1.36 7.56 5.84 8.96 7.94s3.5 6.3 4.46 6.3-.62-10.82-5.22-17.16c-4.56-6.28-11.12-7.5-17-4.94-13.12 5.72-13.5 23.08-13.5 23.08s-8.32-7.02-14.04-25.32c-1.4-4.48-5.8-20.36-10.18-26.84-6.72-9.96-13.9-12.04-17.94-13.44s-8.96-2.8-9.1-1.96 9.38 5.88 15.38 16.66Z"/><path class="ear-of-rice-straw" d="M59.44 105.6c-.4-2.78-1.66-10.06-1.16-19.18.34-6.36 2.1-16.92 11.72-20.36 7.74-2.78 13.78-2.82 22.02 1.14 7.64 3.68 3.96-1.22.36-3.08-2.48-1.3-13.1-6.66-23.6-3.08-12.22 4.14-15.48 18.74-15.48 18.74s-.9-15.88 2.38-23.7 9.14-14.26 7.54-14.78c-.6-.2-8.02 2.82-12.2 12.4-4.46 10.22-4.66 19.44-4.38 24.7s1.04 10.44 1.04 10.44 2.08 4.82 4.54 7.96c2.26 2.9 7.34 9.64 7.22 8.8Z"/><g class="ear-of-rice-joint-5"><g class="ear-of-rice-joint-4"><g class="ear-of-rice-joint-3"><g class="ear-of-rice-joint-2"><g class="ear-of-rice-joint"><path class="ear-of-rice-straw" d="M107.3 28.04c.12.58 4.9 3.08 8.96 3.44s8.08-3.72 8.12-4.16-3.66-4.42-7.86-4.28c-5.54.2-9.36 4.32-9.22 5Z"/></g><path class="ear-of-rice-straw" d="M94.04 28.72c0 1.18 7.06.98 9.56-.72s5.08-6.32 5.68-6.96.68-1.26-.6-1.66-7.54-.58-11.16 2.12-3.48 6.98-3.48 7.22Z"/><path class="ear-of-rice-straw" d="M101.98 30.3c-.66.36.34 1.62.82 2.64s2.16 5.18 5.78 7c3.48 1.72 8.18 1.62 8.38 1.36s-.82-6.06-4.36-8.72c-4.32-3.22-9.4-2.96-10.62-2.28Z"/></g><path class="ear-of-rice-straw" d="M81.12 32.74c.54.94 6.8-.24 9.74-4.26 2.7-3.7 2.2-7.88 1.9-8.42s-4.66-.1-8.12 3.92c-2.88 3.34-4.02 7.9-3.52 8.76Z"/><path class="ear-of-rice-straw" d="M87.62 32.74c-.02.88 2.6 4.46 5.58 5.84 4.5 2.06 10.24.82 10.48.04s-2.44-6.06-6.06-7.64c-4.26-1.86-9.94.34-10 1.76Z"/></g><path class="ear-of-rice-straw" d="M69.2 37.06c.46.4 5.76-.2 8.84-3.82 3.22-3.82 3.28-12.48 2.3-12.48-1.18 0-1.96 1.24-4 2.5s-5.76 4.9-6.74 7.72-.86 5.7-.4 6.08Z"/><path class="ear-of-rice-straw" d="M74.42 37.68c.1 1.16 4.2 5 8.76 5.2s8.56-1.54 8.56-2.22-2.9-5.76-7.92-6.26c-5.44-.54-9.46 2.76-9.4 3.28Z"/></g><path class="ear-of-rice-straw" d="M67.24 26.86c-.5-.1-5.7 1.9-8.32 8.18s-.38 11.46-.38 11.46 7-6.1 8.3-9.88 1.06-9.64.4-9.76Z"/><path class="ear-of-rice-straw" d="M80.34 44.66c.06-.32-5.3-4.84-9.44-4.92s-9.16 3.46-9.16 3.46 1.72 4.12 8.26 4.86c4.7.52 10.2-2.82 10.34-3.4Z"/></g><g class="ear-of-rice-joint-9"><g class="ear-of-rice-joint-8"><g class="ear-of-rice-joint-7"><g class="ear-of-rice-joint-6"><path class="ear-of-rice-straw" d="M102.66 70.68c-.44.74.54 5.78 2.78 8.7 3.52 4.6 8.86 4.94 9.4 4.7s-.1-7.24-3.52-10.58c-3.28-3.18-8.28-3.52-8.66-2.82Z"/></g><path class="ear-of-rice-straw" d="M95.52 66.78c-1.1-.2-2.26 5.34-.4 9.74s6.86 6.62 7.26 6.76c1.28.48.92-7.34-.6-10.52-1.38-2.92-4.7-5.68-6.26-5.98Z"/><path class="ear-of-rice-straw" d="M102.66 61.08c-4.16.18-8.28 2.56-8.38 3.88s3.58 4.26 8.72 4.26 8.32-3.44 8.32-3.92-2.94-4.46-8.66-4.22Z"/></g><path class="ear-of-rice-straw" d="M83.62 63c0 0-.42 4.18 1.52 8.08 2 4.06 6.4 6.4 7.38 6.02s.5-5.34-.16-7.7-3.56-6.02-3.56-6.02l-5.18-.38Z"/><path class="ear-of-rice-straw" d="M83.08 60.94c0 0 3.12-5.1 6.94-6.66 5.46-2.24 12.4.54 12.42 1.58s-4.7 4.5-7.04 5.38-7.16 1.72-7.16 1.72l-5.16-2.02Z"/></g><path class="ear-of-rice-straw" d="M82.46 75.52c1.24.04.98-5.14-.2-8.38-1.26-3.42-4.56-5.86-4.56-5.86l-4.1.88c0 0 .1 4.06 2.06 7.6 2.64 4.66 5.68 5.72 6.8 5.76Z"/><path class="ear-of-rice-straw" d="M89.4 49.68c-.08-.92-7.7-1.08-11.56 2.94s-3.96 7.84-3.96 7.84l2.78 1.8c0 0 5.34-2.34 8.22-5.14 3.36-3.24 4.6-6.32 4.52-7.44Z"/></g></g></g></g></g><g class="ear-of-rice-sickle"><g class="ear-of-rice-hook"><path class="ear-of-rice-steel-3" d="M20.5 103.3c-2 17.7 30.5 23.2 59.5 11.2 1.5-.7 1-1.9-.5-1.8-19.5 2.1-45.5 1.3-42.5-9.4Z"/><path class="ear-of-rice-steel-5" d="M20.5 103.3c-2 17.7 30.5 23.2 59.5 11.2 1.2-.6 1.2-1.5.3-1.8-24.3 8.3-56.3 7.8-59.8-9.4Z"/><path class="ear-of-rice-steel-4" d="M37 103.3c-3 10.7 23 11.5 42.5 9.4-19.5 4.3-49.5 3.8-47-9.4Z"/></g></g>
+</svg>

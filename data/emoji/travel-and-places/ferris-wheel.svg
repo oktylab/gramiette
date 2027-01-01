@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji ferris-wheel">
+<style>
+.ferris-wheel { --loop: 8.067s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.ferris-wheel-pink { fill: var(--emoji-pink-5) }
+.ferris-wheel-pink-2 { fill: var(--emoji-pink-9) }
+.ferris-wheel-pink-3 { animation: ferris-wheel-pink-translate var(--time) linear, ferris-wheel-pink-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ferris-wheel-wheel { translate: 515.8px 454px; animation: ferris-wheel-wheel-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ferris-wheel-purplee { fill: var(--emoji-purple-4) }
+.ferris-wheel-purplee-2 { fill: var(--emoji-purple-7) }
+.ferris-wheel-purplee-3 { animation: ferris-wheel-purplee-translate var(--time) linear, ferris-wheel-pink-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ferris-wheel-blue { fill: var(--emoji-blue-14) }
+.ferris-wheel-blue-2 { fill: var(--emoji-blue-57) }
+.ferris-wheel-blue-3 { animation: ferris-wheel-blue-translate var(--time) cubic-bezier(.17,.17,.83,.83), ferris-wheel-pink-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ferris-wheel-light-blue { fill: var(--emoji-blue-10) }
+.ferris-wheel-light-blue-2 { fill: var(--emoji-blue-120) }
+.ferris-wheel-light-blue-3 { animation: ferris-wheel-light-blue-translate var(--time) linear, ferris-wheel-pink-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ferris-wheel-green { fill: var(--emoji-green-21) }
+.ferris-wheel-green-2 { fill: var(--emoji-green-28) }
+.ferris-wheel-green-3 { animation: ferris-wheel-green-translate var(--time) linear, ferris-wheel-pink-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ferris-wheel-yellow { fill: var(--emoji-yellow-5) }
+.ferris-wheel-yellow-2 { fill: var(--emoji-orange-35) }
+.ferris-wheel-yellow-3 { animation: ferris-wheel-yellow-translate var(--time) linear, ferris-wheel-pink-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ferris-wheel-orange { fill: var(--emoji-orange-14) }
+.ferris-wheel-orange-2 { fill: var(--emoji-red-40) }
+.ferris-wheel-orange-3 { animation: ferris-wheel-orange-translate var(--time) linear, ferris-wheel-pink-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ferris-wheel-red { fill: var(--emoji-red-11) }
+.ferris-wheel-red-2 { fill: var(--emoji-red) }
+.ferris-wheel-red-3 { animation: ferris-wheel-red-translate var(--time) linear, ferris-wheel-pink-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ferris-wheel-wheel-2 { fill: var(--emoji-grey-9) }
+.ferris-wheel-wheel-3 { fill: var(--emoji-grey-50) }
+.ferris-wheel-mask { fill: #ffffff }
+.ferris-wheel-mask-2 { fill: #000000 }
+.ferris-wheel-wheel-4 { fill: var(--emoji-grey-9) }
+.ferris-wheel-wheel-5 { fill: var(--emoji-purple-42) }
+.ferris-wheel-wheel-6 { fill: var(--emoji-purple-55) }
+.ferris-wheel-wheel-center { fill: var(--emoji-grey-2) }
+@keyframes ferris-wheel-pink-translate {
+0%,100%{translate:238px 189px}
+11.98%{translate:233.3px 184.1px}
+12.4%{translate:233.5px 184.3px}
+37.19%{translate:240.2px 190.7px}
+62.81%{translate:252.4px 202.9px}
+85.12%{translate:241.4px 191.3px}
+}
+@keyframes ferris-wheel-pink-rotate {
+0%{rotate:0deg}
+100%{rotate:-360deg}
+}
+@keyframes ferris-wheel-wheel-rotate {
+0%{rotate:0deg}
+100%{rotate:360deg}
+}
+@keyframes ferris-wheel-purplee-translate {
+0%,100%{translate:137px 465px}
+23.97%{translate:119.8px 464.7px}
+24.79%{translate:120px 464.8px}
+74.38%{translate:157px 466.1px}
+74.79%{translate:157.2px 466.1px}
+}
+@keyframes ferris-wheel-blue-translate {
+0%,100%{translate:263.3px 734.8px}
+38.02%{translate:251.6px 747.2px}
+87.6%{translate:275.1px 722.9px}
+}
+@keyframes ferris-wheel-light-blue-translate {
+0%,100%{translate:516px 822px}
+49.59%{translate:512px 840.9px}
+62.81%{translate:514.6px 837.6px}
+73.55%{translate:515.4px 834.4px}
+}
+@keyframes ferris-wheel-green-translate {
+0%,100%{translate:777px 725px}
+11.98%{translate:760px 707.8px}
+12.4%{translate:760.1px 707.9px}
+62.81%{translate:795.8px 742.3px}
+64.05%{translate:795.7px 742.3px}
+}
+@keyframes ferris-wheel-yellow-translate {
+0%,100%{translate:897px 459px}
+24.79%{translate:882px 458.8px}
+75.21%{translate:906px 458.5px}
+76.45%{translate:906.3px 458.5px}
+}
+@keyframes ferris-wheel-orange-translate {
+0%,100%{translate:784px 184px}
+34.71%{translate:773.7px 195.7px}
+38.02%{translate:772.9px 196.9px}
+38.84%{translate:773px 197px}
+64.46%{translate:788.1px 182.4px}
+86.78%{translate:795.2px 176.8px}
+87.19%{translate:795.4px 176.4px}
+88.02%{translate:794.6px 176.8px}
+}
+@keyframes ferris-wheel-red-translate {
+0%,100%{translate:511px 67px}
+50.41%{translate:511.5px 86px}
+74.38%{translate:511.4px 72.8px}
+}
+</style>
+<defs><mask id="ferris-wheel-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 512 512)"><path class="ferris-wheel-mask" d="M0-440c-128-4-350 107-369 376-16 232 230 359 230 359l68-124 42-136 60-5 44 143 81 116c0 0 229-55 227-336-2-302-255-389-383-393Z"/></g></mask><mask id="ferris-wheel-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 512 512)"><path class="ferris-wheel-mask-2" d="M2-482c-128-4-408 143-427 412-25 346 449 439 449 439l9-46-161-47 57-105 42-136 60-5 44 143 67 97-127 53 2 44c0 0 394-133 392-414-2-302-279-431-407-435Z"/></g></mask></defs>
+<g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><g class="ferris-wheel-pink-3"><g transform="translate(-238 -189)"><path class="ferris-wheel-pink" d="M191 157c-13 0-15 13-17 22l-13 66 96 20 50-23-10-67c-2-9-5-17-17-18s-89 0-89 0Z"/><path class="ferris-wheel-pink-2" d="M157 270c-2 12 9 22 16 22s113 2 122 1 18-7 16-19l-5-32-144 0c0 0-4 19-5 28Z"/></g></g></g></g><g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><g class="ferris-wheel-purplee-3"><g transform="translate(-137 -465)"><path class="ferris-wheel-purplee" d="M90 438c-13 0-15 13-16 23l-13 66 95 20 50-24-10-66c-2-10-5-18-17-18s-89-1-89-1Z"/><path class="ferris-wheel-purplee-2" d="M56 551c-2 12 10 22 17 23s112 1 121 0 19-7 17-19l-5-32-145 1c0 0-4 18-5 27Z"/></g></g></g></g><g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><g class="ferris-wheel-blue-3"><g transform="translate(-263.3 -734.8)"><path class="ferris-wheel-blue" d="M219 707c-13 0-15 13-17 22l-13 66 98 20 51-23-11-67c-1-10-5-17-17-18s-91 0-91 0Z"/><path class="ferris-wheel-blue-2" d="M184 820c-2 12 10 22 17 22s116 1 125 1 18-7 16-20l-5-31-148 0c0 0-4 18-5 28Z"/></g></g></g></g><g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><g class="ferris-wheel-light-blue-3"><g transform="translate(-516 -822)"><path class="ferris-wheel-light-blue" d="M469 787c-12 0-14 13-16 22l-13 66 96 20 49-23-10-67c-1-10-5-17-17-18s-89 0-89 0Z"/><path class="ferris-wheel-light-blue-2" d="M435 900c-1 12 10 22 17 22s113 1 122 1 18-7 16-20l-5-31-144 0c0 0-4 18-6 28Z"/></g></g></g></g><g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><g class="ferris-wheel-green-3"><g transform="translate(-777 -725)"><path class="ferris-wheel-green" d="M731 704c-13 0-15 14-17 23l-12 66 95 20 50-23-10-67c-2-10-5-17-17-18s-89-1-89-1Z"/><path class="ferris-wheel-green-2" d="M697 817c-2 12 9 23 17 23s112 1 121 1 19-7 17-20l-5-31-145 0c0 0-4 18-5 27Z"/></g></g></g></g><g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><g class="ferris-wheel-yellow-3"><g transform="translate(-897 -459)"><path class="ferris-wheel-yellow" d="M850 427c-13 0-15 13-17 22l-13 66 96 20 50-23-10-67c-2-10-5-17-17-18s-89 0-89 0Z"/><path class="ferris-wheel-yellow-2" d="M816 540c-2 12 9 22 17 22s112 1 121 1 18-7 17-20l-5-31-145 0c0 0-4 18-5 28Z"/></g></g></g></g><g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><g class="ferris-wheel-orange-3"><g transform="translate(-784 -184)"><path class="ferris-wheel-orange" d="M741 154c-13 0-15 13-17 22l-13 66 96 21 50-24-10-66c-2-10-5-18-17-18s-89-1-89-1Z"/><path class="ferris-wheel-orange-2" d="M707 267c-2 12 9 22 16 23s113 1 122 0 18-7 16-19l-5-32-144 1c0 0-4 18-5 27Z"/></g></g></g></g><g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><g class="ferris-wheel-red-3"><g transform="translate(-511 -67)"><path class="ferris-wheel-red" d="M468 31c-13 0-15 13-16 22l-13 66 95 20 49-23-10-67c-2-10-5-17-17-18s-88 0-88 0Z"/><path class="ferris-wheel-red-2" d="M434 144c-2 12 10 22 17 22s111 1 120 1 18-7 17-20l-5-31-144 0c0 0-4 18-5 28Z"/></g></g></g></g><g mask="url(#ferris-wheel-window)"><g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><path class="ferris-wheel-wheel-2" d="M499 61l24 0 0 411-24 0 0-411Z"/><path class="ferris-wheel-wheel-2" d="M262 716l496-547 18 16-497 548-17-17Z"/><path class="ferris-wheel-wheel-2" d="M234 188l17-17 547 545-17 17-547-545Z"/><path class="ferris-wheel-wheel-2" d="M128 471l0-24 776 2 0 24-776-2Z"/><path class="ferris-wheel-wheel-2" d="M595 252l-84-186 22-10 74 165 158-66 9 22-179 75Z"/><path class="ferris-wheel-wheel-2" d="M892 461l-172-87 43-203 23 5-39 185 156 79-11 21Z"/><path class="ferris-wheel-wheel-2" d="M770 718l-45-179 159-87 12 21-143 78 41 161-24 6Z"/><path class="ferris-wheel-wheel-2" d="M275 725l-23-6 37-156-162-88 12-21 178 97-3 9-39 165Z"/><path class="ferris-wheel-wheel-2" d="M148 462l-12-20 145-84-54-161 23-8 60 181-162 92Z"/><path class="ferris-wheel-wheel-2" d="M433 255l-186-67 8-22 165 59 74-162 22 10-83 182Z"/><path class="ferris-wheel-wheel-2" d="M260 722l168-59 14 21-174 60-8-22Z"/><path class="ferris-wheel-wheel-2" d="M592 682l17-21 165 45-6 23-176-47Z"/><path class="ferris-wheel-wheel-2" d="M512 847l-103-171 21-13 83 139 87-133 20 13-108 165Z"/><path class="ferris-wheel-wheel-2" d="M499 456l25 0 0 350-25 0 0-350Z"/><path class="ferris-wheel-wheel-3" d="M515 249c-42 0-103 18-149 66-38 39-58 93-56 153 5 135 124 190 203 194 53 2 107-18 147-54 38-35 60-85 62-143 3-60-16-112-54-151-47-48-111-65-152-65l-1 0ZM522 686l-10 0c-88-4-221-65-226-217-2-67 19-126 62-171s107-73 167-73c48 0 118 18 171 73 42 44 63 102 61 168-3 65-27 120-71 160-41 38-98 60-154 60Z"/></g></g></g><g mask="url(#ferris-wheel-window-2)"><g class="ferris-wheel-wheel"><g transform="translate(-515.8 -454)"><path class="ferris-wheel-wheel-3" d="M499 61l24 0 0 411-24 0 0-411Z"/><path class="ferris-wheel-wheel-3" d="M262 716l496-547 18 16-497 548-17-17Z"/><path class="ferris-wheel-wheel-3" d="M234 188l17-17 547 545-17 17-547-545Z"/><path class="ferris-wheel-wheel-3" d="M128 471l0-24 776 2 0 24-776-2Z"/><path class="ferris-wheel-wheel-3" d="M595 252l-84-186 22-10 74 165 158-66 9 22-179 75Z"/><path class="ferris-wheel-wheel-3" d="M892 461l-172-87 43-203 23 5-39 185 156 79-11 21Z"/><path class="ferris-wheel-wheel-3" d="M770 718l-45-179 159-87 12 21-143 78 41 161-24 6Z"/><path class="ferris-wheel-wheel-3" d="M275 725l-23-6 37-156-162-88 12-21 178 97-3 9-39 165Z"/><path class="ferris-wheel-wheel-3" d="M148 462l-12-20 145-84-54-161 23-8 60 181-162 92Z"/><path class="ferris-wheel-wheel-3" d="M433 255l-186-67 8-22 165 59 74-162 22 10-83 182Z"/><path class="ferris-wheel-wheel-3" d="M260 722l168-59 14 21-174 60-8-22Z"/><path class="ferris-wheel-wheel-3" d="M592 682l17-21 165 45-6 23-176-47Z"/><path class="ferris-wheel-wheel-3" d="M512 847l-103-171 21-13 83 139 87-133 20 13-108 165Z"/><path class="ferris-wheel-wheel-3" d="M499 456l25 0 0 350-25 0 0-350Z"/><path class="ferris-wheel-wheel-3" d="M515 249c-42 0-103 18-149 66-38 39-58 93-56 153 5 135 124 190 203 194 53 2 107-18 147-54 38-35 60-85 62-143 3-60-16-112-54-151-47-48-111-65-152-65l-1 0ZM522 686l-10 0c-88-4-221-65-226-217-2-67 19-126 62-171s107-73 167-73c48 0 118 18 171 73 42 44 63 102 61 168-3 65-27 120-71 160-41 38-98 60-154 60Z"/></g></g></g><path class="ferris-wheel-wheel-3" d="M637 795c-41 14-84 20-126 18-36-2-76-9-116-23l-18 34c45 16 85 21 125 23l17 1c42 0 92-9 133-23l-15-30Z"/><path class="ferris-wheel-wheel-4" d="M811 176c-91-94-218-127-299-126-103 1-212 49-286 126s-111 179-108 295c6 183 118 295 239 345l20-33c-113-45-221-143-226-313-4-108 30-202 98-272 81-85 189-116 264-116s191 29 275 117c66 68 99 159 95 263-4 104-43 192-112 256-34 31-74 55-117 71l14 31c45-18 89-46 125-79 75-69 118-165 122-277 5-114-31-213-104-288Z"/><path class="ferris-wheel-wheel-3" d="M513 94c-72 1-177 30-255 112-66 68-98 159-95 263 7 232 212 325 348 332 89 4 183-30 251-92 67-62 105-147 109-247 4-101-28-189-92-255-82-84-194-114-266-113ZM526 820l-16 0c-143-7-358-106-366-350-4-109 31-205 100-277 83-86 193-117 269-118s194 30 280 119c68 70 101 163 97 268-4 106-44 196-115 261-67 62-159 97-249 97Z"/><path class="ferris-wheel-wheel-5" d="M363 941l114-253 25-128-28-21-57 170-161 248 107-16Z"/><path class="ferris-wheel-wheel-5" d="M520 565c1 14 36 129 36 129l126 250 95 3-180-261-55-158-22 37Z"/><path class="ferris-wheel-wheel-6" d="M247 930c6-7 162-249 162-249l56-154 23 28-32 133-175 263-36 1 2-22Z"/><path class="ferris-wheel-wheel-6" d="M534 551l41 138 177 264 42-3-178-270-58-150-24 21Z"/><path class="ferris-wheel-wheel-6" d="M193 934c-7 7-5 54 1 56 3 1 158 2 320 2s329 2 331 0c6-2 5-52 0-56-2-3-166-3-329-4-161-1-319-2-323 2Z"/><path class="ferris-wheel-wheel-2" d="M375 459l43 35 1 58 54-5 40 39 37-37 59-2-5-54 35-32-41-45 2-55-54 5-35-41-38 43-57-14 2 62-43 43Z"/><path class="ferris-wheel-wheel-center" d="M417 458l30 25 0 40 38-4 27 28 26-26 42-1-4-38 24-23-28-31 1-38-38 3-24-28-26 30-39-10 1 43-30 30Z"/>
+</svg>

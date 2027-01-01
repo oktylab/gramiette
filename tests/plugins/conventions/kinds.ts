@@ -1,24 +1,50 @@
-import layers from '../../../tooling/eslint/layers.json'
+import { LAYERS } from '../../../tooling/eslint/config/layers'
+import { mayImport } from '../../../tooling/eslint/scopes/layers'
 import { imports, list } from './tree'
 
-type Kind = 'app' | 'function' | 'boundary'
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const guide = 'docs/guides/tests.md'
 
-const LAYERS: Record<string, string[]> = layers
-// where the tables themselves are looked at, and not what the app says of them
-const TABLES = ['models', 'entrypoints/worker']
+export const rules = ['Imports: a test takes only what its kind of test has to do with, SQL included']
+
+type Kind = 'app' | 'page' | 'function' | 'boundary'
+
+const TABLES = ['backend/database/tables', 'backend/entrypoints/worker']
+
 const DATABASE = /^node_modules\/(drizzle-orm|@electric-sql)\b/
-const BOUNDARY = ['clients', 'models', 'entrypoints/worker', 'page/native', 'tooling']
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Three kinds of test and no fourth, by the folder a test stands in: the app, asked as a screen asks it; one function,
-// called with values; and what lies outside, a service, the phone and its disk, an older version's data, a build script.
-// Each may reach for as much of the code as it needs, and types come from anywhere.
+export const broken: Record<string, string>[] = [
+  {
+    'tests/backend/services/diary/DayService.test.ts':
+      "import { DayService } from '@/backend/services/diary/DayService'\n",
+  },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const ENGINE = /^tests\/backend\/(?!clients\/|core\/|database\/|entrypoints\/|repositories\/|utils\/)/
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const BOUNDARY = [
+  'backend/clients',
+  'backend/database',
+  'backend/entrypoints/worker',
+  'frontend/services/phone',
+  'tooling',
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function problems(root: string): string[] {
   return list(root, 'tests/**/*.test.ts').flatMap((file) => {
     const kind = kindOf(file)
     const layer = layerOf(file)
-    const may = kind === 'app' ? ['contracts', 'domain'] : [layer, 'contracts', ...(LAYERS[layer] ?? [])]
+    const seen = LAYERS.includes(layer) ? mayImport(layer) : ['shared']
+    const may = kind === 'app' || kind === 'page' ? ['shared'] : ['shared', ...seen]
     return imports(root, file)
       .filter(({ to, type }) => !type && !isAllowed(to, may))
       .map(({ to, line }) => `${file}:${line}: imports ${to}: ${wayOut(kind, layer, to)}`)
@@ -28,18 +54,26 @@ export function problems(root: string): string[] {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function kindOf(file: string): Kind {
-  if (file.startsWith('tests/services/')) return 'app'
+  if (file.startsWith('tests/frontend/pages/')) return 'page'
+  if (ENGINE.test(file)) return 'app'
   return BOUNDARY.some((folder) => file.startsWith(`tests/${folder}/`)) ? 'boundary' : 'function'
 }
 
-const layerOf = (file: string): string =>
-  Object.keys(LAYERS).find((layer) => file.startsWith(`tests/${layer}/`)) ?? 'tooling'
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const layerOf = (file: string): string => LAYERS.findLast((layer) => matches(`tests/${layer}`, file)) ?? 'tooling'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 function isAllowed(to: string, may: string[]): boolean {
   if (DATABASE.test(to)) return may.some((layer) => TABLES.includes(layer))
-  return !to.startsWith('src/') || may.some((layer) => to === `src/${layer}` || to.startsWith(`src/${layer}/`))
+  return !to.startsWith('src/') || may.some((layer) => matches(`src/${layer}`, to))
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function matches(folder: string, file: string): boolean {
+  return new RegExp(`^${folder.replace('*', '\\w+')}(/|$)`).test(file)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -47,5 +81,6 @@ function isAllowed(to: string, may: string[]): boolean {
 function wayOut(kind: Kind, layer: string, to: string): string {
   if (DATABASE.test(to)) return 'ask the app what it kept, or put rows in with phoneWith() of tests/plugins/rawRows.ts'
   if (kind === 'app') return 'a test of the app asks its endpoints, with the app of tests/plugins/it.ts'
-  return `a test of src/${layer} sees what src/${layer} may see, and the contracts: pass a value in, or test it where both are known`
+  if (kind === 'page') return 'a test of a page opens it, with the page of tests/plugins/onPages.ts'
+  return `a test of src/${layer} sees what src/${layer} may see, and src/shared: pass a value in, or test it where both are known`
 }

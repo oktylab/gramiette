@@ -1,0 +1,439 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji hatching-chick">
+<style>
+.hatching-chick { --loop: 3.467s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.hatching-chick-egg { fill: var(--emoji-grey-29) }
+.hatching-chick-egg-2 { translate: 515px 973.8px; animation: hatching-chick-egg-rotate var(--time) cubic-bezier(.17,0,.83,1) }
+.hatching-chick-body { fill: var(--emoji-yellow-15); animation: hatching-chick-body-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-body-fade-2 { animation: hatching-chick-body-fade var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-body-2 { animation: hatching-chick-body-translate var(--time) cubic-bezier(.17,0,.67,1), hatching-chick-body-rotate var(--time) cubic-bezier(.17,0,.83,1) }
+.hatching-chick-head { fill: var(--emoji-yellow-15) }
+.hatching-chick-head-2 { animation: hatching-chick-head-translate var(--time) linear, hatching-chick-head-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.hatching-chick-mouth { fill: var(--emoji-orange-14) }
+.hatching-chick-mouth-2 { fill: var(--emoji-orange) }
+.hatching-chick-null-face { animation: hatching-chick-null-face-translate var(--time) cubic-bezier(.33,0,.67,1), hatching-chick-null-face-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.hatching-chick-wing { fill: var(--emoji-yellow-15); animation: hatching-chick-wing-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-wing-2 { fill: var(--emoji-orange-14); animation: hatching-chick-wing-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-wing-fade-2 { animation: hatching-chick-wing-fade var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-wing-3 { translate: 542.2px 285.9px; animation: hatching-chick-wing-rotate var(--time) linear }
+.hatching-chick-body-3 { animation: hatching-chick-body-translate-2 var(--time) linear, hatching-chick-body-rotate-2 var(--time) linear }
+.hatching-chick-egg-3 { translate: 515px 973.8px; animation: hatching-chick-egg-rotate-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.hatching-chick-wing-shown-2 { animation: hatching-chick-wing-shown var(--time) steps(1, end) }
+.hatching-chick-wing-4 { fill: var(--emoji-yellow-15); animation: hatching-chick-wing-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-wing-5 { fill: var(--emoji-orange-14); animation: hatching-chick-wing-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-wing-fade-4 { animation: hatching-chick-wing-fade-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-wing-6 { animation: hatching-chick-wing-translate var(--time) linear, hatching-chick-wing-rotate-2 var(--time) linear }
+.hatching-chick-body-4 { animation: hatching-chick-body-translate-3 var(--time) linear, hatching-chick-body-rotate-3 var(--time) linear }
+.hatching-chick-egg-4 { translate: 515px 973.8px; animation: hatching-chick-egg-rotate-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.hatching-chick-wing-shown-4 { animation: hatching-chick-wing-shown-3 var(--time) steps(1, end) }
+.hatching-chick-eyes { fill: var(--emoji-grey-18) }
+.hatching-chick-egg-5 { fill: var(--emoji-grey-5) }
+.hatching-chick-egg-6 { fill: var(--emoji-grey) }
+.hatching-chick-wing-7 { fill: var(--emoji-orange-14) }
+.hatching-chick-wing-8 { translate: 542.2px 285.9px; animation: hatching-chick-wing-rotate-3 var(--time) linear }
+.hatching-chick-body-5 { animation: hatching-chick-body-translate-4 var(--time) linear, hatching-chick-body-rotate-4 var(--time) linear }
+.hatching-chick-egg-7 { translate: 515px 973.8px }
+.hatching-chick-wing-shown-6 { animation: hatching-chick-wing-shown-5 var(--time) steps(1, end) }
+.hatching-chick-wing-9 { translate: 133.8px 261px; animation: hatching-chick-wing-rotate-4 var(--time) linear }
+.hatching-chick-wing-10 { fill: var(--emoji-yellow-15); animation: hatching-chick-wing-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-wing-11 { fill: var(--emoji-orange-14); animation: hatching-chick-wing-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hatching-chick-wing-12 { translate: 542.2px 285.9px; animation: hatching-chick-wing-rotate-5 var(--time) cubic-bezier(.17,0,.83,1) }
+.hatching-chick-body-6 { animation: hatching-chick-body-translate-5 var(--time) cubic-bezier(.17,0,.67,1), hatching-chick-body-rotate-5 var(--time) linear }
+.hatching-chick-egg-8 { translate: 515px 973.8px; animation: hatching-chick-egg-rotate-4 var(--time) cubic-bezier(.17,0,.83,1) }
+.hatching-chick-wing-shown-8 { animation: hatching-chick-wing-shown-7 var(--time) steps(1, end) }
+.hatching-chick-wing-13 { fill: var(--emoji-yellow-15); animation: hatching-chick-wing-shape-7 var(--time) linear }
+.hatching-chick-wing-14 { fill: var(--emoji-orange-14); animation: hatching-chick-wing-shape-8 var(--time) linear }
+.hatching-chick-wing-15 { animation: hatching-chick-wing-translate-2 var(--time) linear, hatching-chick-wing-rotate-6 var(--time) linear }
+.hatching-chick-body-7 { animation: hatching-chick-body-translate-6 var(--time) cubic-bezier(.33,0,.67,1), hatching-chick-body-rotate-6 var(--time) linear }
+.hatching-chick-egg-9 { translate: 515px 973.8px; animation: hatching-chick-egg-rotate-5 var(--time) cubic-bezier(.17,0,.83,1) }
+.hatching-chick-wing-shown-10 { animation: hatching-chick-wing-shown-9 var(--time) steps(1, end) }
+@keyframes hatching-chick-egg-rotate {
+17.31%,0%,82.69%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+25%{rotate:-2deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+31.73%{rotate:1deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+37.5%{rotate:-0.5deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.27%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+49.04%{rotate:2deg}
+55.77%{rotate:-1deg}
+61.54%{rotate:0.5deg}
+66.35%{rotate:-0.2deg}
+71.15%{rotate:-0.5deg}
+76.92%{rotate:0.2deg}
+}
+@keyframes hatching-chick-body-shape {
+9.62%,43.27%,0%,72.12%,77.88%,100%{d:path("M92 256c-67 131-92 403 113 444 182 36 465 53 410-408-35-292-410-255-523-36Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+14.42%{d:path("M92 256c-67 131-118 439 86 480 183 36 492 17 437-444-35-292-410-255-523-36Z")}
+18.27%{d:path("M92 256c-67 131-131 431 91 474 302 59 487 23 432-438-35-292-410-255-523-36Z")}
+21.15%{d:path("M92 256c-67 131-86 342 133 385 286 56 445 112 390-349-35-292-410-255-523-36Z")}
+21.63%{d:path("M92 256c-67 131-33 180 186 222 283 56 375 138 337-186-34-292-410-255-523-36Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+45.19%{d:path("M95 254c-67 132-28 252 176 293 183 36 399 206 344-255-35-292-407-256-520-38Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+66.35%,49.04%{d:path("M104 251c-68 132-39 416 165 457 182 36 401 45 346-416-35-292-398-259-511-41Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes hatching-chick-body-fade {
+21.63%,0%,45.19%,100%{opacity:1}
+44.71%,22.12%{opacity:0}
+}
+@keyframes hatching-chick-body-translate {
+9.62%,0%,86.54%,100%{translate:377.2px 14px;animation-timing-function:cubic-bezier(.33,0,.4,1)}
+16.35%,14.42%{translate:377.2px -4px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+23.08%{translate:357.2px 340px}
+27.88%{translate:357.2px 310px}
+43.27%,31.73%{translate:357.2px 320px}
+49.04%{translate:377.2px -6px}
+53.85%{translate:377.2px 14px}
+57.69%{translate:377.2px 6px}
+66.35%,62.5%{translate:377.2px 8px}
+72.12%{translate:377.2px 28px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+77.88%{translate:377.2px 8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+82.69%{translate:377.2px 16px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes hatching-chick-body-rotate {
+9.62%,0%,81.73%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+45.19%,14.42%{rotate:-4deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+51.92%,65.38%{rotate:3deg}
+58.65%,76.92%{rotate:1deg}
+66.35%{rotate:3deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+72.12%{rotate:-2deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+}
+@keyframes hatching-chick-head-translate {
+5.77%,0%,23.08%,49.04%,72.12%,100%{translate:367.9px 192px}
+6.73%{translate:367.8px 193.2px}
+8.17%{translate:367.8px 196.8px}
+8.65%{translate:367.9px 196px}
+9.13%{translate:367.9px 195.6px}
+9.62%{translate:367.9px 194.4px}
+10.1%{translate:368px 192.6px}
+10.58%{translate:368.1px 190.3px}
+12.5%{translate:368.6px 179.7px}
+12.98%{translate:368.7px 177.5px}
+13.46%{translate:368.8px 175.7px}
+13.94%{translate:368.8px 174.5px}
+14.42%{translate:368.8px 174px}
+15.38%{translate:368.8px 174.6px}
+16.83%{translate:368.7px 176.9px}
+18.27%{translate:368.5px 180.3px}
+21.63%{translate:368px 189.5px}
+22.6%{translate:367.9px 191.6px}
+39.42%{translate:367.9px 192px;animation-timing-function:cubic-bezier(.43,0,.78,1)}
+43.27%{translate:366.6px 210px}
+43.75%{translate:366.6px 209.2px}
+44.23%{translate:366.7px 207.8px}
+48.08%{translate:367.7px 194.1px}
+48.56%{translate:367.8px 192.8px}
+}
+@keyframes hatching-chick-head-rotate {
+43.27%,0%,72.12%,100%{rotate:0deg}
+66.35%,49.04%{rotate:7deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes hatching-chick-null-face-translate {
+5.77%,40.38%,0%,25%,88.46%,100%{translate:289.1px 299.7px}
+9.62%{translate:289.1px 307.7px}
+14.42%{translate:291.5px 225.7px;animation-timing-function:cubic-bezier(.7,0,.67,1)}
+43.27%{translate:288.9px 303.7px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+49.04%{translate:284.8px 237.9px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+53.85%{translate:286.4px 249.8px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+66.35%,58.65%{translate:285.8px 245.9px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+72.12%{translate:288.8px 309.7px}
+77.88%{translate:289px 293.7px}
+83.65%{translate:289.1px 301.7px}
+}
+@keyframes hatching-chick-null-face-rotate {
+9.62%,0%,78.85%,100%{rotate:0deg}
+66.35%,14.42%{rotate:-8deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+73.08%{rotate:1deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+}
+@keyframes hatching-chick-wing-shape {
+0%,12.5%{d:path("M141 83c0 0 24 43 101 93 47 31 94 54 86 73-10 23-56 36-76 34-83-8-200-75-226-168s72-115 117-32")}
+18.27%{d:path("M141 83c0 0-3 26 75 76 47 31 93 54 85 73-9 23-55 36-75 34-83-8-174-58-200-151s72-115 117-32")}
+20.19%,100%{d:path("M131 42c0 0 43 51 95 113 37 42 83 58 75 77-9 23-55 36-75 34-83-8-174-58-200-151s60-159 106-76")}
+}
+@keyframes hatching-chick-wing-shape-2 {
+0%,12.5%{d:path("M114 216c-9 11 3 26 22 41s66 50 135 39c55-9 64-55 54-51s-31 24-56 27-61-2-88-20c-22-14-29-22-42-31-4-4-16-15-25-5Z")}
+18.27%,100%{d:path("M107 217c-7 12 6 26 27 37s58 32 111 25c55-8 64-55 54-50s-31 24-57 26-35 3-64-11c-23-11-32-18-45-26-5-2-18-13-26-1Z")}
+}
+@keyframes hatching-chick-wing-fade {
+20.19%,0%,12.5%,46.15%,100%{opacity:1}
+45.19%,21.15%{opacity:0}
+}
+@keyframes hatching-chick-wing-rotate {
+0%,12.5%{rotate:-6.84deg}
+13.46%{rotate:-8.44deg}
+13.94%{rotate:-9.08deg}
+14.42%{rotate:-9.57deg}
+14.9%{rotate:-9.89deg}
+15.38%{rotate:-10deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+43.27%,21.15%{rotate:35deg;animation-timing-function:cubic-bezier(.17,0,.58,-2.9)}
+46.15%{rotate:32.5deg;animation-timing-function:cubic-bezier(.42,.23,.83,1)}
+49.04%,100%{rotate:-9deg}
+}
+@keyframes hatching-chick-body-translate-2 {
+0%,12.5%{translate:377.2px -0.5px}
+12.98%{translate:377.2px -2.2px}
+13.46%{translate:377.2px -3.3px}
+16.35%,14.42%{translate:377.2px -4px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+23.08%{translate:357.2px 340px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+27.88%{translate:357.2px 310px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+43.27%,31.73%{translate:357.2px 320px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+49.04%,100%{translate:377.2px -6px}
+}
+@keyframes hatching-chick-body-rotate-2 {
+0%,12.5%{rotate:-2.2deg}
+13.94%,45.67%{rotate:-3.74deg}
+45.19%,14.42%{rotate:-4deg}
+46.15%{rotate:-3.22deg}
+49.04%,100%{rotate:0.7deg}
+}
+@keyframes hatching-chick-egg-rotate-2 {
+17.31%,0%,12.5%{rotate:0deg}
+25%{rotate:-2deg}
+31.73%{rotate:1deg}
+37.5%{rotate:-0.5deg}
+43.27%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+49.04%,100%{rotate:2deg}
+}
+@keyframes hatching-chick-wing-shown {
+0%,49.04%,100%{opacity:0}
+12.5%{opacity:1}
+}
+@keyframes hatching-chick-wing-shape-3 {
+15.38%,0%,12.5%{d:path("M405 11c-17-11-40-8-53 7-50 55-104 106-163 145-69 46-189 111 20 110 64 0 164-139 207-206 12-18 7-43-11-56Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+20.19%{d:path("M405 11c-17-11-16-46-29-31-50 55-72 68-131 107-69 45-160 103 49 103 65 0 79-56 122-123 12-18 7-43-11-56Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+43.27%{d:path("M405 11c-17-11-40-8-53 7-50 55-104 106-163 145-69 46-189 111 20 110 64 0 164-139 207-206 12-18 7-43-11-56Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+45.19%{d:path("M402 14c-17-10-34-43-60-19-69 65-116 67-164 108-55 50-92 153 109 146 65-3 85-110 125-179 12-19 10-44-10-56Z")}
+46.15%{d:path("M401 17c-18-10-115-41-122-23-37 97-82 114-121 157-44 53 87 135 283 122 64-4-70-131-32-200 11-20 12-46-8-56Z")}
+46.63%{d:path("M415-10c-17-11-172-15-171 4-5 63-37 97-69 142-40 60-45 134 109 132 64 0 111-129 153-222 9-21-3-44-22-56Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+47.12%{d:path("M405 11c-17-11-205 0-200 19 13 45-12 87-40 134-37 64-118 133 11 138 64 2 214-129 257-235 9-21-10-43-28-56Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+66.35%,50%{d:path("M405 11c-17-11-145-43-152-24-30 76-49 125-79 170-33 46-100 125 22 129 64 1 194-113 237-219 9-21-10-43-28-56Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+69.23%{d:path("M440-22c-17-11-200 21-194 40 16 56-20 91-58 106-51 19-171 62-15 119 61 22 214-24 285-209 11-19 0-43-18-56Z")}
+71.15%,100%{d:path("M411 5c-17-11-69-3-79 13-37 55-96 87-150 128-62 45-178 112 23 111 64-1 175-126 219-196 12-19 6-43-13-56Z")}
+}
+@keyframes hatching-chick-wing-shape-4 {
+15.38%,0%,12.5%{d:path("M305 192c17 13-5 32-13 41-6 6-44 53-95 59-49 6-77-9-97-27-17-15-7-23 5-13 7 6 40 20 82 14 42-7 71-36 83-48 7-8 24-34 35-26Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+20.19%{d:path("M375 129c16 14-6 35-15 44-6 5-34 30-78 35-49 7-77-9-97-27-17-15-6-23 6-13 7 7 39 21 81 14 42-7 53-18 66-30 8-7 26-32 37-23Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+43.27%{d:path("M305 192c17 13-5 32-13 41-6 6-44 53-95 59-49 6-77-9-97-27-17-15-7-23 5-13 7 6 40 20 82 14 42-7 71-36 83-48 7-8 24-34 35-26Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+45.19%{d:path("M317 185c18 12-3 33-11 43-5 6 150 12 99 21-48 7-76-4-97-21-17-15-7-23 5-13 8 6 40 16 81 8 42-9-122 3-111-11 7-7 23-34 34-27Z")}
+46.15%{d:path("M327 180c18 12-2 34-9 44-5 6 170 51 119 62-48 9-75 0-96-17-18-13-8-22 4-13 8 6 39 14 81 4 41-10-143-38-133-51 7-8 22-36 34-29Z")}
+46.63%{d:path("M329 200c17 12-4 35-12 44-6 6 38 22-13 32-45 9-74 3-94-14-17-15-7-23 5-13 7 6 31 12 73 4 42-8-7-16 5-29 8-7 25-33 36-24Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+47.12%{d:path("M320 214c16 13-5 36-14 44-6 6-46 39-96 49-44 9-74 5-94-13-17-15-6-24 6-13 7 6 27 11 69 4 42-7 79-36 92-48 7-7 26-32 37-23Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+66.35%,50%{d:path("M372 145c17 13-3 36-11 46-6 5-75 88-130 99-49 9-73 6-93-12-16-15-6-23 6-13 7 7 37 11 77-2 43-14 103-80 115-92 7-8 24-34 36-26Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+69.23%{d:path("M334 198c11 18-17 29-28 34-8 3-80 40-131 26-48-13-68-33-79-57-9-21 3-24 10-10 4 9 29 31 71 39 43 8 98-16 114-23 10-4 36-21 43-9Z")}
+71.15%,100%{d:path("M314 185c17 13-5 32-13 41-5 6-53 42-105 48-49 6-77-8-96-26-17-15-7-23 5-13 7 7 40 20 82 13 42-8 73-39 85-52 7-7 31-19 42-11Z")}
+}
+@keyframes hatching-chick-wing-fade-3 {
+20.19%,0%,12.5%,45.19%,100%{opacity:1}
+44.23%,21.15%{opacity:0}
+}
+@keyframes hatching-chick-wing-translate {
+15.38%,0%,12.5%{translate:134px 259px}
+32.69%{translate:133px 260.4px}
+44.23%{translate:133.8px 261px}
+45.19%,66.35%,50%{translate:145.8px 261.3px}
+47.12%{translate:230.5px 261.3px}
+47.6%{translate:208.9px 260.7px}
+48.08%{translate:185.8px 260.3px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+66.83%{translate:147.5px 261.3px}
+67.31%{translate:151.8px 261.3px}
+68.27%{translate:163.3px 261.3px}
+68.75%{translate:168.4px 261.3px}
+69.23%{translate:170.8px 261.3px}
+69.71%{translate:171.6px 261.3px}
+70.19%{translate:171.2px 261.5px}
+70.67%{translate:160.8px 261.4px}
+71.15%,100%{translate:148.5px 261.2px}
+}
+@keyframes hatching-chick-wing-rotate-2 {
+0%,12.5%{rotate:6.15deg}
+13.46%{rotate:7.59deg}
+13.94%{rotate:8.17deg}
+14.9%{rotate:8.9deg}
+15.38%{rotate:9deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+43.27%,21.15%{rotate:-39deg;animation-timing-function:cubic-bezier(.17,0,.57,10.21)}
+45.19%{rotate:-42.42deg;animation-timing-function:cubic-bezier(.4,.46,.67,1)}
+50%{rotate:115deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+52.88%{rotate:100deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+55.77%{rotate:114deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+58.65%{rotate:94deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+62.5%{rotate:113deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+66.35%{rotate:103deg}
+66.83%{rotate:98.38deg}
+67.31%{rotate:90.09deg}
+67.79%{rotate:80.44deg}
+68.27%{rotate:70.09deg}
+68.75%{rotate:59.38deg}
+69.71%{rotate:37.62deg}
+70.19%{rotate:26.91deg}
+70.67%{rotate:16.56deg}
+71.15%,100%{rotate:6.91deg}
+}
+@keyframes hatching-chick-body-translate-3 {
+0%,12.5%{translate:377.2px -0.5px}
+12.98%{translate:377.2px -2.2px}
+13.46%{translate:377.2px -3.3px}
+16.35%,14.42%{translate:377.2px -4px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+23.08%{translate:357.2px 340px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+27.88%{translate:357.2px 310px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+43.27%,31.73%{translate:357.2px 320px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+49.04%{translate:377.2px -6px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+53.85%{translate:377.2px 14px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+57.69%{translate:377.2px 6px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+66.35%,62.5%{translate:377.2px 8px}
+66.83%{translate:377.2px 8.9px}
+67.31%{translate:377.2px 10.8px}
+69.71%{translate:377.2px 21.7px}
+70.67%{translate:377.2px 25.3px}
+71.15%,100%{translate:377.2px 26.7px}
+}
+@keyframes hatching-chick-body-rotate-3 {
+0%,12.5%{rotate:-2.2deg}
+13.94%{rotate:-3.74deg}
+45.19%,14.42%{rotate:-4deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+51.92%,65.38%{rotate:3deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+58.65%{rotate:1deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+66.35%{rotate:3deg}
+66.83%{rotate:2.76deg}
+67.31%{rotate:2.3deg}
+69.71%{rotate:-0.43deg}
+71.15%,100%{rotate:-1.67deg}
+}
+@keyframes hatching-chick-egg-rotate-3 {
+17.31%,0%,12.5%{rotate:0deg}
+25%{rotate:-2deg}
+31.73%{rotate:1deg}
+37.5%,71.15%,100%{rotate:-0.5deg}
+43.27%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+49.04%{rotate:2deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+55.77%{rotate:-1deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+61.54%{rotate:0.5deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+66.35%{rotate:-0.2deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes hatching-chick-wing-shown-3 {
+0%,71.15%,100%{opacity:0}
+12.5%{opacity:1}
+}
+@keyframes hatching-chick-wing-rotate-3 {
+7.69%,0%{rotate:0deg}
+8.17%{rotate:-0.11deg}
+8.65%{rotate:-0.43deg}
+9.62%{rotate:-1.56deg}
+10.58%{rotate:-3.16deg}
+12.5%,100%{rotate:-6.84deg}
+}
+@keyframes hatching-chick-body-translate-4 {
+9.62%,0%{translate:377.2px 14px}
+10.1%{translate:377.2px 13.4px}
+10.58%{translate:377.2px 11.5px}
+12.02%{translate:377.2px 1.8px}
+12.5%,100%{translate:377.2px -0.5px}
+}
+@keyframes hatching-chick-body-rotate-4 {
+9.62%,0%{rotate:0deg}
+10.58%{rotate:-0.36deg}
+11.54%{rotate:-1.18deg}
+12.5%,100%{rotate:-2.2deg}
+}
+@keyframes hatching-chick-wing-shown-5 {
+0%{opacity:1}
+12.5%,100%{opacity:0}
+}
+@keyframes hatching-chick-wing-rotate-4 {
+7.69%,0%{rotate:0deg}
+8.17%{rotate:0.1deg}
+8.65%{rotate:0.39deg}
+9.62%{rotate:1.41deg}
+10.58%{rotate:2.85deg}
+12.5%,100%{rotate:6.15deg}
+}
+@keyframes hatching-chick-wing-shape-5 {
+0%,49.04%{d:path("M141 83c0 0 12 37 89 88 48 31 94 54 86 73-9 22-55 35-75 33-83-8-189-69-215-162s72-115 117-32")}
+51.92%,100%{d:path("M141 83c0 0 24 43 101 93 47 31 94 54 86 73-10 23-56 36-76 34-83-8-200-75-226-168s72-115 117-32")}
+}
+@keyframes hatching-chick-wing-shape-6 {
+0%,49.04%{d:path("M103 211c-10 11 2 26 22 40s65 51 135 39c54-9 64-54 54-50s-31 24-57 26-61-1-87-19c-22-14-30-22-42-32-5-3-16-15-25-4Z")}
+51.92%,100%{d:path("M114 216c-9 11 3 26 22 41s66 50 135 39c55-9 64-55 54-51s-31 24-56 27-61-2-88-20c-22-14-29-22-42-31-4-4-16-15-25-5Z")}
+}
+@keyframes hatching-chick-wing-rotate-5 {
+0%,49.04%{rotate:-9deg}
+53.85%,79.81%{rotate:-2deg}
+66.35%,58.65%{rotate:-4deg}
+70.19%{rotate:-6deg}
+75%{rotate:3deg}
+86.54%,100%{rotate:0deg}
+}
+@keyframes hatching-chick-body-translate-5 {
+0%,49.04%{translate:377.2px -6px}
+53.85%,86.54%,100%{translate:377.2px 14px}
+57.69%{translate:377.2px 6px}
+66.35%,62.5%{translate:377.2px 8px}
+72.12%{translate:377.2px 28px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+77.88%{translate:377.2px 8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+82.69%{translate:377.2px 16px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes hatching-chick-body-rotate-5 {
+0%,49.04%{rotate:0.7deg}
+50.48%{rotate:2.28deg}
+51.44%{rotate:2.9deg}
+51.92%,65.38%{rotate:3deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+58.65%,76.92%{rotate:1deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+66.35%{rotate:3deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+72.12%{rotate:-2deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+81.73%,100%{rotate:0deg}
+}
+@keyframes hatching-chick-egg-rotate-4 {
+0%,49.04%{rotate:2deg}
+55.77%{rotate:-1deg}
+61.54%{rotate:0.5deg}
+66.35%{rotate:-0.2deg}
+71.15%{rotate:-0.5deg}
+76.92%{rotate:0.2deg}
+82.69%,100%{rotate:0deg}
+}
+@keyframes hatching-chick-wing-shown-7 {
+0%{opacity:0}
+49.04%,100%{opacity:1}
+}
+@keyframes hatching-chick-wing-shape-7 {
+0%,71.15%{d:path("M405 11c-17-11-45-8-58 7-50 55-105 101-160 142-65 50-186 114 21 114 65 0 164-140 207-206 12-19 8-44-10-57Z")}
+72.12%,100%{d:path("M405 11c-17-11-40-8-53 7-50 55-104 106-163 145-69 46-189 111 20 110 64 0 164-139 207-206 12-18 7-43-11-56Z")}
+}
+@keyframes hatching-chick-wing-shape-8 {
+0%,71.15%{d:path("M307 188c17 13-5 32-13 41-6 6-46 57-97 63-49 6-77-9-97-27-16-15-6-23 6-13 7 7 39 20 81 14s73-40 85-52c7-8 24-34 35-26Z")}
+72.12%,100%{d:path("M305 192c17 13-5 32-13 41-6 6-44 53-95 59-49 6-77-9-97-27-17-15-7-23 5-13 7 6 40 20 82 14s71-36 83-48c7-8 24-34 35-26Z")}
+}
+@keyframes hatching-chick-wing-translate-2 {
+0%,71.15%{translate:148.5px 261.2px}
+71.63%{translate:138.2px 261.1px}
+72.12%,100%{translate:133.8px 261px}
+}
+@keyframes hatching-chick-wing-rotate-6 {
+0%,71.15%{rotate:6.91deg}
+71.63%{rotate:-1.38deg}
+72.12%{rotate:-6deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+76.92%{rotate:3deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+81.73%{rotate:-1deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+87.5%,100%{rotate:0deg}
+}
+@keyframes hatching-chick-body-translate-6 {
+0%,71.15%{translate:377.2px 26.7px;animation-timing-function:linear}
+71.63%{translate:377.2px 27.6px;animation-timing-function:linear}
+72.12%{translate:377.2px 28px}
+77.88%{translate:377.2px 8px}
+82.69%{translate:377.2px 16px}
+86.54%,100%{translate:377.2px 14px}
+}
+@keyframes hatching-chick-body-rotate-6 {
+0%,71.15%{rotate:-1.67deg}
+72.12%{rotate:-2deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+76.92%{rotate:1deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+81.73%,100%{rotate:0deg}
+}
+@keyframes hatching-chick-egg-rotate-5 {
+0%,71.15%{rotate:-0.5deg}
+76.92%{rotate:0.2deg}
+82.69%,100%{rotate:0deg}
+}
+@keyframes hatching-chick-wing-shown-9 {
+0%{opacity:0}
+71.15%,100%{opacity:1}
+}
+</style>
+<g class="hatching-chick-egg-2"><g transform="translate(-382.9 -417.1)"><g transform="matrix(1 0 0 1 54.1 -3.4)"><path class="hatching-chick-egg" d="M0 67l42-67 128 67 154-65 128 76 150-63 54 48-6 108-201 66-307-49-142-116"/></g></g></g><g class="hatching-chick-egg-2"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-2"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-body-fade-2"><path class="hatching-chick-body" d="M92 256c-67 131-92 403 113 444 182 36 465 53 410-408-35-292-410-255-523-36Z"/></g></g></g></g></g><g class="hatching-chick-egg-2"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-2"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-head-2"><g transform="translate(-291.2 -271.6)"><path class="hatching-chick-head" d="M536 371c0 0 46-147-53-249-93-96-282-122-395-6-88 90-74 219-74 219 10 94 71 201 240 205s263-90 282-169Z"/></g></g></g></g></g></g><g class="hatching-chick-egg-2"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-2"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-head-2"><g transform="translate(-291.2 -271.6)"><g class="hatching-chick-null-face"><g transform="translate(-552 -338)"><g transform="matrix(1 0 0 1 461.4 274.5)"><path class="hatching-chick-mouth" d="M110 3c-6-3-89 67-89 67s41 96 45 96 84-65 84-65-36-96-40-98Z"/><path class="hatching-chick-mouth-2" d="M5 62c-5 11 4 18 21 24s28 8 28 8 8 30 21 33 34-19 34-19 17 2 24 2 26 7 28-7c3-17-19-14-26-16l-23-6c0 0-5-31-16-34s-34 23-34 23l-26-8c-6-2-26-10-31 0Z"/></g></g></g></g></g></g></g></g></g><g class="hatching-chick-wing-shown-2"><g class="hatching-chick-egg-3"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-3"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-wing-3"><g transform="translate(-69.9 -77.6)"><g class="hatching-chick-wing-fade-2"><path class="hatching-chick-wing" d="M141 83c0 0 24 43 101 93 47 31 94 54 86 73-10 23-56 36-76 34-83-8-200-75-226-168s72-115 117-32"/><path class="hatching-chick-wing-2" d="M114 216c-9 11 3 26 22 41s66 50 135 39c55-9 64-55 54-51s-31 24-56 27-61-2-88-20c-22-14-29-22-42-31-4-4-16-15-25-5Z"/></g></g></g></g></g></g></g></g><g class="hatching-chick-wing-shown-4"><g class="hatching-chick-egg-4"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-4"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-wing-6"><g transform="translate(-376.3 -43)"><g class="hatching-chick-wing-fade-4"><path class="hatching-chick-wing-4" d="M405 11c-17-11-40-8-53 7-50 55-104 106-163 145-69 46-189 111 20 110 64 0 164-139 207-206 12-18 7-43-11-56Z"/><path class="hatching-chick-wing-5" d="M305 192c17 13-5 32-13 41-6 6-44 53-95 59-49 6-77-9-97-27-17-15-7-23 5-13 7 6 40 20 82 14 42-7 71-36 83-48 7-8 24-34 35-26Z"/></g></g></g></g></g></g></g></g><g class="hatching-chick-egg-2"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-2"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-head-2"><g transform="translate(-291.2 -271.6)"><g class="hatching-chick-null-face"><g transform="translate(-552 -338)"><g transform="matrix(1 0 0 1 389.2 208.5)"><path class="hatching-chick-eyes" d="M70 43c-2 23-14 46-38 42-25-4-32-25-30-48s20-37 38-35 32 18 30 41Z"/><path class="hatching-chick-eyes" d="M343 101c-4 23-19 43-42 38-25-5-30-28-23-56 5-22 25-30 42-27s28 22 23 45Z"/></g></g></g></g></g></g></g></g></g><g class="hatching-chick-egg-2"><g transform="translate(-382.9 -417.1)"><path class="hatching-chick-egg-5" d="M394 424c218-2 366-185 373-331 1-14 1-24 1-24l-70-33-63 50c0 0-111-80-122-82s-129 75-129 75-123-79-133-79-108 73-108 73l-73-50-70 40c0 0 8 363 394 361Z"/><path class="hatching-chick-egg-6" d="M98 233c34 51 61 72 72 81s27 19 37 7-1-25-16-40-50-52-65-73-29-64-32-73-15-27-31-19-10 27-6 39 13 36 41 78Z"/><path class="hatching-chick-egg-6" d="M236 335c3-11 16-16 30-12s21 16 18 27-17 16-30 12-22-16-18-27Z"/></g></g><g class="hatching-chick-wing-shown-6"><g class="hatching-chick-egg-7"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-5"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-wing-8"><g transform="translate(-69.9 -77.6)"><path class="hatching-chick-head" d="M141 83c0 0 24 43 101 93 47 31 94 54 86 73-10 23-56 36-76 34-83-8-200-75-226-168s72-115 117-32"/><path class="hatching-chick-wing-7" d="M114 216c-9 11 3 26 22 41s66 50 135 39c55-9 64-55 54-51s-31 24-56 27-61-2-88-20c-22-14-29-22-42-31-4-4-16-15-25-5Z"/></g></g></g></g></g></g></g><g class="hatching-chick-wing-shown-6"><g class="hatching-chick-egg-7"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-5"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-wing-9"><g transform="translate(-376.3 -43)"><path class="hatching-chick-head" d="M405 11c-17-11-40-8-53 7-50 55-104 106-163 145-69 46-189 111 20 110 64 0 164-139 207-206 12-18 7-43-11-56Z"/><path class="hatching-chick-wing-7" d="M305 192c17 13-5 32-13 41-6 6-44 53-95 59-49 6-77-9-97-27-17-15-7-23 5-13 7 6 40 20 82 14s71-36 83-48c7-8 24-34 35-26Z"/></g></g></g></g></g></g></g><g class="hatching-chick-wing-shown-8"><g class="hatching-chick-egg-8"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-6"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-wing-12"><g transform="translate(-69.9 -77.6)"><path class="hatching-chick-wing-10" d="M141 83c0 0 12 37 89 88 48 31 94 54 86 73-9 22-55 35-75 33-83-8-189-69-215-162s72-115 117-32"/><path class="hatching-chick-wing-11" d="M103 211c-10 11 2 26 22 40s65 51 135 39c54-9 64-54 54-50s-31 24-57 26-61-1-87-19c-22-14-30-22-42-32-5-3-16-15-25-4Z"/></g></g></g></g></g></g></g><g class="hatching-chick-wing-shown-10"><g class="hatching-chick-egg-9"><g transform="translate(-382.9 -417.1)"><g class="hatching-chick-body-7"><g transform="translate(-323.1 -452.8)"><g class="hatching-chick-wing-15"><g transform="translate(-376.3 -43)"><path class="hatching-chick-wing-13" d="M405 11c-17-11-45-8-58 7-50 55-105 101-160 142-65 50-186 114 21 114 65 0 164-140 207-206 12-19 8-44-10-57Z"/><path class="hatching-chick-wing-14" d="M307 188c17 13-5 32-13 41-6 6-46 57-97 63-49 6-77-9-97-27-16-15-6-23 6-13 7 7 39 20 81 14s73-40 85-52c7-8 24-34 35-26Z"/></g></g></g></g></g></g></g>
+</svg>

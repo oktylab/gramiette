@@ -1,0 +1,1389 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji maracas">
+<style>
+.maracas { --loop: 1.533s; --time: calc(var(--loop) * var(--emoji-tempo)); }
+.maracas-lines { fill: var(--emoji-grey-51) }
+.maracas-lines-2 { translate: 321.9px 400.9px; rotate: 0.03deg; animation: maracas-lines-scale var(--time) linear }
+.maracas-maracas { animation: maracas-maracas-translate var(--time) linear, maracas-maracas-rotate var(--time) linear }
+.maracas-white-solid { translate: 724px 524px; animation: maracas-white-solid-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.maracas-lines-shown-2 { animation: maracas-lines-shown var(--time) steps(1, end) }
+.maracas-lines-3 { translate: 125.4px 218px; rotate: 0.03deg; animation: maracas-lines-scale-2 var(--time) linear }
+.maracas-maracas-2 { animation: maracas-maracas-translate-2 var(--time) linear }
+.maracas-white-solid-2 { translate: 724px 524px }
+.maracas-lines-shown-4 { animation: maracas-lines-shown-3 var(--time) steps(1, end) }
+.maracas-lines-4 { translate: 325px 413.9px; rotate: 67deg; animation: maracas-lines-scale-3 var(--time) linear }
+.maracas-maracas-3 { animation: maracas-maracas-translate-3 var(--time) linear, maracas-maracas-rotate-2 var(--time) linear }
+.maracas-white-solid-3 { translate: 724px 524px; animation: maracas-white-solid-rotate-2 var(--time) linear }
+.maracas-lines-shown-6 { animation: maracas-lines-shown-5 var(--time) steps(1, end) }
+.maracas-lines-5 { translate: 125.4px 218px; rotate: 0.03deg; animation: maracas-lines-scale-4 var(--time) linear }
+.maracas-maracas-4 { animation: maracas-maracas-translate-4 var(--time) linear, maracas-maracas-rotate-3 var(--time) linear }
+.maracas-lines-shown-8 { animation: maracas-lines-shown-7 var(--time) steps(1, end) }
+.maracas-lines-6 { translate: 105.4px 209.2px; rotate: 206deg; animation: maracas-lines-scale-5 var(--time) linear }
+.maracas-maracas-5 { animation: maracas-maracas-translate-5 var(--time) linear, maracas-maracas-rotate-4 var(--time) linear }
+.maracas-lines-shown-10 { animation: maracas-lines-shown-9 var(--time) steps(1, end) }
+.maracas-lines-7 { translate: 330.2px 237.2px; rotate: 0.2deg }
+.maracas-maracas-6 { animation: maracas-maracas-translate-6 var(--time) linear, maracas-maracas-rotate-5 var(--time) linear }
+.maracas-white-solid-4 { translate: 464px 604px; animation: maracas-white-solid-rotate-3 var(--time) linear }
+.maracas-lines-shown-12 { animation: maracas-lines-shown-11 var(--time) steps(1, end) }
+.maracas-lines-8 { translate: 366.8px 235.1px; rotate: 0.2deg; animation: maracas-lines-scale-6 var(--time) linear }
+.maracas-maracas-7 { animation: maracas-maracas-translate-7 var(--time) linear, maracas-maracas-rotate-6 var(--time) linear }
+.maracas-white-solid-5 { translate: 464px 604px; animation: maracas-white-solid-rotate-4 var(--time) linear }
+.maracas-lines-shown-14 { animation: maracas-lines-shown-13 var(--time) steps(1, end) }
+.maracas-lines-9 { translate: 361.8px 250.3px; rotate: 0.2deg; animation: maracas-lines-scale-7 var(--time) linear }
+.maracas-maracas-8 { animation: maracas-maracas-translate-8 var(--time) linear, maracas-maracas-rotate-7 var(--time) linear }
+.maracas-white-solid-6 { translate: 464px 604px }
+.maracas-lines-shown-16 { animation: maracas-lines-shown-15 var(--time) steps(1, end) }
+.maracas-lines-10 { translate: 355.4px 250.6px; rotate: 0.2deg; animation: maracas-lines-scale-8 var(--time) linear }
+.maracas-maracas-9 { animation: maracas-maracas-translate-9 var(--time) linear, maracas-maracas-rotate-8 var(--time) linear }
+.maracas-lines-shown-18 { animation: maracas-lines-shown-17 var(--time) steps(1, end) }
+.maracas-lines-11 { translate: 117.6px 382.9px; rotate: 0.2deg; animation: maracas-lines-scale-9 var(--time) linear }
+.maracas-maracas-10 { animation: maracas-maracas-translate-10 var(--time) linear, maracas-maracas-rotate-9 var(--time) linear }
+.maracas-white-solid-7 { translate: 464px 604px; animation: maracas-white-solid-rotate-5 var(--time) linear }
+.maracas-lines-shown-20 { animation: maracas-lines-shown-19 var(--time) steps(1, end) }
+.maracas-lines-12 { translate: 96.2px 395.2px; rotate: 157deg; animation: maracas-lines-scale-10 var(--time) linear }
+.maracas-maracas-11 { animation: maracas-maracas-translate-11 var(--time) linear, maracas-maracas-rotate-10 var(--time) linear }
+.maracas-lines-shown-22 { animation: maracas-lines-shown-21 var(--time) steps(1, end) }
+.maracas-maracas-12 { fill: var(--emoji-orange-141) }
+.maracas-maracas-13 { fill: var(--emoji-brown-11) }
+.maracas-maracas-14 { fill: var(--emoji-green-19) }
+.maracas-maracas-15 { fill: var(--emoji-yellow-5) }
+.maracas-maracas-16 { fill: var(--emoji-green-66) }
+.maracas-maracas-17 { fill: var(--emoji-red-37) }
+.maracas-maracas-18 { fill: var(--emoji-green-97) }
+.maracas-maracas-19 { fill: var(--emoji-brown-10) }
+.maracas-maracas-20 { fill: var(--emoji-yellow-9) }
+.maracas-maracas-21 { animation: maracas-maracas-translate-12 var(--time) linear, maracas-maracas-rotate-11 var(--time) linear }
+.maracas-white-solid-8 { translate: 464px 604px; animation: maracas-white-solid-rotate-6 var(--time) cubic-bezier(.33,0,.67,1) }
+.maracas-maracas-22 { animation: maracas-maracas-translate-13 var(--time) linear, maracas-maracas-rotate-12 var(--time) cubic-bezier(.17,0,.48,1) }
+.maracas-white-solid-9 { translate: 724px 524px; animation: maracas-white-solid-rotate-7 var(--time) cubic-bezier(.33,0,.67,1) }
+.maracas-maracas-shown-2 { animation: maracas-maracas-shown var(--time) steps(1, end) }
+.maracas-lines-13 { translate: 125.4px 218px; rotate: 0.03deg; animation: maracas-lines-scale-11 var(--time) linear }
+.maracas-maracas-23 { animation: maracas-maracas-translate-14 var(--time) linear, maracas-maracas-rotate-13 var(--time) linear }
+.maracas-lines-shown-24 { animation: maracas-lines-shown-23 var(--time) steps(1, end) }
+.maracas-lines-14 { translate: 355.4px 250.6px; rotate: 0.2deg; animation: maracas-lines-scale-12 var(--time) linear }
+.maracas-maracas-24 { animation: maracas-maracas-translate-15 var(--time) linear, maracas-maracas-rotate-14 var(--time) linear }
+.maracas-maracas-25 { animation: maracas-maracas-translate-16 var(--time) linear, maracas-maracas-rotate-15 var(--time) linear }
+.maracas-maracas-26 { animation: maracas-maracas-translate-17 var(--time) linear, maracas-maracas-rotate-16 var(--time) linear }
+.maracas-maracas-shown-4 { animation: maracas-maracas-shown-3 var(--time) steps(1, end) }
+.maracas-lines-15 { translate: 321.9px 400.9px; rotate: 0.03deg; animation: maracas-lines-scale-13 var(--time) linear }
+.maracas-maracas-27 { animation: maracas-maracas-translate-18 var(--time) linear, maracas-maracas-rotate-17 var(--time) linear }
+.maracas-lines-16 { translate: 125.4px 218px; rotate: 0.03deg; animation: maracas-lines-scale-14 var(--time) linear }
+.maracas-lines-17 { translate: 361.8px 250.3px; rotate: 0.2deg; animation: maracas-lines-scale-15 var(--time) linear }
+.maracas-maracas-28 { animation: maracas-maracas-translate-19 var(--time) linear, maracas-maracas-rotate-18 var(--time) linear }
+.maracas-lines-18 { translate: 355.4px 250.6px; rotate: 0.2deg; animation: maracas-lines-scale-16 var(--time) linear }
+.maracas-lines-19 { translate: 117.6px 382.9px; rotate: 0.2deg; animation: maracas-lines-scale-14 var(--time) linear }
+.maracas-maracas-shown-6 { animation: maracas-maracas-shown-5 var(--time) steps(1, end) }
+.maracas-lines-20 { translate: 321.9px 400.9px; rotate: 0.03deg; animation: maracas-lines-scale-17 var(--time) linear }
+.maracas-maracas-29 { animation: maracas-maracas-translate-20 var(--time) linear, maracas-maracas-rotate-19 var(--time) linear }
+.maracas-white-solid-10 { translate: 724px 524px; animation: maracas-white-solid-rotate-8 var(--time) cubic-bezier(.33,0,.67,1) }
+.maracas-lines-shown-26 { animation: maracas-lines-shown-25 var(--time) steps(1, end) }
+.maracas-lines-21 { translate: 125.4px 218px; rotate: 0.03deg; animation: maracas-lines-scale-18 var(--time) linear }
+.maracas-maracas-30 { animation: maracas-maracas-translate-21 var(--time) linear }
+.maracas-lines-shown-28 { animation: maracas-lines-shown-27 var(--time) steps(1, end) }
+.maracas-lines-22 { translate: 325px 413.9px; rotate: 67deg; animation: maracas-lines-scale-19 var(--time) linear }
+.maracas-maracas-31 { animation: maracas-maracas-translate-22 var(--time) linear, maracas-maracas-rotate-20 var(--time) linear }
+.maracas-white-solid-11 { translate: 724px 524px; animation: maracas-white-solid-rotate-9 var(--time) linear }
+.maracas-lines-shown-30 { animation: maracas-lines-shown-29 var(--time) steps(1, end) }
+.maracas-lines-23 { translate: 125.4px 218px; rotate: 0.03deg; animation: maracas-lines-scale-20 var(--time) linear }
+.maracas-maracas-32 { animation: maracas-maracas-translate-23 var(--time) linear, maracas-maracas-rotate-21 var(--time) linear }
+.maracas-lines-shown-32 { animation: maracas-lines-shown-31 var(--time) steps(1, end) }
+.maracas-lines-24 { translate: 105.4px 209.2px; rotate: 206deg; animation: maracas-lines-scale-21 var(--time) linear }
+.maracas-maracas-33 { animation: maracas-maracas-translate-24 var(--time) linear, maracas-maracas-rotate-22 var(--time) linear }
+.maracas-lines-shown-34 { animation: maracas-lines-shown-33 var(--time) steps(1, end) }
+.maracas-maracas-34 { animation: maracas-maracas-translate-25 var(--time) linear, maracas-maracas-rotate-23 var(--time) linear }
+.maracas-white-solid-12 { translate: 464px 604px; animation: maracas-white-solid-rotate-10 var(--time) linear }
+.maracas-lines-shown-36 { animation: maracas-lines-shown-35 var(--time) steps(1, end) }
+.maracas-lines-25 { translate: 366.8px 235.1px; rotate: 0.2deg; animation: maracas-lines-scale-22 var(--time) linear }
+.maracas-maracas-35 { animation: maracas-maracas-translate-26 var(--time) linear, maracas-maracas-rotate-24 var(--time) linear }
+.maracas-white-solid-13 { translate: 464px 604px; animation: maracas-white-solid-rotate-11 var(--time) linear }
+.maracas-lines-shown-38 { animation: maracas-lines-shown-37 var(--time) steps(1, end) }
+.maracas-lines-26 { translate: 361.8px 250.3px; rotate: 0.2deg; animation: maracas-lines-scale-23 var(--time) linear }
+.maracas-maracas-36 { animation: maracas-maracas-translate-27 var(--time) linear, maracas-maracas-rotate-25 var(--time) linear }
+.maracas-lines-shown-40 { animation: maracas-lines-shown-39 var(--time) steps(1, end) }
+.maracas-lines-27 { translate: 355.4px 250.6px; rotate: 0.2deg; animation: maracas-lines-scale-24 var(--time) linear }
+.maracas-maracas-37 { animation: maracas-maracas-translate-28 var(--time) linear, maracas-maracas-rotate-26 var(--time) linear }
+.maracas-lines-shown-42 { animation: maracas-lines-shown-41 var(--time) steps(1, end) }
+.maracas-lines-28 { translate: 117.6px 382.9px; rotate: 0.2deg; animation: maracas-lines-scale-25 var(--time) linear }
+.maracas-maracas-38 { animation: maracas-maracas-translate-29 var(--time) linear, maracas-maracas-rotate-27 var(--time) linear }
+.maracas-white-solid-14 { translate: 464px 604px; animation: maracas-white-solid-rotate-12 var(--time) linear }
+.maracas-lines-shown-44 { animation: maracas-lines-shown-43 var(--time) steps(1, end) }
+.maracas-lines-29 { translate: 96.2px 395.2px; rotate: 157deg; animation: maracas-lines-scale-26 var(--time) linear }
+.maracas-maracas-39 { animation: maracas-maracas-translate-30 var(--time) linear, maracas-maracas-rotate-28 var(--time) linear }
+.maracas-lines-shown-46 { animation: maracas-lines-shown-45 var(--time) steps(1, end) }
+.maracas-maracas-40 { animation: maracas-maracas-translate-31 var(--time) linear, maracas-maracas-rotate-29 var(--time) linear }
+.maracas-white-solid-15 { translate: 464px 604px; animation: maracas-white-solid-rotate-13 var(--time) cubic-bezier(.33,0,.67,1) }
+.maracas-maracas-41 { animation: maracas-maracas-translate-32 var(--time) linear, maracas-maracas-rotate-30 var(--time) cubic-bezier(.17,0,.48,1) }
+.maracas-white-solid-16 { translate: 724px 524px; animation: maracas-white-solid-rotate-14 var(--time) cubic-bezier(.33,0,.67,1) }
+.maracas-maracas-shown-8 { animation: maracas-maracas-shown-7 var(--time) steps(1, end) }
+.maracas-lines-30 { translate: 125.4px 218px; rotate: 0.03deg; animation: maracas-lines-scale-27 var(--time) linear }
+.maracas-maracas-42 { animation: maracas-maracas-translate-33 var(--time) linear, maracas-maracas-rotate-31 var(--time) linear }
+.maracas-lines-shown-48 { animation: maracas-lines-shown-47 var(--time) steps(1, end) }
+.maracas-lines-31 { translate: 355.4px 250.6px; rotate: 0.2deg; animation: maracas-lines-scale-28 var(--time) linear }
+.maracas-maracas-43 { animation: maracas-maracas-translate-34 var(--time) linear, maracas-maracas-rotate-32 var(--time) linear }
+.maracas-maracas-44 { animation: maracas-maracas-translate-35 var(--time) linear, maracas-maracas-rotate-33 var(--time) linear }
+.maracas-maracas-45 { animation: maracas-maracas-translate-36 var(--time) linear, maracas-maracas-rotate-34 var(--time) linear }
+.maracas-maracas-shown-10 { animation: maracas-maracas-shown-9 var(--time) steps(1, end) }
+.maracas-lines-32 { translate: 321.9px 400.9px; rotate: 0.03deg; animation: maracas-lines-scale-29 var(--time) linear }
+.maracas-maracas-46 { animation: maracas-maracas-translate-37 var(--time) linear, maracas-maracas-rotate-35 var(--time) linear }
+.maracas-lines-33 { translate: 125.4px 218px; rotate: 0.03deg; animation: maracas-lines-scale-30 var(--time) linear }
+.maracas-lines-34 { translate: 361.8px 250.3px; rotate: 0.2deg; animation: maracas-lines-scale-31 var(--time) linear }
+.maracas-maracas-47 { animation: maracas-maracas-translate-38 var(--time) linear, maracas-maracas-rotate-36 var(--time) linear }
+.maracas-lines-35 { translate: 355.4px 250.6px; rotate: 0.2deg; animation: maracas-lines-scale-32 var(--time) linear }
+.maracas-lines-36 { translate: 117.6px 382.9px; rotate: 0.2deg; animation: maracas-lines-scale-30 var(--time) linear }
+.maracas-maracas-shown-12 { animation: maracas-maracas-shown-11 var(--time) steps(1, end) }
+@keyframes maracas-lines-scale {
+0%,19.57%{scale:0.786 0.786}
+20.65%{scale:0.842 0.842}
+21.74%{scale:0.893 0.893}
+22.83%{scale:0.937 0.937}
+23.91%{scale:0.972 0.972}
+25%{scale:0.995 0.995}
+25.76%,39.13%,100%{scale:1 1}
+}
+@keyframes maracas-maracas-translate {
+0%,19.57%{translate:701.7px 724.2px}
+20.65%{translate:701.1px 723px}
+22.33%{translate:700.7px 722.4px}
+23.91%{translate:700.9px 722.9px}
+25%{translate:701.3px 723.9px}
+26.09%{translate:701.9px 725.6px}
+27.17%{translate:702.6px 727.9px}
+28.26%{translate:703.5px 731.1px}
+29.35%{translate:704.5px 735.1px}
+30.43%{translate:705.4px 740.3px}
+31.52%{translate:706.1px 746.7px}
+32.61%{translate:706.2px 754.6px}
+33.2%{translate:705.8px 759.5px}
+33.7%{translate:705px 763.9px}
+34.78%{translate:701px 774.1px}
+35.87%{translate:694.7px 784.5px}
+36.96%{translate:686.9px 794.9px}
+38.04%{translate:678.5px 804.5px}
+39.13%,100%{translate:671.2px 812px}
+}
+@keyframes maracas-maracas-rotate {
+0%,19.57%{rotate:-9.4deg}
+20.65%{rotate:-11.84deg}
+21.74%{rotate:-12.82deg}
+22.33%{rotate:-12.92deg;animation-timing-function:cubic-bezier(.51,0,.8,.7)}
+36.07%,39.13%,100%{rotate:0deg}
+}
+@keyframes maracas-white-solid-rotate {
+22.33%,0%,19.57%,36.07%,100%{rotate:0deg}
+29.2%{rotate:-12deg}
+}
+@keyframes maracas-lines-shown {
+0%{opacity:0}
+19.57%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-2 {
+0%,36.96%{scale:0.826 0.826}
+38.04%{scale:0.921 0.921}
+39.13%,100%{scale:0.991 0.991}
+}
+@keyframes maracas-maracas-translate-2 {
+0%,36.96%{translate:686.9px 794.9px}
+38.04%{translate:678.5px 804.5px}
+39.13%,100%{translate:671.2px 812px}
+}
+@keyframes maracas-lines-shown-3 {
+0%{opacity:0}
+36.96%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-3 {
+0%,22.83%{scale:0.981 0.981}
+32.63%,23.91%,24.04%{scale:1 1}
+33.7%,100%{scale:0.978 0.978}
+}
+@keyframes maracas-maracas-translate-3 {
+0%,22.83%{translate:700.7px 722.4px}
+23.91%{translate:700.9px 722.9px}
+25%{translate:701.3px 723.9px}
+26.09%{translate:701.9px 725.6px}
+27.17%{translate:702.6px 727.9px}
+28.26%{translate:703.5px 731.1px}
+29.35%{translate:704.5px 735.1px}
+30.43%{translate:705.4px 740.3px}
+31.52%{translate:706.1px 746.7px}
+32.61%{translate:706.2px 754.6px}
+33.2%{translate:705.8px 759.5px}
+33.7%,100%{translate:705px 763.9px}
+}
+@keyframes maracas-maracas-rotate-2 {
+0%,22.83%{rotate:-12.9deg}
+25%{rotate:-12.46deg}
+26.09%{rotate:-12deg}
+27.17%{rotate:-11.37deg}
+28.26%{rotate:-10.56deg}
+29.35%{rotate:-9.56deg}
+30.43%{rotate:-8.37deg}
+31.52%{rotate:-6.99deg}
+33.7%,100%{rotate:-3.75deg}
+}
+@keyframes maracas-white-solid-rotate-2 {
+0%,22.83%{rotate:-0.18deg}
+23.91%{rotate:-1.63deg}
+25%{rotate:-4.04deg}
+26.09%{rotate:-6.85deg}
+27.17%{rotate:-9.49deg}
+28.26%{rotate:-11.39deg}
+29.2%{rotate:-12deg}
+29.35%{rotate:-11.98deg}
+30.43%{rotate:-10.97deg}
+31.52%{rotate:-8.8deg}
+33.7%,100%{rotate:-3.3deg}
+}
+@keyframes maracas-lines-shown-5 {
+0%,33.7%,100%{opacity:0}
+22.83%{opacity:1}
+}
+@keyframes maracas-lines-scale-4 {
+0%,5.43%{scale:0.796 0.796}
+6.52%{scale:0.864 0.864}
+7.61%{scale:0.923 0.923}
+8.7%{scale:0.969 0.969}
+9.78%{scale:0.996 0.996}
+15.46%,10.3%{scale:1 1}
+16.3%{scale:0.954 0.954}
+17.39%{scale:0.847 0.847}
+18.48%{scale:0.721 0.721}
+19.57%,100%{scale:0.586 0.586}
+}
+@keyframes maracas-maracas-translate-4 {
+0%,5.43%{translate:690.9px 813.7px}
+6.52%{translate:700.7px 804.3px}
+7.61%{translate:707.7px 793.7px}
+8.7%{translate:711.7px 782.7px}
+9.78%{translate:713.4px 772.3px}
+10.87%{translate:713.3px 762.8px}
+11.96%{translate:712.3px 754.5px}
+13.04%{translate:710.8px 747.3px}
+14.13%{translate:709px 741.2px}
+15.22%{translate:707.1px 736.1px}
+16.3%{translate:705.4px 731.9px}
+17.39%{translate:703.9px 728.6px}
+18.48%{translate:702.7px 726.1px}
+19.57%,100%{translate:701.7px 724.2px}
+}
+@keyframes maracas-maracas-rotate-3 {
+0%,5.43%{rotate:-4.81deg}
+6.52%{rotate:-3.69deg}
+7.61%{rotate:-2.86deg}
+8.7%{rotate:-2.3deg}
+10.3%{rotate:-2deg}
+11.96%{rotate:-2.1deg}
+14.13%{rotate:-2.64deg}
+15.22%{rotate:-3.17deg}
+16.3%{rotate:-3.94deg}
+17.39%{rotate:-5.09deg}
+18.48%{rotate:-6.84deg}
+19.57%,100%{rotate:-9.4deg}
+}
+@keyframes maracas-lines-shown-7 {
+0%,19.57%,100%{opacity:0}
+5.43%{opacity:1}
+}
+@keyframes maracas-lines-scale-5 {
+0%,7.61%{scale:0.828 0.828}
+8.7%{scale:0.874 0.874}
+9.78%{scale:0.916 0.916}
+10.87%{scale:0.952 0.952}
+11.96%{scale:0.979 0.979}
+13.04%{scale:0.996 0.996}
+13.74%{scale:1 1}
+14.13%{scale:0.998 0.998}
+15.22%{scale:0.974 0.974}
+16.3%{scale:0.926 0.926}
+17.39%,100%{scale:0.859 0.859}
+}
+@keyframes maracas-maracas-translate-5 {
+0%,7.61%{translate:707.7px 793.7px}
+8.7%{translate:711.7px 782.7px}
+9.78%{translate:713.4px 772.3px}
+10.87%{translate:713.3px 762.8px}
+11.96%{translate:712.3px 754.5px}
+13.04%{translate:710.8px 747.3px}
+14.13%{translate:709px 741.2px}
+15.22%{translate:707.1px 736.1px}
+16.3%{translate:705.4px 731.9px}
+17.39%,100%{translate:703.9px 728.6px}
+}
+@keyframes maracas-maracas-rotate-4 {
+0%,7.61%{rotate:-2.86deg}
+8.7%{rotate:-2.3deg}
+10.3%{rotate:-2deg}
+11.96%{rotate:-2.1deg}
+14.13%{rotate:-2.64deg}
+15.22%{rotate:-3.17deg}
+16.3%{rotate:-3.94deg}
+17.39%,100%{rotate:-5.09deg}
+}
+@keyframes maracas-lines-shown-9 {
+0%,17.39%,100%{opacity:0}
+7.61%{opacity:1}
+}
+@keyframes maracas-maracas-translate-6 {
+0%,8.7%{translate:442.3px 721.6px}
+9.78%{translate:439.6px 729.5px}
+10.87%{translate:438.1px 740.1px}
+11.96%{translate:438.9px 754px}
+13.04%{translate:444px 771.2px}
+14.13%,100%{translate:455.1px 789.6px}
+}
+@keyframes maracas-maracas-rotate-5 {
+0%,8.7%{rotate:-5.83deg}
+9.78%{rotate:-5.54deg}
+10.87%{rotate:-5.04deg}
+11.96%{rotate:-4.26deg}
+13.04%{rotate:-3.02deg}
+14.13%,100%{rotate:-0.99deg}
+}
+@keyframes maracas-white-solid-rotate-3 {
+0%,8.7%{rotate:0.33deg}
+10.87%{rotate:1.34deg}
+14.13%,100%{rotate:3.16deg}
+}
+@keyframes maracas-lines-shown-11 {
+0%,14.13%,100%{opacity:0}
+8.7%{opacity:1}
+}
+@keyframes maracas-lines-scale-6 {
+0%,5.43%{scale:0.796 0.796}
+6.52%{scale:0.864 0.864}
+7.61%{scale:0.923 0.923}
+8.7%,11.96%{scale:0.969 0.969}
+9.78%,10.87%{scale:0.996 0.996}
+10.3%{scale:1 1}
+13.04%{scale:0.924 0.924}
+14.13%{scale:0.863 0.863}
+15.22%{scale:0.79 0.79}
+16.3%,100%{scale:0.708 0.708}
+}
+@keyframes maracas-maracas-translate-7 {
+0%,5.43%{translate:451px 708.9px}
+6.52%{translate:448.4px 711.8px}
+7.61%{translate:445.4px 715.9px}
+8.7%{translate:442.3px 721.6px}
+9.78%{translate:439.6px 729.5px}
+10.87%{translate:438.1px 740.1px}
+11.96%{translate:438.9px 754px}
+13.04%{translate:444px 771.2px}
+14.13%{translate:455.1px 789.6px}
+15.22%{translate:471.7px 802.6px}
+16.3%,100%{translate:486.6px 803.8px}
+}
+@keyframes maracas-maracas-rotate-6 {
+0%,5.43%{rotate:-1.86deg}
+6.52%{rotate:-5.59deg}
+6.87%{rotate:-6deg}
+8.7%{rotate:-5.83deg}
+9.78%{rotate:-5.54deg}
+10.87%{rotate:-5.04deg}
+11.96%{rotate:-4.26deg}
+13.04%{rotate:-3.02deg}
+14.13%{rotate:-0.99deg}
+15.22%{rotate:3deg}
+16.3%,100%{rotate:9.8deg}
+}
+@keyframes maracas-white-solid-rotate-4 {
+6.87%,0%,5.43%{rotate:0deg}
+8.7%{rotate:0.33deg}
+9.78%{rotate:0.78deg}
+14.13%{rotate:3.16deg}
+15.22%{rotate:3.62deg}
+16.3%,100%{rotate:3.92deg}
+}
+@keyframes maracas-lines-shown-13 {
+0%,16.3%,100%{opacity:0}
+5.43%{opacity:1}
+}
+@keyframes maracas-lines-scale-7 {
+0%,31.52%{scale:0.846 0.846}
+32.61%{scale:0.897 0.897}
+33.7%{scale:0.943 0.943}
+34.78%{scale:0.98 0.98}
+35.87%{scale:0.999 0.999}
+36.07%,39.13%,100%{scale:1 1}
+}
+@keyframes maracas-maracas-translate-8 {
+0%,31.52%{translate:466.5px 744.3px}
+36.96%{translate:446.9px 706.5px}
+38.04%{translate:443.1px 699.2px}
+39.13%,100%{translate:439.7px 692.5px}
+}
+@keyframes maracas-maracas-rotate-7 {
+0%,31.52%{rotate:-0.78deg}
+32.61%{rotate:-3.11deg}
+33.7%{rotate:-4.65deg}
+34.78%{rotate:-5.53deg}
+35.87%{rotate:-5.93deg}
+36.64%{rotate:-6deg}
+36.96%{rotate:-5.85deg}
+38.04%{rotate:-3.94deg}
+39.13%,100%{rotate:-1.07deg}
+}
+@keyframes maracas-lines-shown-15 {
+0%{opacity:0}
+31.52%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-8 {
+0%,29.35%{scale:0.8 0.8}
+30.43%{scale:0.888 0.888}
+31.52%{scale:0.963 0.963}
+32.63%,39.13%,100%{scale:1 1}
+}
+@keyframes maracas-maracas-translate-9 {
+0%,29.35%{translate:473.8px 758.3px}
+32.61%{translate:462.6px 736.9px}
+38.04%{translate:443.1px 699.2px}
+39.13%,100%{translate:439.7px 692.5px}
+}
+@keyframes maracas-maracas-rotate-8 {
+0%,29.35%{rotate:4.85deg}
+31.52%{rotate:-0.78deg}
+32.61%{rotate:-3.11deg}
+33.7%{rotate:-4.65deg}
+34.78%{rotate:-5.53deg}
+35.87%{rotate:-5.93deg}
+36.64%{rotate:-6deg}
+36.96%{rotate:-5.85deg}
+38.04%{rotate:-3.94deg}
+39.13%,100%{rotate:-1.07deg}
+}
+@keyframes maracas-lines-shown-17 {
+0%{opacity:0}
+29.35%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-9 {
+0%,17.39%{scale:0.896 0.896}
+18.48%{scale:0.948 0.948}
+19.57%{scale:0.986 0.986}
+20.61%{scale:1 1;animation-timing-function:cubic-bezier(.3,0,.68,1)}
+32.63%{scale:1.08 1.08}
+33.7%{scale:1.077 1.077}
+34.78%{scale:1.067 1.067}
+35.87%{scale:1.053 1.053}
+38.04%{scale:1.016 1.016}
+39.13%,100%{scale:1.002 1.002}
+}
+@keyframes maracas-maracas-translate-10 {
+0%,17.39%{translate:493.9px 800.2px}
+18.48%{translate:496.3px 798.2px}
+18.89%{translate:496.5px 798.1px}
+19.57%{translate:496.2px 798px}
+20.65%{translate:495.1px 796.7px}
+21.74%{translate:493.6px 794.3px}
+22.83%{translate:491.6px 791px}
+23.91%{translate:489.3px 786.9px}
+25%{translate:486.6px 782.1px}
+26.09%{translate:483.7px 776.8px}
+28.26%{translate:477.3px 764.8px}
+30.43%{translate:470.2px 751.4px}
+32.61%{translate:462.6px 736.9px}
+36.96%{translate:446.9px 706.5px}
+38.04%{translate:443.1px 699.2px}
+39.13%,100%{translate:439.7px 692.5px}
+}
+@keyframes maracas-maracas-rotate-9 {
+0%,17.39%{rotate:12.33deg}
+18.48%{rotate:12.96deg}
+18.89%{rotate:13deg;animation-timing-function:cubic-bezier(.74,0,.58,1)}
+36.64%{rotate:-6deg}
+36.96%{rotate:-5.85deg}
+38.04%{rotate:-3.94deg}
+39.13%,100%{rotate:-1.07deg}
+}
+@keyframes maracas-white-solid-rotate-5 {
+0%,17.39%{rotate:3.99deg}
+18.48%{rotate:3.75deg}
+19.57%{rotate:3.24deg}
+22.83%{rotate:1.08deg}
+23.91%{rotate:0.48deg}
+25%{rotate:0.09deg}
+25.76%,100%{rotate:0deg}
+}
+@keyframes maracas-lines-shown-19 {
+0%{opacity:0}
+17.39%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-10 {
+0%,17.39%{scale:0.859 0.859}
+18.48%{scale:0.929 0.929}
+19.57%{scale:0.98 0.98}
+27.48%,20.61%{scale:1 1}
+28.26%,100%{scale:0.844 0.844}
+}
+@keyframes maracas-maracas-translate-11 {
+0%,17.39%{translate:493.9px 800.2px}
+18.48%{translate:496.3px 798.2px}
+18.89%{translate:496.5px 798.1px}
+19.57%{translate:496.2px 798px}
+20.65%{translate:495.1px 796.7px}
+21.74%{translate:493.6px 794.3px}
+22.83%{translate:491.6px 791px}
+23.91%{translate:489.3px 786.9px}
+25%{translate:486.6px 782.1px}
+26.09%{translate:483.7px 776.8px}
+28.26%,100%{translate:477.3px 764.8px}
+}
+@keyframes maracas-maracas-rotate-10 {
+0%,17.39%{rotate:12.33deg}
+18.48%{rotate:12.96deg}
+18.89%{rotate:13deg}
+20.65%{rotate:12.88deg}
+21.74%{rotate:12.66deg}
+22.83%{rotate:12.31deg}
+23.91%{rotate:11.8deg}
+25%{rotate:11.08deg}
+26.09%{rotate:10.12deg}
+27.17%{rotate:8.82deg}
+28.26%,100%{rotate:7.1deg}
+}
+@keyframes maracas-lines-shown-21 {
+0%,28.26%,100%{opacity:0}
+17.39%{opacity:1}
+}
+@keyframes maracas-maracas-translate-12 {
+0%{translate:456.5px 704.1px}
+2.17%{translate:455.7px 704.7px}
+4.35%{translate:453px 706.9px}
+5.43%{translate:451px 708.9px}
+6.52%{translate:448.4px 711.8px}
+7.61%{translate:445.4px 715.9px}
+8.7%{translate:442.3px 721.6px}
+9.78%{translate:439.6px 729.5px}
+10.87%{translate:438.1px 740.1px}
+11.96%{translate:438.9px 754px}
+13.04%{translate:444px 771.2px}
+14.13%{translate:455.1px 789.6px}
+15.22%{translate:471.7px 802.6px}
+16.3%{translate:486.6px 803.8px}
+17.39%{translate:493.9px 800.2px}
+18.48%{translate:496.3px 798.2px}
+18.89%{translate:496.5px 798.1px}
+19.57%{translate:496.2px 798px}
+20.65%{translate:495.1px 796.7px}
+21.74%{translate:493.6px 794.3px}
+22.83%{translate:491.6px 791px}
+23.91%{translate:489.3px 786.9px}
+25%{translate:486.6px 782.1px}
+26.09%{translate:483.7px 776.8px}
+28.26%{translate:477.3px 764.8px}
+30.43%{translate:470.2px 751.4px}
+32.61%{translate:462.6px 736.9px}
+36.96%{translate:446.9px 706.5px}
+38.04%{translate:443.1px 699.2px}
+39.13%,100%{translate:439.7px 692.5px}
+}
+@keyframes maracas-maracas-rotate-11 {
+0%{rotate:10deg;animation-timing-function:cubic-bezier(.56,0,.83,1)}
+6.87%{rotate:-6deg;animation-timing-function:cubic-bezier(1,0,.54,1)}
+18.89%{rotate:13deg;animation-timing-function:cubic-bezier(.74,0,.58,1)}
+36.64%{rotate:-6deg}
+36.96%{rotate:-5.85deg}
+38.04%{rotate:-3.94deg}
+39.13%,100%{rotate:-1.07deg}
+}
+@keyframes maracas-white-solid-rotate-6 {
+6.87%,0%,25.76%,100%{rotate:0deg}
+17.17%{rotate:4deg}
+}
+@keyframes maracas-maracas-translate-13 {
+0%{translate:641px 834px}
+1.09%{translate:644.8px 833.2px}
+2.17%{translate:654.1px 830.9px}
+3.26%{translate:666.2px 827px}
+4.35%{translate:679px 821.3px}
+5.43%{translate:690.9px 813.7px}
+6.52%{translate:700.7px 804.3px}
+7.61%{translate:707.7px 793.7px}
+8.7%{translate:711.7px 782.7px}
+9.78%{translate:713.4px 772.3px}
+10.87%{translate:713.3px 762.8px}
+11.96%{translate:712.3px 754.5px}
+13.04%{translate:710.8px 747.3px}
+14.13%{translate:709px 741.2px}
+15.22%{translate:707.1px 736.1px}
+16.3%{translate:705.4px 731.9px}
+17.39%{translate:703.9px 728.6px}
+18.48%{translate:702.7px 726.1px}
+19.57%{translate:701.7px 724.2px}
+20.65%{translate:701.1px 723px}
+22.33%{translate:700.7px 722.4px}
+23.91%{translate:700.9px 722.9px}
+25%{translate:701.3px 723.9px}
+26.09%{translate:701.9px 725.6px}
+27.17%{translate:702.6px 727.9px}
+28.26%{translate:703.5px 731.1px}
+29.35%{translate:704.5px 735.1px}
+30.43%{translate:705.4px 740.3px}
+31.52%{translate:706.1px 746.7px}
+32.61%{translate:706.2px 754.6px}
+33.2%{translate:705.8px 759.5px}
+33.7%{translate:705px 763.9px}
+34.78%{translate:701px 774.1px}
+35.87%{translate:694.7px 784.5px}
+36.96%{translate:686.9px 794.9px}
+38.04%{translate:678.5px 804.5px}
+39.13%,100%{translate:671.2px 812px}
+}
+@keyframes maracas-maracas-rotate-12 {
+0%{rotate:-12deg}
+10.3%{rotate:-2deg;animation-timing-function:cubic-bezier(.86,0,.69,1)}
+22.33%{rotate:-12.92deg;animation-timing-function:cubic-bezier(.51,0,.8,.7)}
+36.07%,39.13%,100%{rotate:0deg}
+}
+@keyframes maracas-white-solid-rotate-7 {
+22.33%,0%,36.07%,100%{rotate:0deg}
+29.2%{rotate:-12deg}
+}
+@keyframes maracas-maracas-shown {
+0%{opacity:1}
+39.13%,100%{opacity:0}
+}
+@keyframes maracas-lines-scale-11 {
+0%,41.3%{scale:0.861 0.861}
+42.39%{scale:0.737 0.737}
+43.48%,100%{scale:0.603 0.603}
+}
+@keyframes maracas-maracas-translate-14 {
+0%,41.3%{translate:656.7px 820.8px}
+42.39%{translate:649px 825.3px}
+43.48%,100%{translate:643.1px 829px}
+}
+@keyframes maracas-maracas-rotate-13 {
+0%,41.3%{rotate:-5.76deg}
+42.39%{rotate:-8.39deg}
+43.48%,100%{rotate:-9.96deg}
+}
+@keyframes maracas-lines-shown-23 {
+0%,41.3%{opacity:1}
+43.48%,100%{opacity:0}
+}
+@keyframes maracas-lines-scale-12 {
+0%,41.3%{scale:0.678 0.678}
+42.39%{scale:0.427 0.427}
+43.48%,100%{scale:0.183 0.183}
+}
+@keyframes maracas-maracas-translate-15 {
+0%,41.3%{translate:447.7px 691.1px}
+42.39%{translate:453.1px 692.4px}
+43.48%,100%{translate:457.9px 694.2px}
+}
+@keyframes maracas-maracas-rotate-14 {
+0%,41.3%{rotate:2.69deg}
+43.48%,100%{rotate:5.98deg}
+}
+@keyframes maracas-maracas-translate-16 {
+0%,41.3%{translate:447.7px 691.1px}
+42.39%{translate:453.1px 692.4px}
+43.48%{translate:457.9px 694.2px}
+44.57%{translate:460.8px 697.5px}
+45.65%{translate:459.7px 701.1px}
+46.74%{translate:457.7px 703.1px}
+48.09%,100%{translate:456.5px 704.1px}
+}
+@keyframes maracas-maracas-rotate-15 {
+0%,41.3%{rotate:2.69deg}
+43.48%{rotate:5.98deg}
+44.57%{rotate:7.41deg}
+45.65%{rotate:8.61deg}
+46.74%{rotate:9.51deg}
+48.09%,100%{rotate:10deg}
+}
+@keyframes maracas-maracas-translate-17 {
+0%,41.3%{translate:656.7px 820.8px}
+42.39%{translate:649px 825.3px}
+43.48%{translate:643.1px 829px}
+44.57%{translate:639.1px 831.9px}
+45.65%{translate:638.2px 834.3px}
+46.74%{translate:640.2px 834.2px}
+48.09%,100%{translate:641px 834px}
+}
+@keyframes maracas-maracas-rotate-16 {
+0%,41.3%{rotate:-5.76deg}
+42.39%{rotate:-8.39deg}
+43.48%{rotate:-9.96deg}
+44.57%{rotate:-10.94deg}
+45.65%{rotate:-11.54deg}
+46.74%{rotate:-11.87deg}
+48.09%,100%{rotate:-12deg}
+}
+@keyframes maracas-maracas-shown-3 {
+0%,50%,100%{opacity:0}
+41.3%{opacity:1}
+}
+@keyframes maracas-lines-scale-13 {
+0%,39.13%{scale:1 1}
+40.22%{scale:0.944 0.944}
+41.3%,100%{scale:0.847 0.847}
+}
+@keyframes maracas-maracas-translate-18 {
+0%,39.13%{translate:669.4px 813.7px}
+39.26%{translate:669px 814px}
+40.22%{translate:664.2px 816.6px}
+41.3%,100%{translate:657.4px 820.4px}
+}
+@keyframes maracas-maracas-rotate-17 {
+0%,39.13%{rotate:0deg}
+40.22%{rotate:-1.95deg}
+41.3%,100%{rotate:-5.48deg}
+}
+@keyframes maracas-lines-scale-14 {
+0%,39.13%{scale:1 1}
+40.22%{scale:0.953 0.953}
+41.3%,100%{scale:0.87 0.87}
+}
+@keyframes maracas-lines-scale-15 {
+0%,39.13%{scale:1 1}
+40.22%{scale:0.922 0.922}
+41.3%,100%{scale:0.793 0.793}
+}
+@keyframes maracas-maracas-translate-19 {
+0%,39.13%{translate:438.7px 690.6px}
+39.26%{translate:438.5px 690.1px}
+41.3%,100%{translate:447.2px 691.1px}
+}
+@keyframes maracas-maracas-rotate-18 {
+0%,39.13%{rotate:-0.17deg}
+39.26%{rotate:0deg}
+41.3%,100%{rotate:2.55deg}
+}
+@keyframes maracas-lines-scale-16 {
+0%,39.13%{scale:1 1}
+40.22%{scale:0.882 0.882}
+41.3%,100%{scale:0.698 0.698}
+}
+@keyframes maracas-maracas-shown-5 {
+0%,41.3%,100%{opacity:0}
+39.13%{opacity:1}
+}
+@keyframes maracas-lines-scale-17 {
+0%,69.57%{scale:0.786 0.786}
+70.65%{scale:0.842 0.842}
+71.74%{scale:0.893 0.893}
+72.83%{scale:0.937 0.937}
+73.91%{scale:0.972 0.972}
+75%{scale:0.995 0.995}
+75.76%,89.13%,100%{scale:1 1}
+}
+@keyframes maracas-maracas-translate-20 {
+0%,69.57%{translate:701.7px 724.2px}
+70.65%{translate:701.1px 723px}
+72.33%{translate:700.7px 722.4px}
+73.91%{translate:700.9px 722.9px}
+75%{translate:701.3px 723.9px}
+76.09%{translate:701.9px 725.6px}
+77.17%{translate:702.6px 727.9px}
+78.26%{translate:703.5px 731.1px}
+79.35%{translate:704.5px 735.1px}
+80.43%{translate:705.4px 740.3px}
+81.52%{translate:706.1px 746.7px}
+82.61%{translate:706.2px 754.6px}
+83.2%{translate:705.8px 759.5px}
+83.7%{translate:705px 763.9px}
+84.78%{translate:701px 774.1px}
+85.87%{translate:694.7px 784.5px}
+86.96%{translate:686.9px 794.9px}
+88.04%{translate:678.5px 804.5px}
+89.13%,100%{translate:671.2px 812px}
+}
+@keyframes maracas-maracas-rotate-19 {
+0%,69.57%{rotate:-9.4deg}
+70.65%{rotate:-11.84deg}
+71.74%{rotate:-12.82deg}
+72.33%{rotate:-12.92deg;animation-timing-function:cubic-bezier(.51,0,.8,.7)}
+86.07%,89.13%,100%{rotate:0deg}
+}
+@keyframes maracas-white-solid-rotate-8 {
+72.33%,0%,69.57%,86.07%,100%{rotate:0deg}
+79.2%{rotate:-12deg}
+}
+@keyframes maracas-lines-shown-25 {
+0%,50%{opacity:0}
+69.57%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-18 {
+0%,86.96%{scale:0.826 0.826}
+88.04%{scale:0.921 0.921}
+89.13%,100%{scale:0.991 0.991}
+}
+@keyframes maracas-maracas-translate-21 {
+0%,86.96%{translate:686.9px 794.9px}
+88.04%{translate:678.5px 804.5px}
+89.13%,100%{translate:671.2px 812px}
+}
+@keyframes maracas-lines-shown-27 {
+0%,50%{opacity:0}
+86.96%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-19 {
+0%,72.83%{scale:0.981 0.981}
+82.63%,73.91%,74.04%{scale:1 1}
+83.7%,100%{scale:0.978 0.978}
+}
+@keyframes maracas-maracas-translate-22 {
+0%,72.83%{translate:700.7px 722.4px}
+73.91%{translate:700.9px 722.9px}
+75%{translate:701.3px 723.9px}
+76.09%{translate:701.9px 725.6px}
+77.17%{translate:702.6px 727.9px}
+78.26%{translate:703.5px 731.1px}
+79.35%{translate:704.5px 735.1px}
+80.43%{translate:705.4px 740.3px}
+81.52%{translate:706.1px 746.7px}
+82.61%{translate:706.2px 754.6px}
+83.2%{translate:705.8px 759.5px}
+83.7%,100%{translate:705px 763.9px}
+}
+@keyframes maracas-maracas-rotate-20 {
+0%,72.83%{rotate:-12.9deg}
+75%{rotate:-12.46deg}
+76.09%{rotate:-12deg}
+77.17%{rotate:-11.37deg}
+78.26%{rotate:-10.56deg}
+79.35%{rotate:-9.56deg}
+80.43%{rotate:-8.37deg}
+81.52%{rotate:-6.99deg}
+83.7%,100%{rotate:-3.75deg}
+}
+@keyframes maracas-white-solid-rotate-9 {
+0%,72.83%{rotate:-0.18deg}
+73.91%{rotate:-1.63deg}
+75%{rotate:-4.04deg}
+76.09%{rotate:-6.85deg}
+77.17%{rotate:-9.49deg}
+78.26%{rotate:-11.39deg}
+79.2%{rotate:-12deg}
+79.35%{rotate:-11.98deg}
+80.43%{rotate:-10.97deg}
+81.52%{rotate:-8.8deg}
+83.7%,100%{rotate:-3.3deg}
+}
+@keyframes maracas-lines-shown-29 {
+0%,50%,83.7%,100%{opacity:0}
+72.83%{opacity:1}
+}
+@keyframes maracas-lines-scale-20 {
+0%,55.43%{scale:0.796 0.796}
+56.52%{scale:0.864 0.864}
+57.61%{scale:0.923 0.923}
+58.7%{scale:0.969 0.969}
+59.78%{scale:0.996 0.996}
+65.46%,60.3%{scale:1 1}
+66.3%{scale:0.954 0.954}
+67.39%{scale:0.847 0.847}
+68.48%{scale:0.721 0.721}
+69.57%,100%{scale:0.586 0.586}
+}
+@keyframes maracas-maracas-translate-23 {
+0%,55.43%{translate:690.9px 813.7px}
+56.52%{translate:700.7px 804.3px}
+57.61%{translate:707.7px 793.7px}
+58.7%{translate:711.7px 782.7px}
+59.78%{translate:713.4px 772.3px}
+60.87%{translate:713.3px 762.8px}
+61.96%{translate:712.3px 754.5px}
+63.04%{translate:710.8px 747.3px}
+64.13%{translate:709px 741.2px}
+65.22%{translate:707.1px 736.1px}
+66.3%{translate:705.4px 731.9px}
+67.39%{translate:703.9px 728.6px}
+68.48%{translate:702.7px 726.1px}
+69.57%,100%{translate:701.7px 724.2px}
+}
+@keyframes maracas-maracas-rotate-21 {
+0%,55.43%{rotate:-4.81deg}
+56.52%{rotate:-3.69deg}
+57.61%{rotate:-2.86deg}
+58.7%{rotate:-2.3deg}
+60.3%{rotate:-2deg}
+61.96%{rotate:-2.1deg}
+64.13%{rotate:-2.64deg}
+65.22%{rotate:-3.17deg}
+66.3%{rotate:-3.94deg}
+67.39%{rotate:-5.09deg}
+68.48%{rotate:-6.84deg}
+69.57%,100%{rotate:-9.4deg}
+}
+@keyframes maracas-lines-shown-31 {
+0%,50%,69.57%,100%{opacity:0}
+55.43%{opacity:1}
+}
+@keyframes maracas-lines-scale-21 {
+0%,57.61%{scale:0.828 0.828}
+58.7%{scale:0.874 0.874}
+59.78%{scale:0.916 0.916}
+60.87%{scale:0.952 0.952}
+61.96%{scale:0.979 0.979}
+63.04%{scale:0.996 0.996}
+63.74%{scale:1 1}
+64.13%{scale:0.998 0.998}
+65.22%{scale:0.974 0.974}
+66.3%{scale:0.926 0.926}
+67.39%,100%{scale:0.859 0.859}
+}
+@keyframes maracas-maracas-translate-24 {
+0%,57.61%{translate:707.7px 793.7px}
+58.7%{translate:711.7px 782.7px}
+59.78%{translate:713.4px 772.3px}
+60.87%{translate:713.3px 762.8px}
+61.96%{translate:712.3px 754.5px}
+63.04%{translate:710.8px 747.3px}
+64.13%{translate:709px 741.2px}
+65.22%{translate:707.1px 736.1px}
+66.3%{translate:705.4px 731.9px}
+67.39%,100%{translate:703.9px 728.6px}
+}
+@keyframes maracas-maracas-rotate-22 {
+0%,57.61%{rotate:-2.86deg}
+58.7%{rotate:-2.3deg}
+60.3%{rotate:-2deg}
+61.96%{rotate:-2.1deg}
+64.13%{rotate:-2.64deg}
+65.22%{rotate:-3.17deg}
+66.3%{rotate:-3.94deg}
+67.39%,100%{rotate:-5.09deg}
+}
+@keyframes maracas-lines-shown-33 {
+0%,50%,67.39%,100%{opacity:0}
+57.61%{opacity:1}
+}
+@keyframes maracas-maracas-translate-25 {
+0%,58.7%{translate:442.3px 721.6px}
+59.78%{translate:439.6px 729.5px}
+60.87%{translate:438.1px 740.1px}
+61.96%{translate:438.9px 754px}
+63.04%{translate:444px 771.2px}
+64.13%,100%{translate:455.1px 789.6px}
+}
+@keyframes maracas-maracas-rotate-23 {
+0%,58.7%{rotate:-5.83deg}
+59.78%{rotate:-5.54deg}
+60.87%{rotate:-5.04deg}
+61.96%{rotate:-4.26deg}
+63.04%{rotate:-3.02deg}
+64.13%,100%{rotate:-0.99deg}
+}
+@keyframes maracas-white-solid-rotate-10 {
+0%,58.7%{rotate:0.33deg}
+60.87%{rotate:1.34deg}
+64.13%,100%{rotate:3.16deg}
+}
+@keyframes maracas-lines-shown-35 {
+0%,50%,64.13%,100%{opacity:0}
+58.7%{opacity:1}
+}
+@keyframes maracas-lines-scale-22 {
+0%,55.43%{scale:0.796 0.796}
+56.52%{scale:0.864 0.864}
+57.61%{scale:0.923 0.923}
+58.7%,61.96%{scale:0.969 0.969}
+59.78%,60.87%{scale:0.996 0.996}
+60.3%{scale:1 1}
+63.04%{scale:0.924 0.924}
+64.13%{scale:0.863 0.863}
+65.22%{scale:0.79 0.79}
+66.3%,100%{scale:0.708 0.708}
+}
+@keyframes maracas-maracas-translate-26 {
+0%,55.43%{translate:451px 708.9px}
+56.52%{translate:448.4px 711.8px}
+57.61%{translate:445.4px 715.9px}
+58.7%{translate:442.3px 721.6px}
+59.78%{translate:439.6px 729.5px}
+60.87%{translate:438.1px 740.1px}
+61.96%{translate:438.9px 754px}
+63.04%{translate:444px 771.2px}
+64.13%{translate:455.1px 789.6px}
+65.22%{translate:471.7px 802.6px}
+66.3%,100%{translate:486.6px 803.8px}
+}
+@keyframes maracas-maracas-rotate-24 {
+0%,55.43%{rotate:-1.86deg}
+56.52%{rotate:-5.59deg}
+56.87%{rotate:-6deg}
+58.7%{rotate:-5.83deg}
+59.78%{rotate:-5.54deg}
+60.87%{rotate:-5.04deg}
+61.96%{rotate:-4.26deg}
+63.04%{rotate:-3.02deg}
+64.13%{rotate:-0.99deg}
+65.22%{rotate:3deg}
+66.3%,100%{rotate:9.8deg}
+}
+@keyframes maracas-white-solid-rotate-11 {
+56.87%,0%,55.43%{rotate:0deg}
+58.7%{rotate:0.33deg}
+59.78%{rotate:0.78deg}
+64.13%{rotate:3.16deg}
+65.22%{rotate:3.62deg}
+66.3%,100%{rotate:3.92deg}
+}
+@keyframes maracas-lines-shown-37 {
+0%,50%,66.3%,100%{opacity:0}
+55.43%{opacity:1}
+}
+@keyframes maracas-lines-scale-23 {
+0%,81.52%{scale:0.846 0.846}
+82.61%{scale:0.897 0.897}
+83.7%{scale:0.943 0.943}
+84.78%{scale:0.98 0.98}
+85.87%{scale:0.999 0.999}
+86.07%,89.13%,100%{scale:1 1}
+}
+@keyframes maracas-maracas-translate-27 {
+0%,81.52%{translate:466.5px 744.3px}
+86.96%{translate:446.9px 706.5px}
+88.04%{translate:443.1px 699.2px}
+89.13%,100%{translate:439.7px 692.5px}
+}
+@keyframes maracas-maracas-rotate-25 {
+0%,81.52%{rotate:-0.78deg}
+82.61%{rotate:-3.11deg}
+83.7%{rotate:-4.65deg}
+84.78%{rotate:-5.53deg}
+85.87%{rotate:-5.93deg}
+86.64%{rotate:-6deg}
+86.96%{rotate:-5.85deg}
+88.04%{rotate:-3.94deg}
+89.13%,100%{rotate:-1.07deg}
+}
+@keyframes maracas-lines-shown-39 {
+0%,50%{opacity:0}
+81.52%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-24 {
+0%,79.35%{scale:0.8 0.8}
+80.43%{scale:0.888 0.888}
+81.52%{scale:0.963 0.963}
+82.63%,89.13%,100%{scale:1 1}
+}
+@keyframes maracas-maracas-translate-28 {
+0%,79.35%{translate:473.8px 758.3px}
+82.61%{translate:462.6px 736.9px}
+88.04%{translate:443.1px 699.2px}
+89.13%,100%{translate:439.7px 692.5px}
+}
+@keyframes maracas-maracas-rotate-26 {
+0%,79.35%{rotate:4.85deg}
+81.52%{rotate:-0.78deg}
+82.61%{rotate:-3.11deg}
+83.7%{rotate:-4.65deg}
+84.78%{rotate:-5.53deg}
+85.87%{rotate:-5.93deg}
+86.64%{rotate:-6deg}
+86.96%{rotate:-5.85deg}
+88.04%{rotate:-3.94deg}
+89.13%,100%{rotate:-1.07deg}
+}
+@keyframes maracas-lines-shown-41 {
+0%,50%{opacity:0}
+79.35%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-25 {
+0%,67.39%{scale:0.896 0.896}
+68.48%{scale:0.948 0.948}
+69.57%{scale:0.986 0.986}
+70.61%{scale:1 1;animation-timing-function:cubic-bezier(.3,0,.68,1)}
+82.63%{scale:1.08 1.08}
+83.7%{scale:1.077 1.077}
+84.78%{scale:1.067 1.067}
+85.87%{scale:1.053 1.053}
+88.04%{scale:1.016 1.016}
+89.13%,100%{scale:1.002 1.002}
+}
+@keyframes maracas-maracas-translate-29 {
+0%,67.39%{translate:493.9px 800.2px}
+68.48%{translate:496.3px 798.2px}
+68.89%{translate:496.5px 798.1px}
+69.57%{translate:496.2px 798px}
+70.65%{translate:495.1px 796.7px}
+71.74%{translate:493.6px 794.3px}
+72.83%{translate:491.6px 791px}
+73.91%{translate:489.3px 786.9px}
+75%{translate:486.6px 782.1px}
+76.09%{translate:483.7px 776.8px}
+78.26%{translate:477.3px 764.8px}
+80.43%{translate:470.2px 751.4px}
+82.61%{translate:462.6px 736.9px}
+86.96%{translate:446.9px 706.5px}
+88.04%{translate:443.1px 699.2px}
+89.13%,100%{translate:439.7px 692.5px}
+}
+@keyframes maracas-maracas-rotate-27 {
+0%,67.39%{rotate:12.33deg}
+68.48%{rotate:12.96deg}
+68.89%{rotate:13deg;animation-timing-function:cubic-bezier(.74,0,.58,1)}
+86.64%{rotate:-6deg}
+86.96%{rotate:-5.85deg}
+88.04%{rotate:-3.94deg}
+89.13%,100%{rotate:-1.07deg}
+}
+@keyframes maracas-white-solid-rotate-12 {
+0%,67.39%{rotate:3.99deg}
+68.48%{rotate:3.75deg}
+69.57%{rotate:3.24deg}
+72.83%{rotate:1.08deg}
+73.91%{rotate:0.48deg}
+75%{rotate:0.09deg}
+75.76%,100%{rotate:0deg}
+}
+@keyframes maracas-lines-shown-43 {
+0%,50%{opacity:0}
+67.39%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-26 {
+0%,67.39%{scale:0.859 0.859}
+68.48%{scale:0.929 0.929}
+69.57%{scale:0.98 0.98}
+77.48%,70.61%{scale:1 1}
+78.26%,100%{scale:0.844 0.844}
+}
+@keyframes maracas-maracas-translate-30 {
+0%,67.39%{translate:493.9px 800.2px}
+68.48%{translate:496.3px 798.2px}
+68.89%{translate:496.5px 798.1px}
+69.57%{translate:496.2px 798px}
+70.65%{translate:495.1px 796.7px}
+71.74%{translate:493.6px 794.3px}
+72.83%{translate:491.6px 791px}
+73.91%{translate:489.3px 786.9px}
+75%{translate:486.6px 782.1px}
+76.09%{translate:483.7px 776.8px}
+78.26%,100%{translate:477.3px 764.8px}
+}
+@keyframes maracas-maracas-rotate-28 {
+0%,67.39%{rotate:12.33deg}
+68.48%{rotate:12.96deg}
+68.89%{rotate:13deg}
+70.65%{rotate:12.88deg}
+71.74%{rotate:12.66deg}
+72.83%{rotate:12.31deg}
+73.91%{rotate:11.8deg}
+75%{rotate:11.08deg}
+76.09%{rotate:10.12deg}
+77.17%{rotate:8.82deg}
+78.26%,100%{rotate:7.1deg}
+}
+@keyframes maracas-lines-shown-45 {
+0%,50%,78.26%,100%{opacity:0}
+67.39%{opacity:1}
+}
+@keyframes maracas-maracas-translate-31 {
+0%,50%{translate:456.5px 704.1px}
+52.17%{translate:455.7px 704.7px}
+54.35%{translate:453px 706.9px}
+55.43%{translate:451px 708.9px}
+56.52%{translate:448.4px 711.8px}
+57.61%{translate:445.4px 715.9px}
+58.7%{translate:442.3px 721.6px}
+59.78%{translate:439.6px 729.5px}
+60.87%{translate:438.1px 740.1px}
+61.96%{translate:438.9px 754px}
+63.04%{translate:444px 771.2px}
+64.13%{translate:455.1px 789.6px}
+65.22%{translate:471.7px 802.6px}
+66.3%{translate:486.6px 803.8px}
+67.39%{translate:493.9px 800.2px}
+68.48%{translate:496.3px 798.2px}
+68.89%{translate:496.5px 798.1px}
+69.57%{translate:496.2px 798px}
+70.65%{translate:495.1px 796.7px}
+71.74%{translate:493.6px 794.3px}
+72.83%{translate:491.6px 791px}
+73.91%{translate:489.3px 786.9px}
+75%{translate:486.6px 782.1px}
+76.09%{translate:483.7px 776.8px}
+78.26%{translate:477.3px 764.8px}
+80.43%{translate:470.2px 751.4px}
+82.61%{translate:462.6px 736.9px}
+86.96%{translate:446.9px 706.5px}
+88.04%{translate:443.1px 699.2px}
+89.13%,100%{translate:439.7px 692.5px}
+}
+@keyframes maracas-maracas-rotate-29 {
+0%,50%{rotate:10deg;animation-timing-function:cubic-bezier(.56,0,.83,1)}
+56.87%{rotate:-6deg;animation-timing-function:cubic-bezier(1,0,.54,1)}
+68.89%{rotate:13deg;animation-timing-function:cubic-bezier(.74,0,.58,1)}
+86.64%{rotate:-6deg}
+86.96%{rotate:-5.85deg}
+88.04%{rotate:-3.94deg}
+89.13%,100%{rotate:-1.07deg}
+}
+@keyframes maracas-white-solid-rotate-13 {
+56.87%,0%,50%,75.76%,100%{rotate:0deg}
+67.17%{rotate:4deg}
+}
+@keyframes maracas-maracas-translate-32 {
+0%,50%{translate:641px 834px}
+51.09%{translate:644.8px 833.2px}
+52.17%{translate:654.1px 830.9px}
+53.26%{translate:666.2px 827px}
+54.35%{translate:679px 821.3px}
+55.43%{translate:690.9px 813.7px}
+56.52%{translate:700.7px 804.3px}
+57.61%{translate:707.7px 793.7px}
+58.7%{translate:711.7px 782.7px}
+59.78%{translate:713.4px 772.3px}
+60.87%{translate:713.3px 762.8px}
+61.96%{translate:712.3px 754.5px}
+63.04%{translate:710.8px 747.3px}
+64.13%{translate:709px 741.2px}
+65.22%{translate:707.1px 736.1px}
+66.3%{translate:705.4px 731.9px}
+67.39%{translate:703.9px 728.6px}
+68.48%{translate:702.7px 726.1px}
+69.57%{translate:701.7px 724.2px}
+70.65%{translate:701.1px 723px}
+72.33%{translate:700.7px 722.4px}
+73.91%{translate:700.9px 722.9px}
+75%{translate:701.3px 723.9px}
+76.09%{translate:701.9px 725.6px}
+77.17%{translate:702.6px 727.9px}
+78.26%{translate:703.5px 731.1px}
+79.35%{translate:704.5px 735.1px}
+80.43%{translate:705.4px 740.3px}
+81.52%{translate:706.1px 746.7px}
+82.61%{translate:706.2px 754.6px}
+83.2%{translate:705.8px 759.5px}
+83.7%{translate:705px 763.9px}
+84.78%{translate:701px 774.1px}
+85.87%{translate:694.7px 784.5px}
+86.96%{translate:686.9px 794.9px}
+88.04%{translate:678.5px 804.5px}
+89.13%,100%{translate:671.2px 812px}
+}
+@keyframes maracas-maracas-rotate-30 {
+0%,50%{rotate:-12deg}
+60.3%{rotate:-2deg;animation-timing-function:cubic-bezier(.86,0,.69,1)}
+72.33%{rotate:-12.92deg;animation-timing-function:cubic-bezier(.51,0,.8,.7)}
+86.07%,89.13%,100%{rotate:0deg}
+}
+@keyframes maracas-white-solid-rotate-14 {
+72.33%,0%,50%,86.07%,100%{rotate:0deg}
+79.2%{rotate:-12deg}
+}
+@keyframes maracas-maracas-shown-7 {
+0%,89.13%,100%{opacity:0}
+50%{opacity:1}
+}
+@keyframes maracas-lines-scale-27 {
+0%,91.3%{scale:0.861 0.861}
+92.39%{scale:0.737 0.737}
+93.48%,100%{scale:0.603 0.603}
+}
+@keyframes maracas-maracas-translate-33 {
+0%,91.3%{translate:656.7px 820.8px}
+92.39%{translate:649px 825.3px}
+93.48%,100%{translate:643.1px 829px}
+}
+@keyframes maracas-maracas-rotate-31 {
+0%,91.3%{rotate:-5.76deg}
+92.39%{rotate:-8.39deg}
+93.48%,100%{rotate:-9.96deg}
+}
+@keyframes maracas-lines-shown-47 {
+0%,91.3%{opacity:1}
+93.48%,100%{opacity:0}
+}
+@keyframes maracas-lines-scale-28 {
+0%,91.3%{scale:0.678 0.678}
+92.39%{scale:0.427 0.427}
+93.48%,100%{scale:0.183 0.183}
+}
+@keyframes maracas-maracas-translate-34 {
+0%,91.3%{translate:447.7px 691.1px}
+92.39%{translate:453.1px 692.4px}
+93.48%,100%{translate:457.9px 694.2px}
+}
+@keyframes maracas-maracas-rotate-32 {
+0%,91.3%{rotate:2.69deg}
+93.48%,100%{rotate:5.98deg}
+}
+@keyframes maracas-maracas-translate-35 {
+0%,91.3%{translate:447.7px 691.1px}
+92.39%{translate:453.1px 692.4px}
+93.48%{translate:457.9px 694.2px}
+94.57%{translate:460.8px 697.5px}
+95.65%{translate:459.7px 701.1px}
+96.74%{translate:457.7px 703.1px}
+98.09%,100%{translate:456.5px 704.1px}
+}
+@keyframes maracas-maracas-rotate-33 {
+0%,91.3%{rotate:2.69deg}
+93.48%{rotate:5.98deg}
+94.57%{rotate:7.41deg}
+95.65%{rotate:8.61deg}
+96.74%{rotate:9.51deg}
+98.09%,100%{rotate:10deg}
+}
+@keyframes maracas-maracas-translate-36 {
+0%,91.3%{translate:656.7px 820.8px}
+92.39%{translate:649px 825.3px}
+93.48%{translate:643.1px 829px}
+94.57%{translate:639.1px 831.9px}
+95.65%{translate:638.2px 834.3px}
+96.74%{translate:640.2px 834.2px}
+98.09%,100%{translate:641px 834px}
+}
+@keyframes maracas-maracas-rotate-34 {
+0%,91.3%{rotate:-5.76deg}
+92.39%{rotate:-8.39deg}
+93.48%{rotate:-9.96deg}
+94.57%{rotate:-10.94deg}
+95.65%{rotate:-11.54deg}
+96.74%{rotate:-11.87deg}
+98.09%,100%{rotate:-12deg}
+}
+@keyframes maracas-maracas-shown-9 {
+0%{opacity:0}
+91.3%,100%{opacity:1}
+}
+@keyframes maracas-lines-scale-29 {
+0%,89.13%{scale:1 1}
+90.22%{scale:0.944 0.944}
+91.3%,100%{scale:0.847 0.847}
+}
+@keyframes maracas-maracas-translate-37 {
+0%,89.13%{translate:669.4px 813.7px}
+89.26%{translate:669px 814px}
+90.22%{translate:664.2px 816.6px}
+91.3%,100%{translate:657.4px 820.4px}
+}
+@keyframes maracas-maracas-rotate-35 {
+0%,89.13%{rotate:0deg}
+90.22%{rotate:-1.95deg}
+91.3%,100%{rotate:-5.48deg}
+}
+@keyframes maracas-lines-scale-30 {
+0%,89.13%{scale:1 1}
+90.22%{scale:0.953 0.953}
+91.3%,100%{scale:0.87 0.87}
+}
+@keyframes maracas-lines-scale-31 {
+0%,89.13%{scale:1 1}
+90.22%{scale:0.922 0.922}
+91.3%,100%{scale:0.793 0.793}
+}
+@keyframes maracas-maracas-translate-38 {
+0%,89.13%{translate:438.7px 690.6px}
+89.26%{translate:438.5px 690.1px}
+91.3%,100%{translate:447.2px 691.1px}
+}
+@keyframes maracas-maracas-rotate-36 {
+0%,89.13%{rotate:-0.17deg}
+89.26%{rotate:0deg}
+91.3%,100%{rotate:2.55deg}
+}
+@keyframes maracas-lines-scale-32 {
+0%,89.13%{scale:1 1}
+90.22%{scale:0.882 0.882}
+91.3%,100%{scale:0.698 0.698}
+}
+@keyframes maracas-maracas-shown-11 {
+0%,91.3%,100%{opacity:0}
+89.13%{opacity:1}
+}
+</style>
+<g class="maracas-maracas-shown-2"><g class="maracas-lines-shown-2"><g class="maracas-white-solid"><g transform="translate(-724 -524)"><g class="maracas-maracas"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-2"><g transform="translate(-36.3 -2.8)"><path class="maracas-lines" d="M104 92c-40 29-78 27-94 22-10-2-9-9-1-10 18-4 53-19 77-39 27-22 39-41 48-57 4-8 10-5 10 3-2 20-6 56-40 81Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-4"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-2"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-3"><g transform="translate(-102.7 -121.3)"><path class="maracas-lines" d="M14 80c13-44 45-67 65-76 9-4 14 5 7 12-18 16-32 41-42 74-8 27-9 74-5 99 2 11-7 13-11 5-12-20-28-64-14-114Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-6"><g class="maracas-white-solid-3"><g transform="translate(-724 -524)"><g class="maracas-maracas-3"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-4"><g transform="translate(81.3 -104.8)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-8"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-4"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-5"><g transform="translate(-102.7 -121.3)"><path class="maracas-lines" d="M14 80c13-44 45-67 65-76 9-4 14 5 7 12-18 16-32 41-42 74-8 27-9 74-5 99 2 11-7 13-11 5-12-20-28-64-14-114Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-10"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-5"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-6"><g transform="translate(62.1 -86)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-12"><g class="maracas-white-solid-4"><g transform="translate(-464 -604)"><g class="maracas-maracas-6"><g transform="translate(-409.9 -689)"><g class="maracas-lines-7"><g transform="translate(127.5 -97.6)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-14"><g class="maracas-white-solid-5"><g transform="translate(-464 -604)"><g class="maracas-maracas-7"><g transform="translate(-409.9 -689)"><g class="maracas-lines-8"><g transform="translate(22.7 -105.4)"><path class="maracas-lines" d="M72 85c11 51-4 91-19 110-4 4-10 1-9-4 2-19 7-56-2-101-9-41-29-66-39-80-3-4 1-10 6-8 20 8 51 33 63 83Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-16"><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-8"><g transform="translate(-409.9 -689)"><g class="maracas-lines-9"><g transform="translate(91.3 -109.9)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-18"><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-9"><g transform="translate(-409.9 -689)"><g class="maracas-lines-10"><g transform="translate(31.8 -120.8)"><path class="maracas-lines" d="M72 85c11 51-4 91-19 110-4 4-10 1-9-4 2-19 7-56-2-101-9-41-29-66-39-80-3-4 1-10 6-8 20 8 51 33 63 83Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-20"><g class="maracas-white-solid-7"><g transform="translate(-464 -604)"><g class="maracas-maracas-10"><g transform="translate(-409.9 -689)"><g class="maracas-lines-11"><g transform="translate(-118 -51.6)"><path class="maracas-lines" d="M57 87c22 30 47 47 75 60 8 4 5 14-6 14-39 0-73-21-99-58-19-28-27-63-20-94 1-9 10-6 11-1 7 23 10 40 39 79Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-22"><g class="maracas-white-solid-7"><g transform="translate(-464 -604)"><g class="maracas-maracas-11"><g transform="translate(-409.9 -689)"><g class="maracas-lines-12"><g transform="translate(69.4 -87.9)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-white-solid-8"><g transform="translate(-464 -604)"><g class="maracas-maracas-21"><g transform="translate(-409.9 -689)"><path class="maracas-maracas-12" d="M517 748c-15-33-46-75-72-111-35-50-49-69-66-107-6-13-10-26-12-37l-82 35c7 9 14 21 20 36 17 37 25 59 39 118 11 44 21 95 35 127 23 51 63 69 105 50s56-61 33-111Z"/><path class="maracas-maracas-13" d="M365 445c-1 19 0 50 11 77-10 8-22 15-35 21s-27 10-39 12c-14-27-33-45-49-57 12-12 95-53 112-53Z"/><path class="maracas-maracas-14" d="M367 195c21 51 23 108 14 163-4 31-13 58-17 90-24 26-76 49-111 50-17-12-27-18-47-31-43-26-84-57-116-95-13-15-24-32-32-50-58-129-33-236 59-277 94-45 199 22 250 150Z"/><path class="maracas-maracas-13" d="M219 37c7 23-23 58-70 79-48 21-94 20-106-1 15-31 40-55 74-70 33-16 68-18 102-8Z"/><path class="maracas-maracas-15" d="M194 460c-13-8-25-17-37-26 37-4 79-15 119-33 43-20 81-45 109-72-1 13-6 41-7 47-26 20-56 38-89 53-31 14-64 25-95 31Z"/><path class="maracas-maracas-16" d="M117 45c28-13 54-17 58-9s-17 25-45 37-55 17-58 9 16-25 45-37Z"/><path class="maracas-maracas-15" d="M29 222c31 4 85-2 148-31s113-68 131-94c25 27 44 61 59 98 7 16 12 34 15 52 0 0-31 53-131 97s-156 33-156 33l-5-5c-13-16-24-32-32-50-15-34-25-67-29-100Z"/><path class="maracas-maracas-17" d="M172 243l13 0-3-13c-2-8 2-16 8-19 8-3 17-1 21 5s8 12 8 12 6-6 11-10 13-5 18-1 9 11 6 20c-3 6-7 12-7 12s11 2 15 3 10 7 10 17c0 7-4 14-13 15l-14 1c0 0 2 7 3 14s-3 13-8 16c-6 4-16 3-21-4l-8-11c0 0-6 6-10 9-6 5-15 6-21 1-5-5-8-11-5-19 2-5 6-12 6-12l-14-4c-7-3-11-10-10-18s6-13 15-14Z"/><path class="maracas-maracas-17" d="M43 284l1 0 7 1c0 0-1-5-2-13s3-13 7-15c7-3 12 0 15 5l6 11c0 0 4-3 9-8s13-3 18 2c4 4 6 13 5 18s-6 11-6 11 8 2 13 4 9 10 9 16-4 12-10 13-13 2-13 2 3 9 4 15-1 13-6 15-12-1-15-6l-8-11-5 4c-5-9-10-17-14-26-6-13-11-26-15-38Z"/><path class="maracas-maracas-17" d="M345 148l-5 7-8-10c-6-6-13-7-18-4-4 3-6 8-4 14l4 12c0 0-5 0-12 1s-10 7-10 13 1 14 9 17c5 2 13 4 13 4s-4 6-6 12 1 13 5 17c5 4 13 6 18 1l9-8c0 0 5 8 9 13s12 7 16 5c4-3 6-9 5-15s-3-13-3-13l7-1c-3-10-7-19-11-28-6-13-12-26-18-37Z"/><path class="maracas-maracas-18" d="M91 145c1 5 1 17 1 25 0 9 3 21 1 27-3 7-12 11-22 8-8-3-12-12-14-18-2-8-3-22 0-33 4-14 14-18 18-18 7 0 15 3 16 9Z"/><path class="maracas-maracas-19" d="M92 93c4 3 4 7 2 15-2 7-2 14-7 16-9 3-22 0-24-6s-1-12 1-17c3-7 7-10 11-11s15 2 17 3Z"/><path class="maracas-maracas-15" d="M215 245c11 0 19 9 19 19s-8 20-19 20-20-9-20-20 9-19 20-19Z"/><path class="maracas-maracas-15" d="M68 290c6-2 13 5 17 15s2 20-4 22-13-4-17-15-2-20 4-22Z"/><path class="maracas-maracas-15" d="M333 169c6-3 14 3 19 12s5 20-1 23-14-3-19-13-4-19 1-22Z"/><path class="maracas-maracas-20" d="M390 720c11-4 28 20 37 42 9 19 25 50 5 61s-38-17-46-53c-6-26-5-45 4-50Z"/></g></g></g></g><g class="maracas-white-solid-9"><g transform="translate(-724 -524)"><g class="maracas-maracas-22"><g transform="translate(-117.6 -708.1)"><path class="maracas-maracas-12" d="M136 489c0 15-2 33-9 54-13 39-22 61-51 114-21 39-48 84-59 118-17 53 1 93 45 107s82-8 99-61c11-34 15-86 21-130 7-60 9-84 22-123 5-18 13-33 21-44l-89-35Z"/><path class="maracas-maracas-13" d="M250 494c-14 14-33 38-43 65-13-1-27-3-41-8s-26-10-37-17c9-30 7-55 3-75 17-1 105 24 118 35Z"/><path class="maracas-maracas-14" d="M420 310c-19 53-56 96-99 131-25 20-49 34-74 56-34 3-89-15-115-38-5-20-9-31-15-54-14-48-24-98-22-149 1-20 4-40 10-59 43-134 133-197 229-166 99 30 133 150 86 279Z"/><path class="maracas-maracas-13" d="M414 94c-9 22-55 27-104 11-49-16-83-47-78-71 32-13 67-14 102-3 35 11 62 33 80 63Z"/><path class="maracas-maracas-15" d="M113 391c-4-15-7-29-10-44 30 22 69 42 111 55 45 15 90 21 128 20-7 6-14 13-21 19l-15 11c-33-2-67-9-102-20-32-10-64-24-91-41Z"/><path class="maracas-maracas-16" d="M276 29c2-8 28-7 58 2s51 24 49 32-29 8-59-2-51-24-48-32Z"/><path class="maracas-maracas-15" d="M150 104c20 24 65 56 130 77s130 24 161 17c0 37-8 75-21 112-7 17-15 34-24 49 0 0-58 19-163-15s-138-81-138-81l0-7c1-20 4-40 10-59 11-34 26-66 45-93Z"/><path class="maracas-maracas-17" d="M241 215c5 3 11 9 11 9s4-8 7-13c5-7 12-9 21-6 5 3 10 8 9 16l-2 15c0 0 9-2 15-2s12 2 14 13c2 8-2 15-7 17s-15 6-15 6 6 7 9 13 1 14-3 18c-5 5-15 7-21 3s-11-9-11-9-3 7-7 13-13 8-19 6c-6-2-12-9-11-16s2-14 2-14l-14 1c-8 0-13-6-15-13-2-6 1-15 8-18l13-6c0 0-4-5-7-12s-1-14 3-19 15-6 20-2Z"/><path class="maracas-maracas-17" d="M119 159l5 7c0 0 5-8 8-11 5-6 10-8 15-7 7 2 8 9 7 14l-3 12 13 0c3 1 10 3 11 12 2 8 0 14-7 18-4 2-12 5-12 5s4 6 6 10 3 12-2 18c-4 6-14 7-18 4s-11-7-11-7l-7 14c-2 5-10 7-16 3-4-3-6-8-5-11l1-13-6-1c2-9 4-19 7-29 4-13 9-26 14-38Z"/><path class="maracas-maracas-17" d="M434 260l-8 3 0-13c1-8-3-13-8-14-8-3-13 3-14 7l-5 11-10-7c-7-4-14-2-19 4-5 5-4 12-1 18l6 11-12 5c-2 1-5 2-6 7-3 8 1 21 10 22l13 0-2 16c-1 5 1 12 7 13 5 2 11 0 15-7l6-11 6 3c0 0 7-16 12-30 5-17 10-38 10-38Z"/><path class="maracas-maracas-18" d="M247 88c-2 5-7 9-11 13-4 5-8 10-12 15-3 4-8 11-15 12s-15-5-18-9c-5-6-2-14 1-20 5-11 12-21 22-27 5-4 11-6 17-7 4-1 9 3 12 7 3 4 5 10 4 16Z"/><path class="maracas-maracas-19" d="M275 39c2 1 6 5 7 10s-3 10-6 13c-5 4-11 9-17 8-6-1-10-6-13-10-2-3-5-10 1-15 4-4 8-7 13-9 4-1 10-2 15 3Z"/><path class="maracas-maracas-15" d="M260 240c10 0 19 9 19 20s-9 20-19 20-20-9-20-20 9-20 20-20Z"/><path class="maracas-maracas-15" d="M115 195c5-10 13-17 18-14s7 12 3 22-12 17-18 14-7-12-3-22Z"/><path class="maracas-maracas-15" d="M396 284c3-10 10-17 16-16s8 12 5 22-10 18-16 16-8-11-5-22Z"/><path class="maracas-maracas-20" d="M72 729c28 10 7 77-25 72s-2-81 25-72Z"/></g></g></g></g></g><g class="maracas-maracas-shown-4"><g class="maracas-lines-shown-24"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-23"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-13"><g transform="translate(-102.7 -121.3)"><path class="maracas-lines" d="M14 80c13-44 45-67 65-76 9-4 14 5 7 12-18 16-32 41-42 74-8 27-9 74-5 99 2 11-7 13-11 5-12-20-28-64-14-114Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-24"><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-24"><g transform="translate(-409.9 -689)"><g class="maracas-lines-14"><g transform="translate(31.8 -120.8)"><path class="maracas-lines" d="M72 85c11 51-4 91-19 110-4 4-10 1-9-4 2-19 7-56-2-101-9-41-29-66-39-80-3-4 1-10 6-8 20 8 51 33 63 83Z"/></g></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-25"><g transform="translate(-409.9 -689)"><path class="maracas-maracas-12" d="M517 748c-15-33-46-75-72-111-35-50-49-69-66-107-6-13-10-26-12-37l-82 35c7 9 14 21 20 36 17 37 25 59 39 118 11 44 21 95 35 127 23 51 63 69 105 50s56-61 33-111Z"/><path class="maracas-maracas-13" d="M365 445c-1 19 0 50 11 77-10 8-22 15-35 21s-27 10-39 12c-14-27-33-45-49-57 12-12 95-53 112-53Z"/><path class="maracas-maracas-14" d="M367 195c21 51 23 108 14 163-4 31-13 58-17 90-24 26-76 49-111 50-17-12-27-18-47-31-43-26-84-57-116-95-13-15-24-32-32-50-58-129-33-236 59-277 94-45 199 22 250 150Z"/><path class="maracas-maracas-13" d="M219 37c7 23-23 58-70 79-48 21-94 20-106-1 15-31 40-55 74-70 33-16 68-18 102-8Z"/><path class="maracas-maracas-15" d="M194 460c-13-8-25-17-37-26 37-4 79-15 119-33 43-20 81-45 109-72-1 13-6 41-7 47-26 20-56 38-89 53-31 14-64 25-95 31Z"/><path class="maracas-maracas-16" d="M117 45c28-13 54-17 58-9s-17 25-45 37-55 17-58 9 16-25 45-37Z"/><path class="maracas-maracas-15" d="M29 222c31 4 85-2 148-31s113-68 131-94c25 27 44 61 59 98 7 16 12 34 15 52 0 0-31 53-131 97s-156 33-156 33l-5-5c-13-16-24-32-32-50-15-34-25-67-29-100Z"/><path class="maracas-maracas-17" d="M172 243l13 0-3-13c-2-8 2-16 8-19 8-3 17-1 21 5s8 12 8 12 6-6 11-10 13-5 18-1 9 11 6 20c-3 6-7 12-7 12s11 2 15 3 10 7 10 17c0 7-4 14-13 15l-14 1c0 0 2 7 3 14s-3 13-8 16c-6 4-16 3-21-4l-8-11c0 0-6 6-10 9-6 5-15 6-21 1-5-5-8-11-5-19 2-5 6-12 6-12l-14-4c-7-3-11-10-10-18s6-13 15-14Z"/><path class="maracas-maracas-17" d="M43 284l1 0 7 1c0 0-1-5-2-13s3-13 7-15c7-3 12 0 15 5l6 11c0 0 4-3 9-8s13-3 18 2c4 4 6 13 5 18s-6 11-6 11 8 2 13 4 9 10 9 16-4 12-10 13-13 2-13 2 3 9 4 15-1 13-6 15-12-1-15-6l-8-11-5 4c-5-9-10-17-14-26-6-13-11-26-15-38Z"/><path class="maracas-maracas-17" d="M345 148l-5 7-8-10c-6-6-13-7-18-4-4 3-6 8-4 14l4 12c0 0-5 0-12 1s-10 7-10 13 1 14 9 17c5 2 13 4 13 4s-4 6-6 12 1 13 5 17c5 4 13 6 18 1l9-8c0 0 5 8 9 13s12 7 16 5c4-3 6-9 5-15s-3-13-3-13l7-1c-3-10-7-19-11-28-6-13-12-26-18-37Z"/><path class="maracas-maracas-18" d="M91 145c1 5 1 17 1 25 0 9 3 21 1 27-3 7-12 11-22 8-8-3-12-12-14-18-2-8-3-22 0-33 4-14 14-18 18-18 7 0 15 3 16 9Z"/><path class="maracas-maracas-19" d="M92 93c4 3 4 7 2 15-2 7-2 14-7 16-9 3-22 0-24-6s-1-12 1-17c3-7 7-10 11-11s15 2 17 3Z"/><path class="maracas-maracas-15" d="M215 245c11 0 19 9 19 19s-8 20-19 20-20-9-20-20 9-19 20-19Z"/><path class="maracas-maracas-15" d="M68 290c6-2 13 5 17 15s2 20-4 22-13-4-17-15-2-20 4-22Z"/><path class="maracas-maracas-15" d="M333 169c6-3 14 3 19 12s5 20-1 23-14-3-19-13-4-19 1-22Z"/><path class="maracas-maracas-20" d="M390 720c11-4 28 20 37 42 9 19 25 50 5 61s-38-17-46-53c-6-26-5-45 4-50Z"/></g></g></g></g><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-26"><g transform="translate(-117.6 -708.1)"><path class="maracas-maracas-12" d="M136 489c0 15-2 33-9 54-13 39-22 61-51 114-21 39-48 84-59 118-17 53 1 93 45 107s82-8 99-61c11-34 15-86 21-130 7-60 9-84 22-123 5-18 13-33 21-44l-89-35Z"/><path class="maracas-maracas-13" d="M250 494c-14 14-33 38-43 65-13-1-27-3-41-8s-26-10-37-17c9-30 7-55 3-75 17-1 105 24 118 35Z"/><path class="maracas-maracas-14" d="M420 310c-19 53-56 96-99 131-25 20-49 34-74 56-34 3-89-15-115-38-5-20-9-31-15-54-14-48-24-98-22-149 1-20 4-40 10-59 43-134 133-197 229-166 99 30 133 150 86 279Z"/><path class="maracas-maracas-13" d="M414 94c-9 22-55 27-104 11-49-16-83-47-78-71 32-13 67-14 102-3 35 11 62 33 80 63Z"/><path class="maracas-maracas-15" d="M113 391c-4-15-7-29-10-44 30 22 69 42 111 55 45 15 90 21 128 20-7 6-14 13-21 19l-15 11c-33-2-67-9-102-20-32-10-64-24-91-41Z"/><path class="maracas-maracas-16" d="M276 29c2-8 28-7 58 2s51 24 49 32-29 8-59-2-51-24-48-32Z"/><path class="maracas-maracas-15" d="M150 104c20 24 65 56 130 77s130 24 161 17c0 37-8 75-21 112-7 17-15 34-24 49 0 0-58 19-163-15s-138-81-138-81l0-7c1-20 4-40 10-59 11-34 26-66 45-93Z"/><path class="maracas-maracas-17" d="M241 215c5 3 11 9 11 9s4-8 7-13c5-7 12-9 21-6 5 3 10 8 9 16l-2 15c0 0 9-2 15-2s12 2 14 13c2 8-2 15-7 17s-15 6-15 6 6 7 9 13 1 14-3 18c-5 5-15 7-21 3s-11-9-11-9-3 7-7 13-13 8-19 6c-6-2-12-9-11-16s2-14 2-14l-14 1c-8 0-13-6-15-13-2-6 1-15 8-18l13-6c0 0-4-5-7-12s-1-14 3-19 15-6 20-2Z"/><path class="maracas-maracas-17" d="M119 159l5 7c0 0 5-8 8-11 5-6 10-8 15-7 7 2 8 9 7 14l-3 12 13 0c3 1 10 3 11 12 2 8 0 14-7 18-4 2-12 5-12 5s4 6 6 10 3 12-2 18c-4 6-14 7-18 4s-11-7-11-7l-7 14c-2 5-10 7-16 3-4-3-6-8-5-11l1-13-6-1c2-9 4-19 7-29 4-13 9-26 14-38Z"/><path class="maracas-maracas-17" d="M434 260l-8 3 0-13c1-8-3-13-8-14-8-3-13 3-14 7l-5 11-10-7c-7-4-14-2-19 4-5 5-4 12-1 18l6 11-12 5c-2 1-5 2-6 7-3 8 1 21 10 22l13 0-2 16c-1 5 1 12 7 13 5 2 11 0 15-7l6-11 6 3c0 0 7-16 12-30 5-17 10-38 10-38Z"/><path class="maracas-maracas-18" d="M247 88c-2 5-7 9-11 13-4 5-8 10-12 15-3 4-8 11-15 12s-15-5-18-9c-5-6-2-14 1-20 5-11 12-21 22-27 5-4 11-6 17-7 4-1 9 3 12 7 3 4 5 10 4 16Z"/><path class="maracas-maracas-19" d="M275 39c2 1 6 5 7 10s-3 10-6 13c-5 4-11 9-17 8-6-1-10-6-13-10-2-3-5-10 1-15 4-4 8-7 13-9 4-1 10-2 15 3Z"/><path class="maracas-maracas-15" d="M260 240c10 0 19 9 19 20s-9 20-19 20-20-9-20-20 9-20 20-20Z"/><path class="maracas-maracas-15" d="M115 195c5-10 13-17 18-14s7 12 3 22-12 17-18 14-7-12-3-22Z"/><path class="maracas-maracas-15" d="M396 284c3-10 10-17 16-16s8 12 5 22-10 18-16 16-8-11-5-22Z"/><path class="maracas-maracas-20" d="M72 729c28 10 7 77-25 72s-2-81 25-72Z"/></g></g></g></g></g><g class="maracas-maracas-shown-6"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-27"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-15"><g transform="translate(-36.3 -2.8)"><path class="maracas-lines" d="M104 92c-40 29-78 27-94 22-10-2-9-9-1-10 18-4 53-19 77-39 27-22 39-41 48-57 4-8 10-5 10 3-2 20-6 56-40 81Z"/></g></g></g></g></g></g><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-27"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-16"><g transform="translate(-102.7 -121.3)"><path class="maracas-lines" d="M14 80c13-44 45-67 65-76 9-4 14 5 7 12-18 16-32 41-42 74-8 27-9 74-5 99 2 11-7 13-11 5-12-20-28-64-14-114Z"/></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-28"><g transform="translate(-409.9 -689)"><g class="maracas-lines-17"><g transform="translate(91.3 -109.9)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-28"><g transform="translate(-409.9 -689)"><g class="maracas-lines-18"><g transform="translate(31.8 -120.8)"><path class="maracas-lines" d="M72 85c11 51-4 91-19 110-4 4-10 1-9-4 2-19 7-56-2-101-9-41-29-66-39-80-3-4 1-10 6-8 20 8 51 33 63 83Z"/></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-28"><g transform="translate(-409.9 -689)"><g class="maracas-lines-19"><g transform="translate(-118 -51.6)"><path class="maracas-lines" d="M57 87c22 30 47 47 75 60 8 4 5 14-6 14-39 0-73-21-99-58-19-28-27-63-20-94 1-9 10-6 11-1 7 23 10 40 39 79Z"/></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-28"><g transform="translate(-409.9 -689)"><path class="maracas-maracas-12" d="M517 748c-15-33-46-75-72-111-35-50-49-69-66-107-6-13-10-26-12-37l-82 35c7 9 14 21 20 36 17 37 25 59 39 118 11 44 21 95 35 127 23 51 63 69 105 50s56-61 33-111Z"/><path class="maracas-maracas-13" d="M365 445c-1 19 0 50 11 77-10 8-22 15-35 21s-27 10-39 12c-14-27-33-45-49-57 12-12 95-53 112-53Z"/><path class="maracas-maracas-14" d="M367 195c21 51 23 108 14 163-4 31-13 58-17 90-24 26-76 49-111 50-17-12-27-18-47-31-43-26-84-57-116-95-13-15-24-32-32-50-58-129-33-236 59-277 94-45 199 22 250 150Z"/><path class="maracas-maracas-13" d="M219 37c7 23-23 58-70 79-48 21-94 20-106-1 15-31 40-55 74-70 33-16 68-18 102-8Z"/><path class="maracas-maracas-15" d="M194 460c-13-8-25-17-37-26 37-4 79-15 119-33 43-20 81-45 109-72-1 13-6 41-7 47-26 20-56 38-89 53-31 14-64 25-95 31Z"/><path class="maracas-maracas-16" d="M117 45c28-13 54-17 58-9s-17 25-45 37-55 17-58 9 16-25 45-37Z"/><path class="maracas-maracas-15" d="M29 222c31 4 85-2 148-31s113-68 131-94c25 27 44 61 59 98 7 16 12 34 15 52 0 0-31 53-131 97s-156 33-156 33l-5-5c-13-16-24-32-32-50-15-34-25-67-29-100Z"/><path class="maracas-maracas-17" d="M172 243l13 0-3-13c-2-8 2-16 8-19 8-3 17-1 21 5s8 12 8 12 6-6 11-10 13-5 18-1 9 11 6 20c-3 6-7 12-7 12s11 2 15 3 10 7 10 17c0 7-4 14-13 15l-14 1c0 0 2 7 3 14s-3 13-8 16c-6 4-16 3-21-4l-8-11c0 0-6 6-10 9-6 5-15 6-21 1-5-5-8-11-5-19 2-5 6-12 6-12l-14-4c-7-3-11-10-10-18s6-13 15-14Z"/><path class="maracas-maracas-17" d="M43 284l1 0 7 1c0 0-1-5-2-13s3-13 7-15c7-3 12 0 15 5l6 11c0 0 4-3 9-8s13-3 18 2c4 4 6 13 5 18s-6 11-6 11 8 2 13 4 9 10 9 16-4 12-10 13-13 2-13 2 3 9 4 15-1 13-6 15-12-1-15-6l-8-11-5 4c-5-9-10-17-14-26-6-13-11-26-15-38Z"/><path class="maracas-maracas-17" d="M345 148l-5 7-8-10c-6-6-13-7-18-4-4 3-6 8-4 14l4 12c0 0-5 0-12 1s-10 7-10 13 1 14 9 17c5 2 13 4 13 4s-4 6-6 12 1 13 5 17c5 4 13 6 18 1l9-8c0 0 5 8 9 13s12 7 16 5c4-3 6-9 5-15s-3-13-3-13l7-1c-3-10-7-19-11-28-6-13-12-26-18-37Z"/><path class="maracas-maracas-18" d="M91 145c1 5 1 17 1 25 0 9 3 21 1 27-3 7-12 11-22 8-8-3-12-12-14-18-2-8-3-22 0-33 4-14 14-18 18-18 7 0 15 3 16 9Z"/><path class="maracas-maracas-19" d="M92 93c4 3 4 7 2 15-2 7-2 14-7 16-9 3-22 0-24-6s-1-12 1-17c3-7 7-10 11-11s15 2 17 3Z"/><path class="maracas-maracas-15" d="M215 245c11 0 19 9 19 19s-8 20-19 20-20-9-20-20 9-19 20-19Z"/><path class="maracas-maracas-15" d="M68 290c6-2 13 5 17 15s2 20-4 22-13-4-17-15-2-20 4-22Z"/><path class="maracas-maracas-15" d="M333 169c6-3 14 3 19 12s5 20-1 23-14-3-19-13-4-19 1-22Z"/><path class="maracas-maracas-20" d="M390 720c11-4 28 20 37 42 9 19 25 50 5 61s-38-17-46-53c-6-26-5-45 4-50Z"/></g></g></g></g><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-27"><g transform="translate(-117.6 -708.1)"><path class="maracas-maracas-12" d="M136 489c0 15-2 33-9 54-13 39-22 61-51 114-21 39-48 84-59 118-17 53 1 93 45 107s82-8 99-61c11-34 15-86 21-130 7-60 9-84 22-123 5-18 13-33 21-44l-89-35Z"/><path class="maracas-maracas-13" d="M250 494c-14 14-33 38-43 65-13-1-27-3-41-8s-26-10-37-17c9-30 7-55 3-75 17-1 105 24 118 35Z"/><path class="maracas-maracas-14" d="M420 310c-19 53-56 96-99 131-25 20-49 34-74 56-34 3-89-15-115-38-5-20-9-31-15-54-14-48-24-98-22-149 1-20 4-40 10-59 43-134 133-197 229-166 99 30 133 150 86 279Z"/><path class="maracas-maracas-13" d="M414 94c-9 22-55 27-104 11-49-16-83-47-78-71 32-13 67-14 102-3 35 11 62 33 80 63Z"/><path class="maracas-maracas-15" d="M113 391c-4-15-7-29-10-44 30 22 69 42 111 55 45 15 90 21 128 20-7 6-14 13-21 19l-15 11c-33-2-67-9-102-20-32-10-64-24-91-41Z"/><path class="maracas-maracas-16" d="M276 29c2-8 28-7 58 2s51 24 49 32-29 8-59-2-51-24-48-32Z"/><path class="maracas-maracas-15" d="M150 104c20 24 65 56 130 77s130 24 161 17c0 37-8 75-21 112-7 17-15 34-24 49 0 0-58 19-163-15s-138-81-138-81l0-7c1-20 4-40 10-59 11-34 26-66 45-93Z"/><path class="maracas-maracas-17" d="M241 215c5 3 11 9 11 9s4-8 7-13c5-7 12-9 21-6 5 3 10 8 9 16l-2 15c0 0 9-2 15-2s12 2 14 13c2 8-2 15-7 17s-15 6-15 6 6 7 9 13 1 14-3 18c-5 5-15 7-21 3s-11-9-11-9-3 7-7 13-13 8-19 6c-6-2-12-9-11-16s2-14 2-14l-14 1c-8 0-13-6-15-13-2-6 1-15 8-18l13-6c0 0-4-5-7-12s-1-14 3-19 15-6 20-2Z"/><path class="maracas-maracas-17" d="M119 159l5 7c0 0 5-8 8-11 5-6 10-8 15-7 7 2 8 9 7 14l-3 12 13 0c3 1 10 3 11 12 2 8 0 14-7 18-4 2-12 5-12 5s4 6 6 10 3 12-2 18c-4 6-14 7-18 4s-11-7-11-7l-7 14c-2 5-10 7-16 3-4-3-6-8-5-11l1-13-6-1c2-9 4-19 7-29 4-13 9-26 14-38Z"/><path class="maracas-maracas-17" d="M434 260l-8 3 0-13c1-8-3-13-8-14-8-3-13 3-14 7l-5 11-10-7c-7-4-14-2-19 4-5 5-4 12-1 18l6 11-12 5c-2 1-5 2-6 7-3 8 1 21 10 22l13 0-2 16c-1 5 1 12 7 13 5 2 11 0 15-7l6-11 6 3c0 0 7-16 12-30 5-17 10-38 10-38Z"/><path class="maracas-maracas-18" d="M247 88c-2 5-7 9-11 13-4 5-8 10-12 15-3 4-8 11-15 12s-15-5-18-9c-5-6-2-14 1-20 5-11 12-21 22-27 5-4 11-6 17-7 4-1 9 3 12 7 3 4 5 10 4 16Z"/><path class="maracas-maracas-19" d="M275 39c2 1 6 5 7 10s-3 10-6 13c-5 4-11 9-17 8-6-1-10-6-13-10-2-3-5-10 1-15 4-4 8-7 13-9 4-1 10-2 15 3Z"/><path class="maracas-maracas-15" d="M260 240c10 0 19 9 19 20s-9 20-19 20-20-9-20-20 9-20 20-20Z"/><path class="maracas-maracas-15" d="M115 195c5-10 13-17 18-14s7 12 3 22-12 17-18 14-7-12-3-22Z"/><path class="maracas-maracas-15" d="M396 284c3-10 10-17 16-16s8 12 5 22-10 18-16 16-8-11-5-22Z"/><path class="maracas-maracas-20" d="M72 729c28 10 7 77-25 72s-2-81 25-72Z"/></g></g></g></g></g><g class="maracas-maracas-shown-8"><g class="maracas-lines-shown-26"><g class="maracas-white-solid-10"><g transform="translate(-724 -524)"><g class="maracas-maracas-29"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-20"><g transform="translate(-36.3 -2.8)"><path class="maracas-lines" d="M104 92c-40 29-78 27-94 22-10-2-9-9-1-10 18-4 53-19 77-39 27-22 39-41 48-57 4-8 10-5 10 3-2 20-6 56-40 81Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-28"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-30"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-21"><g transform="translate(-102.7 -121.3)"><path class="maracas-lines" d="M14 80c13-44 45-67 65-76 9-4 14 5 7 12-18 16-32 41-42 74-8 27-9 74-5 99 2 11-7 13-11 5-12-20-28-64-14-114Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-30"><g class="maracas-white-solid-11"><g transform="translate(-724 -524)"><g class="maracas-maracas-31"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-22"><g transform="translate(81.3 -104.8)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-32"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-32"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-23"><g transform="translate(-102.7 -121.3)"><path class="maracas-lines" d="M14 80c13-44 45-67 65-76 9-4 14 5 7 12-18 16-32 41-42 74-8 27-9 74-5 99 2 11-7 13-11 5-12-20-28-64-14-114Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-34"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-33"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-24"><g transform="translate(62.1 -86)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-36"><g class="maracas-white-solid-12"><g transform="translate(-464 -604)"><g class="maracas-maracas-34"><g transform="translate(-409.9 -689)"><g class="maracas-lines-7"><g transform="translate(127.5 -97.6)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-38"><g class="maracas-white-solid-13"><g transform="translate(-464 -604)"><g class="maracas-maracas-35"><g transform="translate(-409.9 -689)"><g class="maracas-lines-25"><g transform="translate(22.7 -105.4)"><path class="maracas-lines" d="M72 85c11 51-4 91-19 110-4 4-10 1-9-4 2-19 7-56-2-101-9-41-29-66-39-80-3-4 1-10 6-8 20 8 51 33 63 83Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-40"><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-36"><g transform="translate(-409.9 -689)"><g class="maracas-lines-26"><g transform="translate(91.3 -109.9)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-42"><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-37"><g transform="translate(-409.9 -689)"><g class="maracas-lines-27"><g transform="translate(31.8 -120.8)"><path class="maracas-lines" d="M72 85c11 51-4 91-19 110-4 4-10 1-9-4 2-19 7-56-2-101-9-41-29-66-39-80-3-4 1-10 6-8 20 8 51 33 63 83Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-44"><g class="maracas-white-solid-14"><g transform="translate(-464 -604)"><g class="maracas-maracas-38"><g transform="translate(-409.9 -689)"><g class="maracas-lines-28"><g transform="translate(-118 -51.6)"><path class="maracas-lines" d="M57 87c22 30 47 47 75 60 8 4 5 14-6 14-39 0-73-21-99-58-19-28-27-63-20-94 1-9 10-6 11-1 7 23 10 40 39 79Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-46"><g class="maracas-white-solid-14"><g transform="translate(-464 -604)"><g class="maracas-maracas-39"><g transform="translate(-409.9 -689)"><g class="maracas-lines-29"><g transform="translate(69.4 -87.9)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g></g><g class="maracas-white-solid-15"><g transform="translate(-464 -604)"><g class="maracas-maracas-40"><g transform="translate(-409.9 -689)"><path class="maracas-maracas-12" d="M517 748c-15-33-46-75-72-111-35-50-49-69-66-107-6-13-10-26-12-37l-82 35c7 9 14 21 20 36 17 37 25 59 39 118 11 44 21 95 35 127 23 51 63 69 105 50s56-61 33-111Z"/><path class="maracas-maracas-13" d="M365 445c-1 19 0 50 11 77-10 8-22 15-35 21s-27 10-39 12c-14-27-33-45-49-57 12-12 95-53 112-53Z"/><path class="maracas-maracas-14" d="M367 195c21 51 23 108 14 163-4 31-13 58-17 90-24 26-76 49-111 50-17-12-27-18-47-31-43-26-84-57-116-95-13-15-24-32-32-50-58-129-33-236 59-277 94-45 199 22 250 150Z"/><path class="maracas-maracas-13" d="M219 37c7 23-23 58-70 79-48 21-94 20-106-1 15-31 40-55 74-70 33-16 68-18 102-8Z"/><path class="maracas-maracas-15" d="M194 460c-13-8-25-17-37-26 37-4 79-15 119-33 43-20 81-45 109-72-1 13-6 41-7 47-26 20-56 38-89 53-31 14-64 25-95 31Z"/><path class="maracas-maracas-16" d="M117 45c28-13 54-17 58-9s-17 25-45 37-55 17-58 9 16-25 45-37Z"/><path class="maracas-maracas-15" d="M29 222c31 4 85-2 148-31s113-68 131-94c25 27 44 61 59 98 7 16 12 34 15 52 0 0-31 53-131 97s-156 33-156 33l-5-5c-13-16-24-32-32-50-15-34-25-67-29-100Z"/><path class="maracas-maracas-17" d="M172 243l13 0-3-13c-2-8 2-16 8-19 8-3 17-1 21 5s8 12 8 12 6-6 11-10 13-5 18-1 9 11 6 20c-3 6-7 12-7 12s11 2 15 3 10 7 10 17c0 7-4 14-13 15l-14 1c0 0 2 7 3 14s-3 13-8 16c-6 4-16 3-21-4l-8-11c0 0-6 6-10 9-6 5-15 6-21 1-5-5-8-11-5-19 2-5 6-12 6-12l-14-4c-7-3-11-10-10-18s6-13 15-14Z"/><path class="maracas-maracas-17" d="M43 284l1 0 7 1c0 0-1-5-2-13s3-13 7-15c7-3 12 0 15 5l6 11c0 0 4-3 9-8s13-3 18 2c4 4 6 13 5 18s-6 11-6 11 8 2 13 4 9 10 9 16-4 12-10 13-13 2-13 2 3 9 4 15-1 13-6 15-12-1-15-6l-8-11-5 4c-5-9-10-17-14-26-6-13-11-26-15-38Z"/><path class="maracas-maracas-17" d="M345 148l-5 7-8-10c-6-6-13-7-18-4-4 3-6 8-4 14l4 12c0 0-5 0-12 1s-10 7-10 13 1 14 9 17c5 2 13 4 13 4s-4 6-6 12 1 13 5 17c5 4 13 6 18 1l9-8c0 0 5 8 9 13s12 7 16 5c4-3 6-9 5-15s-3-13-3-13l7-1c-3-10-7-19-11-28-6-13-12-26-18-37Z"/><path class="maracas-maracas-18" d="M91 145c1 5 1 17 1 25 0 9 3 21 1 27-3 7-12 11-22 8-8-3-12-12-14-18-2-8-3-22 0-33 4-14 14-18 18-18 7 0 15 3 16 9Z"/><path class="maracas-maracas-19" d="M92 93c4 3 4 7 2 15-2 7-2 14-7 16-9 3-22 0-24-6s-1-12 1-17c3-7 7-10 11-11s15 2 17 3Z"/><path class="maracas-maracas-15" d="M215 245c11 0 19 9 19 19s-8 20-19 20-20-9-20-20 9-19 20-19Z"/><path class="maracas-maracas-15" d="M68 290c6-2 13 5 17 15s2 20-4 22-13-4-17-15-2-20 4-22Z"/><path class="maracas-maracas-15" d="M333 169c6-3 14 3 19 12s5 20-1 23-14-3-19-13-4-19 1-22Z"/><path class="maracas-maracas-20" d="M390 720c11-4 28 20 37 42 9 19 25 50 5 61s-38-17-46-53c-6-26-5-45 4-50Z"/></g></g></g></g><g class="maracas-white-solid-16"><g transform="translate(-724 -524)"><g class="maracas-maracas-41"><g transform="translate(-117.6 -708.1)"><path class="maracas-maracas-12" d="M136 489c0 15-2 33-9 54-13 39-22 61-51 114-21 39-48 84-59 118-17 53 1 93 45 107s82-8 99-61c11-34 15-86 21-130 7-60 9-84 22-123 5-18 13-33 21-44l-89-35Z"/><path class="maracas-maracas-13" d="M250 494c-14 14-33 38-43 65-13-1-27-3-41-8s-26-10-37-17c9-30 7-55 3-75 17-1 105 24 118 35Z"/><path class="maracas-maracas-14" d="M420 310c-19 53-56 96-99 131-25 20-49 34-74 56-34 3-89-15-115-38-5-20-9-31-15-54-14-48-24-98-22-149 1-20 4-40 10-59 43-134 133-197 229-166 99 30 133 150 86 279Z"/><path class="maracas-maracas-13" d="M414 94c-9 22-55 27-104 11-49-16-83-47-78-71 32-13 67-14 102-3 35 11 62 33 80 63Z"/><path class="maracas-maracas-15" d="M113 391c-4-15-7-29-10-44 30 22 69 42 111 55 45 15 90 21 128 20-7 6-14 13-21 19l-15 11c-33-2-67-9-102-20-32-10-64-24-91-41Z"/><path class="maracas-maracas-16" d="M276 29c2-8 28-7 58 2s51 24 49 32-29 8-59-2-51-24-48-32Z"/><path class="maracas-maracas-15" d="M150 104c20 24 65 56 130 77s130 24 161 17c0 37-8 75-21 112-7 17-15 34-24 49 0 0-58 19-163-15s-138-81-138-81l0-7c1-20 4-40 10-59 11-34 26-66 45-93Z"/><path class="maracas-maracas-17" d="M241 215c5 3 11 9 11 9s4-8 7-13c5-7 12-9 21-6 5 3 10 8 9 16l-2 15c0 0 9-2 15-2s12 2 14 13c2 8-2 15-7 17s-15 6-15 6 6 7 9 13 1 14-3 18c-5 5-15 7-21 3s-11-9-11-9-3 7-7 13-13 8-19 6c-6-2-12-9-11-16s2-14 2-14l-14 1c-8 0-13-6-15-13-2-6 1-15 8-18l13-6c0 0-4-5-7-12s-1-14 3-19 15-6 20-2Z"/><path class="maracas-maracas-17" d="M119 159l5 7c0 0 5-8 8-11 5-6 10-8 15-7 7 2 8 9 7 14l-3 12 13 0c3 1 10 3 11 12 2 8 0 14-7 18-4 2-12 5-12 5s4 6 6 10 3 12-2 18c-4 6-14 7-18 4s-11-7-11-7l-7 14c-2 5-10 7-16 3-4-3-6-8-5-11l1-13-6-1c2-9 4-19 7-29 4-13 9-26 14-38Z"/><path class="maracas-maracas-17" d="M434 260l-8 3 0-13c1-8-3-13-8-14-8-3-13 3-14 7l-5 11-10-7c-7-4-14-2-19 4-5 5-4 12-1 18l6 11-12 5c-2 1-5 2-6 7-3 8 1 21 10 22l13 0-2 16c-1 5 1 12 7 13 5 2 11 0 15-7l6-11 6 3c0 0 7-16 12-30 5-17 10-38 10-38Z"/><path class="maracas-maracas-18" d="M247 88c-2 5-7 9-11 13-4 5-8 10-12 15-3 4-8 11-15 12s-15-5-18-9c-5-6-2-14 1-20 5-11 12-21 22-27 5-4 11-6 17-7 4-1 9 3 12 7 3 4 5 10 4 16Z"/><path class="maracas-maracas-19" d="M275 39c2 1 6 5 7 10s-3 10-6 13c-5 4-11 9-17 8-6-1-10-6-13-10-2-3-5-10 1-15 4-4 8-7 13-9 4-1 10-2 15 3Z"/><path class="maracas-maracas-15" d="M260 240c10 0 19 9 19 20s-9 20-19 20-20-9-20-20 9-20 20-20Z"/><path class="maracas-maracas-15" d="M115 195c5-10 13-17 18-14s7 12 3 22-12 17-18 14-7-12-3-22Z"/><path class="maracas-maracas-15" d="M396 284c3-10 10-17 16-16s8 12 5 22-10 18-16 16-8-11-5-22Z"/><path class="maracas-maracas-20" d="M72 729c28 10 7 77-25 72s-2-81 25-72Z"/></g></g></g></g></g><g class="maracas-maracas-shown-10"><g class="maracas-lines-shown-48"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-42"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-30"><g transform="translate(-102.7 -121.3)"><path class="maracas-lines" d="M14 80c13-44 45-67 65-76 9-4 14 5 7 12-18 16-32 41-42 74-8 27-9 74-5 99 2 11-7 13-11 5-12-20-28-64-14-114Z"/></g></g></g></g></g></g></g><g class="maracas-lines-shown-48"><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-43"><g transform="translate(-409.9 -689)"><g class="maracas-lines-31"><g transform="translate(31.8 -120.8)"><path class="maracas-lines" d="M72 85c11 51-4 91-19 110-4 4-10 1-9-4 2-19 7-56-2-101-9-41-29-66-39-80-3-4 1-10 6-8 20 8 51 33 63 83Z"/></g></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-44"><g transform="translate(-409.9 -689)"><path class="maracas-maracas-12" d="M517 748c-15-33-46-75-72-111-35-50-49-69-66-107-6-13-10-26-12-37l-82 35c7 9 14 21 20 36 17 37 25 59 39 118 11 44 21 95 35 127 23 51 63 69 105 50s56-61 33-111Z"/><path class="maracas-maracas-13" d="M365 445c-1 19 0 50 11 77-10 8-22 15-35 21s-27 10-39 12c-14-27-33-45-49-57 12-12 95-53 112-53Z"/><path class="maracas-maracas-14" d="M367 195c21 51 23 108 14 163-4 31-13 58-17 90-24 26-76 49-111 50-17-12-27-18-47-31-43-26-84-57-116-95-13-15-24-32-32-50-58-129-33-236 59-277 94-45 199 22 250 150Z"/><path class="maracas-maracas-13" d="M219 37c7 23-23 58-70 79-48 21-94 20-106-1 15-31 40-55 74-70 33-16 68-18 102-8Z"/><path class="maracas-maracas-15" d="M194 460c-13-8-25-17-37-26 37-4 79-15 119-33 43-20 81-45 109-72-1 13-6 41-7 47-26 20-56 38-89 53-31 14-64 25-95 31Z"/><path class="maracas-maracas-16" d="M117 45c28-13 54-17 58-9s-17 25-45 37-55 17-58 9 16-25 45-37Z"/><path class="maracas-maracas-15" d="M29 222c31 4 85-2 148-31s113-68 131-94c25 27 44 61 59 98 7 16 12 34 15 52 0 0-31 53-131 97s-156 33-156 33l-5-5c-13-16-24-32-32-50-15-34-25-67-29-100Z"/><path class="maracas-maracas-17" d="M172 243l13 0-3-13c-2-8 2-16 8-19 8-3 17-1 21 5s8 12 8 12 6-6 11-10 13-5 18-1 9 11 6 20c-3 6-7 12-7 12s11 2 15 3 10 7 10 17c0 7-4 14-13 15l-14 1c0 0 2 7 3 14s-3 13-8 16c-6 4-16 3-21-4l-8-11c0 0-6 6-10 9-6 5-15 6-21 1-5-5-8-11-5-19 2-5 6-12 6-12l-14-4c-7-3-11-10-10-18s6-13 15-14Z"/><path class="maracas-maracas-17" d="M43 284l1 0 7 1c0 0-1-5-2-13s3-13 7-15c7-3 12 0 15 5l6 11c0 0 4-3 9-8s13-3 18 2c4 4 6 13 5 18s-6 11-6 11 8 2 13 4 9 10 9 16-4 12-10 13-13 2-13 2 3 9 4 15-1 13-6 15-12-1-15-6l-8-11-5 4c-5-9-10-17-14-26-6-13-11-26-15-38Z"/><path class="maracas-maracas-17" d="M345 148l-5 7-8-10c-6-6-13-7-18-4-4 3-6 8-4 14l4 12c0 0-5 0-12 1s-10 7-10 13 1 14 9 17c5 2 13 4 13 4s-4 6-6 12 1 13 5 17c5 4 13 6 18 1l9-8c0 0 5 8 9 13s12 7 16 5c4-3 6-9 5-15s-3-13-3-13l7-1c-3-10-7-19-11-28-6-13-12-26-18-37Z"/><path class="maracas-maracas-18" d="M91 145c1 5 1 17 1 25 0 9 3 21 1 27-3 7-12 11-22 8-8-3-12-12-14-18-2-8-3-22 0-33 4-14 14-18 18-18 7 0 15 3 16 9Z"/><path class="maracas-maracas-19" d="M92 93c4 3 4 7 2 15-2 7-2 14-7 16-9 3-22 0-24-6s-1-12 1-17c3-7 7-10 11-11s15 2 17 3Z"/><path class="maracas-maracas-15" d="M215 245c11 0 19 9 19 19s-8 20-19 20-20-9-20-20 9-19 20-19Z"/><path class="maracas-maracas-15" d="M68 290c6-2 13 5 17 15s2 20-4 22-13-4-17-15-2-20 4-22Z"/><path class="maracas-maracas-15" d="M333 169c6-3 14 3 19 12s5 20-1 23-14-3-19-13-4-19 1-22Z"/><path class="maracas-maracas-20" d="M390 720c11-4 28 20 37 42 9 19 25 50 5 61s-38-17-46-53c-6-26-5-45 4-50Z"/></g></g></g></g><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-45"><g transform="translate(-117.6 -708.1)"><path class="maracas-maracas-12" d="M136 489c0 15-2 33-9 54-13 39-22 61-51 114-21 39-48 84-59 118-17 53 1 93 45 107s82-8 99-61c11-34 15-86 21-130 7-60 9-84 22-123 5-18 13-33 21-44l-89-35Z"/><path class="maracas-maracas-13" d="M250 494c-14 14-33 38-43 65-13-1-27-3-41-8s-26-10-37-17c9-30 7-55 3-75 17-1 105 24 118 35Z"/><path class="maracas-maracas-14" d="M420 310c-19 53-56 96-99 131-25 20-49 34-74 56-34 3-89-15-115-38-5-20-9-31-15-54-14-48-24-98-22-149 1-20 4-40 10-59 43-134 133-197 229-166 99 30 133 150 86 279Z"/><path class="maracas-maracas-13" d="M414 94c-9 22-55 27-104 11-49-16-83-47-78-71 32-13 67-14 102-3 35 11 62 33 80 63Z"/><path class="maracas-maracas-15" d="M113 391c-4-15-7-29-10-44 30 22 69 42 111 55 45 15 90 21 128 20-7 6-14 13-21 19l-15 11c-33-2-67-9-102-20-32-10-64-24-91-41Z"/><path class="maracas-maracas-16" d="M276 29c2-8 28-7 58 2s51 24 49 32-29 8-59-2-51-24-48-32Z"/><path class="maracas-maracas-15" d="M150 104c20 24 65 56 130 77s130 24 161 17c0 37-8 75-21 112-7 17-15 34-24 49 0 0-58 19-163-15s-138-81-138-81l0-7c1-20 4-40 10-59 11-34 26-66 45-93Z"/><path class="maracas-maracas-17" d="M241 215c5 3 11 9 11 9s4-8 7-13c5-7 12-9 21-6 5 3 10 8 9 16l-2 15c0 0 9-2 15-2s12 2 14 13c2 8-2 15-7 17s-15 6-15 6 6 7 9 13 1 14-3 18c-5 5-15 7-21 3s-11-9-11-9-3 7-7 13-13 8-19 6c-6-2-12-9-11-16s2-14 2-14l-14 1c-8 0-13-6-15-13-2-6 1-15 8-18l13-6c0 0-4-5-7-12s-1-14 3-19 15-6 20-2Z"/><path class="maracas-maracas-17" d="M119 159l5 7c0 0 5-8 8-11 5-6 10-8 15-7 7 2 8 9 7 14l-3 12 13 0c3 1 10 3 11 12 2 8 0 14-7 18-4 2-12 5-12 5s4 6 6 10 3 12-2 18c-4 6-14 7-18 4s-11-7-11-7l-7 14c-2 5-10 7-16 3-4-3-6-8-5-11l1-13-6-1c2-9 4-19 7-29 4-13 9-26 14-38Z"/><path class="maracas-maracas-17" d="M434 260l-8 3 0-13c1-8-3-13-8-14-8-3-13 3-14 7l-5 11-10-7c-7-4-14-2-19 4-5 5-4 12-1 18l6 11-12 5c-2 1-5 2-6 7-3 8 1 21 10 22l13 0-2 16c-1 5 1 12 7 13 5 2 11 0 15-7l6-11 6 3c0 0 7-16 12-30 5-17 10-38 10-38Z"/><path class="maracas-maracas-18" d="M247 88c-2 5-7 9-11 13-4 5-8 10-12 15-3 4-8 11-15 12s-15-5-18-9c-5-6-2-14 1-20 5-11 12-21 22-27 5-4 11-6 17-7 4-1 9 3 12 7 3 4 5 10 4 16Z"/><path class="maracas-maracas-19" d="M275 39c2 1 6 5 7 10s-3 10-6 13c-5 4-11 9-17 8-6-1-10-6-13-10-2-3-5-10 1-15 4-4 8-7 13-9 4-1 10-2 15 3Z"/><path class="maracas-maracas-15" d="M260 240c10 0 19 9 19 20s-9 20-19 20-20-9-20-20 9-20 20-20Z"/><path class="maracas-maracas-15" d="M115 195c5-10 13-17 18-14s7 12 3 22-12 17-18 14-7-12-3-22Z"/><path class="maracas-maracas-15" d="M396 284c3-10 10-17 16-16s8 12 5 22-10 18-16 16-8-11-5-22Z"/><path class="maracas-maracas-20" d="M72 729c28 10 7 77-25 72s-2-81 25-72Z"/></g></g></g></g></g><g class="maracas-maracas-shown-12"><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-46"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-32"><g transform="translate(-36.3 -2.8)"><path class="maracas-lines" d="M104 92c-40 29-78 27-94 22-10-2-9-9-1-10 18-4 53-19 77-39 27-22 39-41 48-57 4-8 10-5 10 3-2 20-6 56-40 81Z"/></g></g></g></g></g></g><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-46"><g transform="translate(-117.6 -708.1)"><g class="maracas-lines-33"><g transform="translate(-102.7 -121.3)"><path class="maracas-lines" d="M14 80c13-44 45-67 65-76 9-4 14 5 7 12-18 16-32 41-42 74-8 27-9 74-5 99 2 11-7 13-11 5-12-20-28-64-14-114Z"/></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-47"><g transform="translate(-409.9 -689)"><g class="maracas-lines-34"><g transform="translate(91.3 -109.9)"><path class="maracas-lines" d="M60 58c-8-39-34-50-40-54s-20 0-11 10 22 28 28 52c4 20 2 49-1 66-2 13 8 11 13 3s20-36 11-77Z"/></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-47"><g transform="translate(-409.9 -689)"><g class="maracas-lines-35"><g transform="translate(31.8 -120.8)"><path class="maracas-lines" d="M72 85c11 51-4 91-19 110-4 4-10 1-9-4 2-19 7-56-2-101-9-41-29-66-39-80-3-4 1-10 6-8 20 8 51 33 63 83Z"/></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-47"><g transform="translate(-409.9 -689)"><g class="maracas-lines-36"><g transform="translate(-118 -51.6)"><path class="maracas-lines" d="M57 87c22 30 47 47 75 60 8 4 5 14-6 14-39 0-73-21-99-58-19-28-27-63-20-94 1-9 10-6 11-1 7 23 10 40 39 79Z"/></g></g></g></g></g></g><g class="maracas-white-solid-6"><g transform="translate(-464 -604)"><g class="maracas-maracas-47"><g transform="translate(-409.9 -689)"><path class="maracas-maracas-12" d="M517 748c-15-33-46-75-72-111-35-50-49-69-66-107-6-13-10-26-12-37l-82 35c7 9 14 21 20 36 17 37 25 59 39 118 11 44 21 95 35 127 23 51 63 69 105 50s56-61 33-111Z"/><path class="maracas-maracas-13" d="M365 445c-1 19 0 50 11 77-10 8-22 15-35 21s-27 10-39 12c-14-27-33-45-49-57 12-12 95-53 112-53Z"/><path class="maracas-maracas-14" d="M367 195c21 51 23 108 14 163-4 31-13 58-17 90-24 26-76 49-111 50-17-12-27-18-47-31-43-26-84-57-116-95-13-15-24-32-32-50-58-129-33-236 59-277 94-45 199 22 250 150Z"/><path class="maracas-maracas-13" d="M219 37c7 23-23 58-70 79-48 21-94 20-106-1 15-31 40-55 74-70 33-16 68-18 102-8Z"/><path class="maracas-maracas-15" d="M194 460c-13-8-25-17-37-26 37-4 79-15 119-33 43-20 81-45 109-72-1 13-6 41-7 47-26 20-56 38-89 53-31 14-64 25-95 31Z"/><path class="maracas-maracas-16" d="M117 45c28-13 54-17 58-9s-17 25-45 37-55 17-58 9 16-25 45-37Z"/><path class="maracas-maracas-15" d="M29 222c31 4 85-2 148-31s113-68 131-94c25 27 44 61 59 98 7 16 12 34 15 52 0 0-31 53-131 97s-156 33-156 33l-5-5c-13-16-24-32-32-50-15-34-25-67-29-100Z"/><path class="maracas-maracas-17" d="M172 243l13 0-3-13c-2-8 2-16 8-19 8-3 17-1 21 5s8 12 8 12 6-6 11-10 13-5 18-1 9 11 6 20c-3 6-7 12-7 12s11 2 15 3 10 7 10 17c0 7-4 14-13 15l-14 1c0 0 2 7 3 14s-3 13-8 16c-6 4-16 3-21-4l-8-11c0 0-6 6-10 9-6 5-15 6-21 1-5-5-8-11-5-19 2-5 6-12 6-12l-14-4c-7-3-11-10-10-18s6-13 15-14Z"/><path class="maracas-maracas-17" d="M43 284l1 0 7 1c0 0-1-5-2-13s3-13 7-15c7-3 12 0 15 5l6 11c0 0 4-3 9-8s13-3 18 2c4 4 6 13 5 18s-6 11-6 11 8 2 13 4 9 10 9 16-4 12-10 13-13 2-13 2 3 9 4 15-1 13-6 15-12-1-15-6l-8-11-5 4c-5-9-10-17-14-26-6-13-11-26-15-38Z"/><path class="maracas-maracas-17" d="M345 148l-5 7-8-10c-6-6-13-7-18-4-4 3-6 8-4 14l4 12c0 0-5 0-12 1s-10 7-10 13 1 14 9 17c5 2 13 4 13 4s-4 6-6 12 1 13 5 17c5 4 13 6 18 1l9-8c0 0 5 8 9 13s12 7 16 5c4-3 6-9 5-15s-3-13-3-13l7-1c-3-10-7-19-11-28-6-13-12-26-18-37Z"/><path class="maracas-maracas-18" d="M91 145c1 5 1 17 1 25 0 9 3 21 1 27-3 7-12 11-22 8-8-3-12-12-14-18-2-8-3-22 0-33 4-14 14-18 18-18 7 0 15 3 16 9Z"/><path class="maracas-maracas-19" d="M92 93c4 3 4 7 2 15-2 7-2 14-7 16-9 3-22 0-24-6s-1-12 1-17c3-7 7-10 11-11s15 2 17 3Z"/><path class="maracas-maracas-15" d="M215 245c11 0 19 9 19 19s-8 20-19 20-20-9-20-20 9-19 20-19Z"/><path class="maracas-maracas-15" d="M68 290c6-2 13 5 17 15s2 20-4 22-13-4-17-15-2-20 4-22Z"/><path class="maracas-maracas-15" d="M333 169c6-3 14 3 19 12s5 20-1 23-14-3-19-13-4-19 1-22Z"/><path class="maracas-maracas-20" d="M390 720c11-4 28 20 37 42 9 19 25 50 5 61s-38-17-46-53c-6-26-5-45 4-50Z"/></g></g></g></g><g class="maracas-white-solid-2"><g transform="translate(-724 -524)"><g class="maracas-maracas-46"><g transform="translate(-117.6 -708.1)"><path class="maracas-maracas-12" d="M136 489c0 15-2 33-9 54-13 39-22 61-51 114-21 39-48 84-59 118-17 53 1 93 45 107s82-8 99-61c11-34 15-86 21-130 7-60 9-84 22-123 5-18 13-33 21-44l-89-35Z"/><path class="maracas-maracas-13" d="M250 494c-14 14-33 38-43 65-13-1-27-3-41-8s-26-10-37-17c9-30 7-55 3-75 17-1 105 24 118 35Z"/><path class="maracas-maracas-14" d="M420 310c-19 53-56 96-99 131-25 20-49 34-74 56-34 3-89-15-115-38-5-20-9-31-15-54-14-48-24-98-22-149 1-20 4-40 10-59 43-134 133-197 229-166 99 30 133 150 86 279Z"/><path class="maracas-maracas-13" d="M414 94c-9 22-55 27-104 11-49-16-83-47-78-71 32-13 67-14 102-3 35 11 62 33 80 63Z"/><path class="maracas-maracas-15" d="M113 391c-4-15-7-29-10-44 30 22 69 42 111 55 45 15 90 21 128 20-7 6-14 13-21 19l-15 11c-33-2-67-9-102-20-32-10-64-24-91-41Z"/><path class="maracas-maracas-16" d="M276 29c2-8 28-7 58 2s51 24 49 32-29 8-59-2-51-24-48-32Z"/><path class="maracas-maracas-15" d="M150 104c20 24 65 56 130 77s130 24 161 17c0 37-8 75-21 112-7 17-15 34-24 49 0 0-58 19-163-15s-138-81-138-81l0-7c1-20 4-40 10-59 11-34 26-66 45-93Z"/><path class="maracas-maracas-17" d="M241 215c5 3 11 9 11 9s4-8 7-13c5-7 12-9 21-6 5 3 10 8 9 16l-2 15c0 0 9-2 15-2s12 2 14 13c2 8-2 15-7 17s-15 6-15 6 6 7 9 13 1 14-3 18c-5 5-15 7-21 3s-11-9-11-9-3 7-7 13-13 8-19 6c-6-2-12-9-11-16s2-14 2-14l-14 1c-8 0-13-6-15-13-2-6 1-15 8-18l13-6c0 0-4-5-7-12s-1-14 3-19 15-6 20-2Z"/><path class="maracas-maracas-17" d="M119 159l5 7c0 0 5-8 8-11 5-6 10-8 15-7 7 2 8 9 7 14l-3 12 13 0c3 1 10 3 11 12 2 8 0 14-7 18-4 2-12 5-12 5s4 6 6 10 3 12-2 18c-4 6-14 7-18 4s-11-7-11-7l-7 14c-2 5-10 7-16 3-4-3-6-8-5-11l1-13-6-1c2-9 4-19 7-29 4-13 9-26 14-38Z"/><path class="maracas-maracas-17" d="M434 260l-8 3 0-13c1-8-3-13-8-14-8-3-13 3-14 7l-5 11-10-7c-7-4-14-2-19 4-5 5-4 12-1 18l6 11-12 5c-2 1-5 2-6 7-3 8 1 21 10 22l13 0-2 16c-1 5 1 12 7 13 5 2 11 0 15-7l6-11 6 3c0 0 7-16 12-30 5-17 10-38 10-38Z"/><path class="maracas-maracas-18" d="M247 88c-2 5-7 9-11 13-4 5-8 10-12 15-3 4-8 11-15 12s-15-5-18-9c-5-6-2-14 1-20 5-11 12-21 22-27 5-4 11-6 17-7 4-1 9 3 12 7 3 4 5 10 4 16Z"/><path class="maracas-maracas-19" d="M275 39c2 1 6 5 7 10s-3 10-6 13c-5 4-11 9-17 8-6-1-10-6-13-10-2-3-5-10 1-15 4-4 8-7 13-9 4-1 10-2 15 3Z"/><path class="maracas-maracas-15" d="M260 240c10 0 19 9 19 20s-9 20-19 20-20-9-20-20 9-20 20-20Z"/><path class="maracas-maracas-15" d="M115 195c5-10 13-17 18-14s7 12 3 22-12 17-18 14-7-12-3-22Z"/><path class="maracas-maracas-15" d="M396 284c3-10 10-17 16-16s8 12 5 22-10 18-16 16-8-11-5-22Z"/><path class="maracas-maracas-20" d="M72 729c28 10 7 77-25 72s-2-81 25-72Z"/></g></g></g></g></g>
+</svg>

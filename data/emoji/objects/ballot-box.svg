@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji ballot-box">
+<style>
+.ballot-box { --loop: 1.4s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.6; }
+.ballot-box-ballot-box { fill: var(--emoji-blue-73) }
+.ballot-box-ballot-box-2 { fill: var(--emoji-blue-74) }
+.ballot-box-ballot-box-3 { fill: var(--emoji-blue-75) }
+.ballot-box-ballot-box-4 { fill: var(--emoji-grey-38) }
+.ballot-box-ballot-box-5 { fill: var(--emoji-blue-76) }
+.ballot-box-ballot-box-6 { fill: var(--emoji-grey-15) }
+.ballot-box-ballot-box-7 { fill: var(--emoji-grey-5) }
+.ballot-box-shadow { fill: var(--emoji-blue-75); animation: ballot-box-shadow-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ballot-box-shadow-2 { fill: none; stroke: var(--emoji-grey-51); stroke-width: 0; animation: ballot-box-shadow-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ballot-box-mask { fill: #ffffff }
+.ballot-box-mask-2 { fill: none; stroke: #ffffff; stroke-width: 0 }
+.ballot-box-shadow-shown-2 { animation: ballot-box-shadow-shown var(--time) steps(1, end) }
+.ballot-box-paper { fill: var(--emoji-grey-23); animation: ballot-box-paper-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ballot-box-paper-shown-2 { animation: ballot-box-paper-shown var(--time) steps(1, end) }
+@keyframes ballot-box-shadow-shape {
+0%,28.57%{d:path("M365-522c0 0-6-4-15 2-68 45-221 125-221 125s-16 13 4 25 195 95 195 95 11 5 26-1c11-5 241-117 241-117s7-9-3-16c-69-38-227-113-227-113Z")}
+35.71%{d:path("M305-513c0 0-6-4-15 2-68 45-221 125-221 125s-16 13 4 25 195 95 195 95 11 5 26-1c11-5 241-117 241-117s7-9-3-16c-69-38-227-113-227-113Z")}
+59.52%{d:path("M93-391c0 0-6-4-15 2-68 45-221 125-221 125s-16 13 4 25 191 94 191 94 14 9 26-2c134-121 238-128 238-128s7-8-3-16c-69-38-220-100-220-100Z")}
+73.81%{d:path("M-6-355c0 0-6-4-15 1-67 45-122 90-122 90s-16 13 4 25 189 94 189 94 14 10 26-1c43-42 117-91 117-91s9-11-1-19c-70-38-198-99-198-99Z")}
+83.33%{d:path("M-57-285c0 0-6-4-15 2-26 12-59 33-59 33s-25 12-5 24 186 81 186 81 14 11 26-1c11-12 55-33 55-33s9-11-1-18c-75-35-187-88-187-88Z")}
+88.1%,100%{d:path("M-84-263c0 0-6-4-15 2-26 12-32 11-32 11s-25 12-5 24 186 81 186 81 14 11 26-1c11-12 21-19 21-19s9-11-1-18c-75-35-180-80-180-80Z")}
+}
+@keyframes ballot-box-shadow-shown {
+0%,90.48%,100%{opacity:0}
+28.57%{opacity:1}
+}
+@keyframes ballot-box-paper-shape {
+28.57%,0%{d:path("M123-75l-153-116c-3-3-5-7-5-11-2-112 76-248 102-290 4-6 13-8 20-3l149 119c7 6 9 16 5 24-22 43-89 179-99 269-1 9-11 14-19 8Z")}
+38.1%{d:path("M99 90l-176-76c-4-2-6-5-7-9-28-109-94-258-79-305 3-7 11-11 18-7l173 81c8 4 13 13 11 22-12 47 66 192 77 282 1 10-8 16-17 12Z")}
+47.62%{d:path("M107 264l-174-80c-4-2-6-6-7-10-26-109-12-258 4-304 3-8 11-11 19-8l171 85c8 4 12 13 10 22-12 47-15 194-6 284 1 9-8 15-17 11Z")}
+59.52%{d:path("M46 344l-170-98c-2-3-3-7-2-11 103-166 191-224 234-245 8-3 15-4 21 0l167 88c9 7 7 17-1 21-52 29-172 153-229 242-4 8-14 10-20 3Z")}
+76.19%{d:path("M85 432l-168-81c-4-1-8-4-10-7-57-132 8-247 35-300 4-7 9-13 16-14l170 74c9 4 17 14 13 23-39 95-64 197-43 290 3 9-3 17-13 15Z")}
+85.71%{d:path("M75 528l-149-73c-4-1-8-4-10-7 23-161-25-250-62-301-7-11 0-15 9-10l178 91c34 29 51 58 51 97-2 93-4 81-4 188 1 9-3 17-13 15Z")}
+92.86%,100%{d:path("M38 631l-149-74c-4-1-8-3-10-7 10-163 11-235 35-290 5-12 14-15 23-10l180 87c27 15-38 21-39 103-2 94-27 69-27 175 1 9-3 17-13 16Z")}
+}
+@keyframes ballot-box-paper-shown {
+0%{opacity:1}
+95.24%,100%{opacity:0}
+}
+</style>
+<defs><mask id="ballot-box-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 512 511)"><path class="ballot-box-mask" d="M-36-426l-117 115 361 182 257-80-501-217Z"/><path class="ballot-box-mask-2" d="M-36-426l-117 115 361 182 257-80-501-217Z"/></g></mask><mask id="ballot-box-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 512 513.3)"><path class="ballot-box-mask" d="M-301-338l-171 60c0 0-250 918-254 960s1162 136 1162 136l-236-905-501-251Z"/><path class="ballot-box-mask-2" d="M-301-338l-171 60c0 0-250 918-254 960s1162 136 1162 136l-236-905-501-251Z"/></g></mask></defs>
+<g transform="matrix(1 0 0 1 36.2 85.4)"><path class="ballot-box-ballot-box" d="M493 461l448-234 0-10-498-216c-2-1-5-1-7 0l-433 230c-2 1-3 2-3 4l0 424c0 5 3 9 7 11l14 7c12 7 447 235 462 229 4-1 7-4 10-7l0-438Z"/><path class="ballot-box-ballot-box-2" d="M481 453c54-26 461-222 460-236l-499-216c-2-1-4-1-5 0l-434 230c-1 0-1 2 0 2l467 220c4 2 8 2 11 0Z"/><path class="ballot-box-ballot-box-3" d="M946 670l-455 234c-7 4-15-2-15-10l0-428c0-10 7-14 10-16l450-231c7-4 15-2 15 9l0 432c0 4-2 8-5 10Z"/><path class="ballot-box-ballot-box-4" d="M563 283l-258-129 48-24 258 129-48 24Z"/><path class="ballot-box-ballot-box-3" d="M353 145l244 121 14-7-258-129-48 24 14 8 34-17Z"/><path class="ballot-box-ballot-box-3" d="M476 513l-476-223 0 17 476 224 3-2-3-16Z"/><path class="ballot-box-ballot-box-5" d="M476 513l0 18 475-244 0-18-475 244Z"/><path class="ballot-box-ballot-box-6" d="M278 300c0-28 16-34 37-34s37 7 37 34c0 12-17 22-37 22s-37-10-37-22Z"/><path class="ballot-box-ballot-box-7" d="M315 266c19 0 35 9 35 22s-16 22-35 22-36-10-36-22 16-22 36-22Z"/></g><g class="ballot-box-shadow-shown-2"><g mask="url(#ballot-box-window)"><g transform="matrix(1 0 0 1 512 512)"><path class="ballot-box-shadow" d="M365-522c0 0-6-4-15 2-68 45-221 125-221 125s-16 13 4 25 195 95 195 95 11 5 26-1c11-5 241-117 241-117s7-9-3-16c-69-38-227-113-227-113Z"/><path class="ballot-box-shadow-2" d="M365-522c0 0-6-4-15 2-68 45-221 125-221 125s-16 13 4 25 195 95 195 95 11 5 26-1c11-5 241-117 241-117s7-9-3-16c-69-38-227-113-227-113Z"/></g></g></g><g class="ballot-box-paper-shown-2"><g transform="matrix(1 0 0 1 494.9 45.7)"><path class="ballot-box-paper" d="M123-75l-153-116c-3-3-5-7-5-11-2-112 76-248 102-290 4-6 13-8 20-3l149 119c7 6 9 16 5 24-22 43-89 179-99 269-1 9-11 14-19 8Z"/></g></g><g mask="url(#ballot-box-window-2)"><g transform="matrix(1 0 0 1 36.2 85.4)"><path class="ballot-box-ballot-box" d="M493 461l448-234 0-10-498-216c-2-1-5-1-7 0l-433 230c-2 1-3 2-3 4l0 424c0 5 3 9 7 11l14 7c12 7 447 235 462 229 4-1 7-4 10-7l0-438Z"/><path class="ballot-box-ballot-box-2" d="M481 453c54-26 461-222 460-236l-499-216c-2-1-4-1-5 0l-434 230c-1 0-1 2 0 2l467 220c4 2 8 2 11 0Z"/><path class="ballot-box-ballot-box-3" d="M946 670l-455 234c-7 4-15-2-15-10l0-428c0-10 7-14 10-16l450-231c7-4 15-2 15 9l0 432c0 4-2 8-5 10Z"/><path class="ballot-box-ballot-box-4" d="M563 283l-258-129 48-24 258 129-48 24Z"/><path class="ballot-box-ballot-box-3" d="M353 145l244 121 14-7-258-129-48 24 14 8 34-17Z"/><path class="ballot-box-ballot-box-3" d="M476 513l-476-223 0 17 476 224 3-2-3-16Z"/><path class="ballot-box-ballot-box-5" d="M476 513l0 18 475-244 0-18-475 244Z"/><path class="ballot-box-ballot-box-6" d="M278 300c0-28 16-34 37-34s37 7 37 34c0 12-17 22-37 22s-37-10-37-22Z"/><path class="ballot-box-ballot-box-7" d="M315 266c19 0 35 9 35 22s-16 22-35 22-36-10-36-22 16-22 36-22Z"/></g></g>
+</svg>

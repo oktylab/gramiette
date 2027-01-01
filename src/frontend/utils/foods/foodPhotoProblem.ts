@@ -1,0 +1,9 @@
+import type { MessageKey } from '@/shared/i18n/language/translator'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function foodPhotoProblem(error: unknown): MessageKey {
+  const reason = error instanceof Error ? error.message : String(error)
+  if (reason.includes('denied')) return 'food.camera.denied'
+  return reason.includes('camera') ? 'food.camera.unavailable' : 'food.photo.unreadable'
+}

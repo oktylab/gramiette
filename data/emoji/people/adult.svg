@@ -1,0 +1,373 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji adult">
+<style>
+.adult { --loop: 2.567s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.adult-back { fill: var(--emoji-brown-84); animation: adult-back-shape var(--time) linear }
+.adult-hair { fill: var(--emoji-brown-84); animation: adult-hair-shape var(--time) linear }
+.adult-behind { fill: var(--emoji-brown-84) }
+.adult-shade { stop-color: var(--emoji-brown-7); stop-opacity: 0 }
+.adult-shade-2 { stop-color: var(--emoji-brown-7) }
+.adult-part-2 { fill: url(#adult-light-1) }
+.adult-part-6 { fill: url(#adult-light-5) }
+.adult-part-3 { fill: url(#adult-light-2) }
+.adult-part-4 { fill: url(#adult-light-3) }
+.adult-light { animation: adult-light-move var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-part-5 { fill: url(#adult-light-4) }
+.adult-part-7 { fill: url(#adult-light-6) }
+.adult-light-2 { animation: adult-light-move-2 var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-part-8 { fill: var(--emoji-orange-119) }
+.adult-ears { animation: adult-ears-move var(--time) cubic-bezier(.4,0,.5,1) }
+.adult-skin { fill: var(--emoji-yellow-33); animation: adult-skin-shape var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-nose { transform-origin: 64px 90.05px; animation: adult-nose-move var(--time) cubic-bezier(.17,.67,.45,1), adult-nose-size var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-mouth { fill: var(--emoji-brown-77); animation: adult-mouth-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.adult-teeth { fill: var(--emoji-grey); animation: adult-teeth-shape var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-teeth-2 { opacity: 0; animation: adult-teeth-fade var(--time) steps(1, end) }
+.adult-mouth-2 { transform-origin: 64px 101.98px; animation: adult-mouth-move var(--time) cubic-bezier(.17,.67,.45,1), adult-mouth-size var(--time) cubic-bezier(.4,0,.5,1) }
+.adult-eye { fill: var(--emoji-grey-37); animation: adult-eye-shape var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-eye-2 { transform-origin: 42.9px 75.23px; animation: adult-eye-move var(--time) cubic-bezier(.17,.67,.45,1), adult-eye-size var(--time) cubic-bezier(.4,0,.5,1) }
+.adult-eye-3 { fill: var(--emoji-grey-37); animation: adult-eye-shape-2 var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-eye-4 { transform-origin: 85.1px 75.23px; animation: adult-eye-move-2 var(--time) cubic-bezier(.17,.67,.45,1), adult-eye-size-2 var(--time) cubic-bezier(.17,.67,.45,1) }
+.adult-part-14 { fill: var(--emoji-brown-7) }
+.adult-brow { transform-origin: 42.9px 62.96px; animation: adult-brow-move var(--time) cubic-bezier(.17,.67,.45,1), adult-brow-size var(--time) cubic-bezier(.17,.67,.45,1) }
+.adult-brow-2 { transform-origin: 85.11px 62.96px; animation: adult-brow-move-2 var(--time) cubic-bezier(.17,.67,.45,1), adult-brow-size-2 var(--time) cubic-bezier(.17,.67,.45,1) }
+.adult-part-17 { fill: url(#adult-light-7) }
+.adult-light-3 { animation: adult-light-move-3 var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-part-19 { fill: url(#adult-light-9) }
+.adult-light-4 { animation: adult-light-move-4 var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-part-18 { fill: url(#adult-light-8) }
+.adult-part-20 { fill: url(#adult-light-10) }
+.adult-light-5 { animation: adult-light-move-5 var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-part-21 { fill: url(#adult-light-11) }
+.adult-part-22 { fill: url(#adult-light-12) }
+.adult-light-6 { animation: adult-light-move-6 var(--time) cubic-bezier(.55,0,.83,.43) }
+.adult-head { transform-origin: 64px 92px; animation: adult-head-move var(--time) linear, adult-head-turn var(--time) linear }
+@keyframes adult-back-shape {
+2.6%,0%,100%{d:path("M109.4 102.6c-1.6-3 .4-6 4-9.6 5.6-6 11.6-19.6 6-33.6-1.2-.8-2.2-1.8-3.4-2.6-34.6 0-69.4 0-104 0-1.2.8-2.2 1.8-3.4 2.6-5.6 14 .4 27.6 6 33.6 3.6 3.6 5.6 6.6 4 9.6-1.6 2.8-6.2 3.4-6.2 3.4s1 2.8 3.6 4.4c2.4 1.4 5.4 1.8 7.4 1.8 0 0 8 11.2 29 11.2l23.2 0c21 0 29-11.2 29-11.2 2 0 5-.4 7.4-1.8 2.6-1.6 3.6-4.4 3.6-4.4s-4.6-.6-6.2-3.4Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+18.18%{d:path("M110 99.6c-1.8-2 .4-5.2 4-9 5.6-6.2 11.8-20.8 6-34.6-1.2-.8-2.4-1.6-3.4-2.4-35 1.6-69.6 2-103-.8-1.2.8-2.2 1.6-3.4 2.6-5.8 14.4 0 28.8 5.2 35.4 3.2 4 5.2 7.2 3.8 9.4-1.4 2.4-5.8 1.4-5.8 1.4s1 3.6 3.4 6c2.2 2.2 5 3.4 6.8 3.8 0 0 7.8 12 28.8 12l23.2 0c21 0 29.2-12.2 29.2-12.2 2.2-.6 5.4-2 8-4.4 3-2.8 4.2-6.4 4.2-6.4s-5.2 1.4-7-.8Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+24.68%{d:path("M107.6 106.4c-1-4 1-6.8 4.4-10.4 5.4-5.6 11.2-18.4 5.8-32.4-1.2-.8-2.4-1.8-3.4-2.8-33.8-2-68.2-2.6-103.8 1-1.2 1-2.4 1.8-3.4 2.6-5.4 12.8 1 25.6 6.8 31.2 3.6 3.4 5.6 6.4 3.8 10.2-1.8 3.6-6.8 6-6.8 6s1.2 2.2 4 2.6c2.8.2 6-.4 8.2-.8 0 0 8.2 9.8 29.2 9.8l23.2 0c21 0 28.2-9.6 28.2-9.6 1.8.6 4.2 1.4 6 1.4 1.8 0 2.6-2.2 2.6-2.2s-3.6-2.6-4.8-6.6Z")}
+28.57%{d:path("M109 103.4c-1.6-3.2.6-6.2 4-9.8 5.4-5.6 11.6-19.6 6.6-35-1.2-1-2.4-1.8-3.4-2.8-34.8.8-69.6.8-104.6 2-1.2 1-2.2 2-3.4 2.8-6 14.8.4 27.6 6.4 32.4 3.6 3.2 5.8 6.2 4.2 8.8-1.4 2.6-5.8 2.6-5.8 2.6s1 3 3.4 5c2.4 1.8 5.2 2.4 7.2 2.6 0 0 7.8 11.4 28.8 11.4l23.2 0c21 0 28.8-10.8 28.8-10.8 2 0 4.8 0 7.2-1.2 2.4-1.4 3.4-4.2 3.4-4.2s-4.6-.8-6-3.8Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+32.47%{d:path("M110 100.4c-1.8-2.2.4-5.4 3.8-9 5.6-6 11.8-19.8 6-33.4-1.2-1-2.2-1.8-3.4-2.6-34.8.6-69.4.8-103.2-1.2-1 .8-2.2 1.8-3.4 2.6-6.2 15.2-.2 29.2 5.4 35 3.4 3.8 5.4 6.8 4 9.2-1.4 2.6-5.6 2-5.6 2s.8 3.4 3.2 5.6c2.2 2 5 2.8 7 3 0 0 7.6 11.8 28.6 11.8l23.2 0c21 0 29.2-12 29.2-12 2.2-.4 5.4-1.4 8-3.6 2.8-2.4 4-5.8 4-5.8s-5 .8-6.8-1.6Z")}
+36.36%{d:path("M108.6 104c-1.4-3.4.6-6.4 4.2-10 5.6-6 11.2-18.8 4.8-31.2-1.2-.8-2.4-1.6-3.4-2.6-33.6-2-67.8-2.4-102.8-1.6-1.2.8-2.4 1.6-3.4 2.4-5.4 12.8.6 27 6 33.6 3.6 4 5.6 7 3.8 10.8-1.8 3.6-7 5.6-7 5.6s1.2 2.4 4.2 2.8c2.6.4 6 0 8.2-.4 0 0 8.2 10 29.2 10l23.2 0c21 0 28.6-10.6 28.6-10.6 2 .2 4.6.2 6.8-.8 2.2-1 3-3.6 3-3.6s-4.2-1.2-5.4-4.4Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+38.96%{d:path("M107.4 106.2c-1-4 1-7 4.4-10.6 5.6-5.8 11.2-18.8 5.6-32.6-1.2-.8-2.4-1.8-3.4-2.6-33.6-1.8-67.8-2.2-103.6.8-1 1-2.2 1.8-3.4 2.6-5 12.2 1.2 25.6 6.8 31.4 3.6 3.8 5.8 6.6 3.8 10.6-1.8 3.6-7.2 6-7.2 6s1.4 2.2 4.4 2.6c2.8.2 6-.4 8.2-.8 0 0 8.4 9.8 29.4 9.8l23.2 0c21 0 28.2-9.8 28.2-9.8 1.6.6 4 1.4 5.6 1.2 1.8-.2 2.6-2.4 2.6-2.4s-3.6-2.4-4.6-6.2Z")}
+41.56%{d:path("M109.4 102.8c-1.6-3 .4-6 4-9.8 5.6-6 12-20.4 7-36.2-1.2-1-2.2-1.8-3.4-2.6-35.4 1.8-70 2-104.8 2.6-1.2.8-2.4 1.8-3.4 2.6-5.8 14 .4 27.2 6.4 32.6 3.6 3.4 5.8 6.4 4.4 8.8-1.2 2.4-5.2 1.8-5.2 1.8s.8 3.4 3 5.6c2 2.2 4.6 3 6.4 3.4 0 0 7.6 11.8 28.6 11.8l23.2 0c21 0 29-11 29-11 2-.2 5-.4 7.4-1.8 2.6-1.6 3.8-4.4 3.8-4.4s-4.8-.6-6.4-3.4Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+44.16%{d:path("M110.6 99.2c-2-1.8.2-5 3.8-8.8 5.6-6 12.2-21 6.8-36-1.2-1-2.2-1.8-3.4-2.6-35.6 2.8-70.2 3.4-103.2.8-1 .8-2.2 1.6-3.4 2.6-6.6 15.4-.6 29.2 5.2 34.8 3.6 3.6 5.6 6.8 4.6 8.4-.8 1.6-4-.4-4-.4s.4 3.8 2.2 7.2c1.4 3 3.6 4.6 5.2 5.4 0 0 7 12.8 28 12.8l23.2 0c21 0 29.4-12.4 29.4-12.4 2.4-.6 5.6-2 8.6-4.8 3-2.8 4.4-6.4 4.4-6.4s-5.4 1.6-7.4-.6Z")}
+48.05%{d:path("M110.2 100.4c-1.8-2.2.2-5.4 3.8-9.2 5.6-6 11.6-19.4 5.4-31.6-1.2-.8-2.4-1.6-3.4-2.6-34.6-.6-69.2-.4-102.4-2.8-1.2.8-2.2 1.6-3.4 2.4-5.8 14.4-.2 29 4.8 35.8 3.2 4 5.2 7.2 3.6 10.2-1.6 3-6.2 3.4-6.2 3.4s1 3 3.6 4.4c2.4 1.6 5.4 1.8 7.4 1.8 0 0 8 11.2 29 11.2l23.2 0c21 0 29.2-12 29.2-12 2.2-.4 5.4-1.4 8.2-3.6 2.8-2.4 4-5.8 4-5.8s-5 .8-6.8-1.6Z")}
+51.95%{d:path("M108.2 104.4c-1.2-3.4.8-6.4 4.4-10.2 5.6-6 11.4-19.2 5.6-32.6-1.2-.8-2.4-1.8-3.4-2.6-34.2-1-68.4-1.4-103.6 0-1.2.8-2.2 1.8-3.4 2.6-5.2 12.6.8 26.4 6.2 32.8 3.6 4 5.6 7 3.8 10.6-1.8 3.6-7 5.4-7 5.4s1.2 2.6 4.2 3.2c2.6.4 6 0 8.2-.4 0 0 8.2 10.2 29.2 10.2l23.2 0c21 0 28.6-10.4 28.6-10.4 1.8.2 4.4.4 6.4-.4 2.2-.8 3-3.4 3-3.4s-4-1.4-5.4-4.8Z")}
+55.84%{d:path("M108.4 104.2c-1.4-3.4.8-6.4 4.2-10 5.6-5.8 11.8-19.6 6.8-35.2-1-.8-2.2-1.8-3.4-2.6-34.8.6-69.4.6-104.8 2.4-1.2 1-2.2 1.8-3.4 2.6-5.6 13.6.8 26.6 6.8 31.6 3.6 3.4 5.8 6.4 4.2 9.2-1.4 2.6-6 2.8-6 2.8s1 3 3.6 4.8c2.2 1.6 5.2 2.2 7.2 2.2 0 0 7.8 11.4 28.8 11.4l23.2 0c21 0 28.6-10.4 28.6-10.4 1.8.2 4.6.4 6.6-.6 2.2-.8 3-3.4 3-3.4s-4-1.4-5.4-4.8Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+61.04%{d:path("M110 101c-1.8-2.4.4-5.4 3.8-9.2 5.6-5.8 11.8-19.6 6-33-1.2-1-2.2-1.8-3.4-2.8-34.8.2-69.4.4-103-1-1.2.8-2.4 1.8-3.6 2.6-6.4 15-.4 28.8 5.4 34.6 3.4 3.8 5.6 6.8 4.2 9.4-1.4 2.6-5.8 2.4-5.8 2.4s1 3.2 3.4 5.2c2 1.8 4.8 2.4 6.8 2.6 0 0 7.6 11.6 28.6 11.6l23.2 0c21 0 29.2-11.8 29.2-11.8 2.2-.2 5.4-1 8-3.2 2.8-2.2 4.2-5.4 4.2-5.4s-5.2.6-7-2Z")}
+68.83%{d:path("M108.6 103.6c-1.4-3.2.6-6.2 4.2-10 5.6-6 11.6-19.6 6-33.6-1.2-1-2.2-1.8-3.4-2.6-34.4-.2-69-.2-104 .6-1.2.8-2.2 1.8-3.4 2.6-5.2 12.8 1 26.6 6.4 32.6 3.6 3.8 5.6 6.8 3.8 10-1.6 3-6.6 3.8-6.6 3.8s1.2 2.8 4 4.2c2.6 1.2 5.6 1.4 7.8 1.4 0 0 8 10.8 29 10.8l23.2 0c21 0 28.6-10.6 28.6-10.6 2 0 4.6 0 6.8-1 2.2-1.2 3.2-4 3.2-4s-4.2-1-5.6-4.2Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+76.62%{d:path("M109.6 102.2c-1.8-2.8.4-5.8 3.8-9.4 5.6-5.8 11.6-19.4 6.2-33.4-1.2-1-2.4-1.8-3.4-2.8-34.8 0-69.4 0-104-.2-1.2 1-2.4 1.8-3.4 2.8-6.2 14.6 0 28.2 5.8 33.8 3.6 3.6 5.8 6.6 4.2 9.4-1.4 2.8-6 3.2-6 3.2s1 2.8 3.6 4.6c2.2 1.4 5.2 2 7.2 2 0 0 7.8 11.2 28.8 11.2l23.2 0c21 0 29-11.2 29-11.2 2.2-.2 5.2-.6 7.6-2.2 2.6-1.8 3.8-4.8 3.8-4.8s-4.8-.2-6.4-3Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes adult-hair-shape {
+0%,100%{d:path("M116.2 31.4c-3.2-4.8-10.4-11.2-16.8-11.6-1-6.2-7.6-11.4-13.8-13.4-17.4-5.4-28.6.6-34.6 4-1.2.6-9.2 5-15 1.8-3.4-2-3.4-7.4-3.4-7.4s-11 4.2-7.2 16c-3.8.2-8.8 1.8-11.6 7.2-3 6.2-2 11.6-1 14.2-3.4 2.8-7.4 8.6-4.6 16.4 2.2 5.8 10.6 8.4 10.6 8.4-.6 10.4 1.4 16.8 2.8 19.8 1.4-4.2 6.2-23.6 5.8-26.6 0 0 14.8-3 28.8-13.4 2.8-2 6-3.8 9.2-5.2 17.8-7 21.4 5 21.4 5s12.4-2.4 16 14.6c1.4 6.4 2.4 16.6 3.6 24.2 1.8-3.2 4.2-8.8 4.8-14.4.2-2.2 5.6-4.8 8-13.4 3-11.6-.8-22.8-3-26.2Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+3.9%{d:path("M116 31.6c-3.2-4.8-10.2-11.4-16.6-11.8-1-6.2-7.6-11.2-14-13.2-17.2-5.6-28.4.6-34.4 3.8-1.2.6-9.4 5.2-15 2-3.6-2-3.4-7.4-3.4-7.4s-11.2 4.2-7.4 16c-3.8.2-8.8 1.8-11.4 7-3.2 6.4-2 11.8-1.2 14.2-3.2 2.8-7.4 8.8-4.4 16.4 2 5.8 10.8 8.2 10.8 8.2-.6 10.6 1.2 17 2.8 19.8 1.2-4.4 6.2-23.6 5.8-26.8 0 0 14.8-3 28.8-13.4 3-2 6-3.8 9.2-5 17.8-7 21.4 4.8 21.4 4.8s12.2-2.2 16 14.8c1.4 6.4 2.2 16.6 3.4 24.2 1.8-3 4.2-8.6 4.8-14.4.2-2 5.6-4.4 7.8-13.2 3.2-11.4-.6-22.6-3-26Z")}
+12.99%{d:path("M116.8 30.4c-3.4-4.8-10.6-10.8-17-10.8-1-6.2-7.6-11.4-13.8-13.4-17.4-5.4-28.6.8-34.6 4-1.2.8-9 5.2-14.2 1.8-3.2-2-3.2-7.4-3.2-7.4s-11.2 4.2-7.6 15.2c-3.8 0-8.8 1.6-11.2 6.8-3.4 6.6-2.4 12-1.4 14.6-3.4 2.8-7.4 8.6-4.6 16.4 1.8 6 13 5.4 13 5.4-1 11 1 17.2 2.4 20 2-5 8.4-26 7.8-28.8 0 0 17-5.8 31.8-17 2.4-2 5.2-3.6 8.4-4.8 15.6-4.4 20.2 6.4 20.2 6.4s10.4-.2 14.2 16.4c1.2 6.6 1.6 17.4 2.2 26 1.6-2.8 3.8-8.2 4.4-14 .2-2 3.8-2 6.2-10.8 3-11.4-.8-22.6-3-26Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+16.88%{d:path("M117.2 28.2c-3.2-4.4-10.6-10.4-16.8-9-1-6.2-7.2-11.4-13.2-13.6-17.6-5.4-28.8 1-35.2 4.4-1.2.6-8.8 5-13.2 1.4-2.8-2.2-3-7.6-3-7.6s-11.4 4.4-8.4 13.6c-4 .2-9.2 2.2-11.8 7.4-3.2 6.6-2.2 12-1.2 14.4-3.2 2.6-7 8.2-4.2 16 1.8 6.4 9.8 11.6 9.8 11.6-.6 10.2 1 17 2.4 20.2 1.4-4 6.4-22.6 6-26 0 0 15.2-2.4 30.4-14.6 3.2-2.6 6.4-4.8 9-6.2 17.2-6.6 20.6 6.6 20.6 6.6s12-3.2 15.4 14.8c1.4 6.4 2.2 16.6 3.4 24 1.8-3.4 4.2-9.8 5-15.8.2-2 5.4-6.2 7.8-15 3-11.2-.6-22.8-2.8-26.6Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+18.18%{d:path("M117 27.6c-3.2-4.6-10.4-10.4-16.6-8.6-1-6-7.2-11.6-13.4-13.8-17.4-5.2-28.8 1.4-35 4.8-1.4.6-9 4.8-13.6 1.2-3-2.4-3.2-7.6-3.2-7.6s-11.4 4.2-8.2 13c-4 .2-9.4 2.4-12 7.4-3.2 6.6-2 12-1 14.6-3.2 2.6-7 8-4.2 15.8 1.8 6.6 9.2 15.8 9.2 15.8-.6 9.8 1 16.8 2.4 20 1.2-3 5.6-19.2 5.4-22.8 0 0 14.2.6 28.6-10.4 3.2-2.8 6.4-5.2 9.4-7 18-9.4 21.2 5.6 21.2 5.6s12.6-5.8 16.2 12.2c1.4 5.8 2.4 15.4 3.8 21.4 1.8-3.6 4.4-10.4 5.2-16.4.2-2.2 6.2-9.8 8.4-18.6 3.2-11.2-.4-23-2.6-26.6Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+20.78%{d:path("M115.8 31.2c-3-5-9.8-11.8-16.2-11.6-.8-6.2-7.2-11.6-13.4-13.8-17.4-5.4-28.6 1-34.8 4.4-1.4.6-9.6 5.2-15.2 1.8-3.6-2-3.4-7.6-3.4-7.6s-11.2 4.4-7.6 15.8c-3.8.6-9 2.6-11.8 8.2-3 6.2-1.8 11.4-.8 13.8-3.4 2.4-7.4 8-4.4 15.6 2.2 5.8 8.6 17.2 8.6 17.2-.4 9 1.4 16 2.6 19.2.8-2.4 4.8-16.4 4.6-19.8 0 0 13 3.2 26.6-5.4 3-2 6.2-4 9.4-5.6 18.8-11.4 21.8 2.4 21.8 2.4s13.8-8.4 17.2 8.6c1.6 5.4 3 13.8 4.8 18.8 2-3.6 4.8-10.2 5.4-15.8.2-2 7.2-11 9.4-19.2 3.2-12-.6-23.4-2.8-27Z")}
+23.38%{d:path("M114.2 35.8c-3-5.4-9.6-13-15.8-13.6-1-6.4-7.8-11.2-14.4-12.6-16.8-6.2-27.4-1-33.4 2.2-1.2.8-9.6 6.4-16 5.8-4-.6-3.8-6.6-3.8-6.6s-10.8 3.6-6.8 14.4c-3.8.2-8.6 1.6-11.4 7.6-3 6-1.8 11-1 13.4-3.2 2.8-7.6 9-4.6 16.4 2.4 4.8 8.6 15 8.6 15-.2 8.6 1.6 15.2 3 18.6.6-2.6 4.4-17 4-20.2 0 0 13 2.8 26.4-5.2 2.8-1.8 5.8-3.4 9.2-4.6 18.4-10.2 21.8 1.6 21.8 1.6s14.2-8.8 17.8 7.6c1.6 5.2 3 13.6 5 18.8 1.8-3.6 4.6-9.8 5.2-15 0-2 7.2-9.4 9.4-17.4 3.4-12.4-.8-22.8-3.2-26.2Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+25.97%{d:path("M114.2 35.4c-3-5-9.8-12.2-16.4-12.2-1.2-6-8.4-10-15.4-11-16.6-6.6-26.2-2.4-32 .2-1.2.8-9.6 6.4-16.2 6.4-4-.2-3.8-6.4-3.8-6.4s-10.8 3.4-6.4 13c-3.6-.2-8.4.6-11 6-3.2 6.2-2 11.8-1.2 14.4-3.4 3.2-7.8 9.8-5 17.4 2.4 5 8.6 15.4 8.6 15.4 0 8.4 1.8 14.4 3.2 17.6.8-2.4 4.4-16.2 4-19.4 0 0 13 2.6 26.4-5.2 2.8-2 6-3.8 9.2-5 18.6-10.6 22 1.6 22 1.6s14.2-9 17.6 7.6c1.6 5.4 3 13.6 4.8 18.8 2-3.6 4.8-9.8 5.2-15 .2-2 7.8-10.6 10.2-19.4 3-11.6-1.2-21.6-3.8-24.8Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+31.17%{d:path("M116.8 29.2c-3.4-4.4-10.8-9.8-17.2-9.6-1.4-5.8-8.2-10.6-14.6-12.4-17.2-5.6-28 0-33.8 3-1.2.8-9 5-14 1.6-3.2-2.2-3.2-7.6-3.2-7.6s-11.2 4.4-7.6 14.4c-3.8 0-8.8 1.6-11.4 6.4-3.2 6.6-2.2 12.2-1.2 15-3.4 2.6-7.4 8.6-4.6 16.6 1.8 6.4 7 20.2 7 20.2-.2 8.4 1.8 14.4 3.2 17.4.6-1.6 3.8-13.8 3.4-17.2 0 0 12.8 4 26.4-4.2 3-2.2 6.2-4.4 9.6-6 19.2-12.6 21.8 2 21.8 2s14.2-9.4 17.4 7.8c1.6 5.2 3 13 5 17.4 2-3.6 5-10.4 5.6-15.8.4-2.2 8.6-13.8 11-22.8 3.2-11.2-.6-22.8-2.8-26.2Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+36.36%{d:path("M114.6 34c-3-5.2-9.4-12.8-15.6-13.4-.8-6.6-7.4-12-13.8-14.2-17.2-5.4-28.2.8-34.2 4.2-1.4.8-9.6 5.6-15.4 3-3.8-1.8-3.6-7.4-3.6-7.4s-11.2 4.4-7.4 16.6c-4 .6-9.2 2.8-12 9.2-3 5.8-1.8 10.6-.8 12.8-3.2 2.4-7.2 8.2-4.2 15.6 2.2 5 10.6 12 10.6 12-.4 9.4 1.4 16.4 2.8 19.6 1.2-3.4 6-20 5.6-23.4 0 0 14.4.6 28-7.6 2.8-1.8 5.8-3.4 8.4-4.6 18.2-10.2 22.4 2 22.4 2s12.4-5.6 16.4 11.2c1.6 5.6 2.6 14.6 4 21 1.6-3.4 4-9.4 4.4-14.6 0-1.8 5.2-7 7-15 3.6-12.4-.2-23.4-2.6-27Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+38.96%{d:path("M113.6 36c-3-5.4-9.2-13.2-15.6-13.8-.8-6.6-7.6-11.4-14.4-13-16.8-6-27-.8-33 2.6-1.4.8-9.8 6.6-16.6 6.2-4-.6-3.8-6.6-3.8-6.6s-10.8 3.6-6.4 14c-3.8.2-8.8 1.4-11.6 7.2-3 6-1.8 11.2-.8 13.8-3.4 3-7.8 9.4-4.8 16.8 2.6 4.6 15.4 2.6 15.4 2.6-1 10.4 1.4 16.4 3 19 2.2-4.8 8.6-25 8-27.8 0 0 16.2-2.8 28.4-10.8 2.8-2 5.6-3.8 9-5.2 16.6-7.6 21.6 3.2 21.6 3.2s9.2.4 14 15.8c1.2 6.2 2 16.4 2.6 24.4 1.2-2.8 3-7.4 3.4-12.8 0-1.8 2.8-2 5-10.4 3.4-11.8-1-22-3.4-25.2Z")}
+41.56%{d:path("M116.6 30.4c-3.2-4.6-10.6-10.6-17-10.8-1-6-7.6-11.2-14-13.2-17.2-5.6-28.4.6-34.4 3.8-1.2.8-9.4 5.6-15.2 3-3.6-1.8-3.6-7.2-3.6-7.2s-11 3.8-6.6 14.4c-3.6-.4-8.2.4-10.2 4.8-3.4 6.8-2.8 12.8-2 15.8-3.6 3.4-8 9.8-5.2 17.6 2 5.8 15.4 4 15.4 4-1.2 11 .8 17 2.6 19.8 2.4-5.4 9.6-26.6 9-29.6 0 0 18-6.6 32-18 2.6-1.8 5.4-3.2 8.4-4 14.6-3.8 19.6 6.6 19.6 6.6s9.2.2 13.6 15.6c1.2 6.6 1.2 18.4 1.2 27.6 1.4-3 3.6-8.4 4.4-14.8.2-2.2 3-1.4 5.6-11 2.8-10.6-1.4-21-3.6-24.4Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.45%{d:path("M118 26.4c-3.4-4.2-11-9.4-17.4-7.2-1-6.2-7.4-11.6-13.4-13.6-17.6-5.4-28.8 1-35 4.4-1.2.6-8.6 4.8-12.2 1-2.6-2.2-3-7.6-3-7.6s-11.6 4.4-8.6 12.4c-3.8.2-9.2 2.2-11.4 6.8-3.4 6.8-2.4 12.4-1.6 15-3 2.6-6.8 8-4.2 16 1.4 7 13.2 8 13.2 8-1.4 11.2.4 17.6 2 20.4 2.4-5.2 9.6-26.6 9-29.6 0 0 18.8-8.2 33.2-21 2.6-1.8 5.4-3.2 8.2-4 14.4-3 19.2 7.8 19.2 7.8s9.8-.8 13.4 16.8c1 6.8 1.2 18.2 1.2 27.2 1.6-3.2 3.8-8.8 4.6-14.8.2-2.2 3-1.8 5.4-10.8 3-11.2-.4-23.4-2.6-27.2Z")}
+50.65%{d:path("M115 33.2c-2.8-5.2-9.4-12.4-15.6-13.2-.8-6.4-7.2-11.8-13.6-13.8-17.2-5.4-28.6.8-34.6 4.2-1.4.6-9.6 5.2-15.2 2-3.6-2-3.6-7.4-3.6-7.4s-11 4.4-7.6 17c-3.8.6-9.2 3-12 9.2-3 5.8-1.8 10.6-.8 12.8-3 2.4-7 8-4.2 15.4 2.4 5.4 15.2 4 15.2 4-1.2 10.6 1 16.8 2.6 19.6 2.2-5.2 9-25.8 8.2-28.6 0 0 16.6-4.2 30-14 2.8-2 5.8-4 9.2-5.4 16-6 20.4 5.2 20.4 5.2s9.4.6 13.4 17c1.2 6.4 2.2 16.4 2.6 24.6 1.4-2.8 3.2-7.4 3.6-12.6 0-1.6 2.8-1.2 4.8-9.2 3.4-12.2-.4-23.4-2.8-26.8Z")}
+54.55%{d:path("M114.8 33.6c-3-5-9.8-12-16.2-12.4-1-6.2-8-11-14.6-12.6-16.8-5.8-27.4-.6-33.2 2.6-1.4.8-9.8 6.2-16.2 5-4-1-3.6-6.8-3.6-6.8s-11 3.6-6.6 13.8c-3.6-.2-8.4.6-11 5.8-3 6.4-2.2 12.2-1.2 15-3.6 3.2-7.8 9.8-5 17.4 2.4 5 15 3 15 3-1 10.6 1.2 16.6 2.8 19.2 2.2-5 8.8-25.6 8-28.6 0 0 16.6-4.4 30-14 2.8-2 5.8-3.6 8.8-4.8 15.8-5.6 20.8 5 20.8 5s9.6.4 14.4 15.6c1.2 6.4 1.6 17.4 2 25.8 1.2-2.6 3.2-7.6 4-13.6.2-2 3.2-2 5.8-11 2.8-11-1.6-21.2-4-24.4Z")}
+58.44%{d:path("M116.4 30.6c-3.2-4.6-10.6-10.4-17.2-10.4-1.4-5.8-8.4-10.4-15-12-17-5.8-27.4-.4-33.4 2.6-1.2.6-9.2 5-15 2.4-3.6-1.8-3.6-7.4-3.6-7.4s-11 4-6.8 15c-3.6-.4-8.2.6-10.6 5.4-3.2 6.6-2.4 12.4-1.6 15.2-3.4 3-7.8 9.2-5 17.2 2 6 14 5.4 14 5.4-1.2 11 1 17.2 2.6 19.8 2.2-5 8.6-25.8 8-28.8 0 0 17-5.4 31.4-16.4 2.6-2 5.4-3.4 8.6-4.4 15.2-4.4 20.2 6 20.2 6s10.2-.6 14.2 15.8c1.2 6.8 1.6 17.6 2 26.2 1.4-2.8 3.6-8.2 4.2-14.2.2-2 3.6-2.4 6-11.4 3.2-11.4-.6-22.6-3-26Z")}
+63.64%{d:path("M116.8 30.2c-3.2-4.8-10.4-11-16.8-10.6-1-6.2-7.4-11.4-13.6-13.6-17.4-5.4-28.6.8-34.8 4.2-1.2.6-8.8 5-13.2 1.4-2.8-2.2-3-7.6-3-7.6s-11.4 4.4-8.6 15c-4.2.6-9.6 3-12.4 8.8-3.2 6.2-1.8 11.2-.8 13.4-3 2.4-6.8 7.8-3.8 15.4 1.8 6.2 10.8 8.6 10.8 8.6-.8 10.6 1 17.2 2.4 20.2 1.6-4.6 7.2-24.4 6.6-27.6 0 0 15.8-3.6 30.4-14.6 3-2.2 5.8-4 9-5.2 16.8-6.4 20.8 5.6 20.8 5.6s11.4-1.8 15 15.6c1.2 6.4 2.2 16.6 3 24.4 1.8-3 4-8.6 4.6-14.2.2-1.8 4.8-3.6 7-12 3.2-11.8-.4-23.6-2.6-27.2Z")}
+70.13%{d:path("M114.8 32.8c-3-5-9.6-12-15.8-12.6-1-6.4-7.6-11.6-14-13.6-17-5.6-28 .6-34.2 4-1.2.8-9.6 6-15.8 4-4-1.4-3.8-7.2-3.8-7.2s-10.8 4-6.8 15c-3.6-.2-8.4 1-11.2 6.4-3 6.4-2 11.8-1.2 14.6-3.4 3-7.6 9.2-4.6 16.8 2.2 5.4 10.6 8 10.6 8-.4 10.2 1.4 16.4 3 19.4 1.2-4.2 5.8-23 5.2-26.2 0 0 14.4-2.6 28-12.2 2.8-2 6-3.6 8.8-5 18.4-7.8 22 4.2 22 4.2s12.6-2.6 16.6 14c1.6 6.4 2.6 16.4 3.8 24 1.8-3.2 4.2-8.8 4.8-14.4.2-2.2 5.8-5 8.2-13.8 3-11.4-1.2-22-3.6-25.4Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+77.92%{d:path("M116.4 30.8c-3.2-4.8-10.4-10.8-17-10.8-1.2-6-8.2-10.8-14.6-12.6-17.2-5.8-27.8 0-33.8 3-1.2.6-9 5-14.2 1.6-3.2-2-3.2-7.4-3.2-7.4s-11.2 4.2-7.6 15.6c-4 .2-9 2-11.6 7.4-3.2 6.4-2 11.6-1 14-3.2 2.6-7.4 8.4-4.6 16.2 1.8 6.2 10 9.2 10 9.2-.6 10.6 1.2 17 2.8 19.8 1.2-4.2 6.2-23.4 5.8-26.6 0 0 14.6-2.8 29-13.6 2.8-2 6-3.8 9.2-5.2 17.4-6.8 21.2 5.2 21.2 5.2s12.4-2.6 16 14.6c1.4 6.4 2.2 16.6 3.6 24.2 1.6-3.2 4.2-8.8 4.8-14.6.2-2 5.8-4.8 8.2-13.4 3.2-11.8-.6-23.2-3-26.6Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes adult-light-move {
+0%,100%{translate:0px 0px}
+16.88%{translate:0.81px -2.24px}
+23.38%{translate:-1.29px 2.75px}
+31.17%{translate:0.34px -1.24px}
+37.66%{translate:-1.63px 2.7px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+45.45%{translate:1.18px -3.17px;animation-timing-function:linear}
+51.95%{translate:-0.81px 1.29px}
+59.74%{translate:0.24px -0.58px}
+67.53%{translate:-0.09px 0.14px}
+}
+@keyframes adult-light-move-2 {
+0%,100%{translate:0px 0px}
+16.88%{translate:1.34px -2.22px}
+23.38%{translate:-0.69px 2.54px}
+31.17%{translate:0.32px -0.81px}
+37.66%{translate:-0.88px 2.46px}
+42.86%{translate:1.22px -1.94px}
+50.65%{translate:-0.17px 0.53px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes adult-ears-move {
+2.6%,0%,100%{translate:0px 0px}
+11.69%{translate:-2.82px 0.87px}
+24.68%{translate:2.82px -2.13px;animation-timing-function:linear}
+29.87%{translate:2.82px -2.3px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+37.66%{translate:-1.65px -0.16px}
+40.26%{translate:-3.75px 0.89px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+67.53%{translate:0.23px -0.07px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes adult-skin-shape {
+0%,100%{d:path("M64 13.2l0 0 0 0c-22.6 0-43.6 24.2-43.6 59 0 34.6 21.6 51.8 43.6 51.8s43.6-17.2 43.6-51.8c0-34.8-21-59-43.6-59Z")}
+9.09%{d:path("M65.6 13.2l0 0 0 0c-22.6 0-43.6 24.2-43.6 59 .4 34 22.2 50.6 44.2 50.6s43.4-16.6 43-50.6c0-34.8-21-59-43.6-59Z")}
+20.78%{d:path("M62.4 13.2l0 0 0 0c-22.6 0-43.6 24.2-43.6 59-.2 34.6 21 51.8 43 51.8s44-17.2 44.2-51.8c0-34.8-21-59-43.6-59Z")}
+35.06%{d:path("M62.6 13.2l0 0 0 0c-22.6 0-43.6 24.2-43.6 59-.2 34.6 21.2 51.8 43.2 51.8s43.8-17.2 44.2-51.8c0-34.8-21-59-43.8-59Z");animation-timing-function:linear}
+40.26%{d:path("M66.8 13.2l0 0 0 0c-22.8 0-43.6 24.2-43.6 59 .4 33.8 22.6 50.2 44.6 50.2s43-16.4 42.6-50.2c0-34.8-21-59-43.6-59Z")}
+66.23%{d:path("M64.2 13.2l0 0 0 0c-22.8 0-43.6 24.2-43.6 59 0 34.6 21.6 51.8 43.6 51.8s43.6-17.2 43.6-51.8c0-34.8-21-59-43.6-59Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes adult-nose-move {
+0%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+3.9%{translate:0.36px -0.45px;animation-timing-function:linear}
+10.39%{translate:6.93px -8.89px}
+11.69%{translate:7.29px -9.36px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+14.29%{translate:5.6px -7.89px}
+15.58%{translate:3.66px -4.44px}
+16.88%{translate:1.27px 2.06px}
+18.18%{translate:-1.27px 10.9px}
+19.48%{translate:-3.66px 16.32px}
+24.68%{translate:-7.29px 20.02px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+31.17%{translate:-7.29px 21.52px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+36.36%{translate:-1.04px 11.63px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+38.96%{translate:7.89px -5.7px}
+42.86%{translate:10.49px -11.29px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+57.14%{translate:7.69px -7.93px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+71.43%{translate:-1.41px 1.56px}
+}
+@keyframes adult-nose-size {
+0%,100%{scale:1 1}
+10.39%{scale:0.989 1.079}
+18.18%{scale:1 0.853;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+32.47%{scale:0.988 0.633;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+40.26%{scale:0.978 1.08;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes adult-mouth-shape {
+0%,72.73%,100%{d:path("M75 97.8c-4.2 2.4-17.8 2.4-22 0-2.4-1.6-4.8.6-3.8 2.8 1 2.2 8.4 7 14.8 7s13.8-4.8 14.8-7c1-2.2-1.4-4.2-3.8-2.8Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+32.47%{d:path("M75.6 97.4c-4.6 2.6-18.6 2.6-23.2 0-2.4-1.4-5 .8-4 3 1.2 2.6 8.8 7.8 15.6 7.8s14.4-5.2 15.6-7.8c1-2.2-1.6-4.4-4-3Z")}
+42.86%{d:path("M82 94.6c-9 4.6-27 4.6-36 0-2.8-1.4-5.8 1-4.6 4.2 2.2 6.2 11 14.6 22.6 14.6s20.4-8.4 22.6-14.6c1.2-3.2-1.8-5.6-4.6-4.2Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+59.74%{d:path("M81.8 94.8c-8.8 4.4-26.8 4.4-35.6 0-2.6-1.4-5.6 1-4.4 4 2 6.2 10.8 14.4 22.2 14.4s20.2-8.2 22.2-14.4c1.2-3-1.6-5.4-4.4-4Z")}
+}
+@keyframes adult-teeth-shape {
+31.17%,0%,70.13%,100%{d:path("M74 101c-5 2.2-15 2.2-20 0 3 1.4 6 1.6 10 1.6s7-.2 10-1.6Z")}
+36.36%{d:path("M76.6 100c-6.4 2.8-18.8 2.8-25.2 0 3 3 7.2 4.8 12.6 4.8s9.6-1.8 12.6-4.8Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.45%{d:path("M82.6 97.8c-9.4 4.2-27.6 4.2-37.2 0 3 6.6 10 12 18.6 12s15.6-5.4 18.6-12Z")}
+59.74%{d:path("M82 98c-9.2 4-26.8 4-36 0 3 6.2 9.8 11.2 18 11.2s15-5 18-11.2Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes adult-teeth-fade {
+0%,67.53%,100%{opacity:0}
+33.77%{opacity:1}
+}
+@keyframes adult-mouth-move {
+0%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+3.9%{translate:0.25px -0.31px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+11.69%{translate:5.1px -6.68px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+15.58%{translate:2.55px -3.13px}
+16.88%{translate:0.89px 1.43px}
+18.18%{translate:-0.89px 7.42px}
+19.48%{translate:-2.55px 10.95px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+22.08%{translate:-4.79px 13.15px;animation-timing-function:linear}
+31.17%{translate:-5.1px 14.23px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+36.36%{translate:-0.72px 7.9px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+38.96%{translate:5.51px -4.03px}
+42.86%{translate:7.34px -8.09px;animation-timing-function:linear}
+55.84%{translate:5.42px -5.68px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+71.43%{translate:-0.98px 1.09px}
+}
+@keyframes adult-mouth-size {
+0%,100%{scale:1 1}
+11.69%{scale:0.991 1.08;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+19.48%{scale:0.998 0.691;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+33.77%{scale:0.993 0.585}
+40.26%{scale:0.984 1.08;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+48.05%{scale:0.985 1.08;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes adult-eye-shape {
+10.39%,41.56%,0%,38.96%,67.53%,100%{d:path("M43 68.6c3.4 0 6.2 3 6.2 6.6 0 3.6-2.8 6.6-6.2 6.6s-6.4-3-6.4-6.6c0-3.6 2.8-6.6 6.4-6.6Z")}
+14.29%,35.06%{d:path("M43 73c3.8 0 6-1 7 1.2 1 2.2-2.6 7-7 7s-8.2-4.8-7.2-7c1-2.2 3.2-1.2 7.2-1.2Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+31.17%,18.18%{d:path("M43 77.2c4.4 0 6-4.8 8-4 1.8.8-2.4 7.6-8 7.6s-10-6.8-8-7.6c2-.8 3.6 4 8 4Z")}
+45.45%,63.64%{d:path("M43 69.4c4.6 0 8 5.2 7.2 7.4-1 2.2-3.2 1-7.2 1s-6.4 1.2-7.4-1c-.8-2.2 2.6-7.4 7.4-7.4Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+59.74%,49.35%{d:path("M43 70c5.8 0 10 7.6 8 8.4-2 .8-3.4-4.6-8-4.6s-6.2 5.4-8.2 4.6c-1.8-.8 2.2-8.4 8.2-8.4Z")}
+}
+@keyframes adult-eye-move {
+0%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+3.9%{translate:0.35px -0.44px;animation-timing-function:linear}
+9.09%{translate:5.93px -7.2px}
+11.69%{translate:7.34px -8.87px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+14.29%{translate:5.58px -7.51px}
+15.58%{translate:3.62px -4.26px}
+16.88%{translate:1.24px 2.01px}
+18.18%{translate:-1.23px 10.93px}
+19.48%{translate:-3.49px 16.68px}
+24.68%{translate:-6.82px 20.78px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+31.17%{translate:-6.82px 22.49px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+36.36%{translate:-1px 11.69px}
+37.66%{translate:4.25px 1.64px}
+42.86%{translate:10.72px -10.65px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+57.14%{translate:7.76px -7.54px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+71.43%{translate:-1.36px 1.52px}
+}
+@keyframes adult-eye-size {
+0%,100%{scale:1 1;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+7.79%{scale:1.053 1.014}
+32.47%{scale:0.895 0.804;animation-timing-function:linear}
+37.66%{scale:1.051 0.993}
+}
+@keyframes adult-eye-shape-2 {
+10.39%,41.56%,0%,38.96%,67.53%,100%{d:path("M85.2 68.6c3.4 0 6.2 3 6.2 6.6 0 3.6-2.8 6.6-6.2 6.6s-6.4-3-6.4-6.6c0-3.6 2.8-6.6 6.4-6.6Z")}
+14.29%,35.06%{d:path("M85.2 73c3.8 0 6-1 7 1.2 1 2.2-2.6 7-7 7s-8.2-4.8-7.2-7c1-2.2 3.2-1.2 7.2-1.2Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+31.17%,18.18%{d:path("M85.2 77.2c4.4 0 6-4.8 8-4 1.6.8-2.6 7.6-8 7.6s-9.8-6.8-8-7.6c2-.8 3.4 4 8 4Z")}
+45.45%,63.64%{d:path("M85.2 69.4c4.6 0 8 5.2 7.2 7.4-1 2.2-3.2 1-7.2 1s-6.4 1.2-7.4-1c-.8-2.2 2.6-7.4 7.4-7.4Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+59.74%,49.35%{d:path("M85.2 70c5.8 0 10 7.6 8 8.4-2 .8-3.6-4.6-8-4.6s-6.2 5.4-8.2 4.6c-1.8-.8 2.2-8.4 8.2-8.4Z")}
+}
+@keyframes adult-eye-move-2 {
+0%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+3.9%{translate:0.35px -0.44px;animation-timing-function:linear}
+9.09%{translate:5.58px -7.2px}
+11.69%{translate:6.82px -8.87px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+15.58%{translate:3.49px -4.26px}
+16.88%{translate:1.23px 2.01px}
+18.18%{translate:-1.24px 10.93px}
+19.48%{translate:-3.62px 16.68px}
+24.68%{translate:-7.34px 20.78px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+31.17%{translate:-7.34px 22.49px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+36.36%{translate:-1.01px 11.69px}
+37.66%{translate:4.07px 1.64px}
+42.86%{translate:9.64px -10.65px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+57.14%{translate:7.18px -7.54px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+71.43%{translate:-1.38px 1.52px}
+}
+@keyframes adult-eye-size-2 {
+0%,100%{scale:1 1;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+7.79%{scale:0.937 1.014;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+15.58%{scale:0.949 1.012}
+33.77%{scale:1.075 0.82}
+48.05%{scale:0.853 1.017}
+}
+@keyframes adult-brow-move {
+0%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+3.9%{translate:0.35px -0.56px;animation-timing-function:linear}
+10.39%{translate:6.96px -10.51px}
+11.69%{translate:7.33px -11.04px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+14.29%{translate:5.59px -9.36px}
+15.58%{translate:3.62px -5.77px}
+16.88%{translate:1.25px 1.04px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+19.48%{translate:-3.51px 17.67px}
+24.68%{translate:-6.88px 23.05px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+31.17%{translate:-6.89px 25.16px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+36.36%{translate:-1px 10.86px}
+37.66%{translate:4.25px -0.39px}
+42.86%{translate:10.7px -13.05px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+57.14%{translate:7.77px -9.21px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+71.43%{translate:-1.37px 1.54px}
+}
+@keyframes adult-brow-size {
+0%,100%{scale:1 1;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+7.79%{scale:1.053 0.981;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+32.47%{scale:0.895 0.948}
+48.05%{scale:1.08 0.957}
+}
+@keyframes adult-brow-move-2 {
+0%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+3.9%{translate:0.35px -0.56px;animation-timing-function:linear}
+10.39%{translate:6.49px -10.51px}
+11.69%{translate:6.81px -11.04px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+15.58%{translate:3.49px -5.77px}
+16.88%{translate:1.23px 1.03px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+19.48%{translate:-3.64px 17.67px}
+24.68%{translate:-7.4px 23.05px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+31.17%{translate:-7.4px 25.16px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+36.36%{translate:-1.01px 10.86px}
+37.66%{translate:4.07px -0.39px}
+42.86%{translate:9.61px -13.05px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+57.14%{translate:7.19px -9.21px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+71.43%{translate:-1.39px 1.54px}
+}
+@keyframes adult-brow-size-2 {
+0%,100%{scale:1 1;animation-timing-function:linear}
+11.69%{scale:0.893 0.962}
+33.77%{scale:1.075 0.957}
+48.05%{scale:0.853 0.957}
+}
+@keyframes adult-light-move-3 {
+1.3%,0%,100%{translate:0px 0px}
+18.18%{translate:0.73px -3.74px;animation-timing-function:linear}
+23.38%{translate:-1.9px 4.43px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+32.47%{translate:0.63px -2.26px;animation-timing-function:linear}
+37.66%{translate:-2.84px 4.94px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+44.16%{translate:1.87px -5.13px;animation-timing-function:linear}
+50.65%{translate:-1.19px 2px}
+58.44%{translate:0.32px -0.93px}
+66.23%{translate:-0.06px 0.29px}
+}
+@keyframes adult-light-move-4 {
+0%,100%{translate:0px 0px}
+15.58%{translate:1.23px -0.48px}
+24.68%{translate:-2.26px 4.54px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+35.06%{translate:0.34px -0.23px}
+37.66%{translate:-1.42px 2.14px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+42.86%{translate:0.78px -0.4px}
+53.25%{translate:-0.88px 1.41px}
+61.04%{translate:0.13px -0.03px}
+71.43%{translate:-1.06px 0.92px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes adult-light-move-5 {
+0%,100%{translate:0px 0px}
+5.19%{translate:-0.37px 0.7px}
+14.29%{translate:2.7px -0.55px}
+20.78%{translate:0.06px -0.33px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+22.08%{translate:-1.07px 3.15px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+25.97%{translate:-2.53px 8.64px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+31.17%{translate:1.62px -0.67px}
+35.06%{translate:1.02px -0.46px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+38.96%{translate:-2.69px 7.59px;animation-timing-function:linear}
+41.56%{translate:-0.21px 1.14px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+44.16%{translate:4.24px -1.31px}
+49.35%{translate:1.59px -0.55px;animation-timing-function:linear}
+54.55%{translate:-1.93px 5.12px;animation-timing-function:linear}
+61.04%{translate:2.17px -0.58px}
+70.13%{translate:-1.56px 3.02px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+81.82%{translate:2.07px -0.46px;animation-timing-function:linear}
+85.71%{translate:-0.12px 0.3px}
+}
+@keyframes adult-light-move-6 {
+1.3%,0%,100%{translate:0px 0px}
+18.18%{translate:1.13px -3.52px;animation-timing-function:linear}
+23.38%{translate:-1.1px 4.28px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+32.47%{translate:1.01px -2.18px;animation-timing-function:linear}
+37.66%{translate:-1.63px 4.77px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+44.16%{translate:3.01px -5px;animation-timing-function:linear}
+50.65%{translate:-0.74px 2.08px}
+58.44%{translate:0.56px -0.99px}
+66.23%{translate:-0.04px 0.3px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes adult-head-move {
+0%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+3.9%{translate:0px -0.06px}
+10.39%{translate:0px -1.14px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+15.58%{translate:0px -0.49px}
+18.18%{translate:0px 1.91px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+27.27%{translate:0px 3.9px}
+31.17%{translate:0px 4.2px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+37.66%{translate:0px 0.57px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+42.86%{translate:0px -1.4px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+57.14%{translate:0px -0.7px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+71.43%{translate:0px 0.58px}
+75.32%{translate:0px 0.3px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+@keyframes adult-head-turn {
+0%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+3.9%{rotate:0.11deg}
+10.39%{rotate:2.09deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+15.58%{rotate:0.6deg}
+18.18%{rotate:-1.56deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+27.27%{rotate:-4.4deg}
+31.17%{rotate:-4.6deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+37.66%{rotate:1.37deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+42.86%{rotate:4.6deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+57.14%{rotate:3.4deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+71.43%{rotate:-0.77deg}
+75.32%{rotate:-0.4deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+}
+</style>
+<defs><radialGradient id="adult-light-1" cx="95.2482" cy="22.3845" r="30.4687" gradientTransform="matrix(1 0 0 0.4912 -12.2754 94.6198)" gradientUnits="userSpaceOnUse"><stop offset="0.728" class="adult-shade"/><stop offset="1" class="adult-shade-2"/></radialGradient><radialGradient id="adult-light-5" cx="45.056" cy="22.3845" r="30.4687" gradientTransform="matrix(-1 0 0 0.4912 90.1119 94.6198)" gradientUnits="userSpaceOnUse"><stop offset="0.728" class="adult-shade"/><stop offset="1" class="adult-shade-2"/></radialGradient><radialGradient id="adult-light-2" cx="65.2397" cy="26.9145" r="9.0043" gradientTransform="matrix(-0.9057 0.4238 -0.3144 -0.6719 180.5332 91.5174)" gradientUnits="userSpaceOnUse"><stop offset="0.663" class="adult-shade-2"/><stop offset="1" class="adult-shade"/></radialGradient><radialGradient id="adult-light-3" cx="88.5753" cy="52.3869" r="39.5502" gradientTransform="matrix(-0.0746 -0.9972 0.8311 -0.0622 52.7176 167.2005)" gradientUnits="userSpaceOnUse"><stop offset="0.725" class="adult-shade"/><stop offset="1" class="adult-shade-2"/></radialGradient><radialGradient id="adult-light-4" cx="38.3831" cy="52.3869" r="39.5502" gradientTransform="matrix(0.0746 -0.9972 -0.8311 -0.0622 79.0565 117.1482)" gradientUnits="userSpaceOnUse"><stop offset="0.725" class="adult-shade"/><stop offset="1" class="adult-shade-2"/></radialGradient><radialGradient id="adult-light-6" cx="15.0474" cy="26.9145" r="9.0043" gradientTransform="matrix(0.9057 0.4238 0.3144 -0.6719 -7.043 112.7898)" gradientUnits="userSpaceOnUse"><stop offset="0.663" class="adult-shade-2"/><stop offset="1" class="adult-shade"/></radialGradient><mask id="adult-back-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="adult-back" d="M109.4 102.6c-1.6-3 .4-6 4-9.6 5.6-6 11.6-19.6 6-33.6-1.2-.8-2.2-1.8-3.4-2.6-34.6 0-69.4 0-104 0-1.2.8-2.2 1.8-3.4 2.6-5.6 14 .4 27.6 6 33.6 3.6 3.6 5.6 6.6 4 9.6-1.6 2.8-6.2 3.4-6.2 3.4s1 2.8 3.6 4.4c2.4 1.4 5.4 1.8 7.4 1.8 0 0 8 11.2 29 11.2l23.2 0c21 0 29-11.2 29-11.2 2 0 5-.4 7.4-1.8 2.6-1.6 3.6-4.4 3.6-4.4s-4.6-.6-6.2-3.4Z"/></mask><radialGradient id="adult-light-7" cx="87.4431" cy="73.2499" r="46.3592" gradientTransform="matrix(0.3076 0.9515 0.706 -0.2282 8.8293 -11.7389)" gradientUnits="userSpaceOnUse"><stop offset="0.699" class="adult-shade"/><stop offset="1" class="adult-shade-2"/></radialGradient><radialGradient id="adult-light-9" cx="163.6011" cy="66.0509" r="37.3669" gradientTransform="matrix(-0.9378 -0.3944 -0.2182 0.5285 237.2498 55.8951)" gradientUnits="userSpaceOnUse"><stop offset="0.699" class="adult-shade"/><stop offset="1" class="adult-shade-2"/></radialGradient><radialGradient id="adult-light-8" cx="42.2468" cy="123.7993" r="12.155" gradientTransform="matrix(0.8813 0.4726 0.5603 -1.045 -64.3494 113.6062)" gradientUnits="userSpaceOnUse"><stop offset="0.58" class="adult-shade-2"/><stop offset="1" class="adult-shade"/></radialGradient><radialGradient id="adult-light-10" cx="37.3665" cy="112.7095" r="11.157" gradientTransform="matrix(1 0 0 -1.2233 0 153.1685)" gradientUnits="userSpaceOnUse"><stop offset="0.702" class="adult-shade"/><stop offset="1" class="adult-shade-2"/></radialGradient><radialGradient id="adult-light-11" cx="35.8315" cy="93.0162" r="20.925" gradientTransform="matrix(-0.9657 -0.2598 -0.2432 0.9037 93.0552 -39.7655)" gradientUnits="userSpaceOnUse"><stop offset="0.66" class="adult-shade"/><stop offset="1" class="adult-shade-2"/></radialGradient><radialGradient id="adult-light-12" cx="30.8673" cy="72.8114" r="21.9686" gradientTransform="matrix(0.9907 0.1363 0.1915 -1.3921 -13.6534 152.3416)" gradientUnits="userSpaceOnUse"><stop offset="0.598" class="adult-shade"/><stop offset="1" class="adult-shade-2"/></radialGradient><mask id="adult-hair-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="adult-hair" d="M116.2 31.4c-3.2-4.8-10.4-11.2-16.8-11.6-1-6.2-7.6-11.4-13.8-13.4-17.4-5.4-28.6.6-34.6 4-1.2.6-9.2 5-15 1.8-3.4-2-3.4-7.4-3.4-7.4s-11 4.2-7.2 16c-3.8.2-8.8 1.8-11.6 7.2-3 6.2-2 11.6-1 14.2-3.4 2.8-7.4 8.6-4.6 16.4 2.2 5.8 10.6 8.4 10.6 8.4-.6 10.4 1.4 16.8 2.8 19.8 1.4-4.2 6.2-23.6 5.8-26.6 0 0 14.8-3 28.8-13.4 2.8-2 6-3.8 9.2-5.2 17.8-7 21.4 5 21.4 5s12.4-2.4 16 14.6c1.4 6.4 2.4 16.6 3.6 24.2 1.8-3.2 4.2-8.8 4.8-14.4.2-2.2 5.6-4.8 8-13.4 3-11.6-.8-22.8-3-26.2Z"/></mask></defs>
+<g class="adult-head"><path class="adult-behind" d="M64 14c28 0 48 16 48 38 0 18-8 32-14 32l-68 0c-8 0-16-14-16-32 0-22 22-38 50-38Z"/><path class="adult-back" d="M109.4 102.6c-1.6-3 .4-6 4-9.6 5.6-6 11.6-19.6 6-33.6-1.2-.8-2.2-1.8-3.4-2.6-34.6 0-69.4 0-104 0-1.2.8-2.2 1.8-3.4 2.6-5.6 14 .4 27.6 6 33.6 3.6 3.6 5.6 6.6 4 9.6-1.6 2.8-6.2 3.4-6.2 3.4s1 2.8 3.6 4.4c2.4 1.4 5.4 1.8 7.4 1.8 0 0 8 11.2 29 11.2l23.2 0c21 0 29-11.2 29-11.2 2 0 5-.4 7.4-1.8 2.6-1.6 3.6-4.4 3.6-4.4s-4.6-.6-6.2-3.4Z"/><g mask="url(#adult-back-window)"><path class="adult-part-2" d="M64 123.36l0-12.28 37.18-2.94 3.38 4.16c0 0-8 11.06-28.92 11.06l-11.64 0Z"/><path class="adult-part-6" d="M64.04 123.36l0-12.28-37.18-2.94-3.38 4.16c0 0 8 11.06 28.92 11.06l11.64 0Z"/><g class="adult-light"><path class="adult-part-3" d="M104.46 106.94c-5.58-8.46 6.78-11.62 6.78-11.62l.02.02c-2.16 2.66-3.12 5-1.86 7.28 1.56 2.88 6.26 3.3 6.26 3.3s-6.38 5.68-11.2 1.02Z"/><path class="adult-part-4" d="M119.46 59.42c5.52 13.48-.3 27.34-5.74 33.2-.76.8-3.92 3.92-4.64 6.4 0 0-12.42-17.32-16.12-27.5-.76-2.04-1.44-4.16-1.52-6.34-.08-1.64.18-3.6 1.12-4.98 1.16-1.72 26.24-2.22 26.24-2.22l.66 1.44Z"/></g><g class="adult-light-2"><path class="adult-part-5" d="M8.58 59.42c-5.52 13.48.28 27.34 5.74 33.2.76.8 3.92 3.92 4.64 6.4 0 0 12.42-17.32 16.12-27.5.76-2.04 1.44-4.16 1.52-6.34.08-1.64-.18-3.6-1.12-4.98-1.16-1.72-2.52-1.26-4.48-1.26-3.74 0-20.14-.96-21.42-.96l-1 1.44Z"/><path class="adult-part-7" d="M23.58 106.94c5.56-8.46-6.78-11.62-6.78-11.62l-.02.02c2.14 2.66 3.12 5 1.86 7.28-1.58 2.88-6.26 3.3-6.26 3.3s6.38 5.68 11.2 1.02Z"/></g></g><g class="adult-ears"><path class="adult-part-8" d="M99.56 64.38l-9.6 0-51.92 0-9.58 0c-7.68 0-13.94 6.68-13.94 14.84s6.26 14.86 13.94 14.86l9.58 0 51.94 0 9.58 0c7.68 0 13.94-6.7 13.94-14.86s-6.28-14.84-13.94-14.84Z"/></g><path class="adult-skin" d="M64 13.2l0 0 0 0c-22.6 0-43.6 24.2-43.6 59 0 34.6 21.6 51.8 43.6 51.8s43.6-17.2 43.6-51.8c0-34.8-21-59-43.6-59Z"/><g class="adult-nose"><path class="adult-part-8" d="M69.02 87.3l-.42-.12-9.2 0-.42.12c-.84.34-1.3 1.2-.9 2.12s2.22 3.5 5.92 3.5 5.52-2.58 5.92-3.5-.06-1.78-.9-2.12Z"/></g><g class="adult-mouth-2"><path class="adult-mouth" d="M75 97.8c-4.2 2.4-17.8 2.4-22 0-2.4-1.6-4.8.6-3.8 2.8 1 2.2 8.4 7 14.8 7s13.8-4.8 14.8-7c1-2.2-1.4-4.2-3.8-2.8Z"/><g class="adult-teeth-2"><path class="adult-teeth" d="M74 101c-5 2.2-15 2.2-20 0 3 1.4 6 1.6 10 1.6s7-.2 10-1.6Z"/></g></g><g class="adult-eye-2"><path class="adult-eye" d="M43 68.6c3.4 0 6.2 3 6.2 6.6 0 3.6-2.8 6.6-6.2 6.6s-6.4-3-6.4-6.6c0-3.6 2.8-6.6 6.4-6.6Z"/></g><g class="adult-eye-4"><path class="adult-eye-3" d="M85.2 68.6c3.4 0 6.2 3 6.2 6.6 0 3.6-2.8 6.6-6.2 6.6s-6.4-3-6.4-6.6c0-3.6 2.8-6.6 6.4-6.6Z"/></g><g class="adult-brow"><path class="adult-part-14" d="M52.3 63.48c-1.2-1.6-4-3.92-9.4-3.92s-8.18 2.32-9.38 3.92c-.54.7-.4 1.5-.04 2s1.36.88 2.46.5 3.3-1.5 6.96-1.52 5.84 1.14 6.96 1.52 2.12-.04 2.46-.5.5-1.3-.02-2Z"/></g><g class="adult-brow-2"><path class="adult-part-14" d="M94.5 63.48c-1.2-1.6-3.98-3.92-9.38-3.92s-8.2 2.32-9.4 3.92c-.52.7-.4 1.5-.02 2s1.34.88 2.46.5 3.3-1.5 6.96-1.52 5.84 1.14 6.94 1.52 2.14-.04 2.48-.5.5-1.3-.04-2Z"/></g><path class="adult-hair" d="M116.2 31.4c-3.2-4.8-10.4-11.2-16.8-11.6-1-6.2-7.6-11.4-13.8-13.4-17.4-5.4-28.6.6-34.6 4-1.2.6-9.2 5-15 1.8-3.4-2-3.4-7.4-3.4-7.4s-11 4.2-7.2 16c-3.8.2-8.8 1.8-11.6 7.2-3 6.2-2 11.6-1 14.2-3.4 2.8-7.4 8.6-4.6 16.4 2.2 5.8 10.6 8.4 10.6 8.4-.6 10.4 1.4 16.8 2.8 19.8 1.4-4.2 6.2-23.6 5.8-26.6 0 0 14.8-3 28.8-13.4 2.8-2 6-3.8 9.2-5.2 17.8-7 21.4 5 21.4 5s12.4-2.4 16 14.6c1.4 6.4 2.4 16.6 3.6 24.2 1.8-3.2 4.2-8.8 4.8-14.4.2-2.2 5.6-4.8 8-13.4 3-11.6-.8-22.8-3-26.2Z"/><g mask="url(#adult-hair-window)"><g class="adult-light-3"><path class="adult-part-17" d="M111.12 70.96c.22-2.02 5.66-4.7 7.98-13.36.26-.92.46-1.86.66-2.8 1.9-10.52-1.52-20.18-3.64-23.38-2.94-4.44-9.24-10.28-15.22-11.46l-1.5-.16c0 0 .42 2.78-.7 5.02-1.46 2.88-4.44 3.56-4.44 3.56 15.6 15.6 14.48 28.64 16.86 42.58Z"/></g><g class="adult-light-4"><path class="adult-part-19" d="M83.72 5.86c9.52 2.58 14.18 7.42 15.72 13.9.46 1.9 1 19.62-32.82-.52-12.58-7.5-9.16-12.18-7.68-12.72 5.76-2.08 14.12-3.56 24.78-.66Z"/></g><g class="adult-light-5"><path class="adult-part-18" d="M54.84 8.36c-1.42.68-2.68 1.38-3.78 1.96-1.26.68-9.32 5.16-14.98 1.96-3.48-1.98-3.48-7.26-3.46-7.46-1.6 2.04-6.44 16.64 7.7 17.6 6.1.42 9.88-4.9 12.1-9.4.8-1.64 2.08-4.02 2.42-4.66Z"/><path class="adult-part-20" d="M32.58 4.82l-.08.04-.02 0c-1.2.5-10.72 4.9-7.16 15.94l10.12 1.62c-8.96-9.06-2.82-17.62-2.82-17.62l-.04.02Z"/></g><g class="adult-light-6"><path class="adult-part-21" d="M31.58 21.82l-6.26-1.02-1.54.14c-3.52.48-7.68 2.3-9.92 6.98-2.42 5.02-2.34 9.34-1.7 12.2.2.98.58 2.06.58 2.06s3.1-2.94 10.48-3.14l8.36-17.22Z"/><path class="adult-part-22" d="M12.44 42.42c-3.08 2.74-7.24 8.84-4.16 16.4 2.3 5.72 10.52 8.2 10.52 8.2s1.64.5 2.5.5l1.92-28.48c-3.94 0-7.72 1.18-10.18 2.88.02.06-.6.46-.6.5Z"/></g></g></g>
+</svg>

@@ -1,0 +1,424 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji roller-coaster">
+<style>
+.roller-coaster { --loop: 2.167s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.367; }
+.roller-coaster-roller-coaster { fill: var(--emoji-green-121) }
+.roller-coaster-roller-coaster-2 { fill: var(--emoji-green-21) }
+.roller-coaster-roller-coaster-3 { fill: var(--emoji-red-11) }
+.roller-coaster-roller-coaster-4 { fill: var(--emoji-red-20) }
+.roller-coaster-deep-royal-blue-solid { fill: var(--emoji-blue-57) }
+.roller-coaster-mask { fill: #ffffff; animation: roller-coaster-mask-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-deep-royal-blue-solid-shown-2 { animation: roller-coaster-deep-royal-blue-solid-shown var(--time) steps(1, end) }
+.roller-coaster-wagon { fill: var(--emoji-blue-258) }
+.roller-coaster-wagon-2 { fill: var(--emoji-yellow-11) }
+.roller-coaster-wagon-3 { fill: var(--emoji-blue-71) }
+.roller-coaster-wagon-4 { fill: #ffffff }
+.roller-coaster-wheel { animation: roller-coaster-wheel-translate var(--time) linear, roller-coaster-wheel-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-2 { animation: roller-coaster-wheel-translate-2 var(--time) linear, roller-coaster-wheel-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-3 { animation: roller-coaster-wheel-translate-3 var(--time) linear, roller-coaster-wheel-rotate-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-4 { animation: roller-coaster-wheel-translate-4 var(--time) linear, roller-coaster-wheel-rotate-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wagon-5 { translate: 143.8px 15.6px }
+.roller-coaster-wheel-5 { animation: roller-coaster-wheel-translate-5 var(--time) linear, roller-coaster-wheel-rotate-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-6 { translate: 255px 24.9px; animation: roller-coaster-wheel-rotate-6 var(--time) linear }
+.roller-coaster-wagon-6 { animation: roller-coaster-wagon-translate var(--time) linear, roller-coaster-wagon-rotate var(--time) linear }
+.roller-coaster-wagon-shown-2 { animation: roller-coaster-wagon-shown var(--time) steps(1, end) }
+.roller-coaster-wheel-7 { animation: roller-coaster-wheel-translate-6 var(--time) linear, roller-coaster-wheel-rotate-7 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-8 { animation: roller-coaster-wheel-translate-7 var(--time) linear, roller-coaster-wheel-rotate-8 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-9 { animation: roller-coaster-wheel-translate-8 var(--time) linear, roller-coaster-wheel-rotate-9 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wagon-7 { animation: roller-coaster-wagon-translate-2 var(--time) linear }
+.roller-coaster-wheel-10 { animation: roller-coaster-wheel-translate-9 var(--time) linear, roller-coaster-wheel-rotate-10 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-11 { translate: 255px 24.9px; animation: roller-coaster-wheel-rotate-11 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wagon-8 { animation: roller-coaster-wagon-translate-3 var(--time) linear, roller-coaster-wagon-rotate-2 var(--time) linear }
+.roller-coaster-wagon-shown-4 { animation: roller-coaster-wagon-shown-3 var(--time) steps(1, end) }
+.roller-coaster-wagon-9 { animation: roller-coaster-wagon-translate-4 var(--time) linear, roller-coaster-wagon-rotate-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-12 { animation: roller-coaster-wheel-translate-10 var(--time) linear, roller-coaster-wheel-rotate-12 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wagon-10 { animation: roller-coaster-wagon-translate-5 var(--time) linear }
+.roller-coaster-wheel-13 { animation: roller-coaster-wheel-translate-11 var(--time) linear, roller-coaster-wheel-rotate-13 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-14 { animation: roller-coaster-wheel-translate-12 var(--time) linear, roller-coaster-wheel-rotate-14 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wagon-11 { animation: roller-coaster-wagon-translate-6 var(--time) linear, roller-coaster-wagon-rotate-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-15 { fill: var(--emoji-grey-52) }
+.roller-coaster-wagon-12 { animation: roller-coaster-wagon-translate-7 var(--time) linear, roller-coaster-wagon-rotate-5 var(--time) cubic-bezier(.33,0,.67,1) }
+.roller-coaster-wheel-16 { animation: roller-coaster-wheel-translate-13 var(--time) linear, roller-coaster-wheel-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.roller-coaster-wheel-shown-2 { animation: roller-coaster-wheel-shown var(--time) steps(1, end) }
+.roller-coaster-wheel-17 { animation: roller-coaster-wheel-translate-14 var(--time) linear, roller-coaster-wheel-rotate-15 var(--time) cubic-bezier(.17,.17,.83,.83) }
+@keyframes roller-coaster-mask-shape {
+0%,16.92%{d:path("M1270 65c-350-25-393 104-393 104s2 45 39 39c408-30 409-49 409-49s-11-102-55-94Z")}
+18.46%{d:path("M1227 71c-333 1-387 40-387 40s-2 107 35 101c399-44 409-45 409-45s-13-103-57-96Z")}
+20%{d:path("M1184 74c-338-6-386 58-386 58s-1 91 36 85c390-58 409-46 409-46s-15-105-59-97Z")}
+23.08%{d:path("M1175 77c-413-11-440 68-440 68s-21 95 16 89c373-86 469-60 469-60s0-104-45-97Z")}
+26.15%{d:path("M1087 80c-335 0-424 84-424 84s-28 112 9 105c358-123 446-61 446-61s13-136-31-128Z")}
+29.23%{d:path("M1060 86c-340-13-492 135-492 135s-9 94 27 88c337-161 493-106 493-106s17-124-28-117Z")}
+30.77%{d:path("M1047 84c-345 0-503 141-503 141s-24 110 13 104c332-185 516-127 516-127s18-125-26-118Z")}
+32.31%{d:path("M1034 95c-346-27-561 179-561 179s9 88 46 81c327-210 539-153 539-153s20-115-24-107Z")}
+35.38%{d:path("M1111 100c-455-36-733 233-733 233s28 96 64 89c302-260 586-209 586-209s128-121 83-113Z")}
+36.92%{d:path("M994 117c-354-46-663 246-663 246s36 93 73 87c314-284 609-231 609-231s25-110-19-102Z")}
+38.46%{d:path("M1044 105c-506-7-787 340-787 340s12 109 49 103c310-398 763-331 763-331s19-120-25-112Z")}
+40%{d:path("M1044 101c-580-3-885 448-885 448s38 81 75 75c446-522 835-407 835-407s19-124-25-116Z")}
+41.54%{d:path("M1044 101c-590-9-945 516-945 516s42 87 79 81c444-588 891-477 891-477s19-128-25-120Z")}
+43.08%{d:path("M1044 101c-644-37-1057 668-1057 668s50 75 87 69c486-740 995-617 995-617s19-128-25-120Z")}
+44.62%{d:path("M1044 97c-638-31-1057 672-1057 672s22 115 59 109c488-786 1023-657 1023-657s19-132-25-124Z")}
+46.15%{d:path("M916 107c-514 5-929 662-929 662s-50 209-13 203c474-772 953-761 953-761s33-112-11-104Z")}
+47.69%{d:path("M768 129c-506 165-779 652-779 652s-52 213-15 207c398-678 853-761 853-761s-15-106-59-98Z")}
+49.23%{d:path("M645 165c-363 159-652 614-652 614s-40 201-3 195c382-606 720-715 720-715s-21-102-65-94Z")}
+50.77%{d:path("M542 229c-338 189-553 552-553 552s-44 213-7 207c364-574 627-681 627-681s-23-86-67-78Z")}
+52.31%{d:path("M440 303c-313 234-451 478-451 478s-54 227-17 221c354-540 544-628 544-628s-32-79-76-71Z")}
+53.85%{d:path("M338 377c-288 279-349 404-349 404s-50 217-13 211c372-520 447-551 447-551s-41-72-85-64Z")}
+55.38%{d:path("M252 455c-260 287-259 332-259 332s-38 197-1 191c300-454 341-453 341-453s-37-78-81-70Z")}
+56.92%{d:path("M180 546c-200 215-222 313-222 313s19 80 56 74c252-338 247-317 247-317s-37-78-81-70Z")}
+58.46%{d:path("M108 637c-140 143-141 222-141 222s-12 119 25 113c98-180 197-265 197-265s-37-78-81-70Z")}
+59.23%,100%{d:path("M72 680c-140 143-105 179-105 179s42 25 79 19c112-158 107-128 107-128s-37-78-81-70Z")}
+}
+@keyframes roller-coaster-deep-royal-blue-solid-shown {
+0%,60%,100%{opacity:0}
+16.92%{opacity:1}
+}
+@keyframes roller-coaster-wheel-translate {
+0%,41.54%{translate:233.8px 33.8px}
+49.23%{translate:230px 38.4px}
+50.77%,100%{translate:232.4px 32.6px}
+}
+@keyframes roller-coaster-wheel-rotate {
+0%,41.54%{rotate:0deg}
+43.08%{rotate:7deg}
+44.62%{rotate:17deg}
+46.15%{rotate:13deg}
+47.69%{rotate:11deg}
+50.77%{rotate:9deg}
+53.85%{rotate:8deg}
+56.92%{rotate:5deg}
+60%,100%{rotate:3deg}
+}
+@keyframes roller-coaster-wheel-translate-2 {
+0%,41.54%{translate:233.7px 33.5px}
+46.15%{translate:233.5px 32.6px}
+49.23%,100%{translate:235.2px 29.5px}
+}
+@keyframes roller-coaster-wheel-rotate-2 {
+0%,41.54%,46.15%{rotate:12deg}
+43.08%{rotate:17deg}
+49.23%{rotate:5deg}
+50.77%{rotate:8deg}
+52.31%{rotate:6deg}
+55.38%{rotate:3deg}
+60%,100%{rotate:0deg}
+}
+@keyframes roller-coaster-wheel-translate-3 {
+0%,41.54%{translate:234.2px 37.5px}
+42.31%{translate:235.3px 34.9px}
+43.08%,100%{translate:235.8px 33.8px}
+}
+@keyframes roller-coaster-wheel-rotate-3 {
+0%,41.54%{rotate:16.77deg;animation-timing-function:linear}
+43.08%{rotate:11.53deg}
+44.62%{rotate:9deg}
+47.69%,46.15%{rotate:10deg}
+52.31%{rotate:3deg}
+56.92%,100%{rotate:-1deg}
+}
+@keyframes roller-coaster-wheel-translate-4 {
+0%,41.54%{translate:179.3px 194.6px}
+43.08%{translate:178.7px 196.1px}
+47.69%,100%{translate:179.4px 190.5px}
+}
+@keyframes roller-coaster-wheel-rotate-4 {
+0%,41.54%{rotate:10.5deg;animation-timing-function:linear}
+43.08%{rotate:10deg}
+47.69%{rotate:3deg}
+53.85%,100%{rotate:0deg}
+}
+@keyframes roller-coaster-wheel-translate-5 {
+0%,41.54%{translate:244.9px 43px}
+43.08%,100%{translate:247.2px 41.6px}
+}
+@keyframes roller-coaster-wheel-rotate-5 {
+0%,41.54%{rotate:7deg}
+46.15%{rotate:3deg}
+50.77%,100%{rotate:-2deg}
+}
+@keyframes roller-coaster-wheel-rotate-6 {
+0%,41.54%{rotate:6deg}
+43.08%{rotate:7deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+46.15%,100%{rotate:3deg}
+}
+@keyframes roller-coaster-wagon-translate {
+0%,41.54%{translate:148.7px 749.6px}
+43.08%{translate:84.6px 836.9px}
+44.62%{translate:19.3px 929.1px}
+45.38%{translate:-12.8px 975.5px}
+46.92%{translate:-76.1px 1069.1px}
+49.23%{translate:-169.7px 1210.3px}
+52.31%{translate:-293.6px 1399.2px}
+56.15%{translate:-449.7px 1637.7px}
+61.54%{translate:-667.1px 1972.4px}
+62.31%{translate:-708px 2026.8px}
+63.08%,100%{translate:-747.1px 2082.4px}
+}
+@keyframes roller-coaster-wagon-rotate {
+0%,41.54%{rotate:-53.5deg}
+43.08%,100%{rotate:-57deg}
+}
+@keyframes roller-coaster-wagon-shown {
+0%{opacity:0}
+41.54%,100%{opacity:1}
+}
+@keyframes roller-coaster-wheel-translate-6 {
+40%,0%,38.46%{translate:234px 27.8px}
+41.54%{translate:233.7px 33.5px}
+46.15%{translate:233.5px 32.6px}
+49.23%,100%{translate:235.2px 29.5px}
+}
+@keyframes roller-coaster-wheel-rotate-7 {
+40%,0%,38.46%,60%,100%{rotate:0deg}
+41.54%,46.15%{rotate:12deg}
+43.08%{rotate:17deg}
+49.23%{rotate:5deg}
+50.77%{rotate:8deg}
+52.31%{rotate:6deg}
+55.38%{rotate:3deg}
+}
+@keyframes roller-coaster-wheel-translate-7 {
+0%,38.46%,43.08%,100%{translate:235.8px 33.8px}
+39.23%{translate:236.2px 39.1px}
+40%{translate:232.5px 41.1px}
+40.77%{translate:233.1px 40px}
+42.31%{translate:235.3px 34.9px}
+}
+@keyframes roller-coaster-wheel-rotate-8 {
+0%,38.46%,47.69%,46.15%{rotate:10deg}
+40%{rotate:22deg}
+43.08%{rotate:11.53deg}
+44.62%{rotate:9deg}
+52.31%{rotate:3deg}
+56.92%,100%{rotate:-1deg}
+}
+@keyframes roller-coaster-wheel-translate-8 {
+0%,38.46%{translate:172.2px 201.5px}
+40%{translate:179.8px 193px}
+43.08%{translate:178.7px 196.1px}
+47.69%,100%{translate:179.4px 190.5px}
+}
+@keyframes roller-coaster-wheel-rotate-9 {
+0%,38.46%{rotate:17deg}
+40%{rotate:11deg}
+43.08%{rotate:10deg}
+47.69%{rotate:3deg}
+53.85%,100%{rotate:0deg}
+}
+@keyframes roller-coaster-wagon-translate-2 {
+0%,38.46%{translate:143.1px 15.3px}
+41.54%,100%{translate:143.8px 15.6px}
+}
+@keyframes roller-coaster-wheel-translate-9 {
+0%,38.46%{translate:240.8px 46.3px}
+40%{translate:242.7px 44.4px}
+43.08%,100%{translate:247.2px 41.6px}
+}
+@keyframes roller-coaster-wheel-rotate-10 {
+0%,38.46%{rotate:13deg}
+41.54%{rotate:7deg}
+46.15%{rotate:3deg}
+50.77%,100%{rotate:-2deg}
+}
+@keyframes roller-coaster-wheel-rotate-11 {
+0%,38.46%{rotate:4deg}
+43.08%{rotate:7deg}
+46.15%,100%{rotate:3deg}
+}
+@keyframes roller-coaster-wagon-translate-3 {
+0%,38.46%{translate:283.3px 580.1px}
+39.23%{translate:248.5px 621.6px}
+40%{translate:214.6px 663.7px}
+40.77%{translate:181.3px 706.5px}
+41.54%{translate:148.7px 749.6px}
+43.08%{translate:84.6px 836.9px}
+44.62%{translate:19.3px 929.1px}
+45.38%{translate:-12.8px 975.5px}
+46.92%{translate:-76.1px 1069.1px}
+49.23%{translate:-169.7px 1210.3px}
+52.31%{translate:-293.6px 1399.2px}
+56.15%{translate:-449.7px 1637.7px}
+61.54%{translate:-667.1px 1972.4px}
+62.31%{translate:-708px 2026.8px}
+63.08%,100%{translate:-747.1px 2082.4px}
+}
+@keyframes roller-coaster-wagon-rotate-2 {
+0%,38.46%{rotate:-46.5deg}
+43.08%,100%{rotate:-57deg}
+}
+@keyframes roller-coaster-wagon-shown-3 {
+0%{opacity:0}
+38.46%,100%{opacity:1}
+}
+@keyframes roller-coaster-wagon-translate-4 {
+33.85%,0%,40%,100%{translate:139.4px 23.3px}
+36.92%{translate:133.3px 25px}
+}
+@keyframes roller-coaster-wagon-rotate-3 {
+33.85%,0%,40%,100%{rotate:0deg}
+36.92%{rotate:2deg}
+}
+@keyframes roller-coaster-wheel-translate-10 {
+13.85%,0%{translate:178px 195.2px}
+33.85%{translate:178.5px 193.5px}
+36.92%{translate:170.7px 199.8px}
+37.69%{translate:170.7px 201.7px}
+38.46%{translate:172.2px 201.5px}
+40%{translate:179.8px 193px}
+43.08%{translate:178.7px 196.1px}
+47.69%,100%{translate:179.4px 190.5px}
+}
+@keyframes roller-coaster-wheel-rotate-12 {
+13.85%,0%,53.85%,100%{rotate:0deg}
+35.38%{rotate:10.8deg}
+36.92%{rotate:18deg}
+38.46%{rotate:17deg}
+40%{rotate:11deg}
+43.08%{rotate:10deg}
+47.69%{rotate:3deg}
+}
+@keyframes roller-coaster-wagon-translate-5 {
+33.85%,0%,41.54%,100%{translate:143.8px 15.6px}
+36.92%{translate:142.9px 15.2px}
+}
+@keyframes roller-coaster-wheel-translate-11 {
+27.69%,0%{translate:249.3px 40.1px}
+30.77%{translate:245.6px 49.5px}
+33.85%{translate:246.9px 44.7px}
+34.62%{translate:248.1px 43.6px}
+35.38%{translate:249.4px 44px}
+36.92%{translate:247.2px 47.9px}
+37.69%{translate:244.2px 46.8px}
+38.46%{translate:240.8px 46.3px}
+40%{translate:242.7px 44.4px}
+43.08%,100%{translate:247.2px 41.6px}
+}
+@keyframes roller-coaster-wheel-rotate-13 {
+13.85%,0%{rotate:0deg}
+30.77%{rotate:17deg}
+33.85%{rotate:21.4deg}
+38.46%{rotate:13deg}
+41.54%{rotate:7deg}
+46.15%{rotate:3deg}
+50.77%,100%{rotate:-2deg}
+}
+@keyframes roller-coaster-wheel-translate-12 {
+15.38%,0%{translate:252.3px 33.4px}
+33.85%{translate:254.5px 26.6px}
+34.62%{translate:255.6px 25.3px}
+35.38%{translate:256.5px 25.1px}
+36.92%{translate:251.6px 33.4px}
+38.46%,100%{translate:255px 24.9px}
+}
+@keyframes roller-coaster-wheel-rotate-14 {
+10.77%,0%{rotate:0deg}
+20%{rotate:11deg}
+26.15%{rotate:17deg}
+33.85%{rotate:9deg}
+38.46%{rotate:4deg}
+43.08%{rotate:7deg}
+46.15%,100%{rotate:3deg}
+}
+@keyframes roller-coaster-wagon-translate-6 {
+0%{translate:1168.9px 208.4px}
+6.15%{translate:1068.9px 207.3px}
+9.23%{translate:1018.9px 207.6px}
+12.31%{translate:968.9px 208.4px}
+14.62%{translate:930.5px 209.7px}
+16.15%{translate:904.6px 211.5px}
+17.69%{translate:878.3px 214.4px}
+19.23%{translate:851.6px 218.6px}
+20.77%{translate:824.2px 224.5px}
+21.54%{translate:810.2px 228.1px}
+22.31%{translate:796px 232.4px}
+23.08%{translate:781.5px 237.2px}
+23.85%{translate:766.7px 242.7px}
+24.62%{translate:751.5px 249.1px}
+25.38%{translate:735.8px 256.1px}
+26.15%{translate:719.6px 263.3px}
+26.92%{translate:702.7px 270.9px}
+27.69%{translate:685.1px 278.8px}
+28.46%{translate:666.8px 287.3px}
+29.23%{translate:647.6px 296.4px}
+30%{translate:627.4px 306.3px}
+30.77%{translate:606.2px 317.3px}
+31.54%{translate:583.8px 329.7px}
+32.31%{translate:560.1px 344px}
+33.08%{translate:535.9px 360.7px}
+33.85%{translate:511.9px 379.4px}
+34.62%{translate:487.4px 399.3px}
+35.38%{translate:460.9px 416.4px}
+36.15%{translate:406.4px 455.4px}
+36.92%{translate:356.5px 500.4px}
+37.69%{translate:319.2px 539.5px}
+38.46%{translate:283.3px 580.1px}
+39.23%{translate:248.5px 621.6px}
+40%{translate:214.6px 663.7px}
+40.77%{translate:181.3px 706.5px}
+41.54%{translate:148.7px 749.6px}
+43.08%{translate:84.6px 836.9px}
+44.62%{translate:19.3px 929.1px}
+45.38%{translate:-12.8px 975.5px}
+46.92%{translate:-76.1px 1069.1px}
+49.23%{translate:-169.7px 1210.3px}
+52.31%{translate:-293.6px 1399.2px}
+56.15%{translate:-449.7px 1637.7px}
+61.54%{translate:-667.1px 1972.4px}
+62.31%{translate:-708px 2026.8px}
+63.08%,100%{translate:-747.1px 2082.4px}
+}
+@keyframes roller-coaster-wagon-rotate-4 {
+12.31%,0%{rotate:0deg}
+35.38%{rotate:-36deg}
+36.92%{rotate:-43deg}
+43.08%,100%{rotate:-57deg}
+}
+@keyframes roller-coaster-wagon-translate-7 {
+33.85%,0%,41.54%,100%{translate:146.1px 11.4px}
+34.62%{translate:146.1px 12.2px}
+36.15%{translate:146.1px 15.6px}
+36.92%{translate:146.1px 16.4px}
+37.69%{translate:146.1px 16px}
+40.77%{translate:146.1px 11.8px}
+}
+@keyframes roller-coaster-wagon-rotate-5 {
+33.85%,0%,41.54%,100%{rotate:0deg}
+36.92%{rotate:4deg}
+}
+@keyframes roller-coaster-wheel-translate-13 {
+0%,41.54%{translate:411.9px 32.6px}
+45.38%{translate:398px 78.2px}
+46.15%{translate:400.5px 76.2px}
+46.92%{translate:403.4px 71.8px}
+47.69%{translate:403.3px 72.3px}
+49.23%{translate:401.8px 74.8px}
+50.77%{translate:410px 56.3px}
+52.31%{translate:411.1px 53.1px}
+53.08%{translate:411px 51.4px}
+56.15%{translate:410.5px 45.6px}
+59.23%,100%{translate:409.9px 41.1px}
+}
+@keyframes roller-coaster-wheel-shown {
+0%,63.85%,100%{opacity:0}
+41.54%{opacity:1}
+}
+@keyframes roller-coaster-wheel-translate-14 {
+36.92%,0%{translate:190.4px 23.5px}
+37.69%{translate:213.2px 28.2px}
+38.46%,43.08%,100%{translate:235.8px 33.8px}
+39.23%{translate:236.2px 39.1px}
+40%{translate:232.5px 41.1px}
+40.77%{translate:233.1px 40px}
+42.31%{translate:235.3px 34.9px}
+}
+@keyframes roller-coaster-wheel-rotate-15 {
+36.92%,0%{rotate:0deg}
+38.46%,47.69%,46.15%{rotate:10deg}
+40%{rotate:22deg}
+43.08%{rotate:11.53deg}
+44.62%{rotate:9deg}
+52.31%{rotate:3deg}
+56.92%,100%{rotate:-1deg}
+}
+</style>
+<defs><mask id="roller-coaster-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><path class="roller-coaster-mask" d="M1270 65c-350-25-393 104-393 104s2 45 39 39c408-30 409-49 409-49s-11-102-55-94Z"/></mask><mask id="roller-coaster-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 512 512)"><path class="roller-coaster-wagon-4" d="M482-548l-980-1 0 1035 980 0 0-1034Z"/></g></mask></defs>
+<g mask="url(#roller-coaster-window-2)"><g transform="matrix(1 0 0 1 14.7 230.1)"><path class="roller-coaster-roller-coaster" d="M815 229l-3 536 85 0 3-548-85 12Z"/><path class="roller-coaster-roller-coaster" d="M532 357l-4 409 84-1 4-417-84 9Z"/><path class="roller-coaster-roller-coaster" d="M255 632l-2 134 75 0 3-141-76 7Z"/><path class="roller-coaster-roller-coaster-2" d="M294 506l-54 113c0 0 3 23 11 24s77-1 85-1 20-141 21-149l5-31-68 44Z"/><path class="roller-coaster-roller-coaster-2" d="M508 311c0 0 9 55 17 59s89 1 97 0 32-162 32-162l-146 103Z"/><path class="roller-coaster-roller-coaster-2" d="M783 140c0 0 21 102 29 104 5 1 82 1 89 0s37-132 37-132l-155 28Z"/><path class="roller-coaster-roller-coaster-3" d="M976 122c0 0-208 3-399 146s-305 324-345 385-70 112-70 112l-140 2 50-97 186-249 182-188 162-115 135-61 128-28 113-6-2 99Z"/><path class="roller-coaster-roller-coaster-4" d="M69 766l-26 0c2-3 194-297 321-419 130-124 234-207 381-263 124-48 228-41 233-41l-1 20c-1 0-105-6-225 40-144 55-246 136-374 259-125 120-308 401-309 404Z"/><path class="roller-coaster-roller-coaster-4" d="M27 767l-27 0c2-3 210-328 343-455 132-126 228-201 387-262 130-50 243-39 248-39l-1 20c-1 0-114-10-239 38-157 59-251 133-381 258-131 125-328 436-330 440Z"/><path class="roller-coaster-roller-coaster-4" d="M566 277l-73-87 34-26 62 96-23 17Z"/><path class="roller-coaster-roller-coaster-4" d="M866 138l-25-111 42-5 10 110-27 6Z"/><path class="roller-coaster-roller-coaster-4" d="M330 515l-87-74 26-28 77 81-16 21Z"/><path class="roller-coaster-roller-coaster-4" d="M144 765l-93-60 20-31 100 76-9 15-18 0Z"/><path class="roller-coaster-roller-coaster-4" d="M660 93l17 34 28-16-16-33-29 15Z"/><path class="roller-coaster-roller-coaster-4" d="M166 544l30 23-21 24-27-20 18-27Z"/></g><g class="roller-coaster-deep-royal-blue-solid-shown-2"><g mask="url(#roller-coaster-window)"><path class="roller-coaster-deep-royal-blue-solid" d="M0 0H1024V1024H0Z"/></g></g><g class="roller-coaster-wagon-shown-2"><g class="roller-coaster-wagon-6"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-6"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-5"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-5"><g transform="translate(-88.2 -179.9)"><g class="roller-coaster-wheel-4"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-3"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-2"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel"><g transform="translate(-33.8 -33.8)"><g transform="matrix(1 0 0 1 59.9 -170.6)"><path class="roller-coaster-wagon" d="M95 114l59-6 1-73c0-12-1-24-11-25s-33 14-33 14l-23 54 7 36Z"/><path class="roller-coaster-wagon-2" d="M149 12c0 0-14-1-25 12s-13 26-18 44-4 48-4 48l-37-6c0 0 4-36 8-54s13-40 27-49c8-6 19-7 30-5s19 10 19 10Z"/><path class="roller-coaster-wagon-3" d="M2 104l-2 90 156 2 3-91-157-1Z"/><path class="roller-coaster-wagon-4" d="M1 152l156 2-1 21-156-1 1-22Z"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g><g class="roller-coaster-wagon-shown-4"><g class="roller-coaster-wagon-8"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-11"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-10"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-7"><g transform="translate(-88.2 -179.9)"><g class="roller-coaster-wheel-9"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-8"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-7"><g transform="translate(-33.8 -33.8)"><g transform="matrix(1 0 0 1 59.9 -170.6)"><path class="roller-coaster-wagon" d="M95 114l59-6 1-73c0-12-1-24-11-25s-33 14-33 14l-23 54 7 36Z"/><path class="roller-coaster-wagon-2" d="M149 12c0 0-14-1-25 12s-13 26-18 44-4 48-4 48l-37-6c0 0 4-36 8-54s13-40 27-49c8-6 19-7 30-5s19 10 19 10Z"/><path class="roller-coaster-wagon-3" d="M2 104l-2 90 156 2 3-91-157-1Z"/><path class="roller-coaster-wagon-4" d="M1 152l156 2-1 21-156-1 1-22Z"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g><g class="roller-coaster-wagon-shown-4"><g class="roller-coaster-wagon-8"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-11"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-10"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-7"><g transform="translate(-88.2 -179.9)"><g class="roller-coaster-wheel-9"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-8"><g transform="translate(-33.8 -33.8)"><g transform="matrix(1 0 0 1 59.9 -170.6)"><path class="roller-coaster-wagon" d="M95 114l59-6 1-73c0-12-1-24-11-25s-33 14-33 14l-23 54 7 36Z"/><path class="roller-coaster-wagon-2" d="M149 12c0 0-14-1-25 12s-13 26-18 44-4 48-4 48l-37-6c0 0 4-36 8-54s13-40 27-49c8-6 19-7 30-5s19 10 19 10Z"/><path class="roller-coaster-wagon-3" d="M2 104l-2 90 156 2 3-91-157-1Z"/><path class="roller-coaster-wagon-4" d="M1 152l156 2-1 21-156-1 1-22Z"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g><g class="roller-coaster-wagon-11"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-14"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-13"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-10"><g transform="translate(-88.2 -179.9)"><g class="roller-coaster-wheel-12"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wagon-9"><g transform="translate(-79.5 -194)"><path class="roller-coaster-wagon" d="M95 114l59-6 1-73c0-12-1-24-11-25s-33 14-33 14l-23 54 7 36Z"/><path class="roller-coaster-wagon-2" d="M149 12c0 0-14-1-25 12s-13 26-18 44-4 48-4 48l-37-6c0 0 4-36 8-54s13-40 27-49c8-6 19-7 30-5s19 10 19 10Z"/><path class="roller-coaster-wagon-3" d="M2 104l-2 90 156 2 3-91-157-1Z"/><path class="roller-coaster-wagon-4" d="M1 152l156 2-1 21-156-1 1-22Z"/></g></g></g></g></g></g></g></g></g></g></g></g></g><g class="roller-coaster-wagon-11"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-14"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-13"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-10"><g transform="translate(-88.2 -179.9)"><path class="roller-coaster-wagon" d="M162 111l8-66c2-21-4-32-10-35s-26 4-26 4l-20 27-26 65 74 5Z"/><path class="roller-coaster-wagon-2" d="M105 105c0 0 24-67 30-76 5-8 12-13 17-15 7-2 14 1 14 1s-6-13-28-14c-20-1-33 18-40 33-8 18-29 76-29 76l36-5Z"/><path class="roller-coaster-wagon-3" d="M1 99l168 5-15 80-154-3 1-82Z"/><path class="roller-coaster-wagon-4" d="M1 139l161 4-5 22-157-3 1-23Z"/></g></g></g></g></g></g></g></g></g><g class="roller-coaster-wagon-11"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-14"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-13"><g transform="translate(-34 -34)"><path class="roller-coaster-wheel-15" d="M50 9c14 9 18 28 9 41s-28 18-41 9-18-28-9-41 28-18 41-9Z"/></g></g></g></g></g></g></g><g class="roller-coaster-wagon-11"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-14"><g transform="translate(-33 -33)"><g class="roller-coaster-wagon-12"><g transform="translate(-87.6 -184.8)"><path class="roller-coaster-wagon" d="M166 110c0 0 13-61 14-69s3-21-2-25-35 7-35 7l-40 44-7 48 70-5Z"/><path class="roller-coaster-wagon-2" d="M110 110c0 0 11-32 23-55 13-26 22-30 27-33 9-4 19-5 19-5s-7-12-23-14c-21-3-39 11-52 36-13 25-29 69-29 69l35 2Z"/><path class="roller-coaster-wagon-3" d="M14 101l160 6-15 86-159-3 14-89Z"/><path class="roller-coaster-wagon-4" d="M7 144l159 6-3 20-159-4 3-22Z"/></g></g></g></g></g></g></g><g class="roller-coaster-wagon-11"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-14"><g transform="translate(-33 -33)"><path class="roller-coaster-wheel-15" d="M53 12c12 11 13 29 1 41s-30 13-41 1-13-30-1-41 29-13 41-1Z"/></g></g></g></g></g><g class="roller-coaster-wagon-11"><g transform="translate(-143.3 -195.5)"><path class="roller-coaster-deep-royal-blue-solid" d="M95 72c-5 1-90 67-93 79s12 34 17 39 212 3 212 3 17-77 29-119c-95-1-163-2-165-2Z"/><path class="roller-coaster-wagon" d="M262 110c1-2 28-76 27-84s-26-14-26-14l-53 43-9 61 61-6Z"/><path class="roller-coaster-wagon-2" d="M289 26c0 0-16-10-30 7s-46 74-46 74l-38-1c0 0 37-73 53-89s28-17 38-15c20 4 23 24 23 24Z"/><path class="roller-coaster-wagon-3" d="M123 97c-3 0-72 56-84 64s-25 22-19 29 25 7 40 6 172 3 172 3l36-92-145-10Z"/><path class="roller-coaster-wagon-4" d="M253 146l-190-3-29 22 209 6 10-25Z"/></g></g><g class="roller-coaster-wagon-11"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><path class="roller-coaster-wheel-15" d="M53 12c12 11 13 29 1 41s-30 13-41 1-13-30-1-41 29-13 41-1Z"/></g></g></g><g class="roller-coaster-wagon-shown-2"><g class="roller-coaster-wagon-6"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-6"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-5"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-5"><g transform="translate(-88.2 -179.9)"><g class="roller-coaster-wheel-4"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-3"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-2"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel"><g transform="translate(-33.8 -33.8)"><path class="roller-coaster-wheel-15" d="M45 6c15 6 22 24 16 39s-23 22-38 16-23-23-17-38 24-23 39-17Z"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g><g class="roller-coaster-wheel-shown-2"><g class="roller-coaster-wagon-6"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-6"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-5"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-5"><g transform="translate(-88.2 -179.9)"><g class="roller-coaster-wheel-4"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-3"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-2"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-16"><g transform="translate(-33.8 -33.8)"><path class="roller-coaster-wheel-15" d="M45 6c15 6 22 24 16 39s-23 22-38 16-23-23-17-38 24-23 39-17Z"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g><g class="roller-coaster-wagon-shown-4"><g class="roller-coaster-wagon-8"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-11"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-10"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-7"><g transform="translate(-88.2 -179.9)"><g class="roller-coaster-wheel-9"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-8"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-7"><g transform="translate(-33.8 -33.8)"><path class="roller-coaster-wheel-15" d="M45 6c15 6 22 24 16 39s-23 22-38 16-23-23-17-38 24-23 39-17Z"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g><g class="roller-coaster-wagon-11"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-14"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-13"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-10"><g transform="translate(-88.2 -179.9)"><g class="roller-coaster-wheel-12"><g transform="translate(-33.8 -33.8)"><g class="roller-coaster-wheel-17"><g transform="translate(-33.8 -33.8)"><path class="roller-coaster-wheel-15" d="M45 6c15 6 22 24 16 39s-23 22-38 16-23-23-17-38 24-23 39-17Z"/></g></g></g></g></g></g></g></g></g></g></g></g></g><g class="roller-coaster-wagon-11"><g transform="translate(-143.3 -195.5)"><g transform="matrix(1 0 0 1 13.5 178.9)"><g class="roller-coaster-wheel-14"><g transform="translate(-33 -33)"><g class="roller-coaster-wheel-13"><g transform="translate(-34 -34)"><g class="roller-coaster-wagon-10"><g transform="translate(-88.2 -179.9)"><g class="roller-coaster-wheel-12"><g transform="translate(-33.8 -33.8)"><path class="roller-coaster-wheel-15" d="M45 6c15 6 22 24 16 39s-23 22-38 16-23-23-17-38 24-23 39-17Z"/></g></g></g></g></g></g></g></g></g></g></g></g>
+</svg>

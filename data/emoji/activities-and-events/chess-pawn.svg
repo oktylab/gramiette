@@ -1,0 +1,1321 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji chess-pawn">
+<style>
+.chess-pawn { --loop: 3.333s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.chess-pawn-base { fill: var(--emoji-grey-52); animation: chess-pawn-base-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.chess-pawn-base-2 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-2 var(--time) cubic-bezier(.33,0,.83,.83) }
+.chess-pawn-base-3 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-3 var(--time) linear }
+.chess-pawn-base-4 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-4 var(--time) linear }
+.chess-pawn-base-5 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-5 var(--time) linear }
+.chess-pawn-all { animation: chess-pawn-all-translate var(--time) linear, chess-pawn-all-rotate var(--time) cubic-bezier(.33,0,.64,1) }
+.chess-pawn-body { fill: var(--emoji-grey-52); animation: chess-pawn-body-shape var(--time) linear }
+.chess-pawn-body-2 { fill: var(--emoji-grey-15); animation: chess-pawn-body-shape-2 var(--time) linear }
+.chess-pawn-neck { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape var(--time) linear }
+.chess-pawn-neck-2 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-2 var(--time) linear }
+.chess-pawn-neck-3 { fill: var(--emoji-grey-29); animation: chess-pawn-neck-shape-3 var(--time) linear }
+.chess-pawn-neck-4 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-4 var(--time) linear }
+.chess-pawn-neck-5 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-5 var(--time) linear }
+.chess-pawn-neck-6 { fill: var(--emoji-grey-10); animation: chess-pawn-neck-shape-6 var(--time) cubic-bezier(.33,0,.83,.83) }
+.chess-pawn-head { fill: var(--emoji-grey-52); animation: chess-pawn-head-shape var(--time) linear }
+.chess-pawn-head-2 { fill: var(--emoji-grey-15); animation: chess-pawn-head-shape-2 var(--time) linear }
+.chess-pawn-head-3 { fill: var(--emoji-grey); animation: chess-pawn-head-shape-3 var(--time) linear }
+.chess-pawn-patch { fill: var(--emoji-grey-15); animation: chess-pawn-patch-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.chess-pawn-patch-2 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-patch-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.chess-pawn-all-2 { animation: chess-pawn-all-translate-2 var(--time) linear, chess-pawn-all-rotate-2 var(--time) linear }
+.chess-pawn-patch-shown-2 { animation: chess-pawn-patch-shown var(--time) steps(1, end) }
+.chess-pawn-chesspawn { translate: 532px 924px; animation: chess-pawn-chesspawn-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.chess-pawn-chesspawn-shown-2 { animation: chess-pawn-chesspawn-shown var(--time) steps(1, end) }
+.chess-pawn-base-6 { fill: var(--emoji-grey-52); animation: chess-pawn-base-shape-6 var(--time) linear }
+.chess-pawn-base-7 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-7 var(--time) linear }
+.chess-pawn-base-8 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-8 var(--time) linear }
+.chess-pawn-base-9 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-9 var(--time) linear }
+.chess-pawn-base-10 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-10 var(--time) linear }
+.chess-pawn-all-3 { animation: chess-pawn-all-translate-3 var(--time) linear, chess-pawn-all-rotate-3 var(--time) linear }
+.chess-pawn-base-shown-2 { animation: chess-pawn-base-shown var(--time) steps(1, end) }
+.chess-pawn-body-3 { fill: var(--emoji-grey-52); animation: chess-pawn-body-shape-3 var(--time) linear }
+.chess-pawn-body-4 { fill: var(--emoji-grey-15); animation: chess-pawn-body-shape-4 var(--time) linear }
+.chess-pawn-neck-7 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-7 var(--time) linear }
+.chess-pawn-neck-8 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-8 var(--time) linear }
+.chess-pawn-neck-9 { fill: var(--emoji-grey-29); animation: chess-pawn-neck-shape-9 var(--time) linear }
+.chess-pawn-neck-10 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-10 var(--time) linear }
+.chess-pawn-neck-11 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-11 var(--time) linear }
+.chess-pawn-neck-12 { fill: var(--emoji-grey-10); animation: chess-pawn-neck-shape-12 var(--time) linear }
+.chess-pawn-head-4 { fill: var(--emoji-grey-52); animation: chess-pawn-head-shape-4 var(--time) linear }
+.chess-pawn-head-5 { fill: var(--emoji-grey-15); animation: chess-pawn-head-shape-5 var(--time) linear }
+.chess-pawn-head-6 { fill: var(--emoji-grey); animation: chess-pawn-head-shape-6 var(--time) linear }
+.chess-pawn-patch-3 { fill: var(--emoji-grey-15); animation: chess-pawn-patch-shape-2 var(--time) linear }
+.chess-pawn-patch-4 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-patch-shape-2 var(--time) linear }
+.chess-pawn-head-7 { fill: var(--emoji-grey-52) }
+.chess-pawn-head-8 { fill: var(--emoji-grey-15) }
+.chess-pawn-head-9 { fill: var(--emoji-grey) }
+.chess-pawn-head-10 { animation: chess-pawn-head-translate var(--time) linear, chess-pawn-head-rotate var(--time) linear, chess-pawn-head-scale var(--time) linear }
+.chess-pawn-all-4 { animation: chess-pawn-all-translate-4 var(--time) linear, chess-pawn-all-rotate-4 var(--time) linear }
+.chess-pawn-null { translate: 512px 512px }
+.chess-pawn-head-shown-2 { animation: chess-pawn-head-shown var(--time) steps(1, end) }
+.chess-pawn-neck-13 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-13 var(--time) linear }
+.chess-pawn-neck-14 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-14 var(--time) linear }
+.chess-pawn-body-5 { fill: var(--emoji-grey-15); animation: chess-pawn-body-shape-5 var(--time) linear }
+.chess-pawn-body-6 { fill: var(--emoji-grey-52); animation: chess-pawn-body-shape-6 var(--time) linear }
+.chess-pawn-mask { fill: #ffffff; animation: chess-pawn-body-shape-5 var(--time) linear }
+.chess-pawn-neck-15 { fill: var(--emoji-grey-29); animation: chess-pawn-neck-shape-15 var(--time) linear }
+.chess-pawn-neck-16 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-16 var(--time) linear }
+.chess-pawn-neck-17 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-17 var(--time) linear }
+.chess-pawn-base-11 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-11 var(--time) linear }
+.chess-pawn-shadow { fill: var(--emoji-grey-52); animation: chess-pawn-shadow-shape var(--time) linear }
+.chess-pawn-shadow-2 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-shadow-shape var(--time) linear }
+.chess-pawn-mask-2 { fill: #ffffff; animation: chess-pawn-base-shape-11 var(--time) linear }
+.chess-pawn-shine { fill: var(--emoji-grey-29); animation: chess-pawn-shine-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.chess-pawn-shine-2 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-shine-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.chess-pawn-base-12 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-12 var(--time) linear }
+.chess-pawn-base-13 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-13 var(--time) linear }
+.chess-pawn-base-14 { fill: var(--emoji-grey-52); animation: chess-pawn-base-shape-14 var(--time) linear }
+.chess-pawn-chesspawn-2 { translate: 532px 924px; animation: chess-pawn-chesspawn-scale-2 var(--time) linear }
+.chess-pawn-chesspawn-shown-4 { animation: chess-pawn-chesspawn-shown-3 var(--time) steps(1, end) }
+.chess-pawn-head-11 { animation: chess-pawn-head-translate-2 var(--time) linear, chess-pawn-head-rotate-2 var(--time) linear, chess-pawn-head-scale-2 var(--time) linear }
+.chess-pawn-all-5 { animation: chess-pawn-all-translate-5 var(--time) linear, chess-pawn-all-rotate-5 var(--time) linear }
+.chess-pawn-neck-18 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-18 var(--time) linear }
+.chess-pawn-neck-19 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-19 var(--time) linear }
+.chess-pawn-body-7 { fill: var(--emoji-grey-15); animation: chess-pawn-body-shape-7 var(--time) linear }
+.chess-pawn-body-8 { fill: var(--emoji-grey-52); animation: chess-pawn-body-shape-8 var(--time) linear }
+.chess-pawn-mask-3 { fill: #ffffff; animation: chess-pawn-body-shape-7 var(--time) linear }
+.chess-pawn-neck-20 { fill: var(--emoji-grey-29); animation: chess-pawn-neck-shape-20 var(--time) linear }
+.chess-pawn-neck-21 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-21 var(--time) linear }
+.chess-pawn-neck-22 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-22 var(--time) linear }
+.chess-pawn-base-15 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-15 var(--time) linear }
+.chess-pawn-shadow-3 { fill: var(--emoji-grey-52); animation: chess-pawn-shadow-shape-2 var(--time) linear }
+.chess-pawn-shadow-4 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-shadow-shape-2 var(--time) linear }
+.chess-pawn-mask-4 { fill: #ffffff; animation: chess-pawn-base-shape-15 var(--time) linear }
+.chess-pawn-shine-3 { fill: var(--emoji-grey-29); animation: chess-pawn-shine-shape-2 var(--time) linear }
+.chess-pawn-shine-4 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-shine-shape-2 var(--time) linear }
+.chess-pawn-base-16 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-16 var(--time) linear }
+.chess-pawn-base-17 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-17 var(--time) linear }
+.chess-pawn-base-18 { fill: var(--emoji-grey-52); animation: chess-pawn-base-shape-18 var(--time) linear }
+.chess-pawn-chesspawn-3 { translate: 532px 924px }
+.chess-pawn-chesspawn-shown-6 { animation: chess-pawn-chesspawn-shown-5 var(--time) steps(1, end) }
+.chess-pawn-head-12 { translate: -678.4px 135.3px; rotate: -43.49deg; scale: 0.9 0.9 }
+.chess-pawn-all-6 { animation: chess-pawn-all-translate-6 var(--time) linear, chess-pawn-all-rotate-6 var(--time) linear }
+.chess-pawn-head-shown-4 { animation: chess-pawn-head-shown-3 var(--time) steps(1, end) }
+.chess-pawn-head-13 { animation: chess-pawn-head-translate-3 var(--time) linear, chess-pawn-head-rotate-3 var(--time) linear, chess-pawn-head-scale-3 var(--time) linear }
+.chess-pawn-all-7 { animation: chess-pawn-all-translate-7 var(--time) linear, chess-pawn-all-rotate-7 var(--time) linear }
+.chess-pawn-head-shown-6 { animation: chess-pawn-head-shown-5 var(--time) steps(1, end) }
+.chess-pawn-head-14 { fill: var(--emoji-grey-52); animation: chess-pawn-head-shape-7 var(--time) linear }
+.chess-pawn-head-15 { animation: chess-pawn-head-translate-4 var(--time) linear, chess-pawn-head-rotate-3 var(--time) linear, chess-pawn-head-scale-3 var(--time) linear }
+.chess-pawn-mask-5 { fill: #ffffff }
+.chess-pawn-neck-23 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-23 var(--time) linear }
+.chess-pawn-neck-24 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-24 var(--time) linear }
+.chess-pawn-all-8 { animation: chess-pawn-all-translate-8 var(--time) linear, chess-pawn-all-rotate-8 var(--time) linear }
+.chess-pawn-body-9 { fill: var(--emoji-grey-15); animation: chess-pawn-body-shape-9 var(--time) linear }
+.chess-pawn-body-10 { fill: var(--emoji-grey-52); animation: chess-pawn-body-shape-10 var(--time) linear }
+.chess-pawn-mask-6 { fill: #ffffff; animation: chess-pawn-body-shape-9 var(--time) linear }
+.chess-pawn-neck-25 { fill: var(--emoji-grey-29); animation: chess-pawn-neck-shape-25 var(--time) linear }
+.chess-pawn-neck-26 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-26 var(--time) linear }
+.chess-pawn-neck-27 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-27 var(--time) linear }
+.chess-pawn-base-19 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-19 var(--time) linear }
+.chess-pawn-shadow-5 { fill: var(--emoji-grey-52); animation: chess-pawn-shadow-shape-3 var(--time) linear }
+.chess-pawn-shadow-6 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-shadow-shape-3 var(--time) linear }
+.chess-pawn-mask-7 { fill: #ffffff; animation: chess-pawn-base-shape-19 var(--time) linear }
+.chess-pawn-shine-5 { fill: var(--emoji-grey-29); animation: chess-pawn-shine-shape-3 var(--time) linear }
+.chess-pawn-shine-6 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-shine-shape-3 var(--time) linear }
+.chess-pawn-base-20 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-20 var(--time) linear }
+.chess-pawn-base-21 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-21 var(--time) linear }
+.chess-pawn-base-22 { fill: var(--emoji-grey-52); animation: chess-pawn-base-shape-22 var(--time) linear }
+.chess-pawn-chesspawn-shown-8 { animation: chess-pawn-chesspawn-shown-7 var(--time) steps(1, end) }
+.chess-pawn-head-16 { animation: chess-pawn-head-translate-5 var(--time) linear, chess-pawn-head-rotate-4 var(--time) linear, chess-pawn-head-scale-4 var(--time) linear }
+.chess-pawn-all-9 { animation: chess-pawn-all-translate-9 var(--time) linear, chess-pawn-all-rotate-9 var(--time) linear }
+.chess-pawn-null-2 { animation: chess-pawn-null-translate var(--time) linear }
+.chess-pawn-head-shown-8 { animation: chess-pawn-head-shown-7 var(--time) steps(1, end) }
+.chess-pawn-head-17 { animation: chess-pawn-head-translate-6 var(--time) linear, chess-pawn-head-rotate-4 var(--time) linear, chess-pawn-head-scale-4 var(--time) linear }
+.chess-pawn-neck-28 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-28 var(--time) linear }
+.chess-pawn-neck-29 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-29 var(--time) linear }
+.chess-pawn-body-11 { fill: var(--emoji-grey-15); animation: chess-pawn-body-shape-11 var(--time) linear }
+.chess-pawn-mask-8 { fill: #ffffff; animation: chess-pawn-body-shape-11 var(--time) linear }
+.chess-pawn-neck-30 { fill: var(--emoji-grey-29); animation: chess-pawn-neck-shape-30 var(--time) linear }
+.chess-pawn-neck-31 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-31 var(--time) linear }
+.chess-pawn-neck-32 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-32 var(--time) linear }
+.chess-pawn-base-23 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-23 var(--time) linear }
+.chess-pawn-shadow-7 { fill: var(--emoji-grey-52); animation: chess-pawn-shadow-shape-4 var(--time) linear }
+.chess-pawn-shadow-8 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-shadow-shape-4 var(--time) linear }
+.chess-pawn-all-10 { animation: chess-pawn-all-translate-10 var(--time) linear, chess-pawn-all-rotate-10 var(--time) linear }
+.chess-pawn-shadow-shown-2 { animation: chess-pawn-shadow-shown var(--time) steps(1, end) }
+.chess-pawn-base-24 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-24 var(--time) linear }
+.chess-pawn-base-25 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-25 var(--time) linear }
+.chess-pawn-base-26 { fill: var(--emoji-grey-52); animation: chess-pawn-base-shape-26 var(--time) linear }
+.chess-pawn-base-27 { fill: var(--emoji-grey-52); animation: chess-pawn-base-shape-27 var(--time) linear }
+.chess-pawn-base-28 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-28 var(--time) linear }
+.chess-pawn-base-29 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-29 var(--time) linear }
+.chess-pawn-base-30 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-30 var(--time) linear }
+.chess-pawn-base-31 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-31 var(--time) linear }
+.chess-pawn-all-11 { translate: 512px 904px; animation: chess-pawn-all-rotate-11 var(--time) linear }
+.chess-pawn-base-shown-4 { animation: chess-pawn-base-shown-3 var(--time) steps(1, end) }
+.chess-pawn-body-12 { fill: var(--emoji-grey-52); animation: chess-pawn-body-shape-12 var(--time) linear }
+.chess-pawn-body-13 { fill: var(--emoji-grey-15); animation: chess-pawn-body-shape-13 var(--time) linear }
+.chess-pawn-neck-33 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-33 var(--time) linear }
+.chess-pawn-neck-34 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-34 var(--time) linear }
+.chess-pawn-neck-35 { fill: var(--emoji-grey-29); animation: chess-pawn-neck-shape-35 var(--time) linear }
+.chess-pawn-neck-36 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-36 var(--time) linear }
+.chess-pawn-neck-37 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-37 var(--time) linear }
+.chess-pawn-neck-38 { fill: var(--emoji-grey-10); animation: chess-pawn-neck-shape-38 var(--time) linear }
+.chess-pawn-head-18 { fill: var(--emoji-grey-52); animation: chess-pawn-head-shape-8 var(--time) linear }
+.chess-pawn-head-19 { fill: var(--emoji-grey-15); animation: chess-pawn-head-shape-9 var(--time) linear }
+.chess-pawn-head-20 { fill: var(--emoji-grey); animation: chess-pawn-head-shape-10 var(--time) linear }
+.chess-pawn-head-21 { animation: chess-pawn-head-translate-7 var(--time) linear, chess-pawn-head-rotate-5 var(--time) linear, chess-pawn-head-scale-5 var(--time) linear }
+.chess-pawn-all-12 { rotate: 103.8deg; animation: chess-pawn-all-translate-11 var(--time) linear }
+.chess-pawn-head-shown-10 { animation: chess-pawn-head-shown-9 var(--time) steps(1, end) }
+.chess-pawn-neck-39 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-39 var(--time) linear }
+.chess-pawn-neck-40 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-40 var(--time) linear }
+.chess-pawn-body-14 { fill: var(--emoji-grey-15); animation: chess-pawn-body-shape-14 var(--time) linear }
+.chess-pawn-body-15 { fill: var(--emoji-grey-52); animation: chess-pawn-body-shape-15 var(--time) linear }
+.chess-pawn-mask-9 { fill: #ffffff; animation: chess-pawn-body-shape-14 var(--time) linear }
+.chess-pawn-neck-41 { fill: var(--emoji-grey-29); animation: chess-pawn-neck-shape-41 var(--time) linear }
+.chess-pawn-neck-42 { fill: var(--emoji-grey-15); animation: chess-pawn-neck-shape-42 var(--time) linear }
+.chess-pawn-neck-43 { fill: var(--emoji-grey-52); animation: chess-pawn-neck-shape-43 var(--time) linear }
+.chess-pawn-base-32 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-32 var(--time) linear }
+.chess-pawn-shadow-9 { fill: var(--emoji-grey-52); animation: chess-pawn-shadow-shape-5 var(--time) linear }
+.chess-pawn-shadow-10 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-shadow-shape-5 var(--time) linear }
+.chess-pawn-shine-7 { fill: var(--emoji-grey-29); animation: chess-pawn-shine-shape-4 var(--time) linear }
+.chess-pawn-shine-8 { fill: none; stroke: var(--emoji-grey-19); stroke-width: 0; animation: chess-pawn-shine-shape-4 var(--time) linear }
+.chess-pawn-base-33 { fill: var(--emoji-grey-15); animation: chess-pawn-base-shape-33 var(--time) linear }
+.chess-pawn-base-34 { fill: var(--emoji-grey-29); animation: chess-pawn-base-shape-34 var(--time) linear }
+.chess-pawn-base-35 { fill: var(--emoji-grey-52); animation: chess-pawn-base-shape-35 var(--time) linear }
+.chess-pawn-chesspawn-shown-10 { animation: chess-pawn-chesspawn-shown-9 var(--time) steps(1, end) }
+@keyframes chess-pawn-base-shape {
+4%,0%{d:path("M193 57l-151 31c0 0-8 17-8 37 1 20 9 32 10 31l-22 30-14 6c0 0-8 12-7 27 1 19 13 38 60 60 49 23 101 43 222 43 122 0 214-24 252-51 38-27 41-50 41-60 1-9-1-16-4-21l-1-2-30-32c0 0 7-18 6-37-1-24-13-41-13-41l-113-17-228-4Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M193 57l-159 38c0 0-6 10-6 31 1 19 9 34 10 34l-16 21-17 10c0 0-8 10-7 25 1 19 18 44 64 68 42 21 97 48 219 48 121 0 216-28 254-54 38-27 45-52 46-62 0-9-3-21-6-27l-1-1-28-29c0 0 8-20 7-39-2-19-11-36-11-36l-121-23-228-4Z")}
+18%{d:path("M195 72l-156 11c0 0-7 13-7 33 1 20 9 33 10 33l-19 25-15 8c0 0-8 11-7 26 1 19-2 53 63 87 59 32 99 46 220 46 121 0 208-30 246-57 60-42 48-72 49-82 0-9-1-16-4-22l-1-1-29-31c0 0 7-19 6-38-1-21-12-39-12-39l-116 4-228-3Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M194 55l-152 31c0 0-8 16-7 37 0 20 8 32 9 31l-22 29-14 6c0 0-7 13-6 28 1 18 13 38 60 60 48 22 100 42 222 42 121 0 213-24 251-50 38-27 41-50 42-60 0-9-2-16-5-22l-1-1-30-33c0 0 8-17 7-36-1-24-14-42-14-42l-112-17-228-3Z")}
+26%,100%{d:path("M212 45l-151 35c0 0-8 18-8 41 0 22 9 35 10 35l-22 32-14 7c0 0-8 14-7 31 1 20 3 39 58 47 53 8 105 16 236 14 116-2 192-11 243-23 45-11 38-36 38-47 1-10-2-18-4-24l-1-2-30-36c0 0 8-20 6-41-2-22-9-34-9-34l-117-31-228-4Z")}
+}
+@keyframes chess-pawn-base-shape-2 {
+4%,0%{d:path("M109 6c0 0 81 27 177 28 128 2 178-34 178-34s30 28 42 41c12 13 28 37 28 37s-54 88-249 86c-196-2-243-76-243-76s10-27 31-49c13-14 36-33 36-33Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+12%{d:path("M123-10c0 0 67 48 163 49 128 2 176-43 176-43s29 27 44 43c16 16 36 45 36 45s-63 102-258 101c-196-2-250-90-250-90s15-33 31-49c19-20 58-56 58-56Z")}
+18%{d:path("M115-16c0 0 69 38 164 39 128 2 170-42 170-42s27 17 45 34c20 19 45 56 45 56s-57 120-253 118c-195-1-247-106-247-106s2-27 34-62c23-25 42-37 42-37Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M119-3c0 0 70 28 166 29 128 2 176-33 176-33s33 33 46 45c12 13 27 37 27 37s-53 89-249 87c-195-2-243-76-243-76s10-27 32-49c13-14 45-40 45-40Z")}
+26%,100%{d:path("M137-20c0 0 79-10 175-9 128 2 167 5 167 5s26 22 46 51c27 37 32 53 32 53s-60 22-250 22c-196-1-246-22-246-22s10-30 31-55c13-16 45-45 45-45Z")}
+}
+@keyframes chess-pawn-base-shape-3 {
+4%,0%{d:path("M44 156c0 0-12 8-21 17-11 11-15 19-15 19s26 93 274 95c243 2 289-99 289-99s-8-12-16-20-14-12-14-12-71 79-261 77c-181-2-236-77-236-77Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M38 159c0 0-10 6-19 15-11 11-14 16-14 16s22 103 270 112c259 9 299-114 299-114s-6-9-14-18-14-11-14-11-75 93-265 91c-181-2-243-91-243-91Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M42 149c0 0-11 6-20 15-11 11-14 18-14 18s27 124 275 126c243 2 291-130 291-130s-7-10-15-18-14-12-14-12-72 111-262 108c-181-1-241-107-241-107Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M44 154c0 0-11 8-20 17-12 11-16 18-16 18s26 93 274 95c244 2 289-98 289-98s-6-12-14-20-16-13-16-13-70 80-260 78c-181-2-237-77-237-77Z")}
+22.5%{d:path("M45 154c0 0-12 8-21 17-11 11-15 19-15 19s26 91 274 93c243 2 289-97 289-97s-7-12-15-20-15-13-15-13-71 79-261 77c-181-2-236-76-236-76Z")}
+23.5%{d:path("M48 154c0 0-12 8-21 17-11 12-15 19-15 19s28 82 276 84c238 1 287-87 287-87s-7-12-15-21-15-12-15-12-70 69-260 67c-182-2-237-67-237-67Z")}
+24.5%{d:path("M52 155c0 0-11 8-20 17-11 12-16 20-16 20s32 67 280 68c231 1 283-72 283-72s-6-12-14-21-16-13-16-13-69 56-259 54c-181-2-238-53-238-53Z")}
+26%,100%{d:path("M61 155c0 0-11 9-20 19-12 12-16 20-16 20s37 40 285 40c218 0 278-44 278-44s-6-13-15-22-15-13-15-13-69 30-259 28c-181-2-238-28-238-28Z")}
+}
+@keyframes chess-pawn-base-shape-4 {
+4%,0%{d:path("M108 42c-15-4-43 26-40 44 2 9 7 19 35 30 26 9 66 8 66-7 0-20-35-18-44-36-7-14-2-27-17-31Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M102 46c-15-4-44 25-40 43 2 10 9 20 37 30 26 10 49 9 49-6 0-20-20-19-29-37-7-14-2-26-17-30Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M113 40c-13-7-47 16-47 34 0 10 10 25 34 42 43 32 79 35 84 21 6-20-34-40-52-57-16-15-1-32-19-40Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M108 40c-14-4-43 25-40 43 2 10 7 20 36 30 79 29 129 27 132 12 5-20-60-34-93-43-30-9-13-36-35-42Z")}
+22.5%{d:path("M109 40c-15-4-43 25-40 43 2 9 7 19 35 29 80 29 129 26 132 12 5-21-60-34-92-43-31-9-13-36-35-41Z")}
+23.5%{d:path("M113 36c-14-4-42 25-39 41 2 9 7 19 33 28 79 26 126 23 129 10 5-19-57-31-89-40-31-8-12-34-34-39Z")}
+24.5%{d:path("M119 30c-14-3-41 25-38 39 2 9 7 18 30 25 80 23 122 19 125 7 4-16-53-27-85-35-31-7-10-32-32-36Z")}
+26%,100%{d:path("M131 19c-14-2-39 24-37 35 2 9 6 16 25 20 79 17 115 10 117 2 3-12-45-21-77-26-31-5-6-28-28-31Z")}
+}
+@keyframes chess-pawn-base-shape-5 {
+4%,0%{d:path("M31 182c-6 7-6 23 14 36 21 13 54 33 103 42 49 9 100 6 97-10-2-11-45 1-121-29-44-17-58-27-67-33-6-5-16-17-26-6Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M28 182c-7 7-8 22 11 36 20 16 44 31 91 46 55 18 90 22 88 5-1-11-37-11-92-37-43-21-64-36-73-43-5-4-15-17-25-7Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M31 173c-7 7-7 21 12 36 20 15 58 58 106 70 65 16 132 16 130-2-2-12-65-5-138-31-50-19-76-60-84-67-6-4-16-17-26-6Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M32 180c-7 7-6 21 13 35 20 16 60 37 120 47 76 12 173 10 171-9-2-12-91-5-182-26-57-12-87-35-96-42-6-4-17-16-26-5Z")}
+22.5%{d:path("M33 179c-7 8-6 22 13 36 20 15 60 36 120 45 76 13 172 10 170-9-3-11-90-5-181-25-57-12-88-35-97-41-5-4-16-16-25-6Z")}
+23.5%{d:path("M37 178c-6 7-5 20 14 33 20 14 62 33 120 41 76 11 166 8 163-10-2-10-83-4-174-22-57-11-88-31-97-37-6-3-16-15-26-5Z")}
+24.5%{d:path("M45 177c-7 6-5 17 14 28 20 12 64 28 120 34 76 8 155 5 152-10-2-9-73-3-163-18-58-9-88-25-97-30-6-4-17-13-26-4Z")}
+26%,100%{d:path("M59 174c-7 5-5 13 14 21 21 8 69 17 120 20 76 3 137 0 133-12-2-6-54 0-144-8-58-6-88-16-97-19-6-2-17-9-26-2Z")}
+}
+@keyframes chess-pawn-all-translate {
+4%,0%{translate:512px 904px}
+6%{translate:510.5px 907.3px}
+8%{translate:508.5px 909.8px}
+9%{translate:507.3px 910.5px}
+10.5%{translate:505.8px 911px}
+12%{translate:505px 911px}
+13%{translate:504.6px 911px}
+14%{translate:503.5px 910.5px}
+15%{translate:502px 908.5px}
+15.5%{translate:501.4px 906.8px}
+16%{translate:500.9px 904.5px}
+16.5%{translate:500.5px 901.4px}
+17%{translate:500.4px 897.2px}
+17.5%{translate:500.5px 891.7px}
+18%{translate:501px 885px}
+18.5%{translate:502.3px 877.9px}
+19%{translate:504.1px 872.4px}
+19.5%{translate:506px 868px}
+20%{translate:507.6px 864.6px}
+20.5%{translate:509.1px 862.1px}
+21%{translate:510.1px 860.4px}
+21.5%{translate:510.8px 859.3px}
+22%{translate:511px 859px;animation-timing-function:cubic-bezier(.63,0,.67,.73)}
+26%,100%{translate:489.8px 874.6px}
+}
+@keyframes chess-pawn-all-rotate {
+4%,0%{rotate:0deg}
+12%{rotate:-3deg;animation-timing-function:cubic-bezier(.57,0,.34,1)}
+22%{rotate:16deg;animation-timing-function:cubic-bezier(.35,0,.68,.47)}
+26%,100%{rotate:10.05deg}
+}
+@keyframes chess-pawn-body-shape {
+4%,0%{d:path("M99 2l0 38c0 0 25 48 75 48s74-54 74-54l1-34-150 2Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M94 1l0 39c0 0 30 48 80 48s80-54 80-54l1-33-161 0Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M88 21l0 42c0 0 31 50 86 50s85-57 85-57l0-37-171 2Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M98-9l0 47c0 0 26 50 76 50s73-58 73-58l-1-41-148 2Z")}
+23.5%{d:path("M103-15l0 47c0 0 25 52 75 52s73-59 73-59l-1-42-147 2Z")}
+26%,100%{d:path("M119-40l0 51c0 0 23 57 73 57s75-64 75-64l-1-44-147 0Z")}
+}
+@keyframes chess-pawn-body-shape-2 {
+4%,0%{d:path("M99 40c0 0 24 11 74 11s75-17 75-17 0 56 23 113c24 57 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 14-11 14-11s40-48 56-96c16-47 15-100 15-100Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M94 40c0 0 29 11 79 11s81-17 81-17 3 78 17 113c22 51 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 21-10 21-10s30-54 45-106c14-52 14-91 14-91Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M88 63c0 0 29 11 84 11s87-18 87-18 3 54 12 85c12 43 41 90 41 90s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 15-9 15-9s32-40 47-96c10-34 12-79 12-79Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M98 38c0 0 24 11 73 11s76-19 76-19 4 69 24 117c23 51 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 10-9 10-9s45-52 62-110c16-52 12-90 12-90Z")}
+23.5%{d:path("M103 32c0 0 23 12 73 12s75-19 75-19 4 69 25 118c22 52 40 84 40 84s9 9 15 14 6 18 6 18c-2 3-32 33-158 31-133-3-175-29-175-29s6-10 13-18c6-4 11-8 11-8s43-52 61-110c16-53 14-93 14-93Z")}
+26%,100%{d:path("M119 11c0 0 23 14 73 14s75-21 75-21 5 72 25 125c20 54 38 83 38 83s9 10 15 15 6 20 6 20c-1 3-32 35-157 33-134-3-176-31-176-31s6-10 13-19c6-5 11-9 11-9s39-49 59-110c18-56 18-100 18-100Z")}
+}
+@keyframes chess-pawn-neck-shape {
+4%,0%{d:path("M5 55l0 0c0 0 81 33 177 34 125 1 176-38 178-39l0 0c0 0 1-6-1-14-2-7-4-12-6-14-5-8-11-7-11-7l-158 32-179-18c0 0-5 6-5 13 0 10 5 13 5 13Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M13 56l0 0c11 12 74 38 169 39 151 1 179-39 182-40l0-1c0 0 1-18 0-28 0-5-4-11-6-14-3-4-16 3-16 3l-158 32-180-30c0 0-4 16-2 23 4 11 7 13 11 16Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M5 52l0-1c5 6 34 49 172 59 138 9 184-60 186-62l0 0c0 0 1-12-1-21-1-6-3-11-5-14-4-6-14-2-14-2l-163 49-180-42c0 0-4 12-3 18 2 11 6 14 8 16Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M6 52l0 0c0 0 81 32 176 33 125 2 176-37 178-39l0 0c0 0 1-5-1-14-2-7-3-11-5-14-5-7-11-7-11-7l-158 32-180-18c0 0-4 6-4 13 0 10 4 13 5 14Z")}
+22.5%{d:path("M6 51l0 0c0 0 81 32 177 33 125 2 176-37 178-38l0-1c0 0 1-5-1-13-2-8-4-12-6-14-4-8-11-7-11-7l-158 31-179-18c0 0-5 7-5 13 1 11 5 14 5 14Z")}
+23.5%{d:path("M10 48l0 0c0 0 77 28 175 29 125 1 177-32 179-34l0 0c0 0 2-5 0-13-2-8-4-12-5-14-5-8-13-8-13-8l-158 28-179-14c0 0-4 6-4 13 0 10 4 13 5 13Z")}
+26%,100%{d:path("M25 36l1 0c0 0 61 12 171 11 125 0 181-12 183-13l0 0c0 0 4-5 2-14-2-8-4-12-6-14-5-8-16-11-16-11l-159 16-176-1c0 0-3 6-3 13 0 10 3 12 3 13Z")}
+}
+@keyframes chess-pawn-neck-shape-2 {
+4%,0%{d:path("M324 5c0 0 15-1 21 4 5 4 11 19 11 19-2 2-43 41-169 38-133-3-182-37-182-37 0 0 8-13 17-16 10-4 17-3 17-3s50 24 145 24 140-29 140-29Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M309-23c0 0 16 10 30 17 8 4 21 13 22 30 2 18-27 58-176 54-135-3-179-43-181-61 1-8 8-16 30-27 10-5 30-9 30-9s28 61 123 61 122-65 122-65Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M308-23c0 0 19 8 35 20 10 8 16 16 17 25 0 10-41 71-179 68-134-3-180-63-181-72 1-4 6-16 27-28 16-9 35-11 35-11s25 73 119 73 127-75 127-75Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M324 1c0 0 15-1 21 4 6 5 12 19 12 19-2 3-44 41-169 39-134-3-183-38-183-38 0 0 8-13 17-16 11-4 18-3 18-3s50 24 145 24 139-29 139-29Z")}
+22.5%{d:path("M324 1c0 0 16-1 22 4 6 4 11 19 11 19-2 2-44 40-169 37-133-2-182-37-182-37 0 0 8-13 17-16 10-3 17-2 17-2s50 23 145 23 139-28 139-28Z")}
+23.5%{d:path("M328-2c0 0 14 0 21 5 7 4 12 18 12 18-2 2-45 35-170 33-131-2-182-32-182-32 0 0 8-14 17-17 11-3 18-2 18-2s49 20 144 20 140-25 140-25Z")}
+24.5%{d:path("M332-5c0 0 15 0 22 4 8 5 13 17 13 17-2 3-47 29-172 27-128-2-180-26-180-26 0 0 8-13 17-16 12-3 17-3 17-3s49 16 143 16 140-19 140-19Z")}
+26%,100%{d:path("M341-12c0 0 13 1 22 5 10 5 14 15 14 15-2 2-50 15-175 15-122-1-177-14-177-14 0 0 8-14 17-16 13-3 16-4 16-4s48 9 143 9 140-10 140-10Z")}
+}
+@keyframes chess-pawn-neck-shape-3 {
+4%,0%{d:path("M182 30c49 0 92-10 110-16 18-5 32-14 46-9 8 3 11 9 11 9 0 0-52 44-168 39-123-5-170-33-170-33 0 0 8-11 26-10 5 0 10 2 37 8 28 6 60 12 108 12Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M184 38c50 0 125-14 138-28 6-7-5-19-12-31 13 2 45 22 45 33-1 21-55 53-171 48-123-4-168-31-163-55 1-7 21-21 41-24 0 1-16 22 4 32 29 13 70 25 118 25Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M178 46c49 0 108-6 135-39 7-9 0-21-5-29 17 6 35 20 38 32 3 13-52 65-167 60-123-4-160-48-156-68 2-9 20-21 39-22-2 4-12 21 5 32 27 19 63 34 111 34Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M182 26c50 0 92-10 110-15 19-6 32-15 46-10 8 3 11 9 11 9 0 0-52 44-167 39-123-4-170-33-170-33 0 0 8-11 26-10 5 0 9 2 37 8 27 7 59 12 107 12Z")}
+22.5%{d:path("M183 25c49 0 92-10 110-15 18-5 32-14 46-9 8 3 11 8 11 8 0 0-52 44-168 39-123-4-170-32-170-32 0 0 8-11 26-10 5 0 10 1 37 8 28 6 60 11 108 11Z")}
+23.5%{d:path("M186 19c50 0 92-8 110-13 18-4 32-12 46-7 8 3 12 8 12 8 0 0-53 38-169 34-123-4-169-28-169-28 0 0 7-11 26-10 6 0 10 1 38 7 28 5 58 9 106 9Z")}
+24.5%{d:path("M191 11c50 0 91-7 110-10 18-4 32-10 46-5 8 3 12 8 12 8 0 0-54 29-169 26-123-3-168-22-168-22 0 0 6-10 25-10 8 0 11 1 40 5 28 5 55 8 104 8Z")}
+26%,100%{d:path("M200-5c51 0 90-3 110-5 18-1 32-4 46 0 8 3 13 7 13 7 0 0-55 14-170 13-123-2-166-11-166-11 0 0 4-8 23-9 12-1 14 0 44 2 28 2 50 3 100 3Z")}
+}
+@keyframes chess-pawn-neck-shape-4 {
+4%,0%{d:path("M67 2l0 0c0 0-24-2-43 10-23 13-20 40-20 40 0 2-2 28 28 43 24 13 49 13 49 13 0 0 35 3 76 3 41 0 73-5 73-5 0 0 23-2 44-14 17-10 23-26 23-39 0-11-1-14-1-14l0 0c-1-2-6-20-22-28-19-10-46-7-46-7s-32-1-73-1-88-1-88-1Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M62-18l0 0c0 0-26 7-47 20-25 14-21 49-21 49 0 2-1 30 30 46 27 14 53 21 53 21 0 0 37 9 81 9 45-1 58-6 80-13 22-6 33-10 48-24 16-14 23-28 23-43 0-12-1-15-1-15l-1 0c0-2-6-26-23-35-21-11-50-16-50-16s-34-1-78 0-94 1-94 1Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M67-11l0 0c0 0-31 3-52 18-24 17-21 52-20 53 0 1-1 38 31 56 27 16 54 21 54 21 0 0 31 8 77 8 44-1 61-5 83-12 21-6 33-12 49-27 16-15 21-32 21-49-1-14-2-17-2-17l0 0c0-3-5-25-23-36-21-12-53-15-53-15s-29-2-74-1-91 1-91 1Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M75 0l0 0c0 0-34-3-53 9-23 14-19 37-19 37 0 2 0 33 29 48 25 12 52 12 52 12 0 0 23 4 67 5 41 0 60-2 81-7 19-4 31-9 46-20 15-10 18-24 17-37 0-12-1-14-1-14l0 0c-1-2-4-15-21-23-19-9-52-10-52-10s-23-3-64-1-82 1-82 1Z")}
+23.5%{d:path("M80 1l0 0c0 0-33-3-52 8-22 12-19 33-19 34 0 0-1 32 28 45 24 10 49 11 51 11 4 1 24 4 66 4 41 0 59-1 80-5 19-4 31-9 47-18 15-9 15-27 15-38 0-10-1-12-1-12l0 0c-1-2-4-14-20-21-19-8-51-8-51-8s-23-3-64-2-80 2-80 2Z")}
+26%,100%{d:path("M99 3l0 0c0 0-29 0-46 4-21 4-20 20-20 21 0 0-5 31 22 38 20 5 38 6 49 7 15 0 24 1 64 1 39 1 53 0 77-2 15-1 29-4 44-8 17-4 11-37 11-41-1-4-2-4-2-4l0 0c0-1 0-10-15-13-19-3-49-3-49-3s-21-1-60 0-75 0-75 0Z")}
+}
+@keyframes chess-pawn-neck-shape-5 {
+4%,0%{d:path("M67 2c0 0 36 0 77 1 57 0 84 1 84 1s27-3 46 7c17 9 22 29 22 29s-18 46-149 43c-130-4-143-31-143-31s-4-27 20-40c19-12 43-10 43-10Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M62-18c0 0 38-1 82-1 62-1 90 0 90 0s29 5 50 16c18 9 24 36 24 36s0 48-156 57c-115 7-158-39-158-39s-4-34 21-49c21-13 47-20 47-20Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M67-11c0 0 36-1 79-1 62-1 86 1 86 1s32 3 53 15c19 11 23 36 23 36s1 58-153 63c-138 4-160-43-160-43s-5-35 20-53c21-15 52-18 52-18Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M75 0c0 0 30-1 71-2 57-1 75 2 75 2s33 1 52 10c18 8 21 23 21 23s1 46-141 46c-150 0-150-32-150-32s-4-24 19-38c19-12 53-9 53-9Z")}
+23.5%{d:path("M80 1c0 0 29-1 69-2 57-1 75 2 75 2s32 0 51 8c18 7 21 24 21 24s-1 39-139 39c-148 0-148-28-148-28s-4-23 18-35c19-11 53-8 53-8Z")}
+26%,100%{d:path("M99 3c0 0 27 0 65-1 53 0 70 1 70 1s30 1 49 3c20 2 18 27 18 27s-6 12-129 12c-140 0-139-10-139-10s-5-25 16-29c18-4 50-3 50-3Z")}
+}
+@keyframes chess-pawn-neck-shape-6 {
+4%,0%{d:path("M43 16c-13-1-32 7-29 24 2 17 41 24 59 25 19 2 49 4 48-14s-45-8-63-18c-18-9 3-15-15-17Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M37 8c-14-1-35 9-33 27 3 19 36 25 56 27 17 1 48 7 47-13s-38-11-57-21c-19-9 6-18-13-20Z")}
+18%{d:path("M37 13c-13-1-35 9-32 31 3 21 39 28 59 31 27 3 80 10 79-12s-44-13-82-24c-33-10-4-24-24-26Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M42 13c-12-1-32 6-29 23 3 17 39 23 58 25 34 3 105 10 104-8s-46-10-100-17c-44-6-15-22-33-23Z")}
+26%,100%{d:path("M66 12c-4 1-11 2-9 6 2 4 18 4 30 4 9 1 27-2 27-2s12-6-17-8c-14-1-20-1-31 0Z")}
+}
+@keyframes chess-pawn-head-shape {
+4%,0%{d:path("M277 91c-2-5-32-71-104-81-75-11-141 37-157 110s22 120 22 120l0 0c1 1 8 11 13 16 12 11 19 15 19 15s37 25 82 25c53 0 79-24 79-24s30-18 46-60c24-61 9-104 0-121Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M295 67c-2-6-37-81-119-93-85-12-161 42-179 126s25 137 25 137l0 0c1 1 9 13 15 18 13 13 22 17 22 17s42 29 93 29c60 0 90-27 90-27s35-21 53-69c28-69 10-119 0-138Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M293 85c-3-5-36-78-116-89-82-12-155 40-173 121s24 132 24 132l0 1c1 1 9 12 15 18 13 12 21 16 21 16s40 28 90 28c58 0 87-27 87-27s34-20 52-66c26-67 9-115 0-134Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M276 88c-2-5-33-72-105-82-75-11-142 37-158 111s22 120 22 120l0 0c1 1 9 12 14 17 11 11 19 14 19 14s36 26 82 26c53 0 79-24 79-24s31-19 47-61c24-61 8-105 0-121Z")}
+22.5%{d:path("M276 88c-2-5-32-71-104-81-75-11-141 37-157 110s21 120 21 120l0 0c1 1 9 12 14 17 11 11 19 14 19 14s36 26 82 26c52 0 79-24 79-24s30-19 46-61c24-60 9-104 0-121Z")}
+23.5%{d:path("M278 92c-2-5-32-70-102-80-73-10-138 36-154 108s21 117 21 117l1 0c1 1 8 11 13 16 11 11 18 14 18 14s36 26 80 26c52 0 77-24 77-24s30-18 46-59c23-59 8-102 0-118Z")}
+24.5%{d:path("M280 97c-2-5-30-66-98-76-70-10-132 34-147 103s20 113 20 113l0 0c1 1 8 11 13 16 10 10 17 13 17 13s35 24 77 24c50 0 75-22 75-22s28-18 43-57c23-57 8-98 0-114Z")}
+26%,100%{d:path("M285 107c-2-4-29-62-91-70-66-10-123 32-137 96s19 104 19 104l0 0c1 1 7 10 12 14 10 10 16 13 16 13s32 22 72 22c45 0 68-21 68-21s27-16 41-52c21-53 7-91 0-106Z")}
+}
+@keyframes chess-pawn-head-shape-2 {
+4%,0%{d:path("M38 241c0 0-38-47-22-120s82-121 157-110 105 81 105 81-3 88-83 131-157 18-157 18Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M22 238c0 0-43-53-25-137s94-138 179-126 120 93 120 93-3 101-95 150-179 20-179 20Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M28 250c0 0-41-51-24-132s91-133 173-121 116 90 116 90-2 97-92 144-173 19-173 19Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M35 238c0 0-38-46-22-120s83-122 158-111 105 82 105 82-2 89-83 132-158 17-158 17Z")}
+22.5%{d:path("M36 238c0 0-37-46-21-120s82-121 157-110 105 81 105 81-3 89-83 132-158 17-158 17Z")}
+23.5%{d:path("M44 238c0 0-37-45-21-117s80-118 153-108 102 80 102 80-2 86-81 128-153 17-153 17Z")}
+24.5%{d:path("M55 238c0 0-35-44-20-113s77-113 147-103 99 76 99 76-2 83-78 124-148 16-148 16Z")}
+26%,100%{d:path("M76 238c0 0-33-40-19-104s72-106 137-96 91 71 91 71-2 76-72 114-137 15-137 15Z")}
+}
+@keyframes chess-pawn-head-shape-3 {
+4%,0%{d:path("M195 43c11 16-2 22-34 27-29 4-76 34-88 41s-18 7-21 3-11-16 16-45 63-39 80-41 37 2 47 15Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12%{d:path("M132 3c21 10 11 24-18 46-27 20-56 77-64 91s-14 17-19 14-20-9-11-53 42-75 58-86 37-20 54-12Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18%{d:path("M162 25c18 14 6 24-25 39-29 14-68 60-78 72s-16 12-20 8-16-12 1-51 53-60 70-67 38-11 52-1Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+22%{d:path("M186 35c13 16-1 23-32 29-29 6-74 40-86 48s-18 8-20 4-13-15 12-47 61-43 78-45 37-2 48 11Z")}
+23.5%{d:path("M188 40c13 15 0 23-30 29-28 6-72 40-83 48s-17 7-20 4-12-15 12-46 59-42 75-45 36-2 46 10Z")}
+26%,100%{d:path("M197 60c13 13 2 20-25 28-24 7-61 39-70 47s-15 8-17 4-12-12 7-40 50-42 64-45 32-4 41 6Z")}
+}
+@keyframes chess-pawn-patch-shape {
+0%,24%{d:path("M24-251c0 0-1 22 57 33 72 14 75-10 75-10s-30 13-74 4c-34-8-58-27-58-27Z")}
+26%,100%{d:path("M37-250c0 0 6 19 65 29 64 11 79-4 79-4s-27-7-78-15c-51-8-66-10-66-10Z")}
+}
+@keyframes chess-pawn-all-translate-2 {
+0%,24%{translate:505.9px 862.7px}
+24.5%{translate:502.1px 865.6px}
+25.5%{translate:492.7px 872.5px}
+26%,100%{translate:489.8px 874.6px}
+}
+@keyframes chess-pawn-all-rotate-2 {
+0%,24%{rotate:14.3deg}
+25%{rotate:12.4deg}
+26%,100%{rotate:10.05deg}
+}
+@keyframes chess-pawn-patch-shown {
+0%{opacity:0}
+24%,100%{opacity:1}
+}
+@keyframes chess-pawn-chesspawn-scale {
+24%,0%{scale:1 1}
+26%,100%{scale:0.985 0.985}
+}
+@keyframes chess-pawn-chesspawn-shown {
+0%{opacity:1}
+26%,100%{opacity:0}
+}
+@keyframes chess-pawn-base-shape-6 {
+0%,26%{d:path("M211 46l-152 34c0 0-8 18-7 41 0 22 8 35 9 34l-22 33-14 7c0 0-7 13-6 30 1 20 3 39 58 49 53 9 105 18 235 15 116-1 193-12 243-25 45-12 38-37 39-48 0-9-2-18-5-24l-1-1-30-36c0 0 9-20 7-41-2-22-10-35-10-35l-116-30-228-3Z")}
+26.2%{d:path("M212 45l-151 35c0 0-8 18-8 41 0 22 9 35 10 35l-22 32-14 7c0 0-8 14-7 31 1 20 3 39 58 47 53 8 105 16 236 14 116-2 192-11 243-23 45-11 38-36 38-47 1-10-2-18-4-24l-1-2-30-36c0 0 8-20 6-41-2-22-9-34-9-34l-117-31-228-4Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+27%,100%{d:path("M216 43l-151 35c0 0-8 19-8 42 1 23 9 37 10 36l-22 33-14 7c0 0-8 14-7 31 1 22 1 40 57 45 55 5 107 11 239 8 115-2 188-9 242-17 46-8 37-33 37-45 1-9-1-18-4-24l-1-2-30-37c0 0 7-20 6-42-1-27-8-32-8-32l-118-34-228-4Z")}
+}
+@keyframes chess-pawn-base-shape-7 {
+0%,26%{d:path("M136-18c0 0 79-8 174-7 128 2 168 2 168 2s26 23 46 50c26 36 31 52 31 52s-59 28-250 27c-196 0-246-26-246-26s11-30 32-55c13-15 45-43 45-43Z")}
+26.2%{d:path("M137-20c0 0 79-10 175-9 128 2 167 5 167 5s26 22 46 51c27 37 32 53 32 53s-60 22-250 22c-196-1-246-22-246-22s10-30 31-55c13-16 45-45 45-45Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+27%,100%{d:path("M141-23c0 0 82-19 177-18 128 2 165 13 165 13s34 37 46 52c12 15 33 57 33 57s-61 7-251 7c-195 0-246-10-246-10s10-31 31-56c13-16 45-45 45-45Z")}
+}
+@keyframes chess-pawn-base-shape-8 {
+0%,26%{d:path("M60 155c0 0-12 9-21 18-11 13-15 21-15 21s36 45 284 44c220 0 279-48 279-48s-7-13-15-22-15-13-15-13-69 35-259 32c-182-2-238-32-238-32Z")}
+27%,100%{d:path("M67 156c0 0-12 9-21 19-11 12-15 21-15 21s41 22 289 21c209-1 274-25 274-25s-7-14-15-23-15-14-15-14-69 14-259 12c-181-2-238-11-238-11Z")}
+}
+@keyframes chess-pawn-base-shape-9 {
+0%,26%{d:path("M129 21c-14-2-39 24-37 35 2 9 6 17 26 22 79 18 116 11 118 2 3-12-46-22-79-27-30-5-6-29-28-32Z")}
+27%,100%{d:path("M139 12c-15-2-38 24-36 31 2 9 6 15 21 18 80 13 110 4 112-2 3-9-40-16-72-20-31-3-3-25-25-27Z")}
+}
+@keyframes chess-pawn-base-shape-10 {
+0%,26%{d:path("M56 174c-6 6-4 14 15 23 20 8 68 19 120 22 76 4 139 1 136-11-2-7-58-1-148-10-58-7-88-18-97-21-6-3-16-10-26-3Z")}
+27%,100%{d:path("M68 172c-6 4-4 10 15 16 20 5 71 11 120 11 76 0 124-4 120-12-2-6-42 1-132-3-58-3-88-9-97-12-6-1-17-6-26 0Z")}
+}
+@keyframes chess-pawn-all-translate-3 {
+0%,26%{translate:491.1px 873.7px}
+26.2%,100%{translate:489.8px 874.6px}
+}
+@keyframes chess-pawn-all-rotate-3 {
+0%,26%{rotate:10.66deg}
+26.2%,100%{rotate:10.05deg}
+}
+@keyframes chess-pawn-base-shown {
+0%,26%{opacity:1}
+27%,100%{opacity:0}
+}
+@keyframes chess-pawn-body-shape-3 {
+0%,26%{d:path("M117-37l0 51c0 0 23 56 73 56s75-63 75-63l-1-45-147 1Z")}
+27%,100%{d:path("M126-50l0 52c0 0 22 59 72 59s76-65 76-65l-2-46-146 0Z")}
+}
+@keyframes chess-pawn-body-shape-4 {
+0%,26%{d:path("M117 14c0 0 23 13 73 13s75-20 75-20 5 71 25 124c21 54 38 83 38 83s10 10 16 15 6 19 6 19c-2 3-33 36-158 33-133-3-175-31-175-31s6-9 13-18l11-9c0 0 39-50 59-111 18-55 17-98 17-98Z")}
+27%,100%{d:path("M126 2c0 0 23 16 72 15s76-21 76-21 6 73 25 128c20 54 37 82 37 82s9 10 15 15 7 20 7 20c-2 3-33 37-158 35-134-3-176-32-176-32s6-10 13-19l11-10c0 0 37-48 58-110 19-58 20-103 20-103Z")}
+}
+@keyframes chess-pawn-neck-shape-7 {
+0%,26%{d:path("M24 37l0 0c0 0 63 14 172 14 125-1 180-15 182-16l1 0c0 0 3-5 1-14-2-8-4-12-6-14-5-8-16-11-16-11l-159 18-175-3c0 0-4 6-4 13 0 10 3 13 4 13Z")}
+27%,100%{d:path("M32 30l0 0c0 0 56 5 170 4 125-1 183-3 185-5l0 0c0 0 4-4 2-14-1-7-3-11-5-14-5-7-19-12-19-12l-159 11-174 4c0 0-3 7-3 13 0 11 3 13 3 13Z")}
+}
+@keyframes chess-pawn-neck-shape-8 {
+0%,26%{d:path("M339-11c0 0 14 1 23 5 9 5 13 15 13 15-1 3-50 18-174 17-123 0-177-15-177-15s7-15 16-17c13-3 17-3 17-3s48 10 142 10 140-12 140-12Z")}
+27%,100%{d:path("M347-17c0 0 12 2 22 6 12 5 15 13 15 13-2 3-53 7-177 7-118 0-175-5-175-5s7-15 17-17c14-3 16-3 16-3s47 3 141 3 141-4 141-4Z")}
+}
+@keyframes chess-pawn-neck-shape-9 {
+0%,26%{d:path("M199-2c50-1 89-4 110-6 17-1 31-5 45-1 8 3 13 7 13 7s-54 17-169 15c-123-2-167-13-167-13s4-8 24-9c11-1 13 1 43 3 28 2 51 4 101 4Z")}
+27%,100%{d:path("M206-16c52 0 89 0 111 0 17 0 31-2 45 3 8 2 14 6 14 6s-56 3-171 3c-123 0-165-3-165-3s3-7 23-9c14-1 14 0 46 0 28 1 46 0 97 0Z")}
+}
+@keyframes chess-pawn-neck-shape-10 {
+0%,26%{d:path("M96 3l0 0c0 0-28-1-46 4-21 5-20 22-20 22s-4 32 23 39c20 6 39 7 49 8 14 0 24 2 65 2 38 0 53-1 77-3 15-2 29-5 44-9 17-5 11-36 11-41 0-4-1-5-1-5l0 0c0-1-1-10-16-13-19-4-49-4-49-4s-22-1-60-1l-77 1Z")}
+27%,100%{d:path("M107 4l0 0c0 0-26 1-44 2-20 1-20 15-20 15s-6 31 20 35c18 3 33 5 47 5 21 1 25 1 65 1 37 0 49 0 74-1 15-1 29-2 43-4 18-2 9-41 9-42 0-1-1-1-1-1l0 0c-1 0 0-8-14-9-18-1-47-1-47-1s-21 0-59 0l-73 0Z")}
+}
+@keyframes chess-pawn-neck-shape-11 {
+0%,26%{d:path("M96 3l66-1c54 0 71 1 71 1s30 1 49 4c20 2 18 26 18 26s-5 15-130 15c-140 0-140-12-140-12s-5-24 17-30c18-4 49-3 49-3Z")}
+27%,100%{d:path("M107 4l63 0c52 0 69 0 69 0s29 1 47 1c21 0 17 27 17 27s-9 2-125 1c-136 0-135-2-135-2s-5-25 16-26c17-1 48-1 48-1Z")}
+}
+@keyframes chess-pawn-neck-shape-12 {
+0%,26%{d:path("M65 12c-5 1-13 3-11 8 2 4 20 4 32 5 10 1 32-1 32-3s8-6-23-8c-16-1-20-2-30-2Z")}
+26.2%,100%{d:path("M66 12c-4 1-11 2-9 6 2 4 18 4 30 4 9 1 27-2 27-2s12-6-17-8c-14-1-20-1-31 0Z")}
+}
+@keyframes chess-pawn-head-shape-4 {
+0%,26%{d:path("M284 106c-2-5-29-63-92-72-67-10-125 32-139 97s19 106 19 106l0 0c1 1 8 10 12 15 10 9 17 12 17 12s32 23 72 23c47 0 70-21 70-21s27-17 41-53c21-54 7-93 0-107Z")}
+27%,100%{d:path("M288 114c-2-4-27-59-87-67-61-9-116 30-129 91s18 99 18 99l0 0c0 1 7 10 11 14 9 9 15 12 15 12s31 21 68 21c44 0 65-20 65-20s25-16 39-50c20-50 7-86 0-100Z")}
+}
+@keyframes chess-pawn-head-shape-5 {
+0%,26%{d:path("M72 238c0 0-33-41-19-106s73-107 139-97 92 72 92 72-2 78-73 116-139 15-139 15Z")}
+27%,100%{d:path("M90 238c0 0-31-38-18-99s68-100 129-91 87 67 87 67-2 73-68 108-130 15-130 15Z")}
+}
+@keyframes chess-pawn-head-shape-6 {
+0%,26%{d:path("M196 58c13 13 2 20-25 28-25 7-62 39-72 47s-15 8-18 4-11-12 8-41 51-41 65-45 33-3 42 7Z")}
+27%,100%{d:path("M202 69c11 11 2 18-23 27-23 7-57 39-66 47s-13 7-16 4-11-10 6-38 45-41 59-45 30-5 40 5Z")}
+}
+@keyframes chess-pawn-patch-shape-2 {
+0%,26%{d:path("M35-251c0 0 6 21 64 30 65 11 78-4 78-4s-27-5-77-13c-49-8-65-13-65-13Z")}
+26.2%,100%{d:path("M37-250c0 0 6 19 65 29 64 11 79-4 79-4s-27-7-78-15c-51-8-66-10-66-10Z")}
+}
+@keyframes chess-pawn-head-translate {
+0%,27%{translate:-755px 155.7px}
+29%,100%{translate:-727.4px 149.4px}
+}
+@keyframes chess-pawn-head-rotate {
+0%,27%{rotate:-103.49deg}
+27.5%{rotate:-102.96deg}
+28%{rotate:-101.35deg}
+28.5%{rotate:-98.66deg}
+29%,100%{rotate:-94.89deg}
+}
+@keyframes chess-pawn-head-scale {
+0%,27%{scale:0.97 0.97}
+29%,100%{scale:0.945 0.945}
+}
+@keyframes chess-pawn-all-translate-4 {
+0%,27%{translate:-37.2px 434.6px}
+27.5%{translate:-35.8px 434.5px}
+28%{translate:-32.1px 434px}
+28.5%{translate:-26.5px 433.5px}
+29%,100%{translate:-19.9px 432.8px}
+}
+@keyframes chess-pawn-all-rotate-4 {
+0%,27%{rotate:110.75deg}
+27.5%{rotate:109.79deg}
+28%{rotate:108.59deg}
+28.5%{rotate:107.14deg}
+29%,100%{rotate:105.41deg}
+}
+@keyframes chess-pawn-head-shown {
+0%,26%{opacity:0}
+27%,100%{opacity:1}
+}
+@keyframes chess-pawn-neck-shape-13 {
+0%,27%{d:path("M18-1c36-9 51 51 69 120 14 53 38 121 5 131-37 10-44-7-74-116-34-118-29-127 0-135Z")}
+29%,100%{d:path("M41 2c36-6 52 49 68 115 13 52 28 115-6 126-46 17-61-11-87-109-28-104-17-129 25-132Z")}
+}
+@keyframes chess-pawn-neck-shape-14 {
+0%,27%{d:path("M26-2c27-8 44 57 60 117 16 57 39 125 8 134-11 3-22-30-49-125-29-102-27-124-19-126Z")}
+29%,100%{d:path("M40 2c30-7 54 52 69 111 14 56 24 120-8 128-16 4-33-30-56-116-25-93-19-120-5-123Z")}
+}
+@keyframes chess-pawn-body-shape-5 {
+0%,27%{d:path("M309 293c-158-40-217-16-258-8-52 11-67-123-40-133 35-13 195-70 229-131s118 284 69 272Z")}
+29%,100%{d:path("M294 297c-133-35-196-20-236-12-51 10-71-120-39-132 35-13 174-62 208-124s114 282 67 268Z")}
+}
+@keyframes chess-pawn-body-shape-6 {
+0%,27%{d:path("M13 427c2-1 4-4 3-6-97-166-101-322-101-322l130 20c0 0 73 82 40 198-7 28-72 110-72 110Z")}
+28%{d:path("M17 428c2-2-1-5-2-7-96-166-100-321-100-321l129 21c0 0 73 81 43 195-7 27-70 112-70 112Z")}
+29%,100%{d:path("M30 429c2-1-15-5-16-8-97-165-99-317-99-317l127 21c0 0 73 79 50 188-6 26-62 116-62 116Z")}
+}
+@keyframes chess-pawn-neck-shape-15 {
+0%,27%{d:path("M209-13c53-27 43 72 68 159s74 175 16 169c-39-4-56-62-80-149s-34-163-4-179Z")}
+29%,100%{d:path("M194-6c54-23 55 67 79 154s64 172 7 171c-54 4-83-54-107-141s-26-169 21-184Z")}
+}
+@keyframes chess-pawn-neck-shape-16 {
+0%,27%{d:path("M216-19c13-2 38 76 62 163s49 167 29 172c-35 8-55-63-79-150s-41-181-12-185Z")}
+29%,100%{d:path("M201-12c18-2 52 69 76 156s43 165 16 174c-50 19-81-54-105-141s-32-184 13-189Z")}
+}
+@keyframes chess-pawn-neck-shape-17 {
+0%,27%{d:path("M218-21c57-44 98 68 122 158s19 184-34 180c-20-2-38-67-62-157s-38-171-26-181Z")}
+29%,100%{d:path("M199-13c59-38 106 63 131 152s13 183-42 183c-30 3-59-61-84-151s-28-172-5-184Z")}
+}
+@keyframes chess-pawn-base-shape-11 {
+0%,27%{d:path("M433 450c-53 53-153 20-198-34-7-8-34-89-50-156-25-102-33-153-25-173 14-38 63-118 147-113")}
+29%,100%{d:path("M417 451c-50 48-156 27-210-31-13-13-40-86-56-148-22-90-28-139-21-162 14-45 73-135 168-125")}
+}
+@keyframes chess-pawn-shadow-shape {
+0%,27%{d:path("M-258 163l-39 178 592 67 2-150c0 0-99-9-273-37-45-7-84-14-117-21-114-21-165-37-165-37Z")}
+29%,100%{d:path("M-234 95l-66 262 596 79 2-191c0 0-132-18-278-58-32-9-64-18-92-28-96-32-162-64-162-64Z")}
+}
+@keyframes chess-pawn-shine-shape {
+0%,27%{d:path("M-126 130c-17-4-38 9-42 22-3 14 0 22 41 30 30 5 94 11 97 0 4-12-51-18-81-26-24-7 2-21-15-26Z")}
+27.8%{d:path("M-123 113c-14-3-33 9-35 21-2 12 3 19 37 26 26 5 80 10 85-1 4-10-42-17-68-25-21-6-3-18-19-21Z")}
+28.6%{d:path("M-110 96c-13-2-29 9-30 19 0 12 7 18 35 23 22 4 66 8 71-2 4-9-33-17-54-23-18-6-8-16-22-17Z");animation-timing-function:linear}
+29%,100%{d:path("M-99 87c-12-1-26 10-27 19 1 11 8 16 33 21 20 4 59 7 65-2 4-9-29-17-47-23-17-6-10-14-24-15Z")}
+}
+@keyframes chess-pawn-base-shape-12 {
+0%,27%{d:path("M323-14c81-40 65 106 105 249s138 296 49 302c-75 6-80-47-138-259-60-223-76-262-16-292Z")}
+29%,100%{d:path("M303-6c83-34 84 101 123 245s113 292 25 301c-97 11-120-51-174-248-56-207-56-269 26-298Z")}
+}
+@keyframes chess-pawn-base-shape-13 {
+0%,27%{d:path("M413 484c13 35 35 43 24 2-22-79-49-137-69-209-10-35-23-33-16-3 23 100 31 130 61 210Z")}
+29%,100%{d:path("M339 455c12 34 35 42 24 4-20-70-40-119-57-188-9-36-25-45-22-17 8 51 23 113 55 201Z")}
+}
+@keyframes chess-pawn-base-shape-14 {
+0%,27%{d:path("M342-22l5 0c35-6 57 30 125 271 68 238 65 278 21 287-12 3-25 1-25 1 0 0-34-99-80-270-52-196-72-277-72-277 0 0 16-9 26-12Z")}
+29%,100%{d:path("M316-11l6-1c49-8 90 39 152 259 62 217 49 278-9 292-10 2-21 1-22 1-21 4-72-93-116-257-49-184-55-276-35-284 1 0 15-8 24-10Z")}
+}
+@keyframes chess-pawn-chesspawn-scale-2 {
+0%,26%{scale:0.987 0.987}
+26.2%{scale:0.985 0.985;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+27%,100%{scale:1 1}
+}
+@keyframes chess-pawn-chesspawn-shown-3 {
+0%,29%,100%{opacity:0}
+26%{opacity:1}
+}
+@keyframes chess-pawn-head-translate-2 {
+0%,29%{translate:-713.5px 146.2px}
+30%{translate:-699.7px 142.9px}
+31%,100%{translate:-686.1px 138.9px}
+}
+@keyframes chess-pawn-head-rotate-2 {
+0%,29%{rotate:-84.14deg}
+29.5%{rotate:-77.24deg}
+30%{rotate:-69.45deg}
+30.5%{rotate:-60.99deg}
+31%,100%{rotate:-52.34deg}
+}
+@keyframes chess-pawn-head-scale-2 {
+0%,29%{scale:0.933 0.933}
+31%,100%{scale:0.908 0.908}
+}
+@keyframes chess-pawn-all-translate-5 {
+0%,29%{translate:-5.7px 430.3px}
+29.5%{translate:3.6px 428.1px}
+30%{translate:14.8px 425.1px}
+30.5%{translate:28px 421.1px}
+31%,100%{translate:43.3px 415.7px}
+}
+@keyframes chess-pawn-all-rotate-5 {
+0%,29%{rotate:101.02deg}
+29.5%{rotate:98.3deg}
+30%{rotate:95.19deg}
+30.5%{rotate:91.65deg}
+31%,100%{rotate:87.61deg}
+}
+@keyframes chess-pawn-neck-shape-18 {
+0%,29%{d:path("M52 4c37-5 53 47 68 112 12 52 23 112-11 124-51 19-70-14-94-105-26-98-11-130 37-131Z")}
+31%,100%{d:path("M74 7c38-1 55 45 68 106 11 53 13 106-22 120-60 26-88-18-107-98-20-84 1-132 61-128Z")}
+}
+@keyframes chess-pawn-neck-shape-19 {
+0%,29%{d:path("M48 4c30-7 58 50 72 108 13 55 18 118-15 125-20 5-39-30-61-112-22-87-14-117 4-121Z")}
+31%,100%{d:path("M62 9c33-7 67 44 80 100 12 55 4 113-30 121-25 5-50-31-68-105-18-76-5-112 18-116Z")}
+}
+@keyframes chess-pawn-body-shape-7 {
+0%,29%{d:path("M286 300c-120-33-186-23-224-15-52 10-73-119-38-131 35-13 163-59 196-120s113 281 66 266Z")}
+31%,100%{d:path("M270 304c-94-28-164-27-200-20-52 11-78-115-38-129 36-12 141-52 175-113s109 279 63 262Z")}
+}
+@keyframes chess-pawn-body-shape-8 {
+0%,29%{d:path("M51 433c2-2-38-9-40-11-96-166-96-311-96-311l123 20c0 0 74 76 63 176-4 24-50 126-50 126Z")}
+30%{d:path("M81 437c2-1-72-13-73-15-97-166-93-302-93-302l118 21c0 0 74 71 80 158 0 21-32 138-32 138Z")}
+31%,100%{d:path("M120 443c1-2-115-18-116-20-97-166-89-291-89-291l112 20c0 0 74 66 102 137 3 18-9 154-9 154Z")}
+}
+@keyframes chess-pawn-neck-shape-20 {
+0%,29%{d:path("M186-3c55-21 61 65 85 152s59 170 2 171c-61 9-95-48-119-135s-23-173 32-188Z")}
+31%,100%{d:path("M171 3c56-17 72 60 96 147s49 167-7 174c-76 17-121-40-145-127s-16-178 56-194Z")}
+}
+@keyframes chess-pawn-neck-shape-21 {
+0%,29%{d:path("M194-8c19-2 58 66 82 153s41 163 11 174c-59 24-94-49-119-136s-28-185 26-191Z")}
+31%,100%{d:path("M179-1c24-2 72 60 96 147s35 159-2 175c-74 34-120-40-144-127s-21-188 50-195Z")}
+}
+@keyframes chess-pawn-neck-shape-22 {
+0%,29%{d:path("M190-9c59-36 110 60 135 149s10 182-46 185c-35 4-70-59-95-148s-23-173 6-186Z")}
+31%,100%{d:path("M171 0c61-31 119 53 144 142s4 181-55 188c-44 9-90-53-115-142s-14-174 26-188Z")}
+}
+@keyframes chess-pawn-base-shape-15 {
+0%,29%{d:path("M410 451c-50 46-159 32-216-28-18-16-44-86-59-145-22-84-27-132-20-157 15-48 79-143 178-130")}
+31%,100%{d:path("M394 452c-48 42-162 39-228-25-24-21-50-83-65-137-19-72-23-119-16-146 16-55 89-159 199-142")}
+}
+@keyframes chess-pawn-shadow-shape-2 {
+0%,29%{d:path("M-233 55l-68 311 598 84 5-221c0 0-111-18-282-65-41-10-76-22-106-34-101-38-147-75-147-75Z")}
+29.2%{d:path("M-234 46l-67 321 598 86 7-228c0 0-103-18-285-66-43-11-80-23-111-35-104-41-142-78-142-78Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+30%{d:path("M-225 9l-77 365 600 90 145-215c0 0-237-43-424-111-45-17-82-32-112-47-104-48-132-82-132-82Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+30.8%{d:path("M-217-28l-86 408 601 96 123-224c0 0-210-24-408-136-50-29-67-38-100-59-44-27-130-85-130-85Z")}
+31%,100%{d:path("M-215-38l-89 420 603 97 116-226c0 0-203-19-404-142-51-33-73-52-97-67-34-21-129-82-129-82Z")}
+}
+@keyframes chess-pawn-shine-shape-2 {
+0%,29%{d:path("M-74 67c-9 1-20 10-19 18 3 9 12 14 29 16 15 3 42 6 48-3 5-7-17-17-29-21-14-6-17-11-29-10Z")}
+29.2%{d:path("M-69 64c-8 0-19 10-17 17 2 9 12 13 28 16 14 2 38 4 44-4 5-7-14-17-25-21-13-6-18-10-30-8Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+30%{d:path("M-47 50c-6 2-14 11-11 17 4 8 16 11 25 12 10 1 24 3 31-5 5-6-5-16-12-20-10-5-22-7-33-4Z")}
+31%,100%{d:path("M-12 33c-6 1-13 9-10 15 4 8 16 10 25 12 10 1 23 4 28-4 4-6-5-15-12-19-9-5-21-6-31-4Z")}
+}
+@keyframes chess-pawn-base-shape-16 {
+0%,29%{d:path("M293-1c84-32 93 98 133 242s100 291 12 300c-108 15-140-52-192-243-54-198-46-272 47-299Z")}
+31%,100%{d:path("M274 7c86-26 111 94 151 237s75 289-13 300c-130 20-180-56-229-232-49-181-26-279 91-305Z")}
+}
+@keyframes chess-pawn-base-shape-17 {
+0%,29%{d:path("M302 440c12 34 34 39 23 4-21-69-39-117-54-185-9-38-26-44-23-17 7 49 23 114 54 198Z")}
+30.8%{d:path("M235 412c13 35 32 30 22 5-28-75-41-127-56-191-9-41-24-33-20-8 14 72 29 127 54 194Z")}
+31%,100%{d:path("M227 409c13 35 32 30 23 5-28-74-41-127-55-192-8-39-24-32-19-6 12 71 27 127 51 193Z")}
+}
+@keyframes chess-pawn-base-shape-18 {
+0%,29%{d:path("M303-6l7-1c56-10 106 43 165 252 59 208 40 280-23 295-10 2-20 2-22 2-32 6-90-91-133-251-48-177-47-275-17-287 1-1 14-7 23-10Z")}
+31%,100%{d:path("M277 5l9-2c70-12 138 52 191 239 53 189 24 281-53 301-8 2-16 2-19 2-53 10-127-85-169-239-44-164-30-272 19-292 3-2 14-7 22-9Z")}
+}
+@keyframes chess-pawn-chesspawn-shown-5 {
+0%,31%,100%{opacity:0}
+29%{opacity:1}
+}
+@keyframes chess-pawn-all-translate-6 {
+0%,31%{translate:80.4px 399px}
+31.5%,100%{translate:102.3px 386.4px}
+}
+@keyframes chess-pawn-all-rotate-6 {
+0%,31%{rotate:77.8deg}
+31.5%,100%{rotate:71.83deg}
+}
+@keyframes chess-pawn-head-shown-3 {
+0%,31%{opacity:1}
+31.5%,100%{opacity:0}
+}
+@keyframes chess-pawn-head-translate-3 {
+0%,31.5%{translate:-673.7px 141.8px}
+34.6%,35%,100%{translate:-631px 132.2px}
+}
+@keyframes chess-pawn-head-rotate-3 {
+0%,31.5%{rotate:-29.06deg}
+34.6%,35%,100%{rotate:0deg}
+}
+@keyframes chess-pawn-head-scale-3 {
+0%,31.5%{scale:1.061 1.061}
+34.6%,35%,100%{scale:1 1}
+}
+@keyframes chess-pawn-all-translate-7 {
+0%,31.5%{translate:102.3px 386.4px}
+32%{translate:126.3px 369.9px}
+32.5%{translate:152.2px 348.3px}
+33%{translate:179.7px 320.3px}
+33.5%{translate:208.2px 283.6px}
+34%{translate:236.2px 234.7px}
+34.5%{translate:259.4px 165px}
+34.6%{translate:261.1px 145.5px}
+35%,100%{translate:261.2px 148.9px}
+}
+@keyframes chess-pawn-all-rotate-7 {
+0%,31.5%{rotate:71.83deg}
+32%{rotate:64.97deg}
+32.5%{rotate:57.01deg}
+33%{rotate:47.63deg}
+33.5%{rotate:36.3deg}
+34%{rotate:21.9deg}
+34.5%{rotate:0.76deg}
+34.6%{rotate:-6.25deg}
+35%,100%{rotate:-5.26deg}
+}
+@keyframes chess-pawn-head-shown-5 {
+0%,31%{opacity:0}
+31.5%,100%{opacity:1}
+}
+@keyframes chess-pawn-head-shape-7 {
+0%,31.5%{d:path("M19 155c31 36 80 24 87 14s38 46 25 51-59 1-71-7c-42-29-41-58-41-58Z")}
+34.6%,35%,100%{d:path("M14 144c33 34 81 19 87 9s41 44 28 50-59 4-71-4c-44-26-44-55-44-55Z")}
+}
+@keyframes chess-pawn-head-translate-4 {
+0%,31.5%{translate:-667.5px 145px}
+32%{translate:-660.7px 143.4px}
+33%{translate:-648.3px 139.2px}
+34%{translate:-637.1px 134.8px}
+34.6%,35%,100%{translate:-631px 132.2px}
+}
+@keyframes chess-pawn-neck-shape-23 {
+0%,31%{d:path("M85 9c39 0 56 44 68 103 11 53 8 103-27 118-65 28-97-20-114-94-18-78 7-133 73-127Z")}
+34.6%,35%,100%{d:path("M125 14c41 7 59 40 68 94 9 53-10 92-46 110-82 39-129-28-138-81-9-53 27-137 116-123Z")}
+}
+@keyframes chess-pawn-neck-shape-24 {
+0%,31%{d:path("M70 11c34-7 71 41 83 97 11 55-3 111-38 118-28 5-55-31-71-100-16-72-1-110 26-115Z")}
+34.6%,35%,100%{d:path("M96 19c38-6 88 31 96 85 9 53-26 102-64 108-38 6-76-32-84-85-9-53 14-102 52-108Z")}
+}
+@keyframes chess-pawn-all-translate-8 {
+0%,31%{translate:80.4px 399px}
+31.5%{translate:102.3px 386.4px}
+32%{translate:126.3px 369.9px}
+32.5%{translate:152.2px 348.3px}
+33%{translate:179.7px 320.3px}
+33.5%{translate:208.2px 283.6px}
+34%{translate:236.2px 234.7px}
+34.5%{translate:259.4px 165px}
+34.6%{translate:261.1px 145.5px}
+35%,100%{translate:261.2px 148.9px}
+}
+@keyframes chess-pawn-all-rotate-8 {
+0%,31%{rotate:77.8deg}
+31.5%{rotate:71.83deg}
+32%{rotate:64.97deg}
+32.5%{rotate:57.01deg}
+33%{rotate:47.63deg}
+33.5%{rotate:36.3deg}
+34%{rotate:21.9deg}
+34.5%{rotate:0.76deg}
+34.6%{rotate:-6.25deg}
+35%,100%{rotate:-5.26deg}
+}
+@keyframes chess-pawn-body-shape-9 {
+0%,31%{d:path("M262 306c-81-25-154-29-188-22-52 11-80-114-38-128 36-13 131-48 164-110s108 279 62 260Z")}
+34.6%,35%,100%{d:path("M234 315c-35-18-116-38-147-32-52 11-87-108-35-125 36-12 91-35 125-96s102 275 57 253Z")}
+}
+@keyframes chess-pawn-body-shape-10 {
+0%,31%{d:path("M166 449c2-1-166-24-167-26-97-166-85-277-85-277l105 21c0 0 74 58 129 110 8 13 18 172 18 172Z")}
+32%{d:path("M219 457c2-1-225-31-226-33-97-166-79-261-79-261l96 20c0 0 75 50 160 80 13 8 49 194 49 194Z")}
+34%{d:path("M335 474c1-1-354-46-355-48-97-166-67-227-67-227l78 20c0 0 75 31 226 14 26-3 118 241 118 241Z")}
+34.6%,35%,100%{d:path("M363 478c1-1-385-50-386-52-97-166-64-218-64-218l73 20c0 0 76 26 243-3 28-5 134 253 134 253Z")}
+}
+@keyframes chess-pawn-neck-shape-25 {
+0%,31%{d:path("M163 6c57-15 78 58 103 145s43 165-13 174c-83 22-134-35-158-122s-12-181 68-197Z")}
+34.6%,35%,100%{d:path("M136 18c59-9 99 48 123 135s25 160-29 178c-111 37-182-18-206-105s2-192 112-208Z")}
+}
+@keyframes chess-pawn-neck-shape-26 {
+0%,31%{d:path("M172 3c26-3 78 56 102 143s32 158-7 176c-83 40-134-35-158-122s-17-190 63-197Z")}
+34.6%,35%,100%{d:path("M145 16c35-3 103 45 127 132s22 151-29 178c-112 58-181-19-205-106s-4-195 107-204Z")}
+}
+@keyframes chess-pawn-neck-shape-27 {
+0%,31%{d:path("M162 4c62-28 123 50 148 140s1 179-59 189c-49 10-101-50-126-140s-9-174 37-189Z")}
+34.6%,35%,100%{d:path("M128 18c65-18 138 40 163 130s-8 176-73 194c-66 19-139-39-164-129s8-176 74-195Z")}
+}
+@keyframes chess-pawn-base-shape-19 {
+0%,31%{d:path("M387 452c-47 40-165 43-234-22-28-25-54-82-69-134-18-66-21-112-13-141 15-58 94-167 208-147")}
+34.6%,35%,100%{d:path("M359 453c-44 31-171 58-256-15-41-35-66-78-79-120-14-45-15-88-7-122 16-70 113-196 246-168")}
+}
+@keyframes chess-pawn-shadow-shape-3 {
+0%,31%{d:path("M-205-84l-100 474 604 103 89-235c0 0-171 4-385-174-58-49-76-95-76-95 0 0-132-73-132-73Z")}
+31.4%{d:path("M-201-103l-104 496 605 105 77-238c0 0-157 14-377-187-61-55-60-97-60-97 0 0-141-79-141-79Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+33.8%{d:path("M-177-214l-132 627 610 119 10-262c0 0-226 14-338-233-20-44 42-112 42-112 0 0-192-139-192-139Z");animation-timing-function:cubic-bezier(.17,.17,1,1)}
+34.6%,100%{d:path("M-169-252l-141 672 612 123-13-269c0 0-191-10-271-286-14-49-32-88-50-119-62-105-137-121-137-121Z")}
+}
+@keyframes chess-pawn-shine-shape-3 {
+0%,31%{d:path("M24 15c-7 1-13 7-10 14 3 8 16 10 24 12 11 2 22 5 26-3 3-6-5-13-13-18-8-4-19-6-27-5Z")}
+31.5%,100%{d:path("M41 7c-7 0-12 6-10 13 4 7 17 9 25 11 10 3 21 6 24-2 2-6-5-13-12-17-8-4-19-7-27-5Z")}
+}
+@keyframes chess-pawn-base-shape-20 {
+0%,31%{d:path("M264 11c87-23 120 92 160 235s63 287-25 299c-141 23-200-57-247-226-47-173-16-282 112-308Z")}
+34.6%,35%,100%{d:path("M228 26c90-12 154 83 194 227s17 281-70 297c-181 33-272-63-312-207-40-143 20-293 188-317Z")}
+}
+@keyframes chess-pawn-base-shape-21 {
+0%,31%{d:path("M190 395c13 34 33 33 23 6-26-70-42-131-47-196-3-33-20-28-19 0 5 68 21 128 43 190Z")}
+32.2%{d:path("M146 378c11 33 34 36 24 8-24-65-44-137-39-202 2-25-16-23-18 9-4 63 12 128 33 185Z");animation-timing-function:cubic-bezier(.17,.17,1,1)}
+34.6%,35%,100%{d:path("M57 345c10 29 36 42 25 10-11-31-40-105 3-210 12-31-4-33-13-11-24 59-50 120-15 211Z")}
+}
+@keyframes chess-pawn-base-shape-22 {
+0%,31%{d:path("M264 10l10-2c77-13 154 57 204 233 50 179 15 281-68 303-7 2-14 2-17 3-64 11-146-83-187-233-43-158-22-271 37-296 4-1 13-6 21-8Z")}
+34.6%,35%,100%{d:path("M217 30l13-3c103-19 213 72 251 209 40 144-14 284-120 313-5 1-9 2-13 3-103 19-214-72-252-209-37-136 9-268 103-307 6-3 12-5 18-6Z")}
+}
+@keyframes chess-pawn-chesspawn-shown-7 {
+0%,35%,100%{opacity:0}
+31%{opacity:1}
+}
+@keyframes chess-pawn-head-translate-5 {
+43%,0%,35%{translate:-631px 132.2px}
+43.5%{translate:-630.3px 132.2px}
+44%{translate:-628.1px 132.4px}
+44.5%{translate:-624.4px 132.7px}
+45%{translate:-619.3px 133.2px}
+45.5%{translate:-612.7px 133.8px}
+46%{translate:-604.5px 134.5px}
+46.5%{translate:-594.9px 135.3px}
+47%{translate:-583.9px 136.3px}
+47.5%{translate:-571.3px 137.4px}
+48%{translate:-557.3px 138.6px}
+48.5%{translate:-541.8px 140px}
+49%{translate:-524.9px 141.4px}
+49.5%{translate:-506.7px 143px}
+50%{translate:-487.1px 144.8px}
+50.5%{translate:-466.4px 146.6px}
+51%{translate:-444.6px 148.5px}
+51.5%{translate:-421.9px 150.5px}
+52.5%{translate:-375.1px 154.5px}
+53%{translate:-352.2px 156.6px}
+53.5%{translate:-330.9px 158.4px}
+54%{translate:-313.3px 160px}
+61.5%,100%{translate:-313.1px 160px}
+}
+@keyframes chess-pawn-head-rotate-4 {
+0%,35%{rotate:-0.03deg}
+61.5%,100%{rotate:0deg}
+}
+@keyframes chess-pawn-head-scale-4 {
+43%,0%,35%{scale:1 1}
+54%,61.5%,100%{scale:0.85 0.85}
+}
+@keyframes chess-pawn-all-translate-9 {
+0%,35%{translate:261.1px 146.2px}
+36%{translate:261.2px 151.4px}
+36.5%{translate:261.2px 153.3px}
+37%{translate:261.2px 154.6px}
+37.5%{translate:261.2px 155.4px}
+38%{translate:261.3px 155.7px}
+38.5%{translate:261.3px 155.2px}
+39%{translate:261.3px 153.4px}
+39.5%{translate:261.3px 149.8px}
+40%,43%,61.5%,100%{translate:261.1px 145.5px}
+42%{translate:261.1px 148.5px}
+}
+@keyframes chess-pawn-all-rotate-9 {
+0%,35%{rotate:-5.92deg}
+36%{rotate:-4.52deg}
+36.5%{rotate:-3.96deg}
+37%{rotate:-3.57deg}
+38%{rotate:-3.26deg}
+38.5%{rotate:-3.41deg}
+39%{rotate:-3.95deg}
+39.5%{rotate:-4.98deg}
+40%,43%,61.5%,100%{rotate:-6.25deg}
+42%{rotate:-5.26deg}
+}
+@keyframes chess-pawn-null-translate {
+43%,0%,35%{translate:512px 512px}
+43.5%{translate:510.1px 512px}
+44%{translate:506.3px 512px}
+44.5%{translate:501.7px 512px}
+45%{translate:495.5px 512px}
+45.5%{translate:487.5px 512px}
+46%{translate:477.7px 512px}
+46.5%{translate:466px 512px}
+47%{translate:452.2px 512px}
+47.5%{translate:437.5px 512px}
+48%{translate:421.3px 512px}
+48.5%{translate:402.5px 512px}
+49%{translate:382.2px 512px}
+49.5%{translate:360.5px 512px}
+50%{translate:337.5px 512px}
+50.5%{translate:313.3px 512px}
+51.5%{translate:262.6px 512px}
+52%{translate:237.9px 512px}
+56%{translate:-47.5px 512px}
+60%{translate:-407.4px 512px}
+60.5%,61.5%,100%{translate:-408px 512px}
+}
+@keyframes chess-pawn-head-shown-7 {
+0%,35%{opacity:1}
+61.5%,100%{opacity:0}
+}
+@keyframes chess-pawn-head-translate-6 {
+0%,35%,43%{translate:-631px 132.2px}
+36%{translate:-631.3px 132.2px}
+37.5%{translate:-632.7px 132.2px}
+39%{translate:-635.2px 132.2px}
+40.5%{translate:-638.5px 132.2px}
+42%{translate:-634.4px 132.2px}
+43.5%{translate:-630.3px 132.2px}
+44%{translate:-628.1px 132.2px}
+44.5%{translate:-624.4px 132.2px}
+45%{translate:-619.2px 132.3px}
+45.5%{translate:-612.6px 132.5px}
+46%{translate:-604.4px 132.8px}
+46.5%{translate:-594.8px 133.2px}
+47%{translate:-583.7px 133.9px}
+47.5%{translate:-571.1px 134.7px}
+48%{translate:-557.1px 135.7px}
+48.5%{translate:-541.6px 137px}
+49%{translate:-524.7px 138.4px}
+49.5%{translate:-506.4px 140.1px}
+50%{translate:-486.9px 141.9px}
+50.5%{translate:-466.2px 144px}
+51%{translate:-444.4px 146.2px}
+51.5%{translate:-421.7px 148.6px}
+52.5%{translate:-375.1px 153.6px}
+53%{translate:-352.1px 156px}
+53.5%{translate:-330.9px 158.3px}
+54%{translate:-313.3px 160px}
+61.5%,100%{translate:-313.1px 160px}
+}
+@keyframes chess-pawn-neck-shape-28 {
+43%,0%,35%{d:path("M125 14c41 7 59 40 68 94s-10 92-46 110c-82 39-129-28-138-81s27-137 116-123Z")}
+44%{d:path("M128 15c41 6 59 40 68 93s-10 92-47 110c-82 39-129-28-138-81s28-137 117-122Z")}
+45%{d:path("M136 15c41 7 59 41 68 94s-10 92-47 110c-82 38-130-28-138-82s28-136 117-122Z")}
+46%{d:path("M150 16c41 7 59 41 67 95s-11 92-48 109c-83 38-130-29-138-83s29-136 119-121Z")}
+47%{d:path("M169 18c42 7 60 41 68 95s-12 92-50 108c-84 38-131-30-139-83s31-136 121-120Z")}
+48%{d:path("M194 20c42 8 60 42 67 96s-13 91-51 108c-86 36-132-32-139-86s32-135 123-118Z")}
+49%{d:path("M225 23c41 8 59 43 66 96s-15 92-54 107c-87 35-133-34-139-87s35-135 127-116Z")}
+50.5%{d:path("M279 27c43 10 60 45 66 99s-17 91-58 105c-89 32-135-38-140-91s39-134 132-113Z")}
+53%{d:path("M386 36c44 12 61 48 64 102s-22 90-65 103c-96 27-140-46-143-100s47-131 144-105Z")}
+53.5%{d:path("M406 38c45 12 61 48 64 102s-24 90-67 102c-96 27-140-46-143-100s49-132 146-104Z")}
+54%{d:path("M423 39c44 13 60 49 63 103s-24 90-68 102c-97 26-141-48-143-102s50-131 148-103Z")}
+61.5%,100%{d:path("M423 39c45 13 61 49 63 103s-24 90-68 102c-97 26-141-48-143-102s50-131 148-103Z")}
+}
+@keyframes chess-pawn-neck-shape-29 {
+43%,0%,35%{d:path("M96 19c38-6 88 31 96 85s-26 102-64 108-76-32-84-85 14-102 52-108Z")}
+44%{d:path("M99 19c38-6 87 32 96 85s-27 102-65 109-75-32-84-86 15-102 53-108Z")}
+45%{d:path("M107 20c38-6 88 31 96 85s-27 103-65 109-77-33-85-86 16-102 54-108Z")}
+46%{d:path("M120 20c39-5 89 33 97 87s-29 103-67 108-78-33-86-86 18-103 56-109Z")}
+47%{d:path("M139 21c39-5 89 34 97 88s-30 103-69 109-79-34-87-88 20-103 59-109Z")}
+48%{d:path("M163 23c40-5 91 35 98 89s-32 104-72 109-81-35-89-90 23-104 63-108Z")}
+49%{d:path("M192 24c41-4 92 37 99 92s-34 104-75 108-84-36-91-91 26-105 67-109Z")}
+50.5%{d:path("M245 27c43-3 95 40 101 96s-38 105-81 108-90-38-95-94 32-107 75-110Z")}
+53%{d:path("M348 32c46 0 101 47 104 105s-46 106-92 107-99-43-103-101 45-110 91-111Z")}
+53.5%{d:path("M367 33c47 0 102 48 105 107s-48 106-94 106-102-43-104-102 47-110 93-111Z")}
+54%{d:path("M383 34c47 0 103 49 105 108s-49 106-96 106-102-44-105-103 49-111 96-111Z")}
+61.5%,100%{d:path("M383 34c48 0 103 49 105 108s-48 106-96 106-102-44-105-103 49-111 96-111Z")}
+}
+@keyframes chess-pawn-body-shape-11 {
+43%,0%,35%{d:path("M234 315c-35-18-116-38-147-32-52 11-87-108-35-125 36-12 91-35 125-96 33-62 102 275 57 253Z")}
+44%{d:path("M236 315c-35-17-116-38-147-32-52 11-87-107-35-125 36-12 91-35 125-96 34-60 102 274 57 253Z")}
+45%{d:path("M242 315c-36-15-117-35-148-31-51 10-86-107-34-126 36-13 92-36 127-94 35-57 100 271 55 251Z")}
+46%{d:path("M253 317c-37-13-119-34-150-31-51 8-84-108-33-128 37-15 94-38 130-91 36-52 99 266 53 250Z")}
+47%{d:path("M267 318c-38-9-121-29-153-29-48 5-81-109-29-131 37-18 96-40 133-86 38-46 96 258 49 246Z")}
+48%{d:path("M286 320c-41-4-123-24-156-28-47 2-78-109-26-134 38-22 99-43 138-80 41-37 93 248 44 242Z")}
+49%{d:path("M308 323c-42 1-126-19-159-27-45-2-74-109-23-138 40-26 103-46 144-73 44-27 89 237 38 238Z")}
+50.5%{d:path("M349 327c-46 13-132-8-167-24-40-10-66-110-15-146 43-33 109-50 155-60 50-7 82 217 27 230Z")}
+53%{d:path("M429 336c-53 33-143 13-180-19-33-24-52-111-2-160 47-48 121-62 176-35 61 31 68 176 6 214Z")}
+53.5%{d:path("M444 338c-55 37-145 17-183-19-31-27-49-111 1-163 48-50 124-63 180-29 63 37 66 168 2 211Z")}
+54%{d:path("M457 339c-57 40-147 20-186-18-30-29-47-111 3-165 49-52 126-65 184-25 64 43 63 162-1 208Z")}
+61.5%,100%{d:path("M457 339c-57 40-147 20-186-18-29-29-47-111 3-165 49-52 126-65 184-25 64 43 63 162-1 208Z")}
+}
+@keyframes chess-pawn-neck-shape-30 {
+0%,35%{d:path("M136 18c59-9 99 48 123 135s25 160-29 178c-111 37-181-18-206-105s2-192 112-208Z")}
+43%{d:path("M136 18c59-9 99 48 123 135s25 160-29 178c-111 37-182-18-206-105s2-192 112-208Z")}
+44%{d:path("M138 18c59-8 99 49 122 136s25 159-30 178c-110 36-180-20-204-107s2-191 112-207Z")}
+45%{d:path("M144 19c59-8 98 50 121 137s22 159-32 176c-110 36-180-21-203-107s5-191 114-206Z")}
+46%{d:path("M154 21c60-7 97 52 118 138s18 159-36 175c-108 33-176-24-198-111s7-189 116-202Z")}
+47%{d:path("M168 24c61-6 95 53 115 140s12 157-41 172c-107 31-174-29-193-115s11-187 119-197Z")}
+48%{d:path("M187 27c61-3 93 57 109 143s5 156-47 169c-105 27-170-35-186-121s17-184 124-191Z")}
+49%{d:path("M209 31c62-1 90 60 104 146s-5 154-56 165c-103 23-164-41-177-128s23-180 129-183Z")}
+50.5%{d:path("M250 38c63 3 85 67 92 152s-21 152-70 159c-98 14-154-55-162-141s35-173 140-170Z")}
+53%{d:path("M328 52c68 12 76 79 72 164s-54 145-98 145c-90-2-136-81-133-166s59-160 159-143Z")}
+54%,61.5%,100%{d:path("M355 56c69 15 72 84 65 169s-66 143-108 140c-87-7-130-89-122-174s66-156 165-135Z")}
+}
+@keyframes chess-pawn-neck-shape-31 {
+43%,0%,35%{d:path("M145 16c35-3 103 45 127 132s22 151-29 178c-112 58-181-19-205-106s-4-195 107-204Z")}
+44%{d:path("M147 16c35-2 103 46 127 133s21 151-31 177c-111 58-180-19-204-106s-3-195 108-204Z")}
+45%{d:path("M152 17c37-2 104 47 127 134s18 151-34 176c-111 56-179-21-202-108s-1-194 109-202Z")}
+46%{d:path("M162 19c38-1 103 49 125 135s13 151-38 175c-112 53-178-24-200-111s3-192 113-199Z")}
+47%{d:path("M175 22c40-1 103 51 123 137s8 151-44 173c-112 48-176-29-196-116s8-189 117-194Z")}
+48%{d:path("M193 25c42 0 102 54 119 141s0 150-52 169c-113 43-173-35-190-121s14-186 123-189Z")}
+49%{d:path("M214 29c45 2 102 58 116 145s-10 149-63 165c-113 36-169-42-183-128s22-182 130-182Z")}
+50.5%{d:path("M252 36c51 4 102 66 109 152s-26 148-81 159c-113 23-162-56-170-142s35-174 142-169Z")}
+53%{d:path("M326 50c62 9 101 81 97 166s-60 146-116 145c-115-1-150-81-147-166s62-160 166-145Z")}
+54%{d:path("M351 54c66 12 101 86 93 171s-72 146-129 141c-114-10-145-90-137-174s71-155 173-138Z")}
+61.5%,100%{d:path("M352 55c65 11 100 85 92 170s-72 146-129 141c-114-10-145-90-137-174s71-155 174-137Z")}
+}
+@keyframes chess-pawn-neck-shape-32 {
+0%,35%{d:path("M128 18c65-18 138 40 163 130 25 89-8 176-73 194s-139-39-164-129c-25-89 8-177 74-195Z")}
+43%{d:path("M128 18c65-18 138 40 163 130 25 89-8 176-73 194s-139-39-164-129c-25-89 8-176 74-195Z")}
+44%{d:path("M130 19c65-18 138 40 163 129 24 90-9 177-75 195s-138-40-163-130c-24-90 9-176 75-194Z")}
+45%{d:path("M135 20c66-18 139 40 163 131 23 90-12 175-78 192s-138-40-162-131c-23-90 12-175 77-192Z")}
+46%{d:path("M145 21c66-16 139 42 161 134 21 90-16 173-82 189s-139-41-160-133c-22-91 16-174 81-190Z")}
+47%{d:path("M158 23c67-14 140 43 159 137 19 92-22 172-88 186s-138-42-158-136c-19-93 23-173 87-187Z")}
+48%{d:path("M176 26c67-12 139 45 155 141 16 93-30 169-96 181s-138-43-154-140c-17-94 30-170 95-182Z")}
+49%{d:path("M197 29c67-9 140 47 152 147 12 94-40 165-106 174s-138-44-151-144c-13-97 40-168 105-177Z")}
+50.5%{d:path("M235 35c69-4 140 51 145 157 6 96-57 158-123 163s-137-48-144-154c-6-100 58-162 122-166Z")}
+53%{d:path("M309 46c71 6 142 59 133 176-8 102-91 146-157 141s-137-53-131-170c6-107 93-152 155-147Z")}
+54%{d:path("M334 50c72 10 143 62 129 183-12 103-102 141-169 133s-137-54-126-176c11-110 104-149 166-140Z")}
+61.5%,100%{d:path("M334 50c72 10 143 62 129 183-12 103-102 141-169 133s-137-54-125-176c10-110 103-149 165-140Z")}
+}
+@keyframes chess-pawn-base-shape-23 {
+43%,0%,35%{d:path("M359 453c-44 31-171 58-256-15-41-35-66-78-79-120-14-45-15-88-7-122 16-70 113-196 246-168")}
+45%{d:path("M358 453c-44 31-170 57-254-15-41-35-66-77-80-120-14-45-14-91-5-125 16-69 112-193 244-165")}
+47%{d:path("M356 452c-44 31-167 55-250-14-42-34-68-76-82-121-15-46-14-99 0-135 19-66 110-181 238-155")}
+49%{d:path("M353 449c-44 32-163 53-245-12-41-33-68-73-84-121-16-48-12-112 8-153 23-61 107-161 229-137")}
+54%,61.5%,100%{d:path("M341 441c-45 33-146 43-223-6-43-28-73-62-93-122-20-56-9-160 38-216 35-42 94-92 193-76")}
+}
+@keyframes chess-pawn-shadow-shape-4 {
+0%,35%{d:path("M-169-251l-141 671 612 123-12-269c0 0-192-9-272-286-14-49-31-88-50-119-62-105-137-120-137-120Z")}
+35.5%,100%{d:path("M-169-252l-141 672 612 123-13-269c0 0-191-10-271-286-14-49-32-88-50-119-62-105-137-121-137-121Z")}
+}
+@keyframes chess-pawn-all-translate-10 {
+0%,35%{translate:261.1px 146.2px}
+35.5%,100%{translate:261.2px 148.8px}
+}
+@keyframes chess-pawn-all-rotate-10 {
+0%,35%{rotate:-5.92deg}
+35.5%,100%{rotate:-5.27deg}
+}
+@keyframes chess-pawn-shadow-shown {
+0%,35%{opacity:1}
+35.5%,100%{opacity:0}
+}
+@keyframes chess-pawn-base-shape-24 {
+0%,35%{d:path("M228 26c90-12 154 83 194 227s17 281-70 297c-181 33-272-63-312-207-40-143 20-293 188-317Z")}
+43.5%{d:path("M228 26c90-12 154 83 194 227s17 281-70 297c-181 33-273-64-312-207-40-143 20-293 188-317Z")}
+45%{d:path("M226 27c92-12 156 82 195 225s8 283-69 297c-181 33-276-63-315-205-40-144 21-294 189-317Z")}
+47%{d:path("M221 28c96-12 160 81 200 224s-17 286-68 295c-180 34-286-62-324-201-40-144 23-296 192-318Z")}
+54%{d:path("M188 24c126-8 186 81 226 225s-47 281-135 297c-181 33-287-69-315-180-39-151 45-331 224-342Z")}
+61.5%,100%{d:path("M188 24c126-8 186 81 226 225s-47 281-135 297c-181 33-287-69-316-180-38-151 46-331 225-342Z")}
+}
+@keyframes chess-pawn-base-shape-25 {
+0%,35%{d:path("M57 345c11 29 36 42 25 10-11-31-40-105 3-210 13-31-4-33-13-11-24 59-49 120-15 211Z")}
+43%{d:path("M57 345c10 29 36 42 25 10-11-31-40-105 3-210 12-31-4-33-13-11-24 59-50 120-15 211Z")}
+45%{d:path("M53 345c10 28 34 40 23 9-10-32-37-107 5-210 13-31-3-32-12-10-25 58-50 119-16 211Z")}
+46.5%{d:path("M44 343c9 29 32 39 21 7-10-33-33-108 9-207 13-30-2-30-12-9-25 58-49 119-18 209Z")}
+48%{d:path("M30 340c9 29 28 37 18 5-9-35-28-112 14-203 15-30 0-28-9-7-27 56-49 117-23 205Z")}
+52%{d:path("M-21 330c5 30 12 30 6-4-5-44-6-124 34-191 18-28 8-16-2 0-33 53-48 114-38 195Z")}
+54%{d:path("M-42 323c2 31 4 33 4-1-1-74 6-127 45-182 20-27 9-29-4-8-32 52-52 105-45 191Z")}
+61.5%,100%{d:path("M-42 323c2 31 4 33 4-1-1-74 6-127 45-182 20-27 9-29-4-9-32 53-52 106-45 192Z")}
+}
+@keyframes chess-pawn-base-shape-26 {
+0%,35%{d:path("M217 30c4-2 9-3 13-3 103-19 213 72 251 209 40 144-14 284-120 313-5 1-9 2-13 3-103 19-214-72-252-209-37-136 9-268 103-307 6-3 12-5 18-6Z")}
+43%{d:path("M217 30c4-2 8-3 13-3 103-19 213 72 251 209 40 144-14 284-120 313-5 1-9 2-13 3-103 19-214-72-252-209-37-136 9-268 103-307 6-3 12-5 18-6Z")}
+44%{d:path("M217 30c4-2 9-3 14-3 104-18 212 73 250 210 39 143-15 283-121 312-5 2-10 3-15 3-106 18-213-72-250-210-37-135 9-267 103-306 6-3 12-5 19-6Z")}
+44.5%{d:path("M216 29c6-1 11-2 16-2 107-16 212 74 249 211 38 143-16 282-122 311-6 2-12 3-18 4-109 16-212-74-249-212-36-135 11-266 105-305 6-3 13-5 19-7Z")}
+45.5%{d:path("M216 29c7-1 13-2 20-3 113-10 209 78 244 216 36 142-19 278-125 308-8 2-18 3-25 3-122 11-210-77-244-215-34-135 13-263 106-302 8-3 15-6 24-7Z")}
+47%{d:path("M215 28c10-1 19-2 28-2 128 0 206 86 235 225 31 138-24 270-130 299-12 4-30 5-41 5-146 1-205-84-235-224-30-134 20-256 110-294 11-5 21-8 33-9Z")}
+49%{d:path("M217 26c18-1 33 0 55 4 112 19 180 98 202 241 21 123-37 253-142 281-25 6-62 6-87 3-126-13-189-96-207-240-18-132 36-240 120-276 17-8 38-13 59-13Z")}
+52%{d:path("M210 22c29 0 64 5 93 16 86 32 155 113 164 263 6 100-57 226-161 253-42 11-102 7-142-7-97-34-177-107-177-256-2-129 59-216 135-249 27-13 53-20 88-20Z")}
+54%{d:path("M207 20c37 0 67 7 100 20 99 38 169 138 156 282-11 112-71 207-174 233-55 14-135 3-173-12-81-32-177-118-164-270 10-128 76-198 145-229 34-16 66-25 110-24Z")}
+61.5%,100%{d:path("M207 20c38 0 67 7 100 20 99 38 169 138 156 282-11 112-71 207-175 233-54 14-134 3-172-12-81-32-177-118-164-270 10-128 76-198 145-229 34-16 66-25 110-24Z")}
+}
+@keyframes chess-pawn-base-shape-27 {
+0%,72.5%{d:path("M193 57l-153 33c0 0-7 15-7 35 0 20 9 33 10 32l-21 28-15 6c0 0-7 12-6 28 1 18 14 39 60 61 48 22 100 44 222 44s214-25 252-52 42-50 42-60c1-9-2-17-4-22l-1-2-30-32c0 0 7-18 6-37-1-23-13-40-13-40l-114-18-228-4Z")}
+74%{d:path("M193 57l-157 37c0 0-7 11-6 32 0 19 8 33 10 33l-18 23-16 9c0 0-8 11-7 26 1 19 17 43 63 66 44 21 98 46 219 46s216-26 254-53 44-51 45-61c0-9-3-20-5-26l-1-1-29-30c0 0 8-19 6-38-1-20-11-38-11-38l-119-21-228-4Z")}
+76%{d:path("M193 57l-159 38c0 0-6 10-6 31 1 19 9 34 10 34l-16 21-17 10c0 0-8 10-7 25 1 19 18 44 64 68 42 21 97 48 219 48s216-28 254-54 45-52 46-62c0-9-3-21-6-27l-1-1-28-29c0 0 8-20 7-39-2-19-11-36-11-36l-121-23-228-4Z")}
+78%{d:path("M193 57l-157 37c0 0-7 11-6 32 0 19 8 33 9 33l-17 23-16 9c0 0-8 11-7 26 1 19 17 43 63 66 44 21 98 46 219 46s216-26 254-53 44-51 45-61c0-9-3-20-5-26l-1-1-29-30c0 0 8-19 6-38-1-20-11-38-11-38l-119-21-228-4Z")}
+80%{d:path("M193 57l-151 31c0 0-8 17-8 37 1 20 9 32 10 31l-22 30-14 6c0 0-8 12-7 27 1 19 13 38 60 60 49 23 101 43 222 43s214-24 252-51 41-50 41-60c1-8-1-16-4-21l-1-2-30-32c0 0 7-18 6-37-1-24-13-41-13-41l-113-17-228-4Z")}
+83%{d:path("M193 57l-153 33c0 0-7 15-7 35 0 20 9 32 10 32l-21 28-15 6c0 0-7 13-6 28 1 18 14 39 60 61 48 22 100 43 222 43s214-24 252-51 41-50 42-60c1-9-2-17-4-22l-1-2-30-32c0 0 7-18 6-37-1-23-13-40-13-40l-114-18-228-4Z")}
+100%{d:path("M193 57l-151 31c0 0-8 17-8 37 1 20 9 32 10 31l-22 30-14 6c0 0-8 12-7 27 1 19 13 38 60 60 49 23 101 43 222 43s214-24 252-51 41-50 41-60c1-9-1-16-4-21l-1-2-30-32c0 0 7-18 6-37-1-24-13-41-13-41l-113-17-228-4Z")}
+}
+@keyframes chess-pawn-base-shape-28 {
+0%,72.5%{d:path("M112 3c0 0 80 21 175 22 128 2 177-26 177-26s30 28 42 41 29 39 29 39-55 91-250 89-245-78-245-78 11-28 32-50c14-15 40-37 40-37Z")}
+74%{d:path("M120-6c0 0 71 40 166 41 128 2 177-38 177-38s29 27 43 43 34 42 34 42-60 100-256 98-248-86-248-86 14-32 31-50c18-18 53-50 53-50Z")}
+76%{d:path("M123-10c0 0 67 48 163 49 128 2 176-43 176-43s29 27 44 43 36 45 36 45-63 102-258 101-250-90-250-90 15-33 31-49c19-20 58-56 58-56Z")}
+78%{d:path("M120-6c0 0 70 42 166 44 128 1 177-41 177-41s29 27 43 42 34 43 34 43-60 100-256 98-248-86-248-86 14-32 31-50c18-18 53-50 53-50Z")}
+80%{d:path("M109 6c0 0 81 25 177 26 128 2 178-32 178-32s30 28 42 41 28 37 28 37-54 88-249 86-243-76-243-76 10-27 31-49c13-14 36-33 36-33Z")}
+83%{d:path("M112 3c0 0 79 34 174 35 128 2 178-39 178-39s30 28 42 41 29 39 29 39-55 91-250 89-245-78-245-78 11-28 32-50c14-15 40-37 40-37Z")}
+86%,100%{d:path("M109 6c0 0 82 27 178 28 127 2 177-34 177-34s30 28 42 41 28 37 28 37-54 88-249 86-243-76-243-76 10-27 31-49c13-14 36-33 36-33Z")}
+}
+@keyframes chess-pawn-base-shape-29 {
+0%,72.5%{d:path("M43 157c0 0-12 7-20 16-12 11-16 18-16 18s25 95 274 98c246 4 291-101 291-101s-8-11-16-19-14-13-14-13-72 82-262 80c-181-1-237-79-237-79Z")}
+74%{d:path("M40 159c0 0-11 6-20 14-11 12-14 18-14 18s22 100 270 107c256 8 298-110 298-110s-7-10-16-18-13-12-13-12-74 90-264 88c-181-2-241-87-241-87Z")}
+76%{d:path("M38 159c0 0-10 6-19 15-11 11-14 16-14 16s22 103 270 112c259 9 299-114 299-114s-6-9-14-18-14-11-14-11-75 93-265 91c-181-2-243-91-243-91Z")}
+78%{d:path("M39 159c0 0-10 6-19 14-11 12-14 18-14 18s22 100 270 107c256 8 298-110 298-110s-7-10-16-18-13-12-13-12-74 90-264 88c-181-2-242-87-242-87Z")}
+80%,86%,100%{d:path("M44 156c0 0-12 8-21 17-11 11-15 19-15 19s26 93 274 95c243 2 289-99 289-99s-8-12-16-20-14-12-14-12-71 79-261 77c-181-2-236-77-236-77Z")}
+83%{d:path("M43 157c0 0-11 7-20 16-12 11-16 18-16 18s25 95 274 98c246 4 291-101 291-101s-8-11-16-19-14-13-14-13-72 82-262 80c-181-2-237-79-237-79Z")}
+}
+@keyframes chess-pawn-base-shape-30 {
+0%,72.5%,83%{d:path("M107 43c-15-4-44 25-40 43 2 10 7 20 35 30 26 10 63 9 63-6 0-20-32-19-41-36-7-14-2-27-17-31Z")}
+74%{d:path("M103 45c-14-4-43 25-40 44 2 9 9 19 37 29 26 10 53 9 53-6 0-20-23-19-32-37-7-14-3-26-18-30Z")}
+76%{d:path("M102 46c-15-4-44 25-40 43 2 10 9 20 37 30 26 10 49 9 49-6 0-20-20-19-29-37-7-14-2-26-17-30Z")}
+78%{d:path("M103 45c-14-4-43 25-40 44 2 9 9 19 37 29 26 10 52 9 52-6 0-20-22-19-31-37-7-14-3-26-18-30Z")}
+80%,86%,100%{d:path("M108 42c-15-4-43 26-40 44 2 9 7 19 35 30 26 9 66 8 66-7 0-20-35-18-44-36-7-14-2-27-17-31Z")}
+}
+@keyframes chess-pawn-base-shape-31 {
+0%,72.5%{d:path("M31 182c-7 7-7 23 12 36 21 14 53 33 101 43 51 11 99 9 96-7-2-12-43-1-115-31-44-18-60-29-69-35-5-4-16-17-25-6Z")}
+74%{d:path("M29 182c-7 7-8 22 11 36 20 15 47 31 94 45 54 16 93 18 91 2-2-12-40-8-99-35-44-20-63-34-72-41-5-5-15-17-25-7Z")}
+75%{d:path("M28 182c-7 7-8 22 11 36 20 16 45 31 92 46 55 17 91 21 89 4-2-11-38-10-94-37-43-20-64-35-72-42-6-4-16-17-26-7Z")}
+76%{d:path("M28 182c-7 7-8 22 11 36 20 16 44 31 91 46 55 18 90 22 88 5-1-11-37-11-92-37-43-21-64-36-73-43-5-4-15-17-25-7Z")}
+77%{d:path("M28 182c-7 7-8 22 11 36 20 16 45 31 92 46 55 17 91 21 89 4-2-11-38-10-94-36-43-21-64-36-72-43-6-4-16-17-26-7Z")}
+78%{d:path("M29 182c-7 7-8 22 11 36 20 15 47 31 94 45 54 16 93 18 90 2-1-12-39-8-98-35-44-20-63-34-72-41-5-5-15-17-25-7Z")}
+80%,86%,100%{d:path("M31 182c-6 7-6 23 14 36 21 13 54 33 103 42 49 9 100 6 97-10-2-11-45 1-121-29-44-17-58-27-67-33-6-5-16-17-26-6Z")}
+83%{d:path("M31 182c-7 7-7 23 12 36 21 14 53 33 102 43 50 10 98 9 95-8-2-11-43 0-115-30-44-18-60-29-68-35-6-4-17-17-26-6Z")}
+}
+@keyframes chess-pawn-all-rotate-11 {
+0%,72.5%{rotate:-0.38deg}
+73.5%{rotate:-1.23deg}
+74%{rotate:-1.53deg}
+75%{rotate:-1.89deg}
+76%{rotate:-2deg}
+77.5%{rotate:-1.75deg}
+78.5%{rotate:-1.24deg}
+80%,86%,100%{rotate:0deg}
+82%{rotate:0.81deg}
+83%{rotate:1deg}
+84%{rotate:0.82deg}
+}
+@keyframes chess-pawn-base-shown-3 {
+0%,35%{opacity:0}
+72.5%,100%{opacity:1}
+}
+@keyframes chess-pawn-body-shape-12 {
+0%,72.5%{d:path("M98 2l0 38c0 0 26 48 76 48s75-54 75-54l1-34-152 2Z")}
+76%{d:path("M94 1l0 39c0 0 30 48 80 48s80-54 80-54l1-33-161 0Z")}
+78%{d:path("M96 1l0 39c0 0 28 48 78 48s79-54 79-54l0-34-157 1Z")}
+80%,100%{d:path("M99 2l0 38c0 0 25 48 75 48s74-54 74-54l1-34-150 2Z")}
+}
+@keyframes chess-pawn-body-shape-13 {
+0%,72.5%,83%{d:path("M98 40c0 0 25 11 75 11s76-17 76-17 1 60 22 113c24 56 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 15-11 15-11s38-49 54-97 15-99 15-99Z")}
+74%{d:path("M96 40c0 0 27 11 77 11s80-17 80-17 2 73 18 113c23 53 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 19-10 19-10s32-53 48-104 15-93 15-93Z")}
+76%{d:path("M94 40c0 0 29 11 79 11s81-17 81-17 3 78 17 113c22 51 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 21-10 21-10s30-54 45-106 14-91 14-91Z")}
+78%{d:path("M95 40c0 0 28 11 78 11s80-17 80-17 2 73 18 113c23 53 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 19-10 19-10s32-53 48-104 14-93 14-93Z")}
+80%,86%,100%{d:path("M99 40c0 0 24 11 74 11s75-17 75-17 0 56 23 113c24 57 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 14-11 14-11s40-48 56-96 15-100 15-100Z")}
+}
+@keyframes chess-pawn-neck-shape-33 {
+0%,72.5%{d:path("M7 56l0 0c2 2 79 33 175 34 130 2 176-38 179-39l0-1c0 0 1-7-1-16-2-7-4-11-6-14-4-7-12-5-12-5l-158 32-179-21c0 0-5 9-4 15 0 11 5 14 6 15Z")}
+74%,78%{d:path("M11 56l0 0c8 9 75 36 171 37 145 2 179-38 181-39l0-1c0 0 1-15 0-24-1-6-4-12-6-15-3-5-15 1-15 1l-158 32-180-28c0 0-4 15-2 21 2 11 6 14 9 16Z")}
+75%,77%{d:path("M13 56l0 0c10 11 74 38 169 39 150 1 179-39 181-41l1 0c0 0 1-18 0-27-1-5-4-11-6-14-3-5-16 2-16 2l-158 32-180-30c0 0-4 16-2 23 3 11 7 13 11 16Z")}
+76%{d:path("M13 56l0 0c11 12 74 38 169 39 151 1 179-39 182-40l0-1c0 0 1-18 0-28 0-5-4-11-6-14-3-4-16 3-16 3l-158 32-180-30c0 0-4 16-2 23 4 11 7 13 11 16Z")}
+80%,86%,100%{d:path("M5 55l0 0c0 0 81 33 177 34 125 1 176-38 178-39l0 0c0 0 1-6-1-14-2-7-4-12-6-14-5-8-11-7-11-7l-158 32-179-18c0 0-5 6-5 13 0 10 5 13 5 13Z")}
+83%{d:path("M7 56l0 0c2 2 79 33 175 34 130 1 176-38 178-39l1-1c0 0 1-7-1-16-2-7-4-11-6-14-4-7-12-5-12-5l-158 32-179-21c0 0-5 9-4 15 0 11 5 14 6 15Z")}
+}
+@keyframes chess-pawn-neck-shape-34 {
+0%,72.5%{d:path("M321 0c0 0 15 1 23 6 6 4 13 18 13 21-1 6-40 45-170 42-134-3-182-39-182-43 0-1 8-13 19-18 11-4 20-4 20-4s46 31 141 31 136-35 136-35Z")}
+74%{d:path("M312-16c0 0 16 7 28 13 8 5 19 15 20 28 1 14-31 54-175 50-134-3-179-42-181-56 1-6 8-14 27-24 11-4 27-7 27-7s33 52 128 52 126-56 126-56Z")}
+75%,77%{d:path("M310-21c0 0 15 9 29 16 8 4 21 13 22 29 2 17-28 57-176 54-135-4-179-44-181-61 1-7 8-15 30-26 10-5 29-9 29-9s29 60 123 60 124-63 124-63Z")}
+76%{d:path("M309-23c0 0 16 10 30 17 8 4 21 13 22 30 2 18-27 58-176 54-135-3-179-43-181-61 1-8 8-16 30-27 10-5 30-9 30-9s28 61 123 61 122-65 122-65Z")}
+78%{d:path("M312-16c0 0 16 7 28 13 8 5 19 15 20 28 1 14-31 54-175 50-134-3-179-42-181-56 1-6 8-14 27-24 11-4 28-8 28-8s32 53 127 53 126-56 126-56Z")}
+80%{d:path("M323 5c0 0 16-1 22 4 5 4 11 19 11 19-2 2-43 41-169 38-133-3-182-37-182-37 0 0 8-14 17-16 10-4 17-3 17-3s50 24 145 24 139-29 139-29Z")}
+83%{d:path("M321 0c0 0 15 1 23 6 6 5 13 18 13 21-1 5-40 44-170 41-134-3-182-38-182-42 0-1 8-13 19-17 11-4 20-4 20-4s46 30 141 30 136-35 136-35Z")}
+86%,100%{d:path("M324 5c0 0 15-1 21 4 5 4 11 19 11 19-2 2-43 41-169 38-133-3-182-37-182-37 0 0 8-13 17-16 10-4 17-3 17-3s50 24 145 24 140-29 140-29Z")}
+}
+@keyframes chess-pawn-neck-shape-35 {
+0%,72.5%{d:path("M182 31c50 0 99-10 116-17 16-6 25-16 35-14 9 2 17 11 17 13 0 4-53 46-168 41-123-4-170-32-169-37 0-1 11-13 29-13 4 1 4 6 31 13 27 8 61 14 109 14Z")}
+74%{d:path("M184 36c49 0 117-13 131-25 9-7 4-18 2-26 11 2 36 19 36 27 0 17-54 51-169 47-123-5-169-32-165-50 1-6 17-19 37-21 2 0-10 17 12 26 29 11 68 22 116 22Z")}
+75%{d:path("M184 37c49 0 123-13 136-27 7-7-2-19-8-30 12 2 43 22 42 32 0 20-54 52-170 48-123-5-169-31-164-54 2-7 20-20 41-24 0 1-15 22 6 31 28 13 69 24 117 24Z")}
+76%{d:path("M184 38c50 0 125-14 138-28 6-7-5-19-12-31 13 2 45 22 45 33-1 21-55 53-171 48-123-4-168-31-163-55 1-7 21-21 41-24 0 1-16 22 4 32 29 13 70 25 118 25Z")}
+77%{d:path("M184 37c49 0 123-13 136-27 7-7-2-19-8-30 12 2 43 22 42 32 0 20-54 52-170 48-123-5-169-31-164-54 2-7 20-21 41-24 0 1-15 22 6 31 28 13 69 24 117 24Z")}
+78%{d:path("M184 36c49 0 117-13 131-25 9-7 4-18 2-26 11 2 36 19 36 27 0 17-54 51-169 47-123-5-169-32-165-50 1-6 17-19 37-22 2 1-10 18 12 27 28 11 68 22 116 22Z")}
+80%,86%,100%{d:path("M182 30c49 0 92-10 110-16 18-5 32-14 46-9 8 3 11 9 11 9 0 0-52 44-168 39-123-5-170-33-170-33 0 0 8-11 26-10 5 0 10 2 37 8 28 6 60 12 108 12Z")}
+83%{d:path("M182 31c50 0 98-11 115-17 16-6 26-15 36-14 9 3 17 11 17 13 0 4-53 46-168 41-123-4-170-32-169-36 0-2 10-14 29-13 4 0 4 5 31 12 27 8 61 14 109 14Z")}
+}
+@keyframes chess-pawn-neck-shape-36 {
+0%,72.5%{d:path("M66-2l0 0c0 0-24 0-44 12-23 13-20 42-20 42 0 1-2 28 28 43 25 13 50 15 50 15s35 4 77 4 71-5 75-6 24-4 45-17c16-10 22-26 22-39 0-12-1-14-1-14l0 0c-1-2-6-21-22-30-20-10-47-9-47-9s-32 0-74 0-89-1-89-1Z")}
+74%{d:path("M63-13l0 0c0 0-26 5-46 17-24 14-21 47-21 48 0 1-1 29 30 45 27 13 52 19 52 19s36 8 80 7 61-5 78-10 31-9 48-23c15-13 22-27 22-41 0-13-1-15-1-15l0 0c-1-2-6-25-23-34-21-10-49-14-49-14s-34 0-77 0-93 1-93 1Z")}
+75%,77%{d:path("M62-17l0 0c0 0-26 7-47 19-24 15-21 49-21 50 0 1-1 29 31 45 27 14 53 21 53 21s36 9 80 8 59-6 79-12 33-10 49-24c15-14 22-28 22-43 0-12-1-14-1-14l0 0c-1-2-6-27-23-35-21-11-50-16-50-16s-34 0-78 0-94 1-94 1Z")}
+76%{d:path("M62-18l0 0c0 0-26 7-47 20-25 14-21 49-21 49 0 2-1 30 30 46 27 14 53 21 53 21s37 9 81 9 58-6 80-13 33-10 48-24c16-14 23-28 23-43 0-12-1-15-1-15l-1 0c0-2-6-26-23-35-21-11-50-16-50-16s-34-1-78 0-94 1-94 1Z")}
+78%{d:path("M63-13l0 0c0 0-26 5-46 17-24 14-21 47-21 48 0 1-1 29 30 45 26 13 52 19 52 19s36 8 80 7 61-5 78-10 31-9 48-23c15-13 22-27 22-42 0-12-1-14-1-14l0 0c-1-2-6-25-23-34-21-10-49-14-49-14s-34 0-77 0-93 1-93 1Z")}
+80%{d:path("M67 2l0 0c0 0-24-2-43 10-24 13-20 40-20 40 0 2-2 28 28 43 24 13 49 13 49 13s35 3 76 3 73-5 73-5 23-2 45-14c16-10 22-26 22-39 0-11-1-14-1-14l0 0c-1-2-6-20-22-28-19-10-46-7-46-7s-32-1-73-1-88-1-88-1Z")}
+83%{d:path("M66-1l0 0c0 0-24-1-44 11-23 13-20 42-20 42 0 1-1 28 28 43 25 13 50 15 50 15s35 4 77 4 71-5 75-6 24-4 45-17c16-10 22-26 22-39 0-12-1-14-1-14l0 0c-1-2-6-21-22-30-20-10-47-8-47-8s-32-1-74-1-89 0-89 0Z")}
+86%,100%{d:path("M67 2l0 0c0 0-24-2-43 10-23 13-20 40-20 40 0 2-2 28 28 43 24 13 49 13 49 13s35 3 76 3 73-5 73-5 23-2 44-14c17-10 23-26 23-39 0-11-1-14-1-14l0 0c-1-2-6-20-22-28-19-10-46-7-46-7s-32-1-73-1-88-1-88-1Z")}
+}
+@keyframes chess-pawn-neck-shape-37 {
+0%,72.5%{d:path("M66-2c0 0 36 0 78 0l85 1c0 0 27-1 47 9 17 9 22 30 22 30s-14 47-150 46c-127-1-146-32-146-32s-4-29 20-42c20-12 44-12 44-12Z")}
+74%{d:path("M63-13c0 0 38-1 81-1l89 0c0 0 28 4 49 14 18 9 23 34 23 34s-4 48-154 54c-119 5-155-36-155-36s-4-33 21-48c20-12 46-17 46-17Z")}
+75%,77%{d:path("M62-17c0 0 38-1 82-1l90 0c0 0 29 5 50 16 18 9 23 35 23 35s0 48-155 57c-116 6-158-38-158-38s-3-35 21-50c21-12 47-19 47-19Z")}
+76%{d:path("M62-18c0 0 38-1 82-1l90 0c0 0 29 5 50 16 18 9 24 36 24 36s0 48-156 57c-115 7-158-39-158-39s-4-34 21-49c21-13 47-20 47-20Z")}
+78%{d:path("M63-13c0 0 38-1 81-1l89 0c0 0 28 4 49 14 18 9 23 34 23 34s-4 48-154 55c-119 4-155-37-155-37s-4-33 21-48c20-12 46-17 46-17Z")}
+80%,86%,100%{d:path("M67 2c0 0 36 0 77 1l84 1c0 0 27-3 46 7 17 9 22 29 22 29s-18 46-149 43c-130-4-143-31-143-31s-4-27 20-40c19-12 43-10 43-10Z")}
+83%{d:path("M66-1c0 0 37-1 78 0l85 1c0 0 27-2 47 8 17 9 22 30 22 30s-15 47-150 46c-128-2-146-32-146-32s-4-28 20-42c20-12 44-11 44-11Z")}
+}
+@keyframes chess-pawn-neck-shape-38 {
+0%,72.5%{d:path("M42 15c-13-1-33 7-30 24s40 25 59 26c18 1 48 4 48-14s-45-9-63-19 4-16-14-17Z")}
+74%{d:path("M38 10c-13-1-34 8-31 26s36 25 56 27c18 1 48 6 48-13s-40-11-59-20 5-18-14-20Z")}
+76%{d:path("M37 8c-14-1-35 9-33 27s36 25 56 27c17 1 48 7 47-13s-38-11-57-21 6-18-13-20Z")}
+78%{d:path("M38 10c-13-1-34 8-31 26s36 25 56 27c18 1 48 6 47-13s-39-11-58-20 5-18-14-20Z")}
+80%,86%,100%{d:path("M43 16c-13-1-32 7-29 24s41 24 59 25c19 2 49 4 48-14s-45-8-63-18 3-15-15-17Z")}
+83%{d:path("M42 15c-13-1-33 7-30 24s40 25 59 26c18 1 48 4 48-14s-45-9-62-19 3-15-15-17Z")}
+}
+@keyframes chess-pawn-head-shape-8 {
+0%,72.5%{d:path("M281 86c-3-5-34-72-108-83-76-11-144 38-161 113s23 123 23 123l0 0c1 1 8 12 14 17 11 11 19 15 19 15s38 26 84 26c54 0 81-25 81-25s31-19 48-61c24-63 8-108 0-125Z")}
+74%{d:path("M291 73c-2-6-36-79-116-90-83-12-156 40-173 122s23 132 23 132l1 0c1 2 9 13 15 19 12 12 20 16 20 16s41 28 91 28c58 0 87-27 87-27s34-20 52-66c27-67 9-116 0-134Z")}
+75%{d:path("M294 68c-2-6-37-80-118-92-85-12-160 42-178 125s24 136 24 136l1 0c1 1 9 13 15 19 13 12 21 16 21 16s42 29 93 29c60 0 89-28 89-28s35-20 53-68c27-68 10-118 0-137Z")}
+76%{d:path("M295 67c-2-6-37-81-119-93-85-12-161 42-179 126s25 137 25 137l0 0c1 1 9 13 15 18 13 13 22 17 22 17s42 29 93 29c60 0 90-27 90-27s35-21 53-69c28-69 10-119 0-138Z")}
+77%{d:path("M294 68c-2-6-37-80-118-92-85-12-160 42-178 125s24 136 24 136l1 0c1 1 9 13 15 19 13 12 21 16 21 16s42 29 93 29c60 0 90-28 90-28s34-20 52-68c27-68 10-118 0-137Z")}
+78%{d:path("M291 72c-2-5-36-78-116-89-83-12-156 40-174 122s24 132 24 132l1 0c1 2 9 13 14 19 13 12 21 16 21 16s41 28 91 28c58 0 87-27 87-27s34-20 52-66c27-68 9-116 0-135Z")}
+80%{d:path("M277 91c-2-5-32-71-104-81-75-11-141 36-157 110s22 120 22 120l0 0c1 1 8 11 13 16 12 11 19 15 19 15s37 25 82 25c53 0 79-24 79-24s30-18 46-60c24-61 9-105 0-121Z")}
+83%{d:path("M281 87c-3-6-34-73-108-84-76-10-144 38-160 113s22 123 22 123l0 0c1 1 8 12 14 17 11 11 19 15 19 15s38 26 84 26c54 0 81-25 81-25s31-19 48-61c24-62 8-107 0-124Z")}
+86%,100%{d:path("M277 91c-2-5-32-71-104-81-75-11-141 37-157 110s22 120 22 120l0 0c1 1 8 11 13 16 12 11 19 15 19 15s37 25 82 25c53 0 79-24 79-24s30-18 46-60c24-61 9-104 0-121Z")}
+}
+@keyframes chess-pawn-head-shape-9 {
+0%,72.5%{d:path("M35 240c0 0-39-48-22-123s84-124 160-113 108 84 108 84-2 90-85 134-161 18-161 18Z")}
+74%{d:path("M26 238c0 0-42-51-24-132s90-134 173-122 116 90 116 90-2 98-92 145-173 19-173 19Z")}
+75%{d:path("M23 238c0 0-43-53-25-136s93-137 178-125 119 93 119 93-3 100-94 148-178 20-178 20Z")}
+76%{d:path("M22 238c0 0-43-53-25-137s94-138 179-126 120 93 120 93-3 101-95 150-179 20-179 20Z")}
+77%{d:path("M23 238c0 0-43-53-25-136s93-137 178-125 119 92 119 92-3 100-94 149-178 20-178 20Z")}
+78%{d:path("M25 238c0 0-41-51-23-132s90-134 173-122 116 90 116 90-2 98-91 145-175 19-175 19Z")}
+80%,86%,100%{d:path("M38 241c0 0-38-47-22-120s82-121 157-110 105 81 105 81-3 88-83 131-157 18-157 18Z")}
+83%{d:path("M35 240c0 0-39-47-22-123s84-123 160-113 108 84 108 84-2 90-85 134-161 18-161 18Z")}
+}
+@keyframes chess-pawn-head-shape-10 {
+0%,72.5%{d:path("M183 35c13 15 0 23-31 31-29 7-72 42-84 51s-17 8-20 4-13-14 11-46 59-46 76-49 37-3 48 9Z")}
+73.5%{d:path("M156 18c17 13 6 24-24 39-27 14-64 60-74 72s-15 13-19 9-16-11 0-50 50-60 66-68 37-11 51-2Z")}
+74%{d:path("M147 12c18 12 8 24-22 42-27 16-61 67-70 79s-15 15-19 11-18-10-5-51 47-66 63-75 38-15 53-6Z")}
+75%{d:path("M135 5c21 10 10 24-18 45-27 20-58 75-66 89s-14 16-19 13-19-10-9-53 42-73 58-83 38-19 54-11Z")}
+76%{d:path("M132 3c21 10 11 24-18 46-27 20-56 77-64 91s-14 17-19 14-20-9-11-53 42-75 58-86 37-20 54-12Z")}
+77%{d:path("M135 5c20 10 10 24-19 45-26 20-57 75-65 89s-14 16-19 13-19-10-9-53 42-73 58-83 38-19 54-11Z")}
+78%{d:path("M146 12c19 12 8 24-21 42-27 16-61 67-70 80s-15 14-19 11-18-11-5-52 47-66 63-75 37-15 52-6Z")}
+78.5%{d:path("M156 18c17 13 6 23-24 39-28 14-64 61-74 72s-15 13-19 10-17-12-1-51 50-60 66-68 38-12 52-2Z")}
+80%{d:path("M194 43c12 16-1 22-33 27-29 4-76 34-88 42s-18 6-21 2-11-16 15-45 64-39 81-41 37 1 46 15Z")}
+82%{d:path("M185 37c13 16 0 23-31 30-29 6-73 40-85 49s-17 8-20 4-12-15 12-47 60-44 77-47 37-2 47 11Z")}
+83%{d:path("M183 36c14 15 1 22-30 30-29 7-73 42-85 51s-17 8-20 4-12-14 11-47 60-45 76-48 38-3 48 10Z")}
+84%{d:path("M185 37c13 15 0 23-31 30-29 6-73 40-85 49s-17 8-20 4-12-15 12-47 60-44 77-47 37-2 47 11Z")}
+86%{d:path("M195 43c11 16-2 22-34 27-29 4-76 34-88 42s-18 6-21 2-11-16 16-45 63-39 80-41 37 2 47 15Z")}
+100%{d:path("M195 43c11 16-2 22-34 27-29 4-76 34-88 41s-18 7-21 3-11-16 16-45 63-39 80-41 37 2 47 15Z")}
+}
+@keyframes chess-pawn-head-translate-7 {
+70%,0%,64.5%{translate:-723.4px 156.2px}
+70.5%{translate:-733.1px 165.8px}
+71%{translate:-743.7px 176.5px}
+72.5%,100%{translate:-743.5px 176.3px}
+}
+@keyframes chess-pawn-head-rotate-5 {
+70%,0%,64.5%{rotate:-58.49deg}
+70.5%{rotate:-69.56deg}
+71%{rotate:-80.8deg}
+71.5%,72.5%,100%{rotate:-80.99deg}
+}
+@keyframes chess-pawn-head-scale-5 {
+70%,0%,64.5%{scale:0.906 0.906}
+71%,72.5%,100%{scale:0.915 0.915}
+}
+@keyframes chess-pawn-all-translate-11 {
+0%,64.5%{translate:501.4px -7.9px}
+65%{translate:501.4px -1.2px}
+65.5%{translate:501.4px 10.5px}
+66%{translate:501.4px 28px}
+66.5%{translate:501.4px 52.1px}
+67%{translate:501.4px 83.8px}
+67.5%{translate:501.4px 124.3px}
+68%{translate:501.4px 175.2px}
+68.5%{translate:501.4px 238.2px}
+69%{translate:501.4px 315.2px}
+69.5%{translate:501.4px 407.7px}
+70%{translate:501.4px 513.4px}
+70.5%{translate:501.4px 619.8px}
+71%{translate:501.4px 697.3px}
+71.5%,72.5%,100%{translate:501.4px 698.1px}
+}
+@keyframes chess-pawn-head-shown-9 {
+0%,35%,72.5%,100%{opacity:0}
+64.5%{opacity:1}
+}
+@keyframes chess-pawn-neck-shape-39 {
+70%,0%,64.5%{d:path("M70 9c27 3 55 45 69 106 11 53 5 104-22 118-59 25-84-17-104-98-21-85-2-129 57-126Z")}
+71%{d:path("M45 3c37-5 53 48 69 113 12 53 25 114-8 126-48 17-65-13-91-108-27-101-14-129 30-131Z")}
+72.5%,100%{d:path("M45 3c37-6 53 48 69 113 12 53 25 114-9 126-47 17-64-12-90-108-27-101-14-129 30-131Z")}
+}
+@keyframes chess-pawn-neck-shape-40 {
+70%,0%,64.5%{d:path("M61 8c33-7 66 45 78 101 13 56 8 116-25 125-24 5-52-34-70-109-19-77-6-112 17-117Z")}
+71%{d:path("M46 3c35-6 56 50 70 108 14 56 22 123-10 131-18 3-39-33-61-117-24-90-14-119 1-122Z")}
+72.5%,100%{d:path("M46 3c35-6 55 50 70 108 13 56 22 123-11 131-17 3-38-32-60-117-24-90-14-119 1-122Z")}
+}
+@keyframes chess-pawn-body-shape-14 {
+70%,0%,64.5%{d:path("M272 304c-97-29-167-27-203-20-52 11-77-115-38-129 36-12 144-53 177-114s110 280 64 263Z")}
+71%{d:path("M290 298c-127-34-191-21-230-13-52 10-72-120-39-132 35-12 169-61 203-122s114 282 66 267Z")}
+72.5%,100%{d:path("M291 298c-128-34-192-21-231-13-52 10-72-120-39-132 35-12 169-61 203-122s114 282 67 267Z")}
+}
+@keyframes chess-pawn-body-shape-15 {
+70%,0%,64.5%{d:path("M188 453c1-2-190-27-192-29-96-166-82-271-82-271l87-10c0 0 79 92 162 159 14 12 25 151 25 151Z")}
+71%{d:path("M101 440c2-1-94-15-95-18-97-165-91-296-91-296l93-25c0 0 82 124 123 239 7 20-30 100-30 100Z")}
+72.5%,100%{d:path("M101 440c1-1-94-15-95-18-97-165-91-296-91-296l93-26c0 0 82 125 123 240 7 21-30 100-30 100Z")}
+}
+@keyframes chess-pawn-neck-shape-41 {
+70%,0%,64.5%{d:path("M172 3c56-18 72 60 96 147s49 167-7 173c-75 17-118-40-143-127s-15-178 54-193Z")}
+71%{d:path("M190-5c55-22 58 66 82 153s62 171 5 171c-57 6-88-51-112-138s-25-170 25-186Z")}
+72.5%,100%{d:path("M191-5c54-22 57 66 81 153s62 171 5 171c-57 6-87-51-111-138s-25-171 25-186Z")}
+}
+@keyframes chess-pawn-neck-shape-42 {
+70%,0%,64.5%{d:path("M181-2c23-2 70 61 94 148s36 159 0 175c-73 33-118-41-142-128s-22-188 48-195Z")}
+71%{d:path("M198-10c18-2 54 68 78 155s43 163 15 174c-54 20-87-53-111-140s-31-184 18-189Z")}
+72.5%,100%{d:path("M198-10c18-2 54 68 79 155s42 163 14 174c-54 20-87-53-111-140s-31-184 18-189Z")}
+}
+@keyframes chess-pawn-neck-shape-43 {
+70%,0%,64.5%{d:path("M173-1c61-31 118 54 143 143s5 181-54 188c-43 8-88-54-113-143s-15-174 24-188Z")}
+71%{d:path("M195-11c59-37 108 61 133 151s12 182-44 183c-32 4-63-60-88-149s-27-173-1-185Z")}
+72.5%,100%{d:path("M196-11c59-38 107 61 132 151s12 182-44 183c-31 3-63-60-88-149s-26-173 0-185Z")}
+}
+@keyframes chess-pawn-base-shape-32 {
+70%,0%,64.5%{d:path("M396 452c-48 42-162 38-227-25-24-21-50-83-64-138-20-73-24-121-17-147 15-54 88-158 197-141")}
+71%{d:path("M414 451c-50 48-157 29-212-30-16-14-42-86-58-146-21-88-28-137-20-160 14-46 75-138 172-128")}
+72.5%,100%{d:path("M414 451c-50 48-157 29-212-30-15-14-42-86-57-146-22-88-28-137-21-161 15-46 75-138 172-127")}
+}
+@keyframes chess-pawn-shadow-shape-5 {
+70%,0%,64.5%{d:path("M-217-28l-86 408 601 96 123-224c0 0-210-24-408-136-50-29-67-38-100-59-44-27-130-85-130-85Z")}
+71%{d:path("M-230 80l-70 281 597 81 2-200c0 0-139-19-279-62-31-9-60-20-88-30-92-34-162-70-162-70Z")}
+72.5%,100%{d:path("M-230 81l-70 280 597 81 1-200c0 0-138-19-278-62-31-9-60-19-88-29-93-35-162-70-162-70Z")}
+}
+@keyframes chess-pawn-shine-shape-4 {
+70%,0%,64.5%{d:path("M-19 36c-6 2-13 9-10 16 3 8 16 10 24 12 11 1 24 4 29-4 5-6-5-15-12-19-9-5-21-7-31-5Z")}
+71%{d:path("M-88 78c-10-1-23 10-23 19 1 10 9 15 31 19 18 3 52 6 58-3 4-8-24-17-40-22-15-6-13-13-26-13Z")}
+72.5%,100%{d:path("M-88 79c-11-1-24 9-24 18 1 10 10 15 31 19 19 3 53 7 58-3 5-8-23-16-39-22-16-6-13-12-26-12Z")}
+}
+@keyframes chess-pawn-base-shape-33 {
+70%,0%,64.5%{d:path("M276 6c85-26 109 94 149 238s77 288-10 300c-129 19-177-56-225-233-50-183-28-278 86-305Z")}
+71%{d:path("M299-4c84-33 87 100 127 244s108 291 20 301c-102 12-129-52-182-247-55-202-52-270 35-298Z")}
+72.5%,100%{d:path("M299-4c84-33 87 100 127 243s108 292 20 302c-102 12-129-52-181-247-55-203-53-270 34-298Z")}
+}
+@keyframes chess-pawn-base-shape-34 {
+70%,0%,64.5%{d:path("M235 412c13 35 32 30 22 5-28-75-41-127-56-191-9-41-24-33-20-8 14 72 29 127 54 194Z")}
+71%{d:path("M323 449c12 34 36 42 24 4-19-67-38-115-54-183-8-37-26-48-23-21 4 42 21 110 53 200Z")}
+72.5%,100%{d:path("M324 449c12 34 35 43 24 5-19-68-38-115-54-184-9-37-26-48-23-20 4 41 21 109 53 199Z")}
+}
+@keyframes chess-pawn-base-shape-35 {
+70%,0%,64.5%{d:path("M279 4l9-2c69-12 135 51 189 241 53 190 25 280-50 300-9 2-17 1-19 2-52 9-124-86-166-240-45-166-32-273 16-292 3-1 13-7 21-9Z")}
+71%{d:path("M311-9l6-1c52-9 97 41 158 256 60 214 44 279-15 293-11 3-21 2-22 2-26 5-80-92-123-255-49-181-52-275-28-285 1 0 14-7 24-10Z")}
+72.5%,100%{d:path("M311-9l7-1c51-9 95 41 157 256 60 214 45 279-15 293-10 3-21 2-22 2-26 5-79-92-123-255-48-181-52-275-28-285 1 0 15-7 24-10Z")}
+}
+@keyframes chess-pawn-chesspawn-shown-9 {
+0%{opacity:0}
+35%,100%{opacity:1}
+}
+</style>
+<defs><mask id="chess-pawn-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-mask" d="M309 293c-158-40-217-16-258-8-52 11-67-123-40-133 35-13 195-70 229-131s118 284 69 272Z"/></g></g></g></mask><mask id="chess-pawn-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-mask-2" d="M433 450c-53 53-153 20-198-34-7-8-34-89-50-156-25-102-33-153-25-173 14-38 63-118 147-113"/></g></g></g></mask><mask id="chess-pawn-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-mask-3" d="M286 300c-120-33-186-23-224-15-52 10-73-119-38-131 35-13 163-59 196-120s113 281 66 266Z"/></g></g></g></mask><mask id="chess-pawn-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-mask-4" d="M410 451c-50 46-159 32-216-28-18-16-44-86-59-145-22-84-27-132-20-157 15-48 79-143 178-130"/></g></g></g></mask><mask id="chess-pawn-window-5" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null"><g class="chess-pawn-all-7"><g class="chess-pawn-head-13"><g transform="translate(-105.5 -110.3)"><path class="chess-pawn-mask-5" d="M203 116c-1-59-37-82-37-82l-110 164c0 0 8 5 13 7 10 4 16 4 16 4 45 4 118-14 118-93Z"/><path class="chess-pawn-mask-5" d="M55 198c0 0-36-20-45-72s20-100 71-113 90 25 90 25 22 58-19 107-97 53-97 53Z"/><path class="chess-pawn-mask-5" d="M98 27c12 6 6 13-13 24-17 10-38 39-43 46s-9 9-12 7-12-5-4-29 28-38 38-43 24-9 34-5Z"/></g></g></g></g></mask><mask id="chess-pawn-window-6" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null"><g class="chess-pawn-all-8"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-mask-6" d="M262 306c-81-25-154-29-188-22-52 11-80-114-38-128 36-13 131-48 164-110s108 279 62 260Z"/></g></g></g></mask><mask id="chess-pawn-window-7" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null"><g class="chess-pawn-all-8"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-mask-7" d="M387 452c-47 40-165 43-234-22-28-25-54-82-69-134-18-66-21-112-13-141 15-58 94-167 208-147"/></g></g></g></mask><mask id="chess-pawn-window-8" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g class="chess-pawn-head-16"><g transform="translate(-105.5 -110.3)"><path class="chess-pawn-mask-5" d="M203 116c-1-59-37-82-37-82l-110 164c0 0 8 5 13 7 10 4 16 4 16 4 45 4 118-14 118-93Z"/><path class="chess-pawn-mask-5" d="M55 198c0 0-36-20-45-72s20-100 71-113 90 25 90 25 22 58-19 107-97 53-97 53Z"/><path class="chess-pawn-mask-5" d="M98 27c12 6 6 13-13 24-17 10-38 39-43 46s-9 9-12 7-12-5-4-29 28-38 38-43 24-9 34-5Z"/></g></g></g></g></mask><mask id="chess-pawn-window-9" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-mask-8" d="M234 315c-35-18-116-38-147-32-52 11-87-108-35-125 36-12 91-35 125-96 33-62 102 275 57 253Z"/></g></g></g></mask><mask id="chess-pawn-window-10" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-null"><g class="chess-pawn-all-10"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-mask-5" d="M359 453c-44 31-171 58-256-15-41-35-66-78-79-120-14-45-15-88-7-122 16-70 113-196 246-168"/></g></g></g></mask><mask id="chess-pawn-window-11" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-all-12"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-mask-9" d="M272 304c-97-29-167-27-203-20-52 11-77-115-38-129 36-12 144-53 177-114s110 280 64 263Z"/></g></g></mask><mask id="chess-pawn-window-12" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="chess-pawn-all-12"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-mask-9" d="M272 304c-97-29-167-27-203-20-52 11-77-115-38-129 36-12 144-53 177-114s110 280 64 263Z"/></g></g></mask></defs>
+<g class="chess-pawn-chesspawn-shown-2"><g class="chess-pawn-chesspawn"><g transform="translate(-532 -924)"><g class="chess-pawn-all"><g transform="matrix(1 0 0 1 -284 -230.7)"><path class="chess-pawn-base" d="M193 57l-151 31c0 0-8 17-8 37 1 20 9 32 10 31l-22 30-14 6c0 0-8 12-7 27 1 19 13 38 60 60 49 23 101 43 222 43 122 0 214-24 252-51 38-27 41-50 41-60 1-9-1-16-4-21l-1-2-30-32c0 0 7-18 6-37-1-24-13-41-13-41l-113-17-228-4Z"/><path class="chess-pawn-base-2" d="M109 6c0 0 81 27 177 28 128 2 178-34 178-34s30 28 42 41c12 13 28 37 28 37s-54 88-249 86c-196-2-243-76-243-76s10-27 31-49c13-14 36-33 36-33Z"/><path class="chess-pawn-base-3" d="M44 156c0 0-12 8-21 17-11 11-15 19-15 19s26 93 274 95c243 2 289-99 289-99s-8-12-16-20-14-12-14-12-71 79-261 77c-181-2-236-77-236-77Z"/><path class="chess-pawn-base-4" d="M108 42c-15-4-43 26-40 44 2 9 7 19 35 30 26 9 66 8 66-7 0-20-35-18-44-36-7-14-2-27-17-31Z"/><path class="chess-pawn-base-5" d="M31 182c-6 7-6 23 14 36 21 13 54 33 103 42 49 9 100 6 97-10-2-11-45 1-121-29-44-17-58-27-67-33-6-5-16-17-26-6Z"/></g></g><g class="chess-pawn-all"><g transform="matrix(1 0 0 1 -168.1 -506.2)"><path class="chess-pawn-body" d="M99 2l0 38c0 0 25 48 75 48s74-54 74-54l1-34-150 2Z"/><path class="chess-pawn-body-2" d="M99 40c0 0 24 11 74 11s75-17 75-17 0 56 23 113c24 57 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 14-11 14-11s40-48 56-96c16-47 15-100 15-100Z"/></g></g><g class="chess-pawn-all"><g transform="matrix(1 0 0 1 -179.9 -280.1)"><path class="chess-pawn-neck" d="M5 55l0 0c0 0 81 33 177 34 125 1 176-38 178-39l0 0c0 0 1-6-1-14-2-7-4-12-6-14-5-8-11-7-11-7l-158 32-179-18c0 0-5 6-5 13 0 10 5 13 5 13Z"/><path class="chess-pawn-neck-2" d="M324 5c0 0 15-1 21 4 5 4 11 19 11 19-2 2-43 41-169 38-133-3-182-37-182-37 0 0 8-13 17-16 10-4 17-3 17-3s50 24 145 24 140-29 140-29Z"/><path class="chess-pawn-neck-3" d="M182 30c49 0 92-10 110-16 18-5 32-14 46-9 8 3 11 9 11 9 0 0-52 44-168 39-123-5-170-33-170-33 0 0 8-11 26-10 5 0 10 2 37 8 28 6 60 12 108 12Z"/></g></g><g class="chess-pawn-all"><g transform="matrix(1 0 0 1 -149.8 -612.3)"><path class="chess-pawn-neck-4" d="M67 2l0 0c0 0-24-2-43 10-23 13-20 40-20 40 0 2-2 28 28 43 24 13 49 13 49 13 0 0 35 3 76 3 41 0 73-5 73-5 0 0 23-2 44-14 17-10 23-26 23-39 0-11-1-14-1-14l0 0c-1-2-6-20-22-28-19-10-46-7-46-7s-32-1-73-1-88-1-88-1Z"/><path class="chess-pawn-neck-5" d="M67 2c0 0 36 0 77 1 57 0 84 1 84 1s27-3 46 7c17 9 22 29 22 29s-18 46-149 43c-130-4-143-31-143-31s-4-27 20-40c19-12 43-10 43-10Z"/><path class="chess-pawn-neck-6" d="M43 16c-13-1-32 7-29 24 2 17 41 24 59 25 19 2 49 4 48-14s-45-8-63-18c-18-9 3-15-15-17Z"/></g></g><g class="chess-pawn-all"><g transform="matrix(1 0 0 1 -153 -881.5)"><path class="chess-pawn-head" d="M277 91c-2-5-32-71-104-81-75-11-141 37-157 110s22 120 22 120l0 0c1 1 8 11 13 16 12 11 19 15 19 15s37 25 82 25c53 0 79-24 79-24s30-18 46-60c24-61 9-104 0-121Z"/><path class="chess-pawn-head-2" d="M38 241c0 0-38-47-22-120s82-121 157-110 105 81 105 81-3 88-83 131-157 18-157 18Z"/><path class="chess-pawn-head-3" d="M195 43c11 16-2 22-34 27-29 4-76 34-88 41s-18 7-21 3-11-16 16-45 63-39 80-41 37 2 47 15Z"/></g></g><g class="chess-pawn-patch-shown-2"><g class="chess-pawn-all-2"><g transform="matrix(0.985 -0.174 0.174 0.985 -40.4 -355)"><path class="chess-pawn-patch" d="M24-251c0 0-1 22 57 33 72 14 75-10 75-10s-30 13-74 4c-34-8-58-27-58-27Z"/><path class="chess-pawn-patch-2" d="M24-251c0 0-1 22 57 33 72 14 75-10 75-10s-30 13-74 4c-34-8-58-27-58-27Z"/></g></g></g></g></g></g><g class="chess-pawn-chesspawn-shown-4"><g class="chess-pawn-chesspawn-2"><g transform="translate(-532 -924)"><g class="chess-pawn-base-shown-2"><g class="chess-pawn-all-3"><g transform="matrix(1 0 0 1 -284 -230.7)"><path class="chess-pawn-base-6" d="M211 46l-152 34c0 0-8 18-7 41 0 22 8 35 9 34l-22 33-14 7c0 0-7 13-6 30 1 20 3 39 58 49 53 9 105 18 235 15 116-1 193-12 243-25 45-12 38-37 39-48 0-9-2-18-5-24l-1-1-30-36c0 0 9-20 7-41-2-22-10-35-10-35l-116-30-228-3Z"/><path class="chess-pawn-base-7" d="M136-18c0 0 79-8 174-7 128 2 168 2 168 2s26 23 46 50c26 36 31 52 31 52s-59 28-250 27c-196 0-246-26-246-26s11-30 32-55c13-15 45-43 45-43Z"/><path class="chess-pawn-base-8" d="M60 155c0 0-12 9-21 18-11 13-15 21-15 21s36 45 284 44c220 0 279-48 279-48s-7-13-15-22-15-13-15-13-69 35-259 32c-182-2-238-32-238-32Z"/><path class="chess-pawn-base-9" d="M129 21c-14-2-39 24-37 35 2 9 6 17 26 22 79 18 116 11 118 2 3-12-46-22-79-27-30-5-6-29-28-32Z"/><path class="chess-pawn-base-10" d="M56 174c-6 6-4 14 15 23 20 8 68 19 120 22 76 4 139 1 136-11-2-7-58-1-148-10-58-7-88-18-97-21-6-3-16-10-26-3Z"/></g></g></g><g class="chess-pawn-base-shown-2"><g class="chess-pawn-all-3"><g transform="matrix(1 0 0 1 -168.1 -506.2)"><path class="chess-pawn-body-3" d="M117-37l0 51c0 0 23 56 73 56s75-63 75-63l-1-45-147 1Z"/><path class="chess-pawn-body-4" d="M117 14c0 0 23 13 73 13s75-20 75-20 5 71 25 124c21 54 38 83 38 83s10 10 16 15 6 19 6 19c-2 3-33 36-158 33-133-3-175-31-175-31s6-9 13-18l11-9c0 0 39-50 59-111 18-55 17-98 17-98Z"/></g></g></g><g class="chess-pawn-base-shown-2"><g class="chess-pawn-all-3"><g transform="matrix(1 0 0 1 -179.9 -280.1)"><path class="chess-pawn-neck-7" d="M24 37l0 0c0 0 63 14 172 14 125-1 180-15 182-16l1 0c0 0 3-5 1-14-2-8-4-12-6-14-5-8-16-11-16-11l-159 18-175-3c0 0-4 6-4 13 0 10 3 13 4 13Z"/><path class="chess-pawn-neck-8" d="M339-11c0 0 14 1 23 5 9 5 13 15 13 15-1 3-50 18-174 17-123 0-177-15-177-15s7-15 16-17c13-3 17-3 17-3s48 10 142 10 140-12 140-12Z"/><path class="chess-pawn-neck-9" d="M199-2c50-1 89-4 110-6 17-1 31-5 45-1 8 3 13 7 13 7s-54 17-169 15c-123-2-167-13-167-13s4-8 24-9c11-1 13 1 43 3 28 2 51 4 101 4Z"/></g></g></g><g class="chess-pawn-base-shown-2"><g class="chess-pawn-all-3"><g transform="matrix(1 0 0 1 -149.8 -612.3)"><path class="chess-pawn-neck-10" d="M96 3l0 0c0 0-28-1-46 4-21 5-20 22-20 22s-4 32 23 39c20 6 39 7 49 8 14 0 24 2 65 2 38 0 53-1 77-3 15-2 29-5 44-9 17-5 11-36 11-41 0-4-1-5-1-5l0 0c0-1-1-10-16-13-19-4-49-4-49-4s-22-1-60-1l-77 1Z"/><path class="chess-pawn-neck-11" d="M96 3l66-1c54 0 71 1 71 1s30 1 49 4c20 2 18 26 18 26s-5 15-130 15c-140 0-140-12-140-12s-5-24 17-30c18-4 49-3 49-3Z"/><path class="chess-pawn-neck-12" d="M65 12c-5 1-13 3-11 8 2 4 20 4 32 5 10 1 32-1 32-3s8-6-23-8c-16-1-20-2-30-2Z"/></g></g></g><g class="chess-pawn-base-shown-2"><g class="chess-pawn-all-3"><g transform="matrix(1 0 0 1 -153 -881.5)"><path class="chess-pawn-head-4" d="M284 106c-2-5-29-63-92-72-67-10-125 32-139 97s19 106 19 106l0 0c1 1 8 10 12 15 10 9 17 12 17 12s32 23 72 23c47 0 70-21 70-21s27-17 41-53c21-54 7-93 0-107Z"/><path class="chess-pawn-head-5" d="M72 238c0 0-33-41-19-106s73-107 139-97 92 72 92 72-2 78-73 116-139 15-139 15Z"/><path class="chess-pawn-head-6" d="M196 58c13 13 2 20-25 28-25 7-62 39-72 47s-15 8-18 4-11-12 8-41 51-41 65-45 33-3 42 7Z"/></g></g></g><g class="chess-pawn-base-shown-2"><g class="chess-pawn-all-3"><g transform="matrix(0.985 -0.174 0.174 0.985 -40.4 -355)"><path class="chess-pawn-patch-3" d="M35-251c0 0 6 21 64 30 65 11 78-4 78-4s-27-5-77-13c-49-8-65-13-65-13Z"/><path class="chess-pawn-patch-4" d="M35-251c0 0 6 21 64 30 65 11 78-4 78-4s-27-5-77-13c-49-8-65-13-65-13Z"/></g></g></g><g class="chess-pawn-head-shown-2"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g class="chess-pawn-head-10"><g transform="translate(-183.4 -164.7)"><path class="chess-pawn-head-7" d="M288 114c-2-4-27-59-87-67-61-9-116 30-129 91s18 99 18 99l0 0c0 1 7 10 11 14 9 9 15 12 15 12s31 21 68 21c44 0 65-20 65-20s25-16 39-50c20-50 7-86 0-100Z"/><path class="chess-pawn-head-8" d="M90 238c0 0-31-38-18-99s68-100 129-91 87 67 87 67-2 73-68 108-130 15-130 15Z"/><path class="chess-pawn-head-9" d="M202 69c11 11 2 18-23 27-23 7-57 39-66 47s-13 7-16 4-11-10 6-38 45-41 59-45 30-5 40 5Z"/></g></g></g></g></g><g class="chess-pawn-head-shown-2"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(1 0 0 1 -680.1 0.9)"><path class="chess-pawn-neck-13" d="M18-1c36-9 51 51 69 120 14 53 38 121 5 131-37 10-44-7-74-116-34-118-29-127 0-135Z"/><path class="chess-pawn-neck-14" d="M26-2c27-8 44 57 60 117 16 57 39 125 8 134-11 3-22-30-49-125-29-102-27-124-19-126Z"/></g></g></g></g><g class="chess-pawn-head-shown-2"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-body-5" d="M309 293c-158-40-217-16-258-8-52 11-67-123-40-133 35-13 195-70 229-131s118 284 69 272Z"/></g></g></g></g><g class="chess-pawn-head-shown-2"><g mask="url(#chess-pawn-window)"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-body-6" d="M13 427c2-1 4-4 3-6-97-166-101-322-101-322l130 20c0 0 73 82 40 198-7 28-72 110-72 110Z"/></g></g></g></g></g><g class="chess-pawn-head-shown-2"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(1 0 0 1 -577.6 -103.5)"><path class="chess-pawn-neck-15" d="M209-13c53-27 43 72 68 159s74 175 16 169c-39-4-56-62-80-149s-34-163-4-179Z"/><path class="chess-pawn-neck-16" d="M216-19c13-2 38 76 62 163s49 167 29 172c-35 8-55-63-79-150s-41-181-12-185Z"/><path class="chess-pawn-neck-17" d="M218-21c57-44 98 68 122 158s19 184-34 180c-20-2-38-67-62-157s-38-171-26-181Z"/></g></g></g></g><g class="chess-pawn-head-shown-2"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-base-11" d="M433 450c-53 53-153 20-198-34-7-8-34-89-50-156-25-102-33-153-25-173 14-38 63-118 147-113"/></g></g></g></g><g class="chess-pawn-head-shown-2"><g mask="url(#chess-pawn-window-2)"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(-0.375 -0.927 0.927 -0.375 -404.8 124.7)"><path class="chess-pawn-shadow" d="M-258 163l-39 178 592 67 2-150c0 0-99-9-273-37-45-7-84-14-117-21-114-21-165-37-165-37Z"/><path class="chess-pawn-shadow-2" d="M-258 163l-39 178 592 67 2-150c0 0-99-9-273-37-45-7-84-14-117-21-114-21-165-37-165-37Z"/></g></g></g></g></g><g class="chess-pawn-head-shown-2"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(-0.375 -0.927 0.927 -0.375 -404.8 124.7)"><path class="chess-pawn-shine" d="M-126 130c-17-4-38 9-42 22-3 14 0 22 41 30 30 5 94 11 97 0 4-12-51-18-81-26-24-7 2-21-15-26Z"/><path class="chess-pawn-shine-2" d="M-126 130c-17-4-38 9-42 22-3 14 0 22 41 30 30 5 94 11 97 0 4-12-51-18-81-26-24-7 2-21-15-26Z"/></g></g></g></g><g class="chess-pawn-head-shown-2"><g class="chess-pawn-null"><g class="chess-pawn-all-4"><g transform="matrix(1 0 0 1 -486.8 -272.6)"><path class="chess-pawn-base-12" d="M323-14c81-40 65 106 105 249s138 296 49 302c-75 6-80-47-138-259-60-223-76-262-16-292Z"/><path class="chess-pawn-base-13" d="M413 484c13 35 35 43 24 2-22-79-49-137-69-209-10-35-23-33-16-3 23 100 31 130 61 210Z"/><path class="chess-pawn-base-14" d="M342-22l5 0c35-6 57 30 125 271 68 238 65 278 21 287-12 3-25 1-25 1 0 0-34-99-80-270-52-196-72-277-72-277 0 0 16-9 26-12Z"/></g></g></g></g></g></g></g><g class="chess-pawn-chesspawn-shown-6"><g class="chess-pawn-chesspawn-3"><g transform="translate(-532 -924)"><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g class="chess-pawn-head-11"><g transform="translate(-183.4 -164.7)"><path class="chess-pawn-head-7" d="M288 114c-2-4-27-59-87-67-61-9-116 30-129 91s18 99 18 99l0 0c0 1 7 10 11 14 9 9 15 12 15 12s31 21 68 21c44 0 65-20 65-20s25-16 39-50c20-50 7-86 0-100Z"/><path class="chess-pawn-head-8" d="M90 238c0 0-31-38-18-99s68-100 129-91 87 67 87 67-2 73-68 108-130 15-130 15Z"/><path class="chess-pawn-head-9" d="M202 69c11 11 2 18-23 27-23 7-57 39-66 47s-13 7-16 4-11-10 6-38 45-41 59-45 30-5 40 5Z"/></g></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(1 0 0 1 -680.1 0.9)"><path class="chess-pawn-neck-18" d="M52 4c37-5 53 47 68 112 12 52 23 112-11 124-51 19-70-14-94-105-26-98-11-130 37-131Z"/><path class="chess-pawn-neck-19" d="M48 4c30-7 58 50 72 108 13 55 18 118-15 125-20 5-39-30-61-112-22-87-14-117 4-121Z"/></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-body-7" d="M286 300c-120-33-186-23-224-15-52 10-73-119-38-131 35-13 163-59 196-120s113 281 66 266Z"/></g></g></g><g mask="url(#chess-pawn-window-3)"><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-body-8" d="M51 433c2-2-38-9-40-11-96-166-96-311-96-311l123 20c0 0 74 76 63 176-4 24-50 126-50 126Z"/></g></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(1 0 0 1 -577.6 -103.5)"><path class="chess-pawn-neck-20" d="M186-3c55-21 61 65 85 152s59 170 2 171c-61 9-95-48-119-135s-23-173 32-188Z"/><path class="chess-pawn-neck-21" d="M194-8c19-2 58 66 82 153s41 163 11 174c-59 24-94-49-119-136s-28-185 26-191Z"/><path class="chess-pawn-neck-22" d="M190-9c59-36 110 60 135 149s10 182-46 185c-35 4-70-59-95-148s-23-173 6-186Z"/></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-base-15" d="M410 451c-50 46-159 32-216-28-18-16-44-86-59-145-22-84-27-132-20-157 15-48 79-143 178-130"/></g></g></g><g mask="url(#chess-pawn-window-4)"><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(-0.375 -0.927 0.927 -0.375 -404.8 124.7)"><path class="chess-pawn-shadow-3" d="M-233 55l-68 311 598 84 5-221c0 0-111-18-282-65-41-10-76-22-106-34-101-38-147-75-147-75Z"/><path class="chess-pawn-shadow-4" d="M-233 55l-68 311 598 84 5-221c0 0-111-18-282-65-41-10-76-22-106-34-101-38-147-75-147-75Z"/></g></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(-0.375 -0.927 0.927 -0.375 -404.8 124.7)"><path class="chess-pawn-shine-3" d="M-74 67c-9 1-20 10-19 18 3 9 12 14 29 16 15 3 42 6 48-3 5-7-17-17-29-21-14-6-17-11-29-10Z"/><path class="chess-pawn-shine-4" d="M-74 67c-9 1-20 10-19 18 3 9 12 14 29 16 15 3 42 6 48-3 5-7-17-17-29-21-14-6-17-11-29-10Z"/></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-5"><g transform="matrix(1 0 0 1 -486.8 -272.6)"><path class="chess-pawn-base-16" d="M293-1c84-32 93 98 133 242s100 291 12 300c-108 15-140-52-192-243-54-198-46-272 47-299Z"/><path class="chess-pawn-base-17" d="M302 440c12 34 34 39 23 4-21-69-39-117-54-185-9-38-26-44-23-17 7 49 23 114 54 198Z"/><path class="chess-pawn-base-18" d="M303-6l7-1c56-10 106 43 165 252 59 208 40 280-23 295-10 2-20 2-22 2-32 6-90-91-133-251-48-177-47-275-17-287 1-1 14-7 23-10Z"/></g></g></g></g></g></g><g class="chess-pawn-chesspawn-shown-8"><g class="chess-pawn-chesspawn-3"><g transform="translate(-532 -924)"><g class="chess-pawn-head-shown-4"><g class="chess-pawn-null"><g class="chess-pawn-all-6"><g class="chess-pawn-head-12"><g transform="translate(-183.4 -164.7)"><path class="chess-pawn-head-7" d="M288 114c-2-4-27-59-87-67-61-9-116 30-129 91s18 99 18 99l0 0c0 1 7 10 11 14 9 9 15 12 15 12s31 21 68 21c44 0 65-20 65-20s25-16 39-50c20-50 7-86 0-100Z"/><path class="chess-pawn-head-8" d="M90 238c0 0-31-38-18-99s68-100 129-91 87 67 87 67-2 73-68 108-130 15-130 15Z"/><path class="chess-pawn-head-9" d="M202 69c11 11 2 18-23 27-23 7-57 39-66 47s-13 7-16 4-11-10 6-38 45-41 59-45 30-5 40 5Z"/></g></g></g></g></g><g class="chess-pawn-head-shown-6"><g class="chess-pawn-null"><g class="chess-pawn-all-7"><g class="chess-pawn-head-13"><g transform="translate(-105.5 -110.3)"><path class="chess-pawn-head-7" d="M203 116c-1-59-37-82-37-82l-110 164c0 0 8 5 13 7 10 4 16 4 16 4 45 4 118-14 118-93Z"/><path class="chess-pawn-head-8" d="M55 198c0 0-36-20-45-72s20-100 71-113 90 25 90 25 22 58-19 107-97 53-97 53Z"/><path class="chess-pawn-head-9" d="M98 27c12 6 6 13-13 24-17 10-38 39-43 46s-9 9-12 7-12-5-4-29 28-38 38-43 24-9 34-5Z"/></g></g></g></g></g><g class="chess-pawn-head-shown-6"><g mask="url(#chess-pawn-window-5)"><g class="chess-pawn-null"><g class="chess-pawn-all-7"><g class="chess-pawn-head-15"><g transform="translate(-105.5 -110.3)"><path class="chess-pawn-head-14" d="M19 155c31 36 80 24 87 14s38 46 25 51-59 1-71-7c-42-29-41-58-41-58Z"/></g></g></g></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-8"><g transform="matrix(1 0 0 1 -680.1 0.9)"><path class="chess-pawn-neck-23" d="M85 9c39 0 56 44 68 103 11 53 8 103-27 118-65 28-97-20-114-94-18-78 7-133 73-127Z"/><path class="chess-pawn-neck-24" d="M70 11c34-7 71 41 83 97 11 55-3 111-38 118-28 5-55-31-71-100-16-72-1-110 26-115Z"/></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-8"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-body-9" d="M262 306c-81-25-154-29-188-22-52 11-80-114-38-128 36-13 131-48 164-110s108 279 62 260Z"/></g></g></g><g mask="url(#chess-pawn-window-6)"><g class="chess-pawn-null"><g class="chess-pawn-all-8"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-body-10" d="M166 449c2-1-166-24-167-26-97-166-85-277-85-277l105 21c0 0 74 58 129 110 8 13 18 172 18 172Z"/></g></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-8"><g transform="matrix(1 0 0 1 -577.6 -103.5)"><path class="chess-pawn-neck-25" d="M163 6c57-15 78 58 103 145s43 165-13 174c-83 22-134-35-158-122s-12-181 68-197Z"/><path class="chess-pawn-neck-26" d="M172 3c26-3 78 56 102 143s32 158-7 176c-83 40-134-35-158-122s-17-190 63-197Z"/><path class="chess-pawn-neck-27" d="M162 4c62-28 123 50 148 140s1 179-59 189c-49 10-101-50-126-140s-9-174 37-189Z"/></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-8"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-base-19" d="M387 452c-47 40-165 43-234-22-28-25-54-82-69-134-18-66-21-112-13-141 15-58 94-167 208-147"/></g></g></g><g mask="url(#chess-pawn-window-7)"><g class="chess-pawn-null"><g class="chess-pawn-all-8"><g transform="matrix(-0.375 -0.927 0.927 -0.375 -404.8 124.7)"><path class="chess-pawn-shadow-5" d="M-205-84l-100 474 604 103 89-235c0 0-171 4-385-174-58-49-76-95-76-95 0 0-132-73-132-73Z"/><path class="chess-pawn-shadow-6" d="M-205-84l-100 474 604 103 89-235c0 0-171 4-385-174-58-49-76-95-76-95 0 0-132-73-132-73Z"/></g></g></g></g><g class="chess-pawn-head-shown-4"><g class="chess-pawn-null"><g class="chess-pawn-all-6"><g transform="matrix(-0.375 -0.927 0.927 -0.375 -404.8 124.7)"><path class="chess-pawn-shine-5" d="M24 15c-7 1-13 7-10 14 3 8 16 10 24 12 11 2 22 5 26-3 3-6-5-13-13-18-8-4-19-6-27-5Z"/><path class="chess-pawn-shine-6" d="M24 15c-7 1-13 7-10 14 3 8 16 10 24 12 11 2 22 5 26-3 3-6-5-13-13-18-8-4-19-6-27-5Z"/></g></g></g></g><g class="chess-pawn-null"><g class="chess-pawn-all-8"><g transform="matrix(1 0 0 1 -486.8 -272.6)"><path class="chess-pawn-base-20" d="M264 11c87-23 120 92 160 235s63 287-25 299c-141 23-200-57-247-226-47-173-16-282 112-308Z"/><path class="chess-pawn-base-21" d="M190 395c13 34 33 33 23 6-26-70-42-131-47-196-3-33-20-28-19 0 5 68 21 128 43 190Z"/><path class="chess-pawn-base-22" d="M264 10l10-2c77-13 154 57 204 233 50 179 15 281-68 303-7 2-14 2-17 3-64 11-146-83-187-233-43-158-22-271 37-296 4-1 13-6 21-8Z"/></g></g></g></g></g></g><g class="chess-pawn-chesspawn-shown-10"><g class="chess-pawn-chesspawn-3"><g transform="translate(-532 -924)"><g class="chess-pawn-head-shown-8"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g class="chess-pawn-head-16"><g transform="translate(-105.5 -110.3)"><path class="chess-pawn-head-7" d="M203 116c-1-59-37-82-37-82l-110 164c0 0 8 5 13 7 10 4 16 4 16 4 45 4 118-14 118-93Z"/><path class="chess-pawn-head-8" d="M55 198c0 0-36-20-45-72s20-100 71-113 90 25 90 25 22 58-19 107-97 53-97 53Z"/><path class="chess-pawn-head-9" d="M98 27c12 6 6 13-13 24-17 10-38 39-43 46s-9 9-12 7-12-5-4-29 28-38 38-43 24-9 34-5Z"/></g></g></g></g></g><g class="chess-pawn-head-shown-8"><g mask="url(#chess-pawn-window-8)"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g class="chess-pawn-head-17"><g transform="translate(-105.5 -110.3)"><path class="chess-pawn-head-7" d="M14 144c33 34 81 20 87 9s41 44 28 50-59 4-71-4c-44-26-44-55-44-55Z"/></g></g></g></g></g></g><g class="chess-pawn-head-shown-8"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g transform="matrix(1 0 0 1 -680.1 0.9)"><path class="chess-pawn-neck-28" d="M125 14c41 7 59 40 68 94s-10 92-46 110c-82 39-129-28-138-81s27-137 116-123Z"/><path class="chess-pawn-neck-29" d="M96 19c38-6 88 31 96 85s-26 102-64 108-76-32-84-85 14-102 52-108Z"/></g></g></g></g><g class="chess-pawn-head-shown-8"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-body-11" d="M234 315c-35-18-116-38-147-32-52 11-87-108-35-125 36-12 91-35 125-96 33-62 102 275 57 253Z"/></g></g></g></g><g class="chess-pawn-head-shown-8"><g mask="url(#chess-pawn-window-9)"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-head-7" d="M362 478c2-1-384-50-385-52-97-166-64-218-64-218l74 20c0 0 75 26 242-3 28-5 133 253 133 253Z"/></g></g></g></g></g><g class="chess-pawn-head-shown-8"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g transform="matrix(1 0 0 1 -577.6 -103.5)"><path class="chess-pawn-neck-30" d="M136 18c59-9 99 48 123 135s25 160-29 178c-111 37-181-18-206-105s2-192 112-208Z"/><path class="chess-pawn-neck-31" d="M145 16c35-3 103 45 127 132s22 151-29 178c-112 58-181-19-205-106s-4-195 107-204Z"/><path class="chess-pawn-neck-32" d="M128 18c65-18 138 40 163 130 25 89-8 176-73 194s-139-39-164-129c-25-89 8-177 74-195Z"/></g></g></g></g><g class="chess-pawn-head-shown-8"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-base-23" d="M359 453c-44 31-171 58-256-15-41-35-66-78-79-120-14-45-15-88-7-122 16-70 113-196 246-168"/></g></g></g></g><g class="chess-pawn-shadow-shown-2"><g mask="url(#chess-pawn-window-10)"><g class="chess-pawn-null"><g class="chess-pawn-all-10"><g transform="matrix(-0.375 -0.927 0.927 -0.375 -404.8 124.7)"><path class="chess-pawn-shadow-7" d="M-169-251l-141 671 612 123-12-269c0 0-192-9-272-286-14-49-31-88-50-119-62-105-137-120-137-120Z"/><path class="chess-pawn-shadow-8" d="M-169-251l-141 671 612 123-12-269c0 0-192-9-272-286-14-49-31-88-50-119-62-105-137-120-137-120Z"/></g></g></g></g></g><g class="chess-pawn-head-shown-8"><g class="chess-pawn-null-2"><g class="chess-pawn-all-9"><g transform="matrix(1 0 0 1 -486.8 -272.6)"><path class="chess-pawn-base-24" d="M228 26c90-12 154 83 194 227s17 281-70 297c-181 33-272-63-312-207-40-143 20-293 188-317Z"/><path class="chess-pawn-base-25" d="M57 345c11 29 36 42 25 10-11-31-40-105 3-210 13-31-4-33-13-11-24 59-49 120-15 211Z"/><path class="chess-pawn-base-26" d="M217 30c4-2 9-3 13-3 103-19 213 72 251 209 40 144-14 284-120 313-5 1-9 2-13 3-103 19-214-72-252-209-37-136 9-268 103-307 6-3 12-5 18-6Z"/></g></g></g></g><g class="chess-pawn-base-shown-4"><g class="chess-pawn-all-11"><g transform="matrix(1 0 0 1 -284 -230.7)"><path class="chess-pawn-base-27" d="M193 57l-153 33c0 0-7 15-7 35 0 20 9 33 10 32l-21 28-15 6c0 0-7 12-6 28 1 18 14 39 60 61 48 22 100 44 222 44s214-25 252-52 42-50 42-60c1-9-2-17-4-22l-1-2-30-32c0 0 7-18 6-37-1-23-13-40-13-40l-114-18-228-4Z"/><path class="chess-pawn-base-28" d="M112 3c0 0 80 21 175 22 128 2 177-26 177-26s30 28 42 41 29 39 29 39-55 91-250 89-245-78-245-78 11-28 32-50c14-15 40-37 40-37Z"/><path class="chess-pawn-base-29" d="M43 157c0 0-12 7-20 16-12 11-16 18-16 18s25 95 274 98c246 4 291-101 291-101s-8-11-16-19-14-13-14-13-72 82-262 80c-181-1-237-79-237-79Z"/><path class="chess-pawn-base-30" d="M107 43c-15-4-44 25-40 43 2 10 7 20 35 30 26 10 63 9 63-6 0-20-32-19-41-36-7-14-2-27-17-31Z"/><path class="chess-pawn-base-31" d="M31 182c-7 7-7 23 12 36 21 14 53 33 101 43 51 11 99 9 96-7-2-12-43-1-115-31-44-18-60-29-69-35-5-4-16-17-25-6Z"/></g></g></g><g class="chess-pawn-base-shown-4"><g class="chess-pawn-all-11"><g transform="matrix(1 0 0 1 -168.1 -506.2)"><path class="chess-pawn-body-12" d="M98 2l0 38c0 0 26 48 76 48s75-54 75-54l1-34-152 2Z"/><path class="chess-pawn-body-13" d="M98 40c0 0 25 11 75 11s76-17 76-17 1 60 22 113c24 56 41 84 41 84s10 9 15 14 7 18 7 18c-2 2-33 32-158 29-134-2-176-28-176-28s6-9 14-17c5-5 15-11 15-11s38-49 54-97 15-99 15-99Z"/></g></g></g><g class="chess-pawn-base-shown-4"><g class="chess-pawn-all-11"><g transform="matrix(1 0 0 1 -179.9 -280.1)"><path class="chess-pawn-neck-33" d="M7 56l0 0c2 2 79 33 175 34 130 2 176-38 179-39l0-1c0 0 1-7-1-16-2-7-4-11-6-14-4-7-12-5-12-5l-158 32-179-21c0 0-5 9-4 15 0 11 5 14 6 15Z"/><path class="chess-pawn-neck-34" d="M321 0c0 0 15 1 23 6 6 4 13 18 13 21-1 6-40 45-170 42-134-3-182-39-182-43 0-1 8-13 19-18 11-4 20-4 20-4s46 31 141 31 136-35 136-35Z"/><path class="chess-pawn-neck-35" d="M182 31c50 0 99-10 116-17 16-6 25-16 35-14 9 2 17 11 17 13 0 4-53 46-168 41-123-4-170-32-169-37 0-1 11-13 29-13 4 1 4 6 31 13 27 8 61 14 109 14Z"/></g></g></g><g class="chess-pawn-base-shown-4"><g class="chess-pawn-all-11"><g transform="matrix(1 0 0 1 -149.8 -612.3)"><path class="chess-pawn-neck-36" d="M66-2l0 0c0 0-24 0-44 12-23 13-20 42-20 42 0 1-2 28 28 43 25 13 50 15 50 15s35 4 77 4 71-5 75-6 24-4 45-17c16-10 22-26 22-39 0-12-1-14-1-14l0 0c-1-2-6-21-22-30-20-10-47-9-47-9s-32 0-74 0-89-1-89-1Z"/><path class="chess-pawn-neck-37" d="M66-2c0 0 36 0 78 0l85 1c0 0 27-1 47 9 17 9 22 30 22 30s-14 47-150 46c-127-1-146-32-146-32s-4-29 20-42c20-12 44-12 44-12Z"/><path class="chess-pawn-neck-38" d="M42 15c-13-1-33 7-30 24s40 25 59 26c18 1 48 4 48-14s-45-9-63-19 4-16-14-17Z"/></g></g></g><g class="chess-pawn-base-shown-4"><g class="chess-pawn-all-11"><g transform="matrix(1 0 0 1 -153 -881.5)"><path class="chess-pawn-head-18" d="M281 86c-3-5-34-72-108-83-76-11-144 38-161 113s23 123 23 123l0 0c1 1 8 12 14 17 11 11 19 15 19 15s38 26 84 26c54 0 81-25 81-25s31-19 48-61c24-63 8-108 0-125Z"/><path class="chess-pawn-head-19" d="M35 240c0 0-39-48-22-123s84-124 160-113 108 84 108 84-2 90-85 134-161 18-161 18Z"/><path class="chess-pawn-head-20" d="M183 35c13 15 0 23-31 31-29 7-72 42-84 51s-17 8-20 4-13-14 11-46 59-46 76-49 37-3 48 9Z"/></g></g></g><g class="chess-pawn-head-shown-10"><g class="chess-pawn-all-12"><g class="chess-pawn-head-21"><g transform="translate(-150.8 -148.7)"><path class="chess-pawn-head-7" d="M288 114c-2-4-27-59-87-67-61-9-116 30-129 91s18 99 18 99l0 0c0 1 7 10 11 14 9 9 15 12 15 12s31 21 68 21c44 0 65-20 65-20s25-16 39-50c20-50 7-86 0-100Z"/><path class="chess-pawn-head-8" d="M90 238c0 0-31-38-18-99s68-100 129-91 87 67 87 67-2 73-68 108-130 15-130 15Z"/><path class="chess-pawn-head-9" d="M202 69c11 11 2 18-23 27-23 7-57 39-66 47s-13 7-16 4-11-10 6-38 45-41 59-45 30-5 40 5Z"/></g></g></g></g><g class="chess-pawn-head-shown-10"><g class="chess-pawn-all-12"><g transform="matrix(1 0 0 1 -680.1 0.9)"><path class="chess-pawn-neck-39" d="M70 9c27 3 55 45 69 106 11 53 5 104-22 118-59 25-84-17-104-98-21-85-2-129 57-126Z"/><path class="chess-pawn-neck-40" d="M61 8c33-7 66 45 78 101 13 56 8 116-25 125-24 5-52-34-70-109-19-77-6-112 17-117Z"/></g></g></g><g class="chess-pawn-head-shown-10"><g class="chess-pawn-all-12"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-body-14" d="M272 304c-97-29-167-27-203-20-52 11-77-115-38-129 36-12 144-53 177-114s110 280 64 263Z"/></g></g></g><g class="chess-pawn-head-shown-10"><g mask="url(#chess-pawn-window-11)"><g class="chess-pawn-all-12"><g transform="matrix(1 0 0 1 -627.6 -102.7)"><path class="chess-pawn-body-15" d="M188 453c1-2-190-27-192-29-96-166-82-271-82-271l87-10c0 0 79 92 162 159 14 12 25 151 25 151Z"/></g></g></g></g><g class="chess-pawn-head-shown-10"><g class="chess-pawn-all-12"><g transform="matrix(1 0 0 1 -577.6 -103.5)"><path class="chess-pawn-neck-41" d="M172 3c56-18 72 60 96 147s49 167-7 173c-75 17-118-40-143-127s-15-178 54-193Z"/><path class="chess-pawn-neck-42" d="M181-2c23-2 70 61 94 148s36 159 0 175c-73 33-118-41-142-128s-22-188 48-195Z"/><path class="chess-pawn-neck-43" d="M173-1c61-31 118 54 143 143s5 181-54 188c-43 8-88-54-113-143s-15-174 24-188Z"/></g></g></g><g class="chess-pawn-head-shown-10"><g class="chess-pawn-all-12"><g transform="matrix(1 0 0 1 -501.3 -215.1)"><path class="chess-pawn-base-32" d="M396 452c-48 42-162 38-227-25-24-21-50-83-64-138-20-73-24-121-17-147 15-54 88-158 197-141"/></g></g></g><g class="chess-pawn-head-shown-10"><g mask="url(#chess-pawn-window-12)"><g class="chess-pawn-all-12"><g transform="matrix(-0.375 -0.927 0.927 -0.375 -404.8 124.7)"><path class="chess-pawn-shadow-9" d="M-217-28l-86 408 601 96 123-224c0 0-210-24-408-136-50-29-67-38-100-59-44-27-130-85-130-85Z"/><path class="chess-pawn-shadow-10" d="M-217-28l-86 408 601 96 123-224c0 0-210-24-408-136-50-29-67-38-100-59-44-27-130-85-130-85Z"/></g></g></g></g><g class="chess-pawn-head-shown-10"><g class="chess-pawn-all-12"><g transform="matrix(-0.375 -0.927 0.927 -0.375 -404.8 124.7)"><path class="chess-pawn-shine-7" d="M-19 36c-6 2-13 9-10 16 3 8 16 10 24 12 11 1 24 4 29-4 5-6-5-15-12-19-9-5-21-7-31-5Z"/><path class="chess-pawn-shine-8" d="M-19 36c-6 2-13 9-10 16 3 8 16 10 24 12 11 1 24 4 29-4 5-6-5-15-12-19-9-5-21-7-31-5Z"/></g></g></g><g class="chess-pawn-head-shown-10"><g class="chess-pawn-all-12"><g transform="matrix(1 0 0 1 -486.8 -272.6)"><path class="chess-pawn-base-33" d="M276 6c85-26 109 94 149 238s77 288-10 300c-129 19-177-56-225-233-50-183-28-278 86-305Z"/><path class="chess-pawn-base-34" d="M235 412c13 35 32 30 22 5-28-75-41-127-56-191-9-41-24-33-20-8 14 72 29 127 54 194Z"/><path class="chess-pawn-base-35" d="M279 4l9-2c69-12 135 51 189 241 53 190 25 280-50 300-9 2-17 1-19 2-52 9-124-86-166-240-45-166-32-273 16-292 3-1 13-7 21-9Z"/></g></g></g></g></g></g>
+</svg>

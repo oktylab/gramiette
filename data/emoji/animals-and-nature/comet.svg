@@ -1,0 +1,1371 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji comet">
+<style>
+.comet { --loop: 1.65s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.comet-shade { stop-color: var(--emoji-blue-59) }
+.comet-shade-2 { stop-color: var(--emoji-blue-102); stop-opacity: 0.612 }
+.comet-shade-3 { stop-color: var(--emoji-blue-101); stop-opacity: 0.5 }
+.comet-shade-4 { stop-color: var(--emoji-blue-110); stop-opacity: 0.394 }
+.comet-shade-5 { stop-color: var(--emoji-blue-42); stop-opacity: 0.171 }
+.comet-shade-6 { stop-color: var(--emoji-grey-82); stop-opacity: 0 }
+.comet-shade-7 { stop-color: var(--emoji-grey); stop-opacity: 0 }
+.comet-comet { fill: url(#comet-light) }
+.comet-comet-2 { animation: comet-comet-translate var(--time) linear, comet-comet-rotate var(--time) cubic-bezier(0,0,.4,1.37) }
+.comet-shade-8 { stop-color: var(--emoji-purple-44) }
+.comet-shade-9 { stop-color: var(--emoji-purple-45) }
+.comet-shade-10 { stop-color: var(--emoji-purple-46); stop-opacity: 0.578 }
+.comet-shade-11 { stop-color: var(--emoji-purple-47); stop-opacity: 0.5 }
+.comet-comet-3 { fill: url(#comet-light-2) }
+.comet-comet-4 { animation: comet-comet-translate-2 var(--time) linear, comet-comet-rotate-2 var(--time) cubic-bezier(0,0,.38,-1.99) }
+.comet-shade-12 { stop-color: var(--emoji-grey-20) }
+.comet-shade-13 { stop-color: var(--emoji-grey-20) }
+.comet-shade-14 { stop-color: var(--emoji-grey-82); stop-opacity: 0.5 }
+.comet-shade-15 { stop-color: var(--emoji-grey-82); stop-opacity: 0.406 }
+.comet-comet-5 { fill: url(#comet-light-3) }
+.comet-comet-6 { fill: var(--emoji-grey-20) }
+.comet-comet-7 { animation: comet-comet-translate-3 var(--time) linear, comet-comet-rotate-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-star { fill: var(--emoji-blue-42) }
+.comet-star-2 { animation: comet-star-translate var(--time) linear }
+.comet-star-shown-2 { animation: comet-star-shown var(--time) steps(1, end) }
+.comet-star-3 { animation: comet-star-translate-2 var(--time) linear }
+.comet-star-4 { scale: 0.69 0.69; animation: comet-star-translate-3 var(--time) linear }
+.comet-star-shown-4 { animation: comet-star-shown-3 var(--time) steps(1, end) }
+.comet-star-5 { scale: 0.69 0.69; animation: comet-star-translate-4 var(--time) linear }
+.comet-star-shown-6 { animation: comet-star-shown-5 var(--time) steps(1, end) }
+.comet-particle { fill: var(--emoji-grey) }
+.comet-particle-2 { animation: comet-particle-translate var(--time) linear, comet-particle-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-shown-2 { animation: comet-particle-shown var(--time) steps(1, end) }
+.comet-particle-3 { animation: comet-particle-translate-2 var(--time) linear, comet-particle-scale-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-4 { animation: comet-particle-translate-3 var(--time) linear, comet-particle-scale-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-5 { animation: comet-particle-translate-4 var(--time) linear, comet-particle-scale-4 var(--time) linear }
+.comet-particle-6 { animation: comet-particle-translate-5 var(--time) linear, comet-particle-scale-5 var(--time) linear }
+.comet-particle-7 { animation: comet-particle-translate-6 var(--time) linear, comet-particle-scale-6 var(--time) linear }
+.comet-particle-8 { animation: comet-particle-translate-7 var(--time) linear, comet-particle-scale-7 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-9 { animation: comet-particle-translate-8 var(--time) linear, comet-particle-scale-8 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-10 { animation: comet-particle-translate-9 var(--time) linear, comet-particle-scale-9 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-11 { animation: comet-particle-translate-10 var(--time) linear, comet-particle-scale-10 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-12 { animation: comet-particle-translate-11 var(--time) linear, comet-particle-scale-11 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-13 { animation: comet-particle-translate-12 var(--time) linear, comet-particle-scale-12 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-14 { animation: comet-particle-translate-13 var(--time) linear, comet-particle-scale-13 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-15 { animation: comet-particle-translate-14 var(--time) linear, comet-particle-scale-14 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-16 { animation: comet-particle-translate-15 var(--time) linear, comet-particle-scale-15 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-17 { animation: comet-particle-translate-16 var(--time) linear, comet-particle-scale-16 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-18 { animation: comet-particle-translate-17 var(--time) linear, comet-particle-scale-17 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-19 { animation: comet-particle-translate-18 var(--time) linear, comet-particle-scale-18 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-20 { animation: comet-particle-translate-19 var(--time) linear, comet-particle-scale-19 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-21 { animation: comet-particle-translate-20 var(--time) linear, comet-particle-scale-20 var(--time) linear }
+.comet-particle-22 { animation: comet-particle-translate-21 var(--time) linear, comet-particle-scale-21 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-23 { animation: comet-particle-translate-22 var(--time) linear, comet-particle-scale-22 var(--time) linear }
+.comet-particle-24 { animation: comet-particle-translate-23 var(--time) linear, comet-particle-scale-23 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.comet-particle-25 { animation: comet-particle-translate-24 var(--time) linear, comet-particle-scale-24 var(--time) linear }
+.comet-particle-26 { animation: comet-particle-translate-25 var(--time) linear, comet-particle-scale-25 var(--time) linear }
+.comet-particle-27 { animation: comet-particle-translate-26 var(--time) linear, comet-particle-scale-26 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-28 { animation: comet-particle-translate-27 var(--time) linear, comet-particle-scale-27 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-29 { animation: comet-particle-translate-28 var(--time) linear, comet-particle-scale-28 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-30 { animation: comet-particle-translate-29 var(--time) linear, comet-particle-scale-29 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-31 { animation: comet-particle-translate-30 var(--time) linear, comet-particle-scale-30 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-32 { animation: comet-particle-translate-31 var(--time) linear, comet-particle-scale-30 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-33 { animation: comet-particle-translate-32 var(--time) linear, comet-particle-scale-31 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-34 { animation: comet-particle-translate-33 var(--time) linear, comet-particle-scale-32 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-35 { animation: comet-particle-translate-34 var(--time) linear, comet-particle-scale-33 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-36 { animation: comet-particle-translate-35 var(--time) linear, comet-particle-scale-32 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-37 { animation: comet-particle-translate-36 var(--time) linear, comet-particle-scale-34 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-38 { animation: comet-particle-translate-37 var(--time) linear, comet-particle-scale-35 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-39 { animation: comet-particle-translate-38 var(--time) linear, comet-particle-scale-36 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-40 { animation: comet-particle-translate-39 var(--time) linear, comet-particle-scale-37 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-41 { animation: comet-particle-translate-40 var(--time) linear, comet-particle-scale-38 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-42 { animation: comet-particle-translate-41 var(--time) linear, comet-particle-scale-39 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-43 { animation: comet-particle-translate-42 var(--time) linear, comet-particle-scale-40 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-44 { animation: comet-particle-translate-43 var(--time) linear, comet-particle-scale-41 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-45 { animation: comet-particle-translate-44 var(--time) linear, comet-particle-scale-42 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-46 { animation: comet-particle-translate-45 var(--time) linear, comet-particle-scale-43 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-47 { animation: comet-particle-translate-46 var(--time) linear, comet-particle-scale-44 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-48 { animation: comet-particle-translate-47 var(--time) linear, comet-particle-scale-45 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-49 { animation: comet-particle-translate-48 var(--time) linear, comet-particle-scale-46 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-50 { animation: comet-particle-translate-49 var(--time) linear, comet-particle-scale-47 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-51 { animation: comet-particle-translate-50 var(--time) linear, comet-particle-scale-48 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-52 { animation: comet-particle-translate-51 var(--time) linear, comet-particle-scale-49 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-53 { animation: comet-particle-translate-52 var(--time) linear, comet-particle-scale-48 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-54 { animation: comet-particle-translate-53 var(--time) linear, comet-particle-scale-50 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-55 { animation: comet-particle-translate-54 var(--time) linear, comet-particle-scale-51 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-56 { animation: comet-particle-translate-55 var(--time) linear, comet-particle-scale-52 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-57 { animation: comet-particle-translate-56 var(--time) linear, comet-particle-scale-53 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-shown-4 { animation: comet-particle-shown-3 var(--time) steps(1, end) }
+.comet-particle-58 { animation: comet-particle-translate-57 var(--time) linear, comet-particle-scale-54 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-59 { animation: comet-particle-translate-58 var(--time) linear, comet-particle-scale-55 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-60 { animation: comet-particle-translate-59 var(--time) linear, comet-particle-scale-56 var(--time) linear }
+.comet-particle-61 { animation: comet-particle-translate-60 var(--time) linear, comet-particle-scale-57 var(--time) linear }
+.comet-particle-62 { animation: comet-particle-translate-61 var(--time) linear, comet-particle-scale-58 var(--time) linear }
+.comet-particle-63 { animation: comet-particle-translate-62 var(--time) linear, comet-particle-scale-59 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-64 { animation: comet-particle-translate-63 var(--time) linear, comet-particle-scale-60 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-65 { animation: comet-particle-translate-64 var(--time) linear, comet-particle-scale-61 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-66 { animation: comet-particle-translate-65 var(--time) linear, comet-particle-scale-62 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-67 { animation: comet-particle-translate-66 var(--time) linear, comet-particle-scale-63 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-68 { animation: comet-particle-translate-67 var(--time) linear, comet-particle-scale-64 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-69 { animation: comet-particle-translate-68 var(--time) linear, comet-particle-scale-65 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-70 { animation: comet-particle-translate-69 var(--time) linear, comet-particle-scale-66 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-71 { animation: comet-particle-translate-70 var(--time) linear, comet-particle-scale-67 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-72 { animation: comet-particle-translate-71 var(--time) linear, comet-particle-scale-68 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-73 { animation: comet-particle-translate-72 var(--time) linear, comet-particle-scale-69 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-74 { animation: comet-particle-translate-73 var(--time) linear, comet-particle-scale-70 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-75 { animation: comet-particle-translate-74 var(--time) linear, comet-particle-scale-71 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-76 { animation: comet-particle-translate-75 var(--time) linear, comet-particle-scale-72 var(--time) linear }
+.comet-particle-77 { animation: comet-particle-translate-76 var(--time) linear, comet-particle-scale-73 var(--time) linear }
+.comet-particle-78 { animation: comet-particle-translate-77 var(--time) linear, comet-particle-scale-74 var(--time) linear }
+.comet-particle-79 { animation: comet-particle-translate-78 var(--time) linear, comet-particle-scale-75 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.comet-particle-80 { animation: comet-particle-translate-79 var(--time) linear, comet-particle-scale-76 var(--time) linear }
+.comet-particle-81 { animation: comet-particle-translate-80 var(--time) linear, comet-particle-scale-77 var(--time) linear }
+.comet-particle-82 { animation: comet-particle-translate-81 var(--time) linear, comet-particle-scale-78 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-83 { animation: comet-particle-translate-82 var(--time) linear, comet-particle-scale-79 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-84 { animation: comet-particle-translate-83 var(--time) linear, comet-particle-scale-80 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-85 { animation: comet-particle-translate-84 var(--time) linear, comet-particle-scale-81 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-86 { animation: comet-particle-translate-85 var(--time) linear, comet-particle-scale-82 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-87 { animation: comet-particle-translate-86 var(--time) linear, comet-particle-scale-82 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-88 { animation: comet-particle-translate-87 var(--time) linear, comet-particle-scale-83 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-89 { animation: comet-particle-translate-88 var(--time) linear, comet-particle-scale-84 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-90 { animation: comet-particle-translate-89 var(--time) linear, comet-particle-scale-85 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-91 { animation: comet-particle-translate-90 var(--time) linear, comet-particle-scale-84 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-92 { animation: comet-particle-translate-91 var(--time) linear, comet-particle-scale-86 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-93 { animation: comet-particle-translate-92 var(--time) linear, comet-particle-scale-87 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-94 { animation: comet-particle-translate-93 var(--time) linear, comet-particle-scale-88 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-95 { animation: comet-particle-translate-94 var(--time) linear, comet-particle-scale-89 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-96 { animation: comet-particle-translate-95 var(--time) linear, comet-particle-scale-90 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-97 { animation: comet-particle-translate-96 var(--time) linear, comet-particle-scale-91 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-98 { animation: comet-particle-translate-97 var(--time) linear, comet-particle-scale-92 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-99 { animation: comet-particle-translate-98 var(--time) linear, comet-particle-scale-93 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-100 { animation: comet-particle-translate-99 var(--time) linear, comet-particle-scale-94 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-101 { animation: comet-particle-translate-100 var(--time) linear, comet-particle-scale-95 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-102 { animation: comet-particle-translate-101 var(--time) linear, comet-particle-scale-96 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-103 { animation: comet-particle-translate-102 var(--time) linear, comet-particle-scale-97 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-104 { animation: comet-particle-translate-103 var(--time) linear, comet-particle-scale-98 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-105 { animation: comet-particle-translate-104 var(--time) linear, comet-particle-scale-99 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-106 { animation: comet-particle-translate-105 var(--time) linear, comet-particle-scale-100 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-107 { animation: comet-particle-translate-106 var(--time) linear, comet-particle-scale-101 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-108 { animation: comet-particle-translate-107 var(--time) linear, comet-particle-scale-100 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-109 { animation: comet-particle-translate-108 var(--time) linear, comet-particle-scale-102 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-110 { animation: comet-particle-translate-109 var(--time) linear, comet-particle-scale-103 var(--time) cubic-bezier(.33,0,.67,1) }
+.comet-particle-111 { animation: comet-particle-translate-110 var(--time) linear, comet-particle-scale-104 var(--time) cubic-bezier(.33,0,.67,1) }
+@keyframes comet-comet-translate {
+0%,48.48%,96.97%,100%{translate:112.5px 910.5px}
+1.01%,49.49%{translate:112.6px 911px}
+2.02%,50.51%{translate:112px 911.4px}
+4.04%,52.53%{translate:111.6px 911.8px}
+6.06%{translate:111.1px 912.4px}
+8.08%,56.57%{translate:111.5px 911.9px}
+9.09%{translate:111.7px 911.4px}
+11.11%{translate:112.5px 909.5px}
+12.12%,60.61%{translate:112.5px 909.4px}
+13.13%,38.38%,86.87%{translate:112.5px 909.7px}
+15.15%,63.64%{translate:113.4px 911.2px}
+16.16%,64.65%{translate:113.4px 911.6px}
+18.18%,66.67%{translate:113.6px 911.9px}
+20.2%,68.69%{translate:113.2px 911.1px}
+21.21%{translate:112.9px 910.9px}
+22.22%{translate:112.1px 910.6px}
+23.23%,71.72%{translate:111.6px 909.8px}
+24.24%,72.73%{translate:111.5px 909.4px}
+26.26%{translate:111px 909px}
+28.28%,76.77%{translate:111.1px 910.3px}
+29.29%,77.78%{translate:111.5px 910.6px}
+31.31%{translate:113.3px 909.2px}
+32.32%,80.81%{translate:113px 909.3px}
+34.34%,82.83%{translate:111.7px 910.1px}
+35.35%{translate:111.3px 910.1px}
+36.36%,84.85%{translate:111.6px 909.7px}
+37.37%,85.86%{translate:111.9px 909.4px}
+39.39%,87.88%{translate:112.6px 910.7px}
+40.4%,88.89%{translate:112.8px 911.1px}
+41.41%,89.9%{translate:112.7px 911.2px}
+43.43%,91.92%{translate:111.4px 911.4px}
+44.44%,92.93%{translate:111.6px 911.2px}
+46.46%{translate:111.8px 911px}
+47.47%{translate:111.9px 910.4px}
+54.55%{translate:111px 912.5px}
+57.58%{translate:111.7px 911.5px}
+59.6%{translate:112.4px 909.7px}
+70.71%{translate:112px 910.6px}
+74.75%{translate:111px 909.1px}
+79.8%{translate:113.3px 909.3px}
+83.84%{translate:111.3px 910px}
+95.96%{translate:112.5px 910.3px}
+}
+@keyframes comet-comet-rotate {
+0%,48.48%,96.97%,100%{rotate:0deg}
+7.58%,56.06%{rotate:-0.45deg;animation-timing-function:cubic-bezier(.29,-.35,.63,2.01)}
+15.15%,63.64%{rotate:-0.68deg;animation-timing-function:cubic-bezier(.32,.32,.66,1.2)}
+22.73%,71.21%{rotate:-0.04deg;animation-timing-function:cubic-bezier(.34,.4,.67,1.57)}
+30.3%,78.79%{rotate:-0.35deg;animation-timing-function:cubic-bezier(.35,-.38,.69,.58)}
+37.88%,86.36%{rotate:-0.85deg;animation-timing-function:cubic-bezier(.41,-.6,.75,.84)}
+45.45%{rotate:-0.38deg;animation-timing-function:cubic-bezier(.63,.2,.83,.83)}
+93.94%{rotate:-0.38deg;animation-timing-function:cubic-bezier(.63,.2,1,1)}
+}
+@keyframes comet-comet-translate-2 {
+0%,48.48%,96.97%,100%{translate:99.2px 913.2px}
+4.04%,18.18%,32.32%,52.53%,66.67%,80.81%{translate:99px 913.7px}
+5.05%,19.19%,53.54%,67.68%{translate:98.9px 914px}
+8.08%,22.22%,56.57%,70.71%{translate:98.3px 913.5px}
+9.09%{translate:98.2px 913.4px}
+11.11%,25.25%,59.6%,73.74%{translate:99.8px 913.2px}
+12.12%,26.26%,60.61%,74.75%{translate:100px 912.9px}
+13.13%{translate:100px 912.7px}
+15.15%{translate:99.4px 913.9px}
+16.16%,30.3%,64.65%,78.79%{translate:99.2px 914px}
+17.17%,65.66%{translate:98.9px 913.5px}
+23.23%,57.58%,71.72%{translate:98.4px 913.4px}
+27.27%,61.62%,75.76%{translate:100px 912.8px}
+34.34%,82.83%{translate:98.9px 914.1px}
+35.35%{translate:98.9px 914.2px}
+37.37%,85.86%{translate:99.7px 912.6px}
+38.06%,86.55%{translate:99.6px 912.5px}
+39.39%{translate:99.4px 912.6px}
+42.42%,90.27%,41.78%{translate:100px 913.1px}
+44.44%,92.93%{translate:98.3px 912.8px}
+45.51%,93.99%{translate:98.4px 912.3px}
+47.47%{translate:99.1px 912.3px}
+83.84%{translate:99px 914.1px}
+87.88%{translate:99.4px 912.7px}
+90.91%{translate:99.9px 913.2px}
+95.96%{translate:99.1px 912.1px}
+}
+@keyframes comet-comet-rotate-2 {
+0%,48.48%,96.97%,100%{rotate:0deg}
+4.04%,52.53%{rotate:0.2deg;animation-timing-function:cubic-bezier(.29,-.28,.62,1.19)}
+8.08%,56.57%{rotate:-0.8deg;animation-timing-function:cubic-bezier(.31,.2,.65,.62)}
+12.12%,60.61%{rotate:-0.01deg;animation-timing-function:cubic-bezier(.32,.38,.66,1.06)}
+16.16%,64.65%{rotate:0.69deg;animation-timing-function:cubic-bezier(.33,-.16,.66,1.3)}
+20.2%,68.69%{rotate:0.93deg;animation-timing-function:cubic-bezier(.33,.1,.67,.77)}
+24.24%,72.73%{rotate:0.26deg;animation-timing-function:cubic-bezier(.34,.13,.67,.95)}
+28.28%,76.77%{rotate:-0.88deg;animation-timing-function:cubic-bezier(.34,-.03,.67,.88)}
+32.32%,80.81%{rotate:0.97deg;animation-timing-function:cubic-bezier(.34,-88.9,.68,-5.25)}
+36.36%,84.85%{rotate:0.96deg;animation-timing-function:cubic-bezier(.35,.02,.69,.81)}
+40.4%,88.89%{rotate:-0.04deg;animation-timing-function:cubic-bezier(.38,.26,.71,.74)}
+44.44%{rotate:-0.91deg;animation-timing-function:cubic-bezier(.62,-.54,.83,.83)}
+92.93%{rotate:-0.91deg;animation-timing-function:cubic-bezier(.62,-.54,1,1)}
+}
+@keyframes comet-comet-translate-3 {
+0%,48.48%,96.97%,100%{translate:100.3px 916px}
+1.01%,49.49%{translate:101.6px 915.7px}
+2.02%{translate:102.5px 916.1px}
+3.03%{translate:102.5px 916.7px}
+4.96%,53.45%{translate:102.1px 916.7px}
+6.06%{translate:101.5px 916.5px}
+8.08%,56.57%{translate:99.3px 914.9px}
+9.09%,57.58%{translate:98.8px 914.8px}
+9.92%,58.41%{translate:98.9px 915.1px}
+11.11%,59.6%{translate:99.2px 915.5px}
+12.12%,60.61%{translate:100.2px 915.7px}
+13.13%,61.62%{translate:100.8px 914.9px}
+14.88%,63.37%{translate:100.2px 914.3px}
+16.16%,64.65%{translate:99.6px 914.4px}
+18.18%{translate:99.4px 916.4px}
+19.85%,32.32%,68.33%,80.81%{translate:98.8px 916.9px}
+21.21%{translate:98.2px 917.2px}
+22.22%{translate:98.6px 918.3px}
+23.23%,71.72%{translate:100px 918.3px}
+24.81%,37.29%,73.3%,85.77%{translate:101px 917.7px}
+26.26%{translate:101.9px 916.6px}
+27.27%,75.76%{translate:100.5px 916.5px}
+28.28%,40.76%,76.77%,89.24%{translate:99.6px 916.8px}
+33.33%,81.82%{translate:98.3px 917.1px}
+34.34%,82.83%{translate:98.3px 918.1px}
+35.35%,83.84%{translate:99.6px 918.4px}
+36.36%,84.85%{translate:100.6px 918px}
+38.38%,86.87%{translate:101.6px 917.1px}
+39.39%,87.88%{translate:101.1px 916.4px}
+42.42%{translate:98.7px 917px}
+43.43%,91.92%{translate:98.7px 917.4px}
+44.44%,92.93%{translate:99.3px 918px}
+46.46%{translate:99.8px 918.4px}
+47.47%{translate:99.7px 917.3px}
+50.51%{translate:102.4px 916.1px}
+51.52%{translate:102.5px 916.6px}
+54.55%{translate:101.4px 916.5px}
+66.67%{translate:99.4px 916.3px}
+69.7%{translate:98.1px 917.4px}
+70.71%{translate:98.7px 918.3px}
+74.75%{translate:101.9px 916.7px}
+90.91%{translate:98.8px 917px}
+94.95%{translate:99.8px 918.2px}
+}
+@keyframes comet-comet-rotate-3 {
+0%,48.48%,96.97%,100%{rotate:0deg}
+5.51%,53.99%{rotate:-0.01deg}
+11.02%,59.5%{rotate:-0.14deg}
+16.53%,65.01%{rotate:-0.38deg}
+22.04%,70.52%{rotate:-0.24deg}
+27.55%,76.03%{rotate:0.94deg}
+33.06%,81.54%{rotate:-0.58deg}
+38.57%,87.05%{rotate:0.41deg}
+44.08%,92.56%{rotate:-0.55deg}
+}
+@keyframes comet-star-translate {
+0%,60.61%{translate:325.5px 1206.1px}
+98.99%,100%{translate:1237.5px 462.1px}
+}
+@keyframes comet-star-shown {
+0%{opacity:0}
+60.61%,100%{opacity:1}
+}
+@keyframes comet-star-translate-2 {
+0%{translate:-108.7px 692.4px}
+40.4%,100%{translate:571.3px -115.6px}
+}
+@keyframes comet-star-translate-3 {
+32.32%,0%,16.16%{translate:-76.7px 252.4px}
+66.67%,100%{translate:275.3px -115.6px}
+}
+@keyframes comet-star-shown-3 {
+0%{opacity:0}
+16.16%,100%{opacity:1}
+}
+@keyframes comet-star-translate-4 {
+0%,34.34%{translate:203.3px 1108.4px}
+98.99%,100%{translate:1279.3px 268.4px}
+}
+@keyframes comet-star-shown-5 {
+0%{opacity:0}
+34.34%,100%{opacity:1}
+}
+@keyframes comet-particle-translate {
+0%{translate:855.8px 290.1px}
+48.48%,100%{translate:1425.8px -253.9px}
+}
+@keyframes comet-particle-scale {
+0%{scale:1 1}
+14.14%,100%{scale:0 0}
+}
+@keyframes comet-particle-shown {
+0%{opacity:1}
+50.51%,100%{opacity:0}
+}
+@keyframes comet-particle-translate-2 {
+0%{translate:727.9px 286.1px}
+48.48%,100%{translate:1297.9px -257.9px}
+}
+@keyframes comet-particle-scale-2 {
+0%{scale:1 1}
+18.18%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-3 {
+0%{translate:725.9px 384.1px}
+48.48%,100%{translate:1295.9px -159.9px}
+}
+@keyframes comet-particle-scale-3 {
+10.1%,0%{scale:1 1}
+24.24%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-4 {
+0%{translate:575.9px 336.1px}
+48.48%,100%{translate:1145.9px -207.9px}
+}
+@keyframes comet-particle-scale-4 {
+20.2%,0%{scale:1 1}
+21.21%{scale:0.945 0.945}
+22.22%{scale:0.814 0.814}
+23.23%{scale:0.637 0.637}
+24.24%{scale:0.431 0.431}
+25.25%{scale:0.209 0.209}
+26.26%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-5 {
+0%{translate:569.9px 504.1px}
+48.48%,100%{translate:1139.9px -39.9px}
+}
+@keyframes comet-particle-scale-5 {
+26.26%,0%{scale:1 1}
+27.27%{scale:0.967 0.967}
+28.28%{scale:0.886 0.886}
+29.29%{scale:0.773 0.773}
+30.3%{scale:0.637 0.637}
+31.31%{scale:0.484 0.484}
+32.32%{scale:0.321 0.321}
+33.33%{scale:0.153 0.153}
+34.34%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-6 {
+0%{translate:535.9px 576px}
+48.48%,100%{translate:1105.9px 32px}
+}
+@keyframes comet-particle-scale-6 {
+0%{scale:1 1}
+1.01%{scale:0.998 0.998}
+2.02%{scale:0.994 0.994}
+3.03%{scale:0.986 0.986}
+4.04%{scale:0.976 0.976}
+5.05%{scale:0.964 0.964}
+6.06%{scale:0.95 0.95}
+8.08%{scale:0.916 0.916}
+10.1%{scale:0.876 0.876}
+12.12%{scale:0.83 0.83}
+14.14%{scale:0.78 0.78}
+16.16%{scale:0.725 0.725}
+18.18%{scale:0.667 0.667}
+20.2%{scale:0.606 0.606}
+22.22%{scale:0.542 0.542}
+26.26%{scale:0.408 0.408}
+33.33%{scale:0.162 0.162}
+35.35%{scale:0.093 0.093}
+37.37%{scale:0.029 0.029}
+38.38%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-7 {
+0%{translate:505.9px 456.1px}
+48.48%,100%{translate:1075.9px -87.9px}
+}
+@keyframes comet-particle-scale-7 {
+4.04%,0%{scale:1 1}
+32.32%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-8 {
+0%{translate:452px 468.1px}
+48.48%,100%{translate:1022px -75.9px}
+}
+@keyframes comet-particle-scale-8 {
+0%{scale:1 1}
+26.26%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-9 {
+0%{translate:424px 448.1px}
+48.48%,100%{translate:994px -95.9px}
+}
+@keyframes comet-particle-scale-9 {
+32.32%,0%{scale:1 1}
+38.38%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-10 {
+0%{translate:368px 512.1px}
+48.48%,100%{translate:938px -31.9px}
+}
+@keyframes comet-particle-scale-10 {
+14.14%,0%{scale:1 1}
+32.32%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-11 {
+0%{translate:535.9px 672px}
+48.48%,100%{translate:1105.9px 128px}
+}
+@keyframes comet-particle-scale-11 {
+26.26%,0%{scale:1 1}
+38.38%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-12 {
+0%{translate:418px 600px}
+48.48%,100%{translate:988px 56px}
+}
+@keyframes comet-particle-scale-12 {
+34.34%,0%{scale:1 1}
+46.46%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-13 {
+0%{translate:304px 536px}
+48.48%,100%{translate:874px -8px}
+}
+@keyframes comet-particle-scale-13 {
+22.22%,0%{scale:1 1}
+44.44%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-14 {
+0%{translate:328px 600px}
+48.48%,100%{translate:898px 56px}
+}
+@keyframes comet-particle-scale-14 {
+30.3%,0%{scale:1 1}
+46.46%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-15 {
+0%{translate:264px 624px}
+48.48%,100%{translate:834px 80px}
+}
+@keyframes comet-particle-scale-15 {
+0%{scale:1 1}
+42.42%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-16 {
+0%{translate:240.1px 696.7px}
+48.48%,100%{translate:810.1px 152.7px}
+}
+@keyframes comet-particle-scale-16 {
+4.04%,0%{scale:1 1}
+48.48%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-17 {
+0%{translate:420px 724px}
+48.48%,100%{translate:990px 180px}
+}
+@keyframes comet-particle-scale-17 {
+38.38%,0%{scale:1 1}
+48.48%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-18 {
+0%{translate:346px 728px}
+48.48%,100%{translate:916px 184px}
+}
+@keyframes comet-particle-scale-18 {
+26.26%,0%{scale:1 1}
+48.48%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-19 {
+0%{translate:321.6px 823.9px}
+48.48%,100%{translate:913.6px 299.9px}
+}
+@keyframes comet-particle-scale-19 {
+28.28%,0%{scale:1 1}
+44.44%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-20 {
+0%{translate:254.1px 891.9px}
+48.48%,100%{translate:860.1px 379.9px}
+}
+@keyframes comet-particle-scale-20 {
+38.38%,0%{scale:1 1}
+39.39%{scale:0.978 0.978}
+40.4%{scale:0.923 0.923}
+41.41%{scale:0.844 0.844}
+42.42%{scale:0.747 0.747}
+43.43%{scale:0.637 0.637}
+44.44%{scale:0.516 0.516}
+45.45%{scale:0.387 0.387}
+47.47%{scale:0.12 0.12}
+48.48%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-21 {
+0%{translate:240.1px 781.9px}
+48.48%,100%{translate:814.1px 215.9px}
+}
+@keyframes comet-particle-scale-21 {
+42.42%,0%{scale:1 1}
+50.51%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-22 {
+0%{translate:152.1px 738px}
+48.48%,100%{translate:704.1px 162px}
+}
+@keyframes comet-particle-scale-22 {
+16.16%,0%{scale:1 1}
+17.17%{scale:0.998 0.998}
+18.18%{scale:0.991 0.991}
+19.19%{scale:0.981 0.981}
+20.2%{scale:0.967 0.967}
+21.21%{scale:0.951 0.951}
+22.22%{scale:0.931 0.931}
+23.23%{scale:0.91 0.91}
+24.24%{scale:0.886 0.886}
+26.26%{scale:0.833 0.833}
+28.28%{scale:0.773 0.773}
+29.29%{scale:0.741 0.741}
+31.31%{scale:0.673 0.673}
+33.33%{scale:0.6 0.6}
+35.35%{scale:0.524 0.524}
+38.38%{scale:0.404 0.404}
+45.45%{scale:0.112 0.112}
+47.47%{scale:0.034 0.034}
+48.48%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-23 {
+0%{translate:152.1px 815.9px}
+48.48%,100%{translate:687.1px 250.9px}
+}
+@keyframes comet-particle-scale-23 {
+40.4%,0%{scale:1 1}
+48.48%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-24 {
+0%{translate:192.1px 855.9px}
+48.48%,100%{translate:762.1px 311.9px}
+}
+@keyframes comet-particle-scale-24 {
+18.18%,0%{scale:1 1}
+19.19%{scale:0.997 0.997}
+20.2%{scale:0.99 0.99}
+21.21%{scale:0.978 0.978}
+22.22%{scale:0.963 0.963}
+23.23%{scale:0.945 0.945}
+24.24%{scale:0.923 0.923}
+25.25%{scale:0.899 0.899}
+26.26%{scale:0.873 0.873}
+27.27%{scale:0.844 0.844}
+29.29%{scale:0.781 0.781}
+30.3%{scale:0.747 0.747}
+32.32%{scale:0.675 0.675}
+33.33%{scale:0.637 0.637}
+35.35%{scale:0.557 0.557}
+37.37%{scale:0.474 0.474}
+39.39%{scale:0.387 0.387}
+44.44%{scale:0.164 0.164}
+46.46%{scale:0.077 0.077}
+47.47%{scale:0.037 0.037}
+48.48%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-25 {
+0%{translate:168.1px 927.9px}
+48.48%,100%{translate:694.1px 403.9px}
+}
+@keyframes comet-particle-scale-25 {
+36.36%,0%{scale:1 1}
+37.37%{scale:0.989 0.989}
+38.38%{scale:0.958 0.958}
+39.39%{scale:0.913 0.913}
+40.4%{scale:0.857 0.857}
+41.41%{scale:0.791 0.791}
+42.42%{scale:0.717 0.717}
+43.43%{scale:0.637 0.637}
+44.44%{scale:0.551 0.551}
+45.45%{scale:0.462 0.462}
+46.46%{scale:0.368 0.368}
+48.48%{scale:0.177 0.177}
+49.49%{scale:0.083 0.083}
+50.51%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-26 {
+0%{translate:102.1px 869.9px}
+48.48%,100%{translate:672.1px 325.9px}
+}
+@keyframes comet-particle-scale-26 {
+18.18%,0%{scale:1 1}
+42.42%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-27 {
+0%{translate:88.1px 927.9px}
+48.48%,100%{translate:604.1px 428.9px}
+}
+@keyframes comet-particle-scale-27 {
+34.34%,0%{scale:1 1}
+48.48%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-28 {
+0%{translate:115.8px 1030.1px}
+50.51%,100%{translate:855.8px 290.1px}
+}
+@keyframes comet-particle-scale-28 {
+2.02%,0%{scale:0 0}
+8.08%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-29 {
+0%{translate:-12.1px 1026.1px}
+50.51%,100%{translate:720.9px 296.1px}
+}
+@keyframes comet-particle-scale-29 {
+2.02%,0%,44.44%,100%{scale:0 0}
+22.22%,6.06%{scale:1 1;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes comet-particle-translate-30 {
+0%{translate:36.9px 1042.4px}
+50.51%,100%{translate:725.9px 384.4px}
+}
+@keyframes comet-particle-scale-30 {
+8.08%,0%{scale:0 0}
+12.12%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-31 {
+0%{translate:38.9px 944.4px}
+50.51%,100%{translate:727.9px 286.4px}
+}
+@keyframes comet-particle-translate-32 {
+0%{translate:-164.1px 1076.1px}
+50.51%,100%{translate:575.9px 336.1px}
+}
+@keyframes comet-particle-scale-31 {
+12.12%,0%{scale:0 0}
+14.14%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-33 {
+0%{translate:-170.1px 1244.1px}
+50.51%,100%{translate:569.9px 504.1px}
+}
+@keyframes comet-particle-scale-32 {
+16.16%,0%{scale:0 0}
+18.18%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-34 {
+0%{translate:-204.1px 1316px}
+50.51%,100%{translate:535.9px 576px}
+}
+@keyframes comet-particle-scale-33 {
+20.2%,0%{scale:0 0}
+26.26%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-35 {
+0%{translate:-234.1px 1196.1px}
+50.51%,100%{translate:507.9px 458.1px}
+}
+@keyframes comet-particle-translate-36 {
+0%{translate:-288px 1208.1px}
+50.51%,100%{translate:452px 468.1px}
+}
+@keyframes comet-particle-scale-34 {
+20.2%,0%{scale:0 0}
+24.24%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-37 {
+0%{translate:-305.5px 1174.6px}
+50.51%,100%{translate:424.5px 448.6px}
+}
+@keyframes comet-particle-scale-35 {
+20.2%,0%{scale:0 0}
+40.4%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-38 {
+0%{translate:-372px 1252.1px}
+50.51%,100%{translate:368px 512.1px}
+}
+@keyframes comet-particle-scale-36 {
+26.26%,0%{scale:0 0}
+30.3%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-39 {
+0%{translate:-204.1px 1412px}
+50.51%,100%{translate:535.9px 672px}
+}
+@keyframes comet-particle-scale-37 {
+30.3%,0%{scale:0 0}
+36.36%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-40 {
+0%{translate:-322px 1340px}
+50.51%,100%{translate:418px 600px}
+}
+@keyframes comet-particle-scale-38 {
+24.24%,0%{scale:0 0}
+26.26%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-41 {
+0%{translate:-436px 1276px}
+50.51%,100%{translate:304px 536px}
+}
+@keyframes comet-particle-scale-39 {
+36.36%,0%{scale:0 0}
+42.42%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-42 {
+0%{translate:-412px 1340px}
+50.51%,100%{translate:328px 600px}
+}
+@keyframes comet-particle-scale-40 {
+28.28%,0%{scale:0 0}
+40.4%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-43 {
+0%{translate:-476px 1364px}
+50.51%,100%{translate:264px 624px}
+}
+@keyframes comet-particle-scale-41 {
+32.32%,0%{scale:0 0}
+34.34%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-44 {
+0%{translate:-499.9px 1436.7px}
+50.51%,100%{translate:240.1px 696.7px}
+}
+@keyframes comet-particle-scale-42 {
+32.32%,0%{scale:0 0}
+38.38%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-45 {
+0%{translate:-320px 1464px}
+50.51%,100%{translate:420px 724px}
+}
+@keyframes comet-particle-scale-43 {
+28.28%,0%{scale:0 0}
+36.36%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-46 {
+0%{translate:-394px 1468px}
+50.51%,100%{translate:346px 728px}
+}
+@keyframes comet-particle-scale-44 {
+30.3%,0%{scale:0 0}
+34.34%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-47 {
+0%{translate:-418.4px 1563.9px}
+50.51%,100%{translate:321.6px 823.9px}
+}
+@keyframes comet-particle-scale-45 {
+36.36%,0%{scale:0 0}
+40.4%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-48 {
+0%{translate:-485.9px 1631.9px}
+50.51%,100%{translate:254.1px 891.9px}
+}
+@keyframes comet-particle-scale-46 {
+40.4%,0%{scale:0 0}
+48.48%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-49 {
+0%{translate:-499.9px 1521.9px}
+50.51%,100%{translate:240.1px 781.9px}
+}
+@keyframes comet-particle-scale-47 {
+36.36%,0%{scale:0 0}
+38.38%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-50 {
+0%{translate:-587.9px 1478px}
+50.51%,100%{translate:152.1px 738px}
+}
+@keyframes comet-particle-scale-48 {
+38.38%,0%{scale:0 0}
+44.44%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-51 {
+0%{translate:-587.9px 1555.9px}
+50.51%,100%{translate:152.1px 815.9px}
+}
+@keyframes comet-particle-scale-49 {
+38.38%,0%{scale:0 0}
+42.42%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-52 {
+0%{translate:-547.9px 1595.9px}
+50.51%,100%{translate:192.1px 855.9px}
+}
+@keyframes comet-particle-translate-53 {
+0%{translate:-571.9px 1667.9px}
+46.46%,100%{translate:168.1px 927.9px}
+}
+@keyframes comet-particle-scale-50 {
+42.42%,0%{scale:0 0}
+48.48%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-54 {
+0%{translate:-637.9px 1609.9px}
+50.51%,100%{translate:102.1px 869.9px}
+}
+@keyframes comet-particle-scale-51 {
+42.42%,0%{scale:0 0}
+46.46%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-55 {
+0%{translate:-651.9px 1667.9px}
+50.51%,100%{translate:88.1px 927.9px}
+}
+@keyframes comet-particle-scale-52 {
+44.44%,0%{scale:0 0}
+48.48%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-56 {
+0%,50.51%{translate:855.8px 290.1px}
+98.99%,100%{translate:1425.8px -253.9px}
+}
+@keyframes comet-particle-scale-53 {
+0%,50.51%{scale:1 1}
+64.65%,100%{scale:0 0}
+}
+@keyframes comet-particle-shown-3 {
+0%{opacity:0}
+50.51%,100%{opacity:1}
+}
+@keyframes comet-particle-translate-57 {
+0%,50.51%{translate:727.9px 286.1px}
+98.99%,100%{translate:1297.9px -257.9px}
+}
+@keyframes comet-particle-scale-54 {
+0%,50.51%{scale:1 1}
+68.69%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-58 {
+0%,50.51%{translate:725.9px 384.1px}
+98.99%,100%{translate:1295.9px -159.9px}
+}
+@keyframes comet-particle-scale-55 {
+60.61%,0%,50.51%{scale:1 1}
+74.75%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-59 {
+0%,50.51%{translate:575.9px 336.1px}
+98.99%,100%{translate:1145.9px -207.9px}
+}
+@keyframes comet-particle-scale-56 {
+70.71%,0%,50.51%{scale:1 1}
+71.72%{scale:0.945 0.945}
+72.73%{scale:0.814 0.814}
+73.74%{scale:0.637 0.637}
+74.75%{scale:0.431 0.431}
+75.76%{scale:0.209 0.209}
+76.77%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-60 {
+0%,50.51%{translate:569.9px 504.1px}
+98.99%,100%{translate:1139.9px -39.9px}
+}
+@keyframes comet-particle-scale-57 {
+76.77%,0%,50.51%{scale:1 1}
+77.78%{scale:0.967 0.967}
+78.79%{scale:0.886 0.886}
+79.8%{scale:0.773 0.773}
+80.81%{scale:0.637 0.637}
+81.82%{scale:0.484 0.484}
+82.83%{scale:0.321 0.321}
+83.84%{scale:0.153 0.153}
+84.85%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-61 {
+0%,50.51%{translate:535.9px 576px}
+98.99%,100%{translate:1105.9px 32px}
+}
+@keyframes comet-particle-scale-58 {
+0%,50.51%{scale:1 1}
+51.52%{scale:0.998 0.998}
+52.53%{scale:0.994 0.994}
+53.54%{scale:0.986 0.986}
+54.55%{scale:0.976 0.976}
+55.56%{scale:0.964 0.964}
+56.57%{scale:0.95 0.95}
+58.59%{scale:0.916 0.916}
+60.61%{scale:0.876 0.876}
+62.63%{scale:0.83 0.83}
+64.65%{scale:0.78 0.78}
+66.67%{scale:0.725 0.725}
+68.69%{scale:0.667 0.667}
+70.71%{scale:0.606 0.606}
+72.73%{scale:0.542 0.542}
+76.77%{scale:0.408 0.408}
+83.84%{scale:0.162 0.162}
+85.86%{scale:0.093 0.093}
+87.88%{scale:0.029 0.029}
+88.89%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-62 {
+0%,50.51%{translate:505.9px 456.1px}
+98.99%,100%{translate:1075.9px -87.9px}
+}
+@keyframes comet-particle-scale-59 {
+54.55%,0%,50.51%{scale:1 1}
+82.83%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-63 {
+0%,50.51%{translate:452px 468.1px}
+98.99%,100%{translate:1022px -75.9px}
+}
+@keyframes comet-particle-scale-60 {
+0%,50.51%{scale:1 1}
+76.77%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-64 {
+0%,50.51%{translate:424px 448.1px}
+98.99%,100%{translate:994px -95.9px}
+}
+@keyframes comet-particle-scale-61 {
+82.83%,0%,50.51%{scale:1 1}
+88.89%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-65 {
+0%,50.51%{translate:368px 512.1px}
+98.99%,100%{translate:938px -31.9px}
+}
+@keyframes comet-particle-scale-62 {
+64.65%,0%,50.51%{scale:1 1}
+82.83%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-66 {
+0%,50.51%{translate:535.9px 672px}
+98.99%,100%{translate:1105.9px 128px}
+}
+@keyframes comet-particle-scale-63 {
+76.77%,0%,50.51%{scale:1 1}
+88.89%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-67 {
+0%,50.51%{translate:418px 600px}
+98.99%,100%{translate:988px 56px}
+}
+@keyframes comet-particle-scale-64 {
+84.85%,0%,50.51%{scale:1 1}
+96.97%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-68 {
+0%,50.51%{translate:304px 536px}
+98.99%,100%{translate:874px -8px}
+}
+@keyframes comet-particle-scale-65 {
+72.73%,0%,50.51%{scale:1 1}
+94.95%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-69 {
+0%,50.51%{translate:328px 600px}
+98.99%,100%{translate:898px 56px}
+}
+@keyframes comet-particle-scale-66 {
+80.81%,0%,50.51%{scale:1 1}
+96.97%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-70 {
+0%,50.51%{translate:264px 624px}
+98.99%,100%{translate:834px 80px}
+}
+@keyframes comet-particle-scale-67 {
+0%,50.51%{scale:1 1}
+92.93%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-71 {
+0%,50.51%{translate:240.1px 696.7px}
+98.99%,100%{translate:810.1px 152.7px}
+}
+@keyframes comet-particle-scale-68 {
+54.55%,0%,50.51%{scale:1 1}
+98.99%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-72 {
+0%,50.51%{translate:420px 724px}
+98.99%,100%{translate:990px 180px}
+}
+@keyframes comet-particle-scale-69 {
+88.89%,0%,50.51%{scale:1 1}
+98.99%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-73 {
+0%,50.51%{translate:346px 728px}
+98.99%,100%{translate:916px 184px}
+}
+@keyframes comet-particle-scale-70 {
+76.77%,0%,50.51%{scale:1 1}
+98.99%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-74 {
+0%,50.51%{translate:321.6px 823.9px}
+98.99%,100%{translate:913.6px 299.9px}
+}
+@keyframes comet-particle-scale-71 {
+78.79%,0%,50.51%{scale:1 1}
+94.95%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-75 {
+0%,50.51%{translate:254.1px 891.9px}
+98.99%,100%{translate:860.1px 379.9px}
+}
+@keyframes comet-particle-scale-72 {
+88.89%,0%,50.51%{scale:1 1}
+89.9%{scale:0.978 0.978}
+90.91%{scale:0.923 0.923}
+91.92%{scale:0.844 0.844}
+92.93%{scale:0.747 0.747}
+93.94%{scale:0.637 0.637}
+94.95%{scale:0.516 0.516}
+95.96%{scale:0.387 0.387}
+97.98%{scale:0.12 0.12}
+98.99%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-76 {
+0%,50.51%{translate:240.1px 781.9px}
+98.99%,100%{translate:814.1px 215.9px}
+}
+@keyframes comet-particle-scale-73 {
+92.93%,0%,50.51%{scale:1 1}
+93.94%{scale:0.957 0.957}
+94.95%{scale:0.844 0.844}
+95.96%{scale:0.684 0.684}
+97.98%{scale:0.316 0.316}
+98.99%{scale:0.156 0.156}
+100%{scale:0.043 0.043}
+}
+@keyframes comet-particle-translate-77 {
+0%,50.51%{translate:152.1px 738px}
+98.99%,100%{translate:704.1px 162px}
+}
+@keyframes comet-particle-scale-74 {
+66.67%,0%,50.51%{scale:1 1}
+67.68%{scale:0.998 0.998}
+68.69%{scale:0.991 0.991}
+69.7%{scale:0.981 0.981}
+70.71%{scale:0.967 0.967}
+71.72%{scale:0.951 0.951}
+72.73%{scale:0.931 0.931}
+73.74%{scale:0.91 0.91}
+74.75%{scale:0.886 0.886}
+76.77%{scale:0.833 0.833}
+78.79%{scale:0.773 0.773}
+79.8%{scale:0.741 0.741}
+81.82%{scale:0.673 0.673}
+83.84%{scale:0.6 0.6}
+85.86%{scale:0.524 0.524}
+88.89%{scale:0.404 0.404}
+95.96%{scale:0.112 0.112}
+97.98%{scale:0.034 0.034}
+98.99%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-78 {
+0%,50.51%{translate:152.1px 815.9px}
+98.99%,100%{translate:687.1px 250.9px}
+}
+@keyframes comet-particle-scale-75 {
+90.91%,0%,50.51%{scale:1 1}
+98.99%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-79 {
+0%,50.51%{translate:192.1px 855.9px}
+98.99%,100%{translate:762.1px 311.9px}
+}
+@keyframes comet-particle-scale-76 {
+68.69%,0%,50.51%{scale:1 1}
+69.7%{scale:0.997 0.997}
+70.71%{scale:0.99 0.99}
+71.72%{scale:0.978 0.978}
+72.73%{scale:0.963 0.963}
+73.74%{scale:0.945 0.945}
+74.75%{scale:0.923 0.923}
+75.76%{scale:0.899 0.899}
+76.77%{scale:0.873 0.873}
+77.78%{scale:0.844 0.844}
+79.8%{scale:0.781 0.781}
+80.81%{scale:0.747 0.747}
+82.83%{scale:0.675 0.675}
+83.84%{scale:0.637 0.637}
+85.86%{scale:0.557 0.557}
+87.88%{scale:0.474 0.474}
+89.9%{scale:0.387 0.387}
+94.95%{scale:0.164 0.164}
+96.97%{scale:0.077 0.077}
+97.98%{scale:0.037 0.037}
+98.99%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-80 {
+0%,50.51%{translate:168.1px 927.9px}
+98.99%,100%{translate:694.1px 403.9px}
+}
+@keyframes comet-particle-scale-77 {
+86.87%,0%,50.51%{scale:1 1}
+87.88%{scale:0.989 0.989}
+88.89%{scale:0.958 0.958}
+89.9%{scale:0.913 0.913}
+90.91%{scale:0.857 0.857}
+91.92%{scale:0.791 0.791}
+92.93%{scale:0.717 0.717}
+93.94%{scale:0.637 0.637}
+94.95%{scale:0.551 0.551}
+95.96%{scale:0.462 0.462}
+96.97%{scale:0.368 0.368}
+98.99%{scale:0.177 0.177}
+100%{scale:0.083 0.083}
+}
+@keyframes comet-particle-translate-81 {
+0%,50.51%{translate:102.1px 869.9px}
+98.99%,100%{translate:672.1px 325.9px}
+}
+@keyframes comet-particle-scale-78 {
+68.69%,0%,50.51%{scale:1 1}
+92.93%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-82 {
+0%,50.51%{translate:88.1px 927.9px}
+98.99%,100%{translate:604.1px 428.9px}
+}
+@keyframes comet-particle-scale-79 {
+84.85%,0%,50.51%{scale:1 1}
+98.99%,100%{scale:0 0}
+}
+@keyframes comet-particle-translate-83 {
+0%,50.51%{translate:115.8px 1030.1px}
+100%{translate:841px 304.9px}
+}
+@keyframes comet-particle-scale-80 {
+52.53%,0%,50.51%{scale:0 0}
+58.59%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-84 {
+0%,50.51%{translate:-12.1px 1026.1px}
+100%{translate:706.2px 310.7px}
+}
+@keyframes comet-particle-scale-81 {
+52.53%,0%,50.51%,94.95%,100%{scale:0 0}
+72.73%,56.57%{scale:1 1;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes comet-particle-translate-85 {
+0%,50.51%{translate:36.9px 1042.4px}
+100%{translate:712.1px 397.5px}
+}
+@keyframes comet-particle-scale-82 {
+58.59%,0%,50.51%{scale:0 0}
+62.63%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-86 {
+0%,50.51%{translate:38.9px 944.4px}
+100%{translate:714.1px 299.5px}
+}
+@keyframes comet-particle-translate-87 {
+0%,50.51%{translate:-164.1px 1076.1px}
+100%{translate:561.1px 350.9px}
+}
+@keyframes comet-particle-scale-83 {
+62.63%,0%,50.51%{scale:0 0}
+64.65%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-88 {
+0%,50.51%{translate:-170.1px 1244.1px}
+100%{translate:555.1px 518.8px}
+}
+@keyframes comet-particle-scale-84 {
+66.67%,0%,50.51%{scale:0 0}
+68.69%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-89 {
+0%,50.51%{translate:-204.1px 1316px}
+100%{translate:521.2px 590.8px}
+}
+@keyframes comet-particle-scale-85 {
+70.71%,0%,50.51%{scale:0 0}
+76.77%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-90 {
+0%,50.51%{translate:-234.1px 1196.1px}
+100%{translate:493.1px 472.8px}
+}
+@keyframes comet-particle-translate-91 {
+0%,50.51%{translate:-288px 1208.1px}
+100%{translate:437.2px 482.8px}
+}
+@keyframes comet-particle-scale-86 {
+70.71%,0%,50.51%{scale:0 0}
+74.75%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-92 {
+0%,50.51%{translate:-305.5px 1174.6px}
+100%{translate:409.9px 463.1px}
+}
+@keyframes comet-particle-scale-87 {
+70.71%,0%,50.51%{scale:0 0}
+90.91%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-93 {
+0%,50.51%{translate:-372px 1252.1px}
+100%{translate:353.2px 526.8px}
+}
+@keyframes comet-particle-scale-88 {
+76.77%,0%,50.51%{scale:0 0}
+80.81%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-94 {
+0%,50.51%{translate:-204.1px 1412px}
+100%{translate:521.2px 686.8px}
+}
+@keyframes comet-particle-scale-89 {
+80.81%,0%,50.51%{scale:0 0}
+86.87%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-95 {
+0%,50.51%{translate:-322px 1340px}
+100%{translate:403.2px 614.8px}
+}
+@keyframes comet-particle-scale-90 {
+74.75%,0%,50.51%{scale:0 0}
+76.77%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-96 {
+0%,50.51%{translate:-436px 1276px}
+100%{translate:289.3px 550.8px}
+}
+@keyframes comet-particle-scale-91 {
+86.87%,0%,50.51%{scale:0 0}
+92.93%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-97 {
+0%,50.51%{translate:-412px 1340px}
+100%{translate:313.2px 614.8px}
+}
+@keyframes comet-particle-scale-92 {
+78.79%,0%,50.51%{scale:0 0}
+90.91%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-98 {
+0%,50.51%{translate:-476px 1364px}
+100%{translate:249.3px 638.8px}
+}
+@keyframes comet-particle-scale-93 {
+82.83%,0%,50.51%{scale:0 0}
+84.85%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-99 {
+0%,50.51%{translate:-499.9px 1436.7px}
+100%{translate:225.3px 711.5px}
+}
+@keyframes comet-particle-scale-94 {
+82.83%,0%,50.51%{scale:0 0}
+88.89%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-100 {
+0%,50.51%{translate:-320px 1464px}
+100%{translate:405.2px 738.7px}
+}
+@keyframes comet-particle-scale-95 {
+78.79%,0%,50.51%{scale:0 0}
+86.87%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-101 {
+0%,50.51%{translate:-394px 1468px}
+100%{translate:331.2px 742.7px}
+}
+@keyframes comet-particle-scale-96 {
+80.81%,0%,50.51%{scale:0 0}
+84.85%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-102 {
+0%,50.51%{translate:-418.4px 1563.9px}
+100%{translate:306.8px 838.7px}
+}
+@keyframes comet-particle-scale-97 {
+86.87%,0%,50.51%{scale:0 0}
+90.91%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-103 {
+0%,50.51%{translate:-485.9px 1631.9px}
+100%{translate:239.3px 906.7px}
+}
+@keyframes comet-particle-scale-98 {
+90.91%,0%,50.51%{scale:0 0}
+98.99%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-104 {
+0%,50.51%{translate:-499.9px 1521.9px}
+100%{translate:225.3px 796.7px}
+}
+@keyframes comet-particle-scale-99 {
+86.87%,0%,50.51%{scale:0 0}
+88.89%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-105 {
+0%,50.51%{translate:-587.9px 1478px}
+100%{translate:137.3px 752.7px}
+}
+@keyframes comet-particle-scale-100 {
+88.89%,0%,50.51%{scale:0 0}
+94.95%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-106 {
+0%,50.51%{translate:-587.9px 1555.9px}
+100%{translate:137.3px 830.7px}
+}
+@keyframes comet-particle-scale-101 {
+88.89%,0%,50.51%{scale:0 0}
+92.93%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-107 {
+0%,50.51%{translate:-547.9px 1595.9px}
+100%{translate:177.3px 870.7px}
+}
+@keyframes comet-particle-translate-108 {
+0%,50.51%{translate:-571.9px 1667.9px}
+96.97%,100%{translate:168.1px 927.9px}
+}
+@keyframes comet-particle-scale-102 {
+92.93%,0%,50.51%{scale:0 0}
+98.99%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-109 {
+0%,50.51%{translate:-637.9px 1609.9px}
+100%{translate:87.3px 884.7px}
+}
+@keyframes comet-particle-scale-103 {
+92.93%,0%,50.51%{scale:0 0}
+96.97%,100%{scale:1 1}
+}
+@keyframes comet-particle-translate-110 {
+0%,50.51%{translate:-651.9px 1667.9px}
+100%{translate:73.3px 942.7px}
+}
+@keyframes comet-particle-scale-104 {
+94.95%,0%,50.51%{scale:0 0}
+98.99%,100%{scale:1 1}
+}
+</style>
+<defs><linearGradient id="comet-light" gradientUnits="userSpaceOnUse" x1="63" y1="974.3" x2="941" y2="106.3"><stop offset="0" class="comet-shade"/><stop offset="0.369" class="comet-shade-2"/><stop offset="0.476" class="comet-shade-3"/><stop offset="0.577" class="comet-shade-4"/><stop offset="0.789" class="comet-shade-5"/><stop offset="0.952" class="comet-shade-6"/><stop offset="1" class="comet-shade-7"/></linearGradient><linearGradient id="comet-light-2" gradientUnits="userSpaceOnUse" x1="30" y1="811" x2="716" y2="155"><stop offset="0" class="comet-shade-8"/><stop offset="0.445" class="comet-shade-9"/><stop offset="0.704" class="comet-shade-10"/><stop offset="0.752" class="comet-shade-11"/><stop offset="1" class="comet-shade-7"/></linearGradient><linearGradient id="comet-light-3" gradientUnits="userSpaceOnUse" x1="89" y1="458.6" x2="537" y2="30.6"><stop offset="0" class="comet-shade-12"/><stop offset="0.11" class="comet-shade-13"/><stop offset="0.555" class="comet-shade-14"/><stop offset="0.639" class="comet-shade-15"/><stop offset="1" class="comet-shade-7"/></linearGradient></defs>
+<g class="comet-comet-2"><g transform="translate(-120.5 -903.8)"><path class="comet-comet" d="M678 4c0 0-538 652-623 773-44 62-55 138-5 194s127 50 188 7c125-87 784-603 784-603s31-158-72-280c-67-81-164-95-222-95-30 0-50 4-50 4Z"/></g></g><g class="comet-comet-4"><g transform="translate(-82 -753)"><g opacity="0.5"><path class="comet-comet-3" d="M13 694c52-78 269-334 397-446s165-148 284-235c28-20 115-20 149 23 38 49 26 116 10 143-11 19-163 196-259 282s-404 361-455 384-92-6-116-29-33-89-10-122Z"/></g></g></g><g class="comet-comet-7"><g transform="translate(-78.3 -472.7)"><path class="comet-comet-5" d="M404 101c-138 108-370 315-370 315 17 113 81 109 100 105l6-1c304-330 460-520 419-520-17 0-67 33-155 101Z"/><path class="comet-comet-6" d="M134 422c28 30 26 78-4 107s-75 26-102-4-26-79 4-107 75-27 102 4Z"/></g></g><g class="comet-star-shown-2"><g class="comet-star-2"><g transform="translate(-95.7 -93.7)"><path class="comet-star" d="M66 57c0 0 19-55 30-56s29 55 29 55 57 1 61 9c5 11-37 47-37 47s14 55 7 61c-7 7-56-21-56-21s-51 35-62 26c-10-9 10-66 10-66s-48-35-45-45c4-13 63-10 63-10Z"/></g></g></g><g class="comet-star-3"><g transform="translate(-45.7 -44.8)"><path class="comet-star" d="M31 27c0 0 10-26 15-26s14 26 14 26 27 0 29 4c2 5-18 23-18 23s7 26 4 29-27-11-27-11-25 17-30 13c-4-4 5-32 5-32s-23-16-22-21c2-6 30-5 30-5Z"/></g></g><g class="comet-star-shown-4"><g class="comet-star-4"><g transform="translate(-45.7 -44.8)"><path class="comet-star" d="M31 27c0 0 10-26 15-26s14 26 14 26 27 0 29 4c2 5-18 23-18 23s7 26 4 29-27-11-27-11-25 17-30 13c-4-4 5-32 5-32s-23-16-22-21c2-6 30-5 30-5Z"/></g></g></g><g class="comet-star-shown-6"><g class="comet-star-5"><g transform="translate(-45.7 -44.8)"><path class="comet-star" d="M31 27c0 0 10-26 15-26s14 26 14 26 27 0 29 4c2 5-18 23-18 23s7 26 4 29-27-11-27-11-25 17-30 13c-4-4 5-32 5-32s-23-16-22-21c2-6 30-5 30-5Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-2"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-3"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-4"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-5"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-6"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-7"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-8"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-9"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-10"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-11"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-12"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-13"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-14"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-15"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-16"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-17"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-18"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-19"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-20"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-21"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-22"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-23"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-24"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-25"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-26"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-27"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-28"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-29"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-30"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-31"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-32"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-33"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-34"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-35"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-36"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-37"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-38"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-39"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-40"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-41"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-42"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-43"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-44"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-45"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-46"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-47"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-48"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-49"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-50"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-51"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-52"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-53"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-54"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-55"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-2"><g class="comet-particle-56"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-57"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-58"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-59"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-60"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-61"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-62"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-63"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-64"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-65"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-66"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-67"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-68"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-69"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-70"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-71"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-72"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-73"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-74"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-75"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-76"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-77"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-78"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-79"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-80"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-81"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-82"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-83"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-84"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-85"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-86"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-87"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-88"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-89"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-90"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-91"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-92"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-93"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-94"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-95"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-96"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-97"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-98"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-99"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-100"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-101"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-102"><g transform="translate(-10.2 -10.2)"><path class="comet-particle" d="M10 0c6 0 10 5 10 10s-4 10-10 10-10-4-10-10 5-10 10-10Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-103"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-104"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-105"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-106"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-107"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-108"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-109"><g transform="translate(-8.2 -8.2)"><path class="comet-particle" d="M8 0c5 0 8 4 8 8s-3 8-8 8-8-3-8-8 4-8 8-8Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-110"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g><g class="comet-particle-shown-4"><g class="comet-particle-111"><g transform="translate(-14.2 -14.2)"><path class="comet-particle" d="M14 0c8 0 14 7 14 14s-6 14-14 14-14-6-14-14 7-14 14-14Z"/></g></g></g>
+</svg>

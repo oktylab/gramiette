@@ -1,0 +1,90 @@
+import type { FoodScanned } from '@/frontend/schemas/foods/foodScanned'
+import { DRINKS_SLOT } from '@/shared/config/settings/meals'
+import type { z } from 'zod'
+import type { FoodSheetFood } from '@/frontend/utils/foods/foodSheetFood'
+import type { FoodDrinkKind } from '@/frontend/config/foods/foodDrinks'
+import { isPlain } from '@/frontend/utils/foods/foodDrinkFacts'
+import type { diaryEntries, Entry, EntryInput } from '@/shared/schemas/diary/diaryEntries'
+import type { Sent } from '@/shared/core/endpoint'
+import type { T } from '@/shared/i18n/language/translator'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface FoodWhere {
+  date: string
+  meal: string
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export type FoodNewEntry = Sent<typeof diaryEntries.add>['body']
+
+export type FoodEntrySource = NonNullable<FoodNewEntry['sourceKind']>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function drinkEntry(kind: FoodDrinkKind, ml: number, date: string, t: T): FoodNewEntry & { snapshot: object } {
+  return {
+    date,
+    mealSlot: DRINKS_SLOT,
+    amount: ml,
+    unit: 'ml',
+    sourceKind: 'drink',
+    estimated: !isPlain(kind),
+    snapshot: {
+      name: t(`drinks.kind.${kind.id}`),
+      source: 'drink',
+      icon: kind.icon,
+      sourceId: kind.id,
+      basisUnit: 'ml',
+      nutrients: kind.per100,
+      attribution: t('drinks.attribution'),
+    },
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function entryAgain(entry: Entry): z.input<typeof EntryInput> {
+  const { date, mealSlot, position, amount, unit, estimated, note, foodId, snapshot: kept } = entry
+  const place = { date, mealSlot, position, amount, unit, estimated, note, sourceKind: 'copy' as const, kept }
+  if (foodId) return { ...place, foodId }
+  const { source, basisUnit, nutrients, servings, defaultServingId, license, attribution, imageUrl, icon } = kept
+  const { name, brand } = entry
+  return {
+    ...place,
+    snapshot: {
+      ...{ name, brand, source, basisUnit, nutrients, servings, defaultServingId, license, attribution },
+      ...{ imageUrl, icon },
+    },
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const foundAs = ({ source }: { source: string }, foundBy: FoodEntrySource): FoodEntrySource =>
+  source === 'recipe' ? 'recipe' : foundBy
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function foodRef(food: FoodSheetFood): Pick<FoodNewEntry, 'foodId' | 'snapshot'> {
+  const { foodId, name, brand, source, license, attribution, imageUrl } = food
+  if (foodId) return { foodId }
+  const { basisUnit, nutrients, servings, defaultServingId } = food.basis
+  return {
+    snapshot: { name, brand, source, basisUnit, nutrients, servings, defaultServingId, license, attribution, imageUrl },
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function whereQuery({ date, meal }: FoodWhere): string {
+  return `date=${date}&meal=${encodeURIComponent(meal)}`
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function scanAddress(at?: FoodWhere, scanned?: FoodScanned): string {
+  const query = new URLSearchParams({ ...at, ...(typeof scanned === 'string' ? { how: scanned } : scanned) })
+  return query.size ? `/scan?${query}` : '/scan'
+}

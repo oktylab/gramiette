@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji tumbler-glass">
+<style>
+.tumbler-glass { --loop: 2.867s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.tumbler-glass-ice { fill: var(--emoji-blue-5); stroke: var(--emoji-blue-5); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-ice-2 { fill: var(--emoji-grey-20); stroke: var(--emoji-grey-20); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-ice-3 { fill: var(--emoji-blue-1); stroke: var(--emoji-blue-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-ice-4 { fill: var(--emoji-blue-31); stroke: var(--emoji-blue-31); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-edge { fill: none; stroke: var(--emoji-grey); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-ice-5 { fill: var(--emoji-blue-312); stroke: var(--emoji-blue-312); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-ice-6 { fill: var(--emoji-blue-5); stroke: var(--emoji-blue-5); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-edge-2 { fill: none; stroke: var(--emoji-grey); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-edge-3 { fill: none; stroke: var(--emoji-grey); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-edge-4 { fill: none; stroke: var(--emoji-grey); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+.tumbler-glass-cube { animation: tumbler-glass-cube-fade var(--time) steps(1, end) }
+.tumbler-glass-a { transform-origin: 0px 0px; animation: tumbler-glass-a-move var(--time) cubic-bezier(.4,0,.5,1), tumbler-glass-a-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-a-2 { opacity: 0; animation: tumbler-glass-a-fade var(--time) steps(1, end) }
+.tumbler-glass-d { transform-origin: 0px 0px; animation: tumbler-glass-d-move var(--time) cubic-bezier(.2,0,0,1), tumbler-glass-d-turn var(--time) cubic-bezier(.2,0,0,1) }
+.tumbler-glass-d-2 { opacity: 0; animation: tumbler-glass-d-fade var(--time) steps(1, end) }
+.tumbler-glass-c { transform-origin: 0px 0px; animation: tumbler-glass-c-move var(--time) cubic-bezier(.4,0,.5,1), tumbler-glass-c-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-c-2 { opacity: 0; animation: tumbler-glass-c-fade var(--time) steps(1, end) }
+.tumbler-glass-b { transform-origin: 0px 0px; animation: tumbler-glass-b-move var(--time) cubic-bezier(.4,0,.5,1), tumbler-glass-b-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-tip { transform-origin: 0px 0px; animation: tumbler-glass-tip-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-ice-7 { animation: tumbler-glass-ice-move var(--time) cubic-bezier(.55,0,.83,.43) }
+.tumbler-glass-ice-8 { opacity: 0; animation: tumbler-glass-ice-fade var(--time) steps(1, end) }
+.tumbler-glass-shade { stop-color: var(--emoji-orange-30) }
+.tumbler-glass-shade-2 { stop-color: var(--emoji-orange-30) }
+.tumbler-glass-shade-3 { stop-color: var(--emoji-brown-41) }
+.tumbler-glass-shade-4 { stop-color: var(--emoji-brown-25) }
+.tumbler-glass-part-3 { fill: url(#tumbler-glass-light-1) }
+.tumbler-glass-part-1 { fill: var(--emoji-grey); opacity: 0.5 }
+.tumbler-glass-part-2 { fill: var(--emoji-grey-5); opacity: 0.7 }
+.tumbler-glass-part-15 { fill: var(--emoji-grey-22) }
+.tumbler-glass-wet-7 { fill: var(--emoji-yellow-16); animation: tumbler-glass-wet-7-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-wet-4 { fill: var(--emoji-orange-22); animation: tumbler-glass-wet-4-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-wet-5 { fill: var(--emoji-yellow-16); animation: tumbler-glass-wet-5-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-body { fill: url(#tumbler-glass-light-1); animation: tumbler-glass-body-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-spin { transform-origin: 0px 0px; animation: tumbler-glass-spin-turn var(--time) linear }
+.tumbler-glass-up-c { animation: tumbler-glass-up-c-move var(--time) linear }
+.tumbler-glass-up-c-2 { opacity: 0; animation: tumbler-glass-up-c-fade var(--time) steps(1, end) }
+.tumbler-glass-spin-2 { transform-origin: 0px 0px; animation: tumbler-glass-spin-turn-2 var(--time) linear }
+.tumbler-glass-up-a { animation: tumbler-glass-up-a-move var(--time) linear }
+.tumbler-glass-up-a-2 { opacity: 0; animation: tumbler-glass-up-a-fade var(--time) steps(1, end) }
+.tumbler-glass-spin-3 { transform-origin: 0px 0px; animation: tumbler-glass-spin-turn-3 var(--time) linear }
+.tumbler-glass-up-b { animation: tumbler-glass-up-b-move var(--time) linear }
+.tumbler-glass-body-2 { fill: url(#tumbler-glass-light-1); opacity: 0.84; animation: tumbler-glass-body-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-part-4 { fill: var(--emoji-orange-28) }
+.tumbler-glass-wet-8 { fill: var(--emoji-yellow-23); animation: tumbler-glass-wet-8-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-part-10 { fill: #ffffff }
+.tumbler-glass-part-11 { fill: var(--emoji-grey-11) }
+.tumbler-glass-part-12 { fill: var(--emoji-grey-7) }
+.tumbler-glass-part-14 { fill: var(--emoji-grey) }
+.tumbler-glass-glass { transform-origin: 64px 122px; animation: tumbler-glass-glass-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.tumbler-glass-spin-4 { transform-origin: 0px 0px; animation: tumbler-glass-spin-turn-4 var(--time) linear }
+.tumbler-glass-down-b { animation: tumbler-glass-down-b-move var(--time) linear }
+.tumbler-glass-down-b-2 { opacity: 0; animation: tumbler-glass-down-b-fade var(--time) steps(1, end) }
+@keyframes tumbler-glass-cube-fade {
+0%,100%{opacity:1}
+22.09%{opacity:0}
+}
+@keyframes tumbler-glass-a-move {
+22.09%,0%,100%{translate:-12px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+23.84%{translate:-14.4px 0.3px}
+34.88%,27.91%{translate:-13.2px 0.3px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+36.63%{translate:-15.6px 0.8px}
+43.02%{translate:-13.8px 0.5px}
+50%,48.84%{translate:-15.5px 1px;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-a-turn {
+22.09%,0%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+23.84%{rotate:-6deg}
+34.88%,27.91%{rotate:-3deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+36.63%{rotate:-9deg}
+43.02%{rotate:-4deg}
+50%,48.84%{rotate:-8deg;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-a-fade {
+0%,48.84%,100%{opacity:0}
+22.09%{opacity:1}
+}
+@keyframes tumbler-glass-d-move {
+22.09%,0%,100%{translate:9px 2px}
+23.84%{translate:10.8px 1.7px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+36.05%,27.91%,34.88%{translate:9.8px 2px;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-d-turn {
+22.09%,0%,100%{rotate:0deg}
+23.84%{rotate:4.5deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+36.05%,27.91%,34.88%{rotate:2deg;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-d-fade {
+0%,34.88%,100%{opacity:0}
+22.09%{opacity:1}
+}
+@keyframes tumbler-glass-c-move {
+34.88%,0%,100%{translate:9.8px 14.3px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+36.63%{translate:10.6px 16px}
+43.02%{translate:9.9px 15px}
+50%,48.84%{translate:10.5px 16px;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-c-turn {
+34.88%,0%,100%{rotate:2deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+36.63%{rotate:-5deg}
+43.02%{rotate:-2.5deg}
+50%,48.84%{rotate:-4deg;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-c-fade {
+0%,48.84%,100%{opacity:0}
+34.88%{opacity:1}
+}
+@keyframes tumbler-glass-b-move {
+34.88%,0%,100%{translate:9.8px -7.3px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+36.63%{translate:11.2px -10.4px}
+43.02%{translate:10.2px -8.6px}
+50%,48.84%{translate:11px -10px;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-b-turn {
+34.88%,0%,100%{rotate:2deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+36.63%{rotate:9deg}
+43.02%{rotate:4.5deg}
+50%,48.84%{rotate:7deg;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-tip-turn {
+2.33%,0%,50%,100%{rotate:20deg;animation-timing-function:linear}
+6.98%{rotate:8deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+11.63%{rotate:-16deg}
+17.44%{rotate:-4deg}
+22.09%{rotate:-13deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+26.74%{rotate:9deg}
+31.4%{rotate:1deg}
+34.88%{rotate:5deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+41.86%{rotate:-20deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+48.84%{rotate:-5deg;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-ice-move {
+2.33%,0%,50%,100%{translate:68px -36px}
+6.98%{translate:65px 52px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+11.63%{translate:64px 72px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+17.44%{translate:63px 55px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+22.09%{translate:65px 62px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+26.74%{translate:67px 48px}
+31.4%{translate:66px 68px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+34.88%{translate:65px 61px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+41.86%{translate:64px 31px}
+48.84%{translate:64px 74px;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-ice-fade {
+0%,48.84%,100%{opacity:0}
+2.33%{opacity:1}
+}
+@keyframes tumbler-glass-wet-7-shape {
+6.98%,0%,89.53%,100%{d:path("M32.4 67.4c0 0 2-5.8 13.6-8 12.4-2 22.2-1.4 27-1.2 5.2 0 13.4 1.8 13.8.2s-5.6-3-13.8-3.6c-8.2-.6-26.2-1.6-37.8 4.2-11.4 5.8-6.4 9-6.4 9 1.2-.2 2.4-.4 3.6-.6Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+9.3%{d:path("M30.2 51c0 0 2.6-4 15-.2 13.4 4.2 23 6.2 27.8 4.4 5.4-2 14.2-3.4 14.6-5.2s-6-1.6-14.6 1.2c-8.4 2.2-26.6-6.6-39.6-7.2-13-.4-7.4 5.6-7.4 5.6 1.4.4 2.8.8 4.2 1.4Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+12.79%{d:path("M28.6 40c0 0 3-2.4 16.2 3.6 13.6 5.8 23.6 7.8 28.4 6.6 5.4-1.8 14.6-4.2 14.8-6s-6.2 0-14.8 2.4c-8.6 1.8-27.2-8-40.8-12.2-14-4-8.2 3.4-8.2 3.4 1.6.6 3 1.2 4.4 2.2Z")}
+17.44%{d:path("M31.8 63.2c0 0 1.6-9 13.2-15 13-4.6 23.4-2.4 28.4-1.6 5.2 1.2 14 3.6 14.2 2s-5.6-3.4-14.2-5.6c-8.6-2.2-27.8-2.8-39 9.8-10.8 12.4-6 12.6-6 12.6 1-.6 2.2-1.4 3.4-2.2Z")}
+22.09%{d:path("M31.2 58.8c0 0 2.2-5.2 14.2-6.2 12.8-1.4 23-.4 27.8 0 5.2.2 13.8 2.6 14 1s-5.6-3.4-14-4.4c-8.4-1-27-2.6-39 1.8-12 4.4-6.8 8-6.8 8 1.2 0 2.6 0 3.8-.2Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.58%{d:path("M32.6 69.2c0 0 1.6-7.2 13-13.6 12.4-7.8 22.8-8.2 27.6-6.4 5.4 2 13.6 7.2 14 5.6s-5.6-5.6-14-9.4c-8.4-3.2-27 2.8-38 13.8-10.8 10.4-6 11.4-6 11.4 1-.4 2.2-.8 3.4-1.4Z")}
+31.4%{d:path("M30.4 52.2c0 0 2.4-4.4 14.8-1.8 13.2 3.2 23 5.2 28 3.8 5.2-1.8 14-2.2 14.4-4s-6-2-14.4.2c-8.6 1.8-27-6.2-39.6-5.2-12.8 1-7.4 6.2-7.4 6.2 1.4.2 2.8.6 4.2.8Z")}
+34.88%{d:path("M31.6 62.2c0 0 2-6.4 13.8-8.8 12.8-2.2 23-1.4 27.8-1.2 5.2 0 13.8 1.8 14.2.2s-5.8-3-14.2-3.6c-8.4-.6-27-1.8-38.6 4.8-11.8 6.4-6.6 9.2-6.6 9.2 1.2-.2 2.4-.4 3.6-.6Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.37%{d:path("M32.8 71.4c0 0 1.8-6 13-14 12-11.4 22.8-13.6 27.6-10 5.2 4 13.2 11.6 13.4 10s-5.2-6.8-13.4-13.8c-8.6-6.4-27 7.2-38 17.8-10.8 9.8-6 11.2-6 11.2 1.2-.4 2.4-.8 3.4-1.2Z")}
+46.51%{d:path("M31.8 63.4c0 0 2.2-5 14-4.6 12.6.4 22.4 1.4 27.2.6 5-1 13.6-.2 13.8-2s-5.6-2.8-13.8-1.6c-8.4 1-26.2-2.8-38.2 0-12 3-6.8 7.4-6.8 7.4 1.2 0 2.6.2 3.8.2Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+53.49%{d:path("M28.8 40.8c0 0 3.6 1.4 16.6 12.4 13.4 9.2 22.8 10 27.4 8.4 5.2-2 14.4-9.6 14.8-11.8s-6.4 4.8-14.8 8c-8.2 1.8-25.6-7.6-40.2-20.2-14.8-12.2-8.6-1.2-8.6-1.2 1.6 1.2 3.2 2.6 4.8 4.4Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+60.47%{d:path("M31.8 63c0 0 1.6-7.4 13.4-13.6 12.6-7.2 23.4-6.8 28.2-4.6 5.4 2.6 13.8 7.4 14 5.8s-5.4-5-14-9.4c-8.6-4-27.6.8-39 11.8-11 10.6-6.2 11.6-6.2 11.6 1.2-.4 2.4-1 3.6-1.6Z")}
+66.28%{d:path("M30.8 56c0 0 2.4-5.2 14.6-2.8 13.2 3.2 22.8 6.8 27.6 6.6 5-.2 13.4 1.2 13.6-.4s-5.4-3-13.6-3c-8.4-.4-26.6-9.6-39-7.8-12.6 1.8-7.2 6.6-7.2 6.6 1.4.2 2.6.4 4 .8Z")}
+72.09%{d:path("M32.6 69.4c0 0 2-5.6 13.4-8.8 12.2-3.8 22.4-5 27-5.6 5.4-.8 14-.6 14.2-2.2s-5.8-2-14.2-1.2c-8.4.6-26.2 2.6-37.6 9.2-11.4 6.2-6.4 9.2-6.4 9.2 1.2-.2 2.4-.4 3.6-.6Z")}
+79.07%{d:path("M31.6 62c0 0 2.2-5.4 14.2-5.4 12.6 0 22.4 2.2 27.2 2.6 5 .6 13.2 3 13.6 1.6s-5.4-3.6-13.6-5c-8.2-1.4-26.4-5.2-38.4-1.4-12 3.6-6.8 7.6-6.8 7.6 1.2 0 2.6 0 3.8 0Z")}
+}
+@keyframes tumbler-glass-wet-4-shape {
+6.98%,0%,89.53%,100%{d:path("M28.6 66.2c1.8-1.8 3.6-3.6 5.4-5.2 5-1.4 10-2.8 15-4.2 0 0 17.2-2.8 33.2-.2 16 2.4 18.8 9 18.8 9-1 12-19 17-36.6 17-17.4 0-34.8-5-35.8-16.4Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+9.3%{d:path("M26 48c2-1 4.2-1.8 6.2-2.6 5.6 1.6 11 2.8 16.2 4 0 0 17.4 3.8 34.2-.2 17-2.4 20.2 3.6 20.2 3.6-.8 12-21 30.4-38.4 34.8-17.2-5-37.6-28.4-38.4-39.6Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+12.79%{d:path("M24.2 36.2c2.2-.6 4.6-.8 6.8-1 6 3 11.6 5.6 17 7.6 0 0 17.8 6.4 35 1.6 17.6-5.8 21.6-3.2 21.6-3.2-.8 11.6-22.2 35.4-40.2 35.4-18-4.2-39.4-29.4-40.2-40.4Z")}
+17.44%{d:path("M28.4 63.6c1.6-2.4 3.4-5.4 5-8.2 4.8-4.2 9.6-8 14.8-10.4 0 0 18.2-3.6 34.8 1.4 16.6 3.2 19.6 8.4 19.6 8.4-1 11.8-19.8 19-38.2 17.8-18.2-2.2-35.2 2.6-36-9Z")}
+22.09%{d:path("M27.4 57.4c1.8-1.6 3.8-3.2 5.6-4.8 5.2-.6 10.4-1.4 15.6-2.4 0 0 17.6-2.2 34 1.2 16.2 3.4 19 10.2 19 10.2-1 11.8-19.2 16-37.2 15-17.8-1-36.2-8-37-19.2Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.58%{d:path("M29 68.8c1.8-2.2 3.4-4.6 5.2-7.2 4.6-3.4 9.4-6.6 14.4-10.2 0 0 18-9.6 34-.4 15.8 8.4 18 16.4 18 16.4-1 12.2-18 9-36.2 6.2-18 3.8-34.4 6.8-35.4-4.8Z")}
+31.4%{d:path("M26.2 49.8c2-1.2 4.2-2.2 6.2-3.2 5.4.8 10.8 1.4 16 2.2 0 0 17.6 3 34.4.2 16.8-1 19.8 5.8 19.8 5.8-1 11.8-20.6 26.2-38.2 28.8-17.4-4.4-37.4-22.6-38.2-33.8Z")}
+34.88%{d:path("M28 61.2c1.8-2 3.6-3.8 5.4-5.8 5-1.6 10-3.2 15.2-4.6 0 0 17.6-2.6 34-.2 16.4 2 19.4 8.2 19.4 8.2-1 11.8-19.6 17.8-37.6 17.8-17.8-.2-35.6-4.2-36.4-15.4Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.37%{d:path("M29.4 71c1.6-2.4 3.4-4.6 5-7.2 4.8-3 9.4-6.2 14.2-11.4 0 0 18.2-14.8 33.8.2 15.6 11.2 17.8 17.8 17.8 17.8-1 12.2-17.4 6.6-35.8-.8-18.2 7.2-34.2 12.8-35 1.4Z")}
+46.51%{d:path("M28 61.4c1.8-1.4 3.8-2.6 5.6-4 5.2 0 10.4-.2 15.4-.6 0 0 17-.8 33.2-1 16.2 1 19 8 19 8-1 11.8-19.4 21-36.8 21.8-17.2-1.6-35.6-13-36.4-24.2Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+53.49%{d:path("M24 34.8c2.4.6 4.8 1.6 7.2 2.8 6.4 6.8 12.2 12.4 17.6 15.4 0 0 16.6 10.6 33.6.6 18-17.8 24-24.8 24-24.8-.6 11.2-25 61.8-42 62.8-16.8-5-39.8-46-40.4-56.8Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+60.47%{d:path("M28.2 62.8c1.8-2.2 3.4-4.8 5.2-7.4 4.8-3.4 9.8-6.6 14.8-10 0 0 18.4-7.8 34.6 1.8 16.4 6.8 19 12.4 19 12.4-.8 12-18.8 14.2-37.4 8-18.6 2.2-35.4 6.8-36.2-4.8Z")}
+66.28%{d:path("M26.8 53.6c2-1.2 4-2.4 6-3.6 5.4.4 10.6 1 15.8 1.8 0 0 17.4 4.2 33.6 5.8 16 2.4 18.6 9 18.6 9-1 11.8-19 19.2-36.4 19-17.2-5.6-36.8-20.8-37.6-32Z")}
+72.09%{d:path("M29 68.2c1.8-1.8 3.6-3.6 5.4-5.4 4.8-1.6 9.6-3.2 14.6-5.4 0 0 17-5.6 33.6-5.6 16.6-.6 19.6 5 19.6 5-.8 11.8-20 21-37.8 24.8-17.4 3.4-34.6-2-35.4-13.4Z")}
+79.07%{d:path("M27.8 60.4c2-1.6 3.8-3 5.6-4.4 5.2-.6 10.4-1 15.4-1.4 0 0 17.4-.2 33.2 3.8 15.8 3.8 18.4 10.2 18.4 10.2-.8 11.8-18.6 16.6-36 15-17.4-3.4-35.8-12-36.6-23.2Z")}
+}
+@keyframes tumbler-glass-wet-5-shape {
+6.98%,0%,89.53%,100%{d:path("M36 71.6c0 0 2.2-3.4 6.4-5.2 5.4-2.4 13.6-2.8 17.2-1.6 3.6 1.4 3 4.8 1.6 6.4-1.4 1.4-3.2 2.8-3.8 4.2s-1.2 3.6-1.2 3.6c-3.2-.4-6.6-.8-9.8-1.2-2.6-.8-5.2-1.8-7.8-2.8l-2.6-3.4ZM84.8 65.4c0 1.6 1.8 2 2.8 2.2s1.8.8 1.8 1.6-.2 1.4-1 2c-.8.6-1 1.8-.6 2.4.6.8 2.2 1.4 4.2 0 2.2-1.6 3.2-3.6 2.6-6.2-.6-3.2-3.2-4.2-5.8-4.4-2.2-.2-3.8.8-4 2.4Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+9.3%{d:path("M34.4 57.6c0 0 2.4-1.6 7.2-.8 5.6.6 14.2 4.8 18 7.8 3.8 3 3 7 1.6 8.4-1.4 1.4-3 2.4-3.8 3.8s-1 3.6-1 3.6c-3.4-2.4-6.8-5.4-10.4-7.8-2.8-2.8-5.8-6-8.6-9.2l-3-5.8ZM85.4 58.6c0 1.6 1.8 1.4 2.8 1.2s2.2.2 2.2.8-.4 1.8-1.2 2.8c-.8 1-1.2 2.4-.8 2.8.8.6 2.6.4 4.8-2 2.4-2.8 3.4-5.2 2.8-7.6-.6-3-3.6-3-6.4-2.4-2.4.8-4 2.4-4.2 4.4Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+12.79%{d:path("M33.2 47.2c0 0 2.6-.8 7.6 1.2 6 1.8 14.8 6 18.6 8.8 3.8 2.6 3.2 5.8 1.6 6.8-1.4 1.2-3.2 2-3.8 3.2s-1.2 3.2-1.2 3.2c-3.6-1.8-7-4.2-10.8-6.8-2.8-2.8-5.8-6.4-9-10.2l-3-6.2ZM86 52.8c-.2 1.6 1.8 1 2.8.4s2.2-.6 2.2 0-.2 1.8-1 3c-1 1.4-1.4 2.8-.8 3 .6.4 2.6-.6 5-3.8 2.6-3.6 3.6-6.4 3-8.4-.8-2.6-4-1.2-6.8.4-2.6 1.6-4.4 3.6-4.4 5.4Z")}
+17.44%{d:path("M35.2 65.4c0 0 2-4.8 6.4-9 5.2-4.4 14-5 17.8-3.6 3.8 1.6 3.2 5.4 1.6 7-1.6 1.4-3.2 2.8-4 4.4s-1.2 3.6-1.2 3.6c-3.4-.8-6.8-1.2-10.2-.8-2.8-.4-5.2 0-7.8.6l-2.6-2.2ZM85.6 55.8c0 1.6 1.8 2 2.8 2.2s2 .6 2 1.4-.2 1.6-1 2.2c-.8.8-1.2 1.8-.8 2.4.8.8 2.6 1.2 4.6-.4 2.4-1.8 3.4-4 2.8-6.6-.6-3-3.6-3.8-6.2-3.8-2.4 0-4 1-4.2 2.6Z")}
+22.09%{d:path("M35 63.4c0 0 2.2-3 6.8-4.4 5.4-1.6 14-1.8 17.6-.4 3.8 1.6 3.2 5 1.6 6.4-1.4 1.4-3.2 2.6-3.8 4s-1.2 3.6-1.2 3.6c-3.4-.6-6.8-1.2-10.2-1.8-2.6-1.2-5.4-2.4-8-3.6l-2.8-3.8ZM85.2 60.6c0 1.4 1.8 2 2.8 2.2s2 1 2 1.8-.4 1.4-1 2c-.8.6-1.2 1.6-.8 2.2.6 1 2.4 1.8 4.4.4 2.2-1.4 3.2-3.4 2.6-6-.6-3.2-3.4-4.6-6-4.8-2.2-.4-3.8.4-4 2.2Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.58%{d:path("M36.2 72.4c0 0 2-4.2 6-8 5.2-4.4 13.4-9 17.2-8.8 3.8.4 3.2 4.4 1.6 6.2-1.4 2-3.2 4.2-3.8 6s-1.2 4.4-1.2 4.4c-3.2 1.2-6.6 2.8-9.8 3.6-2.6 0-5-.2-7.6-.4l-2.4-3ZM85.2 61.8c0 1.8 1.6 2.8 2.6 3.4s1.8 1.6 1.8 2.4-.2 1.6-1 2c-.8.4-1.2 1.4-.6 2.2.4 1.2 2.2 2.6 4 1.6 2.2-.8 3.2-2.8 2.6-5.8-.6-3.6-3.2-5.8-5.6-7-2.2-1-3.8-.6-3.8 1.2Z")}
+31.4%{d:path("M34.4 58.2c0 0 2.4-2 7.2-2 5.6.2 14.2 3.6 18 6.4 3.6 2.6 3 6.2 1.6 7.6-1.6 1.2-3.2 2.2-3.8 3.4s-1.2 3.6-1.2 3.6c-3.4-2.2-6.8-4.6-10.4-6.6-2.8-2.2-5.6-4.8-8.4-7.4l-3-5ZM85.4 58.2c0 1.8 1.8 1.8 2.8 1.8s2 .4 2 1-.2 1.8-1 2.6c-.8 1-1.2 2.2-.8 2.6.6.8 2.6.8 4.8-1.2 2.2-2.4 3.2-4.6 2.6-7.2-.6-3.2-3.6-3.6-6.2-3.2-2.4.4-4 1.8-4.2 3.6Z")}
+34.88%{d:path("M35.4 66c0 0 2.2-3.4 6.6-5.6 5.2-2.4 13.8-2.8 17.6-1.6 3.6 1.4 3 4.8 1.4 6.2-1.4 1.6-3 3-3.8 4.4s-1.2 3.4-1.2 3.4c-3.4-.2-6.8-.6-10-1-2.8-.8-5.4-1.6-8-2.4l-2.6-3.4ZM85.4 59.4c0 1.6 1.6 1.8 2.8 2s1.8.8 1.8 1.4-.2 1.6-.8 2.2c-1 .6-1.2 1.6-.8 2.4.6.8 2.4 1.2 4.4-.4 2.4-1.6 3.2-3.6 2.8-6.2-.8-3.2-3.6-4-6.2-4-2.4 0-4 1-4 2.6Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.37%{d:path("M36.4 74.8c0 0 2-4 6.2-8 5-5 13-13.4 16.8-14.4 3.8-.8 3.2 3.6 1.6 5.8-1.6 2.4-3.2 5.2-3.8 7.4s-1.2 4.8-1.2 4.8c-3.4 2.8-6.4 6-9.6 7.4-2.6.2-5 .2-7.4 0l-2.6-3ZM85 64.6c-.2 1.6 1.4 3 2.4 3.8s1.8 1.6 1.8 2.4-.2 1.8-.8 2c-.8.4-1.2 1.6-.8 2.4.6 1.2 2.2 2.6 4 1.6 2.2-1 3.2-3 2.6-6-.4-3.8-3-6-5.4-7.2-2.2-1.2-3.8-1-3.8 1Z")}
+46.51%{d:path("M35.6 68.4c0 0 2.2-2.4 6.8-3.2 5.4-1.2 13.6 0 17.2 1.8 3.8 1.8 3 5.2 1.6 6.6-1.4 1.4-3 2.6-3.8 4s-1 3.4-1 3.4c-3.4-1-6.6-2.2-10-3.2-2.6-1.6-5.4-3.4-8-5l-2.8-4.4ZM84.8 65c0 1.8 1.8 2 2.8 2.2s2 .6 1.8 1.2-.2 1.8-.8 2.4c-1 .8-1.2 2-.8 2.6.6.8 2.4 1.2 4.4-.6 2.2-2 3.2-4.2 2.6-6.8-.6-3.2-3.4-4-5.8-4-2.4.2-4 1.4-4.2 3Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+53.49%{d:path("M33.6 50.6c0 0 2.8 1.4 8 6 6 4.8 14.4 10 18.2 13.2 3.6 2.8 2.8 6.6 1.4 7.8-1.4 1.2-3 2.2-3.6 3.4s-1.2 3.6-1.2 3.6c-3.2-2.6-6.6-6-10.2-10.2-3-4.2-6-9.8-9.4-15.6l-3.2-8.2ZM85.2 60.4c0 1.6 2-.8 3.2-2.6s2.4-3.2 2.4-2.6-.2 2-1.2 4.2c-1 2.4-1.4 4-.8 3.8.8-.6 3-4.2 5.8-10.4 3-6.6 4.2-10.2 3.4-11.2-1-1.2-4.8 4-8 9-2.8 4.4-4.6 8-4.8 9.8Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+60.47%{d:path("M35.4 66c0 0 2-4.2 6.4-8 5.2-4.4 13.6-8.6 17.6-8.2 3.8.6 3.2 4.4 1.6 6.2-1.6 1.8-3.4 3.8-4 5.4s-1.2 4.2-1.2 4.2c-3.4 1-6.8 2.4-10.2 3.2-2.6 0-5.2 0-7.6 0l-2.6-2.8ZM85.4 58c0 1.8 1.8 2.6 2.8 3s1.8 1.2 1.8 2-.2 1.6-1 2.2c-.8.6-1.2 1.8-.6 2.6.6 1 2.2 1.8 4.4.2 2.2-1.8 3.2-3.8 2.6-6.6-.6-3.6-3.4-4.8-5.8-5.4-2.4-.6-4 .2-4.2 2Z")}
+66.28%{d:path("M34.8 61.4c0 0 2.4-2.4 7-2.4 5.6-.2 14.2 3.4 17.8 6.2 3.8 2.8 3 6.2 1.6 7.4-1.4 1-3.2 1.8-3.8 3s-1.2 3.2-1.2 3.2c-3.2-2-6.8-4.2-10.2-6-2.8-2.2-5.6-4.4-8.4-6.6l-2.8-4.8ZM84.8 66.4c0 1.6 1.6 2 2.6 2.2s2 .8 2 1.4-.2 1.6-1 2.2c-.8.6-1.2 1.6-.8 2.2.6 1 2.4 1.6 4.4.2 2.2-1.6 3-3.6 2.6-6.2-.6-3.2-3.4-4.2-5.8-4.4-2.4-.2-4 .8-4 2.4Z")}
+72.09%{d:path("M36.2 73.6c0 0 2.2-3.4 6.4-5.6 5.2-2.6 13.4-4.6 17-3.8 3.6.6 3 4.4 1.6 6.2-1.6 1.8-3.2 3.6-3.8 5.2s-1.2 3.8-1.2 3.8c-3.2.4-6.4.4-9.6.4-2.6-.8-5.2-1.6-7.8-2.6l-2.6-3.6ZM85.4 60c-.2 1.6 1.6 1.6 2.6 1.6s2.2.4 2.2 1-.4 1.6-1 2.4c-1 .8-1.2 1.8-.8 2.4.6.6 2.4.8 4.6-1.2 2.2-2 3.2-4.2 2.6-6.6-.6-2.8-3.6-3.2-6.2-2.8-2.4.4-4 1.6-4 3.2Z")}
+79.07%{d:path("M35.4 66.6c0 0 2.2-2.8 6.8-3.8 5.4-1.4 13.8-.2 17.4 1.8 3.6 2 3 5.4 1.6 6.6-1.6 1.2-3.2 2.4-3.8 3.8s-1.2 3.2-1.2 3.2c-3.2-1.2-6.6-2.4-10-3.4-2.8-1.4-5.4-2.8-8-4.2l-2.8-4ZM84.6 67.6c0 1.4 1.6 2 2.6 2.4s2 .8 2 1.6-.2 1.4-1 2c-.8.6-1.2 1.6-.6 2.2.4 1 2.2 1.8 4.2.4 2.2-1.4 3-3.4 2.6-6-.6-3.2-3.4-4.4-5.8-4.8-2.2-.4-3.8.4-4 2.2Z")}
+}
+@keyframes tumbler-glass-body-shape {
+6.98%,0%,89.53%,100%{d:path("M27.2 67.6c.6 3.2 5.2 6.2 11.8 8.4 6.8 2 15.8 3.4 25.4 3.4 9.8 0 18.8-1.4 25.2-3.4 6.6-2.2 11-5.2 11.6-8.4 0 0-2 18-2.2 19.8-.4 2.2-.6 5.2-1.6 6.2-1.4 2.2-13.2 12.6-33.2 12.2-20-.4-31.2-11-32.2-12-1-.8-2-2.6-2.4-6.4-.4-2.4-2.4-19.8-2.4-19.8Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+9.3%{d:path("M24.4 48.6c.6 3.4 5.8 8.2 13.4 16 7.6 8 17 17.8 26.6 19.4 9.6-1.2 19-10.4 26.2-16.2 7.2-5.8 11.8-9.8 12.4-13 0 0-3.8 30.6-4 32.6-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-5.2-38.8-5.2-38.8Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+12.79%{d:path("M22.4 36.6c.8 3.4 6.2 8.8 14.4 18.2 8 9.2 17.6 16.8 27.6 18.6 10 .4 19.4-5.2 27-13.6 7.8-8.4 12.8-13.6 13.4-17 0 0-5.6 42.6-5.8 44.6-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-7.2-50.8-7.2-50.8Z")}
+17.44%{d:path("M27 65.6c.6 3.2 4.8 4.6 11.2 2.8 6.6-1.8 16 0 26.2.8 10.2.8 19.4 0 26.4-3 6.8-3 11.4-6.4 12-9.6 0 0-3.6 28.8-3.8 30.8-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-2.6-21.8-2.6-21.8Z")}
+22.09%{d:path("M25.8 58.6c.6 3.2 5.4 6.4 12.4 9.4 7 3 16.2 4.8 26.2 5.4 10 .6 19.2-.4 25.8-2 6.6-1.8 11-4.6 11.6-7.8 0 0-2.6 21.8-2.8 23.8-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-3.8-28.8-3.8-28.8Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.58%{d:path("M27.8 70.6c.6 3.2 4.8 5.6 11.2 5.6 6.6.2 15.4-4.4 25.4-6 10.2 1 19 5 25.4 5 6.4-.2 10.4-2.4 11-5.8 0 0-1.6 16-1.8 18-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-1.8-16.8-1.8-16.8Z")}
+31.4%{d:path("M24.6 50.6c.6 3.2 5.6 7.6 13.2 13.8 7.4 6.2 17 14.2 26.6 15.8 9.8-.6 19-7.6 26.2-12 7-4.6 11.6-8.2 12.2-11.4 0 0-3.6 28.6-3.8 30.6-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-5-36.8-5-36.8Z")}
+34.88%{d:path("M26.4 62.6c.8 3.2 5.2 6 12 7.6 6.8 1.8 16 3.2 26 3.2 10 0 19.2-1.4 26-3.8 6.8-2.6 11.2-5.8 11.8-9 0 0-3 24.8-3.2 26.8-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-3.2-24.8-3.2-24.8Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.37%{d:path("M28 72.6c.6 3.2 5 5.8 11.4 6.2 6.4 0 14.8-10 25-12.6 10.4 2.6 18.6 12.6 25 12.4 6.2-.2 10.4-2.8 11-6.2 0 0-1.2 13-1.4 15-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-1.6-14.8-1.6-14.8Z")}
+46.51%{d:path("M26.4 62.6c.8 3.2 5.4 7 12.4 11.2 7 4.2 16 8 25.6 8.6 9.6-.2 18.6-3.4 25.4-6.8 6.6-3.4 11-6.8 11.6-10 0 0-2.2 19.8-2.4 21.8-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-3.2-24.8-3.2-24.8Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+53.49%{d:path("M22.2 34.8c.6 3.2 6.4 10.6 15.2 25.6 8.4 14.6 17.6 25.8 27 27.8 9.4 0 18.4-9.6 27-27.4 8.8-18.4 14.8-27.2 15.4-30.4 0 0-7.6 55-7.8 57-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-7.4-52.6-7.4-52.6Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+60.47%{d:path("M26.8 64.6c.6 3.2 5 5.4 11.6 5 6.6-.4 15.6-4.8 26-5.2 10.4 2.4 19.2 8.2 25.8 6 6.8-2.2 11.2-5.6 11.8-8.8 0 0-2.8 23.8-3 25.8-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-2.8-22.8-2.8-22.8Z")}
+66.28%{d:path("M25.2 54.6c.6 3.2 5.6 7.2 12.8 12.6 7.4 5.4 16.8 12.6 26.4 15 9.6.8 18.6-3.2 25.2-5.4 6.6-2.2 10.8-5 11.4-8.2 0 0-1.8 16.8-2 18.8-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-4.4-32.8-4.4-32.8Z")}
+72.09%{d:path("M27.6 69.6c.6 3.2 5 6.2 11.6 8.4 6.8 2.2 15.4 2.2 25.2.4 9.8-2 19-5.6 26-9.2 7-3.8 11.6-7.4 12-10.6 0 0-3.2 26.8-3.4 28.8-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-2-17.8-2-17.8Z")}
+79.07%{d:path("M26.4 61.6c.6 3.2 5.2 6.6 12.2 9.8 6.8 3.4 16.2 7.4 25.8 9 9.8 1 18.6-.4 25-2 6.4-1.8 10.6-4.6 11.2-7.8 0 0-1.4 14.8-1.6 16.8-.4 2-.6 5.2-1.6 6.2-1.6 2-13.2 12.6-33.2 12.2-20-.6-31.4-11.2-32.2-12-1.2-.8-2-2.6-2.4-6.4-.4-2.4-3.2-25.8-3.2-25.8Z")}
+}
+@keyframes tumbler-glass-spin-turn {
+48.84%,0%,60.47%,100%{rotate:-9deg}
+59.3%{rotate:-162deg;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-up-c-move {
+48.84%,0%,60.47%,100%{translate:77.28px 90.83px}
+50%{translate:75.88px 70.33px}
+51.16%{translate:74.48px 51.83px}
+52.33%{translate:73.08px 35.33px}
+53.49%{translate:71.68px 20.83px}
+54.65%{translate:70.28px 8.33px}
+55.81%{translate:68.88px -2.17px}
+56.98%{translate:67.48px -10.67px}
+58.14%{translate:66.08px -17.17px}
+59.3%{translate:64.68px -21.67px;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-up-c-fade {
+0%,59.3%,100%{opacity:0}
+48.84%{opacity:1}
+}
+@keyframes tumbler-glass-spin-turn-2 {
+48.84%,0%,59.3%,100%{rotate:-13deg}
+58.14%{rotate:-117deg;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-up-a-move {
+48.84%,0%,59.3%,100%{translate:46.8px 76.63px}
+50%{translate:44.2px 57.13px}
+51.16%{translate:41.6px 39.63px}
+52.33%{translate:39px 24.13px}
+53.49%{translate:36.4px 10.63px}
+54.65%{translate:33.8px -0.87px}
+55.81%{translate:31.2px -10.37px}
+56.98%{translate:28.6px -17.87px}
+58.14%{translate:26px -23.37px;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-up-a-fade {
+0%,58.14%,100%{opacity:0}
+48.84%{opacity:1}
+}
+@keyframes tumbler-glass-spin-turn-3 {
+48.84%,0%,60.47%,100%{rotate:2deg}
+59.3%{rotate:119deg;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-up-b-move {
+48.84%,0%,60.47%,100%{translate:75.3px 61.77px}
+50%{translate:76.01px 47.55px}
+51.16%{translate:76.72px 35px}
+52.33%{translate:77.44px 24.12px}
+53.49%{translate:78.15px 14.92px}
+54.65%{translate:78.86px 7.39px}
+55.81%{translate:79.58px 1.53px}
+56.98%{translate:80.29px -2.65px}
+58.14%{translate:81.01px -5.16px}
+59.3%{translate:81.72px -6px;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-wet-8-shape {
+6.98%,0%,89.53%,100%{d:path("M97.6 63.8c-1.6.2-.6 2-1 4.2-.6 2.6-3.8 5-9.2 6.6-5.2 1.8-12.6 3-21.4 2.8-8.6-.2-16.2-1.2-22.2-3-5.8-1.6-9.8-4-11-6.6-1.2-2.2-1-4-3.4-3.8-2.6 0-2.6 2.8-2 4.2.8 1.6 1.6 3.6 4.4 5.6 2.8 2.2 7.4 4.4 15.6 6.2 9.4 2 18.6 2.4 26.6 1.8 8-.6 14.6-2.2 19-4.2 8.2-3.6 8.2-7.6 8.4-9.6s-1-4.4-3.8-4.2Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+9.3%{d:path("M99.2 51.8c-1.8.8-.8 2.4-1.2 4.8-.4 2.6-4 6.4-9.8 11-5.8 4.6-13.6 11.8-22.2 13.8-8.4-.2-16.4-8.6-22.8-14.4-6.4-6.4-11.2-12-12.6-15.4-1.2-3-1-4.6-3.8-5.6-2.8-1-3 1.8-2.2 3.4.6 1.6 1.6 3.8 4.8 7.6 3.2 3.8 8.8 10.8 17.8 18.6 10 8.8 18.6 13 26.8 7.4 8.2-6 15.4-11.2 20.2-15.4 9-7.6 9-10.6 9.2-12.4s-1.2-4.4-4.2-3.4Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+12.79%{d:path("M100.8 41.2c-2 1.4-1 2.6-1.4 4.8-.4 2.8-4.4 8.2-10.6 14.6-6 6.4-13.8 10.8-22.6 10.8-9-1-17-6.8-23.8-13.4-6.8-7-11.8-13.8-13.2-17.4-1.4-3-1.2-4.6-4.2-6.2-3-1.4-3 1.4-2.2 3 .6 1.8 1.6 3.8 5 8 3.4 4.4 9.4 13.2 18.6 21.2 10.4 8.2 19.6 10.8 27.8 8.4 8.4-3 16-10.8 21.2-16.8 9.8-11 9.6-13.2 9.8-15s-1.2-4-4.4-2Z")}
+17.44%{d:path("M99.2 53.2c-1.8.2-.8 2-1.2 4.2-.6 2.6-4 5.4-9.6 7.8-5.6 2.4-13.2 2.8-22.2 2-9-.8-17.2-3.2-23.2-3-5.8 1-9.6 1.4-10.8-.8-1-1.8-1-3.6-3.4-2.4-2.2 1.2-2.2 4-1.6 5.2.6 1.4 1.4 3.2 4.2 4.2 2.6.8 6.8-1.4 15.2-1.6 9.8 1.2 19.6 3.8 27.8 3.8 8.2-.2 15.2-2.6 19.8-5.2 8.8-4.6 8.8-8.4 8.8-10.4s-1-4.4-3.8-3.8Z")}
+22.09%{d:path("M98.2 59.6c-1.8.2-.8 2-1.2 4.2-.4 2.4-3.6 4.8-9 6.2-5.4 1.4-13 2.2-21.8 1.6-9-.8-16.8-2.2-23-4.4-6-2.4-10.2-5.2-11.6-8-1.2-2.2-1-3.8-3.6-4-2.6-.2-2.6 2.6-2 4.2.8 1.4 1.6 3.4 4.6 5.8 3 2.2 7.8 5.2 16.4 7.8 9.6 2.8 19 3.6 27.2 3.4 8.2-.2 14.8-1.4 19.2-3 8.4-3.2 8.4-7.4 8.6-9.4s-1-4.6-3.8-4.4Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.58%{d:path("M97.6 64.6c-1.6-.2-.8 2-1.2 4.2-.4 2.6-3.6 4.2-8.8 4.2-5.2.2-12.4-3-21.4-4.8-9-.2-16.6 4.4-22.4 4.8-5.8.2-9.6-1-10.8-3.6-1.2-2-1-3.8-3.4-3-2.2.6-2.4 3.4-1.6 4.8.6 1.4 1.4 3.4 4.2 5 2.6 1.4 7 2.4 15.2 1.4 9.2-1.8 18.8-5 26.8-2.2 8 3 14.4 3.4 18.8 2.6 7.8-1.6 8-6 8-8s-.8-4.8-3.4-5.4Z")}
+31.4%{d:path("M99 53.4c-1.8.6-.8 2.2-1.2 4.6-.4 2.6-4 6-9.6 9.6-5.6 3.6-13.4 9-22.2 10.2-8.6-.4-16.6-7.2-22.8-12.2-6.4-5-11-9.6-12.4-12.8-1.2-2.6-1-4.4-3.8-5-2.8-.8-2.8 2-2.2 3.6.8 1.6 1.8 3.6 4.8 7 3.2 3.2 8.6 8.8 17.4 15 10 7.2 19 11 27 7 8.2-4.4 15.4-8.4 20-11.8 9-6.2 9-9.6 9-11.4s-1-4.6-4-3.8Z")}
+34.88%{d:path("M98.6 57c-1.8.4-.8 2-1.2 4.2-.4 2.6-3.8 5.2-9.4 7.2-5.4 2.2-13 3.2-21.8 3-9-.2-16.8-1.4-22.8-2.8-6-1.4-10-3.6-11.4-6.2-1-2-1-3.8-3.4-3.6-2.6.2-2.6 3-1.8 4.4.6 1.6 1.4 3.6 4.2 5.4 3 2 7.6 3.8 16 5.4 9.6 2 19 2.4 27.2 2 8.2-.6 15-2.8 19.6-5 8.4-4.2 8.4-8 8.6-10s-1-4.4-3.8-4Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.37%{d:path("M97.2 67.6c-1.6-.2-.8 2-1.2 4.2-.4 2.8-3.6 4.6-8.8 4.6-5-.2-12-7.8-21-12-9.2-.8-16.6 10-22.2 10.8-5.6.6-9.6-1-10.8-3.6-1-2-.8-3.8-3.2-3.2-2.4.6-2.4 3.4-1.8 4.8.6 1.4 1.6 3.4 4.2 5 2.8 1.8 7.2 3.6 15 1.4 9-4.8 19-11.6 26.8-4.6 7.8 7.2 14.2 7.4 18.2 6.4 8-2 8-6.4 8.2-8.4s-.8-4.8-3.4-5.4Z")}
+46.51%{d:path("M98 62c-1.8.4-.8 2.2-1.2 4.4-.6 2.6-4 5.6-9.4 8.2-5.4 2.8-12.8 5.4-21.4 5.6-8.4-.2-16.2-3.4-22.2-6.6-6-3.2-10.2-6.8-11.6-9.8-1.2-2.4-1-4-3.6-4.4-2.6-.4-2.6 2.4-1.8 4 .6 1.4 1.6 3.6 4.4 6.2 3 2.8 8 6.8 16.2 10.6 9.6 4.2 18.6 5.6 26.4 4 8-2 14.8-4.8 19.2-7.6 8.6-5 8.6-8.6 8.6-10.6s-1-4.4-3.6-4Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+53.49%{d:path("M102 32.4c-2.4 3.6-1 3.2-1.6 5.8-.4 3-5.2 12.8-12 26.6-6.6 13.2-14 20.8-22.4 21-8.2-.8-16-8.6-22.8-18.4-6.8-11.2-12.4-21.4-14-25.8-1.2-3.6-1-5-4.2-8-3.2-2.6-3.4.2-2.6 2 .8 1.8 1.8 4 5.4 9.8 3.8 6.2 10.4 20.2 19.6 32.4 10 12.2 18.4 15.2 26.2 11.2 8-5.4 16.2-22.8 22.4-35.4 11.4-22.2 11-21.4 11.2-23.2s-1.6-3-5.2 2Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+60.47%{d:path("M98.6 57.6c-1.8.2-.8 2-1.2 4.4-.6 2.6-4 5.4-9.4 7-5.4 1.4-12.6-3-21.8-6.4-9.2-1.2-17.2 3.2-23 3.6-5.8.4-9.8-.6-11-3-1.2-2-1-3.6-3.4-2.8-2.4.6-2.4 3.4-1.8 4.8.6 1.4 1.6 3.4 4.2 4.8 2.8 1.4 7.2 1.6 15.6.6 9.6-1.6 19.4-3.8 27.6 1 8 4.6 14.8 2.8 19.2.4 8.6-4.2 8.6-8 8.8-10s-1.2-4.6-3.8-4.4Z")}
+66.28%{d:path("M97.6 64.8c-1.8.2-.8 2-1.2 4.2-.4 2.4-3.8 4.8-9 6.6-5.4 1.8-12.8 5-21.4 4.8-8.4-1.6-16.4-8-22.6-12.4-6.4-4.4-10.8-8.6-12.2-11.6-1.2-2.6-1-4.2-3.6-4.8-2.8-.6-2.8 2.2-2.2 3.8.8 1.6 1.8 3.6 4.8 6.6 3 3 8.2 7.8 17 13.4 9.8 6.8 18.8 11 26.6 8.8 8-2.4 14.8-3.8 19-5.6 8.2-3.6 8.2-7.6 8.4-9.6s-1-4.4-3.6-4.2Z")}
+72.09%{d:path("M98.8 55.6c-1.8.4-.8 2-1.2 4.2-.4 2.6-4 5.6-9.6 8.8-5.6 3-13.2 5.8-22 7.4-8.6 1.4-16.2 1.8-22 .4-5.8-1.4-9.8-4-11-6.6-1-2.4-1-4-3.4-3.8-2.4 0-2.4 2.8-1.8 4.4.6 1.4 1.6 3.4 4.2 5.4 2.8 2.2 7.6 4.8 15.6 6 9.2 1.2 18.4-.6 26.6-3 8-2.6 15-5.8 19.8-8.8 8.6-5.4 8.6-9 8.8-11s-1.2-4.2-4-3.4Z")}
+79.07%{d:path("M97.2 66.6c-1.6.2-.6 2-1 4.2-.6 2.4-3.8 4.8-9 6.2-5.2 1.4-12.4 2.4-21.2 1.4-8.6-1.2-16.4-4.6-22.4-7.4-6-2.8-10.2-5.8-11.6-8.6-1-2.4-1-4-3.4-4.2-2.6-.2-2.8 2.6-2 4.2.6 1.4 1.6 3.4 4.4 5.8 3 2.4 7.8 5.4 16.2 9 9.6 4.2 18.8 6.6 26.8 6.4 7.8-.4 14.4-1.6 18.6-3.2 8.2-3.2 8.2-7.4 8.4-9.4s-1-4.6-3.8-4.4Z")}
+}
+@keyframes tumbler-glass-glass-turn {
+10.47%,22.09%,30.23%,34.88%,48.26%,66.28%,0%,19.77%,27.91%,44.19%,59.3%,82.56%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+12.79%{rotate:-3.5deg}
+16.28%{rotate:2deg}
+23.84%{rotate:-2.2deg}
+32.56%{rotate:1.6deg}
+36.63%{rotate:3.4deg}
+40.7%{rotate:-1.6deg}
+50.58%{rotate:-5deg}
+54.65%{rotate:3deg}
+69.19%{rotate:4.5deg}
+74.42%{rotate:-2.4deg}
+79.07%{rotate:1deg}
+}
+@keyframes tumbler-glass-spin-turn-4 {
+59.3%,0%,80.23%,100%{rotate:119deg}
+79.07%{rotate:340deg;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-down-b-move {
+59.3%,0%,80.23%,100%{translate:81.72px -6px}
+60.47%{translate:82.43px -5.31px}
+61.63%{translate:83.15px -3.25px}
+62.79%{translate:83.86px 0.2px}
+63.95%{translate:84.57px 5.02px}
+65.12%{translate:85.29px 11.22px}
+66.28%{translate:86px 18.79px}
+67.44%{translate:87.9px 14.34px}
+68.6%{translate:89.8px 13.39px}
+69.77%{translate:91.7px 15.94px}
+70.93%{translate:93.6px 21.99px}
+72.09%{translate:95.5px 31.54px}
+73.26%{translate:97.4px 44.59px}
+74.42%{translate:99.3px 61.14px}
+75.58%{translate:101.2px 81.19px}
+76.74%{translate:103.1px 104.74px}
+77.91%{translate:105px 131.79px}
+79.07%{translate:106.9px 162.34px;animation-timing-function:steps(1, end)}
+}
+@keyframes tumbler-glass-down-b-fade {
+0%,79.07%,100%{opacity:0}
+59.3%{opacity:1}
+}
+</style>
+<defs><radialGradient id="tumbler-glass-light-1" cx="65.3493" cy="68.9178" r="29.3968" gradientTransform="matrix(-8.085567e-03 1 -1.6846 -0.0136 181.9733 4.5093)" gradientUnits="userSpaceOnUse"><stop offset="0.671" class="tumbler-glass-shade"/><stop offset="0.767" class="tumbler-glass-shade-2"/><stop offset="0.864" class="tumbler-glass-shade-3"/><stop offset="0.96" class="tumbler-glass-shade-4"/></radialGradient><mask id="tumbler-glass-front-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="tumbler-glass-part-10" d="M0 14l19 0 0 7.5 88 0 0-7.5 21 0 0 46-128 0Z"/></mask></defs>
+<g class="tumbler-glass-glass"><path class="tumbler-glass-part-1" d="M20.08 25.96l9.2 76.28 12 7.22 27.46 3.02 28.58-7.94 1.4-1.82 10.5-74.8-21.36 5.44-35.6 3.02-27.82-7.76Z"/><path class="tumbler-glass-part-2" d="M16.96 20.22c-.12-2.88 14-14.5 49.2-14s45.34 10.28 45.5 15.34-6.4 69.08-6.4 69.08l-1.52 10.28c0 0 0 8.76-.84 10.46s-6.56 12.44-37.48 12.74c-33.66.34-40.04-13.24-40.54-14.76s-.52-12.64-.52-12.64l-7.24-66.9c.02 0 .02-5.74-.16-9.6Z"/><path class="tumbler-glass-part-15" d="M65.12 4.22c-33.02-.24-49.26 8-50.08 15.84-.78 7.42 11.88 18.96 49.82 18.82 36.56-.14 49.14-9.84 49.26-17.2.12-8.04-13.52-17.18-49-17.46ZM65.26 33.16c-32.62-.82-44.08-9.84-43.94-13.12s11.04-11.74 43.66-11.46c31.66.28 43.12 9.28 43.12 11.6s-10.22 13.8-42.84 12.98Z"/><path class="tumbler-glass-wet-7" d="M32.4 67.4c0 0 2-5.8 13.6-8 12.4-2 22.2-1.4 27-1.2 5.2 0 13.4 1.8 13.8.2s-5.6-3-13.8-3.6c-8.2-.6-26.2-1.6-37.8 4.2-11.4 5.8-6.4 9-6.4 9 1.2-.2 2.4-.4 3.6-.6Z"/><path class="tumbler-glass-wet-4" d="M28.6 66.2c1.8-1.8 3.6-3.6 5.4-5.2 5-1.4 10-2.8 15-4.2 0 0 17.2-2.8 33.2-.2 16 2.4 18.8 9 18.8 9-1 12-19 17-36.6 17-17.4 0-34.8-5-35.8-16.4Z"/><path class="tumbler-glass-wet-5" d="M36 71.6c0 0 2.2-3.4 6.4-5.2 5.4-2.4 13.6-2.8 17.2-1.6 3.6 1.4 3 4.8 1.6 6.4-1.4 1.4-3.2 2.8-3.8 4.2s-1.2 3.6-1.2 3.6c-3.2-.4-6.6-.8-9.8-1.2-2.6-.8-5.2-1.8-7.8-2.8l-2.6-3.4ZM84.8 65.4c0 1.6 1.8 2 2.8 2.2s1.8.8 1.8 1.6-.2 1.4-1 2c-.8.6-1 1.8-.6 2.4.6.8 2.2 1.4 4.2 0 2.2-1.6 3.2-3.6 2.6-6.2-.6-3.2-3.2-4.2-5.8-4.4-2.2-.2-3.8.8-4 2.4Z"/><path class="tumbler-glass-body" d="M27.2 67.6c.6 3.2 5.2 6.2 11.8 8.4 6.8 2 15.8 3.4 25.4 3.4 9.8 0 18.8-1.4 25.2-3.4 6.6-2.2 11-5.2 11.6-8.4 0 0-2 18-2.2 19.8-.4 2.2-.6 5.2-1.6 6.2-1.4 2.2-13.2 12.6-33.2 12.2-20-.4-31.2-11-32.2-12-1-.8-2-2.6-2.4-6.4-.4-2.4-2.4-19.8-2.4-19.8Z"/><g class="tumbler-glass-ice-8"><g class="tumbler-glass-ice-7"><g class="tumbler-glass-tip"><g transform="translate(0 0) rotate(0) scale(1.12)"><g><g class="tumbler-glass-cube"><path class="tumbler-glass-ice" d="M-23-13l25-10 22 9-3 26-20 13-21-12Z"/><path class="tumbler-glass-ice-2" d="M-23-13l25-10 22 9-24 11Z"/><path class="tumbler-glass-ice-3" d="M-22-9l20.5 10 1 21-18.5-10.5Z"/><path class="tumbler-glass-ice-4" d="M2 1l20.5-10.5-2.7 20-17.3 11Z"/><path class="tumbler-glass-edge" d="M-19-11.5l19 9 20-9.5"/><path class="tumbler-glass-edge" d="M.2-2l.8 21"/></g><g class="tumbler-glass-a-2"><g class="tumbler-glass-a"><g transform="translate(12 0) rotate(0) scale(1)"><g><path class="tumbler-glass-ice-5" d="M9-20l-4 8-6 6-3 10 5 6-4 11-6-4Z"/><path class="tumbler-glass-ice-6" d="M-23-13l25-10 4 1.5-6 8.5-9 6-2.5 11 4.5 6-3 8-10-5Z"/><path class="tumbler-glass-ice-2" d="M-23-13l25-10 3 1.5-4.5 8-10 6Z"/><path class="tumbler-glass-ice-3" d="M-22-9l12 5.5-2 7.5 4.5 6-2.5 6-9-4.5Z"/><path class="tumbler-glass-edge-2" d="M-19-11.5l9.5 4.7-1.8 10.3"/></g></g></g></g><g class="tumbler-glass-d-2"><g class="tumbler-glass-d"><g transform="translate(-9 -2) rotate(0) scale(1)"><g><path class="tumbler-glass-ice-6" d="M12-19.5l12 5.5-3 26-20 13-6-3.5 3.5-7.5-4-8 2-11 9.5-7Z"/><path class="tumbler-glass-ice-2" d="M12-18.8l12 4.8-24 11-2.5-1.5 9-7.5Z"/><path class="tumbler-glass-ice-3" d="M-3-1.5l1.8 1 .7 22.5-3-2 3.5-6-4-8.5Z"/><path class="tumbler-glass-ice-4" d="M2 1l20.5-10.5-2.7 20-17.3 11Z"/><path class="tumbler-glass-edge-3" d="M-2-3.6l2 1.1 20-9.5"/><path class="tumbler-glass-edge-3" d="M.2-2l.8 21"/></g></g></g></g><g class="tumbler-glass-c-2"><g class="tumbler-glass-c"><g transform="translate(-9 -14) rotate(0) scale(1)"><g><path class="tumbler-glass-ice-5" d="M-4 5l12-6 14 1-2 10-17 6Z"/><path class="tumbler-glass-ice-6" d="M-5 9l5.5 2.5 11.5-1.5 10-5-1 7-20 13-6-3.5 4-6.5Z"/><path class="tumbler-glass-ice-3" d="M-3.5 10.5l2.5 1.5.5 9.5-3-1.5 3.5-5Z"/><path class="tumbler-glass-ice-4" d="M2 13l10-1.3 8.8-4.7-1 3.5-17.3 11Z"/><path class="tumbler-glass-edge-4" d="M-3.5 10l4.2 2.2 11.3-1.2 8-4.2"/></g></g></g></g><g class="tumbler-glass-c-2"><g class="tumbler-glass-b"><g transform="translate(-9 7) rotate(0) scale(1)"><g><path class="tumbler-glass-ice-5" d="M22 3l-10 6-11 2-6-3 1-8 22-4Z"/><path class="tumbler-glass-ice-6" d="M12-19.5l12 5.5-1.5 13-10.5 6-11.5 2-5.5-3 1.5-9 9.5-7Z"/><path class="tumbler-glass-ice-2" d="M12-18.8l12 4.8-24 11-2.5-1.5 9-7.5Z"/><path class="tumbler-glass-ice-3" d="M-3-1.5l2 1.3 0 5.2-2.8-2Z"/><path class="tumbler-glass-ice-4" d="M2 1l20.5-10.5-.9 8-10.1 5.1-9.5 1.8Z"/><path class="tumbler-glass-edge-3" d="M-2-3.6l2 1.1 20-9.5"/><path class="tumbler-glass-edge-3" d="M.2-2l.4 6.5"/></g></g></g></g></g></g></g></g></g><g class="tumbler-glass-up-c-2"><g class="tumbler-glass-up-c"><g class="tumbler-glass-spin"><g transform="translate(-10.080000000000002 -15.680000000000001) rotate(0) scale(1.12)"><g><path class="tumbler-glass-ice-5" d="M-4 5l12-6 14 1-2 10-17 6Z"/><path class="tumbler-glass-ice-6" d="M-5 9l5.5 2.5 11.5-1.5 10-5-1 7-20 13-6-3.5 4-6.5Z"/><path class="tumbler-glass-ice-3" d="M-3.5 10.5l2.5 1.5.5 9.5-3-1.5 3.5-5Z"/><path class="tumbler-glass-ice-4" d="M2 13l10-1.3 8.8-4.7-1 3.5-17.3 11Z"/><path class="tumbler-glass-edge-4" d="M-3.5 10l4.2 2.2 11.3-1.2 8-4.2"/></g></g></g></g></g><g class="tumbler-glass-up-a-2"><g class="tumbler-glass-up-a"><g class="tumbler-glass-spin-2"><g transform="translate(13.440000000000001 0) rotate(0) scale(1.12)"><g><path class="tumbler-glass-ice-5" d="M9-20l-4 8-6 6-3 10 5 6-4 11-6-4Z"/><path class="tumbler-glass-ice-6" d="M-23-13l25-10 4 1.5-6 8.5-9 6-2.5 11 4.5 6-3 8-10-5Z"/><path class="tumbler-glass-ice-2" d="M-23-13l25-10 3 1.5-4.5 8-10 6Z"/><path class="tumbler-glass-ice-3" d="M-22-9l12 5.5-2 7.5 4.5 6-2.5 6-9-4.5Z"/><path class="tumbler-glass-edge-2" d="M-19-11.5l9.5 4.7-1.8 10.3"/></g></g></g></g></g><g class="tumbler-glass-up-c-2"><g class="tumbler-glass-up-b"><g class="tumbler-glass-spin-3"><g transform="translate(-10.080000000000002 7.840000000000001) rotate(0) scale(1.12)"><g><path class="tumbler-glass-ice-5" d="M22 3l-10 6-11 2-6-3 1-8 22-4Z"/><path class="tumbler-glass-ice-6" d="M12-19.5l12 5.5-1.5 13-10.5 6-11.5 2-5.5-3 1.5-9 9.5-7Z"/><path class="tumbler-glass-ice-2" d="M12-18.8l12 4.8-24 11-2.5-1.5 9-7.5Z"/><path class="tumbler-glass-ice-3" d="M-3-1.5l2 1.3 0 5.2-2.8-2Z"/><path class="tumbler-glass-ice-4" d="M2 1l20.5-10.5-.9 8-10.1 5.1-9.5 1.8Z"/><path class="tumbler-glass-edge-3" d="M-2-3.6l2 1.1 20-9.5"/><path class="tumbler-glass-edge-3" d="M.2-2l.4 6.5"/></g></g></g></g></g><path class="tumbler-glass-body-2" d="M27.2 67.6c.6 3.2 5.2 6.2 11.8 8.4 6.8 2 15.8 3.4 25.4 3.4 9.8 0 18.8-1.4 25.2-3.4 6.6-2.2 11-5.2 11.6-8.4 0 0-2 18-2.2 19.8-.4 2.2-.6 5.2-1.6 6.2-1.4 2.2-13.2 12.6-33.2 12.2-20-.4-31.2-11-32.2-12-1-.8-2-2.6-2.4-6.4-.4-2.4-2.4-19.8-2.4-19.8Z"/><path class="tumbler-glass-part-4" d="M38.62 90.04c-1.5 3.68 4.04 7.04 10.62 9.22 10.28 3.44 24.18 3.18 32.1.08 5.1-2 8.66-4.4 7.84-8s-6.72-.24-10.86.24c-8.42.98-17.16 1.14-25.32 0s-13.3-4.16-14.38-1.54Z"/><path class="tumbler-glass-wet-8" d="M97.6 63.8c-1.6.2-.6 2-1 4.2-.6 2.6-3.8 5-9.2 6.6-5.2 1.8-12.6 3-21.4 2.8-8.6-.2-16.2-1.2-22.2-3-5.8-1.6-9.8-4-11-6.6-1.2-2.2-1-4-3.4-3.8-2.6 0-2.6 2.8-2 4.2.8 1.6 1.6 3.6 4.4 5.6 2.8 2.2 7.4 4.4 15.6 6.2 9.4 2 18.6 2.4 26.6 1.8 8-.6 14.6-2.2 19-4.2 8.2-3.6 8.2-7.6 8.4-9.6s-1-4.4-3.8-4.2Z"/><path class="tumbler-glass-part-10" d="M31.7 39.4c0 0 .48 14.38 1.96 19.8 1.08 4.02 3.04 6.46 5.88 6.58 2.16.1 5.2-1.96 5.62-6.9.46-5.56.52-17 .52-17s-3.04-.14-7.16-.7c-3.78-.52-6.82-1.78-6.82-1.78Z"/><path class="tumbler-glass-part-11" d="M109.22 27.92c0 0-7.92 58.44-8.18 62.32-.26 3.94-.7 7.34 1.82 7.42 2.26.06 2.74-8.08 3.18-11.7l8.02-63.68-2.2-3.16-2.64 8.8Z"/><path class="tumbler-glass-part-12" d="M15.18 21.94c0 0 8.28 67.6 8.5 69.7s.18 6.34 3.26 6.1c2.52-.2 1.46-4.84 1.14-6.94s-7.04-64.66-7.04-64.66l-5.86-4.2Z"/><path class="tumbler-glass-part-12" d="M28.92 102.46c-.94 3.24 4.94 13.56 34.54 13.96 23.72.3 36.24-7.76 35.7-13.66-.52-5.68-13.96 7.62-34.86 6.94-25.5-.84-33.5-13.68-35.38-7.24Z"/><path class="tumbler-glass-part-14" d="M31.02 103.92c.08 2.04 2.5 4.64 9.04 7.2 7.24 2.84 13.2 3.18 13.42.74.24-2.84-4.4-2.38-11.32-4.88-6.76-2.46-11.26-6.4-11.14-3.06Z"/><g mask="url(#tumbler-glass-front-window)"><path class="tumbler-glass-part-15" d="M65.12 4.22c-33.02-.24-49.26 8-50.08 15.84-.78 7.42 11.88 18.96 49.82 18.82 36.56-.14 49.14-9.84 49.26-17.2.12-8.04-13.52-17.18-49-17.46ZM65.26 33.16c-32.62-.82-44.08-9.84-43.94-13.12s11.04-11.74 43.66-11.46c31.66.28 43.12 9.28 43.12 11.6s-10.22 13.8-42.84 12.98Z"/></g><path class="tumbler-glass-part-10" d="M64.48 35.34c35.28.36 44.66-10.32 44.78-13.94s-3.4-4.1-3.4-4.1.46 1.86 0 3.04c-1.28 3.4-11.48 11.02-41.6 11.26-29.68.22-40.9-7.66-41.5-11.02-.36-2 .94-2.94.46-3.64s-2.92.82-3.62 3.64c-.94 3.72 3.5 14.36 44.88 14.76Z"/></g><g class="tumbler-glass-down-b-2"><g class="tumbler-glass-down-b"><g class="tumbler-glass-spin-4"><g transform="translate(-10.080000000000002 7.840000000000001) rotate(0) scale(1.12)"><g><path class="tumbler-glass-ice-5" d="M22 3l-10 6-11 2-6-3 1-8 22-4Z"/><path class="tumbler-glass-ice-6" d="M12-19.5l12 5.5-1.5 13-10.5 6-11.5 2-5.5-3 1.5-9 9.5-7Z"/><path class="tumbler-glass-ice-2" d="M12-18.8l12 4.8-24 11-2.5-1.5 9-7.5Z"/><path class="tumbler-glass-ice-3" d="M-3-1.5l2 1.3 0 5.2-2.8-2Z"/><path class="tumbler-glass-ice-4" d="M2 1l20.5-10.5-.9 8-10.1 5.1-9.5 1.8Z"/><path class="tumbler-glass-edge-3" d="M-2-3.6l2 1.1 20-9.5"/><path class="tumbler-glass-edge-3" d="M.2-2l.4 6.5"/></g></g></g></g></g>
+</svg>

@@ -1,0 +1,74 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const FACTS = ['sex', 'birthYear', 'heightCm', 'weight'] as const
+
+export type Fact = (typeof FACTS)[number]
+
+export const RESTING_FORMULAS = ['mifflin', 'tenhaaf', 'harris', 'cunningham', 'katch'] as const
+
+export type RestingFormula = (typeof RESTING_FORMULAS)[number]
+
+export const BODY_FAT_SOURCES = ['measured', 'tape', 'waist', 'bmi'] as const
+
+export type BodyFatSource = (typeof BODY_FAT_SOURCES)[number]
+
+export const DEFICIT_BLOCKS = ['pregnant', 'minor', 'underweight'] as const
+
+export type DeficitBlock = (typeof DEFICIT_BLOCKS)[number]
+
+export const PLAN_LIMITS = ['least', 'floor', 'share', 'fatSupply'] as const
+
+export type PlanLimit = (typeof PLAN_LIMITS)[number]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const VERDICTS = [
+  'learning',
+  'settling',
+  'water',
+  'onTrack',
+  'eatLess',
+  'eatMore',
+  'tooFast',
+  'reached',
+] as const
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export type Verdict = (typeof VERDICTS)[number]
+
+export const REASONS = ['plan', 'limit', 'step', 'keep'] as const
+
+export type Reason = (typeof REASONS)[number]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const ADVICE_NOTES = [
+  ...PLAN_LIMITS,
+  ...DEFICIT_BLOCKS,
+  'lowEnergy',
+  'bigDeficit',
+  'logShort',
+  'fewDays',
+  'fewWeighIns',
+] as const
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export type AdviceNote = (typeof ADVICE_NOTES)[number]
+
+export const DECISIONS = ['accepted', 'skipped'] as const
+
+export type Decision = (typeof DECISIONS)[number]
+
+export const TARGET_SOURCES = ['manual', 'setup', 'plan', 'checkin'] as const
+
+export type TargetSource = (typeof TARGET_SOURCES)[number]
+
+export const OWN_TARGETS = ['protein', 'carbohydrate', 'fat', 'water'] as const
+
+export type OwnTarget = (typeof OWN_TARGETS)[number]
+
+export const RESTING_FIGURES = ['weightKg', 'heightCm', 'age', 'leanKg'] as const
+
+export type RestingFigure = (typeof RESTING_FIGURES)[number]

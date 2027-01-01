@@ -1,0 +1,38 @@
+import type { ActivityTime, ActivityFileInput } from '@/shared/schemas/activity/activities'
+import { Service } from '@/backend/core/Service'
+import { ActivityRepository } from '@/backend/repositories/activity/ActivityRepository'
+import { wayRow } from '@/backend/utils/activity/wayRow'
+import { cameTo } from '@/shared/calculations/activity/way/arrival'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export class ActivityFileService extends Service {
+  private readonly activities = this.scope.use(ActivityRepository)
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async times(userId: string): Promise<ActivityTime[]> {
+    const rows = await this.activities.times(userId)
+    return rows.map((row) => this.toTime(row))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async import(
+    userId: string,
+    { id, date, kind, fromApp, fixes, ...times }: ActivityFileInput,
+  ): Promise<ActivityTime | null> {
+    const when = { startedAt: new Date(times.startedAt), finishedAt: new Date(times.finishedAt) }
+    const come = cameTo(fixes, [], when)
+    if (!come) return null
+    const way = wayRow({ ...come, kind: kind ?? come.kind ?? 'foot', fixes, readFrom: null, corrections: [] })
+    const row = await this.activities.add({ ...way, id, date, userId, fromApp })
+    return row && this.toTime({ ...come, id })
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private toTime({ id, startedAt, finishedAt }: { id: string; startedAt: Date; finishedAt: Date }): ActivityTime {
+    return { id, startedAt: startedAt.toISOString(), finishedAt: finishedAt.toISOString() }
+  }
+}

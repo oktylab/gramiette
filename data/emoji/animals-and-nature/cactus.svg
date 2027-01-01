@@ -1,0 +1,1341 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji cactus">
+<style>
+.cactus { --loop: 3.033s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.cactus-cactus-right { fill: var(--emoji-green-64); animation: cactus-cactus-right-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-right-2 { fill: var(--emoji-green-65); animation: cactus-cactus-right-shape-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-right-3 { fill: var(--emoji-green-65); animation: cactus-cactus-right-shape-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-right-4 { animation: cactus-cactus-right-translate var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-left { fill: var(--emoji-green-64); animation: cactus-cactus-left-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-left-2 { fill: var(--emoji-green-65); animation: cactus-cactus-left-shape-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-left-3 { fill: var(--emoji-green-65); animation: cactus-cactus-left-shape-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-left-4 { animation: cactus-cactus-left-translate var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus { fill: var(--emoji-green-64); animation: cactus-cactus-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-2 { fill: var(--emoji-green-65); animation: cactus-cactus-shape-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-3 { fill: var(--emoji-green-65); animation: cactus-cactus-shape-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-4 { fill: var(--emoji-green-65); animation: cactus-cactus-shape-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-thorn { fill: var(--emoji-orange-32) }
+.cactus-thorn-2 { translate: 25.2px 25.9px; animation: cactus-thorn-scale var(--time) linear }
+.cactus-flower { animation: cactus-flower-translate var(--time) linear, cactus-flower-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-right-5 { animation: cactus-cactus-right-translate-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-thorn-shown-2 { animation: cactus-thorn-shown var(--time) steps(1, end) }
+.cactus-thorn-3 { fill: var(--emoji-yellow-70) }
+.cactus-thorn-4 { translate: 20px 30.2px; animation: cactus-thorn-scale-2 var(--time) linear }
+.cactus-flower-2 { animation: cactus-flower-translate-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-thorn-5 { translate: 30.4px 29.9px; animation: cactus-thorn-scale-3 var(--time) linear }
+.cactus-flower-3 { animation: cactus-flower-translate-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-thorn-6 { translate: 26.6px 20.9px; animation: cactus-thorn-scale-4 var(--time) linear }
+.cactus-flower-4 { animation: cactus-flower-translate-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-thorn-7 { translate: 23.3px 31.4px; rotate: -8deg; animation: cactus-thorn-scale-5 var(--time) linear }
+.cactus-flower-5 { animation: cactus-flower-translate-5 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-2 var(--time) linear }
+.cactus-flower-6 { fill: var(--emoji-yellow-11) }
+.cactus-flower-7 { animation: cactus-flower-translate-6 var(--time) cubic-bezier(.86,0,.67,1), cactus-flower-rotate-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-8 { fill: var(--emoji-yellow) }
+.cactus-flower-9 { animation: cactus-flower-translate-7 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-10 { animation: cactus-flower-translate-8 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-11 { animation: cactus-flower-translate-9 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-12 { animation: cactus-flower-translate-10 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-4 var(--time) cubic-bezier(1,0,.67,1) }
+.cactus-thorn-8 { translate: 20.1px 31px; animation: cactus-thorn-scale-6 var(--time) linear }
+.cactus-flower-13 { animation: cactus-flower-translate-11 var(--time) linear, cactus-flower-rotate-5 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-cactus-left-5 { animation: cactus-cactus-left-translate-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-thorn-shown-4 { animation: cactus-thorn-shown-3 var(--time) steps(1, end) }
+.cactus-thorn-9 { translate: 18.5px 32px; animation: cactus-thorn-scale-7 var(--time) linear }
+.cactus-flower-14 { animation: cactus-flower-translate-12 var(--time) linear, cactus-flower-rotate-6 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-thorn-10 { translate: 20.2px 26.2px; animation: cactus-thorn-scale-8 var(--time) linear }
+.cactus-flower-15 { animation: cactus-flower-translate-13 var(--time) linear }
+.cactus-thorn-11 { translate: 27.5px 30px; animation: cactus-thorn-scale-9 var(--time) linear }
+.cactus-flower-16 { animation: cactus-flower-translate-14 var(--time) linear }
+.cactus-thorn-12 { translate: 28.8px 36.7px; animation: cactus-thorn-scale-10 var(--time) linear }
+.cactus-flower-17 { animation: cactus-flower-translate-15 var(--time) linear }
+.cactus-thorn-13 { translate: 25.4px 31.4px; animation: cactus-thorn-scale-11 var(--time) linear }
+.cactus-flower-18 { animation: cactus-flower-translate-16 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-19 { animation: cactus-flower-translate-17 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-7 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-20 { animation: cactus-flower-translate-18 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-8 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-21 { animation: cactus-flower-translate-19 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-22 { animation: cactus-flower-translate-20 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-23 { animation: cactus-flower-translate-21 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-24 { animation: cactus-flower-translate-22 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-thorn-14 { translate: 29.1px 33.9px; animation: cactus-thorn-scale-12 var(--time) linear }
+.cactus-flower-25 { animation: cactus-flower-translate-23 var(--time) linear }
+.cactus-thorn-shown-6 { animation: cactus-thorn-shown-5 var(--time) steps(1, end) }
+.cactus-thorn-15 { translate: 13.7px 29.5px; animation: cactus-thorn-scale-13 var(--time) linear }
+.cactus-flower-26 { animation: cactus-flower-translate-24 var(--time) linear }
+.cactus-thorn-16 { translate: 19.1px 32.2px; animation: cactus-thorn-scale-14 var(--time) linear }
+.cactus-flower-27 { animation: cactus-flower-translate-25 var(--time) linear }
+.cactus-thorn-17 { translate: 17px 32.1px; animation: cactus-thorn-scale-15 var(--time) linear }
+.cactus-flower-28 { animation: cactus-flower-translate-26 var(--time) linear }
+.cactus-thorn-18 { translate: 27.4px 26.6px; rotate: 10deg; animation: cactus-thorn-scale-16 var(--time) linear }
+.cactus-flower-29 { animation: cactus-flower-translate-27 var(--time) linear, cactus-flower-rotate-9 var(--time) linear }
+.cactus-thorn-19 { translate: 12.8px 33.3px; rotate: 2deg; animation: cactus-thorn-scale-17 var(--time) linear }
+.cactus-flower-30 { animation: cactus-flower-translate-28 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-10 var(--time) linear }
+.cactus-thorn-20 { translate: 34.7px 36.4px; rotate: -6deg; animation: cactus-thorn-scale-12 var(--time) linear }
+.cactus-flower-31 { animation: cactus-flower-translate-29 var(--time) linear, cactus-flower-rotate-11 var(--time) linear }
+.cactus-thorn-21 { translate: 23.1px 31.9px; animation: cactus-thorn-scale-14 var(--time) linear }
+.cactus-flower-32 { animation: cactus-flower-translate-30 var(--time) linear }
+.cactus-thorn-22 { translate: 24.5px 30.1px; animation: cactus-thorn-scale-18 var(--time) linear }
+.cactus-flower-33 { animation: cactus-flower-translate-31 var(--time) linear }
+.cactus-thorn-23 { translate: 18.6px 29.9px; rotate: -10deg; animation: cactus-thorn-scale-19 var(--time) linear }
+.cactus-flower-34 { animation: cactus-flower-translate-32 var(--time) linear, cactus-flower-rotate-12 var(--time) linear }
+.cactus-thorn-24 { translate: 15.7px 33.1px; rotate: -34deg; animation: cactus-thorn-scale-20 var(--time) linear }
+.cactus-flower-35 { animation: cactus-flower-translate-33 var(--time) linear }
+.cactus-thorn-25 { translate: 32.5px 29.2px; animation: cactus-thorn-scale-21 var(--time) linear }
+.cactus-flower-36 { animation: cactus-flower-translate-34 var(--time) linear }
+.cactus-thorn-26 { translate: 18.9px 29.1px; animation: cactus-thorn-scale-22 var(--time) linear }
+.cactus-flower-37 { animation: cactus-flower-translate-35 var(--time) linear }
+.cactus-thorn-27 { translate: 13.4px 23.4px; animation: cactus-thorn-scale-23 var(--time) linear }
+.cactus-flower-38 { animation: cactus-flower-translate-36 var(--time) linear }
+.cactus-thorn-28 { translate: 25px 26.6px; animation: cactus-thorn-scale-24 var(--time) linear }
+.cactus-flower-39 { animation: cactus-flower-translate-37 var(--time) linear, cactus-flower-rotate-13 var(--time) linear }
+.cactus-flower-40 { animation: cactus-flower-translate-38 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-14 var(--time) cubic-bezier(1,0,.67,1) }
+.cactus-flower-41 { animation: cactus-flower-translate-39 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-15 var(--time) cubic-bezier(1,0,.67,1) }
+.cactus-flower-42 { animation: cactus-flower-translate-40 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-43 { animation: cactus-flower-translate-41 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-44 { animation: cactus-flower-translate-42 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-16 var(--time) cubic-bezier(1,0,.67,1) }
+.cactus-flower-45 { animation: cactus-flower-translate-43 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-46 { animation: cactus-flower-translate-44 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-47 { animation: cactus-flower-translate-45 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-48 { animation: cactus-flower-translate-46 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-17 var(--time) cubic-bezier(1,0,.67,1) }
+.cactus-flower-49 { animation: cactus-flower-translate-47 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-50 { animation: cactus-flower-translate-48 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-51 { animation: cactus-flower-translate-49 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-52 { animation: cactus-flower-translate-50 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-53 { animation: cactus-flower-translate-51 var(--time) cubic-bezier(.33,0,.67,1) }
+.cactus-flower-54 { animation: cactus-flower-translate-52 var(--time) cubic-bezier(.33,0,.67,1), cactus-flower-rotate-18 var(--time) cubic-bezier(1,0,.67,1) }
+@keyframes cactus-cactus-right-shape {
+9.89%,0%,24.18%,81.32%,100%{d:path("M20 374l112-102c0 0 60 21 69-10s-4-133-1-167 3-95 79-95 86 62 87 113 14 167-47 242c-35 43-100 67-151 73s-103 78-103 78");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M20 374l108-105c0 0 60 21 69-10s0-106 3-140 3-95 79-95 86 62 87 113 10 140-51 215c-35 43-100 67-151 73s-99 81-99 81");animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{d:path("M20 374l112-102c0 0 60 21 69-10s-4-133-1-167 3-95 79-95 86 62 87 113 14 167-47 242c-35 43-100 67-151 73s-103 78-103 78")}
+75.82%{d:path("M20 374l108-105c0 0 60 21 69-10s0-106 3-140 3-95 79-95 86 62 87 113 10 140-51 215c-35 43-100 67-151 73s-99 81-99 81")}
+}
+@keyframes cactus-cactus-right-shape-2 {
+9.89%,0%,24.18%,81.32%,100%{d:path("M0 435c29-2 128-106 147-107s70 5 100-33c31-39 21-145 20-174s0-78-3-81c-8-8-19 30-18 53s10 167-15 190-42 27-83 27-127 107-144 107");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M0 435c29-2 124-109 143-110s70 5 100-33c31-39 25-118 24-147s0-78-3-81c-8-8-19 30-18 53s6 140-19 163-42 27-83 27-123 110-140 110");animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{d:path("M0 435c29-2 128-106 147-107s70 5 100-33c31-39 21-145 20-174s0-78-3-81c-8-8-19 30-18 53s10 167-15 190-42 27-83 27-127 107-144 107")}
+75.82%{d:path("M0 435c29-2 124-109 143-110s70 5 100-33c31-39 25-118 24-147s0-78-3-81c-8-8-19 30-18 53s6 140-19 163-42 27-83 27-123 110-140 110")}
+}
+@keyframes cactus-cactus-right-shape-3 {
+9.89%,0%,24.18%,81.32%,100%{d:path("M67 463c36-34 61-78 83-77s91-1 128-45 52-128 49-199c-2-65-5-104-18-102-9 2-2 45 0 80s0 111-14 151-42 85-99 94-69 1-69 1-47 66-83 92");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M67 463c36-34 57-81 79-80s91-1 128-45 56-101 53-172c-2-65-5-104-18-102-9 2-2 45 0 80s-4 84-18 124-42 85-99 94-69 1-69 1-43 69-79 95");animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{d:path("M67 463c36-34 61-78 83-77s91-1 128-45 52-128 49-199c-2-65-5-104-18-102-9 2-2 45 0 80s0 111-14 151-42 85-99 94-69 1-69 1-47 66-83 92")}
+75.82%{d:path("M67 463c36-34 57-81 79-80s91-1 128-45 56-101 53-172c-2-65-5-104-18-102-9 2-2 45 0 80s-4 84-18 124-42 85-99 94-69 1-69 1-43 69-79 95")}
+}
+@keyframes cactus-cactus-right-translate {
+9.89%,0%,87.91%,100%{translate:662.4px 497.2px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:662.4px 509.2px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:662.4px 475.2px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%{translate:602.4px 567.2px}
+40.66%{translate:602.4px 545.2px}
+57.14%,48.35%{translate:602.4px 547.2px}
+61.54%{translate:594.4px 569.2px}
+68.13%{translate:666.4px 475.2px}
+75.82%{translate:662.4px 509.2px}
+81.32%{translate:662.4px 493.2px}
+}
+@keyframes cactus-cactus-left-shape {
+9.89%,0%,24.18%,81.32%,100%{d:path("M389 473l-121 50c0 0-85-1-158-63-79-67-71-190-79-263s-31-179 83-188 91 156 85 194-9 141 27 158 118-20 118-20");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M379 465l-121 48c0 0-85 0-158-62-79-67-61-157-69-230s-31-179 83-188 89 156 83 194-17 109 19 126 118-14 118-14");animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{d:path("M389 473l-121 50c0 0-85-1-158-63-79-67-71-190-79-263s-31-179 83-188 91 156 85 194-9 141 27 158 118-20 118-20")}
+75.82%{d:path("M379 465l-121 48c0 0-85 0-158-62-79-67-61-157-69-230s-31-179 83-188 89 156 83 194-17 109 19 126 118-14 118-14")}
+}
+@keyframes cactus-cactus-left-shape-2 {
+9.89%,0%,24.18%,81.32%,100%{d:path("M269 419c-16 0-52-1-74-24s-35-58-36-118-3-152-4-167-4-51-17-53-3 25-3 41 2 172 2 190c1 37 16 100 42 121s58 31 86 28");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M259 411c-16 0-52-1-74-24s-32-58-33-118 4-120 3-135-4-51-17-53-3 25-3 41-5 140-5 158c1 37 13 100 39 121s58 31 86 28");animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{d:path("M269 419c-16 0-52-1-74-24s-35-58-36-118-3-152-4-167-4-51-17-53-3 25-3 41 2 172 2 190c1 37 16 100 42 121s58 31 86 28")}
+75.82%{d:path("M259 411c-16 0-52-1-74-24s-32-58-33-118 4-120 3-135-4-51-17-53-3 25-3 41-5 140-5 158c1 37 13 100 39 121s58 31 86 28")}
+}
+@keyframes cactus-cactus-left-shape-3 {
+9.89%,0%,24.18%,81.32%,100%{d:path("M369 424c-36 26-93 40-110 41s-66-10-90-30c-24-20-52-55-59-100-6-41-12-153-14-197-1-30 6-58 7-75 1-12-24 17-25 61 0 36 6 173 12 207 7 38 26 87 64 120 30 25 72 34 105 34s96-21 133-55");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M359 416c-36 26-93 40-110 41s-66-10-90-30c-24-20-49-55-56-100-6-41-5-121-7-165-1-30 6-58 7-75 1-12-24 17-25 61 0 36-1 141 5 175 7 38 23 87 61 120 30 25 72 34 105 34s96-21 133-55");animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{d:path("M369 424c-36 26-93 40-110 41s-66-10-90-30c-24-20-52-55-59-100-6-41-12-153-14-197-1-30 6-58 7-75 1-12-24 17-25 61 0 36 6 173 12 207 7 38 26 87 64 120 30 25 72 34 105 34s96-21 133-55")}
+75.82%{d:path("M359 416c-36 26-93 40-110 41s-66-10-90-30c-24-20-49-55-56-100-6-41-5-121-7-165-1-30 6-58 7-75 1-12-24 17-25 61 0 36-1 141 5 175 7 38 23 87 61 120 30 25 72 34 105 34s96-21 133-55")}
+}
+@keyframes cactus-cactus-left-translate {
+9.89%,0%,85.71%,100%{translate:343.7px 538.6px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:343.7px 548.6px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:343.7px 518.6px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%{translate:405.7px 588.6px}
+41.76%{translate:405.7px 566.6px}
+57.14%,46.15%{translate:405.7px 568.6px}
+61.54%{translate:415.7px 590.6px}
+68.13%{translate:339.7px 518.6px}
+75.82%{translate:343.7px 548.6px}
+81.32%{translate:343.7px 534.6px}
+}
+@keyframes cactus-cactus-shape {
+9.89%,0%,81.32%,100%{d:path("M140 5c-71-5-140 66-135 178s15 126 16 247 9 281 11 331-1 124 47 154 122 15 146-17 22-84 21-149-2-175-4-213 18-318 20-357c1-37 3-167-122-174Z");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M140 34c-71-5-140 66-135 178s15 126 16 247 9 252 11 302-1 124 47 154 122 15 146-17 22-84 21-149-2-175-4-213 18-289 20-328c1-37 3-167-122-174Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{d:path("M140-39c-71-5-140 66-135 178s15 170 16 291 9 281 11 331-1 124 47 154 122 15 146-17 22-84 21-149-2-175-4-213 18-362 20-401c1-37 3-167-122-174Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{d:path("M140 149c-71-5-140 66-135 178s15 126 16 247 9 137 11 187-1 124 47 154 122 15 146-17 22-84 21-149-2-175-4-213 18-174 20-213c1-37 3-167-122-174Z")}
+40.66%{d:path("M140 105c-71-5-140 66-135 178s15 130 16 251 9 177 11 227-1 124 47 154 122 15 146-17 22-84 21-149-2-215-4-253 18-178 20-217c1-37 3-167-122-174Z")}
+57.14%,45.05%{d:path("M140 109c-71-5-140 66-135 178s15 126 16 247 9 177 11 227-1 124 47 154 122 15 146-17 22-84 21-149-2-215-4-253 18-174 20-213c1-37 3-167-122-174Z")}
+68.13%{d:path("M140-39c-71-5-140 66-135 178s15 170 16 291 9 281 11 331-1 124 47 154 122 15 146-17 22-84 21-149-2-175-4-213 18-362 20-401c1-37 3-167-122-174Z")}
+75.82%{d:path("M140 34c-71-5-140 66-135 178s15 126 16 247 9 252 11 302-1 124 47 154 122 15 146-17 22-84 21-149-2-175-4-213 18-289 20-328c1-37 3-167-122-174Z")}
+}
+@keyframes cactus-cactus-shape-2 {
+9.89%,0%,81.32%,100%{d:path("M102 38c-11 0-45 48-48 96s-4 158-1 220 10 237 12 293l7 183c0 19 8 81 25 75 6-2-1-94-5-182-4-84-12-284-14-354s-6-189 0-228 12-62 18-74 18-29 6-29Z");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M102 67c-11 0-45 48-48 96s-4 158-1 220 10 208 12 264l7 183c0 19 8 81 25 75 6-2-1-94-5-182-4-84-12-255-14-325s-6-189 0-228 12-62 18-74 18-29 6-29Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{d:path("M102-6c-11 0-45 48-48 96s-4 202-1 264 10 237 12 293l7 183c0 19 8 81 25 75 6-2-1-94-5-182-4-84-12-284-14-354s-6-233 0-272 12-62 18-74 18-29 6-29Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{d:path("M102 182c-11 0-45 48-48 96s-4 158-1 220 10 93 12 149l7 183c0 19 8 81 25 75 6-2-1-94-5-182-4-84-12-140-14-210s-6-189 0-228 12-62 18-74 18-29 6-29Z")}
+40.66%{d:path("M102 138c-11 0-45 48-48 96s-4 162-1 224 10 133 12 189l7 183c0 19 8 81 25 75 6-2-1-94-5-182-4-84-12-180-14-250s-6-193 0-232 12-62 18-74 18-29 6-29Z")}
+57.14%,45.05%{d:path("M102 142c-11 0-45 48-48 96s-4 158-1 220 10 133 12 189l7 183c0 19 8 81 25 75 6-2-1-94-5-182-4-84-12-180-14-250s-6-189 0-228 12-62 18-74 18-29 6-29Z")}
+68.13%{d:path("M102-6c-11 0-45 48-48 96s-4 202-1 264 10 237 12 293l7 183c0 19 8 81 25 75 6-2-1-94-5-182-4-84-12-284-14-354s-6-233 0-272 12-62 18-74 18-29 6-29Z")}
+75.82%{d:path("M102 67c-11 0-45 48-48 96s-4 158-1 220 10 208 12 264l7 183c0 19 8 81 25 75 6-2-1-94-5-182-4-84-12-255-14-325s-6-189 0-228 12-62 18-74 18-29 6-29Z")}
+}
+@keyframes cactus-cactus-shape-3 {
+9.89%,0%,81.32%,100%{d:path("M197 902c13-5 21-30 21-69s-1-196-1-271 6-226 6-285 0-143-6-174c-6-28-24-62-39-62s16 35 18 78c4 67 2 154 1 291s3 244 2 311 1 97 0 140c-1 26-10 44-2 41Z");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M197 902c13-5 21-30 21-69s-1-196-1-271 6-197 6-256 0-143-6-174c-6-28-24-62-39-62s16 35 18 78c4 67 2 154 1 291s3 215 2 282 1 97 0 140c-1 26-10 44-2 41Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{d:path("M197 902c13-5 21-30 21-69s-1-196-1-271 6-226 6-285 0-187-6-218c-6-28-24-62-39-62s16 35 18 78c4 67 2 198 1 335s3 244 2 311 1 97 0 140c-1 26-10 44-2 41Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{d:path("M197 902c13-5 21-30 21-69s-1-196-1-271 6-82 6-141 0-143-6-174c-6-28-24-62-39-62s16 35 18 78c4 67 2 154 1 291s3 100 2 167 1 97 0 140c-1 26-10 44-2 41Z")}
+40.66%{d:path("M197 902c13-5 21-30 21-69s-1-236-1-311 6-82 6-141 0-147-6-178c-6-28-24-62-39-62s16 35 18 78c4 67 2 158 1 295s3 140 2 207 1 97 0 140c-1 26-10 44-2 41Z")}
+57.14%,45.05%{d:path("M197 902c13-5 21-30 21-69s-1-236-1-311 6-82 6-141 0-143-6-174c-6-28-24-62-39-62s16 35 18 78c4 67 2 154 1 291s3 140 2 207 1 97 0 140c-1 26-10 44-2 41Z")}
+68.13%{d:path("M197 902c13-5 21-30 21-69s-1-196-1-271 6-226 6-285 0-187-6-218c-6-28-24-62-39-62s16 35 18 78c4 67 2 198 1 335s3 244 2 311 1 97 0 140c-1 26-10 44-2 41Z")}
+75.82%{d:path("M197 902c13-5 21-30 21-69s-1-196-1-271 6-197 6-256 0-143-6-174c-6-28-24-62-39-62s16 35 18 78c4 67 2 154 1 291s3 215 2 282 1 97 0 140c-1 26-10 44-2 41Z")}
+}
+@keyframes cactus-cactus-shape-4 {
+9.89%,0%,81.32%,100%{d:path("M139 41c-11 0-19 70-17 112s6 237 7 271 6 286 6 340 2 106 3 121-1 27 11 27 10-15 10-28-1-78-1-120-4-275-4-344-1-211-1-269 0-109-14-110Z");animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{d:path("M139 70c-11 0-19 70-17 112s6 237 7 271 6 257 6 311 2 106 3 121-1 27 11 27 10-15 10-28-1-78-1-120-4-246-4-315-1-211-1-269 0-109-14-110Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{d:path("M139-3c-11 0-19 70-17 112s6 281 7 315 6 286 6 340 2 106 3 121-1 27 11 27 10-15 10-28-1-78-1-120-4-275-4-344-1-255-1-313 0-109-14-110Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{d:path("M139 185c-11 0-19 70-17 112s6 237 7 271 6 142 6 196 2 106 3 121-1 27 11 27 10-15 10-28-1-78-1-120-4-131-4-200-1-211-1-269 0-109-14-110Z")}
+40.66%{d:path("M139 141c-11 0-19 70-17 112s6 241 7 275 6 182 6 236 2 106 3 121-1 27 11 27 10-15 10-28-1-78-1-120-4-171-4-240-1-215-1-273 0-109-14-110Z")}
+57.14%,45.05%{d:path("M139 145c-11 0-19 70-17 112s6 237 7 271 6 182 6 236 2 106 3 121-1 27 11 27 10-15 10-28-1-78-1-120-4-171-4-240-1-211-1-269 0-109-14-110Z")}
+68.13%{d:path("M139-3c-11 0-19 70-17 112s6 281 7 315 6 286 6 340 2 106 3 121-1 27 11 27 10-15 10-28-1-78-1-120-4-275-4-344-1-255-1-313 0-109-14-110Z")}
+75.82%{d:path("M139 70c-11 0-19 70-17 112s6 237 7 271 6 257 6 311 2 106 3 121-1 27 11 27 10-15 10-28-1-78-1-120-4-246-4-315-1-211-1-269 0-109-14-110Z")}
+}
+@keyframes cactus-thorn-scale {
+34.07%,0%,32.97%,71.43%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+38.46%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.86%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+47.25%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+61.54%,51.65%{scale:1 1}
+62.09%{scale:0.999 0.999}
+62.64%{scale:0.996 0.996}
+63.19%{scale:0.99 0.99}
+63.74%{scale:0.981 0.981}
+64.29%{scale:0.969 0.969}
+64.84%{scale:0.954 0.954}
+65.38%{scale:0.934 0.934}
+65.93%{scale:0.91 0.91}
+66.48%{scale:0.88 0.88}
+67.03%{scale:0.843 0.843}
+67.58%{scale:0.797 0.797}
+68.13%{scale:0.741 0.741}
+68.68%{scale:0.669 0.669}
+69.23%{scale:0.575 0.575}
+69.78%{scale:0.446 0.446}
+70.33%{scale:0.259 0.259}
+70.88%{scale:0.056 0.056}
+}
+@keyframes cactus-flower-translate {
+0%,32.97%{translate:330.3px 301px}
+33.52%{translate:329.6px 301.5px}
+61.54%,34.07%{translate:329.4px 301.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:347.4px 290.1px}
+}
+@keyframes cactus-flower-rotate {
+68.13%,0%,32.97%,81.32%,100%{rotate:0deg}
+75.82%{rotate:12deg}
+}
+@keyframes cactus-cactus-right-translate-2 {
+0%,32.97%{translate:606px 561.6px;animation-timing-function:linear}
+33.52%{translate:603.1px 566.1px;animation-timing-function:linear}
+34.07%{translate:602.4px 567.2px}
+40.66%{translate:602.4px 545.2px}
+57.14%,48.35%{translate:602.4px 547.2px}
+61.54%{translate:594.4px 569.2px}
+68.13%{translate:666.4px 475.2px}
+75.82%{translate:662.4px 509.2px}
+81.32%{translate:662.4px 493.2px}
+87.91%,100%{translate:662.4px 497.2px}
+}
+@keyframes cactus-thorn-shown {
+0%{opacity:0}
+32.97%,100%{opacity:1}
+}
+@keyframes cactus-thorn-scale-2 {
+0%,32.97%,67.03%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+38.46%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.86%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+46.15%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+61.54%,50.55%{scale:1 1}
+62.09%{scale:0.996 0.996}
+62.64%{scale:0.985 0.985}
+63.19%{scale:0.964 0.964}
+63.74%{scale:0.93 0.93}
+64.29%{scale:0.88 0.88}
+64.84%{scale:0.807 0.807}
+65.38%{scale:0.7 0.7}
+65.93%{scale:0.529 0.529}
+66.48%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-2 {
+0%,32.97%{translate:347px 192.9px;animation-timing-function:linear}
+33.52%{translate:346.1px 193.5px;animation-timing-function:linear}
+61.54%,34.07%{translate:345.9px 193.6px}
+68.13%,81.32%,100%{translate:363.9px 182.6px}
+75.82%{translate:363.9px 188.6px}
+}
+@keyframes cactus-thorn-scale-3 {
+35.16%,0%,32.97%,69.23%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+39.56%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.96%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+47.25%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+62.64%,51.65%{scale:1 1}
+63.19%{scale:0.998 0.998}
+63.74%{scale:0.99 0.99}
+64.29%{scale:0.976 0.976}
+64.84%{scale:0.954 0.954}
+65.38%{scale:0.923 0.923}
+65.93%{scale:0.88 0.88}
+66.48%{scale:0.821 0.821}
+67.03%{scale:0.741 0.741}
+67.58%{scale:0.625 0.625}
+68.13%{scale:0.446 0.446}
+68.68%{scale:0.145 0.145}
+}
+@keyframes cactus-flower-translate-3 {
+0%,32.97%{translate:338.3px 61.6px;animation-timing-function:linear}
+33.52%{translate:337.5px 62.5px;animation-timing-function:linear}
+61.54%,34.07%{translate:337.3px 62.7px}
+68.13%{translate:354.8px 44.2px}
+75.82%{translate:354.8px 73.2px}
+81.32%,100%{translate:354.8px 51.2px}
+}
+@keyframes cactus-thorn-scale-4 {
+34.07%,0%,32.97%,67.03%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+38.46%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.86%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+46.15%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+61.54%,50.55%{scale:1 1}
+62.09%{scale:0.996 0.996}
+62.64%{scale:0.985 0.985}
+63.19%{scale:0.964 0.964}
+63.74%{scale:0.93 0.93}
+64.29%{scale:0.88 0.88}
+64.84%{scale:0.807 0.807}
+65.38%{scale:0.7 0.7}
+65.93%{scale:0.529 0.529}
+66.48%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-4 {
+0%,32.97%{translate:273.4px 20.5px;animation-timing-function:linear}
+33.52%{translate:272.6px 21.4px;animation-timing-function:linear}
+61.54%,34.07%{translate:272.4px 21.6px}
+68.13%{translate:289.9px 4.1px}
+75.82%{translate:289.9px 33.1px}
+81.32%,100%{translate:289.9px 11.1px}
+}
+@keyframes cactus-thorn-scale-5 {
+0%,32.97%,65.93%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+37.36%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+41.76%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+45.05%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+60.44%,49.45%{scale:1 1}
+60.99%{scale:0.996 0.996}
+61.54%{scale:0.985 0.985}
+62.09%{scale:0.964 0.964}
+62.64%{scale:0.93 0.93}
+63.19%{scale:0.88 0.88}
+63.74%{scale:0.807 0.807}
+64.29%{scale:0.7 0.7}
+64.84%{scale:0.529 0.529}
+65.38%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-5 {
+0%,32.97%{translate:218.4px 60.7px;animation-timing-function:linear}
+33.52%{translate:218.4px 62.1px;animation-timing-function:linear}
+61.54%,34.07%{translate:218.4px 62.5px}
+68.13%{translate:217.9px 33px}
+75.82%{translate:217.9px 62px}
+81.32%,100%{translate:217.9px 40px}
+}
+@keyframes cactus-flower-rotate-2 {
+0%,32.97%{rotate:7.52deg}
+33.52%{rotate:7.91deg}
+61.54%,34.07%{rotate:8deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,100%{rotate:0deg}
+}
+@keyframes cactus-flower-translate-6 {
+24.18%,0%,81.32%,100%{translate:347.4px 290.1px}
+61.54%,34.07%{translate:329.4px 301.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-flower-rotate-3 {
+9.89%,0%,24.18%,81.32%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{rotate:12deg;animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{rotate:0deg}
+75.82%{rotate:12deg}
+}
+@keyframes cactus-flower-translate-7 {
+9.89%,0%,81.32%,100%{translate:363.9px 182.6px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:363.9px 188.6px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:363.9px 182.6px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+61.54%,34.07%{translate:345.9px 193.6px}
+68.13%{translate:363.9px 182.6px}
+75.82%{translate:363.9px 188.6px}
+}
+@keyframes cactus-flower-translate-8 {
+9.89%,0%,81.32%,100%{translate:354.8px 51.2px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:354.8px 73.2px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:354.8px 44.2px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+61.54%,34.07%{translate:337.3px 62.7px}
+68.13%{translate:354.8px 44.2px}
+75.82%{translate:354.8px 73.2px}
+}
+@keyframes cactus-flower-translate-9 {
+9.89%,0%,81.32%,100%{translate:289.9px 11.1px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:289.9px 33.1px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:289.9px 4.1px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+61.54%,34.07%{translate:272.4px 21.6px}
+68.13%{translate:289.9px 4.1px}
+75.82%{translate:289.9px 33.1px}
+}
+@keyframes cactus-flower-translate-10 {
+9.89%,0%,81.32%,100%{translate:217.9px 40px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:217.9px 62px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:217.9px 33px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+61.54%,34.07%{translate:218.4px 62.5px}
+68.13%{translate:217.9px 33px}
+75.82%{translate:217.9px 62px}
+}
+@keyframes cactus-flower-rotate-4 {
+24.18%,0%,68.13%,100%{rotate:0deg}
+61.54%,34.07%{rotate:8deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-thorn-scale-6 {
+0%,30.77%,68.13%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.16%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+39.56%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.96%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+61.54%,48.35%{scale:1 1}
+62.09%{scale:0.998 0.998}
+62.64%{scale:0.99 0.99}
+63.19%{scale:0.976 0.976}
+63.74%{scale:0.954 0.954}
+64.29%{scale:0.923 0.923}
+64.84%{scale:0.88 0.88}
+65.38%{scale:0.821 0.821}
+65.93%{scale:0.741 0.741}
+66.48%{scale:0.625 0.625}
+67.03%{scale:0.446 0.446}
+67.58%{scale:0.145 0.145}
+}
+@keyframes cactus-flower-translate-11 {
+0%,30.77%{translate:59.4px 339.6px}
+31.32%{translate:59px 340.8px}
+31.87%{translate:58.5px 342.6px}
+32.42%{translate:57.7px 345px}
+32.97%{translate:57.2px 346.4px}
+61.54%,34.07%{translate:57px 347.1px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,81.32%,100%{translate:60.5px 336.1px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:53.5px 355.1px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-flower-rotate-5 {
+68.13%,0%,30.77%,81.32%,100%{rotate:0deg}
+75.82%{rotate:-6deg}
+}
+@keyframes cactus-cactus-left-translate-2 {
+0%,30.77%{translate:363.2px 540.6px;animation-timing-function:linear}
+31.32%{translate:370.1px 548.3px;animation-timing-function:linear}
+31.87%{translate:380.5px 560.1px;animation-timing-function:linear}
+32.42%{translate:393.9px 575.3px;animation-timing-function:linear}
+32.97%{translate:402px 584.4px;animation-timing-function:linear}
+33.52%{translate:405px 587.8px;animation-timing-function:linear}
+34.07%{translate:405.7px 588.6px}
+41.76%{translate:405.7px 566.6px}
+57.14%,46.15%{translate:405.7px 568.6px}
+61.54%{translate:415.7px 590.6px}
+68.13%{translate:339.7px 518.6px}
+75.82%{translate:343.7px 548.6px}
+81.32%{translate:343.7px 534.6px}
+85.71%,100%{translate:343.7px 538.6px}
+}
+@keyframes cactus-thorn-shown-3 {
+0%{opacity:0}
+30.77%,100%{opacity:1}
+}
+@keyframes cactus-thorn-scale-7 {
+31.87%,0%,30.77%,69.23%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+36.26%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.96%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+62.64%,48.35%{scale:1 1}
+63.19%{scale:0.998 0.998}
+63.74%{scale:0.99 0.99}
+64.29%{scale:0.976 0.976}
+64.84%{scale:0.954 0.954}
+65.38%{scale:0.923 0.923}
+65.93%{scale:0.88 0.88}
+66.48%{scale:0.821 0.821}
+67.03%{scale:0.741 0.741}
+67.58%{scale:0.625 0.625}
+68.13%{scale:0.446 0.446}
+68.68%{scale:0.145 0.145}
+}
+@keyframes cactus-flower-translate-12 {
+0%,30.77%{translate:81.6px 237.2px}
+31.32%{translate:81.1px 238.5px}
+31.87%{translate:80.3px 240.5px}
+32.42%{translate:79.3px 243.1px}
+32.97%{translate:78.7px 244.7px}
+61.54%,34.07%{translate:78.5px 245.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,81.32%,100%{translate:83px 233.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:79px 252.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-flower-rotate-6 {
+68.13%,0%,30.77%,81.32%,100%{rotate:0deg}
+75.82%{rotate:-8deg}
+}
+@keyframes cactus-thorn-scale-8 {
+0%,30.77%,65.93%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+36.26%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.96%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+60.44%,48.35%{scale:1 1}
+60.99%{scale:0.996 0.996}
+61.54%{scale:0.985 0.985}
+62.09%{scale:0.964 0.964}
+62.64%{scale:0.93 0.93}
+63.19%{scale:0.88 0.88}
+63.74%{scale:0.807 0.807}
+64.29%{scale:0.7 0.7}
+64.84%{scale:0.529 0.529}
+65.38%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-13 {
+0%,30.77%{translate:37.6px 164.6px}
+31.32%{translate:37.2px 165.8px}
+31.87%{translate:36.5px 167.8px}
+32.42%{translate:35.6px 170.3px}
+32.97%{translate:35.1px 171.8px}
+61.54%,34.07%{translate:34.9px 172.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,81.32%,100%{translate:38.9px 160.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:36.9px 174.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-thorn-scale-9 {
+32.97%,0%,30.77%,67.03%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+37.36%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+41.76%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+45.05%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+62.64%,49.45%{scale:1 1}
+63.19%{scale:0.994 0.994}
+63.74%{scale:0.976 0.976}
+64.29%{scale:0.94 0.94}
+64.84%{scale:0.88 0.88}
+65.38%{scale:0.784 0.784}
+65.93%{scale:0.625 0.625}
+}
+@keyframes cactus-flower-translate-14 {
+0%,30.77%{translate:46.8px 53.5px}
+31.32%{translate:46.4px 54.7px}
+31.87%{translate:45.7px 56.5px}
+32.42%{translate:44.8px 58.9px}
+32.97%{translate:44.3px 60.4px}
+61.54%,34.07%{translate:44px 61px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,81.32%,100%{translate:48px 50px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:48px 77px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-thorn-scale-10 {
+31.87%,0%,30.77%,65.93%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+36.26%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.96%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+60.44%,48.35%{scale:1 1}
+60.99%{scale:0.996 0.996}
+61.54%{scale:0.985 0.985}
+62.09%{scale:0.964 0.964}
+62.64%{scale:0.93 0.93}
+63.19%{scale:0.88 0.88}
+63.74%{scale:0.807 0.807}
+64.29%{scale:0.7 0.7}
+64.84%{scale:0.529 0.529}
+65.38%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-15 {
+0%,30.77%{translate:115.6px 15.5px}
+31.32%{translate:115.2px 16.7px}
+31.87%{translate:114.7px 18.6px}
+32.42%{translate:113.9px 21px}
+32.97%{translate:113.4px 22.4px}
+61.54%,34.07%{translate:113.2px 23.1px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,81.32%,100%{translate:116.7px 12.1px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:116.7px 39.1px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-thorn-scale-11 {
+0%,30.77%,69.23%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.16%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+39.56%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.86%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+61.54%,47.25%{scale:1 1}
+62.09%{scale:0.998 0.998}
+62.64%{scale:0.993 0.993}
+63.19%{scale:0.983 0.983}
+63.74%{scale:0.967 0.967}
+64.29%{scale:0.946 0.946}
+64.84%{scale:0.918 0.918}
+65.38%{scale:0.88 0.88}
+65.93%{scale:0.831 0.831}
+66.48%{scale:0.767 0.767}
+67.03%{scale:0.68 0.68}
+67.58%{scale:0.559 0.559}
+68.13%{scale:0.374 0.374}
+68.68%{scale:0.102 0.102}
+}
+@keyframes cactus-flower-translate-16 {
+68.13%,0%,30.77%,81.32%,100%{translate:196.2px 31.8px}
+75.82%{translate:196.2px 61.8px}
+}
+@keyframes cactus-flower-translate-17 {
+9.89%,0%,81.32%,100%{translate:60.5px 336.1px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:53.5px 355.1px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:60.5px 336.1px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+61.54%,34.07%{translate:57px 347.1px}
+68.13%{translate:60.5px 336.1px}
+75.82%{translate:53.5px 355.1px}
+}
+@keyframes cactus-flower-rotate-7 {
+9.89%,0%,24.18%,81.32%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{rotate:-6deg;animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{rotate:0deg}
+75.82%{rotate:-6deg}
+}
+@keyframes cactus-flower-translate-18 {
+9.89%,0%,81.32%,100%{translate:83px 233.4px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:79px 252.4px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:83px 233.4px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+61.54%,34.07%{translate:78.5px 245.4px}
+68.13%{translate:83px 233.4px}
+75.82%{translate:79px 252.4px}
+}
+@keyframes cactus-flower-rotate-8 {
+9.89%,0%,24.18%,81.32%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{rotate:-8deg;animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{rotate:0deg}
+75.82%{rotate:-8deg}
+}
+@keyframes cactus-flower-translate-19 {
+9.89%,0%,81.32%,100%{translate:38.9px 160.9px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:36.9px 174.9px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:38.9px 160.9px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+61.54%,34.07%{translate:34.9px 172.4px}
+68.13%{translate:38.9px 160.9px}
+75.82%{translate:36.9px 174.9px}
+}
+@keyframes cactus-flower-translate-20 {
+9.89%,0%,81.32%,100%{translate:48px 50px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:48px 77px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:48px 50px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+61.54%,34.07%{translate:44px 61px}
+68.13%{translate:48px 50px}
+75.82%{translate:48px 77px}
+}
+@keyframes cactus-flower-translate-21 {
+9.89%,0%,81.32%,100%{translate:116.7px 12.1px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:116.7px 39.1px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:116.7px 12.1px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+61.54%,34.07%{translate:113.2px 23.1px}
+68.13%{translate:116.7px 12.1px}
+75.82%{translate:116.7px 39.1px}
+}
+@keyframes cactus-flower-translate-22 {
+9.89%,0%,24.18%,81.32%,100%{translate:196.2px 31.8px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:196.2px 61.8px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+68.13%{translate:196.2px 31.8px}
+75.82%{translate:196.2px 61.8px}
+}
+@keyframes cactus-thorn-scale-12 {
+0%,29.67%,68.13%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+34.07%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+38.46%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+41.76%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+60.44%,46.15%{scale:1 1}
+60.99%{scale:0.998 0.998}
+61.54%{scale:0.993 0.993}
+62.09%{scale:0.983 0.983}
+62.64%{scale:0.967 0.967}
+63.19%{scale:0.946 0.946}
+63.74%{scale:0.918 0.918}
+64.29%{scale:0.88 0.88}
+64.84%{scale:0.831 0.831}
+65.38%{scale:0.767 0.767}
+65.93%{scale:0.68 0.68}
+66.48%{scale:0.559 0.559}
+67.03%{scale:0.374 0.374}
+67.58%{scale:0.102 0.102}
+}
+@keyframes cactus-flower-translate-23 {
+0%,29.67%{translate:153px 735.1px}
+30.77%{translate:153px 737.8px}
+31.32%{translate:153px 740px}
+31.87%{translate:153px 743.4px}
+32.42%{translate:153px 747.7px}
+32.97%{translate:153px 750.3px}
+33.52%{translate:153px 751.3px}
+34.07%,61.54%{translate:153px 751.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:153px 747.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:153px 750.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:153px 731.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:153px 740.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:153px 735.5px}
+}
+@keyframes cactus-thorn-shown-5 {
+0%{opacity:0}
+29.67%,100%{opacity:1}
+}
+@keyframes cactus-thorn-scale-13 {
+0%,29.67%,68.13%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.16%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+45.05%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+62.64%,49.45%{scale:1 1}
+63.19%{scale:0.996 0.996}
+63.74%{scale:0.985 0.985}
+64.29%{scale:0.964 0.964}
+64.84%{scale:0.93 0.93}
+65.38%{scale:0.88 0.88}
+65.93%{scale:0.807 0.807}
+66.48%{scale:0.7 0.7}
+67.03%{scale:0.529 0.529}
+67.58%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-24 {
+0%,29.67%{translate:107.4px 424.1px}
+30.22%{translate:107.4px 428.9px}
+30.77%{translate:107.4px 435.3px}
+31.32%{translate:107.4px 444.4px}
+31.87%{translate:107.4px 458.2px}
+32.42%{translate:107.4px 476px}
+32.97%{translate:107.4px 486.7px}
+33.52%{translate:107.4px 490.6px}
+34.07%,61.54%{translate:107.4px 491.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:107.4px 471.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:107.4px 475.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:107.4px 409.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:107.4px 434.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:107.4px 419.6px}
+}
+@keyframes cactus-thorn-scale-14 {
+30.77%,0%,29.67%,68.13%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.16%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+39.56%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.86%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+62.64%,47.25%{scale:1 1}
+63.19%{scale:0.996 0.996}
+63.74%{scale:0.985 0.985}
+64.29%{scale:0.964 0.964}
+64.84%{scale:0.93 0.93}
+65.38%{scale:0.88 0.88}
+65.93%{scale:0.807 0.807}
+66.48%{scale:0.7 0.7}
+67.03%{scale:0.529 0.529}
+67.58%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-25 {
+0%,29.67%{translate:37px 308.4px}
+30.22%{translate:37.5px 314.8px}
+30.77%{translate:38.2px 323.4px}
+31.32%{translate:39.2px 335.6px}
+31.87%{translate:40.7px 354.1px}
+32.42%{translate:42.7px 378px}
+32.97%{translate:43.8px 392.3px}
+33.52%{translate:44.3px 397.6px}
+34.07%,61.54%{translate:44.4px 398.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:44.4px 374.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:44.4px 378.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:35.4px 288.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:35.4px 324.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:35.4px 306.9px}
+}
+@keyframes cactus-thorn-scale-15 {
+0%,29.67%,70.33%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.16%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+39.56%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.86%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+62.64%,47.25%{scale:1 1}
+63.19%{scale:0.998 0.998}
+63.74%{scale:0.993 0.993}
+64.29%{scale:0.983 0.983}
+64.84%{scale:0.967 0.967}
+65.38%{scale:0.946 0.946}
+65.93%{scale:0.918 0.918}
+66.48%{scale:0.88 0.88}
+67.03%{scale:0.831 0.831}
+67.58%{scale:0.767 0.767}
+68.13%{scale:0.68 0.68}
+68.68%{scale:0.559 0.559}
+69.23%{scale:0.374 0.374}
+69.78%{scale:0.102 0.102}
+}
+@keyframes cactus-flower-translate-26 {
+0%,29.67%{translate:41.5px 517.3px}
+30.22%{translate:41.5px 520.5px}
+30.77%{translate:41.5px 524.7px}
+31.32%{translate:41.5px 530.7px}
+31.87%{translate:41.5px 539.7px}
+32.42%{translate:41.5px 551.5px}
+32.97%{translate:41.5px 558.5px}
+33.52%{translate:41.5px 561.1px}
+34.07%,61.54%{translate:41.5px 561.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:41.5px 551.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:41.5px 555.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:41.5px 507.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:41.5px 529.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:41.5px 517.7px}
+}
+@keyframes cactus-thorn-scale-16 {
+30.77%,0%,29.67%,68.13%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.16%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+39.56%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.86%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+60.44%,47.25%{scale:1 1}
+60.99%{scale:0.998 0.998}
+61.54%{scale:0.993 0.993}
+62.09%{scale:0.983 0.983}
+62.64%{scale:0.967 0.967}
+63.19%{scale:0.946 0.946}
+63.74%{scale:0.918 0.918}
+64.29%{scale:0.88 0.88}
+64.84%{scale:0.831 0.831}
+65.38%{scale:0.767 0.767}
+65.93%{scale:0.68 0.68}
+66.48%{scale:0.559 0.559}
+67.03%{scale:0.374 0.374}
+67.58%{scale:0.102 0.102}
+}
+@keyframes cactus-flower-translate-27 {
+0%,29.67%{translate:65.7px 632.3px}
+30.22%{translate:65.7px 634.2px}
+30.77%{translate:65.7px 636.9px}
+31.32%{translate:65.7px 640.6px}
+31.87%{translate:65.7px 646.2px}
+32.42%{translate:65.7px 653.5px}
+32.97%{translate:65.7px 657.8px}
+33.52%{translate:65.7px 659.4px}
+34.07%,61.54%{translate:65.7px 659.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:65.7px 651.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:65.7px 654.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:65.7px 626.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:65.7px 648.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:65.7px 640.3px}
+}
+@keyframes cactus-flower-rotate-9 {
+0%,29.67%{rotate:-1.77deg}
+30.22%{rotate:-2.36deg}
+30.77%{rotate:-3.14deg}
+31.32%{rotate:-4.25deg}
+31.87%{rotate:-5.93deg}
+32.42%{rotate:-8.1deg}
+32.97%{rotate:-9.4deg}
+33.52%{rotate:-9.89deg}
+61.54%,34.07%{rotate:-10deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,100%{rotate:0deg}
+}
+@keyframes cactus-thorn-scale-17 {
+31.87%,0%,29.67%,70.33%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+36.26%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.96%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+63.74%,48.35%{scale:1 1}
+64.29%{scale:0.998 0.998}
+64.84%{scale:0.99 0.99}
+65.38%{scale:0.976 0.976}
+65.93%{scale:0.954 0.954}
+66.48%{scale:0.923 0.923}
+67.03%{scale:0.88 0.88}
+67.58%{scale:0.821 0.821}
+68.13%{scale:0.741 0.741}
+68.68%{scale:0.625 0.625}
+69.23%{scale:0.446 0.446}
+69.78%{scale:0.145 0.145}
+}
+@keyframes cactus-flower-translate-28 {
+0%,29.67%{translate:67.6px 811.7px;animation-timing-function:linear}
+31.32%{translate:68.5px 813.4px;animation-timing-function:linear}
+32.42%{translate:69.8px 816.1px;animation-timing-function:linear}
+32.97%{translate:70.3px 817px;animation-timing-function:linear}
+34.07%,61.54%{translate:70.5px 817.5px}
+40.66%{translate:70.5px 813.5px}
+57.14%,46.15%{translate:70.5px 814.5px}
+68.13%{translate:67px 810.5px}
+75.82%{translate:67px 814.5px}
+81.32%,100%{translate:67px 812.5px}
+}
+@keyframes cactus-flower-rotate-10 {
+0%,29.67%{rotate:-0.35deg}
+31.32%{rotate:-0.85deg}
+32.42%{rotate:-1.62deg}
+32.97%{rotate:-1.88deg}
+61.54%,34.07%{rotate:-2deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,100%{rotate:0deg}
+}
+@keyframes cactus-flower-translate-29 {
+0%,29.67%{translate:232.6px 798.9px}
+30.77%{translate:232.4px 800.4px}
+31.32%{translate:232.3px 801.6px}
+31.87%{translate:232.1px 803.4px}
+32.42%{translate:231.9px 805.8px}
+32.97%{translate:231.8px 807.3px}
+34.07%,61.54%{translate:231.7px 807.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:231.7px 803.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:231.7px 804.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:232.7px 796.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:232.7px 800.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:232.7px 798.9px}
+}
+@keyframes cactus-flower-rotate-11 {
+0%,29.67%{rotate:1.06deg}
+30.77%{rotate:1.88deg}
+31.32%{rotate:2.55deg}
+31.87%{rotate:3.56deg}
+32.42%{rotate:4.86deg}
+32.97%{rotate:5.64deg}
+33.52%{rotate:5.93deg}
+61.54%,34.07%{rotate:6deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,100%{rotate:0deg}
+}
+@keyframes cactus-flower-translate-30 {
+0%,29.67%{translate:230.9px 647.7px}
+30.22%{translate:231.1px 650.3px}
+30.77%{translate:231.3px 653.7px}
+31.32%{translate:231.6px 658.7px}
+31.87%{translate:232px 666.1px}
+32.42%{translate:232.5px 675.8px}
+32.97%{translate:232.8px 681.6px}
+33.52%{translate:233px 683.8px}
+34.07%,61.54%{translate:233px 684.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:233px 670.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:233px 673.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:230.5px 639.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:230.5px 660.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:230.5px 653.8px}
+}
+@keyframes cactus-thorn-scale-18 {
+31.87%,0%,29.67%,68.13%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+37.36%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+41.76%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+45.05%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+61.54%,49.45%{scale:1 1}
+62.09%{scale:0.998 0.998}
+62.64%{scale:0.99 0.99}
+63.19%{scale:0.976 0.976}
+63.74%{scale:0.954 0.954}
+64.29%{scale:0.923 0.923}
+64.84%{scale:0.88 0.88}
+65.38%{scale:0.821 0.821}
+65.93%{scale:0.741 0.741}
+66.48%{scale:0.625 0.625}
+67.03%{scale:0.446 0.446}
+67.58%{scale:0.145 0.145}
+}
+@keyframes cactus-flower-translate-31 {
+0%,29.67%{translate:213.1px 484.5px}
+30.22%{translate:213.1px 488.9px}
+30.77%{translate:213.1px 494.8px}
+31.32%{translate:213.1px 503.1px}
+31.87%{translate:213.1px 515.7px}
+32.42%{translate:213.1px 531.9px}
+32.97%{translate:213.1px 541.7px}
+33.52%{translate:213.1px 545.4px}
+34.07%,61.54%{translate:213.1px 546.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:213.1px 532.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:213.1px 536.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:213.1px 471.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:213.1px 497.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:213.1px 485.2px}
+}
+@keyframes cactus-thorn-scale-19 {
+0%,29.67%,69.23%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.16%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+39.56%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.86%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+61.54%,47.25%{scale:1 1}
+62.09%{scale:0.998 0.998}
+62.64%{scale:0.993 0.993}
+63.19%{scale:0.983 0.983}
+63.74%{scale:0.967 0.967}
+64.29%{scale:0.946 0.946}
+64.84%{scale:0.918 0.918}
+65.38%{scale:0.88 0.88}
+65.93%{scale:0.831 0.831}
+66.48%{scale:0.767 0.767}
+67.03%{scale:0.68 0.68}
+67.58%{scale:0.559 0.559}
+68.13%{scale:0.374 0.374}
+68.68%{scale:0.102 0.102}
+}
+@keyframes cactus-flower-translate-32 {
+0%,29.67%{translate:219.2px 320.4px}
+30.22%{translate:218.7px 327.7px}
+30.77%{translate:218.1px 337.4px}
+31.32%{translate:217.2px 351.1px}
+31.87%{translate:215.8px 371.9px}
+32.42%{translate:214.1px 398.9px}
+32.97%{translate:213px 415px}
+33.52%{translate:212.7px 421px}
+34.07%,61.54%{translate:212.6px 422.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:212.6px 398.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:212.6px 402.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:220.6px 298.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:220.6px 334.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:220.6px 316.4px}
+}
+@keyframes cactus-flower-rotate-12 {
+0%,29.67%{rotate:1.77deg}
+30.22%{rotate:2.36deg}
+30.77%{rotate:3.14deg}
+31.32%{rotate:4.25deg}
+31.87%{rotate:5.93deg}
+32.42%{rotate:8.1deg}
+32.97%{rotate:9.4deg}
+33.52%{rotate:9.89deg}
+61.54%,34.07%{rotate:10deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%,100%{rotate:0deg}
+}
+@keyframes cactus-thorn-scale-20 {
+0%,29.67%,69.23%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+34.07%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+38.46%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+41.76%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+62.64%,46.15%{scale:1 1}
+63.19%{scale:0.998 0.998}
+63.74%{scale:0.99 0.99}
+64.29%{scale:0.976 0.976}
+64.84%{scale:0.954 0.954}
+65.38%{scale:0.923 0.923}
+65.93%{scale:0.88 0.88}
+66.48%{scale:0.821 0.821}
+67.03%{scale:0.741 0.741}
+67.58%{scale:0.625 0.625}
+68.13%{scale:0.446 0.446}
+68.68%{scale:0.145 0.145}
+}
+@keyframes cactus-flower-translate-33 {
+0%,29.67%{translate:23.6px 160.2px}
+30.22%{translate:24.2px 166px}
+30.77%{translate:25px 173.7px}
+31.32%{translate:26.1px 184.7px}
+31.87%{translate:27.7px 201.3px}
+32.42%{translate:29.9px 222.8px}
+32.97%{translate:31.2px 235.7px}
+33.52%{translate:31.7px 240.5px}
+34.07%,61.54%{translate:31.8px 241.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:31.8px 195.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:31.8px 201.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:21.8px 142.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:21.8px 175.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:21.8px 152.7px}
+}
+@keyframes cactus-thorn-scale-21 {
+31.87%,0%,29.67%,68.13%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+36.26%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.96%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+61.54%,48.35%{scale:1 1}
+62.09%{scale:0.998 0.998}
+62.64%{scale:0.99 0.99}
+63.19%{scale:0.976 0.976}
+63.74%{scale:0.954 0.954}
+64.29%{scale:0.923 0.923}
+64.84%{scale:0.88 0.88}
+65.38%{scale:0.821 0.821}
+65.93%{scale:0.741 0.741}
+66.48%{scale:0.625 0.625}
+67.03%{scale:0.446 0.446}
+67.58%{scale:0.145 0.145}
+}
+@keyframes cactus-flower-translate-34 {
+0%,29.67%{translate:163.5px 170.1px}
+30.22%{translate:163.5px 178.1px}
+30.77%{translate:163.5px 188.7px}
+31.32%{translate:163.5px 203.8px}
+31.87%{translate:163.5px 226.6px}
+32.42%{translate:163.5px 256.1px}
+32.97%{translate:163.5px 273.9px}
+33.52%{translate:163.5px 280.5px}
+34.07%,61.54%{translate:163.5px 282px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:163.5px 232px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:163.5px 238px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:163.5px 146px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:163.5px 199px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:163.5px 168px}
+}
+@keyframes cactus-thorn-scale-22 {
+0%,29.67%,67.03%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+34.07%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+38.46%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+41.76%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+61.54%,46.15%{scale:1 1}
+62.09%{scale:0.996 0.996}
+62.64%{scale:0.985 0.985}
+63.19%{scale:0.964 0.964}
+63.74%{scale:0.93 0.93}
+64.29%{scale:0.88 0.88}
+64.84%{scale:0.807 0.807}
+65.38%{scale:0.7 0.7}
+65.93%{scale:0.529 0.529}
+66.48%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-35 {
+0%,29.67%{translate:225.8px 48.5px}
+30.22%{translate:225.8px 59.1px}
+30.77%{translate:225.8px 73.4px}
+31.32%{translate:225.8px 93.5px}
+31.87%{translate:225.8px 124.1px}
+32.42%{translate:225.8px 163.6px}
+32.97%{translate:225.8px 187.3px}
+33.52%{translate:225.8px 196.1px}
+34.07%,61.54%{translate:225.8px 198.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:225.8px 152.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:225.8px 158.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:225.8px 16.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:225.8px 77.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:225.8px 50.2px}
+}
+@keyframes cactus-thorn-scale-23 {
+30.77%,0%,29.67%,65.93%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.16%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+39.56%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+42.86%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+60.44%,47.25%{scale:1 1}
+60.99%{scale:0.996 0.996}
+61.54%{scale:0.985 0.985}
+62.09%{scale:0.964 0.964}
+62.64%{scale:0.93 0.93}
+63.19%{scale:0.88 0.88}
+63.74%{scale:0.807 0.807}
+64.29%{scale:0.7 0.7}
+64.84%{scale:0.529 0.529}
+65.38%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-36 {
+0%,29.67%{translate:54px 39.6px}
+30.22%{translate:54px 50.2px}
+30.77%{translate:54px 64.5px}
+31.32%{translate:54px 84.7px}
+31.87%{translate:54px 115.2px}
+32.42%{translate:54px 154.7px}
+32.97%{translate:54px 178.4px}
+33.52%{translate:54px 187.2px}
+34.07%,61.54%{translate:54px 189.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:54px 143.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:54px 149.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:54px 7.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:54px 68.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:54px 41.3px}
+}
+@keyframes cactus-thorn-scale-24 {
+0%,29.67%,65.93%,100%{scale:0 0;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+34.07%{scale:1.11 1.11;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+38.46%{scale:0.96 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+41.76%{scale:1.01 1.01;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+60.44%,46.15%{scale:1 1}
+60.99%{scale:0.996 0.996}
+61.54%{scale:0.985 0.985}
+62.09%{scale:0.964 0.964}
+62.64%{scale:0.93 0.93}
+63.19%{scale:0.88 0.88}
+63.74%{scale:0.807 0.807}
+64.29%{scale:0.7 0.7}
+64.84%{scale:0.529 0.529}
+65.38%{scale:0.213 0.213}
+}
+@keyframes cactus-flower-translate-37 {
+0%,29.67%{translate:139.9px 7.5px}
+30.22%{translate:139.9px 18.1px}
+30.77%{translate:139.9px 32.4px}
+31.32%{translate:139.9px 52.6px}
+31.87%{translate:139.9px 83.1px}
+32.42%{translate:139.9px 122.6px}
+32.97%{translate:139.9px 146.3px}
+33.52%{translate:139.9px 155.2px}
+34.07%,61.54%{translate:139.9px 157.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.66%{translate:139.9px 111.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+57.14%,46.15%{translate:139.9px 117.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{translate:139.9px -24.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.82%{translate:139.9px 37.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.32%,100%{translate:139.9px 9.3px}
+}
+@keyframes cactus-flower-rotate-13 {
+0%,29.67%{rotate:9.05deg}
+30.22%{rotate:8.41deg}
+30.77%{rotate:7.54deg}
+31.32%{rotate:6.33deg}
+31.87%{rotate:4.48deg}
+32.42%{rotate:2.09deg}
+32.97%{rotate:0.66deg}
+33.52%{rotate:0.13deg}
+61.54%,34.07%,75.82%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{rotate:11deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-flower-translate-38 {
+9.89%,0%,81.32%,100%{translate:232.7px 798.9px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:232.7px 800.9px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:232.7px 796.9px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:231.7px 807.9px}
+40.66%{translate:231.7px 803.9px}
+57.14%,46.15%{translate:231.7px 804.9px}
+68.13%{translate:232.7px 796.9px}
+75.82%{translate:232.7px 800.9px}
+}
+@keyframes cactus-flower-rotate-14 {
+24.18%,0%,68.13%,100%{rotate:0deg}
+61.54%,34.07%{rotate:6deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-flower-translate-39 {
+9.89%,0%,81.32%,100%{translate:67px 812.5px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:67px 814.5px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:67px 810.5px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:70.5px 817.5px}
+40.66%{translate:70.5px 813.5px}
+57.14%,46.15%{translate:70.5px 814.5px}
+68.13%{translate:67px 810.5px}
+75.82%{translate:67px 814.5px}
+}
+@keyframes cactus-flower-rotate-15 {
+24.18%,0%,68.13%,100%{rotate:0deg}
+61.54%,34.07%{rotate:-2deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-flower-translate-40 {
+9.89%,0%,81.32%,100%{translate:153px 735.5px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:153px 740.5px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:153px 731.5px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:153px 751.5px}
+40.66%{translate:153px 747.5px}
+57.14%,46.15%{translate:153px 750.5px}
+68.13%{translate:153px 731.5px}
+75.82%{translate:153px 740.5px}
+}
+@keyframes cactus-flower-translate-41 {
+9.89%,0%,81.32%,100%{translate:230.5px 653.8px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:230.5px 660.8px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:230.5px 639.8px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:233px 684.3px}
+40.66%{translate:233px 670.3px}
+57.14%,46.15%{translate:233px 673.3px}
+68.13%{translate:230.5px 639.8px}
+75.82%{translate:230.5px 660.8px}
+}
+@keyframes cactus-flower-translate-42 {
+9.89%,0%,81.32%,100%{translate:65.7px 640.3px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:65.7px 648.3px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:65.7px 626.3px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:65.7px 659.8px}
+40.66%{translate:65.7px 651.8px}
+57.14%,46.15%{translate:65.7px 654.8px}
+68.13%{translate:65.7px 626.3px}
+75.82%{translate:65.7px 648.3px}
+}
+@keyframes cactus-flower-rotate-16 {
+24.18%,0%,68.13%,100%{rotate:0deg}
+61.54%,34.07%{rotate:-10deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-flower-translate-43 {
+9.89%,0%,81.32%,100%{translate:213.1px 485.2px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:213.1px 497.2px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:213.1px 471.2px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:213.1px 546.2px}
+40.66%{translate:213.1px 532.2px}
+57.14%,46.15%{translate:213.1px 536.2px}
+68.13%{translate:213.1px 471.2px}
+75.82%{translate:213.1px 497.2px}
+}
+@keyframes cactus-flower-translate-44 {
+9.89%,0%,81.32%,100%{translate:41.5px 517.7px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:41.5px 529.7px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:41.5px 507.7px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:41.5px 561.7px}
+40.66%{translate:41.5px 551.7px}
+57.14%,46.15%{translate:41.5px 555.7px}
+68.13%{translate:41.5px 507.7px}
+75.82%{translate:41.5px 529.7px}
+}
+@keyframes cactus-flower-translate-45 {
+9.89%,0%,81.32%,100%{translate:107.4px 419.6px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:107.4px 434.6px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:107.4px 409.6px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:107.4px 491.6px}
+40.66%{translate:107.4px 471.6px}
+57.14%,46.15%{translate:107.4px 475.6px}
+68.13%{translate:107.4px 409.6px}
+75.82%{translate:107.4px 434.6px}
+}
+@keyframes cactus-flower-translate-46 {
+9.89%,0%,81.32%,100%{translate:220.6px 316.4px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:220.6px 334.4px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:220.6px 298.4px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:212.6px 422.4px}
+40.66%{translate:212.6px 398.4px}
+57.14%,46.15%{translate:212.6px 402.4px}
+68.13%{translate:220.6px 298.4px}
+75.82%{translate:220.6px 334.4px}
+}
+@keyframes cactus-flower-rotate-17 {
+24.18%,0%,68.13%,100%{rotate:0deg}
+61.54%,34.07%{rotate:10deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes cactus-flower-translate-47 {
+9.89%,0%,81.32%,100%{translate:35.4px 306.9px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:35.4px 324.9px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:35.4px 288.9px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:44.4px 398.9px}
+40.66%{translate:44.4px 374.9px}
+57.14%,46.15%{translate:44.4px 378.9px}
+68.13%{translate:35.4px 288.9px}
+75.82%{translate:35.4px 324.9px}
+}
+@keyframes cactus-flower-translate-48 {
+9.89%,0%,81.32%,100%{translate:21.8px 152.7px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:21.8px 175.7px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:21.8px 142.7px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:31.8px 241.7px}
+40.66%{translate:31.8px 195.7px}
+57.14%,46.15%{translate:31.8px 201.7px}
+68.13%{translate:21.8px 142.7px}
+75.82%{translate:21.8px 175.7px}
+}
+@keyframes cactus-flower-translate-49 {
+9.89%,0%,81.32%,100%{translate:163.5px 168px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:163.5px 199px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:163.5px 146px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:163.5px 282px}
+40.66%{translate:163.5px 232px}
+57.14%,46.15%{translate:163.5px 238px}
+68.13%{translate:163.5px 146px}
+75.82%{translate:163.5px 199px}
+}
+@keyframes cactus-flower-translate-50 {
+9.89%,0%,81.32%,100%{translate:225.8px 50.2px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:225.8px 77.2px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:225.8px 16.2px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:225.8px 198.2px}
+40.66%{translate:225.8px 152.2px}
+57.14%,46.15%{translate:225.8px 158.2px}
+68.13%{translate:225.8px 16.2px}
+75.82%{translate:225.8px 77.2px}
+}
+@keyframes cactus-flower-translate-51 {
+9.89%,0%,81.32%,100%{translate:54px 41.3px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:54px 68.3px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:54px 7.3px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:54px 189.3px}
+40.66%{translate:54px 143.3px}
+57.14%,46.15%{translate:54px 149.3px}
+68.13%{translate:54px 7.3px}
+75.82%{translate:54px 68.3px}
+}
+@keyframes cactus-flower-translate-52 {
+9.89%,0%,81.32%,100%{translate:139.9px 9.3px;animation-timing-function:cubic-bezier(.33,0,.06,1)}
+14.29%{translate:139.9px 37.3px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+24.18%{translate:139.9px -24.8px;animation-timing-function:cubic-bezier(1,0,.67,1)}
+34.07%,61.54%{translate:139.9px 157.3px}
+40.66%{translate:139.9px 111.3px}
+57.14%,46.15%{translate:139.9px 117.3px}
+68.13%{translate:139.9px -24.8px}
+75.82%{translate:139.9px 37.3px}
+}
+@keyframes cactus-flower-rotate-18 {
+14.29%,0%,34.07%,75.82%,100%{rotate:0deg}
+24.18%{rotate:11deg}
+61.54%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+68.13%{rotate:11deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+</style>
+<g class="cactus-cactus-right-4"><g transform="translate(-189.9 -253.2)"><path class="cactus-cactus-right" d="M20 374l112-102c0 0 60 21 69-10s-4-133-1-167 3-95 79-95 86 62 87 113 14 167-47 242c-35 43-100 67-151 73s-103 78-103 78"/><path class="cactus-cactus-right-2" d="M0 435c29-2 128-106 147-107s70 5 100-33c31-39 21-145 20-174s0-78-3-81c-8-8-19 30-18 53s10 167-15 190-42 27-83 27-127 107-144 107"/><path class="cactus-cactus-right-3" d="M67 463c36-34 61-78 83-77s91-1 128-45 52-128 49-199c-2-65-5-104-18-102-9 2-2 45 0 80s0 111-14 151-42 85-99 94-69 1-69 1-47 66-83 92"/></g></g><g class="cactus-cactus-left-4"><g transform="translate(-195.9 -261.6)"><path class="cactus-cactus-left" d="M389 473l-121 50c0 0-85-1-158-63-79-67-71-190-79-263s-31-179 83-188 91 156 85 194-9 141 27 158 118-20 118-20"/><path class="cactus-cactus-left-2" d="M269 419c-16 0-52-1-74-24s-35-58-36-118-3-152-4-167-4-51-17-53-3 25-3 41 2 172 2 190c1 37 16 100 42 121s58 31 86 28"/><path class="cactus-cactus-left-3" d="M369 424c-36 26-93 40-110 41s-66-10-90-30c-24-20-52-55-59-100-6-41-12-153-14-197-1-30 6-58 7-75 1-12-24 17-25 61 0 36 6 173 12 207 7 38 26 87 64 120 30 25 72 34 105 34s96-21 133-55"/></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><path class="cactus-cactus" d="M140 5c-71-5-140 66-135 178s15 126 16 247 9 281 11 331-1 124 47 154 122 15 146-17 22-84 21-149-2-175-4-213 18-318 20-357c1-37 3-167-122-174Z"/><path class="cactus-cactus-2" d="M102 38c-11 0-45 48-48 96s-4 158-1 220 10 237 12 293l7 183c0 19 8 81 25 75 6-2-1-94-5-182-4-84-12-284-14-354s-6-189 0-228 12-62 18-74 18-29 6-29Z"/><path class="cactus-cactus-3" d="M197 902c13-5 21-30 21-69s-1-196-1-271 6-226 6-285 0-143-6-174c-6-28-24-62-39-62s16 35 18 78c4 67 2 154 1 291s3 244 2 311 1 97 0 140c-1 26-10 44-2 41Z"/><path class="cactus-cactus-4" d="M139 41c-11 0-19 70-17 112s6 237 7 271 6 286 6 340 2 106 3 121-1 27 11 27 10-15 10-28-1-78-1-120-4-275-4-344-1-211-1-269 0-109-14-110Z"/></g><g class="cactus-thorn-shown-2"><g class="cactus-cactus-right-5"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower"><g transform="translate(-7.5 -10.9)"><g class="cactus-thorn-2"><g transform="translate(-49.1 -35.2)"><path class="cactus-thorn" d="M49 20l232 72c7 3 4 10-4 9l-228-50 0-31Z"/></g></g></g></g></g></g></g><g class="cactus-thorn-shown-2"><g class="cactus-cactus-right-5"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower-2"><g transform="translate(-3.3 -33)"><g class="cactus-thorn-4"><g transform="translate(-13.7 -29.7)"><path class="cactus-thorn-3" d="M15 17l234-17c6 0 8 10 2 11l-236 34 0-28Z"/></g></g></g></g></g></g></g><g class="cactus-thorn-shown-2"><g class="cactus-cactus-right-5"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower-3"><g transform="translate(-10.8 -39.9)"><g class="cactus-thorn-5"><g transform="translate(-38.3 -121.5)"><path class="cactus-thorn" d="M25 117l213-114c6-3 10 3 5 6l-192 114-26-6Z"/></g></g></g></g></g></g></g><g class="cactus-thorn-shown-2"><g class="cactus-cactus-right-5"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower-4"><g transform="translate(-25.1 -35.7)"><g class="cactus-thorn-6"><g transform="translate(-14.4 -211)"><path class="cactus-thorn" d="M0 214l38-208c1-6 7-5 6 0l-15 197-29 11Z"/></g></g></g></g></g></g></g><g class="cactus-thorn-shown-2"><g class="cactus-cactus-right-5"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower-5"><g transform="translate(-38.2 -29.8)"><g class="cactus-thorn-7"><g transform="translate(-93.1 -65.6)"><path class="cactus-thorn" d="M91 71l-88-65c-3-2 0-6 2-4l93 47-7 22Z"/></g></g></g></g></g></g></g><g class="cactus-cactus-right-4"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower-7"><g transform="translate(-7.5 -10.9)"><path class="cactus-flower-6" d="M3 15c-3 12 25 39 31 34 3-2-9-29-9-29s22-8 21-12-39-8-43 7Z"/></g></g></g></g><g class="cactus-cactus-right-4"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower-9"><g transform="translate(-3.3 -33)"><path class="cactus-flower-8" d="M0 34c0 11 42 18 44 13s-17-21-17-21 15-19 10-22-36 12-37 30Z"/></g></g></g></g><g class="cactus-cactus-right-4"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower-10"><g transform="translate(-10.8 -39.9)"><path class="cactus-flower-6" d="M26 26c0 0 3-19 0-23s-26 26-18 39 43-7 41-11-23-5-23-5Z"/></g></g></g></g><g class="cactus-cactus-right-4"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower-11"><g transform="translate(-25.1 -35.7)"><path class="cactus-flower-6" d="M25 19c0 0-14-19-21-15-4 3 6 35 22 35s26-35 19-37c-5-1-20 17-20 17Z"/></g></g></g></g><g class="cactus-cactus-right-4"><g transform="translate(-189.9 -253.2)"><g class="cactus-flower-12"><g transform="translate(-38.2 -29.8)"><path class="cactus-flower-6" d="M22 25c0 0-22 7-22 13s35 13 43-1-21-37-25-34 4 22 4 22Z"/></g></g></g></g><g class="cactus-thorn-shown-4"><g class="cactus-cactus-left-5"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-13"><g transform="translate(-36.2 -13.8)"><g class="cactus-thorn-8"><g transform="translate(-222.3 -22.1)"><path class="cactus-thorn" d="M236 26l-227 49c-6 1-9-9-3-11l226-64 4 26Z"/></g></g></g></g></g></g></g><g class="cactus-thorn-shown-4"><g class="cactus-cactus-left-5"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-14"><g transform="translate(-31.1 -20.9)"><g class="cactus-thorn-9"><g transform="translate(-209 -31.7)"><path class="cactus-thorn-3" d="M218 39l-212-33c-5-1-6-6 0-5l198 12 14 26Z"/></g></g></g></g></g></g></g><g class="cactus-thorn-shown-4"><g class="cactus-cactus-left-5"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-15"><g transform="translate(-35.5 -21.8)"><g class="cactus-thorn-10"><g transform="translate(-215.7 -13)"><path class="cactus-thorn-3" d="M227 0l-221 1c-6 0-3 5 3 6l217 19 1-26Z"/></g></g></g></g></g></g></g><g class="cactus-thorn-shown-4"><g class="cactus-cactus-left-5"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-16"><g transform="translate(-35.6 -35.7)"><g class="cactus-thorn-11"><g transform="translate(-212.5 -127.7)"><path class="cactus-thorn" d="M213 139l-207-127c-6-4 0-12 7-9l209 111-9 25Z"/></g></g></g></g></g></g></g><g class="cactus-thorn-shown-4"><g class="cactus-cactus-left-5"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-17"><g transform="translate(-23.2 -36.4)"><g class="cactus-thorn-12"><g transform="translate(-20.9 -196.5)"><path class="cactus-thorn" d="M6 186l28-181c1-5 8-4 7 1l-10 179-25 1Z"/></g></g></g></g></g></g></g><g class="cactus-thorn-shown-4"><g class="cactus-cactus-left-5"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-18"><g transform="translate(-26.3 -26.9)"><g class="cactus-thorn-13"><g transform="translate(-15.8 -69.5)"><path class="cactus-thorn" d="M0 65l90-63c2-2 5 2 3 4l-74 73-19-14Z"/></g></g></g></g></g></g></g><g class="cactus-cactus-left-4"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-19"><g transform="translate(-36.2 -13.8)"><path class="cactus-flower-6" d="M41 15c5 12-19 36-23 32-3-3 2-25 2-25s-20-8-19-12 34-10 40 5Z"/></g></g></g></g><g class="cactus-cactus-left-4"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-20"><g transform="translate(-31.1 -20.9)"><path class="cactus-flower-8" d="M3 6c-3 3 13 19 13 19s-15 20-11 24 31-8 30-26c-1-17-29-23-32-17Z"/></g></g></g></g><g class="cactus-cactus-left-4"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-21"><g transform="translate(-35.5 -21.8)"><path class="cactus-flower-8" d="M42 24c1 10-30 27-34 22s11-22 11-22-19-12-14-18 36 4 37 18Z"/></g></g></g></g><g class="cactus-cactus-left-4"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-22"><g transform="translate(-35.6 -35.7)"><path class="cactus-flower-6" d="M40 35c-6 12-37 6-38 0s18-12 18-12-6-18-2-21 31 15 22 33Z"/></g></g></g></g><g class="cactus-cactus-left-4"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-23"><g transform="translate(-23.2 -36.4)"><path class="cactus-flower-6" d="M26 19c0 0-15-18-19-17-7 1-1 36 18 36s25-34 21-36-20 17-20 17Z"/></g></g></g></g><g class="cactus-cactus-left-4"><g transform="translate(-195.9 -261.6)"><g class="cactus-flower-24"><g transform="translate(-26.3 -26.9)"><path class="cactus-flower-6" d="M9 41c10 13 43-9 42-13s-24-3-24-3 3-20-4-22-23 28-14 38Z"/></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-25"><g transform="translate(-3.7 -33.5)"><g class="cactus-thorn-14"><g transform="translate(-6.9 -14.5)"><path class="cactus-thorn-3" d="M0 0l128 13c4 0 3 5 0 6l-122 8-6-27Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-26"><g transform="translate(-40.9 -28.2)"><g class="cactus-thorn-15"><g transform="translate(-112.9 -12.5)"><path class="cactus-thorn-3" d="M132 0l-128 13c-4 0-3 5 0 6l122 8 6-27Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-27"><g transform="translate(-43.9 -30.3)"><g class="cactus-thorn-16"><g transform="translate(-88.7 -13)"><path class="cactus-thorn-3" d="M97 7l-94-7c-2 0-3 4 0 5l87 21 7-19Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-28"><g transform="translate(-42.3 -32)"><g class="cactus-thorn-17"><g transform="translate(-112.9 -12.5)"><path class="cactus-thorn-3" d="M132 0l-128 13c-4 0-3 5 0 6l122 8 6-27Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-29"><g transform="translate(-45.4 -25.8)"><g class="cactus-thorn-18"><g transform="translate(-116.3 -16.9)"><path class="cactus-thorn-3" d="M126 9l-122-9c-3 0-4 5-1 6l114 27 9-24Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-30"><g transform="translate(-35 -31.7)"><g class="cactus-thorn-19"><g transform="translate(-194.6 -14.3)"><path class="cactus-thorn-3" d="M199 0l-193 35c-6 1-5 7 0 7l197-12-4-30Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-31"><g transform="translate(-8.4 -37)"><g class="cactus-thorn-20"><g transform="translate(-17.8 -16.4)"><path class="cactus-thorn" d="M0 0l220 38c5 0 5 6 0 6l-208-13-12-31Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-32"><g transform="translate(-3.2 -25.1)"><g class="cactus-thorn-21"><g transform="translate(-22.1 -21.3)"><path class="cactus-thorn-3" d="M22 5l273 18c8 0 11 7 4 7l-275 1-2-26Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-33"><g transform="translate(-7.1 -29.3)"><g class="cactus-thorn-22"><g transform="translate(-6.9 -14.5)"><path class="cactus-thorn-3" d="M0 0l128 13c4 0 3 5 0 6l-122 8-6-27Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-34"><g transform="translate(-8.1 -37.2)"><g class="cactus-thorn-23"><g transform="translate(-5.4 -23)"><path class="cactus-thorn-3" d="M0 16l103-15c3-1 4 4 1 4l-94 31-10-20Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-35"><g transform="translate(-41.3 -29.9)"><g class="cactus-thorn-24"><g transform="translate(-60.5 -80.5)"><path class="cactus-thorn-3" d="M62 97l-60-92c-2-2 2-5 4-3l71 77-15 18Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-36"><g transform="translate(-10.3 -40)"><g class="cactus-thorn-25"><g transform="translate(-13.9 -84.4)"><path class="cactus-thorn-3" d="M0 71l111-69c3-2 6 3 4 5l-94 81-21-17Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-37"><g transform="translate(-10.3 -37.6)"><g class="cactus-thorn-26"><g transform="translate(-10.4 -100.4)"><path class="cactus-thorn" d="M0 91l149-89c4-2 8 5 4 7l-140 104-13-22Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-38"><g transform="translate(-32.9 -39)"><g class="cactus-thorn-27"><g transform="translate(-117.1 -122.1)"><path class="cactus-thorn" d="M122 138l-119-129c-3-4 3-9 6-6l131 115-18 20Z"/></g></g></g></g></g></g><g class="cactus-thorn-shown-6"><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-39"><g transform="translate(-26.6 -39.5)"><g class="cactus-thorn-28"><g transform="translate(-10.9 -162.5)"><path class="cactus-thorn" d="M0 167l20-162c1-5 6-5 6-1l-1 153-25 10Z"/></g></g></g></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-40"><g transform="translate(-8.4 -37)"><path class="cactus-flower-6" d="M39 7c1 6-13 26-13 26s25 18 21 23-39 1-43-18 32-38 35-31Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-41"><g transform="translate(-35 -31.7)"><path class="cactus-flower-8" d="M38 33c2 16-30 32-33 28-3-6 13-29 13-29s-18-22-16-26c4-6 35 11 36 27Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-42"><g transform="translate(-3.7 -33.5)"><path class="cactus-flower-8" d="M1 38c0 14 42 23 45 17s-22-23-22-23 18-22 15-27-39 13-38 33Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-43"><g transform="translate(-3.2 -25.1)"><path class="cactus-flower-8" d="M1 30c2 17 45 24 46 16 1-6-20-19-20-19s14-15 11-21-38 12-37 24Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-44"><g transform="translate(-45.4 -25.8)"><path class="cactus-flower-8" d="M11 4c-3 4 15 22 15 22s-26 13-23 20c2 5 44 4 47-12 6-26-36-34-39-30Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-45"><g transform="translate(-7.1 -29.3)"><path class="cactus-flower-8" d="M2 32c1 20 39 22 42 16 2-5-18-18-18-18s15-21 12-24c-4-6-38 11-36 26Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-46"><g transform="translate(-42.3 -32)"><path class="cactus-flower-8" d="M4 8c-1 4 16 23 16 23s-20 23-15 28 42-10 44-25-41-34-45-26Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-47"><g transform="translate(-40.9 -28.2)"><path class="cactus-flower-8" d="M7 6c-3 2 13 23 13 23s-20 16-18 22 44 0 45-19c0-18-34-32-40-26Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-48"><g transform="translate(-8.1 -37.2)"><path class="cactus-flower-8" d="M35 3c-6-3-35 20-32 36s45 7 45 2-21-14-21-14 13-22 8-24Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-49"><g transform="translate(-43.9 -30.3)"><path class="cactus-flower-8" d="M48 33c2 11-38 31-43 24s16-25 16-25-15-20-12-25c4-7 38 13 39 26Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-50"><g transform="translate(-41.3 -29.9)"><path class="cactus-flower-8" d="M8 8c-4 7 14 22 14 22s-22 15-17 21 43-6 43-19-35-32-40-24Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-51"><g transform="translate(-10.3 -40)"><path class="cactus-flower-8" d="M30 2c-5-2-30 32-21 42s45-8 45-13-23-7-23-7 2-21-1-22Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-52"><g transform="translate(-10.3 -37.6)"><path class="cactus-flower-6" d="M5 39c6 10 43 0 40-8-4-10-21-7-21-7s2-24-9-24c-7 0-15 33-10 39Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-53"><g transform="translate(-32.9 -39)"><path class="cactus-flower-6" d="M23 3c-7 2-2 21-2 21s-19-4-20 4 29 24 37 14-6-42-15-39Z"/></g></g></g><g transform="matrix(1 0 0 1 376.9 57.3)"><g class="cactus-flower-54"><g transform="translate(-26.6 -39.5)"><path class="cactus-flower-6" d="M26 18c0 0 16-18 22-15s-10 39-19 41-29-30-23-33 20 7 20 7Z"/></g></g></g>
+</svg>

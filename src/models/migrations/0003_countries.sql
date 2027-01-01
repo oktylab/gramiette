@@ -1,1 +1,0 @@
-ALTER TABLE "foods" ADD COLUMN "countries" jsonb DEFAULT '[]'::jsonb NOT NULL;

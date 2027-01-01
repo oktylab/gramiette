@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji sweat">
+<style>
+.sweat { --loop: 2.25s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.067; }
+.sweat-drop-back { fill: var(--emoji-blue-9); animation: sweat-drop-back-shape var(--time) linear }
+.sweat-drop-back-2 { fill: var(--emoji-blue-64); animation: sweat-drop-back-shape-2 var(--time) linear }
+.sweat-drop-back-3 { animation: sweat-drop-back-translate var(--time) linear, sweat-drop-back-rotate var(--time) linear }
+.sweat-drop-back-shown-2 { animation: sweat-drop-back-shown var(--time) steps(1, end) }
+.sweat-shade { stop-color: var(--emoji-yellow-50) }
+.sweat-shade-2 { stop-color: var(--emoji-yellow-51) }
+.sweat-shade-3 { stop-color: var(--emoji-yellow-11) }
+.sweat-shade-4 { stop-color: var(--emoji-yellow-16) }
+.sweat-shade-5 { stop-color: var(--emoji-orange-73) }
+.sweat-base { fill: url(#sweat-light) }
+.sweat-base-shadow { fill: var(--emoji-orange-74) }
+.sweat-base-matte { fill: #000000 }
+.sweat-mouth { fill: var(--emoji-brown-39); animation: sweat-mouth-shape var(--time) linear }
+.sweat-null-face { animation: sweat-null-face-translate var(--time) linear }
+.sweat-eyes { fill: var(--emoji-brown-39) }
+.sweat-shade-6 { stop-color: var(--emoji-blue-111) }
+.sweat-shade-7 { stop-color: var(--emoji-blue-112) }
+.sweat-shade-8 { stop-color: var(--emoji-blue-63) }
+.sweat-drop { fill: url(#sweat-light-2); animation: sweat-drop-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.sweat-drop-2 { fill: var(--emoji-blue-64); animation: sweat-drop-shape-2 var(--time) cubic-bezier(.33,0,.83,.83) }
+.sweat-drop-3 { animation: sweat-drop-translate var(--time) linear, sweat-drop-scale var(--time) linear }
+.sweat-emoji-downcast-with-sweat-shown-2 { animation: sweat-emoji-downcast-with-sweat-shown var(--time) steps(1, end) }
+.sweat-drop-back-4 { fill: var(--emoji-blue-9); animation: sweat-drop-back-shape-3 var(--time) linear }
+.sweat-drop-back-5 { fill: var(--emoji-blue-64); animation: sweat-drop-back-shape-4 var(--time) linear }
+.sweat-drop-back-6 { animation: sweat-drop-back-translate-2 var(--time) linear, sweat-drop-back-rotate-2 var(--time) linear }
+.sweat-drop-back-shown-4 { animation: sweat-drop-back-shown-3 var(--time) steps(1, end) }
+.sweat-base-2 { fill: url(#sweat-light-3) }
+.sweat-mouth-2 { fill: var(--emoji-brown-39); animation: sweat-mouth-shape-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.sweat-null-face-2 { animation: sweat-null-face-translate-2 var(--time) linear }
+.sweat-drop-4 { fill: url(#sweat-light-4) }
+.sweat-drop-5 { fill: var(--emoji-blue-64) }
+.sweat-drop-6 { animation: sweat-drop-translate-2 var(--time) linear, sweat-drop-scale-2 var(--time) linear }
+.sweat-drop-7 { fill: url(#sweat-light-5); animation: sweat-drop-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.sweat-drop-8 { fill: var(--emoji-blue-64); animation: sweat-drop-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.sweat-drop-9 { animation: sweat-drop-translate-3 var(--time) linear, sweat-drop-rotate var(--time) linear }
+.sweat-drop-shown-2 { animation: sweat-drop-shown var(--time) steps(1, end) }
+.sweat-emoji-downcast-with-sweat-shown-4 { animation: sweat-emoji-downcast-with-sweat-shown-3 var(--time) steps(1, end) }
+@keyframes sweat-drop-back-shape {
+0%{d:path("M57 39c-7 6-35 5-54-4-11-6-25-17-32-24-7-8-16-22-18-28-6-14-9-24-6-26 4-2 18 16 25 21 13 10 28 22 38 28 18 11 25 15 37 21 7 4 14 8 10 12Z")}
+0.74%,100%{d:path("M57 38c-6 6-35 5-54-4-11-6-25-16-32-23-7-8-16-22-18-28-6-14-9-24-7-25 3-2 18 16 24 21 14 11 29 23 38 29 19 11 26 15 38 21 7 4 14 6 11 9Z")}
+}
+@keyframes sweat-drop-back-shape-2 {
+0%{d:path("M-5 3c25 15 2 19-5 15-16-9-29-26-32-37-1-5 24 13 37 22Z")}
+0.74%,100%{d:path("M-6 5c24 14 1 19-6 14-16-9-26-25-31-37-1-4 23 15 37 23Z")}
+}
+@keyframes sweat-drop-back-translate {
+0%{translate:351.5px 906.7px}
+0.74%,100%{translate:366.3px 906px}
+}
+@keyframes sweat-drop-back-rotate {
+0%{rotate:-22.86deg}
+0.74%,100%{rotate:-25.4deg}
+}
+@keyframes sweat-drop-back-shown {
+0%{opacity:1}
+4.44%,100%{opacity:0}
+}
+@keyframes sweat-mouth-shape {
+0%{d:path("M0-53c86 0 142 56 158 85 5 12 5 21 0 25-5 3-9 5-16 0s-63-39-142-40-136 37-142 39-11 4-16 0c-5-4-5-13 0-24 16-29 72-85 158-85Z")}
+6.3%,100%{d:path("M0-60c86 0 142 63 158 92 5 12 5 21 0 25-5 3-9 5-16 0s-63-47-142-48-136 45-142 47-11 4-16 0c-5-4-5-13 0-24 16-29 72-92 158-92Z")}
+}
+@keyframes sweat-null-face-translate {
+0%{translate:462px 569.6px}
+0.74%{translate:462px 565.7px}
+1.48%{translate:462px 560.7px}
+3.7%{translate:462px 543.3px}
+4.44%{translate:462px 538.3px}
+5.19%{translate:462px 534.4px}
+5.93%{translate:462px 532.3px}
+6.3%{translate:462px 532px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+15.56%,100%{translate:462px 544px}
+}
+@keyframes sweat-drop-shape {
+24.81%,0%{d:path("M0 205c-66 0-117-66-117-122 0-49 28-115 53-177 12-29 22-61 37-88 5-9 15-14 24-14 10 0 19 3 24 14 15 27 25 56 40 90 43 96 55 136 55 176 1 55-51 121-116 121Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+71.11%,45.19%{d:path("M0 205c-66 0-117-66-117-122 0-49 28-116 53-179 12-31 22-63 37-91 5-9 15-14 24-14 10 0 19 3 24 14 15 28 25 58 40 92 43 99 55 139 55 179 1 55-51 121-116 121Z")}
+76.67%{d:path("M3 144c-66 0-112-53-112-109 0-39 22-77 38-106 14-20 28-35 39-42 10-7 20-10 36-11 16 0 26 4 36 12 14 11 25 25 38 45 26 46 35 75 34 105 0 55-44 106-109 106Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+80.37%{d:path("M5 110c-67 0-110-45-110-101 0-34 19-56 31-66 15-14 29-21 38-23 15-4 34-6 43-5 16 0 30 3 41 7 12 5 28 14 39 26 17 17 24 41 24 65-1 56-41 97-106 97Z")}
+85.93%,100%{d:path("M2 78c-48 0-79-29-79-73 0-26 14-43 22-50 11-11 22-16 28-18 11-3 24-4 31-4 12 0 22 3 30 6 9 3 20 11 29 20 12 13 17 31 17 50-1 42-30 69-78 69Z")}
+}
+@keyframes sweat-drop-shape-2 {
+24.81%,0%{d:path("M71 129c-15 24-49 19-49-21 0-25 5-152 26-134 34 30 44 121 23 155Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+71.11%,45.19%{d:path("M71 129c-15 24-49 19-49-21 0-25 5-155 26-137 34 30 44 124 23 158Z")}
+76.67%{d:path("M83 45c-6 34-55 47-64-6-3-25-1-80 20-85 28-2 53 51 44 91Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+80.37%{d:path("M90-1c-2 41-58 62-72 3-6-25-42-46-20-64 24-18 94 18 92 61Z")}
+85.93%,100%{d:path("M66 18c0 31-62 53-70 7-8-46-40-59-24-72 17-15 94 5 94 65Z")}
+}
+@keyframes sweat-drop-translate {
+0%{translate:245.3px 188.7px}
+0.74%{translate:245.3px 200.4px}
+1.48%{translate:245.3px 211.2px}
+2.22%{translate:245.3px 220.8px}
+2.96%{translate:245.3px 228.6px}
+3.7%{translate:245.3px 234.2px}
+4.44%{translate:245.3px 236.8px}
+14.81%{translate:245.3px 246.8px}
+27.41%{translate:245.3px 259.6px}
+39.26%{translate:245.3px 272.1px}
+50.37%{translate:245.3px 284.4px}
+60.74%{translate:245.3px 296.5px}
+68.89%{translate:245.3px 306.9px}
+71.11%{translate:245.3px 310px}
+71.85%{translate:244.6px 313.3px}
+72.59%{translate:242.8px 320.7px}
+73.33%{translate:240px 331.5px}
+74.07%{translate:236.4px 345.1px}
+74.81%{translate:232.2px 360.8px}
+75.56%{translate:227.6px 378.1px}
+77.78%{translate:212.2px 433.5px}
+78.52%{translate:207.1px 451.1px}
+79.26%{translate:202.3px 467px}
+80%{translate:198.3px 480.2px}
+80.74%{translate:195.4px 490.9px}
+81.48%{translate:192.5px 504.6px}
+82.22%{translate:189.4px 521.7px}
+82.96%{translate:186.3px 541.7px}
+83.7%{translate:183.1px 563.7px}
+84.44%{translate:179.9px 586.5px}
+85.19%{translate:176.6px 607.8px}
+85.93%,100%{translate:173.4px 622.5px}
+}
+@keyframes sweat-drop-scale {
+0%{scale:0.651 0.651}
+1.48%{scale:0.829 0.829}
+2.22%{scale:0.91 0.91}
+2.96%{scale:0.978 0.978}
+3.7%{scale:1.023 1.023}
+4.44%{scale:1.04 1.04;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+8.15%,100%{scale:1 1}
+}
+@keyframes sweat-emoji-downcast-with-sweat-shown {
+0%{opacity:1}
+85.93%,100%{opacity:0}
+}
+@keyframes sweat-drop-back-shape-3 {
+0%,97.04%{d:path("M55 41c-8 7-33 8-52-2-11-6-25-18-32-26-7-9-16-24-18-30-6-15-7-25-3-28 6-4 22 10 29 15 13 11 26 20 36 27 17 11 26 15 35 22 8 8 11 16 5 22Z")}
+100%{d:path("M57 39c-7 6-35 5-54-4-11-6-25-17-32-24-7-8-16-22-18-28-6-14-9-24-6-26 4-2 18 16 25 21 13 10 28 22 38 28 18 11 25 15 37 21 7 4 14 8 10 12Z")}
+}
+@keyframes sweat-drop-back-shape-4 {
+0%,97.04%{d:path("M1-4c25 16 2 21-5 16-13-7-35-30-35-39 2-5 26 13 40 23Z")}
+100%{d:path("M-5 3c25 15 2 19-5 15-16-9-29-26-32-37-1-5 24 13 37 22Z")}
+}
+@keyframes sweat-drop-back-translate-2 {
+0%,97.04%{translate:292.9px 899px}
+97.78%{translate:307.3px 902.1px}
+98.52%{translate:322px 904.5px}
+99.26%{translate:336.7px 906.1px}
+100%{translate:351.5px 906.7px}
+}
+@keyframes sweat-drop-back-rotate-2 {
+0%,97.04%{rotate:-12.7deg}
+100%{rotate:-22.86deg}
+}
+@keyframes sweat-drop-back-shown-3 {
+0%,85.93%{opacity:0}
+97.04%,100%{opacity:1}
+}
+@keyframes sweat-mouth-shape-2 {
+91.48%,0%,85.93%{d:path("M0-60c86 0 142 63 158 92 5 12 5 21 0 25-5 3-9 5-16 0s-63-47-142-48-136 45-142 47-11 4-16 0c-5-4-5-13 0-24 16-29 72-92 158-92Z")}
+98.89%{d:path("M0-52c86 0 142 55 158 84 5 12 5 21 0 25-5 3-9 5-16 0s-63-39-142-40-136 37-142 39-11 4-16 0c-5-4-5-13 0-24 16-29 72-84 158-84Z");animation-timing-function:linear}
+100%{d:path("M0-53c86 0 142 56 158 85 5 12 5 21 0 25-5 3-9 5-16 0s-63-39-142-40-136 37-142 39-11 4-16 0c-5-4-5-13 0-24 16-29 72-85 158-85Z")}
+}
+@keyframes sweat-null-face-translate-2 {
+91.48%,0%,85.93%{translate:462px 544px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+98.89%{translate:462px 572px}
+99.26%{translate:462px 571.7px}
+100%{translate:462px 569.6px}
+}
+@keyframes sweat-drop-translate-2 {
+0%,97.04%{translate:245.3px 148.8px}
+97.78%{translate:245.3px 154.5px}
+98.52%{translate:245.3px 164.9px}
+100%{translate:245.3px 188.7px}
+}
+@keyframes sweat-drop-scale-2 {
+0%,97.04%{scale:0.44 0.44}
+97.78%{scale:0.457 0.457}
+98.52%{scale:0.502 0.502}
+99.26%{scale:0.57 0.57}
+100%{scale:0.651 0.651}
+}
+@keyframes sweat-drop-shape-3 {
+0%,85.93%{d:path("M2 78c-48 0-79-29-79-73 0-26 14-43 22-50 11-11 22-16 28-18 11-3 24-4 31-4 12 0 22 3 30 6 9 3 20 11 29 20 12 13 17 31 17 50-1 42-30 69-78 69Z")}
+93.33%{d:path("M53 43c-9 9-31 14-50 2-11-7-25-21-32-30-7-10-16-26-18-32-6-16-4-25 1-30 8-8 26 3 33 8 14 10 24 17 34 24 16 12 27 17 32 24 10 13 9 26 0 34Z");animation-timing-function:linear}
+97.04%,100%{d:path("M55 41c-8 7-33 9-52-2-11-6-25-18-32-26-7-9-16-24-18-30-6-15-7-25-3-28 6-4 22 10 29 15 13 10 26 20 36 27 17 11 26 15 35 22 8 8 11 16 5 22Z")}
+}
+@keyframes sweat-drop-shape-4 {
+0%,85.93%{d:path("M66 18c0 31-62 53-70 7-8-46-40-59-24-72 17-15 94 5 94 65Z")}
+89.63%{d:path("M42 0c8 22-17 26-29 10-16-23-30-43-21-46 8-4 42 15 50 36Z")}
+93.33%{d:path("M9-14c24 19 2 24-6 19-8-4-43-35-39-41 6-7 31 12 45 22Z");animation-timing-function:linear}
+97.04%,100%{d:path("M1-4c25 16 2 21-5 16-12-7-36-30-35-39 2-5 27 13 40 23Z")}
+}
+@keyframes sweat-drop-translate-3 {
+0%,85.93%{translate:173.4px 622.5px}
+86.67%{translate:170.7px 648.7px}
+87.41%{translate:169.3px 675px}
+88.15%{translate:169.2px 701.3px}
+88.89%{translate:170.5px 727.6px}
+89.63%{translate:173.4px 753.7px}
+90.37%{translate:178px 779.6px}
+91.11%{translate:184.8px 805px}
+91.85%{translate:194px 829.7px}
+92.59%{translate:206.5px 852.8px}
+93.33%{translate:224.3px 872px}
+94.07%{translate:237.1px 879.5px}
+94.81%{translate:250.5px 885.6px}
+95.56%{translate:264.4px 890.8px}
+96.3%{translate:278.5px 895.3px}
+97.04%,100%{translate:292.9px 899px}
+}
+@keyframes sweat-drop-rotate {
+93.33%,0%,85.93%{rotate:0deg}
+97.04%,100%{rotate:-12.7deg}
+}
+@keyframes sweat-drop-shown {
+0%,85.93%{opacity:1}
+97.04%,100%{opacity:0}
+}
+@keyframes sweat-emoji-downcast-with-sweat-shown-3 {
+0%{opacity:0}
+85.93%,100%{opacity:1}
+}
+</style>
+<defs><radialGradient id="sweat-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="sweat-shade"/><stop offset="0.691" class="sweat-shade-2"/><stop offset="0.902" class="sweat-shade-3"/><stop offset="0.966" class="sweat-shade-4"/><stop offset="1" class="sweat-shade-5"/></radialGradient><mask id="sweat-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(8 0 0 8 512 512)"><g transform="matrix(1 0 0 1 -2 -3)"><path class="sweat-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></mask><radialGradient id="sweat-light-2" gradientUnits="userSpaceOnUse" cx="10.4" cy="-62.3" r="385"><stop offset="0.426" class="sweat-shade-6"/><stop offset="0.713" class="sweat-shade-7"/><stop offset="1" class="sweat-shade-8"/></radialGradient><radialGradient id="sweat-light-3" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="sweat-shade"/><stop offset="0.691" class="sweat-shade-2"/><stop offset="0.902" class="sweat-shade-3"/><stop offset="0.966" class="sweat-shade-4"/><stop offset="1" class="sweat-shade-5"/></radialGradient><mask id="sweat-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(8 0 0 8 512 512)"><g transform="matrix(1 0 0 1 -2 -3)"><path class="sweat-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></mask><radialGradient id="sweat-light-4" gradientUnits="userSpaceOnUse" cx="10.4" cy="-62.3" r="385"><stop offset="0.426" class="sweat-shade-6"/><stop offset="0.713" class="sweat-shade-7"/><stop offset="1" class="sweat-shade-8"/></radialGradient><radialGradient id="sweat-light-5" gradientUnits="userSpaceOnUse" cx="10.4" cy="-62.3" r="385"><stop offset="0.426" class="sweat-shade-6"/><stop offset="0.713" class="sweat-shade-7"/><stop offset="1" class="sweat-shade-8"/></radialGradient></defs>
+<g class="sweat-emoji-downcast-with-sweat-shown-2"><g class="sweat-drop-back-shown-2"><g class="sweat-drop-back-3"><g transform="translate(0.7 -2)"><path class="sweat-drop-back" d="M57 39c-7 6-35 5-54-4-11-6-25-17-32-24-7-8-16-22-18-28-6-14-9-24-6-26 4-2 18 16 25 21 13 10 28 22 38 28 18 11 25 15 37 21 7 4 14 8 10 12Z"/><path class="sweat-drop-back-2" d="M-5 3c25 15 2 19-5 15-16-9-29-26-32-37-1-5 24 13 37 22Z"/></g></g></g><g transform="matrix(8 0 0 8 512 512)"><path class="sweat-base" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g><g mask="url(#sweat-window)"><g transform="matrix(8 0 0 8 512 512)"><path class="sweat-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g class="sweat-null-face"><g transform="matrix(1 0 0 1 50 221.9)"><path class="sweat-mouth" d="M0-53c86 0 142 56 158 85 5 12 5 21 0 25-5 3-9 5-16 0s-63-39-142-40-136 37-142 39-11 4-16 0c-5-4-5-13 0-24 16-29 72-85 158-85Z"/></g></g><g class="sweat-null-face"><g transform="matrix(1 0 0 1 49.7 37)"><path class="sweat-eyes" d="M78 20c-7-12-4-29 9-37 2-1 4-2 6-3 27-11 56-16 85-17 29 0 58 6 85 16 15 4 23 19 19 34-1 2-2 4-3 6-8 12-23 17-37 12-20-7-41-12-63-12-21 0-43 5-63 12-14 6-29 1-38-11Z"/><path class="sweat-eyes" d="M-278 20c-8-13-4-29 8-37 2-1 4-2 7-3 27-11 56-16 85-17 29 0 58 6 85 16 14 4 23 19 18 34 0 2-1 4-2 6-8 12-24 17-38 12-20-7-41-12-62-12-22 0-43 5-63 12-14 6-30 1-38-11Z"/></g></g><g class="sweat-drop-3"><g transform="translate(0.7 -2)"><path class="sweat-drop" d="M0 205c-66 0-117-66-117-122 0-49 28-115 53-177 12-29 22-61 37-88 5-9 15-14 24-14 10 0 19 3 24 14 15 27 25 56 40 90 43 96 55 136 55 176 1 55-51 121-116 121Z"/><path class="sweat-drop-2" d="M71 129c-15 24-49 19-49-21 0-25 5-152 26-134 34 30 44 121 23 155Z"/></g></g></g><g class="sweat-emoji-downcast-with-sweat-shown-4"><g class="sweat-drop-back-shown-4"><g class="sweat-drop-back-6"><g transform="translate(0.7 -2)"><path class="sweat-drop-back-4" d="M55 41c-8 7-33 8-52-2-11-6-25-18-32-26-7-9-16-24-18-30-6-15-7-25-3-28 6-4 22 10 29 15 13 11 26 20 36 27 17 11 26 15 35 22 8 8 11 16 5 22Z"/><path class="sweat-drop-back-5" d="M1-4c25 16 2 21-5 16-13-7-35-30-35-39 2-5 26 13 40 23Z"/></g></g></g><g transform="matrix(8 0 0 8 512 512)"><path class="sweat-base-2" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g><g mask="url(#sweat-window-2)"><g transform="matrix(8 0 0 8 512 512)"><path class="sweat-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g class="sweat-null-face-2"><g transform="matrix(1 0 0 1 50 221.9)"><path class="sweat-mouth-2" d="M0-60c86 0 142 63 158 92 5 12 5 21 0 25-5 3-9 5-16 0s-63-47-142-48-136 45-142 47-11 4-16 0c-5-4-5-13 0-24 16-29 72-92 158-92Z"/></g></g><g class="sweat-null-face-2"><g transform="matrix(1 0 0 1 49.7 37)"><path class="sweat-eyes" d="M78 20c-7-12-4-29 9-37 2-1 4-2 6-3 27-11 56-16 85-17 29 0 58 6 85 16 15 4 23 19 19 34-1 2-2 4-3 6-8 12-23 17-37 12-20-7-41-12-63-12-21 0-43 5-63 12-14 6-29 1-38-11Z"/><path class="sweat-eyes" d="M-278 20c-8-13-4-29 8-37 2-1 4-2 7-3 27-11 56-16 85-17 29 0 58 6 85 16 14 4 23 19 18 34 0 2-1 4-2 6-8 12-24 17-38 12-20-7-41-12-62-12-22 0-43 5-63 12-14 6-30 1-38-11Z"/></g></g><g class="sweat-drop-back-shown-4"><g class="sweat-drop-6"><g transform="translate(0.7 -2)"><path class="sweat-drop-4" d="M0 205c-66 0-117-66-117-122 0-49 28-115 53-177 12-29 22-61 37-88 5-9 15-14 24-14s19 3 24 14c15 27 25 56 40 90 43 96 55 136 55 176 1 55-51 121-116 121Z"/><path class="sweat-drop-5" d="M71 129c-15 24-49 19-49-21 0-25 5-152 26-134 34 30 44 121 23 155Z"/></g></g></g><g class="sweat-drop-shown-2"><g class="sweat-drop-9"><g transform="translate(0.7 -2)"><path class="sweat-drop-7" d="M2 78c-48 0-79-29-79-73 0-26 14-43 22-50 11-11 22-16 28-18 11-3 24-4 31-4 12 0 22 3 30 6 9 3 20 11 29 20 12 13 17 31 17 50-1 42-30 69-78 69Z"/><path class="sweat-drop-8" d="M66 18c0 31-62 53-70 7-8-46-40-59-24-72 17-15 94 5 94 65Z"/></g></g></g></g>
+</svg>

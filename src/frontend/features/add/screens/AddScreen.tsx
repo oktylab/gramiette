@@ -1,0 +1,24 @@
+'use client'
+import { useEffect } from 'react'
+import { useAppQuery } from '@/frontend/hooks/app/useAppQuery'
+import { foodAdding } from '@/frontend/services/foods/FoodAdding'
+import { clockCalendar } from '@/frontend/services/clock/ClockCalendar'
+import { goHome } from '@/frontend/services/navigation/navigationGoBack'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface AddScreenProps {}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function AddScreen(_props: AddScreenProps): null {
+  const params = useAppQuery()
+  const [date, meal, words] = [params.get('date'), params.get('meal'), params.get('q') ?? '']
+
+  useEffect(() => {
+    goHome(date ?? clockCalendar.localISO())
+    foodAdding.open({ date, meal, words, on: '/' })
+  }, [date, meal, words])
+
+  return null
+}

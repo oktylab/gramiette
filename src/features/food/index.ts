@@ -1,8 +1,0 @@
-export { AddSheet } from './add/AddSheet'
-export { TypeInSold } from './contribute/TypeInSold'
-export { DrinkSheet } from './drinks/DrinkSheet'
-export { SplitSheet } from './lines/SplitSheet'
-export { AmountPart } from './sheet/amount/AmountPart'
-export { AllNutrients } from './sheet/facts/AllNutrients'
-export { FoodSheet } from './sheet/FoodSheet'
-export { PictureTile } from './picture/PictureTile'

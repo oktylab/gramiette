@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji wilted-flower">
+<style>
+.wilted-flower { --loop: 2.4s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.wilted-flower-petal { fill: var(--emoji-red-39) }
+.wilted-flower-petal-2 { animation: wilted-flower-petal-translate var(--time) linear, wilted-flower-petal-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.wilted-flower-petal-shown-2 { animation: wilted-flower-petal-shown var(--time) steps(1, end) }
+.wilted-flower-rose { fill: var(--emoji-red-39); animation: wilted-flower-rose-shape var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-rose-2 { fill: var(--emoji-red-121); animation: wilted-flower-rose-shape-2 var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-rose-3 { fill: var(--emoji-red-122); animation: wilted-flower-rose-shape-3 var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-rose-4 { fill: var(--emoji-red-39); animation: wilted-flower-rose-shape-4 var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-rose-5 { fill: var(--emoji-red-39); animation: wilted-flower-rose-shape-5 var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-rose-6 { animation: wilted-flower-rose-translate var(--time) cubic-bezier(.17,.17,.67,1), wilted-flower-rose-rotate var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-sepal { fill: var(--emoji-green-27); animation: wilted-flower-sepal-shape var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-sepal-2 { animation: wilted-flower-sepal-translate var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-stem { fill: var(--emoji-green-27); animation: wilted-flower-stem-shape var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-leaf-l { fill: var(--emoji-green-27); animation: wilted-flower-leaf-l-shape var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-leaf-l-2 { fill: var(--emoji-green-27); animation: wilted-flower-leaf-l-shape-2 var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-leaf-l-3 { animation: wilted-flower-leaf-l-translate var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-leaf-r { fill: var(--emoji-green-27); animation: wilted-flower-leaf-r-shape var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-leaf-r-2 { animation: wilted-flower-leaf-r-translate var(--time) cubic-bezier(.17,.17,.67,1) }
+.wilted-flower-petal-3 { fill: var(--emoji-red-39); animation: wilted-flower-petal-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.wilted-flower-petal-4 { animation: wilted-flower-petal-translate-2 var(--time) linear, wilted-flower-petal-rotate-2 var(--time) cubic-bezier(.33,0,.46,1) }
+.wilted-flower-petal-shown-4 { animation: wilted-flower-petal-shown-3 var(--time) steps(1, end) }
+.wilted-flower-petal-5 { animation: wilted-flower-petal-translate-3 var(--time) linear, wilted-flower-petal-rotate-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.wilted-flower-petal-shown-6 { animation: wilted-flower-petal-shown-5 var(--time) steps(1, end) }
+.wilted-flower-petal-6 { animation: wilted-flower-petal-translate-4 var(--time) linear, wilted-flower-petal-rotate-4 var(--time) cubic-bezier(.33,0,.67,1) }
+@keyframes wilted-flower-petal-translate {
+0%,63.89%{translate:784.5px 421.8px}
+65.28%{translate:787.8px 429.9px}
+66.67%{translate:792.3px 437.4px}
+68.06%{translate:797.9px 444.1px}
+69%{translate:802.5px 447.8px}
+70.83%{translate:811.8px 454.6px}
+72.22%{translate:818.5px 460.3px}
+74.31%{translate:827.5px 469.8px}
+75.69%{translate:832.8px 476.7px}
+77.08%{translate:837.5px 484.1px}
+78.47%{translate:841.5px 491.9px}
+79.86%{translate:845px 499.9px}
+81.49%{translate:848.4px 509.5px}
+83.33%{translate:851.4px 520.7px}
+85.42%{translate:853.8px 533.6px}
+87.5%{translate:855.3px 546.6px}
+90.28%{translate:856.2px 564.1px}
+92.36%{translate:856.1px 577.2px}
+95.14%{translate:855.1px 594.6px}
+97.92%{translate:853px 612px}
+100%{translate:850.5px 624.8px}
+}
+@keyframes wilted-flower-petal-rotate {
+0%,63.89%{rotate:63.56deg}
+100%{rotate:0deg}
+}
+@keyframes wilted-flower-petal-shown {
+0%{opacity:0}
+63.89%,100%{opacity:1}
+}
+@keyframes wilted-flower-rose-shape {
+0%,100%{d:path("M386 234c-1 26-47 37-47 37l2-21c0 0 46-25 45-16Z")}
+26.39%{d:path("M390 239c-1 26-47 37-47 37l2-21c0 0 46-25 45-16Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+76.39%{d:path("M383 236c2 27-28 73-28 73l-10-54c0 0 35-43 38-19Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-rose-shape-2 {
+0%,100%{d:path("M149 161c0 0-76 31-74 43s-8 176-8 176l11 27c0 0 8 24 28 32 23 10 38-5 38-5l40-34 60 3 55-54c0 0 33 2 52-28 19-29 9-63 9-63s-170-122-174-116-37 19-37 19Z")}
+26.39%{d:path("M156 183c0 0-75 32-73 44s-11 168-11 168l8 20c0 0 4 18 22 22 21 5 37-8 37-8l41-32 56-5 57-49c0 0 31-3 52-28 21-26 15-51 15-51s-163-107-167-101-37 20-37 20Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+76.39%{d:path("M149 154c0 0-75 31-73 43s-18 176-18 176l15 35c0 0 11 31 33 43 25 15 39-1 39-1l39-38 64 11 52-60c0 0 35 7 52-28 16-34 2-77 2-77s-163-129-167-123-38 19-38 19Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-rose-shape-3 {
+0%,100%{d:path("M302 305c-7 7-118 19-118 19l-1 27c0 0 15 16 35 16 18 1 37-9 37-7s-11 24-31 27-41-5-42 1l-3 22c0 0 27 14 62 4 34-9 50-30 57-51 11-33 8-63 4-58Z")}
+26.39%{d:path("M300 308c-6 6-112 29-112 29l-4 21c0 0 12 11 32 9 16-2 35-12 35-10s-13 20-32 25-38 1-39 6l-5 18c0 0 23 8 57-4 33-12 50-31 58-48 14-27 15-50 10-46Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+76.39%{d:path("M298 309c-6 7-122 9-122 9l1 33c0 0 18 21 40 25 19 3 37-7 37-4s-9 28-29 29-44-11-44-4l-1 27c0 0 29 21 66 13 34-7 49-32 54-56 8-40 2-77-2-72Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-rose-shape-4 {
+0%,100%{d:path("M130 295c-4 12-1 25 8 34s22 13 22 16-5 27-9 44c-6 26-22 37-19 47 2 7 14 13 32 5 17-8 28-20 32-59 2-20 2-35 2-35s25 1 56-7 55-28 52-43c-3-17-35-9-63-2-22 6-49 8-69 2s-37-20-44-2Z")}
+26.39%{d:path("M140 320c-5 10-4 21 4 26s19 8 19 10-7 22-13 36c-8 21-24 32-22 39 1 6 12 9 29 0 16-8 28-18 36-50 3-15 5-28 5-28s24-2 54-12 54-28 53-40c0-13-32-3-59 6-21 7-47 12-65 10s-33-12-41 3Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+76.39%{d:path("M116 276c-4 14 1 31 11 42s26 20 26 23-2 33-5 53c-3 32-19 44-15 56 3 9 17 18 34 10 17-8 28-21 27-69 0-24-1-43-1-43s27 5 59-2 54-27 50-47c-5-20-38-15-67-9-23 4-52 3-73-6s-41-30-46-8Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-rose-shape-5 {
+0%,100%{d:path("M0 108c0 0 2 32 8 64 6 37 14 76 11 108-5 39-16 98 16 124 32 26 47 11 47 11s-2-27 6-43c9-16 23-30 30-71 7-45-5-71-1-76s10 0 20 5 56 34 93 43c45 10 111 4 134-7 26-11 32-37 19-60-14-23-46-28-67-48-14-13-60-54-87-87s-47-39-47-39-117-32-129-9-53 85-53 85Z")}
+26.39%{d:path("M-1 119c0 0 2 32 8 64 7 37 25 92 20 121-6 35-15 97 12 114 27 16 43 3 43 3s1-21 11-35c10-13 22-30 31-66 11-39-11-82-7-86s11 1 21 6 64 48 98 51c41 3 104-10 127-21 26-13 34-34 24-50-11-17-46-28-65-44-13-11-56-58-84-91s-45-41-45-41-122-21-134 2-60 73-60 73Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+76.39%{d:path("M0 107c0 0 2 32 7 65 6 37 15 69 12 101-5 39-29 89 8 126 36 35 60 37 60 37s-23-34-7-70c8-19 20-35 23-85 3-54 6-60 10-64s14 2 24 7 41 21 82 36c48 19 118 19 141 9 26-11 29-43 13-72-18-31-36-25-56-44-14-13-61-47-88-81s-46-39-46-39-117-33-130-10-53 84-53 84Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-rose-translate {
+0%,100%{translate:615px 160.6px}
+13.89%{translate:627px 165.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+63.89%{translate:590px 155.6px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-rose-rotate {
+0%,100%{rotate:0deg}
+13.89%{rotate:0.5deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+63.89%{rotate:-1deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-sepal-shape {
+0%,100%{d:path("M558 112c0 0 0 28-27 38-20 8-41 3-44 5-7 6 0 24 19 29 12 3 30 1 30 1s-8 17-18 23-24 10-23 14c4 20 40 17 60 8 45-20 51-48 51-48s7 4 17 18 35 58 44 46c11-13 11-43 5-62-7-20-12-30-12-30s22 11 51 6c36-6 57-36 44-58-5-9-17 7-48 11-10 1-28-6-28-6s14-12 14-40c0-22-19-41-35-38-4 1 2 31-15 47-10 9-26 12-48 5-9-2-40-11-40-11s1 22 3 42Z")}
+26.39%{d:path("M557 109c0 0 3 31-26 42-21 8-42 3-45 6-7 6 1 27 20 32 14 4 31 2 31 2s-7 17-18 24-22 9-21 14c5 21 39 19 60 9 48-21 54-45 54-45s8 5 18 20 37 62 47 49c11-14 9-45 3-66-7-21-14-30-14-30s18 7 50 2c38-7 55-37 41-61-5-9-28 12-48 12-21 0-27-7-27-7s12-9 12-40c0-23-22-47-39-44-4 1 3 32-15 49-10 10-27 9-39 8-13-2-42-12-42-12s-4 14-2 36Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+76.39%{d:path("M558 110c0 0 6 31-29 44-26 9-38 6-41 9-6 4-3 16 15 20 13 3 31-3 31-3s-6 13-18 21-24 11-23 15c4 16 36 9 55-1 44-21 53-46 53-46s11 10 21 22 23 30 32 23c9-7 12-23 9-43-2-16-10-32-10-32s18 7 49-2c28-9 55-34 44-53-5-8-28 14-49 16-13 2-24-3-24-3s16-8 16-30c1-23-13-33-30-30-4 1 0 23-18 41-10 9-28 10-41 9-12-1-41-14-41-14s-3 16-1 37Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-sepal-translate {
+0%,100%{translate:587.4px 103.4px}
+13.89%{translate:598.4px 102.4px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+63.89%{translate:558.4px 102.4px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-stem-shape {
+0%,100%{d:path("M619 101c-1-2-60-83-168-71s-140 111-143 191c-2 63 1 130 14 189s32 141 46 253c11 84 12 157 9 189-4 48-18 124-18 124s9 20 39 19c19-1 25-14 25-14s16-77 13-202-37-279-52-341-44-225-3-303 130-56 156-40 40 34 40 34l42-28Z")}
+13.89%{d:path("M629 102c-1-2-60-83-168-71s-140 111-143 191c-2 63-4 130 9 189s28 140 42 252c11 84 11 157 8 189-4 48-18 124-18 124s9 20 39 19c19-1 25-14 25-14s17-77 14-202-33-278-48-340-39-225 2-303 130-56 156-40 40 34 40 34l42-28Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+63.89%{d:path("M592 99c-1-2-60-83-168-71s-140 111-143 191c-2 63 9 133 22 192s37 139 55 250c14 84 18 142 17 191-1 48-16 124-16 124s9 20 39 19c19-1 25-14 25-14s14-82 7-207-50-273-65-335-52-228-11-306 130-56 156-40 40 34 40 34l42-28Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-leaf-l-shape {
+0%,100%{d:path("M214 437c0 0-77-10-108 66-27 66-6 112 7 146 9 23 19 63 25 65 7 1 49-43 81-82s57-89 30-148c-16-33-35-47-35-47Z")}
+13.89%{d:path("M212 435c0 0-77-13-111 62-29 65-10 112 2 146 8 24 16 64 21 66 8 2 51-41 85-78s61-87 36-147c-14-34-33-49-33-49Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+63.89%{d:path("M218 440c0 0-79 1-98 80-17 69 10 112 28 144 12 22 27 60 33 60 8 1 42-49 69-92s44-96 9-150c-20-31-41-42-41-42Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-leaf-l-shape-2 {
+0%,100%{d:path("M185 455c0-2 11-56 54-89s88-10 88-10l13 67c0 0-26-43-66-21-48 26-46 67-46 67l-43-14Z")}
+13.89%{d:path("M183 452c-1-2 13-53 56-86s88-10 88-10l13 67c0 0-26-43-66-21-48 26-50 66-50 66l-41-16Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+63.89%{d:path("M192 462c-1-2 4-63 47-96s88-10 88-10l13 67c0 0-26-43-66-21-48 26-38 68-38 68l-44-8Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-leaf-l-translate {
+0%,100%{translate:316.2px 378.7px}
+13.89%{translate:321.2px 378.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+63.89%{translate:296.7px 384.2px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-leaf-r-shape {
+0%,100%{d:path("M407 576c0 0 16-34 43-35 22 0 35 17 41 30s4 20 0 34-14 39-5 69 40 65 59 82 64 51 70 49 10-78 6-120-20-79-49-95-32-13-40-22-19-56-74-65c-36-6-70 18-70 21s19 52 19 52Z")}
+26.39%{d:path("M407 576c0 0 16-34 43-35 22 0 33 18 39 31s3 21-2 35-15 37-8 68 36 67 54 85 61 54 68 52 14-77 12-120-16-79-44-97-32-14-39-23-17-60-72-69c-36-6-70 18-70 21s19 52 19 52Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+76.39%{d:path("M407 576c0 0 16-34 43-35 22 0 34 15 41 28s7 19 4 34-10 39 1 68 46 61 66 77 69 45 75 42 2-79-5-120-27-77-58-90-33-10-42-18-19-50-74-59c-36-6-70 18-70 21s19 52 19 52Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-leaf-r-translate {
+0%,100%{translate:406.5px 538.5px}
+13.89%{translate:410.5px 538.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+63.89%{translate:393px 538.5px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes wilted-flower-petal-shape {
+0%,25%{d:path("M682 797c-9 9-8 25-1 45s31 68 86 81 72-4 73-13-27-14-35-35c-5-12-19-38-35-51-20-16-30-18-51-26-15-7-28-10-37-1Z")}
+36.11%,100%{d:path("M684 768c-15 2-16 37-8 61s36 81 91 94 72-4 73-13-27-14-35-35c-5-12-11-34-30-53-19-19-49-20-63-30-14-9-16-24-28-24Z")}
+}
+@keyframes wilted-flower-petal-translate-2 {
+0%,25%{translate:633.6px 430.9px}
+26.39%{translate:630.8px 444.9px}
+28.47%{translate:628.7px 466.2px}
+29.86%{translate:628.5px 480.5px}
+31.25%{translate:629.5px 494.7px}
+32.64%{translate:631.7px 508.8px}
+34.03%{translate:635.4px 522.6px}
+34.72%{translate:637.9px 529.3px}
+35.99%{translate:643.6px 540.9px}
+37.5%{translate:650.3px 552.2px}
+38.89%{translate:657.4px 562.9px}
+41.67%{translate:672.5px 583.9px}
+43.75%{translate:684.3px 598.7px}
+46.53%{translate:699.8px 616.9px}
+47.92%{translate:707.2px 625.2px}
+49.31%{translate:714.4px 632.9px}
+50.69%{translate:721.2px 640.1px}
+52.08%{translate:727.5px 646.5px}
+53.47%{translate:733.3px 652.3px}
+54.86%{translate:738.3px 657.2px}
+56.25%{translate:742.5px 661.2px}
+57.64%{translate:745.6px 664.1px}
+59.03%{translate:747.3px 665.7px}
+59.72%{translate:747.6px 665.9px}
+60.42%{translate:747px 666px}
+61.11%{translate:745.8px 666.2px}
+62.5%{translate:742.3px 667px}
+64.58%{translate:735.7px 668.7px}
+67.36%{translate:725.8px 672.1px}
+69.44%{translate:717.9px 675.6px}
+70.83%{translate:712.6px 678.4px}
+72.92%{translate:704.8px 683.4px}
+74.31%{translate:699.8px 687.3px}
+76.39%{translate:692.8px 694.1px}
+77.78%{translate:688.7px 699.4px}
+79.86%{translate:683.5px 708.2px}
+81.25%{translate:680.9px 714.6px}
+83.33%{translate:678.3px 725px}
+84.72%{translate:677.6px 732.3px}
+86.11%{translate:677.6px 739.8px}
+88.08%{translate:678.8px 751.2px}
+88.89%{translate:679.9px 756.9px}
+89.58%{translate:681.3px 762.4px}
+90.97%{translate:685.3px 774.4px}
+91.67%{translate:688px 780.5px}
+92.36%{translate:691.2px 786.6px}
+93.06%{translate:694.9px 792.7px}
+93.75%{translate:699.2px 798.7px}
+95.14%{translate:709.1px 810.1px}
+96.53%{translate:720.8px 821.1px}
+97.92%{translate:733.8px 831.7px}
+98.61%{translate:740.8px 837px}
+100%{translate:755.6px 847.9px}
+}
+@keyframes wilted-flower-petal-rotate-2 {
+0%,25%{rotate:65.98deg}
+68.06%{rotate:-46.7deg;animation-timing-function:cubic-bezier(.33,0,.54,1)}
+100%{rotate:0deg}
+}
+@keyframes wilted-flower-petal-shown-3 {
+0%{opacity:0}
+25%,100%{opacity:1}
+}
+@keyframes wilted-flower-petal-translate-3 {
+0%{translate:755.6px 847.9px}
+2.08%{translate:777.4px 865.3px}
+3.47%{translate:790.9px 876.9px}
+4.86%{translate:803.4px 888.5px}
+6.94%{translate:820.6px 905.7px}
+8.33%{translate:831px 916.8px}
+9.72%{translate:840.7px 927.5px}
+11.81%{translate:853.7px 942.9px}
+13.19%{translate:861.4px 952.6px}
+14.58%{translate:868.5px 961.8px}
+16.67%{translate:878px 974.6px}
+20.14%{translate:891.9px 994.9px}
+21.53%{translate:897.7px 1004px}
+22.22%{translate:901.1px 1009.4px}
+25.69%{translate:908px 1021.9px}
+29.86%{translate:915.2px 1037.5px}
+34.03%{translate:921.2px 1053.7px}
+37.5%,100%{translate:925.1px 1067.4px}
+}
+@keyframes wilted-flower-petal-rotate-3 {
+0%{rotate:0deg}
+22.22%{rotate:-61.94deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+37.5%,100%{rotate:-46.99deg}
+}
+@keyframes wilted-flower-petal-shown-5 {
+0%{opacity:1}
+38.89%,100%{opacity:0}
+}
+@keyframes wilted-flower-petal-translate-4 {
+0%{translate:850.5px 624.8px}
+1.39%{translate:847.1px 637.9px}
+2.78%{translate:843px 650.8px}
+4.17%{translate:837.8px 663.2px}
+5.56%{translate:831.6px 675.2px}
+6.94%{translate:824.4px 686.7px}
+9.03%{translate:812px 702.7px}
+10.42%{translate:802.8px 712.6px}
+12.43%{translate:788.5px 725.8px}
+13.89%{translate:779px 732.9px}
+15.28%{translate:768.7px 738.6px}
+16.67%{translate:757.8px 743.3px}
+18.06%{translate:746.8px 746.8px}
+19.44%{translate:735.8px 749.4px}
+21.53%{translate:719.9px 751.8px}
+23.61%{translate:705px 752.9px}
+25.69%{translate:691.6px 753px}
+27.78%{translate:680.2px 752.5px}
+29.17%{translate:674px 752px}
+29.86%{translate:671.3px 751.7px}
+31.25%{translate:667.1px 751.2px}
+31.94%{translate:665.7px 751px}
+32.64%{translate:664.8px 750.9px}
+33.33%{translate:664.5px 750.8px}
+34.03%{translate:664.5px 751px}
+35.42%{translate:664.7px 752.7px}
+36.11%{translate:664.9px 754.1px}
+37.5%{translate:665.6px 758.1px}
+38.89%{translate:666.6px 763.5px}
+39.58%{translate:667.2px 766.8px}
+40.28%{translate:667.9px 770.4px}
+41.67%{translate:669.7px 778.6px}
+43.06%{translate:672.1px 788.1px}
+44.44%{translate:675.1px 798.6px}
+45.83%{translate:678.7px 810.2px}
+47.22%{translate:683.3px 822.6px}
+48.61%{translate:688.7px 835.5px}
+50.69%{translate:698.7px 854.7px}
+51.39%{translate:702.3px 860.7px}
+52.19%{translate:706.5px 866.8px}
+53.47%{translate:717.3px 880.8px}
+54.86%{translate:730.2px 894.8px}
+56.25%{translate:744.4px 907.5px}
+57.64%{translate:759.7px 919px}
+58.33%{translate:767.6px 924.3px}
+59.72%{translate:784.2px 933.8px}
+61.11%{translate:801.5px 941.9px}
+62.52%{translate:819.5px 948.8px}
+63.89%{translate:831.9px 952.2px}
+64.58%{translate:838.5px 953.5px}
+65.97%{translate:851.7px 955.3px}
+68.06%{translate:870.4px 956.6px}
+69.44%{translate:881.6px 956.8px}
+70.14%{translate:886.8px 956.7px}
+71.53%{translate:895.8px 956.5px}
+72.22%{translate:899.6px 956.3px}
+72.92%{translate:902.7px 956.2px}
+73.61%{translate:905.2px 956px}
+74.31%{translate:906.9px 955.9px}
+75%{translate:907.5px 955.8px}
+76.39%{translate:907.3px 956.5px}
+77.78%{translate:906.5px 958.4px}
+79.17%{translate:905.2px 961.6px}
+79.86%{translate:904.2px 963.7px}
+80.56%{translate:903.1px 966.2px}
+81.94%{translate:900.2px 972.1px}
+82.64%{translate:898.4px 975.5px}
+84.03%{translate:894px 983.4px}
+85.42%{translate:888.3px 992.3px}
+86.11%{translate:884.9px 997.2px}
+87.5%{translate:877px 1007.5px}
+88.89%{translate:867.4px 1018.2px}
+90.28%{translate:856.5px 1028.5px}
+90.97%{translate:850.8px 1033.1px}
+91.8%{translate:844.5px 1037.8px}
+93.06%{translate:830.5px 1046.8px}
+93.75%{translate:822.5px 1051.3px}
+94.44%{translate:814.3px 1055.5px}
+95.83%{translate:797.5px 1063px}
+97.22%{translate:780.2px 1069.3px}
+97.92%{translate:771.4px 1072px}
+99.31%{translate:753.6px 1076.4px}
+100%{translate:744.5px 1077.8px}
+}
+@keyframes wilted-flower-petal-rotate-4 {
+0%{rotate:0deg}
+51.39%{rotate:119.75deg}
+83.33%{rotate:49.44deg;animation-timing-function:cubic-bezier(.51,0,.83,.83)}
+100%{rotate:95.36deg}
+}
+</style>
+<g class="wilted-flower-petal-shown-2"><g class="wilted-flower-petal-2"><g transform="translate(-850.5 -624.8)"><path class="wilted-flower-petal" d="M827 558c3 8 9 33 7 72-1 31-25 49-29 64-4 10 79 18 90-49 9-52-20-78-33-88-19-14-38-7-35 1Z"/></g></g></g><g class="wilted-flower-rose-6"><g transform="translate(-77.1 -52.7)"><path class="wilted-flower-rose" d="M386 234c-1 26-47 37-47 37l2-21c0 0 46-25 45-16Z"/><path class="wilted-flower-rose-2" d="M149 161c0 0-76 31-74 43s-8 176-8 176l11 27c0 0 8 24 28 32 23 10 38-5 38-5l40-34 60 3 55-54c0 0 33 2 52-28 19-29 9-63 9-63s-170-122-174-116-37 19-37 19Z"/><path class="wilted-flower-rose-3" d="M302 305c-7 7-118 19-118 19l-1 27c0 0 15 16 35 16 18 1 37-9 37-7s-11 24-31 27-41-5-42 1l-3 22c0 0 27 14 62 4 34-9 50-30 57-51 11-33 8-63 4-58Z"/><path class="wilted-flower-rose-4" d="M130 295c-4 12-1 25 8 34s22 13 22 16-5 27-9 44c-6 26-22 37-19 47 2 7 14 13 32 5 17-8 28-20 32-59 2-20 2-35 2-35s25 1 56-7 55-28 52-43c-3-17-35-9-63-2-22 6-49 8-69 2s-37-20-44-2Z"/><path class="wilted-flower-rose-5" d="M0 108c0 0 2 32 8 64 6 37 14 76 11 108-5 39-16 98 16 124 32 26 47 11 47 11s-2-27 6-43c9-16 23-30 30-71 7-45-5-71-1-76s10 0 20 5 56 34 93 43c45 10 111 4 134-7 26-11 32-37 19-60-14-23-46-28-67-48-14-13-60-54-87-87s-47-39-47-39-117-32-129-9-53 85-53 85Z"/></g></g><g class="wilted-flower-sepal-2"><g transform="translate(-587.4 -103.4)"><path class="wilted-flower-sepal" d="M558 112c0 0 0 28-27 38-20 8-41 3-44 5-7 6 0 24 19 29 12 3 30 1 30 1s-8 17-18 23-24 10-23 14c4 20 40 17 60 8 45-20 51-48 51-48s7 4 17 18 35 58 44 46c11-13 11-43 5-62-7-20-12-30-12-30s22 11 51 6c36-6 57-36 44-58-5-9-17 7-48 11-10 1-28-6-28-6s14-12 14-40c0-22-19-41-35-38-4 1 2 31-15 47-10 9-26 12-48 5-9-2-40-11-40-11s1 22 3 42Z"/></g></g><path class="wilted-flower-stem" d="M619 101c-1-2-60-83-168-71s-140 111-143 191c-2 63 1 130 14 189s32 141 46 253c11 84 12 157 9 189-4 48-18 124-18 124s9 20 39 19c19-1 25-14 25-14s16-77 13-202-37-279-52-341-44-225-3-303 130-56 156-40 40 34 40 34l42-28Z"/><g class="wilted-flower-leaf-l-3"><g transform="translate(-316.2 -378.7)"><path class="wilted-flower-leaf-l" d="M214 437c0 0-77-10-108 66-27 66-6 112 7 146 9 23 19 63 25 65 7 1 49-43 81-82s57-89 30-148c-16-33-35-47-35-47Z"/><path class="wilted-flower-leaf-l-2" d="M185 455c0-2 11-56 54-89s88-10 88-10l13 67c0 0-26-43-66-21-48 26-46 67-46 67l-43-14Z"/></g></g><g class="wilted-flower-leaf-r-2"><g transform="translate(-406.5 -538.5)"><path class="wilted-flower-leaf-r" d="M407 576c0 0 16-34 43-35 22 0 35 17 41 30s4 20 0 34-14 39-5 69 40 65 59 82 64 51 70 49 10-78 6-120-20-79-49-95-32-13-40-22-19-56-74-65c-36-6-70 18-70 21s19 52 19 52Z"/></g></g><g class="wilted-flower-petal-shown-4"><g class="wilted-flower-petal-4"><g transform="translate(-755.6 -847.9)"><path class="wilted-flower-petal-3" d="M682 797c-9 9-8 25-1 45s31 68 86 81 72-4 73-13-27-14-35-35c-5-12-19-38-35-51-20-16-30-18-51-26-15-7-28-10-37-1Z"/></g></g></g><g class="wilted-flower-petal-shown-6"><g class="wilted-flower-petal-5"><g transform="translate(-755.6 -847.9)"><path class="wilted-flower-petal" d="M684 768c-15 2-16 37-8 61s36 81 91 94 72-4 73-13-27-14-35-35c-5-12-11-34-30-53s-49-20-63-30-16-24-28-24Z"/></g></g></g><g class="wilted-flower-petal-6"><g transform="translate(-850.5 -624.8)"><path class="wilted-flower-petal" d="M827 558c3 8 9 33 7 72-1 31-25 49-29 64-4 10 79 18 90-49 9-52-20-78-33-88-19-14-38-7-35 1Z"/></g></g>
+</svg>

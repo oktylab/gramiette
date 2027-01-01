@@ -1,6 +1,6 @@
 # One plan, and nothing hidden
 
-**Written:** 2026-12-29. **Status:** done on the same day. **Baseline:** 4751e84.
+> DO NOT FOLLOW: finished 2026-12-29.
 
 ## Goal
 

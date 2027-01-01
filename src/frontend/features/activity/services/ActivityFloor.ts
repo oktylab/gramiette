@@ -1,0 +1,144 @@
+import { ACTIVITY_FLOOR, ACTIVITY_PANEL } from '@/frontend/features/activity/config/activityPanel'
+import { floorLift, lifted } from '@/frontend/features/activity/utils/view/activityFloorLift'
+import type { GestureSheetFloor } from '@/frontend/services/gestures/GestureSheetMotion'
+import type { GestureSpringPart } from '@/frontend/services/gestures/gestureSpring'
+import { reducedMotion } from '@/frontend/services/look/lookReducedMotion'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface Stand {
+  part: HTMLElement
+  edge: HTMLElement
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export class ActivityFloor implements GestureSheetFloor {
+  private stand: Stand | null = null
+  private sheets: HTMLElement[] = []
+  private from = 0
+  private isChange = false
+  private isHeld = false
+  private leaving: Animation | null = null
+  private sizes: ResizeObserver | null = null
+
+  readonly stands = (part: HTMLElement, edge: HTMLElement): (() => void) => {
+    this.stand = { part, edge }
+    this.sizes = new ResizeObserver(this.hold)
+    for (const one of [part, ...this.sheets]) this.sizes.observe(one)
+    part.addEventListener(ACTIVITY_PANEL.moved, this.hold)
+    this.hold()
+    return () => {
+      part.removeEventListener(ACTIVITY_PANEL.moved, this.hold)
+      this.leaving?.cancel()
+      this.sizes?.disconnect()
+      this.stand = null
+      part.style.translate = ''
+      delete part.dataset.floor
+    }
+  }
+
+  readonly hold = (): void => {
+    if (this.isHeld) this.move(0)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  lie(sheet: HTMLElement): void {
+    this.from = this.now()
+    this.leaving?.cancel()
+    this.leaving = null
+    this.isChange = this.sheets.length > 0
+    this.isHeld = false
+    this.sheets.push(sheet)
+    this.sizes?.observe(sheet)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  parts(): GestureSpringPart[] {
+    const { stand } = this
+    if (!stand) return []
+    this.isHeld = false
+    this.show()
+    const at = this.along()
+    return [{ el: stand.part, draw: (low) => lifted(at(low)) }]
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  move(low: number): void {
+    this.isHeld = low <= 0 && this.sheets.length > 0
+    if (this.isHeld) this.rest()
+    this.show()
+    if (this.stand) Object.assign(this.stand.part.style, lifted(this.along()(low)))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  leave(sheet: HTMLElement): void {
+    const isTop = this.sheets.at(-1) === sheet
+    this.sheets = this.sheets.filter((one) => one !== sheet)
+    this.sizes?.unobserve(sheet)
+    if (!isTop) return this.hold()
+    const [here, to] = [this.now(), this.reach(this.sheets.at(-1))]
+    this.isHeld = false
+    this.rest()
+    this.isChange = this.sheets.length > 0
+    this.show()
+    if (!this.stand || reducedMotion() || Math.abs(here - to) < 1) return this.arrive(to)
+    const { leavesMs: duration, ease: easing } = ACTIVITY_FLOOR
+    const leaving = this.stand.part.animate([lifted(here), lifted(to)], { duration, easing })
+    Object.assign(this.stand.part.style, lifted(to))
+    leaving.addEventListener('finish', () => this.leaving === leaving && this.arrive(to))
+    this.leaving = leaving
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private arrive(to: number): void {
+    this.leaving = null
+    if (this.sheets.length) return this.move(0)
+    if (this.stand) Object.assign(this.stand.part.style, lifted(to))
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private rest(): void {
+    this.from = this.reach(this.sheets.at(-2))
+    this.isChange = this.sheets.length > 1
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private along(): (low: number) => number {
+    const sheet = this.sheets.at(-1)
+    const way = { from: this.from, to: this.reach(sheet), high: sheet?.offsetHeight ?? 0 }
+    return (low) => floorLift(way, low)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private show(): void {
+    const { stand, isHeld, isChange } = this
+    if (!stand) return
+    if (isHeld || isChange) stand.part.dataset.floor = isHeld ? 'under' : 'bare'
+    else delete stand.part.dataset.floor
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private reach(sheet: HTMLElement | undefined): number {
+    if (!sheet || !this.stand) return 0
+    const { offsetTop: top, offsetHeight: high } = sheet
+    if (top + high < window.innerHeight - 1) return 0
+    return this.stand.edge.getBoundingClientRect().bottom + this.now() - top
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private now(): number {
+    if (!this.stand) return 0
+    return -Number.parseFloat(getComputedStyle(this.stand.part).translate.split(' ')[1] ?? '0') || 0
+  }
+}

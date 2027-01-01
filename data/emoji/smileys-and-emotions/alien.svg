@@ -1,0 +1,469 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji alien">
+<style>
+.alien { --loop: 3.033s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.alien-hand-closed { fill: var(--emoji-grey-7) }
+.alien-hand-closed-2 { fill: var(--emoji-blue-10); animation: alien-hand-closed-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-3 { fill: none; stroke: var(--emoji-blue-10); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; animation: alien-hand-closed-shape var(--time) cubic-bezier(.17,.17,.83,.83), alien-hand-closed-width var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-4 { fill: var(--emoji-blue-10); animation: alien-hand-closed-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-5 { fill: none; stroke: var(--emoji-blue-10); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; animation: alien-hand-closed-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83), alien-hand-closed-width var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-6 { fill: var(--emoji-blue-10); animation: alien-hand-closed-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-7 { fill: none; stroke: var(--emoji-blue-10); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; animation: alien-hand-closed-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83), alien-hand-closed-width var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-8 { fill: var(--emoji-blue-10); animation: alien-hand-closed-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-9 { fill: none; stroke: var(--emoji-blue-10); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; animation: alien-hand-closed-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83), alien-hand-closed-width var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-10 { fill: var(--emoji-grey-7); animation: alien-hand-closed-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-11 { fill: var(--emoji-blue-10); animation: alien-hand-closed-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-12 { fill: none; stroke: var(--emoji-blue-10); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; animation: alien-hand-closed-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83), alien-hand-closed-width var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-13 { fill: var(--emoji-grey-7); animation: alien-hand-closed-shape-7 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-14 { fill: var(--emoji-blue-10); animation: alien-hand-closed-shape-8 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-15 { fill: none; stroke: var(--emoji-blue-10); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; animation: alien-hand-closed-shape-8 var(--time) cubic-bezier(.17,.17,.83,.83), alien-hand-closed-width var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-16 { fill: var(--emoji-blue-10); animation: alien-hand-closed-shape-9 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-17 { fill: none; stroke: var(--emoji-blue-10); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; animation: alien-hand-closed-shape-9 var(--time) cubic-bezier(.17,.17,.83,.83), alien-hand-closed-width var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-18 { animation: alien-hand-closed-translate var(--time) linear, alien-hand-closed-rotate var(--time) cubic-bezier(.17,.17,.83,.83), alien-hand-closed-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-closed-shown-2 { animation: alien-hand-closed-shown var(--time) steps(1, end) }
+.alien-hand { fill: var(--emoji-blue-10) }
+.alien-hand-2 { animation: alien-hand-translate var(--time) linear, alien-hand-rotate var(--time) cubic-bezier(.17,0,.83,.83), alien-hand-scale var(--time) linear }
+.alien-hand-shown-2 { animation: alien-hand-shown var(--time) steps(1, end) }
+.alien-head { fill: var(--emoji-grey-51) }
+.alien-head-2 { animation: alien-head-translate var(--time) linear, alien-head-scale var(--time) linear }
+.alien-mouth { fill: var(--emoji-brown-39); animation: alien-mouth-shape var(--time) cubic-bezier(.33,0,.34,1) }
+.alien-null-face { animation: alien-null-face-translate var(--time) linear }
+.alien-eyes { fill: var(--emoji-brown-39); animation: alien-eyes-shape var(--time) cubic-bezier(1,0,.83,.83) }
+.alien-eyes-2 { fill: var(--emoji-brown-39); animation: alien-eyes-shape-2 var(--time) cubic-bezier(1,0,.83,.83) }
+.alien-eyes-fade-2 { animation: alien-eyes-fade var(--time) steps(1, end) }
+.alien-eyes-closed { fill: none; stroke: var(--emoji-brown-39); stroke-width: 31; stroke-linecap: round }
+.alien-null-face-2 { animation: alien-null-face-translate-2 var(--time) linear }
+.alien-head-3 { animation: alien-head-translate-2 var(--time) linear, alien-head-scale-2 var(--time) linear }
+.alien-eyes-closed-shown-2 { animation: alien-eyes-closed-shown var(--time) steps(1, end) }
+.alien-hand-3 { fill: var(--emoji-grey-7); animation: alien-hand-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-4 { fill: var(--emoji-blue-10); animation: alien-hand-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-5 { fill: var(--emoji-blue-10); animation: alien-hand-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-6 { fill: var(--emoji-blue-10); animation: alien-hand-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-7 { fill: var(--emoji-blue-10); animation: alien-hand-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-8 { fill: var(--emoji-blue-10); animation: alien-hand-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.alien-hand-9 { animation: alien-hand-translate-2 var(--time) linear, alien-hand-rotate-2 var(--time) cubic-bezier(.17,.17,.17,1), alien-hand-scale-2 var(--time) linear }
+.alien-hand-shown-4 { animation: alien-hand-shown-3 var(--time) steps(1, end) }
+@keyframes alien-hand-closed-shape {
+19.78%,0%,14.29%{d:path("M213 70c-6-2-39 20-54 18-20-2-29 10-35 32-4 10-8 22-15 24-10 2-33 10-30 32 3 26 28 26 36 25 9-1 19-4 33-19 6-7 27-38 27-38-7-7-18-5-22 3-3 5-6 11-8 17-5 16-3 30 1 38-1-1 2-18 10-34 9-20 24-23 18-26s-10-5-18 4c-3 3-13 20-16 23-12 14-20 17-29 19-8 1-18-5-19-12s3-15 14-18c9-3 13-4 17-11s14-31 23-39c7-6 17-5 22-4 14 4 46-19 53-11s10 20 12 42c1 24-17 55-49 78-11 7-37 20-37 20 57-13 104-59 100-106-3-32-12-44-18-50")}
+24.18%,100%{d:path("M213 70c-6-2-39 20-54 18-20-2-22 2-33 22-5 10-12 20-18 21-10 1-35 4-36 25-2 27 23 32 30 32 10 1 20 0 36-12 7-6 37-32 37-32-7-7-18-5-22 3-3 5-6 11-8 17-5 16-3 30 1 38-1-1 2-18 10-34 9-20 24-23 18-26s-10-5-18 4c-3 3-20 13-23 16-14 11-22 13-32 12-8 0-16-8-16-15s6-14 17-15c10-1 14-2 19-7s16-21 25-29c7-6 17-5 22-4 14 4 46-19 53-11s10 20 12 42c1 24-17 55-49 78-11 7-37 20-37 20 57-13 104-59 100-106-3-32-12-44-18-50")}
+}
+@keyframes alien-hand-closed-width {
+16.48%,0%,14.29%{stroke-width:8}
+21.98%,100%{stroke-width:2}
+}
+@keyframes alien-hand-closed-shape-2 {
+19.78%,0%,14.29%{d:path("M65 201c-8 1-17-3-21-11-6-10-4-21-4-21l-15-29c-11-16-13-32-13-32s27 48 33 52 5 4 6 14c0 4 3 12 11 13s16-5 17-14l7 15c-4 8-12 12-21 13Z")}
+24.18%,100%{d:path("M65 201c-8 1-17-3-21-11-6-10-4-21-4-21l-15-29c-11-16-13-32-13-32s27 48 33 52 5 4 6 14c0 4 3 12 11 13s16-5 17-14l11 8c-4 14-16 19-25 20Z")}
+}
+@keyframes alien-hand-closed-shape-3 {
+19.78%,0%,14.29%{d:path("M140 51c0 0-4 17-9 8-10-19-19-49-49-43-18 4-21 15-29 34-20-22-34-8-34-8 20-1 31 24 31 28-1 2-6 16-1 30 6 17 13 37 15 39 0 0 0 27 19 32l7-11c-2 0-10-4-12-10s-1-14-3-18l-16-38c-6-16 2-29 3-35 3-11 9-24 20-28 7-3 17 0 23 8 11 14 13 23 14 25 4 8 9 12 16 9 5-2 5-9 5-22Z")}
+24.18%,100%{d:path("M140 51c0 0-4 17-9 8-10-19-19-49-49-43-18 4-21 15-29 34-20-22-34-8-34-8 20-1 31 24 31 28-1 2-6 16-1 30 6 17 13 37 15 39 0 0 0 27 19 32l-2-15c-2 1-1 0-3-6s-1-14-3-18l-16-38c-6-16 2-29 3-35 3-11 9-24 20-28 7-3 17 0 23 8 11 14 13 23 14 25 4 8 9 12 16 9 5-2 5-9 5-22Z")}
+}
+@keyframes alien-hand-closed-shape-4 {
+19.78%,0%,14.29%{d:path("M109 145c1-7-1-13-5-19-8-13-16-48-17-54-1-7 3-4 5-2 3 3 16 16 18 23 4 16 13 33 13 46l-7 8-7-2Z")}
+24.18%,100%{d:path("M108 137c2-7 0-5-4-11-8-13-16-48-17-54-1-7 3-4 5-2 3 3 16 16 18 23 4 16 10 25 10 38l-5 8-7-2Z")}
+}
+@keyframes alien-hand-closed-shape-5 {
+19.78%,0%,14.29%{d:path("M142 67c-4 15-22 81-28 101-4 15 5 22 0 39s-23 24-36 19c-16-5-23-19-19-34 6-21 14-23 16-32 3-16 16-115 20-124 7-20 28-23 38-20 10 3 40 30 44 44s-40 19-40 19")}
+23.08%{d:path("M142 67c-4 15-51-14-46 7 3 14 15 16 18 33s-9 33-22 35c-17 3-29-6-33-21-5-21 1-26-2-36-5-15 2-66 26-82 18-12 40 10 50 13 10 3 40 30 44 44s-40 19-40 19")}
+25.27%,100%{d:path("M142 67c-4 15-22-30-43-26-11 2-11 11-24 23s-32 9-42-1c-11-13-9-28 1-39 16-16 22-8 32-10 15-3 25-6 46-8 16-2 35 12 43 19 11 9 18 21 22 35s-40 19-40 19")}
+}
+@keyframes alien-hand-closed-shape-6 {
+19.78%,0%,14.29%{d:path("M83 37c-4 10-12 111-14 120s-15 19-18 33c-2 13 2 22 11 30 16 14 33 6 33 6s-34-1-31-32c3-18 17-22 19-33 1-9 18-120 19-123 7-26 65-8 71 30s18 29 16 9-15-63-46-67c-30-5-45-10-60 27Z")}
+23.08%{d:path("M73-2c-33 16-25 79-22 88s-4 23 0 37c4 13 13 19 24 21 21 4 32-10 32-10s-30 15-43-14c-5-17 4-27 1-37-3-9-3-61 24-74 24-12 78 21 84 59s18 29 16 9-17-55-44-70c-21-11-37-27-72-9Z")}
+25.27%,100%{d:path("M108-4c-27-2-33 10-42 12s-28 0-38 11c-8 10-9 20-5 31 7 20 25 22 25 22s-29-18-10-44c11-14 19-4 29-6 10-2 24-10 46-9 20 1 54 17 60 55s18 29 16 9-5-36-23-54c-9-10-29-25-58-27Z")}
+}
+@keyframes alien-hand-closed-shape-7 {
+19.78%,0%,14.29%{d:path("M182 72c-3 16-14 83-17 104-3 14 7 21 4 38s-21 27-34 24c-17-4-24-18-22-32 3-22 11-24 12-34 1-16 4-116 6-125 5-21 26-26 36-24 11 2 43 25 49 38s-38 24-38 24")}
+21.98%{d:path("M177 80c-19-1-29 2-26 32 0 15 9 16 11 33s-10 31-24 33c-16 2-27-8-30-22-4-22 2-26 0-36-4-15-2-80 17-94 14-14 32-5 42-3 11 2 43 25 49 38s-40 19-40 19")}
+23.08%{d:path("M174 84c-27-10-35-38-30-4 2 15 9 14 15 31s-6 33-19 37c-16 4-29-4-35-17-8-21-2-27-6-36-6-15-5-63 22-79 19-11 36 5 46 7 11 2 43 25 49 38s-38 24-38 24")}
+24.18%{d:path("M174 84c-27-10-24-15-36-10-8 3-20-4-29 8s-25 12-33 5c-11-9-12-21-5-31 10-15 17-13 20-15 4-4 17-28 46-31 19-2 32 9 41 14 13 8 32 24 38 37s-38 24-38 24")}
+25.27%,100%{d:path("M174 84c-27-10-35-38-30-4 2 15-61-53-79-54s-29-17-28-30c1-17 13-27 28-27 22 0 25 10 33 16 13 9 23 9 54 19 20 7 30 14 38 21 14 13 20 23 26 36s-38 24-38 24")}
+}
+@keyframes alien-hand-closed-shape-8 {
+19.78%,0%,14.29%{d:path("M124 44c-3 10-4 117-5 126s-13 20-14 35c-1 13 4 21 13 28 18 12 34 3 34 3s-34 2-35-29c2-18 15-24 16-35 0-9 5-121 6-124 4-27 63-15 74 22s20 27 16 7-15-52-45-59c-30-8-49-12-60 26Z")}
+23.08%{d:path("M118 10c-38 14-28 78-25 86s-1 24 5 37c5 12 14 17 25 18 22 2 31-13 31-13s-28 19-44-9c-7-16 1-27-3-37-4-9-6-55 20-71 23-13 75 12 86 49s20 27 16 7-12-39-37-57c-20-14-37-25-74-10Z")}
+24.18%{d:path("M136 4c-34 4-44 33-47 35s-17 3-23 13c-6 9-5 17-1 25 9 16 24 15 24 15s-26-11-15-34c8-12 15-12 18-15 3-2 23-25 47-26 23-1 63 16 74 53s20 27 16 7-13-39-34-57c-18-15-28-21-59-16Z")}
+25.27%,100%{d:path("M154-2c-29-7-44-12-51-18s-23-20-38-19c-13 1-21 7-26 18-9 19 2 33 2 33s-7-33 24-38c18-1 20 11 29 17 8 6 34 9 57 21 24 13 51 21 62 58s20 27 16 7-13-38-30-56c-17-17-21-18-45-23Z")}
+}
+@keyframes alien-hand-closed-shape-9 {
+19.78%,0%,14.29%{d:path("M192 93c-3 15-13 54-19 75-3 10-10 13-10 13s13-73 15-88c3-16 14 0 14 0Z")}
+21.98%{d:path("M188 82c-2 15-20 14-26 35-3 10-7 12-7 12s-8-24-5-40c2-16 38-7 38-7Z")}
+23.08%{d:path("M176 89c-2 15-6-5-12 16-3 10-6 3-6 3s-18-15-15-31c2-15 33 12 33 12Z")}
+24.18%,100%{d:path("M177 87c-14 6-20-6-47-6-10 0-20-1-20-1s17-11 33-11c16 0 34 18 34 18Z")}
+}
+@keyframes alien-hand-closed-translate {
+0%,14.29%{translate:385.9px 800.5px}
+15.38%{translate:356.7px 825.4px}
+15.93%{translate:341.6px 837.2px}
+16.48%{translate:326.1px 848.6px}
+17.03%{translate:310.2px 859.2px}
+17.58%{translate:293.6px 869px}
+18.13%{translate:276.3px 877.3px}
+18.68%{translate:257.9px 882.5px}
+19.23%{translate:247.5px 883.6px}
+19.78%{translate:237px 884.1px}
+20.33%{translate:226.5px 883.8px}
+20.88%{translate:216px 882.5px}
+21.43%{translate:205.9px 880px}
+21.98%{translate:196.4px 875.5px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.27%,100%{translate:162.4px 835.5px}
+}
+@keyframes alien-hand-closed-rotate {
+0%,14.29%{rotate:-45.69deg}
+18.68%{rotate:-73.88deg}
+21.98%,100%{rotate:0deg}
+}
+@keyframes alien-hand-closed-scale {
+0%,14.29%{scale:0.656 0.656}
+18.68%{scale:0.73 0.73}
+21.98%{scale:1 1}
+25.27%,100%{scale:1.1 1.1}
+}
+@keyframes alien-hand-closed-shown {
+0%,25.27%,100%{opacity:0}
+14.29%{opacity:1}
+}
+@keyframes alien-hand-translate {
+0%,76.92%{translate:191.5px 816.8px}
+77.47%{translate:199px 830.4px}
+78.02%{translate:208.5px 840px}
+78.57%{translate:220.3px 847.4px}
+79.12%{translate:235.2px 853px}
+79.67%{translate:253.8px 856.6px}
+80.22%{translate:277.6px 857.9px}
+80.77%{translate:308.4px 855.3px}
+81.32%{translate:349.2px 845.2px}
+81.87%{translate:400px 820.8px}
+82.42%,83.52%,100%{translate:440.5px 780.8px}
+}
+@keyframes alien-hand-rotate {
+0%,76.92%{rotate:-33.38deg}
+82.42%,100%{rotate:-114.08deg}
+}
+@keyframes alien-hand-scale {
+0%,76.92%{scale:0.629 0.629}
+77.47%{scale:0.62 0.62}
+78.02%{scale:0.604 0.604}
+78.57%{scale:0.585 0.585}
+79.67%{scale:0.544 0.544}
+82.42%,100%{scale:0.434 0.434}
+}
+@keyframes alien-hand-shown {
+0%,83.52%,100%{opacity:0}
+76.92%{opacity:1}
+}
+@keyframes alien-head-translate {
+5.49%,0%,100%{translate:501.9px 502px}
+6.04%{translate:501.9px 502.3px}
+7.14%{translate:501.9px 504.2px}
+9.89%{translate:501.9px 511px}
+10.99%{translate:501.9px 512px}
+11.54%{translate:501.9px 511.4px}
+12.09%{translate:501.9px 509.9px}
+12.64%{translate:501.9px 507.7px}
+14.84%{translate:501.9px 496.3px}
+15.38%{translate:501.9px 494.1px}
+15.93%{translate:501.9px 492.6px}
+17.03%{translate:502.2px 491.9px}
+17.58%{translate:503.1px 491.7px}
+18.13%{translate:504.7px 491.5px}
+18.68%{translate:506.9px 491.1px}
+19.23%{translate:509.8px 490.7px}
+19.78%{translate:513.5px 490.2px}
+20.33%{translate:517.7px 489.6px}
+21.43%{translate:527.7px 488.4px}
+23.63%{translate:550.6px 485.7px}
+24.73%{translate:561.5px 484.2px}
+25.82%{translate:571.1px 482.7px}
+26.37%{translate:575.4px 482px}
+27.47%{translate:582.9px 480.3px}
+28.02%{translate:586px 479.4px}
+29.12%{translate:591.3px 477.5px}
+29.67%{translate:593.5px 476.6px}
+30.77%{translate:596.9px 474.9px}
+31.32%{translate:598.2px 474.1px}
+32.42%{translate:599.9px 472.9px}
+61.54%,34.07%{translate:600.9px 472px}
+62.09%{translate:600.9px 471.4px}
+62.64%{translate:600.9px 469.9px}
+63.19%{translate:600.9px 467.7px}
+65.38%{translate:600.9px 456.3px}
+65.93%{translate:600.9px 454.1px}
+66.48%{translate:600.9px 452.6px}
+67.03%{translate:600.9px 452px}
+67.58%{translate:600.7px 452.8px}
+68.13%{translate:600.2px 455px}
+68.68%{translate:599.3px 458.5px}
+69.23%{translate:598.1px 463.1px}
+69.78%{translate:596.6px 468.6px}
+70.33%{translate:594.9px 474.8px}
+70.88%{translate:592.8px 481.6px}
+71.98%{translate:588.1px 496px}
+73.08%{translate:582.5px 510.4px}
+73.63%{translate:579.5px 517.2px}
+74.18%{translate:576.3px 523.4px}
+74.73%{translate:573px 528.9px}
+75.27%{translate:569.5px 533.5px}
+75.82%{translate:566px 537px}
+76.37%{translate:562.4px 539.2px}
+76.92%{translate:558.8px 540px}
+78.02%{translate:551.4px 539px}
+78.57%{translate:547.7px 537.9px}
+79.67%{translate:540.3px 534.5px}
+81.32%{translate:529.8px 527.4px}
+82.42%{translate:523.3px 521.9px}
+83.52%{translate:517.4px 516.1px}
+85.16%{translate:509.9px 508.1px}
+86.26%{translate:506.1px 503.5px}
+86.81%{translate:504.7px 501.7px}
+87.91%{translate:502.6px 499px}
+89.01%{translate:501.9px 498px}
+91.21%{translate:501.9px 498.5px}
+97.25%{translate:501.9px 501.7px}
+}
+@keyframes alien-head-scale {
+16.48%,0%,89.01%,98.9%,100%{scale:1 1}
+18.13%{scale:0.997 0.997}
+19.23%{scale:0.992 0.992}
+20.33%{scale:0.985 0.985}
+21.98%{scale:0.971 0.971}
+25.82%{scale:0.935 0.935}
+28.57%{scale:0.915 0.915}
+29.67%{scale:0.909 0.909}
+31.32%,68.13%{scale:0.903 0.903}
+67.03%,34.07%{scale:0.9 0.9}
+69.23%{scale:0.911 0.911}
+70.88%{scale:0.928 0.928}
+73.63%{scale:0.96 0.96}
+80.22%{scale:0.97 0.97}
+82.42%{scale:0.977 0.977}
+86.81%{scale:0.996 0.996}
+}
+@keyframes alien-mouth-shape {
+8.79%,0%,41.76%,100%{d:path("M152 106c-75 0-128-44-144-69-6-8-8-18-4-27 3-6 10-10 16-10 3 0 5 1 7 2 38 11 71 29 125 29s88-17 125-29c2-1 5-1 7-1 7 0 13 3 16 9 4 9 3 20-3 28-16 24-70 68-145 68Z")}
+20.88%,16.48%{d:path("M152 100c-45 0-73-17-87-38-5-6-6-15-3-23 3-5 8-8 14-8 2 0 4 0 6 0 32 2 38 3 70 3s40-1 71-3c2 0 4 0 6 0 5 0 11 3 13 8 4 8 3 17-2 23-14 20-43 38-88 38Z");animation-timing-function:cubic-bezier(.33,0,0,1)}
+}
+@keyframes alien-null-face-translate {
+5.49%,61.54%,0%,34.07%,100%{translate:468.5px 496.3px}
+6.04%{translate:468.5px 496.5px}
+6.59%{translate:468.5px 497.4px}
+7.69%{translate:468.5px 500.2px}
+10.99%{translate:468.5px 512.3px}
+11.54%{translate:467.9px 513.9px}
+12.09%{translate:466.2px 515.1px}
+12.64%{translate:463.7px 516px}
+13.19%{translate:460.7px 516.3px}
+14.29%{translate:454.2px 515.7px}
+14.84%{translate:451.2px 514.9px}
+15.38%{translate:448.8px 513.8px}
+15.93%{translate:447.1px 512.3px}
+17.03%{translate:446px 507.8px}
+17.58%{translate:444.7px 504.8px}
+18.13%{translate:443px 501.2px}
+18.68%{translate:441.1px 497px}
+19.23%{translate:439.5px 492.1px}
+19.78%{translate:438.4px 486.7px}
+20.33%{translate:438.3px 480.9px}
+20.88%{translate:439.4px 475px}
+21.43%{translate:441.6px 469.5px}
+21.98%{translate:444.7px 464.7px}
+22.53%{translate:448.3px 460.9px}
+23.08%{translate:452.2px 458.2px}
+23.63%{translate:456.2px 456.7px}
+24.18%{translate:460px 456.3px}
+24.73%{translate:463.3px 456.6px}
+25.27%{translate:466px 457.6px}
+25.82%{translate:467.8px 459.2px}
+26.37%{translate:468.5px 461.3px}
+27.47%{translate:468.5px 466.6px}
+30.77%{translate:468.5px 485.9px}
+31.87%{translate:468.5px 491.2px}
+32.97%{translate:468.5px 494.9px}
+33.52%{translate:468.5px 495.9px}
+62.09%{translate:468.5px 495.8px}
+62.64%{translate:468.5px 494.4px}
+63.19%{translate:468.5px 492.4px}
+65.38%{translate:468.5px 482.3px}
+65.93%{translate:468.5px 480.3px}
+66.48%{translate:468.5px 479px}
+67.03%{translate:468.5px 478.5px}
+67.58%{translate:468.5px 478.8px}
+68.13%{translate:468.5px 479.6px}
+68.68%{translate:468.5px 481px}
+69.23%{translate:468.5px 482.8px}
+70.33%{translate:468.5px 487.7px}
+71.98%{translate:468.5px 497.1px}
+74.73%{translate:468.5px 515.3px}
+75.82%{translate:468.5px 522.2px}
+76.92%{translate:468.5px 528.3px}
+77.47%{translate:468.5px 530.9px}
+78.57%{translate:468.5px 534.9px}
+79.12%{translate:468.5px 536.3px}
+79.67%{translate:468.5px 537.2px}
+80.22%{translate:468.5px 537.5px}
+80.77%{translate:468.5px 536.9px}
+81.32%{translate:468.5px 535.4px}
+81.87%{translate:468.5px 533.1px}
+82.42%{translate:468.5px 530px}
+83.52%{translate:468.5px 522.3px}
+85.71%{translate:468.5px 504.7px}
+86.81%{translate:468.5px 497px}
+87.36%{translate:468.5px 493.9px}
+87.91%{translate:468.5px 491.6px}
+88.46%,90.66%{translate:468.5px 490px}
+89.01%{translate:468.5px 489.5px}
+96.7%{translate:468.5px 495.4px}
+98.35%{translate:468.5px 496.2px}
+}
+@keyframes alien-eyes-shape {
+64.84%,0%,86.81%,100%{d:path("M312 310c-24 31-142 31-231-51-81-74-76-205-49-232s153-27 231 51 78 203 49 232Z")}
+70.33%{d:path("M312 310c-24 31-142 31-231-51-81-74-76-205-49-232s71 80 148 157 161 97 132 126Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+78.02%{d:path("M312 310c-24 31-142 31-231-51-81-74-76-205-49-232s91 35 169 113 140 141 111 170Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes alien-eyes-shape-2 {
+64.84%,0%,86.81%,100%{d:path("M520 78c77-78 204-77 231-51s28 153-49 231-202 79-231 50-28-153 49-230Z")}
+70.33%{d:path("M581 179c77-78 143-178 170-152s28 153-49 231-202 79-231 50 32-52 110-129Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+78.02%{d:path("M556 146c78-77 168-145 195-119s28 153-49 231-202 79-231 50 8-84 85-162Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes alien-eyes-fade {
+0%,81.32%,100%{opacity:1}
+70.33%{opacity:0}
+}
+@keyframes alien-null-face-translate-2 {
+0%,70.33%{translate:468.5px 487.7px}
+71.98%{translate:468.5px 497.1px}
+74.73%{translate:468.5px 515.3px}
+75.82%{translate:468.5px 522.2px}
+76.92%{translate:468.5px 528.3px}
+77.47%{translate:468.5px 530.9px}
+78.57%{translate:468.5px 534.9px}
+79.12%{translate:468.5px 536.3px}
+79.67%{translate:468.5px 537.2px}
+80.22%{translate:468.5px 537.5px}
+80.77%{translate:468.5px 536.9px}
+81.32%,100%{translate:468.5px 535.4px}
+}
+@keyframes alien-head-translate-2 {
+0%,70.33%{translate:594.9px 474.8px}
+70.88%{translate:592.8px 481.6px}
+71.98%{translate:588.1px 496px}
+73.08%{translate:582.5px 510.4px}
+73.63%{translate:579.5px 517.2px}
+74.18%{translate:576.3px 523.4px}
+74.73%{translate:573px 528.9px}
+75.27%{translate:569.5px 533.5px}
+75.82%{translate:566px 537px}
+76.37%{translate:562.4px 539.2px}
+76.92%{translate:558.8px 540px}
+78.02%{translate:551.4px 539px}
+78.57%{translate:547.7px 537.9px}
+79.67%{translate:540.3px 534.5px}
+81.32%,100%{translate:529.8px 527.4px}
+}
+@keyframes alien-head-scale-2 {
+0%,70.33%{scale:0.922 0.922}
+73.63%{scale:0.96 0.96}
+80.22%{scale:0.97 0.97}
+81.32%,100%{scale:0.973 0.973}
+}
+@keyframes alien-eyes-closed-shown {
+0%,81.32%,100%{opacity:0}
+70.33%{opacity:1}
+}
+@keyframes alien-hand-shape {
+0%,25.27%{d:path("M204 66c-16 12-18 33-8 47s20 18 34 33c22 24 26 52 28 81 1 18-9 23-14 4-6-32-21-68-67-89-12-6-8-18-31-35-16-11-36-11-50 6-12 13-13 38 5 53s31 7 46 19c22 16 23 24 26 44 4 24-6 39-16 28-24-24-43-57-82-35-24 14-12 48-5 68 1 3-1 3-3 1-9-7-31-27-49-9-18 18-5 44 6 69 9 20 11 39 18 68 20 82 69 133 157 129 76-3 152-58 157-126 5-54-20-78-20-78 1-93-10-173-65-225-14-13-6-31-18-46s-33-18-49-7Z")}
+29.67%{d:path("M297 6c-20 2-32 18-31 35s14 26 13 46c-1 31-8 83-13 140-1 17-15 22-22 4-4-11-34-131-39-151-2-13 7-19 2-47-3-19-18-32-40-31-17 2-35 19-33 42s18 27 20 46c4 27 16 119 19 139 4 24-6 39-16 28-24-24-43-57-82-35-24 14-12 48-5 68 1 3-1 3-3 1-9-7-31-27-49-9-18 18-5 44 6 69 9 20 11 39 18 68 20 82 69 133 157 129 76-3 152-58 157-126 5-54-20-78-20-78 1-93-5-241-8-260-4-18 10-29 7-48s-18-32-38-30Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+34.07%{d:path("M357 12c-20-2-36 11-39 28s4 27 2 47c-2 21-32 84-48 140-5 17-24 22-31 4-4-11-62-128-70-148-5-11 3-19-7-46-7-18-23-28-45-22-17 4-31 25-24 47s22 23 28 41c9 26 39 107 44 126 6 23 0 39-10 28-24-24-43-57-82-35-24 14-12 48-5 68 1 3-1 3-3 1-9-7-31-27-49-9-18 18-5 44 6 69 9 20 11 39 18 68 20 82 69 133 157 129 76-3 152-58 157-126 5-54-20-78-20-78 1-93 31-229 32-248 1-19 17-26 19-45s-11-36-30-39Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+73.63%,43.96%{d:path("M345 10c-20-2-35 12-38 29s6 27 5 48c-1 20-28 88-40 140-4 17-24 22-31 4-4-11-55-130-63-149-4-12 4-19-5-47-5-18-22-29-43-24-17 4-33 23-27 46s21 24 26 42c8 27 33 111 38 130 6 23 0 39-10 28-24-24-43-57-82-35-24 14-12 48-5 68 1 3-1 3-3 1-9-7-31-27-49-9-18 18-5 44 6 69 9 20 11 39 18 68 20 82 69 133 157 129 76-3 152-58 157-126 5-54-20-78-20-78 1-93 24-232 24-251 0-19 16-26 17-46s-12-35-32-37Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+76.92%,100%{d:path("M393 40c-19-6-38 3-44 19s2 29-8 47c-14 28-44 65-68 122-6 16-22 21-29 3-4-11-4-132-2-153 2-12 12-15 16-44 3-18-7-36-28-41-18-4-40 7-45 30s9 31 6 50c-5 27-21 136-18 156 4 24-6 39-16 28-24-24-43-57-82-35-24 14-12 48-5 68 1 3-1 3-3 1-9-7-31-27-49-9-18 18-5 44 6 69 9 20 11 39 18 68 20 82 69 133 157 129 76-3 152-58 157-126 5-54-20-78-20-78-23-112 45-201 50-219 5-19 22-22 28-41s-3-37-21-44Z")}
+}
+@keyframes alien-hand-shape-2 {
+0%,25.27%{d:path("M112 97c13-7 26-8 40 2 15 10 19 33 31 37 55 21 62 62 71 94 2 7 2 5 2 5 0 0 1-4 1-4s3 17-6 18c-5 0-14-2-16-15-10-49-32-63-64-84-12-7-10-25-29-38-37-19-54 21-54 21s-1-24 24-36Z")}
+29.67%{d:path("M190 2c14 4 23 13 27 29 4 19-6 37-3 49 2 11 34 138 40 150 3 7 0 11 5 10 8-3 7-9 7-9s2 18-10 21c-12 4-17-6-21-18-2-4-37-140-40-152-3-14 11-26 6-48-13-39-54-23-54-23s16-17 43-9Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+34.07%{d:path("M141 10c15 1 26 8 33 24 7 17 1 37 5 48 5 11 65 136 71 148 3 7 5 10 10 9 8-1 10-8 10-8s-2 18-13 21c-12 4-21-6-26-18-2-4-64-135-69-147-6-13 5-27-4-48-20-36-57-12-57-12s13-20 40-17Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+73.63%,43.96%{d:path("M152 7c14 2 25 9 31 25 7 18-1 37 3 49 4 11 58 137 64 149 3 7 5 10 10 9 8-1 10-8 10-8s-2 18-13 21c-12 4-21-6-26-18-2-4-58-137-62-149-5-13 6-26-2-48-18-37-56-15-56-15s14-19 41-15Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+76.92%,100%{d:path("M251 0c12 8 19 19 17 36-1 19-16 33-18 45-1 12-2 137 4 149 3 7 2 7 8 7 8 1 9-6 9-6s-3 18-15 21c-12 4-17-6-21-18-2-4-4-144-3-157 1-14 18-21 20-44 0-41-44-37-44-37s20-12 43 4Z")}
+}
+@keyframes alien-hand-shape-3 {
+0%,25.27%{d:path("M203 68c0 0 6-4 13-4 8-1 18 1 27 12 10 13 2 28 14 39 49 44 71 157 69 220-7-3-73-30-93-35-28-6-50 15-60 45-5 14-12 31-21 33-14 4-47 14-44 44 3 38 39 39 49 37 14-1 28-5 47-25 9-10 25-33 25-33l14 11c0 0-21 17-32 39s-11 41-8 54c0-2 7-25 22-46 17-25 36-32 43-37s7-16-2-25c0 0-19-14-27-19s-15-7-25 5c-5 5-16 28-20 32-17 19-28 24-41 25-12 2-25-8-27-18s5-20 21-24c13-4 19-6 25-14s25-48 39-58c11-7 24-5 32-2 19 8 81 33 89 46s10 30 7 61c-3 34-35 73-85 97-17 8-55 20-55 20 82-5 157-59 162-125 3-45-7-64-14-73 1-63 4-161-73-244-5-5 1-20-16-38-12-13-29-13-41-9-7 2-14 9-14 9Z")}
+29.67%{d:path("M295 6c0 0 7 1 13 3 7 4 15 11 17 24 3 17-8 25-7 41 0 10 10 198 8 261-7-3-71-32-91-37-28-8-43 7-57 35-7 14-16 30-25 31-14 1-48 7-50 38-1 37 34 43 45 43 13 0 28-1 50-19 9-8 33-29 33-29l12 15c0 0-21 17-32 39s-11 41-8 54c0-2 7-25 22-46 17-25 36-32 43-37s7-16-2-25c0 0-15-16-22-21s-14-9-26 1c-5 4-24 25-28 29-19 17-31 20-44 19-12 0-24-11-24-21s7-19 24-21c13-2 19-3 26-11s25-40 41-50c10-7 24-3 31 0 18 9 80 35 88 48s10 30 7 61c-3 34-35 73-85 97-17 8-55 20-55 20 82-5 157-59 162-125 3-45-7-64-14-73 1-63-9-269-10-275-2-7 11-17 6-40-4-18-19-26-31-29-8-2-17 0-17 0Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+34.07%{d:path("M355 12c0 0 7 2 12 7 6 5 12 13 11 27-2 17-14 22-17 38-2 9-33 188-35 251-7-3-71-32-91-37-28-8-43 7-57 35-7 14-16 30-25 31-14 1-48 7-50 38-1 37 34 43 45 43 13 0 28-1 50-19 9-8 33-29 33-29l12 15c0 0-21 17-32 39s-11 41-8 54c0-2 7-25 22-46 17-25 36-32 43-37s7-16-2-25c0 0-15-16-22-21s-14-9-26 1c-5 4-24 25-28 29-19 17-31 20-44 19-12 0-24-11-24-21s7-19 24-21c13-2 19-3 26-11s25-40 41-50c10-7 24-3 31 0 18 9 80 35 88 48s10 30 7 61c-3 34-35 73-85 97-17 8-55 20-55 20 82-5 157-59 162-125 3-45-7-64-14-73 1-63 32-255 32-261 1-7 15-14 15-38 1-18-12-30-23-35-7-4-16-4-16-4Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+73.63%,43.96%{d:path("M343 10c0 0 7 2 12 6 7 5 13 13 13 26-1 18-13 23-15 39-2 10-25 191-27 254-7-3-71-32-91-37-28-8-43 7-57 35-7 14-16 30-25 31-14 1-48 7-50 38-1 37 34 43 45 43 13 0 28-1 50-19 9-8 33-29 33-29l12 15c0 0-21 17-32 39s-11 41-8 54c0-2 7-25 22-46 17-25 36-32 43-37s7-16-2-25c0 0-15-16-22-21s-14-9-26 1c-5 4-24 25-28 29-19 17-31 20-44 19-12 0-24-11-24-21s7-19 24-21c13-2 19-3 26-11s25-40 41-50c10-7 24-3 31 0 18 9 80 35 88 48s10 30 7 61c-3 34-35 73-85 97-17 8-55 20-55 20 82-5 157-59 162-125 3-45-7-64-14-73 1-63 24-259 24-265 0-6 14-14 13-38 0-18-13-29-24-34-7-3-17-3-17-3Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+76.92%,100%{d:path("M391 40c0 0 6 3 10 9 5 6 9 15 5 29-5 16-18 18-24 33-4 9-76 120-56 224-7-3-71-32-91-37-28-8-43 7-57 35-7 14-16 30-25 31-14 1-48 7-50 38-1 37 34 43 45 43 13 0 28-1 50-19 9-8 33-29 33-29l12 15c0 0-21 17-32 39s-11 41-8 54c0-2 7-25 22-46 17-25 36-32 43-37s7-16-2-25c0 0-15-16-22-21s-14-9-26 1c-5 4-24 25-28 29-19 17-31 20-44 19-12 0-24-11-24-21s7-19 24-21c13-2 19-3 26-11s25-40 41-50c10-7 24-3 31 0 18 9 80 35 88 48s10 30 7 61c-3 34-35 73-85 97-17 8-55 20-55 20 82-5 157-59 162-125 3-45-7-64-14-73-20-140 50-224 52-230 1-7 17-10 22-34 4-17-5-31-15-39-6-5-15-7-15-7Z")}
+}
+@keyframes alien-hand-shape-4 {
+0%,25.27%{d:path("M79 433c-11 0-23-7-27-19-6-16-1-30-1-30l-15-17c-19-21-24-44-24-44l47 49c7 7 7 7 6 21-1 5 2 18 13 20s30-9 33-21c0 0 14 7 0 28-5 8-20 14-32 13Z")}
+29.67%,76.92%,100%{d:path("M79 433c-11 0-23-7-27-19-6-16-1-30-1-30l-15-17c-19-21-24-44-24-44l47 49c7 7 7 7 6 21-1 5 2 18 13 20s23-3 26-16c0 0 7 23 7 23-8 10-20 14-32 13Z")}
+}
+@keyframes alien-hand-shape-5 {
+0%,25.27%{d:path("M174 232c0 0-5 25-15 15-21-21-46-58-84-36-23 13-25 46-12 72-36-22-49 3-49 3 27-10 57 20 60 25s14 29 17 37c0 0-9 47 33 54l20-21c-17 8-33-1-36-15-2-8 2-20 0-26s-23-50-29-65-11-33 2-44c8-7 24-7 34 0 21 15 28 26 30 28 9 9 17 13 26 5 5-5 6-14 3-32Z")}
+29.67%,76.92%,100%{d:path("M174 232c0 0-5 25-15 15-21-21-46-58-84-36-23 13-25 46-12 72-36-22-49 3-49 3 27-10 57 20 60 25s14 29 17 37c0 0-7 37 19 47l12-13c-3-1-12-8-14-16-2-8 2-20 0-26s-23-50-29-65-11-33 2-44c8-7 24-7 34 0 21 15 28 26 30 28 9 9 17 13 26 5 5-5 6-14 3-32Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+73.63%,34.07%{d:path("M168 232c0 0 1 25-9 15-21-21-46-58-84-36-23 13-25 46-12 72-36-22-49 3-49 3 27-10 57 20 60 25s14 29 17 37c0 0-7 37 19 47l12-13c-3-1-12-8-14-16-2-8 2-20 0-26s-23-50-29-65-11-33 2-44c8-7 24-7 34 0 21 15 28 26 30 28 9 9 17 13 26 5 5-5 2-14-3-32Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+}
+@keyframes alien-hand-shape-6 {
+0%,25.27%{d:path("M148 382c14-17 6-35 2-44l-29-66c-4-9 3-7 6-5 6 4 15 17 20 26 12 19 29 49 25 67l-11 18-13 4Z")}
+29.67%,76.92%,100%{d:path("M152 366c4-9 2-19-2-28l-29-66c-4-9 3-7 6-5 6 4 15 17 20 26 12 19 29 49 25 67l-10 11-10-5Z")}
+}
+@keyframes alien-hand-translate-2 {
+0%,25.27%{translate:170.5px 737.8px}
+25.82%{translate:171.7px 735.3px}
+26.37%{translate:173.3px 729.9px}
+26.92%{translate:175.1px 723.6px}
+27.47%{translate:176.9px 718.9px}
+28.02%{translate:178.6px 715.4px}
+28.57%{translate:180.4px 712.8px}
+29.12%{translate:182px 710.8px}
+30.22%{translate:184.8px 707.6px}
+31.32%{translate:187.2px 705.4px}
+32.97%{translate:190px 703.2px}
+35.16%{translate:192.3px 701.6px}
+37.91%{translate:193.5px 700.9px}
+61.54%{translate:193.5px 700.8px}
+62.64%{translate:193.5px 699.8px}
+65.38%,68.68%{translate:193.5px 693px}
+66.48%{translate:193.5px 691.1px}
+67.03%{translate:193.5px 690.8px}
+68.13%{translate:193.5px 691.8px}
+69.23%{translate:193.5px 694.7px}
+69.78%{translate:193.5px 696.9px}
+70.33%{translate:193.5px 699.7px}
+70.88%{translate:193.5px 703.3px}
+71.43%{translate:193.5px 707.5px}
+71.98%{translate:193.5px 712.8px}
+72.53%{translate:193.5px 719.3px}
+73.08%{translate:193.5px 727.3px}
+73.63%{translate:193.5px 737.8px}
+74.18%{translate:191.9px 749.4px}
+74.73%{translate:189.6px 761.1px}
+75.27%{translate:187.8px 773.3px}
+75.82%{translate:186.9px 786.3px}
+76.37%{translate:187.6px 800.4px}
+76.92%,100%{translate:191.5px 816.8px}
+}
+@keyframes alien-hand-rotate-2 {
+0%,25.27%{rotate:0.67deg}
+73.63%,38.46%{rotate:0deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+76.92%,100%{rotate:-33.38deg}
+}
+@keyframes alien-hand-scale-2 {
+0%,25.27%{scale:0.86 0.86}
+25.82%{scale:0.87 0.87}
+26.37%{scale:0.89 0.89}
+26.92%{scale:0.914 0.914}
+27.47%{scale:0.932 0.932}
+28.02%{scale:0.945 0.945}
+28.57%{scale:0.955 0.955}
+29.67%{scale:0.969 0.969}
+31.32%{scale:0.983 0.983}
+33.52%{scale:0.993 0.993}
+35.71%{scale:0.998 0.998}
+70.33%,38.46%{scale:1 1;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+76.92%,100%{scale:0.629 0.629}
+}
+@keyframes alien-hand-shown-3 {
+0%,76.92%,100%{opacity:0}
+25.27%{opacity:1}
+}
+</style>
+<g class="alien-hand-closed-shown-2"><g class="alien-hand-closed-18"><g transform="translate(-125.7 -122.5)"><path class="alien-hand-closed" d="M140 49c0 17-8 26-13 16-10-21-16-48-47-41-20 4-25 18-24 33 0 2-2 2-3 0-4-7-15-26-31-17-9 6-22 40-13 63 5 16 12 31 16 37 9 13 10 31 19 50 19 44 59 51 103 43 54-9 101-58 97-106-3-38-23-52-23-52"/><path class="alien-hand-closed-2" d="M213 70c-6-2-39 20-54 18-20-2-29 10-35 32-4 10-8 22-15 24-10 2-33 10-30 32 3 26 28 26 36 25 9-1 19-4 33-19 6-7 27-38 27-38-7-7-18-5-22 3-3 5-6 11-8 17-5 16-3 30 1 38-1-1 2-18 10-34 9-20 24-23 18-26s-10-5-18 4c-3 3-13 20-16 23-12 14-20 17-29 19-8 1-18-5-19-12s3-15 14-18c9-3 13-4 17-11s14-31 23-39c7-6 17-5 22-4 14 4 46-19 53-11s10 20 12 42c1 24-17 55-49 78-11 7-37 20-37 20 57-13 104-59 100-106-3-32-12-44-18-50"/><path class="alien-hand-closed-3" d="M213 70c-6-2-39 20-54 18-20-2-29 10-35 32-4 10-8 22-15 24-10 2-33 10-30 32 3 26 28 26 36 25 9-1 19-4 33-19 6-7 27-38 27-38-7-7-18-5-22 3-3 5-6 11-8 17-5 16-3 30 1 38-1-1 2-18 10-34 9-20 24-23 18-26s-10-5-18 4c-3 3-13 20-16 23-12 14-20 17-29 19-8 1-18-5-19-12s3-15 14-18c9-3 13-4 17-11s14-31 23-39c7-6 17-5 22-4 14 4 46-19 53-11s10 20 12 42c1 24-17 55-49 78-11 7-37 20-37 20 57-13 104-59 100-106-3-32-12-44-18-50"/><path class="alien-hand-closed-4" d="M65 201c-8 1-17-3-21-11-6-10-4-21-4-21l-15-29c-11-16-13-32-13-32s27 48 33 52 5 4 6 14c0 4 3 12 11 13s16-5 17-14l7 15c-4 8-12 12-21 13Z"/><path class="alien-hand-closed-5" d="M65 201c-8 1-17-3-21-11-6-10-4-21-4-21l-15-29c-11-16-13-32-13-32s27 48 33 52 5 4 6 14c0 4 3 12 11 13s16-5 17-14l7 15c-4 8-12 12-21 13Z"/><path class="alien-hand-closed-6" d="M140 51c0 0-4 17-9 8-10-19-19-49-49-43-18 4-21 15-29 34-20-22-34-8-34-8 20-1 31 24 31 28-1 2-6 16-1 30 6 17 13 37 15 39 0 0 0 27 19 32l7-11c-2 0-10-4-12-10s-1-14-3-18l-16-38c-6-16 2-29 3-35 3-11 9-24 20-28 7-3 17 0 23 8 11 14 13 23 14 25 4 8 9 12 16 9 5-2 5-9 5-22Z"/><path class="alien-hand-closed-7" d="M140 51c0 0-4 17-9 8-10-19-19-49-49-43-18 4-21 15-29 34-20-22-34-8-34-8 20-1 31 24 31 28-1 2-6 16-1 30 6 17 13 37 15 39 0 0 0 27 19 32l7-11c-2 0-10-4-12-10s-1-14-3-18l-16-38c-6-16 2-29 3-35 3-11 9-24 20-28 7-3 17 0 23 8 11 14 13 23 14 25 4 8 9 12 16 9 5-2 5-9 5-22Z"/><path class="alien-hand-closed-8" d="M109 145c1-7-1-13-5-19-8-13-16-48-17-54-1-7 3-4 5-2 3 3 16 16 18 23 4 16 13 33 13 46l-7 8-7-2Z"/><path class="alien-hand-closed-9" d="M109 145c1-7-1-13-5-19-8-13-16-48-17-54-1-7 3-4 5-2 3 3 16 16 18 23 4 16 13 33 13 46l-7 8-7-2Z"/><path class="alien-hand-closed-10" d="M142 67c-4 15-22 81-28 101-4 15 5 22 0 39s-23 24-36 19c-16-5-23-19-19-34 6-21 14-23 16-32 3-16 16-115 20-124 7-20 28-23 38-20 10 3 40 30 44 44s-40 19-40 19"/><path class="alien-hand-closed-11" d="M83 37c-4 10-12 111-14 120s-15 19-18 33c-2 13 2 22 11 30 16 14 33 6 33 6s-34-1-31-32c3-18 17-22 19-33 1-9 18-120 19-123 7-26 65-8 71 30s18 29 16 9-15-63-46-67c-30-5-45-10-60 27Z"/><path class="alien-hand-closed-12" d="M83 37c-4 10-12 111-14 120s-15 19-18 33c-2 13 2 22 11 30 16 14 33 6 33 6s-34-1-31-32c3-18 17-22 19-33 1-9 18-120 19-123 7-26 65-8 71 30s18 29 16 9-15-63-46-67c-30-5-45-10-60 27Z"/><path class="alien-hand-closed-13" d="M182 72c-3 16-14 83-17 104-3 14 7 21 4 38s-21 27-34 24c-17-4-24-18-22-32 3-22 11-24 12-34 1-16 4-116 6-125 5-21 26-26 36-24 11 2 43 25 49 38s-38 24-38 24"/><path class="alien-hand-closed-14" d="M124 44c-3 10-4 117-5 126s-13 20-14 35c-1 13 4 21 13 28 18 12 34 3 34 3s-34 2-35-29c2-18 15-24 16-35 0-9 5-121 6-124 4-27 63-15 74 22s20 27 16 7-15-52-45-59c-30-8-49-12-60 26Z"/><path class="alien-hand-closed-15" d="M124 44c-3 10-4 117-5 126s-13 20-14 35c-1 13 4 21 13 28 18 12 34 3 34 3s-34 2-35-29c2-18 15-24 16-35 0-9 5-121 6-124 4-27 63-15 74 22s20 27 16 7-15-52-45-59c-30-8-49-12-60 26Z"/><path class="alien-hand-closed-16" d="M192 93c-3 15-13 54-19 75-3 10-10 13-10 13s13-73 15-88c3-16 14 0 14 0Z"/><path class="alien-hand-closed-17" d="M192 93c-3 15-13 54-19 75-3 10-10 13-10 13s13-73 15-88c3-16 14 0 14 0Z"/></g></g></g><g class="alien-hand-shown-2"><g class="alien-hand-2"><g transform="translate(-192.6 -276)"><path class="alien-hand-closed" d="M393 40c-19-6-38 3-44 19s2 29-8 47c-14 28-44 65-68 122-6 16-22 21-29 3-4-11-4-132-2-153 2-12 12-15 16-44 3-18-7-36-28-41-18-4-40 7-45 30s9 31 6 50c-5 27-21 136-18 156 4 24-6 39-16 28-24-24-43-57-82-35-24 14-12 48-5 68 1 3-1 3-3 1-9-7-31-27-49-9-18 18-5 44 6 69 9 20 11 39 18 68 20 82 69 133 157 129 76-3 152-58 157-126 5-54-20-78-20-78-23-112 45-201 50-219s22-22 28-41-3-37-21-44Z"/><path class="alien-hand" d="M251 0c12 8 19 19 17 36-1 19-16 33-18 45s-2 137 4 149c3 7 2 7 8 7 8 1 9-6 9-6s-3 18-15 21-17-6-21-18c-2-4-4-144-3-157 1-14 18-21 20-44 0-41-44-37-44-37s20-12 43 4Z"/><path class="alien-hand" d="M391 40c0 0 6 3 10 9 5 6 9 15 5 29-5 16-18 18-24 33-4 9-76 120-56 224-7-3-71-32-91-37-28-8-43 7-57 35-7 14-16 30-25 31-14 1-48 7-50 38-1 37 34 43 45 43 13 0 28-1 50-19 9-8 33-29 33-29l12 15c0 0-21 17-32 39s-11 41-8 54c0-2 7-25 22-46 17-25 36-32 43-37s7-16-2-25c0 0-15-16-22-21s-14-9-26 1c-5 4-24 25-28 29-19 17-31 20-44 19-12 0-24-11-24-21s7-19 24-21c13-2 19-3 26-11s25-40 41-50c10-7 24-3 31 0 18 9 80 35 88 48s10 30 7 61c-3 34-35 73-85 97-17 8-55 20-55 20 82-5 157-59 162-125 3-45-7-64-14-73-20-140 50-224 52-230s17-10 22-34c4-17-5-31-15-39-6-5-15-7-15-7Z"/><path class="alien-hand" d="M79 433c-11 0-23-7-27-19-6-16-1-30-1-30l-15-17c-19-21-24-44-24-44l47 49c7 7 7 7 6 21-1 5 2 18 13 20s23-3 26-16l7 23c-8 10-20 14-32 13Z"/><path class="alien-hand" d="M174 232c0 0-5 25-15 15-21-21-46-58-84-36-23 13-25 46-12 72-36-22-49 3-49 3 27-10 57 20 60 25s14 29 17 37c0 0-7 37 19 47l12-13c-3-1-12-8-14-16s2-20 0-26-23-50-29-65-11-33 2-44c8-7 24-7 34 0 21 15 28 26 30 28 9 9 17 13 26 5 5-5 6-14 3-32Z"/><path class="alien-hand" d="M152 366c4-9 2-19-2-28l-29-66c-4-9 3-7 6-5 6 4 15 17 20 26 12 19 29 49 25 67l-10 11-10-5Z"/></g></g></g><g class="alien-head-2"><g transform="translate(-458.4 -486.3)"><path class="alien-head" d="M786 151c-86-92-213-151-338-151-222 0-448 189-448 411 0 124 113 281 228 393l0 0c96 98 197 168 242 168 106 0 446-319 446-541 0-107-51-206-130-280Z"/></g></g><g class="alien-head-2"><g transform="translate(-458.4 -486.3)"><g class="alien-null-face"><g transform="matrix(1 0 0 1 -152.2 200.9)"><path class="alien-mouth" d="M152 106c-75 0-128-44-144-69-6-8-8-18-4-27 3-6 10-10 16-10 3 0 5 1 7 2 38 11 71 29 125 29s88-17 125-29c2-1 5-1 7-1 7 0 13 3 16 9 4 9 3 20-3 28-16 24-70 68-145 68Z"/></g></g></g></g><g class="alien-head-2"><g transform="translate(-458.4 -486.3)"><g class="alien-null-face"><g transform="matrix(1 0 0 1 -391.4 -169.2)"><g class="alien-eyes-fade-2"><path class="alien-eyes" d="M312 310c-24 31-142 31-231-51-81-74-76-205-49-232s153-27 231 51 78 203 49 232Z"/><path class="alien-eyes-2" d="M520 78c77-78 204-77 231-51s28 153-49 231-202 79-231 50-28-153 49-230Z"/></g></g></g></g></g><g class="alien-eyes-closed-shown-2"><g class="alien-head-3"><g transform="translate(-458.4 -486.3)"><g class="alien-null-face-2"><g transform="matrix(1.04 0 0 1.04 -454.3 -120.4)"><path class="alien-eyes-closed" d="M332 264c-45 11-129-3-195-64-33-31-52-71-60-109"/><path class="alien-eyes-closed" d="M797 77c-7 41-25 87-60 122-59 59-147 73-195 62"/></g></g></g></g></g><g class="alien-hand-shown-4"><g class="alien-hand-9"><g transform="translate(-192.6 -276)"><path class="alien-hand-3" d="M204 66c-16 12-18 33-8 47s20 18 34 33c22 24 26 52 28 81 1 18-9 23-14 4-6-32-21-68-67-89-12-6-8-18-31-35-16-11-36-11-50 6-12 13-13 38 5 53s31 7 46 19c22 16 23 24 26 44 4 24-6 39-16 28-24-24-43-57-82-35-24 14-12 48-5 68 1 3-1 3-3 1-9-7-31-27-49-9-18 18-5 44 6 69 9 20 11 39 18 68 20 82 69 133 157 129 76-3 152-58 157-126 5-54-20-78-20-78 1-93-10-173-65-225-14-13-6-31-18-46s-33-18-49-7Z"/><path class="alien-hand-4" d="M112 97c13-7 26-8 40 2 15 10 19 33 31 37 55 21 62 62 71 94 2 7 2 5 2 5 0 0 1-4 1-4s3 17-6 18c-5 0-14-2-16-15-10-49-32-63-64-84-12-7-10-25-29-38-37-19-54 21-54 21s-1-24 24-36Z"/><path class="alien-hand-5" d="M203 68c0 0 6-4 13-4 8-1 18 1 27 12 10 13 2 28 14 39 49 44 71 157 69 220-7-3-73-30-93-35-28-6-50 15-60 45-5 14-12 31-21 33-14 4-47 14-44 44 3 38 39 39 49 37 14-1 28-5 47-25 9-10 25-33 25-33l14 11c0 0-21 17-32 39s-11 41-8 54c0-2 7-25 22-46 17-25 36-32 43-37s7-16-2-25c0 0-19-14-27-19s-15-7-25 5c-5 5-16 28-20 32-17 19-28 24-41 25-12 2-25-8-27-18s5-20 21-24c13-4 19-6 25-14s25-48 39-58c11-7 24-5 32-2 19 8 81 33 89 46s10 30 7 61c-3 34-35 73-85 97-17 8-55 20-55 20 82-5 157-59 162-125 3-45-7-64-14-73 1-63 4-161-73-244-5-5 1-20-16-38-12-13-29-13-41-9-7 2-14 9-14 9Z"/><path class="alien-hand-6" d="M79 433c-11 0-23-7-27-19-6-16-1-30-1-30l-15-17c-19-21-24-44-24-44l47 49c7 7 7 7 6 21-1 5 2 18 13 20s30-9 33-21c0 0 14 7 0 28-5 8-20 14-32 13Z"/><path class="alien-hand-7" d="M174 232c0 0-5 25-15 15-21-21-46-58-84-36-23 13-25 46-12 72-36-22-49 3-49 3 27-10 57 20 60 25s14 29 17 37c0 0-9 47 33 54l20-21c-17 8-33-1-36-15-2-8 2-20 0-26s-23-50-29-65-11-33 2-44c8-7 24-7 34 0 21 15 28 26 30 28 9 9 17 13 26 5 5-5 6-14 3-32Z"/><path class="alien-hand-8" d="M148 382c14-17 6-35 2-44l-29-66c-4-9 3-7 6-5 6 4 15 17 20 26 12 19 29 49 25 67l-11 18-13 4Z"/></g></g></g>
+</svg>

@@ -1,0 +1,25 @@
+import type { ReactElement } from 'react'
+import { ActivityRow } from '@/frontend/components/activity/ActivityRow'
+import type { ActivityLine } from '@/shared/schemas/activity/activities'
+import { openPage } from '@/frontend/services/navigation/navigationOpenPage'
+import { useApp } from '@/frontend/hooks/app/useApp'
+import { relDay } from '@/frontend/services/clock/clockDays'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface ActivityPastRowProps {
+  item: ActivityLine
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function ActivityPastRow({ item }: ActivityPastRowProps): ReactElement {
+  const { t, fmt } = useApp()
+  return (
+    <ActivityRow
+      item={item}
+      about={relDay(item.date, t, fmt.date)}
+      onOpen={() => openPage(`/activity?id=${item.id}`)}
+    />
+  )
+}

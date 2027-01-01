@@ -1,0 +1,506 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji canoe">
+<style>
+.canoe { --loop: 3.467s; --time: calc(var(--loop) * var(--emoji-tempo)); }
+.canoe-canoe { fill: var(--emoji-yellow-38) }
+.canoe-canoe-2 { fill: var(--emoji-brown-10) }
+.canoe-canoe-3 { fill: var(--emoji-orange-67) }
+.canoe-canoe-4 { fill: var(--emoji-brown-55) }
+.canoe-canoe-5 { animation: canoe-canoe-translate var(--time) linear, canoe-canoe-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.canoe-shadow { fill: var(--emoji-brown-55); animation: canoe-shadow-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.canoe-mask { fill: #ffffff }
+.canoe-mask-2 { animation: canoe-mask-translate var(--time) linear, canoe-mask-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.canoe-shadow-shown-2 { animation: canoe-shadow-shown var(--time) steps(1, end) }
+.canoe-shadow-2 { fill: var(--emoji-brown-55); animation: canoe-shadow-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.canoe-mask-3 { animation: canoe-mask-translate-2 var(--time) linear, canoe-mask-rotate-2 var(--time) cubic-bezier(.33,.04,.67,.94) }
+.canoe-canoe-6 { animation: canoe-canoe-translate-2 var(--time) linear, canoe-canoe-rotate-2 var(--time) linear }
+.canoe-shadow-shown-4 { animation: canoe-shadow-shown-3 var(--time) steps(1, end) }
+.canoe-paddle-shadow { fill: var(--emoji-brown-10); animation: canoe-paddle-shadow-shape var(--time) linear }
+.canoe-paddle-shadow-2 { translate: 286px 471.6px; animation: canoe-paddle-shadow-scale var(--time) linear }
+.canoe-null { animation: canoe-null-translate var(--time) linear, canoe-null-rotate var(--time) linear, canoe-null-scale var(--time) linear }
+.canoe-paddle-shadow-shown-2 { animation: canoe-paddle-shadow-shown var(--time) steps(1, end) }
+.canoe-paddle-shadow-3 { fill: var(--emoji-brown-55); animation: canoe-paddle-shadow-shape-2 var(--time) linear }
+.canoe-paddle-shadow-4 { scale: 0.95 0.95; animation: canoe-paddle-shadow-translate var(--time) linear }
+.canoe-null-2 { animation: canoe-null-translate-2 var(--time) linear, canoe-null-rotate-2 var(--time) linear, canoe-null-scale-2 var(--time) linear }
+.canoe-paddle-shadow-shown-4 { animation: canoe-paddle-shadow-shown-3 var(--time) steps(1, end) }
+.canoe-shaft { fill: none; stroke: var(--emoji-yellow-38); stroke-width: 32; animation: canoe-shaft-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.canoe-null-3 { animation: canoe-null-translate-3 var(--time) linear, canoe-null-rotate-3 var(--time) cubic-bezier(.83,0,.49,1), canoe-null-scale-3 var(--time) linear }
+.canoe-paddle-blade { fill: var(--emoji-yellow-38); animation: canoe-paddle-blade-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.canoe-paddle-blade-2 { translate: 150.9px 264.6px; animation: canoe-paddle-blade-scale var(--time) linear }
+.canoe-grip { fill: var(--emoji-grey-22); animation: canoe-grip-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.canoe-canoe-7 { animation: canoe-canoe-translate-3 var(--time) linear, canoe-canoe-rotate-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.canoe-canoe-shown-2 { animation: canoe-canoe-shown var(--time) steps(1, end) }
+.canoe-shadow-3 { rotate: 0.85deg; animation: canoe-shadow-translate var(--time) linear, canoe-shadow-scale var(--time) linear }
+.canoe-canoe-8 { animation: canoe-canoe-translate-4 var(--time) linear, canoe-canoe-rotate-4 var(--time) linear }
+.canoe-shadow-shown-6 { animation: canoe-shadow-shown-5 var(--time) steps(1, end) }
+.canoe-shadow-4 { rotate: 0.85deg; animation: canoe-shadow-translate-2 var(--time) linear }
+.canoe-canoe-9 { animation: canoe-canoe-translate-5 var(--time) linear, canoe-canoe-rotate-5 var(--time) linear }
+.canoe-shadow-shown-8 { animation: canoe-shadow-shown-7 var(--time) steps(1, end) }
+.canoe-paddle { fill: var(--emoji-yellow-38); animation: canoe-paddle-shape var(--time) linear }
+.canoe-paddle-2 { translate: 150.9px 264.6px }
+.canoe-null-4 { animation: canoe-null-translate-4 var(--time) linear, canoe-null-rotate-4 var(--time) linear, canoe-null-scale-4 var(--time) linear }
+.canoe-paddle-3 { fill: var(--emoji-yellow-38); animation: canoe-paddle-shape-2 var(--time) linear }
+.canoe-paddle-4 { translate: 150.9px 264.6px; animation: canoe-paddle-scale var(--time) linear }
+.canoe-null-5 { animation: canoe-null-translate-5 var(--time) linear, canoe-null-rotate-5 var(--time) linear, canoe-null-scale-5 var(--time) linear }
+@keyframes canoe-canoe-translate {
+0%,37.5%,100%{translate:519.2px 794.8px}
+1.92%,25.96%{translate:519.2px 795.2px}
+5.77%,59.62%{translate:519.2px 793.3px}
+7.21%,20.19%{translate:519.2px 793.6px}
+14.42%{translate:519.2px 794.5px}
+16.35%{translate:519.2px 794.6px}
+21.63%{translate:519.2px 793.8px}
+23.08%,93.75%{translate:519.2px 794px}
+28.85%{translate:519.2px 794.9px}
+32.69%,86.54%,95.19%,85.58%{translate:519.2px 793.9px}
+36.06%,74.04%,98.08%{translate:519.2px 794.7px}
+41.35%,50.48%{translate:519.2px 793.1px}
+43.27%{translate:519.2px 793.2px}
+47.12%,57.69%{translate:519.2px 793.7px}
+54.81%{translate:519.2px 794.1px}
+63.46%{translate:519.2px 795.4px}
+64.9%,79.33%{translate:519.2px 795.7px}
+67.31%{translate:519.2px 796.1px}
+72.12%{translate:519.2px 795px}
+76.92%{translate:519.2px 795.9px}
+90.38%{translate:519.2px 794.3px}
+}
+@keyframes canoe-canoe-rotate {
+0%,100%{rotate:0deg}
+7.69%,27.88%,49.04%,70.19%,91.35%{rotate:-1deg}
+17.31%,39.42%,59.62%,81.73%{rotate:1deg}
+}
+@keyframes canoe-shadow-shape {
+0%{d:path("M22 2c0 0 15 79 4 133-14 58-26 61-26 61 0 0 88-1 111-5 0 0-60-191-60-191l-29 2Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+4.81%{d:path("M-47-4c0 0 23 41 34 105 9 59 13 95 13 95 0 0 88-1 111-5 0 0-60-191-60-191l-98-4Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+6.73%{d:path("M-150-8c0 0-8 41-16 100-7 57 0 115 0 115 0 0 91-9 99-17-12-58 9-193 9-193l-92-5Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+10.58%{d:path("M-219 0c0 0 1 31-30 87-30 52-52 94-52 94 0 0 114 19 112 9-20-99 55-196 55-196l-85 6Z");animation-timing-function:cubic-bezier(.81,0,.83,.83)}
+18.27%{d:path("M-99 12c0 0-24 27-43 80-19 43-48 93-48 93 0 0 134 45 160 14-13-67-23-202-23-202l-46 15Z")}
+19.23%{d:path("M-75-6c0 0-21 55-34 107-13 38-24 99-24 99 0 0 86 39 128-3-10-51-48-181-48-181l-22-22Z")}
+21.15%{d:path("M10-6c0 0 12 59 10 109-5 30-19 98-19 98 0 0 158 27 179-75-5-24-96-123-96-123l-74-9Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+24.04%{d:path("M120-18c0 0 27 32 44 115 9 49-14 97-14 97 0 0 225 16 227-141 0 0-142-71-142-71l-115 0Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+25%,100%{d:path("M134-52c0 0 30 23 77 57 19 13 67 56 92 53 18-2 94-96 54-114 0 0-95-51-95-51l-128 55Z")}
+}
+@keyframes canoe-mask-translate {
+0%{translate:519.2px 794.8px}
+1.92%,25.96%,100%{translate:519.2px 795.2px}
+5.77%{translate:519.2px 793.3px}
+7.21%,20.19%{translate:519.2px 793.6px}
+14.42%{translate:519.2px 794.5px}
+16.35%{translate:519.2px 794.6px}
+21.63%{translate:519.2px 793.8px}
+23.08%{translate:519.2px 794px}
+}
+@keyframes canoe-mask-rotate {
+0%{rotate:0deg}
+7.69%{rotate:-1deg}
+17.31%{rotate:1deg;animation-timing-function:linear}
+20.19%{rotate:0.63deg;animation-timing-function:linear}
+25.96%,100%{rotate:-0.83deg}
+}
+@keyframes canoe-shadow-shown {
+0%{opacity:1}
+25.96%,100%{opacity:0}
+}
+@keyframes canoe-shadow-shape-2 {
+0%,85.58%{d:path("M-214-121c0 0-35-16-107 29-20 12 49-20-33 26-34 19 33 108 45 108 15 0 130-130 130-130l-35-33Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+86.54%{d:path("M-228-39c0 0-35-16-107 29-20 12 34 1-53 38-54 23 38 111 60 109 40-8 131-152 131-152l-31-24Z")}
+87.5%{d:path("M-222-19c0 0-27 5-79 55-25 32-93 78-120 121-10 16 130 46 135 41-2-49 122-208 122-208l-58-9Z")}
+88.46%{d:path("M-216 1c0 0-19 26-51 82-30 52-110 92-110 92 0 0 193 26 191 15-19-98 54-196 54-196l-84 7Z")}
+90.38%{d:path("M-201 2c0 0-2 30-32 85-28 51-83 107-83 107 0 0 149 11 151-3-18-94 44-196 44-196l-80 7Z")}
+92.31%{d:path("M-110-4c0 0-32 49-57 103-25 53-69 96-69 96 0 0 149 27 157 16-14-70 2-215 2-215l-33 0Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+100%{d:path("M22 2c0 0 15 79 4 133-14 58-26 61-26 61 0 0 88-1 111-5 0 0-60-191-60-191l-29 2Z")}
+}
+@keyframes canoe-mask-translate-2 {
+0%,85.58%{translate:506.7px 280.7px}
+90.38%{translate:506.7px 281.3px}
+92.31%{translate:506.7px 281.4px}
+95.19%{translate:506.7px 280.8px}
+100%{translate:506.7px 281.6px}
+}
+@keyframes canoe-mask-rotate-2 {
+0%,85.58%{rotate:-0.67deg}
+87.5%{rotate:0deg;animation-timing-function:cubic-bezier(.33,.92,.67,1)}
+100%{rotate:0.3deg}
+}
+@keyframes canoe-canoe-translate-2 {
+86.54%,95.19%,0%,85.58%{translate:519.2px 793.9px}
+90.38%{translate:519.2px 794.3px}
+93.75%{translate:519.2px 794px}
+98.08%{translate:519.2px 794.7px}
+100%{translate:519.2px 794.8px}
+}
+@keyframes canoe-canoe-rotate-2 {
+0%,85.58%{rotate:0.3deg}
+89.42%{rotate:-0.79deg}
+91.35%{rotate:-1deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+100%{rotate:0deg}
+}
+@keyframes canoe-shadow-shown-3 {
+0%{opacity:0}
+85.58%,100%{opacity:1}
+}
+@keyframes canoe-paddle-shadow-shape {
+23.08%,0%{d:path("M170 351l73-41c12-8 10-18 6-28-20-41-74-123-106-168s-117-114-117-114l-26 15c0 0 29 109 42 151 23 71 75 143 101 181 7 10 17 10 27 4Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+28.85%{d:path("M61 166l72-41c13-9 11-19 6-29-20-41-34-49-66-94s-94-86-94-86l-26 15c0 0 9 76 23 119 23 70 31 73 57 111 7 10 17 11 28 5Z")}
+29.81%{d:path("M66 175l73-41c12-8 10-19 6-28-20-42-37-55-69-100s-96-88-96-88l-26 14c0 0 11 79 24 121 23 71 35 79 61 118 7 9 17 10 27 4Z")}
+30.77%,100%{d:path("M81 197l72-41c12-8 11-18 6-28-20-41-44-68-76-113s-101-93-101-93l-25 14c0 0 14 85 28 127 22 71 42 92 68 130 7 10 17 10 28 4Z")}
+}
+@keyframes canoe-paddle-shadow-scale {
+28.85%,0%{scale:1 1}
+29.81%{scale:0.996 0.996}
+30.77%,100%{scale:0.987 0.987}
+}
+@keyframes canoe-null-translate {
+0%{translate:474px 344px}
+0.96%{translate:474.6px 337.6px}
+1.92%{translate:471.5px 315.3px}
+2.88%{translate:465.4px 275.6px}
+3.85%{translate:459.7px 223.9px}
+4.81%{translate:463.6px 180.8px}
+5.77%{translate:476.4px 174.6px}
+6.73%{translate:495.4px 188.1px}
+7.69%{translate:537.8px 237.6px}
+8.65%{translate:583.5px 300.5px}
+9.62%{translate:617.8px 350.3px}
+10.58%{translate:637.4px 378.2px}
+11.54%{translate:644px 386px}
+12.5%{translate:646.1px 384.5px}
+13.46%{translate:644.2px 376.2px}
+14.42%{translate:638.3px 363.9px}
+15.38%{translate:628.6px 348.6px}
+16.35%{translate:614.6px 331.5px}
+17.31%{translate:595.7px 314.9px}
+18.27%{translate:572.3px 303.7px}
+19.23%{translate:539.6px 299.4px}
+20.19%{translate:502.4px 302.1px}
+21.15%{translate:465.9px 310px}
+22.12%{translate:431.9px 320.9px}
+23.08%{translate:404px 332px}
+24.04%{translate:366.3px 300.8px}
+25%{translate:321.5px 261.7px}
+25.96%{translate:283.9px 228.4px}
+26.92%{translate:256.8px 204px}
+27.88%{translate:240.9px 189.2px}
+28.85%{translate:236px 184px}
+29.81%{translate:246px 181.3px}
+30.77%,100%{translate:275.2px 176.2px}
+}
+@keyframes canoe-null-rotate {
+0%{rotate:0deg;animation-timing-function:cubic-bezier(.83,0,.49,1)}
+11.54%{rotate:75deg;animation-timing-function:cubic-bezier(.63,0,.83,.88)}
+23.08%{rotate:-23deg;animation-timing-function:cubic-bezier(.17,.83,.83,1)}
+28.85%{rotate:-30deg}
+29.81%{rotate:-23.78deg}
+30.77%,100%{rotate:-11.17deg}
+}
+@keyframes canoe-null-scale {
+23.08%,0%{scale:1 1}
+25.96%{scale:0.998 0.998}
+27.88%{scale:0.995 0.995}
+29.81%{scale:0.987 0.987}
+30.77%,100%{scale:0.981 0.981}
+}
+@keyframes canoe-paddle-shadow-shown {
+0%{opacity:1}
+30.77%,100%{opacity:0}
+}
+@keyframes canoe-paddle-shadow-shape-2 {
+0%,81.73%{d:path("M74 206l80-48c12-8 11-18 6-28-20-41-40-71-72-116s-100-82-100-82l-26 15c0 0 5 83 19 126 22 70 39 90 66 129 6 9 16 10 27 4Z")}
+82.69%,100%{d:path("M73 207l80-48c13-8 11-18 6-28-19-41-39-70-71-116s-100-80-100-80l-25 14c0 0 4 83 17 125 23 71 39 90 66 128 6 10 16 11 27 5Z")}
+}
+@keyframes canoe-paddle-shadow-translate {
+82.69%,0%,81.73%{translate:150.9px 264.6px}
+84.62%,100%{translate:160.6px 278px}
+}
+@keyframes canoe-null-translate-2 {
+0%,81.73%{translate:693.4px 194.8px}
+82.69%{translate:721px 208px}
+83.65%{translate:707.7px 241.3px}
+84.62%{translate:691px 279.2px}
+85.58%,100%{translate:675.6px 313.5px}
+}
+@keyframes canoe-null-rotate-2 {
+0%,81.73%{rotate:85.16deg}
+82.69%{rotate:99deg}
+83.65%{rotate:95.71deg}
+85.58%,100%{rotate:88.85deg}
+}
+@keyframes canoe-null-scale-2 {
+82.69%,0%,81.73%{scale:0.93 0.93}
+85.58%,100%{scale:0.96 0.96}
+}
+@keyframes canoe-paddle-shadow-shown-3 {
+0%,85.58%,100%{opacity:0}
+81.73%{opacity:1}
+}
+@keyframes canoe-shaft-shape {
+23.08%,0%{d:path("M16 16l343 597")}
+28.85%{d:path("M16 16l205 355")}
+75.96%,34.62%,90.38%,100%{d:path("M16 16l313 537");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+82.69%{d:path("M16 16l205 355");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+}
+@keyframes canoe-null-translate-3 {
+0%,100%{translate:474px 344px}
+0.96%{translate:474.6px 337.6px}
+1.92%{translate:471.5px 315.3px}
+2.88%{translate:465.4px 275.6px}
+3.85%{translate:459.7px 223.9px}
+4.81%{translate:463.6px 180.8px}
+5.77%{translate:476.4px 174.6px}
+6.73%{translate:495.4px 188.1px}
+7.69%{translate:537.8px 237.6px}
+8.65%{translate:583.5px 300.5px}
+9.62%{translate:617.8px 350.3px}
+10.58%{translate:637.4px 378.2px}
+11.54%{translate:644px 386px}
+12.5%{translate:646.1px 384.5px}
+13.46%{translate:644.2px 376.2px}
+14.42%{translate:638.3px 363.9px}
+15.38%{translate:628.6px 348.6px}
+16.35%{translate:614.6px 331.5px}
+17.31%{translate:595.7px 314.9px}
+18.27%{translate:572.3px 303.7px}
+19.23%{translate:539.6px 299.4px}
+20.19%{translate:502.4px 302.1px}
+21.15%{translate:465.9px 310px}
+22.12%{translate:431.9px 320.9px}
+23.08%{translate:404px 332px}
+24.04%{translate:366.3px 300.8px}
+25%{translate:321.5px 261.7px}
+25.96%{translate:283.9px 228.4px}
+26.92%{translate:256.8px 204px}
+27.88%{translate:240.9px 189.2px}
+28.85%{translate:236px 184px}
+29.81%{translate:246px 181.3px}
+30.77%{translate:275.2px 176.2px}
+31.73%{translate:321.2px 170.9px}
+32.69%{translate:381.2px 168.5px}
+33.65%{translate:449.9px 174.7px}
+34.62%{translate:508.8px 196.7px}
+35.58%{translate:538.5px 245.3px}
+36.54%{translate:564.9px 299.2px}
+37.5%{translate:587.1px 346.8px}
+38.46%{translate:604.2px 384.4px}
+39.42%{translate:615.1px 409.1px}
+40.38%{translate:619px 418px}
+41.35%{translate:618.1px 416.9px}
+42.31%{translate:615.5px 413.1px}
+43.27%{translate:610.5px 406.2px}
+44.23%{translate:602.5px 396.3px}
+45.19%{translate:590.3px 384.5px}
+46.15%{translate:575.4px 375.6px}
+47.12%{translate:550.1px 370.1px}
+48.08%{translate:524px 369.9px}
+49.04%{translate:506.9px 371.9px}
+50%{translate:497.8px 373.5px}
+50.96%{translate:495px 374px}
+51.92%{translate:493.1px 364.5px}
+52.88%{translate:489.3px 341.7px}
+53.85%{translate:485px 310.9px}
+54.81%{translate:481.5px 274.7px}
+55.77%{translate:480.9px 235.6px}
+56.73%{translate:497.2px 208px}
+57.69%{translate:521.8px 244.1px}
+58.65%{translate:546.9px 288.2px}
+59.62%{translate:569.1px 328.8px}
+60.58%{translate:587.4px 362.7px}
+61.54%{translate:601.4px 389px}
+62.5%{translate:611.2px 407.6px}
+63.46%{translate:617px 418.5px}
+64.42%{translate:619px 422px}
+65.38%{translate:603.2px 412.4px}
+66.35%{translate:577.2px 398.6px}
+67.31%{translate:548.6px 384.7px}
+68.27%{translate:522.5px 374px}
+69.23%{translate:509.7px 371.8px}
+70.19%{translate:500.8px 373.1px}
+71.15%{translate:495.1px 375.1px}
+72.12%{translate:493px 376px}
+73.08%{translate:490.7px 353.4px}
+74.04%{translate:490.5px 308px}
+75%{translate:496.1px 257.2px}
+75.96%{translate:510.3px 209.8px}
+76.92%{translate:537.1px 174.7px}
+77.88%{translate:572.5px 163.5px}
+78.85%{translate:605.9px 165.8px}
+79.81%{translate:636.7px 173.2px}
+80.77%{translate:665.6px 183.1px}
+81.73%{translate:693.4px 194.8px}
+82.69%{translate:721px 208px}
+83.65%{translate:707.7px 241.3px}
+84.62%{translate:691px 279.2px}
+85.58%{translate:675.6px 313.5px}
+86.54%{translate:662.8px 342.1px}
+87.5%{translate:652.9px 364.2px}
+88.46%{translate:646.1px 379.7px}
+89.42%{translate:642.1px 388.9px}
+90.38%{translate:641px 392px}
+91.35%{translate:623.8px 371.6px}
+92.31%{translate:589.8px 335.4px}
+93.27%{translate:548.1px 302.5px}
+94.23%{translate:518.3px 304.1px}
+95.19%{translate:504.7px 312px}
+96.15%{translate:492.1px 321.2px}
+97.12%{translate:482.3px 329.8px}
+98.08%{translate:475.6px 337px}
+99.04%{translate:472.8px 342.4px}
+}
+@keyframes canoe-null-rotate-3 {
+0%,100%{rotate:0deg}
+11.54%{rotate:75deg;animation-timing-function:cubic-bezier(.63,0,.83,.88)}
+23.08%{rotate:-23deg;animation-timing-function:cubic-bezier(.17,.83,.83,1)}
+28.85%{rotate:-30deg;animation-timing-function:cubic-bezier(.17,0,.47,1)}
+40.38%{rotate:75deg;animation-timing-function:cubic-bezier(.79,0,.67,1)}
+50.96%{rotate:-7deg;animation-timing-function:cubic-bezier(.78,0,.44,1)}
+64.42%{rotate:75deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+74.04%{rotate:-12deg;animation-timing-function:cubic-bezier(.21,0,.83,.83)}
+82.69%{rotate:99deg;animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+90.38%{rotate:75deg;animation-timing-function:cubic-bezier(.17,0,.24,1)}
+}
+@keyframes canoe-null-scale-3 {
+23.08%,0%,90.38%,100%{scale:1 1}
+25.96%{scale:0.998 0.998}
+28.85%{scale:0.991 0.991}
+30.77%{scale:0.981 0.981}
+31.73%{scale:0.974 0.974}
+34.62%{scale:0.946 0.946}
+35.58%{scale:0.94 0.94}
+37.5%{scale:0.933 0.933}
+82.69%,40.38%{scale:0.93 0.93}
+88.46%{scale:0.988 0.988}
+89.42%{scale:0.995 0.995}
+}
+@keyframes canoe-paddle-blade-shape {
+23.08%,0%{d:path("M170 351l73-41c12-8 10-18 6-28-20-41-74-123-106-168s-117-114-117-114l-26 15c0 0 29 109 42 151 23 71 75 143 101 181 7 10 17 10 27 4Z")}
+28.85%{d:path("M52 151l72-41c13-8 11-18 6-28-20-41-33-51-65-96s-95-84-95-84l-26 14c0 0 7 80 21 123 23 70 33 69 59 108 7 9 17 10 28 4Z");animation-timing-function:cubic-bezier(.33,0,.3,1)}
+75.96%,38.46%,90.38%,100%{d:path("M169 346l72-41c13-8 11-18 6-28-19-41-74-123-106-169s-116-113-116-113l-26 14c0 0 28 110 42 152 23 70 74 142 101 181 6 9 16 10 27 4Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+82.69%{d:path("M65 192l80-47c12-8 11-18 6-28-20-41-39-70-71-116s-100-80-100-80l-26 14c0 0 4 83 18 125 23 71 39 90 66 128 6 10 16 10 27 4Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+}
+@keyframes canoe-paddle-blade-scale {
+28.85%,0%,90.38%,100%{scale:1 1}
+29.81%{scale:0.998 0.998}
+30.77%{scale:0.992 0.992}
+32.69%{scale:0.971 0.971}
+33.65%{scale:0.963 0.963}
+34.62%{scale:0.958 0.958}
+36.54%{scale:0.952 0.952}
+82.69%,38.46%{scale:0.95 0.95;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes canoe-grip-shape {
+23.08%,0%,34.62%,90.38%,100%{d:path("M72 59c0 0-27 16-27 16-10-15-19-20-30-22-6-1-12-6-13-12-2-7 1-13 8-17 0 0 32-19 32-19 7-4 14-5 20 0 5 3 7 12 5 20-4 11-1 20 5 34Z")}
+28.85%{d:path("M68 53c0 0-6-8-18-1-13 8-9 18-9 18-6-10-15-12-25-12-5 0-10-3-10-7-1-5-6-16 18-34 24-17 37-6 41-3 5 2 6 8 2 14-4 9-2 15 1 25Z")}
+75.96%{d:path("M72 59c0 0-27 16-27 16-10-15-19-20-30-22-6-1-12-6-13-12-2-7 1-13 8-17 0 0 32-19 32-19 7-4 14-5 20 0 5 3 7 12 5 20-4 11-1 20 5 34Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+82.69%{d:path("M68 53c0 0-6-8-18-1-13 8-9 18-9 18-6-10-15-12-25-12-5 0-10-3-10-7-1-5-6-16 18-34 24-17 37-6 41-3 5 2 6 8 2 14-4 9-2 15 1 25Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+}
+@keyframes canoe-canoe-translate-3 {
+0%,29.81%,37.5%{translate:519.2px 794.8px}
+32.69%{translate:519.2px 793.9px}
+36.06%,74.04%{translate:519.2px 794.7px}
+41.35%,50.48%{translate:519.2px 793.1px}
+43.27%{translate:519.2px 793.2px}
+47.12%,57.69%{translate:519.2px 793.7px}
+54.81%{translate:519.2px 794.1px}
+59.62%{translate:519.2px 793.3px}
+63.46%{translate:519.2px 795.4px}
+64.9%,79.33%{translate:519.2px 795.7px}
+67.31%{translate:519.2px 796.1px}
+72.12%{translate:519.2px 795px}
+76.92%{translate:519.2px 795.9px}
+83.65%,100%{translate:519.2px 794.5px}
+}
+@keyframes canoe-canoe-rotate-3 {
+0%,29.81%{rotate:-0.85deg;animation-timing-function:linear}
+36.54%{rotate:0.69deg;animation-timing-function:linear}
+39.42%,59.62%{rotate:1deg}
+49.04%,70.19%{rotate:-1deg}
+81.73%{rotate:1deg;animation-timing-function:linear}
+83.65%,100%{rotate:0.79deg}
+}
+@keyframes canoe-canoe-shown {
+0%,83.65%,100%{opacity:0}
+29.81%{opacity:1}
+}
+@keyframes canoe-shadow-translate {
+0%,83.65%{translate:455.3px -55px}
+84.62%,100%{translate:455.6px -23px}
+}
+@keyframes canoe-shadow-scale {
+0%,83.65%{scale:-0.968 1}
+84.62%,100%{scale:-1 1}
+}
+@keyframes canoe-canoe-translate-4 {
+0%,83.65%{translate:519.2px 794.5px}
+85.58%,100%{translate:519.2px 793.9px}
+}
+@keyframes canoe-canoe-rotate-4 {
+0%,83.65%{rotate:0.79deg}
+85.58%,100%{rotate:0.3deg}
+}
+@keyframes canoe-shadow-shown-5 {
+0%,85.58%,100%{opacity:0}
+83.65%{opacity:1}
+}
+@keyframes canoe-shadow-translate-2 {
+0%,25%{translate:581.7px -1.3px}
+27.88%,100%{translate:555.8px -64.7px}
+}
+@keyframes canoe-canoe-translate-5 {
+0%,25%{translate:519.2px 794.8px}
+26.92%{translate:519.2px 795.3px}
+27.88%,100%{translate:519.2px 795px}
+}
+@keyframes canoe-canoe-rotate-5 {
+0%,25%{rotate:-0.63deg}
+27.88%,100%{rotate:-1deg}
+}
+@keyframes canoe-shadow-shown-7 {
+0%,27.88%,100%{opacity:0}
+25%{opacity:1}
+}
+@keyframes canoe-paddle-shape {
+0%,25%{d:path("M140 299l72-41c13-8 11-18 6-28-20-41-64-104-95-149s-112-106-112-106l-25 14c0 0 23 102 36 144 23 71 64 124 90 162 7 10 17 11 28 4Z")}
+26.92%{d:path("M82 203l73-41c12-8 10-18 6-28-20-41-44-70-76-115s-101-92-101-92l-25 15c0 0 12 87 26 130 23 70 44 88 70 127 7 9 17 10 27 4Z")}
+27.88%,100%{d:path("M60 166l73-41c12-8 10-19 6-28-20-41-36-56-68-102s-97-86-97-86l-26 15c0 0 9 81 23 124 22 70 36 75 62 114 7 9 17 10 27 4Z")}
+}
+@keyframes canoe-null-translate-4 {
+0%,25%{translate:321.5px 261.7px}
+25.96%{translate:283.9px 228.4px}
+26.92%{translate:256.8px 204px}
+27.88%,100%{translate:240.9px 189.2px}
+}
+@keyframes canoe-null-rotate-4 {
+0%,25%{rotate:-27.69deg}
+25.96%{rotate:-28.69deg}
+26.92%{rotate:-29.36deg}
+27.88%,100%{rotate:-29.8deg}
+}
+@keyframes canoe-null-scale-4 {
+0%,25%{scale:0.999 0.999}
+27.88%,100%{scale:0.995 0.995}
+}
+@keyframes canoe-paddle-shape-2 {
+0%,83.65%{d:path("M69 198l79-47c13-8 11-18 7-28-20-41-41-72-73-118s-100-82-100-82l-26 15c0 0 5 84 19 126 22 71 40 92 67 130 6 10 16 10 27 4Z")}
+84.62%{d:path("M79 213l79-46c12-9 10-19 6-29-20-41-44-77-76-122s-102-85-102-85l-26 14c0 0 8 86 21 129 23 70 44 96 71 135 6 9 16 10 27 4Z")}
+85.58%,100%{d:path("M92 233l78-46c13-8 11-18 6-28-19-41-48-84-80-129s-104-90-104-90l-26 15c0 0 11 89 24 132 23 70 49 103 75 142 7 9 17 10 27 4Z")}
+}
+@keyframes canoe-paddle-scale {
+0%,83.65%{scale:0.954 0.954}
+85.58%,100%{scale:0.968 0.968}
+}
+@keyframes canoe-null-translate-5 {
+0%,83.65%{translate:707.7px 241.3px}
+84.62%{translate:691px 279.2px}
+85.58%,100%{translate:675.6px 313.5px}
+}
+@keyframes canoe-null-rotate-5 {
+0%,83.65%{rotate:95.71deg}
+85.58%,100%{rotate:88.85deg}
+}
+@keyframes canoe-null-scale-5 {
+0%,83.65%{scale:0.94 0.94}
+85.58%,100%{scale:0.96 0.96}
+}
+</style>
+<defs><mask id="canoe-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="canoe-mask-2"><g transform="translate(-506.7 -280.8)"><path class="canoe-mask" d="M925 2c0 0-57 33-136 48-65 12-199 24-292 24s-241-8-299-19c-71-12-128-51-128-51s-27 99 122 130c134 28 377 52 597 0 185-44 136-132 136-132Z"/><path class="canoe-mask" d="M979 119c-9-45-51-115-51-115s-28 66-143 97c-45 12-167 26-286 28-120-2-235-11-280-23-115-31-149-102-149-102s-43 70-52 115c-18 94 29 147 177 183 71 18 194 27 316 27s245-9 316-27c148-36 170-90 152-183Z"/><path class="canoe-mask" d="M118 113c1 5-1 10-3 15-9 27-13 60-6 87 2 6 4 13 7 20 2 5-3 10-8 8-11-3-34-17-50-50-13-26-10-56-5-83 3-12 13-42 29-31 5 4 34 30 36 34Z"/><path class="canoe-mask" d="M497 90c-224 2-325-26-328-27l-22 17c0 0 87 48 353 48s364-56 364-56l-36-16c-4 1-130 33-331 34Z"/><path class="canoe-mask" d="M928 4c-3-4-6-1-6-1 0 1-24 70-145 95-46 10-159 21-278 23-112-2-231-11-279-23-108-26-148-93-150-94 0 0-5 2 0 14s44 71 147 96c49 12 167 21 282 23 120-2 235-12 281-23 112-27 141-84 144-91s6-16 4-19Z"/><path class="canoe-mask" d="M513 123l-25 0 4-36 18 0 3 36Z"/><path class="canoe-mask" d="M314 116l-83-8 37-33 81 6-35 35Z"/><path class="canoe-mask" d="M691 115l77-14-34-32-79 7 36 39Z"/></g></g></mask><mask id="canoe-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="canoe-canoe-6"><g transform="translate(-506.7 -280.8)"><g class="canoe-mask-3"><g transform="translate(-506.7 -280.8)"><path class="canoe-mask" d="M925 2c0 0-57 33-136 48-65 12-199 24-292 24s-241-8-299-19c-71-12-128-51-128-51s-27 99 122 130c134 28 377 52 597 0 185-44 136-132 136-132Z"/><path class="canoe-mask" d="M979 119c-9-45-51-115-51-115s-28 66-143 97c-45 12-167 26-286 28-120-2-235-11-280-23-115-31-149-102-149-102s-43 70-52 115c-18 94 29 147 177 183 71 18 194 27 316 27s245-9 316-27c148-36 170-90 152-183Z"/><path class="canoe-mask" d="M118 113c1 5-1 10-3 15-9 27-13 60-6 87 2 6 4 13 7 20 2 5-3 10-8 8-11-3-34-17-50-50-13-26-10-56-5-83 3-12 13-42 29-31 5 4 34 30 36 34Z"/><path class="canoe-mask" d="M497 90c-224 2-325-26-328-27l-22 17c0 0 87 48 353 48s364-56 364-56l-36-16c-4 1-130 33-331 34Z"/><path class="canoe-mask" d="M928 4c-3-4-6-1-6-1 0 1-24 70-145 95-46 10-159 21-278 23-112-2-231-11-279-23-108-26-148-93-150-94 0 0-5 2 0 14s44 71 147 96c49 12 167 21 282 23 120-2 235-12 281-23 112-27 141-84 144-91s6-16 4-19Z"/><path class="canoe-mask" d="M513 123l-25 0 4-36 18 0 3 36Z"/><path class="canoe-mask" d="M314 116l-83-8 37-33 81 6-35 35Z"/><path class="canoe-mask" d="M691 115l77-14-34-32-79 7 36 39Z"/></g></g></g></g></mask><mask id="canoe-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="canoe-canoe-8"><g transform="translate(-506.7 -280.8)"><path class="canoe-mask" d="M925 2c0 0-57 33-136 48-65 12-199 24-292 24s-241-8-299-19c-71-12-128-51-128-51s-12 74 137 104c134 28 331 44 562 10 187-28 156-116 156-116Z"/></g></g></mask><mask id="canoe-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="canoe-canoe-9"><g transform="translate(-506.7 -280.8)"><path class="canoe-mask" d="M925 2c0 0-57 33-136 48-65 12-199 24-292 24s-241-8-299-19c-71-12-128-51-128-51s-12 74 137 104c134 28 331 44 562 10 187-28 156-116 156-116Z"/></g></g></mask></defs>
+<g class="canoe-canoe-5"><g transform="translate(-506.7 -280.8)"><path class="canoe-canoe" d="M925 2c0 0-57 33-136 48-65 12-199 24-292 24s-241-8-299-19c-71-12-128-51-128-51s-27 99 122 130c134 28 377 52 597 0 185-44 136-132 136-132Z"/><path class="canoe-canoe-2" d="M979 119c-9-45-51-115-51-115s-28 66-143 97c-45 12-167 26-286 28-120-2-235-11-280-23-115-31-149-102-149-102s-43 70-52 115c-18 94 29 147 177 183 71 18 194 27 316 27s245-9 316-27c148-36 170-90 152-183Z"/><path class="canoe-canoe-3" d="M118 113c1 5-1 10-3 15-9 27-13 60-6 87 2 6 4 13 7 20 2 5-3 10-8 8-11-3-34-17-50-50-13-26-10-56-5-83 3-12 13-42 29-31 5 4 34 30 36 34Z"/><path class="canoe-canoe-4" d="M497 90c-224 2-325-26-328-27l-22 17c0 0 87 48 353 48s364-56 364-56l-36-16c-4 1-130 33-331 34Z"/><path class="canoe-canoe" d="M928 4c-3-4-6-1-6-1 0 1-24 70-145 95-46 10-159 21-278 23-112-2-231-11-279-23-108-26-148-93-150-94 0 0-5 2 0 14s44 71 147 96c49 12 167 21 282 23 120-2 235-12 281-23 112-27 141-84 144-91s6-16 4-19Z"/><path class="canoe-canoe" d="M513 123l-25 0 4-36 18 0 3 36Z"/><path class="canoe-canoe" d="M314 116l-83-8 37-33 81 6-35 35Z"/><path class="canoe-canoe" d="M691 115l77-14-34-32-79 7 36 39Z"/></g></g><g class="canoe-shadow-shown-2"><g mask="url(#canoe-window)"><g transform="matrix(1 0 0 1 586.6 645.9)"><path class="canoe-shadow" d="M22 2c0 0 15 79 4 133-14 58-26 61-26 61 0 0 88-1 111-5 0 0-60-191-60-191l-29 2Z"/></g></g></g><g class="canoe-shadow-shown-4"><g mask="url(#canoe-window-2)"><g transform="matrix(1 0 0 1 586.6 645.9)"><path class="canoe-shadow-2" d="M-214-121c0 0-35-16-107 29-20 12 49-20-33 26-34 19 33 108 45 108 15 0 130-130 130-130l-35-33Z"/></g></g></g><g class="canoe-paddle-shadow-shown-2"><g class="canoe-null"><g class="canoe-paddle-shadow-2"><g transform="translate(-127.8 -178.8)"><path class="canoe-paddle-shadow" d="M170 351l73-41c12-8 10-18 6-28-20-41-74-123-106-168s-117-114-117-114l-26 15c0 0 29 109 42 151 23 71 75 143 101 181 7 10 17 10 27 4Z"/></g></g></g></g><g class="canoe-paddle-shadow-shown-4"><g class="canoe-null-2"><g class="canoe-paddle-shadow-4"><g transform="translate(7.2 28.1)"><path class="canoe-paddle-shadow-3" d="M74 206l80-48c12-8 11-18 6-28-20-41-40-71-72-116s-100-82-100-82l-26 15c0 0 5 83 19 126 22 70 39 90 66 129 6 9 16 10 27 4Z"/></g></g></g></g><g class="canoe-null-3"><g transform="matrix(1 0 0 1 -11.9 -7)"><path class="canoe-shaft" d="M16 16l343 597"/></g></g><g class="canoe-null-3"><g class="canoe-paddle-blade-2"><g transform="translate(7.2 28.1)"><path class="canoe-paddle-blade" d="M170 351l73-41c12-8 10-18 6-28-20-41-74-123-106-168s-117-114-117-114l-26 15c0 0 29 109 42 151 23 71 75 143 101 181 7 10 17 10 27 4Z"/></g></g></g><g class="canoe-null-3"><g transform="matrix(1 0 0 1 -43.9 -39.8)"><path class="canoe-grip" d="M72 59c0 0-27 16-27 16-10-15-19-20-30-22-6-1-12-6-13-12-2-7 1-13 8-17 0 0 32-19 32-19 7-4 14-5 20 0 5 3 7 12 5 20-4 11-1 20 5 34Z"/></g></g><g class="canoe-canoe-shown-2"><g class="canoe-canoe-7"><g transform="translate(-506.7 -280.8)"><path class="canoe-canoe" d="M925 2c0 0-57 33-136 48-65 12-199 24-292 24s-241-8-299-19c-71-12-128-51-128-51s-27 99 122 130c134 28 377 52 597 0 185-44 136-132 136-132Z"/><path class="canoe-canoe-2" d="M979 119c-9-45-51-115-51-115s-28 66-143 97c-45 12-167 26-286 28-120-2-235-11-280-23-115-31-149-102-149-102s-43 70-52 115c-18 94 29 147 177 183 71 18 194 27 316 27s245-9 316-27c148-36 170-90 152-183Z"/><path class="canoe-canoe-3" d="M118 113c1 5-1 10-3 15-9 27-13 60-6 87 2 6 4 13 7 20 2 5-3 10-8 8-11-3-34-17-50-50-13-26-10-56-5-83 3-12 13-42 29-31 5 4 34 30 36 34Z"/><path class="canoe-canoe-4" d="M497 90c-224 2-325-26-328-27l-22 17c0 0 87 48 353 48s364-56 364-56l-36-16c-4 1-130 33-331 34Z"/><path class="canoe-canoe" d="M928 4c-3-4-6-1-6-1 0 1-24 70-145 95-46 10-159 21-278 23-112-2-231-11-279-23-108-26-148-93-150-94 0 0-5 2 0 14s44 71 147 96c49 12 167 21 282 23 120-2 235-12 281-23 112-27 141-84 144-91s6-16 4-19Z"/><path class="canoe-canoe" d="M513 123l-25 0 4-36 18 0 3 36Z"/><path class="canoe-canoe" d="M314 116l-83-8 37-33 81 6-35 35Z"/><path class="canoe-canoe" d="M691 115l77-14-34-32-79 7 36 39Z"/></g></g></g><g class="canoe-canoe-5"><g transform="translate(-506.7 -280.8)"><path class="canoe-canoe" d="M928 4c-3-4-6-1-6-1 0 1-24 70-145 95-46 10-159 21-278 23-112-2-231-11-279-23-108-26-148-93-150-94 0 0-5 2 0 14s44 71 147 96c49 12 167 21 282 23 120-2 235-12 281-23 112-27 141-84 144-91s6-16 4-19Z"/></g></g><g class="canoe-shadow-shown-6"><g mask="url(#canoe-window-3)"><g class="canoe-canoe-8"><g transform="translate(-506.7 -280.8)"><g class="canoe-shadow-3"><path class="canoe-canoe-4" d="M165 27c0 0-191-34-150-4 93 67 96 85 129 116 18 17 110-34 94-49-20-18-73-63-73-63Z"/></g></g></g></g></g><g class="canoe-shadow-shown-8"><g mask="url(#canoe-window-4)"><g class="canoe-canoe-9"><g transform="translate(-506.7 -280.8)"><g class="canoe-shadow-4"><path class="canoe-canoe-4" d="M165 27c0 0-191-34-150-4 93 67 96 85 129 116 18 17 110-34 94-49-20-18-73-63-73-63Z"/></g></g></g></g></g><g class="canoe-shadow-shown-8"><g class="canoe-null-4"><g class="canoe-paddle-2"><g transform="translate(7.2 28.1)"><path class="canoe-paddle" d="M140 299l72-41c13-8 11-18 6-28-20-41-64-104-95-149s-112-106-112-106l-25 14c0 0 23 102 36 144 23 71 64 124 90 162 7 10 17 11 28 4Z"/></g></g></g></g><g class="canoe-shadow-shown-6"><g class="canoe-null-5"><g class="canoe-paddle-4"><g transform="translate(7.2 28.1)"><path class="canoe-paddle-3" d="M69 198l79-47c13-8 11-18 7-28-20-41-41-72-73-118s-100-82-100-82l-26 15c0 0 5 84 19 126 22 71 40 92 67 130 6 10 16 10 27 4Z"/></g></g></g></g>
+</svg>

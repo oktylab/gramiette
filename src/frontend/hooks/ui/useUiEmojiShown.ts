@@ -1,0 +1,12 @@
+import { useEffect, useId } from 'react'
+import { uiEmojiMoves } from '@/frontend/services/ui/UiEmojiMoves'
+import { useUiEmojiLeft } from './useUiEmojiLeft'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function useUiEmojiShown(): string {
+  const place = `shown ${useId()}`
+  useUiEmojiLeft(place)
+  useEffect(() => uiEmojiMoves.begin(place), [place])
+  return place
+}

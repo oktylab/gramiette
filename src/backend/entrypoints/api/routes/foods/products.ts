@@ -1,0 +1,9 @@
+import { products } from '@/shared/schemas/foods/products'
+import { routes } from '@/backend/entrypoints/api/http/routeGroup'
+import { ProductService } from '@/backend/services/foods/ProductService'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export default routes(products, {
+  search: async ({ scope, user, body }) => ({ items: await scope.use(ProductService).search(user, body) }),
+})

@@ -1,0 +1,374 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji birthday-cake">
+<style>
+.birthday-cake { --loop: 2.633s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.367; }
+.birthday-cake-cake { fill: var(--emoji-yellow-41); animation: birthday-cake-cake-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.birthday-cake-cake-2 { fill: var(--emoji-orange-10) }
+.birthday-cake-shade { stop-color: var(--emoji-yellow-2) }
+.birthday-cake-shade-2 { stop-color: var(--emoji-yellow-19) }
+.birthday-cake-shade-3 { stop-color: var(--emoji-yellow-9) }
+.birthday-cake-cake-3 { fill: url(#birthday-cake-light); animation: birthday-cake-cake-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.birthday-cake-cake-4 { fill: var(--emoji-grey) }
+.birthday-cake-cake-5 { fill: var(--emoji-yellow-2); animation: birthday-cake-cake-shape-3 var(--time) cubic-bezier(.33,0,.83,.83) }
+.birthday-cake-cake-6 { fill: var(--emoji-yellow-2); animation: birthday-cake-cake-shape-4 var(--time) cubic-bezier(.33,0,.83,.83) }
+.birthday-cake-cake-7 { fill: var(--emoji-yellow-2); animation: birthday-cake-cake-shape-5 var(--time) cubic-bezier(.33,0,.83,.83) }
+.birthday-cake-cake-8 { fill: var(--emoji-yellow-2); animation: birthday-cake-cake-shape-6 var(--time) cubic-bezier(.33,0,.83,.83) }
+.birthday-cake-cake-9 { fill: var(--emoji-yellow-2); animation: birthday-cake-cake-shape-7 var(--time) cubic-bezier(.33,0,.83,.83) }
+.birthday-cake-cake-10 { animation: birthday-cake-cake-translate var(--time) cubic-bezier(.17,.17,.69,.85) }
+.birthday-cake-null-cake { translate: 512px 1020px; animation: birthday-cake-null-cake-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.birthday-cake-cake-mask { fill: #ffffff; animation: birthday-cake-cake-mask-shape var(--time) steps(1, end) }
+.birthday-cake-cake-mask-2 { fill: #ffffff; animation: birthday-cake-cake-mask-shape-2 var(--time) steps(1, end) }
+.birthday-cake-cake-shown-2 { animation: birthday-cake-cake-shown var(--time) steps(1, end) }
+.birthday-cake-interior { fill: var(--emoji-yellow-41) }
+.birthday-cake-cake-11 { translate: -2.1px -321.6px }
+.birthday-cake-null-cake-2 { translate: 512px 1020px }
+.birthday-cake-interior-mask { fill: #ffffff; animation: birthday-cake-interior-mask-shape var(--time) steps(1, end) }
+.birthday-cake-interior-shown-2 { animation: birthday-cake-interior-shown var(--time) steps(1, end) }
+.birthday-cake-interior-shadow { fill: var(--emoji-brown-53); animation: birthday-cake-interior-shadow-shape var(--time) steps(1, end) }
+.birthday-cake-interior-mask-2 { fill: #ffffff; animation: birthday-cake-interior-mask-shape-2 var(--time) steps(1, end) }
+.birthday-cake-null-berrys { translate: 383.2px 78.1px }
+.birthday-cake-berry { fill: var(--emoji-red-9) }
+.birthday-cake-berry-2 { fill: var(--emoji-red-4) }
+.birthday-cake-berry-3 { animation: birthday-cake-berry-translate var(--time) cubic-bezier(.17,.17,.83,.83), birthday-cake-berry-scale var(--time) linear }
+.birthday-cake-null-berrys-2 { animation: birthday-cake-null-berrys-translate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.birthday-cake-berry-mask { fill: #ffffff }
+.birthday-cake-null-berry-masks { animation: birthday-cake-null-berry-masks-translate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.birthday-cake-berry-shown-2 { animation: birthday-cake-berry-shown var(--time) steps(1, end) }
+.birthday-cake-berry-4 { animation: birthday-cake-berry-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), birthday-cake-berry-scale-2 var(--time) linear }
+.birthday-cake-berry-5 { animation: birthday-cake-berry-translate-3 var(--time) cubic-bezier(.17,.17,.83,.83), birthday-cake-berry-scale-3 var(--time) linear }
+.birthday-cake-berry-shown-4 { animation: birthday-cake-berry-shown-3 var(--time) steps(1, end) }
+.birthday-cake-berry-6 { animation: birthday-cake-berry-translate-4 var(--time) cubic-bezier(.17,.17,.83,.83), birthday-cake-berry-scale var(--time) linear }
+.birthday-cake-berry-7 { fill: var(--emoji-red-4) }
+.birthday-cake-berry-8 { animation: birthday-cake-berry-translate-5 var(--time) cubic-bezier(.17,.17,.83,.83), birthday-cake-berry-scale-4 var(--time) linear }
+.birthday-cake-berry-shown-6 { animation: birthday-cake-berry-shown-5 var(--time) steps(1, end) }
+.birthday-cake-berry-9 { animation: birthday-cake-berry-translate-6 var(--time) cubic-bezier(.17,.17,.83,.83), birthday-cake-berry-scale-5 var(--time) linear }
+.birthday-cake-berry-10 { animation: birthday-cake-berry-translate-7 var(--time) cubic-bezier(.17,.17,.83,.83), birthday-cake-berry-scale-6 var(--time) linear }
+.birthday-cake-shade-4 { stop-color: var(--emoji-yellow); stop-opacity: 0.7 }
+.birthday-cake-shade-5 { stop-color: var(--emoji-yellow); stop-opacity: 0.35 }
+.birthday-cake-shade-6 { stop-color: var(--emoji-yellow); stop-opacity: 0.331 }
+.birthday-cake-shade-7 { stop-color: var(--emoji-yellow); stop-opacity: 0 }
+.birthday-cake-glow { fill: url(#birthday-cake-light-2) }
+.birthday-cake-glow-fade-2 { animation: birthday-cake-glow-fade var(--time) cubic-bezier(.17,.17,.67,1) }
+.birthday-cake-glow-shown-2 { animation: birthday-cake-glow-shown var(--time) steps(1, end) }
+.birthday-cake-candle { fill: var(--emoji-blue-4); animation: birthday-cake-candle-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.birthday-cake-candle-2 { translate: 292.6px 76.2px; animation: birthday-cake-candle-rotate var(--time) cubic-bezier(.17,.17,.67,1) }
+.birthday-cake-candle-3 { fill: var(--emoji-pink-24); animation: birthday-cake-candle-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.birthday-cake-candle-4 { translate: 390px 119.1px; animation: birthday-cake-candle-rotate-2 var(--time) cubic-bezier(.17,.17,.67,1) }
+.birthday-cake-candle-5 { fill: var(--emoji-red-1); animation: birthday-cake-candle-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.birthday-cake-candle-6 { translate: 482.5px 74.8px; animation: birthday-cake-candle-rotate-3 var(--time) cubic-bezier(.17,.17,.67,1) }
+.birthday-cake-shade-8 { stop-color: var(--emoji-orange-65) }
+.birthday-cake-shade-9 { stop-color: var(--emoji-yellow-15) }
+.birthday-cake-shade-10 { stop-color: var(--emoji-yellow-5) }
+.birthday-cake-flame { fill: url(#birthday-cake-light-3); animation: birthday-cake-flame-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.birthday-cake-flame-2 { animation: birthday-cake-flame-translate var(--time) cubic-bezier(.17,.17,.67,1), birthday-cake-flame-rotate var(--time) cubic-bezier(.33,0,.5,1), birthday-cake-flame-scale var(--time) linear }
+.birthday-cake-flame-3 { fill: url(#birthday-cake-light-4); animation: birthday-cake-flame-shape-2 var(--time) cubic-bezier(.33,0,.83,.83) }
+.birthday-cake-flame-4 { animation: birthday-cake-flame-translate-2 var(--time) cubic-bezier(.17,.17,.67,1), birthday-cake-flame-rotate var(--time) cubic-bezier(.33,0,.5,1), birthday-cake-flame-scale var(--time) linear }
+.birthday-cake-flame-5 { fill: url(#birthday-cake-light-5); animation: birthday-cake-flame-shape-3 var(--time) cubic-bezier(.33,0,.83,.83) }
+.birthday-cake-flame-6 { animation: birthday-cake-flame-translate-3 var(--time) cubic-bezier(.17,.17,.67,1), birthday-cake-flame-rotate var(--time) cubic-bezier(.33,0,.5,1), birthday-cake-flame-scale var(--time) linear }
+.birthday-cake-smoke { fill: var(--emoji-grey-29); animation: birthday-cake-smoke-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.birthday-cake-smoke-2 { fill: var(--emoji-grey-29); animation: birthday-cake-smoke-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.birthday-cake-smoke-3 { fill: var(--emoji-grey-29); animation: birthday-cake-smoke-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.birthday-cake-smoke-fade-2 { animation: birthday-cake-smoke-fade var(--time) cubic-bezier(.17,.17,.67,1) }
+.birthday-cake-smoke-shown-2 { animation: birthday-cake-smoke-shown var(--time) steps(1, end) }
+@keyframes birthday-cake-cake-shape {
+18.35%,0%,6.96%{d:path("M28 293c0 0-14 27-15 44s10 170 35 201 100 110 323 112 336-99 349-119 28-131 29-205-395-23-395-23l-326-10Z")}
+22.15%,100%{d:path("M28 293c0 0-14 27-15 44s10 154 35 185 100 110 323 112 336-99 349-119 28-115 29-189-395-23-395-23l-326-10Z")}
+}
+@keyframes birthday-cake-cake-shape-2 {
+0%,6.96%{d:path("M391-182c-85 1-339 20-365 129s-22 391-18 400c2 5 6 3 12 1s15-3 26 1c31 12 29 94 84 108 29 8 43-9 59-27 15-15 31-31 60-29 63 5 34 89 117 90 86 1 54-83 114-91 29-4 36 16 46 36 10 21 22 42 64 36 83-12 73-129 115-142 18-5 25 2 30 10 5 6 8 12 15 11 12-1 7-355-5-393s-116-140-351-140l-3 0Z")}
+12.03%,34.81%,100%{d:path("M391 0c-84 1-339 20-365 129s-22 209-18 218c2 5 6 3 12 1s15-3 26 1c31 12 29 94 84 108 29 8 43-9 59-27 15-15 31-31 60-29 63 5 34 89 117 90 86 1 54-83 114-91 29-4 36 16 46 36 10 21 22 42 64 36 83-12 73-129 115-142 18-5 25 2 30 10 5 6 8 12 15 11 12-1 7-173-4-211s-116-140-351-140l-4 0Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+16.46%{d:path("M391 0c-84 1-339 20-365 129s-22 209-18 218c2 5 6 3 12 1s15-6 26-2c31 12 26 89 80 107 29 10 44-14 63-28 14-10 31-31 60-29 63 5 34 74 117 75 86 1 54-68 114-76 29-4 39 32 53 49 15 18 32 35 71 19 77-33 59-125 101-138 18-5 25 7 30 15 5 6 8 12 15 11 12-1 7-173-4-211s-116-140-351-140l-4 0Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+27.22%{d:path("M391 0c-84 1-339 20-365 129s-22 209-18 218c2 5 6 3 12 1s15-3 26 1c31 11 29 94 84 108 29 8 43-7 59-24 15-15 31-34 60-32 63 4 34 85 117 86 86 1 54-80 114-87 29-4 37 17 46 37 11 20 24 44 65 37 82-14 72-132 114-144 18-5 25 2 30 10 5 6 8 12 15 11 12-1 7-173-4-211s-116-140-351-140l-4 0Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+}
+@keyframes birthday-cake-cake-shape-3 {
+16.46%,0%,6.96%{d:path("M68 324c-7 8-3 16 1 19 6 6 16 6 21 2 5-5 4-13-1-18-5-7-15-10-21-3Z")}
+27.22%{d:path("M72 332c-7 7-4 15-1 19 6 7 16 8 21 4 6-4 5-13 1-18-5-7-14-12-21-5Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+34.81%,100%{d:path("M72 330c-7 7-4 15 0 19 5 7 15 8 20 4 6-4 5-13 2-18-5-7-15-12-22-5Z")}
+}
+@keyframes birthday-cake-cake-shape-4 {
+16.46%,0%,6.96%{d:path("M90 352c-9 6-3 22 3 32 14 19 19 36 33 43s29-1 26-9c-4-14-11-2-21-19-4-7-11-23-20-39-6-8-11-15-21-8Z")}
+27.22%{d:path("M92 362c-10 5-5 18 0 27 11 21 15 37 28 45s29 2 27-7c-2-14-11-3-19-21-3-7-9-17-17-33-4-10-10-17-19-11Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+34.81%,100%{d:path("M92 360c-10 5-5 17 0 27 11 22 14 39 27 47s29 3 28-6c-3-14-11-3-19-21-3-8-9-20-17-36-4-9-9-17-19-11Z")}
+}
+@keyframes birthday-cake-cake-shape-5 {
+16.46%,0%,6.96%{d:path("M314 399c-9 8-2 24 11 37s30 22 48 16c14-5 12-20 2-24s-22 0-33-13c-6-7-14-27-28-16Z")}
+27.22%{d:path("M317 413c-9 7-3 24 9 37s29 24 47 19c14-3 13-19 3-24s-21-1-32-15c-5-7-12-28-27-17Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+34.81%,100%{d:path("M317 417c-9 7-3 24 9 38s29 24 47 19c14-4 13-19 3-24s-21-2-32-16c-5-7-12-28-27-17Z")}
+}
+@keyframes birthday-cake-cake-shape-6 {
+16.46%,0%,6.96%{d:path("M541 407c-7 9 5 21 13 29s32 22 40 8c6-10-12-16-21-25-8-6-22-25-32-12Z")}
+27.22%{d:path("M543 402c-9 7 0 22 6 31s26 32 37 21c8-9-8-22-15-32-6-8-15-29-28-20Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+34.81%,100%{d:path("M544 402c-10 7-1 22 5 32s25 29 36 17c8-8-7-18-14-29-6-8-15-29-27-20Z")}
+}
+@keyframes birthday-cake-cake-shape-7 {
+16.46%,0%,6.96%{d:path("M519 385c-5 6-2 13 1 16 4 5 14 5 19-2s-1-12-5-15-11-3-15 1Z")}
+27.22%{d:path("M527 376c-6 5-5 12-3 16 3 5 13 7 18 2s2-12-1-16-10-5-14-2Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+34.81%,100%{d:path("M527 376c-6 5-5 12-3 16 3 5 13 7 19 2s2-12-1-16-11-5-15-2Z")}
+}
+@keyframes birthday-cake-cake-translate {
+0%,6.96%{translate:-2.1px 232.4px}
+12.03%{translate:-2.1px -284.5px;animation-timing-function:cubic-bezier(.19,1.12,.67,1)}
+18.35%{translate:-2.1px -337.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+22.15%,100%{translate:-2.1px -321.6px}
+}
+@keyframes birthday-cake-null-cake-scale {
+15.82%,0%,6.96%{scale:0.98 1.02}
+20.25%{scale:1.02 0.98}
+24.68%,100%{scale:1 1}
+}
+@keyframes birthday-cake-cake-mask-shape {
+0%,6.96%{d:path("M449 923c211-3 347-56 346-112 0-31-33-58-119-82-108-31-334-34-457 4-69 21-97 46-96 74 1 53 148 119 326 116Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+8.86%{d:path("M448 933c226-4 374-66 382-125 7-57 277-588 83-806-194-218-753-322-913-2-159 320 91 739 92 807 1 57 165 129 356 126Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12.03%{d:path("M448 952c230 1 345-73 358-131 12-56 301-601 107-819-194-218-753-322-913-2-159 320 100 763 110 834 8 57 147 116 338 118Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18.35%{d:path("M448 953c226-4 319-81 352-130 31-48 307-603 113-821-194-218-753-322-913-2-159 320 83 775 118 833 30 50 139 123 330 120Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+22.15%{d:path("M449 1104c0 0 432-188 432-188 0 0 32-914 32-914 0 0-913-2-913-2 0 0 24 945 24 945 0 0 425 159 425 159Z")}
+67.72%,58.23%{d:path("M449 802c0 0 432 114 432 114 0 0 32-914 32-914 0 0-913-2-913-2 0 0 24 945 24 945 0 0 425-143 425-143Z")}
+76.58%,100%{d:path("M449 802c0 0 2-8 2-8 0 0 4-390 4-390 0 0-435-83-435-83 0 0 4 624 4 624 0 0 425-143 425-143Z")}
+}
+@keyframes birthday-cake-cake-mask-shape-2 {
+22.15%,0%,6.96%,76.58%,100%{d:path("M915 404l70 68 0 543-74-91 4-520Z")}
+58.23%{d:path("M915 404l-550 69 0 543 546-92 4-520Z")}
+67.72%{d:path("M915 404l-180 11 0 461 176 48 4-520Z")}
+}
+@keyframes birthday-cake-cake-shown {
+0%,86.08%,100%{opacity:0}
+6.96%{opacity:1}
+}
+@keyframes birthday-cake-interior-mask-shape {
+0%,58.23%{d:path("M200 429l0 108 0-396 87-141-275 76c-12 70 0 360 4 415l184-62Z")}
+67.72%{d:path("M283 401l287 76 0-396-283-81-275 76c-12 70 1 359 6 415l265-90Z")}
+76.58%,100%{d:path("M283 401l0-1 3-400 1 0-275 76c-12 70 1 359 6 415l265-90Z")}
+}
+@keyframes birthday-cake-interior-shown {
+0%,86.08%,100%{opacity:0}
+58.23%{opacity:1}
+}
+@keyframes birthday-cake-interior-shadow-shape {
+0%,58.23%{d:path("M313 497l-62 21-1 16-271 77 21-611 338 0-25 497Z")}
+67.72%,100%{d:path("M334 513l-26 7-1 0-328 91 21-611 338 0-4 513Z")}
+}
+@keyframes birthday-cake-interior-mask-shape-2 {
+0%,58.23%{d:path("M283 424l-83 113 0-396 87-141-275 76c-12 70 0 360 4 415l267-67Z")}
+67.72%{d:path("M283 401l287 76 0-396-283-81-275 76c-12 70 1 359 6 415l265-90Z")}
+76.58%,100%{d:path("M283 401l0-1 3-400 1 0-275 76c-12 70 1 359 6 415l265-90Z")}
+}
+@keyframes birthday-cake-berry-translate {
+0%,6.96%,31.65%,100%{translate:173.1px -75.6px}
+17.09%{translate:173.1px -95.6px}
+24.05%{translate:173.1px -71.6px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes birthday-cake-berry-scale {
+22.78%,0%,6.96%,31.65%,100%{scale:1 1}
+23.42%{scale:1.045 0.936}
+24.05%{scale:1.07 0.9;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes birthday-cake-null-berrys-translate {
+0%,6.96%{translate:383.2px -1.9px}
+10.13%,100%{translate:383.2px 78.1px}
+}
+@keyframes birthday-cake-null-berry-masks-translate {
+0%,6.96%{translate:0px -154px}
+8.86%,12.03%,100%{translate:0px 0px}
+}
+@keyframes birthday-cake-berry-shown {
+0%,76.58%,100%{opacity:0}
+6.96%{opacity:1}
+}
+@keyframes birthday-cake-berry-translate-2 {
+0%,6.96%,28.48%,100%{translate:293.5px -0.5px}
+16.46%{translate:293.5px -20.5px}
+21.52%{translate:293.5px 3.5px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes birthday-cake-berry-scale-2 {
+20.25%,0%,6.96%,28.48%,100%{scale:1 1}
+20.89%{scale:1.045 0.936}
+21.52%{scale:1.07 0.9;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes birthday-cake-berry-translate-3 {
+0%,6.96%,31.01%,100%{translate:190.6px 106.9px}
+17.09%{translate:190.6px 66.9px}
+22.15%{translate:190.6px 110.9px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes birthday-cake-berry-scale-3 {
+20.89%,0%,6.96%,31.01%,100%{scale:1 1}
+21.52%{scale:1.045 0.936}
+22.15%{scale:1.07 0.9;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes birthday-cake-berry-shown-3 {
+0%,67.72%,100%{opacity:0}
+6.96%{opacity:1}
+}
+@keyframes birthday-cake-berry-translate-4 {
+0%,6.96%,31.65%,100%{translate:12.7px 132.3px}
+18.35%{translate:12.7px 112.3px}
+24.05%{translate:12.7px 136.3px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes birthday-cake-berry-translate-5 {
+0%,6.96%,29.11%,100%{translate:-161.5px 103.3px}
+16.46%{translate:-161.5px 83.3px}
+21.52%{translate:-161.5px 107.3px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes birthday-cake-berry-scale-4 {
+20.25%,0%,6.96%,29.11%,100%{scale:1 1}
+20.89%{scale:1.045 0.936}
+21.52%{scale:1.07 0.9;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes birthday-cake-berry-shown-5 {
+0%,58.23%,100%{opacity:0}
+6.96%{opacity:1}
+}
+@keyframes birthday-cake-berry-translate-6 {
+0%,6.96%,31.65%,100%{translate:-272.5px -11.6px}
+17.09%{translate:-272.5px -51.6px}
+23.42%{translate:-272.5px -7.6px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes birthday-cake-berry-scale-5 {
+22.15%,0%,6.96%,31.65%,100%{scale:1 1}
+22.78%{scale:1.045 0.936}
+23.42%{scale:1.07 0.9;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes birthday-cake-berry-translate-7 {
+0%,6.96%,29.75%,100%{translate:-151.4px -86.6px}
+15.82%{translate:-151.4px -106.6px}
+20.89%{translate:-151.4px -82.6px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes birthday-cake-berry-scale-6 {
+19.62%,0%,6.96%,29.75%,100%{scale:1 1}
+20.25%{scale:1.045 0.936}
+20.89%{scale:1.07 0.9;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes birthday-cake-glow-fade {
+0%,6.96%,44.94%,100%{opacity:0}
+40.51%,10%{opacity:1;animation-timing-function:cubic-bezier(.4,.04,.83,.83)}
+}
+@keyframes birthday-cake-glow-shown {
+0%,44.94%,100%{opacity:0}
+6.96%{opacity:1}
+}
+@keyframes birthday-cake-candle-shape {
+0%,6.96%{d:path("M3 12c-3 2-3 49-2 51s18 7 33 7 30-3 32-5 0-51-2-53-58-2-61 0Z")}
+8.99%{d:path("M3 12c-3 2-3 169-2 171s18 7 33 7 30-3 32-5 0-171-2-173-58-2-61 0Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+10%,100%{d:path("M3 12c-3 2-3 199-2 201s18 7 33 7 30-3 32-5 0-201-2-203-58-2-61 0Z")}
+}
+@keyframes birthday-cake-candle-rotate {
+0%,6.96%,22.04%,36.08%,100%{rotate:0deg}
+9.49%{rotate:4deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+15.82%{rotate:-2deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+28.48%{rotate:1deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes birthday-cake-candle-shape-2 {
+0%,6.96%{d:path("M98 54c-2 2-3 46-1 47s13 12 34 12 33-9 34-10 1-49 0-50-64-2-67 1Z")}
+8.99%{d:path("M98 54c-2 2-3 166-1 167s13 12 34 12 33-9 34-10 1-169 0-170-64-2-67 1Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+10%,100%{d:path("M98 54c-2 2-3 196-1 197s13 12 34 12 33-9 34-10 1-199 0-200-64-2-67 1Z")}
+}
+@keyframes birthday-cake-candle-rotate-2 {
+0%,6.96%,22.04%,36.08%,100%{rotate:0deg}
+9.49%{rotate:8deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+15.82%{rotate:-2deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+28.48%{rotate:1deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes birthday-cake-candle-shape-3 {
+0%,6.96%{d:path("M194 4c3-4 56 1 61 2 2 0 1 31-1 33s-12 10-30 10-28-6-32-8 0-33 2-37Z")}
+8.99%{d:path("M194 4c3-4 56 1 61 2 2 0 1 171-1 173s-12 10-30 10-28-6-32-8 0-173 2-177Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+10%,100%{d:path("M194 4c3-4 56 1 61 2 2 0 1 201-1 203s-12 10-30 10-28-6-32-8 0-203 2-207Z")}
+}
+@keyframes birthday-cake-candle-rotate-3 {
+0%,6.96%,22.04%,36.08%,100%{rotate:0deg}
+9.49%{rotate:-3deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+15.82%{rotate:2deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+28.48%{rotate:-1deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes birthday-cake-flame-shape {
+0%,6.96%{d:path("M26 33c-5 2-2 32-9 47-7 15-15 25-10 50 10 35 65 42 78-4 8-33-5-47-18-61-12-15-37-33-41-32Z")}
+10.13%{d:path("M-19 64c0 0 20 13 26 31 8 23-1 29 7 45 17 33 57 22 69-4 12-26 1-55-32-67-35-11-62-11-70-5Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+16.25%{d:path("M73 9c0 0-27 36-38 49-12 12-35 48-25 74 12 32 64 36 74-6 7-28-3-44-10-68-4-16-1-49-1-49Z")}
+18.78%{d:path("M43 4c-2 0-17 31-25 55-7 24-19 42-10 72 11 34 64 41 76-3 6-22-14-51-22-70-11-23-18-54-19-54Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+23%{d:path("M50 2c-3 0-10 27-16 42-6 15-36 53-27 86 10 35 65 42 78-4 8-33-14-67-21-82-5-11-12-42-14-42Z")}
+27.43%{d:path("M48 4c-1 0-15 30-23 45-11 19-26 55-16 84 12 34 70 37 76-14 5-31-14-53-23-69-5-11-10-45-14-46Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+32.07%{d:path("M43 2c0 0-9 38-19 54-15 23-24 54-12 80 14 33 73 31 74-25 1-29-12-44-21-61-7-11-18-47-22-48Z")}
+36.71%{d:path("M48 10c0 0-12 30-22 45-12 19-26 53-15 79 13 33 69 34 74-15 4-29-8-43-18-63-6-13-16-36-19-46Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+40.51%{d:path("M-4 19c0 0 21 37 21 60 0 23-17 27-7 53 12 32 65 36 74-6 5-25-10-45-24-64-18-24-64-43-64-43Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+42.19%{d:path("M7 46c0 0-27 38-20 58 7 21 18 33 39 46 21 12 61 14 58-24-3-39-54-19-68-38-18-24-9-42-9-42Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+44.94%,100%{d:path("M-15 106c0 0-7 11-6 24 4 25 27 26 48 25 25-1 50-14 37-31-9-11-46 32-71 12-19-15-5-28-8-30Z")}
+}
+@keyframes birthday-cake-flame-translate {
+0%,6.96%{translate:31.1px -18.5px}
+11.39%,100%{translate:31.1px -46.5px}
+}
+@keyframes birthday-cake-flame-rotate {
+8.86%,0%,6.96%{rotate:-40deg}
+15.82%,100%{rotate:0deg}
+}
+@keyframes birthday-cake-flame-scale {
+0%,6.96%{scale:0.32 0.32}
+7.59%{scale:0.44 0.44}
+8.23%{scale:0.57 0.57}
+8.86%{scale:0.695 0.695}
+9.49%{scale:0.808 0.808}
+10.13%{scale:0.903 0.903}
+10.76%{scale:0.972 0.972}
+11.39%,100%{scale:1 1}
+}
+@keyframes birthday-cake-flame-shape-2 {
+0%,6.96%{d:path("M26 45c0 0-7 25-9 42-3 17-17 19-7 45 12 32 64 36 74-6 7-28-15-45-35-62-12-10-23-19-23-19Z")}
+10.13%{d:path("M-11 54c-2 2 18 25 22 42 4 22-8 25-1 40 15 30 55 35 70 0 10-25-8-56-36-68-34-14-54-15-55-14Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+13.71%{d:path("M65 6c-3-1-21 25-29 39-8 15-38 52-29 85 10 35 65 42 78-4 8-33-14-60-19-76-4-11 2-44-1-44Z")}
+18.78%{d:path("M29 3c-1 0 0 26-6 51-7 26-24 50-14 79 12 34 70 37 76-14 5-31-14-53-23-69-5-11-29-46-33-47Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+23%{d:path("M43 2c0 0-9 38-19 54-15 23-24 54-12 80 14 33 73 31 74-25 1-29-12-44-21-61-7-11-18-47-22-48Z")}
+27.43%{d:path("M48 10c0 0-12 30-22 45-12 19-26 53-15 79 13 33 69 34 74-15 4-29-8-43-18-63-6-13-16-36-19-46Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+32.07%{d:path("M51 6c0 0-15 38-24 52-10 14-27 48-17 74 12 32 64 36 74-6 7-28-8-50-18-73-6-14-15-47-15-47Z")}
+36.71%{d:path("M43 4c-2 0-15 34-20 52-4 16-24 45-15 75 11 34 64 41 76-3 6-22-14-51-22-70-11-23-18-54-19-54Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+40.51%{d:path("M25 13c-3 0 7 23 3 50-3 25-30 34-21 67 10 35 68 43 78-4 5-26-7-47-22-74-15-26-36-39-38-39Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+43.04%{d:path("M20 38c-4 0-29 27-27 48 1 20 7 53 37 61 23 6 51-3 54-26 4-41-40-31-57-42-25-17-5-41-7-41Z");animation-timing-function:linear}
+44.94%,100%{d:path("M-4 84c-1 0-16 10-14 32 2 24 20 35 46 37 24 2 49-9 38-31-5-18-39 13-64-3-24-16-3-33-6-35Z")}
+}
+@keyframes birthday-cake-flame-translate-2 {
+0%,6.96%{translate:128.6px 21px}
+11.39%,100%{translate:128.6px -7px}
+}
+@keyframes birthday-cake-flame-shape-3 {
+0%,6.96%{d:path("M0 30c-3 2 5 22 6 44 2 21-8 23 1 56 10 35 65 42 78-4 8-33-24-66-38-75-10-6-45-22-47-21Z")}
+10.13%{d:path("M-28 57c-2 2 27 16 31 32 5 16-1 27 14 53 15 25 67 16 68-23 1-27-20-46-42-53-39-13-68-12-71-9Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+14.98%{d:path("M68 5c0 0-29 36-40 52-15 22-28 53-16 79 14 33 73 31 74-25 1-29-8-41-17-58-6-11 2-47-1-48Z")}
+18.78%{d:path("M38 11c0 0-3 23-12 44-9 21-26 53-15 79 13 33 69 34 74-15 4-29-8-43-18-63-6-13-26-35-29-45Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+23%{d:path("M51 6c0 0-15 38-24 52-10 14-27 48-17 74 12 32 64 36 74-6 7-28-8-50-18-73-6-14-15-47-15-47Z")}
+27.43%{d:path("M43 4c-2 0-15 34-20 52-4 16-24 45-15 75 11 34 64 41 76-3 6-22-14-51-22-70-11-23-18-54-19-54Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+32.07%{d:path("M50 2c-3 0-10 27-16 42-6 15-36 53-27 86 10 35 65 42 78-4 8-33-14-67-21-82-5-11-12-42-14-42Z")}
+36.71%{d:path("M48 4c-1 0-15 30-23 45-11 19-26 55-16 84 12 34 70 37 76-14 5-31-14-53-23-69-5-11-10-45-14-46Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+40.51%{d:path("M-6 16c0 0 32 43 25 60-5 12-19 34-7 60 14 33 75 30 73-26-1-22-9-31-28-52-19-21-59-41-63-42Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+42.19%{d:path("M-16 54c0 0-5 34 2 55 8 23 19 33 41 42 23 9 64-7 49-42-16-34-47-12-66-17-20-5-22-37-26-38Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+44.94%,100%{d:path("M-12 91c0 0-12 13-10 35 3 25 28 29 49 29 35 1 45-19 31-30-10-8-35 27-62 9-24-16-5-41-8-43Z")}
+}
+@keyframes birthday-cake-flame-translate-3 {
+0%,6.96%{translate:226.1px -19.5px}
+11.39%,100%{translate:226.1px -47.5px}
+}
+@keyframes birthday-cake-smoke-shape {
+0%,44.94%{d:path("M52 200c-17-7-27-16-30-24-6-11-1-20 5-28 4 11 4 17 9 28 5 9 16 24 16 24Z")}
+48.1%{d:path("M53 197c-53-32-46-81-30-98 21-23 15-67 11-78 27 41 19 70-1 108-14 27 20 68 20 68Z")}
+53.8%{d:path("M37 125c-8-25-5-36 2-47 13-20 6-44 6-53 15 19 20 36 4 67-7 15-12 33-12 33Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+66.46%,100%{d:path("M46 27c-1-6-2-15-3-20-2-9-4-14-8-21 8 6 11 9 14 23 1 6-3 18-3 18Z")}
+}
+@keyframes birthday-cake-smoke-shape-2 {
+0%,44.94%{d:path("M243 177c-10-4-22-5-28-19-5-13-5-27-1-34 5 7 8 13 17 32 7 13 12 21 12 21Z")}
+48.1%{d:path("M233 149c-53-31-46-64-30-81 21-23 15-57 12-68 26 41 18 43-2 82-14 27 20 67 20 67Z")}
+53.8%{d:path("M208 64c1-9 1-21 3-36 1-17-4-34-7-45 14 18 17 27 17 47-1 22-13 34-13 34Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+66.46%,100%{d:path("M213 33c-1-8 0-17 1-32 2-17 2-25 2-35 4 15 3 17 3 37-1 22-6 30-6 30Z")}
+}
+@keyframes birthday-cake-smoke-shape-3 {
+0%,44.94%{d:path("M132 233c11-11 15-18 19-30 5-12 4-23-4-37-1 13-6 22-9 32-3 11-6 35-6 35Z")}
+48.1%{d:path("M127 189c53-32 26-94 10-111-22-23-15-67-12-78-26 41-18 70 2 108 14 27 0 81 0 81Z")}
+53.8%{d:path("M123 114c0-19-4-42-3-59 2-20 2-44 5-55-10 18-17 47-15 69 1 24 13 45 13 45Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+66.46%,100%{d:path("M113 30c2-8 2-18 4-28 1-8 6-25 8-33-3 8-11 18-14 33-3 16 2 28 2 28Z")}
+}
+@keyframes birthday-cake-smoke-fade {
+53.8%,0%,44.94%{opacity:1}
+66.46%,100%{opacity:0}
+}
+@keyframes birthday-cake-smoke-shown {
+0%,67.72%,100%{opacity:0}
+44.94%{opacity:1}
+}
+</style>
+<defs><radialGradient id="birthday-cake-light" gradientUnits="userSpaceOnUse" cx="379.1" cy="-211.7" r="702"><stop offset="0.656" class="birthday-cake-shade"/><stop offset="0.903" class="birthday-cake-shade-2"/><stop offset="0.988" class="birthday-cake-shade-3"/></radialGradient><mask id="birthday-cake-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 53 61.9)"><path class="birthday-cake-cake-mask" d="M449 923c211-3 347-56 346-112 0-31-33-58-119-82-108-31-334-34-457 4-69 21-97 46-96 74 1 53 148 119 326 116Z"/><path class="birthday-cake-cake-mask-2" d="M915 404l70 68 0 543-74-91 4-520Z"/></g></mask><mask id="birthday-cake-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="birthday-cake-null-cake-2"><g class="birthday-cake-cake-11"><g transform="translate(-381.1 -318.5)"><g transform="matrix(1 0 0 1 90.2 82.9)"><path class="birthday-cake-interior-mask" d="M200 429l0 108 0-396 87-141-275 76c-12 70 0 360 4 415l184-62Z"/></g></g></g></g></mask><mask id="birthday-cake-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="birthday-cake-null-cake-2"><g class="birthday-cake-cake-11"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys"><g><g transform="matrix(1 0 0 1 -293 4.8)"><path class="birthday-cake-interior-mask-2" d="M283 424l-83 113 0-396 87-141-275 76c-12 70 0 360 4 415l267-67Z"/></g></g></g></g></g></g></mask><mask id="birthday-cake-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-null-berry-masks"><g transform="matrix(1 0 0 1 2.7 71.4)"><path class="birthday-cake-berry-mask" d="M174-349c-85-3-77 209-74 235s20 45 75 45 65-19 66-44 6-233-67-236Z"/></g></g></g></g></g></g></mask><mask id="birthday-cake-window-5" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-null-berry-masks"><g transform="matrix(1 0 0 1 123.2 146.5)"><path class="birthday-cake-berry-mask" d="M174-349c-85-3-77 209-74 235s20 45 75 45 65-19 66-44 6-233-67-236Z"/></g></g></g></g></g></g></mask><mask id="birthday-cake-window-6" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-null-berry-masks"><g transform="matrix(1 0 0 1 20.2 253.9)"><path class="birthday-cake-berry-mask" d="M174-349c-85-3-77 209-74 235s20 45 75 45 65-19 66-44 6-233-67-236Z"/></g></g></g></g></g></g></mask><mask id="birthday-cake-window-7" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-null-berry-masks"><g transform="matrix(1 0 0 1 -157.7 279.3)"><path class="birthday-cake-berry-mask" d="M174-349c-85-3-77 209-74 235s20 45 75 45 65-19 66-44 6-233-67-236Z"/></g></g></g></g></g></g></mask><mask id="birthday-cake-window-8" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-null-berry-masks"><g transform="matrix(1 0 0 1 -331.9 250.3)"><path class="birthday-cake-berry-mask" d="M174-349c-85-3-77 209-74 235s20 45 75 45 65-19 66-44 6-233-67-236Z"/></g></g></g></g></g></g></mask><mask id="birthday-cake-window-9" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-null-berry-masks"><g transform="matrix(1 0 0 1 -442.9 135.4)"><path class="birthday-cake-berry-mask" d="M174-349c-85-3-77 209-74 235s20 45 75 45 65-19 66-44 6-233-67-236Z"/></g></g></g></g></g></g></mask><mask id="birthday-cake-window-10" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-null-berry-masks"><g transform="matrix(1 0 0 1 -321.7 60.4)"><path class="birthday-cake-berry-mask" d="M174-349c-85-3-77 209-74 235s20 45 75 45 65-19 66-44 6-233-67-236Z"/></g></g></g></g></g></g></mask><radialGradient id="birthday-cake-light-2" gradientUnits="userSpaceOnUse" cx="314.1" cy="228.2" r="297.9"><stop offset="0" class="birthday-cake-shade-4"/><stop offset="0.294" class="birthday-cake-shade-5"/><stop offset="0.332" class="birthday-cake-shade-6"/><stop offset="1" class="birthday-cake-shade-7"/></radialGradient><radialGradient id="birthday-cake-light-3" gradientUnits="userSpaceOnUse" cx="45.6" cy="169.3" r="148.6"><stop offset="0.17" class="birthday-cake-shade-8"/><stop offset="0.41" class="birthday-cake-shade-9"/><stop offset="0.65" class="birthday-cake-shade-10"/></radialGradient><radialGradient id="birthday-cake-light-4" gradientUnits="userSpaceOnUse" cx="45.6" cy="169.3" r="148.6"><stop offset="0.17" class="birthday-cake-shade-8"/><stop offset="0.41" class="birthday-cake-shade-9"/><stop offset="0.65" class="birthday-cake-shade-10"/></radialGradient><radialGradient id="birthday-cake-light-5" gradientUnits="userSpaceOnUse" cx="45.6" cy="169.3" r="148.6"><stop offset="0.17" class="birthday-cake-shade-8"/><stop offset="0.41" class="birthday-cake-shade-9"/><stop offset="0.65" class="birthday-cake-shade-10"/></radialGradient></defs>
+<g class="birthday-cake-cake-shown-2"><g mask="url(#birthday-cake-window)"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><path class="birthday-cake-cake" d="M28 293c0 0-14 27-15 44s10 170 35 201 100 110 323 112 336-99 349-119 28-131 29-205-395-23-395-23l-326-10Z"/><path class="birthday-cake-cake-2" d="M366 473c198 6 382-116 382-116l-6 61c0 0-150 116-372 110s-351-110-351-110l-5-53c0 0 179 103 352 108Z"/><path class="birthday-cake-cake-3" d="M391-182c-85 1-339 20-365 129s-22 391-18 400c2 5 6 3 12 1s15-3 26 1c31 12 29 94 84 108 29 8 43-9 59-27 15-15 31-31 60-29 63 5 34 89 117 90 86 1 54-83 114-91 29-4 36 16 46 36 10 21 22 42 64 36 83-12 73-129 115-142 18-5 25 2 30 10 5 6 8 12 15 11 12-1 7-355-5-393s-116-140-351-140l-3 0Z"/><path class="birthday-cake-cake-4" d="M135 242c-60-25-79-49-89-61-7-9-17-12-23-6s-3 15 4 22 33 49 104 72c63 21 104 24 120 24 17 1 25-21 1-24-26-3-52 0-117-27Z"/><path class="birthday-cake-cake-4" d="M315 277c-16 0-21 8-21 15 0 8 7 13 19 14s20-8 20-14-4-15-18-15Z"/><path class="birthday-cake-cake-5" d="M68 324c-7 8-3 16 1 19 6 6 16 6 21 2 5-5 4-13-1-18-5-7-15-10-21-3Z"/><path class="birthday-cake-cake-6" d="M90 352c-9 6-3 22 3 32 14 19 19 36 33 43s29-1 26-9c-4-14-11-2-21-19-4-7-11-23-20-39-6-8-11-15-21-8Z"/><path class="birthday-cake-cake-7" d="M314 399c-9 8-2 24 11 37s30 22 48 16c14-5 12-20 2-24s-22 0-33-13c-6-7-14-27-28-16Z"/><path class="birthday-cake-cake-8" d="M541 407c-7 9 5 21 13 29s32 22 40 8c6-10-12-16-21-25-8-6-22-25-32-12Z"/><path class="birthday-cake-cake-9" d="M519 385c-5 6-2 13 1 16 4 5 14 5 19-2s-1-12-5-15-11-3-15 1Z"/></g></g></g></g></g><g class="birthday-cake-interior-shown-2"><g mask="url(#birthday-cake-window-2)"><g class="birthday-cake-null-cake-2"><g class="birthday-cake-cake-11"><g transform="translate(-381.1 -318.5)"><g transform="matrix(1 0 0 1 -114.6 -278.2)"><path class="birthday-cake-interior" d="M488 762l489 130 0-892-959 0 0 894 80 0 390-132Z"/><path class="birthday-cake-cake-2" d="M6 728l487-127-5 65-482 128 0-66Z"/><path class="birthday-cake-cake-4" d="M0 603l490-130-3 65-487 130 0-65Z"/><path class="birthday-cake-cake-2" d="M986 736l-493-135-6 65 499 136 0-66Z"/><path class="birthday-cake-cake-4" d="M983 605l-493-132-3 65 496 132 0-65Z"/></g></g></g></g></g></g><g class="birthday-cake-interior-shown-2"><g mask="url(#birthday-cake-window-3)"><g class="birthday-cake-null-cake-2"><g class="birthday-cake-cake-11"><g transform="translate(-381.1 -318.5)"><g transform="matrix(1 0 0 1 39 -6.2)"><g opacity="0.35"><path class="birthday-cake-interior-shadow" d="M313 497l-62 21-1 16-271 77 21-611 338 0-25 497Z"/></g></g></g></g></g></g></g><g class="birthday-cake-berry-shown-2"><g mask="url(#birthday-cake-window-4)"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-berry-3"><g transform="translate(-506 -79.5)"><path class="birthday-cake-berry" d="M512 14c0 0-62 85-58 102 3 13 18 28 48 30s50-13 55-26c6-18-13-76-20-87-10-17-19-19-25-19Z"/><path class="birthday-cake-berry-2" d="M509 13c-11 0-28 14-38 39s-18 53-17 61 43 9 58-16c9-15 8-56 7-66s2-17-10-18Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-berry-shown-2"><g mask="url(#birthday-cake-window-5)"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-berry-4"><g transform="translate(-626.4 -154.6)"><path class="birthday-cake-berry" d="M640 91l-67 93c0 0 2 20 22 29 21 9 64 10 76-8 14-20 8-55 1-76-5-17-17-40-32-38Z"/><path class="birthday-cake-berry-2" d="M636 90c-9 2-33 8-51 48-12 25-16 49-7 53s32 7 42-6 22-49 25-67 4-30-9-28Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-berry-shown-4"><g mask="url(#birthday-cake-window-6)"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-berry-5"><g transform="translate(-523.5 -262)"><path class="birthday-cake-berry" d="M527 196l-64 99c0 0-1 24 28 31 23 5 66 6 81-8s15-41 1-69c-15-31-37-61-46-53Z"/><path class="birthday-cake-berry-2" d="M465 301c13 12 37 1 46-9 13-16 24-49 25-72 0-17 4-26-11-25-5 0-19 3-35 26-12 19-20 34-24 52-4 15-4 25-1 28Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-berry-shown-4"><g mask="url(#birthday-cake-window-7)"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-berry-6"><g transform="translate(-345.5 -287.4)"><path class="birthday-cake-berry" d="M367 220l-84 102c0 0-2 20 19 29 27 13 68 12 89 1 18-10 21-41 14-61-5-16-13-29-15-37s-13-29-23-34Z"/><path class="birthday-cake-berry-2" d="M351 214c-9 0-24 5-40 31s-34 70-27 83 28 14 47 6 34-36 35-48 8-61 2-65-10-6-17-7Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-berry-shown-6"><g mask="url(#birthday-cake-window-8)"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-berry-8"><g transform="translate(-171.4 -258.4)"><path class="birthday-cake-berry" d="M186 186l-72 112c0 0 2 26 30 31 23 5 62 8 76-9s14-60 1-91-24-39-35-43Z"/><path class="birthday-cake-berry-7" d="M133 225c-13 29-32 71-11 85s53-8 64-50 13-64 3-73-39 0-56 38Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-cake-shown-2"><g mask="url(#birthday-cake-window-9)"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-berry-9"><g transform="translate(-60.4 -143.6)"><path class="birthday-cake-berry" d="M77 80l-10-3-64 101c0 0-2 18 13 27 14 9 59 14 83 2s23-52 6-86c-16-31-28-41-28-41Z"/><path class="birthday-cake-berry-7" d="M60 73c-15 1-32 25-41 48s-19 52-15 61 29 21 39 1 9-46 11-60c5-23 23-43 23-43s-6-7-17-7Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-berry-shown-2"><g mask="url(#birthday-cake-window-10)"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-null-berrys-2"><g class="birthday-cake-berry-10"><g transform="translate(-181.5 -68.5)"><path class="birthday-cake-berry" d="M194 5l-62 108c0 0 3 14 24 20s49 5 63-6 18-35 11-63c-4-19-21-53-36-59Z"/><path class="birthday-cake-berry-7" d="M181 1c-11 0-21 5-31 35-5 17-19 36-20 54s3 23 3 23 26 5 36-15c10-19 7-39 10-48s18-43 18-43-7-7-16-6Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-glow-shown-2"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g transform="matrix(1 0 0 0.62 73.1 -298.9)"><g class="birthday-cake-glow-fade-2"><path class="birthday-cake-glow" d="M0 196c0 182 136 332 316 332s316-140 316-322-139-317-319-317-313 124-313 307Z"/></g></g></g></g></g></g><g class="birthday-cake-cake-shown-2"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-candle-2"><g transform="translate(-33.5 -211.3)"><path class="birthday-cake-candle" d="M3 12c-3 2-3 49-2 51s18 7 33 7 30-3 32-5 0-51-2-53-58-2-61 0Z"/></g></g></g></g></g></g><g class="birthday-cake-berry-shown-4"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-candle-4"><g transform="translate(-130.9 -254.2)"><path class="birthday-cake-candle-3" d="M98 54c-2 2-3 46-1 47s13 12 34 12 33-9 34-10 1-49 0-50-64-2-67 1Z"/></g></g></g></g></g></g><g class="birthday-cake-berry-shown-2"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-candle-6"><g transform="translate(-223.4 -209.9)"><path class="birthday-cake-candle-5" d="M194 4c3-4 56 1 61 2 2 0 1 31-1 33s-12 10-30 10-28-6-32-8 0-33 2-37Z"/></g></g></g></g></g></g><g class="birthday-cake-glow-shown-2"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-candle-2"><g transform="translate(-33.5 -211.3)"><g class="birthday-cake-flame-2"><g transform="translate(-46.6 -119.7)"><path class="birthday-cake-flame" d="M26 33c-5 2-2 32-9 47-7 15-15 25-10 50 10 35 65 42 78-4 8-33-5-47-18-61-12-15-37-33-41-32Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-glow-shown-2"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-candle-4"><g transform="translate(-130.9 -254.2)"><g class="birthday-cake-flame-4"><g transform="translate(-46.6 -119.7)"><path class="birthday-cake-flame-3" d="M26 45c0 0-7 25-9 42-3 17-17 19-7 45 12 32 64 36 74-6 7-28-15-45-35-62-12-10-23-19-23-19Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-glow-shown-2"><g class="birthday-cake-null-cake"><g class="birthday-cake-cake-10"><g transform="translate(-381.1 -318.5)"><g class="birthday-cake-candle-6"><g transform="translate(-223.4 -209.9)"><g class="birthday-cake-flame-6"><g transform="translate(-46.6 -119.7)"><path class="birthday-cake-flame-5" d="M0 30c-3 2 5 22 6 44 2 21-8 23 1 56 10 35 65 42 78-4 8-33-24-66-38-75-10-6-45-22-47-21Z"/></g></g></g></g></g></g></g></g><g class="birthday-cake-smoke-shown-2"><g transform="matrix(1 0 0 1 378.2 45.5)"><g class="birthday-cake-smoke-fade-2"><path class="birthday-cake-smoke" d="M52 200c-17-7-27-16-30-24-6-11-1-20 5-28 4 11 4 17 9 28 5 9 16 24 16 24Z"/><path class="birthday-cake-smoke-2" d="M243 177c-10-4-22-5-28-19-5-13-5-27-1-34 5 7 8 13 17 32 7 13 12 21 12 21Z"/><path class="birthday-cake-smoke-3" d="M132 233c11-11 15-18 19-30 5-12 4-23-4-37-1 13-6 22-9 32-3 11-6 35-6 35Z"/></g></g></g>
+</svg>

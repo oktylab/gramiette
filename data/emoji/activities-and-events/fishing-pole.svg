@@ -1,0 +1,610 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji fishing-pole">
+<style>
+.fishing-pole { --loop: 2s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.fishing-pole-fishing-rod { fill: none; stroke: var(--emoji-grey-8); stroke-width: 26; stroke-linecap: round; animation: fishing-pole-fishing-rod-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fishing-pole-fishing-rod-2 { animation: fishing-pole-fishing-rod-translate var(--time) cubic-bezier(.33,0,.67,1), fishing-pole-fishing-rod-rotate var(--time) cubic-bezier(.17,0,.83,1) }
+.fishing-pole-fishing-rod-3 { fill: none; stroke: var(--emoji-blue-120); stroke-width: 42; stroke-linecap: round; animation: fishing-pole-fishing-rod-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fishing-pole-fishing-rod-4 { fill: none; stroke: var(--emoji-blue-120); stroke-width: 42; stroke-linecap: round; animation: fishing-pole-fishing-rod-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fishing-pole-fishing-rod-5 { fill: none; stroke: var(--emoji-blue-120); stroke-width: 42; stroke-linecap: round; animation: fishing-pole-fishing-rod-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fishing-pole-fishing-rod-6 { fill: var(--emoji-yellow-53) }
+.fishing-pole-fishing-rod-7 { fill: var(--emoji-blue-120) }
+.fishing-pole-fishing-rod-8 { fill: none; stroke: var(--emoji-grey-8); stroke-width: 26; stroke-linecap: round; animation: fishing-pole-fishing-rod-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fishing-pole-fishing-rod-9 { animation: fishing-pole-fishing-rod-translate-2 var(--time) linear, fishing-pole-fishing-rod-rotate-2 var(--time) linear }
+.fishing-pole-fishing-rod-shown-2 { animation: fishing-pole-fishing-rod-shown var(--time) steps(1, end) }
+.fishing-pole-lever { fill: var(--emoji-blue-120); animation: fishing-pole-lever-shape var(--time) cubic-bezier(.17,.17,.83,1) }
+.fishing-pole-lever-2 { animation: fishing-pole-lever-translate var(--time) linear, fishing-pole-lever-rotate var(--time) linear }
+.fishing-pole-fishing-rod-10 { animation: fishing-pole-fishing-rod-translate-3 var(--time) linear, fishing-pole-fishing-rod-rotate-3 var(--time) linear }
+.fishing-pole-lever-shown-2 { animation: fishing-pole-lever-shown var(--time) steps(1, end) }
+.fishing-pole-lever-3 { rotate: 720deg; animation: fishing-pole-lever-translate-2 var(--time) linear }
+.fishing-pole-fishing-rod-11 { animation: fishing-pole-fishing-rod-translate-4 var(--time) linear, fishing-pole-fishing-rod-rotate-4 var(--time) linear }
+.fishing-pole-lever-shown-4 { animation: fishing-pole-lever-shown-3 var(--time) steps(1, end) }
+.fishing-pole-lever-4 { fill: var(--emoji-orange-10) }
+.fishing-pole-lever-5 { translate: 20.6px 62.1px }
+.fishing-pole-lever-6 { fill: var(--emoji-orange-10); animation: fishing-pole-lever-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fishing-pole-lever-7 { animation: fishing-pole-lever-translate-3 var(--time) linear, fishing-pole-lever-rotate-2 var(--time) cubic-bezier(.3,.88,.65,.75), fishing-pole-lever-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.fishing-pole-lever-8 { animation: fishing-pole-lever-translate-4 var(--time) linear, fishing-pole-lever-rotate-3 var(--time) cubic-bezier(.17,0,.83,1) }
+.fishing-pole-fishing-rod-12 { animation: fishing-pole-fishing-rod-translate-5 var(--time) linear, fishing-pole-fishing-rod-rotate-5 var(--time) linear }
+.fishing-pole-lever-shown-6 { animation: fishing-pole-lever-shown-5 var(--time) steps(1, end) }
+.fishing-pole-lever-9 { animation: fishing-pole-lever-translate-5 var(--time) linear, fishing-pole-lever-rotate-4 var(--time) linear }
+.fishing-pole-fishing-rod-13 { animation: fishing-pole-fishing-rod-translate-6 var(--time) linear, fishing-pole-fishing-rod-rotate-6 var(--time) linear }
+.fishing-pole-lever-shown-8 { animation: fishing-pole-lever-shown-7 var(--time) steps(1, end) }
+.fishing-pole-motor { fill: var(--emoji-blue-10) }
+.fishing-pole-tail { fill: var(--emoji-blue); animation: fishing-pole-tail-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fishing-pole-tail-2 { animation: fishing-pole-tail-translate var(--time) linear, fishing-pole-tail-rotate var(--time) cubic-bezier(.17,0,.83,1) }
+.fishing-pole-body-fish-mask { animation: fishing-pole-body-fish-mask-translate var(--time) cubic-bezier(.17,.17,.83,.83), fishing-pole-body-fish-mask-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fishing-pole-tail-shown-2 { animation: fishing-pole-tail-shown var(--time) steps(1, end) }
+.fishing-pole-fin { fill: var(--emoji-blue) }
+.fishing-pole-fin-2 { animation: fishing-pole-fin-translate var(--time) linear }
+.fishing-pole-shade { stop-color: var(--emoji-blue-16) }
+.fishing-pole-shade-2 { stop-color: var(--emoji-blue-125) }
+.fishing-pole-shade-3 { stop-color: var(--emoji-blue-124) }
+.fishing-pole-gradient { fill: url(#fishing-pole-light) }
+.fishing-pole-body-fish-mask-2 { fill: #ffffff; animation: fishing-pole-body-fish-mask-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fishing-pole-body-fish-mask-3 { animation: fishing-pole-body-fish-mask-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), fishing-pole-body-fish-mask-rotate-2 var(--time) linear }
+.fishing-pole-body-fish-mask-shown-2 { animation: fishing-pole-body-fish-mask-shown var(--time) steps(1, end) }
+.fishing-pole-mouth-shown-2 { animation: fishing-pole-mouth-shown var(--time) steps(1, end) }
+.fishing-pole-eye { fill: var(--emoji-grey-75) }
+.fishing-pole-fin-3 { translate: 185.4px 191px; animation: fishing-pole-fin-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.fishing-pole-water { fill: #000000; animation: fishing-pole-water-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+@keyframes fishing-pole-fishing-rod-shape {
+5%,0%,100%{d:path("M-436-64c0 0 3 367 3 367 0 0 1 119 1 119");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+6.67%{d:path("M-473 54c-4 27 45 234 77 374 15 67 27 119 27 130")}
+7.5%{d:path("M-447 51c26 116 58 241 84 337 25 97 59 230 68 272")}
+8.33%{d:path("M-421 48c-12 86 88 187 167 247 62 47 61 122 61 156")}
+10%{d:path("M-369 42c-6 162 81 158 147 208 31 24 57 53 58 111")}
+11.67%{d:path("M-359 45c-15 135 95 145 159 198 31 25 61 54 53 115")}
+16.67%{d:path("M-332 53c0 105 153 66 212 125 28 28-18 87-52 160");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+20%{d:path("M-318 58c1 144 85 63 172 42 37-9 96 29 49 108");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+21.67%{d:path("M-310-16c-7 151 183-22 252 27 36 26 37 113-30 132")}
+23.33%{d:path("M-299-110c-17 158 314-46 363 79 25 61-66 77-94 79")}
+25%{d:path("M-210-295c-32 163 329-17 399 143 21 56-69 158-122 117")}
+25.83%{d:path("M-166-388c64 126 374 72 378 256-8 87-64 114-98 68")}
+26.67%{d:path("M-121-480c158 88 306 155 244 364-36 116 61 117 38 24")}
+28.33%{d:path("M-8-590c236 57 308 156 189 390-64 122 98 205 106 62");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+30%{d:path("M81-675c295 33 244 158 133 432-73 177 160 281 177 104");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+31.67%{d:path("M4-582c234-33 143 164 124 374-18 149 212 241 228 72")}
+33.33%{d:path("M-95-464c156-115 18 162 119 291 69 87 161 119 215 10")}
+35%{d:path("M-247-371c-75 13 11 199 101 270 43 33 181 112 260-22")}
+36.67%{d:path("M-306-255c-76 70 100 87 82 226-13 95 60 173 111 66")}
+38.33%{d:path("M-362-146c-76 122 24 136-20 305-31 118 93 224 110 116");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+40%{d:path("M-405-61c-77 162 52 93 98 159 54 78-20 402-9 286");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+46.67%{d:path("M-424-65c0 0-9 245-9 368 0 82 10 246 10 246");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+53.33%{d:path("M-436-64c0 0-22 114-21 185 1 91 41 213 25 301");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+60%{d:path("M-436-64c0 0 3 367 3 367 0 0 3 215 3 215");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+65%{d:path("M-436-64c0 0-1 253-1 253 0 0 5 233 5 233");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+70%{d:path("M-436-64c0 0 3 367 3 367 0 0 1 119 1 119");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+76.67%{d:path("M-436-64c0 0 0 245 3 367 2 57 11 171 11 171");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+91.67%{d:path("M-436-64c0 0-10 125-6 208 5 105 21 353 21 353");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes fishing-pole-fishing-rod-translate {
+5%,0%,53.33%,98.33%,100%{translate:798.7px 734.6px;animation-timing-function:cubic-bezier(.33,0,.83,.89)}
+10%{translate:773.5px 782.8px;animation-timing-function:cubic-bezier(.17,.22,.67,1)}
+20%{translate:820.7px 754.6px}
+30%{translate:708.7px 763.6px}
+40%{translate:795.7px 735.6px;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+68.33%{translate:798.7px 734.6px;animation-timing-function:cubic-bezier(.3,0,.68,0)}
+75%{translate:799.6px 733.8px;animation-timing-function:cubic-bezier(.32,1,.83,1)}
+81.67%{translate:798.7px 734.6px;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+91.67%{translate:800.7px 732.6px;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+}
+@keyframes fishing-pole-fishing-rod-rotate {
+5%,0%,53.33%,98.33%,100%{rotate:-56deg;animation-timing-function:cubic-bezier(.33,0,.83,.94)}
+10%{rotate:0.04deg;animation-timing-function:cubic-bezier(.17,3.28,.67,1)}
+20%{rotate:2deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+30%{rotate:-85deg}
+40%,81.67%{rotate:-56deg}
+46.67%{rotate:-59deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+68.33%{rotate:-56deg;animation-timing-function:cubic-bezier(.17,0,.58,0)}
+75%{rotate:-54deg;animation-timing-function:cubic-bezier(.42,-1,.83,1)}
+91.67%{rotate:-52deg}
+}
+@keyframes fishing-pole-fishing-rod-shape-2 {
+5%,0%,53.33%,98.33%,100%{d:path("M103-491c176-71 441 47 227 553");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+6.67%{d:path("M-21-453c245-136 553 15 349 517")}
+10%{d:path("M41-371c296-208 445-40 282 449");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+20%{d:path("M59-319c259-264 460-98 264 398");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+23.33%{d:path("M221-401c151-76 331 103 103 474")}
+25%{d:path("M410-417c68 67 62 174-84 485")}
+26.67%{d:path("M612-464c-43 91-143 238-282 528");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+30%{d:path("M889-404c-247 52-427 139-550 465");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+31.67%{d:path("M766-416c-213 41-309 190-428 477")}
+33.33%{d:path("M608-431c-165 22-254 182-272 492")}
+35%{d:path("M454-491c-22 65-38 143-120 552")}
+36.67%{d:path("M309-480c82 31 172 184 24 541")}
+38.33%{d:path("M186-472c144-65 322 108 145 534");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+40%{d:path("M117-466c178-121 419 17 213 528");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+46.67%{d:path("M106-483c199-54 415 34 225 544");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+68.33%,81.67%{d:path("M103-491c176-71 441 47 227 553");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+75%{d:path("M103-491c176-71 438 90 227 553");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+91.67%{d:path("M103-491c198-81 440 48 227 554");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes fishing-pole-fishing-rod-shape-3 {
+5%,0%,53.33%,98.33%,100%{d:path("M103-491c176-71 451 61 237 567");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+6.67%{d:path("M-21-453c245-136 565 27 361 529")}
+10%{d:path("M41-371c296-208 462-40 299 449");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+20%{d:path("M59-319c259-264 477-99 281 397");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+23.33%{d:path("M221-401c151-76 347 108 119 479")}
+25%{d:path("M410-417c68 67 76 184-70 495")}
+26.67%{d:path("M612-464c-43 91-133 252-272 542");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+30%{d:path("M889-404c-247 52-425 156-549 482");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+31.67%{d:path("M766-416c-213 41-306 207-426 494")}
+33.33%{d:path("M608-431c-165 22-250 199-268 508")}
+35%{d:path("M454-491c-22 65-33 159-114 568")}
+36.67%{d:path("M309-480c82 31 179 200 31 556")}
+38.33%{d:path("M186-472c144-65 331 123 154 548");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+40%{d:path("M117-466c178-121 429 31 223 542");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+46.67%{d:path("M106-483c199-54 424 49 234 559");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+68.33%,81.67%{d:path("M103-491c176-71 451 61 237 567");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+75%{d:path("M103-491c176-71 448 104 237 567");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+91.67%{d:path("M103-491c198-81 451 61 237 567");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes fishing-pole-fishing-rod-shape-4 {
+5%,0%,53.33%,98.33%,100%{d:path("M103-491c176-71 458 71 244 577");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+6.67%{d:path("M-21-453c245-136 574 35 370 538")}
+10%{d:path("M41-371c296-208 474-40 311 449");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+20%{d:path("M59-319c259-264 487-99 291 397");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+23.33%{d:path("M221-401c151-76 357 111 129 482")}
+25%{d:path("M410-417c68 67 84 189-62 501")}
+26.67%{d:path("M612-464c-43 91-127 260-266 550");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+30%{d:path("M889-404c-247 52-415 155-539 481");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+31.67%{d:path("M766-416c-213 41-296 206-416 492")}
+33.33%{d:path("M608-431c-165 22-240 196-258 506")}
+35%{d:path("M454-491c-22 65-23 156-105 565")}
+36.67%{d:path("M309-480c82 31 188 195 40 552")}
+38.33%{d:path("M186-472c144-65 340 121 163 546");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+40%{d:path("M117-466c178-121 435 40 229 551");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+46.67%{d:path("M106-483c199-54 431 58 241 569");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+68.33%,81.67%{d:path("M103-491c176-71 458 71 244 577");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+75%{d:path("M103-491c176-71 455 113 244 577");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+91.67%{d:path("M103-491c198-81 458 71 244 576");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes fishing-pole-fishing-rod-shape-5 {
+0%,23.33%{d:path("M-149-57c89-16 188-38 213 26 25 61-66 77-94 79")}
+25%{d:path("M-56-222c97-5 209-12 245 70 21 56-69 158-122 117")}
+25.83%{d:path("M38-284c89 26 172 58 174 152-8 87-64 114-98 68")}
+26.67%{d:path("M78-350c53 55 77 126 45 234-36 116 61 117 38 24")}
+28.33%{d:path("M217-466c36 61 25 146-36 266-64 122 98 205 106 62");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+30%{d:path("M299-555c13 70-28 171-85 312-73 177 160 281 177 104");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+31.67%{d:path("M161-492c6 72-23 176-33 284-18 149 212 241 228 72")}
+33.33%{d:path("M-15-416c-2 71-13 177 39 243 69 87 161 119 215 10")}
+35%{d:path("M-260-262c23 58 68 124 114 161 43 33 181 112 260-22")}
+36.67%{d:path("M-289-170c33 30 74 69 65 141-13 95 60 173 111 66");animation-timing-function:linear}
+37.5%,100%{d:path("M-337-92c21 35 50 78 34 157-22 107 77 198 110 91")}
+}
+@keyframes fishing-pole-fishing-rod-translate-2 {
+0%,23.33%{translate:791.7px 756.9px}
+24.17%{translate:778.6px 758px}
+25.83%{translate:750.9px 760.2px}
+26.67%{translate:737.8px 761.3px}
+27.5%{translate:726.2px 762.2px}
+28.33%{translate:717px 762.9px}
+29.17%{translate:710.9px 763.4px}
+30%{translate:708.7px 763.6px}
+30.83%{translate:710.4px 763px}
+31.67%{translate:715.2px 761.5px}
+32.5%{translate:722.3px 759.2px}
+33.33%{translate:731.3px 756.3px}
+34.17%{translate:741.5px 753.1px}
+35.83%{translate:763px 746.1px}
+36.67%{translate:773.2px 742.9px}
+37.5%,100%{translate:782.1px 740px}
+}
+@keyframes fishing-pole-fishing-rod-rotate-2 {
+0%,23.33%{rotate:-16.98deg}
+24.17%{rotate:-25.31deg}
+25%{rotate:-34.38deg}
+25.83%{rotate:-43.96deg}
+27.5%{rotate:-63.54deg}
+28.33%{rotate:-72.82deg}
+29.17%{rotate:-80.78deg}
+30%{rotate:-85deg}
+30.83%{rotate:-83.77deg}
+31.67%{rotate:-81.56deg}
+32.5%{rotate:-79deg}
+33.33%{rotate:-76.24deg}
+36.67%{rotate:-64.76deg}
+37.5%,100%{rotate:-62deg}
+}
+@keyframes fishing-pole-fishing-rod-shown {
+0%,37.5%,100%{opacity:0}
+23.33%{opacity:1}
+}
+@keyframes fishing-pole-lever-shape {
+19.17%,0%,20.83%,31.67%,100%{d:path("M100 12c-7 3-20 9-32 16-17 10-23 11-32 17-8 5-22 14-21 24 0 12 2 25 2 25s-2 2 15 2c14 0 45-24 58-35 21-14 54-38 54-38l-12-23c0 0-30 10-32 12Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+20%{d:path("M105 24c-5 2-17 8-27 13-15 7-20 8-28 13-6 4-18 11-18 19 1 9 3 19 3 19s-2 2 13 2c11-1 38-19 49-27 17-12 45-30 45-30l-10-18c0 0-25 8-27 9Z")}
+29.17%{d:path("M100 12c-7 3-20 9-32 16-17 10-23 11-32 17-8 5-22 14-21 24 0 12 2 25 2 25s-2 2 15 2c14 0 45-24 58-35 21-14 54-38 54-38l-12-23c0 0-30 10-32 12Z")}
+30.83%{d:path("M100 12c-7 3-20 9-32 16-17 10 0 0-9 6-8 5-21 14-21 25 0 11 2 25 2 25s-2 2 16 1c14 0 21-13 34-24 21-14 35-30 35-30l-12-23c0 0-11 2-13 4Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+}
+@keyframes fishing-pole-lever-translate {
+10%,0%{translate:31.1px 117.5px}
+10.83%{translate:31.6px 117.5px}
+11.67%{translate:32.8px 117.4px}
+12.5%{translate:34.5px 117.3px}
+15.83%{translate:42.9px 116.9px}
+16.67%{translate:44.3px 116.9px}
+17.81%{translate:45.1px 116.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+22.5%{translate:31.1px 117.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+30.31%{translate:45.1px 116.8px}
+30.83%{translate:44.6px 116.8px}
+31.67%{translate:42.3px 117px}
+33.33%,100%{translate:35.2px 117.3px}
+}
+@keyframes fishing-pole-lever-rotate {
+10%,0%{rotate:0deg}
+10.83%{rotate:6.79deg}
+11.67%{rotate:21.48deg}
+12.5%{rotate:40.36deg}
+13.33%{rotate:61.9deg}
+14.17%{rotate:85.3deg}
+15%{rotate:110.05deg}
+15.83%{rotate:135.84deg}
+16.67%{rotate:162.43deg}
+17.5%{rotate:189.66deg}
+18.33%{rotate:217.37deg}
+19.17%{rotate:245.48deg}
+20%{rotate:273.87deg}
+20.83%{rotate:302.47deg}
+24.17%{rotate:417.53deg}
+25%{rotate:446.13deg}
+25.83%{rotate:474.52deg}
+26.67%{rotate:502.63deg}
+27.5%{rotate:530.34deg}
+28.33%{rotate:557.57deg}
+29.17%{rotate:584.16deg}
+30%{rotate:609.95deg}
+30.83%{rotate:634.7deg}
+31.67%{rotate:658.1deg}
+32.5%{rotate:679.64deg}
+33.33%,100%{rotate:698.52deg}
+}
+@keyframes fishing-pole-fishing-rod-translate-3 {
+5%,0%{translate:798.7px 734.6px;animation-timing-function:cubic-bezier(.33,0,.83,.89)}
+10%{translate:773.5px 782.8px;animation-timing-function:cubic-bezier(.17,.22,.67,1)}
+20%{translate:820.7px 754.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+30%{translate:708.7px 763.6px}
+30.83%{translate:710.4px 763px}
+31.67%{translate:715.2px 761.5px}
+32.5%{translate:722.3px 759.2px}
+33.33%,100%{translate:731.3px 756.3px}
+}
+@keyframes fishing-pole-fishing-rod-rotate-3 {
+5%,0%{rotate:-56deg;animation-timing-function:cubic-bezier(.33,0,.83,.94)}
+10%{rotate:0.04deg;animation-timing-function:cubic-bezier(.17,3.28,.67,1)}
+20%{rotate:2deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+30%{rotate:-85deg}
+30.83%{rotate:-83.77deg}
+31.67%{rotate:-81.56deg}
+32.5%{rotate:-79deg}
+33.33%,100%{rotate:-76.24deg}
+}
+@keyframes fishing-pole-lever-shown {
+0%{opacity:1}
+33.33%,100%{opacity:0}
+}
+@keyframes fishing-pole-lever-translate-2 {
+0%,35%{translate:56.6px 108.5px}
+35.83%{translate:54.6px 109px}
+36.67%{translate:49.9px 110.5px}
+38.33%{translate:37.7px 115px}
+39.17%{translate:33px 116.8px}
+40%,100%{translate:31.1px 117.5px}
+}
+@keyframes fishing-pole-fishing-rod-translate-4 {
+0%,35%{translate:752.2px 749.6px}
+35.83%{translate:763px 746.1px}
+36.67%{translate:773.2px 742.9px}
+37.5%{translate:782.1px 740px}
+38.33%{translate:789.3px 737.7px}
+39.17%{translate:794px 736.2px}
+40%{translate:795.7px 735.6px;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+68.33%,53.33%,98.33%,100%{translate:798.7px 734.6px;animation-timing-function:cubic-bezier(.3,0,.68,0)}
+75%{translate:799.6px 733.8px;animation-timing-function:cubic-bezier(.32,1,.83,1)}
+81.67%{translate:798.7px 734.6px;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+91.67%{translate:800.7px 732.6px;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+}
+@keyframes fishing-pole-fishing-rod-rotate-4 {
+0%,35%{rotate:-70.5deg}
+36.67%{rotate:-64.76deg}
+37.5%{rotate:-62deg}
+38.33%{rotate:-59.44deg}
+39.17%{rotate:-57.23deg}
+40%,81.67%,53.33%,98.33%,100%{rotate:-56deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+46.67%{rotate:-59deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+68.33%{rotate:-56deg;animation-timing-function:cubic-bezier(.17,0,.58,0)}
+75%{rotate:-54deg;animation-timing-function:cubic-bezier(.42,-1,.83,1)}
+91.67%{rotate:-52deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes fishing-pole-lever-shown-3 {
+0%{opacity:0}
+35%,100%{opacity:1}
+}
+@keyframes fishing-pole-lever-shape-2 {
+14.17%,0%,26.67%,100%{d:path("M7 24c-7 18 0 34 22 44s39 5 39 5-12-20-4-35c8-13 18-16 18-16s-16-21-41-21c-14-1-28 8-34 23Z")}
+15%{d:path("M7 24c-7 18 0 34 22 44s33 7 33 7-6-22 2-37c8-13 18-16 18-16s-16-21-41-21c-14-1-28 8-34 23Z")}
+15.83%{d:path("M7 24c-7 18 0 34 22 44s39 5 39 5-12-20-4-35c8-13 15-14 15-14s-13-23-38-23c-14-1-28 8-34 23Z")}
+24.17%{d:path("M7 24c-7 18 0 34 22 44s38 6 38 6-11-21-3-36c8-13 14-17 14-17s-12-20-37-20c-14-1-28 8-34 23Z")}
+25%{d:path("M7 24c-7 18 0 34 22 44s39 5 39 5-9-18-4-35c5-13 16-20 16-20s-14-17-39-17c-14-1-28 8-34 23Z")}
+25.83%{d:path("M7 24c-7 18 0 34 22 44s37 4 37 4-7-17-2-34c5-16 21-17 21-17s-19-20-44-20c-14-1-28 8-34 23Z")}
+}
+@keyframes fishing-pole-lever-translate-3 {
+10%,22.5%,0%,35%,100%{translate:20.6px 62.1px}
+10.83%{translate:23.6px 65.9px}
+11.56%{translate:27px 69.3px}
+11.67%{translate:28.1px 67.9px}
+12.5%{translate:34.1px 68.5px}
+13.13%{translate:33.2px 72.9px}
+14.17%{translate:30.9px 84.6px}
+14.69%{translate:32.3px 85.9px}
+15%{translate:32.6px 85.1px}
+15.83%{translate:34.3px 78.8px}
+16.25%{translate:33.9px 76.3px}
+16.67%{translate:40.4px 73.8px}
+17.5%{translate:58.6px 67.6px}
+18.33%{translate:52.9px 66.9px}
+19.17%{translate:44.7px 66.8px}
+20%{translate:35.4px 66.8px}
+20.83%{translate:26.9px 66.2px}
+21.67%{translate:20.9px 64.3px}
+23.33%{translate:22.8px 63.4px}
+24.06%{translate:24.8px 72.7px}
+24.17%{translate:25.9px 71.3px}
+25%{translate:28.5px 77.2px}
+25.62%{translate:27.5px 84.2px}
+25.83%{translate:28.6px 85.3px}
+26.67%{translate:33.8px 82.9px}
+27.19%{translate:35px 82.2px}
+27.5%{translate:35.4px 82.2px}
+28.33%{translate:40.5px 82.5px}
+29.17%{translate:60.3px 66.6px}
+30%{translate:75.3px 85.9px}
+30.83%{translate:66.4px 83.9px}
+31.67%{translate:55.8px 81.8px}
+31.87%{translate:54.4px 81.2px}
+32.5%{translate:47.6px 70.4px}
+33.33%{translate:40.5px 67.9px}
+34.17%{translate:46.2px 58px}
+}
+@keyframes fishing-pole-lever-rotate-2 {
+10%,0%,35%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.3,0,.65,.62)}
+11.56%{rotate:-31.71deg;animation-timing-function:cubic-bezier(.41,.44,.82,1)}
+14.69%{rotate:-95deg;animation-timing-function:cubic-bezier(.16,0,.64,.62)}
+15.83%{rotate:-144.56deg;animation-timing-function:cubic-bezier(.44,1.16,.81,1)}
+16.67%{rotate:-159deg;animation-timing-function:cubic-bezier(.22,0,.57,.76)}
+17.81%,30.31%{rotate:89.6deg}
+19.38%{rotate:155.99deg;animation-timing-function:cubic-bezier(.33,-.13,.67,.65)}
+20.94%{rotate:37.17deg;animation-timing-function:cubic-bezier(.35,1.19,.67,1)}
+22.5%{rotate:0deg;animation-timing-function:cubic-bezier(.3,0,.65,.7)}
+24.06%{rotate:-40.71deg;animation-timing-function:cubic-bezier(.34,.28,.69,.66)}
+25.62%{rotate:-82.02deg;animation-timing-function:cubic-bezier(.43,.35,.8,1)}
+27.19%{rotate:-137deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+28.75%{rotate:-146deg;animation-timing-function:cubic-bezier(.22,0,.57,.65)}
+31.87%{rotate:155.99deg;animation-timing-function:cubic-bezier(.33,-.09,.67,.76)}
+32.5%{rotate:83.79deg;animation-timing-function:cubic-bezier(.33,.63,.67,.39)}
+33.44%{rotate:43.17deg;animation-timing-function:cubic-bezier(.34,.97,.68,.71)}
+34.17%{rotate:22.82deg;animation-timing-function:cubic-bezier(.35,.31,.68,1)}
+}
+@keyframes fishing-pole-lever-scale {
+10%,22.5%,0%,35%,100%{scale:1 1}
+11.56%{scale:1 0.9}
+24.06%{scale:1 0.81}
+}
+@keyframes fishing-pole-lever-translate-4 {
+10%,0%,35%,100%{translate:31.1px 117.5px}
+10.83%{translate:31.6px 117.5px}
+11.67%{translate:32.8px 117.4px}
+12.5%{translate:34.5px 117.3px}
+15.83%{translate:42.9px 116.9px}
+16.67%{translate:44.3px 116.9px}
+17.81%{translate:45.1px 116.8px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+22.5%{translate:31.1px 117.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+30.31%{translate:45.1px 116.8px}
+30.83%{translate:44.6px 116.8px}
+31.67%{translate:42.3px 117px}
+33.33%{translate:35.2px 117.3px}
+34.17%{translate:32.3px 117.4px}
+}
+@keyframes fishing-pole-lever-rotate-3 {
+10%,0%{rotate:0deg}
+35%,100%{rotate:720deg}
+}
+@keyframes fishing-pole-fishing-rod-translate-5 {
+5%,0%{translate:798.7px 734.6px;animation-timing-function:cubic-bezier(.33,0,.83,.89)}
+10%{translate:773.5px 782.8px;animation-timing-function:cubic-bezier(.17,.22,.67,1)}
+20%{translate:820.7px 754.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+30%{translate:708.7px 763.6px}
+30.83%{translate:710.4px 763px}
+31.67%{translate:715.2px 761.5px}
+32.5%{translate:722.3px 759.2px}
+33.33%{translate:731.3px 756.3px}
+34.17%{translate:741.5px 753.1px}
+35%,100%{translate:752.2px 749.6px}
+}
+@keyframes fishing-pole-fishing-rod-rotate-5 {
+5%,0%{rotate:-56deg;animation-timing-function:cubic-bezier(.33,0,.83,.94)}
+10%{rotate:0.04deg;animation-timing-function:cubic-bezier(.17,3.28,.67,1)}
+20%{rotate:2deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+30%{rotate:-85deg}
+30.83%{rotate:-83.77deg}
+31.67%{rotate:-81.56deg}
+32.5%{rotate:-79deg}
+33.33%{rotate:-76.24deg}
+35%,100%{rotate:-70.5deg}
+}
+@keyframes fishing-pole-lever-shown-5 {
+0%{opacity:1}
+35%,100%{opacity:0}
+}
+@keyframes fishing-pole-lever-translate-5 {
+0%,33.33%{translate:37.1px 115.7px}
+34.17%{translate:45px 111.5px}
+35%,100%{translate:31.1px 117.5px}
+}
+@keyframes fishing-pole-lever-rotate-4 {
+0%,33.33%{rotate:700.63deg}
+34.17%{rotate:713.93deg}
+35%,100%{rotate:720deg}
+}
+@keyframes fishing-pole-fishing-rod-translate-6 {
+0%,33.33%{translate:731.3px 756.3px}
+34.17%{translate:741.5px 753.1px}
+35%,100%{translate:752.2px 749.6px}
+}
+@keyframes fishing-pole-fishing-rod-rotate-6 {
+0%,33.33%{rotate:-76.24deg}
+35%,100%{rotate:-70.5deg}
+}
+@keyframes fishing-pole-lever-shown-7 {
+0%,35%,100%{opacity:0}
+33.33%{opacity:1}
+}
+@keyframes fishing-pole-tail-shape {
+15%,0%,41.67%,100%{d:path("M146 3c-9-3-50 14-85 25-35 10-61 15-60 23s26 22 57 26c31 4 51-7 51-7s3 18 11 37c12 27 37 49 46 45 7-2-7-114-8-125s-12-24-12-24Z")}
+30%{d:path("M146 3c-9-3-53 28-73 59-19 32-36 52-30 57s34 1 60-17c27-17 6-32 6-32s3 18 11 37c12 27 37 49 46 45 7-2-7-114-8-125s-12-24-12-24Z")}
+33.33%{d:path("M146 3c-9-3-52 33-70 65-19 34-10 64-4 69s27-14 39-33c13-27-2-34-2-34s3 18 11 37c12 27 37 49 46 45 7-2-7-114-8-125s-12-24-12-24Z")}
+34.17%{d:path("M146 3c-9-3-55 30-67 66-12 38 0 68 6 73s25-20 32-40c8-29-6-34-6-34s4 18 14 37c13 26 39 47 48 43 6-4-14-110-15-121s-12-24-12-24Z")}
+35%{d:path("M146 3c-9-3-52 35-68 67-19 36 3 71 8 76s25-21 29-42c6-30-6-34-6-34s3 18 11 37c12 27 37 49 46 45 7-2-7-114-8-125s-12-24-12-24Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes fishing-pole-tail-translate {
+11.67%,0%{translate:54.1px 362.5px}
+15%{translate:54.6px 362.7px}
+16.67%{translate:55.6px 363.2px}
+17.5%{translate:56.4px 363.9px}
+19.17%{translate:53.6px 365.1px}
+20%{translate:55.7px 366.8px}
+20.83%{translate:58.9px 368.5px}
+21.67%{translate:63.9px 370.9px}
+22.5%{translate:71.4px 374.1px}
+23.33%{translate:80.8px 378.1px}
+24.17%{translate:91.5px 382.4px}
+25.83%{translate:114px 391.4px}
+26.67%{translate:124.7px 395.6px}
+27.5%{translate:134px 399.4px}
+28.33%{translate:141.4px 402.4px}
+29.17%{translate:146.4px 404.4px}
+30%{translate:148.1px 405.1px}
+30.83%{translate:155.3px 407.4px}
+31.67%{translate:171.7px 408.6px}
+32.5%{translate:188.2px 407.4px}
+33.33%{translate:195.6px 406.6px}
+34.17%{translate:182.8px 406.6px}
+35.83%{translate:126.2px 406.2px}
+36.67%{translate:113.4px 406.1px}
+38.33%{translate:70.4px 395px}
+39.17%{translate:53.5px 395.7px}
+40%{translate:32.8px 397.3px}
+40.83%{translate:31.2px 401.3px}
+41.67%{translate:35px 403.2px}
+42.5%{translate:37.2px 404.1px}
+43.33%{translate:37.7px 404.5px}
+45%{translate:37.1px 404.7px}
+45.83%,100%{translate:37.5px 404.6px}
+}
+@keyframes fishing-pole-tail-rotate {
+10%,0%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.67,.78)}
+15%{rotate:-22.18deg;animation-timing-function:cubic-bezier(.33,-.28,.67,1.75)}
+21.67%{rotate:1.77deg;animation-timing-function:cubic-bezier(.33,.22,.67,1)}
+30%{rotate:-99deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+33.33%{rotate:-111deg}
+36.67%{rotate:-17deg}
+38.33%{rotate:13deg}
+43.33%{rotate:2deg;animation-timing-function:linear}
+44.17%{rotate:0.34deg;animation-timing-function:linear}
+45.83%,100%{rotate:-4.34deg}
+}
+@keyframes fishing-pole-body-fish-mask-translate {
+6.67%,0%{translate:77.2px 1105.2px;animation-timing-function:cubic-bezier(.17,.17,.83,.95)}
+10%{translate:321.2px 635.2px;animation-timing-function:cubic-bezier(.18,.29,.57,.6)}
+20%{translate:469.6px 393px;animation-timing-function:cubic-bezier(.34,.46,.83,.83)}
+30%{translate:586.2px 234.2px}
+31.67%{translate:623.5px 223.7px}
+32.5%{translate:624.1px 242.4px}
+35%{translate:606.3px 322.5px}
+37.5%{translate:373.2px 573.4px;animation-timing-function:cubic-bezier(.17,.16,.83,.83)}
+40%{translate:183.2px 896.2px}
+42.5%{translate:157px 1114.5px}
+43.33%{translate:139px 1169.1px}
+44.17%{translate:123.1px 1203.7px}
+45%,100%{translate:107.2px 1278.2px}
+}
+@keyframes fishing-pole-body-fish-mask-rotate {
+6.67%,0%{rotate:-31deg;animation-timing-function:cubic-bezier(.17,.17,.83,.86)}
+10%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,.51)}
+26.67%{rotate:122.74deg;animation-timing-function:cubic-bezier(.33,1.08,.67,1)}
+30%{rotate:134deg;animation-timing-function:cubic-bezier(.3,0,.66,.88)}
+35%{rotate:184.89deg;animation-timing-function:cubic-bezier(.42,-.35,.81,1.13)}
+40%{rotate:164deg}
+42.5%{rotate:146.86deg}
+45%,100%{rotate:148deg}
+}
+@keyframes fishing-pole-tail-shown {
+0%{opacity:1}
+45.83%,100%{opacity:0}
+}
+@keyframes fishing-pole-fin-translate {
+34.17%,0%,40%,100%{translate:18.1px 182.1px}
+35%{translate:20.5px 174.9px}
+35.83%{translate:21px 174.3px}
+38.33%,36.67%{translate:21.5px 174.8px}
+}
+@keyframes fishing-pole-body-fish-mask-shape {
+20%,0%,8.33%{d:path("M165 3c-31 6-104 32-132 118-21 64-11 150-2 205 6 30 11 51 11 51 0 2 157 2 240-133 62-103 15-202 15-202l-40 15-4-47-9-6c0 0-23-4-47-4-11 0-22 1-32 3Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+30%{d:path("M164-3c-32 6-112 40-140 126-40 121 22 214 71 265 29 29 53 44 53 44-1 3 23-64 115-198 68-99 34-192 34-192l-40 15-4-47-9-6c0 0-24-10-49-10-10 0-22 1-31 3Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+33.33%{d:path("M164-3c-31 7-111 41-139 126-39 117 34 222 92 264 40 28 85 32 85 32-1 2-31-45 62-184 68-100 33-193 33-193l-40 15-4-47-9-6c0 0-24-9-48-9-11 0-23 0-32 2Z")}
+40%{d:path("M165 9c-31 6-88 34-123 118-20 48-13 123-8 180 6 63-21 90-21 90-1 2 164 71 279-147 56-106 5-208 5-208l-40 15-4-47-9-6c0 0-22 2-47 2-11 0-22 1-32 3Z")}
+45%,100%{d:path("M154 41c-31 7-104 33-132 118-21 64-11 151-2 205 6 31 11 51 11 51 0 3 157 2 240-133 62-102 15-202 15-202l-40 15-4-47-9-6c0 0-23-3-47-3-11 0-22 0-32 2Z")}
+}
+@keyframes fishing-pole-body-fish-mask-translate-2 {
+0%,8.33%{translate:210.3px 848.9px;animation-timing-function:linear}
+9.17%{translate:273.2px 727.7px;animation-timing-function:linear}
+10%{translate:321.2px 635.2px;animation-timing-function:cubic-bezier(.18,.29,.57,.6)}
+20%{translate:469.6px 393px;animation-timing-function:cubic-bezier(.34,.46,.83,.83)}
+30%{translate:586.2px 234.2px}
+31.67%{translate:623.5px 223.7px}
+32.5%{translate:624.1px 242.4px}
+35%{translate:606.3px 322.5px}
+37.5%{translate:373.2px 573.4px;animation-timing-function:cubic-bezier(.17,.16,.83,.83)}
+40%{translate:183.2px 896.2px}
+42.5%{translate:157px 1114.5px}
+43.33%{translate:139px 1169.1px}
+44.17%{translate:123.1px 1203.7px}
+45%,100%{translate:107.2px 1278.2px}
+}
+@keyframes fishing-pole-body-fish-mask-rotate-2 {
+0%,8.33%{rotate:-15.16deg}
+9.17%{rotate:-7.36deg}
+10%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,.51)}
+26.67%{rotate:122.74deg;animation-timing-function:cubic-bezier(.33,1.08,.67,1)}
+30%{rotate:134deg;animation-timing-function:cubic-bezier(.3,0,.66,.88)}
+35%{rotate:184.89deg;animation-timing-function:cubic-bezier(.42,-.35,.81,1.13)}
+40%{rotate:164deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+42.5%{rotate:146.86deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+45%,100%{rotate:148deg}
+}
+@keyframes fishing-pole-body-fish-mask-shown {
+0%,45.83%,100%{opacity:0}
+8.33%{opacity:1}
+}
+@keyframes fishing-pole-mouth-shown {
+0%,48.33%,100%{opacity:0}
+8.33%{opacity:1}
+}
+@keyframes fishing-pole-fin-rotate {
+11.67%,0%,8.33%{rotate:0deg}
+13.33%{rotate:29deg;animation-timing-function:cubic-bezier(.33,0,.67,.98)}
+15%{rotate:0.31deg;animation-timing-function:cubic-bezier(.33,-.01,.67,.99)}
+16.67%{rotate:43.05deg;animation-timing-function:cubic-bezier(.33,-.01,.67,.97)}
+18.33%{rotate:1.3deg;animation-timing-function:cubic-bezier(.33,-.09,.67,.91)}
+21.67%{rotate:30.62deg;animation-timing-function:cubic-bezier(.33,-.05,.67,.88)}
+25%{rotate:-18.58deg;animation-timing-function:cubic-bezier(.33,-.19,.67,1)}
+28.33%{rotate:13deg}
+36.67%{rotate:26deg}
+40%,100%{rotate:5deg}
+}
+@keyframes fishing-pole-water-shape {
+40%,0%,46.67%,100%{d:path("M146 37c6 17 36 23 39-7s47-6 59 10 74 67 150 45 108-23 119 1 220 107 36 233-373 178-461 122-52-400-50-404 108 0 108 0Z")}
+43.33%{d:path("M66 37c6 17 36 23 39-7s47-6 59 10 74 67 150 45 108-23 119 1 220 107 36 233-373 178-461 122-52-400-50-404 108 0 108 0Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+</style>
+<defs><radialGradient id="fishing-pole-light" gradientUnits="userSpaceOnUse" cx="-182" cy="-104" r="390" fx="-185.5" fy="-105.7"><stop offset="0.583" class="fishing-pole-shade"/><stop offset="0.683" class="fishing-pole-shade-2"/><stop offset="0.772" class="fishing-pole-shade-3"/></radialGradient><mask id="fishing-pole-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="fishing-pole-body-fish-mask-shown-2"><g class="fishing-pole-body-fish-mask-3"><g transform="translate(-172.1 -189.7)"><path class="fishing-pole-body-fish-mask-2" d="M165 3c-31 6-104 32-132 118-21 64-11 150-2 205 6 30 11 51 11 51 0 2 157 2 240-133 62-103 15-202 15-202l-40 15-4-47-9-6c0 0-23-4-47-4-11 0-22 1-32 3Z"/></g></g></g></mask><mask id="fishing-pole-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 -82.8 884.7)"><path class="fishing-pole-water" d="M146 37c6 17 36 23 39-7s47-6 59 10 74 67 150 45 108-23 119 1 220 107 36 233-373 178-461 122-52-400-50-404 108 0 108 0Z"/></g></mask></defs>
+<g mask="url(#fishing-pole-window-2)"><g class="fishing-pole-fishing-rod-2"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -142.5 -56.6)"><g transform="matrix(0.559 0.829 -0.829 0.559 284.9 -91.6)"><path class="fishing-pole-fishing-rod" d="M-436-64c0 0 3 367 3 367 0 0 1 119 1 119"/></g></g></g></g><g class="fishing-pole-fishing-rod-2"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -142.5 -56.6)"><path class="fishing-pole-fishing-rod-3" d="M103-491c176-71 441 47 227 553"/></g></g></g><g class="fishing-pole-fishing-rod-2"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -142.5 -56.6)"><path class="fishing-pole-fishing-rod-4" d="M103-491c176-71 451 61 237 567"/></g></g></g><g class="fishing-pole-fishing-rod-2"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -142.5 -56.6)"><path class="fishing-pole-fishing-rod-5" d="M103-491c176-71 458 71 244 577"/></g></g></g><g class="fishing-pole-fishing-rod-2"><g transform="translate(-118.3 -214)"><path class="fishing-pole-fishing-rod-6" d="M150 16c9-11 17-16 52-3s32 31 29 41c-3 6-28 96-68 194s-67 150-72 158-20 22-55 12-36-48-32-60c8-25 70-145 98-220s39-111 48-122Z"/></g></g><g class="fishing-pole-fishing-rod-2"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 96.2 65.4)"><path class="fishing-pole-fishing-rod-7" d="M66 5c-14-5-23 7-35 37s-23 53-23 53-8 27 10 33 26-12 32-27c8-22 21-50 25-63s5-28-9-33Z"/></g></g></g><g class="fishing-pole-fishing-rod-shown-2"><g class="fishing-pole-fishing-rod-9"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -142.5 -56.6)"><g transform="matrix(0.559 0.829 -0.829 0.559 284.9 -91.6)"><path class="fishing-pole-fishing-rod-8" d="M-149-57c89-16 188-38 213 26 25 61-66 77-94 79"/></g></g></g></g></g><g class="fishing-pole-lever-shown-2"><g class="fishing-pole-fishing-rod-10"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -70 69.6)"><g class="fishing-pole-lever-2"><g transform="translate(-115.9 -24.3)"><path class="fishing-pole-lever" d="M100 12c-7 3-20 9-32 16-17 10-23 11-32 17-8 5-22 14-21 24 0 12 2 25 2 25s-2 2 15 2c14 0 45-24 58-35 21-14 54-38 54-38l-12-23c0 0-30 10-32 12Z"/></g></g></g></g></g></g><g class="fishing-pole-lever-shown-4"><g class="fishing-pole-fishing-rod-11"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -70 69.6)"><g class="fishing-pole-lever-3"><g transform="translate(-115.9 -24.3)"><path class="fishing-pole-fishing-rod-7" d="M100 12c-7 3-20 9-32 16-17 10-23 11-32 17-8 5-22 14-21 24 0 12 2 25 2 25s-2 2 15 2c14 0 45-24 58-35l54-38-12-23c0 0-30 10-32 12Z"/></g></g></g></g></g></g><g class="fishing-pole-lever-shown-4"><g class="fishing-pole-fishing-rod-11"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -70 69.6)"><g class="fishing-pole-lever-3"><g transform="translate(-115.9 -24.3)"><g class="fishing-pole-lever-5"><g transform="translate(-65.7 -39)"><path class="fishing-pole-lever-4" d="M7 24c-7 18 0 34 22 44s39 5 39 5-12-20-4-35c8-13 18-16 18-16s-16-21-41-21c-14-1-28 8-34 23Z"/></g></g></g></g></g></g></g></g><g class="fishing-pole-lever-shown-6"><g class="fishing-pole-fishing-rod-12"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -70 69.6)"><g class="fishing-pole-lever-8"><g transform="translate(-115.9 -24.3)"><g class="fishing-pole-lever-7"><g transform="translate(-65.7 -39)"><path class="fishing-pole-lever-6" d="M7 24c-7 18 0 34 22 44s39 5 39 5-12-20-4-35c8-13 18-16 18-16s-16-21-41-21c-14-1-28 8-34 23Z"/></g></g></g></g></g></g></g></g><g class="fishing-pole-lever-shown-8"><g class="fishing-pole-fishing-rod-13"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -70 69.6)"><g class="fishing-pole-lever-9"><g transform="translate(-115.9 -24.3)"><path class="fishing-pole-fishing-rod-7" d="M100 12c-7 3-20 9-32 16-17 10-23 11-32 17-8 5-23 14-24 25-3 20 5 24 5 24s-2 2 15 2c14 0 45-24 58-35l54-38-12-23c0 0-30 10-32 12Z"/></g></g></g></g></g></g><g class="fishing-pole-fishing-rod-2"><g transform="translate(-118.3 -214)"><g transform="matrix(1 0 0 1 -70 69.6)"><path class="fishing-pole-fishing-rod-7" d="M5 154l1 4c4 15 16 22 16 22s-22 42-16 57c4 11 29 27 54 26 18-1 37-55 37-55s32 5 49-27 23-54 23-54l-56-64-87 12c0 0-6 13-11 30-7 20-11 37-10 49Z"/><path class="fishing-pole-motor" d="M135 19c-50-19-75 0-85 10s-24 46-24 46 36 4 75 20 67 36 67 36 19-42 12-68c-6-17-14-32-45-44Z"/></g></g></g><g class="fishing-pole-tail-shown-2"><g class="fishing-pole-body-fish-mask"><g transform="translate(-172.1 -189.7)"><g class="fishing-pole-tail-2"><g transform="translate(-135.2 -30.3)"><path class="fishing-pole-tail" d="M146 3c-9-3-50 14-85 25-35 10-61 15-60 23s26 22 57 26c31 4 51-7 51-7s3 18 11 37c12 27 37 49 46 45 7-2-7-114-8-125s-12-24-12-24Z"/></g></g></g></g></g><g class="fishing-pole-body-fish-mask"><g transform="translate(-172.1 -189.7)"><g class="fishing-pole-fin-2"><g transform="translate(-52.5 -106.2)"><path class="fishing-pole-fin" d="M105 5c0 0-6-5-16-5s-89 29-89 42 13 49 28 81 46 89 46 89l31-207Z"/></g></g></g></g><g mask="url(#fishing-pole-window)"><g class="fishing-pole-body-fish-mask"><g transform="translate(-172.1 -189.7)"><g transform="matrix(0.523 0.424 -0.592 0.731 82.9 288.4)"><path class="fishing-pole-gradient" d="M512-512l0 1024 0 0-1024 0 0 0 0-1024 0 0 1024 0 0 0Z"/></g></g></g></g><g class="fishing-pole-mouth-shown-2"><g class="fishing-pole-body-fish-mask-3"><g transform="translate(-172.1 -189.7)"><g transform="matrix(1 0 0 1 241 -5.4)"><path class="fishing-pole-fin" d="M1 9c0 0 6-9 13-8s11 7 11 11l-1 38c0 0 19-11 23-13 6-2 14 6 13 13s-34 31-47 25c-11-4-13-24-13-35l1-31Z"/></g></g></g></g><g class="fishing-pole-mouth-shown-2"><g class="fishing-pole-body-fish-mask-3"><g transform="translate(-172.1 -189.7)"><g transform="matrix(1 0 0 1 163 62)"><path class="fishing-pole-eye" d="M10 8c-7 7-10 23 2 32 10 7 24 3 30-3 7-10 2-26-6-31s-20-4-26 2Z"/></g></g></g></g><g class="fishing-pole-mouth-shown-2"><g class="fishing-pole-body-fish-mask-3"><g transform="translate(-172.1 -189.7)"><g class="fishing-pole-fin-3"><g transform="translate(-31 -26.3)"><path class="fishing-pole-fin" d="M17 10c-7 6-14 42-14 78s-3 56 4 59 45-38 52-88-32-59-42-49Z"/></g></g></g></g></g></g>
+</svg>

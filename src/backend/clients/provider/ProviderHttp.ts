@@ -1,0 +1,64 @@
+import type { z } from 'zod'
+import type { ProviderConfig } from '@/backend/config/foods/providers'
+import { ProviderError, type ProviderFailure } from '@/shared/core/errors'
+import { ProviderThrottle } from './ProviderThrottle'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface Ask {
+  signal?: AbortSignal
+  patient?: boolean
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export class ProviderHttp {
+  private readonly provider: ProviderConfig
+  private readonly throttle: ProviderThrottle
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  constructor(provider: ProviderConfig, throttle = new ProviderThrottle(provider)) {
+    this.provider = provider
+    this.throttle = throttle
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  async json<A extends z.ZodType>(url: string, answer: A, ask: Ask = {}): Promise<z.output<A> | null> {
+    const { signal = new AbortController().signal, patient = false } = ask
+    if (patient) await this.throttle.turn(signal)
+    else this.throttle.take()
+    const response = await this.fetch(new URL(url, this.provider.base), signal)
+    if (response.status === 404) return null
+    const read = answer.safeParse(await response.json().catch(() => undefined))
+    if (!read.success) throw this.failure('invalid_response', 'sent an invalid response')
+    return read.data
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private async fetch(url: URL, given: AbortSignal): Promise<Response> {
+    const tooLate = AbortSignal.timeout(this.provider.timeoutMs)
+    const request = fetch(url.toString(), {
+      headers: this.provider.headers,
+      signal: AbortSignal.any([given, tooLate]),
+    })
+    const response = await request.catch((error: unknown) => {
+      const reason = error instanceof Error ? error.message : ''
+      throw tooLate.aborted
+        ? this.failure('timeout', 'did not answer in time')
+        : this.failure('network', `is unreachable: ${reason}`)
+    })
+    const { ok, status } = response
+    if (status === 429) throw this.failure('rate_limited', 'rate limit reached')
+    if (ok || status === 404) return response
+    throw this.failure('http', `answered HTTP ${status}`)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private failure(kind: ProviderFailure, what: string): ProviderError {
+    return new ProviderError(kind, `${this.provider.name} ${what}`)
+  }
+}

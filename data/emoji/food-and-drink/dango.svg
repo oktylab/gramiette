@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji dango">
+<style>
+.dango { --loop: 2.733s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.dango-dango-c { fill: var(--emoji-yellow-23) }
+.dango-dango-c-2 { fill: var(--emoji-green-73) }
+.dango-dango-c-3 { fill: var(--emoji-grey-89) }
+.dango-dango-c-4 { fill: var(--emoji-yellow-10) }
+.dango-dango-c-shown-2 { animation: dango-dango-c-shown var(--time) steps(1, end) }
+.dango-dango-b { fill: var(--emoji-grey) }
+.dango-dango-b-2 { fill: var(--emoji-yellow-2) }
+.dango-dango-b-3 { fill: var(--emoji-grey-32) }
+.dango-dango-b-shown-2 { animation: dango-dango-b-shown var(--time) steps(1, end) }
+.dango-dango-a { fill: var(--emoji-brown-17) }
+.dango-dango-a-2 { fill: var(--emoji-red-1) }
+.dango-dango-a-shown-2 { animation: dango-dango-a-shown var(--time) steps(1, end) }
+.dango-skewer-shown-2 { animation: dango-skewer-shown var(--time) steps(1, end) }
+.dango-dango { fill: var(--emoji-grey) }
+.dango-skewer { translate: 938.2px 939.4px; animation: dango-skewer-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.dango-skewer-shown-4 { animation: dango-skewer-shown-3 var(--time) steps(1, end) }
+.dango-dango-2 { animation: dango-dango-translate var(--time) linear }
+.dango-skewer-2 { translate: 938.2px 939.4px; animation: dango-skewer-rotate-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.dango-dango-shown-2 { animation: dango-dango-shown var(--time) steps(1, end) }
+.dango-skewer-detail { fill: var(--emoji-yellow-23); animation: dango-skewer-detail-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.dango-skewer-detail-2 { animation: dango-skewer-detail-translate var(--time) linear }
+.dango-dango-3 { animation: dango-dango-translate-2 var(--time) linear }
+.dango-skewer-3 { translate: 938.2px 939.4px; animation: dango-skewer-rotate-3 var(--time) linear }
+.dango-skewer-detail-shown-2 { animation: dango-skewer-detail-shown var(--time) steps(1, end) }
+.dango-skewer-4 { translate: 938.2px 939.4px; animation: dango-skewer-rotate-4 var(--time) linear }
+.dango-skewer-detail-shown-4 { animation: dango-skewer-detail-shown-3 var(--time) steps(1, end) }
+.dango-dango-shown-4 { animation: dango-dango-shown-3 var(--time) steps(1, end) }
+.dango-skewer-5 { translate: 938.2px 939.4px; animation: dango-skewer-rotate-5 var(--time) cubic-bezier(.33,0,.67,1) }
+.dango-dango-4 { fill: var(--emoji-green-73); animation: dango-dango-shape var(--time) cubic-bezier(.17,.17,.26,1) }
+.dango-dango-5 { fill: var(--emoji-grey); animation: dango-dango-shape-2 var(--time) cubic-bezier(.17,.17,.19,1) }
+.dango-dango-6 { animation: dango-dango-translate-3 var(--time) linear }
+.dango-skewer-detail-3 { fill: var(--emoji-yellow-23); animation: dango-skewer-detail-shape-2 var(--time) cubic-bezier(.17,.17,.67,1) }
+.dango-skewer-detail-4 { animation: dango-skewer-detail-translate-2 var(--time) linear }
+.dango-skewer-6 { translate: 938.2px 939.4px; animation: dango-skewer-rotate-6 var(--time) cubic-bezier(.33,0,.67,1) }
+.dango-skewer-detail-shown-6 { animation: dango-skewer-detail-shown-5 var(--time) steps(1, end) }
+.dango-dango-7 { fill: var(--emoji-yellow-2); animation: dango-dango-shape-3 var(--time) cubic-bezier(.33,0,.83,.83) }
+.dango-dango-8 { animation: dango-dango-translate-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.dango-skewer-detail-5 { fill: var(--emoji-yellow-23); animation: dango-skewer-detail-shape-3 var(--time) linear }
+.dango-skewer-detail-6 { animation: dango-skewer-detail-translate-3 var(--time) linear }
+.dango-dango-9 { animation: dango-dango-translate-5 var(--time) linear }
+.dango-skewer-7 { translate: 938.2px 939.4px; animation: dango-skewer-rotate-7 var(--time) cubic-bezier(.33,0,.67,1) }
+.dango-skewer-detail-shown-8 { animation: dango-skewer-detail-shown-7 var(--time) steps(1, end) }
+.dango-dango-10 { fill: var(--emoji-red-1); animation: dango-dango-shape-4 var(--time) cubic-bezier(.17,0,.83,.83) }
+.dango-dango-11 { animation: dango-dango-translate-6 var(--time) cubic-bezier(.17,0,.67,1) }
+.dango-skewer-8 { translate: 938.2px 939.4px; animation: dango-skewer-rotate-8 var(--time) cubic-bezier(.33,0,.67,1) }
+.dango-dango-shown-6 { animation: dango-dango-shown-5 var(--time) steps(1, end) }
+.dango-skewer-detail-7 { animation: dango-skewer-detail-translate-4 var(--time) linear }
+.dango-skewer-9 { translate: 938.2px 939.4px; animation: dango-skewer-rotate-9 var(--time) linear }
+.dango-skewer-detail-shown-10 { animation: dango-skewer-detail-shown-9 var(--time) steps(1, end) }
+.dango-skewer-detail-8 { fill: var(--emoji-yellow-10); animation: dango-skewer-detail-shape-4 var(--time) cubic-bezier(.17,0,.83,1) }
+.dango-skewer-10 { translate: 938.2px 939.4px; animation: dango-skewer-rotate-10 var(--time) linear }
+.dango-skewer-detail-shown-12 { animation: dango-skewer-detail-shown-11 var(--time) steps(1, end) }
+.dango-dango-shown-8 { animation: dango-dango-shown-7 var(--time) steps(1, end) }
+@keyframes dango-dango-c-shown {
+0%,47.56%,100%{opacity:0}
+35.37%{opacity:1}
+}
+@keyframes dango-dango-b-shown {
+0%,35.37%,100%{opacity:0}
+24.39%{opacity:1}
+}
+@keyframes dango-dango-a-shown {
+0%,24.39%,100%{opacity:0}
+12.2%{opacity:1}
+}
+@keyframes dango-skewer-shown {
+0%{opacity:1}
+12.2%,100%{opacity:0}
+}
+@keyframes dango-skewer-rotate {
+60.98%,0%,47.56%{rotate:0deg}
+64.63%{rotate:0.4deg;animation-timing-function:linear}
+67.07%,100%{rotate:0.22deg}
+}
+@keyframes dango-skewer-shown-3 {
+0%{opacity:0}
+47.56%,100%{opacity:1}
+}
+@keyframes dango-dango-translate {
+0%,60.98%{translate:-147.8px -146.3px;animation-timing-function:cubic-bezier(.17,.17,.57,.61)}
+65.85%{translate:194.6px 195.6px}
+66.46%{translate:235px 236px}
+67.07%,100%{translate:278.4px 279.4px}
+}
+@keyframes dango-skewer-rotate-2 {
+0%,60.98%{rotate:0deg}
+64.63%{rotate:0.4deg;animation-timing-function:linear}
+67.07%,100%{rotate:0.22deg}
+}
+@keyframes dango-dango-shown {
+0%{opacity:0}
+60.98%,100%{opacity:1}
+}
+@keyframes dango-skewer-detail-shape {
+0%,66.46%{d:path("M27 105l40 42c0 0 28 8 45-11s15-38 15-38l-41-38-59 45Z")}
+67.07%,100%{d:path("M7 85l60 62c0 0 28 8 45-11s15-38 15-38l-62-57-58 44Z")}
+}
+@keyframes dango-skewer-detail-translate {
+0%,66.46%{translate:100.3px 126px}
+67.07%,100%{translate:129.4px 154.9px}
+}
+@keyframes dango-dango-translate-2 {
+0%,66.46%{translate:235px 236px}
+67.07%,100%{translate:278.4px 279.4px}
+}
+@keyframes dango-skewer-rotate-3 {
+0%,66.46%{rotate:0.29deg}
+67.07%,100%{rotate:0.22deg}
+}
+@keyframes dango-skewer-detail-shown {
+0%{opacity:0}
+66.46%,100%{opacity:1}
+}
+@keyframes dango-skewer-rotate-4 {
+0%,65.85%{rotate:0.35deg}
+67.07%,100%{rotate:0.22deg}
+}
+@keyframes dango-skewer-detail-shown-3 {
+0%{opacity:0}
+65.85%,100%{opacity:1}
+}
+@keyframes dango-dango-shown-3 {
+0%{opacity:1}
+67.07%,100%{opacity:0}
+}
+@keyframes dango-skewer-rotate-5 {
+0%,67.07%{rotate:0.22deg;animation-timing-function:linear}
+70.37%,83.54%{rotate:-0.1deg}
+74.76%,87.93%,100%{rotate:0deg}
+78.05%{rotate:0.4deg}
+}
+@keyframes dango-dango-shape {
+73.66%,0%,67.07%{d:path("M109 96c-71 68-109 178-31 272 70 85 193 25 255-42s123-135 48-221c-74-85-208-71-272-9Z")}
+76.95%{d:path("M112 98c-71 69-112 161-34 255 71 85 205 49 267-18s100-145 22-230c-73-79-191-69-255-7Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+82.44%,86.83%,100%{d:path("M111 88c-71 69-111 171-33 265 71 85 209 53 271-14s95-157 23-247c-74-92-197-66-261-4Z")}
+}
+@keyframes dango-dango-shape-2 {
+73.66%,0%,67.07%{d:path("M92 287c27-4 23-38 26-67s13-53-8-57-41 13-49 57c-6 36 11 70 31 67Z")}
+80.24%,86.83%,100%{d:path("M134 307c24-10 12-42 8-71s0-55-21-54-38 22-34 67c2 37 27 66 47 58Z")}
+}
+@keyframes dango-dango-translate-3 {
+0%,67.07%{translate:278.4px 279.4px}
+67.68%{translate:329.2px 330.3px}
+68.29%{translate:381.1px 382.2px}
+68.9%{translate:431.5px 432.6px}
+69.51%{translate:477.9px 479.1px}
+70.12%{translate:518.7px 519.9px}
+70.73%{translate:553.2px 554.5px}
+71.34%{translate:581.8px 583.1px}
+71.95%{translate:605px 606.3px}
+72.56%{translate:623.6px 624.9px}
+73.17%{translate:638.2px 639.6px}
+73.78%{translate:649.7px 651px}
+74.39%{translate:658.3px 659.7px}
+75%{translate:664.5px 665.9px}
+75.61%{translate:668.8px 670.2px}
+76.22%{translate:671.3px 672.7px}
+76.95%{translate:672.3px 673.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+82.44%{translate:636.3px 637.6px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+86.83%,100%{translate:644.3px 645.6px}
+}
+@keyframes dango-skewer-detail-shape-2 {
+0%,67.07%{d:path("M7 85l60 62c0 0 28 8 45-11s15-38 15-38l-62-57-58 44Z")}
+82.44%,100%{d:path("M7 85l60 62c0 0 28 8 45-11s15-38 15-38l-59-57-61 44Z")}
+}
+@keyframes dango-skewer-detail-translate-2 {
+0%,67.07%{translate:129.4px 154.9px}
+68.29%{translate:125.5px 150.9px}
+73.78%{translate:105.9px 131.3px}
+76.83%{translate:96.5px 122px}
+78.66%{translate:92.1px 117.5px}
+79.88%{translate:89.7px 115.2px}
+81.1%{translate:88.1px 113.6px}
+82.44%,100%{translate:87.4px 112.9px}
+}
+@keyframes dango-skewer-rotate-6 {
+0%,67.07%{rotate:0.22deg;animation-timing-function:linear}
+70.37%{rotate:-0.1deg}
+74.76%{rotate:0deg}
+78.05%{rotate:0.4deg}
+83.54%{rotate:-0.1deg;animation-timing-function:linear}
+87.2%,100%{rotate:-0.01deg}
+}
+@keyframes dango-skewer-detail-shown-5 {
+0%,67.07%{opacity:1}
+87.2%,100%{opacity:0}
+}
+@keyframes dango-dango-shape-3 {
+69.27%,0%,67.07%,82.44%,100%{d:path("M116 71c-65 58-116 168-40 260 91 111 211 81 293-2s64-198-9-263-180-54-244 5Z")}
+76.95%,72.56%{d:path("M116 71c-65 58-116 168-40 260 91 111 173 55 255-28s102-172 29-237-180-54-244 5Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes dango-dango-translate-4 {
+0%,67.07%{translate:-158.2px -143.6px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+80.24%{translate:440.8px 457.4px}
+85.73%{translate:412.8px 429.4px}
+90.12%,100%{translate:420.8px 437.4px}
+}
+@keyframes dango-skewer-detail-shape-3 {
+0%,73.78%{d:path("M33 112l34 35c0 0 28 8 45-11s15-38 15-38l-43-39-51 53Z")}
+74.21%{d:path("M7 85l60 62c0 0 28 8 45-11s15-38 15-38l-60-57-60 44Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+82.44%,100%{d:path("M7 85l60 62c0 0 28 8 45-11s15-38 15-38l-59-57-61 44Z")}
+}
+@keyframes dango-skewer-detail-translate-3 {
+0%,73.78%{translate:105.8px 131.3px}
+76.22%{translate:98.2px 123.7px}
+78.66%{translate:92.1px 117.5px}
+80.49%{translate:88.8px 114.3px}
+81.71%{translate:87.6px 113.1px}
+82.44%,100%{translate:87.4px 112.9px}
+}
+@keyframes dango-dango-translate-5 {
+0%,73.78%{translate:229.7px 245.6px}
+74.39%{translate:261px 276.9px}
+75%{translate:290.6px 306.7px}
+75.61%{translate:318.6px 334.7px}
+76.22%{translate:344.5px 360.7px}
+76.83%{translate:368.2px 384.5px}
+77.44%{translate:389.4px 405.7px}
+78.05%{translate:407.6px 424px}
+78.66%{translate:422.5px 439px}
+79.27%{translate:433.4px 450px}
+79.88%{translate:439.7px 456.3px}
+80.24%{translate:440.8px 457.4px}
+80.49%{translate:440.6px 457.2px}
+81.1%{translate:439px 455.5px}
+81.71%{translate:435.9px 452.5px}
+82.32%{translate:431.8px 448.4px}
+83.54%,100%{translate:422.7px 439.2px}
+}
+@keyframes dango-skewer-rotate-7 {
+0%,73.78%{rotate:-0.01deg;animation-timing-function:linear}
+74.76%{rotate:0deg}
+78.05%{rotate:0.4deg}
+83.54%,100%{rotate:-0.1deg}
+}
+@keyframes dango-skewer-detail-shown-7 {
+0%,67.07%,83.54%,100%{opacity:0}
+73.78%{opacity:1}
+}
+@keyframes dango-dango-shape-4 {
+76.95%,0%,71.95%,87.93%,100%{d:path("M348 350c47-52 105-161 7-257-95-93-208-40-266 18-55 54-89 179-5 256s207 45 264-17Z")}
+79.15%{d:path("M298 298c47-52 163-117 65-213-95-93-216-32-274 26-55 54-97 187-13 264s165-15 222-77Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+83.54%{d:path("M314 314c47-52 143-129 45-225-95-93-212-44-270 14-55 54-97 191-13 268s181 5 238-57Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes dango-dango-translate-6 {
+75.85%,0%,71.95%{translate:-149.7px -163.8px;animation-timing-function:cubic-bezier(.17,.17,.49,1)}
+83.54%{translate:253.7px 240.9px}
+87.93%{translate:209.7px 196.9px}
+93.41%,100%{translate:217.7px 204.9px}
+}
+@keyframes dango-skewer-rotate-8 {
+0%,71.95%{rotate:-0.07deg;animation-timing-function:linear}
+74.76%,87.93%,100%{rotate:0deg}
+78.05%{rotate:0.4deg}
+83.54%{rotate:-0.1deg}
+}
+@keyframes dango-dango-shown-5 {
+0%,67.07%{opacity:0}
+71.95%,100%{opacity:1}
+}
+@keyframes dango-skewer-detail-translate-4 {
+0%,72.56%{translate:60.5px 59.6px}
+73.66%,100%{translate:71.5px 70.7px}
+}
+@keyframes dango-skewer-rotate-9 {
+0%,72.56%{rotate:-0.05deg}
+73.78%,100%{rotate:-0.01deg}
+}
+@keyframes dango-skewer-detail-shown-9 {
+0%,67.07%,73.78%,100%{opacity:0}
+72.56%{opacity:1}
+}
+@keyframes dango-skewer-detail-shape-4 {
+0%,80.49%{d:path("M13 12c-13 10 40 92 40 92s20-3 34-16 18-36 18-36-77-52-92-40Z");animation-timing-function:linear}
+81.34%,93.41%,100%{d:path("M13 12c-13 10 55 107 55 107s21-3 35-16 18-36 18-36-93-67-108-55Z");animation-timing-function:cubic-bezier(.17,0,.41,1)}
+83.54%{d:path("M13 12c-13 10 84 137 84 137s22-3 36-16 18-37 18-37-123-96-138-84Z")}
+87.93%{d:path("M13 12c-13 10 46 98 46 98s21-3 35-16 18-36 18-36-84-58-99-46Z")}
+}
+@keyframes dango-skewer-rotate-10 {
+0%,80.49%{rotate:0.19deg}
+83.54%{rotate:-0.1deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+87.93%,100%{rotate:0deg}
+}
+@keyframes dango-skewer-detail-shown-11 {
+0%,67.07%{opacity:0}
+80.49%,100%{opacity:1}
+}
+@keyframes dango-dango-shown-7 {
+0%{opacity:0}
+67.07%,100%{opacity:1}
+}
+</style>
+<g class="dango-dango-shown-4"><g class="dango-dango-c-shown-2"><g transform="matrix(1 0 0 1 27.5 14.2)"><path class="dango-dango-c" d="M710 783l193 203c0 0 28 8 45-11s16-37 16-37l-237-257-17 102Z"/><path class="dango-dango-c-2" d="M618 840c53-3 107-28 140-62s59-76 65-121"/><path class="dango-dango-c-3" d="M517 699c-13 58 0 113 39 131 56 26 114 5 163-38 61-53 95-99 103-128 9-32 9-51-5-91s-88-55-167 1-116 52-133 125Z"/><path class="dango-dango-c-4" d="M13 12c-13 10 54 108 54 108s20-3 35-16 18-36 18-36-92-68-107-56Z"/><path class="dango-dango-c" d="M67 120l554 562c0 0 28 8 46-10s15-38 15-38l-567-570-48 56Z"/></g></g><g class="dango-dango-b-shown-2"><g transform="matrix(1 0 0 1 19.6 21.8)"><path class="dango-dango-c" d="M723 771l196 200c0 0 28 8 45-11s15-38 15-38l-241-252-15 101Z"/><path class="dango-dango-c-2" d="M533 515c-71 68-111 171-33 264 71 85 209 53 271-14s95-157 23-246c-74-92-197-66-261-4Z"/><path class="dango-dango-b" d="M556 734c24-11 12-43 8-72s0-55-21-53-38 22-35 67c3 37 28 66 48 58Z"/><path class="dango-dango-b-2" d="M311 287c-65 59-116 169-40 261 91 110 211 81 293-2s64-199-8-264-180-54-245 5Z"/><path class="dango-dango-b" d="M317 378c-31 6-36 46-33 71s16 56 45 56 14-31 10-67 11-66-22-60Z"/><path class="dango-dango-b-3" d="M233 401c-6 25 7 52 39 73s107-1 128-44 66-52 80-89 20-90-37-102-118 40-151 73-51 57-59 89Z"/><path class="dango-dango-c-4" d="M13 12c-13 10 55 107 55 107s21-3 35-16 18-36 18-36-93-67-108-55Z"/><path class="dango-dango-c" d="M68 119l233 248c0 0 28 7 45-12s15-37 15-37l-240-252-53 53Z"/></g></g><g class="dango-dango-a-shown-2"><g transform="matrix(1 0 0 1 -0.7 52.7)"><path class="dango-dango-a" d="M132 159c29-11 85-32 101-41s70-86 114-51-16 197-67 237-135 93-195 44-42-155 47-189Z"/><path class="dango-dango-c" d="M745 751l201 194c0 0 29 6 45-13s14-38 14-38l-248-246-12 103Z"/><path class="dango-dango-c-2" d="M547 499c-69 71-105 175-25 266 73 83 210 47 270-22s91-160 17-247c-78-90-200-60-262 3Z"/><path class="dango-dango-b" d="M576 718c25-11 12-43 7-72s-2-55-23-53-37 23-32 68c3 37 29 65 48 57Z"/><path class="dango-dango-b-2" d="M318 279c-62 60-110 172-32 261 94 108 214 75 293-11s58-200-16-263-182-48-245 13Z"/><path class="dango-dango-b" d="M327 369c-31 7-34 48-30 73s18 55 46 54 13-31 9-67 8-67-25-60Z"/><path class="dango-dango-c-4" d="M13 13c-13 10 58 105 58 105s21-4 34-17 17-37 17-37-95-64-109-51Z"/><path class="dango-dango-a-2" d="M85 348c86 75 208 39 262-25 46-53 101-163 0-256 33 53-34 96-52 152s-72 74-91 77-32 72-119 52Z"/><path class="dango-dango-c-4" d="M71 118c4 7 40 42 102 101 18 17 86-34 72-47-78-68-116-104-128-111"/></g></g><g class="dango-skewer-shown-2"><g transform="matrix(1 0 0 1 19.6 21.8)"><path class="dango-dango-c-4" d="M979 922l-121-127-125-122-612-606c0 0-93-67-108-55-13 10 55 107 55 107l660 658 0 0 191 194c0 0 28 8 45-11s15-38 15-38Z"/></g></g><g class="dango-skewer-shown-2"><g transform="matrix(1 0 0 1 441.5 448.4)"><path class="dango-dango-c-2" d="M111 88c-71 69-111 171-33 265 71 85 209 53 271-14s95-157 23-247c-74-92-197-66-261-4Z"/><path class="dango-dango-b" d="M134 307c24-10 12-42 8-71s0-55-21-54-38 22-34 67c2 37 27 66 47 58Z"/></g></g><g class="dango-skewer-shown-2"><g transform="matrix(1 0 0 1 214.7 238.2)"><path class="dango-dango-b-2" d="M116 71c-65 58-116 168-40 260 91 111 211 81 293-2s64-198-9-263-180-54-244 5Z"/><path class="dango-dango-b" d="M122 161c-31 6-36 47-33 72s16 56 45 56 13-31 10-67 10-67-22-61Z"/></g></g><g class="dango-skewer-shown-2"><g transform="matrix(1 0 0 1 10.5 4.6)"><path class="dango-dango-a-2" d="M348 350c47-52 105-161 7-257-95-93-208-40-266 18-55 54-89 179-5 256s207 45 264-17Z"/><path class="dango-dango" d="M108 169c-30 5-37 38-35 67 3 29 24 54 45 50 28-4 14-27 11-66-2-30 9-56-21-51Z"/></g></g><g class="dango-skewer-shown-2"><g transform="matrix(1 0 0 1 19.6 21.8)"><path class="dango-dango-c-4" d="M13 12c-13 10 55 107 55 107s21-3 35-16 18-36 18-36-93-67-108-55Z"/></g></g><g class="dango-skewer-shown-4"><g class="dango-skewer"><g transform="translate(-918.6 -917.6)"><path class="dango-dango-c-4" d="M979 922l-121-127-125-122-612-606c0 0-93-67-108-55-13 10 55 107 55 107l660 658 0 0 191 194c0 0 28 8 45-11s15-38 15-38Z"/></g></g></g><g class="dango-dango-shown-2"><g class="dango-skewer-2"><g transform="translate(-918.6 -917.6)"><g class="dango-dango-2"><g transform="translate(-222.3 -219.1)"><path class="dango-dango-c-2" d="M109 96c-71 68-109 178-31 272 70 85 193 25 255-42s123-135 48-221c-74-85-208-71-272-9Z"/><path class="dango-dango-b" d="M92 287c27-4 23-38 26-67s13-53-8-57-41 13-49 57c-6 36 11 70 31 67Z"/></g></g></g></g></g><g class="dango-skewer-detail-shown-2"><g class="dango-skewer-3"><g transform="translate(-918.6 -917.6)"><g class="dango-dango-3"><g transform="translate(-222.3 -219.1)"><g transform="matrix(1 0 0 1 -69.4 -128.1)"><g class="dango-skewer-detail-2"><path class="dango-skewer-detail" d="M27 105l40 42c0 0 28 8 45-11s15-38 15-38l-41-38-59 45Z"/></g></g></g></g></g></g></g><g class="dango-skewer-detail-shown-4"><g class="dango-skewer-4"><g transform="translate(-918.6 -917.6)"><path class="dango-dango-c-4" d="M13 12c-13 10 55 107 55 107s21-3 35-16 18-36 18-36-93-67-108-55Z"/></g></g></g></g><g class="dango-dango-shown-8"><g class="dango-skewer-5"><g transform="translate(-918.6 -917.6)"><path class="dango-dango-c-4" d="M979 922l-121-127-125-122-612-606c0 0-93-67-108-55-13 10 55 107 55 107l660 658 0 0 191 194c0 0 28 8 45-11s15-38 15-38Z"/></g></g><g class="dango-skewer-5"><g transform="translate(-918.6 -917.6)"><g class="dango-dango-6"><g transform="translate(-222.3 -219.1)"><path class="dango-dango-4" d="M109 96c-71 68-109 178-31 272 70 85 193 25 255-42s123-135 48-221c-74-85-208-71-272-9Z"/><path class="dango-dango-5" d="M92 287c27-4 23-38 26-67s13-53-8-57-41 13-49 57c-6 36 11 70 31 67Z"/></g></g></g></g><g class="dango-skewer-detail-shown-6"><g class="dango-skewer-6"><g transform="translate(-918.6 -917.6)"><g class="dango-dango-6"><g transform="translate(-222.3 -219.1)"><g transform="matrix(1 0 0 1 -69.4 -128.1)"><g class="dango-skewer-detail-4"><path class="dango-skewer-detail-3" d="M7 85l60 62c0 0 28 8 45-11s15-38 15-38l-62-57-58 44Z"/></g></g></g></g></g></g></g><g class="dango-skewer-5"><g transform="translate(-918.6 -917.6)"><g class="dango-dango-8"><g transform="translate(-225.7 -221)"><path class="dango-dango-7" d="M116 71c-65 58-116 168-40 260 91 111 211 81 293-2s64-198-9-263-180-54-244 5Z"/><path class="dango-dango-b" d="M122 161c-31 6-36 47-33 72s16 56 45 56 13-31 10-67 10-67-22-61Z"/></g></g></g></g><g class="dango-skewer-detail-shown-8"><g class="dango-skewer-7"><g transform="translate(-918.6 -917.6)"><g class="dango-dango-9"><g transform="translate(-225.7 -221)"><g transform="matrix(1 0 0 1 -67.8 -142.6)"><g class="dango-skewer-detail-6"><path class="dango-skewer-detail-5" d="M33 112l34 35c0 0 28 8 45-11s15-38 15-38l-43-39-51 53Z"/></g></g></g></g></g></g></g><g class="dango-dango-shown-6"><g class="dango-skewer-8"><g transform="translate(-918.6 -917.6)"><g class="dango-dango-11"><g transform="translate(-226.8 -222.2)"><path class="dango-dango-10" d="M348 350c47-52 105-161 7-257-95-93-208-40-266 18-55 54-89 179-5 256s207 45 264-17Z"/><path class="dango-dango" d="M108 169c-30 5-37 38-35 67 3 29 24 54 45 50 28-4 14-27 11-66-2-30 9-56-21-51Z"/></g></g></g></g></g><g class="dango-skewer-detail-shown-10"><g class="dango-skewer-9"><g transform="translate(-918.6 -917.6)"><g class="dango-skewer-detail-7"><g transform="translate(-60.5 -59.6)"><path class="dango-dango-c-4" d="M13 12c-13 10 55 107 55 107s21-3 35-16 18-36 18-36-93-67-108-55Z"/></g></g></g></g></g><g class="dango-skewer-detail-shown-12"><g class="dango-skewer-10"><g transform="translate(-918.6 -917.6)"><path class="dango-skewer-detail-8" d="M13 12c-13 10 40 92 40 92s20-3 34-16 18-36 18-36-77-52-92-40Z"/></g></g></g></g>
+</svg>

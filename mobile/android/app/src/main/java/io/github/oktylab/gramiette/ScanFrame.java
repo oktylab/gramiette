@@ -1,0 +1,59 @@
+package io.github.oktylab.gramiette;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.util.AttributeSet;
+import android.view.View;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+public final class ScanFrame extends View {
+
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path outline = new Path();
+    private final Path around = new Path();
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    public ScanFrame(Context context, AttributeSet attributes) {
+        super(context, attributes);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
+        float side = Math.min(width, height);
+        RectF frame = new RectF(0, 0, side * 0.82f, side * 0.46f);
+        frame.offset((width - frame.width()) / 2, (height - frame.height()) / 2);
+        float corner = dp(18);
+        outline.rewind();
+        outline.addRoundRect(frame, corner, corner, Path.Direction.CW);
+        around.set(outline);
+        around.addRect(0, 0, width, height, Path.Direction.CW);
+        around.setFillType(Path.FillType.EVEN_ODD);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    protected void onDraw(Canvas canvas) {
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(Color.argb(153, 0, 0, 0));
+        canvas.drawPath(around, paint);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(dp(3));
+        paint.setColor(Color.WHITE);
+        canvas.drawPath(outline, paint);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private float dp(int size) {
+        return size * getResources().getDisplayMetrics().density;
+    }
+}

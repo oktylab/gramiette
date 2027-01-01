@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji ice-hockey">
+<style>
+.ice-hockey { --loop: 1.6s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.ice-hockey-hockey-stick-shadow { fill: var(--emoji-orange-108); animation: ice-hockey-hockey-stick-shadow-shape var(--time) linear }
+.ice-hockey-hockey-stick { animation: ice-hockey-hockey-stick-translate var(--time) linear, ice-hockey-hockey-stick-rotate var(--time) linear, ice-hockey-hockey-stick-scale var(--time) linear }
+.ice-hockey-hockey-stick-shadow-shown-2 { animation: ice-hockey-hockey-stick-shadow-shown var(--time) steps(1, end) }
+.ice-hockey-hockey-stick-2 { fill: var(--emoji-orange-8); animation: ice-hockey-hockey-stick-shape var(--time) cubic-bezier(.51,0,0,1) }
+.ice-hockey-hockey-stick-3 { fill: var(--emoji-orange-108); animation: ice-hockey-hockey-stick-shape-2 var(--time) cubic-bezier(.51,0,0,1) }
+.ice-hockey-hockey-stick-4 { fill: var(--emoji-grey-15); animation: ice-hockey-hockey-stick-shape-3 var(--time) cubic-bezier(.51,0,0,1) }
+.ice-hockey-hockey-stick-5 { fill: var(--emoji-grey-5); animation: ice-hockey-hockey-stick-shape-4 var(--time) cubic-bezier(.51,0,0,1) }
+.ice-hockey-hockey-stick-6 { fill: var(--emoji-red-11); animation: ice-hockey-hockey-stick-shape-5 var(--time) cubic-bezier(.51,0,0,1) }
+.ice-hockey-hockey-stick-7 { fill: var(--emoji-grey-15); animation: ice-hockey-hockey-stick-shape-6 var(--time) cubic-bezier(.51,0,0,1) }
+.ice-hockey-hockey-stick-8 { animation: ice-hockey-hockey-stick-translate-2 var(--time) linear, ice-hockey-hockey-stick-rotate-2 var(--time) cubic-bezier(.33,0,.67,1), ice-hockey-hockey-stick-scale-2 var(--time) linear }
+.ice-hockey-ball { fill: var(--emoji-grey-50); animation: ice-hockey-ball-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.ice-hockey-ball-2 { fill: var(--emoji-grey-15); animation: ice-hockey-ball-shape-2 var(--time) cubic-bezier(.33,0,.83,.83) }
+.ice-hockey-ball-3 { animation: ice-hockey-ball-translate var(--time) cubic-bezier(.17,.17,.83,.83), ice-hockey-ball-scale var(--time) linear }
+@keyframes ice-hockey-hockey-stick-shadow-shape {
+0%,38.54%{d:path("M532 640c0 0-55 72-66 85s-40 44-59 56c-13 8-69 16-146 16-103 0-134-7-166-10-58-5-62 16-62 51 0 29 20 82 78 98 55 14 108 7 184-3 62-8 138-40 163-57 23-17 41-41 56-63s77-121 77-121l-5-35-54-17Z")}
+40.63%{d:path("M530 638c0 0-38 50-49 63s-40 44-56 53c-12 8-38 20-151 21-106 0-142-9-184-10-46-2-53 37-53 61 1 26 17 88 90 104 52 11 115 3 192-9 65-10 129-33 150-54 20-20 51-64 65-86s61-96 61-96l-3-51-62 4Z")}
+41.67%{d:path("M530 637c0 0-34 44-46 58s-39 43-54 52c-12 8-30 20-152 22-107 1-145-9-189-9-43-1-51 42-50 63 0 26 16 89 91 106 52 9 118 1 196-12 65-10 125-30 146-52 19-21 54-71 68-93s56-89 56-89l-3-55-63 9Z")}
+42.71%{d:path("M530 637c0 0-32 41-43 54s-40 43-54 52c-12 8-26 21-153 22-108 1-146-9-192-9-41 0-49 46-49 65 1 25 16 90 94 107 51 9 119 0 197-12 65-11 123-30 144-52 19-21 55-75 69-97s54-85 54-85l-3-58-64 13Z")}
+45.83%{d:path("M530 637c0 0-29 35-40 49s-39 43-52 51c-13 8-20 21-155 23-108 2-148-9-196-9-39 1-47 51-47 67 1 25 15 92 96 108 51 9 121 0 199-13 66-11 122-28 141-51 19-22 58-80 72-102s50-79 50-79l-2-62-66 18Z")}
+50%{d:path("M529 637c0 0-27 34-38 47s-39 43-52 51c-13 8-17 22-155 24-109 1-149-10-197-9-38 0-47 52-46 67 0 25 14 92 96 109 51 8 122-1 200-14 65-11 120-27 140-51 18-22 58-82 72-103s49-78 49-78l-2-62-67 19Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+66.67%{d:path("M524 657c0 0-51 68-63 82s-40 45-52 53c-13 7-43 21-173 13-102-6-119-26-165-28-61-4-51 73-47 89 3 16 27 71 78 85 47 13 100 10 175 0 62-7 116-19 141-35 24-16 53-66 68-89s86-126 86-126l1-19-49-25Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+79.17%,100%{d:path("M532 640c0 0-58 77-70 91s-40 44-60 57c-12 8-76 15-144 15-102-1-133-7-162-10-61-7-64 11-64 48 0 30 21 81 76 96 55 16 106 9 181-1 62-7 141-42 166-58 24-16 39-35 54-58s81-127 81-127l-6-31-52-22Z")}
+}
+@keyframes ice-hockey-hockey-stick-translate {
+0%,38.54%{translate:929.9px 114.2px}
+39.58%{translate:933.6px 110.6px}
+40.63%{translate:937.8px 106.6px}
+41.67%{translate:940px 104.7px}
+42.71%{translate:941.3px 103.6px}
+45.83%{translate:943.3px 102.1px}
+50%{translate:944px 102px}
+53.13%{translate:944.1px 102.3px}
+55.21%{translate:944px 102.9px}
+57.29%{translate:943.7px 104px}
+59.38%{translate:942.9px 105.9px}
+60.42%{translate:942.3px 107.4px}
+61.46%{translate:941.4px 109.4px}
+62.5%{translate:939.9px 112.4px}
+63.54%{translate:937.4px 117px}
+64.58%{translate:935.2px 120.6px}
+65.63%{translate:934.2px 121.8px}
+66.67%{translate:934px 122px}
+68.75%{translate:932.8px 122.4px}
+69.79%{translate:931.9px 122px}
+72.92%{translate:929.9px 119.5px}
+76.04%{translate:928.7px 117.1px}
+79.17%,100%{translate:928px 116px}
+}
+@keyframes ice-hockey-hockey-stick-rotate {
+0%,38.54%{rotate:2.02deg}
+39.58%{rotate:6.13deg}
+40.63%{rotate:10.82deg}
+41.67%{rotate:13.14deg}
+42.71%{rotate:14.51deg}
+43.75%{rotate:15.41deg}
+44.79%{rotate:16.02deg}
+45.83%{rotate:16.44deg}
+47.92%{rotate:16.9deg}
+50%{rotate:17deg;animation-timing-function:cubic-bezier(1,.03,.67,1)}
+66.67%{rotate:-3deg;animation-timing-function:cubic-bezier(.17,-.02,.67,1)}
+79.17%{rotate:0.3deg}
+80.21%,100%{rotate:0.27deg}
+}
+@keyframes ice-hockey-hockey-stick-scale {
+0%,38.54%{scale:0.98 0.98}
+39.58%{scale:0.942 0.942}
+40.63%{scale:0.899 0.899}
+41.67%{scale:0.877 0.877}
+42.71%{scale:0.865 0.865}
+43.75%{scale:0.856 0.856}
+45.83%{scale:0.846 0.846}
+47.92%{scale:0.842 0.842}
+50%{scale:0.84 0.84}
+53.13%{scale:0.841 0.841}
+55.21%{scale:0.844 0.844}
+57.29%{scale:0.85 0.85}
+59.38%{scale:0.862 0.862}
+60.42%{scale:0.871 0.871}
+61.46%{scale:0.883 0.883}
+62.5%{scale:0.903 0.903}
+63.54%{scale:0.934 0.934}
+64.58%{scale:0.959 0.959}
+65.63%{scale:0.968 0.968}
+66.67%{scale:0.97 0.97;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+79.17%,100%{scale:1 1}
+}
+@keyframes ice-hockey-hockey-stick-shadow-shown {
+0%,80.21%,100%{opacity:0}
+38.54%{opacity:1}
+}
+@keyframes ice-hockey-hockey-stick-shape {
+35.42%,0%,79.17%,100%{d:path("M526 645c0 0-50 67-61 80s-40 45-53 53-18 22-156 22c-108 0-148-12-197-12-38 0-29 67-24 82s34 66 89 76c51 9 106 3 185-10 66-10 121-25 147-41 24-17 52-66 66-88s73-114 73-114l-1-18-68-30Z")}
+50%{d:path("M532 633c0 0-49 65-60 79s-40 43-52 51-18 22-156 23c-108 2-148-9-197-8-38 0-28 64-23 78s35 63 90 72c51 8 106 1 185-12 65-11 121-25 146-42 24-16 51-63 65-85s71-110 71-110l-1-17-68-29Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+66.67%{d:path("M522 651c0 0-52 68-63 82s-41 45-53 53-18 22-148 14c-102-6-139-21-185-23-35-3-31 68-27 84s27 72 78 85c47 13 100 10 175 1 62-8 116-20 141-36 24-15 53-66 68-89s86-125 86-125l-11-43-61-3Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes ice-hockey-hockey-stick-shape-2 {
+35.42%,0%,79.17%,100%{d:path("M550 647c-2 3-98 127-107 137s-22 23-20 42 20 24 33 20c22-8 28-26 41-42 8-11 97-139 97-139l-44-18Z")}
+50%{d:path("M556 635c-2 3-97 124-105 133s-22 22-20 41 21 23 33 18c22-7 28-25 40-41 9-10 96-134 96-134l-44-17Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+66.67%{d:path("M544 654c-2 4-101 130-109 140s-23 22-22 43 18 27 30 23c21-7 28-27 41-43 8-11 100-141 100-141l-40-22Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes ice-hockey-hockey-stick-shape-3 {
+35.42%,0%,79.17%,100%{d:path("M524 648l82-115 64 46-79 120c0 0-7-6-34-26-27-20-33-25-33-25Z")}
+50%{d:path("M529 637l81-112 65 43-77 117c0 0-16 11-46-11-28-19-23-37-23-37Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+66.67%{d:path("M519 654l85-116 68 42-82 122c0 0-2-6-32-27-31-20-39-21-39-21Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes ice-hockey-hockey-stick-shape-4 {
+35.42%,0%,79.17%,100%{d:path("M577 574c0 0 9 7 33 25 24 18 32 23 32 23l-28 44c0 0-8-6-35-26-27-20-33-24-33-24l31-42Z")}
+50%{d:path("M582 564c0 0-5 19 19 36 27 19 46 10 46 10l-27 42c0 0-20 8-47-11-26-17-21-36-21-36l30-41Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+66.67%{d:path("M574 579c0 0 9 1 37 19 28 19 31 26 31 26l-28 44c0 0-4-7-33-26-28-18-38-20-38-20l31-43Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes ice-hockey-hockey-stick-shape-5 {
+35.42%,0%,79.17%,100%{d:path("M600 541c0 0 5 4 31 24 26 19 32 25 32 25l259-390-55-37-267 378Z")}
+50%{d:path("M604 533c0 0-4 19 20 36 28 20 44 9 44 9l254-377-56-35-262 367Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+66.67%{d:path("M597 546c0 0 9 1 36 19 27 18 32 26 32 26l257-388-56-40-269 383Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes ice-hockey-hockey-stick-shape-6 {
+35.42%,0%,79.17%,100%{d:path("M918 61c-14 1-34 39-35 43-1 8 14 15 14 15l-37 54c0 0 5 4 28 19s27 19 27 19l37-53c0 0 11 7 17 4s30-39 29-49c-1-8-67-53-80-52Z")}
+50%{d:path("M916 68c-14 5-33 38-34 42-1 7 11 18 11 18l-34 48c0 0-2 13 20 27s36 8 36 8l33-47c0 0 14 3 20-1s30-37 29-47c-17-28-60-55-81-48Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+66.67%{d:path("M921 59c-14 1-35 39-36 44-2 8 12 16 12 16l-38 55c0 0 14 4 34 18s21 22 21 22l39-54c0 0 10 9 15 5s32-39 31-50c-2-23-55-56-78-56Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes ice-hockey-hockey-stick-translate-2 {
+35.42%,0%,79.17%,100%{translate:928px 116px}
+37.5%{translate:928.6px 115.4px}
+38.54%{translate:929.9px 114.2px}
+39.58%{translate:933.6px 110.6px}
+40.63%{translate:937.8px 106.6px}
+41.67%{translate:940px 104.7px}
+42.71%{translate:941.3px 103.6px}
+45.83%{translate:943.3px 102.1px}
+50%{translate:944px 102px}
+53.13%{translate:944.1px 102.3px}
+55.21%{translate:944px 102.9px}
+57.29%{translate:943.7px 104px}
+59.38%{translate:942.9px 105.9px}
+60.42%{translate:942.3px 107.4px}
+61.46%{translate:941.4px 109.4px}
+62.5%{translate:939.9px 112.4px}
+63.54%{translate:937.4px 117px}
+64.58%{translate:935.2px 120.6px}
+65.63%{translate:934.2px 121.8px}
+66.67%{translate:934px 122px}
+68.75%{translate:932.8px 122.4px}
+69.79%{translate:931.9px 122px}
+72.92%{translate:929.9px 119.5px}
+76.04%{translate:928.7px 117.1px}
+}
+@keyframes ice-hockey-hockey-stick-rotate-2 {
+12.5%,0%,29.17%,87.5%,100%{rotate:0deg}
+18.75%{rotate:1deg}
+35.42%{rotate:0deg;animation-timing-function:cubic-bezier(.51,-.01,0,1.01)}
+50%{rotate:17deg;animation-timing-function:cubic-bezier(1,.03,.67,1)}
+66.67%{rotate:-3deg;animation-timing-function:cubic-bezier(.17,-.02,.67,1)}
+79.17%{rotate:0.3deg;animation-timing-function:cubic-bezier(.51,.45,.83,1)}
+}
+@keyframes ice-hockey-hockey-stick-scale-2 {
+35.42%,0%,79.17%,100%{scale:1 1}
+36.46%{scale:0.998 0.998}
+37.5%{scale:0.993 0.993}
+38.54%{scale:0.98 0.98}
+39.58%{scale:0.942 0.942}
+40.63%{scale:0.899 0.899}
+41.67%{scale:0.877 0.877}
+42.71%{scale:0.865 0.865}
+43.75%{scale:0.856 0.856}
+45.83%{scale:0.846 0.846}
+47.92%{scale:0.842 0.842}
+50%{scale:0.84 0.84}
+53.13%{scale:0.841 0.841}
+55.21%{scale:0.844 0.844}
+57.29%{scale:0.85 0.85}
+59.38%{scale:0.862 0.862}
+60.42%{scale:0.871 0.871}
+61.46%{scale:0.883 0.883}
+62.5%{scale:0.903 0.903}
+63.54%{scale:0.934 0.934}
+64.58%{scale:0.959 0.959}
+65.63%{scale:0.968 0.968}
+66.67%{scale:0.97 0.97;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes ice-hockey-ball-shape {
+64.58%,0%,100%{d:path("M753 829l-105 18c0 0-3 15-2 46 1 32 6 43 6 43s22 48 131 50c118 2 143-50 143-50s4-25 4-45c0-12 0-41-3-45-8-10-174-17-174-17Z")}
+93.75%,77.08%{d:path("M753 829l-110 13c0 0 0 3-2 34-1 37 8 42 8 42s25 18 134 20c118 2 146-19 146-19s4-20 3-41c0-13 3-35 0-38-8-11-179-11-179-11Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+}
+@keyframes ice-hockey-ball-shape-2 {
+64.58%,0%,100%{d:path("M784 783c-96-1-136 40-136 64 1 19 38 67 142 69 114 2 137-61 138-70 0-11-27-62-144-63Z")}
+93.75%,77.08%{d:path("M787 810c-96-1-140 14-144 31 3 8 42 34 147 32 118-2 142-24 142-33 1-11-28-29-145-30Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+}
+@keyframes ice-hockey-ball-translate {
+0%,100%{translate:790px 880px}
+12.5%{translate:376px 874px;animation-timing-function:cubic-bezier(.17,.17,0,1)}
+64.58%{translate:344px 918px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+77.08%{translate:1328px 1004px}
+93.75%{translate:1328px 916px}
+}
+@keyframes ice-hockey-ball-scale {
+0%,100%{scale:1 1;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+64.58%,12.5%{scale:0.79 0.79}
+65.63%{scale:0.809 0.809}
+66.67%{scale:0.858 0.858}
+67.71%{scale:0.93 0.93}
+68.75%{scale:1.019 1.019}
+69.79%{scale:1.122 1.122}
+70.83%{scale:1.237 1.237}
+71.88%{scale:1.36 1.36}
+72.92%{scale:1.49 1.49}
+76.04%{scale:1.899 1.899}
+93.75%,77.08%{scale:2.02 2.02;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+}
+</style>
+<g class="ice-hockey-hockey-stick-shadow-shown-2"><g class="ice-hockey-hockey-stick"><g transform="translate(-928 -116)"><path class="ice-hockey-hockey-stick-shadow" d="M532 640c0 0-55 72-66 85s-40 44-59 56c-13 8-69 16-146 16-103 0-134-7-166-10-58-5-62 16-62 51 0 29 20 82 78 98 55 14 108 7 184-3 62-8 138-40 163-57 23-17 41-41 56-63s77-121 77-121l-5-35-54-17Z"/></g></g></g><g class="ice-hockey-hockey-stick-8"><g transform="translate(-928 -116)"><path class="ice-hockey-hockey-stick-2" d="M526 645c0 0-50 67-61 80s-40 45-53 53-18 22-156 22c-108 0-148-12-197-12-38 0-29 67-24 82s34 66 89 76c51 9 106 3 185-10 66-10 121-25 147-41 24-17 52-66 66-88s73-114 73-114l-1-18-68-30Z"/><path class="ice-hockey-hockey-stick-3" d="M550 647c-2 3-98 127-107 137s-22 23-20 42 20 24 33 20c22-8 28-26 41-42 8-11 97-139 97-139l-44-18Z"/><path class="ice-hockey-hockey-stick-4" d="M524 648l82-115 64 46-79 120c0 0-7-6-34-26-27-20-33-25-33-25Z"/><path class="ice-hockey-hockey-stick-5" d="M577 574c0 0 9 7 33 25 24 18 32 23 32 23l-28 44c0 0-8-6-35-26-27-20-33-24-33-24l31-42Z"/><path class="ice-hockey-hockey-stick-6" d="M600 541c0 0 5 4 31 24 26 19 32 25 32 25l259-390-55-37-267 378Z"/><path class="ice-hockey-hockey-stick-7" d="M918 61c-14 1-34 39-35 43-1 8 14 15 14 15l-37 54c0 0 5 4 28 19s27 19 27 19l37-53c0 0 11 7 17 4s30-39 29-49c-1-8-67-53-80-52Z"/></g></g><g class="ice-hockey-ball-3"><g transform="translate(-790 -880)"><path class="ice-hockey-ball" d="M753 829l-105 18c0 0-3 15-2 46 1 32 6 43 6 43s22 48 131 50c118 2 143-50 143-50s4-25 4-45c0-12 0-41-3-45-8-10-174-17-174-17Z"/><path class="ice-hockey-ball-2" d="M784 783c-96-1-136 40-136 64 1 19 38 67 142 69 114 2 137-61 138-70 0-11-27-62-144-63Z"/></g></g>
+</svg>

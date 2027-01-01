@@ -1,0 +1,24 @@
+import type { ReactElement } from 'react'
+import { PhoneRestoreFile } from '@/frontend/components/phone/PhoneRestoreFile'
+import { UiButton } from '@/frontend/components/ui'
+import { useApp } from '@/frontend/hooks/app/useApp'
+import { usePhoneRestore } from '@/frontend/hooks/phone/usePhoneRestore'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface SetupRestoreButtonProps {}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function SetupRestoreButton(_props: SetupRestoreButtonProps): ReactElement {
+  const { t } = useApp()
+  const restore = usePhoneRestore()
+  return (
+    <>
+      <UiButton look="dim" isOff={restore.now !== null || restore.isOver} onClick={restore.choose}>
+        {t('setup.restore')}
+      </UiButton>
+      <PhoneRestoreFile restore={restore} />
+    </>
+  )
+}

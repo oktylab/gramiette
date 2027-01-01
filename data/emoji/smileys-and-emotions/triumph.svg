@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji triumph">
+<style>
+.triumph { --loop: 1.5s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.467; }
+.triumph-shade { stop-color: var(--emoji-yellow-50) }
+.triumph-shade-2 { stop-color: var(--emoji-yellow-51) }
+.triumph-shade-3 { stop-color: var(--emoji-yellow-11) }
+.triumph-shade-4 { stop-color: var(--emoji-yellow-16) }
+.triumph-shade-5 { stop-color: var(--emoji-orange-73) }
+.triumph-base { fill: url(#triumph-light) }
+.triumph-null-all { animation: triumph-null-all-translate var(--time) cubic-bezier(.17,.17,.67,1), triumph-null-all-scale var(--time) linear }
+.triumph-base-shadow { fill: var(--emoji-orange-74) }
+.triumph-base-matte { fill: #000000 }
+.triumph-mouth { fill: var(--emoji-brown-39); animation: triumph-mouth-shape var(--time) cubic-bezier(1,0,.83,.83) }
+.triumph-mouth-2 { animation: triumph-mouth-translate var(--time) cubic-bezier(.17,.17,.67,1) }
+.triumph-null-face { animation: triumph-null-face-translate var(--time) linear }
+.triumph-eyes { fill: var(--emoji-brown-39) }
+.triumph-eyebrows { fill: var(--emoji-brown-39); animation: triumph-eyebrows-shape var(--time) linear }
+.triumph-eyebrows-2 { animation: triumph-eyebrows-translate var(--time) cubic-bezier(1,0,.83,.83) }
+.triumph-steam-l { fill: #ffffff; animation: triumph-steam-l-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-null-face-2 { animation: triumph-null-face-translate-2 var(--time) cubic-bezier(.17,.17,.45,1) }
+.triumph-null-all-2 { animation: triumph-null-all-translate-2 var(--time) cubic-bezier(.17,.17,.45,1), triumph-null-all-scale-2 var(--time) linear }
+.triumph-steam-l-shown-2 { animation: triumph-steam-l-shown var(--time) steps(1, end) }
+.triumph-steam-l-shadow { fill: var(--emoji-blue-4); animation: triumph-steam-l-shadow-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-steam-l-2 { fill: #ffffff; animation: triumph-steam-l-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-steam-l-fade-2 { animation: triumph-steam-l-fade var(--time) steps(1, end) }
+.triumph-null-face-3 { animation: triumph-null-face-translate-3 var(--time) linear }
+.triumph-null-all-3 { animation: triumph-null-all-translate-3 var(--time) linear, triumph-null-all-scale-3 var(--time) linear }
+.triumph-steam-l-shown-4 { animation: triumph-steam-l-shown-3 var(--time) steps(1, end) }
+.triumph-steam-l-shadow-2 { fill: var(--emoji-blue-4); animation: triumph-steam-l-shadow-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-stteam-bubbles-l { fill: var(--emoji-grey); animation: triumph-stteam-bubbles-l-shape var(--time) linear }
+.triumph-stteam-bubbles-l-2 { fill: var(--emoji-blue-4); animation: triumph-stteam-bubbles-l-shape-2 var(--time) linear }
+.triumph-stteam-bubbles-l-fade-2 { animation: triumph-stteam-bubbles-l-fade var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-stteam-bubbles-l-3 { animation: triumph-stteam-bubbles-l-translate var(--time) cubic-bezier(.17,.17,.67,1) }
+.triumph-stteam-bubbles-l-shown-2 { animation: triumph-stteam-bubbles-l-shown var(--time) steps(1, end) }
+.triumph-stteam-bubbles-l-4 { fill: var(--emoji-grey); animation: triumph-stteam-bubbles-l-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-stteam-bubbles-l-5 { fill: var(--emoji-blue-4); animation: triumph-stteam-bubbles-l-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-stteam-bubbles-l-fade-4 { animation: triumph-stteam-bubbles-l-fade-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-stteam-bubbles-l-6 { animation: triumph-stteam-bubbles-l-translate-2 var(--time) linear }
+.triumph-stteam-bubbles-l-shown-4 { animation: triumph-stteam-bubbles-l-shown-3 var(--time) steps(1, end) }
+.triumph-steam-r-shadow { fill: var(--emoji-blue-4); animation: triumph-steam-r-shadow-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-steam-r-shadow-fade-2 { animation: triumph-steam-r-shadow-fade var(--time) steps(1, end) }
+.triumph-stteam-bubbles-r { fill: var(--emoji-grey); animation: triumph-stteam-bubbles-r-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-stteam-bubbles-r-2 { fill: var(--emoji-blue-4); animation: triumph-stteam-bubbles-r-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-stteam-bubbles-r-fade-2 { animation: triumph-stteam-bubbles-r-fade var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-stteam-bubbles-r-3 { scale: -1 1; animation: triumph-stteam-bubbles-r-translate var(--time) cubic-bezier(.17,.17,.67,1) }
+.triumph-stteam-bubbles-r-fade-4 { animation: triumph-stteam-bubbles-r-fade-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.triumph-stteam-bubbles-r-4 { scale: -1 1; animation: triumph-stteam-bubbles-r-translate-2 var(--time) linear }
+@keyframes triumph-null-all-translate {
+0%,55.56%,77.78%,100%{translate:512px 512px}
+5.56%{translate:512px 516px;animation-timing-function:cubic-bezier(1,0,.83,.83)}
+13.89%{translate:512px 505.2px;animation-timing-function:cubic-bezier(.17,.17,.57,1)}
+36.11%,22.22%{translate:512px 504px;animation-timing-function:cubic-bezier(.4,0,.83,.83)}
+41.67%{translate:512px 504.5px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+44.44%{translate:512px 511.3px;animation-timing-function:cubic-bezier(.17,.17,.45,1)}
+}
+@keyframes triumph-null-all-scale {
+5.56%,0%,55.56%,66.67%,100%{scale:1 1}
+8.89%{scale:0.997 0.997}
+11.11%{scale:0.99 0.99}
+12.22%{scale:0.982 0.982}
+13.33%{scale:0.962 0.962}
+13.89%{scale:0.955 0.955}
+36.11%,22.22%{scale:0.95 0.95}
+41.67%{scale:0.953 0.953;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+44.44%{scale:0.995 0.995}
+50%{scale:0.999 0.999}
+}
+@keyframes triumph-mouth-shape {
+0%,55.56%,100%{d:path("M159 52c-3 0-6 0-9-2-46-26-98-39-151-38-52-1-104 12-150 38-2 2-5 2-8 2-6 0-12-3-15-9-3-6-2-13 2-18 8-8 16-16 24-23 42-36 95-54 148-54 53 0 106 18 150 56 7 7 14 14 21 21 6 7 5 18-2 24-3 2-7 3-10 3l0 0Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+5.56%{d:path("M152 60c-3 0-6-1-8-3-43-31-92-46-145-45-52-1-100 15-142 46-2 2-5 3-8 4-6 0-12-3-16-8-3-5-3-12 0-18 6-9 13-18 20-26 38-41 94-62 147-62 53 0 110 21 148 63 7 7 13 15 19 23 5 8 3 18-4 23-3 2-7 3-11 3l0 0Z")}
+13.89%{d:path("M189 51c-4 0-8-1-11-3-54-25-116-38-179-37-62 0-124 13-178 37-3 2-7 3-10 3-7 0-14-4-18-9-3-6-2-12 3-17 9-8 18-16 29-23 50-34 113-52 175-52 64 0 127 18 178 55 9 6 18 13 25 20 7 7 6 17-2 22-4 2-8 4-12 4l0 0Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+36.11%,22.22%{d:path("M193 50c-4 0-8-1-11-3-56-24-119-37-183-36-64 0-127 12-182 36-3 2-7 3-10 3-8-1-15-4-19-9-3-6-1-12 3-17 10-9 20-16 31-23 51-34 114-51 178-50 65 0 129 17 182 53 9 6 17 13 25 20 8 7 6 16-2 22-3 2-8 3-12 4l0 0Z")}
+41.67%{d:path("M191 50c-4 0-7-1-11-2-55-25-117-38-181-37-63 0-125 12-181 37-2 1-6 2-9 2-8 0-15-4-18-9-3-6-2-12 2-17 10-8 20-16 30-23 51-34 114-51 177-51 64 1 128 18 180 54 9 6 17 13 25 20 7 7 6 17-2 22-4 2-8 4-12 4l0 0Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+44.44%{d:path("M162 52c-3 0-6-1-9-2-47-26-100-39-154-38-53-1-106 12-153 38-3 1-6 2-8 2-7 0-13-4-16-9-2-6-1-13 3-18 7-8 15-16 24-23 43-36 97-54 151-54 54 0 109 18 153 56 8 7 15 14 21 21 6 7 5 17-2 23-2 3-6 4-10 4l0 0Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+}
+@keyframes triumph-mouth-translate {
+0%,55.56%,100%{translate:-4px 162.9px}
+5.56%{translate:-4px 158.9px;animation-timing-function:cubic-bezier(1,0,.83,.83)}
+13.89%{translate:-4px 92.5px;animation-timing-function:cubic-bezier(.17,.17,.57,1)}
+36.11%,22.22%{translate:-4px 85px;animation-timing-function:cubic-bezier(.4,0,.83,.83)}
+41.67%{translate:-4px 89.6px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+44.44%{translate:-4px 155.8px;animation-timing-function:cubic-bezier(.17,.17,.45,1)}
+}
+@keyframes triumph-null-face-translate {
+0%,55.56%{translate:4px 8px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+5.56%{translate:4px 28px;animation-timing-function:cubic-bezier(1,0,.83,.83)}
+13.89%{translate:4px -76.7px;animation-timing-function:cubic-bezier(.17,.17,.57,1)}
+36.11%,22.22%{translate:4px -88.5px;animation-timing-function:cubic-bezier(.4,0,.83,.83)}
+41.67%{translate:4px -82.8px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+44.44%{translate:4px -0.7px;animation-timing-function:cubic-bezier(.17,.17,.45,1)}
+66.67%{translate:4px 8px;animation-timing-function:cubic-bezier(.33,0,.59,1)}
+77.78%{translate:4px -12px}
+87.78%{translate:4px -11.5px}
+100%{translate:4px -10px}
+}
+@keyframes triumph-eyebrows-shape {
+0%,44.44%,100%{d:path("M85 47l-1 1c-12 16-38 5-29-16 7-16 18-30 30-43 32-36 77-57 125-61 9 0 17 6 18 16s-5 16-14 17c-52 14-97 44-129 86ZM-84 55l0 1c12 16 39 5 30-16-8-16-18-30-31-43-32-36-77-57-125-61-9-1-17 6-18 15s5 17 14 18c52 14 98 44 130 86Z")}
+6.67%{d:path("M85 47l-1 1c-12 16-38 5-29-16 7-16 18-30 30-43 32-36 77-57 125-60 9-1 17 6 18 15s-5 16-14 18c-52 13-97 43-129 85ZM-84 55l0 1c12 16 39 5 30-16-8-16-18-30-31-43-32-36-77-57-125-60-9-1-17 6-18 15s5 16 14 18c52 13 98 43 130 85Z")}
+12.22%{d:path("M85 47l-1 1c-12 16-38 5-29-16 7-16 18-30 30-43 32-36 83-49 131-48 9 0 16 8 16 17s-7 16-16 16c-52 8-99 31-131 73ZM-84 55l0 1c12 16 39 5 30-16-8-16-18-30-31-43-32-36-82-50-130-47-9 0-17 7-17 16s8 17 17 17c52 7 99 30 131 72Z")}
+41.11%,22.22%{d:path("M85 47l-1 1c-12 16-38 5-29-16 7-16 18-30 30-43 32-36 84-47 132-44 9 0 17 8 16 17s-7 16-16 16c-53 7-100 27-132 69ZM-84 55l0 1c12 16 39 5 30-16-8-16-18-30-31-43-32-36-84-47-132-44-9 1-16 9-16 18s8 16 17 16c53 5 100 26 132 68Z")}
+42.22%{d:path("M85 47l-1 1c-12 16-38 5-29-16 7-16 18-30 30-43 32-36 83-49 131-47 9 0 16 7 16 17s-7 15-16 16c-52 8-99 30-131 72ZM-84 55l0 1c12 16 39 5 30-16-8-16-18-30-31-43-32-36-83-49-130-47-10 0-17 8-17 17s8 16 16 16c53 7 100 30 132 72Z")}
+}
+@keyframes triumph-eyebrows-translate {
+5.56%,0%,55.56%,100%{translate:-4px -257.9px}
+13.89%{translate:-4px -229.5px;animation-timing-function:cubic-bezier(.17,.17,.57,1)}
+36.11%,22.22%{translate:-4px -226.3px;animation-timing-function:cubic-bezier(.4,0,.83,.83)}
+41.67%{translate:-4px -228.2px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+44.44%{translate:-4px -255.1px;animation-timing-function:cubic-bezier(.17,.17,.45,1)}
+}
+@keyframes triumph-steam-l-shape {
+0%,44.44%{d:path("M-103-10c1-15-2-21-5-36-4-15-5-30-1-44 6-25 27-43 53-44l3 0c10 0 18 0 33 6 14 5 19 8 29 10 25-10 144-59 175-70l-101 172 0 0c27 20 33 58 13 85-11 14-27 23-45 24l-4 0c-14 0-24-3-32-6-8-3-11-5-19-7-8-1-11-3-22-3-10 0-19 0-29 0-4-1-8-1-12-2-23-5-40-24-41-48-1-13 4-22 5-37Z")}
+47.22%,58.33%,69.44%{d:path("M-147-7c7-7 8-18 3-27-11-18-14-41-9-61 9-36 39-62 76-64l5 0c13 0 27 4 39 10 13 8 24 18 33 29 28-12 179-67 179-67l-81 174 0 0c37 27 45 80 17 117-14 20-37 32-62 33l-5 0c-19 1-38-6-53-19-5-4-10-6-16-5-5 0-10 1-14 4-14 9-30 14-47 14-7 0-13-1-19-2-36-9-63-40-65-76-2-22 5-43 19-60Z")}
+55.56%{d:path("M-100 61c0 0-29-1-45-8-15-7-26-23-31-40-8-28 3-58 28-75l3-1c10-6 20-9 32-9 11 0 29-4 42 11 23-15 250-126 250-126l-147 225 0 0c-1 25 1 63-31 83-17 11-38 14-57 8l-3-2c-15-5-27-16-35-30-2-4-8-12-5-30 0 0-1-6-1-6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0Z")}
+66.67%,77.78%,100%{d:path("M-100 61c0 0-29-1-45-8-15-7-26-23-31-40-8-28 3-58 28-75l3-1c10-6 20-9 32-9 11 0 39 6 52 21 23-15 240-136 240-136l-157 215 0 0c20 32 11 73-21 93-17 11-38 14-57 8l-3-2c-15-5-27-16-35-30-2-4-8-12-5-30 0 0-1-6-1-6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0Z")}
+}
+@keyframes triumph-null-face-translate-2 {
+0%,44.44%{translate:4px -0.7px}
+66.67%,55.56%{translate:4px 8px;animation-timing-function:cubic-bezier(.33,0,.59,1)}
+77.78%,100%{translate:4px -12px}
+}
+@keyframes triumph-null-all-translate-2 {
+0%,44.44%{translate:512px 511.3px}
+55.56%,77.78%,100%{translate:512px 512px}
+}
+@keyframes triumph-null-all-scale-2 {
+0%,44.44%{scale:0.995 0.995}
+50%{scale:0.999 0.999}
+55.56%,66.67%,100%{scale:1 1}
+}
+@keyframes triumph-steam-l-shown {
+0%,77.78%,100%{opacity:0}
+44.44%{opacity:1}
+}
+@keyframes triumph-steam-l-shadow-shape {
+0%,44.44%{d:path("M145-23l45-173-141 164c-4 2-4 7-1 8 13 6 35 15 36 41 1 35-17 52-58 51-22-1-44-21-45-23-2-2-3-3-6-3-2 1-6 8-11 11-6 3-34 3-48-6-29-18-17-56-17-56 0 0 13-21 15-33 1-13 1-21-1-35-2-7-3-18 1-26 7-17 27-26 29-27 4-2 5-4 5-5-1-14-125-31-125-31l-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+47.22%,58.33%,69.44%{d:path("M145-23l34-164-121 160c-4 1-4 7 0 9 17 8 28 22 32 40 7 47-25 78-73 67-18-5-40-24-54-38-2-3-6-3-9 0-1 1-2 19 1 26 1 7-36 35-79 13-59-32-13-99-19-103 0 0 16-11 19-31 1-14 0-27-4-40-4-11-3-23 2-34 8-21 34-33 37-34 5-2 6-4 6-6-1-19-94-8-94-8l-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+55.56%,66.67%,77.78%,100%{d:path("M145-23l34-164-201 190c-4 1-4 7 0 9 17 8 28 22 32 40 7 47-33 82-73 57-29-18-5-79-9-83-3-4-3 0-7 4-12 13-22 34-22 33 0 0-2 0-3 0-3 1-1 3-1 3 0 0 0 0 1 1 0 0-29-7-50-38-5-7-14-38-2-61 8-21 34-33 37-34 5-2 6-4 6-6-1-19-64-94-64-94l-24 123 23 172c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+}
+@keyframes triumph-steam-l-shape-2 {
+0%,47.78%{d:path("M-8-95c-3-5-4-10-2-15 2-9 10-15 19-15l1 0c4 0 7 1 10 2 3 2 6 4 9 7 5 8 23 45 23 45s41 26 49 31 0 0 0 0c9 7 11 20 4 29-4 5-9 8-16 8l-1 0c-5 0-10-2-14-5-1-1-7-6-9-13s-23-40-23-40-46-26-50-34Z");animation-timing-function:linear}
+50%,61.11%,72.22%{d:path("M-10-57c-3-8-5-17-3-25 3-14 16-25 31-25l2 0c6 0 11 1 16 4 6 3 11 6 14 11 9 14 5 13 5 13s-3 8 9 18 0 0 0 0c15 11 18 32 7 47-6 8-15 13-26 14l-2 0c-8 0-15-3-22-8-1-2-12-11-14-22s-1-1-1-1-9-13-16-26Z")}
+55.56%,66.67%,77.78%,100%{d:path("M-111-59c-7-14-11-30-6-45 6-27 31-46 59-47l4 0c11 0 21 2 31 7 10 5 20 12 26 21 17 26 16 72 16 72s54 6 77 23 0 0 0 0c29 20 35 59 13 87-11 15-29 24-48 25l-4 0c-15 0-30-5-42-14-4-3-23-20-28-41s-28-30-28-30-57-32-70-58Z")}
+58.33%,69.44%{d:path("M-8-104c-2-4-3-9-2-13 2-7 9-12 17-13l1 0c3 0 5 1 8 2 3 2 5 4 7 6 5 7 28 53 28 53s53 30 59 35 0 0 0 0c8 5 9 16 4 23-4 5-8 7-14 7l-1 0c-4 0-8-1-11-4-1 0-7-5-8-11s-29-50-29-50-55-28-59-35Z")}
+}
+@keyframes triumph-steam-l-fade {
+52.22%,0%,47.78%{opacity:0.02;animation-timing-function:linear}
+52.78%,63.89%,75%,100%{opacity:1}
+58.33%,69.44%{opacity:0.02}
+}
+@keyframes triumph-null-face-translate-3 {
+0%,47.78%{translate:4px 3.5px}
+51.11%{translate:4px 6.6px}
+53.33%{translate:4px 7.7px}
+66.67%,55.56%{translate:4px 8px;animation-timing-function:cubic-bezier(.33,0,.59,1)}
+77.78%,100%{translate:4px -12px}
+}
+@keyframes triumph-null-all-translate-3 {
+0%,47.78%{translate:512px 511.6px}
+55.56%,77.78%,100%{translate:512px 512px}
+}
+@keyframes triumph-null-all-scale-3 {
+0%,47.78%{scale:0.998 0.998}
+55.56%,66.67%,100%{scale:1 1}
+}
+@keyframes triumph-steam-l-shown-3 {
+0%,77.78%,100%{opacity:0}
+47.78%{opacity:1}
+}
+@keyframes triumph-steam-l-shadow-shape-2 {
+0%,47.78%{d:path("M145-23l45-173c0 0-101 136-101 137 0 0 3 6 3 13 1 10-1 22-14 24-21 5-36-42-36-42s-32-17-36-32c-7-17 2-24 9-28 23-8-5-64-5-64l-187 22-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z");animation-timing-function:linear}
+50%,61.11%,72.22%{d:path("M145-23l45-173c0 0-140 117-138 120 0 2 6 8 7 18 2 11-3 27-19 30-25 5-35-11-35-11s-12-7-12-27c1-7 4-15 19-27 22-11 37-74 37-74l-226 1-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+52.78%,63.89%,75%{d:path("M145-23l45-173c0 0-133 138-133 138 0 0 17 13 19 32 2 31-9 45-30 55-21 10-64 6-64 6s-54-94-54-94c0 0 5-20 22-46 10-15 29-30 29-30l-157-105-1 200 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+55.56%,66.67%,77.78%,100%{d:path("M145-23l45-173c0 0-151 143-151 143 0 0 42 15 49 56 7 40-18 63-50 68-48 7-90-36-90-36s-55-60-52-74c11-35-10-64 25-98 19-16 80-56 80-56l-178 27-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+58.33%,69.44%{d:path("M145-23l45-173c0 0-91 141-91 141 0 0 1 6 2 12 0 9-2 20-14 23-20 4-36-50-36-50s-37-19-42-34c-8-19 2-25 7-27 23-9-15-62-15-62l-178 27-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+}
+@keyframes triumph-stteam-bubbles-l-shape {
+0%,77.78%{d:path("M-45 25c-36-12-58-50-14-85 43-34 80-2 93 14s8 52-8 65-51 13-71 6ZM115 45c-5-2-12-3-19-3-19 0-31 10-31 29 0 8 2 13 5 18 10 5 26 17 45-2 13-13 7-36 0-42Z")}
+91.11%{d:path("M-26 12c-16-5-24-21-6-36 17-15 32-1 38 6s3 22-4 27-20 6-28 3ZM102 62c-2 0-4-1-7-1-7 0-11 3-11 10 0 2 1 4 2 6 3 2 9 6 16 0 5-5 2-13 0-15Z")}
+96.67%{d:path("M-19 7c-6-2-9-9-3-16 7-7 13 0 16 3s2 9-1 11-8 3-12 2ZM101 63c-2-1-4-1-6-1-7 0-10 3-10 9 0 2 0 4 2 5 3 2 8 6 14 0 5-4 3-11 0-13Z")}
+100%{d:path("M-18 6c-6-2-8-8-3-13 6-6 12-1 14 2s1 8-1 10-7 2-10 1ZM101 63c-2-1-4-1-6-1-7 0-10 3-10 9 0 2 0 4 2 5 3 2 8 6 14 0 5-4 3-11 0-13Z")}
+}
+@keyframes triumph-stteam-bubbles-l-shape-2 {
+0%,77.78%{d:path("M9-67c14 19 16 44-1 57-18 14-41 41-66 29 0 0 72 38 99-19 21-46-32-67-32-67ZM96 98c19 0 31-12 31-31 0-12-4-19-12-22 0 8-2 23-9 28-9 6-27 13-36 16 5 6 14 9 26 9Z")}
+91.11%{d:path("M-5-27c5 8 6 19 0 25-6 7-16 17-27 12 0 0 30 16 41-9 8-20-14-28-14-28ZM95 80c7 0 11-4 11-10 0-4-1-6-4-8 0 3-1 7-4 10-4 5-8 5-12 5 2 2 5 3 9 3Z")}
+96.67%{d:path("M-11-11c2 4 2 9 1 12-2 5-7 7-11 5 0 0 13 7 16-4 3-9-6-13-6-13ZM95 79c7 0 10-3 10-9 0-4-1-6-4-7 0 3-1 7-3 9-4 5-8 5-11 4 1 2 4 3 8 3Z")}
+100%{d:path("M-12-9c2 3 2 7 1 10-1 5-5 6-9 4 0 0 11 7 14-3 2-8-6-11-6-11ZM95 79c7 0 10-3 10-9 0-4-1-6-4-7 0 3-1 7-3 9-4 5-8 5-11 4 1 2 4 3 8 3Z")}
+}
+@keyframes triumph-stteam-bubbles-l-fade {
+93.33%,0%,77.78%{opacity:1}
+97.22%,100%{opacity:0}
+}
+@keyframes triumph-stteam-bubbles-l-translate {
+0%,77.78%{translate:183.9px 724.6px}
+97.22%,100%{translate:139.9px 738.6px}
+}
+@keyframes triumph-stteam-bubbles-l-shown {
+0%{opacity:0}
+77.78%,100%{opacity:1}
+}
+@keyframes triumph-stteam-bubbles-l-shape-3 {
+0%,77.78%{d:path("M88 29c-5-2-11-4-19-3-14 1-28 10-28 29 0 8 2 13 5 18 10 5 24 16 43-3 14-13 7-35-1-41Z")}
+86.11%,100%{d:path("M77 47c-2-1-4-1-6-1-7 0-10 3-10 9 0 2 0 4 2 5 3 2 8 6 14 0 5-4 3-11 0-13Z")}
+}
+@keyframes triumph-stteam-bubbles-l-shape-4 {
+0%,77.78%{d:path("M73 81c19 0 29-15 28-30-1-12-5-19-13-22 0 8 0 21-6 28-13 18-24 17-36 16 5 6 15 8 27 8Z")}
+86.11%,100%{d:path("M71 63c7 0 10-3 10-9 0-4-1-6-4-7 0 3-1 7-3 9-4 5-8 5-11 4 1 2 4 3 8 3Z")}
+}
+@keyframes triumph-stteam-bubbles-l-fade-3 {
+82.22%,0%,77.78%{opacity:1}
+88.89%,100%{opacity:0}
+}
+@keyframes triumph-stteam-bubbles-l-translate-2 {
+0%,77.78%{translate:183.9px 724.6px}
+80%{translate:177.8px 726.6px}
+85.56%{translate:161.2px 731.9px}
+88.89%,100%{translate:152.3px 734.7px}
+}
+@keyframes triumph-stteam-bubbles-l-shown-3 {
+0%,88.89%,100%{opacity:0}
+77.78%{opacity:1}
+}
+@keyframes triumph-steam-r-shadow-shape {
+0%,44.44%{d:path("M145-23l45-173-141 164c-4 2-4 7-1 8 13 6 35 15 36 41 1 35-17 52-58 51-22-1-44-21-45-23-2-2-3-3-6-3-2 1-4 3-4 5-1 1-2 3-7 6-6 3-34 3-48-6-29-18-17-56-17-56 0 0 13-21 15-33 1-13 1-21-1-35-2-7-3-18 1-26 7-17 27-26 29-27 4-2 5-4 5-5-1-14-125-31-125-31l-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+47.22%,58.33%,69.44%{d:path("M145-23l17-82 17-82c0 0-121 160-121 160-4 1-4 7 0 9 17 8 28 22 32 40 7 47-25 78-73 67-18-5-40-24-54-38-2-3-6-3-9 0-1 1-2 19 1 26 1 7-36 35-79 13-59-32-13-99-19-103 0 0 16-11 19-31 1-14 0-27-4-40-4-11-3-23 2-34 8-21 34-33 37-34 5-2 6-4 6-6-1-19-94-8-94-8l-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+55.56%,66.67%,77.78%,100%{d:path("M145-23l17-82 17-82c0 0-201 190-201 190-4 1-4 7 0 9 17 8 28 22 32 40 7 47-33 82-73 57-29-18-5-79-9-83-3-4-3 0-7 4-12 13-22 34-22 33 0 0-2 0-3 0-3 1-1 3-1 3 0 0 0 0 1 1 0 0-29-7-50-38-5-7-14-38-2-61 8-21 34-33 37-34 5-2 6-4 6-6-1-19-64-94-64-94l-24 123 23 172c64 24 211 58 270 28 91-40 70-117 53-180Z")}
+}
+@keyframes triumph-steam-r-shadow-fade {
+52.22%,0%,47.78%{opacity:0;animation-timing-function:linear}
+52.78%,63.89%,75%,100%{opacity:1}
+58.33%,69.44%{opacity:0.02}
+}
+@keyframes triumph-stteam-bubbles-r-shape {
+0%,77.78%{d:path("M95-22c11 29 0 65-42 61-3 0-6-1-9-2-48-9-38-58-35-77s22-30 41-27 38 27 45 45Z")}
+94.44%,100%{d:path("M65-19c4 9 2 18-10 17-1 0-2 0-3 0-15-1-11-16-10-20s6-7 12-6 9 4 11 9Z")}
+}
+@keyframes triumph-stteam-bubbles-r-shape-2 {
+0%,77.78%{d:path("M49 39c1 0 1-1 1-2-3-3-10-14-20-30-10-14-16-41-12-60 1-1 3-8-3-1-9 11-27 40-2 74 14 18 31 19 36 19Z")}
+94.44%,100%{d:path("M54-2c0 0 0 0 0 0-1-1-5-3-9-7-3-4-2-12 0-16 0 0 0-2-1 0-3 2-11 7-4 18 5 5 12 5 14 5Z")}
+}
+@keyframes triumph-stteam-bubbles-r-fade {
+90%,0%,77.78%{opacity:1}
+94.44%,100%{opacity:0}
+}
+@keyframes triumph-stteam-bubbles-r-translate {
+0%,77.78%{translate:872.1px 731.6px}
+94.44%,100%{translate:913.2px 762.6px}
+}
+@keyframes triumph-stteam-bubbles-r-fade-3 {
+82.22%,0%,77.78%{opacity:1}
+86.67%,100%{opacity:0}
+}
+@keyframes triumph-stteam-bubbles-r-translate-2 {
+0%,77.78%{translate:872.1px 731.6px}
+78.89%{translate:875.3px 734px}
+83.33%{translate:889.8px 745px}
+85.56%{translate:896.7px 750.2px}
+88.89%,100%{translate:905.6px 756.9px}
+}
+</style>
+<defs><radialGradient id="triumph-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="triumph-shade"/><stop offset="0.691" class="triumph-shade-2"/><stop offset="0.902" class="triumph-shade-3"/><stop offset="0.966" class="triumph-shade-4"/><stop offset="1" class="triumph-shade-5"/></radialGradient><mask id="triumph-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="triumph-null-all"><g transform="matrix(8 0 0 8 0 0)"><g transform="matrix(1 0 0 1 -2 -3)"><path class="triumph-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g></mask><mask id="triumph-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="triumph-null-all-2"><g class="triumph-null-face-2"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><path class="triumph-steam-l" d="M-103-10c1-15-2-21-5-36-4-15-5-30-1-44 6-25 27-43 53-44l3 0c10 0 18 0 33 6 14 5 19 8 29 10 25-10 144-59 175-70l-101 172 0 0c27 20 33 58 13 85-11 14-27 23-45 24l-4 0c-14 0-24-3-32-6-8-3-11-5-19-7-8-1-11-3-22-3-10 0-19 0-29 0-4-1-8-1-12-2-23-5-40-24-41-48-1-13 4-22 5-37Z"/></g></g></g></g></mask><mask id="triumph-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="triumph-null-all-3"><g class="triumph-null-face-3"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><path class="triumph-steam-l-2" d="M-8-95c-3-5-4-10-2-15 2-9 10-15 19-15l1 0c4 0 7 1 10 2 3 2 6 4 9 7 5 8 23 45 23 45s41 26 49 31 0 0 0 0c9 7 11 20 4 29-4 5-9 8-16 8l-1 0c-5 0-10-2-14-5-1-1-7-6-9-13s-23-40-23-40-46-26-50-34Z"/></g></g></g></g></mask><mask id="triumph-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="triumph-null-all-2"><g class="triumph-null-face-2"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(-1 0 0 1 0 0)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><path class="triumph-steam-l" d="M-103-10c1-15-2-21-5-36-4-15-5-30-1-44 6-25 27-43 53-44l3 0c10 0 18 0 33 6 14 5 19 8 29 10 25-10 144-59 175-70l-101 172 0 0c27 20 33 58 13 85-11 14-27 23-45 24l-4 0c-14 0-24-3-32-6-8-3-11-5-19-7-8-1-11-3-22-3-10 0-19 0-29 0-4-1-8-1-12-2-23-5-40-24-41-48-1-13 4-22 5-37Z"/></g></g></g></g></g></mask><mask id="triumph-window-5" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="triumph-null-all-3"><g class="triumph-null-face-3"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(-1 0 0 1 0 0)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><path class="triumph-steam-l-2" d="M-8-95c-3-5-4-10-2-15 2-9 10-15 19-15l1 0c4 0 7 1 10 2 3 2 6 4 9 7 5 8 23 45 23 45s41 26 49 31 0 0 0 0c9 7 11 20 4 29-4 5-9 8-16 8l-1 0c-5 0-10-2-14-5-1-1-7-6-9-13s-23-40-23-40-46-26-50-34Z"/></g></g></g></g></g></mask></defs>
+<g class="triumph-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="triumph-base" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g mask="url(#triumph-window)"><g class="triumph-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="triumph-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g><g class="triumph-null-all"><g class="triumph-null-face"><g class="triumph-mouth-2"><g transform="translate(0.5 0)"><path class="triumph-mouth" d="M159 52c-3 0-6 0-9-2-46-26-98-39-151-38-52-1-104 12-150 38-2 2-5 2-8 2-6 0-12-3-15-9-3-6-2-13 2-18 8-8 16-16 24-23 42-36 95-54 148-54 53 0 106 18 150 56 7 7 14 14 21 21 6 7 5 18-2 24-3 2-7 3-10 3l0 0Z"/></g></g></g></g><g class="triumph-null-all"><g class="triumph-null-face"><g transform="matrix(1 0 0 1 -5.6 -76)"><path class="triumph-eyes" d="M87-33c1 0 7 4 9 5 38 15 85 13 120-5 24-13 46 19 28 38-20 25-53 35-84 38-27 0-55-5-78-19-20-11-47-36-23-56 9-6 19-6 28-1Z"/><path class="triumph-eyes" d="M-207-33c1 0 8 4 10 5 38 15 84 13 119-5 22-12 45 17 29 36-20 27-54 40-87 42-28 1-56-5-79-19-20-11-47-36-23-56 9-7 21-9 31-3Z"/></g></g></g><g class="triumph-null-all"><g class="triumph-null-face"><g class="triumph-eyebrows-2"><g transform="translate(-0.1 3.9)"><path class="triumph-eyebrows" d="M85 47l-1 1c-12 16-38 5-29-16 7-16 18-30 30-43 32-36 77-57 125-61 9 0 17 6 18 16s-5 16-14 17c-52 14-97 44-129 86ZM-84 55l0 1c12 16 39 5 30-16-8-16-18-30-31-43-32-36-77-57-125-61-9-1-17 6-18 15s5 17 14 18c52 14 98 44 130 86Z"/></g></g></g></g><g class="triumph-steam-l-shown-2"><g class="triumph-null-all-2"><g class="triumph-null-face-2"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><path class="triumph-steam-l" d="M-103-10c1-15-2-21-5-36-4-15-5-30-1-44 6-25 27-43 53-44l3 0c10 0 18 0 33 6 14 5 19 8 29 10 25-10 144-59 175-70l-101 172 0 0c27 20 33 58 13 85-11 14-27 23-45 24l-4 0c-14 0-24-3-32-6-8-3-11-5-19-7-8-1-11-3-22-3-10 0-19 0-29 0-4-1-8-1-12-2-23-5-40-24-41-48-1-13 4-22 5-37Z"/></g></g></g></g></g><g class="triumph-steam-l-shown-2"><g mask="url(#triumph-window-2)"><g class="triumph-null-all-2"><g class="triumph-null-face-2"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><path class="triumph-steam-l-shadow" d="M145-23l45-173-141 164c-4 2-4 7-1 8 13 6 35 15 36 41 1 35-17 52-58 51-22-1-44-21-45-23-2-2-3-3-6-3-2 1-6 8-11 11-6 3-34 3-48-6-29-18-17-56-17-56 0 0 13-21 15-33 1-13 1-21-1-35-2-7-3-18 1-26 7-17 27-26 29-27 4-2 5-4 5-5-1-14-125-31-125-31l-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z"/></g></g></g></g></g></g><g class="triumph-steam-l-shown-4"><g class="triumph-null-all-3"><g class="triumph-null-face-3"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><g class="triumph-steam-l-fade-2"><path class="triumph-steam-l-2" d="M-8-95c-3-5-4-10-2-15 2-9 10-15 19-15l1 0c4 0 7 1 10 2 3 2 6 4 9 7 5 8 23 45 23 45s41 26 49 31 0 0 0 0c9 7 11 20 4 29-4 5-9 8-16 8l-1 0c-5 0-10-2-14-5-1-1-7-6-9-13s-23-40-23-40-46-26-50-34Z"/></g></g></g></g></g></g><g class="triumph-steam-l-shown-4"><g mask="url(#triumph-window-3)"><g class="triumph-null-all-3"><g class="triumph-null-face-3"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><g class="triumph-steam-l-fade-2"><path class="triumph-steam-l-shadow-2" d="M145-23l45-173c0 0-101 136-101 137 0 0 3 6 3 13 1 10-1 22-14 24-21 5-36-42-36-42s-32-17-36-32c-7-17 2-24 9-28 23-8-5-64-5-64l-187 22-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z"/></g></g></g></g></g></g></g><g class="triumph-stteam-bubbles-l-shown-2"><g class="triumph-stteam-bubbles-l-3"><g transform="translate(-9.9 -9.5)"><g class="triumph-stteam-bubbles-l-fade-2"><path class="triumph-stteam-bubbles-l" d="M-45 25c-36-12-58-50-14-85 43-34 80-2 93 14s8 52-8 65-51 13-71 6ZM115 45c-5-2-12-3-19-3-19 0-31 10-31 29 0 8 2 13 5 18 10 5 26 17 45-2 13-13 7-36 0-42Z"/><path class="triumph-stteam-bubbles-l-2" d="M9-67c14 19 16 44-1 57-18 14-41 41-66 29 0 0 72 38 99-19 21-46-32-67-32-67ZM96 98c19 0 31-12 31-31 0-12-4-19-12-22 0 8-2 23-9 28-9 6-27 13-36 16 5 6 14 9 26 9Z"/></g></g></g></g><g class="triumph-stteam-bubbles-l-shown-4"><g class="triumph-stteam-bubbles-l-6"><g transform="translate(-9.9 -9.5)"><g transform="matrix(1 0 0 1 -126 25)"><g class="triumph-stteam-bubbles-l-fade-4"><path class="triumph-stteam-bubbles-l-4" d="M88 29c-5-2-11-4-19-3-14 1-28 10-28 29 0 8 2 13 5 18 10 5 24 16 43-3 14-13 7-35-1-41Z"/><path class="triumph-stteam-bubbles-l-5" d="M73 81c19 0 29-15 28-30-1-12-5-19-13-22 0 8 0 21-6 28-13 18-24 17-36 16 5 6 15 8 27 8Z"/></g></g></g></g></g><g class="triumph-steam-l-shown-2"><g class="triumph-null-all-2"><g class="triumph-null-face-2"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(-1 0 0 1 0 0)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><path class="triumph-steam-l" d="M-103-10c1-15-2-21-5-36-4-15-5-30-1-44 6-25 27-43 53-44l3 0c10 0 18 0 33 6 14 5 19 8 29 10 25-10 144-59 175-70l-101 172 0 0c27 20 33 58 13 85-11 14-27 23-45 24l-4 0c-14 0-24-3-32-6-8-3-11-5-19-7-8-1-11-3-22-3-10 0-19 0-29 0-4-1-8-1-12-2-23-5-40-24-41-48-1-13 4-22 5-37Z"/></g></g></g></g></g></g><g class="triumph-steam-l-shown-2"><g mask="url(#triumph-window-4)"><g class="triumph-null-all-2"><g class="triumph-null-face-2"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(-1 0 0 1 0 0)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><path class="triumph-steam-r-shadow" d="M145-23l45-173-141 164c-4 2-4 7-1 8 13 6 35 15 36 41 1 35-17 52-58 51-22-1-44-21-45-23-2-2-3-3-6-3-2 1-4 3-4 5-1 1-2 3-7 6-6 3-34 3-48-6-29-18-17-56-17-56 0 0 13-21 15-33 1-13 1-21-1-35-2-7-3-18 1-26 7-17 27-26 29-27 4-2 5-4 5-5-1-14-125-31-125-31l-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z"/></g></g></g></g></g></g></g><g class="triumph-steam-l-shown-4"><g class="triumph-null-all-3"><g class="triumph-null-face-3"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(-1 0 0 1 0 0)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><g class="triumph-steam-l-fade-2"><path class="triumph-steam-l-2" d="M-8-95c-3-5-4-10-2-15 2-9 10-15 19-15l1 0c4 0 7 1 10 2 3 2 6 4 9 7 5 8 23 45 23 45s41 26 49 31 0 0 0 0c9 7 11 20 4 29-4 5-9 8-16 8l-1 0c-5 0-10-2-14-5-1-1-7-6-9-13s-23-40-23-40-46-26-50-34Z"/></g></g></g></g></g></g></g><g class="triumph-steam-l-shown-4"><g mask="url(#triumph-window-5)"><g class="triumph-null-all-3"><g class="triumph-null-face-3"><g transform="matrix(1.005 0 0 1.005 -4 1.4)"><g transform="matrix(-1 0 0 1 0 0)"><g transform="matrix(0.995 0 0 0.995 -314.6 229.5)"><g class="triumph-steam-r-shadow-fade-2"><path class="triumph-steam-l-shadow-2" d="M145-23l45-173c0 0-101 136-101 137 0 0 3 6 3 13 1 10-1 22-14 24-21 5-36-42-36-42s-32-17-36-32c-7-17 2-24 9-28 23-8-5-64-5-64l-187 22-2 126 1 169c64 24 211 58 270 28 91-40 70-117 53-180Z"/></g></g></g></g></g></g></g></g><g class="triumph-stteam-bubbles-l-shown-2"><g class="triumph-stteam-bubbles-r-3"><g transform="translate(-9.9 -9.5)"><g class="triumph-stteam-bubbles-r-fade-2"><path class="triumph-stteam-bubbles-r" d="M95-22c11 29 0 65-42 61-3 0-6-1-9-2-48-9-38-58-35-77s22-30 41-27 38 27 45 45Z"/><path class="triumph-stteam-bubbles-r-2" d="M49 39c1 0 1-1 1-2-3-3-10-14-20-30-10-14-16-41-12-60 1-1 3-8-3-1-9 11-27 40-2 74 14 18 31 19 36 19Z"/></g></g></g></g><g class="triumph-stteam-bubbles-l-shown-4"><g class="triumph-stteam-bubbles-r-4"><g transform="translate(-9.9 -9.5)"><g transform="matrix(0.344 0.939 -0.939 0.344 29.8 -17.1)"><g class="triumph-stteam-bubbles-r-fade-4"><path class="triumph-stteam-bubbles-l-4" d="M88 29c-5-2-11-4-19-3-14 1-28 10-28 29 0 8 2 13 5 18 10 5 24 16 43-3 14-13 7-35-1-41Z"/><path class="triumph-stteam-bubbles-l-5" d="M73 81c19 0 29-15 28-30-1-12-5-19-13-22 0 8 0 21-6 28-13 18-24 17-36 16 5 6 15 8 27 8Z"/></g></g></g></g></g>
+</svg>

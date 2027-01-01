@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji baguette-bread">
+<style>
+.baguette-bread { --loop: 2.333s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.baguette-bread-bow { fill: var(--emoji-orange-31); animation: baguette-bread-bow-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-shade { stop-color: var(--emoji-orange-22) }
+.baguette-bread-shade-2 { stop-color: var(--emoji-orange-32) }
+.baguette-bread-shade-3 { stop-color: var(--emoji-orange-12) }
+.baguette-bread-shade-4 { stop-color: var(--emoji-yellow-16) }
+.baguette-bread-bow-2 { fill: url(#baguette-bread-light-1); animation: baguette-bread-bow-shape-2 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-shade-5 { stop-color: var(--emoji-yellow-19) }
+.baguette-bread-shade-6 { stop-color: var(--emoji-yellow-19); stop-opacity: 0 }
+.baguette-bread-part-3 { fill: url(#baguette-bread-light-2) }
+.baguette-bread-shine { animation: baguette-bread-shine-move var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-shade-7 { stop-color: var(--emoji-orange-40) }
+.baguette-bread-shade-8 { stop-color: var(--emoji-yellow-3); stop-opacity: 0.742 }
+.baguette-bread-shade-9 { stop-color: var(--emoji-yellow-19); stop-opacity: 0.416 }
+.baguette-bread-shade-10 { stop-color: var(--emoji-yellow-24); stop-opacity: 0.211 }
+.baguette-bread-shade-11 { stop-color: var(--emoji-orange-40); stop-opacity: 0 }
+.baguette-bread-part-4 { fill: url(#baguette-bread-light-3) }
+.baguette-bread-shine-2 { animation: baguette-bread-shine-move-2 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-part-5 { fill: url(#baguette-bread-light-4) }
+.baguette-bread-shine-3 { animation: baguette-bread-shine-move-3 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-part-6 { fill: url(#baguette-bread-light-5) }
+.baguette-bread-shine-4 { animation: baguette-bread-shine-move-4 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-bow-3 { fill: var(--emoji-orange-28); animation: baguette-bread-bow-shape-3 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-bow-4 { fill: var(--emoji-yellow-9); animation: baguette-bread-bow-shape-4 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-bow-5 { fill: var(--emoji-orange-28); animation: baguette-bread-bow-shape-5 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-bow-6 { fill: var(--emoji-yellow-9); animation: baguette-bread-bow-shape-6 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-bow-7 { fill: var(--emoji-orange-28); animation: baguette-bread-bow-shape-7 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-bow-8 { fill: var(--emoji-yellow-9); animation: baguette-bread-bow-shape-8 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-whole { animation: baguette-bread-whole-fade var(--time) steps(1, end) }
+.baguette-bread-crack { fill: var(--emoji-orange-33); animation: baguette-bread-crack-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-crack-2 { fill: var(--emoji-yellow-2); animation: baguette-bread-crack-shape-2 var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-crack-3 { opacity: 0; animation: baguette-bread-crack-fade var(--time) steps(1, end) }
+.baguette-bread-face { fill: var(--emoji-orange-33); animation: baguette-bread-face-shape var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-2 { fill: var(--emoji-yellow-2); animation: baguette-bread-face-shape-2 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-3 { fill: var(--emoji-yellow-7); animation: baguette-bread-face-shape-3 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-4 { fill: var(--emoji-yellow-43); animation: baguette-bread-face-shape-4 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-5 { fill: var(--emoji-yellow-43); animation: baguette-bread-face-shape-5 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-6 { fill: var(--emoji-yellow-43); animation: baguette-bread-face-shape-6 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-shape { fill: #000000 }
+.baguette-bread-part-1 { fill: var(--emoji-orange-31) }
+.baguette-bread-part-2 { fill: url(#baguette-bread-light-1) }
+.baguette-bread-part-7 { fill: var(--emoji-orange-28) }
+.baguette-bread-part-8 { fill: var(--emoji-yellow-9) }
+.baguette-bread-torn { opacity: 0; animation: baguette-bread-torn-fade var(--time) steps(1, end) }
+.baguette-bread-half-a { transform-origin: 5.56px 120.54px; animation: baguette-bread-half-a-turn var(--time) linear }
+.baguette-bread-off-a { animation: baguette-bread-off-a-move var(--time) linear }
+.baguette-bread-face-7 { fill: var(--emoji-orange-33); animation: baguette-bread-face-shape-7 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-8 { fill: var(--emoji-yellow-2); animation: baguette-bread-face-shape-8 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-9 { fill: var(--emoji-yellow-7); animation: baguette-bread-face-shape-9 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-10 { fill: var(--emoji-yellow-43); animation: baguette-bread-face-shape-10 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-11 { fill: var(--emoji-yellow-43); animation: baguette-bread-face-shape-11 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-face-12 { fill: var(--emoji-yellow-43); animation: baguette-bread-face-shape-12 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-half-b { transform-origin: 124.51px 7.64px; animation: baguette-bread-half-b-turn var(--time) linear }
+.baguette-bread-off-b { animation: baguette-bread-off-b-move var(--time) linear }
+.baguette-bread-halves { opacity: 0; animation: baguette-bread-halves-fade var(--time) steps(1, end) }
+.baguette-bread-rattle { transform-origin: 64px 63px; animation: baguette-bread-rattle-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.baguette-bread-drop { animation: baguette-bread-drop-move var(--time) linear }
+.baguette-bread-new { opacity: 0; animation: baguette-bread-new-fade var(--time) steps(1, end) }
+.baguette-bread-flake-turn { transform-origin: 86px 92px; animation: baguette-bread-flake-turn-turn var(--time) linear }
+.baguette-bread-flake-fly { animation: baguette-bread-flake-fly-move var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-flake-side { animation: baguette-bread-flake-side-move var(--time) linear }
+.baguette-bread-falls { opacity: 0; animation: baguette-bread-falls-fade var(--time) steps(1, end) }
+.baguette-bread-flake-turn-2 { transform-origin: 97px 104px; animation: baguette-bread-flake-turn-turn-2 var(--time) linear }
+.baguette-bread-flake-fly-2 { animation: baguette-bread-flake-fly-move-2 var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-flake-side-2 { animation: baguette-bread-flake-side-move-2 var(--time) linear }
+.baguette-bread-falls-2 { opacity: 0; animation: baguette-bread-falls-fade-2 var(--time) steps(1, end) }
+.baguette-bread-lump { fill: var(--emoji-yellow-2) }
+.baguette-bread-lump-2 { fill: var(--emoji-yellow-7) }
+.baguette-bread-lump-turn { transform-origin: 97px 80px; animation: baguette-bread-lump-turn-turn var(--time) linear }
+.baguette-bread-lump-fly { animation: baguette-bread-lump-fly-move var(--time) cubic-bezier(.17,.67,.45,1) }
+.baguette-bread-lump-side { animation: baguette-bread-lump-side-move var(--time) linear }
+.baguette-bread-falls-3 { opacity: 0; animation: baguette-bread-falls-fade-3 var(--time) steps(1, end) }
+@keyframes baguette-bread-bow-shape {
+4.29%,0%,100%{d:path("M98.4 39.8c-18.6 20.2-37 40.6-55.6 60.8-12.8 4.8-25.6 9.8-38.4 14.8 0 0-1.4 3.2 1.6 6 2.6 2.2 6.2 1 7.8.4s4.4.2 7.4.4c2.4 0 7.8-1 11.2-2.6s10-5.4 21.6-16.2c11.8-11 26.2-25.2 31.6-31.2 10.6-11.8 12.2-14.2 21.4-26.8 7.2-9.8 11.4-18.2 13.4-22.4s4.6-9.8 4-13-3.4-3.8-3.4-3.8c-7.6 11.2-15.2 22.4-22.6 33.6Z")}
+15.71%{d:path("M100.2 41.8c-17.8 21-36.4 41.2-55.4 60.8-13.2 4.4-26.6 8.8-40.2 12.8 0 0-1.6 3.2 1.4 5.8 2.6 2.4 6.6 1.4 8.2 1s4.6.4 7.6.6c2.4.2 8.2-.6 11.8-2s10.4-4.8 22.6-15.2c12-10.6 26.6-24.6 32-30.8 10.4-12 11.8-14.4 20.6-27.4 6.8-10.4 10.6-19 12.4-23.6s4-10.2 3.4-13.8-3.6-3.8-3.6-3.8c-6.8 12-13.6 24-20.8 35.6Z")}
+22.86%{d:path("M100.8 42.6c-17.6 21-36.2 41.2-55.4 60.6-13.4 4.4-27 8.4-40.8 12.4 0 0-1.6 3 1.4 5.6 2.6 2.4 6.6 1.6 8.2 1.2s4.8.4 7.8.6c2.4.2 8.2-.4 11.8-1.8s10.8-4.8 23.2-14.8c12-10.4 26.6-24.4 32-30.8 10.4-12 11.8-14.4 20.4-27.6 6.6-10.4 10.4-19.4 12-23.8s3.8-10.6 3.2-14-3.4-4-3.4-4c-6.6 12.4-13.4 24.4-20.4 36.4Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-bow-shape-2 {
+4.29%,0%,100%{d:path("M83.4 18.4c-7.6 5.6-19.4 17.2-33.2 32-17 18.2-34.4 39.4-38 45.6-5.2 9.4-4 11.4-5.4 14.2s-4 5.2-2.2 8.6c1.6 2.6 5.6 1.4 7.8.4 1.8-.6 4.6-.2 8.2 0 6 .4 13.4-2.4 22-9.4 8.6-6.8 31-29.4 46.6-46.4 15.4-16.8 29.6-41.8 32.2-47.2s3-6.2 3-7-1.6-5.4-12-4c-10.2 1.4-21.4 7.8-29 13.2Z")}
+15.71%{d:path("M85.4 20.4c-7.4 5.8-18.8 17.8-32.6 32.8-17.2 18-35.6 38-39.4 44-5.6 8.8-4.6 10.8-6.2 13.4s-4.2 5-2.4 8.2c1.4 2.6 5.6 1.6 8 .8 1.8-.6 4.8 0 8.4.4 6.4.4 14-2 23.2-8.4 8.8-6.4 31.8-28.6 47.2-45.6 15-17.2 28-43.6 30.2-49.2s2.8-6.6 2.6-7.6-1.8-5.4-11.6-3.6c-9.8 2-20.4 9-27.4 14.8Z")}
+22.86%{d:path("M85.8 21c-7.2 6-18.4 18-32.2 33-17.2 18-36 37.8-39.8 43.6-5.8 8.6-4.8 10.6-6.4 13.2s-4.4 4.8-2.6 8c1.4 2.6 5.6 1.6 8.2 1 1.8-.6 4.8 0 8.4.4 6.4.6 14.2-1.6 23.4-8 9.2-6.4 32.2-28.2 47.6-45.2 14.8-17.6 27.4-44.4 29.6-50s2.6-6.8 2.6-7.8-2-5.6-11.6-3.4c-9.6 2.2-20 9.4-27.2 15.2Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-shine-move {
+4.29%,0%,100%{translate:0px 0px}
+15.71%{translate:1.34px 1.41px}
+22.86%{translate:1.76px 1.85px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-shine-move-2 {
+4.29%,0%,100%{translate:0px 0px}
+15.71%{translate:2.38px 2.51px}
+22.86%{translate:3.14px 3.31px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-shine-move-3 {
+4.29%,0%,100%{translate:0px 0px}
+15.71%{translate:2.48px 2.61px}
+22.86%{translate:3.26px 3.43px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-shine-move-4 {
+4.29%,0%,100%{translate:0px 0px}
+15.71%{translate:1.5px 1.58px}
+22.86%{translate:1.97px 2.07px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-bow-shape-3 {
+4.29%,0%,100%{d:path("M66 38c-.6-1.2 2.4-4.2 6.4-7.6s11.6-8.4 18.6-10.2c7.6-1.6 17.2-1.8 17.4 0 .2 1.4-7 5.8-7 5.8-10 3.8-20 7.6-30 11.6 0 0-5 1.4-5.4.4Z")}
+15.71%{d:path("M68.4 40.6c-.6-1.2 2.4-4.2 6.2-7.8s11.4-8.8 18-10.8c7.4-2 16.6-2.6 17-.6.2 1.4-6.6 6.2-6.6 6.2-9.8 4.2-19.4 8.4-29.2 12.4 0 0-4.8 1.6-5.4.6Z")}
+22.86%{d:path("M69.2 41.4c-.6-1.2 2.4-4.2 6.2-7.8s11.2-9 17.8-11c7.2-2.2 16.4-2.8 16.6-.8.2 1.4-6.4 6.2-6.4 6.2-9.6 4.4-19.2 8.8-28.8 12.8 0 0-4.8 1.6-5.4.6Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-bow-shape-4 {
+4.29%,0%,100%{d:path("M86.2 27c-11.2 4.8-17.2 11.2-17.2 11.2s10 0 23.6-5.2c7.4-2.8 14.6-11.2 14.6-11.2s-10.2.6-21 5.2Z")}
+15.71%{d:path("M88.2 29c-10.8 5.2-16.8 11.6-16.8 11.6s9.8.2 23.2-5.4c7-3.2 13.8-12 13.8-12s-9.8.8-20.2 5.8Z")}
+22.86%{d:path("M88.8 29.8c-10.8 5.2-16.6 11.6-16.6 11.6s9.8 0 23-5.6c7-3.2 13.6-12.2 13.6-12.2s-9.8.8-20 6.2Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-bow-shape-5 {
+4.29%,0%,100%{d:path("M44.4 66.8c0 0-4.6 2.4-5.6 2s0-2.2 1.2-4.2c1-1.6 6.6-8.4 13-12.2 6.6-4.2 13.2-5.6 19.8-6 5.8-.6 12.8 0 11.6 1.6-1.6 1.8-3.2 3.6-3.2 3.6-12.2 5-24.6 10.2-36.8 15.2Z")}
+15.71%{d:path("M46.8 69.4c0 0-4.6 2.2-5.6 1.8s0-2 1.2-4c1-1.4 6.8-8.4 13.2-12.2 6.6-4 13.2-5.6 19.6-6 5.8-.6 12.8-.2 11.6 1.4-1.6 2-3.2 3.8-3.2 3.8-12 5.2-24.4 10.2-36.8 15.2Z")}
+22.86%{d:path("M47.6 70.2c0 0-4.6 2.2-5.8 1.8s.2-2 1.4-4c1-1.4 6.8-8.2 13.2-12 6.6-4.2 13.2-5.6 19.6-6.2 5.8-.6 12.8-.2 11.4 1.4-1.4 2-3 3.8-3 3.8-12 5.2-24.4 10.4-36.8 15.2Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-bow-shape-6 {
+4.29%,0%,100%{d:path("M58.4 54.6c9.2-3.8 12.8-4 17-4.8s7.8-.4 7.8-.4-2.2 2.6-4.8 5.2-6 5-7.6 5.6-11 3-17.2 4.6c-5.4 1.2-12.8 3.6-12.8 3.6s8-10 17.6-13.8Z")}
+15.71%{d:path("M61 57.2c9-3.6 12.6-4 16.8-4.8s7.8-.4 7.8-.4-2.2 2.6-4.8 5.2-5.8 5.2-7.4 5.6-11 3.2-17.2 4.6c-5.4 1.2-12.8 3.6-12.8 3.6s8-9.8 17.6-13.8Z")}
+22.86%{d:path("M61.8 58.2c9.2-3.8 12.6-4 16.8-4.8s7.8-.6 7.8-.6-2.2 2.8-4.8 5.2-5.8 5.2-7.4 5.8-11 3.2-17.2 4.6c-5.4 1-12.8 3.4-12.8 3.4s8-9.8 17.6-13.6Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-bow-shape-7 {
+4.29%,0%,100%{d:path("M15.8 96.2c-.2-1.2 6-10.6 15.2-15.6 9-4.8 19.8-4.6 22.4-4.4s5.4.2 5.2 1.4-1.4 2-1.4 2c-13.2 5.6-26.2 11.2-39.4 17 0 0-1.8.6-2-.4Z")}
+15.71%{d:path("M17.2 97.6c-.2-1.2 6.4-10.2 15.8-14.8 9.2-4.6 20.2-4.2 23-4s5.2.4 5 1.6-1.4 1.8-1.4 1.8c-13.4 5.4-26.8 10.6-40.4 15.8 0 0-2 .6-2-.4Z")}
+22.86%{d:path("M17.6 98c-.2-1.2 6.6-10 16-14.4 9.4-4.6 20.4-4.2 23.2-4s5.2.4 5.2 1.6-1.6 1.8-1.6 1.8c-13.4 5.4-27 10.6-40.8 15.4 0 0-1.8.6-2-.4Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-bow-shape-8 {
+4.29%,0%,100%{d:path("M27.8 87.2c7.2-5.2 15.2-6.6 20.8-7.4 5.6-.6 8.6-.4 8.6-.4s-4 4.4-6.2 6.2c-1.8 1.6-5.6 4.6-7.4 5.2-1.2.6-8.8 2.4-12.2 3s-13.8 2.8-13.8 2.8 2-3.4 10.2-9.4Z")}
+15.71%{d:path("M29.8 89.2c7.4-5 15.4-6.2 21.2-6.8 5.8-.6 8.6-.2 8.6-.2s-4 4.2-6.2 5.8c-2 1.6-5.8 4.4-7.8 5.2-1.2.4-9 2-12.4 2.6s-14.2 2.2-14.2 2.2 2-3.2 10.8-8.8Z")}
+22.86%{d:path("M30.4 89.8c7.6-4.8 15.6-6 21.2-6.6 6-.6 8.8-.2 8.8-.2s-4 4.2-6.2 5.8c-2 1.6-6 4.4-7.8 5-1.2.6-9.2 2-12.6 2.6s-14.4 2.2-14.4 2.2 2.2-3.4 11-8.8Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-whole-fade {
+0%,100%{opacity:1}
+22.86%{opacity:0}
+}
+@keyframes baguette-bread-crack-shape {
+22.86%,0%,100%{d:path("M54.6 53.6c1.4 2.6 2.8 4.8 4.2 6.4 2.4 1.8 4 2.8 5.8 4.6 1.4 3.2 1.6 5.4 3.8 8.2 2.6 2 4 3.2 5.8 5.4 1.6 2.4 3.6 4.6 6.2 6.8.4-1.2-.2-3.8.6-4.4 1-.6 3 .4 4-.2-2-2.6-4.2-4.4-6.4-6.2-1.8-2.2-2.8-4-5-6.2-2.4-1.8-4.6-2.4-7-4.4-1.6-2-2.8-3.8-5.2-5.4-2.2-1.8-4.2-3.2-6.4-5Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25%{d:path("M59 58.2c1.4 2.6 2.6 5 4 6.8 2.4 1.6 4 2.6 5.8 4.6.8 3.4.4 6.6 2.2 9.6 2.4 2.2 3.8 3.4 5.2 6 1 3 2.4 5.6 5 8 1.6-2.4 2.6-6.4 4.6-8 2-1.8 5.2-1.8 7-3.4-2-2.6-4.8-3.8-7.4-5.2-2-2-2.8-4-5.4-5.6-3-1.4-5.8-1.4-8.4-3.2-1.8-2-3-3.6-5.6-5.2-2.2-1.6-4.2-3-6.6-4.8Z")}
+28.57%{d:path("M57.4 56.4c1.4 2.8 2.6 5 4 6.8 2.4 1.6 4.2 2.6 5.8 4.6 1.2 3.4 1 6 2.8 9 2.6 2 4 3.4 5.6 5.8 1.2 2.8 2.8 5.2 5.4 7.4 1.2-1.8 1.6-5.4 3-6.4 1.6-1.4 4.4-1 5.8-2.2-2-2.6-4.6-4-7-5.6-2-2.2-2.8-4-5.2-5.8-2.8-1.6-5.4-1.8-7.8-3.6-1.8-2-3-3.8-5.4-5.4-2.2-1.6-4.2-3.2-6.6-4.8Z")}
+37.14%{d:path("M59.4 58.6c1.4 2.8 2.6 5 4 6.8 2.4 1.6 4 2.6 5.6 4.6 1 3.6.6 6.6 2.2 9.8 2.6 2 3.8 3.4 5.4 6 .8 3 2.2 5.6 4.8 8 1.6-2.4 2.8-6.6 4.8-8.2 2-1.8 5.2-2 7.4-3.6-2.2-2.6-5-3.8-7.8-5.2-1.8-2-2.6-3.8-5.2-5.6-3.2-1.4-6-1.2-8.6-3-1.8-2-3-3.6-5.6-5.2-2.2-1.6-4.2-3-6.6-4.8Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+40%{d:path("M62.8 62c1.2 2.8 2.4 5.2 3.6 7 2.4 1.8 4.2 2.6 5.8 4.6.4 4-.6 7.6.8 11 2.4 2.2 3.8 3.6 4.8 6.4.4 3.6 1.4 6.6 3.8 9 2.8-3.4 5.2-8.8 8-11.2 3-2.6 7-3.6 10-6-2.2-2.4-5.6-3.2-8.6-4.2-2-2-2.8-4-5.6-5.4-3.6-1-6.8-.4-9.6-2-1.8-1.8-3.2-3.6-5.8-5-2.4-1.4-4.6-2.8-6.8-4.6Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-crack-shape-2 {
+22.86%,0%,100%{d:path("M58.2 56.8c.4 1.4 1 2.4 1.6 3 2 1.4 3.6 2.6 5.6 4.4 1.8 3.2 2.4 5.4 4.4 7.6 2.2 2 3.6 3.2 5.6 5.4 1.4 2 2.6 3.4 4 4.8.6-.6-1-2.6-.2-3s2.8.4 3.6 0c-1.2-1.8-2.8-3-4.6-4.6-1.8-2.2-2.8-3.8-4.8-5.6-2.6-1.8-4.6-2.6-7-4.6-1.8-2-3-3.6-5.2-5.2-1.2-1-2.2-1.6-3-2.2Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25%{d:path("M62.6 61.4c.4 1.4 1 2.6 1.6 3.2 2 1.4 3.6 2.4 5.6 4.4 1.4 3.4 1.6 6.2 3.4 8.6 2.2 1.8 3.6 3 5.4 5.4 1.2 2.4 2 4.2 3.4 5.4 1.2-1.2.2-3.6 1.8-4.8s4.4-1 6.2-2.4c-1.2-1.8-3.2-2.6-5.4-3.8-2-2.2-3-3.8-5.2-5.4-3-1.4-5.4-1.6-8.2-3.6-1.8-1.8-3-3.2-5.4-4.8-1.2-1-2.2-1.6-3.2-2.2Z")}
+28.57%{d:path("M61 59.8c.4 1.4 1 2.4 1.6 3 2 1.4 3.6 2.4 5.6 4.4 1.6 3.4 2 5.8 3.8 8.2 2.2 2 3.6 3.2 5.4 5.4 1.4 2.2 2.4 3.8 3.8 5.2 1-1-.4-3.2 1-4.2s3.8-.4 5-1.4c-1.2-1.6-3-2.6-5-4-2-2.2-3-3.8-5-5.6-2.8-1.4-5.2-2-7.8-4-1.8-1.8-3-3.4-5.2-5-1.2-.8-2.2-1.4-3.2-2Z")}
+37.14%{d:path("M63 61.8c.4 1.4 1 2.6 1.6 3.2 2 1.4 3.6 2.4 5.6 4.4 1.4 3.4 1.6 6.2 3.4 8.6 2.2 2 3.6 3.2 5.4 5.4 1 2.4 2 4.2 3.4 5.6 1.2-1.2.2-3.6 1.8-5s4.6-1.2 6.4-2.6c-1.2-1.8-3.2-2.6-5.6-3.8-1.8-2-2.8-3.8-5.2-5.2-3-1.4-5.4-1.6-8.2-3.6-1.8-1.8-3-3.2-5.4-4.8-1.2-.8-2.2-1.4-3.2-2.2Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+40%{d:path("M66.2 65.4c.4 1.4 1 2.4 1.6 3.2 1.8 1.2 3.6 2.2 5.8 4.2 1 3.6.8 6.8 2.4 9.4 2.2 2 3.6 3.2 5.2 5.6.8 2.6 1.4 4.6 3 6 1.8-1.8 1-4.4 3.4-6.4s5.8-2.4 8.4-4.6c-1.2-1.8-3.6-2.2-6.2-3.2-2-2-2.8-3.8-5.4-5-3.4-1-6.4-.8-9.2-2.6-2-1.8-3.2-3.2-5.6-4.8-1.2-.8-2.4-1.2-3.4-1.8Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-crack-fade {
+0%,40%,100%{opacity:0}
+22.86%{opacity:1}
+}
+@keyframes baguette-bread-face-shape {
+40%,0%,100%{d:path("M52.2 48.4c1.8-.2 3.2 1.2 3.4 3.2 2.2 3.6 3.8 6 7 8.6 3 2.6 5.6 4.4 8.4 7.2 2 2.2 2.8 4.2 4.4 5.6 3.2 1 3.8 5.4 3 6.4-1.2.8-6.6-3.2-13-9.6-7-7-13.4-15.4-14.6-18.8-.4-1.2-.2-1.8 1.4-2.6Z")}
+44.29%{d:path("M52.2 48.4c1.8-.2 3.2 1.2 3.4 3.2 2.2 3.6 3.8 6 7 8.6 3.2 2.6 5.6 4.4 8.4 7.2 2 2.2 2.8 4.2 4.4 5.6 3.2 1 3.8 5.4 1.2 8.2-4.4 3.6-12 2-19-3.8-7.6-6.6-12-17-9.8-23.6 1-2.6 2.6-4.4 4.4-5.4Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-2 {
+40%,0%,100%{d:path("M53.6 51.4c2.6-1 5 .2 6.6 3.6 1.8 2.4 4.6.4 7.8 3 3.2 2.8 2.4 5.8 5.2 8 2.8 2.2 3.8 4 2 6.4 1.6 2.4 1.6 4.4 1.2 5-1.2.2-6-3.8-11-8.8-6.4-6.4-11.6-13-12.6-15.8-.4-.8-.2-1.4.8-1.4Z")}
+44.29%{d:path("M53.6 51.4c2.6-1 5 .2 6.6 3.6 1.8 2.4 4.6.4 7.8 3 3.2 2.8 2.4 5.8 5.2 8 2.8 2.2 3.8 4 2 6.4 1.6 2.4 1 5-1 7-3 2-9.6-.4-15-5-6.8-5.8-10.2-14.2-8.8-19.6.4-1.4 1.8-2.8 3.2-3.4Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-3 {
+40%,0%,100%{d:path("M65.4 68.6c5 5 9.8 9 11 8.8.4-.6.4-2.6-1.2-5 1.8-2.4.8-4.2-2-6.4.2 2.6-1.6 3-1.8 5 1.6 2.2 1.6 2.8.2 2.2-1.6-.8-3.6-2.2-6.2-4.6Z")}
+44.29%{d:path("M59.2 74.4c5.4 4.6 12 7 15 5 2-2 2.6-4.6 1-7 1.8-2.4.8-4.2-2-6.4.2 2.6-1.6 3-2 5.2.8 3-.4 4.8-2.8 5-3 .6-6 .2-9.2-1.8Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-4 {
+40%,0%,100%{d:path("M55.4 55c.2-.4 1.2.6 2.6 2.2s2.2 3 2 3.2-1.2-.6-2.6-2.2-2.2-3-2-3.2Z")}
+44.29%{d:path("M54 56.4c.8-1 2.2-.4 3.2 1.4s1.2 4 .4 5-2.2.2-3.2-1.6-1.2-4-.4-4.8Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-5 {
+40%,0%,100%{d:path("M62.8 64.4c.2 0 1.2.6 2.2 1.6s1.8 1.8 1.6 2-1.2-.6-2.2-1.6-1.8-1.8-1.6-2Z")}
+44.29%{d:path("M58.8 68.2c.8-.6 2.2-.4 3.4.6s1.6 1.8 1 2.4-2.2.4-3.4-.4-1.6-2-1-2.6Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-6 {
+40%,0%,100%{d:path("M64.6 60.4c.6-.6 1.4-.4 2 .8s.4 2.4 0 3-1.4.2-2-.8c-.6-1-.6-2.4 0-3Z")}
+44.29%{d:path("M64.6 60.4c.6-.6 1.4-.4 2 .8s.6 2.4 0 3-1.4.4-2-.6c-.6-1.2-.6-2.6 0-3.2Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-torn-fade {
+0%,100%{opacity:0}
+40%{opacity:1}
+}
+@keyframes baguette-bread-half-a-turn {
+0%,100%{rotate:0deg;animation-timing-function:steps(1, end)}
+22.86%{rotate:4deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+25%{rotate:9.5deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+28.57%{rotate:7.5deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+37.14%{rotate:10deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+40%{rotate:14deg}
+42.86%{rotate:29.5deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45%{rotate:31deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+50%{rotate:24deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+55%{rotate:28deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+60%{rotate:26.2deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+70%{rotate:26.5deg}
+71.43%{rotate:19.5deg}
+72.86%{rotate:12.5deg}
+74.29%{rotate:5.5deg}
+75.71%{rotate:-1.5deg}
+77.14%{rotate:-8.5deg}
+}
+@keyframes baguette-bread-off-a-move {
+22.86%,0%,78.57%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+25%{translate:-1.1px -1.16px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+28.57%{translate:-0.7px -0.74px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+37.14%{translate:-1.2px -1.26px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+40%{translate:-2px -2.1px}
+42.86%{translate:-5.09px -5.36px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45%{translate:-5.39px -5.68px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+50%{translate:-3.99px -4.21px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+55%{translate:-4.79px -5.05px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+60%{translate:-4.43px -4.67px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+70%{translate:-4.49px -4.73px}
+71.43%{translate:6.3px 15.35px}
+72.86%{translate:19.85px 38.34px}
+74.29%{translate:36.15px 64.23px}
+75.71%{translate:55.2px 93.02px}
+77.14%{translate:77.01px 124.71px}
+}
+@keyframes baguette-bread-face-shape-7 {
+40%,0%,100%{d:path("M50.2 50.6c-.8 2.2.6 3.4 2.4 4 3.6 2.2 6.6 4.8 9.6 7.4 3.4 3.6 6.6 7.4 8.8 10.8.8 4.2 4.8 7.4 8.2 5.8.8-1-2-6.2-8.4-13.6-7.6-8.2-15.4-15.2-18.4-16.2-1.2-.4-1.6 0-2.2 1.8Z")}
+44.29%{d:path("M50.2 50.6c-.8 2.2.6 3.4 2.4 4 3.6 2.2 6.6 4.8 9.6 7.4 3.4 3.6 6.6 7.4 9 10.8.6 4.2 4.6 7.4 8.6 5.4 3.8-4 4.2-12.2-1.4-20.6-7-8.6-17-13.4-23-11.6-2.6 1-4.4 2.6-5.2 4.6Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-8 {
+40%,0%,100%{d:path("M53.2 51.6c-2 2.4-1.4 5.8 1.2 7.6 2.8 2 4.8.2 7 3 2 2.8.4 6.6 3.4 9.8 2.8 2.8 4.6 1 6.6 2.6 2.2 2.2 4.6 2.4 5.8 1.8.6-.8-2.4-5.6-7.4-11.4-6.4-7-12.8-12.6-15.6-14-.8-.2-1.2-.2-1 .6Z")}
+44.29%{d:path("M53.2 51.6c-2 2.4-1.4 5.8 1.2 7.6 2.8 2 4.8.2 7 3 2 2.8.4 6.6 3.4 9.8 2.8 2.8 4.6 1 6.6 2.6 2.2 2.2 4.6 2.4 6.6 1 2.8-2.8 2-10-2.2-16.2-5.8-7.6-14-11.8-19.2-10.6-1.6.4-2.8 1.4-3.4 2.8Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-9 {
+40%,0%,100%{d:path("M69.8 65c5 5.8 8 10.6 7.4 11.4-1.2.6-3.4.2-5.8-1.8-2-1.6-3.8.2-6.6-2.6 2.6.8 2.4-1.8 5.4-2.6 2.4 2 3.8 2.6 3 .6-.8-1.4-2-3.2-3.4-5Z")}
+44.29%{d:path("M75.8 59.4c4.2 6.2 5 13.4 2.2 16.2-2 1.4-4.2 1-6.6-1-2-1.6-3.8.2-6.6-2.6 2.6.8 2.4-1.8 5.6-2.8 3.2 1.2 6 .4 6.6-2.8.2-2.4-.2-4.8-1.2-7Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-10 {
+40%,0%,100%{d:path("M56.6 54c.4-.2 1.6.8 2.8 1.8s2 2.2 1.8 2.2-1.6-.8-2.8-1.8-2-2.2-1.8-2.2Z")}
+44.29%{d:path("M58.6 52.2c.8-.6 2.6-.4 4.2.4s2 2.2 1.2 2.6-2.6.4-4.2-.4-2-2-1.2-2.6Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-11 {
+40%,0%,100%{d:path("M64.2 60.8c.2-.2 1.2.8 2.6 2.2s2 2.8 1.8 3-1.2-.6-2.4-2.2-2-2.8-2-3Z")}
+44.29%{d:path("M67.8 57.4c.8-.8 2.2-.2 3.2 1.4s1.4 3.6.6 4.4-2.2.2-3.2-1.4-1.2-3.6-.6-4.4Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-face-shape-12 {
+40%,0%,100%{d:path("M54.8 55c.6-.4 1.6-.2 2.2.4s1.2 1.4 1 1.4c-.6.4-1.8.4-2.6-.2s-1.2-1.2-.6-1.6Z")}
+44.29%{d:path("M54.8 55c.6-.4 1.8-.4 2.6 0s1.2 1.4.6 1.8c-.6.4-1.8.4-2.6-.2s-1.2-1.2-.6-1.6Z");animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-half-b-turn {
+0%,100%{rotate:0deg;animation-timing-function:steps(1, end)}
+22.86%{rotate:-4deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+25%{rotate:-9.5deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+28.57%{rotate:-7.5deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+37.14%{rotate:-10deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+40%{rotate:-14deg}
+42.86%{rotate:-29.5deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45%{rotate:-31deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+50%{rotate:-24deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+55%{rotate:-28deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+60%{rotate:-26.2deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+70%{rotate:-26.5deg}
+71.43%{rotate:-19.5deg}
+72.86%{rotate:-12.5deg}
+74.29%{rotate:-5.5deg}
+75.71%{rotate:1.5deg}
+77.14%{rotate:8.5deg}
+}
+@keyframes baguette-bread-off-b-move {
+22.86%,0%,78.57%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+25%{translate:-1.1px -1.16px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+28.57%{translate:-0.7px -0.74px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+37.14%{translate:-1.2px -1.26px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+40%{translate:-2px -2.1px}
+42.86%{translate:-5.09px -5.36px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45%{translate:-5.39px -5.68px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+50%{translate:-3.99px -4.21px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+55%{translate:-4.79px -5.05px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+60%{translate:-4.43px -4.67px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+70%{translate:-4.49px -4.73px}
+71.43%{translate:15px 7.09px}
+72.86%{translate:37.25px 21.82px}
+74.29%{translate:62.26px 39.45px}
+75.71%{translate:90.02px 59.98px}
+77.14%{translate:120.53px 83.41px}
+}
+@keyframes baguette-bread-halves-fade {
+0%,77.14%,100%{opacity:0}
+22.86%{opacity:1}
+}
+@keyframes baguette-bread-rattle-turn {
+0%,88.57%,100%{rotate:0deg;animation-timing-function:steps(1, end)}
+65.71%{rotate:-5deg;animation-timing-function:linear}
+70%{rotate:-3deg;animation-timing-function:linear}
+74.29%{rotate:3.4deg}
+79.29%{rotate:-2.2deg}
+84.29%{rotate:1.1deg}
+}
+@keyframes baguette-bread-drop-move {
+0%,85.71%,100%{translate:0px 0px;animation-timing-function:steps(1, end)}
+65.71%{translate:-81.23px -85.59px}
+67.14%{translate:-61.96px -65.28px}
+68.57%{translate:-41.99px -44.24px}
+70%{translate:-21.34px -22.48px}
+71.43%{translate:-9.64px -10.15px}
+72.86%{translate:-2.07px -2.18px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+75.71%{translate:3.1px 3.26px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+80.71%{translate:-1.51px -1.6px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+}
+@keyframes baguette-bread-new-fade {
+0%,100%{opacity:0}
+65.71%{opacity:1}
+}
+@keyframes baguette-bread-flake-turn-turn {
+23.57%,0%,37.43%,100%{rotate:0deg}
+36.43%{rotate:200deg;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-flake-fly-move {
+23.57%,0%,37.43%,100%{translate:0px 0px}
+25.79%{translate:0px -2px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+36.43%{translate:0px 44px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-flake-side-move {
+23.57%,0%,37.43%,100%{translate:0px 0px}
+36.43%{translate:9px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-falls-fade {
+0%,36.43%,100%{opacity:0}
+23.57%{opacity:1}
+}
+@keyframes baguette-bread-flake-turn-turn-2 {
+41.43%,0%,53.86%,100%{rotate:0deg}
+52.86%{rotate:-200deg;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-flake-fly-move-2 {
+41.43%,0%,53.86%,100%{translate:0px 0px}
+43.43%{translate:0px -1.5px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+52.86%{translate:0px 32px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-flake-side-move-2 {
+41.43%,0%,53.86%,100%{translate:0px 0px}
+52.86%{translate:13px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-falls-fade-2 {
+0%,52.86%,100%{opacity:0}
+41.43%{opacity:1}
+}
+@keyframes baguette-bread-lump-turn-turn {
+51.43%,0%,66.71%,100%{rotate:0deg}
+65.71%{rotate:130deg;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-lump-fly-move {
+51.43%,0%,66.71%,100%{translate:0px 0px}
+52.4%{translate:0px -0.3px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+65.71%{translate:0px 56px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-lump-side-move {
+51.43%,0%,66.71%,100%{translate:0px 0px}
+65.71%{translate:-4px 0px;animation-timing-function:steps(1, end)}
+}
+@keyframes baguette-bread-falls-fade-3 {
+0%,65.71%,100%{opacity:0}
+51.43%{opacity:1}
+}
+</style>
+<defs><radialGradient id="baguette-bread-light-1" cx="47.5177" cy="49.9236" r="43.7662" gradientTransform="matrix(0.7047 0.7095 -1.77 1.7578 102.4013 -71.5502)" gradientUnits="userSpaceOnUse"><stop offset="0.445" class="baguette-bread-shade"/><stop offset="0.539" class="baguette-bread-shade-2"/><stop offset="0.671" class="baguette-bread-shade-3"/><stop offset="0.79" class="baguette-bread-shade-4"/></radialGradient><radialGradient id="baguette-bread-light-2" cx="99.251" cy="16.8628" r="9.9187" gradientTransform="matrix(0.8 -0.6 0.3781 0.5041 13.4748 67.913)" gradientUnits="userSpaceOnUse"><stop offset="0.029" class="baguette-bread-shade-5"/><stop offset="1" class="baguette-bread-shade-6"/></radialGradient><radialGradient id="baguette-bread-light-3" cx="76.352" cy="40.2412" r="13.4157" gradientTransform="matrix(0.9934 -0.5282 0.4699 0.6456 -18.3399 54.592)" gradientUnits="userSpaceOnUse"><stop offset="0.097" class="baguette-bread-shade-7"/><stop offset="0.37" class="baguette-bread-shade-8"/><stop offset="0.716" class="baguette-bread-shade-9"/><stop offset="0.843" class="baguette-bread-shade-10"/><stop offset="0.974" class="baguette-bread-shade-11"/></radialGradient><radialGradient id="baguette-bread-light-4" cx="47.5577" cy="72.7716" r="13.1" gradientTransform="matrix(0.7602 -0.7098 0.6856 0.612 -37.3292 62.3407)" gradientUnits="userSpaceOnUse"><stop offset="0.188" class="baguette-bread-shade-5"/><stop offset="0.977" class="baguette-bread-shade-6"/></radialGradient><radialGradient id="baguette-bread-light-5" cx="24.1599" cy="100.1094" r="16.826" gradientTransform="matrix(0.7432 -0.6769 0.383 0.4125 -31.9877 75.1732)" gradientUnits="userSpaceOnUse"><stop offset="0" class="baguette-bread-shade-7"/><stop offset="1" class="baguette-bread-shade-11"/></radialGradient><mask id="baguette-bread-half-a-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="baguette-bread-shape" d="M41.32 37.66l10.74 11.32 6.52 5.4 9.62 10.14 4.78 6.5 4.04 8.6 8.94 9.42-71.08 67.46-46.82-49.32Z"/></mask><mask id="baguette-bread-half-b-window" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1152" height="1152" style="mask-type: alpha"><path class="baguette-bread-shape" d="M39.86 39.04l10.76 11.3 5.06 6.78 9.62 10.16 6.24 5.12 8.38 4.44 8.94 9.44 71.08-67.46-46.82-49.32Z"/></mask></defs>
+<g class="baguette-bread-whole"><path class="baguette-bread-bow" d="M98.4 39.8c-18.6 20.2-37 40.6-55.6 60.8-12.8 4.8-25.6 9.8-38.4 14.8 0 0-1.4 3.2 1.6 6 2.6 2.2 6.2 1 7.8.4s4.4.2 7.4.4c2.4 0 7.8-1 11.2-2.6s10-5.4 21.6-16.2c11.8-11 26.2-25.2 31.6-31.2 10.6-11.8 12.2-14.2 21.4-26.8 7.2-9.8 11.4-18.2 13.4-22.4s4.6-9.8 4-13-3.4-3.8-3.4-3.8c-7.6 11.2-15.2 22.4-22.6 33.6Z"/><path class="baguette-bread-bow-2" d="M83.4 18.4c-7.6 5.6-19.4 17.2-33.2 32-17 18.2-34.4 39.4-38 45.6-5.2 9.4-4 11.4-5.4 14.2s-4 5.2-2.2 8.6c1.6 2.6 5.6 1.4 7.8.4 1.8-.6 4.6-.2 8.2 0 6 .4 13.4-2.4 22-9.4 8.6-6.8 31-29.4 46.6-46.4 15.4-16.8 29.6-41.8 32.2-47.2s3-6.2 3-7-1.6-5.4-12-4c-10.2 1.4-21.4 7.8-29 13.2Z"/><g class="baguette-bread-shine"><path class="baguette-bread-part-3" d="M102.2 8.52c-2.82.26-8.96 4.2-10.4 5.76-4.58 5-1.4 10.04 2.5 10.16 7.38.24 13.32-4.6 14.6-9.14 1.6-5.72-2.68-7.14-6.7-6.78Z"/></g><g class="baguette-bread-shine-2"><path class="baguette-bread-part-4" d="M75.16 28.12c-3.34 1.22-9.06 6.9-10.74 8.5-4 3.84-6.82 15.42 5.78 16.1 10.3.56 22.76-9.42 20.68-18.88-1.48-6.76-8.7-8.28-15.72-5.72Z"/></g><g class="baguette-bread-shine-3"><path class="baguette-bread-part-5" d="M49.76 60.68c-4.82.44-8.86 1.46-13.24 8.08-5.8 8.74.16 17 8.22 17.38 7.66.34 15.52-4.16 17.5-11.86 2.2-8.6-5.24-14.26-12.48-13.6Z"/></g><g class="baguette-bread-shine-4"><path class="baguette-bread-part-6" d="M28.04 86.6c-6.54 1.62-12.18 5.8-15.9 11.84-5.48 8.92-3.94 14.56.96 16.34s19.66-5.34 25.1-15.02c6.44-11.48-2.02-15.18-10.16-13.16Z"/></g><path class="baguette-bread-bow-3" d="M66 38c-.6-1.2 2.4-4.2 6.4-7.6s11.6-8.4 18.6-10.2c7.6-1.6 17.2-1.8 17.4 0 .2 1.4-7 5.8-7 5.8-10 3.8-20 7.6-30 11.6 0 0-5 1.4-5.4.4Z"/><path class="baguette-bread-bow-4" d="M86.2 27c-11.2 4.8-17.2 11.2-17.2 11.2s10 0 23.6-5.2c7.4-2.8 14.6-11.2 14.6-11.2s-10.2.6-21 5.2Z"/><path class="baguette-bread-bow-5" d="M44.4 66.8c0 0-4.6 2.4-5.6 2s0-2.2 1.2-4.2c1-1.6 6.6-8.4 13-12.2 6.6-4.2 13.2-5.6 19.8-6 5.8-.6 12.8 0 11.6 1.6-1.6 1.8-3.2 3.6-3.2 3.6-12.2 5-24.6 10.2-36.8 15.2Z"/><path class="baguette-bread-bow-6" d="M58.4 54.6c9.2-3.8 12.8-4 17-4.8s7.8-.4 7.8-.4-2.2 2.6-4.8 5.2-6 5-7.6 5.6-11 3-17.2 4.6c-5.4 1.2-12.8 3.6-12.8 3.6s8-10 17.6-13.8Z"/><path class="baguette-bread-bow-7" d="M15.8 96.2c-.2-1.2 6-10.6 15.2-15.6 9-4.8 19.8-4.6 22.4-4.4s5.4.2 5.2 1.4-1.4 2-1.4 2c-13.2 5.6-26.2 11.2-39.4 17 0 0-1.8.6-2-.4Z"/><path class="baguette-bread-bow-8" d="M27.8 87.2c7.2-5.2 15.2-6.6 20.8-7.4 5.6-.6 8.6-.4 8.6-.4s-4 4.4-6.2 6.2c-1.8 1.6-5.6 4.6-7.4 5.2-1.2.6-8.8 2.4-12.2 3s-13.8 2.8-13.8 2.8 2-3.4 10.2-9.4Z"/></g><g class="baguette-bread-falls"><g class="baguette-bread-flake-side"><g class="baguette-bread-flake-fly"><g class="baguette-bread-flake-turn"><g transform="translate(22 28) rotate(0) scale(1)"><g><path class="baguette-bread-part-7" d="M59 62.4c2-2.8 7-3.4 10.4-.8 1 1.4.2 3.4-1.4 4-1.4 2-3.6.8-5 1.8-2 .6-4.8-2.6-4-5Z"/><path class="baguette-bread-part-8" d="M59.2 64.2c2.2 1.2 6.4.4 10.2-1.6.4 1.6-.4 2.6-1.4 3-1.4 2-3.6.8-5 1.8-1.6.4-3.6-1.4-3.8-3.2Z"/></g></g></g></g></g></g><g class="baguette-bread-falls-2"><g class="baguette-bread-flake-side-2"><g class="baguette-bread-flake-fly-2"><g class="baguette-bread-flake-turn-2"><g transform="translate(26.599999999999994 33.599999999999994) rotate(0) scale(1.1)"><g><path class="baguette-bread-part-7" d="M59 62.4c2-2.8 7-3.4 10.4-.8 1 1.4.2 3.4-1.4 4-1.4 2-3.6.8-5 1.8-2 .6-4.8-2.6-4-5Z"/><path class="baguette-bread-part-8" d="M59.2 64.2c2.2 1.2 6.4.4 10.2-1.6.4 1.6-.4 2.6-1.4 3-1.4 2-3.6.8-5 1.8-1.6.4-3.6-1.4-3.8-3.2Z"/></g></g></g></g></g></g><g class="baguette-bread-falls-3"><g class="baguette-bread-lump-side"><g class="baguette-bread-lump-fly"><g class="baguette-bread-lump-turn"><g transform="translate(23.400000000000006 6.400000000000006) rotate(0) scale(1.15)"><g><path class="baguette-bread-lump" d="M59.4 63.2c.2-2.6 2.8-2.4 4-3.8 2.2-.8 3.2 1.6 5 2.6 1.2 2-.2 4-1.6 5-1.4 1.6-3.2.4-5 .6-1.8-.4-3-2.4-2.4-4.4Z"/><path class="baguette-bread-lump-2" d="M59.4 63.6c2 2 6.2 1.8 9.4-.4.2 1.8-1 3-2 3.8-1.4 1.6-3.2.4-5 .6-1.8-.4-2.8-2.2-2.4-4Z"/></g></g></g></g></g></g><g class="baguette-bread-halves"><g class="baguette-bread-off-a"><g class="baguette-bread-half-a"><g mask="url(#baguette-bread-half-a-window)"><path class="baguette-bread-part-1" d="M98.3 39.82l-55.46 60.78-38.38 14.72c0 0-1.48 3.3 1.58 6 2.58 2.26 6.26 1.14 7.84.56s4.4.16 7.38.24c2.3.04 7.72-.92 11.14-2.5s10-5.34 21.7-16.24 26.04-25.1 31.56-31.26c10.54-11.72 12.1-14.12 21.34-26.72 7.22-9.86 11.4-18.16 13.32-22.36s4.66-9.76 4.1-13.06-3.42-3.86-3.42-3.86l-22.7 33.7Z"/><path class="baguette-bread-part-2" d="M83.48 18.48c-7.68 5.48-19.4 17.04-33.3 32-16.92 18.18-34.48 39.24-37.9 45.42-5.2 9.42-4.16 11.42-5.5 14.26s-3.92 5.3-2.1 8.6c1.48 2.66 5.5 1.36 7.76.52 1.78-.68 4.56-.28 8.1-.08 6.12.32 13.48-2.44 22.06-9.34s31.02-29.54 46.5-46.38 29.72-41.94 32.3-47.24 3.02-6.16 3.02-7.08-1.62-5.36-11.96-3.92-21.44 7.84-28.98 13.24Z"/><path class="baguette-bread-part-3" d="M102.2 8.52c-2.82.26-8.96 4.2-10.4 5.76-4.58 5-1.4 10.04 2.5 10.16 7.38.24 13.32-4.6 14.6-9.14 1.6-5.72-2.68-7.14-6.7-6.78Z"/><path class="baguette-bread-part-4" d="M75.16 28.12c-3.34 1.22-9.06 6.9-10.74 8.5-4 3.84-6.82 15.42 5.78 16.1 10.3.56 22.76-9.42 20.68-18.88-1.48-6.76-8.7-8.28-15.72-5.72Z"/><path class="baguette-bread-part-5" d="M49.76 60.68c-4.82.44-8.86 1.46-13.24 8.08-5.8 8.74.16 17 8.22 17.38 7.66.34 15.52-4.16 17.5-11.86 2.2-8.6-5.24-14.26-12.48-13.6Z"/><path class="baguette-bread-part-6" d="M28.04 86.6c-6.54 1.62-12.18 5.8-15.9 11.84-5.48 8.92-3.94 14.56.96 16.34s19.66-5.34 25.1-15.02c6.44-11.48-2.02-15.18-10.16-13.16Z"/><path class="baguette-bread-part-7" d="M65.96 37.98c-.6-1.22 2.48-4.16 6.36-7.52s11.76-8.56 18.66-10.16c7.6-1.78 17.24-1.96 17.42-.1.14 1.42-6.98 5.76-6.98 5.76l-30.08 11.56c0 0-4.86 1.52-5.38.46Z"/><path class="baguette-bread-part-8" d="M86.2 27c-11.16 4.86-17.28 11.1-17.28 11.1s10.04.18 23.7-5.04c7.38-2.82 14.56-11.18 14.56-11.18s-10.2.44-20.98 5.12Z"/><path class="baguette-bread-part-7" d="M44.34 66.78c0 0-4.5 2.34-5.64 1.94s0-2.18 1.3-4.2c.92-1.44 6.64-8.4 12.96-12.2 6.68-4.02 13.32-5.5 19.76-6 5.84-.46 12.98 0 11.62 1.68-1.5 1.84-3.12 3.66-3.12 3.66l-36.88 15.12Z"/><path class="baguette-bread-part-8" d="M58.46 54.54c9.06-3.74 12.64-3.96 16.84-4.68s7.9-.48 7.9-.48-2.2 2.72-4.86 5.22-6 5.06-7.62 5.54-10.88 3.14-17.18 4.6c-5.32 1.22-12.66 3.6-12.66 3.6s7.98-9.86 17.58-13.8Z"/><path class="baguette-bread-part-7" d="M15.82 96.18c-.18-1.16 6.06-10.66 15.08-15.52s19.86-4.62 22.58-4.56 5.26.36 5.08 1.56-1.44 1.86-1.44 1.86l-39.26 17.06c0 0-1.86.64-2.04-.4Z"/><path class="baguette-bread-part-8" d="M27.8 87.22c7.3-5.22 15.16-6.66 20.7-7.36 5.74-.72 8.62-.4 8.62-.4s-3.96 4.4-6.08 6.14c-1.94 1.58-5.74 4.54-7.5 5.26-1.22.5-8.8 2.26-12.1 3s-13.82 2.8-13.82 2.8 1.94-3.56 10.18-9.44Z"/></g><g class="baguette-bread-torn"><path class="baguette-bread-face" d="M52.2 48.4c1.8-.2 3.2 1.2 3.4 3.2 2.2 3.6 3.8 6 7 8.6 3.2 2.6 5.6 4.4 8.4 7.2 2 2.2 2.8 4.2 4.4 5.6 3.2 1 3.8 5.4 1.2 8.2-4.4 3.6-12 2-19-3.8-7.6-6.6-12-17-9.8-23.6 1-2.6 2.6-4.4 4.4-5.4Z"/><path class="baguette-bread-face-2" d="M53.6 51.4c2.6-1 5 .2 6.6 3.6 1.8 2.4 4.6.4 7.8 3 3.2 2.8 2.4 5.8 5.2 8 2.8 2.2 3.8 4 2 6.4 1.6 2.4 1 5-1 7-3 2-9.6-.4-15-5-6.8-5.8-10.2-14.2-8.8-19.6.4-1.4 1.8-2.8 3.2-3.4Z"/><path class="baguette-bread-face-3" d="M59.2 74.4c5.4 4.6 12 7 15 5 2-2 2.6-4.6 1-7 1.8-2.4.8-4.2-2-6.4.2 2.6-1.6 3-2 5.2.8 3-.4 4.8-2.8 5-3 .6-6 .2-9.2-1.8Z"/><path class="baguette-bread-face-4" d="M54 56.4c.8-1 2.2-.4 3.2 1.4s1.2 4 .4 5-2.2.2-3.2-1.6-1.2-4-.4-4.8Z"/><path class="baguette-bread-face-5" d="M58.8 68.2c.8-.6 2.2-.4 3.4.6s1.6 1.8 1 2.4-2.2.4-3.4-.4-1.6-2-1-2.6Z"/><path class="baguette-bread-face-6" d="M64.6 60.4c.6-.6 1.4-.4 2 .8s.6 2.4 0 3-1.4.4-2-.6c-.6-1.2-.6-2.6 0-3.2Z"/></g></g></g><g class="baguette-bread-off-b"><g class="baguette-bread-half-b"><g mask="url(#baguette-bread-half-b-window)"><path class="baguette-bread-part-1" d="M98.3 39.82l-55.46 60.78-38.38 14.72c0 0-1.48 3.3 1.58 6 2.58 2.26 6.26 1.14 7.84.56s4.4.16 7.38.24c2.3.04 7.72-.92 11.14-2.5s10-5.34 21.7-16.24 26.04-25.1 31.56-31.26c10.54-11.72 12.1-14.12 21.34-26.72 7.22-9.86 11.4-18.16 13.32-22.36s4.66-9.76 4.1-13.06-3.42-3.86-3.42-3.86l-22.7 33.7Z"/><path class="baguette-bread-part-2" d="M83.48 18.48c-7.68 5.48-19.4 17.04-33.3 32-16.92 18.18-34.48 39.24-37.9 45.42-5.2 9.42-4.16 11.42-5.5 14.26s-3.92 5.3-2.1 8.6c1.48 2.66 5.5 1.36 7.76.52 1.78-.68 4.56-.28 8.1-.08 6.12.32 13.48-2.44 22.06-9.34s31.02-29.54 46.5-46.38 29.72-41.94 32.3-47.24 3.02-6.16 3.02-7.08-1.62-5.36-11.96-3.92-21.44 7.84-28.98 13.24Z"/><path class="baguette-bread-part-3" d="M102.2 8.52c-2.82.26-8.96 4.2-10.4 5.76-4.58 5-1.4 10.04 2.5 10.16 7.38.24 13.32-4.6 14.6-9.14 1.6-5.72-2.68-7.14-6.7-6.78Z"/><path class="baguette-bread-part-4" d="M75.16 28.12c-3.34 1.22-9.06 6.9-10.74 8.5-4 3.84-6.82 15.42 5.78 16.1 10.3.56 22.76-9.42 20.68-18.88-1.48-6.76-8.7-8.28-15.72-5.72Z"/><path class="baguette-bread-part-5" d="M49.76 60.68c-4.82.44-8.86 1.46-13.24 8.08-5.8 8.74.16 17 8.22 17.38 7.66.34 15.52-4.16 17.5-11.86 2.2-8.6-5.24-14.26-12.48-13.6Z"/><path class="baguette-bread-part-6" d="M28.04 86.6c-6.54 1.62-12.18 5.8-15.9 11.84-5.48 8.92-3.94 14.56.96 16.34s19.66-5.34 25.1-15.02c6.44-11.48-2.02-15.18-10.16-13.16Z"/><path class="baguette-bread-part-7" d="M65.96 37.98c-.6-1.22 2.48-4.16 6.36-7.52s11.76-8.56 18.66-10.16c7.6-1.78 17.24-1.96 17.42-.1.14 1.42-6.98 5.76-6.98 5.76l-30.08 11.56c0 0-4.86 1.52-5.38.46Z"/><path class="baguette-bread-part-8" d="M86.2 27c-11.16 4.86-17.28 11.1-17.28 11.1s10.04.18 23.7-5.04c7.38-2.82 14.56-11.18 14.56-11.18s-10.2.44-20.98 5.12Z"/><path class="baguette-bread-part-7" d="M44.34 66.78c0 0-4.5 2.34-5.64 1.94s0-2.18 1.3-4.2c.92-1.44 6.64-8.4 12.96-12.2 6.68-4.02 13.32-5.5 19.76-6 5.84-.46 12.98 0 11.62 1.68-1.5 1.84-3.12 3.66-3.12 3.66l-36.88 15.12Z"/><path class="baguette-bread-part-8" d="M58.46 54.54c9.06-3.74 12.64-3.96 16.84-4.68s7.9-.48 7.9-.48-2.2 2.72-4.86 5.22-6 5.06-7.62 5.54-10.88 3.14-17.18 4.6c-5.32 1.22-12.66 3.6-12.66 3.6s7.98-9.86 17.58-13.8Z"/><path class="baguette-bread-part-7" d="M15.82 96.18c-.18-1.16 6.06-10.66 15.08-15.52s19.86-4.62 22.58-4.56 5.26.36 5.08 1.56-1.44 1.86-1.44 1.86l-39.26 17.06c0 0-1.86.64-2.04-.4Z"/><path class="baguette-bread-part-8" d="M27.8 87.22c7.3-5.22 15.16-6.66 20.7-7.36 5.74-.72 8.62-.4 8.62-.4s-3.96 4.4-6.08 6.14c-1.94 1.58-5.74 4.54-7.5 5.26-1.22.5-8.8 2.26-12.1 3s-13.82 2.8-13.82 2.8 1.94-3.56 10.18-9.44Z"/></g><g class="baguette-bread-torn"><path class="baguette-bread-face-7" d="M50.2 50.6c-.8 2.2.6 3.4 2.4 4 3.6 2.2 6.6 4.8 9.6 7.4 3.4 3.6 6.6 7.4 9 10.8.6 4.2 4.6 7.4 8.6 5.4 3.8-4 4.2-12.2-1.4-20.6-7-8.6-17-13.4-23-11.6-2.6 1-4.4 2.6-5.2 4.6Z"/><path class="baguette-bread-face-8" d="M53.2 51.6c-2 2.4-1.4 5.8 1.2 7.6 2.8 2 4.8.2 7 3 2 2.8.4 6.6 3.4 9.8 2.8 2.8 4.6 1 6.6 2.6 2.2 2.2 4.6 2.4 6.6 1 2.8-2.8 2-10-2.2-16.2-5.8-7.6-14-11.8-19.2-10.6-1.6.4-2.8 1.4-3.4 2.8Z"/><path class="baguette-bread-face-9" d="M75.8 59.4c4.2 6.2 5 13.4 2.2 16.2-2 1.4-4.2 1-6.6-1-2-1.6-3.8.2-6.6-2.6 2.6.8 2.4-1.8 5.6-2.8 3.2 1.2 6 .4 6.6-2.8.2-2.4-.2-4.8-1.2-7Z"/><path class="baguette-bread-face-10" d="M58.6 52.2c.8-.6 2.6-.4 4.2.4s2 2.2 1.2 2.6-2.6.4-4.2-.4-2-2-1.2-2.6Z"/><path class="baguette-bread-face-11" d="M67.8 57.4c.8-.8 2.2-.2 3.2 1.4s1.4 3.6.6 4.4-2.2.2-3.2-1.4-1.2-3.6-.6-4.4Z"/><path class="baguette-bread-face-12" d="M54.8 55c.6-.4 1.8-.4 2.6 0s1.2 1.4.6 1.8c-.6.4-1.8.4-2.6-.2s-1.2-1.2-.6-1.6Z"/></g></g></g></g><g class="baguette-bread-crack-3"><path class="baguette-bread-crack" d="M56.2 55.4c1.2 3 2.4 5.4 3.8 7.2 2.6 1.6 4.6 2.6 6.4 4.6 1 3.6.6 6.8 2.6 9.8 2.8 2 4.4 3.4 6 5.8 1.4 2.8 3.2 5.4 6 7.6 1.2-1.8 1.6-5.6 3.2-6.8 1.6-1.4 4.4-1 6-2.2-2-2.8-4.6-4.4-7.2-6.2-1.8-2.2-2.6-4.2-5.2-6.4-2.8-1.6-5.6-1.6-8.4-3.6-1.8-2-3-4-5.6-5.6-2.4-1.6-4.6-3-7-4.8Z"/><path class="baguette-bread-crack-2" d="M59.8 58.6c.4 1.6 1 2.8 1.6 3.4 2.2 1.4 4 2.4 6.2 4.4 1.4 3.6 1.6 6.4 3.8 9 2.2 1.8 3.8 3.2 5.8 5.4 1.2 2.4 2.4 4.2 3.8 5.4 1-1-.2-3.2 1.2-4.4s4-.4 5.4-1.4c-1.2-2-3-3-5.2-4.4-2-2.4-3-4.2-5.2-6-2.8-1.6-5.4-2-8.2-4-2-2-3.2-3.6-5.6-5.2-1.2-1-2.4-1.6-3.6-2.2Z"/></g><g class="baguette-bread-new"><g class="baguette-bread-drop"><g class="baguette-bread-rattle"><path class="baguette-bread-part-1" d="M98.3 39.82l-55.46 60.78-38.38 14.72c0 0-1.48 3.3 1.58 6 2.58 2.26 6.26 1.14 7.84.56s4.4.16 7.38.24c2.3.04 7.72-.92 11.14-2.5s10-5.34 21.7-16.24 26.04-25.1 31.56-31.26c10.54-11.72 12.1-14.12 21.34-26.72 7.22-9.86 11.4-18.16 13.32-22.36s4.66-9.76 4.1-13.06-3.42-3.86-3.42-3.86l-22.7 33.7Z"/><path class="baguette-bread-part-2" d="M83.48 18.48c-7.68 5.48-19.4 17.04-33.3 32-16.92 18.18-34.48 39.24-37.9 45.42-5.2 9.42-4.16 11.42-5.5 14.26s-3.92 5.3-2.1 8.6c1.48 2.66 5.5 1.36 7.76.52 1.78-.68 4.56-.28 8.1-.08 6.12.32 13.48-2.44 22.06-9.34s31.02-29.54 46.5-46.38 29.72-41.94 32.3-47.24 3.02-6.16 3.02-7.08-1.62-5.36-11.96-3.92-21.44 7.84-28.98 13.24Z"/><path class="baguette-bread-part-3" d="M102.2 8.52c-2.82.26-8.96 4.2-10.4 5.76-4.58 5-1.4 10.04 2.5 10.16 7.38.24 13.32-4.6 14.6-9.14 1.6-5.72-2.68-7.14-6.7-6.78Z"/><path class="baguette-bread-part-4" d="M75.16 28.12c-3.34 1.22-9.06 6.9-10.74 8.5-4 3.84-6.82 15.42 5.78 16.1 10.3.56 22.76-9.42 20.68-18.88-1.48-6.76-8.7-8.28-15.72-5.72Z"/><path class="baguette-bread-part-5" d="M49.76 60.68c-4.82.44-8.86 1.46-13.24 8.08-5.8 8.74.16 17 8.22 17.38 7.66.34 15.52-4.16 17.5-11.86 2.2-8.6-5.24-14.26-12.48-13.6Z"/><path class="baguette-bread-part-6" d="M28.04 86.6c-6.54 1.62-12.18 5.8-15.9 11.84-5.48 8.92-3.94 14.56.96 16.34s19.66-5.34 25.1-15.02c6.44-11.48-2.02-15.18-10.16-13.16Z"/><path class="baguette-bread-part-7" d="M65.96 37.98c-.6-1.22 2.48-4.16 6.36-7.52s11.76-8.56 18.66-10.16c7.6-1.78 17.24-1.96 17.42-.1.14 1.42-6.98 5.76-6.98 5.76l-30.08 11.56c0 0-4.86 1.52-5.38.46Z"/><path class="baguette-bread-part-8" d="M86.2 27c-11.16 4.86-17.28 11.1-17.28 11.1s10.04.18 23.7-5.04c7.38-2.82 14.56-11.18 14.56-11.18s-10.2.44-20.98 5.12Z"/><path class="baguette-bread-part-7" d="M44.34 66.78c0 0-4.5 2.34-5.64 1.94s0-2.18 1.3-4.2c.92-1.44 6.64-8.4 12.96-12.2 6.68-4.02 13.32-5.5 19.76-6 5.84-.46 12.98 0 11.62 1.68-1.5 1.84-3.12 3.66-3.12 3.66l-36.88 15.12Z"/><path class="baguette-bread-part-8" d="M58.46 54.54c9.06-3.74 12.64-3.96 16.84-4.68s7.9-.48 7.9-.48-2.2 2.72-4.86 5.22-6 5.06-7.62 5.54-10.88 3.14-17.18 4.6c-5.32 1.22-12.66 3.6-12.66 3.6s7.98-9.86 17.58-13.8Z"/><path class="baguette-bread-part-7" d="M15.82 96.18c-.18-1.16 6.06-10.66 15.08-15.52s19.86-4.62 22.58-4.56 5.26.36 5.08 1.56-1.44 1.86-1.44 1.86l-39.26 17.06c0 0-1.86.64-2.04-.4Z"/><path class="baguette-bread-part-8" d="M27.8 87.22c7.3-5.22 15.16-6.66 20.7-7.36 5.74-.72 8.62-.4 8.62-.4s-3.96 4.4-6.08 6.14c-1.94 1.58-5.74 4.54-7.5 5.26-1.22.5-8.8 2.26-12.1 3s-13.82 2.8-13.82 2.8 1.94-3.56 10.18-9.44Z"/></g></g></g>
+</svg>

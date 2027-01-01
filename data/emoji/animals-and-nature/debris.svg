@@ -1,0 +1,914 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji debris">
+<style>
+.debris { --loop: 1.4s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.debris-rock { fill: var(--emoji-grey-13) }
+.debris-rock-2 { fill: var(--emoji-grey-11) }
+.debris-rock-3 { scale: 0.67 0.67; animation: debris-rock-translate var(--time) linear, debris-rock-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-2 { animation: debris-rock-shown var(--time) steps(1, end) }
+.debris-rock-4 { animation: debris-rock-translate-2 var(--time) linear, debris-rock-rotate-2 var(--time) linear, debris-rock-scale var(--time) linear }
+.debris-rock-shown-4 { animation: debris-rock-shown-3 var(--time) steps(1, end) }
+.debris-rock-5 { animation: debris-rock-translate-3 var(--time) linear, debris-rock-rotate-3 var(--time) cubic-bezier(.17,.17,.83,.83), debris-rock-scale-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-6 { animation: debris-rock-shown-5 var(--time) steps(1, end) }
+.debris-rock-6 { animation: debris-rock-translate-4 var(--time) linear, debris-rock-rotate-4 var(--time) cubic-bezier(.17,.17,.83,.83), debris-rock-scale-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-8 { animation: debris-rock-shown-7 var(--time) steps(1, end) }
+.debris-rock-7 { animation: debris-rock-translate-5 var(--time) linear, debris-rock-rotate-5 var(--time) cubic-bezier(.17,.17,.83,.83), debris-rock-scale-4 var(--time) linear }
+.debris-rock-shown-10 { animation: debris-rock-shown-9 var(--time) steps(1, end) }
+.debris-rock-8 { animation: debris-rock-translate-6 var(--time) linear, debris-rock-rotate-6 var(--time) cubic-bezier(.17,.17,.83,.83), debris-rock-scale-5 var(--time) cubic-bezier(.33,0,.67,1) }
+.debris-rock-shown-12 { animation: debris-rock-shown-11 var(--time) steps(1, end) }
+.debris-rock-9 { animation: debris-rock-translate-7 var(--time) linear, debris-rock-rotate-7 var(--time) cubic-bezier(.17,.17,.83,.83), debris-rock-scale-6 var(--time) linear }
+.debris-rock-shown-14 { animation: debris-rock-shown-13 var(--time) steps(1, end) }
+.debris-rock-10 { animation: debris-rock-translate-8 var(--time) linear, debris-rock-rotate-8 var(--time) cubic-bezier(.17,.17,.83,.83), debris-rock-scale-7 var(--time) linear }
+.debris-rock-shown-16 { animation: debris-rock-shown-15 var(--time) steps(1, end) }
+.debris-rock-11 { animation: debris-rock-translate-9 var(--time) linear, debris-rock-rotate-9 var(--time) cubic-bezier(.17,.17,.83,.83), debris-rock-scale-8 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-18 { animation: debris-rock-shown-17 var(--time) steps(1, end) }
+.debris-rock-12 { animation: debris-rock-translate-10 var(--time) linear, debris-rock-rotate-10 var(--time) cubic-bezier(.17,.17,.83,.83), debris-rock-scale-9 var(--time) linear }
+.debris-rock-shown-20 { animation: debris-rock-shown-19 var(--time) steps(1, end) }
+.debris-rock-13 { animation: debris-rock-translate-11 var(--time) linear, debris-rock-rotate-11 var(--time) cubic-bezier(.17,.17,.83,.83), debris-rock-scale-10 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-22 { animation: debris-rock-shown-21 var(--time) steps(1, end) }
+.debris-rock-14 { animation: debris-rock-translate-12 var(--time) linear, debris-rock-rotate-12 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-24 { animation: debris-rock-shown-23 var(--time) steps(1, end) }
+.debris-rock-15 { animation: debris-rock-translate-13 var(--time) linear, debris-rock-rotate-13 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-26 { animation: debris-rock-shown-25 var(--time) steps(1, end) }
+.debris-rock-16 { animation: debris-rock-translate-14 var(--time) linear, debris-rock-rotate-14 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-28 { animation: debris-rock-shown-27 var(--time) steps(1, end) }
+.debris-rock-17 { animation: debris-rock-translate-15 var(--time) linear, debris-rock-rotate-15 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-30 { animation: debris-rock-shown-29 var(--time) steps(1, end) }
+.debris-rock-18 { animation: debris-rock-translate-16 var(--time) linear, debris-rock-rotate-16 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-32 { animation: debris-rock-shown-31 var(--time) steps(1, end) }
+.debris-rock-19 { animation: debris-rock-translate-17 var(--time) linear, debris-rock-rotate-17 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-34 { animation: debris-rock-shown-33 var(--time) steps(1, end) }
+.debris-rock-20 { animation: debris-rock-translate-18 var(--time) linear, debris-rock-rotate-18 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-36 { animation: debris-rock-shown-35 var(--time) steps(1, end) }
+.debris-rock-21 { animation: debris-rock-translate-19 var(--time) linear, debris-rock-rotate-19 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-rock-shown-38 { animation: debris-rock-shown-37 var(--time) steps(1, end) }
+.debris-rock-22 { animation: debris-rock-translate-20 var(--time) linear, debris-rock-rotate-20 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.debris-mountain { fill: var(--emoji-grey-22) }
+.debris-mask { fill: #000000 }
+.debris-mask-2 { fill: #ffffff }
+@keyframes debris-rock-translate {
+0%,7.14%{translate:773.6px 268px}
+8.33%{translate:766.4px 267.4px}
+11.9%{translate:751.6px 248.9px}
+13.1%{translate:745.4px 244.1px}
+14.29%{translate:737.8px 242.3px}
+15.48%{translate:730.1px 244.1px}
+16.67%{translate:723.3px 248px}
+17.86%{translate:712.5px 256.2px}
+19.05%{translate:702.3px 265.1px}
+20.24%{translate:692.5px 274.4px}
+22.62%{translate:673.7px 293.8px}
+26.19%{translate:646.6px 324.1px}
+35.71%{translate:576.2px 406.4px}
+36.9%{translate:566.9px 416.2px}
+38.1%{translate:556.6px 425px}
+39.29%{translate:538.6px 438.1px}
+40.48%{translate:522.4px 453.4px}
+41.67%{translate:507.7px 470.1px}
+42.86%{translate:494.4px 487.9px}
+44.05%{translate:482.1px 506.5px}
+45.24%{translate:470.7px 525.6px}
+46.43%{translate:460.1px 545.2px}
+47.62%{translate:450.3px 565.2px}
+48.81%{translate:441px 585.5px}
+50%{translate:432.4px 606px}
+52.38%{translate:416.6px 647.7px}
+54.76%{translate:402.6px 690px}
+71.43%{translate:308.6px 855px}
+72.62%{translate:287px 858.3px}
+73.81%{translate:265.2px 862.8px}
+75%{translate:243.7px 868.3px}
+76.19%{translate:222.7px 875.1px}
+77.38%{translate:202.6px 883.3px}
+78.57%{translate:183.7px 893px}
+79.76%{translate:167px 904.4px}
+80.95%{translate:154.1px 916.5px}
+82.14%{translate:146.4px 925.8px}
+83.33%{translate:140.2px 934.4px}
+84.52%{translate:134.8px 942.9px}
+85.71%{translate:130px 951.3px}
+88.1%{translate:121.7px 968.1px}
+90.48%{translate:114.9px 985px}
+92.86%{translate:109.3px 1002.1px}
+97.62%,100%{translate:100.6px 1037px}
+}
+@keyframes debris-rock-rotate {
+0%,7.14%{rotate:26deg}
+38.1%{rotate:-163deg}
+54.76%{rotate:-347deg}
+71.43%{rotate:-470.53deg}
+95.24%,100%{rotate:-556deg}
+}
+@keyframes debris-rock-shown {
+0%{opacity:0}
+7.14%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-2 {
+0%,21.43%{translate:756.6px 238.8px}
+22.62%{translate:748.6px 243.8px}
+25%{translate:733.1px 254.7px}
+29.76%{translate:703.5px 278.4px}
+34.52%{translate:675.5px 303.9px}
+38.1%{translate:655.8px 324.4px}
+41.67%{translate:635.2px 348.7px}
+45.24%{translate:615.7px 373.9px}
+48.81%{translate:597.2px 399.9px}
+53.06%{translate:576.6px 431.8px}
+55.95%{translate:544.1px 457.1px}
+59.52%{translate:502.8px 486.8px}
+60.71%{translate:490.5px 496.6px}
+61.9%{translate:479.6px 507.9px}
+63.1%{translate:469.8px 520.2px}
+64.29%{translate:460.8px 533.1px}
+67.86%{translate:435.4px 572.8px}
+69.05%{translate:426.6px 585.8px}
+70.24%{translate:412.9px 606.1px}
+71.43%{translate:399.7px 626.9px}
+75%{translate:362.1px 690.2px}
+79.76%{translate:314px 775.8px}
+85.71%{translate:255.6px 883.8px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+92.86%{translate:191.9px 945.5px}
+100%{translate:152.7px 1007.2px}
+}
+@keyframes debris-rock-rotate-2 {
+0%,21.43%{rotate:218deg}
+100%{rotate:-479.85deg}
+}
+@keyframes debris-rock-scale {
+0%,21.43%{scale:0.66 0.66}
+38.1%{scale:0.739 0.739}
+45.24%{scale:0.77 0.77}
+51.19%{scale:0.793 0.793}
+53.57%{scale:0.799 0.799}
+54.76%,100%{scale:0.8 0.8}
+}
+@keyframes debris-rock-shown-3 {
+0%{opacity:0}
+21.43%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-3 {
+0%,80.95%{translate:784.6px 259.8px}
+82.14%{translate:779.4px 251.1px}
+83.33%{translate:773.1px 243.2px}
+84.52%{translate:766px 236px}
+85.71%{translate:758.1px 229.7px}
+86.9%{translate:749.5px 224.3px}
+88.1%{translate:740.4px 219.9px}
+89.29%{translate:730.9px 216.5px}
+90.48%{translate:721.1px 214.1px}
+91.67%{translate:711.1px 212.7px}
+92.86%{translate:701px 212.4px}
+94.05%{translate:690.9px 213.1px}
+95.24%{translate:680.9px 214.7px}
+96.43%{translate:671.1px 217.3px}
+97.62%{translate:661.6px 220.8px}
+98.81%{translate:647.3px 229.5px}
+100%{translate:635.1px 241.1px}
+}
+@keyframes debris-rock-rotate-3 {
+0%,80.95%{rotate:133deg}
+97.62%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:-9.44deg}
+}
+@keyframes debris-rock-scale-2 {
+0%,80.95%{scale:0.76 0.76}
+97.62%,100%{scale:1 1}
+}
+@keyframes debris-rock-shown-5 {
+0%{opacity:0}
+80.95%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-4 {
+0%,78.57%{translate:774.6px 260.2px}
+79.76%{translate:768.5px 249.5px}
+80.95%{translate:760.5px 240.1px}
+82.14%{translate:750.5px 232.9px}
+83.33%{translate:739px 228.4px}
+84.52%{translate:726.8px 226.9px}
+85.71%{translate:714.5px 228px}
+86.9%{translate:702.5px 230.9px}
+88.1%{translate:691px 235.2px}
+89.29%{translate:679.9px 240.6px}
+90.48%{translate:669.2px 246.8px}
+91.67%{translate:658.8px 253.5px}
+94.05%{translate:639.1px 268.4px}
+95.24%{translate:629.7px 276.4px}
+97.62%{translate:611.6px 293.2px}
+98.81%{translate:597.2px 309.6px}
+100%{translate:585.1px 328px}
+}
+@keyframes debris-rock-rotate-4 {
+0%,78.57%{rotate:240deg}
+97.62%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:-10deg}
+}
+@keyframes debris-rock-scale-3 {
+0%,78.57%{scale:0.79 0.79}
+97.62%,100%{scale:1 1}
+}
+@keyframes debris-rock-shown-7 {
+0%{opacity:0}
+78.57%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-5 {
+0%,73.81%{translate:759.2px 264.8px}
+77.38%{translate:719.7px 259.3px}
+79.76%{translate:693.3px 256.7px}
+80.95%{translate:680px 256px}
+82.14%{translate:666.7px 255.9px}
+83.33%{translate:653.5px 256.5px}
+84.52%{translate:640.3px 258.1px}
+85.71%{translate:627.3px 260.7px}
+86.9%{translate:614.5px 264.4px}
+88.1%{translate:602.1px 269.1px}
+89.29%{translate:590px 274.6px}
+90.48%{translate:578.3px 280.9px}
+91.67%{translate:566.9px 287.8px}
+94.05%{translate:545px 302.7px}
+97.62%{translate:513.2px 326.8px}
+98.81%{translate:494.5px 342.4px}
+100%{translate:476.6px 359.3px}
+}
+@keyframes debris-rock-rotate-5 {
+0%,73.81%{rotate:195deg}
+97.62%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:-13.08deg}
+}
+@keyframes debris-rock-scale-4 {
+0%,73.81%{scale:0.25 0.25}
+75%{scale:0.293 0.293}
+76.19%{scale:0.34 0.34}
+80.95%{scale:0.54 0.54}
+83.33%{scale:0.637 0.637}
+84.52%{scale:0.683 0.683}
+86.9%{scale:0.77 0.77}
+88.1%{scale:0.811 0.811}
+89.29%{scale:0.848 0.848}
+90.48%{scale:0.883 0.883}
+91.67%{scale:0.915 0.915}
+92.86%{scale:0.942 0.942}
+94.05%{scale:0.966 0.966}
+95.24%{scale:0.984 0.984}
+96.43%{scale:0.996 0.996}
+97.62%,100%{scale:1 1}
+}
+@keyframes debris-rock-shown-9 {
+0%{opacity:0}
+73.81%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-6 {
+0%,66.67%{translate:760.4px 274.4px}
+67.86%{translate:750.9px 272.3px}
+70.24%{translate:735.2px 259px}
+71.43%{translate:726.2px 253.9px}
+72.62%{translate:716.1px 252.3px}
+73.81%{translate:706.4px 255.4px}
+75%{translate:697.8px 260.9px}
+76.19%{translate:689.9px 267.4px}
+77.38%{translate:682.7px 274.7px}
+82.14%{translate:656.7px 306.2px}
+84.52%{translate:642.8px 321.3px}
+85.71%{translate:635.3px 328.3px}
+88.1%{translate:613.8px 345.9px}
+89.29%{translate:602.6px 354.2px}
+91.67%{translate:579.8px 370.1px}
+95.24%{translate:544.5px 392.4px}
+97.62%{translate:520.4px 406.4px}
+98.81%{translate:506.2px 418.2px}
+100%{translate:495.2px 433.1px}
+}
+@keyframes debris-rock-rotate-6 {
+0%,66.67%{rotate:138deg}
+97.62%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:-17.33deg}
+}
+@keyframes debris-rock-scale-5 {
+0%,66.67%{scale:0.72 0.72}
+97.62%,100%{scale:1 1}
+}
+@keyframes debris-rock-shown-11 {
+0%{opacity:0}
+66.67%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-7 {
+64.29%,0%,54.76%{translate:756px 296.8px}
+65.48%{translate:741.1px 295.1px}
+67.86%{translate:711.2px 292.8px}
+70.24%{translate:681.3px 292.1px}
+72.62%{translate:651.3px 292.8px}
+73.81%{translate:636.3px 293.7px}
+76.19%{translate:606.5px 296.6px}
+78.57%{translate:576.9px 300.9px}
+80.95%{translate:547.4px 306.7px}
+83.33%{translate:518.3px 313.9px}
+85.71%{translate:489.6px 322.4px}
+88.1%{translate:461.4px 332.4px}
+89.29%{translate:447.5px 338px}
+91.67%{translate:420.1px 350.3px}
+94.05%{translate:393.6px 364.2px}
+95.24%{translate:380.7px 371.8px}
+96.43%{translate:368.1px 380px}
+97.62%{translate:356px 388.8px}
+98.81%{translate:339.5px 403.4px}
+100%{translate:323.8px 418.8px}
+}
+@keyframes debris-rock-rotate-7 {
+64.29%,0%,54.76%{rotate:228deg}
+97.62%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:-12.31deg}
+}
+@keyframes debris-rock-scale-6 {
+64.29%,0%,54.76%{scale:0.7 0.7}
+66.67%{scale:0.703 0.703}
+67.86%{scale:0.707 0.707}
+70.24%{scale:0.719 0.719}
+72.62%{scale:0.734 0.734}
+76.19%{scale:0.763 0.763}
+79.76%{scale:0.797 0.797}
+83.33%{scale:0.835 0.835}
+86.9%{scale:0.875 0.875}
+95.24%{scale:0.975 0.975}
+97.62%,100%{scale:1 1}
+}
+@keyframes debris-rock-shown-13 {
+0%{opacity:0}
+54.76%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-8 {
+54.76%,0%,52.38%{translate:761.6px 312px}
+57.14%{translate:760px 294.4px}
+58.33%{translate:758.3px 285.7px}
+59.52%{translate:755.8px 277.2px}
+60.71%{translate:752.2px 269.2px}
+61.9%{translate:746.9px 262.1px}
+63.1%{translate:739.6px 257.2px}
+64.29%{translate:731px 255.6px}
+65.48%{translate:722.3px 257px}
+66.67%{translate:714.1px 260.2px}
+69.05%{translate:667.8px 262.2px}
+70.24%{translate:656.7px 269.2px}
+71.43%{translate:647.7px 278.6px}
+73.81%{translate:632.6px 299.9px}
+75%{translate:624.7px 310.2px}
+76.19%{translate:615.9px 319.9px}
+77.38%{translate:603.8px 334.2px}
+80.95%{translate:571.8px 380.4px}
+82.14%{translate:560.1px 395.1px}
+83.33%{translate:546.4px 407.8px}
+94.05%{translate:408.3px 508.7px}
+96.43%{translate:378.1px 531.8px}
+97.62%{translate:363.6px 544px}
+98.81%{translate:349.7px 558.4px}
+100%{translate:336.9px 573.8px}
+}
+@keyframes debris-rock-rotate-8 {
+54.76%,0%,52.38%{rotate:191deg}
+83.33%{rotate:92deg}
+97.62%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:-10.33deg}
+}
+@keyframes debris-rock-scale-7 {
+54.76%,0%,52.38%{scale:0.51 0.51}
+55.95%{scale:0.511 0.511}
+58.33%{scale:0.518 0.518}
+59.52%{scale:0.523 0.523}
+61.9%{scale:0.537 0.537}
+65.48%{scale:0.566 0.566}
+67.86%{scale:0.589 0.589}
+70.24%{scale:0.614 0.614}
+75%{scale:0.672 0.672}
+79.76%{scale:0.737 0.737}
+84.52%{scale:0.807 0.807}
+94.05%{scale:0.952 0.952}
+96.43%{scale:0.985 0.985}
+97.62%,100%{scale:1 1}
+}
+@keyframes debris-rock-shown-15 {
+0%{opacity:0}
+52.38%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-9 {
+0%,33.33%{translate:761.6px 276.4px}
+34.52%{translate:751.5px 272.3px}
+35.71%{translate:741px 269.4px}
+36.9%{translate:730.2px 267.9px}
+38.1%{translate:719.3px 267.8px}
+39.29%{translate:708.4px 269.2px}
+40.48%{translate:697.9px 272px}
+41.67%{translate:686.6px 276.4px}
+42.86%{translate:675.7px 281.8px}
+44.05%{translate:665.1px 287.7px}
+46.43%{translate:644.7px 300.9px}
+50%{translate:615.7px 322.9px}
+52.38%{translate:597.2px 338.7px}
+54.76%{translate:579.4px 355.1px}
+55.95%{translate:569.4px 365.8px}
+57.14%{translate:560.4px 377.3px}
+58.33%{translate:552.2px 389.4px}
+61.9%{translate:529px 426.6px}
+63.1%{translate:521px 438.8px}
+64.29%{translate:512.5px 450.7px}
+65.48%{translate:505.4px 458.5px}
+66.67%{translate:497.6px 465.6px}
+73.81%{translate:447.5px 504.1px}
+75%{translate:439.7px 511.2px}
+76.19%{translate:432.8px 519.2px}
+79.76%{translate:415.1px 545.3px}
+82.14%{translate:404.3px 563.3px}
+84.52%{translate:394.3px 581.7px}
+88.1%{translate:380.5px 610.1px}
+95.24%{translate:355.6px 668px}
+96.43%{translate:351px 677.4px}
+97.62%{translate:345.6px 686.4px}
+98.81%{translate:340.9px 696px}
+100%{translate:337.8px 706.4px}
+}
+@keyframes debris-rock-rotate-9 {
+0%,33.33%{rotate:360deg}
+97.62%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:-15.18deg}
+}
+@keyframes debris-rock-scale-8 {
+0%,33.33%{scale:0.7 0.7}
+97.62%,100%{scale:1 1}
+}
+@keyframes debris-rock-shown-17 {
+0%{opacity:0}
+33.33%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-10 {
+0%,42.86%{translate:740.6px 304px}
+45.24%{translate:731.2px 298.6px}
+47.62%{translate:722.4px 292.3px}
+50%{translate:711.7px 290.1px}
+51.19%{translate:695.8px 287.7px}
+52.38%{translate:679.7px 287.1px}
+53.57%{translate:663.6px 288.1px}
+54.76%{translate:647.6px 290.4px}
+55.95%{translate:631.8px 293.9px}
+57.14%{translate:616.3px 298.3px}
+58.33%{translate:601.1px 303.7px}
+59.52%{translate:586.2px 309.9px}
+60.71%{translate:571.6px 316.8px}
+61.9%{translate:557.4px 324.4px}
+63.1%{translate:543.6px 332.7px}
+64.29%{translate:530.1px 341.6px}
+65.48%{translate:517.1px 351.1px}
+66.67%{translate:504.5px 361.3px}
+67.86%{translate:492.5px 372px}
+69.05%{translate:481px 383.4px}
+70.24%{translate:470.2px 395.3px}
+71.43%{translate:460.2px 408px}
+73.81%{translate:432.5px 446.3px}
+76.19%{translate:406.1px 485.5px}
+77.38%{translate:393.5px 505.5px}
+78.57%{translate:381.5px 525.9px}
+79.76%{translate:370.1px 546.6px}
+80.95%{translate:359.6px 567.7px}
+82.14%{translate:351.8px 586.7px}
+84.52%{translate:338.7px 625.6px}
+85.71%{translate:330.7px 644.5px}
+86.9%{translate:320px 662px}
+88.1%{translate:306.1px 677.1px}
+89.29%{translate:290.3px 689.1px}
+90.48%{translate:273.2px 699.2px}
+91.67%{translate:255.4px 708px}
+92.86%{translate:237.2px 716.1px}
+96.43%{translate:181.9px 738.2px}
+97.62%{translate:163.6px 746px}
+98.81%{translate:136.9px 761.2px}
+100%{translate:112.3px 779.5px}
+}
+@keyframes debris-rock-rotate-10 {
+0%,42.86%{rotate:278deg}
+71.43%{rotate:201.41deg}
+97.62%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:-16deg}
+}
+@keyframes debris-rock-scale-9 {
+0%,42.86%{scale:0.6 0.6}
+45.24%{scale:0.603 0.603}
+47.62%{scale:0.612 0.612}
+48.81%{scale:0.62 0.62}
+50%{scale:0.631 0.631}
+51.19%{scale:0.645 0.645}
+52.38%{scale:0.664 0.664}
+53.57%{scale:0.686 0.686}
+57.14%{scale:0.764 0.764}
+58.33%{scale:0.789 0.789}
+59.52%{scale:0.811 0.811}
+60.71%{scale:0.831 0.831}
+61.9%{scale:0.849 0.849}
+64.29%{scale:0.879 0.879}
+66.67%{scale:0.903 0.903}
+69.05%{scale:0.923 0.923}
+71.43%{scale:0.939 0.939}
+75%{scale:0.958 0.958}
+77.38%{scale:0.968 0.968}
+80.95%{scale:0.98 0.98}
+84.52%{scale:0.988 0.988}
+89.29%{scale:0.996 0.996}
+92.86%{scale:0.999 0.999}
+97.62%,100%{scale:1 1}
+}
+@keyframes debris-rock-shown-19 {
+0%{opacity:0}
+42.86%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-11 {
+0%,47.62%{translate:734px 334.4px}
+48.81%{translate:727.9px 336.1px}
+50%{translate:722.4px 333.7px}
+51.19%{translate:720.6px 327.7px}
+53.57%{translate:719.7px 315.2px}
+54.76%{translate:718.5px 309px}
+55.95%{translate:715.6px 303.4px}
+57.14%{translate:710.4px 300.1px}
+58.33%{translate:704.2px 299.3px}
+59.52%{translate:697.9px 300px}
+61.9%{translate:685.8px 303.6px}
+64.29%{translate:674.2px 308.5px}
+65.48%{translate:661.1px 318.4px}
+66.67%{translate:648.6px 329.1px}
+76.19%{translate:550.8px 417.4px}
+77.38%{translate:538.2px 428px}
+78.57%{translate:524.9px 437.5px}
+80.95%{translate:485.2px 453.7px}
+84.52%{translate:425.3px 476.6px}
+88.1%{translate:365px 498.5px}
+95.24%{translate:244px 541.2px}
+97.62%{translate:204px 556.4px}
+98.81%{translate:180.6px 569.9px}
+100%{translate:159.4px 586.7px}
+}
+@keyframes debris-rock-rotate-11 {
+0%,47.62%{rotate:255deg}
+97.62%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:-17.37deg}
+}
+@keyframes debris-rock-scale-10 {
+0%,47.62%{scale:0.74 0.74}
+97.62%,100%{scale:1 1}
+}
+@keyframes debris-rock-shown-21 {
+0%{opacity:0}
+47.62%,100%{opacity:1}
+}
+@keyframes debris-rock-translate-12 {
+0%{translate:661.6px 220.8px}
+1.19%{translate:647.3px 229.5px}
+2.38%{translate:635.1px 241.1px}
+3.57%{translate:624.5px 254.1px}
+4.76%{translate:615.2px 268.1px}
+5.95%{translate:606.7px 282.7px}
+7.14%{translate:599px 297.6px}
+9.52%{translate:585.1px 328.2px}
+10.71%{translate:578.8px 343.8px}
+13.1%{translate:567.2px 375.4px}
+15.48%{translate:556.7px 407.4px}
+19.05%{translate:542.6px 455.8px}
+20.24%{translate:529.4px 458.1px}
+21.43%{translate:517.1px 462.5px}
+22.62%{translate:505.4px 468.3px}
+23.81%{translate:494.3px 475.3px}
+25%{translate:483.8px 483.4px}
+26.19%{translate:473.7px 492.5px}
+27.38%{translate:464.1px 502.4px}
+28.57%{translate:455px 513.1px}
+29.76%{translate:446.3px 524.6px}
+30.95%{translate:438px 536.8px}
+32.14%{translate:430.1px 549.8px}
+33.33%{translate:422.5px 563.5px}
+34.52%{translate:415.4px 578.3px}
+35.71%{translate:408.9px 594.5px}
+36.9%{translate:402.7px 611.6px}
+38.1%{translate:396.8px 629.7px}
+39.29%{translate:391px 648.4px}
+40.48%{translate:385.2px 667.7px}
+45.24%{translate:362.5px 747.5px}
+46.43%{translate:356.9px 766.7px}
+47.62%{translate:351.6px 783.8px}
+48.81%{translate:347.2px 796px}
+50%{translate:342.7px 806.1px}
+52.38%{translate:332.9px 824.5px}
+53.57%{translate:327.4px 833.3px}
+54.76%{translate:321.5px 842px}
+55.95%{translate:314.9px 850.9px}
+57.14%{translate:306.6px 860.8px}
+58.33%{translate:294.9px 859.4px}
+59.52%{translate:287.1px 859.1px}
+60.71%{translate:280.7px 859.3px}
+61.9%{translate:274.4px 859.9px}
+63.1%{translate:267.5px 861px}
+64.29%{translate:259.8px 863.1px}
+65.48%{translate:251.3px 867px}
+66.67%{translate:242.7px 873.6px}
+67.86%{translate:234.5px 882.6px}
+69.05%{translate:226.5px 892.5px}
+70.24%{translate:218.6px 903.1px}
+72.62%{translate:203.4px 925.9px}
+73.81%{translate:196.1px 937.9px}
+76.19%{translate:181.9px 963px}
+78.57%{translate:168.1px 989.3px}
+80.95%,100%{translate:154.6px 1016.8px}
+}
+@keyframes debris-rock-rotate-12 {
+0%{rotate:0deg}
+80.95%,100%{rotate:-321deg}
+}
+@keyframes debris-rock-shown-23 {
+0%{opacity:1}
+83.33%,100%{opacity:0}
+}
+@keyframes debris-rock-translate-13 {
+0%{translate:611.6px 293.2px}
+1.19%{translate:597.2px 309.6px}
+2.38%{translate:585.1px 328px}
+3.57%{translate:575.3px 347.6px}
+4.76%{translate:567.2px 368px}
+7.14%{translate:553.7px 409.3px}
+8.33%{translate:546px 429.2px}
+9.52%{translate:533.6px 445.2px}
+10.71%{translate:518.8px 455.8px}
+11.9%{translate:505.4px 466.8px}
+13.1%{translate:492.9px 478.4px}
+14.29%{translate:481.3px 490.5px}
+15.48%{translate:470.6px 503.2px}
+16.67%{translate:460.7px 516.4px}
+17.86%{translate:451.7px 530.2px}
+19.05%{translate:443.5px 544.4px}
+20.24%{translate:436.2px 559px}
+21.43%{translate:429.8px 574px}
+22.62%{translate:424.2px 589.3px}
+23.81%{translate:419.4px 604.9px}
+25%{translate:415.5px 620.8px}
+26.19%{translate:412.4px 636.8px}
+27.38%{translate:410px 653px}
+28.57%{translate:408.5px 669.5px}
+29.76%{translate:407.7px 686.1px}
+30.95%{translate:407.6px 703.2px}
+32.14%{translate:398.1px 715.6px}
+33.33%{translate:389.9px 726.8px}
+35.71%{translate:374.6px 748px}
+40.48%{translate:346px 788px}
+46.43%{translate:311px 836.4px}
+47.62%{translate:303.6px 846.2px}
+48.81%{translate:288.4px 844px}
+50%{translate:273.9px 844.9px}
+51.19%{translate:260px 848.5px}
+52.38%{translate:247px 854.4px}
+53.57%{translate:234.9px 862.2px}
+54.76%{translate:223.8px 871.4px}
+55.95%{translate:213.6px 881.9px}
+57.14%{translate:204.2px 893.3px}
+58.33%{translate:195.5px 905.6px}
+59.52%{translate:187.4px 918.8px}
+60.71%{translate:179.8px 932.7px}
+61.9%{translate:172.6px 947.5px}
+63.1%{translate:165.6px 963.2px}
+64.29%{translate:158.9px 980.3px}
+65.48%{translate:152.1px 999.5px}
+66.67%,100%{translate:144.6px 1023.2px}
+}
+@keyframes debris-rock-rotate-13 {
+0%{rotate:0deg}
+66.67%,100%{rotate:-280deg}
+}
+@keyframes debris-rock-shown-25 {
+0%{opacity:1}
+69.05%,100%{opacity:0}
+}
+@keyframes debris-rock-translate-14 {
+0%{translate:513.2px 326.8px}
+1.19%{translate:494.5px 342.4px}
+2.38%{translate:476.6px 359.3px}
+3.57%{translate:459.9px 377.5px}
+4.76%{translate:444.5px 397px}
+5.95%{translate:430.6px 417.6px}
+7.14%{translate:418.2px 439.1px}
+8.33%{translate:407.1px 461.3px}
+9.52%{translate:397.2px 484px}
+10.71%{translate:388.2px 507.2px}
+11.9%{translate:380.1px 530.5px}
+13.1%{translate:372.7px 554.1px}
+14.29%{translate:365.9px 577.7px}
+15.48%{translate:359.5px 601.4px}
+17.86%{translate:347.7px 648.8px}
+21.43%{translate:331.9px 719.2px}
+23.81%{translate:322.3px 765.3px}
+25%{translate:317.7px 787.9px}
+26.19%{translate:313.3px 810px}
+27.38%{translate:309.1px 831.2px}
+28.57%{translate:305.2px 850.8px}
+29.76%{translate:288.7px 848.2px}
+30.95%{translate:273.8px 849.8px}
+32.14%{translate:260.4px 854.7px}
+33.33%{translate:248.6px 861.9px}
+34.52%{translate:238.3px 870.6px}
+35.71%{translate:229.2px 880.3px}
+36.9%{translate:221.2px 890.6px}
+38.1%{translate:213.9px 901.3px}
+39.29%{translate:207.4px 912.4px}
+40.48%{translate:201.4px 923.6px}
+42.86%{translate:190.8px 946.6px}
+44.05%{translate:186.1px 958.3px}
+46.43%{translate:177.7px 982px}
+48.81%{translate:170.4px 1006.2px}
+50%,100%{translate:167.2px 1018.8px}
+}
+@keyframes debris-rock-rotate-14 {
+0%{rotate:0deg}
+28.57%{rotate:-157deg}
+50%,100%{rotate:-264deg}
+}
+@keyframes debris-rock-shown-27 {
+0%{opacity:1}
+52.38%,100%{opacity:0}
+}
+@keyframes debris-rock-translate-15 {
+0%{translate:520.4px 406.4px}
+1.19%{translate:506.2px 418.2px}
+2.38%{translate:495.2px 433.1px}
+3.57%{translate:486.1px 449.3px}
+4.76%{translate:478.3px 466.2px}
+5.95%{translate:471.5px 483.4px}
+7.14%{translate:465.4px 501px}
+9.52%{translate:454.4px 536.4px}
+11.9%{translate:440.8px 580px}
+13.1%{translate:433.3px 601.6px}
+14.29%{translate:425.1px 622.9px}
+16.67%{translate:412.9px 652.2px}
+19.05%{translate:400px 681.2px}
+21.43%{translate:386.6px 710px}
+23.81%{translate:372.4px 738.4px}
+26.19%{translate:358.1px 760.2px}
+35.71%{translate:302.4px 848.4px}
+36.9%{translate:288.6px 846.9px}
+38.1%{translate:274.8px 846.8px}
+39.29%{translate:260.9px 848.1px}
+40.48%{translate:247.3px 850.8px}
+41.67%{translate:234px 854.8px}
+42.86%{translate:221.2px 859.9px}
+44.05%{translate:208.8px 866.3px}
+45.24%{translate:197px 873.6px}
+46.43%{translate:185.9px 881.9px}
+47.62%{translate:175.5px 891px}
+48.81%{translate:165.7px 900.8px}
+50%{translate:156.5px 911.2px}
+51.19%{translate:148px 922.2px}
+52.38%{translate:140.1px 933.6px}
+53.57%{translate:132.7px 945.4px}
+54.76%{translate:125.9px 957.5px}
+57.14%{translate:113.8px 982.4px}
+59.52%{translate:103.3px 1008.1px}
+61.9%,100%{translate:94.4px 1034.4px}
+}
+@keyframes debris-rock-rotate-15 {
+0%{rotate:0deg}
+35.71%{rotate:-260deg}
+61.9%,100%{rotate:-392deg}
+}
+@keyframes debris-rock-shown-29 {
+0%{opacity:1}
+64.29%,100%{opacity:0}
+}
+@keyframes debris-rock-translate-16 {
+0%{translate:356px 388.8px}
+1.19%{translate:339.5px 403.4px}
+3.57%{translate:308.3px 434.5px}
+9.52%{translate:232.5px 514.6px}
+19.05%{translate:113.3px 644.5px}
+33.33%,100%{translate:-64px 840.8px}
+}
+@keyframes debris-rock-rotate-16 {
+0%{rotate:0deg}
+38.1%,100%{rotate:-197deg}
+}
+@keyframes debris-rock-shown-31 {
+0%{opacity:1}
+40.48%,100%{opacity:0}
+}
+@keyframes debris-rock-translate-17 {
+0%{translate:363.6px 544px}
+1.19%{translate:349.7px 558.4px}
+2.38%{translate:336.9px 573.8px}
+3.57%{translate:325.2px 590px}
+4.76%{translate:314.5px 606.9px}
+5.95%{translate:304.6px 624.3px}
+7.14%{translate:295.4px 642.1px}
+8.33%{translate:287px 660.3px}
+9.52%{translate:279.2px 678.7px}
+10.71%{translate:271.9px 697.3px}
+13.1%{translate:258.8px 735.2px}
+15.48%{translate:247.6px 773.6px}
+16.67%{translate:242.6px 793px}
+19.05%{translate:233.6px 832px}
+20.24%{translate:215.4px 832.3px}
+21.43%{translate:197.3px 834.1px}
+22.62%{translate:179.5px 837.3px}
+23.81%{translate:161.9px 841.9px}
+25%{translate:144.8px 847.7px}
+26.19%{translate:128.1px 854.7px}
+27.38%{translate:111.9px 862.8px}
+28.57%{translate:96.3px 872px}
+29.76%{translate:81.3px 882.2px}
+30.95%{translate:66.9px 893.3px}
+32.14%{translate:53.1px 905.2px}
+33.33%{translate:40.1px 917.9px}
+34.52%{translate:27.7px 931.4px}
+35.71%{translate:15.9px 945.5px}
+36.9%{translate:4.8px 960.1px}
+38.1%{translate:-5.7px 975.4px}
+39.29%{translate:-15.6px 991.1px}
+40.48%{translate:-25px 1007.4px}
+41.67%{translate:-33.9px 1024.3px}
+42.86%,100%{translate:-42.4px 1042px}
+}
+@keyframes debris-rock-rotate-17 {
+0%{rotate:0deg}
+42.86%,100%{rotate:-186deg}
+}
+@keyframes debris-rock-shown-33 {
+0%{opacity:1}
+45.24%,100%{opacity:0}
+}
+@keyframes debris-rock-translate-18 {
+0%{translate:345.6px 686.4px}
+1.19%{translate:340.9px 696px}
+2.38%{translate:337.8px 706.4px}
+7.14%{translate:328.3px 748.4px}
+9.52%{translate:322.1px 769.1px}
+10.71%{translate:318.3px 779.1px}
+11.9%{translate:313.8px 788.9px}
+13.1%{translate:308.7px 798.4px}
+14.29%{translate:302.8px 807.4px}
+15.48%{translate:295.5px 816.4px}
+16.67%{translate:287.1px 824.5px}
+17.86%{translate:278.1px 831.8px}
+19.05%{translate:268.7px 838.7px}
+21.43%{translate:249.2px 851.2px}
+26.19%{translate:209px 874.5px}
+28.57%{translate:189.2px 886.5px}
+30.95%{translate:170.1px 899.8px}
+32.14%{translate:161.2px 907.1px}
+33.33%{translate:152.8px 915.2px}
+36.9%{translate:133.4px 937.6px}
+39.29%{translate:121.5px 953.4px}
+41.67%{translate:110.9px 970px}
+44.05%{translate:101.8px 987.6px}
+45.24%{translate:97.9px 996.7px}
+46.43%{translate:94.6px 1006px}
+47.62%{translate:91.7px 1015.4px}
+48.81%{translate:89.4px 1025px}
+50%{translate:87.7px 1034.8px}
+52.38%,100%{translate:85.6px 1054.4px}
+}
+@keyframes debris-rock-rotate-18 {
+0%{rotate:0deg}
+52.38%,100%{rotate:-334deg}
+}
+@keyframes debris-rock-shown-35 {
+0%{opacity:1}
+54.76%,100%{opacity:0}
+}
+@keyframes debris-rock-translate-19 {
+0%{translate:163.6px 746px}
+1.19%{translate:136.9px 761.2px}
+2.38%{translate:112.3px 779.6px}
+3.57%{translate:89px 799.7px}
+4.76%{translate:66.8px 820.9px}
+5.95%{translate:45.4px 842.9px}
+7.14%{translate:24.5px 865.5px}
+8.33%{translate:4.2px 888.6px}
+10.71%{translate:-35.2px 935.8px}
+13.1%{translate:-73.3px 984.1px}
+16.67%,100%{translate:-128.4px 1058px}
+}
+@keyframes debris-rock-rotate-19 {
+0%{rotate:0deg}
+16.67%,100%{rotate:-112deg}
+}
+@keyframes debris-rock-shown-37 {
+0%{opacity:1}
+19.05%,100%{opacity:0}
+}
+@keyframes debris-rock-translate-20 {
+0%{translate:204px 556.4px}
+1.19%{translate:180.6px 569.9px}
+2.38%{translate:159.4px 586.7px}
+3.57%{translate:139.4px 605.1px}
+4.76%{translate:120.3px 624.2px}
+5.95%{translate:101.8px 644px}
+8.33%{translate:66.1px 684.8px}
+9.52%{translate:48.8px 705.7px}
+11.9%{translate:15px 748px}
+15.48%{translate:-34.2px 812.7px}
+19.05%,100%{translate:-82px 878.4px}
+}
+@keyframes debris-rock-rotate-20 {
+0%{rotate:0deg}
+19.05%,100%{rotate:-139deg}
+}
+</style>
+<defs><mask id="debris-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><path class="debris-mask-2" d="M422-4c-1 44-1 543-1 593 1 11 9 19 20 19l248 0c0 0 19 68 16 68l-389-6 19-682 87 8Z"/></mask><mask id="debris-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 -390.5 381)"><g mask="url(#debris-window)"><path class="debris-mask" d="M0 0H1024V1024H0Z"/></g></g></mask></defs>
+<g mask="url(#debris-window-2)"><g class="debris-rock-shown-2"><g class="debris-rock-3"><g transform="translate(-56.1 -54.2)"><path class="debris-rock" d="M14 49c0 0-14 19 3 31 19 13 32 10 45 14s17 14 33 5c17-8 13-35 14-45s-3-27-3-27l-12-15-80 37Z"/><path class="debris-rock-2" d="M85 20c0 6-39 17-39 17s-16 34-24 35-13-7-13-7 0-18 27-43c15-15 20-22 29-21s24 6 29 11c5 5-9 2-9 8Z"/></g></g></g><g class="debris-rock-shown-4"><g class="debris-rock-4"><g transform="translate(-20.3 -19.4)"><path class="debris-rock" d="M6 28c0 0 6 11 17 7s17-7 16-17c-2-10-10-15-10-15l-23 25Z"/><path class="debris-rock-2" d="M18 0c-8 0-13 6-15 12s3 15 3 15 4 8 14 2 15-19 13-22-10-7-15-7Z"/></g></g></g><g class="debris-rock-shown-6"><g class="debris-rock-5"><g transform="translate(-20.3 -19.4)"><path class="debris-rock" d="M6 28c0 0 6 11 17 7s17-7 16-17c-2-10-10-15-10-15l-23 25Z"/><path class="debris-rock-2" d="M18 0c-8 0-13 6-15 12s3 15 3 15 4 8 14 2 15-19 13-22-10-7-15-7Z"/></g></g></g><g class="debris-rock-shown-8"><g class="debris-rock-6"><g transform="translate(-34.3 -37.5)"><path class="debris-rock" d="M4 50c0 0 3 25 27 20s37-16 37-27-5-26-14-31-35 8-35 8l-15 30Z"/><path class="debris-rock-2" d="M7 15c0 3-7 35-2 36s20-8 25-12 12-17 17-19 11-5 11-5-7-8-17-10c-10-2-31-5-34 10Z"/></g></g></g><g class="debris-rock-shown-10"><g class="debris-rock-7"><g transform="translate(-28.6 -28.6)"><path class="debris-rock" d="M6 35c0 0 9 22 22 20 13-1 20-12 24-22 5-10 0-25-9-29s-20-3-20-3l-17 34Z"/><path class="debris-rock-2" d="M24 26c-2 4-18 9-18 9s-6-12-2-19 14-16 19-15c6 0 2 23 1 25Z"/></g></g></g><g class="debris-rock-shown-12"><g class="debris-rock-8"><g transform="translate(-35 -37)"><path class="debris-rock" d="M21 66c0 0 10 8 22 5s18-12 20-22 7-22-4-31c-9-9-24-7-24-7l-14 55Z"/><path class="debris-rock-2" d="M11 9c-8 5-9 18-10 28s2 14 8 20 12 9 12 9 8-27 14-31c4-4 10-2 15-13s-2-11-2-11-25-11-37-2Z"/></g></g></g><g class="debris-rock-shown-14"><g class="debris-rock-9"><g transform="translate(-53 -53.9)"><path class="debris-rock" d="M7 84c0 0 3 23 24 20 21-4 29-15 40-21s23-2 28-20c7-17-15-34-22-42s-21-17-21-17l-25 20-24 60Z"/><path class="debris-rock-2" d="M57 5c4 4-7 16-7 16s-18 53-23 58-20 5-20 5-2-13-4-34-1-30 6-36 21-12 29-12c7 0 15-2 19 3Z"/></g></g></g><g class="debris-rock-shown-16"><g class="debris-rock-10"><g transform="translate(-83.8 -81)"><path class="debris-rock" d="M34 113l9 26c0 0 15 23 52 15 38-7 37-19 49-39 12-21 23-36 8-55-15-19-45-56-63-56s-46 35-46 35l-9 74Z"/><path class="debris-rock-2" d="M89 3c0 0 15 20 19 30s5 26-6 30-19-2-23-5-16-22-21-19 8 24 7 38-2 22-8 34l-15 28c0 0-32-36-35-49-4-12-7-30 5-44 12-14 18-21 23-22 8 0 38-24 54-21Z"/></g></g></g><g class="debris-rock-shown-18"><g class="debris-rock-11"><g transform="translate(-53 -44.3)"><path class="debris-rock" d="M13 61c0 0 10 22 31 25s21-7 30-9 30-7 31-27c1-21-13-27-25-36s-39 11-39 11l-28 36Z"/><path class="debris-rock-2" d="M13 61c0 0-13-16-6-30s24-16 31-21c6-7 12-10 23-8s18 12 18 12-3 13-12 18c-8 5-13-1-20 3-7 3-34 26-34 26Z"/></g></g></g><g class="debris-rock-shown-20"><g class="debris-rock-12"><g transform="translate(-132.7 -131.1)"><path class="debris-rock" d="M34 131c0 0-31 48-31 61s-3 40 24 55c16 9 36 6 45 6s34 9 50 7 89-27 104-37c14-10 39-32 35-73-5-42-24-59-32-75s-12-37-24-48-26-25-44-26-38 6-38 6l-89 124Z"/><path class="debris-rock-2" d="M124 123c-8 5-101 68-109 69-7 2-12-5-12-5s-2-32 10-70c10-36 28-74 35-80 16-15 74-37 84-33 10 4 34 52 43 68 9 17 12 28-6 42-28 21-45 9-45 9Z"/><path class="debris-rock-2" d="M96 178c-9 8-34 33-18 47s37-14 49-22c11-8 27-23 16-37-12-13-31-3-47 12Z"/></g></g></g><g class="debris-rock-shown-22"><g class="debris-rock-13"><g transform="translate(-57.9 -56.6)"><path class="debris-rock" d="M28 87c0 0 18 26 42 20 24-8 39-37 42-52s-12-31-29-41-59 10-59 10l4 63Z"/><path class="debris-rock-2" d="M15 73c5 7 19 20 19 20s7-7 7-10-2-28 1-36c3-6 42-33 42-33s-17-14-29-14-33 6-41 15c-11 11-14 15-14 28s6 18 15 30Z"/></g></g></g><g class="debris-rock-shown-24"><g class="debris-rock-14"><g transform="translate(-20.3 -19.4)"><path class="debris-rock" d="M6 28c0 0 6 11 17 7s17-7 16-17c-2-10-10-15-10-15l-23 25Z"/><path class="debris-rock-2" d="M18 0c-8 0-13 6-15 12s3 15 3 15 4 8 14 2 15-19 13-22-10-7-15-7Z"/></g></g></g><g class="debris-rock-shown-26"><g class="debris-rock-15"><g transform="translate(-34.3 -37.5)"><path class="debris-rock" d="M4 50c0 0 3 25 27 20s37-16 37-27-5-26-14-31-35 8-35 8l-15 30Z"/><path class="debris-rock-2" d="M7 15c0 3-7 35-2 36s20-8 25-12 12-17 17-19 11-5 11-5-7-8-17-10c-10-2-31-5-34 10Z"/></g></g></g><g class="debris-rock-shown-28"><g class="debris-rock-16"><g transform="translate(-28.6 -28.6)"><path class="debris-rock" d="M6 35c0 0 9 22 22 20 13-1 20-12 24-22 5-10 0-25-9-29s-20-3-20-3l-17 34Z"/><path class="debris-rock-2" d="M24 26c-2 4-18 9-18 9s-6-12-2-19 14-16 19-15c6 0 2 23 1 25Z"/></g></g></g><g class="debris-rock-shown-30"><g class="debris-rock-17"><g transform="translate(-35 -37)"><path class="debris-rock" d="M21 66c0 0 10 8 22 5s18-12 20-22 7-22-4-31c-9-9-24-7-24-7l-14 55Z"/><path class="debris-rock-2" d="M11 9c-8 5-9 18-10 28s2 14 8 20 12 9 12 9 8-27 14-31c4-4 10-2 15-13s-2-11-2-11-25-11-37-2Z"/></g></g></g><g class="debris-rock-shown-32"><g class="debris-rock-18"><g transform="translate(-53 -53.9)"><path class="debris-rock" d="M7 84c0 0 3 23 24 20 21-4 29-15 40-21s23-2 28-20c7-17-15-34-22-42s-21-17-21-17l-25 20-24 60Z"/><path class="debris-rock-2" d="M57 5c4 4-7 16-7 16s-18 53-23 58-20 5-20 5-2-13-4-34-1-30 6-36 21-12 29-12c7 0 15-2 19 3Z"/></g></g></g><g class="debris-rock-shown-34"><g class="debris-rock-19"><g transform="translate(-83.8 -81)"><path class="debris-rock" d="M34 113l9 26c0 0 15 23 52 15 38-7 37-19 49-39 12-21 23-36 8-55-15-19-45-56-63-56s-46 35-46 35l-9 74Z"/><path class="debris-rock-2" d="M89 3c0 0 15 20 19 30s5 26-6 30-19-2-23-5-16-22-21-19 8 24 7 38-2 22-8 34l-15 28c0 0-32-36-35-49-4-12-7-30 5-44 12-14 18-21 23-22 8 0 38-24 54-21Z"/></g></g></g><g class="debris-rock-shown-36"><g class="debris-rock-20"><g transform="translate(-53 -44.3)"><path class="debris-rock" d="M13 61c0 0 10 22 31 25s21-7 30-9 30-7 31-27c1-21-13-27-25-36s-39 11-39 11l-28 36Z"/><path class="debris-rock-2" d="M13 61c0 0-13-16-6-30s24-16 31-21c6-7 12-10 23-8s18 12 18 12-3 13-12 18c-8 5-13-1-20 3-7 3-34 26-34 26Z"/></g></g></g><g class="debris-rock-shown-38"><g class="debris-rock-21"><g transform="translate(-132.7 -131.1)"><path class="debris-rock" d="M34 131c0 0-31 48-31 61s-3 40 24 55c16 9 36 6 45 6s34 9 50 7 89-27 104-37c14-10 39-32 35-73-5-42-24-59-32-75s-12-37-24-48-26-25-44-26-38 6-38 6l-89 124Z"/><path class="debris-rock-2" d="M124 123c-8 5-101 68-109 69-7 2-12-5-12-5s-2-32 10-70c10-36 28-74 35-80 16-15 74-37 84-33 10 4 34 52 43 68 9 17 12 28-6 42-28 21-45 9-45 9Z"/><path class="debris-rock-2" d="M96 178c-9 8-34 33-18 47s37-14 49-22c11-8 27-23 16-37-12-13-31-3-47 12Z"/></g></g></g><g class="debris-rock-shown-38"><g class="debris-rock-22"><g transform="translate(-57.9 -56.6)"><path class="debris-rock" d="M28 87c0 0 18 26 42 20 24-8 39-37 42-52s-12-31-29-41-59 10-59 10l4 63Z"/><path class="debris-rock-2" d="M15 73c5 7 19 20 19 20s7-7 7-10-2-28 1-36c3-6 42-33 42-33s-17-14-29-14-33 6-41 15c-11 11-14 15-14 28s6 18 15 30Z"/></g></g></g><g transform="matrix(1 0 0 1 189.3 245.3)"><path class="debris-rock-2" d="M6 731c-6 13 16 11 65 12s280-42 280-42l259-171-21-195 9-286c0 0-4-37-10-41-5-4-17-8-28-2-11 5-71 60-113 111s-59 76-59 76-49 34-70 59c-20 25-39 71-51 120s-21 73-28 84c-7 11-83 116-96 139s-21 40-21 40-13-16-30-8c-17 9-39 48-53 64s-29 32-33 40Z"/><path class="debris-rock" d="M235 585l-142 157 30 2 676-2c0 0-13-118-20-153-5-35-40-222-48-249s-16-52-28-60-28-5-28-5l-18 11c0 0-10-116-18-153s-17-88-29-104-22-21-22-21-41 106-55 143-40 118-64 118-46-41-57-42-41 98-41 98l-12 162 100-99c0 0 66 113 69 118 18 25-6 50-19 32-15-23-46-75-46-75l-179 178c0 0-21-19-8-35s26-30 26-30l-67 9Z"/><path class="debris-rock-2" d="M697 302c-3 5-4 27-22 25s-24-23-16-36 15-16 24-17c19-4 26 12 26 12s-8 8-12 16Z"/><path class="debris-mountain" d="M375 456c0 0 41-225 38-230-4-6-12-7-19-4-7 2-17 5-20 11s-71 194-71 201c-1 7 20 36 24 41s15 17 15 17-28 35-32 39-3 13 1 17c5 3 12 6 18 0 6-5 130-144 133-147 3-2 3-6-3-13s-16-5-22 3-62 65-62 65Z"/><path class="debris-mountain" d="M70 743c0 0 146-162 150-168 3-6 12-15 22-16 10 0 41-5 50-5s18 6 18 14c0 7-15 17-30 23s-28 4-37 14-120 139-120 139l-53-1Z"/></g></g>
+</svg>

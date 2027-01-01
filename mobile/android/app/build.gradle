@@ -1,41 +1,40 @@
 apply plugin: 'com.android.application'
 
-// The version is the app's: package.json at the top of the repository.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 def appPackage = new groovy.json.JsonSlurper().parse(rootProject.file('../../package.json'))
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 static int codeOf(String version) {
     def (major, minor, patch) = version.tokenize('.')*.toInteger()
-    return (major - 1) * 10000 + minor * 100 + patch + 3
+    return (major - 1) * 10000 + minor * 100 + patch + 8
 }
 
-// The release key lives outside the repository: GRAMIETTE_SIGNING is the path of a properties file with storeFile,
-// storePassword, keyAlias and keyPassword. Without it the release APK is not signed, as F-Droid wants it.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 def releaseKey = null
 if (System.getenv('GRAMIETTE_SIGNING')) {
     releaseKey = new Properties()
     file(System.getenv('GRAMIETTE_SIGNING')).withInputStream { releaseKey.load(it) }
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 android {
-    namespace = "io.github.oktylab.portion"
+    namespace = "io.github.oktylab.gramiette"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.oktylab.portion"
+        applicationId "io.github.oktylab.gramiette"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // Android only installs an update with a higher code than the one on the phone. Two test
-        // versions had 1 and 2, so 1.0.0 is 3, 1.0.1 is 4, 1.1.0 is 103, 2.0.0 is 10003. Raise the version for every
-        // build handed out.
         versionCode(codeOf(appPackage.version))
         versionName appPackage.version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
-             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // no list of dependencies in the signature that only Google can read, which F-Droid refuses
     dependenciesInfo {
         includeInApk = false
     }
@@ -54,38 +53,41 @@ android {
             signingConfig releaseKey ? signingConfigs.release : null
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            // the barcode reader is made for each kind of processor: today's phones, old ones, and an emulator
             ndk.abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
         }
         debug {
-            // a second app next to the real one, with a diary of its own
             applicationIdSuffix '.debug'
         }
     }
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 repositories {
     flatDir{
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
     }
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
-    // ScanCamera and CodeReader. CameraX answers with a ListenableFuture, which only Guava still brings
-    // once Health Connect has it on board.
     for (part in ['camera2', 'core', 'lifecycle', 'view']) implementation "androidx.camera:camera-$part:$cameraVersion"
     implementation "com.google.guava:guava:$guavaVersion"
     implementation "io.github.zxing-cpp:android:$barcodeReaderVersion"
-    // HealthStore
     implementation "androidx.health.connect:connect-client:$healthVersion"
     implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    testImplementation "org.json:json:20250517"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 apply from: 'capacitor.build.gradle'

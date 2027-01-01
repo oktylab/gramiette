@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji sailboat">
+<style>
+.sailboat { --loop: 3.6s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.sailboat-mainsail-back { fill: var(--emoji-red-108); animation: sailboat-mainsail-back-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.sailboat-mainsail-back-shown-2 { animation: sailboat-mainsail-back-shown var(--time) steps(1, end) }
+.sailboat-mainsail { fill: var(--emoji-red-37); animation: sailboat-mainsail-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.sailboat-boat { animation: sailboat-boat-translate var(--time) linear, sailboat-boat-rotate var(--time) cubic-bezier(.17,0,.83,1) }
+.sailboat-lines { fill: var(--emoji-red-108); animation: sailboat-lines-shape var(--time) cubic-bezier(.17,0,.83,1) }
+.sailboat-lines-2 { fill: var(--emoji-red-108); animation: sailboat-lines-shape-2 var(--time) cubic-bezier(.17,0,.83,1) }
+.sailboat-lines-3 { fill: var(--emoji-red-108); animation: sailboat-lines-shape-3 var(--time) cubic-bezier(.17,0,.83,1) }
+.sailboat-mask { fill: #ffffff; animation: sailboat-mainsail-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.sailboat-boat-2 { fill: none; stroke: var(--emoji-blue-27); stroke-width: 24; stroke-linecap: round }
+.sailboat-boat-3 { fill: var(--emoji-grey-5) }
+.sailboat-boat-4 { fill: var(--emoji-blue-27) }
+.sailboat-boat-5 { fill: var(--emoji-blue-30) }
+.sailboat-boat-6 { fill: var(--emoji-grey-46) }
+.sailboat-boat-7 { fill: var(--emoji-red-108) }
+.sailboat-water { fill: #000000; animation: sailboat-water-shape var(--time) linear }
+.sailboat-water-2 { animation: sailboat-water-translate var(--time) linear }
+.sailboat-headsail { fill: var(--emoji-red-90); animation: sailboat-headsail-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.sailboat-lines-4 { fill: var(--emoji-red-123); animation: sailboat-lines-shape-4 var(--time) cubic-bezier(.17,0,.83,1) }
+.sailboat-lines-5 { fill: var(--emoji-red-123); animation: sailboat-lines-shape-5 var(--time) cubic-bezier(.17,0,.83,1) }
+.sailboat-lines-6 { fill: var(--emoji-red-123); animation: sailboat-lines-shape-6 var(--time) cubic-bezier(.17,0,.83,1) }
+.sailboat-mask-2 { fill: #ffffff; animation: sailboat-headsail-shape var(--time) cubic-bezier(.33,0,.67,1) }
+@keyframes sailboat-mainsail-back-shape {
+0%,46.76%{d:path("M-145 120l75 79 11 53c0 0 25 3 55-4 12 1-141-128-141-128Z");animation-timing-function:linear}
+47.27%{d:path("M-132 126l46 63 6 59c0 0 40 1 69-7 10-1-121-115-121-115Z")}
+48.2%{d:path("M-109 136l-67 41-16 71c0 0 34 16 115 7 7-2-32-119-32-119Z")}
+49.12%{d:path("M-159 150l-66 41-5 57c0 0 10 33 89 17 7-6-18-115-18-115Z")}
+50.05%{d:path("M-206 162l-65 42-15 55c0 0 34 40 94 18 7-9-14-115-14-115Z")}
+50.98%{d:path("M-249 174l-64 42 4 58c0 0 55 36 96 8 8-13-36-108-36-108Z")}
+51.9%{d:path("M-285 184l-33 32-23 69c0 0 74 37 100 3 8-15-44-104-44-104Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+52.83%{d:path("M-305 189l-32 39-72 90c0 0 75 25 117-9 14-12-13-120-13-120Z");animation-timing-function:linear}
+53.24%{d:path("M-306 190l-33 39-69 88c0 0 75 25 115-9 14-11-13-118-13-118Z");animation-timing-function:linear}
+54.17%,100%{d:path("M-311 197l-38 39-55 75c0 0 75 23 108-3 9-14-15-111-15-111Z")}
+}
+@keyframes sailboat-mainsail-back-shown {
+0%,54.17%,100%{opacity:0}
+46.76%{opacity:1}
+}
+@keyframes sailboat-mainsail-shape {
+0%{d:path("M0 694c0 0 261-14 261-14 0 0-97-258-97-258 0 0-159-422-159-422 0 0-5 694-5 694Z")}
+5.56%{d:path("M0 694c0 0 261-14 261-14 0 0-58-185-97-285-52-132-159-395-159-395 0 0-5 694-5 694Z")}
+11.12%{d:path("M0 694c0 0 261-14 261-14 0 0-67-182-104-283-53-140-152-397-152-397 0 0-5 694-5 694Z")}
+16.68%{d:path("M0 694c0 0 261-14 261-14 0 0-74-182-111-283-53-140-145-397-145-397 0 0-5 694-5 694Z")}
+22.24%{d:path("M0 694c0 0 261-14 261-14 0 0-69-182-106-283-53-140-150-397-150-397 0 0-5 694-5 694Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+27.81%{d:path("M0 694c0 0 261-14 261-14 0 0-59-185-99-286-55-139-157-394-157-394 0 0-5 694-5 694Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+33.37%{d:path("M0 694c0 0 261-14 261-14 0 0-68-179-107-279-53-140-149-401-149-401 0 0-5 694-5 694Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+38.93%{d:path("M0 694c0 0 261-14 261-14 0 0-71-179-110-279-53-140-146-401-146-401 0 0-5 694-5 694Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+44.49%{d:path("M0 694c0 0 261-14 261-14 0 0-66-179-105-279-53-140-151-401-151-401 0 0-5 694-5 694Z");animation-timing-function:cubic-bezier(.17,0,.83,.86)}
+49.12%{d:path("M-3 693c0 4 218-5 258-11-32-22-48-92-87-169-44-89-189-203-186-197 14 31 31 306 15 377Z");animation-timing-function:cubic-bezier(.17,.14,.83,1)}
+51.9%{d:path("M-36 692c-1 6 231-1 289-10-46-31-44-73-84-141-40-67-202-97-196-88 67 97 13 138-9 239Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+55.61%{d:path("M-50 693c-2 5 230 0 289-9-34-25-53-24-124-43-71-19-151-37-158-37-4 34 0 61-7 89Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+56.54%{d:path("M-54 693c-2 5 230 0 289-8-31-23-57-16-136-21-80-5-135-15-146-16-4-1-4 38-7 45Z");animation-timing-function:cubic-bezier(.17,.17,.83,.86)}
+83.42%,62.1%{d:path("M-54 693c-2 5 230 0 289-8-31-23-57-24-136-29-80-5-135-7-146-8-4-1-4 38-7 45Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+87.12%{d:path("M-10 688c-5 3 217 4 276-4-12-33-30-86-112-117-133-51-185-159-184-148 6 64 84 233 20 269Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+91.76%{d:path("M0 694c-2 7 265-14 265-14 0 0-45-195-77-302-58-188-183-378-183-378 0 0 91 342-5 694Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+97.32%{d:path("M0 694c0 0 261-14 261-14 0 0-113-258-113-258 0 0-143-422-143-422 0 0-5 694-5 694Z");animation-timing-function:linear}
+100%{d:path("M0 694c0 0 261-14 261-14 0 0-101-258-101-258 0 0-155-422-155-422 0 0-5 694-5 694Z")}
+}
+@keyframes sailboat-boat-translate {
+0%,100%{translate:536.4px 938.2px}
+1.85%{translate:535.6px 939px}
+6.48%{translate:530.7px 943.3px}
+7.41%{translate:530.3px 944px}
+8.34%{translate:530.4px 944.2px}
+9.26%{translate:530.8px 944.3px}
+10.65%{translate:532.5px 943.9px}
+14.35%{translate:539.8px 941.6px}
+15.74%{translate:542.1px 940.8px}
+16.67%{translate:543.1px 940.4px}
+17.61%{translate:543.4px 940.2px}
+20.37%{translate:544px 939.7px}
+24.07%{translate:541.9px 939.4px}
+25.95%{translate:541.4px 939.2px}
+28.24%{translate:541px 939px}
+31.48%{translate:539.6px 938px}
+33.33%{translate:538.8px 938.1px}
+35.22%,87.12%,69.51%{translate:538.4px 938.2px}
+36.57%{translate:538px 938.5px}
+37.96%{translate:536.8px 939.3px}
+42.59%{translate:531.9px 943.4px}
+44.49%{translate:531.4px 944.2px}
+45.37%{translate:531.8px 944.2px}
+46.76%{translate:533.7px 943.6px}
+50.93%{translate:541.9px 940.1px}
+51.85%{translate:543px 939.5px}
+52.83%{translate:543.4px 939.2px}
+55.09%{translate:543.7px 938.7px}
+59.26%{translate:541px 938.3px}
+61.17%{translate:540.4px 938.2px}
+}
+@keyframes sailboat-boat-rotate {
+0%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+8.34%,25.95%{rotate:0.8deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+17.61%{rotate:-1deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+35.22%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.83,1)}
+44.49%,61.17%{rotate:0.8deg}
+52.83%{rotate:-0.8deg}
+69.51%{rotate:-0.5deg}
+78.78%{rotate:0.2deg}
+87.12%{rotate:0deg;animation-timing-function:cubic-bezier(.18,0,.58,1)}
+93.61%{rotate:0.5deg;animation-timing-function:linear}
+}
+@keyframes sailboat-lines-shape {
+0%,100%{d:path("M1 610l227-17-25-66-202 15 0 68Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+44.49%,5.56%{d:path("M-4 610l247-17-25-67-222 16 0 68Z")}
+50.05%{d:path("M-12 660l249-5-25-43-222 11-2 37Z")}
+51.9%{d:path("M-35 658l272-3-25-40-245 11-2 32Z")}
+83.42%,56.54%{d:path("M-54 681l272-3 5-9-275 2-2 10Z")}
+87.12%{d:path("M-35 658l312-3-25-40-285 11-2 32Z")}
+91.76%{d:path("M12 610l247-17-25-67-222 16 0 68Z");animation-timing-function:linear}
+93.06%{d:path("M10 610l245-17-25-67-219 16-1 68Z");animation-timing-function:linear}
+97.69%{d:path("M3 610l230-17-25-66-205 15 0 68Z");animation-timing-function:linear}
+}
+@keyframes sailboat-lines-shape-2 {
+0%,100%{d:path("M138 354l-136 10 0 68 161-11-25-67Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+44.49%,5.56%{d:path("M157 351l-158 13 0 68 183-14-25-67Z")}
+50.05%{d:path("M200 533l-218 11 0 50 243-12-25-49Z")}
+51.9%{d:path("M200 546l-218 11 0 40 243-12-25-39Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+55.61%{d:path("M187 641l-231 3 2 12 255-4-26-11Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+83.42%,56.54%,62.1%{d:path("M184 655l-233 2 1 16 258-2-26-16Z")}
+87.12%{d:path("M200 546l-218 11 0 40 243-12-25-39Z")}
+91.76%{d:path("M213 350l-198 14 0 68 223-15-25-67Z");animation-timing-function:linear}
+93.06%{d:path("M203 351l-189 13-1 68 216-14-26-67Z");animation-timing-function:linear}
+97.69%{d:path("M151 353l-146 11-1 68 172-12-25-67Z");animation-timing-function:linear}
+99.07%{d:path("M141 354l-138 10 0 68 163-11-25-67Z");animation-timing-function:linear}
+}
+@keyframes sailboat-lines-shape-3 {
+0%,100%{d:path("M73 181l-69 5-1 69 95-7-25-67Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+44.49%,5.56%{d:path("M86 181l-84 5-1 69 110-7-25-67Z")}
+50.05%{d:path("M135 431l-145 9 0 61 170-11-25-59Z")}
+51.9%{d:path("M131 474l-152 22-2 32 170-27-16-27Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+55.61%{d:path("M140 619l-184 3-1 11 195-6-10-8Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+83.42%,56.54%{d:path("M142 653l-190-1-1 5 200-2-9-2Z")}
+87.12%{d:path("M131 474l-152 22-2 32 170-27-16-27Z")}
+91.76%{d:path("M142 181l-124 5-1 69 150-8-25-66Z");animation-timing-function:linear}
+93.06%{d:path("M133 181l-117 5-1 69 143-8-25-66Z");animation-timing-function:linear}
+97.69%{d:path("M85 181l-79 5 0 69 104-7-25-67Z");animation-timing-function:linear}
+99.07%{d:path("M76 181l-72 5 0 69 97-7-25-67Z");animation-timing-function:linear}
+}
+@keyframes sailboat-water-shape {
+0%,100%{d:path("M158 5c72-5 297 2 373 2s269-3 332-3 139 3 183 3 121 1 121 1l0 59-1091-8c0 0-76-43 82-54Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+12.05%{d:path("M158 5c72-5 297 10 373 10s269-7 332-7 139 7 183 7 121-7 121-7l0 59-1091-8c0 0-76-43 82-54Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+21.32%{d:path("M-42 5c72-5 297 10 373 10s269-7 332-7 139 7 183 7 121-7 121-7l0 59-1091-8c0 0-76-43 82-54Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+29.66%{d:path("M89 5c72-5 297 2 373 2s269 9 332 9 139-1 183-1 121-7 121-7l0 59-1091-8c0 0-76-43 82-54Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+38.93%{d:path("M238 5c72-5 297 10 373 10s269-7 332-7 139 7 183 7 121-7 121-7l0 59-1091-8c0 0-76-43 82-54Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+56.54%{d:path("M-42 5c72-5 297 2 373 2s269 9 332 9 139-1 183-1 121-7 121-7l0 59-1091-8c0 0-76-43 82-54Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+73.22%{d:path("M238 5c72-5 297 10 373 10s269-7 332-7 139 7 183 7 121-7 121-7l0 59-1091-8c0 0-76-43 82-54Z")}
+75%{d:path("M235 5c73-5 297 10 373 10s269-7 332-7 139 7 183 7 122-7 122-7l0 59-1091-8c0 0-76-43 81-54Z")}
+77.31%{d:path("M228 5c72-5 297 9 373 9s269-7 332-6 139 6 183 6 121-6 121-6l0 59-1091-8c0 0-76-43 82-54Z")}
+92.13%{d:path("M172 5c73-5 297 3 373 3s269-4 332-3 139 3 183 3 122 0 122 0l0 59-1091-8c0 0-76-43 81-54Z")}
+96.3%{d:path("M162 5c72-5 297 2 373 2s269-3 332-2 139 2 183 2 121 1 121 1l0 59-1091-8c0 0-76-43 82-54Z")}
+}
+@keyframes sailboat-water-translate {
+0%,100%{translate:539.3px 1026.5px}
+1.39%,96.76%{translate:539.3px 1025.9px}
+2.78%{translate:539.3px 1024.4px}
+4.63%{translate:539.3px 1021.3px}
+7.87%{translate:539.3px 1015px}
+9.72%{translate:539.3px 1012.1px}
+11.11%{translate:539.3px 1010.8px}
+73.22%,12.05%{translate:539.3px 1010.5px}
+75.93%{translate:539.3px 1011px}
+78.7%{translate:539.3px 1012.3px}
+82.41%{translate:539.3px 1014.9px}
+90.28%{translate:539.3px 1021.7px}
+93.52%{translate:539.3px 1024.1px}
+}
+@keyframes sailboat-headsail-shape {
+0%,100%{d:path("M0 793c0 0 53-215 175-427 109-190 324-366 324-366s-65 278-77 442c-15 210 20 308 20 308s-88-39-185-30c-140 14-257 73-257 73Z")}
+5.56%{d:path("M0 793c0 0 75-207 197-419 110-190 302-374 302-374s-52 283-64 448c-15 210 7 302 7 302s-88-31-185-22c-140 14-257 65-257 65Z")}
+11.12%{d:path("M0 793c0 0 53-215 175-426 110-191 324-367 324-367s-65 278-77 443c-15 209 20 307 20 307s-93-40-189-31c-141 14-253 74-253 74Z")}
+16.68%{d:path("M0 793c0 0 46-218 168-430 110-191 331-363 331-363s-72 278-84 443c-15 210 27 307 27 307s-123-36-218-30c-141 8-224 73-224 73Z")}
+22.24%{d:path("M0 793c0 0 54-217 176-429 110-191 323-364 323-364s-65 279-77 444c-15 210 20 306 20 306s-111-48-219-27c-136 25-223 70-223 70Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+27.81%{d:path("M0 793c0 0 75-212 197-423 110-191 302-370 302-370s-54 284-66 449c-15 209 9 301 9 301s-103-38-213-20c-136 24-229 63-229 63Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+33.37%{d:path("M0 793c0 0 55-217 177-429 110-190 322-364 322-364s-65 279-77 444c-15 209 20 306 20 306s-101-45-211-26c-136 23-231 69-231 69Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+38.93%{d:path("M0 793c0 0 49-219 171-431 110-190 328-362 328-362s-71 278-83 443c-15 209 26 307 26 307s-109-35-216-28c-137 8-226 71-226 71Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+44.49%{d:path("M0 793c0 0 55-219 177-431 110-190 322-362 322-362s-65 278-77 443c-15 209 20 307 20 307s-111-48-216-28c-136 24-226 71-226 71Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+47.27%{d:path("M0 793c0 0 55-219 177-431 110-190 322-362 322-362s-123 279-103 443c24 196 12 274 12 274s-119-8-214 13c-135 29-194 63-194 63Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50.98%{d:path("M0 793c0 0 79-209 201-421 110-190 298-372 298-372s-239 294-248 427c-13 209-51 329-51 329s-4-56-94-49c-53 3-106 86-106 86Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+53.76%{d:path("M0 793c0 0 113-173 235-385 110-190 264-408 264-408s-190 349-242 442c-100 180-180 355-180 355s-28-1-35-2c-18-3-42-2-42-2Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+56.54%{d:path("M0 793c0 0 133-159 255-371 110-190 244-422 244-422s-174 362-226 456c-100 180-204 342-204 342s-20-2-27-3c-18-3-42-2-42-2Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+85.27%,60.25%{d:path("M0 793c0 0 125-173 247-385 110-190 252-408 252-408s-182 349-234 442c-100 180-188 355-188 355s-28-1-35-2c-18-3-42-2-42-2Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+88.98%{d:path("M0 793c0 0 7-229 129-441 109-190 370-352 370-352s-129 268-141 432c-15 210 18 284 18 284s-81-8-177 8c-129 22-199 69-199 69Z")}
+94.54%{d:path("M0 793c0 0 73-215 195-427 109-190 304-366 304-366s-45 278-57 442c-15 210 0 308 0 308s-88-39-185-30c-140 14-257 73-257 73Z");animation-timing-function:linear}
+96.3%{d:path("M0 793c0 0 69-215 191-427 109-190 308-366 308-366s-49 278-61 442c-15 210 4 308 4 308s-88-39-185-30c-140 14-257 73-257 73Z");animation-timing-function:linear}
+}
+@keyframes sailboat-lines-shape-4 {
+0%{d:path("M418 544c-106-21-237-16-338 16-16 37-36 92-36 92 111-51 257-57 377-26-2-24-3-51-3-82Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+8.34%{d:path("M446 543c-106-20-265-15-366 17-16 37-36 92-36 92 111-51 285-57 405-26-2-24-3-52-3-83Z")}
+17.61%{d:path("M431 545c-112-23-259-20-367 17-15 37-35 92-35 92 110-51 284-57 405-26-2-24-3-52-3-83Z")}
+25.95%{d:path("M441 546c-112-24-259-20-367 17-15 37-35 92-35 92 110-51 284-57 405-26-2-24-3-52-3-83Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+35.19%{d:path("M418 544c-106-21-245-15-349 19-16 37-41 95-41 95 111-54 273-63 393-32-2-24-3-51-3-82Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+44.49%{d:path("M434 543c-106-20-281-15-382 17-16 37-36 92-36 92 111-51 301-57 421-26-2-24-3-52-3-83Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+47.27%{d:path("M443 577c-101-54-284-69-385-31-16 36-35 96-35 96 111-50 302-41 410 22-2-24 10-56 10-87Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+51.9%{d:path("M300 617c-91-116-131-147-231-98-15 36-33 105-33 105 110-50 145-34 230 89-2-24 34-65 34-96Z")}
+85.27%,53.76%{d:path("M242 655c-70-72-99-131-199-82-16 37-39 70-39 70 77 10 97 5 182 128-1-24 56-85 56-116Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+88.98%{d:path("M386 544c-106-21-269-20-370 12-16 37-36 92-36 92 111-51 289-53 409-22-2-24-3-51-3-82Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+94.54%{d:path("M458 543c-106-20-269-19-370 13-16 37-36 92-36 92 111-51 289-53 409-22-2-24-3-52-3-83Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+100%{d:path("M422 544c-106-21-241-16-342 16-16 37-36 92-36 92 111-51 261-57 381-26-2-24-3-51-3-82Z")}
+}
+@keyframes sailboat-lines-shape-5 {
+0%{d:path("M181 356l-7 10c-16 29-30 57-44 85 85-30 201-27 292-13 2-25 5-53 9-83-76-11-176-15-250 1Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+8.34%{d:path("M181 356l-7 10c-16 29-30 57-44 85 85-30 224-27 315-13 2-26 5-54 9-83-76-11-199-15-273 1Z")}
+17.61%{d:path("M161 358l-7 11c-16 28-30 56-44 84 85-30 225-28 316-14 2-26 5-54 9-83-79-16-200-14-274 2Z")}
+25.95%{d:path("M176 358l-7 10c-16 29-30 57-44 85 85-30 225-29 316-14 2-26 5-54 9-83-79-16-200-14-274 2Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+35.19%{d:path("M165 358l-7 10c-16 29-35 61-48 89 91-34 221-33 312-19 2-25 5-53 9-83-76-11-192-13-266 3Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+44.49%{d:path("M161 356l-7 11c-16 28-30 56-44 84 85-30 241-27 332-13 2-26 5-54 9-83-76-11-216-14-290 1Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+47.27%{d:path("M161 356l-6 10c-16 28-31 57-44 84 88-33 216-15 305 14 2-25-7-63-3-92-79-23-175-36-252-16Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+51.9%{d:path("M162 354l-6 11c-17 28-31 56-45 84 94-40 103 2 189 59 2-25 39-53 43-82-85-46-99-99-181-72Z")}
+85.27%,53.76%{d:path("M168 342l-12 23c-17 28-24 32-37 60 93-27 97 14 183 71 2-25 37-41 41-70-81-50-93-111-175-84Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+88.98%{d:path("M117 352l-7 11c-16 28-30 56-44 84 85-30 234-23 325-9 2-26 5-54 9-83-76-11-209-19-283-3Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+94.54%{d:path("M189 352l-7 10c-16 29-30 57-44 85 85-30 234-23 325-9 2-26 5-54 9-83-76-11-209-19-283-3Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+100%{d:path("M181 356l-7 10c-16 29-30 57-44 85 85-30 206-27 297-13 2-25 5-53 9-83-76-11-181-15-255 1Z")}
+}
+@keyframes sailboat-lines-shape-6 {
+0%{d:path("M326 167c-25 26-50 55-73 86 56-10 136-5 194 3 5-27 9-53 14-77-40-6-96-14-135-12Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+8.34%{d:path("M326 167c-25 26-50 55-73 86 56-10 157-6 215 2 5-27 9-53 14-78-40-6-117-12-156-10Z")}
+17.61%{d:path("M312 168c-24 27-49 56-73 86 56-10 157-6 215 2 5-27 10-53 15-77-41-6-115-16-157-11Z")}
+25.95%{d:path("M319 168c-24 27-49 55-73 86 56-10 157-6 215 2 5-27 10-53 15-78-41-6-115-15-157-10Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+35.19%{d:path("M317 168c-25 26-48 55-72 86 56-10 144-6 202 2 5-27 9-53 14-77-40-6-105-13-144-11Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+44.49%{d:path("M316 167c-25 27-50 55-73 86 56-10 156-5 214 3 5-27 9-53 14-78-40-6-116-13-155-11Z")}
+51.9%{d:path("M307 172c-25 26-32 41-55 72 56-10 83 29 136 68 5-27 19-49 23-74-31-34-65-68-104-66Z")}
+85.27%,53.76%{d:path("M307 172c-25 26-23 30-47 60 56-10 79 28 132 67 5-26 15-36 19-61-31-34-65-68-104-66Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+88.98%{d:path("M262 163c-25 27-50 55-73 86 56-10 168-1 226 7 5-27 9-53 14-78-40-6-128-17-167-15Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+94.54%{d:path("M334 163c-25 26-50 55-73 86 56-10 168-1 226 7 5-27 9-53 14-78-40-6-128-17-167-15Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+100%{d:path("M326 167c-25 26-50 55-73 86 56-10 140-5 198 3 5-27 9-53 14-77-40-6-100-14-139-12Z")}
+}
+</style>
+<defs><mask id="sailboat-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="sailboat-boat"><g transform="translate(-453 -906)"><g transform="matrix(1 0 0 1 526.5 9.6)"><path class="sailboat-mask" d="M0 694c0 0 261-14 261-14 0 0-97-258-97-258 0 0-159-422-159-422 0 0-5 694-5 694Z"/></g></g></g></mask><mask id="sailboat-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="sailboat-water-2"><g transform="translate(-583.8 -33.4)"><path class="sailboat-water" d="M158 5c72-5 297 2 373 2s269-3 332-3 139 3 183 3 121 1 121 1l0 59-1091-8c0 0-76-43 82-54Z"/></g></g></mask><mask id="sailboat-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="sailboat-boat"><g transform="translate(-453 -906)"><g transform="matrix(1 0 0 1 10.9 -0.5)"><path class="sailboat-mask-2" d="M0 793c0 0 53-215 175-427 109-190 324-366 324-366s-65 278-77 442c-15 210 20 308 20 308s-88-39-185-30c-140 14-257 73-257 73Z"/></g></g></g></mask></defs>
+<g class="sailboat-mainsail-back-shown-2"><g transform="matrix(1 0 0 1 512 512)"><path class="sailboat-mainsail-back" d="M-145 120l75 79 11 53c0 0 25 3 55-4 12 1-141-128-141-128Z"/></g></g><g class="sailboat-boat"><g transform="translate(-453 -906)"><g transform="matrix(1 0 0 1 526.5 9.6)"><path class="sailboat-mainsail" d="M0 694c0 0 261-14 261-14 0 0-97-258-97-258 0 0-159-422-159-422 0 0-5 694-5 694Z"/></g></g></g><g mask="url(#sailboat-window)"><g class="sailboat-boat"><g transform="translate(-453 -906)"><g transform="matrix(1 0 0 1 526.5 9.6)"><path class="sailboat-lines" d="M1 610l227-17-25-66-202 15 0 68Z"/><path class="sailboat-lines-2" d="M138 354l-136 10 0 68 161-11-25-67Z"/><path class="sailboat-lines-3" d="M73 181l-69 5-1 69 95-7-25-67Z"/></g></g></g></g><g mask="url(#sailboat-window-2)"><g class="sailboat-boat"><g transform="translate(-453 -906)"><path class="sailboat-boat-2" d="M519 12l-60 853"/><path class="sailboat-boat-3" d="M591 760l-254-21c0 0-43 2-81 2s-57 80-57 80l437 26-15-61c-4-14-16-25-30-26Z"/><path class="sailboat-boat-4" d="M286 826c0 0 25-87 51-87 22 0 196 16 257 21 13 1 23 10 26 22l16 65-350-21Z"/><path class="sailboat-boat-5" d="M111 960c-77 0-107-143-110-165-1-3 2-6 5-6 286 35 784 57 857 60 4 1 7 5 5 9l-55 88c-5 9-15 14-25 14l-523 0-154 0Z"/><path class="sailboat-boat-6" d="M413 765c12 0 22 10 22 22s-10 23-22 23-23-10-23-23 10-22 23-22Z"/><path class="sailboat-boat-6" d="M494 772c12 0 22 9 22 21s-10 21-22 21-21-9-21-21 10-21 21-21Z"/><path class="sailboat-boat-6" d="M576 779c11 0 20 9 20 20s-9 20-20 20-20-9-20-20 9-20 20-20Z"/><path class="sailboat-boat-3" d="M413 765c-2 0-4 0-6 0 10 3 18 12 18 22s-8 20-18 22c2 1 4 1 6 1 12 0 22-10 22-23s-10-22-22-22Z"/><path class="sailboat-boat-3" d="M494 772c-1 0-3 0-5 1 9 2 16 10 16 20s-7 18-16 21c2 0 4 0 5 0 12 0 22-9 22-21s-10-21-22-21Z"/><path class="sailboat-boat-3" d="M576 779c-2 0-3 1-5 1 8 2 15 10 15 19s-7 17-15 19c2 1 3 1 5 1 11 0 20-9 20-20s-9-20-20-20Z"/><path class="sailboat-boat-7" d="M850 886c-619-12-836-37-836-37-4-13-8-29-8-29 285 27 851 53 851 53l-7 13Z"/><path class="sailboat-boat-2" d="M485 702l294 0"/></g></g></g><g class="sailboat-boat"><g transform="translate(-453 -906)"><g transform="matrix(1 0 0 1 10.9 -0.5)"><path class="sailboat-headsail" d="M0 793c0 0 53-215 175-427 109-190 324-366 324-366s-65 278-77 442c-15 210 20 308 20 308s-88-39-185-30c-140 14-257 73-257 73Z"/></g></g></g><g mask="url(#sailboat-window-3)"><g class="sailboat-boat"><g transform="translate(-453 -906)"><g transform="matrix(1 0 0 1 10.9 -0.5)"><path class="sailboat-lines-4" d="M418 544c-106-21-237-16-338 16-16 37-36 92-36 92 111-51 257-57 377-26-2-24-3-51-3-82Z"/><path class="sailboat-lines-5" d="M181 356l-7 10c-16 29-30 57-44 85 85-30 201-27 292-13 2-25 5-53 9-83-76-11-176-15-250 1Z"/><path class="sailboat-lines-6" d="M326 167c-25 26-50 55-73 86 56-10 136-5 194 3 5-27 9-53 14-77-40-6-96-14-135-12Z"/></g></g></g></g>
+</svg>

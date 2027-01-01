@@ -1,0 +1,17 @@
+import { DEGREE } from '@/shared/config/system/units'
+import type { Recording, RecordingEvent } from '@/shared/schemas/activity/recording'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function headingFelt({ values }: RecordingEvent, field?: Recording['geomagneticField']): number {
+  const [x, y, z, w] = [0, 1, 2, 3].map((i) => values[i] ?? 0)
+  return turned({ x: x ?? 0, y: y ?? 0, z: z ?? 0, w: w ?? 0 }, field?.declination ?? 0)
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function turned({ x, y, z, w }: Record<'x' | 'y' | 'z' | 'w', number>, declination: number): number {
+  const east = 2 * (x * y - z * w) - 2 * (x * z + y * w)
+  const north = 1 - 2 * x * x - 2 * z * z - 2 * (y * z - x * w)
+  return (Math.atan2(east, north) / DEGREE + declination + 360) % 360
+}

@@ -1,0 +1,1364 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji fight">
+<style>
+.fight { --loop: 1.033s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.fight-line { fill: var(--emoji-blue-29) }
+.fight-mask { fill: #000000; animation: fight-mask-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-mask-2 { fill: #000000; animation: fight-mask-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-rotation-line { translate: 512px 512px; animation: fight-rotation-line-rotate var(--time) cubic-bezier(.17,.17,.67,1) }
+.fight-mask-3 { fill: #000000; animation: fight-mask-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-mask-4 { fill: #000000; animation: fight-mask-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-rotation-line-2 { translate: 512px 512px; animation: fight-rotation-line-rotate-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.fight-ray { fill: var(--emoji-red-46); animation: fight-ray-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-2 { translate: 602px 668px; animation: fight-ray-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-shown-2 { animation: fight-ray-shown var(--time) steps(1, end) }
+.fight-ray-3 { fill: var(--emoji-red-46); animation: fight-ray-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-4 { translate: 582px 552px; animation: fight-ray-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-shown-4 { animation: fight-ray-shown-3 var(--time) steps(1, end) }
+.fight-ray-5 { fill: var(--emoji-red-46); animation: fight-ray-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-shown-6 { animation: fight-ray-shown-5 var(--time) steps(1, end) }
+.fight-ray-6 { fill: var(--emoji-red-46); animation: fight-ray-shape-4 var(--time) linear }
+.fight-ray-shown-8 { animation: fight-ray-shown-7 var(--time) steps(1, end) }
+.fight-ray-7 { fill: var(--emoji-red-46); animation: fight-ray-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-shown-10 { animation: fight-ray-shown-9 var(--time) steps(1, end) }
+.fight-ray-8 { fill: var(--emoji-red-46); animation: fight-ray-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-shown-12 { animation: fight-ray-shown-11 var(--time) steps(1, end) }
+.fight-ray-9 { fill: var(--emoji-red-46); animation: fight-ray-shape-7 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-10 { fill: var(--emoji-red-46); animation: fight-ray-shape-8 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-shown-14 { animation: fight-ray-shown-13 var(--time) steps(1, end) }
+.fight-smoke-out { fill: var(--emoji-blue-87); animation: fight-smoke-out-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-fade-2 { animation: fight-smoke-out-fade var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-2 { animation: fight-smoke-out-translate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-shown-2 { animation: fight-smoke-out-shown var(--time) steps(1, end) }
+.fight-star { fill: var(--emoji-yellow-5) }
+.fight-star-2 { animation: fight-star-translate var(--time) linear, fight-star-rotate var(--time) cubic-bezier(.17,.17,.83,.83), fight-star-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-star-3 { animation: fight-star-translate-2 var(--time) linear, fight-star-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83), fight-star-scale-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-star-4 { animation: fight-star-translate-3 var(--time) linear, fight-star-rotate-3 var(--time) cubic-bezier(.17,.17,.83,.83), fight-star-scale-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-star-5 { animation: fight-star-translate-4 var(--time) linear, fight-star-rotate-4 var(--time) cubic-bezier(.17,.17,.83,.83), fight-star-scale-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-star-shown-2 { animation: fight-star-shown var(--time) steps(1, end) }
+.fight-layer-outlines { fill: var(--emoji-blue-29); animation: fight-layer-outlines-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-layer-outlines-2 { animation: fight-layer-outlines-translate var(--time) linear }
+.fight-layer-outlines-shown-2 { animation: fight-layer-outlines-shown var(--time) steps(1, end) }
+.fight-cloud-shadow { fill: var(--emoji-blue-87); animation: fight-cloud-shadow-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-cloud-shadow-2 { translate: 512px 512px; animation: fight-cloud-shadow-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.fight-cloud-shadow-shown-2 { animation: fight-cloud-shadow-shown var(--time) steps(1, end) }
+.fight-cloud-inside { fill: var(--emoji-grey-91); animation: fight-cloud-inside-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-cloud-shadow-3 { fill: var(--emoji-blue-87); animation: fight-cloud-shadow-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-cloud-shadow-4 { translate: 512px 512px; animation: fight-cloud-shadow-scale-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.fight-cloud-inside-2 { fill: var(--emoji-grey-91); animation: fight-cloud-inside-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-11 { fill: var(--emoji-red-46); animation: fight-ray-shape-9 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-12 { fill: var(--emoji-red-46); animation: fight-ray-shape-10 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-shown-16 { animation: fight-ray-shown-15 var(--time) steps(1, end) }
+.fight-fill-cloud { fill: var(--emoji-grey-91) }
+.fight-ray-13 { fill: var(--emoji-red-46); animation: fight-ray-shape-11 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-14 { fill: var(--emoji-red-46); animation: fight-ray-shape-12 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-ray-shown-18 { animation: fight-ray-shown-17 var(--time) steps(1, end) }
+.fight-fill-cloud-2 { fill: var(--emoji-grey-91); animation: fight-fill-cloud-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-fill-cloud-3 { fill: var(--emoji-grey-91); animation: fight-fill-cloud-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke { fill: var(--emoji-blue-121); animation: fight-smoke-shape var(--time) linear }
+.fight-smoke-fade-2 { animation: fight-smoke-fade var(--time) linear }
+.fight-smoke-2 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-2 var(--time) linear }
+.fight-smoke-fade-4 { animation: fight-smoke-fade-3 var(--time) linear }
+.fight-smoke-3 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-3 var(--time) linear }
+.fight-smoke-4 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-4 var(--time) linear }
+.fight-smoke-fade-6 { animation: fight-smoke-fade-5 var(--time) linear }
+.fight-smoke-5 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-5 var(--time) linear }
+.fight-smoke-6 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-6 var(--time) linear }
+.fight-smoke-7 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-7 var(--time) linear }
+.fight-smoke-8 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-8 var(--time) linear }
+.fight-smoke-shown-2 { animation: fight-smoke-shown var(--time) steps(1, end) }
+.fight-smoke-9 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-9 var(--time) linear }
+.fight-smoke-10 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-10 var(--time) linear }
+.fight-smoke-fade-8 { animation: fight-smoke-fade-7 var(--time) linear }
+.fight-smoke-11 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-11 var(--time) linear }
+.fight-smoke-fade-10 { animation: fight-smoke-fade-9 var(--time) linear }
+.fight-smoke-shown-4 { animation: fight-smoke-shown-3 var(--time) steps(1, end) }
+.fight-smoke-12 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-12 var(--time) linear }
+.fight-smoke-fade-12 { animation: fight-smoke-fade-11 var(--time) linear }
+.fight-smoke-13 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-13 var(--time) linear }
+.fight-smoke-fade-14 { animation: fight-smoke-fade-13 var(--time) linear }
+.fight-smoke-14 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-14 var(--time) linear }
+.fight-smoke-fade-16 { animation: fight-smoke-fade-15 var(--time) linear }
+.fight-smoke-15 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-15 var(--time) linear }
+.fight-smoke-cloud { translate: 512px 512px; animation: fight-smoke-cloud-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.fight-layer-outlines-3 { fill: var(--emoji-blue-29); animation: fight-layer-outlines-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-layer-outlines-4 { animation: fight-layer-outlines-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), fight-layer-outlines-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-3 { fill: var(--emoji-blue-87); animation: fight-smoke-out-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-fade-4 { animation: fight-smoke-out-fade-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-4 { fill: var(--emoji-blue-87); animation: fight-smoke-out-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-fade-6 { animation: fight-smoke-out-fade-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-5 { fill: var(--emoji-blue-87); animation: fight-smoke-out-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-fade-8 { animation: fight-smoke-out-fade-7 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-6 { fill: var(--emoji-grey-91); animation: fight-smoke-out-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-7 { fill: var(--emoji-grey-91); animation: fight-smoke-out-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-out-8 { fill: var(--emoji-grey-91); animation: fight-smoke-out-shape-7 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.fight-smoke-16 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-16 var(--time) linear }
+.fight-smoke-fade-18 { animation: fight-smoke-fade-17 var(--time) linear }
+.fight-smoke-17 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-17 var(--time) linear }
+.fight-smoke-fade-20 { animation: fight-smoke-fade-19 var(--time) linear }
+.fight-smoke-18 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-18 var(--time) linear }
+.fight-smoke-19 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-19 var(--time) linear }
+.fight-smoke-fade-22 { animation: fight-smoke-fade-21 var(--time) linear }
+.fight-smoke-20 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-20 var(--time) linear }
+.fight-smoke-21 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-21 var(--time) linear }
+.fight-smoke-22 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-22 var(--time) linear }
+.fight-smoke-23 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-23 var(--time) linear }
+.fight-smoke-shown-6 { animation: fight-smoke-shown-5 var(--time) steps(1, end) }
+.fight-smoke-24 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-24 var(--time) linear }
+.fight-smoke-25 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-25 var(--time) linear }
+.fight-smoke-fade-24 { animation: fight-smoke-fade-23 var(--time) linear }
+.fight-smoke-26 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-26 var(--time) linear }
+.fight-smoke-fade-26 { animation: fight-smoke-fade-25 var(--time) linear }
+.fight-smoke-shown-8 { animation: fight-smoke-shown-7 var(--time) steps(1, end) }
+.fight-smoke-27 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-27 var(--time) linear }
+.fight-smoke-fade-28 { animation: fight-smoke-fade-27 var(--time) linear }
+.fight-smoke-28 { fill: var(--emoji-blue-121); animation: fight-smoke-shape-28 var(--time) linear }
+.fight-smoke-fade-30 { animation: fight-smoke-fade-29 var(--time) linear }
+.fight-smoke-29 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-29 var(--time) linear }
+.fight-smoke-fade-32 { animation: fight-smoke-fade-31 var(--time) linear }
+.fight-smoke-30 { fill: var(--emoji-blue-87); animation: fight-smoke-shape-30 var(--time) linear }
+.fight-smoke-cloud-2 { translate: 512px 512px; animation: fight-smoke-cloud-scale-2 var(--time) linear }
+.fight-line-2 { fill: var(--emoji-blue-29); animation: fight-line-shape var(--time) cubic-bezier(.33,0,0,1) }
+.fight-line-3 { animation: fight-line-translate var(--time) linear, fight-line-scale var(--time) linear }
+.fight-line-shown-2 { animation: fight-line-shown var(--time) steps(1, end) }
+.fight-line-4 { fill: var(--emoji-blue-29); animation: fight-line-shape-2 var(--time) cubic-bezier(.17,0,.83,.83) }
+.fight-line-5 { animation: fight-line-translate-2 var(--time) linear }
+.fight-line-shown-4 { animation: fight-line-shown-3 var(--time) steps(1, end) }
+.fight-line-6 { fill: var(--emoji-blue-29); animation: fight-line-shape-3 var(--time) cubic-bezier(.17,.17,0,1) }
+.fight-line-7 { animation: fight-line-translate-3 var(--time) linear }
+.fight-line-shown-6 { animation: fight-line-shown-5 var(--time) steps(1, end) }
+.fight-smoke-out-9 { fill: var(--emoji-blue-87); animation: fight-smoke-out-shape-8 var(--time) linear }
+.fight-smoke-out-shown-4 { animation: fight-smoke-out-shown-3 var(--time) steps(1, end) }
+.fight-smoke-out-10 { fill: var(--emoji-grey-91); animation: fight-smoke-out-shape-9 var(--time) linear }
+.fight-smoke-out-11 { fill: var(--emoji-blue-87); animation: fight-smoke-out-shape-10 var(--time) linear }
+.fight-smoke-out-shown-6 { animation: fight-smoke-out-shown-5 var(--time) steps(1, end) }
+.fight-smoke-out-12 { fill: var(--emoji-grey-91); animation: fight-smoke-out-shape-11 var(--time) linear }
+.fight-smoke-out-13 { fill: var(--emoji-blue-87); animation: fight-smoke-out-shape-12 var(--time) linear }
+.fight-smoke-out-shown-8 { animation: fight-smoke-out-shown-7 var(--time) steps(1, end) }
+.fight-smoke-out-14 { fill: var(--emoji-grey-91); animation: fight-smoke-out-shape-13 var(--time) linear }
+.fight-mask-5 { fill: #ffffff }
+.fight-graphic { fill: none; stroke: var(--emoji-blue-29); stroke-width: 16; stroke-linecap: round; animation: fight-graphic-shape var(--time) linear }
+.fight-graphic-drawn-2 { animation: fight-graphic-drawn var(--time) steps(1, end) }
+.fight-graphic-2 { translate: 538.2px 151px; animation: fight-graphic-rotate var(--time) linear }
+.fight-graphic-3 { animation: fight-graphic-translate var(--time) linear }
+.fight-mask-6 { fill: none; stroke: #ffffff; stroke-width: 32; stroke-linecap: round; animation: fight-mask-shape-5 var(--time) linear }
+.fight-graphic-shown-2 { animation: fight-graphic-shown var(--time) steps(1, end) }
+.fight-graphic-4 { animation: fight-graphic-translate-2 var(--time) linear }
+.fight-mask-7 { fill: none; stroke: #ffffff; stroke-width: 32; stroke-linecap: round; animation: fight-mask-shape-6 var(--time) linear }
+.fight-mask-drawn-2 { animation: fight-mask-drawn var(--time) steps(1, end) }
+.fight-graphic-shown-4 { animation: fight-graphic-shown-3 var(--time) steps(1, end) }
+.fight-graphic-5 { animation: fight-graphic-translate-3 var(--time) linear, fight-line-scale var(--time) linear }
+.fight-graphic-6 { fill: var(--emoji-blue-29); animation: fight-graphic-shape-2 var(--time) linear }
+.fight-graphic-7 { animation: fight-graphic-translate-4 var(--time) linear }
+.fight-graphic-shown-6 { animation: fight-graphic-shown-5 var(--time) steps(1, end) }
+.fight-graphic-8 { animation: fight-graphic-translate-5 var(--time) linear }
+.fight-mask-8 { fill: none; stroke: #ffffff; stroke-width: 27; stroke-linecap: round; animation: fight-mask-shape-7 var(--time) linear }
+.fight-mask-drawn-4 { animation: fight-mask-drawn-3 var(--time) steps(1, end) }
+.fight-graphic-9 { fill: var(--emoji-blue-29); animation: fight-graphic-shape-3 var(--time) cubic-bezier(.17,.17,0,1) }
+.fight-graphic-10 { animation: fight-graphic-translate-6 var(--time) linear, fight-graphic-scale var(--time) linear }
+.fight-graphic-shown-8 { animation: fight-graphic-shown-7 var(--time) steps(1, end) }
+.fight-graphic-11 { fill: var(--emoji-blue-29); animation: fight-graphic-shape-4 var(--time) linear }
+.fight-graphic-12 { animation: fight-graphic-translate-7 var(--time) linear }
+.fight-graphic-shown-10 { animation: fight-graphic-shown-9 var(--time) steps(1, end) }
+@keyframes fight-mask-shape {
+29.03%,0%{d:path("M13 10c-408 69-542 160-237 131 65-6 149-17 254-35 144-24 246-47 312-67 211-63 48-92-329-29Z")}
+35.48%{d:path("M13 10c-454 84-572 173-124 136 44-4 78-29 133-38 79-13 145-27 200-39 366-83 220-138-209-59Z")}
+38.71%{d:path("M9 10c-506 73-550 196-102 159 44-4 60-52 115-61 79-13 145-27 200-39 366-83 218-121-213-59Z")}
+41.94%{d:path("M16-4c-523 64-580 210-143 200 44-1 94-79 149-88 79-13 145-27 200-39 366-83 227-126-206-73Z")}
+45.16%{d:path("M16-4c-523 64-622 213-185 203 44-1 136-82 191-91 79-13 145-27 200-39 366-83 227-126-206-73Z")}
+51.61%{d:path("M35-20c-529 44-641 229-204 219 44-1 136-82 191-91 79-13 145-27 200-39 366-83 247-125-187-89Z")}
+58.06%{d:path("M40-65c-531-14-730 324-293 314 44-1 220-132 275-141 79-13 145-27 200-39 366-83 273-122-182-134Z")}
+61.29%{d:path("M59-150c-517-121-755 393-318 383 44-1 226-116 281-125 79-13 145-27 200-39 366-83 306-109-163-219Z")}
+64.52%{d:path("M192-165c-517-120-950 418-513 408 44-1 288-126 343-135 79-13 145-27 200-39 366-83 446-124-30-234Z")}
+67.74%{d:path("M192-165c-517-120-912 434-475 424 44-1 250-142 305-151 79-13 144-32 200-39 400-50 446-124-30-234Z")}
+70.97%,100%{d:path("M192-165c-517-120-922 424-485 414 44-1 260-132 315-141 79-13 120 4 176 4 426-2 470-167-6-277Z")}
+}
+@keyframes fight-mask-shape-2 {
+48.39%,0%{d:path("M-6-56c-728 118-479 350-58 205 61-21-1 11 104-7 144-24 268-45 334-65 211-63 135-217-380-133Z")}
+54.84%{d:path("M-6-56c-458 77-628 251-243 202 64-8 184 14 289-4 144-24 268-45 334-65 211-63 135-220-380-133Z")}
+61.29%{d:path("M26-54c-451 109-544 232-275 200 64-7 184 14 289-4 144-24 268-45 334-65 211-63 147-251-348-131Z")}
+67.74%{d:path("M46-50c-472 109-564 228-295 196 64-7 184 14 289-4 144-24 268-45 334-65 211-63 168-242-328-127Z")}
+77.42%{d:path("M103-39c-503 121-607 209-352 185 65-6 184 14 289-4 144-24 268-45 334-65 211-63 224-235-271-116Z")}
+87.1%{d:path("M60-4c-455 94-569 174-300 142 64-7 175 22 280 4 144-24 270-39 334-65 156-63 105-168-314-81Z")}
+93.55%,100%{d:path("M68 9c-460 66-577 161-308 129 64-7 175 22 280 4 144-24 198-64 262-90 156-63 138-96-234-43Z")}
+}
+@keyframes fight-rotation-line-rotate {
+0%,100%{rotate:0deg}
+29.03%{rotate:4deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+77.42%{rotate:-4deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+}
+@keyframes fight-mask-shape-3 {
+0%{d:path("M-50-24c-186-145-304-181-320-141-12 33 42 116 181 232 69 58 131 98 181 123 176 87 214-15-42-214Z")}
+9.68%{d:path("M-50-24c-188-161-317-194-341-147-20 38 28 127 167 243 69 58 132 98 184 124 183 89 236-9-10-220Z")}
+16.13%{d:path("M-72-37c-188-161-317-194-341-147-20 38 28 127 167 243 69 58 132 98 184 124 183 89 236-9-10-220Z")}
+29.03%{d:path("M288 291c-339-440-618-580-746-573-103 6-109 107 30 223 69 58 218 76 300 130 287 188 524 360 416 220Z")}
+38.71%{d:path("M315 309c-206-290-423-498-545-546-201-116-341 71-157 225 56 46 229 41 291 85 283 207 551 434 411 236Z")}
+41.94%{d:path("M327 313c-160-251-351-469-472-530-226-147-456 30-232 221 51 44 223 23 280 64 282 211 538 437 424 245Z")}
+48.39%{d:path("M351 319c-69-173-208-407-325-496-276-208-686-51-384 214 44 39 212-15 260 22 280 220 521 441 449 260Z")}
+51.61%{d:path("M375 328c-60-176-232-416-349-505-276-208-636-63-418 195 56 83 249 1 296 39 281 227 536 466 471 271Z")}
+54.84%{d:path("M376 341c-50-180-233-429-350-518-276-208-586-75-452 176 68 127 285 18 332 56 283 233 528 496 470 286Z")}
+64.52%,100%{d:path("M379 366c-54-178-236-454-353-543-276-208-625-112-478 132 126 209 350 44 392 88 243 255 578 783 439 323Z")}
+}
+@keyframes fight-mask-shape-4 {
+19.35%,0%{d:path("M98 14c-314-243-513-304-539-236-21 55 70 194 305 388 116 97 220 164 304 206 297 146 360-24-70-358Z")}
+25.81%{d:path("M98 14c-314-243-514-301-540-233-21 55 105 164 340 358 116 97 186 191 270 233 297 146 360-24-70-358Z")}
+32.26%{d:path("M51-55c-314-243-426-185-449-133-21 46 72 128 306 323 117 96 176 195 260 237 297 146 313-93-117-427Z")}
+38.71%{d:path("M98 14c-314-243-452-230-474-187-21 42 55 111 290 305 116 97 170 198 254 240 297 146 360-24-70-358Z")}
+41.94%{d:path("M79 12c-313-243-451-204-455-185-10 46 55 111 290 305 116 97 170 198 254 240 297 146 342-26-89-360Z")}
+51.61%{d:path("M88 61c-314-243-441-259-459-239-32 34 50 116 285 310 116 97 170 198 254 240 297 146 350 23-80-311Z")}
+67.74%{d:path("M75 69c-314-243-363-227-385-184-21 42-11 53 224 247 116 97 170 198 254 240 297 146 268-23-93-303Z")}
+80.65%{d:path("M72 68c-276-244-373-225-395-182-21 42 2 52 237 246 116 97 165 111 244 162 272 176 223 47-86-226Z")}
+87.1%,100%{d:path("M60 76c-292-269-366-246-388-203-21 42 7 65 242 259 116 97 141 65 220 116 272 176 229 108-74-172Z")}
+}
+@keyframes fight-rotation-line-rotate-2 {
+0%,100%{rotate:0deg}
+51.61%{rotate:6deg}
+}
+@keyframes fight-ray-shape {
+16.13%,0%,12.9%{d:path("M-26-171c10 0 19 1 23 0 1 0 1 0 1-1 1-13-6-53-6-60-1-3-5-4-6-1-2 7-14 44-17 52-1 6 1 10 5 10Z")}
+48.39%{d:path("M-120-75c19-13 38-23 47-29 0-1 1-3 0-6-16-31-89-173-102-187-5-5-12-4-13 5 0 17 45 182 46 201 1 16 13 23 22 16Z");animation-timing-function:cubic-bezier(.17,.17,.83,.85)}
+80.65%,100%{d:path("M-209-18c13-13 17-14 23-21 0 0 0-2-2-3-12-8-71-68-84-78-5-3-12 4-9 10 6 11 56 82 62 92 3 5 6 4 10 0Z")}
+}
+@keyframes fight-ray-rotate {
+16.13%,0%,12.9%{rotate:-211.63deg}
+80.65%,100%{rotate:-231.63deg}
+}
+@keyframes fight-ray-shown {
+0%,83.87%,100%{opacity:0}
+12.9%{opacity:1}
+}
+@keyframes fight-ray-shape-2 {
+0%,25.81%{d:path("M218-110c1 1 31 32 31 32 17-16 42-40 46-44 2-2 2-4-1-4l-26 5c9-14 27-37 34-47 2-3 1-7-3-4-7 5-69 46-77 51-6 3-8 8-4 11Z")}
+48.73%{d:path("M183-114c3 2 65 70 66 69 35-35 89-88 98-96 4-4 5-9-3-9l-55 12c20-32 58-81 73-103 4-6 2-15-6-10-16 11-148 102-164 111-14 9-18 19-9 26Z")}
+74.19%{d:path("M243-158c2 2 55 78 56 77 39-31 99-76 109-84 4-3 6-8-2-8l-55 4c23-29 66-72 84-93 5-5 4-14-4-10-17 8-159 83-177 90-15 6-19 17-11 24Z")}
+87.1%,100%{d:path("M170-20c1 2 22 92 24 92 48-14 120-34 132-38 5-1 9-5 1-8l-53-17c32-18 89-43 113-55 6-3 9-12 0-11-19 1-179 18-198 18-16 1-24 9-19 19Z")}
+}
+@keyframes fight-ray-rotate-2 {
+0%,25.81%{rotate:85.38deg}
+74.19%,100%{rotate:175.38deg}
+}
+@keyframes fight-ray-shown-3 {
+0%,90.32%,100%{opacity:0}
+25.81%{opacity:1}
+}
+@keyframes fight-ray-shape-3 {
+0%{d:path("M-89-119c20-11 52-22 61-28 1 0 2-2 1-5-13-33-66-126-76-144-4-7-15-6-14 4 1 23 5 132 8 155 2 16 10 24 20 18Z")}
+12.9%{d:path("M-167-173c17-12 39-28 46-34 1-1 1-2 0-4-16-23-84-90-96-105-4-4-10-3-8 4 5 16 40 114 44 131 3 9 8 12 14 8Z")}
+22.58%{d:path("M-193-131c14-13 36-34 42-40 1-1 1-2-1-4-19-16-97-63-111-75-4-3-7-2-5 4 6 13 59 103 65 114 3 5 6 4 10 1Z")}
+41.94%,100%{d:path("M-209-18c13-13 17-14 23-21 0 0 0-2-2-3-12-8-71-68-84-78-5-3-12 4-9 10 6 11 56 82 62 92 3 5 6 4 10 0Z")}
+}
+@keyframes fight-ray-shown-5 {
+0%{opacity:1}
+48.39%,100%{opacity:0}
+}
+@keyframes fight-ray-shape-4 {
+0%,83.87%{d:path("M-45-109c19-6 44-10 53-14 1 0 2-2 1-4-4-31-32-109-37-126-3-7-11-7-13 1-3 17-15 105-17 123-3 15 4 23 13 20Z")}
+100%{d:path("M-89-119c20-11 52-22 61-28 1 0 2-2 1-5-13-33-66-126-76-144-4-7-15-6-14 4 1 23 5 132 8 155 2 16 10 24 20 18Z")}
+}
+@keyframes fight-ray-shown-7 {
+0%{opacity:0}
+83.87%,100%{opacity:1}
+}
+@keyframes fight-ray-shape-5 {
+0%{d:path("M130-160c22 6 49 15 59 17 1 1 6-5 7-7 9-36 17-88 22-114 1-7-1-13-9-8-14 11-62 73-76 86-11 11-14 23-3 26Z")}
+22.58%{d:path("M187-122c15 20 24 28 32 35 1 1 8-1 10-3 27-25 55-54 72-73 5-6 6-13-3-11-20 5-81 24-108 32-15 6-10 11-3 20Z")}
+38.71%,100%{d:path("M195-92c8 23 6 19 11 28 0 1 7 2 10 1 34-14 42-18 66-30 6-4 9-10 0-11-21-2-49-5-77-6-16 0-13 7-10 18Z")}
+}
+@keyframes fight-ray-shown-9 {
+0%{opacity:1}
+41.94%,100%{opacity:0}
+}
+@keyframes fight-ray-shape-6 {
+0%,51.61%{d:path("M-10-93c9-6 35-20 38-23 1 0 1-3 0-4-9-11-59-84-67-91-3-3-5-2-4 3 2 7 23 100 23 109 0 6 6 9 10 6Z")}
+74.19%{d:path("M59-126c18 0 51-5 59-6 1 0 18 0 16-9-8-41-37-160-44-191-2-9-8-7-9 1-1 19-25 157-28 177-3 20-3 29 6 28Z")}
+100%{d:path("M130-160c22 6 49 15 59 17 1 1 6-5 7-7 9-36 17-88 22-114 1-7-1-13-9-8-14 11-62 73-76 86-11 11-14 23-3 26Z")}
+}
+@keyframes fight-ray-shown-11 {
+0%{opacity:0}
+51.61%,100%{opacity:1}
+}
+@keyframes fight-ray-shape-7 {
+0%{d:path("M223-148c2 2 64 70 65 69 36-35 90-87 99-96 3-3 5-9-3-8l-55 11c19-31 58-80 73-103 4-6 1-14-6-9-16 10-148 102-164 111-15 8-18 19-9 25Z")}
+10.97%{d:path("M227-69c2 2 47 82 48 81 42-26 107-65 117-72 5-2 7-7-1-8l-56-2c26-26 74-65 94-84 5-5 5-13-4-10-17 7-166 66-184 72-16 4-21 14-14 23Z")}
+21.94%{d:path("M191-10c1 2 34 89 35 88 46-19 115-48 127-53 5-2 8-6 0-9l-55-9c30-22 83-54 105-69 6-4 8-13-1-11-19 4-175 40-194 43-16 2-23 11-17 20Z")}
+32.26%{d:path("M173 65c1 2 34 89 35 88 46-19 115-48 127-53 5-2 8-6 0-9l-55-9c30-22 83-54 105-69 6-4 8-13-1-11-19 4-175 40-194 43-16 2-23 11-17 20Z")}
+41.94%,100%{d:path("M124 104c1 2 34 89 35 88 46-19 115-48 127-53 5-2 8-6 0-9l-55-9c30-22 83-54 105-69 6-4 8-13-1-11-19 4-175 40-194 43-16 2-23 11-17 20Z")}
+}
+@keyframes fight-ray-shape-8 {
+0%,58.06%{d:path("M11-27c3 0 114-4 114-5 4-50 15-148 16-160 0-5-7-9-10-1-3 6-26 36-35 48-3-12-6-87-10-118-1-8-7-9-9 0-5 18-69 196-75 214-5 15-2 23 9 22Z")}
+87.1%{d:path("M181-157c2 1 97 60 98 59 31-39 94-113 102-123 3-4-1-11-7-7-6 4-42 16-56 21 4-12 43-76 58-103 4-8-1-12-8-6-14 12-167 124-182 135-13 10-15 18-5 24Z")}
+100%{d:path("M223-148c2 2 64 70 65 69 36-35 90-87 99-96 3-3 5-9-3-8-1 0-41 8-55 11 19-31 58-80 73-103 4-6 1-14-6-9-16 10-148 102-164 111-15 8-18 19-9 25Z")}
+}
+@keyframes fight-ray-shown-13 {
+0%{opacity:0}
+58.06%,100%{opacity:1}
+}
+@keyframes fight-smoke-out-shape {
+0%,6.45%{d:path("M204 50c-36-16-70 7-80 31-14 33 4 65 32 75 27 11 58 6 74-23 16-28 9-68-26-83Z")}
+54.84%,100%{d:path("M295 32c-5-1-9 1-9 4-1 3 0 5 3 7 3 1 6 0 9-2 2-3 1-8-3-9Z")}
+}
+@keyframes fight-smoke-out-fade {
+54.84%,0%,6.45%{opacity:1}
+58.06%,100%{opacity:0}
+}
+@keyframes fight-smoke-out-translate {
+0%,6.45%,54.84%,100%{translate:0px 0px}
+32.26%{translate:7.4px 23.4px}
+}
+@keyframes fight-smoke-out-shown {
+0%,58.06%,100%{opacity:0}
+6.45%{opacity:1}
+}
+@keyframes fight-star-translate {
+0%,100%{translate:94.2px 758.2px}
+1.61%{translate:82.1px 763.9px}
+3.23%{translate:73.8px 774.4px}
+4.84%{translate:70.6px 787.4px}
+6.45%{translate:73px 800.5px}
+8.06%{translate:80.2px 811.8px}
+9.68%{translate:90.8px 820px}
+11.29%{translate:103.2px 825.1px}
+12.9%{translate:116.4px 827.6px}
+14.52%{translate:129.9px 828.1px}
+16.13%{translate:143.3px 827.1px}
+17.74%{translate:156.6px 824.9px}
+19.35%{translate:169.6px 821.7px}
+20.97%{translate:182.5px 817.8px}
+22.58%{translate:195.2px 813.3px}
+24.19%{translate:207.7px 808.3px}
+27.42%{translate:232.1px 796.9px}
+30.65%{translate:255.8px 784.2px}
+33.87%{translate:279px 770.5px}
+70.97%,38.71%{translate:312.8px 748.4px}
+74.19%{translate:350.2px 721.4px}
+75.81%{translate:368.1px 706.9px}
+77.42%{translate:384.3px 690.6px}
+79.03%{translate:380.7px 674.3px}
+80.65%{translate:357.8px 675.9px}
+82.26%{translate:335.3px 680.6px}
+83.87%{translate:313px 686.5px}
+85.48%{translate:290.9px 692.9px}
+88.71%{translate:247px 706.9px}
+98.39%{translate:116.2px 751.5px}
+}
+@keyframes fight-star-rotate {
+0%,100%{rotate:0deg}
+38.71%{rotate:-149.77deg;animation-timing-function:steps(1, end)}
+70.97%{rotate:58.2deg}
+}
+@keyframes fight-star-scale {
+0%,100%{scale:1 1}
+70.97%,38.71%{scale:0.44 0.44}
+}
+@keyframes fight-star-translate-2 {
+0%{translate:302.2px 235.8px}
+1.61%{translate:296.7px 227.3px}
+3.23%{translate:290.3px 219.6px}
+4.84%{translate:282.9px 212.7px}
+6.45%{translate:274.8px 206.9px}
+8.06%{translate:265.9px 202.2px}
+9.68%{translate:256.4px 198.7px}
+11.29%{translate:246.6px 196.5px}
+12.9%{translate:236.6px 195.6px}
+14.52%{translate:226.6px 196.2px}
+16.13%{translate:216.7px 198.1px}
+17.74%{translate:207.3px 201.5px}
+19.35%{translate:198.4px 206.4px}
+20.97%{translate:190.5px 212.5px}
+22.58%{translate:183.6px 219.8px}
+24.19%{translate:178px 228.1px}
+25.81%{translate:173.5px 237.2px}
+27.42%{translate:170.4px 246.7px}
+29.03%{translate:168.3px 256.6px}
+30.65%{translate:167.4px 266.6px}
+32.26%{translate:167.3px 276.6px}
+33.87%{translate:168px 286.7px}
+35.48%{translate:169.4px 296.6px}
+37.1%{translate:171.5px 306.5px}
+40.32%{translate:177px 325.8px}
+41.94%{translate:180.5px 335.3px}
+45.16%{translate:188.3px 353.8px}
+46.77%{translate:192.7px 362.8px}
+50%{translate:202.3px 380.6px}
+54.84%{translate:218.1px 406.3px}
+58.06%{translate:229.4px 422.8px}
+61.29%{translate:241.4px 439.1px}
+67.74%,100%{translate:266.6px 470.4px}
+}
+@keyframes fight-star-rotate-2 {
+0%{rotate:0deg}
+67.74%,100%{rotate:-169.92deg}
+}
+@keyframes fight-star-scale-2 {
+0%{scale:1 1}
+19.35%{scale:1.322 1.322}
+48.39%,100%{scale:0.35 0.35}
+}
+@keyframes fight-star-translate-3 {
+0%,100%{translate:302.2px 235.8px}
+1.61%{translate:296.7px 227.3px}
+3.23%{translate:290.3px 219.6px}
+4.84%{translate:282.9px 212.7px}
+6.45%{translate:274.8px 206.9px}
+8.06%{translate:265.9px 202.2px}
+9.68%{translate:256.4px 198.7px}
+11.29%{translate:246.6px 196.5px}
+12.9%{translate:236.6px 195.6px}
+14.52%{translate:226.6px 196.2px}
+16.13%{translate:216.7px 198.1px}
+17.74%{translate:207.3px 201.5px}
+19.35%{translate:198.4px 206.4px}
+20.97%{translate:190.5px 212.5px}
+22.58%{translate:183.6px 219.8px}
+24.19%{translate:178px 228.1px}
+25.81%{translate:173.5px 237.2px}
+27.42%{translate:170.4px 246.7px}
+29.03%{translate:168.3px 256.6px}
+30.65%{translate:167.4px 266.6px}
+32.26%{translate:167.3px 276.6px}
+33.87%{translate:168px 286.7px}
+35.48%{translate:169.4px 296.6px}
+37.1%{translate:171.5px 306.5px}
+40.32%{translate:177px 325.8px}
+41.94%{translate:180.5px 335.3px}
+45.16%{translate:188.3px 353.8px}
+46.77%{translate:192.7px 362.8px}
+50%{translate:202.3px 380.6px}
+54.84%{translate:218.1px 406.3px}
+58.06%{translate:229.4px 422.8px}
+61.29%{translate:241.4px 439.1px}
+67.74%{translate:266.6px 470.4px;animation-timing-function:steps(1, end)}
+74.19%{translate:415.6px 459.4px}
+77.42%{translate:404.6px 430px}
+80.65%{translate:392.9px 400.8px}
+83.87%{translate:380.3px 372px}
+87.1%{translate:366.6px 343.7px}
+90.32%{translate:351.8px 316px}
+93.55%{translate:335.9px 288.8px}
+96.77%{translate:319.3px 262.1px}
+}
+@keyframes fight-star-rotate-3 {
+0%,100%{rotate:0deg}
+67.74%{rotate:-169.92deg;animation-timing-function:steps(1, end)}
+74.19%{rotate:91deg}
+}
+@keyframes fight-star-scale-3 {
+0%,100%{scale:1 1}
+19.35%{scale:1.322 1.322}
+74.19%,48.39%{scale:0.35 0.35}
+}
+@keyframes fight-star-translate-4 {
+0%,16.13%{translate:-96.4px -52.6px}
+20.97%{translate:-113.4px -96.1px}
+24.19%{translate:-126.1px -124.5px}
+25.81%{translate:-132.9px -138.6px}
+30.65%{translate:-154.8px -179.8px}
+42.14%{translate:-209.8px -276.2px}
+43.55%{translate:-217.2px -286.7px}
+45.16%{translate:-227.8px -296.8px}
+46.77%{translate:-240px -304.8px}
+48.39%{translate:-253.4px -310.8px}
+50%{translate:-267.5px -314.9px}
+51.61%{translate:-282px -317.1px}
+53.23%{translate:-296.6px -317.4px}
+54.84%{translate:-311.2px -315.5px}
+56.45%{translate:-325.2px -311.4px}
+58.06%{translate:-338.4px -304.9px}
+59.68%{translate:-349.9px -295.8px}
+61.29%{translate:-359.1px -284.5px}
+62.9%{translate:-365.7px -271.4px}
+64.52%{translate:-369.5px -257.3px}
+66.13%{translate:-370.9px -242.7px}
+67.74%{translate:-370.4px -228px}
+69.35%{translate:-368.2px -213.5px}
+70.97%{translate:-364.7px -199.2px}
+72.58%{translate:-360.3px -185.3px}
+74.19%{translate:-355px -171.6px}
+75.81%{translate:-349px -158.2px}
+77.42%{translate:-342.5px -145px}
+80.65%{translate:-328.1px -119.5px}
+82.26%{translate:-320.3px -107.1px}
+85.48%{translate:-303.8px -82.8px}
+90.32%{translate:-277.3px -47.7px}
+93.55%{translate:-258.7px -25px}
+96.77%,100%{translate:-239.4px -2.8px}
+}
+@keyframes fight-star-rotate-4 {
+0%,16.13%{rotate:91deg}
+42.14%{rotate:0deg;animation-timing-function:linear}
+96.77%,100%{rotate:-138.52deg}
+}
+@keyframes fight-star-scale-4 {
+0%,16.13%,93.55%,96.77%,100%{scale:0.078 0.078}
+42.14%{scale:0.728 0.728}
+57.75%{scale:1.05 1.05}
+}
+@keyframes fight-star-shown {
+0%,96.77%,100%{opacity:0}
+16.13%{opacity:1}
+}
+@keyframes fight-layer-outlines-shape {
+0%,12.9%{d:path("M26 211c0 0-5 10-15 6s-8-14-6-17c2-2 5-5 5-5s7-7 15-2c9 3 5 14 5 14l-4 5 0-1Z")}
+45.16%{d:path("M26 211c0 0-5 10-15 6s-7-15-7-15c0 0 82-193 82-193s2-9 17 0c13 8 8 18 8 18l-85 185 0-1Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+67.74%{d:path("M111 23c0 0-3 10-13 6s-7-16-7-16c0 0 3-5 3-5s7-5 13-2c12 6 6 15 6 15l-2 3 0-1Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+70.97%,100%{d:path("M100 21c0 0-2 4-6 3s-2-7-2-7c0 0 1-2 1-2s3-2 5-1c5 3 3 6 3 6l-1 2 0-1Z")}
+}
+@keyframes fight-layer-outlines-translate {
+0%,12.9%{translate:13.4px 11.8px}
+14.52%{translate:18.4px 0.5px}
+16.13%{translate:24px -12.1px}
+22.58%{translate:47.7px -64.9px}
+25.81%{translate:59.2px -90.4px}
+27.42%{translate:64.6px -102.6px}
+29.03%{translate:69.9px -114.4px}
+30.65%{translate:75px -125.6px}
+32.26%{translate:79.7px -136.3px}
+33.87%{translate:84.2px -146.2px}
+35.48%{translate:88.4px -155.4px}
+37.1%{translate:92.1px -163.8px}
+38.71%{translate:95.4px -171.1px}
+40.32%{translate:98.2px -177.2px}
+41.94%{translate:100.4px -182px}
+43.55%{translate:101.8px -185.1px}
+45.16%{translate:102.4px -186.2px}
+50%{translate:102.6px -186.7px}
+53.23%{translate:102.5px -187.5px}
+58.06%{translate:100.2px -187.5px}
+59.68%{translate:99.8px -188.5px}
+61.29%{translate:100.4px -190px}
+64.52%{translate:104.6px -195.5px}
+70.97%,100%{translate:114.4px -208.2px}
+}
+@keyframes fight-layer-outlines-shown {
+0%,70.97%,100%{opacity:0}
+12.9%{opacity:1}
+}
+@keyframes fight-cloud-shadow-shape {
+0%{d:path("M174-179c-38-127-212-108-251 6-177-78-341 130-231 288-33 34-20 107 50 99-35 139 136 221 267 135 162 76 270-25 252-120 177-61 142-262 35-286 16-56-38-147-122-122Z")}
+5.16%{d:path("M205-168c-20-134-184-174-245-19-177-78-371 58-277 256-51 33-46 131 44 143-22 125 95 226 253 130 67 102 283 92 271-104 179-41 146-238 56-267 21-65 17-138-102-139Z")}
+10.32%{d:path("M221-142c15-157-171-200-233-45-119-104-356-15-304 209-76 30-82 161 31 169-22 125 69 222 225 147 67 102 281 148 298-81 126-23 153-214 69-245 40-59 21-160-86-154Z")}
+15.48%{d:path("M231-133c37-174-176-203-221-54-118-104-339-49-308 171-90 25-132 174 9 205-22 126 59 202 205 147 71 119 298 166 315-63 128-14 174-205 80-246 40-58 46-156-80-160Z")}
+20.65%{d:path("M234-131c49-176-165-209-210-60-118-104-310-51-304 147-122 27-153 194-12 225-35 113 48 203 190 147 59 138 303 187 320-42 143-11 183-184 98-245 49-64 44-168-82-172Z")}
+25.81%{d:path("M252-119c63-158-131-210-195-85-58-90-293-53-303 114-159 18-214 219-50 256-38 83 26 176 144 151 62 151 293 213 353-2 126-5 182-105 119-237 54-45 68-182-68-197Z")}
+30.97%{d:path("M273-110c63-158-123-199-185-108-57-65-260-72-304 99-198-6-229 205-87 273-38 84 16 170 123 150 25 147 235 224 342 30 142 20 214-82 151-214 89-51 96-215-40-230Z")}
+36.13%{d:path("M281-107c48-124-92-183-180-109-57-65-247-75-297 89-205-34-247 207-104 275-38 83-3 158 104 143 25 147 213 217 342 49 119 30 220-71 169-204 89-51 100-208-34-243Z")}
+41.29%{d:path("M283-99c42-98-71-183-162-115-56-66-224-92-300 82-195-65-266 195-120 270-38 84-13 153 94 139 16 153 200 209 321 69 109 39 221-33 199-189 106-41 119-233-32-256Z")}
+46.45%{d:path("M300-78c42-98-53-164-150-123-43-75-209-120-273 42-194-66-317 173-181 283-50 50-24 128 69 128-21 145 151 223 298 98 122 52 252 0 230-157 105-28 158-210 7-271Z")}
+51.61%,100%{d:path("M296-56c25-101-66-138-122-122-18-111-204-127-250 3-205-77-324 148-232 291-46 43-8 109 49 104-27 132 144 230 274 118 95 80 259 35 244-117 135-23 186-217 37-277Z")}
+}
+@keyframes fight-cloud-shadow-scale {
+0%{scale:1 1}
+24.19%{scale:1.05 1.05}
+51.61%,100%{scale:0.95 0.95}
+}
+@keyframes fight-cloud-shadow-shown {
+0%{opacity:1}
+51.61%,100%{opacity:0}
+}
+@keyframes fight-cloud-inside-shape {
+0%{d:path("M-59-160c-1 13-3 18-15 14-221-75-271 70-241 184 1 5 3 10 4 15 16 48 46 88 82 101-8 125 98 181 202 181 99 0 196-50 193-141 0-17 6-16 26-21 163-38 103-182 62-206-8-5-5-22-4-30 7-71-32-103-88-88-11 3-8 3-10-8-31-166-208-100-211-1Z")}
+4.84%{d:path("M-24-168c-2 12-6 16-17 11-214-96-288 25-279 152 1 5 1 11 2 16 7 55 28 108 60 144 10 107 110 169 212 178 96 9 194-29 220-121 4-16 10-22 31-27 143-37 90-173 53-204-7-6-1-23 1-30 15-61-16-91-74-91-11 0-10-1-10-12-5-169-177-159-199-16Z")}
+10.32%{d:path("M7-168c-3 12-21 14-30 7-175-124-268-25-287 104-1 6-1 12-2 17-5 57 2 118 23 168-2 113 104 188 218 207 108 17 224-17 265-118 6-15 14-17 34-23 105-28 80-147 41-175-13-9-13-24-8-30 37-52 12-90-45-99-11-2-16-8-14-19 36-186-157-192-195-39Z")}
+16.13%{d:path("M25-174c-2 12-19 13-28 5-160-139-289 5-292 139 0 6 0 12 0 17-51 27-2 152 21 179 30 75 89 143 205 155 114 57 231 11 263-83 5-16 10-20 31-27 120-38 76-145 49-177-9-12-10-22-4-28 51-56 15-104-42-116-11-2-19-4-17-15 46-184-162-196-186-49Z")}
+20.97%{d:path("M39-181c-3 12-10 15-19 8-160-122-281 6-298 116 0 4-1 9-1 14-77 53-33 180 24 219 21 55 53 112 163 125 80 89 259 77 282-41 3-16 14-30 35-34 102-20 76-132 51-172-8-13-7-13-2-19 77-91 13-135-44-147-11-3-13-3-11-14 46-184-152-192-180-55Z")}
+25.81%{d:path("M67-194c-5 11-12 17-20 9-132-123-237-1-274 73-2 5-7 22-16 26-105 53-74 208-17 247-1 37 19 107 109 130 80 72 289 105 328-11 5-16 8-30 29-34 64-12 95-104 68-157-7-13-7-13-2-19 85-97 24-164-32-176-11-3-13-2-9-13 53-174-110-190-164-75Z")}
+30.97%{d:path("M87-199c-8 9-10 10-16 6-142-103-234-4-270 71-2 4-5 19-14 22-116 42-101 190-53 249-7 40 29 141 102 139 61 65 220 118 311 19 11-12 19-12 38-21 75-34 79-83 79-157 1-15 7-16 12-22 91-106 29-195-27-207-11-3-14-3-9-13 68-154-83-173-153-86Z")}
+36.13%{d:path("M109-203c-10 7-16 3-21-1-131-103-231-4-261 72-2 5-9 26-28 23-121-21-133 185-59 264 0 40 32 126 97 137 61 65 203 85 280 30 13-9 39-27 50-39 30-31 46-47 65-93 6-15 4-17 10-22 111-114 76-210 27-238-10-6-12-7-9-18 46-137-68-174-151-115Z")}
+41.29%{d:path("M131-201c-11 7-17-1-23-5-174-120-234 6-264 82-2 5-7 16-24 7-145-70-178 184-68 272 0 40 24 123 87 139 69 58 195 66 272 24 15-7 38-25 49-37 30-31 46-41 59-91 5-20 12-33 19-36 133-65 65-183 17-211-10-6-18-14-13-25 54-114-61-150-111-119Z")}
+46.45%{d:path("M153-168c-11 6-19-8-22-14-87-163-222-38-232 45 0 5-15 17-30 8-159-95-276 122-109 288 2 44 16 101 68 128 75 50 169 72 251 38 15-6 35-22 47-33 24-23 46-54 59-89 7-19 15-31 22-34 163-71 91-182 45-215-9-6-15-13-8-22 71-100-18-139-91-100Z")}
+51.61%,100%{d:path("M163-151c-11 7-12-5-14-12-24-152-188-107-210 6-1 5-3 14-19 6-182-91-365 109-150 307-3 51 11 91 49 121 75 50 169 73 251 39 15-6 35-22 47-34 24-22 36-53 49-88 7-19 17-19 25-21 168-43 98-176 67-204-8-7-14-14-11-25 27-77-44-117-84-95Z")}
+}
+@keyframes fight-cloud-shadow-shape-2 {
+0%,51.61%{d:path("M174-179c-38-127-212-108-251 6-177-78-341 130-231 288-33 34-20 107 50 99-35 139 136 221 267 135 162 76 270-25 252-120 177-61 142-262 35-286 16-56-38-147-122-122Z")}
+56.45%{d:path("M205-168c-20-134-184-174-245-19-177-78-371 58-277 256-51 33-46 131 44 143-22 125 95 226 253 130 67 102 283 92 271-104 179-41 146-238 56-267 21-65 17-138-102-139Z")}
+61.29%{d:path("M221-142c15-157-171-200-233-45-119-104-356-15-304 209-76 30-82 161 31 169-22 125 69 222 225 147 67 102 281 148 298-81 126-23 153-214 69-245 40-59 21-160-86-154Z")}
+66.13%{d:path("M231-133c37-174-176-203-221-54-118-104-339-49-308 171-90 25-132 174 9 205-22 126 59 202 205 147 71 119 298 166 315-63 128-14 174-205 80-246 40-58 46-156-80-160Z")}
+70.97%{d:path("M234-131c49-176-165-209-210-60-118-104-310-51-304 147-122 27-153 194-12 225-35 113 48 203 190 147 59 138 303 187 320-42 143-11 183-184 98-245 49-64 44-168-82-172Z")}
+75.81%{d:path("M252-119c63-158-131-210-195-85-58-90-293-53-303 114-159 18-214 219-50 256-38 83 26 176 144 151 62 151 293 213 353-2 126-5 182-105 119-237 54-45 68-182-68-197Z")}
+80.65%{d:path("M273-110c63-158-123-199-185-108-57-65-260-72-304 99-198-6-229 205-87 273-38 84 16 170 123 150 25 147 235 224 342 30 142 20 214-82 151-214 89-51 96-215-40-230Z")}
+85.48%{d:path("M281-107c48-124-92-183-180-109-57-65-247-75-297 89-205-34-247 207-104 275-38 83-3 158 104 143 25 147 213 217 342 49 119 30 220-71 169-204 89-51 100-208-34-243Z")}
+95.16%{d:path("M300-78c42-98-53-164-150-123-43-75-209-120-273 42-194-66-317 173-181 283-50 50-24 128 69 128-21 145 151 223 298 98 122 52 252 0 230-157 105-28 158-210 7-271Z")}
+100%{d:path("M296-56c25-101-66-138-122-122-18-111-204-127-250 3-205-77-324 148-232 291-46 43-8 109 49 104-27 132 144 230 274 118 95 80 259 35 244-117 135-23 186-217 37-277Z")}
+}
+@keyframes fight-cloud-shadow-scale-2 {
+0%,51.61%{scale:0.95 0.95}
+77.42%{scale:1.07 1.07}
+100%{scale:1 1}
+}
+@keyframes fight-cloud-inside-shape-2 {
+0%,51.61%{d:path("M-59-160c-1 13-3 18-15 14-221-75-271 70-241 184 1 5 3 10 4 15 16 48 46 88 82 101-8 125 98 181 202 181 99 0 196-50 193-141 0-17 6-16 26-21 163-38 103-182 62-206-8-5-5-22-4-30 7-71-32-103-88-88-11 3-8 3-10-8-31-166-208-100-211-1Z")}
+56.45%{d:path("M-22-169c-2 13-6 16-16 11-215-97-290 23-282 150 0 6 1 11 1 17 7 54 28 109 59 146 11 105 111 168 213 178 96 10 194-27 221-120 5-15 11-22 32-27 142-37 89-173 52-204-6-6 0-23 1-30 16-61-14-90-72-91-11 0-10-1-11-13-3-169-174-175-198-17Z")}
+61.29%{d:path("M7-168c-3 12-21 14-30 7-175-124-268-25-287 104-1 6-1 12-2 17-5 57 2 118 23 168-2 113 104 188 218 207 108 17 224-17 265-118 6-15 14-17 34-23 105-28 80-147 41-175-13-9-13-24-8-30 37-52 12-90-45-99-11-2-16-8-14-19 36-186-157-192-195-39Z")}
+66.13%{d:path("M25-174c-1 12-19 13-28 5-160-139-289 5-292 139 0 6 0 12 0 17-51 27-2 152 21 179 30 75 89 143 205 155 114 57 231 11 263-83 5-16 10-20 31-27 120-38 76-145 49-177-9-12-10-22-4-28 51-56 15-104-42-116-11-2-19-4-17-15 46-184-165-212-186-49Z")}
+70.97%{d:path("M39-181c-2 12-10 15-19 8-160-122-281 6-298 116 0 4-1 9-1 14-77 53-33 180 24 219 21 55 53 112 163 125 80 89 259 77 282-41 3-16 14-30 35-34 102-20 76-132 51-172-8-13-7-13-2-19 77-91 13-135-44-147-11-3-11-2-9-13 46-184-155-213-182-56Z")}
+75.81%{d:path("M67-194c-5 11-12 17-20 9-132-123-237-1-274 73-2 5-7 22-16 26-105 53-74 208-17 247-1 37 19 107 109 130 80 72 289 105 328-11 5-16 8-30 29-34 64-12 95-104 68-157-7-13-7-13-2-19 85-97 24-164-32-176-11-3-13-2-9-13 53-174-110-190-164-75Z")}
+80.65%{d:path("M87-199c-8 9-10 10-16 6-142-103-234-4-270 71-2 4-5 19-14 22-116 42-101 190-53 249-7 40 29 141 102 139 61 65 220 118 311 19 11-12 19-12 38-21 75-34 79-83 79-157 1-15 7-16 12-22 91-106 29-195-27-207-11-3-14-3-9-13 68-154-83-173-153-86Z")}
+85.48%{d:path("M109-203c-10 7-16 3-21-1-131-103-231-4-261 72-2 5-9 26-28 23-121-21-133 185-59 264 0 40 32 126 97 137 61 65 203 85 280 30 13-9 39-27 50-39 30-31 46-47 65-93 6-15 4-17 10-22 111-114 76-210 27-238-10-6-12-7-9-18 46-137-68-174-151-115Z")}
+90.32%{d:path("M131-201c-11 7-17-1-23-5-174-120-234 6-264 82-2 5-7 16-24 7-145-70-178 184-68 272 0 40 24 123 87 139 69 58 195 66 272 24 15-7 38-25 49-37 30-31 46-41 59-91 5-20 12-33 19-36 133-65 82-187 34-215-10-6-18-14-13-25 54-114-78-146-128-115Z")}
+95.16%{d:path("M153-168c-11 6-19-8-22-14-87-163-222-38-232 45 0 5-15 17-30 8-159-95-276 122-109 288 2 44 16 101 68 128 75 50 169 72 251 38 15-6 35-22 47-33 24-23 46-54 59-89 7-19 15-31 22-34 163-71 91-182 45-215-9-6-15-13-8-22 71-100-18-139-91-100Z")}
+100%{d:path("M163-151c-11 7-12-5-14-12-24-152-188-107-210 6-1 5-3 14-19 6-182-91-365 109-150 307-3 51 11 91 49 121 75 50 169 73 251 39 15-6 35-22 47-34 24-22 36-53 49-88 7-19 17-19 25-21 168-43 98-176 67-204-8-7-14-14-11-25 27-77-44-117-84-95Z")}
+}
+@keyframes fight-ray-shape-9 {
+0%{d:path("M55 261c-23 13-62 24-72 28-1 0-2 2-1 4 5 35 28 166 32 183 1 7 12 6 15-3 6-17 38-171 42-190 4-15 7-35-16-22Z")}
+13.71%{d:path("M-8 283c-20 0-44-2-55-6-1-1-5 0-6 6-6 21-15 81-16 90 0 4 12 7 17 3 8-6 58-67 66-75 6-7 13-18-6-18Z")}
+30.55%{d:path("M-67 277c-11-4-28-9-33-14 0 0-3 0-4 3-8 11-24 44-27 49-1 3 6 6 9 5 6-2 49-28 55-31 5-3 11-8 0-12Z");animation-timing-function:cubic-bezier(.17,.17,.83,.86)}
+48.39%,100%{d:path("M-150 230c-3-1-10-3-11-4-1 0-2 0-3 1-2 3-2 7-2 9 1 6 6 3 7 3 1-1 7-4 9-5 1-1 2-3 0-4Z")}
+}
+@keyframes fight-ray-shape-10 {
+0%,54.84%{d:path("M136 94c-1 14-7 26-10 33-1 2 1 3 3 3 20 6 55 13 65 15 4 1 5-3 2-6-6-7-37-41-44-48-6-6-14-11-16 3Z");animation-timing-function:cubic-bezier(.17,.19,.83,.83)}
+68.95%{d:path("M155 167c-9 25-23 44-31 55-2 3 1 6 3 8 28 22 78 54 91 64 6 5 9-2 6-10-6-17-37-97-45-114-6-14-15-28-24-3Z")}
+83.87%{d:path("M139 198c-14 22-50 52-62 61-7 6-3 9-2 12 19 31 120 179 129 193 5 8 13 0 12-9-3-17-48-231-51-249-3-15-12-30-26-8Z")}
+100%{d:path("M55 261c-23 13-62 24-72 28-1 0-2 2-1 4 5 35 28 166 32 183 1 7 12 6 15-3 6-17 38-171 42-190 4-15 7-35-16-22Z")}
+}
+@keyframes fight-ray-shown-15 {
+0%{opacity:0}
+54.84%,100%{opacity:1}
+}
+@keyframes fight-ray-shape-11 {
+0%{d:path("M-46 162c-26-3-35-53-46-56-1 0-18 10-19 13-17 31-56 110-63 126-3 6 6 11 14 6 14-9 100-49 114-61 12-11 27-24 0-28Z")}
+6.45%{d:path("M-36 185c-26-4-35-43-46-44-1 0-10 6-11 9-10 33-43 124-47 140-2 7 8 10 15 4 15-12 79-68 93-81 11-11 23-23-4-28Z")}
+12.9%{d:path("M-25 208c-26-6-36-33-47-32-1 0-3 2-3 5-4 34-18 100-19 117 0 7 9 8 16 1 15-15 47-49 60-63 11-12 19-22-7-28Z")}
+25.81%{d:path("M23 249c-8 2-34 0-46-2-1 0 0 7 1 10 10 33 9 42 15 58 3 6 9 4 12-5 7-20 12-32 17-50 2-5 7-12 1-11Z")}
+32.26%{d:path("M38 261c-5 2-21 7-33 7-1 0 2 5 3 7 13 20 14 26 22 35 2 4 6 3 7-4 1-15 2-25 2-38 0-4 3-9-1-7Z")}
+45.16%,100%{d:path("M45 251c-4 3-15 11-27 13 0 0 3 3 4 4 15 14 17 18 25 24 3 3 6 2 5-3-2-13-3-22-5-33-1-3 1-7-2-5Z")}
+}
+@keyframes fight-ray-shape-12 {
+0%,70.97%{d:path("M34 35c-5-3-12-17-13-19-1 0-1 0-2 1-7 5-21 21-24 24-2 1-1 5 2 4 4-1 27-1 32-2 3-2 11-4 5-8Z")}
+87.1%{d:path("M-9 81c-18-10-42-52-48-57-1-1-4-3-5-1-19 22-61 77-72 90-4 4 1 13 8 11 14-3 77-16 102-22 13-3 33-10 15-21Z")}
+100%{d:path("M-46 162c-26-3-51-43-61-46-1 0-3 0-4 3-17 31-56 110-63 126-3 6 6 11 14 6 14-9 100-49 114-61 12-11 27-24 0-28Z")}
+}
+@keyframes fight-ray-shown-17 {
+0%{opacity:0}
+70.97%,100%{opacity:1}
+}
+@keyframes fight-fill-cloud-shape {
+0%{d:path("M-144 15c0 0-43 114 58 114 9 39 54 102 153 52 119-60-25-130-25-130l-186-36Z")}
+6.45%{d:path("M-166 34c0 0-31 127 77 98-2 39 24 66 87 80 130 28 38-155 38-155l-202-23Z")}
+12.9%{d:path("M-169 39c0 0-24 120 85 91-2 39 16 87 78 93 132 12 39-161 39-161l-202-23Z")}
+19.35%{d:path("M-169 47c0 0-32 127 77 98-2 39 24 80 86 86 132 12 39-161 39-161l-202-23Z")}
+25.81%{d:path("M-169 52c0 0-32 127 77 98-2 39 24 79 86 85 132 13 39-161 39-161l-202-22Z")}
+29.03%{d:path("M-171 70c0 0-32 127 77 98-2 39 24 91 86 97 130 10 54-181 54-181l-217-14Z")}
+32.26%{d:path("M-173 89c0 0-31 127 77 98-2 39 27 79 89 83 129 9 66-176 66-176l-232-5Z")}
+45.16%,100%{d:path("M-155 106c0 0-32 127 77 98-2 39 31 101 93 93 148-20 32-169 32-169l-202-22Z")}
+}
+@keyframes fight-fill-cloud-shape-2 {
+0%,70.97%{d:path("M17-74c0 0-59 114-7 115-2 39 62 11 124 3 147-20-15-81-15-81l-102-37Z")}
+77.42%{d:path("M19-79c0 0-91 143-31 136-1 33 44 30 98 23 128-16 1-89 1-89l-68-70Z")}
+87.1%{d:path("M-76-12c0 0-41 112 32 94-2 24 16 58 58 53 99-12 25-100 25-100l-115-47Z")}
+96.77%{d:path("M-114-35c0 0-70 162 33 155 6 39 58 87 149 47 126-50-22-124-22-124l-160-78Z")}
+100%{d:path("M-153 18c0 0-43 114 58 114 9 39 54 102 153 52 119-60-25-130-25-130l-186-36Z")}
+}
+@keyframes fight-smoke-shape {
+0%{d:path("M-36-107c-3-18-38-20-62 2-24 23-28 63-17 67 18 5 7-18 37-44 19-16 45-9 42-25Z")}
+4.84%{d:path("M-40-119c-3-19-45-13-66 2-27 20-28 63-17 67 18 5 5-20 36-44 20-16 49-14 47-25Z")}
+12.9%,51.61%,100%{d:path("M-63-132c-2-9-29-11-50 4-20 15-24 57-17 58 9 0 7-28 27-43 21-14 41-12 40-19Z")}
+}
+@keyframes fight-smoke-fade {
+9.68%,0%{opacity:1}
+11.29%{opacity:0.811}
+14.52%{opacity:0.186}
+16.13%,51.61%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-2 {
+0%{d:path("M147 2c-15 7-1 16-33 54-34 40-62 30-61 47 1 12 58 8 86-25 29-34 20-82 8-76Z")}
+25.81%{d:path("M190 70c-7 3-7 26-13 37-10 18-31 17-31 22 1 9 35 5 46-14 11-20 5-49-2-45Z")}
+33.87%,51.61%,100%{d:path("M195 99c-7 4-1 3-7 14-3 5-8 4-8 10 1 6 15 2 18-3 4-10 4-24-3-21Z")}
+}
+@keyframes fight-smoke-fade-3 {
+14.52%,0%{opacity:1}
+16.13%{opacity:0.949}
+27.42%{opacity:0.074}
+29.03%,51.61%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-3 {
+0%{d:path("M95-156c-50-24-84-3-82 12 2 16 36 0 71 19 34 18 35 42 51 37 8-3 9-45-40-68Z")}
+20.97%{d:path("M144-204c-26-12-48-2-47 6 1 11 14-1 40 11 24 12 17 28 29 24 5-3 1-30-22-41Z")}
+32.26%{d:path("M142-211c-9-5-16 0-16 3 0 4 2 8 9 11 7 2 8 4 12 2 4-1 3-12-5-16Z")}
+33.87%,51.61%,100%{d:path("M142-212c-7-3-13 1-13 3 0 3 1 9 6 11 5 1 6 1 10 0 4-2 3-10-3-14Z")}
+}
+@keyframes fight-smoke-shape-4 {
+0%{d:path("M20 10c-2-9-21-11-28-3-9 12-7 22-2 24 9 3 8-3 14-9 6-8 17-4 16-12Z")}
+20.97%{d:path("M19 9c-2-10-21-11-28-3-9 11-7 22-2 24 9 2 8-4 14-10 6-7 17-3 16-11Z")}
+25.81%{d:path("M6-11c-1-10-21-11-27-4-10 12-10 22-5 24 9 3 8-2 14-8 6-8 19-4 18-12Z")}
+45.16%{d:path("M-24-76c-3-17-40-14-53 1-19 22-11 52-1 55 18 5 7-20 18-32 14-15 38-8 36-24Z")}
+46.77%{d:path("M-27-82c-3-18-41-15-55 1-20 23-12 55-1 58 18 6 7-21 19-34 14-16 40-8 37-25Z")}
+51.61%,100%{d:path("M-36-107c-3-18-38-20-62 2-24 23-28 63-17 67 18 5 7-18 37-44 19-16 45-9 42-25Z")}
+}
+@keyframes fight-smoke-fade-5 {
+17.74%,0%{opacity:0}
+20.97%,51.61%,100%{opacity:1}
+}
+@keyframes fight-smoke-shape-5 {
+19.35%,0%{d:path("M25 18c-4 8 12 10 16 16 6 9-5 17 1 22 4 4 19-7 18-25-2-24-33-18-35-13Z")}
+20.97%{d:path("M25 17c-3 9 13 10 17 16 6 10-5 18 0 24 5 3 20-8 19-27-2-24-34-18-36-13Z")}
+25.81%{d:path("M31 7c-3 13 16 13 21 21 8 14-5 22 2 29 6 5 21-10 18-36-4-34-39-21-41-14Z")}
+40.32%{d:path("M82-29c-10 12 17 37 13 53-14 48-40 40-33 55 5 11 55-8 67-49 17-56-38-68-47-59Z")}
+41.94%{d:path("M90-29c-12 11 15 37 8 55-15 50-43 41-36 56 5 11 57-7 71-48 19-56-34-72-43-63Z")}
+51.61%,100%{d:path("M147 2c-15 7-1 16-33 54-34 40-62 30-61 47 1 12 58 9 86-25 29-34 20-82 8-76Z")}
+}
+@keyframes fight-smoke-shape-6 {
+19.35%,0%{d:path("M41-12c-8-8-24-4-24-1-2 7-3-5 8 8 8 11-8 25 3 28 12 5 32-17 13-35Z")}
+20.97%{d:path("M41-14c-8-8-24-4-24-1-2 7-3-5 8 8 9 12-8 26 3 30 13 4 33-19 13-37Z")}
+25.81%{d:path("M46-39c-10-10-26-10-27-6-1 11-4 1 9 19 12 16-6 37 7 41 16 5 36-30 11-54Z")}
+40.32%{d:path("M79-110c-19-15-53-10-51 0 3 19 10 0 35 28 21 23 3 59 25 65 25 8 53-43-9-93Z")}
+41.94%{d:path("M82-117c-21-16-57-10-55 1 4 19 13 0 40 28 22 22 5 59 27 65 25 7 52-44-12-94Z")}
+51.61%,100%{d:path("M95-157c-50-23-84-3-82 13 2 15 36 0 71 19 34 18 35 42 51 37 8-3 9-45-40-69Z")}
+}
+@keyframes fight-smoke-shape-7 {
+0%{d:path("M-212-77c-5-4-16 1-26 14-12 15-23 41-20 75 2 29 11 52 21 69 11 18 23 26 30 22 7-6 5-12 1-23-5-13-14-33-16-66-1-25 6-49 10-67 3-12 4-21 0-24Z")}
+4.84%{d:path("M-210-79c-7-6-40 5-46 31-7 29 0 41 1 49 1 11-10 27-2 55 8 31 31 49 39 43 10-7-5-21-11-43-3-10-9-32-9-55 0-17 4-28 11-43 9-17 23-33 17-37Z")}
+6.45%,100%{d:path("M-210-79c-7-6-42 5-47 31-6 31 2 42 2 48 1 10-11 26-4 55 9 31 32 50 41 44 9-8-6-22-13-45-2-9-9-31-8-54 0-16 4-26 11-41 9-18 24-34 18-38Z")}
+}
+@keyframes fight-smoke-shape-8 {
+0%{d:path("M-160 59c-5 3 0 32 10 49 16 28 59 23 59 23s-3 47 54 68c51 18 107-13 99-38-6-16-29 14-77-3-41-16-40-64-44-66s-25 8-55 3-39-40-46-36Z")}
+4.84%{d:path("M-168 77c-6 4-2 26 8 43 16 28 71 12 71 12s-11 47 46 67c51 19 105-7 96-32-6-15-31 20-78 3-42-16-46-55-50-57s-22 1-51-4-36-36-42-32Z")}
+6.45%,100%{d:path("M-169 79c-5 3-2 25 8 42 16 28 72 11 72 11s-11 47 46 68c51 18 104-7 96-32-6-16-31 20-79 3-41-16-46-54-50-56s-21 0-51-5-35-35-42-31Z")}
+}
+@keyframes fight-smoke-shown {
+0%{opacity:1}
+6.45%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-9 {
+0%,6.45%{d:path("M-58 12c-2 0-1 0-2 1-1 2-2 3-2 5 0 2 0 4 2 5 1 1 2 1 3 1 2-1 1-1 2-2 0 0 0-1 1-3 0-1 1-4-1-6 0-1-1-1-3-1Z")}
+12.9%{d:path("M-63 5c-2-1-3 0-5 2-2 3-3 7-3 12 0 4 1 8 3 10 2 3 5 4 6 4 3-1 2-2 2-4 0-1-2-5-2-9 0-4 2-9 1-12 0-2 0-3-2-3Z")}
+19.35%{d:path("M-84-10c-2-1-5 0-8 3-4 5-7 14-6 23 0 8 2 14 5 19 3 4 9 8 11 7 2-2 2-4 1-6-2-4-5-10-6-19 0-7 2-16 3-21 1-3 1-5 0-6Z")}
+51.61%,100%{d:path("M-212-77c-5-4-16 1-26 14-12 15-23 41-20 75 2 29 11 52 21 69 11 18 23 26 30 22 7-6 5-12 1-23-5-13-14-33-16-66-1-25 6-49 10-67 3-12 4-21 0-24Z")}
+}
+@keyframes fight-smoke-shape-10 {
+0%,6.45%{d:path("M-9 24c-1 0-1 5 0 9 2 7 12 8 12 8s-2 9 8 15c9 6 20 5 20-1-1-3-1-5-9-11-8-5 0-11-5-15-4-3-8-1-13-3s-9-4-13-2Z")}
+20.97%{d:path("M-10 25c-1 0-1 5 0 9 2 7 12 7 12 7s-1 9 8 16c9 6 21 4 20-1 0-4-1-6-9-11-7-5 0-11-4-15-5-3-9-1-14-3s-9-4-13-2Z")}
+25.81%{d:path("M-24 38c-1 1 0 6 2 10 3 6 13 5 13 5s0 9 11 13c10 5 21 1 19-4-1-4-2-6-11-10-8-3-1-10-7-13-5-3-8 0-14-1s-9-2-13 0Z")}
+51.61%,100%{d:path("M-160 59c-5 3 0 32 10 49 16 28 59 23 59 23s-3 47 54 68c51 18 107-13 99-38-6-16-29 14-77-3-41-16-40-64-44-66-4-2-25 8-55 3s-39-40-46-36Z")}
+}
+@keyframes fight-smoke-fade-7 {
+17.74%,0%,6.45%{opacity:0}
+20.97%,51.61%,100%{opacity:1}
+}
+@keyframes fight-smoke-shape-11 {
+0%,6.45%{d:path("M24 12c-6-1-7 2-8 3-5 3-3 9 0 11 2 2 5 5 10 3s7-6 5-10c0-2-1-7-7-7Z")}
+20.97%,51.61%,100%{d:path("M28-18c-24-3-24 15-23 21-33 6-18 35-2 41 0 11 15 26 37 15s28-30 8-46c4-7 5-28-20-31Z")}
+}
+@keyframes fight-smoke-fade-9 {
+19.35%,0%,6.45%{opacity:1}
+20.97%{opacity:0.871}
+22.58%{opacity:0.246}
+24.19%,51.61%,100%{opacity:0}
+}
+@keyframes fight-smoke-shown-3 {
+0%{opacity:0}
+6.45%,100%{opacity:1}
+}
+@keyframes fight-smoke-shape-12 {
+0%,6.45%{d:path("M-209-83c-3-14-34 3-45 18-14 19-15 49-3 52s8-13 23-36c9-15 27-27 25-34Z")}
+11.29%{d:path("M-214-92c-2-7-31 7-40 20-7 11-18 36-11 37s14-14 23-27c6-8 29-25 28-30Z")}
+12.9%,51.61%,100%{d:path("M-215-93c-2-7-30 7-39 20-6 10-18 34-12 36s15-15 23-26c5-8 29-26 28-30Z")}
+}
+@keyframes fight-smoke-fade-11 {
+0%,6.45%{opacity:1}
+8.06%{opacity:0.63}
+9.68%{opacity:0.146}
+11.29%,51.61%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-13 {
+0%,6.45%{d:path("M-258 4c-12 2-13 24-7 51 6 27 27 60 40 47 7-8-7-17-17-47-9-27-3-52-16-51Z")}
+17.74%{d:path("M-295 37c-4 0-6 6 0 34 5 18 21 32 23 29 3-3-1-1-12-32-9-26-7-30-11-31Z")}
+19.35%,51.61%,100%{d:path("M-297 40c-4-1-6 4 0 32 5 18 20 30 22 28 3-3-1 0-11-31-9-26-8-29-11-29Z")}
+}
+@keyframes fight-smoke-fade-13 {
+16.13%,0%,6.45%{opacity:1}
+17.74%{opacity:0.763}
+19.35%{opacity:0.337}
+20.97%,51.61%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-14 {
+0%,6.45%{d:path("M-171 74c-13 1-1 49 19 63 22 15 62-4 61-12-3-14-24 2-48-10-26-14-24-42-32-41Z")}
+33.87%,51.61%,100%{d:path("M-202 160c-2 0-3 9 3 12 6 2 8 3 10 1 1-3-1-3-6-6-5-3-5-6-7-7Z")}
+}
+@keyframes fight-smoke-fade-15 {
+27.42%,0%,6.45%{opacity:1}
+29.03%{opacity:0.872}
+32.26%{opacity:0.247}
+33.87%,51.61%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-15 {
+0%,6.45%{d:path("M-86 133c-19 8-1 56 55 74s88-30 72-39c-11-6 0 23-70 6-47-12-40-49-57-41Z")}
+33.87%,51.61%,100%{d:path("M-43 261c-10 5 34 24 65 14s44-35 34-33c-11 1 0 7-39 22-26 10-49-9-60-3Z")}
+}
+@keyframes fight-smoke-cloud-scale {
+0%{scale:1 1}
+22.58%{scale:1.03 1.03}
+50%{scale:0.98 0.98;animation-timing-function:linear}
+51.61%,100%{scale:0.981 0.981}
+}
+@keyframes fight-layer-outlines-shape-2 {
+0%,100%{d:path("M28 138c0 0-7 10-17 1s-2-17-2-17l94-117c0 0 4-5 14 2s4 12 4 12l-93 118 0 1Z")}
+64.52%,45.16%{d:path("M73 82c0 0-6 11-16 3s-2-18-2-18l1-1c0 0 4-4 14 2s4 13 4 13l0 0-1 1Z")}
+}
+@keyframes fight-layer-outlines-translate-2 {
+0%,100%{translate:813.8px 217.4px}
+45.16%{translate:890.8px 120.4px}
+64.52%{translate:738.8px 322.4px}
+}
+@keyframes fight-layer-outlines-scale {
+41.94%,0%,67.74%,100%{scale:1 1}
+61.29%,48.39%{scale:0 0}
+}
+@keyframes fight-smoke-out-shape-2 {
+0%,100%{d:path("M-233 258c-53 2-62 60-20 87 41 27 68 7 78-14 10-20-5-74-58-73Z")}
+29.03%{d:path("M-333 246c-37 1-45 42-15 61 27 17 46 4 54-11 8-14-2-52-39-50Z")}
+66.13%{d:path("M-428 296c-22 1-28 26-11 37 15 9 27 1 33-9 5-7 0-28-22-28Z");animation-timing-function:steps(1, end)}
+70.97%{d:path("M-161 187c-53 2-62 60-20 87 41 27 68 7 78-14 10-20-5-74-58-73Z")}
+}
+@keyframes fight-smoke-out-fade-3 {
+66.13%,0%,70.97%,100%{opacity:1}
+69.35%,67.74%{opacity:0}
+}
+@keyframes fight-smoke-out-shape-3 {
+0%,100%{d:path("M-257 271c-49-11-81 0-100 33-17 31 3 93 56 88 29-3 46-11 60-28s20-85-16-93Z")}
+54.84%{d:path("M-451 372c-15-8-28-2-34 10-6 11 0 30 18 32 10 1 19-5 23-11s6-23-7-31Z");animation-timing-function:steps(1, end)}
+70.97%{d:path("M-157 183c-49-11-81 0-100 33-17 31 3 93 56 88 29-3 46-11 60-28s20-85-16-93Z")}
+}
+@keyframes fight-smoke-out-fade-5 {
+54.84%,0%,70.97%,100%{opacity:1}
+69.35%,56.45%{opacity:0}
+}
+@keyframes fight-smoke-out-shape-4 {
+0%,100%{d:path("M-243 329c-29-7-50 3-57 22-7 22-4 36 15 50s41 11 58-6 13-58-16-66Z")}
+51.61%{d:path("M-294 451c-9-2-15 1-17 7-2 7-2 12 4 16s13 4 18-2 4-18-5-21Z");animation-timing-function:steps(1, end)}
+70.97%{d:path("M-143 241c-29-7-50 3-57 22-7 22-4 36 15 50s41 11 58-6 13-58-16-66Z")}
+}
+@keyframes fight-smoke-out-fade-7 {
+51.61%,0%,70.97%,100%{opacity:1}
+69.35%,53.23%{opacity:0}
+}
+@keyframes fight-smoke-out-shape-5 {
+0%,100%{d:path("M-236 259c-53 1-48 54-30 69 39 30 68 6 78-14 10-21-10-56-48-55Z")}
+29.03%{d:path("M-336 246c-35 1-36 39-19 51 25 19 44 4 52-11 7-13-5-40-33-40Z")}
+66.13%{d:path("M-431 298c-18 0-23 23-9 32 12 8 22 1 27-7 4-7 1-26-18-25Z");animation-timing-function:steps(1, end)}
+70.97%{d:path("M-137 177c-53 2-62 60-20 87 41 27 68 7 78-14 10-20-5-74-58-73Z")}
+}
+@keyframes fight-smoke-out-shape-6 {
+0%,100%{d:path("M-257 272c-49-11-81-1-100 33-17 31 3 89 43 76 27-9 41-18 55-35s38-66 2-74Z")}
+54.84%{d:path("M-457 373c-12-7-22-2-28 8-4 9 0 25 15 26 8 2 15-3 19-8s5-20-6-26Z");animation-timing-function:steps(1, end)}
+70.97%{d:path("M-139 164c-48-11-81 0-99 33-18 31 3 93 56 88 29-3 46-11 60-28s19-85-17-93Z")}
+}
+@keyframes fight-smoke-out-shape-7 {
+0%,100%{d:path("M-247 329c-28-10-48 2-53 22-4 16 0 20 7 25 19 14 34 12 51-5s10-36-5-42Z")}
+51.61%{d:path("M-297 453c-7-2-13 1-14 6-2 6-1 9 3 13 5 3 11 3 15-2s3-15-4-17Z");animation-timing-function:steps(1, end)}
+70.97%{d:path("M-130 217c-28-7-50 3-56 22-8 22-5 36 14 50 19 13 42 11 59-6s13-58-17-66Z")}
+}
+@keyframes fight-smoke-shape-16 {
+0%,51.61%{d:path("M-36-107c-3-18-38-20-62 2-24 23-28 63-17 67 18 5 7-18 37-44 19-16 45-9 42-25Z")}
+56.45%{d:path("M-40-120c-3-19-45-12-66 2-28 20-29 64-18 67 19 5 5-20 36-44 20-16 49-14 48-25Z")}
+62.9%{d:path("M-60-131c-2-10-31-11-52 4-21 15-25 58-18 59 11 1 7-27 29-43 21-14 42-12 41-20Z")}
+64.52%,100%{d:path("M-63-132c-2-9-29-11-50 4-20 15-24 57-17 58 9 0 7-28 27-43 21-14 41-12 40-19Z")}
+}
+@keyframes fight-smoke-fade-17 {
+0%,51.61%{opacity:1}
+61.29%{opacity:0.999}
+66.13%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-17 {
+0%,51.61%{d:path("M147 2c-15 7-1 16-33 54-34 40-62 30-61 47 1 12 58 8 86-25 29-34 20-82 8-76Z")}
+75.81%{d:path("M190 70c-7 3-7 26-13 37-10 18-31 17-31 22 1 9 35 5 46-14 11-20 5-49-2-45Z")}
+82.26%{d:path("M194 96c-6 3-2 5-7 16-4 7-11 6-10 11 0 7 17 3 20-3 5-11 4-27-3-24Z")}
+83.87%,100%{d:path("M195 99c-7 4-1 3-7 14-3 5-8 4-8 10 1 6 15 2 18-3 4-10 4-24-3-21Z")}
+}
+@keyframes fight-smoke-fade-19 {
+0%,51.61%{opacity:1}
+66.13%{opacity:0.999}
+77.42%{opacity:0.066}
+79.03%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-18 {
+0%,51.61%{d:path("M95-156c-50-24-84-3-82 12 2 16 36 0 71 19 34 18 35 42 51 37 8-3 9-45-40-68Z")}
+70.97%{d:path("M144-203c-26-13-48-3-48 5 1 11 15-1 41 12 25 12 18 28 29 23 6-2 1-29-22-40Z")}
+82.26%{d:path("M142-211c-8-5-15 0-15 3 0 3 1 8 8 10 6 3 7 3 12 2 3-1 2-11-5-15Z")}
+83.87%,100%{d:path("M142-212c-7-3-13 1-13 3 0 3 1 9 6 11 5 1 6 1 10 0 4-2 3-10-3-14Z")}
+}
+@keyframes fight-smoke-shape-19 {
+0%,51.61%{d:path("M20 10c-2-9-21-11-28-3-9 12-7 22-2 24 9 3 8-3 14-9 6-8 17-4 16-12Z")}
+70.97%{d:path("M20 10c-2-9-21-11-28-3-9 11-7 22-2 24 9 3 8-3 14-9 6-8 17-4 16-12Z")}
+75.81%{d:path("M6-11c-1-10-21-11-27-4-10 12-10 22-5 24 9 3 8-2 14-8 6-8 19-4 18-12Z")}
+95.16%{d:path("M-26-80c-3-18-41-15-55 1-19 22-11 54 0 57 18 6 7-22 18-34 14-15 39-8 37-24Z")}
+100%{d:path("M-36-107c-3-18-38-20-62 2-24 23-28 63-17 67 18 5 7-18 37-44 19-16 45-9 42-25Z")}
+}
+@keyframes fight-smoke-fade-21 {
+67.74%,0%,51.61%{opacity:0}
+69.35%{opacity:0.337}
+70.97%,100%{opacity:1}
+}
+@keyframes fight-smoke-shape-20 {
+70.97%,0%,51.61%{d:path("M25 18c-4 8 12 10 16 16 6 9-5 17 1 22 4 4 19-7 18-25-2-24-33-18-35-13Z")}
+75.81%{d:path("M31 7c-3 13 16 13 21 21 8 14-5 22 2 29 6 5 21-10 18-36-4-34-39-21-41-14Z")}
+90.32%{d:path("M86-31c-11 12 16 38 11 55-14 50-42 41-35 57 6 11 57-9 71-50 18-58-38-71-47-62Z")}
+100%{d:path("M147 2c-15 7-1 16-33 54-34 40-62 30-61 47 1 12 58 9 86-25 29-34 20-82 8-76Z")}
+}
+@keyframes fight-smoke-shape-21 {
+0%,51.61%{d:path("M41-12c-8-8-24-4-24-1-2 7-3-5 8 8 8 11-8 25 3 28 12 5 32-17 13-35Z")}
+70.97%{d:path("M41-12c-8-8-24-4-24-1-2 7-3-6 8 8 9 11-8 25 3 28 13 5 32-17 13-35Z")}
+75.81%{d:path("M46-39c-10-10-26-10-27-6-1 11-4 1 9 19 12 16-6 37 7 41 16 5 36-30 11-54Z")}
+90.32%{d:path("M81-114c-19-16-55-11-53 0 4 19 12 0 37 28 22 23 4 61 26 67 26 8 55-44-10-95Z")}
+100%{d:path("M95-157c-50-23-84-3-82 13 2 15 36 0 71 19 34 18 35 42 51 37 8-3 9-45-40-69Z")}
+}
+@keyframes fight-smoke-shape-22 {
+0%,51.61%{d:path("M-212-77c-5-4-16 1-26 14-12 15-23 41-20 75 2 29 11 52 21 69 11 18 23 26 30 22 7-6 5-12 1-23-5-13-14-33-16-66-1-25 6-49 10-67 3-12 4-21 0-24Z")}
+56.45%,100%{d:path("M-210-79c-7-6-42 5-47 31-6 31 2 42 2 48 1 10-11 26-4 55 9 31 32 50 41 44 9-8-6-22-13-45-2-9-9-31-8-54 0-16 4-26 11-41 9-18 24-34 18-38Z")}
+}
+@keyframes fight-smoke-shape-23 {
+0%,51.61%{d:path("M-160 59c-5 3 0 32 10 49 16 28 59 23 59 23s-3 47 54 68c51 18 107-13 99-38-6-16-29 14-77-3-41-16-40-64-44-66s-25 8-55 3-39-40-46-36Z")}
+56.45%,100%{d:path("M-169 79c-5 3-2 25 8 42 16 28 72 11 72 11s-11 47 46 68c51 18 104-7 96-32-6-16-31 20-79 3-41-16-46-54-50-56s-21 0-51-5-35-35-42-31Z")}
+}
+@keyframes fight-smoke-shown-5 {
+0%,51.61%{opacity:1}
+56.45%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-24 {
+0%,56.45%{d:path("M-57 13c-2 0-1 0-2 2-1 1-1 2-1 3 0 1 0 3 1 4 1 0 2 0 2 0 3 0 2 0 3-1 1 0 1-1 1-2 0-1 1-3-1-5 0-1-1-1-3-1Z")}
+62.9%{d:path("M-62 6c-2-1-3 0-5 2-2 2-3 7-3 11 1 4 1 7 3 10 2 2 5 3 6 2 2 0 2-1 2-3-1-1-2-4-2-8 0-4 2-8 1-11 0-2 0-3-2-3Z")}
+64.52%{d:path("M-66 3c-2-1-3 0-5 2-2 3-4 8-4 14 1 4 2 8 4 11 2 3 5 5 6 4 3-1 2-2 2-4 0-2-2-6-2-11 0-4 1-9 1-13 0-2 0-3-2-3Z")}
+70.97%{d:path("M-88-13c-2-2-6 0-9 4-4 4-8 15-7 24 1 9 3 16 6 21 4 5 10 9 12 7 2-1 2-3 1-6-2-4-6-11-7-21 0-7 2-17 4-22 1-4 1-6 0-7Z")}
+100%{d:path("M-212-77c-5-4-16 1-26 14-12 15-23 41-20 75 2 29 11 52 21 69 11 18 23 26 30 22 7-6 5-12 1-23-5-13-14-33-16-66-1-25 6-49 10-67 3-12 4-21 0-24Z")}
+}
+@keyframes fight-smoke-shape-25 {
+70.97%,0%,56.45%{d:path("M-9 24c-1 0-1 5 0 9 2 7 12 8 12 8s-2 9 8 15c9 6 20 5 20-1-1-3-1-5-9-11-8-5 0-11-5-15-4-3-8-1-13-3s-9-4-13-2Z")}
+75.81%{d:path("M-24 38c-1 1 0 6 2 10 3 6 13 5 13 5s0 9 11 13c10 5 21 1 19-4-1-4-2-6-11-10-8-3-1-10-7-13-5-3-8 0-14-1s-9-2-13 0Z")}
+100%{d:path("M-160 59c-5 3 0 32 10 49 16 28 59 23 59 23s-3 47 54 68c51 18 107-13 99-38-6-16-29 14-77-3-41-16-40-64-44-66-4-2-25 8-55 3s-39-40-46-36Z")}
+}
+@keyframes fight-smoke-fade-23 {
+67.74%,0%,56.45%{opacity:0}
+69.35%{opacity:0.337}
+70.97%,100%{opacity:1}
+}
+@keyframes fight-smoke-shape-26 {
+0%,56.45%{d:path("M24 14c-4 0-5 1-7 2-2 3-2 7 1 9 1 1 3 3 7 1s4-3 4-6c0-2-1-5-5-6Z")}
+70.97%,100%{d:path("M28-18c-24-3-24 15-23 21-33 6-18 35-2 41 0 11 15 26 37 15s28-30 8-46c4-7 5-28-20-31Z")}
+}
+@keyframes fight-smoke-fade-25 {
+0%,56.45%{opacity:1}
+70.97%{opacity:0.996}
+72.58%{opacity:0.329}
+74.19%,100%{opacity:0}
+}
+@keyframes fight-smoke-shown-7 {
+0%,51.61%{opacity:0}
+56.45%,100%{opacity:1}
+}
+@keyframes fight-smoke-shape-27 {
+0%,56.45%{d:path("M-207-81c-4-16-36 2-47 18-15 21-15 52-1 56 12 3 7-12 23-38 11-17 27-28 25-36Z")}
+62.9%,100%{d:path("M-215-93c-2-7-30 7-39 20-6 10-18 34-12 36 6 1 15-15 23-26 5-8 29-26 28-30Z")}
+}
+@keyframes fight-smoke-fade-27 {
+0%,56.45%{opacity:1}
+58.06%{opacity:0.984}
+59.68%{opacity:0.469}
+61.29%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-28 {
+0%,56.45%{d:path("M-254 1c-13 2-14 25-8 53 7 27 28 62 42 48 8-8-7-18-17-49-9-26-3-54-17-52Z")}
+67.74%{d:path("M-293 36c-4-1-7 6 0 34 4 19 20 33 23 30 4-3-1-2-12-33-9-26-7-31-11-31Z")}
+69.35%,100%{d:path("M-297 40c-4-1-6 4 0 32 5 18 20 30 22 28 3-3-1 0-11-31-9-26-8-29-11-29Z")}
+}
+@keyframes fight-smoke-fade-29 {
+66.13%,0%,56.45%{opacity:1}
+67.74%{opacity:0.904}
+70.97%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-29 {
+0%,56.45%{d:path("M-169 69c-14 2-1 52 19 66 23 16 65-4 63-12-2-15-25 2-49-11-27-14-25-43-33-43Z")}
+82.26%{d:path("M-201 158c-3 0-3 10 4 12 6 3 9 3 11 1 1-3-2-2-7-6-6-3-6-7-8-7Z")}
+83.87%,100%{d:path("M-202 160c-2 0-3 9 3 12 6 2 8 3 10 1 1-3-1-3-6-6-5-3-5-6-7-7Z")}
+}
+@keyframes fight-smoke-fade-31 {
+77.42%,0%,56.45%{opacity:1}
+79.03%{opacity:0.831}
+82.26%{opacity:0.163}
+83.87%,100%{opacity:0}
+}
+@keyframes fight-smoke-shape-30 {
+0%,56.45%{d:path("M-88 127c-19 8-2 57 54 77s90-30 74-39c-11-7 0 23-71 5-49-13-40-51-57-43Z")}
+82.26%{d:path("M-45 257c-10 6 33 25 66 16s44-35 34-34c-11 2 1 8-39 22-27 9-50-11-61-4Z")}
+83.87%,100%{d:path("M-43 261c-10 5 34 24 65 14s44-35 34-33c-11 1 0 7-39 22-26 10-49-9-60-3Z")}
+}
+@keyframes fight-smoke-cloud-scale-2 {
+0%,51.61%{scale:0.981 0.981}
+56.45%{scale:0.988 0.988}
+69.35%{scale:1.022 1.022}
+72.58%{scale:1.028 1.028}
+75.81%{scale:1.03 1.03;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+100%{scale:1 1}
+}
+@keyframes fight-line-shape {
+0%{d:path("M27 189c0 0-6 10-16 4-11-6-5-15-5-15s95-166 96-168c1-3 7-10 16-4 9 6 1 18 1 18l-91 165-1 0Z")}
+25.81%,100%{d:path("M27 189c0 0-6 10-16 4-11-6-5-15-5-15s3-5 5-7c2-2 8-8 16-3 9 7 3 18 3 18l-2 3-1 0Z")}
+}
+@keyframes fight-line-translate {
+0%{translate:344.6px 951px}
+1.61%{translate:344.3px 951.4px}
+3.23%{translate:343.7px 952.5px}
+4.84%{translate:342.7px 954.2px}
+6.45%{translate:341.4px 956.4px}
+9.68%{translate:338.2px 962px}
+17.74%{translate:329.2px 977.8px}
+20.97%{translate:326.4px 982.7px}
+22.58%{translate:325.4px 984.5px}
+24.19%{translate:324.8px 985.6px}
+25.81%,100%{translate:324.6px 986px}
+}
+@keyframes fight-line-scale {
+16.13%,0%{scale:1 1}
+17.74%{scale:0.967 0.967}
+19.35%{scale:0.886 0.886}
+20.97%{scale:0.773 0.773}
+22.58%{scale:0.637 0.637}
+24.19%{scale:0.484 0.484}
+25.81%{scale:0.321 0.321}
+27.42%{scale:0.153 0.153}
+29.03%,100%{scale:0 0}
+}
+@keyframes fight-line-shown {
+0%{opacity:1}
+29.03%,100%{opacity:0}
+}
+@keyframes fight-line-shape-2 {
+0%,77.42%{d:path("M116 33c0 0-7 10-16 4-11-6-5-15-5-15s5-9 7-12c1-2 8-8 17-2 8 6 2 17 2 17l-4 7-1 1Z")}
+100%{d:path("M27 189c0 0-6 10-16 4-11-6-5-15-5-15s95-166 96-168c1-3 7-10 16-4 9 6 1 18 1 18l-91 165-1 0Z")}
+}
+@keyframes fight-line-translate-2 {
+0%,77.42%{translate:348.6px 943px}
+100%{translate:344.6px 951px}
+}
+@keyframes fight-line-shown-3 {
+0%{opacity:0}
+77.42%,100%{opacity:1}
+}
+@keyframes fight-line-shape-3 {
+0%,67.74%{d:path("M26 211c0 0-5 10-15 6s-8-14-6-17c2-2 5-5 5-5s7-7 15-2c9 3 5 14 5 14l-4 5 0-1Z")}
+100%{d:path("M26 211c0 0-5 10-15 6s-7-15-7-15c0 0 82-193 82-193s2-9 17 0c13 8 8 18 8 18l-85 185 0-1Z")}
+}
+@keyframes fight-line-translate-3 {
+0%,67.74%{translate:661.4px 241.8px}
+82.26%{translate:663.7px 236px}
+88.71%{translate:664.6px 233.8px}
+95.16%{translate:665.2px 232.2px}
+100%{translate:665.4px 231.8px}
+}
+@keyframes fight-line-shown-5 {
+0%{opacity:0}
+67.74%,100%{opacity:1}
+}
+@keyframes fight-smoke-out-shape-8 {
+0%,35.48%{d:path("M-412 10c-24-10-44 4-51 20-9 22 0 39 18 48s39 7 50-12 7-46-17-56Z")}
+90.32%,100%{d:path("M-575 0c-6-2-10 1-12 5-1 5 0 8 4 11s8 1 12-3 2-12-4-13Z")}
+}
+@keyframes fight-smoke-out-shown-3 {
+0%,90.32%,100%{opacity:0}
+35.48%{opacity:1}
+}
+@keyframes fight-smoke-out-shape-9 {
+0%,35.48%{d:path("M-413 22c-23-9-41 3-47 19-8 20 0 35 17 43s36 6 46-12 6-42-16-50Z")}
+90.32%,100%{d:path("M-576 0c-8-2-14 1-15 7-2 6-1 9 4 13s11 2 15-3 3-15-4-17Z")}
+}
+@keyframes fight-smoke-out-shape-10 {
+0%,35.48%{d:path("M-413 4c-21-9-38 4-43 20-8 21 0 37 14 46s33 7 43-12 6-44-14-54Z")}
+77.42%,100%{d:path("M-513-27c-10-3-18 1-20 8-3 8-1 12 6 17s14 3 19-3 4-20-5-22Z")}
+}
+@keyframes fight-smoke-out-shown-5 {
+0%,77.42%,100%{opacity:0}
+35.48%{opacity:1}
+}
+@keyframes fight-smoke-out-shape-11 {
+0%,35.48%{d:path("M-405 7c-20-9-37 3-42 19-8 21 0 37 14 45s32 7 42-11 6-43-14-53Z")}
+77.42%,100%{d:path("M-512-27c-8-2-14 1-16 7-1 6 0 10 5 14s11 2 15-3 3-16-4-18Z")}
+}
+@keyframes fight-smoke-out-shape-12 {
+0%,35.48%{d:path("M-415-20c-21-9-40 3-46 19-8 21 0 35 16 44s35 7 45-10 7-44-15-53Z")}
+45.16%{d:path("M-440-36c-17-7-31 3-36 16-6 17 0 28 12 36s27 6 35-8 6-37-11-44Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+74.19%,100%{d:path("M-546-63c-14-4-26 2-29 13-3 12 0 18 9 25s20 4 29-5 6-29-9-33Z")}
+}
+@keyframes fight-smoke-out-shown-7 {
+0%,74.19%,100%{opacity:0}
+35.48%{opacity:1}
+}
+@keyframes fight-smoke-out-shape-13 {
+0%,35.48%{d:path("M-405-21c-20-10-38 3-43 19-8 21 0 36 15 45s32 6 42-11 7-44-14-53Z")}
+45.16%{d:path("M-434-42c-17-7-31 3-36 16-5 17 0 28 12 36s27 6 36-8 6-37-12-44Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+74.19%,100%{d:path("M-543-56c-11-4-21 2-23 11-3 10-1 15 7 21s16 3 23-4 5-25-7-28Z")}
+}
+@keyframes fight-graphic-shape {
+0%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+1.61%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-33-15-53-52-48-85")}
+3.23%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-27-12-45-39-48-66")}
+4.84%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-20-9-36-27-44-47")}
+6.45%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-14-6-25-16-34-28")}
+8.06%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-7-3-14-7-19-12")}
+9.68%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35 0 0 0 0-1 0")}
+11.29%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-11 28-41 45-72 41 0 0 0 0 0 0")}
+12.9%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-9 21-28 36-50 40 0 0 0 0 0 0")}
+14.52%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-6 15-17 26-30 33 0 0 0 0 0 0")}
+16.13%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-3 8-8 15-14 21 0 0 0 0 0 0")}
+17.74%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-1 1-1 3-2 4 0 0 0 0 0 0")}
+19.35%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 22 10 38 34 35 59 0 0 0 0 0 0 0 0 0 0 0 0")}
+20.97%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 16 7 28 21 33 38 0 0 0 0 0 0 0 0 0 0 0 0")}
+22.58%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 10 4 18 11 25 20 0 0 0 0 0 0 0 0 0 0 0 0")}
+24.19%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 4 2 8 4 11 6 0 0 0 0 0 0 0 0 0 0 0 0")}
+25.81%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 8-24 35-35 60-28 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+27.42%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 6-18 22-28 40-30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+29.03%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 4-12 12-20 22-25 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+30.65%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 2-6 5-10 8-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+32.26%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-30-19-48 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+33.87%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-13-6-20-18-21-31 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+35.48%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-7-3-13-9-16-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+37.1%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-2-1-4-2-6-3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+38.71%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-6 14-20 18-34 15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+40.32%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-4 9-11 14-19 16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+41.94%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 11 30-2 4-4 7-7 10 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+43.55%{d:path("M125 98c1-14 15-17 22-14 14 5 15 19 12 29 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+45.16%{d:path("M125 98c1-14 15-17 22-14 9 3 13 10 13 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+46.77%{d:path("M125 98c1-14 15-17 22-14 5 2 8 4 10 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+48.39%{d:path("M125 98c1-14 15-17 22-14 1 0 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+50%{d:path("M125 98c1-10 9-15 16-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+53.23%{d:path("M125 98c0-4 2-7 4-9 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+54.84%{d:path("M125 98c0-2 0-3 1-5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+56.45%{d:path("M125 98c0 0 0-1 0-1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+59.68%{d:path("M125 98c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+61.29%{d:path("M52 83c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-8 2-15 6-21")}
+62.9%{d:path("M53 104c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-3-14-2-29 5-42")}
+64.52%{d:path("M60 125c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-10-20-12-43-2-63")}
+66.13%{d:path("M73 143c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-20-22-28-54-15-81")}
+67.74%{d:path("M91 158c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-33-20-49-63-33-96")}
+69.35%{d:path("M112 167c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-4-1-8-2-12-4-38-17-60-65-42-101")}
+70.97%{d:path("M135 169c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-12 1-24-1-35-6-38-17-60-65-42-101")}
+72.58%{d:path("M156 164c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-17 7-37 8-56-1-38-17-60-65-42-101")}
+74.19%{d:path("M175 153c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-20 17-49 22-75 10-38-17-60-65-42-101")}
+75.81%{d:path("M189 137c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-17 28-55 42-89 26-38-17-60-65-42-101")}
+77.42%{d:path("M197 115c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-1 5-2 9-4 13-14 34-56 52-93 35-38-17-60-65-42-101")}
+79.03%{d:path("M197 93c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 11 1 23-4 35-14 34-56 52-93 35-38-17-60-65-42-101")}
+80.65%{d:path("M188 73c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 11 16 14 36 5 55-14 34-56 52-93 35-38-17-60-65-42-101")}
+82.26%{d:path("M173 58c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 21 14 32 43 20 70-14 34-56 52-93 35-38-17-60-65-42-101")}
+83.87%{d:path("M152 48c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 1 8 2 11 4 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+85.48%{d:path("M130 48c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10-2 22-1 33 4 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+87.1%{d:path("M110 57c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14-11 35-13 53-5 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+88.71%{d:path("M97 74c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10-24 40-34 66-22 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+90.32%{d:path("M94 96c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-1-7 0-13 2-19 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+91.94%{d:path("M102 116c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0-9-11-11-26-6-39 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+93.55%{d:path("M121 128c0 0 0 0 0 0 0 0 0 0 0 0-2 0-4-1-6-2-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+95.16%{d:path("M142 129c0 0 0 0 0 0 0 0 0 0 0 0-8 2-18 1-27-3-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+96.77%{d:path("M158 114c0 0 0 0 0 0 0 0 0 0 0 0-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+98.39%{d:path("M158 93c0 0 0 0 0 0 3 6 3 14 0 21-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+100%{d:path("M140 83c3 0 5 0 7 1 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101")}
+}
+@keyframes fight-graphic-drawn {
+0%,61.29%,100%{opacity:1}
+58.06%{opacity:0}
+}
+@keyframes fight-graphic-rotate {
+0%{rotate:0deg}
+100%{rotate:-354.29deg}
+}
+@keyframes fight-graphic-translate {
+0%{translate:123px 503px}
+1.61%{translate:122.3px 502.9px}
+6.45%{translate:117.6px 502.1px}
+8.06%{translate:116.5px 501.9px}
+11.29%{translate:114.9px 501.6px}
+14.52%{translate:113.8px 501.4px}
+20.97%{translate:112.4px 501.2px}
+27.42%{translate:111.6px 501.1px}
+45.16%,100%{translate:111px 501px}
+}
+@keyframes fight-mask-shape-5 {
+0%{d:path("M-311 9l-95-41 1 46-63-25")}
+1.61%{d:path("M-313 8l-93-40 1 46-63-25")}
+3.23%{d:path("M-319 6l-87-38 1 46-63-25")}
+4.84%{d:path("M-329 1l-77-33 1 46-63-25")}
+8.06%{d:path("M-355-10l-51-22 1 46-63-25")}
+11.29%{d:path("M-383-22l-23-10 1 46-63-25")}
+12.9%{d:path("M-394-27l-12-5 1 46-63-25")}
+14.52%{d:path("M-405-30l-5-2 5 46-63-25")}
+16.13%{d:path("M-413-32l0 0 8 46-63-25")}
+17.74%{d:path("M-413-31l0 0 8 45-63-25")}
+19.35%{d:path("M-412-22l0 0 7 36-63-25")}
+20.97%{d:path("M-409-8l0 0 4 22-63-25")}
+24.19%{d:path("M-405 15l0 0 0 2-63-26")}
+25.81%{d:path("M-406 19l0 0 0 0-62-25")}
+29.03%{d:path("M-419 13l0 0 0 0-49-19")}
+30.65%{d:path("M-429 9l0 0 0 0-39-15")}
+33.87%{d:path("M-448 2l0 0 0 0-20-8")}
+37.1%{d:path("M-461-4l0 0 0 0-7-2")}
+38.71%{d:path("M-465-5l0 0 0 0-3-1")}
+45.16%,100%{d:path("M-468-6l0 0 0 0 0 0")}
+}
+@keyframes fight-graphic-shown {
+0%{opacity:1}
+45.16%,100%{opacity:0}
+}
+@keyframes fight-graphic-translate-2 {
+66.13%,0%,56.45%{translate:141px 509px}
+72.58%{translate:140.2px 508.7px}
+80.65%{translate:137.8px 507.9px}
+88.71%{translate:134.4px 506.8px}
+100%{translate:128.7px 504.9px}
+}
+@keyframes fight-mask-shape-6 {
+0%,56.45%{d:path("M-311 9l0 0 0 0 0 0")}
+61.29%{d:path("M-311 9l-2-1 0 0 0 0")}
+62.9%{d:path("M-311 9l-6-3 0 0 0 0")}
+64.52%{d:path("M-311 9l-14-6 0 0 0 0")}
+67.74%{d:path("M-311 9l-35-15 0 0 0 0")}
+70.97%{d:path("M-311 9l-60-26 0 0 0 0")}
+74.19%{d:path("M-311 9l-82-36 0 0 0 0")}
+77.42%{d:path("M-311 9l-94-41 0 0 0 0")}
+79.03%{d:path("M-311 9l-95-41 0 0 0 0")}
+80.65%{d:path("M-311 9l-95-41 0 6 0 0")}
+82.26%{d:path("M-311 9l-95-41 0 17 0 0")}
+85.48%{d:path("M-311 9l-95-41 1 39 0 0")}
+87.1%{d:path("M-311 9l-95-41 1 45 0 0")}
+88.71%{d:path("M-311 9l-95-41 1 46-1 0")}
+90.32%{d:path("M-311 9l-95-41 1 46-5-2")}
+95.16%{d:path("M-311 9l-95-41 1 46-29-11")}
+100%{d:path("M-311 9l-95-41 1 46-51-20")}
+}
+@keyframes fight-mask-drawn {
+0%,56.45%{opacity:0}
+61.29%,100%{opacity:1}
+}
+@keyframes fight-graphic-shown-3 {
+0%{opacity:0}
+56.45%,100%{opacity:1}
+}
+@keyframes fight-graphic-translate-3 {
+0%{translate:344.6px 951px}
+3.23%{translate:344.3px 951.3px}
+6.45%{translate:343.8px 952.4px}
+20.97%{translate:340px 959.1px}
+25.81%,100%{translate:339.6px 960px}
+}
+@keyframes fight-graphic-shape-2 {
+0%,66.13%{d:path("M116 33c0 0-7 10-16 4-11-6-5-15-5-15s5-9 7-12c1-2 8-8 17-2 8 6 2 17 2 17l-4 7-1 1Z")}
+67.74%{d:path("M115 36c0 0-8 10-17 4-11-5-5-15-5-15s7-12 9-15c1-2 8-8 17-2 8 6 2 17 2 17l-6 10 0 1Z")}
+69.35%{d:path("M107 49c0 0-7 10-16 4-11-6-5-15-5-15s14-26 16-28c1-2 8-8 17-2 8 6 2 17 2 17l-13 23-1 1Z")}
+72.58%{d:path("M83 91c0 0-7 11-17 4-10-5-4-15-4-15s38-68 40-70c1-2 8-8 16-3 9 7 2 18 2 18l-36 66-1 0Z")}
+74.19%{d:path("M74 108c0 0-7 10-17 4-10-6-5-16-5-16s49-84 50-86c1-2 7-9 16-3 9 6 2 18 2 18l-45 82-1 1Z")}
+75.81%{d:path("M67 120c0 0-7 10-17 4-11-5-5-15-5-15s56-97 57-99c1-2 7-9 16-3 9 6 2 18 2 18l-53 95 0 0Z")}
+77.42%{d:path("M61 131c0 0-7 10-17 4-10-6-5-16-5-16s62-107 63-109c1-2 7-9 16-3 9 6 2 18 2 18l-58 105-1 1Z")}
+80.65%{d:path("M52 146c0 0-7 11-17 4-10-5-5-15-5-15s71-123 72-125c1-2 7-9 16-4 9 7 2 19 2 19l-67 121-1 0Z")}
+83.87%{d:path("M45 158c0 0-6 10-17 4-10-6-4-15-4-15s77-135 78-137c1-2 7-9 16-4 9 7 2 18 2 18l-74 134-1 0Z")}
+88.71%{d:path("M38 170c0 0-6 11-17 4-10-5-4-15-4-15s84-147 85-149c1-3 7-10 16-4 9 6 2 18 2 18l-81 146-1 0Z")}
+93.55%{d:path("M33 179c0 0-6 10-16 4-11-6-5-16-5-16s89-155 90-157c1-3 7-10 16-4 9 6 2 18 2 18l-86 155-1 0Z")}
+100%{d:path("M30 185c0 0-7 11-17 4-11-5-5-15-5-15s93-162 94-164c1-3 7-10 16-4 9 6 1 18 1 18l-89 161 0 0Z")}
+}
+@keyframes fight-graphic-translate-4 {
+0%,66.13%{translate:348.6px 943px}
+67.74%{translate:348.3px 943.4px}
+74.19%{translate:346.4px 947.3px}
+79.03%{translate:345.7px 948.8px}
+88.71%{translate:345px 950.1px}
+100%{translate:344.6px 950.8px}
+}
+@keyframes fight-graphic-shown-5 {
+0%{opacity:0}
+66.13%,100%{opacity:1}
+}
+@keyframes fight-graphic-translate-5 {
+0%{translate:908.2px 682.2px}
+1.61%{translate:909.7px 682.3px}
+4.84%{translate:916.7px 683px}
+6.45%{translate:919.2px 683.3px}
+8.06%{translate:920.9px 683.4px}
+11.29%{translate:923.4px 683.7px}
+16.13%{translate:925.6px 683.9px}
+20.97%{translate:926.9px 684px}
+27.42%{translate:927.8px 684.1px}
+88.71%,35.48%{translate:928.2px 684.2px}
+90.32%{translate:903.7px 681.5px}
+91.94%{translate:872.2px 678.2px}
+93.55%{translate:874.4px 678.4px}
+100%{translate:885px 679.4px}
+}
+@keyframes fight-mask-shape-7 {
+0%{d:path("M319 123l99 32-45 29 95 33")}
+1.61%{d:path("M323 124l95 31-45 29 95 33")}
+3.23%{d:path("M334 128l84 27-45 29 95 33")}
+4.84%{d:path("M350 133l68 22-45 29 95 33")}
+8.06%{d:path("M386 145l32 10-45 29 95 33")}
+9.68%{d:path("M402 150l16 5-45 29 95 33")}
+11.29%{d:path("M413 153l5 2-45 29 95 33")}
+12.9%{d:path("M418 155l0 0-45 29 95 33")}
+14.52%{d:path("M411 159l0 0-38 25 95 33")}
+16.13%{d:path("M396 169l0 0-23 15 95 33")}
+17.74%{d:path("M381 180l0 0-8 6 95 32")}
+19.35%{d:path("M373 187l0 0 0 1 95 31")}
+20.97%{d:path("M376 188l0 0 0 0 92 30")}
+22.58%{d:path("M386 191l0 0 0 0 82 26")}
+25.81%{d:path("M419 201l0 0 0 0 49 15")}
+29.03%{d:path("M452 210l0 0 0 0 16 5")}
+30.65%{d:path("M464 214l0 0 0 0 4 1")}
+88.71%,91.94%,32.26%{d:path("M319 123l0 0 0 0 0 0")}
+90.32%{d:path("M426 151l0 0 0 0 0 0")}
+93.55%{d:path("M319 123l8 2 0 0 0 0")}
+95.16%{d:path("M319 123l27 7 0 0 0 0")}
+96.77%{d:path("M319 123l53 13 0 0 0 0")}
+98.39%{d:path("M319 123l79 20 0 0 0 0")}
+100%{d:path("M319 123l99 25 0 0 0 0")}
+}
+@keyframes fight-mask-drawn-3 {
+0%,93.55%,100%{opacity:1}
+32.26%{opacity:0}
+}
+@keyframes fight-graphic-shape-3 {
+0%{d:path("M26 211c0 0-5 10-15 6s-7-15-7-15l82-193c0 0 2-9 17 0 13 8 8 18 8 18l-85 185 0-1Z")}
+32.26%,100%{d:path("M111 23c0 0-3 10-13 6s-7-16-7-16l3-5c0 0 7-5 13-2 12 6 6 15 6 15l-2 3 0-1Z")}
+}
+@keyframes fight-graphic-translate-6 {
+0%{translate:750.4px 43.8px}
+1.61%{translate:750.5px 43.6px}
+3.23%{translate:750.9px 42.8px}
+4.84%{translate:752px 40.7px}
+8.06%{translate:756.4px 32.8px}
+9.68%{translate:757.9px 30px}
+11.29%{translate:758.9px 28.1px}
+14.52%{translate:760.3px 25.5px}
+17.74%{translate:761.2px 24px}
+22.58%{translate:761.9px 22.6px}
+32.26%,100%{translate:762.4px 21.8px}
+}
+@keyframes fight-graphic-scale {
+22.58%,0%{scale:1 1}
+24.19%{scale:0.967 0.967}
+25.81%{scale:0.886 0.886}
+27.42%{scale:0.773 0.773}
+29.03%{scale:0.637 0.637}
+30.65%{scale:0.484 0.484}
+32.26%{scale:0.321 0.321}
+33.87%{scale:0.153 0.153}
+35.48%,100%{scale:0 0}
+}
+@keyframes fight-graphic-shown-7 {
+0%{opacity:1}
+38.71%,100%{opacity:0}
+}
+@keyframes fight-graphic-shape-4 {
+0%,72.58%{d:path("M26 211c0 0-5 10-15 6s-8-14-6-17c2-2 5-5 5-5s7-7 15-2c9 3 5 14 5 14l-4 5 0-1Z")}
+74.19%{d:path("M26 211c0 0-5 10-15 6s-8-14-6-17c2-2 11-20 11-20s6-7 15-2c9 4 5 14 5 14l-10 20 0-1Z")}
+77.42%{d:path("M26 211c0 0-5 10-15 6s-7-14-6-16c1-2 37-85 37-85s5-8 16-1c11 5 6 15 6 15l-38 82 0-1Z")}
+79.03%{d:path("M26 211c0 0-5 10-15 6s-7-14-6-16c1-1 47-108 47-108s4-8 16-1c11 6 7 16 7 16l-49 104 0-1Z")}
+80.65%{d:path("M26 211c0 0-5 10-15 6s-7-15-6-16c0-1 53-125 53-125s4-8 17-1c11 7 7 17 7 17l-56 120 0-1Z")}
+82.26%{d:path("M26 211c0 0-5 10-15 6s-7-15-6-16c0 0 59-138 59-138s3-8 16 0c12 6 8 16 8 16l-62 133 0-1Z")}
+85.48%{d:path("M26 211c0 0-5 10-15 6s-7-15-7-16c1 0 67-156 67-156s3-8 17 0c12 7 8 17 8 17l-70 150 0-1Z")}
+90.32%{d:path("M26 211c0 0-5 10-15 6s-7-15-7-15c1-1 74-174 74-174s3-9 17 0c13 7 8 17 8 17l-77 167 0-1Z")}
+95.16%{d:path("M26 211c0 0-5 10-15 6s-7-15-7-15c0 0 78-184 78-184s3-9 17 0c13 8 9 17 9 17l-82 177 0-1Z")}
+100%{d:path("M26 211c0 0-5 10-15 6s-7-15-7-15c0 0 81-190 81-190s2-9 16 0c14 8 9 18 9 18l-84 182 0-1Z")}
+}
+@keyframes fight-graphic-translate-7 {
+0%,72.58%{translate:661.4px 241.8px}
+90.32%{translate:663.9px 235.4px}
+100%{translate:665px 232.7px}
+}
+@keyframes fight-graphic-shown-9 {
+0%{opacity:0}
+72.58%,100%{opacity:1}
+}
+</style>
+<defs><mask id="fight-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 512 512)"><path class="fight-mask" d="M13 10c-408 69-542 160-237 131 65-6 149-17 254-35 144-24 246-47 312-67 211-63 48-92-329-29Z"/></g></mask><mask id="fight-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 512 512)"><path class="fight-mask-2" d="M-6-56c-728 118-479 350-58 205 61-21-1 11 104-7 144-24 268-45 334-65 211-63 135-217-380-133Z"/></g></mask><mask id="fight-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 494.4 607.5)"><g transform="matrix(1 0 0 1 17.6 -95.5)"><path class="fight-mask-3" d="M-50-24c-186-145-304-181-320-141-12 33 42 116 181 232 69 58 131 98 181 123 176 87 214-15-42-214Z"/></g></g></mask><mask id="fight-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 494.4 607.5)"><g transform="matrix(1 0 0 1 17.6 -95.5)"><path class="fight-mask-4" d="M98 14c-314-243-513-304-539-236-21 55 70 194 305 388 116 97 220 164 304 206 297 146 360-24-70-358Z"/></g></g></mask><mask id="fight-window-5" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 494.4 607.5)"><g transform="matrix(1 0 0 1 17.6 -95.5)"><path class="fight-mask-3" d="M-50-24c-186-145-304-181-320-141-12 33 42 116 181 232 69 58 131 98 181 123 176 87 214-15-42-214Z"/></g></g></mask><mask id="fight-window-6" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 494.4 607.5)"><g transform="matrix(1 0 0 1 17.6 -95.5)"><path class="fight-mask-4" d="M98 14c-314-243-513-304-539-236-21 55 70 194 305 388 116 97 220 164 304 206 297 146 360-24-70-358Z"/></g></g></mask><mask id="fight-window-7" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><path class="fight-mask-5" d="M146 122l-135 190 924 633 171-182-960-641Z"/></mask><mask id="fight-window-8" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 512 512)"><path class="fight-mask" d="M13 10c-408 69-542 160-237 131 65-6 149-17 254-35 144-24 246-47 312-67 211-63 48-92-329-29Z"/></g></mask><mask id="fight-window-9" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g transform="matrix(1 0 0 1 512 512)"><path class="fight-mask-2" d="M-6-56c-728 118-479 350-58 205 61-21-1 11 104-7 144-24 268-45 334-65 211-63 135-217-380-133Z"/></g></mask><mask id="fight-window-10" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><path class="fight-mask-5" d="M982 318l-1002 158 66 188 1012-180-76-166Z"/></mask><mask id="fight-window-11" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="fight-graphic-3"><g transform="translate(-92.7 -39)"><g transform="matrix(1 0 0 1 481.7 48.1)"><g class="fight-ray-shown-10"><path class="fight-mask-6" d="M-311 9l-95-41 1 46-63-25"/></g></g></g></g></mask><mask id="fight-window-12" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="fight-graphic-4"><g transform="translate(-92.7 -39)"><g transform="matrix(1 0 0 1 481.7 48.1)"><g class="fight-mask-drawn-2"><path class="fight-mask-7" d="M-311 9l0 0 0 0 0 0"/></g></g></g></g></mask><mask id="fight-window-13" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="fight-graphic-8"><g transform="translate(-93.8 -63)"><g transform="matrix(1 0 0 1 -302.3 -107.1)"><g class="fight-mask-drawn-4"><path class="fight-mask-8" d="M319 123l99 32-45 29 95 33"/></g></g></g></g></mask></defs>
+<g class="fight-rotation-line"><g transform="matrix(1 0 0 1 -512 -512)"><g mask="url(#fight-window)"><g transform="matrix(1 0 0 1 532 570)"><path class="fight-line" d="M-424 107c-35-17-26-41-20-52 47-73 362-135 427-146 335-56 417-24 440-13 18 9 26 18 27 39s-14 35-35 47-52 22-52 22-115 30-175 40c-22 3-29-6-32-6-107 6 204-61 203-65 0 0 77-26 63-43-35-31-208-20-429 19-217 38-395 92-411 120-4 6 5 13 13 16 28 12 60 8 60 8-1 5 250-13 251-9 0 9-248 39-248 39s-44 3-83-16l0 0 0-1 1 1Z"/></g></g><g mask="url(#fight-window-2)"><g transform="matrix(1 0 0 1 532 570)"><path class="fight-line" d="M-424 107c-35-17-26-41-20-52 47-73 362-135 427-146 335-56 417-24 440-13 18 9 26 18 27 39s-14 35-35 47-52 22-52 22-115 30-175 40c-22 3-29-6-32-6-107 6 204-61 203-65 0 0 77-26 63-43-35-31-208-20-429 19-217 38-395 92-411 120-4 6 5 13 13 16 28 12 60 8 60 8-1 5 250-13 251-9 0 9-248 39-248 39s-44 3-83-16l0 0 0-1 1 1Z"/></g></g></g></g><g class="fight-rotation-line-2"><g transform="matrix(1 0 0 1 -512 -512)"><g mask="url(#fight-window-3)"><g transform="matrix(1 0 0 1 494.4 607.5)"><path class="fight-line" d="M357 314c-45 0-111-52-126-64l-30-23c-15-12-5-35-1-33 12 7 53 37 53 37 54 46 105 65 116 58 7-24-104-178-344-373-242-197-360-215-383-191-21 20 15 75 36 100l50 57-8 26c-1 7-43-37-43-37l-22-27c-8-11-79-94-35-139 55-54 214 4 426 180 36 31 71 61 104 92 141 131 244 254 244 304 0 0 4 13-11 24-7 7-16 9-26 9l0 0 0 0Z"/></g></g><g mask="url(#fight-window-4)"><g transform="matrix(1 0 0 1 494.4 607.5)"><path class="fight-line" d="M357 314c-45 0-111-52-126-64l-30-23c-15-12-5-35-1-33 12 7 53 37 53 37 54 46 105 65 116 58 7-24-104-178-344-373-242-197-360-215-383-191-21 20 15 75 36 100l50 57-8 26c-1 7-43-37-43-37l-22-27c-8-11-79-94-35-139 55-54 214 4 426 180 36 31 71 61 104 92 141 131 244 254 244 304 0 0 4 13-11 24-7 7-16 9-26 9l0 0 0 0Z"/></g></g></g></g><g class="fight-ray-shown-2"><g class="fight-ray-2"><path class="fight-ray" d="M-26-171c10 0 19 1 23 0 1 0 1 0 1-1 1-13-6-53-6-60-1-3-5-4-6-1-2 7-14 44-17 52-1 6 1 10 5 10Z"/></g></g><g class="fight-ray-shown-4"><g class="fight-ray-4"><path class="fight-ray-3" d="M218-110c1 1 31 32 31 32 17-16 42-40 46-44 2-2 2-4-1-4l-26 5c9-14 27-37 34-47 2-3 1-7-3-4-7 5-69 46-77 51-6 3-8 8-4 11Z"/></g></g><g class="fight-ray-shown-6"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-5" d="M-89-119c20-11 52-22 61-28 1 0 2-2 1-5-13-33-66-126-76-144-4-7-15-6-14 4 1 23 5 132 8 155 2 16 10 24 20 18Z"/></g></g><g class="fight-ray-shown-8"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-6" d="M-45-109c19-6 44-10 53-14 1 0 2-2 1-4-4-31-32-109-37-126-3-7-11-7-13 1-3 17-15 105-17 123-3 15 4 23 13 20Z"/></g></g><g class="fight-ray-shown-10"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-7" d="M130-160c22 6 49 15 59 17 1 1 6-5 7-7 9-36 17-88 22-114 1-7-1-13-9-8-14 11-62 73-76 86-11 11-14 23-3 26Z"/></g></g><g class="fight-ray-shown-12"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-8" d="M-10-93c9-6 35-20 38-23 1 0 1-3 0-4-9-11-59-84-67-91-3-3-5-2-4 3 2 7 23 100 23 109 0 6 6 9 10 6Z"/></g></g><g class="fight-ray-shown-10"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-9" d="M223-148c2 2 64 70 65 69 36-35 90-87 99-96 3-3 5-9-3-8l-55 11c19-31 58-80 73-103 4-6 1-14-6-9-16 10-148 102-164 111-15 8-18 19-9 25Z"/></g></g><g class="fight-ray-shown-14"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-10" d="M11-27c3 0 114-4 114-5 4-50 15-148 16-160 0-5-7-9-10-1-3 6-26 36-35 48-3-12-6-87-10-118-1-8-7-9-9 0-5 18-69 196-75 214-5 15-2 23 9 22Z"/></g></g><g class="fight-smoke-out-shown-2"><g transform="matrix(-0.954 0.301 0.301 0.954 384 520)"><g class="fight-smoke-out-2"><g class="fight-smoke-out-fade-2"><path class="fight-smoke-out" d="M204 50c-36-16-70 7-80 31-14 33 4 65 32 75 27 11 58 6 74-23 16-28 9-68-26-83Z"/></g></g></g></g><g class="fight-star-2"><g transform="translate(-65.5 -62.3)"><path class="fight-star" d="M70 23c-3 0-30-23-37-20s3 37 2 40c0 4-35 24-32 33 3 7 40 10 41 11 1 3 13 37 19 37 8 0 21-35 24-36s39 0 41-5-23-31-23-34c-2-3 11-37 5-41-6-4-36 13-41 14l1 1Z"/></g></g><g class="fight-star-3"><g transform="translate(-59.9 -59.9)"><path class="fight-star" d="M20 53c1-6-9-38-4-41 7-5 34 13 38 11 4 0 26-23 33-20s2 36 3 37 29 16 29 22-32 17-32 18-7 35-14 37-29-25-32-25-35 2-38-4c-3-7 16-31 16-35l1 0Z"/></g></g><g class="fight-star-4"><g transform="translate(-59.9 -59.9)"><path class="fight-star" d="M20 53c1-6-9-38-4-41 7-5 34 13 38 11 4 0 26-23 33-20s2 36 3 37 29 16 29 22-32 17-32 18-7 35-14 37-29-25-32-25-35 2-38-4c-3-7 16-31 16-35l1 0Z"/></g></g><g class="fight-star-shown-2"><g transform="matrix(-1 0 0 1 534 500)"><g class="fight-star-5"><g transform="translate(-59.9 -59.9)"><path class="fight-star" d="M20 53c1-6-9-38-4-41 7-5 34 13 38 11 4 0 26-23 33-20s2 36 3 37 29 16 29 22-32 17-32 18-7 35-14 37-29-25-32-25-35 2-38-4c-3-7 16-31 16-35l1 0Z"/></g></g></g></g><g class="fight-layer-outlines-shown-2"><g transform="matrix(0.582 -0.813 0.813 0.582 432 406)"><g class="fight-layer-outlines-2"><g transform="translate(-17.3 -204.7)"><path class="fight-layer-outlines" d="M26 211c0 0-5 10-15 6s-8-14-6-17c2-2 5-5 5-5s7-7 15-2c9 3 5 14 5 14l-4 5 0-1Z"/></g></g></g></g><g class="fight-cloud-shadow-shown-2"><g class="fight-cloud-shadow-2"><path class="fight-cloud-shadow" d="M174-179c-38-127-212-108-251 6-177-78-341 130-231 288-33 34-20 107 50 99-35 139 136 221 267 135 162 76 270-25 252-120 177-61 142-262 35-286 16-56-38-147-122-122Z"/></g></g><g class="fight-cloud-shadow-shown-2"><g class="fight-cloud-shadow-2"><path class="fight-cloud-inside" d="M-59-160c-1 13-3 18-15 14-221-75-271 70-241 184 1 5 3 10 4 15 16 48 46 88 82 101-8 125 98 181 202 181 99 0 196-50 193-141 0-17 6-16 26-21 163-38 103-182 62-206-8-5-5-22-4-30 7-71-32-103-88-88-11 3-8 3-10-8-31-166-208-100-211-1Z"/></g></g><g class="fight-ray-shown-12"><g class="fight-cloud-shadow-4"><path class="fight-cloud-shadow-3" d="M174-179c-38-127-212-108-251 6-177-78-341 130-231 288-33 34-20 107 50 99-35 139 136 221 267 135 162 76 270-25 252-120 177-61 142-262 35-286 16-56-38-147-122-122Z"/></g></g><g class="fight-ray-shown-12"><g class="fight-cloud-shadow-4"><path class="fight-cloud-inside-2" d="M-59-160c-1 13-3 18-15 14-221-75-271 70-241 184 1 5 3 10 4 15 16 48 46 88 82 101-8 125 98 181 202 181 99 0 196-50 193-141 0-17 6-16 26-21 163-38 103-182 62-206-8-5-5-22-4-30 7-71-32-103-88-88-11 3-8 3-10-8-31-166-208-100-211-1Z"/></g></g><g class="fight-ray-shown-6"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-11" d="M55 261c-23 13-62 24-72 28-1 0-2 2-1 4 5 35 28 166 32 183 1 7 12 6 15-3 6-17 38-171 42-190 4-15 7-35-16-22Z"/></g></g><g class="fight-ray-shown-16"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-12" d="M136 94c-1 14-7 26-10 33-1 2 1 3 3 3 20 6 55 13 65 15 4 1 5-3 2-6-6-7-37-41-44-48-6-6-14-11-16 3Z"/></g></g><g transform="matrix(1 0 0 1 512 512)"><path class="fight-fill-cloud" d="M-191 94c0 0-27 178 74 178 108 67 275-59 332-165 62-117-195-52-195-52l-211 39Z"/></g><g class="fight-ray-shown-6"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-13" d="M-46 162c-26-3-35-53-46-56-1 0-18 10-19 13-17 31-56 110-63 126-3 6 6 11 14 6 14-9 100-49 114-61 12-11 27-24 0-28Z"/></g></g><g class="fight-ray-shown-18"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-ray-14" d="M34 35c-5-3-12-17-13-19-1 0-1 0-2 1-7 5-21 21-24 24-2 1-1 5 2 4 4-1 27-1 32-2 3-2 11-4 5-8Z"/></g></g><g class="fight-ray-shown-6"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-fill-cloud-2" d="M-144 15c0 0-43 114 58 114 9 39 54 102 153 52 119-60-25-130-25-130l-186-36Z"/></g></g><g class="fight-ray-shown-18"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-fill-cloud-3" d="M17-74c0 0-59 114-7 115-2 39 62 11 124 3 147-20-15-81-15-81l-102-37Z"/></g></g><g class="fight-cloud-shadow-shown-2"><g class="fight-smoke-cloud"><g transform="translate(-512 -512)"><g transform="matrix(1 0 0 1 512 512)"><g class="fight-smoke-fade-2"><path class="fight-smoke" d="M-36-107c-3-18-38-20-62 2-24 23-28 63-17 67 18 5 7-18 37-44 19-16 45-9 42-25Z"/></g><g class="fight-smoke-fade-4"><path class="fight-smoke-2" d="M147 2c-15 7-1 16-33 54-34 40-62 30-61 47 1 12 58 8 86-25 29-34 20-82 8-76Z"/></g><g class="fight-smoke-fade-4"><path class="fight-smoke-3" d="M95-156c-50-24-84-3-82 12 2 16 36 0 71 19 34 18 35 42 51 37 8-3 9-45-40-68Z"/></g></g><g transform="matrix(1 0 0 1 512 512)"><g class="fight-smoke-fade-6"><path class="fight-smoke-4" d="M20 10c-2-9-21-11-28-3-9 12-7 22-2 24 9 3 8-3 14-9 6-8 17-4 16-12Z"/></g><g class="fight-smoke-fade-6"><path class="fight-smoke-5" d="M25 18c-4 8 12 10 16 16 6 9-5 17 1 22 4 4 19-7 18-25-2-24-33-18-35-13Z"/></g><g class="fight-smoke-fade-6"><path class="fight-smoke-6" d="M41-12c-8-8-24-4-24-1-2 7-3-5 8 8 8 11-8 25 3 28 12 5 32-17 13-35Z"/></g></g><g class="fight-smoke-shown-2"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-smoke-7" d="M-212-77c-5-4-16 1-26 14-12 15-23 41-20 75 2 29 11 52 21 69 11 18 23 26 30 22 7-6 5-12 1-23-5-13-14-33-16-66-1-25 6-49 10-67 3-12 4-21 0-24Z"/><path class="fight-smoke-8" d="M-160 59c-5 3 0 32 10 49 16 28 59 23 59 23s-3 47 54 68c51 18 107-13 99-38-6-16-29 14-77-3-41-16-40-64-44-66s-25 8-55 3-39-40-46-36Z"/></g></g><g class="fight-smoke-shown-4"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-smoke-9" d="M-58 12c-2 0-1 0-2 1-1 2-2 3-2 5 0 2 0 4 2 5 1 1 2 1 3 1 2-1 1-1 2-2 0 0 0-1 1-3 0-1 1-4-1-6 0-1-1-1-3-1Z"/><g class="fight-smoke-fade-8"><path class="fight-smoke-10" d="M-9 24c-1 0-1 5 0 9 2 7 12 8 12 8s-2 9 8 15c9 6 20 5 20-1-1-3-1-5-9-11-8-5 0-11-5-15-4-3-8-1-13-3s-9-4-13-2Z"/></g><g class="fight-smoke-fade-10"><path class="fight-smoke-11" d="M24 12c-6-1-7 2-8 3-5 3-3 9 0 11 2 2 5 5 10 3s7-6 5-10c0-2-1-7-7-7Z"/></g></g></g><g class="fight-smoke-shown-4"><g transform="matrix(1 0 0 1 512 512)"><g class="fight-smoke-fade-12"><path class="fight-smoke-12" d="M-209-83c-3-14-34 3-45 18-14 19-15 49-3 52s8-13 23-36c9-15 27-27 25-34Z"/></g><g class="fight-smoke-fade-14"><path class="fight-smoke-13" d="M-258 4c-12 2-13 24-7 51 6 27 27 60 40 47 7-8-7-17-17-47-9-27-3-52-16-51Z"/></g><g class="fight-smoke-fade-16"><path class="fight-smoke-14" d="M-171 74c-13 1-1 49 19 63 22 15 62-4 61-12-3-14-24 2-48-10-26-14-24-42-32-41Z"/></g><g class="fight-smoke-fade-16"><path class="fight-smoke-15" d="M-86 133c-19 8-1 56 55 74s88-30 72-39c-11-6 0 23-70 6-47-12-40-49-57-41Z"/></g></g></g></g></g></g><g class="fight-layer-outlines-4"><g transform="translate(-63.5 -74.3)"><path class="fight-layer-outlines-3" d="M28 138c0 0-7 10-17 1s-2-17-2-17l94-117c0 0 4-5 14 2s4 12 4 12l-93 118 0 1Z"/></g></g><g transform="matrix(1 0 0 1 512 512)"><g class="fight-smoke-out-fade-4"><path class="fight-smoke-out-3" d="M-233 258c-53 2-62 60-20 87 41 27 68 7 78-14 10-20-5-74-58-73Z"/></g><g class="fight-smoke-out-fade-6"><path class="fight-smoke-out-4" d="M-257 271c-49-11-81 0-100 33-17 31 3 93 56 88 29-3 46-11 60-28s20-85-16-93Z"/></g><g class="fight-smoke-out-fade-8"><path class="fight-smoke-out-5" d="M-243 329c-29-7-50 3-57 22-7 22-4 36 15 50s41 11 58-6 13-58-16-66Z"/></g></g><g transform="matrix(1 0 0 1 512 512)"><g class="fight-smoke-out-fade-4"><path class="fight-smoke-out-6" d="M-236 259c-53 1-48 54-30 69 39 30 68 6 78-14 10-21-10-56-48-55Z"/></g><g class="fight-smoke-out-fade-6"><path class="fight-smoke-out-7" d="M-257 272c-49-11-81-1-100 33-17 31 3 89 43 76 27-9 41-18 55-35s38-66 2-74Z"/></g><g class="fight-smoke-out-fade-8"><path class="fight-smoke-out-8" d="M-247 329c-28-10-48 2-53 22-4 16 0 20 7 25 19 14 34 12 51-5s10-36-5-42Z"/></g></g><g class="fight-ray-shown-12"><g class="fight-smoke-cloud-2"><g transform="translate(-512 -512)"><g transform="matrix(1 0 0 1 512 512)"><g class="fight-smoke-fade-18"><path class="fight-smoke-16" d="M-36-107c-3-18-38-20-62 2-24 23-28 63-17 67 18 5 7-18 37-44 19-16 45-9 42-25Z"/></g><g class="fight-smoke-fade-20"><path class="fight-smoke-17" d="M147 2c-15 7-1 16-33 54-34 40-62 30-61 47 1 12 58 8 86-25 29-34 20-82 8-76Z"/></g><g class="fight-smoke-fade-20"><path class="fight-smoke-18" d="M95-156c-50-24-84-3-82 12 2 16 36 0 71 19 34 18 35 42 51 37 8-3 9-45-40-68Z"/></g></g><g transform="matrix(1 0 0 1 512 512)"><g class="fight-smoke-fade-22"><path class="fight-smoke-19" d="M20 10c-2-9-21-11-28-3-9 12-7 22-2 24 9 3 8-3 14-9 6-8 17-4 16-12Z"/></g><g class="fight-smoke-fade-22"><path class="fight-smoke-20" d="M25 18c-4 8 12 10 16 16 6 9-5 17 1 22 4 4 19-7 18-25-2-24-33-18-35-13Z"/></g><g class="fight-smoke-fade-22"><path class="fight-smoke-21" d="M41-12c-8-8-24-4-24-1-2 7-3-5 8 8 8 11-8 25 3 28 12 5 32-17 13-35Z"/></g></g><g class="fight-smoke-shown-6"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-smoke-22" d="M-212-77c-5-4-16 1-26 14-12 15-23 41-20 75 2 29 11 52 21 69 11 18 23 26 30 22 7-6 5-12 1-23-5-13-14-33-16-66-1-25 6-49 10-67 3-12 4-21 0-24Z"/><path class="fight-smoke-23" d="M-160 59c-5 3 0 32 10 49 16 28 59 23 59 23s-3 47 54 68c51 18 107-13 99-38-6-16-29 14-77-3-41-16-40-64-44-66s-25 8-55 3-39-40-46-36Z"/></g></g><g class="fight-smoke-shown-8"><g transform="matrix(1 0 0 1 512 512)"><path class="fight-smoke-24" d="M-57 13c-2 0-1 0-2 2-1 1-1 2-1 3 0 1 0 3 1 4 1 0 2 0 2 0 3 0 2 0 3-1 1 0 1-1 1-2 0-1 1-3-1-5 0-1-1-1-3-1Z"/><g class="fight-smoke-fade-24"><path class="fight-smoke-25" d="M-9 24c-1 0-1 5 0 9 2 7 12 8 12 8s-2 9 8 15c9 6 20 5 20-1-1-3-1-5-9-11-8-5 0-11-5-15-4-3-8-1-13-3s-9-4-13-2Z"/></g><g class="fight-smoke-fade-26"><path class="fight-smoke-26" d="M24 14c-4 0-5 1-7 2-2 3-2 7 1 9 1 1 3 3 7 1s4-3 4-6c0-2-1-5-5-6Z"/></g></g></g><g class="fight-smoke-shown-8"><g transform="matrix(1 0 0 1 512 512)"><g class="fight-smoke-fade-28"><path class="fight-smoke-27" d="M-207-81c-4-16-36 2-47 18-15 21-15 52-1 56 12 3 7-12 23-38 11-17 27-28 25-36Z"/></g><g class="fight-smoke-fade-30"><path class="fight-smoke-28" d="M-254 1c-13 2-14 25-8 53 7 27 28 62 42 48 8-8-7-18-17-49-9-26-3-54-17-52Z"/></g><g class="fight-smoke-fade-32"><path class="fight-smoke-29" d="M-169 69c-14 2-1 52 19 66 23 16 65-4 63-12-2-15-25 2-49-11-27-14-25-43-33-43Z"/></g><g class="fight-smoke-fade-32"><path class="fight-smoke-30" d="M-88 127c-19 8-2 57 54 77s90-30 74-39c-11-7 0 23-71 5-49-13-40-51-57-43Z"/></g></g></g></g></g></g><g class="fight-line-shown-2"><g class="fight-line-3"><g transform="translate(-17.4 -183.8)"><path class="fight-line-2" d="M27 189c0 0-6 10-16 4-11-6-5-15-5-15s95-166 96-168c1-3 7-10 16-4 9 6 1 18 1 18l-91 165-1 0Z"/></g></g></g><g class="fight-line-shown-4"><g class="fight-line-5"><g transform="translate(-17.4 -183.8)"><path class="fight-line-4" d="M116 33c0 0-7 10-16 4-11-6-5-15-5-15s5-9 7-12c1-2 8-8 17-2 8 6 2 17 2 17l-4 7-1 1Z"/></g></g></g><g class="fight-line-shown-6"><g class="fight-line-7"><g transform="translate(-17.3 -204.7)"><path class="fight-line-6" d="M26 211c0 0-5 10-15 6s-8-14-6-17c2-2 5-5 5-5s7-7 15-2c9 3 5 14 5 14l-4 5 0-1Z"/></g></g></g><g class="fight-smoke-out-shown-4"><g transform="matrix(-0.954 0.301 0.301 0.954 384 520)"><path class="fight-smoke-out-9" d="M-412 10c-24-10-44 4-51 20-9 22 0 39 18 48s39 7 50-12 7-46-17-56Z"/></g></g><g class="fight-smoke-out-shown-4"><g transform="matrix(-0.954 0.301 0.301 0.954 384 520)"><path class="fight-smoke-out-10" d="M-413 22c-23-9-41 3-47 19-8 20 0 35 17 43s36 6 46-12 6-42-16-50Z"/></g></g><g class="fight-smoke-out-shown-6"><g transform="matrix(-0.954 0.301 0.301 0.954 384 520)"><path class="fight-smoke-out-11" d="M-413 4c-21-9-38 4-43 20-8 21 0 37 14 46s33 7 43-12 6-44-14-54Z"/></g></g><g class="fight-smoke-out-shown-6"><g transform="matrix(-0.954 0.301 0.301 0.954 384 520)"><path class="fight-smoke-out-12" d="M-405 7c-20-9-37 3-42 19-8 21 0 37 14 45s32 7 42-11 6-43-14-53Z"/></g></g><g class="fight-smoke-out-shown-8"><g transform="matrix(-0.954 0.301 0.301 0.954 384 520)"><path class="fight-smoke-out-13" d="M-415-20c-21-9-40 3-46 19-8 21 0 35 16 44s35 7 45-10 7-44-15-53Z"/></g></g><g class="fight-smoke-out-shown-8"><g transform="matrix(-0.954 0.301 0.301 0.954 384 520)"><path class="fight-smoke-out-14" d="M-405-21c-20-10-38 3-43 19-8 21 0 36 15 45s32 6 42-11 7-44-14-53Z"/></g></g><g class="fight-rotation-line-2"><g transform="matrix(1 0 0 1 -512 -512)"><g mask="url(#fight-window-7)"><g mask="url(#fight-window-5)"><g transform="matrix(1 0 0 1 494.4 607.5)"><path class="fight-line" d="M357 314c-45 0-111-52-126-64l-30-23c-15-12-5-35-1-33 12 7 53 37 53 37 54 46 105 65 116 58 7-24-104-178-344-373-242-197-360-215-383-191-21 20 15 75 36 100l50 57-8 26c-1 7-43-37-43-37l-22-27c-8-11-79-94-35-139 55-54 214 4 426 180 36 31 71 61 104 92 141 131 244 254 244 304 0 0 4 13-11 24-7 7-16 9-26 9l0 0 0 0Z"/></g></g><g mask="url(#fight-window-6)"><g transform="matrix(1 0 0 1 494.4 607.5)"><path class="fight-line" d="M357 314c-45 0-111-52-126-64l-30-23c-15-12-5-35-1-33 12 7 53 37 53 37 54 46 105 65 116 58 7-24-104-178-344-373-242-197-360-215-383-191-21 20 15 75 36 100l50 57-8 26c-1 7-43-37-43-37l-22-27c-8-11-79-94-35-139 55-54 214 4 426 180 36 31 71 61 104 92 141 131 244 254 244 304 0 0 4 13-11 24-7 7-16 9-26 9l0 0 0 0Z"/></g></g></g></g></g><g class="fight-rotation-line"><g transform="matrix(1 0 0 1 -512 -512)"><g mask="url(#fight-window-10)"><g mask="url(#fight-window-8)"><g transform="matrix(1 0 0 1 532 570)"><path class="fight-line" d="M-424 107c-35-17-26-41-20-52 47-73 362-135 427-146 335-56 417-24 440-13 18 9 26 18 27 39s-14 35-35 47-52 22-52 22-115 30-175 40c-22 3-29-6-32-6-107 6 204-61 203-65 0 0 77-26 63-43-35-31-208-20-429 19-217 38-395 92-411 120-4 6 5 13 13 16 28 12 60 8 60 8-1 5 250-13 251-9 0 9-248 39-248 39s-44 3-83-16l0 0 0-1 1 1Z"/></g></g><g mask="url(#fight-window-9)"><g transform="matrix(1 0 0 1 532 570)"><path class="fight-line" d="M-424 107c-35-17-26-41-20-52 47-73 362-135 427-146 335-56 417-24 440-13 18 9 26 18 27 39s-14 35-35 47-52 22-52 22-115 30-175 40c-22 3-29-6-32-6-107 6 204-61 203-65 0 0 77-26 63-43-35-31-208-20-429 19-217 38-395 92-411 120-4 6 5 13 13 16 28 12 60 8 60 8-1 5 250-13 251-9 0 9-248 39-248 39s-44 3-83-16l0 0 0-1 1 1Z"/></g></g></g></g></g><g class="fight-graphic-2"><g transform="translate(-123.6 -110)"><g class="fight-graphic-drawn-2"><path class="fight-graphic" d="M125 98c1-14 15-17 22-14 14 5 15 19 11 30-8 17-27 20-43 12-19-9-25-31-19-49 9-27 40-37 67-25 27 12 44 46 30 76-14 34-56 52-93 35-38-17-60-65-42-101"/></g></g></g><g class="fight-graphic-shown-2"><g mask="url(#fight-window-11)"><g class="fight-graphic-3"><g transform="translate(-92.7 -39)"><path class="fight-line" d="M71 73l-67-29c0 0-4-5-1-11s8-10 12-8c2 0 49 19 49 19l-4-33c0 0 0-4 3-7 3-4 8-1 12 0l104 47c0 0 6 4 0 12-4 8-9 4-9 4l-83-36 3 34c0 4 0 8-4 10s-10 0-15-2l1 0-1 0Z"/></g></g></g></g><g class="fight-graphic-shown-4"><g mask="url(#fight-window-12)"><g class="fight-graphic-4"><g transform="translate(-92.7 -39)"><path class="fight-line" d="M71 73l-67-29c0 0-4-5-1-11s8-10 12-8c2 0 49 19 49 19l-4-33c0 0 0-4 3-7 3-4 8-1 12 0l104 47c0 0 6 4 0 12-4 8-9 4-9 4l-83-36 3 34c0 4 0 8-4 10s-10 0-15-2l1 0-1 0Z"/></g></g></g></g><g class="fight-line-shown-2"><g class="fight-graphic-5"><g transform="translate(-17.4 -183.8)"><path class="fight-line-2" d="M27 189c0 0-6 10-16 4-11-6-5-15-5-15s95-166 96-168c1-3 7-10 16-4 9 6 1 18 1 18l-91 165-1 0Z"/></g></g></g><g class="fight-graphic-shown-6"><g class="fight-graphic-7"><g transform="translate(-17.4 -183.8)"><path class="fight-graphic-6" d="M116 33c0 0-7 10-16 4-11-6-5-15-5-15s5-9 7-12c1-2 8-8 17-2 8 6 2 17 2 17l-4 7-1 1Z"/></g></g></g><g mask="url(#fight-window-13)"><g class="fight-graphic-8"><g transform="translate(-93.8 -63)"><path class="fight-line" d="M163 123l-100-37c0 0-5-2-6-5-2-8 6-12 6-12l26-20-78-24c0 0-11-3-7-14 3-11 12-7 12-7s95 29 99 30c4 1 8 3 8 8s-1 5-5 9-27 22-27 22 58 19 77 24c19 6 7 29-3 25l-2 0 0 1Z"/></g></g></g><g class="fight-graphic-shown-8"><g class="fight-graphic-10"><g transform="translate(-102.3 -16.6)"><path class="fight-graphic-9" d="M26 211c0 0-5 10-15 6s-7-15-7-15l82-193c0 0 2-9 17 0 13 8 8 18 8 18l-85 185 0-1Z"/></g></g></g><g class="fight-graphic-shown-10"><g class="fight-graphic-12"><g transform="translate(-17.3 -204.7)"><path class="fight-graphic-11" d="M26 211c0 0-5 10-15 6s-8-14-6-17c2-2 5-5 5-5s7-7 15-2c9 3 5 14 5 14l-4 5 0-1Z"/></g></g></g>
+</svg>

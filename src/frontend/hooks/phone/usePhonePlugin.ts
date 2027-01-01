@@ -1,0 +1,13 @@
+import { useSyncExternalStore } from 'react'
+import { eventNeverChanges } from '@/frontend/services/events/eventNeverChanges'
+import { hasPlugin } from '@/frontend/services/phone/phoneBridge'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function usePhonePlugin(name: string): boolean {
+  return useSyncExternalStore(
+    eventNeverChanges,
+    () => hasPlugin(name),
+    () => false,
+  )
+}

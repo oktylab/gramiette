@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji pour">
+<style>
+.pour { --loop: 3.083s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.533; }
+.pour-glass { fill: var(--emoji-grey-5); animation: pour-glass-shape var(--time) cubic-bezier(.65,0,.1,1) }
+.pour-glass-2 { fill: var(--emoji-grey-33); animation: pour-glass-shape-2 var(--time) cubic-bezier(.65,0,.1,1) }
+.pour-glass-3 { fill: var(--emoji-grey); animation: pour-glass-shape-3 var(--time) cubic-bezier(.65,0,.1,1) }
+.pour-glass-4 { fill: var(--emoji-grey-9); animation: pour-glass-shape-4 var(--time) cubic-bezier(.65,0,.1,1) }
+.pour-glass-5 { fill: var(--emoji-grey-9); animation: pour-glass-shape-5 var(--time) cubic-bezier(.65,0,.1,1) }
+.pour-glass-6 { animation: pour-glass-translate var(--time) linear, pour-glass-rotate var(--time) cubic-bezier(.17,0,.83,1) }
+.pour-null-move { translate: 512px 512px; animation: pour-null-move-rotate var(--time) cubic-bezier(.65,0,.1,1) }
+.pour-liquid-back { fill: var(--emoji-brown-117); animation: pour-liquid-back-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.pour-liquid-back-shown-2 { animation: pour-liquid-back-shown var(--time) steps(1, end) }
+.pour-liquid { fill: var(--emoji-brown-5); animation: pour-liquid-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.pour-glass-7 { animation: pour-glass-translate-2 var(--time) linear, pour-glass-rotate-2 var(--time) linear }
+.pour-null-move-2 { translate: 512px 512px; animation: pour-null-move-rotate-2 var(--time) cubic-bezier(.65,0,.1,1) }
+.pour-liquid-shown-2 { animation: pour-liquid-shown var(--time) steps(1, end) }
+.pour-glass-shines { fill: var(--emoji-grey); animation: pour-glass-shines-shape var(--time) cubic-bezier(.65,0,.83,.83) }
+.pour-glass-shine { fill: none; stroke: var(--emoji-grey); stroke-width: 20; stroke-linecap: round; animation: pour-glass-shine-shape var(--time) linear }
+.pour-glass-shine-2 { fill: none; stroke: var(--emoji-grey); stroke-width: 20; stroke-linecap: round; animation: pour-glass-shine-shape-2 var(--time) linear }
+.pour-glass-shine-drawn-2 { animation: pour-glass-shine-drawn var(--time) steps(1, end) }
+.pour-liquid-2 { fill: var(--emoji-brown-5); animation: pour-liquid-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.pour-liquid-3 { animation: pour-liquid-translate var(--time) linear }
+.pour-liquid-shown-4 { animation: pour-liquid-shown-3 var(--time) steps(1, end) }
+.pour-liquid-detail { fill: var(--emoji-brown-5) }
+.pour-liquid-detail-2 { animation: pour-liquid-detail-translate var(--time) linear }
+.pour-liquid-4 { translate: 461px 572px }
+.pour-liquid-detail-shown-2 { animation: pour-liquid-detail-shown var(--time) steps(1, end) }
+.pour-liquid-5 { scale: 2.17 2.17; animation: pour-liquid-translate-2 var(--time) linear }
+.pour-liquid-6 { animation: pour-liquid-translate-3 var(--time) linear }
+.pour-liquid-shown-6 { animation: pour-liquid-shown-5 var(--time) steps(1, end) }
+.pour-liquid-shine { fill: var(--emoji-grey); animation: pour-liquid-shine-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.pour-liquid-shine-shown-2 { animation: pour-liquid-shine-shown var(--time) steps(1, end) }
+@keyframes pour-glass-shape {
+36.76%,0%,69.73%,100%{d:path("M296 910c0 0 59 44 208 39 157-5 207-55 207-55l47-638-22-15-65-26-152-12-187 15-96 43 60 649Z")}
+58.92%,50.81%{d:path("M296 910c0 0 60 83 209 77 157-6 206-98 206-98l47-616-22-28-66-50-152-27-187 25-95 77 60 640Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+}
+@keyframes pour-glass-shape-2 {
+36.76%,0%,69.73%,100%{d:path("M332 868c2 28 95 52 187 44s156-32 156-58-89-46-175-42-169 26-168 56Z")}
+58.92%,50.81%{d:path("M331 833c2 52 97 99 189 86s155-56 154-104-90-87-176-80-169 42-167 98Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+}
+@keyframes pour-glass-shape-3 {
+36.76%,0%,69.73%,100%{d:path("M464 913c4 11 30 18 113 5 56-8 98-25 83-39-14-14-33 4-102 15-70 12-100 3-94 19Z")}
+58.92%,50.81%{d:path("M419 930c-1 19 23 38 109 30 59-6 107-29 98-56-9-27-34 1-107 9-73 8-99-13-100 17Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+}
+@keyframes pour-glass-shape-4 {
+36.76%,0%,69.73%,100%{d:path("M236 261l27 6c0 0-10-17 44-32 48-14 110-22 173-24 71-2 148 4 202 18 41 11 42 26 42 26l34 1c0 0 3-24-62-41-64-17-145-22-216-19-85 3-145 13-189 27-42 13-55 25-55 38Z")}
+58.92%,50.81%{d:path("M236 270l27 13c0 0-11-33 43-61 48-25 110-38 173-40 71-2 148 11 202 39 42 22 43 49 43 49l34 3c0 0 2-45-63-79-65-33-146-44-217-41-85 4-144 22-188 46-42 24-54 47-54 71Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+}
+@keyframes pour-glass-shape-5 {
+36.76%,0%,69.73%,100%{d:path("M494 325c87 0 176-14 224-33 47-18 40-36 40-36l-34-1c0 0 9 9-18 21s-134 35-218 34c-116-2-179-20-200-30-23-11-22-22-22-22l-29 3c0 0-4 22 52 40 53 18 127 24 205 24Z")}
+58.92%,50.81%{d:path("M496 397c87 2 176-23 223-57 46-32 39-67 39-67l-34-2c0 0 9 17-17 39s-134 63-218 59c-116-6-179-43-201-62-23-21-22-42-22-42l-30 5c0 0-3 42 54 78 54 34 128 47 206 49Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+}
+@keyframes pour-glass-translate {
+36.76%,0%,69.73%,100%{translate:498px 960px}
+37.3%{translate:497.7px 959.7px}
+37.84%{translate:497.6px 958.2px}
+38.38%{translate:497.6px 955.4px}
+38.92%{translate:497.7px 951.1px}
+39.46%{translate:497.9px 945.1px}
+40%{translate:498.2px 937.1px}
+40.54%{translate:498.3px 927.2px}
+41.08%{translate:498.2px 915.5px}
+41.62%{translate:497.3px 902.6px}
+42.16%{translate:495.1px 888.9px}
+42.7%{translate:489.7px 875.7px}
+43.24%{translate:477.8px 869.1px}
+43.78%{translate:460.4px 877.2px}
+44.32%{translate:442.1px 890.1px}
+44.86%{translate:425.4px 903px}
+45.41%{translate:410.9px 914.9px}
+45.95%{translate:398.4px 925.4px}
+46.49%{translate:387.9px 934.5px}
+47.03%{translate:379px 942.1px}
+47.57%{translate:371.8px 948.5px}
+48.11%{translate:365.9px 953.7px}
+48.65%{translate:361.4px 957.8px}
+49.19%{translate:358px 960.8px}
+49.73%{translate:355.7px 962.9px}
+50.27%{translate:354.3px 964.1px}
+58.92%,50.81%{translate:353.9px 964.5px}
+59.46%{translate:353.3px 964.1px}
+60%{translate:351.6px 962.9px}
+60.54%{translate:348.7px 960.7px}
+61.08%{translate:344.7px 957.7px}
+61.62%{translate:339.4px 953.7px}
+62.16%{translate:332.8px 948.7px}
+62.7%{translate:325.2px 942.7px}
+63.24%{translate:316.5px 935.7px}
+63.78%{translate:307px 927.8px}
+64.32%{translate:297.3px 919.1px}
+64.86%{translate:288.4px 909.9px}
+65.41%{translate:288.1px 902px}
+65.95%{translate:299.2px 901.6px}
+66.49%{translate:317.3px 900.9px}
+67.03%{translate:347.3px 900.1px}
+67.57%{translate:396.3px 900.4px}
+68.11%{translate:449px 905.4px}
+68.65%{translate:475px 914.5px}
+69.19%{translate:492.6px 943.2px}
+}
+@keyframes pour-glass-rotate {
+32.43%,0%,75.14%,100%{rotate:2deg;animation-timing-function:cubic-bezier(.33,0,0,1)}
+36.76%,69.73%,50.81%{rotate:0deg}
+41.08%{rotate:2deg;animation-timing-function:cubic-bezier(.3,0,.65,1)}
+54.59%{rotate:0deg;animation-timing-function:cubic-bezier(.33,0,.21,1)}
+58.92%{rotate:6deg;animation-timing-function:cubic-bezier(1,0,.83,1)}
+}
+@keyframes pour-null-move-rotate {
+40%,0%,69.73%,100%{rotate:0deg}
+50.81%{rotate:111deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+58.92%,56.22%{rotate:110.5deg;animation-timing-function:cubic-bezier(1,0,.83,1)}
+}
+@keyframes pour-liquid-back-shape {
+0%,1.08%{d:path("M199 443c-68-1-175-27-171 9 3 38 100 47 159 54 245 29 215-34 215-34s-30-25-203-29Z")}
+5.41%{d:path("M260 347c-110 19-241-23-238 12 4 38 104 55 162 62 246 29 226-45 226-45s38-62-150-29Z")}
+7.57%{d:path("M253 261c-142 26-237-11-233 25 3 38 114 102 173 109 245 29 226-104 226-104s9-62-166-30Z")}
+9.19%{d:path("M248 196c-166 32-234-1-230 34 3 39 114 44 172 51 245 29 236-54 236-54s-13-62-178-31Z")}
+10.81%{d:path("M224 138c-138-2-216-10-212 26 4 38 118 87 176 94 245 29 240-92 240-92s-60-21-204-28Z")}
+13.51%{d:path("M184 42c-91-59-181-11-178 25 4 38 120 146 179 153 245 29 248-155 248-155s-140 48-249-23Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+15.14%{d:path("M175 35c-86-46-174-35-171 1 4 38 120 154 179 161 245 29 251-138 251-138s-118 32-259-24Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+17.3%{d:path("M163 27c-79-29-163-16-160 19 4 38 119 114 177 121 245 29 257-116 257-116s-90 11-274-24Z")}
+20.54%{d:path("M146 39c-68-1-143 14-139 50 3 38 110 28 169 32 296 22 264-82 264-82s-46 6-294 0Z")}
+21.62%{d:path("M149 50c-67-2-146 11-142 47 3 36 111 20 170 24 291 23 263-79 263-79s-43 13-291 8Z")}
+22.16%{d:path("M151 48c-68-1-148 15-144 51 3 35 111 18 170 22 289 23 263-77 263-77s-41 8-289 4Z")}
+22.7%{d:path("M153 46c-68-1-149 18-146 53 3 35 112 18 170 23 287 23 263-77 263-77s-40 5-287 1Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+26.49%{d:path("M161 37c-68-1-157 3-155 38 3 30 115 42 174 47 273 25 260-70 260-70s-33-13-279-15Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+28.11%{d:path("M166 36c-67-1-161-7-159 29 1 27 116 51 174 57 265 27 259-65 259-65s-28-20-274-21Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+29.19%{d:path("M170 35c-68 0-165-4-163 31 1 25 117 50 175 57 259 27 258-63 258-63s-25-24-270-25Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+32.43%{d:path("M179 33c-68 1-174 2-173 37 0 20 120 46 178 53 246 29 257-55 257-55s-18-35-262-35Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+34.05%{d:path("M164 35c-68 2-175 6-173 41 1 20 122 43 180 49 246 23 254-62 254-62s-17-35-261-28Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+36.76%{d:path("M161 37c-68 3-174 8-172 44 1 19 122 41 180 46 247 21 251-66 251-66s-15-33-259-24Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+37.84%{d:path("M164 34c-67 2-174 6-172 41 1 20 122 43 180 48 246 23 251-64 251-64s-14-33-259-25Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+38.92%{d:path("M170 29c-68 1-175 4-173 40 1 19 121 43 180 49 246 25 252-62 252-62s-15-33-259-27Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+40.54%{d:path("M198 20c-67 4-191 3-189 38 1 20 121 44 180 49 246 25 255-84 255-84s0-17-246-3Z")}
+41.62%{d:path("M217 3c-68 6-203 2-201 37 1 20 121 44 179 50 246 24 256-93 256-93s12-13-234 6Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+42.16%{d:path("M227-12c-68 5-209 0-207 36 1 19 122 43 181 49 246 25 256-83 256-83s16-24-230-2Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+42.7%{d:path("M234-8c-68 5-205 12-203 48 1 19 111 27 170 33 246 25 266-91 266-91s13-12-233 10Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+43.24%{d:path("M307-9c-67 7-212-47-263 62-8 18 98 14 157 20 246 25 280-85 280-85s6-17-174 3Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+43.78%,100%{d:path("M293 11c-83 9-285 188-336 297-8 18 150-228 208-222 246 24 297-62 297-62s10-33-169-13Z")}
+}
+@keyframes pour-liquid-back-shown {
+0%,43.78%,100%{opacity:0}
+1.08%{opacity:1}
+}
+@keyframes pour-liquid-shape {
+0%,1.08%{d:path("M400 437c0 0-1-16-3 20-2 29-95 48-168 54-100 8-204-23-204-50-1-35-3-52-3-52 0 0 36 41 162 44 110 3 214 19 216-16Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+7.57%{d:path("M418 244c0 0-19 177-21 213-2 29-95 48-168 54-100 8-204-23-204-50-1-35-10-208-10-208 0 0 95-26 182 43 86 69 220 31 221-52Z")}
+10.81%{d:path("M427 124c0 0-28 297-30 333-2 29-95 48-168 54-100 8-204-23-204-50-1-35-17-334-17-334 0 0 136-2 240 0 93 1 168 30 179-3Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+15.14%{d:path("M436 4c0 0-37 417-39 453-2 29-95 48-168 54-100 8-204-23-204-50-1-35-25-461-25-461 0 0 84 125 253 17 87-56 162-30 183-13Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+21.62%{d:path("M436 44c0 0-37 377-39 413-2 29-95 48-168 54-100 8-204-23-204-50-1-35-23-396-23-396 0 0 165 44 387-36 35-13 51-24 47 15Z")}
+22.16%{d:path("M436 44c0 0-37 377-39 413-2 29-95 48-168 54-100 8-204-23-204-50-1-35-23-396-23-396 0 0 118 42 276-3 35-10 162-57 158-18Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+22.7%{d:path("M436 44c0 0-37 377-39 413-2 29-95 48-168 54-100 8-204-23-204-50-1-35-23-396-23-396 0 0 14-6 36 2 155 52 402-62 398-23Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+26.49%{d:path("M436 33c0 0-37 388-39 424-2 29-95 48-168 54-100 8-204-23-204-50-1-35-23-425-23-425 0 0 41 20 159 32 119 11 275-28 275-35Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+28.11%{d:path("M436 30c0 0-37 391-39 427-2 29-95 48-168 54-100 8-204-23-204-50-1-35-23-436-23-436 0 0 65 35 203 43 121 6 230-16 231-38Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+32.43%{d:path("M436 30c0 0-37 391-39 427-2 29-95 48-168 54-100 8-204-23-204-50-1-35-23-424-23-424 0 0 104 37 235 38 113 0 198-23 199-45Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+38.92%,36.76%{d:path("M436 30c0 0-37 391-39 427-2 29-95 48-168 54-100 8-204-23-204-50-1-35-23-424-23-424 0 0 88 41 219 42 113 0 214-27 215-49Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+42.16%{d:path("M443 4c0 0-44 417-46 453-2 29-95 48-168 54-100 8-204-23-204-50-1-35-16-386-16-386 0 0 82 18 212 4 130-15 221-52 222-75Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+42.7%{d:path("M445-8c0 0-46 429-48 465-2 29-94 49-167 54-98 8-198-23-200-51 7-30-13-329-9-344 4-17 86-25 215-55 139-39 208-46 209-69Z")}
+43.24%{d:path("M448-26c0 0-49 447-51 483-2 29-92 52-165 56-95 6-191-25-192-53-3-81 0-203 3-289 2-44 89-84 216-137 153-77 188-38 189-60Z")}
+43.78%{d:path("M448-26c0 0-49 447-51 483-2 29-89 56-161 59-83 5-196-32-197-59-3-81-7-195-1-282 3-44 112-137 239-190 152-76 170 11 171-11Z")}
+44.32%{d:path("M448-26c0 0-49 447-51 483-2 29-85 60-158 62-70 5-199-38-201-66-3-81 12-217 66-320 21-40 63-143 191-196 152-76 152 59 153 37Z")}
+45.95%{d:path("M448-26c0 0-49 447-51 483-2 29-75 72-148 72-33 1-23-90-25-118-3-81 1-204 4-289 2-44-7-276 120-329 153-77 99 203 100 181Z")}
+48.65%{d:path("M448-60c0 0-50 475-53 511-2 26-41 65-74 25-25-28-33-105-39-155-14-81-30-183-38-252-4-44 16-250 133-300 154-72 64 165 71 171Z")}
+52.43%{d:path("M448-108c0 0-52 515-56 550-2 23-38 16-49-38-13-75-22-131-27-215-8-84-21-158-23-206-10-98 57-138 159-185 158-64-20 49-4 94Z")}
+54.59%{d:path("M448-93c0 0-53 495-57 531-3 21-31-6-26-72 10-102 6-147 17-250 8-85 5-144 11-179 7-44-6-82 88-126 159-61-22 5-33 96Z")}
+56.76%{d:path("M448-93c0 0-44 393-49 429-2 21-15 61-10-5 9-102 10-155 20-258 9-85 6-116 12-151 7-44 7-87 60-111 159-61-30 13-33 96Z")}
+57.84%,100%{d:path("M448-93c0 0-36 287-41 322-2 21-6 9-1-57 6-81 9-107 12-137 10-85 9-95 15-130 8-43-1-62 52-86 159-61-34 5-37 88Z")}
+}
+@keyframes pour-glass-translate-2 {
+36.76%,0%,1.08%{translate:498px 960px}
+37.3%{translate:497.7px 959.7px}
+37.84%{translate:497.6px 958.2px}
+38.38%{translate:497.6px 955.4px}
+38.92%{translate:497.7px 951.1px}
+39.46%{translate:497.9px 945.1px}
+40%{translate:498.2px 937.1px}
+40.54%{translate:498.3px 927.2px}
+41.08%{translate:498.2px 915.5px}
+41.62%{translate:497.3px 902.6px}
+42.16%{translate:495.1px 888.9px}
+42.7%{translate:489.7px 875.7px}
+43.24%{translate:477.8px 869.1px}
+43.78%{translate:460.4px 877.2px}
+44.32%{translate:442.1px 890.1px}
+44.86%{translate:425.4px 903px}
+45.41%{translate:410.9px 914.9px}
+45.95%{translate:398.4px 925.4px}
+46.49%{translate:387.9px 934.5px}
+47.03%{translate:379px 942.1px}
+47.57%{translate:371.8px 948.5px}
+48.11%{translate:365.9px 953.7px}
+48.65%{translate:361.4px 957.8px}
+49.19%{translate:358px 960.8px}
+49.73%{translate:355.7px 962.9px}
+50.27%{translate:354.3px 964.1px}
+50.81%,58.38%,100%{translate:353.9px 964.5px}
+}
+@keyframes pour-glass-rotate-2 {
+32.43%,0%,1.08%{rotate:2deg;animation-timing-function:cubic-bezier(.33,0,0,1)}
+36.76%,50.81%{rotate:0deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+41.08%{rotate:2deg;animation-timing-function:cubic-bezier(.3,0,.65,1)}
+54.59%{rotate:0deg}
+55.14%{rotate:0.37deg}
+55.68%{rotate:1.81deg}
+56.22%{rotate:3.56deg}
+56.76%{rotate:4.7deg}
+57.3%{rotate:5.37deg}
+57.84%{rotate:5.75deg}
+58.38%,100%{rotate:5.94deg}
+}
+@keyframes pour-null-move-rotate-2 {
+40%,0%,1.08%{rotate:0deg}
+50.81%{rotate:111deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+56.22%,58.38%,100%{rotate:110.5deg}
+}
+@keyframes pour-liquid-shown {
+0%,58.38%,100%{opacity:0}
+1.08%{opacity:1}
+}
+@keyframes pour-glass-shines-shape {
+36.76%,0%,69.73%,100%{d:path("M667 637c17-16 26-38 29-74s16-278 16-278l-109 36c0 0-4 148-4 215s2 96 19 107c14 9 35 6 49-6Z")}
+42.7%{d:path("M525 707c18-13 22-40 22-93s6-274 6-274l-105 1c0 0 1 229 3 278s8 75 26 88c13 10 35 10 48 0Z");animation-timing-function:cubic-bezier(.17,.17,.1,1)}
+58.92%,50.81%{d:path("M415 627c18-11 18-42 17-108s-5-136-5-136l-102-26c0 0 7 156 11 192s13 58 31 73c14 11 35 14 48 5Z");animation-timing-function:cubic-bezier(1,0,.83,.83)}
+67.03%{d:path("M542 656c18-13 23-39 23-90s6-223 6-223l-105 6c0 0 1 167 3 218s7 77 25 90c14 10 35 10 48-1Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes pour-glass-shine-shape {
+37.3%,0%,69.73%,100%{d:path("M266 259c0 0 0 0 0 0 0 0 0 0 0 0 10-21 108-45 232-47 130-3 237 27 238 47")}
+39.46%{d:path("M266 259c0 0 0 0 0 0 0 0 0 0 0 0 10-22 108-46 232-49 130-2 237 29 238 49")}
+41.08%,68.11%{d:path("M266 258c0 0 0 0 0 0 0 0 0 0 0 0 10-24 108-49 231-52 131-3 238 32 238 54")}
+41.62%{d:path("M273 249c0 0 0 0 0 0 0 0 0 0 0 0 25-22 115-44 224-46 131-3 238 34 238 57")}
+42.16%{d:path("M316 225c0 0 0 0 0 0 0 0 0 0 0 0 42-15 107-26 181-27 131-3 237 37 238 63")}
+42.7%{d:path("M404 199c0 0 0 0 0 0 0 0 0 0 0 0 28-4 60-7 93-8 131-2 237 42 238 71")}
+43.24%{d:path("M506 187c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 126-1 228 45 229 76")}
+43.78%{d:path("M590 191c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 84 14 144 48 144 72")}
+44.32%{d:path("M648 203c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 52 17 86 41 86 61")}
+44.86%{d:path("M685 217c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 31 15 49 33 49 47")}
+45.41%,64.32%{d:path("M709 231c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 11 25 23 25 33")}
+45.95%{d:path("M722 242c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 8 12 15 12 22")}
+46.49%{d:path("M729 251c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 4 5 9 5 13")}
+47.57%,61.62%{d:path("M734 262c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 2 0 2")}
+48.11%{d:path("M734 266c-1 53-120 96-233 98-123 3-221-45-233-92 0 0 0 0 0 0 0 0 0 0 0 0")}
+49.19%{d:path("M734 269c-6 52-122 93-233 96-125 2-225-48-234-96 0 0 0 0 0 0 0 0 0 0 0 0")}
+59.46%{d:path("M734 269c-6 52-122 94-233 96-125 3-225-48-234-96 0 0 0 0 0 0 0 0 0 0 0 0")}
+61.08%{d:path("M734 265c0 53-119 97-233 100-122 2-220-46-233-93 0 0 0 0 0 0 0 0 0 0 0 0")}
+62.7%{d:path("M731 254c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 4 3 7 3 10")}
+63.78%{d:path("M721 240c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 8 13 17 13 24")}
+64.86%{d:path("M688 219c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 29 15 46 31 46 45")}
+65.41%{d:path("M655 206c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 48 17 79 39 79 57")}
+65.95%{d:path("M602 194c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 78 15 132 46 132 69")}
+66.49%{d:path("M513 188c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 123 1 221 45 222 75")}
+67.03%{d:path("M379 204c0 0 0 0 0 0 0 0 0 0 0 0 34-6 75-11 118-12 131-3 237 41 238 70")}
+67.57%{d:path("M277 245c0 0 0 0 0 0 0 0 0 0 0 0 29-23 115-44 220-46 131-3 238 36 238 62")}
+68.65%{d:path("M266 259c0 0 0 0 0 0 0 0 0 0 0 0 10-22 108-47 232-49 130-3 237 29 238 49")}
+}
+@keyframes pour-glass-shine-shape-2 {
+37.3%,0%,69.73%,100%{d:path("M736 259c0 2-1 5-4 8 0 0 0 0 0 0l0 0 0 0")}
+41.08%,68.11%{d:path("M735 260c0 3-1 6-3 9 0 0 0 0 0 0l0 0 0 0")}
+41.62%{d:path("M735 260c0 7-4 14-13 20 0 0 0 0 0 0l0 0 0 0")}
+42.16%{d:path("M735 261c0 17-25 33-64 45 0 0 0 0 0 0l0 0 0 0")}
+42.7%{d:path("M735 262c0 32-68 59-151 72 0 0 0 0 0 0l0 0 0 0")}
+43.24%{d:path("M735 263c0 45-120 82-234 85-3 0-5 0-7 0l0 0 0 0")}
+43.78%{d:path("M734 263c1 48-119 87-233 89-31 1-59-1-86-6l0 0 0 0")}
+44.32%{d:path("M734 264c1 49-119 89-233 91-53 1-102-6-141-19l0 0 0 0")}
+44.86%{d:path("M734 264c1 50-119 91-233 94-72 1-135-14-178-35l0 0 0 0")}
+45.41%{d:path("M734 264c1 51-119 93-233 95-86 2-161-20-201-49l0 0 0 0")}
+45.95%{d:path("M734 264c1 52-119 94-233 97-98 2-181-27-216-63l0 0 0 0")}
+46.49%{d:path("M734 264c1 53-119 95-233 98-107 2-196-33-225-73l0 0 0 0")}
+47.03%{d:path("M734 264c1 53-119 96-233 99-114 2-207-39-229-82l0 0 0 0")}
+47.57%{d:path("M734 264c1 54-119 97-233 99-119 3-215-42-232-88l0 0 0 0")}
+48.11%{d:path("M734 264c0 0 0 0 0 0 0 0 0 0 0 0l0 0 0 0")}
+61.08%{d:path("M734 265c0 0 0 0 0 0 0 0 0 0 0 0l0 0 0 0")}
+61.62%{d:path("M734 264c1 54-119 98-233 100-119 3-215-43-232-88l0 0 0 0")}
+62.7%{d:path("M734 264c1 53-119 96-233 99-111 2-201-36-227-78l0 0 0 0")}
+63.78%{d:path("M734 264c1 52-119 94-233 96-96 2-178-26-214-60l0 0 0 0")}
+64.32%{d:path("M734 264c1 51-119 92-233 95-86 2-160-20-201-49l0 0 0 0")}
+64.86%{d:path("M734 264c1 50-119 90-233 93-73 1-138-14-181-36l0 0 0 0")}
+65.41%{d:path("M734 263c1 49-119 89-233 91-57 1-108-7-148-21l0 0 0 0")}
+65.95%{d:path("M734 263c1 47-119 85-233 88-35 0-68-2-97-8l0 0 0 0")}
+66.49%{d:path("M735 263c1 44-120 81-234 83-5 0-9 0-13 0l0 0 0 0")}
+67.03%{d:path("M735 262c0 28-56 53-127 66 0 0 0 0 0 0l0 0 0 0")}
+67.57%{d:path("M735 261c0 9-6 17-18 25 0 0 0 0 0 0l0 0 0 0")}
+}
+@keyframes pour-glass-shine-drawn {
+0%,61.62%,100%{opacity:1}
+48.11%{opacity:0}
+}
+@keyframes pour-liquid-shape-2 {
+0%,44.86%{d:path("M184-150c-1 44 71 126 87 223 13 80 82 99 116 89 37-12 67-68 20-143-75-120-86-173-223-169Z")}
+45.41%{d:path("M194-104c38 186 72 162 92 307 14 107-32 217 43 237 74 19 110-42 90-130-26-251-45-392-225-414Z")}
+45.95%{d:path("M205-72c21 300 71 125 80 389 5 141-30 363 6 363 37-1 145 22 148-79 11-385-13-625-234-673Z")}
+47.57%{d:path("M191-60c-40 299 84 155 78 382-3 142-44 353 16 352 54 0 115-24 117-125 10-327-14-563-211-609Z")}
+48.65%{d:path("M183-62c-47 266 77 186 75 388-1 141-53 345 24 345 65-1 95-56 96-157 8-289-14-531-195-576Z")}
+51.35%{d:path("M182-34c-48 260 61 102 49 368-6 142-77 328 42 328 93 0 44-134 44-235 6-192 4-419-135-461Z")}
+53.51%{d:path("M174 24c-15 179 48 51 36 317-6 142-124 314 28 314 116 0 36-197 34-298-2-116 9-310-98-333Z")}
+54.05%{d:path("M170 66c13 107 40 11 35 277-1 53-6 117 30 117 37-1 29-18 26-119-3-98 13-255-91-275Z")}
+54.59%{d:path("M169 74c13 107 48 3 36 269-6 141-6 157 30 157 37-1 29-58 26-159-3-98 7-246-92-267Z")}
+56.76%{d:path("M186 115c4 57 41-10 39 234-1 147-20 231 16 231 37-1 19-128 16-229-3-98 23-219-71-236Z")}
+57.3%{d:path("M177 115c21 36 49 44 49 316 0 147-20 231 15 231 37-1 21-128 17-229-9-233 7-298-81-318Z")}
+57.84%{d:path("M177 119c29 37 47 88 50 394 1 147-20 231 15 231 37-1 23-128 17-229-20-327 4-373-82-396Z")}
+58.38%{d:path("M220 256c-16 2 5 46 7 339 2 147-19 231 16 231 37-1 21-128 16-229-14-251-13-343-39-341Z")}
+59.46%,100%{d:path("M241 532c-29 2-14-39-12 227 1 147-20 231 16 231 37-1 19-128 16-229-3-98 3-235-20-229Z")}
+}
+@keyframes pour-liquid-translate {
+54.59%,0%,44.86%{translate:512px 512px}
+55.14%{translate:507.5px 514.9px}
+55.68%{translate:493.8px 524.8px}
+56.22%{translate:481px 544px}
+56.76%{translate:465.7px 549.8px}
+57.3%{translate:465.8px 561px}
+57.84%{translate:468px 572px}
+58.38%,100%{translate:461px 572px}
+}
+@keyframes pour-liquid-shown-3 {
+0%{opacity:0}
+44.86%,100%{opacity:1}
+}
+@keyframes pour-liquid-detail-translate {
+0%,58.38%{translate:0px -190px}
+62.7%,100%{translate:0px 150px}
+}
+@keyframes pour-liquid-detail-shown {
+0%{opacity:0}
+58.38%,100%{opacity:1}
+}
+@keyframes pour-liquid-translate-2 {
+0%,54.05%{translate:238px 502px}
+54.59%,100%{translate:236px 552px}
+}
+@keyframes pour-liquid-translate-3 {
+54.59%,0%,54.05%{translate:512px 512px}
+55.14%{translate:507.5px 514.9px}
+55.68%{translate:493.8px 524.8px}
+56.22%{translate:481px 544px}
+56.76%{translate:465.7px 549.8px}
+57.3%{translate:465.8px 561px}
+57.84%{translate:468px 572px}
+58.38%,100%{translate:461px 572px}
+}
+@keyframes pour-liquid-shown-5 {
+0%{opacity:0}
+54.05%,100%{opacity:1}
+}
+@keyframes pour-liquid-shine-shape {
+0%,44.86%{d:path("M101-304c-6 3-1 18 6 32 8 17 22 34 31 28 9-5 2-14-7-32-7-15-22-32-30-28Z")}
+45.41%{d:path("M96-154c-7 0 0 27-1 56 0 28-2 64 10 63 12 0 13-38 13-64-1-19-11-54-22-55Z")}
+46.49%{d:path("M90-52c-7 0-5 31-6 67 0 36-6 79 5 78 11 0 16-45 16-78-1-25-6-67-15-67Z")}
+47.03%{d:path("M87-61c-7-1-8 32-8 73 0 40-8 86 2 85 11 0 18-49 17-86 0-27-2-72-11-72Z")}
+48.11%{d:path("M77-61c-7-1-8 30-8 67 0 37-8 70 2 69 11 0 18-36 17-69 0-25-2-67-11-67Z")}
+52.43%{d:path("M23-19c-7-1-10 7-10 44 0 37-8 70 2 69 11 0 18-36 17-69 0-25 0-44-9-44Z")}
+53.51%{d:path("M10-11c-6-1-9 7-9 44-1 37-24 75-1 74 11 0 20-41 20-74-1-25-1-44-10-44Z")}
+54.05%{d:path("M11-39c-7-1-10 6-10 39 0 33-1 44 10 43 10 0 10-13 9-43 0-22 0-39-9-39Z")}
+54.59%{d:path("M11 1c-7-1-10 7-10 44 0 37-1 49 10 49 10-1 10-16 9-49 0-25 0-44-9-44Z")}
+55.14%{d:path("M11 21c-7-1-10 7-10 44 0 37-1 49 10 49 10-1 10-16 9-49 0-25 0-44-9-44Z")}
+56.76%{d:path("M22 22c-4-1-6 7-6 44 0 37-2 53 4 53 7-1 8-20 8-53-1-25-1-44-6-44Z")}
+58.38%{d:path("M22 82c-3 0-4 6-3 31 0 25-1 36 5 36 6-1 6-14 5-37-1-17-2-30-7-30Z")}
+58.92%,100%{d:path("M24 127c-5 0-6 5-5 31 1 25 0 36 7 35 8-1 9-14 7-37-2-17-2-29-9-29Z")}
+}
+@keyframes pour-liquid-shine-shown {
+0%,59.46%,100%{opacity:0}
+44.86%{opacity:1}
+}
+</style>
+<g class="pour-null-move"><g transform="translate(-512 -512)"><g class="pour-glass-6"><g transform="translate(-498 -956)"><path class="pour-glass" d="M296 910c0 0 59 44 208 39 157-5 207-55 207-55l47-638-22-15-65-26-152-12-187 15-96 43 60 649Z"/><path class="pour-glass-2" d="M332 868c2 28 95 52 187 44s156-32 156-58-89-46-175-42-169 26-168 56Z"/><path class="pour-glass-3" d="M464 913c4 11 30 18 113 5 56-8 98-25 83-39-14-14-33 4-102 15-70 12-100 3-94 19Z"/><path class="pour-glass-4" d="M236 261l27 6c0 0-10-17 44-32 48-14 110-22 173-24 71-2 148 4 202 18 41 11 42 26 42 26l34 1c0 0 3-24-62-41-64-17-145-22-216-19-85 3-145 13-189 27-42 13-55 25-55 38Z"/><path class="pour-glass-5" d="M494 325c87 0 176-14 224-33 47-18 40-36 40-36l-34-1c0 0 9 9-18 21s-134 35-218 34c-116-2-179-20-200-30-23-11-22-22-22-22l-29 3c0 0-4 22 52 40 53 18 127 24 205 24Z"/></g></g></g></g><g class="pour-liquid-back-shown-2"><g transform="matrix(1 0 0 1 289.7 369.2)"><path class="pour-liquid-back" d="M199 443c-68-1-175-27-171 9 3 38 100 47 159 54 245 29 215-34 215-34s-30-25-203-29Z"/></g></g><g class="pour-liquid-shown-2"><g class="pour-null-move-2"><g transform="translate(-512 -512)"><g class="pour-glass-7"><g transform="translate(-498 -956)"><g transform="matrix(0.999 -0.035 0.035 0.999 273.9 408.2)"><path class="pour-liquid" d="M400 437c0 0-1-16-3 20-2 29-95 48-168 54-100 8-204-23-204-50-1-35-3-52-3-52 0 0 36 41 162 44 110 3 214 19 216-16Z"/></g></g></g></g></g></g><g class="pour-null-move"><g transform="translate(-512 -512)"><g class="pour-glass-6"><g transform="translate(-498 -956)"><path class="pour-glass-3" d="M464 913c4 11 30 18 113 5 56-8 98-25 83-39-14-14-33 4-102 15-70 12-100 3-94 19Z"/><path class="pour-glass-shines" d="M667 637c17-16 26-38 29-74s16-278 16-278l-109 36c0 0-4 148-4 215s2 96 19 107c14 9 35 6 49-6Z"/><path class="pour-glass-4" d="M236 261l27 6c0 0-10-17 44-32 48-14 110-22 173-24 71-2 148 4 202 18 41 11 42 26 42 26l34 1c0 0 3-24-62-41-64-17-145-22-216-19-85 3-145 13-189 27-42 13-55 25-55 38Z"/><path class="pour-glass-5" d="M494 325c87 0 176-14 224-33 47-18 40-36 40-36l-34-1c0 0 9 9-18 21s-134 35-218 34c-116-2-179-20-200-30-23-11-22-22-22-22l-29 3c0 0-4 22 52 40 53 18 127 24 205 24Z"/></g></g></g></g><g class="pour-null-move"><g transform="translate(-512 -512)"><g class="pour-glass-6"><g transform="translate(-498 -956)"><path class="pour-glass-5" d="M494 325c87 0 176-14 224-33 47-18 40-36 40-36l-34-1c0 0 9 9-18 21s-134 35-218 34c-116-2-179-20-200-30-23-11-22-22-22-22l-29 3c0 0-4 22 52 40 53 18 127 24 205 24Z"/></g></g></g></g><g class="pour-null-move"><g transform="translate(-512 -512)"><g class="pour-glass-6"><g transform="translate(-498 -956)"><path class="pour-glass-shine" d="M266 259c0 0 0 0 0 0 0 0 0 0 0 0 10-21 108-45 232-47 130-3 237 27 238 47"/><g class="pour-glass-shine-drawn-2"><path class="pour-glass-shine-2" d="M736 259c0 2-1 5-4 8 0 0 0 0 0 0l0 0 0 0"/></g></g></g></g></g><g class="pour-liquid-shown-4"><g class="pour-liquid-3"><path class="pour-liquid-2" d="M184-150c-1 44 71 126 87 223 13 80 82 99 116 89 37-12 67-68 20-143-75-120-86-173-223-169Z"/></g></g><g class="pour-liquid-detail-shown-2"><g class="pour-liquid-4"><g class="pour-liquid-detail-2"><path class="pour-liquid-detail" d="M221 379c9 0 16 7 16 16s-7 16-16 16-16-7-16-16 7-16 16-16Z"/></g></g></g><g class="pour-liquid-shown-6"><g class="pour-liquid-6"><g class="pour-liquid-5"><g transform="translate(-222 -393.4)"><path class="pour-liquid-detail" d="M221 379c9 0 16 7 16 16s-7 16-16 16-16-7-16-16 7-16 16-16Z"/></g></g></g></g><g class="pour-liquid-shine-shown-2"><g class="pour-liquid-3"><g transform="matrix(1 0 0 1 216 376.2)"><path class="pour-liquid-shine" d="M101-304c-6 3-1 18 6 32 8 17 22 34 31 28 9-5 2-14-7-32-7-15-22-32-30-28Z"/></g></g></g>
+</svg>

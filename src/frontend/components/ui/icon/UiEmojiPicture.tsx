@@ -1,0 +1,22 @@
+import type { ReactElement } from 'react'
+import { UI_EMOJI_LOOK, UI_EMOJI_LOOKS } from '@/frontend/config/ui/ui'
+import type { UiEmoji } from '@/frontend/config/ui/uiEmojis'
+import { UiEmojiMoving } from './UiEmojiMoving'
+import { uiLooks } from '@/frontend/utils/ui/uiLooks'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface UiEmojiPictureProps {
+  name: UiEmoji
+  look?: keyof typeof UI_EMOJI_LOOKS
+  place?: string | undefined
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function UiEmojiPicture({ name, look = 'tile', place }: UiEmojiPictureProps): ReactElement {
+  if (place !== undefined) return <UiEmojiMoving {...{ name, look, place }} />
+  return (
+    <img className={uiLooks(UI_EMOJI_LOOK, UI_EMOJI_LOOKS[look])} src={`/emoji/${name}.svg`} alt="" draggable={false} />
+  )
+}

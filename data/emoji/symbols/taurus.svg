@@ -1,0 +1,671 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji taurus">
+<style>
+.taurus { --loop: 5.7s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.taurus-group { fill: var(--emoji-blue-65); animation: taurus-group-shape var(--time) cubic-bezier(.17,.17,.34,1) }
+.taurus-group-2 { fill: var(--emoji-blue-66); animation: taurus-group-colour var(--time) cubic-bezier(.17,0,.34,1) }
+.taurus-group-3 { animation: taurus-group-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.taurus-null-scale { animation: taurus-null-scale-translate var(--time) cubic-bezier(.17,.17,.83,.83), taurus-null-scale-scale var(--time) linear }
+.taurus-group-4 { fill: var(--emoji-purple-15); animation: taurus-group-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.taurus-group-fade-2 { animation: taurus-group-fade var(--time) cubic-bezier(.17,.17,.34,1) }
+.taurus-disc-sky-shown-2 { animation: taurus-disc-sky-shown var(--time) steps(1, end) }
+.taurus-layer { fill: var(--emoji-grey) }
+.taurus-layer-2 { translate: 204.9px 729.8px; animation: taurus-layer-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.taurus-layer-3 { translate: 195.8px 542.6px; animation: taurus-layer-scale-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.taurus-layer-4 { translate: 713.3px 407.3px; animation: taurus-layer-scale-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.taurus-star { translate: 713.3px 407.3px; animation: taurus-star-scale var(--time) linear }
+.taurus-star-shown-2 { animation: taurus-star-shown var(--time) steps(1, end) }
+.taurus-layer-5 { translate: 333.8px 792.3px; animation: taurus-layer-scale-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.taurus-star-2 { translate: 333.8px 792.3px; animation: taurus-star-scale-2 var(--time) linear }
+.taurus-star-shown-4 { animation: taurus-star-shown-3 var(--time) steps(1, end) }
+.taurus-layer-6 { translate: 441.3px 673.2px; animation: taurus-layer-scale-5 var(--time) cubic-bezier(.33,0,.67,1) }
+.taurus-layer-7 { translate: 532.6px 158.8px; animation: taurus-layer-scale-6 var(--time) cubic-bezier(.33,0,.67,1) }
+.taurus-layer-8 { translate: 305.9px 616.2px; animation: taurus-layer-scale-7 var(--time) cubic-bezier(.33,0,.67,1) }
+.taurus-layer-9 { translate: 592.2px 504.5px; animation: taurus-layer-scale-8 var(--time) linear }
+.taurus-layer-10 { translate: 460px 489.1px; animation: taurus-layer-scale-9 var(--time) linear }
+.taurus-layer-11 { translate: 251.7px 219px; animation: taurus-layer-scale-10 var(--time) linear }
+.taurus-layer-12 { translate: 148.9px 395.2px; animation: taurus-layer-scale-11 var(--time) linear }
+.taurus-layer-13 { translate: 825.8px 649.7px; animation: taurus-layer-scale-12 var(--time) linear }
+.taurus-layer-14 { translate: 566.5px 443.9px; animation: taurus-layer-scale-13 var(--time) linear }
+.taurus-layer-15 { translate: 537.3px 500.9px; animation: taurus-layer-scale-14 var(--time) linear }
+.taurus-layer-16 { translate: 509.1px 390.6px; animation: taurus-layer-scale-15 var(--time) linear }
+.taurus-layer-17 { translate: 686.3px 602.8px; animation: taurus-layer-scale-16 var(--time) linear }
+.taurus-path { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: taurus-path-shape var(--time) linear }
+.taurus-path-drawn-2 { animation: taurus-path-drawn var(--time) steps(1, end) }
+.taurus-path-2 { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: taurus-path-shape-2 var(--time) linear }
+.taurus-path-3 { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: taurus-path-shape-3 var(--time) linear }
+.taurus-path-drawn-4 { animation: taurus-path-drawn-3 var(--time) steps(1, end) }
+.taurus-constel-taurus-fade-2 { animation: taurus-constel-taurus-fade var(--time) cubic-bezier(.17,.17,.34,1) }
+.taurus-null-scale-2 { animation: taurus-null-scale-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), taurus-null-scale-scale var(--time) linear }
+.taurus-circle-outer { fill: var(--emoji-red-118); animation: taurus-circle-outer-shape var(--time) cubic-bezier(.66,0,.83,.83), taurus-circle-outer-colour var(--time) cubic-bezier(.66,0,.83,1) }
+.taurus-circle-bevel { fill: var(--emoji-red-90); animation: taurus-circle-bevel-colour var(--time) cubic-bezier(.66,0,.83,1) }
+.taurus-null-scale-3 { animation: taurus-null-scale-translate-3 var(--time) cubic-bezier(.63,0,.83,.83), taurus-null-scale-scale-2 var(--time) linear }
+.taurus-group-5 { fill: var(--emoji-grey-1) }
+.taurus-icon-taurus-fade-2 { animation: taurus-icon-taurus-fade var(--time) cubic-bezier(.33,0,.83,.83) }
+.taurus-shine { fill: var(--emoji-grey); animation: taurus-shine-shape var(--time) cubic-bezier(.17,0,.83,.83) }
+.taurus-shine-fade-2 { animation: taurus-shine-fade var(--time) cubic-bezier(.66,0,.83,.83) }
+.taurus-disc-taurus-shown-2 { animation: taurus-disc-taurus-shown var(--time) steps(1, end) }
+.taurus-circle-outer-2 { fill: var(--emoji-red-118); animation: taurus-circle-outer-shape-2 var(--time) cubic-bezier(.17,.17,.34,1), taurus-circle-outer-colour-2 var(--time) linear }
+.taurus-circle-bevel-2 { fill: var(--emoji-red-90); animation: taurus-circle-bevel-colour-2 var(--time) linear }
+.taurus-null-scale-4 { animation: taurus-null-scale-translate-4 var(--time) cubic-bezier(.17,.17,.83,.83), taurus-null-scale-scale-3 var(--time) linear }
+.taurus-u { fill: none; stroke: var(--emoji-grey-1); stroke-width: 72; stroke-linecap: round; stroke-linejoin: round; animation: taurus-u-shape var(--time) linear }
+.taurus-u-drawn-2 { animation: taurus-u-drawn var(--time) steps(1, end) }
+.taurus-u-shown-2 { animation: taurus-u-shown var(--time) steps(1, end) }
+.taurus-o { fill: none; stroke: var(--emoji-grey-1); stroke-width: 72; stroke-linecap: round; animation: taurus-o-shape var(--time) linear }
+.taurus-o-drawn-2 { animation: taurus-o-drawn var(--time) steps(1, end) }
+.taurus-o-shown-2 { animation: taurus-o-shown var(--time) steps(1, end) }
+.taurus-group-6 { fill: var(--emoji-grey-1); animation: taurus-group-shape-3 var(--time) linear }
+.taurus-group-shown-2 { animation: taurus-group-shown var(--time) steps(1, end) }
+.taurus-shine-2 { fill: var(--emoji-grey); animation: taurus-shine-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.taurus-shine-fade-4 { animation: taurus-shine-fade-3 var(--time) cubic-bezier(.17,.17,.12,1) }
+.taurus-disc-taurus-shown-4 { animation: taurus-disc-taurus-shown-3 var(--time) steps(1, end) }
+@keyframes taurus-group-shape {
+0%,17.54%,73.68%,100%{d:path("M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z")}
+65.5%,23.98%{d:path("M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z");animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+}
+@keyframes taurus-group-colour {
+0%,17.54%,73.68%,100%{fill: var(--emoji-purple-18)}
+65.5%,30.99%{fill: var(--emoji-blue-66);animation-timing-function:cubic-bezier(.33,0,.83,.71)}
+}
+@keyframes taurus-group-scale {
+0%,17.54%,73.39%,100%{scale:1 0.95}
+73.1%,18.42%{scale:1 1}
+}
+@keyframes taurus-null-scale-translate {
+0%,17.54%{translate:571px 512px}
+20.47%{translate:596px 512px;animation-timing-function:cubic-bezier(.17,.17,.31,.69)}
+23.98%{translate:529.8px 512px;animation-timing-function:cubic-bezier(.19,.63,.38,1)}
+65.5%,30.99%{translate:512px 512px;animation-timing-function:cubic-bezier(.63,0,.83,.83)}
+71.93%{translate:474px 512px}
+73.68%,100%{translate:453.8px 512px}
+}
+@keyframes taurus-null-scale-scale {
+0%,17.54%,73.68%,100%{scale:0 1}
+17.84%{scale:0.06 1}
+18.13%{scale:0.141 1}
+18.71%{scale:0.324 1}
+19.01%{scale:0.412 1}
+19.3%{scale:0.493 1}
+19.59%{scale:0.567 1}
+19.88%{scale:0.634 1}
+20.18%{scale:0.694 1}
+20.47%{scale:0.747 1}
+20.76%,69.59%{scale:0.793 1}
+21.05%{scale:0.834 1}
+21.35%{scale:0.869 1}
+21.64%{scale:0.899 1}
+21.93%{scale:0.925 1}
+22.22%{scale:0.946 1}
+22.51%{scale:0.963 1}
+22.81%{scale:0.977 1}
+23.1%{scale:0.987 1}
+23.39%{scale:0.995 1}
+23.68%{scale:0.999 1}
+65.5%,23.98%{scale:1 1}
+66.08%{scale:0.997 1}
+66.67%{scale:0.986 1}
+66.96%{scale:0.978 1}
+67.25%{scale:0.968 1}
+67.54%{scale:0.955 1}
+67.84%{scale:0.94 1}
+68.13%{scale:0.923 1}
+68.42%{scale:0.903 1}
+68.71%{scale:0.88 1}
+69.01%{scale:0.854 1}
+69.3%{scale:0.825 1}
+69.88%{scale:0.757 1}
+70.18%{scale:0.717 1}
+70.47%{scale:0.673 1}
+70.76%{scale:0.625 1}
+71.05%{scale:0.572 1}
+71.35%{scale:0.515 1}
+71.64%{scale:0.453 1}
+71.93%{scale:0.387 1}
+72.22%{scale:0.317 1}
+72.81%{scale:0.173 1}
+73.1%{scale:0.104 1}
+73.39%{scale:0.045 1}
+}
+@keyframes taurus-group-shape-2 {
+0%,17.54%{d:path("M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z")}
+18.13%{d:path("M121 284c109-186 260-203 373-188 102 14 178 56 225 105 70 72 113 155 104 262-12 129-52 212-136 281-65 54-139 90-268 84-63-3-163-31-245-112-122-122-126-308-53-432Z")}
+19.3%{d:path("M121 284c109-186 262-207 375-192 102 14 182 55 223 109 43 56 71 122-17 185-38 27-84 52-160 112-67 52-112 105-161 163-54 63-119 140-207 55-124-120-126-308-53-432Z")}
+21.05%{d:path("M149 228c65-91 183-150 272-156 44 1 90-3 114 17 21 19 36 46 6 73-15 16-39 24-88 38-49 14-181 107-219 160-39 53-95 143-140 107-58-47-10-149 55-239Z")}
+25.15%{d:path("M160 206c45-60 113-104 193-119 20-3 63-5 79 3 13 5 22 18 14 31-6 11-22 15-34 18-76 19-150 45-203 116-26 35-43 112-76 107-32-5-29-80 27-156Z");animation-timing-function:cubic-bezier(.17,.17,.12,1)}
+65.5%,30.99%{d:path("M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z");animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+73.68%,100%{d:path("M160 201c67-68 126-90 151-99 24-10 44-13 53-13 11 1 8 5-1 8-8 2-21 6-49 18-36 15-84 39-143 96-59 57-79 107-83 107-4 0-1-43 72-117Z")}
+}
+@keyframes taurus-group-fade {
+0%,17.54%{opacity:0.1}
+65.5%,23.98%{opacity:0.6;animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+73.68%,100%{opacity:0}
+}
+@keyframes taurus-disc-sky-shown {
+0%,73.68%,100%{opacity:0}
+17.54%{opacity:1}
+}
+@keyframes taurus-layer-scale {
+19.88%,0%,17.54%,37.43%,100%{scale:1 1}
+33.92%,22.81%{scale:1.3 1.3}
+}
+@keyframes taurus-layer-scale-2 {
+25.15%,0%,17.54%,45.03%,100%{scale:1 1}
+35.09%,28.07%{scale:0.8 0.8}
+40.94%,38.6%{scale:1.2 1.2}
+}
+@keyframes taurus-layer-scale-3 {
+22.81%,38.01%,0%,17.54%,32.75%,53.8%,100%{scale:1 1}
+29.82%,25.15%{scale:1.4 1.4}
+48.54%,40.35%{scale:1.6 1.6}
+}
+@keyframes taurus-star-scale {
+0%,39.77%,51.46%,100%{scale:0 0}
+40.06%{scale:0.015 0.015}
+40.35%,50.58%{scale:0.082 0.082}
+40.64%{scale:0.269 0.269}
+40.94%,49.71%{scale:0.5 0.5}
+41.23%{scale:0.649 0.649}
+41.52%,48.83%{scale:0.747 0.747}
+41.81%{scale:0.816 0.816}
+42.11%,47.95%{scale:0.868 0.868}
+42.4%{scale:0.906 0.906}
+42.69%,47.08%{scale:0.936 0.936}
+42.98%{scale:0.958 0.958}
+43.27%,46.2%{scale:0.975 0.975}
+43.57%{scale:0.987 0.987}
+43.86%{scale:0.994 0.994}
+44.15%{scale:0.999 0.999}
+44.44%{scale:1 1}
+45.03%{scale:0.998 0.998}
+45.61%{scale:0.99 0.99}
+46.49%{scale:0.964 0.964}
+46.78%{scale:0.952 0.952}
+47.37%{scale:0.917 0.917}
+47.66%{scale:0.895 0.895}
+48.25%{scale:0.835 0.835}
+48.54%{scale:0.796 0.796}
+49.12%{scale:0.686 0.686}
+49.42%{scale:0.607 0.607}
+50%{scale:0.354 0.354}
+50.29%{scale:0.19 0.19}
+50.88%{scale:0.029 0.029}
+51.17%{scale:0.006 0.006}
+}
+@keyframes taurus-star-shown {
+0%,17.54%,51.46%,100%{opacity:0}
+39.77%{opacity:1}
+}
+@keyframes taurus-layer-scale-4 {
+21.05%,46.2%,0%,17.54%,38.01%,58.48%,100%{scale:1 1}
+32.75%,53.22%,26.32%,49.71%{scale:1.4 1.4}
+}
+@keyframes taurus-star-scale-2 {
+0%,24.56%,34.5%,100%{scale:0 0}
+24.85%{scale:0.015 0.015}
+25.15%{scale:0.082 0.082}
+25.44%{scale:0.269 0.269}
+25.73%{scale:0.5 0.5}
+26.02%{scale:0.649 0.649}
+26.32%{scale:0.747 0.747}
+26.61%{scale:0.816 0.816}
+26.9%,31.87%{scale:0.868 0.868}
+27.19%{scale:0.906 0.906}
+27.49%{scale:0.936 0.936}
+27.78%{scale:0.958 0.958}
+28.07%{scale:0.975 0.975}
+28.36%{scale:0.987 0.987}
+28.65%{scale:0.994 0.994}
+28.95%,29.53%{scale:0.999 0.999}
+29.24%{scale:1 1}
+29.82%{scale:0.996 0.996}
+30.12%{scale:0.99 0.99}
+30.41%{scale:0.981 0.981}
+30.7%{scale:0.968 0.968}
+30.99%{scale:0.952 0.952}
+31.29%{scale:0.93 0.93}
+31.58%{scale:0.903 0.903}
+32.16%{scale:0.823 0.823}
+32.46%{scale:0.764 0.764}
+32.75%{scale:0.686 0.686}
+33.04%{scale:0.575 0.575}
+33.33%{scale:0.407 0.407}
+33.63%{scale:0.19 0.19}
+33.92%{scale:0.06 0.06}
+34.21%{scale:0.011 0.011}
+}
+@keyframes taurus-star-shown-3 {
+0%,17.54%,34.5%,100%{opacity:0}
+24.56%{opacity:1}
+}
+@keyframes taurus-layer-scale-5 {
+22.81%,39.77%,0%,17.54%,31.58%,57.31%,100%{scale:1 1}
+28.65%,25.15%{scale:1.3 1.3}
+46.2%,43.86%{scale:0.8 0.8}
+54.97%,49.71%{scale:1.4 1.4}
+}
+@keyframes taurus-layer-scale-6 {
+18.71%,0%,17.54%{scale:1.3 1.3}
+33.92%,24.56%,47.95%,100%{scale:1 1}
+40.35%,36.84%{scale:1.5 1.5}
+}
+@keyframes taurus-layer-scale-7 {
+30.99%,0%,17.54%,43.86%,100%{scale:1 1}
+39.77%,34.5%{scale:1.4 1.4}
+}
+@keyframes taurus-layer-scale-8 {
+25.73%,0%,17.54%{scale:0.2 0.2}
+26.02%{scale:0.308 0.308}
+26.61%{scale:0.548 0.548}
+26.9%{scale:0.664 0.664}
+27.19%{scale:0.773 0.773}
+27.49%{scale:0.873 0.873}
+27.78%{scale:0.96 0.96}
+28.07%{scale:1.031 1.031}
+28.36%{scale:1.08 1.08}
+28.65%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+34.5%,100%{scale:1 1}
+}
+@keyframes taurus-layer-scale-9 {
+30.41%,0%,17.54%{scale:0.2 0.2}
+30.7%{scale:0.265 0.265}
+30.99%{scale:0.338 0.338}
+31.87%{scale:0.563 0.563}
+32.16%{scale:0.636 0.636}
+32.46%{scale:0.706 0.706}
+32.75%{scale:0.773 0.773}
+33.04%{scale:0.837 0.837}
+33.33%{scale:0.896 0.896}
+33.63%{scale:0.95 0.95}
+33.92%{scale:0.998 0.998}
+34.21%{scale:1.038 1.038}
+34.5%{scale:1.07 1.07}
+34.8%{scale:1.092 1.092}
+35.09%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.94%,100%{scale:1 1}
+}
+@keyframes taurus-layer-scale-10 {
+37.43%,0%,17.54%{scale:0.2 0.2}
+37.72%{scale:0.275 0.275}
+38.01%{scale:0.359 0.359}
+38.6%{scale:0.531 0.531}
+38.89%{scale:0.615 0.615}
+39.18%{scale:0.696 0.696}
+39.47%{scale:0.773 0.773}
+39.77%{scale:0.845 0.845}
+40.06%{scale:0.912 0.912}
+40.35%{scale:0.971 0.971}
+40.64%{scale:1.022 1.022}
+40.94%{scale:1.062 1.062}
+41.23%{scale:1.09 1.09}
+41.52%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+47.37%,100%{scale:1 1}
+}
+@keyframes taurus-layer-scale-11 {
+38.6%,0%,17.54%{scale:0.2 0.2}
+38.89%{scale:0.308 0.308}
+39.47%{scale:0.548 0.548}
+39.77%{scale:0.664 0.664}
+40.06%{scale:0.773 0.773}
+40.35%{scale:0.873 0.873}
+40.64%{scale:0.96 0.96}
+40.94%{scale:1.031 1.031}
+41.23%{scale:1.08 1.08}
+41.52%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+47.37%,100%{scale:1 1}
+}
+@keyframes taurus-layer-scale-12 {
+19.3%,0%,17.54%{scale:0.2 0.2}
+19.59%{scale:0.308 0.308}
+20.18%{scale:0.548 0.548}
+20.47%{scale:0.664 0.664}
+20.76%{scale:0.773 0.773}
+21.05%{scale:0.873 0.873}
+21.35%{scale:0.96 0.96}
+21.64%{scale:1.031 1.031}
+21.93%{scale:1.08 1.08}
+22.22%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+28.07%,100%{scale:1 1}
+}
+@keyframes taurus-layer-scale-13 {
+29.24%,0%,17.54%{scale:0.2 0.2}
+29.53%{scale:0.308 0.308}
+30.12%{scale:0.548 0.548}
+30.41%{scale:0.664 0.664}
+30.7%{scale:0.773 0.773}
+30.99%{scale:0.873 0.873}
+31.29%{scale:0.96 0.96}
+31.58%{scale:1.031 1.031}
+31.87%{scale:1.08 1.08}
+32.16%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+38.01%,100%{scale:1 1}
+}
+@keyframes taurus-layer-scale-14 {
+28.07%,0%,17.54%{scale:0.2 0.2}
+28.36%{scale:0.308 0.308}
+28.95%{scale:0.548 0.548}
+29.24%{scale:0.664 0.664}
+29.53%{scale:0.773 0.773}
+29.82%{scale:0.873 0.873}
+30.12%{scale:0.96 0.96}
+30.41%{scale:1.031 1.031}
+30.7%{scale:1.08 1.08}
+30.99%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+36.84%,100%{scale:1 1}
+}
+@keyframes taurus-layer-scale-15 {
+31.58%,0%,17.54%{scale:0.2 0.2}
+31.87%{scale:0.308 0.308}
+32.46%{scale:0.548 0.548}
+32.75%{scale:0.664 0.664}
+33.04%{scale:0.773 0.773}
+33.33%{scale:0.873 0.873}
+33.63%{scale:0.96 0.96}
+33.92%{scale:1.031 1.031}
+34.21%{scale:1.08 1.08}
+34.5%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+40.35%,100%{scale:1 1}
+}
+@keyframes taurus-layer-scale-16 {
+23.98%,0%,17.54%{scale:0.2 0.2}
+24.27%{scale:0.308 0.308}
+24.85%{scale:0.548 0.548}
+25.15%{scale:0.664 0.664}
+25.44%{scale:0.773 0.773}
+25.73%{scale:0.873 0.873}
+26.02%{scale:0.96 0.96}
+26.32%{scale:1.031 1.031}
+26.61%{scale:1.08 1.08}
+26.9%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+32.75%,100%{scale:1 1}
+}
+@keyframes taurus-path-shape {
+30.41%,0%,17.54%{d:path("M489 156l0 0 0 0")}
+30.7%{d:path("M489 156l-2-1 0 0")}
+30.99%{d:path("M489 156l-8-1 0 0")}
+31.29%{d:path("M489 156l-18-3 0 0")}
+31.87%{d:path("M489 156l-49-6 0 0")}
+32.16%{d:path("M489 156l-67-8 0 0")}
+32.46%{d:path("M489 156l-84-10 0 0")}
+33.04%{d:path("M489 156l-115-14 0 0")}
+33.33%{d:path("M489 156l-126-15 0 0")}
+33.63%{d:path("M489 156l-131-16 0 0")}
+33.92%{d:path("M489 156l-132-16 0 0")}
+34.5%{d:path("M489 156l-132-16-8-2")}
+35.09%{d:path("M489 156l-132-16-24-7")}
+35.96%{d:path("M489 156l-132-16-60-18")}
+37.13%{d:path("M489 156l-132-16-119-36")}
+38.01%{d:path("M489 156l-132-16-165-50")}
+38.89%{d:path("M489 156l-132-16-208-63")}
+39.47%{d:path("M489 156l-132-16-233-70")}
+40.06%{d:path("M489 156l-132-16-254-77")}
+40.64%{d:path("M489 156l-132-16-272-82")}
+41.23%{d:path("M489 156l-132-16-286-86")}
+41.81%{d:path("M489 156l-132-16-297-90")}
+42.69%{d:path("M489 156l-132-16-306-92")}
+43.27%{d:path("M489 156l-132-16-309-93")}
+43.86%{d:path("M489 156l-132-16-310-94")}
+44.44%,45.03%,73.68%,100%{d:path("M489 156l-132-16-311-94")}
+}
+@keyframes taurus-path-drawn {
+0%,17.54%{opacity:0}
+30.7%,100%{opacity:1}
+}
+@keyframes taurus-path-shape-2 {
+30.41%,0%,17.54%{d:path("M382 326l0 0 0 0 0 0")}
+30.7%{d:path("M382 326l-1-3 0 0 0 0")}
+30.99%{d:path("M382 326l-5-11 0 0 0 0")}
+31.58%{d:path("M382 326l-18-39 0 0 0 0")}
+31.87%{d:path("M382 326l-25-54 0 0 0 0")}
+32.16%{d:path("M382 326l-30-66 0 0 0 0")}
+32.46%{d:path("M382 326l-33-73 0 0 0 0")}
+32.75%{d:path("M382 326l-34-74-2-1 0 0")}
+33.04%{d:path("M382 326l-34-74-11-9 0 0")}
+33.33%{d:path("M382 326l-34-74-25-20 0 0")}
+33.63%{d:path("M382 326l-34-74-38-31 0 0")}
+33.92%{d:path("M382 326l-34-74-47-38 0 0")}
+34.21%{d:path("M382 326l-34-74-49-40 0 0")}
+34.8%{d:path("M382 326l-34-74-49-40-6-4")}
+35.38%{d:path("M382 326l-34-74-49-40-20-13")}
+36.26%{d:path("M382 326l-34-74-49-40-50-32")}
+37.13%{d:path("M382 326l-34-74-49-40-86-57")}
+38.01%{d:path("M382 326l-34-74-49-40-125-82")}
+38.89%{d:path("M382 326l-34-74-49-40-162-106")}
+40.06%{d:path("M382 326l-34-74-49-40-203-133")}
+40.64%{d:path("M382 326l-34-74-49-40-219-143")}
+41.23%{d:path("M382 326l-34-74-49-40-231-152")}
+41.81%{d:path("M382 326l-34-74-49-40-240-158")}
+42.69%{d:path("M382 326l-34-74-49-40-249-163")}
+43.86%{d:path("M382 326l-34-74-49-40-252-166")}
+44.44%,45.03%,73.68%,100%{d:path("M382 326l-34-74-49-40-253-166")}
+}
+@keyframes taurus-path-shape-3 {
+0%,17.54%{d:path("M280 191l0 0 0 0")}
+21.35%{d:path("M280 191l-1 0 0 0")}
+22.22%{d:path("M280 191l-6-1 0 0")}
+22.81%{d:path("M280 191l-14-4 0 0")}
+23.68%{d:path("M280 191l-38-12 0 0")}
+24.56%{d:path("M280 191l-72-24 0 0")}
+25.44%{d:path("M280 191l-109-36 0 0")}
+26.02%{d:path("M280 191l-129-43 0 0")}
+26.32%{d:path("M280 191l-136-45 0 0")}
+26.61%{d:path("M280 191l-139-46 0 0")}
+26.9%{d:path("M280 191l-140-47 0 0")}
+27.49%{d:path("M280 191l-140-47-10-11")}
+28.07%{d:path("M280 191l-140-47-29-30")}
+28.65%{d:path("M280 191l-140-47-52-54")}
+29.24%{d:path("M280 191l-140-47-74-77")}
+29.82%{d:path("M280 191l-140-47-89-93")}
+30.12%{d:path("M280 191l-140-47-93-97")}
+30.41%,73.68%,100%{d:path("M280 191l-140-47-94-98")}
+}
+@keyframes taurus-path-drawn-3 {
+0%,17.54%{opacity:0}
+21.64%,100%{opacity:1}
+}
+@keyframes taurus-constel-taurus-fade {
+0%,17.54%,73.68%,100%{opacity:0}
+65.5%,23.98%{opacity:1;animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+}
+@keyframes taurus-null-scale-translate-2 {
+0%,17.54%{translate:571px 512px}
+20.47%{translate:576px 512px;animation-timing-function:cubic-bezier(.17,.17,.31,.56)}
+23.98%{translate:528.4px 512px;animation-timing-function:cubic-bezier(.19,.69,.38,1)}
+65.5%,30.99%{translate:512px 512px;animation-timing-function:cubic-bezier(.63,0,.83,.83)}
+71.93%{translate:473.8px 512px}
+73.68%,100%{translate:453.8px 512px}
+}
+@keyframes taurus-circle-outer-colour {
+9.36%,0%{fill: var(--emoji-red-118)}
+17.54%,100%{fill: var(--emoji-blue-65)}
+}
+@keyframes taurus-circle-outer-shape {
+9.36%,0%{d:path("M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z")}
+17.54%,100%{d:path("M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z")}
+}
+@keyframes taurus-circle-bevel-colour {
+9.36%,0%{fill: var(--emoji-red-90)}
+17.54%,100%{fill: var(--emoji-purple-18)}
+}
+@keyframes taurus-null-scale-translate-3 {
+9.36%,0%{translate:512px 512px}
+15.79%,17.54%,100%{translate:453.8px 512px}
+}
+@keyframes taurus-null-scale-scale-2 {
+9.36%,0%{scale:1 1}
+9.94%{scale:0.997 1}
+10.53%{scale:0.986 1}
+10.82%{scale:0.978 1}
+11.11%{scale:0.968 1}
+11.4%{scale:0.955 1}
+11.7%{scale:0.94 1}
+11.99%{scale:0.923 1}
+12.28%{scale:0.903 1}
+12.57%{scale:0.88 1}
+12.87%{scale:0.854 1}
+13.16%{scale:0.825 1}
+13.45%{scale:0.793 1}
+13.74%{scale:0.757 1}
+14.04%{scale:0.717 1}
+14.33%{scale:0.673 1}
+14.62%{scale:0.625 1}
+14.91%{scale:0.572 1}
+15.2%{scale:0.515 1}
+15.5%{scale:0.453 1}
+15.79%{scale:0.387 1}
+16.08%{scale:0.317 1}
+16.67%{scale:0.173 1}
+16.96%{scale:0.104 1}
+17.25%{scale:0.045 1}
+17.54%,100%{scale:0 1}
+}
+@keyframes taurus-icon-taurus-fade {
+12.28%,0%{opacity:1}
+17.54%,100%{opacity:0}
+}
+@keyframes taurus-shine-shape {
+9.36%,0%{d:path("M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z")}
+17.54%,100%{d:path("M190 202c5-22 22-42 45-58 22-15 37-20 55-21 14-1 31 9 29 26-2 12-7 24-21 42-10 12-27 28-43 38-13 8-29 13-39 12-15-2-30-20-26-39Z")}
+}
+@keyframes taurus-shine-fade {
+9.36%,0%{opacity:0.3}
+17.54%,100%{opacity:0}
+}
+@keyframes taurus-disc-taurus-shown {
+0%{opacity:1}
+17.54%,100%{opacity:0}
+}
+@keyframes taurus-circle-outer-colour-2 {
+0%,73.68%{fill: var(--emoji-purple-113)}
+74.56%{fill: var(--emoji-pink-102)}
+75.15%{fill: var(--emoji-red-133)}
+75.73%{fill: var(--emoji-red-101)}
+76.61%{fill: var(--emoji-red-119)}
+77.49%{fill: var(--emoji-red-18)}
+78.36%{fill: var(--emoji-red-97)}
+80.12%,100%{fill: var(--emoji-red-118)}
+}
+@keyframes taurus-circle-outer-shape-2 {
+0%,73.68%{d:path("M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z")}
+80.12%,100%{d:path("M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z")}
+}
+@keyframes taurus-circle-bevel-colour-2 {
+0%,73.68%{fill: var(--emoji-purple-114)}
+74.56%{fill: var(--emoji-pink-103)}
+75.15%{fill: var(--emoji-red-134)}
+76.61%{fill: var(--emoji-red-135)}
+77.49%{fill: var(--emoji-red-136)}
+78.36%{fill: var(--emoji-red-4)}
+80.12%,100%{fill: var(--emoji-red-90)}
+}
+@keyframes taurus-null-scale-translate-4 {
+0%,73.68%{translate:571px 512px}
+76.61%{translate:596px 512px;animation-timing-function:cubic-bezier(.17,.17,.31,.69)}
+80.12%{translate:529.8px 512px;animation-timing-function:cubic-bezier(.19,.63,.38,1)}
+87.13%,100%{translate:512px 512px}
+}
+@keyframes taurus-null-scale-scale-3 {
+0%,73.68%{scale:0 1}
+73.98%{scale:0.06 1}
+74.27%{scale:0.141 1}
+74.85%{scale:0.324 1}
+75.15%{scale:0.412 1}
+75.44%{scale:0.493 1}
+75.73%{scale:0.567 1}
+76.02%{scale:0.634 1}
+76.32%{scale:0.694 1}
+76.61%{scale:0.747 1}
+76.9%{scale:0.793 1}
+77.19%{scale:0.834 1}
+77.49%{scale:0.869 1}
+77.78%{scale:0.899 1}
+78.07%{scale:0.925 1}
+78.36%{scale:0.946 1}
+78.65%{scale:0.963 1}
+78.95%{scale:0.977 1}
+79.24%{scale:0.987 1}
+79.53%{scale:0.995 1}
+79.82%{scale:0.999 1}
+80.12%,100%{scale:1 1}
+}
+@keyframes taurus-u-shape {
+0%,84.21%{d:path("M-2-109c0 0 0 0 0 0s0 0 0 0")}
+84.5%{d:path("M-8-110c2 0 4 1 6 1s5-1 8-1")}
+84.8%{d:path("M-26-110c8 0 16 1 24 1s17-1 25-2")}
+85.09%{d:path("M-50-113c15 2 31 4 48 4s34-2 50-5")}
+85.38%{d:path("M-77-118c23 6 48 9 75 9s54-4 78-11")}
+85.67%{d:path("M-105-127c29 11 64 18 103 18s76-8 107-21")}
+85.96%{d:path("M-132-140c34 20 77 31 130 31s100-14 136-36")}
+86.26%{d:path("M-158-158c37 31 89 49 156 49s124-23 163-54")}
+86.55%{d:path("M-180-180c37 45 97 71 178 71s149-33 186-76")}
+86.84%{d:path("M-199-205c36 60 101 96 197 96s172-46 202-99")}
+87.13%,100%{d:path("M-211-231c31 75 100 122 209 122s192-59 212-121")}
+}
+@keyframes taurus-u-drawn {
+0%,84.21%{opacity:0}
+84.5%,100%{opacity:1}
+}
+@keyframes taurus-u-shown {
+0%,73.68%,87.13%,100%{opacity:0}
+84.21%{opacity:1}
+}
+@keyframes taurus-o-shape {
+0%,76.61%{d:path("M5-94c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+77.49%{d:path("M5-94c2 0 4 0 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+78.07%{d:path("M5-94c7 0 13 0 19 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+78.36%{d:path("M5-94c10 0 19 0 29 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+78.95%{d:path("M5-94c18 0 36 2 53 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+79.24%{d:path("M5-94c24 0 47 4 68 11 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+79.82%{d:path("M5-94c38 0 73 10 104 29 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+80.12%{d:path("M5-94c47 0 90 16 124 43 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+80.41%{d:path("M5-94c57 0 109 24 145 62 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+80.7%{d:path("M5-94c69 0 130 35 165 88 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+80.99%{d:path("M5-94c83 0 153 50 183 122 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+81.29%{d:path("M5-94c98 0 180 71 196 165 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0")}
+81.58%{d:path("M5-94c110 0 199 88 199 198 0 7-1 14-2 21 0 0 0 0 0 0 0 0 0 0 0 0")}
+81.87%{d:path("M5-94c110 0 199 88 199 198 0 29-7 56-17 80 0 0 0 0 0 0 0 0 0 0 0 0")}
+82.16%{d:path("M5-94c110 0 199 88 199 198 0 54-22 103-57 138 0 0 0 0 0 0 0 0 0 0 0 0")}
+82.46%{d:path("M5-94c110 0 199 88 199 198 0 84-52 155-126 185 0 0 0 0 0 0 0 0 0 0 0 0")}
+82.75%{d:path("M5-94c110 0 199 88 199 198 0 110-89 199-199 199-10 0-20-1-29-3 0 0 0 0 0 0")}
+83.04%{d:path("M5-94c110 0 199 88 199 198 0 110-89 199-199 199-53 0-101-21-137-55 0 0 0 0 0 0")}
+83.33%{d:path("M5-94c110 0 199 88 199 198 0 110-89 199-199 199-103 0-188-79-198-179 0 0 0 0 0 0")}
+83.63%{d:path("M5-94c110 0 199 88 199 198 0 110-89 199-199 199-110 0-198-89-198-199 0-44 14-85 39-119")}
+83.92%{d:path("M5-94c110 0 199 88 199 198 0 110-89 199-199 199-110 0-198-89-198-199 0-85 53-158 129-186")}
+84.21%,87.13%,100%{d:path("M5-94c110 0 199 88 199 198 0 110-89 199-199 199-110 0-198-89-198-199 0-110 88-198 198-198")}
+}
+@keyframes taurus-o-drawn {
+0%,76.61%{opacity:0}
+76.9%,100%{opacity:1}
+}
+@keyframes taurus-o-shown {
+0%,73.68%,87.13%,100%{opacity:0}
+76.61%{opacity:1}
+}
+@keyframes taurus-group-shape-3 {
+0%,87.13%,100%{d:path("M480 740c-89 0-162-73-162-162s73-163 162-163 163 72 163 162-73 163-163 163ZM727 262c4-11 3-24-4-34s-19-16-31-16l-4 0c-15 0-29 9-34 23-27 68-79 97-175 97s-147-29-174-97c-6-14-19-23-34-23l-4 0c-12 0-24 7-31 16s-8 23-4 34c19 46 72 95 115 122-61 43-101 113-101 193 0 130 105 234 234 234s235-104 235-234c0-81-41-152-104-194 44-28 98-76 116-121Z")}
+88.3%{d:path("M480 740c-89 0-162-73-162-162s73-163 162-163 163 72 163 162-73 163-163 163ZM730 253c5-12 4-24-4-34s-18-16-30-16l-4 0c-15 0-29 9-34 23-31 82-83 106-179 106s-145-24-178-106c-5-14-19-23-34-23l-4 0c-12 0-23 6-30 16s-8 22-4 34c19 53 75 104 118 131-61 43-101 113-101 193 0 130 105 234 234 234s235-104 235-234c0-81-41-152-104-194 44-28 102-76 119-130Z")}
+90.06%{d:path("M480 740c-89 0-162-73-162-162s73-163 162-163 163 72 163 162-73 163-163 163ZM732 249c4-11 3-24-4-33s-19-16-31-16l-4 0c-15 0-29 9-34 23-32 86-84 109-180 109s-145-23-179-109c-6-14-19-23-34-23l-4 0c-12 0-24 6-31 16s-8 22-4 33c19 56 77 108 120 135-61 43-101 113-101 193 0 130 105 234 234 234s235-104 235-234c0-81-41-152-104-194 44-28 103-76 121-134Z")}
+91.23%{d:path("M480 740c-89 0-162-73-162-162s73-163 162-163 163 72 163 162-73 163-163 163ZM731 251c5-11 3-24-4-33s-19-16-31-16l-4 0c-15 0-28 9-34 23-31 83-83 107-179 107s-145-24-178-107c-6-14-19-23-35-23l-4 0c-12 0-23 6-30 16s-8 22-4 33c19 55 76 106 119 133-61 43-101 113-101 193 0 130 105 234 234 234s235-104 235-234c0-81-41-152-104-194 44-28 102-76 120-132Z")}
+93.86%{d:path("M480 740c-89 0-162-73-162-162s73-163 162-163 163 72 163 162-73 163-163 163ZM727 262c5-12 3-24-4-34s-19-16-31-16l-4 0c-15 0-28 9-34 23-27 69-79 97-175 97s-147-28-174-97c-6-14-19-23-34-23l-4 0c-12 0-24 6-31 16s-8 22-4 34c19 46 72 95 115 122-61 43-101 113-101 193 0 130 105 234 234 234s235-104 235-234c0-81-41-152-104-194 44-28 98-76 116-121Z")}
+}
+@keyframes taurus-group-shown {
+0%,73.68%{opacity:0}
+87.13%,100%{opacity:1}
+}
+@keyframes taurus-shine-shape-2 {
+0%,73.68%{d:path("M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z")}
+74.27%{d:path("M121 284c109-186 260-203 373-188 102 14 178 56 225 105 70 72 113 155 104 262-12 129-52 212-136 281-65 54-139 90-268 84-63-3-163-31-245-112-122-122-126-308-53-432Z")}
+75.44%{d:path("M121 284c109-186 262-207 375-192 102 14 182 55 223 109 43 56 71 122-17 185-38 27-84 52-160 112-67 52-112 105-161 163-54 63-119 140-207 55-124-120-126-308-53-432Z")}
+77.19%{d:path("M149 228c65-91 183-150 272-156 44 1 90-3 114 17 21 19 36 46 6 73-15 16-39 24-88 38-49 14-181 107-219 160-39 53-95 143-140 107-58-47-10-149 55-239Z")}
+81.29%{d:path("M160 206c45-60 113-104 193-119 20-3 63-5 79 3 13 5 22 18 14 31-6 11-22 15-34 18-76 19-150 45-203 116-26 35-43 112-76 107-32-5-29-80 27-156Z");animation-timing-function:cubic-bezier(.17,.17,.12,1)}
+87.13%,100%{d:path("M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z")}
+}
+@keyframes taurus-shine-fade-3 {
+0%,73.68%{opacity:0.1}
+80.12%,100%{opacity:0.3}
+}
+@keyframes taurus-disc-taurus-shown-3 {
+0%{opacity:0}
+73.68%,100%{opacity:1}
+}
+</style>
+<g class="taurus-disc-sky-shown-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="taurus-group" d="M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z"/></g><g class="taurus-null-scale"><g class="taurus-group-3"><g transform="translate(-480.3 -480.3)"><path class="taurus-group-2" d="M449 24c248 0 449 201 449 449s-201 449-449 449-449-201-449-449 201-449 449-449Z"/></g></g></g><g class="taurus-null-scale"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="taurus-group-fade-2"><path class="taurus-group-4" d="M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z"/></g></g></g></g><g class="taurus-disc-sky-shown-2"><g class="taurus-null-scale-2"><g transform="matrix(1 0 0 1 -512 -512)"><g class="taurus-constel-taurus-fade-2"><g transform="matrix(1 0 0 1 563.8 701.3)"><g opacity="0.5"><path class="taurus-layer" d="M66 33c0 18-15 33-33 33s-33-15-33-33 15-33 33-33 33 15 33 33Z"/></g><path class="taurus-layer" d="M51 33c0 10-8 18-18 18s-18-8-18-18 8-18 18-18 18 8 18 18Z"/></g><g transform="matrix(1 0 0 1 669 780.2)"><g opacity="0.5"><path class="taurus-layer" d="M66 33c0 18-15 33-33 33s-33-15-33-33 15-33 33-33 33 15 33 33Z"/></g><path class="taurus-layer" d="M51 33c0 10-8 18-18 18s-18-8-18-18 8-18 18-18 18 8 18 18Z"/></g><g transform="matrix(1 0 0 1 713.3 272.2)"><g opacity="0.5"><path class="taurus-layer" d="M26 13c0 7-6 13-13 13s-13-6-13-13 6-13 13-13 13 6 13 13Z"/></g><path class="taurus-layer" d="M20 13c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Z"/></g><g class="taurus-layer-2"><g transform="translate(-13 -13)"><g opacity="0.5"><path class="taurus-layer" d="M26 13c0 7-6 13-13 13s-13-6-13-13 6-13 13-13 13 6 13 13Z"/></g><path class="taurus-layer" d="M20 13c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Z"/></g></g><g class="taurus-layer-3"><g transform="translate(-16.4 -16.4)"><g opacity="0.5"><path class="taurus-layer" d="M33 16c0 10-7 17-17 17s-16-7-16-17 7-16 16-16 17 7 17 16Z"/></g><path class="taurus-layer" d="M25 16c0 5-4 9-9 9s-9-4-9-9 4-9 9-9 9 4 9 9Z"/></g></g><g class="taurus-layer-4"><g transform="translate(-15.8 -15.8)"><g opacity="0.5"><path class="taurus-layer" d="M32 16c0 8-8 16-16 16s-16-8-16-16 7-16 16-16 16 7 16 16Z"/></g><path class="taurus-layer" d="M24 16c0 5-3 8-8 8s-9-3-9-8 4-9 9-9 8 4 8 9Z"/></g></g><g class="taurus-star-shown-2"><g class="taurus-star"><g transform="translate(-31 -31)"><path class="taurus-layer" d="M65 25l19 6-22 9c-11 4-20 13-24 25l-7 19-6-19c-4-13-15-24-28-28l-19-6 18-5c12-4 23-14 27-27l8-21 7 20c4 13 14 23 27 27Z"/></g></g></g><g class="taurus-layer-5"><g transform="translate(-14.6 -14.6)"><g opacity="0.5"><path class="taurus-layer" d="M29 15c0 8-6 14-14 14s-15-6-15-14 7-15 15-15 14 7 14 15Z"/></g><path class="taurus-layer" d="M23 15c0 4-4 8-8 8s-8-4-8-8 3-8 8-8 8 3 8 8Z"/></g></g><g class="taurus-star-shown-4"><g class="taurus-star-2"><g transform="translate(-31 -31)"><path class="taurus-layer" d="M65 25l19 6-22 9c-11 4-20 13-24 25l-7 19-6-19c-4-13-15-24-28-28l-19-6 18-5c12-4 23-14 27-27l8-21 7 20c4 13 14 23 27 27Z"/></g></g></g><g transform="matrix(1 0 0 1 488.2 849.2)"><g opacity="0.5"><path class="taurus-layer" d="M28 14c0 8-6 14-14 14s-14-6-14-14 6-14 14-14 14 6 14 14Z"/></g><path class="taurus-layer" d="M22 14c0 4-4 8-8 8s-8-4-8-8 4-8 8-8 8 4 8 8Z"/></g><g transform="matrix(1 0 0 1 287.7 331.1)"><g opacity="0.5"><path class="taurus-layer" d="M25 13c0 7-5 12-12 12s-13-5-13-12 6-13 13-13 12 6 12 13Z"/></g><path class="taurus-layer" d="M20 13c0 3-4 7-7 7s-7-4-7-7 3-7 7-7 7 3 7 7Z"/></g><g class="taurus-layer-6"><g transform="translate(-12.6 -12.6)"><g opacity="0.5"><path class="taurus-layer" d="M25 13c0 7-5 12-12 12s-13-5-13-12 6-13 13-13 12 6 12 13Z"/></g><path class="taurus-layer" d="M20 13c0 3-4 7-7 7s-7-4-7-7 3-7 7-7 7 3 7 7Z"/></g></g><g class="taurus-layer-7"><g transform="translate(-11.3 -11.3)"><g opacity="0.5"><path class="taurus-layer" d="M23 11c0 7-5 12-12 12s-11-5-11-12 5-11 11-11 12 5 12 11Z"/></g><path class="taurus-layer" d="M18 11c0 4-3 7-7 7s-6-3-6-7 3-6 6-6 7 3 7 6Z"/></g></g><g class="taurus-layer-8"><g transform="translate(-10.2 -10.2)"><g opacity="0.5"><path class="taurus-layer" d="M20 10c0 6-4 10-10 10s-10-4-10-10 5-10 10-10 10 5 10 10Z"/></g><path class="taurus-layer" d="M16 10c0 3-3 6-6 6s-5-3-5-6 2-5 5-5 6 2 6 5Z"/></g></g><g transform="matrix(1 0 0 1 823.9 380.4)"><g opacity="0.5"><path class="taurus-layer" d="M20 10c0 6-4 10-10 10s-10-4-10-10 5-10 10-10 10 5 10 10Z"/></g><path class="taurus-layer" d="M16 10c0 3-3 6-6 6s-5-3-5-6 2-5 5-5 6 2 6 5Z"/></g><g class="taurus-layer-9"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="taurus-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="taurus-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="taurus-layer-10"><g transform="translate(-67.3 -67.3)"><g opacity="0.5"><path class="taurus-layer" d="M134 67c0 37-30 67-67 67s-67-30-67-67 30-67 67-67 67 30 67 67Z"/></g><path class="taurus-layer" d="M104 67c0 21-16 37-37 37s-37-16-37-37 17-37 37-37 37 17 37 37Z"/></g></g><g class="taurus-layer-11"><g transform="translate(-67.3 -67.3)"><g opacity="0.5"><path class="taurus-layer" d="M134 67c0 37-30 67-67 67s-67-30-67-67 30-67 67-67 67 30 67 67Z"/></g><path class="taurus-layer" d="M104 67c0 21-16 37-37 37s-37-16-37-37 17-37 37-37 37 17 37 37Z"/></g></g><g class="taurus-layer-12"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="taurus-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="taurus-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="taurus-layer-13"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="taurus-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="taurus-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="taurus-layer-14"><g transform="translate(-33.1 -33.1)"><g opacity="0.5"><path class="taurus-layer" d="M66 33c0 18-15 33-33 33s-33-15-33-33 15-33 33-33 33 15 33 33Z"/></g><path class="taurus-layer" d="M51 33c0 10-8 18-18 18s-18-8-18-18 8-18 18-18 18 8 18 18Z"/></g></g><g class="taurus-layer-15"><g transform="translate(-33.1 -33.1)"><g opacity="0.5"><path class="taurus-layer" d="M66 33c0 18-15 33-33 33s-33-15-33-33 15-33 33-33 33 15 33 33Z"/></g><path class="taurus-layer" d="M51 33c0 10-8 18-18 18s-18-8-18-18 8-18 18-18 18 8 18 18Z"/></g></g><g class="taurus-layer-16"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="taurus-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="taurus-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g class="taurus-layer-17"><g transform="translate(-47.2 -47.2)"><g opacity="0.5"><path class="taurus-layer" d="M94 47c0 26-21 47-47 47s-47-21-47-47 21-47 47-47 47 21 47 47Z"/></g><path class="taurus-layer" d="M73 47c0 14-12 26-26 26s-26-12-26-26 12-26 26-26 26 12 26 26Z"/></g></g><g transform="matrix(1 0 0 1 102.7 348.9)"><g class="taurus-path-drawn-2"><path class="taurus-path" d="M489 156l0 0 0 0"/></g></g><g transform="matrix(1 0 0 1 210.1 178.3)"><g class="taurus-path-drawn-2"><path class="taurus-path-2" d="M382 326l0 0 0 0 0 0"/></g></g><g transform="matrix(1 0 0 1 546 458.3)"><g class="taurus-path-drawn-4"><path class="taurus-path-3" d="M280 191l0 0 0 0"/></g></g></g></g></g></g><g class="taurus-disc-taurus-shown-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="taurus-circle-outer" d="M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z"/></g><g class="taurus-null-scale-3"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="taurus-circle-bevel" d="M449 24c248 0 449 201 449 449s-201 449-449 449-449-201-449-449 201-449 449-449Z"/></g></g><g class="taurus-null-scale-3"><g transform="matrix(1 0 0 1 -512 -512)"><g class="taurus-icon-taurus-fade-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="taurus-group-5" d="M480 740c-89 0-162-73-162-162s73-163 162-163 163 72 163 162-73 163-163 163ZM727 262c4-11 3-24-4-34s-19-16-31-16l-4 0c-15 0-29 9-34 23-27 68-79 97-175 97s-147-29-174-97c-6-14-19-23-34-23l-4 0c-12 0-24 7-31 16s-8 23-4 34c19 46 72 95 115 122-61 43-101 113-101 193 0 130 105 234 234 234s235-104 235-234c0-81-41-152-104-194 44-28 98-76 116-121Z"/></g></g></g></g><g class="taurus-null-scale-3"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="taurus-shine-fade-2"><path class="taurus-shine" d="M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z"/></g></g></g></g><g class="taurus-disc-taurus-shown-4"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="taurus-circle-outer-2" d="M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z"/></g><g class="taurus-null-scale-4"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="taurus-circle-bevel-2" d="M449 24c248 0 449 201 449 449s-201 449-449 449-449-201-449-449 201-449 449-449Z"/></g></g><g class="taurus-null-scale-4"><g transform="matrix(1 0 0 1 -512 -512)"><g class="taurus-u-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="taurus-u-drawn-2"><path class="taurus-u" d="M-2-109c0 0 0 0 0 0s0 0 0 0"/></g></g></g><g class="taurus-o-shown-2"><g transform="matrix(1 0 0 1 507 505)"><g class="taurus-o-drawn-2"><path class="taurus-o" d="M5-94c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></g></g></g><g class="taurus-group-shown-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="taurus-group-6" d="M480 740c-89 0-162-73-162-162s73-163 162-163 163 72 163 162-73 163-163 163ZM727 262c4-11 3-24-4-34s-19-16-31-16l-4 0c-15 0-29 9-34 23-27 68-79 97-175 97s-147-29-174-97c-6-14-19-23-34-23l-4 0c-12 0-24 7-31 16s-8 23-4 34c19 46 72 95 115 122-61 43-101 113-101 193 0 130 105 234 234 234s235-104 235-234c0-81-41-152-104-194 44-28 98-76 116-121Z"/></g></g></g></g><g class="taurus-null-scale-4"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="taurus-shine-fade-4"><path class="taurus-shine-2" d="M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z"/></g></g></g></g>
+</svg>

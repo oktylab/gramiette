@@ -1,0 +1,29 @@
+import type { ReactElement, ReactNode } from 'react'
+import { UI_FIGURE_LOOKS } from '@/frontend/config/ui/ui'
+import { uiDressed, type UiFrame } from '@/frontend/utils/ui/uiDressed'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface UiFigureProps {
+  look?: keyof typeof UI_FIGURE_LOOKS
+  unit?: string | undefined
+  as?: UiFrame
+  children: ReactNode
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function UiFigure({ look = 'plain', unit, as = <div />, children }: UiFigureProps): ReactElement {
+  return uiDressed(
+    as,
+    UI_FIGURE_LOOKS[look],
+    <>
+      {children}
+      {unit && (
+        <small className="ms-[0.25em] text-(length:--unit,max(0.42em,0.875rem)) font-500 tracking-10 text-label-2">
+          {unit}
+        </small>
+      )}
+    </>,
+  )
+}

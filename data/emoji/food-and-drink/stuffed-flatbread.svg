@@ -1,0 +1,374 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="emoji stuffed-flatbread">
+<style>
+.stuffed-flatbread { --loop: 2.333s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.stuffed-flatbread-shade { stop-color: var(--emoji-yellow-3) }
+.stuffed-flatbread-shade-2 { stop-color: var(--emoji-yellow-20) }
+.stuffed-flatbread-part-1 { fill: url(#stuffed-flatbread-light-1) }
+.stuffed-flatbread-bread { fill: url(#stuffed-flatbread-light-1); animation: stuffed-flatbread-bread-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-spot { fill: var(--emoji-orange-53); animation: stuffed-flatbread-spot-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-spot-2 { fill: var(--emoji-orange-10); animation: stuffed-flatbread-spot-shape-2 var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-lip { fill: var(--emoji-yellow-2); animation: stuffed-flatbread-lip-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-deep { fill: var(--emoji-orange-44) }
+.stuffed-flatbread-deep-2 { fill: var(--emoji-green-25) }
+.stuffed-flatbread-meat { fill: var(--emoji-brown-7) }
+.stuffed-flatbread-meat-2 { fill: var(--emoji-brown-27) }
+.stuffed-flatbread-leaf { fill: var(--emoji-green-31) }
+.stuffed-flatbread-tomato { fill: var(--emoji-red-11) }
+.stuffed-flatbread-tomato-2 { fill: var(--emoji-red) }
+.stuffed-flatbread-tomato-3 { fill: var(--emoji-red-6) }
+.stuffed-flatbread-tomato-4 { fill: var(--emoji-orange-52) }
+.stuffed-flatbread-behind { fill: var(--emoji-green-25); animation: stuffed-flatbread-behind-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-part-7 { fill: var(--emoji-red-11) }
+.stuffed-flatbread-part-8 { fill: var(--emoji-red) }
+.stuffed-flatbread-part-9 { fill: var(--emoji-red-6) }
+.stuffed-flatbread-left-slice { transform-origin: 16px 50px; animation: stuffed-flatbread-left-slice-move var(--time) cubic-bezier(.55,0,.83,.43), stuffed-flatbread-left-slice-turn var(--time) cubic-bezier(.55,0,.83,.43) }
+.stuffed-flatbread-part-15 { fill: var(--emoji-brown-26) }
+.stuffed-flatbread-meat-3 { transform-origin: 32px 36px; animation: stuffed-flatbread-meat-move var(--time) cubic-bezier(.55,0,.83,.43), stuffed-flatbread-meat-turn var(--time) cubic-bezier(.55,0,.83,.43) }
+.stuffed-flatbread-leaf-2 { fill: var(--emoji-green-31); animation: stuffed-flatbread-leaf-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-part-18 { fill: var(--emoji-brown-26) }
+.stuffed-flatbread-meat-4 { transform-origin: 20px 70px; animation: stuffed-flatbread-meat-move-2 var(--time) cubic-bezier(.55,0,.83,.43), stuffed-flatbread-meat-turn-2 var(--time) cubic-bezier(.55,0,.83,.43) }
+.stuffed-flatbread-leaf-3 { fill: var(--emoji-green-31); animation: stuffed-flatbread-leaf-shape-2 var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-part-20 { fill: var(--emoji-brown-26) }
+.stuffed-flatbread-meat-5 { transform-origin: 57px 46px; animation: stuffed-flatbread-meat-move-3 var(--time) cubic-bezier(.55,0,.83,.43), stuffed-flatbread-meat-turn-3 var(--time) cubic-bezier(.55,0,.83,.43) }
+.stuffed-flatbread-slice { transform-origin: 58px 60px; animation: stuffed-flatbread-slice-move var(--time) cubic-bezier(.4,0,.5,1), stuffed-flatbread-slice-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-part-23 { fill: var(--emoji-grey) }
+.stuffed-flatbread-part-24 { fill: var(--emoji-pink-8) }
+.stuffed-flatbread-flung { transform-origin: 47px 45px; animation: stuffed-flatbread-flung-move var(--time) linear, stuffed-flatbread-flung-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-ring { transform-origin: 47px 45px; animation: stuffed-flatbread-ring-move var(--time) cubic-bezier(.2,0,0,1), stuffed-flatbread-ring-turn var(--time) cubic-bezier(.2,0,0,1) }
+.stuffed-flatbread-ring-2 { transform-origin: 32px 58px; animation: stuffed-flatbread-ring-move-2 var(--time) cubic-bezier(.4,0,.5,1), stuffed-flatbread-ring-turn-2 var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-ring-3 { transform-origin: 74px 46px; animation: stuffed-flatbread-ring-move-3 var(--time) cubic-bezier(.4,0,.5,1), stuffed-flatbread-ring-turn-3 var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-slab { transform-origin: 90px 62px; animation: stuffed-flatbread-slab-move var(--time) cubic-bezier(.2,0,0,1), stuffed-flatbread-slab-turn var(--time) cubic-bezier(.2,0,0,1) }
+.stuffed-flatbread-poured { fill: var(--emoji-yellow-167); animation: stuffed-flatbread-poured-shape var(--time) steps(1, end) }
+.stuffed-flatbread-poured-2 { fill: var(--emoji-grey); animation: stuffed-flatbread-poured-shape var(--time) steps(1, end) }
+.stuffed-flatbread-fold { fill: var(--emoji-grey-161); animation: stuffed-flatbread-fold-shape var(--time) steps(1, end) }
+.stuffed-flatbread-herbs { fill: none; stroke: var(--emoji-green-25); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; animation: stuffed-flatbread-herbs-shape var(--time) steps(1, end) }
+.stuffed-flatbread-air { opacity: 0; animation: stuffed-flatbread-air-fade var(--time) steps(1, end) }
+.stuffed-flatbread-sauce { fill: var(--emoji-yellow-167); animation: stuffed-flatbread-sauce-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-sauce-2 { fill: var(--emoji-grey); animation: stuffed-flatbread-sauce-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-fold-2 { fill: var(--emoji-grey-161); animation: stuffed-flatbread-fold-shape-2 var(--time) steps(1, end) }
+.stuffed-flatbread-herbs-2 { fill: none; stroke: var(--emoji-green-25); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; animation: stuffed-flatbread-herbs-shape-2 var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-in { opacity: 0; animation: stuffed-flatbread-in-fade var(--time) steps(1, end) }
+.stuffed-flatbread-spoon { fill: var(--emoji-grey-10) }
+.stuffed-flatbread-spoon-2 { fill: var(--emoji-grey-5) }
+.stuffed-flatbread-spoon-3 { fill: var(--emoji-grey-30) }
+.stuffed-flatbread-spoon-4 { fill: var(--emoji-grey-26) }
+.stuffed-flatbread-sauce-shade { fill: var(--emoji-yellow-167) }
+.stuffed-flatbread-fold-3 { fill: var(--emoji-grey-161) }
+.stuffed-flatbread-herbs-3 { fill: none; stroke: var(--emoji-green-25); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.stuffed-flatbread-heap { animation: stuffed-flatbread-heap-fade var(--time) steps(1, end) }
+.stuffed-flatbread-spoon-5 { transform-origin: 0px 0px; animation: stuffed-flatbread-spoon-move var(--time) cubic-bezier(.55,0,.83,.43), stuffed-flatbread-spoon-turn var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-spoon-6 { opacity: 0; animation: stuffed-flatbread-spoon-fade var(--time) steps(1, end) }
+.stuffed-flatbread-run { fill: var(--emoji-yellow-167); animation: stuffed-flatbread-run-shape var(--time) steps(1, end) }
+.stuffed-flatbread-run-2 { fill: var(--emoji-grey); animation: stuffed-flatbread-run-shape var(--time) steps(1, end) }
+.stuffed-flatbread-herbs-4 { fill: none; stroke: var(--emoji-green-25); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; animation: stuffed-flatbread-herbs-shape-3 var(--time) steps(1, end) }
+.stuffed-flatbread-out { opacity: 0; animation: stuffed-flatbread-out-fade var(--time) steps(1, end) }
+.stuffed-flatbread-drop { fill: var(--emoji-yellow-167); animation: stuffed-flatbread-drop-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-drop-2 { fill: var(--emoji-grey); animation: stuffed-flatbread-drop-shape var(--time) cubic-bezier(.4,0,.5,1) }
+.stuffed-flatbread-drop-3 { opacity: 0; animation: stuffed-flatbread-drop-fade var(--time) steps(1, end) }
+.stuffed-flatbread-body { transform-origin: 66px 126px; animation: stuffed-flatbread-body-turn var(--time) cubic-bezier(.4,0,.5,1), stuffed-flatbread-body-size var(--time) cubic-bezier(.4,0,.5,1) }
+@keyframes stuffed-flatbread-bread-shape {
+21.43%,0%,51.43%,100%{d:path("M4.6 79c.4 3 2.4 3.2 6.4 2.8 13-1.2 25-4.2 35-9 14-6.8 28-17.8 36-26 7-7.8 13.6-17.8 16-25.2-.4-2.8-.8-5.4-1.2-8.2 0 0 25.4 16 27.4 47.4 1 16.8-5.2 33-15.2 44.8-8.6 10.2-34.2 23.4-63.8 15.4s-40.4-39.4-40.6-42Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.71%{d:path("M4.8 79.4c.2 2.6 2.6 3.2 7.8 4.6 18 6 34.8 10.2 48.6 10.8 16-3.6 28.6-16.6 33.6-29.4 2.8-13.8 4.4-31 4.4-42.2-.8-3.2-1.6-6.6-2.2-9.6 0 0 25.2 15.8 27.2 47.2 1 16.8-5.2 33-15.2 44.8-8.6 10.2-34.2 23.4-63.8 15.4s-40.2-39.4-40.4-41.6Z")}
+32.86%{d:path("M4.8 79.6c.2 2.4 2.6 3.2 8.2 5 19 7.6 37 13.2 51.6 15.2 16.6-2.8 28.8-16.4 33-30.2 2-15.2 2.4-34 1.8-46-.8-3.4-1.6-6.8-2.4-10 0 0 25.2 15.8 27.2 47.2 1 16.8-5.2 33-15.2 44.8-8.6 10.2-34.2 23.4-63.8 15.4s-40.2-39.4-40.4-41.4Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+41.43%{d:path("M4.6 79c.4 3 2.4 3.2 6.2 2.6 12.6-2 24-5.8 33.8-11 13.8-7 27.8-17.8 36.2-25.6 7.4-7.2 14.4-16.6 17-23.6-.2-2.6-.6-5.4-1-8 0 0 25.4 16 27.4 47.4 1 16.8-5.2 33-15.2 44.8-8.6 10.2-34.2 23.4-63.8 15.4s-40.4-39.4-40.6-42Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.71%{d:path("M4.6 79c.4 3 2.4 3.2 6.6 3 13.4-.6 26-2.8 36.2-7 14.2-6.6 28.2-17.8 35.8-26.4 6.6-8.4 12.6-19 15-27-.4-2.6-1-5.4-1.4-8.2 0 0 25.4 16 27.4 47.4 1 16.8-5.2 33-15.2 44.8-8.6 10.2-34.2 23.4-63.8 15.4s-40.4-39.4-40.6-42Z")}
+}
+@keyframes stuffed-flatbread-spot-shape {
+21.43%,0%,51.43%,100%{d:path("M103.8 47.2c.4 3 4.4 4.6 6.6 4.6 2.2-.2 3.4-4 3.2-7s-1.6-4.4-3-4.8c-1.2-.4-2.4-.2-3 .6-.4.6-3.8 4.8-3.8 6.6ZM80.2 57.6c-.4 1 .6 2 1.6 2.2s2.4 0 2.4-1.4-1-1.6-1.8-1.8-1.8.2-2.2 1Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.71%{d:path("M106.2 50.8c.4 3.2 3.4 3 4.8 2 1.8-.8 2.8-5 2.6-8s-1.6-4.4-2.8-4.8c-1.2-.2-2 .4-2.6 1.6-.2.8-2.2 7.2-2 9.2ZM93.2 76.4c-.4 1.2 0 1.4.6 1s1.4-1.6 1.6-2.8-.4-.8-1-.4-1 1.4-1.2 2.2Z")}
+32.86%{d:path("M106.8 51.6c.4 3.2 3 2.6 4.4 1.4 1.6-1 2.6-5.2 2.4-8.2s-1.6-4.4-2.8-4.6c-1.2-.2-2 .4-2.4 1.6-.2 1-1.8 7.6-1.6 9.8ZM96 80.8c-.2 1 0 1.2.6.6s1.2-2 1.2-3-.2-.8-.6-.2-.8 1.6-1.2 2.6Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+41.43%{d:path("M103.6 46.8c.4 3.2 4.4 4.8 6.8 4.8 2.2 0 3.4-3.8 3.2-6.8s-1.6-4.4-3-4.8c-1.2-.4-2.4-.4-3 .6-.6.4-4.2 4.4-4 6.2ZM79 55.8c-.4 1 .6 2 1.6 2.2s2.6.2 2.6-1.2-1.2-1.8-2-2-2 .2-2.2 1Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.71%{d:path("M104.2 47.6c.2 3 4.2 4.4 6.2 4.2 2.2-.2 3.4-4 3.2-7s-1.6-4.4-3-4.8c-1.2-.4-2.4-.2-3 .6-.4.8-3.6 5-3.4 7ZM81.4 59.4c-.4 1 .6 2 1.6 2s2.2-.2 2.4-1.4-1-1.6-2-1.6-1.6.2-2 1Z")}
+}
+@keyframes stuffed-flatbread-spot-shape-2 {
+21.43%,0%,51.43%,100%{d:path("M71.8 78.6c.6 1.4 2.4 3 3.2 3.6s3 .2 4.2-.2c1.4-.4 2.8-1.2 3-2.6s-2-3.8-5.8-4.2c-3.6-.2-4.8 2.2-4.6 3.4ZM56.2 102.8c.2 2.4 2.8 3.4 6.8 2.8 2-.4 4.2-3 4-5 0-2-3.2-3.2-3.8-3.6-2.8-1.2-7.4 3-7 5.8ZM70 107.8c1.6 2.6 6.2 1.4 6.6-1.6.4-2.2-2-3.6-3.2-3.8s-4.6 3.2-3.4 5.4Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.71%{d:path("M83 95c0 .6 1 1 1.4 1.2s2.4-.8 3.6-1.4c1.2-.8 2.4-1.8 2.8-2.8s-.6-1.8-3.2-.6c-2.8 1-4.4 3-4.6 3.6ZM60 108.4c-.6 1.2 2 2 6.2 1.8 2-.2 5-1.6 5.6-2.6.6-1.2-2-1.8-2.8-1.8-2.4-.6-8.4 1-9 2.6ZM72.6 111.4c.8 1.6 5.4.6 6.6-1.2 1-1.6-.8-2.2-2-2s-5.2 2-4.6 3.2Z")}
+32.86%{d:path("M85.6 98.6c-.2.6.8.8 1 .8s2.2-1 3.4-1.8c1-.8 2.4-1.8 2.8-2.8s-.4-1.2-2.8.2c-2.4 1.4-4.2 3.2-4.4 3.6ZM60.8 109.6c-.6 1 1.8 1.8 6 1.6 2.2 0 5.4-1.2 6-2 .8-1-1.8-1.4-2.4-1.4-2.2-.6-8.8.6-9.6 1.8ZM73.2 112.4c.6 1.2 5.4.4 6.6-1.4 1.2-1.2-.6-1.6-1.6-1.6s-5.4 2-5 3Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+41.43%{d:path("M70.8 77c.4 1.6 2.4 3.2 3.2 4s3 .2 4.4-.2c1.4-.4 2.8-1.2 3-2.6s-2.2-4-6-4.4c-3.8-.6-5 2-4.6 3.2ZM55.8 102.2c.2 2.6 3 3.6 6.8 2.8 2-.2 4.2-3 4-5-.2-2.2-3.2-3.4-4-3.8-3-1.2-7.2 3.2-6.8 6ZM69.8 107.4c1.6 2.8 6.2 1.6 6.6-1.6.2-2.4-2.2-3.8-3.4-4s-4.4 3.4-3.2 5.6Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.71%{d:path("M73 80.2c.4 1.4 2.2 2.8 2.8 3.4s3 .2 4.2-.4c1.4-.4 2.8-1.2 3-2.6s-1.8-3.6-5.4-3.8c-3.6-.2-5 2.4-4.6 3.4ZM56.4 103.2c.2 2.4 3 3.4 6.8 2.8 2-.4 4.4-2.8 4.2-4.6 0-2-3-3.2-3.8-3.6-2.6-1-7.4 2.8-7.2 5.4ZM70.4 108.2c1.4 2.4 5.8 1.2 6.4-1.6.4-2.2-2-3.6-3.2-3.6s-4.4 3-3.2 5.2Z")}
+}
+@keyframes stuffed-flatbread-lip-shape {
+21.43%,0%,51.43%,100%{d:path("M6.6 80.8c-.2 2 2.8 3.2 8 2.8 5.4-.4 22.6-4.2 34.4-9.6 10-4.6 30-20.2 34.6-24.8 4.6-4.4 17.6-22.6 17-27-.4-3-3.4-2.6-4.2-1.2-.8 1.2.8 1.4-.6 3.6-1.6 2-5.4 10-14.8 20.2-7.6 7.8-25.2 21.8-37.8 26.4-12.6 4.6-16.6 5.6-19 6.4s-14 2.2-14.6 2.2-2.8-1.6-3 1Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.71%{d:path("M7 81.4c-.4 1.6 3 3.6 10.2 5.8 7.4 2.8 32 9.8 47.8 10.2 11.8-1.8 29.4-21 32.2-28.4 2.2-8 5.4-40.4 4-45.8-.8-3.8-3-2-3.2 0-.4 2 .8 1.6.4 5.2-.4 3.6-.8 17-5 34.6-4.6 12-20.8 28.2-36 29-16.8-1.6-22.4-3-25.8-3.8s-19.6-5.8-20.4-6.2-3.4-2.4-4.2-.6Z")}
+32.86%{d:path("M7.2 81.6c-.6 1.4 3 3.6 10.6 6.4 7.8 3.6 34.2 13 50.8 14.6 12.4-1.2 29.4-21.2 31.6-29.2 1.8-8.8 2.8-44.2 1.2-50-1-4-2.8-1.8-3.2.2-.2 2.4 1 1.8.8 5.8-.2 3.8.4 18.4-2.8 37.6-3.8 13.2-19.8 29.8-35.6 29.6-17.8-3-23.6-4.8-27.4-6s-20.8-7.8-21.8-8.2-3.4-2.4-4.2-.8Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+41.43%{d:path("M6.6 80.8c-.2 2 2.6 3.2 7.8 2.4 5-.6 21.6-5.4 33-11.4 9.8-5 30-20.2 34.8-24.4 5-4.2 18.8-21 18.4-25.2-.4-3-3.4-2.6-4.4-1.6-1 1.2.8 1.6-.8 3.6-1.4 2-5.8 9.4-15.8 18.8-7.6 7.4-25.4 21.2-37.8 26.2-12.2 5.2-16 6.6-18.2 7.4s-13.6 3-14.2 3-2.6-1.6-2.8 1.2Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.71%{d:path("M6.6 81c-.2 1.8 2.8 3.2 8.2 3 5.6-.2 23.4-2.8 35.6-7.8 10.2-4.4 30-20.2 34.6-25 4.4-5 16.4-24.4 15.6-28.8-.4-3.2-3.2-2.6-4-1.2-.8 1.2.8 1.4-.6 3.8-1.4 2.2-5 10.8-13.8 21.4-7.2 8.4-24.8 22.6-37.6 26.8-13 4-17.2 4.8-19.6 5.4s-14.6 1.4-15.2 1.4-3-1.6-3.2 1Z")}
+}
+@keyframes stuffed-flatbread-behind-shape {
+21.43%,0%,72.86%,100%{d:path("M28 50c0-12 8-26 18-29 10-4 22-6 28 0 10 3 14 11 12 21-4 14-26 26-42 28-12 0-21-10-16-20Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+27.14%{d:path("M26.8 51.4c-1.6-10 5.4-21.4 16.8-23.6 11.4-3.2 25.8-4.8 32.6 0 11.4 2.2 14.8 8.6 11.4 16.8-5.4 12-27.6 23.4-43.6 25.4-12 0-21.2-9.8-17.2-18.6Z")}
+38.57%{d:path("M27.2 50.8c-1-10.6 6.4-23 17.2-25.6 11-3.4 24.4-5.2 31 0 10.8 2.6 14.4 9.6 11.6 18.4-4.8 12.8-27 24.4-43 26.4-12 0-21-10-16.8-19.2Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+47.14%{d:path("M27 49.8c-1.6-12.2 4.2-26.4 13.6-29.4 9.2-4 20.6-6.2 27.6 0 10.4 3 15.8 11.2 15.4 21.4-2 14.2-23.6 26.2-39.6 28.2-12 0-21.2-10-17-20.2Z")}
+55.71%{d:path("M28.4 50.4c.6-11.4 9.8-24.8 20.4-27.6 11-3.8 23.8-5.6 29.4 0 10 2.8 13 10.4 9.6 20-5.4 13.4-27.8 25.2-43.8 27.2-12 0-21-10-15.6-19.6Z")}
+64.29%{d:path("M27.8 49.8c-.4-12.2 7-26.4 16.8-29.4 9.6-4 21.2-6.2 27.6 0 10 3 14.4 11.2 13 21.4-3.4 14.2-25.2 26.2-41.2 28.2-12 0-21-10-16.2-20.2Z")}
+}
+@keyframes stuffed-flatbread-left-slice-move {
+21.43%,0%,50%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.57%,25.71%{translate:0px 2px}
+44.29%{translate:0px -1.5px}
+}
+@keyframes stuffed-flatbread-left-slice-turn {
+21.43%,0%,50%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.57%,25.71%{rotate:9deg}
+44.29%{rotate:-4.05deg}
+}
+@keyframes stuffed-flatbread-meat-move {
+21.43%,0%,50%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.57%,25.71%{translate:0px 3px}
+44.29%{translate:0px -1.5px}
+}
+@keyframes stuffed-flatbread-meat-turn {
+21.43%,0%,50%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.57%,25.71%{rotate:5deg}
+44.29%{rotate:-2.25deg}
+}
+@keyframes stuffed-flatbread-leaf-shape {
+21.43%,0%,72.86%,100%{d:path("M19.2 45.2c0 0-2.2-3.8-2-7.4s1-4.4 3.6-5 6.4-.4 9.6 1.2c1.4.8 3.2 2 3.2 2l-2.8 10.2-11.6-1Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+27.14%{d:path("M17 47.4c0 0-3-3.4-3.6-6.2s.2-3.6 3.2-4 6.8-.4 10.6 1c1.8.6 3.8 1.6 3.8 1.6l-1.6 8.2-12.4-.6Z")}
+38.57%{d:path("M17.8 46.6c0 0-2.8-3.6-3-6.6s.4-4 3.2-4.4 6.8-.4 10.4 1c1.6.6 3.6 1.8 3.6 1.8l-2.2 9-12-.8Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+47.14%{d:path("M17.6 45c0 0-2.6-4-3-7.6s.4-4.4 3-5 6.2-.4 9.6 1.2c1.6.8 3.6 2 3.6 2l-1.6 10.4-11.6-1Z")}
+55.71%{d:path("M19.6 45.8c0 0-2-3.8-1.8-7s1.4-4.2 4.2-4.8 6.4-.4 9.6 1.2c1.6.6 3.2 1.8 3.2 1.8l-3.4 9.6-11.8-.8Z")}
+64.29%{d:path("M18.8 45c0 0-2.2-4-2.2-7.6s1-4.4 3.6-5 6.2-.4 9.4 1.2c1.4.8 3.2 2 3.2 2l-2.4 10.4-11.6-1Z")}
+}
+@keyframes stuffed-flatbread-meat-move-2 {
+21.43%,0%,50%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.57%,25.71%{translate:0px 3px}
+44.29%{translate:0px -1.2px}
+}
+@keyframes stuffed-flatbread-meat-turn-2 {
+21.43%,0%,50%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.57%,25.71%{rotate:-4deg}
+44.29%{rotate:1.44deg}
+}
+@keyframes stuffed-flatbread-leaf-shape-2 {
+21.43%,0%,72.86%,100%{d:path("M8.2 80.6c0 0-.2-2.6.4-4 .4-1.2.6-3 2.8-4.4 1.2-1 2.6-.6 2.6-.6s-2.2-6.4 1-9.4c2.8-2.8 5.8-1 5.8-1s-.8-4.4 3-5.8 10 3.2 10 3.2l2.2-4.4c-.8-7.4-1.4-14.8-2.2-22.4 0 0-.6-4 .2-6.2s1.8-3.2 1.8-3.2-1-5.2 2.2-8.6c3.4-3.4 9-2 9-2s-1.2-6.6 2.4-8.2c2.8-1.4 5 .4 5 .4s2.6-2.6 8.2-1.8c6.8 1 10.8 8.6 10.8 8.6s2.8-3.6 8-2c5.6 1.6 5.8 8 5.8 8-2.4 3.4-4.6 6.8-7 10.4-.6 7.8-1.4 15.6-2 23.6 0 0-26.6 19.6-27 19.8s-21.4 8.8-23.6 8.8-17.4 3-17.4 3l-2-1.8Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+27.14%{d:path("M8.2 80.6c0 0-.2-2.6.4-4 .4-1.2.6-3 2.8-4.4 1.2-1 2.6-.6 2.6-.6s-2.2-6.4 1-9.4c2.6-2.6 5.8-1 5.8-1s-1.4-3.8 2.4-5.2 10.4 3 10.4 3l2-4c-1.6-6.4-3.2-12.6-4.8-18.6 0 0-1.2-3.2-.6-5s1.4-2.6 1.4-2.6-1.8-4.2 1.8-6.8c3.6-2.6 10.6-1.4 10.6-1.4s-2-5 2.4-6.4c3.4-1 6.2.2 6.2.2s3.4-2 10.4-1.2c8.8.6 13.2 6.6 13.2 6.6s3.8-2.8 10.2-1.6c6.6 1.2 5.8 6.2 5.8 6.2-3.2 2.6-6.4 5.4-9.4 8.2-1.4 6.2-2.8 12.8-4.2 19.4 0 0-27 18.4-27.4 18.6s-21.4 8.8-23.6 8.8-17.4 3-17.4 3l-2-1.8Z")}
+38.57%{d:path("M8.2 80.6c0 0-.2-2.6.4-4 .4-1.2.6-3 2.8-4.4 1.2-1 2.6-.6 2.6-.6s-2.2-6.4 1-9.4c2.6-2.8 5.8-1 5.8-1s-1.2-4 2.6-5.4 10.2 3 10.2 3l2-4.2c-1.2-6.6-2.4-13.4-3.8-19.8 0 0-1-3.6-.2-5.6s1.4-2.8 1.4-2.8-1.4-4.4 2-7.4c3.6-2.8 10-1.6 10-1.6s-1.8-5.6 2.4-7c3.2-1.2 5.8.2 5.8.2s3-2.2 9.4-1.4c8.2.8 12.4 7.4 12.4 7.4s3.6-3.2 9.4-1.8c6.4 1.4 6 6.8 6 6.8-3 3-5.8 6-8.6 9-1.2 6.8-2.2 13.8-3.4 21 0 0-26.8 18.8-27.2 19s-21.4 8.8-23.6 8.8-17.4 3-17.4 3l-2-1.8Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+47.14%{d:path("M8.2 80.6c0 0-.2-2.6.4-4 .4-1.2.6-3 2.8-4.4 1.2-1 2.6-.6 2.6-.6s-2.2-6.4 1-9.4c2.6-2.8 5.8-1 5.8-1s-1.2-4.4 2.4-6 10.4 3.4 10.4 3.4l1.8-4.6c-1.6-7.4-3.4-15-5.2-22.6 0 0-1.2-4-.6-6.4s1-3.2 1-3.2-1.8-5.4 1-8.8c2.6-3.4 8.4-2 8.4-2s-2.4-6.6.8-8.4c2.4-1.4 4.8.4 4.8.4s2.2-2.6 7.6-1.8c7 1 12.4 8.8 12.4 8.8s2-3.8 7.4-2.2c6 1.8 7.4 8.2 7.4 8.2-1.8 3.6-3.4 7-5 10.6.6 8 1.2 16 1.6 24 0 0-25.4 19.8-25.8 20s-21.4 8.8-23.6 8.8-17.4 3-17.4 3l-2-1.8Z")}
+55.71%{d:path("M8.2 80.6c0 0-.2-2.6.4-4 .4-1.2.6-3 2.8-4.4 1.2-1 2.6-.6 2.6-.6s-2.2-6.4 1-9.4c2.8-2.8 5.8-1 5.8-1s-.8-4.2 3.2-5.6 9.8 3.2 9.8 3.2l2.4-4.4c-.2-7.2-.6-14.2-.8-21.2 0 0-.4-4 .6-6s2-3 2-3-.6-5 3.2-8.2c3.8-3.2 9.6-1.8 9.6-1.8s-.6-6.2 3.4-7.8c3.2-1.2 5.4.4 5.4.4s3-2.4 8.8-1.6c7.4.8 10.4 8.2 10.4 8.2s3.6-3.6 9-2.2c5.6 1.6 4.8 7.6 4.8 7.6-3 3.2-6 6.6-8.8 9.8-1.8 7.4-3.4 15-4.8 22.4 0 0-27.4 19.4-27.8 19.6s-21.4 8.8-23.6 8.8-17.4 3-17.4 3l-2-1.8Z")}
+64.29%{d:path("M8.2 80.6c0 0-.2-2.6.4-4 .4-1.2.6-3 2.8-4.4 1.2-1 2.6-.6 2.6-.6s-2.2-6.4 1-9.4c2.8-2.8 5.8-1 5.8-1s-1-4.4 2.8-6 10.2 3.4 10.2 3.4l2-4.6c-1-7.4-1.8-15-2.8-22.6 0 0-.8-4 0-6.4s1.4-3.2 1.4-3.2-1.2-5.4 2-8.8c3.2-3.4 8.8-2 8.8-2s-1.6-6.6 1.8-8.4c2.6-1.4 5 .4 5 .4s2.4-2.6 7.8-1.8c6.8 1 11 8.8 11 8.8s2.6-3.8 7.8-2.2c5.6 1.8 6.2 8.2 6.2 8.2-2 3.6-4.2 7-6.2 10.6-.2 8-.6 16-.8 24 0 0-26.2 19.8-26.6 20s-21.4 8.8-23.6 8.8-17.4 3-17.4 3l-2-1.8Z")}
+}
+@keyframes stuffed-flatbread-meat-move-3 {
+21.43%,0%,50%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.57%,25.71%{translate:0px 5px}
+44.29%{translate:0px -2px}
+}
+@keyframes stuffed-flatbread-meat-turn-3 {
+21.43%,0%,50%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+38.57%,25.71%{rotate:-5deg}
+44.29%{rotate:3deg}
+}
+@keyframes stuffed-flatbread-slice-move {
+21.43%,70%,0%,64.29%,84.29%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+27.14%{translate:4px 6px}
+37.14%{translate:5px 8px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+41.43%{translate:0px 0px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+48.57%{translate:-5px -9px}
+54.29%{translate:-4px -7px}
+72.86%{translate:1.5px 3px}
+78.57%{translate:-1px -1.5px}
+}
+@keyframes stuffed-flatbread-slice-turn {
+21.43%,70%,0%,64.29%,84.29%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+27.14%{rotate:9deg}
+37.14%{rotate:12deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+41.43%{rotate:2deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+48.57%{rotate:-15deg}
+54.29%{rotate:-11deg}
+72.86%{rotate:4deg}
+78.57%{rotate:-3deg}
+}
+@keyframes stuffed-flatbread-flung-move {
+41.43%,0%,78.57%,100%{translate:0px 0px}
+45%{translate:1px -38.5px}
+48.57%{translate:2px -66px}
+55.71%{translate:4px -88px}
+62.86%{translate:6px -66px}
+66.43%{translate:7px -38.5px}
+70%{translate:0px 3px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+74.29%{translate:0px -5px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes stuffed-flatbread-flung-turn {
+41.43%,0%{rotate:0deg;animation-timing-function:linear}
+70%{rotate:382deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+74.29%{rotate:350deg}
+80%{rotate:364deg}
+84.29%,100%{rotate:360deg}
+}
+@keyframes stuffed-flatbread-ring-move {
+22.86%,0%,100%{translate:0px 0px}
+27.14%{translate:-1px 4px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+40%{translate:-1px 3px;animation-timing-function:linear}
+}
+@keyframes stuffed-flatbread-ring-turn {
+22.86%,0%,100%{rotate:0deg}
+27.14%{rotate:-9deg;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+40%{rotate:-7deg;animation-timing-function:linear}
+}
+@keyframes stuffed-flatbread-ring-move-2 {
+22.86%,0%,62.86%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+27.14%{translate:-1px 4px}
+40%{translate:-1px 3px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+48.57%{translate:-3px -7px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+55.71%{translate:0px 1px}
+}
+@keyframes stuffed-flatbread-ring-turn-2 {
+22.86%,0%,62.86%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+27.14%{rotate:7deg}
+40%{rotate:5.6deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+48.57%{rotate:-14deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+55.71%{rotate:4.2deg}
+}
+@keyframes stuffed-flatbread-ring-move-3 {
+22.86%,0%,68.57%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+27.14%{translate:-1px 4px}
+40%{translate:-1px 3px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+52.14%{translate:-3px -8px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+61.43%{translate:0px 1px}
+}
+@keyframes stuffed-flatbread-ring-turn-3 {
+22.86%,0%,68.57%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+27.14%{rotate:10deg}
+40%{rotate:8deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+52.14%{rotate:-20deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+61.43%{rotate:6deg}
+}
+@keyframes stuffed-flatbread-slab-move {
+21.43%,0%,44.29%,50%,100%{translate:0px 0px}
+38.57%,25.71%{translate:0px 1px;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes stuffed-flatbread-slab-turn {
+21.43%,0%,44.29%,50%,100%{rotate:0deg}
+38.57%,25.71%{rotate:7deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes stuffed-flatbread-poured-shape {
+0%,21.43%,100%{d:path("M62 3c1.2.6 2 6.6 4 10s5.6 6.6 8 10 6.2 6.8 7 11-.2 10.2-2 14-5.4 7.2-9 9-9 2.6-13 2-8.6-3-11-6-3.2-8-3-12 2-8.2 4-12 6-7.6 8-11 2.8-6.4 4-9 1.8-6.6 3-6Z")}
+10%{d:path("M69 2c1.8.2 4.2.8 6 2s3.6 3.2 5 5 3.6 4.4 4 6 .4 2.8-1 4-4 2.8-7 3.6-7.6.6-11 .4-6.6-1-9-2-4.6-2.4-5-4 1.6-4.2 3-6 3.4-3.6 5-5 3.4-2.4 5-3 3.2-1.2 5-1Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+14.29%{d:path("M66-4c1.6 1.2 4.2 4.4 5 7s.4 6.2 0 9-1.4 5.4-2 8-.6 5.8-2 8-3.4 4.6-6 5-6.4-.4-9-2-5.2-5-6-8 0-7 1-10 3.2-5.6 5-8 4.4-4.4 6-6 2.6-2.4 4-3 2.6-1.2 4 0Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+17.86%{d:path("M66 8c.8.8 1.8 3.8 2 6s-1.8 4.2-1 7 4.6 6.8 6 10 2.8 6.2 2 9-4 6.6-7 8-7.8 1.2-11 0-7-4.2-8-7 .2-6.6 2-10 7.4-7.4 9-10 .6-4 1-6 1.2-4.8 2-6 2.2-1.8 3-1Z");animation-timing-function:linear}
+}
+@keyframes stuffed-flatbread-fold-shape {
+0%,21.43%,100%{d:path("M66 27c.6-.2 5.8 4.6 7 8s1.6 8.8 0 12-9.2 7.4-10 7 4-6 5-9 1.4-6 1-9-3.6-8.8-3-9Z")}
+10%{d:path("M72 7c.6.2 4.8 2.4 6 4s2.2 4.6 1 6-7.4 2.6-8 2 3.4-3.4 4-5 .6-2.8 0-4-3.4-3.2-3-3Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+14.29%{d:path("M64 10c.6.6 2.2 5 2 8s-1.4 8-3 10-6.6 3-7 2 4-5.4 5-8 .6-5 1-7 1.4-5.4 2-5Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+17.86%{d:path("M67 28c.6.6 3.2 5.4 3 8s-1.8 6.6-4 8-8.6 1.8-9 1 5.6-4 7-6 1.6-4.2 2-6 .4-5.4 1-5Z");animation-timing-function:linear}
+}
+@keyframes stuffed-flatbread-herbs-shape {
+0%,21.43%,100%{d:path("M50.8 37.4l2.4 1.2M60.2 30l1.6-2M74.8 44.4l2.6-.6M56.6 49.8l.8 2.6")}
+10%{d:path("M56.8 13.4l2.4 1.2M65.2 9l1.6-2M75.8 8.4l2.6-.6M66.6 15.8l.8 2.6");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+14.29%{d:path("M50.8 13.4l2.4 1.2M56.2 23l1.6-2M64.8 6.4l2.6-.6M52.6 25.8l.8 2.6");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+17.86%{d:path("M55.8 34.4l2.4 1.2M61.2 43l1.6-2M63.8 29.4l2.6-.6M53.6 40.8l.8 2.6");animation-timing-function:linear}
+}
+@keyframes stuffed-flatbread-air-fade {
+0%,21.43%,100%{opacity:0}
+10%{opacity:1}
+}
+@keyframes stuffed-flatbread-sauce-shape {
+0%,70%,100%{d:path("M48 78c3.2-1.4 5.6-2 9-4s7.4-4.8 11-8 7.4-7.4 11-11 9-11.2 11-11 3.4 7 1 12-8.8 13-15 18-14.4 9-22 12-17.6 5.6-24 6-13.4-3-14-4 6.4-1 10-2 8.4-2.6 12-4 6.8-2.6 10-4Z");animation-timing-function:steps(1, end)}
+21.43%{d:path("M62 3c1.2.6 2 6.6 4 10s5.6 6.6 8 10 6.2 6.8 7 11-.2 10.2-2 14-5.4 7.2-9 9-9 2.6-13 2-8.6-3-11-6-3.2-8-3-12 2-8.2 4-12 6-7.6 8-11 2.8-6.4 4-9 1.8-6.6 3-6Z");animation-timing-function:linear}
+22.86%{d:path("M62 19c1.6.2 3.2 6 6 8s7.4 1.8 11 4 9.6 5 11 9 .2 10.8-2 15-6 7.8-11 10-13.2 3.4-19 3-12-2.4-16-5-7.4-7.2-8-11 2.2-8.6 5-12 8.8-5.6 12-8 5.2-3.8 7-6 2.4-7.2 4-7Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+27.14%{d:path("M58 45c2.8-.4 5.8 7.2 9 7s6.2-5.6 10-8 9.6-7.4 13-6 6.6 8.2 7 14-.8 14.6-5 21-12.2 14.4-20 18-19.2 4.8-27 4-17-5.4-20-9-.4-9.8 2-13 8.2-2.8 12-6 7.8-9.4 11-13 5.2-8.6 8-9Z")}
+34.29%{d:path("M53 63c2.6-.6 5.6 3.6 9 3s7-4 11-7 9.6-10.4 13-11 6.6 2.8 8 7 3 11.6 0 18-10.6 16.4-18 21-18.2 7.6-26 7-17.6-6.6-21-10-.6-7.6 1-10 6.4-2.2 9-4 4.6-4.6 7-7 4.4-6.4 7-7Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+41.43%{d:path("M45 58c2.8-1 6 2.4 10 1s9.6-5.2 14-9 8.6-11.4 12-14 7.6-4.4 8-2-1.8 11-5 16-8.4 9.6-14 14-12.8 8.6-20 12-18 8-23 8-7.4-5.4-7-8 6-5.2 9-7 6.4-2.2 9-4 4.2-6 7-7Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.71%{d:path("M43 32c2.6-.6 5.8 2.6 8 6s1.6 13.8 5 15 11.6-3.6 16-8 7.4-15.6 10-18 6-.2 6 4-1 14.2-6 21-14.6 14.6-24 20-24.8 11.6-32 12-11.2-5.4-11-9 8.6-7.4 12-13 6.4-15 9-20 4.6-9.4 7-10Z")}
+52.86%{d:path("M43 54c3.6-.8 7.4 3.8 11 4s7.2-.4 11-3 8.6-9.6 12-13 7.4-8.6 9-7 3.4 11.6 1 17-8.8 11.4-15 16-14.4 9-22 12-18 6.2-24 6-11.4-4.4-12-7 5.8-5.4 9-8 6.6-5.2 10-8 6.6-8.2 10-9Z")}
+}
+@keyframes stuffed-flatbread-fold-shape-2 {
+0%,41.43%,100%{d:path("M42 79c0-.8 8-2.8 12-5s8.4-5 12-8 9.6-10.6 10-10-4.4 10.2-8 14-9.6 7.6-14 9-12 .8-12 0Z")}
+21.43%{d:path("M66 27c.6-.2 5.8 4.6 7 8s1.6 8.8 0 12-9.2 7.4-10 7 4-6 5-9 1.4-6 1-9-3.6-8.8-3-9Z");animation-timing-function:cubic-bezier(.2,0,0,1)}
+35.71%,27.14%{d:path("M50 80c-.4-1.2 9.4 0 14-2s10-6.6 14-10 9.6-11.2 10-10-4.4 12.6-8 17-9 9.2-14 10-15.6-3.8-16-5Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes stuffed-flatbread-herbs-shape-2 {
+0%,70%,100%{d:path("M22.8 87.4l2.4 1.2M44.2 84l1.6-2M86.8 56.4l2.6-.6M59.6 78.8l.8 2.6");animation-timing-function:steps(1, end)}
+21.43%{d:path("M50.8 37.4l2.4 1.2M60.2 30l1.6-2M74.8 44.4l2.6-.6M56.6 49.8l.8 2.6");animation-timing-function:linear}
+22.86%{d:path("M44.8 47.4l2.4 1.2M60.2 39l1.6-2M82.8 48.4l2.6-.6M59.6 58.8l.8 2.6");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+27.14%{d:path("M34.8 77.4l2.4 1.2M54.2 64l1.6-2M85.8 50.4l2.6-.6M57.6 86.8l.8 2.6")}
+34.29%{d:path("M35.8 85.4l2.4 1.2M51.2 75l1.6-2M86.8 58.4l2.6-.6M55.6 92.8l.8 2.6");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+41.43%{d:path("M28.8 78.4l2.4 1.2M44.2 67l1.6-2M80.8 42.4l2.6-.6M51.6 70.8l.8 2.6");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.71%{d:path("M23.8 73.4l2.4 1.2M41.2 44l1.6-2M83.8 36.4l2.6-.6M54.6 60.8l.8 2.6")}
+52.86%{d:path("M24.8 77.4l2.4 1.2M41.2 63l1.6-2M81.8 42.4l2.6-.6M55.6 62.8l.8 2.6")}
+}
+@keyframes stuffed-flatbread-in-fade {
+0%,71.43%,100%{opacity:0}
+21.43%{opacity:1}
+}
+@keyframes stuffed-flatbread-heap-fade {
+0%,100%{opacity:1}
+10%{opacity:0}
+}
+@keyframes stuffed-flatbread-spoon-move {
+1.43%,0%,100%{translate:150px -28px;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+10%,8.57%{translate:68px 19px}
+14.29%{translate:72px 5px;animation-timing-function:cubic-bezier(.4,0,.5,1)}
+17.86%{translate:72px 6px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+20.71%{translate:76px -14px}
+25%{translate:92px -70px;animation-timing-function:steps(1, end)}
+}
+@keyframes stuffed-flatbread-spoon-turn {
+1.43%,0%,100%{rotate:-4deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+8.57%{rotate:-1deg}
+10%{rotate:0deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+14.29%{rotate:-66deg}
+17.86%{rotate:-58deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+20.71%{rotate:-30deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+25%{rotate:-20deg;animation-timing-function:steps(1, end)}
+}
+@keyframes stuffed-flatbread-spoon-fade {
+0%,25%,100%{opacity:0}
+1.43%{opacity:1}
+}
+@keyframes stuffed-flatbread-run-shape {
+0%,82.86%,100%{d:path("M50 138c.6 0 1 3.8 1.6 6s.4 4.6 1 7 .6 4.4 1.4 7 3.2 6.2 3.6 9-.6 6-1.6 8-3.4 3.4-5 3.6-3.8-1.4-5-3-2.6-4.8-2.4-7.6 2.2-6.6 3-9.4.6-5.2 1-7.6.4-4.8 1-7 1-6 1.4-6Z")}
+45.71%{d:path("M46 68c3.2-1.4 6.2-2.4 9-4s6.2-4.4 8-5 3.2-.4 3 1-2.4 5.4-4 7-3.4 2-5 3-3.4 1.8-5 2.6-3.4 1.4-5 2-3.2.8-5 1.4-4.2 1.6-6 2-5 .8-5 0 2.6-3.4 5-5 6.8-3.4 10-5Z");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+51.43%{d:path("M45 63c4.4-2.4 9.4-3.4 13-5s6.8-4.8 9-5 5 1.2 4 4-8 8.6-10 13-.6 10.8-2 14-4 5.2-6 5.6-4.4-1.8-6-3.6-2.2-6.2-4-7-4.6 2.4-7 2.6-6.4 0-7-1.6.4-5.2 3-8 8.6-6.6 13-9Z");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+64.29%{d:path("M51 70c1.8-.4 4.4-1.2 5.6-.4s1.6 2.4 1.4 4.4-3 4-3 8 2.4 12 2.6 16-.6 5.8-1.6 7.6-3.2 3-5 3-4.2-1.4-5.4-3-2.2-3.8-2-7.6 2.4-11.4 2.4-15-2-5.2-2-7 .4-3 1.6-4 3.6-1.6 5.4-2Z");animation-timing-function:linear}
+71.43%{d:path("M50 78c.6 0 1 3.8 1.6 6s.4 4.6 1 7 .6 4.4 1.4 7 3.2 6.2 3.6 9-.6 6-1.6 8-3.4 3.4-5 3.6-3.8-1.4-5-3-2.6-4.8-2.4-7.6 2.2-6.6 3-9.4.6-5.2 1-7.6.4-4.8 1-7 1-6 1.4-6Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes stuffed-flatbread-herbs-shape-3 {
+0%,82.86%,100%{d:path("M49.8 170.4l2.4 1.2M49.8 159l1.6-2")}
+45.71%{d:path("M50.8 67.4l2.4 1.2M43.2 73l1.6-2");animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+51.43%{d:path("M52.8 81.4l2.4 1.2M44.2 71l1.6-2");animation-timing-function:cubic-bezier(.4,0,.5,1)}
+64.29%{d:path("M50.8 101.4l2.4 1.2M48.2 80l1.6-2");animation-timing-function:linear}
+71.43%{d:path("M50.8 110.4l2.4 1.2M49.2 98l1.6-2");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes stuffed-flatbread-out-fade {
+0%,84.29%,100%{opacity:0}
+45.71%{opacity:1}
+}
+@keyframes stuffed-flatbread-drop-shape {
+0%,84.29%,100%{d:path("M8.6 130c.4 0 1 3.2 1.4 5s.8 3.8 1.6 6 2.6 4.8 3 7-.6 5-1.6 6.6-3 2.4-4.4 2.4-3.6-1-4.6-2.4-1.8-4.4-1.4-6.6 2.2-4.8 3-7 1-4.2 1.4-6 1-5 1.6-5Z");animation-timing-function:steps(1, end)}
+52.86%{d:path("M31 76c1.6-.4 3.6-1.2 5-1s2.6 1.2 3 2-.2 2.2-1 3-2.6 1-4 1.6-2.6 1-4 1.4-3 .6-4 .6-1.8-.8-2-1.6 0-2.2.6-3 1.4-1.4 2.4-2 2.6-.6 4-1Z")}
+62.86%{d:path("M12 79.6c1.6-.2 3.6-.8 5-.6s3 1 3.6 2 0 2.8-.6 4-1.6 2.2-3 3-3.4 1.4-5 1.6-3.6-.4-5-1-2.6-2-3-3-.2-2.6.6-3.6 2.2-1.6 3.4-2 2.6-.4 4-.4Z")}
+70%{d:path("M8.6 81c1 0 3 .6 3.4 2s-.8 4-.4 6 2 4 2.4 6 .4 4-.4 5.6-3.4 3-5 3-4.2-1.6-5-3-1-3.6-.6-5.6 2-4 2.6-6-.6-4.6 0-6 1.8-2 3-2Z");animation-timing-function:linear}
+75.71%{d:path("M8.6 85c.4 0 1 3.2 1.4 5s.8 3.8 1.6 6 2.6 4.8 3 7-.6 5-1.6 6.6-3 2.4-4.4 2.4-3.6-1-4.6-2.4-1.8-4.4-1.4-6.6 2.2-4.8 3-7 1-4.2 1.4-6 1-5 1.6-5Z");animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+}
+@keyframes stuffed-flatbread-drop-fade {
+0%,85.71%,100%{opacity:0}
+52.86%{opacity:1}
+}
+@keyframes stuffed-flatbread-body-turn {
+21.43%,0%,92.86%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+25.71%{rotate:2.2deg}
+37.14%{rotate:1.2deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+41.43%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.71%{rotate:-2.6deg}
+52.86%{rotate:1.8deg}
+60%{rotate:-1.1deg}
+68.57%{rotate:0.6deg;animation-timing-function:cubic-bezier(.55,0,.83,.43)}
+70%{rotate:0.4deg;animation-timing-function:cubic-bezier(.2,0,0,1)}
+72.86%{rotate:-2deg}
+80%{rotate:1deg}
+87.14%{rotate:-0.4deg}
+}
+@keyframes stuffed-flatbread-body-size {
+21.43%,70%,0%,32.86%,52.86%,84.29%,100%{scale:1 1;animation-timing-function:cubic-bezier(.2,0,0,1)}
+24.29%{scale:1.02 0.955}
+41.43%{scale:1 1;animation-timing-function:cubic-bezier(.17,.67,.45,1)}
+45.71%{scale:0.99 1.01}
+72.86%{scale:1.012 0.972}
+78.57%{scale:0.997 1.006}
+}
+</style>
+<defs><radialGradient id="stuffed-flatbread-light-1" cx="65.4371" cy="63.1627" r="62.4234" gradientUnits="userSpaceOnUse"><stop offset="0.599" class="stuffed-flatbread-shade"/><stop offset="0.881" class="stuffed-flatbread-shade-2"/></radialGradient></defs>
+<g class="stuffed-flatbread-body"><path class="stuffed-flatbread-part-1" d="M96.88 13.44c-3.26-1.1-30.72-4.18-59.26 15.62s-33.44 47.46-33.08 50 11.26 33.98 40.72 41.98 55.1-5.26 63.74-15.48c10-11.82 16.22-28.14 15.14-44.88-2-31.24-27.26-47.24-27.26-47.24Z"/><path class="stuffed-flatbread-deep" d="M8 81c16-1 32-7 42-12 16-9 34-25 47-47 9 12 11 32 6 50-7 20-25 32-47 32-22-1-42-10-48-23Z"/><path class="stuffed-flatbread-deep-2" d="M9 80c1 4 5 7 10 5 2 6 10 8 15 4 4 7 14 8 20 2 7 6 17 3 20-4 8 1 15-6 13-14 5-4 8-11 5-17l5-34-37 38Z"/><path class="stuffed-flatbread-behind" d="M28 50c0-12 8-26 18-29 10-4 22-6 28 0 10 3 14 11 12 21-4 14-26 26-42 28-12 0-21-10-16-20Z"/><g class="stuffed-flatbread-left-slice"><path class="stuffed-flatbread-part-7" d="M24.44 17.14c0 0-11.36-.72-15.96 10.94-5.3 13.46 2.8 21.92 2.8 21.92s11.86-4.04 11.92-4.24l6.18-16.02-4.94-12.6Z"/><path class="stuffed-flatbread-part-8" d="M22.6 20.74c0 0-6.66.46-10.04 9.32s-.56 13.88-.18 14.92 1.96 3.44 1.96 3.44 8.52-2.22 8.86-2.66 6.32-15.52 6.18-16.04-3.44-9-3.44-9l-3.34 0Z"/><path class="stuffed-flatbread-part-9" d="M21.3 22.76c0 0-2.28.2-4.88 3.38-1.82 2.22-3.2 5.42-2.62 6.26s6.58 4.36 6.58 4.36l1.64-2.42-2.74-3.06c0 0 1.42-1.76 2.54-2.6s2.08-1.38 2.08-1.38l-2.6-4.54Z"/><path class="stuffed-flatbread-part-9" d="M18.04 37.8c0 0-4.76.4-5.22 1.24s.52 3.72 1.04 5.08.98 2.86.98 2.86l4.96-1.74-.26-7.3c0 0-1.5-.26-1.5-.14Z"/><path class="stuffed-flatbread-tomato-4" d="M20.68 28.7c-.82.58-1.66.36-2.46-.72s-.98-2.48-.2-3.14 1.72-.36 2.6 1.02c.6.96.72 2.38.06 2.84Z"/><path class="stuffed-flatbread-tomato-4" d="M15.36 28.74c-.8.9-.58 2.02.54 2.78s2.06.74 2.62 0 .12-1.7-.72-2.44c-.72-.62-1.88-.94-2.44-.34Z"/><path class="stuffed-flatbread-tomato-4" d="M13.54 41c.06.96.76 1.52 2.2 1.32s2-.66 2-1.62-1.18-1.36-2.28-1.24-2 .5-1.92 1.54Z"/></g><g class="stuffed-flatbread-meat-3"><path class="stuffed-flatbread-meat" d="M23.9 33.94c0 0-2.26.28-2.32-.06s-.92-5.94-1-10.44c-.06-3.92-.28-5.52 0-6.34s3.48-4.76 5.8-6.24 4.44-2.44 5.7-2.5 5.88.56 6.22.9-9 19.86-9 19.86l-5.4 4.82Z"/><path class="stuffed-flatbread-part-15" d="M24.76 34.6c0 0 .18-12.06 1.3-15.34s2.86-4.6 4.6-6.02 6.04-4.26 6.34-4.32 2.9.22 4.76 1.28 4.42 3.78 4.42 3.78l-9 23.48-12.54-.94.12-1.92Z"/></g><path class="stuffed-flatbread-leaf-2" d="M19.2 45.2c0 0-2.2-3.8-2-7.4s1-4.4 3.6-5 6.4-.4 9.6 1.2c1.4.8 3.2 2 3.2 2l-2.8 10.2-11.6-1Z"/><g class="stuffed-flatbread-meat-4"><path class="stuffed-flatbread-meat" d="M28.1 45.52c0 0-4.76-2.8-11.6-.76s-11.66 10.14-11.92 12.42 1.46 6.2 1.9 7.22 1.14 3.6 1.96 3.74 2.74.62 2.74-.26 4.56-14.26 6.58-14.9 7.3-3.78 7.68-4.36 2.72-3.24 2.66-3.1Z"/><path class="stuffed-flatbread-part-18" d="M13.4 72.82c-.38-.18-3.24-2.02-4.5-3.24-.38-.36-1.12-2.08-1.12-2.08s.24.5 1.12.38 1.02-1.26.82-2.98-1-6.4-.5-7.22 5.44-7.4 7.22-8.04 8.68-2.16 11.02-2.22 4.88 3.28 4.88 3.28l3.74 10.52-22.68 11.6Z"/></g><path class="stuffed-flatbread-leaf-3" d="M8.2 80.6c0 0-.2-2.6.4-4 .4-1.2.6-3 2.8-4.4 1.2-1 2.6-.6 2.6-.6s-2.2-6.4 1-9.4c2.8-2.8 5.8-1 5.8-1s-.8-4.4 3-5.8 10 3.2 10 3.2l2.2-4.4c-.8-7.4-1.4-14.8-2.2-22.4 0 0-.6-4 .2-6.2s1.8-3.2 1.8-3.2-1-5.2 2.2-8.6c3.4-3.4 9-2 9-2s-1.2-6.6 2.4-8.2c2.8-1.4 5 .4 5 .4s2.6-2.6 8.2-1.8c6.8 1 10.8 8.6 10.8 8.6s2.8-3.6 8-2c5.6 1.6 5.8 8 5.8 8-2.4 3.4-4.6 6.8-7 10.4-.6 7.8-1.4 15.6-2 23.6 0 0-26.6 19.6-27 19.8s-21.4 8.8-23.6 8.8-17.4 3-17.4 3l-2-1.8Z"/><path class="stuffed-flatbread-leaf" d="M9 80.5c9 0 24-3.5 37-8l16-8.5c3 7-2 13-9 13-2 6-10 9-16 5-3 6-12 7-16 3-5 3-11 1-12-4.5Z"/><g class="stuffed-flatbread-meat-5"><path class="stuffed-flatbread-part-20" d="M66.24 22.08c-.2-.06-7.5-4.88-7.5-4.88l-6.38 3.92-4.48 12.88c0 0-.68 7.04-.36 8.02s1.04 4.3 1.24 4.3 18.48.38 17.76-4.18-3.4-8.92-3.06-9.64 2.78-10.42 2.78-10.42Z"/><path class="stuffed-flatbread-meat" d="M59.34 18.96c-.96-.1-8.52 6.9-9.38 9.44s1.04 12.9.14 13.3-2.16.84-2.54.38-3-11.72-2.74-13.6 2.14-5.08 4.1-7.76c1.18-1.62 4.74-4.62 5.4-4.94s3.58-.14 4.82.2 3.78 2.06 4.82 2.8 3.84 2.74 3 3.7-6.32-3.38-7.62-3.52Z"/></g><g class="stuffed-flatbread-slice"><path class="stuffed-flatbread-tomato" d="M42.3 73.1c-.3 0-4.7-6.5-1.5-18 3.3-12 13.8-14.2 20.6-13.7 8.1.5 10.2 4 10.2 4 3.9 2.4 7 6.6 8 11.6 2 11.4-5.6 22.6-16.2 25.2-9.4 2-18.4-1.6-21.1-9.1Z"/></g><g class="stuffed-flatbread-ring"><g class="stuffed-flatbread-flung"><path class="stuffed-flatbread-part-23" d="M61.82 35.7c0 0-.08 2.3-2.06 2.2-1.08-.04-5.06-6.36-12.16-6.22-8.32.14-12.6 6.74-11.82 14.52s6.48 10.32 6.48 10.96-1.2 3.12-1.2 3.12l-5.3-2.62-3.56-7.62.22-12.44 7.6-9.32 6.34-.86 7.96 1.08 5.06 3.48c.02-.02 2 2.72 2.44 3.72Z"/><path class="stuffed-flatbread-part-24" d="M34.92 30.46c6.88-7.28 16.96-5.06 22.52-1.58 1.94 1.24 5.12 4.76 4.96 5.28s-.32 2.28-.68 2.18-3.96-4.28-7.46-5.98-10.94-3.06-16.58 1.96c-6.74 5.98-5.4 18.7-1.64 22.72s5.72 3.88 5.48 4.44c-.36.9-.52 1.58-1.32 1.8s-11.04-4.44-10.46-17.54c.34-7.42 2.34-10.26 5.18-13.28Z"/></g></g><g class="stuffed-flatbread-ring-2"><path class="stuffed-flatbread-part-23" d="M20.42 62.5c0 0 1.72.44 2.1.18s-1-9.14 6.86-12.26 11.46 2.96 12.52 2.96 2.1-2.9 2.1-2.9-7.08-5.06-7.24-5.12-8.88.64-9.04.74-5.6 2.64-6.44 6.02-.86 10.38-.86 10.38Z"/><path class="stuffed-flatbread-part-24" d="M18.48 62.1c0 0-1.68-12.38 7.78-17.12 10.58-5.28 18.44 3.96 18.44 3.96s-.36 2.38-.84 2.54-6.9-7.22-15.44-3.58c-8.68 3.7-7.5 14.72-7.5 14.72l-2.44-.52Z"/></g><g class="stuffed-flatbread-ring-3"><path class="stuffed-flatbread-part-23" d="M83.54 19.52c-.76.96-5.08-.7-10.76 2.8-6.18 3.82-6.02 15.06-1.8 19.5 2.88 3.04 4.16 3.04 4.82 3.9.62.78.08 3.04-.16 2.8s-6.38-2.1-6.7-3.04-5.22-8.18-5.3-9.5-.16-9.2 2.04-12.4 6.46-6.64 7.72-6.64 10.28.32 10.28.32.4 1.54-.14 2.26Z"/><path class="stuffed-flatbread-part-24" d="M62.8 27.24c-1.72 6.92-.56 14.18 4.82 18.7s8.2 3.2 8.2 3.2l.22-1.48c0 0-11.76-3.98-10.2-17.3s17.84-13.1 17.84-13.1.08-1.34-.54-1.88-16.92-1.94-20.34 11.86Z"/></g><g class="stuffed-flatbread-slab"><path class="stuffed-flatbread-meat" d="M92.32 17.78c0 0-1.78-1.16-3.96-1.38s-6.38 1.86-8.1 4.12-4.6 9.24-5 12.56c-.28 2.32-.22 13.8.56 16.06l.78 2.24c0 0 11.06-9.36 11.14-10.98s4.58-22.62 4.58-22.62Z"/><path class="stuffed-flatbread-meat-2" d="M97.8 23.8c0 0-4.22-6.62-6.64-6.32s-6.08 4.68-8.02 8.66-1.8 5.06-2.34 8.02-1.4 14.04-1.4 14.04l13.1-14.66 5.3-9.74Z"/><path class="stuffed-flatbread-meat" d="M75.5 50.5l6.5-4 15.5-25c5.5 12.5 5 33.5-2.5 44.5-8 1.5-17.5-4.5-19.5-15.5Z"/><path class="stuffed-flatbread-meat-2" d="M79.6 48l18.2-27c3.8 13 3.2 30-1.8 39.5-6.5.5-14-4.5-16.4-12.5Z"/></g><g class="stuffed-flatbread-slice"><path class="stuffed-flatbread-tomato-2" d="M73.56 53c0 0-9.32-12.84-22.86-4.24-10.48 6.62-4.9 23-4.9 23l6.26-4.06 21.5-14.7Z"/><path class="stuffed-flatbread-tomato-2" d="M72.6 51.8c3.8 6.8 1.6 17.6-5.2 22.8-7 5.2-17 4-21.6-2.8l.2-2.8Z"/><path class="stuffed-flatbread-tomato-3" d="M47.26 67.56c-.8-.78-.64-7.1.2-9.98s3.18-7 4.88-7.06 7.7 8.34 7.7 8.34.38 1.08-.06 1.58-1.72-.12-2.04-.38l-3.44-3.04c0 0-.94 1.26-1.4 3.36s-.18 3.82-.18 3.82l5.66.38-4.58 4.08c0 0-5.84-.2-6.74-1.1Z"/><path class="stuffed-flatbread-tomato-3" d="M64.44 48.62c-1.14.32-2.14 2.62-2.8 4.78-.84 2.66-1.02 5.02-.84 5.52s1.08 1.08 1.78.46 1.92-4.72 1.92-4.72 1.52.9 2.42 1.78l1.46 1.4 4-3.12c0 0-1.72-2.04-3.36-3.56s-3.78-2.76-4.58-2.54Z"/><path class="stuffed-flatbread-tomato-3" d="M71.6 56.4c1.4 5.6-.6 11-5 14.2-3-2.8-5.2-5.8-6.2-8.2 3.2-1.8 7.6-4 11.2-6Z"/><path class="stuffed-flatbread-tomato-3" d="M57.4 64.2c1.4 3.2 3.4 6.4 5.6 8.6-4.2 2.6-9.6 2.2-13.2-1.2 2.2-2.6 4.8-5.2 7.6-7.4Z"/><path class="stuffed-flatbread-tomato-4" d="M66.6 63.2c1.6-.6 3 .4 2.8 2.2-.2 1.6-2 2.2-3 1-.8-1-.8-2.6.2-3.2Z"/><path class="stuffed-flatbread-tomato-4" d="M56 69.4c1.6-.4 3 .8 2.6 2.4-.4 1.4-2.4 1.6-3.4.4-.8-1-.4-2.4.8-2.8Z"/><path class="stuffed-flatbread-tomato-4" d="M48.2 58.18c-.64 1.02-.22 2.08 1.02 2.64s2.16.34 2.6-.48-.2-1.68-1.16-2.26c-.84-.48-2.04-.6-2.46.1Z"/><path class="stuffed-flatbread-tomato-4" d="M51.32 53.34c-.7.74-.4 2 .3 2.58s1.7.98 2.46.26c1.04-.98.18-2.18-.28-2.58s-1.64-1.12-2.48-.26Z"/><path class="stuffed-flatbread-tomato-4" d="M64.54 51.64c-.38.8-.3 1.96.46 2.28s1.68-.22 2-1.12.36-1.92-.36-2.24-1.58-.12-2.1 1.08Z"/><path class="stuffed-flatbread-tomato-4" d="M47.88 63.42c-.46.82.06 1.96 1.4 2.36s1.74-.24 1.92-.86-.32-1.46-1.28-1.82-1.68-.32-2.04.32Z"/></g><g class="stuffed-flatbread-in"><g transform="translate(0.9 3) rotate(0) scale(1)"><g><path class="stuffed-flatbread-sauce" d="M48 78c3.2-1.4 5.6-2 9-4s7.4-4.8 11-8 7.4-7.4 11-11 9-11.2 11-11 3.4 7 1 12-8.8 13-15 18-14.4 9-22 12-17.6 5.6-24 6-13.4-3-14-4 6.4-1 10-2 8.4-2.6 12-4 6.8-2.6 10-4Z"/></g></g><path class="stuffed-flatbread-sauce-2" d="M48 78c3.2-1.4 5.6-2 9-4s7.4-4.8 11-8 7.4-7.4 11-11 9-11.2 11-11 3.4 7 1 12-8.8 13-15 18-14.4 9-22 12-17.6 5.6-24 6-13.4-3-14-4 6.4-1 10-2 8.4-2.6 12-4 6.8-2.6 10-4Z"/><path class="stuffed-flatbread-fold-2" d="M42 79c0-.8 8-2.8 12-5s8.4-5 12-8 9.6-10.6 10-10-4.4 10.2-8 14-9.6 7.6-14 9-12 .8-12 0Z"/><path class="stuffed-flatbread-herbs-2" d="M22.8 87.4l2.4 1.2M44.2 84l1.6-2M86.8 56.4l2.6-.6M59.6 78.8l.8 2.6"/></g><path class="stuffed-flatbread-bread" d="M4.6 79c.4 3 2.4 3.2 6.4 2.8 13-1.2 25-4.2 35-9 14-6.8 28-17.8 36-26 7-7.8 13.6-17.8 16-25.2-.4-2.8-.8-5.4-1.2-8.2 0 0 25.4 16 27.4 47.4 1 16.8-5.2 33-15.2 44.8-8.6 10.2-34.2 23.4-63.8 15.4s-40.4-39.4-40.6-42Z"/><path class="stuffed-flatbread-spot" d="M103.8 47.2c.4 3 4.4 4.6 6.6 4.6 2.2-.2 3.4-4 3.2-7s-1.6-4.4-3-4.8c-1.2-.4-2.4-.2-3 .6-.4.6-3.8 4.8-3.8 6.6ZM80.2 57.6c-.4 1 .6 2 1.6 2.2s2.4 0 2.4-1.4-1-1.6-1.8-1.8-1.8.2-2.2 1Z"/><path class="stuffed-flatbread-spot-2" d="M71.8 78.6c.6 1.4 2.4 3 3.2 3.6s3 .2 4.2-.2c1.4-.4 2.8-1.2 3-2.6s-2-3.8-5.8-4.2c-3.6-.2-4.8 2.2-4.6 3.4ZM56.2 102.8c.2 2.4 2.8 3.4 6.8 2.8 2-.4 4.2-3 4-5 0-2-3.2-3.2-3.8-3.6-2.8-1.2-7.4 3-7 5.8ZM70 107.8c1.6 2.6 6.2 1.4 6.6-1.6.4-2.2-2-3.6-3.2-3.8s-4.6 3.2-3.4 5.4Z"/><path class="stuffed-flatbread-lip" d="M6.6 80.8c-.2 2 2.8 3.2 8 2.8 5.4-.4 22.6-4.2 34.4-9.6 10-4.6 30-20.2 34.6-24.8 4.6-4.4 17.6-22.6 17-27-.4-3-3.4-2.6-4.2-1.2-.8 1.2.8 1.4-.6 3.6-1.6 2-5.4 10-14.8 20.2-7.6 7.8-25.2 21.8-37.8 26.4-12.6 4.6-16.6 5.6-19 6.4s-14 2.2-14.6 2.2-2.8-1.6-3 1Z"/><g class="stuffed-flatbread-out"><g transform="translate(0.9 3) rotate(0) scale(1)"><g><path class="stuffed-flatbread-run" d="M50 138c.6 0 1 3.8 1.6 6s.4 4.6 1 7 .6 4.4 1.4 7 3.2 6.2 3.6 9-.6 6-1.6 8-3.4 3.4-5 3.6-3.8-1.4-5-3-2.6-4.8-2.4-7.6 2.2-6.6 3-9.4.6-5.2 1-7.6.4-4.8 1-7 1-6 1.4-6Z"/></g></g><path class="stuffed-flatbread-run-2" d="M50 138c.6 0 1 3.8 1.6 6s.4 4.6 1 7 .6 4.4 1.4 7 3.2 6.2 3.6 9-.6 6-1.6 8-3.4 3.4-5 3.6-3.8-1.4-5-3-2.6-4.8-2.4-7.6 2.2-6.6 3-9.4.6-5.2 1-7.6.4-4.8 1-7 1-6 1.4-6Z"/><path class="stuffed-flatbread-herbs-4" d="M49.8 170.4l2.4 1.2M49.8 159l1.6-2"/></g><g class="stuffed-flatbread-drop-3"><g transform="translate(0.9 3) rotate(0) scale(1)"><g><path class="stuffed-flatbread-drop" d="M8.6 130c.4 0 1 3.2 1.4 5s.8 3.8 1.6 6 2.6 4.8 3 7-.6 5-1.6 6.6-3 2.4-4.4 2.4-3.6-1-4.6-2.4-1.8-4.4-1.4-6.6 2.2-4.8 3-7 1-4.2 1.4-6 1-5 1.6-5Z"/></g></g><path class="stuffed-flatbread-drop-2" d="M8.6 130c.4 0 1 3.2 1.4 5s.8 3.8 1.6 6 2.6 4.8 3 7-.6 5-1.6 6.6-3 2.4-4.4 2.4-3.6-1-4.6-2.4-1.8-4.4-1.4-6.6 2.2-4.8 3-7 1-4.2 1.4-6 1-5 1.6-5Z"/></g></g><g class="stuffed-flatbread-spoon-6"><g class="stuffed-flatbread-spoon-5"><path class="stuffed-flatbread-spoon" d="M14-2c12-3 30-15 68-38l4 7c-36 23-54 36-68 38Z"/><path class="stuffed-flatbread-spoon-2" d="M14-3c12-3 30-15 68-38l2 4c-36 22-54 35-67 38Z"/><path class="stuffed-flatbread-spoon-3" d="M-21-1c0-7 42-7 42 0-1 9-10 15-20 15-11 0-21-6-22-15Z"/><path class="stuffed-flatbread-spoon-4" d="M-21-1c0-7 42-7 42 0-2 6-11 10-21 10s-18-3-21-10Z"/><path class="stuffed-flatbread-spoon-2" d="M-21-1c0-7 42-7 42 0s-42 7-42 0Z"/><path class="stuffed-flatbread-spoon" d="M-18.5-1c0-5 37-5 37 0s-37 5-37 0Z"/><path class="stuffed-flatbread-part-23" d="M-19-1c1-4 15-4 23-3 6 1 6 5 1 6-8 2-22 1-24-3Z"/><g class="stuffed-flatbread-heap"><g transform="translate(0.9 3) rotate(0) scale(1)"><g><path class="stuffed-flatbread-sauce-shade" d="M1-17c1.84.18 4.18.82 6 2s3.5 3.18 5 5 3.5 4.34 4 6 .32 2.76-1 4-4 2.84-7 3.5-7.66.76-11 .5-6.66-1-9-2-4.68-2.32-5-4 1.68-4.16 3-6 3.34-3.66 5-5 3.34-2.32 5-3 3.18-1.18 5-1Z"/></g></g><path class="stuffed-flatbread-part-23" d="M1-17c1.84.18 4.18.82 6 2s3.5 3.18 5 5 3.5 4.34 4 6 .32 2.76-1 4-4 2.84-7 3.5-7.66.76-11 .5-6.66-1-9-2-4.68-2.32-5-4 1.68-4.16 3-6 3.34-3.66 5-5 3.34-2.32 5-3 3.18-1.18 5-1Z"/><path class="stuffed-flatbread-fold-3" d="M4-12c.5.18 4.84 2.34 6 4s2.18 4.68 1 6-7.32 2.5-8 2 3.34-3.5 4-5 .5-2.82 0-4-3.5-3.16-3-3Z"/><path class="stuffed-flatbread-herbs-3" d="M-11.2-5.6l2.4 1.2M-2.8-10l1.6-2M7.7-10.7l2.6-.6M-1.4-3.3l.8 2.6"/></g></g></g><g class="stuffed-flatbread-air"><g transform="translate(0.9 3) rotate(0) scale(1)"><g><path class="stuffed-flatbread-poured" d="M62 3c1.2.6 2 6.6 4 10s5.6 6.6 8 10 6.2 6.8 7 11-.2 10.2-2 14-5.4 7.2-9 9-9 2.6-13 2-8.6-3-11-6-3.2-8-3-12 2-8.2 4-12 6-7.6 8-11 2.8-6.4 4-9 1.8-6.6 3-6Z"/></g></g><path class="stuffed-flatbread-poured-2" d="M62 3c1.2.6 2 6.6 4 10s5.6 6.6 8 10 6.2 6.8 7 11-.2 10.2-2 14-5.4 7.2-9 9-9 2.6-13 2-8.6-3-11-6-3.2-8-3-12 2-8.2 4-12 6-7.6 8-11 2.8-6.4 4-9 1.8-6.6 3-6Z"/><path class="stuffed-flatbread-fold" d="M66 27c.6-.2 5.8 4.6 7 8s1.6 8.8 0 12-9.2 7.4-10 7 4-6 5-9 1.4-6 1-9-3.6-8.8-3-9Z"/><path class="stuffed-flatbread-herbs" d="M50.8 37.4l2.4 1.2M60.2 30l1.6-2M74.8 44.4l2.6-.6M56.6 49.8l.8 2.6"/></g>
+</svg>

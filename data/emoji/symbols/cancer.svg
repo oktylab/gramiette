@@ -1,0 +1,673 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji cancer">
+<style>
+.cancer { --loop: 5.7s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.cancer-group { fill: var(--emoji-blue-65); animation: cancer-group-shape var(--time) cubic-bezier(.17,.17,.34,1) }
+.cancer-group-2 { fill: var(--emoji-blue-66); animation: cancer-group-colour var(--time) cubic-bezier(.17,0,.34,1) }
+.cancer-group-3 { animation: cancer-group-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.cancer-null-scale { animation: cancer-null-scale-translate var(--time) cubic-bezier(.17,.17,.83,.83), cancer-null-scale-scale var(--time) linear }
+.cancer-group-4 { fill: var(--emoji-purple-15); animation: cancer-group-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.cancer-group-fade-2 { animation: cancer-group-fade var(--time) cubic-bezier(.17,.17,.34,1) }
+.cancer-disc-sky-shown-2 { animation: cancer-disc-sky-shown var(--time) steps(1, end) }
+.cancer-layer { fill: var(--emoji-grey) }
+.cancer-layer-2 { translate: 217.9px 386.1px; animation: cancer-layer-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.cancer-layer-3 { translate: 668.8px 394.7px; animation: cancer-layer-scale-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.cancer-star { translate: 668.8px 394.7px; animation: cancer-star-scale var(--time) linear }
+.cancer-star-shown-2 { animation: cancer-star-shown var(--time) steps(1, end) }
+.cancer-layer-4 { translate: 375.6px 855.6px; animation: cancer-layer-scale-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.cancer-star-2 { translate: 375.6px 855.6px; animation: cancer-star-scale-2 var(--time) linear }
+.cancer-star-shown-4 { animation: cancer-star-shown-3 var(--time) steps(1, end) }
+.cancer-layer-5 { translate: 441.3px 673.2px; animation: cancer-layer-scale-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.cancer-layer-6 { translate: 480.2px 766.8px; animation: cancer-layer-scale-5 var(--time) cubic-bezier(.33,0,.67,1) }
+.cancer-layer-7 { translate: 802.9px 628.3px; animation: cancer-layer-scale-6 var(--time) cubic-bezier(.33,0,.67,1) }
+.cancer-layer-8 { translate: 292.3px 559.9px; animation: cancer-layer-scale-7 var(--time) cubic-bezier(.33,0,.67,1) }
+.cancer-layer-9 { translate: 188px 773.9px; animation: cancer-layer-scale-8 var(--time) cubic-bezier(.33,0,.67,1) }
+.cancer-layer-10 { translate: 449.7px 125.1px; animation: cancer-layer-scale-9 var(--time) linear }
+.cancer-layer-11 { translate: 477.8px 353.2px; animation: cancer-layer-scale-10 var(--time) linear }
+.cancer-layer-12 { translate: 470.2px 528.6px; animation: cancer-layer-scale-11 var(--time) linear }
+.cancer-layer-13 { translate: 617.7px 713px; animation: cancer-layer-scale-12 var(--time) linear }
+.cancer-layer-14 { translate: 315.4px 757.4px; animation: cancer-layer-scale-13 var(--time) linear }
+.cancer-layer-15 { translate: 715.5px 830.5px; animation: cancer-layer-scale-14 var(--time) linear }
+.cancer-path { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: cancer-path-shape var(--time) linear }
+.cancer-path-drawn-2 { animation: cancer-path-drawn var(--time) steps(1, end) }
+.cancer-path-2 { fill: none; stroke: var(--emoji-grey); stroke-width: 18.5; stroke-linecap: round; stroke-linejoin: round; animation: cancer-path-shape-2 var(--time) linear }
+.cancer-path-drawn-4 { animation: cancer-path-drawn-3 var(--time) steps(1, end) }
+.cancer-constel-cancer-fade-2 { animation: cancer-constel-cancer-fade var(--time) cubic-bezier(.17,.17,.34,1) }
+.cancer-null-scale-2 { animation: cancer-null-scale-translate-2 var(--time) cubic-bezier(.17,.17,.83,.83), cancer-null-scale-scale var(--time) linear }
+.cancer-circle-outer { fill: var(--emoji-orange-8); animation: cancer-circle-outer-shape var(--time) cubic-bezier(.66,0,.83,.83), cancer-circle-outer-colour var(--time) cubic-bezier(.66,0,.83,1) }
+.cancer-circle-bevel { fill: var(--emoji-yellow-33); animation: cancer-circle-bevel-colour var(--time) cubic-bezier(.66,0,.83,1) }
+.cancer-null-scale-3 { animation: cancer-null-scale-translate-3 var(--time) cubic-bezier(.63,0,.83,.83), cancer-null-scale-scale-2 var(--time) linear }
+.cancer-shine-back { fill: var(--emoji-yellow-30); animation: cancer-shine-back-shape var(--time) cubic-bezier(.17,0,.83,.83) }
+.cancer-shine-back-fade-2 { animation: cancer-shine-back-fade var(--time) cubic-bezier(.66,0,.83,.83) }
+.cancer-group-5 { fill: var(--emoji-grey-1) }
+.cancer-icon-cancer-fade-2 { animation: cancer-icon-cancer-fade var(--time) cubic-bezier(.33,0,.83,.83) }
+.cancer-shine-fade-2 { animation: cancer-shine-fade var(--time) cubic-bezier(.66,0,.83,.83) }
+.cancer-disc-cancer-shown-2 { animation: cancer-disc-cancer-shown var(--time) steps(1, end) }
+.cancer-circle-outer-2 { fill: var(--emoji-orange-8); animation: cancer-circle-outer-shape-2 var(--time) cubic-bezier(.17,.17,.34,1), cancer-circle-outer-colour-2 var(--time) linear }
+.cancer-circle-bevel-2 { fill: var(--emoji-yellow-33); animation: cancer-circle-bevel-colour-2 var(--time) linear }
+.cancer-null-scale-4 { animation: cancer-null-scale-translate-4 var(--time) cubic-bezier(.17,.17,.83,.83), cancer-null-scale-scale-3 var(--time) linear }
+.cancer-shine-back-2 { fill: var(--emoji-yellow-30); animation: cancer-shine-back-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.cancer-shine-back-fade-4 { animation: cancer-shine-back-fade-3 var(--time) cubic-bezier(.17,.17,.12,1) }
+.cancer-group-6 { fill: var(--emoji-grey-1); animation: cancer-group-shape-3 var(--time) linear }
+.cancer-group-shown-2 { animation: cancer-group-shown var(--time) steps(1, end) }
+.cancer-group-7 { fill: var(--emoji-grey-1); animation: cancer-group-shape-4 var(--time) linear }
+.cancer-group-shown-4 { animation: cancer-group-shown-3 var(--time) steps(1, end) }
+.cancer-shape-layer { fill: none; stroke: var(--emoji-grey-1); stroke-width: 78; stroke-linecap: round; stroke-linejoin: round; animation: cancer-shape-layer-shape var(--time) linear }
+.cancer-shape-layer-drawn-2 { animation: cancer-shape-layer-drawn var(--time) steps(1, end) }
+.cancer-shape-layer-shown-2 { animation: cancer-shape-layer-shown var(--time) steps(1, end) }
+.cancer-shape-layer-2 { fill: none; stroke: var(--emoji-grey-1); stroke-width: 78; stroke-linecap: round; stroke-linejoin: round; animation: cancer-shape-layer-shape-2 var(--time) linear }
+.cancer-shape-layer-drawn-4 { animation: cancer-shape-layer-drawn-3 var(--time) steps(1, end) }
+.cancer-shape-layer-shown-4 { animation: cancer-shape-layer-shown-3 var(--time) steps(1, end) }
+.cancer-shine-fade-4 { animation: cancer-shine-fade-3 var(--time) cubic-bezier(.17,.17,.12,1) }
+.cancer-disc-cancer-shown-4 { animation: cancer-disc-cancer-shown-3 var(--time) steps(1, end) }
+@keyframes cancer-group-shape {
+0%,17.54%,73.68%,100%{d:path("M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z")}
+65.5%,23.98%{d:path("M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z");animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+}
+@keyframes cancer-group-colour {
+0%,17.54%,73.68%,100%{fill: var(--emoji-purple-18)}
+65.5%,30.99%{fill: var(--emoji-blue-66);animation-timing-function:cubic-bezier(.33,0,.83,.71)}
+}
+@keyframes cancer-group-scale {
+0%,17.54%,73.39%,100%{scale:1 0.95}
+73.1%,18.42%{scale:1 1}
+}
+@keyframes cancer-null-scale-translate {
+0%,17.54%{translate:571px 512px}
+20.47%{translate:596px 512px;animation-timing-function:cubic-bezier(.17,.17,.31,.69)}
+23.98%{translate:529.8px 512px;animation-timing-function:cubic-bezier(.19,.63,.38,1)}
+65.5%,30.99%{translate:512px 512px;animation-timing-function:cubic-bezier(.63,0,.83,.83)}
+71.93%{translate:474px 512px}
+73.68%,100%{translate:453.8px 512px}
+}
+@keyframes cancer-null-scale-scale {
+0%,17.54%,73.68%,100%{scale:0 1}
+17.84%{scale:0.06 1}
+18.13%{scale:0.141 1}
+18.71%{scale:0.324 1}
+19.01%{scale:0.412 1}
+19.3%{scale:0.493 1}
+19.59%{scale:0.567 1}
+19.88%{scale:0.634 1}
+20.18%{scale:0.694 1}
+20.47%{scale:0.747 1}
+20.76%,69.59%{scale:0.793 1}
+21.05%{scale:0.834 1}
+21.35%{scale:0.869 1}
+21.64%{scale:0.899 1}
+21.93%{scale:0.925 1}
+22.22%{scale:0.946 1}
+22.51%{scale:0.963 1}
+22.81%{scale:0.977 1}
+23.1%{scale:0.987 1}
+23.39%{scale:0.995 1}
+23.68%{scale:0.999 1}
+65.5%,23.98%{scale:1 1}
+66.08%{scale:0.997 1}
+66.67%{scale:0.986 1}
+66.96%{scale:0.978 1}
+67.25%{scale:0.968 1}
+67.54%{scale:0.955 1}
+67.84%{scale:0.94 1}
+68.13%{scale:0.923 1}
+68.42%{scale:0.903 1}
+68.71%{scale:0.88 1}
+69.01%{scale:0.854 1}
+69.3%{scale:0.825 1}
+69.88%{scale:0.757 1}
+70.18%{scale:0.717 1}
+70.47%{scale:0.673 1}
+70.76%{scale:0.625 1}
+71.05%{scale:0.572 1}
+71.35%{scale:0.515 1}
+71.64%{scale:0.453 1}
+71.93%{scale:0.387 1}
+72.22%{scale:0.317 1}
+72.81%{scale:0.173 1}
+73.1%{scale:0.104 1}
+73.39%{scale:0.045 1}
+}
+@keyframes cancer-group-shape-2 {
+0%,17.54%{d:path("M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z")}
+18.13%{d:path("M121 284c109-186 260-203 373-188 102 14 178 56 225 105 70 72 113 155 104 262-12 129-52 212-136 281-65 54-139 90-268 84-63-3-163-31-245-112-122-122-126-308-53-432Z")}
+19.3%{d:path("M121 284c109-186 262-207 375-192 102 14 182 55 223 109 43 56 71 122-17 185-38 27-84 52-160 112-67 52-112 105-161 163-54 63-119 140-207 55-124-120-126-308-53-432Z")}
+21.05%{d:path("M149 228c65-91 183-150 272-156 44 1 90-3 114 17 21 19 36 46 6 73-15 16-39 24-88 38-49 14-181 107-219 160-39 53-95 143-140 107-58-47-10-149 55-239Z")}
+25.15%{d:path("M160 206c45-60 113-104 193-119 20-3 63-5 79 3 13 5 22 18 14 31-6 11-22 15-34 18-76 19-150 45-203 116-26 35-43 112-76 107-32-5-29-80 27-156Z");animation-timing-function:cubic-bezier(.17,.17,.12,1)}
+65.5%,30.99%{d:path("M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z");animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+73.68%,100%{d:path("M160 201c67-68 126-90 151-99 24-10 44-13 53-13 11 1 8 5-1 8-8 2-21 6-49 18-36 15-84 39-143 96-59 57-79 107-83 107-4 0-1-43 72-117Z")}
+}
+@keyframes cancer-group-fade {
+0%,17.54%{opacity:0.1}
+65.5%,23.98%{opacity:0.6;animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+73.68%,100%{opacity:0}
+}
+@keyframes cancer-disc-sky-shown {
+0%,73.68%,100%{opacity:0}
+17.54%{opacity:1}
+}
+@keyframes cancer-layer-scale {
+22.22%,39.18%,0%,17.54%,30.99%,56.73%,100%{scale:1 1}
+28.07%,24.56%{scale:1.3 1.3}
+45.61%,43.27%{scale:0.8 0.8}
+54.39%,49.12%{scale:1.4 1.4}
+}
+@keyframes cancer-layer-scale-2 {
+21.05%,36.84%,0%,17.54%,33.33%,58.48%,100%{scale:1 1}
+28.07%,53.22%,24.56%,49.71%{scale:1.4 1.4}
+}
+@keyframes cancer-star-scale {
+0%,22.81%,32.75%,100%{scale:0 0}
+23.1%{scale:0.015 0.015}
+23.39%{scale:0.082 0.082}
+23.68%{scale:0.269 0.269}
+23.98%{scale:0.5 0.5}
+24.27%{scale:0.649 0.649}
+24.56%{scale:0.747 0.747}
+24.85%{scale:0.816 0.816}
+25.15%,30.12%{scale:0.868 0.868}
+25.44%{scale:0.906 0.906}
+25.73%{scale:0.936 0.936}
+26.02%{scale:0.958 0.958}
+26.32%{scale:0.975 0.975}
+26.61%{scale:0.987 0.987}
+26.9%{scale:0.994 0.994}
+27.19%,27.78%{scale:0.999 0.999}
+27.49%{scale:1 1}
+28.07%{scale:0.996 0.996}
+28.36%{scale:0.99 0.99}
+28.65%{scale:0.981 0.981}
+28.95%{scale:0.968 0.968}
+29.24%{scale:0.952 0.952}
+29.53%{scale:0.93 0.93}
+29.82%{scale:0.903 0.903}
+30.41%{scale:0.823 0.823}
+30.7%{scale:0.764 0.764}
+30.99%{scale:0.686 0.686}
+31.29%{scale:0.575 0.575}
+31.58%{scale:0.407 0.407}
+31.87%{scale:0.19 0.19}
+32.16%{scale:0.06 0.06}
+32.46%{scale:0.011 0.011}
+}
+@keyframes cancer-star-shown {
+0%,17.54%,32.75%,100%{opacity:0}
+22.81%{opacity:1}
+}
+@keyframes cancer-layer-scale-3 {
+23.98%,33.92%,0%,17.54%{scale:0.598 0.598}
+30.99%,26.32%{scale:0.998 0.998}
+44.44%,36.26%{scale:1.198 1.198}
+46.78%,100%{scale:1 1}
+}
+@keyframes cancer-star-scale-2 {
+0%,35.09%,45.03%,100%{scale:0 0}
+35.38%{scale:0.015 0.015}
+35.67%{scale:0.082 0.082}
+35.96%{scale:0.269 0.269}
+36.26%{scale:0.5 0.5}
+36.55%{scale:0.649 0.649}
+36.84%{scale:0.747 0.747}
+37.13%{scale:0.816 0.816}
+37.43%,42.4%{scale:0.868 0.868}
+37.72%{scale:0.906 0.906}
+38.01%{scale:0.936 0.936}
+38.3%{scale:0.958 0.958}
+38.6%{scale:0.975 0.975}
+38.89%{scale:0.987 0.987}
+39.18%{scale:0.994 0.994}
+39.47%,40.06%{scale:0.999 0.999}
+39.77%{scale:1 1}
+40.35%{scale:0.996 0.996}
+40.64%{scale:0.99 0.99}
+40.94%{scale:0.981 0.981}
+41.23%{scale:0.968 0.968}
+41.52%{scale:0.952 0.952}
+41.81%{scale:0.93 0.93}
+42.11%{scale:0.903 0.903}
+42.69%{scale:0.823 0.823}
+42.98%{scale:0.764 0.764}
+43.27%{scale:0.686 0.686}
+43.57%{scale:0.575 0.575}
+43.86%{scale:0.407 0.407}
+44.15%{scale:0.19 0.19}
+44.44%{scale:0.06 0.06}
+44.74%{scale:0.011 0.011}
+}
+@keyframes cancer-star-shown-3 {
+0%,17.54%,45.03%,100%{opacity:0}
+35.09%{opacity:1}
+}
+@keyframes cancer-layer-scale-4 {
+26.32%,0%,17.54%{scale:1.3 1.3}
+41.52%,32.16%,55.56%,100%{scale:1 1}
+47.95%,44.44%{scale:1.5 1.5}
+}
+@keyframes cancer-layer-scale-5 {
+22.81%,0%,17.54%{scale:1.3 1.3}
+38.01%,28.65%,52.05%,100%{scale:1 1}
+44.44%,40.94%{scale:1.5 1.5}
+}
+@keyframes cancer-layer-scale-6 {
+23.98%,0%,17.54%,52.05%,100%{scale:1 1}
+30.41%,49.12%,26.32%,40.35%{scale:1.3 1.3}
+36.84%,34.5%{scale:0.8 0.8}
+}
+@keyframes cancer-layer-scale-7 {
+22.22%,39.18%,0%,17.54%,30.99%,56.73%,100%{scale:0.612 0.612}
+28.07%,24.56%{scale:0.912 0.912}
+45.61%,43.27%{scale:0.412 0.412}
+54.39%,49.12%{scale:1.012 1.012}
+}
+@keyframes cancer-layer-scale-8 {
+27.49%,37.43%,0%,17.54%{scale:0.598 0.598}
+34.5%,29.82%{scale:0.998 0.998}
+47.95%,39.77%{scale:1.198 1.198}
+50.29%,100%{scale:1 1}
+}
+@keyframes cancer-layer-scale-9 {
+23.98%,0%,17.54%{scale:0.2 0.2}
+24.27%{scale:0.308 0.308}
+24.85%{scale:0.548 0.548}
+25.15%{scale:0.664 0.664}
+25.44%{scale:0.773 0.773}
+25.73%{scale:0.873 0.873}
+26.02%{scale:0.96 0.96}
+26.32%{scale:1.031 1.031}
+26.61%{scale:1.08 1.08}
+26.9%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+32.75%,100%{scale:1 1}
+}
+@keyframes cancer-layer-scale-10 {
+28.65%,0%,17.54%{scale:0.2 0.2}
+28.95%{scale:0.308 0.308}
+29.53%{scale:0.548 0.548}
+29.82%{scale:0.664 0.664}
+30.12%{scale:0.773 0.773}
+30.41%{scale:0.873 0.873}
+30.7%{scale:0.96 0.96}
+30.99%{scale:1.031 1.031}
+31.29%{scale:1.08 1.08}
+31.58%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+37.43%,100%{scale:1 1}
+}
+@keyframes cancer-layer-scale-11 {
+34.5%,0%,17.54%{scale:0.2 0.2}
+34.8%{scale:0.308 0.308}
+35.38%{scale:0.548 0.548}
+35.67%{scale:0.664 0.664}
+35.96%{scale:0.773 0.773}
+36.26%{scale:0.873 0.873}
+36.55%{scale:0.96 0.96}
+36.84%{scale:1.031 1.031}
+37.13%{scale:1.08 1.08}
+37.43%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+43.27%,100%{scale:1 1}
+}
+@keyframes cancer-layer-scale-12 {
+39.18%,0%,17.54%{scale:0.2 0.2}
+39.47%{scale:0.308 0.308}
+40.06%{scale:0.548 0.548}
+40.35%{scale:0.664 0.664}
+40.64%{scale:0.773 0.773}
+40.94%{scale:0.873 0.873}
+41.23%{scale:0.96 0.96}
+41.52%{scale:1.031 1.031}
+41.81%{scale:1.08 1.08}
+42.11%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+47.95%,100%{scale:1 1}
+}
+@keyframes cancer-layer-scale-13 {
+41.52%,0%,17.54%{scale:0.2 0.2}
+41.81%{scale:0.308 0.308}
+42.4%{scale:0.548 0.548}
+42.69%{scale:0.664 0.664}
+42.98%{scale:0.773 0.773}
+43.27%{scale:0.873 0.873}
+43.57%{scale:0.96 0.96}
+43.86%{scale:1.031 1.031}
+44.15%{scale:1.08 1.08}
+44.44%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+50.29%,100%{scale:1 1}
+}
+@keyframes cancer-layer-scale-14 {
+43.86%,0%,17.54%{scale:0.2 0.2}
+44.15%{scale:0.308 0.308}
+44.74%{scale:0.548 0.548}
+45.03%{scale:0.664 0.664}
+45.32%{scale:0.773 0.773}
+45.61%{scale:0.873 0.873}
+45.91%{scale:0.96 0.96}
+46.2%{scale:1.031 1.031}
+46.49%{scale:1.08 1.08}
+46.78%{scale:1.1 1.1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+52.63%,100%{scale:1 1}
+}
+@keyframes cancer-path-shape {
+0%,17.54%{d:path("M46 46l0 0 0 0 0 0 0 0")}
+23.68%{d:path("M46 46l0 1 0 0 0 0 0 0")}
+24.85%{d:path("M46 46l1 8 0 0 0 0 0 0")}
+25.44%{d:path("M46 46l2 16 0 0 0 0 0 0")}
+26.02%{d:path("M46 46l3 27 0 0 0 0 0 0")}
+26.61%{d:path("M46 46l5 41 0 0 0 0 0 0")}
+27.49%{d:path("M46 46l9 69 0 0 0 0 0 0")}
+28.36%{d:path("M46 46l13 104 0 0 0 0 0 0")}
+28.95%{d:path("M46 46l16 129 0 0 0 0 0 0")}
+29.82%{d:path("M46 46l21 166 0 0 0 0 0 0")}
+30.41%{d:path("M46 46l23 189 0 0 0 0 0 0")}
+30.99%{d:path("M46 46l26 209 0 0 0 0 0 0")}
+31.58%{d:path("M46 46l28 222 0 0 0 0 0 0")}
+32.16%{d:path("M46 46l28 228 0 0 0 0 0 0")}
+32.46%{d:path("M46 46l28 228 0 1 0 0 0 0")}
+32.75%{d:path("M46 46l28 228 0 5 0 0 0 0")}
+33.33%{d:path("M46 46l28 228-1 21 0 0 0 0")}
+34.21%{d:path("M46 46l28 228-2 59 0 0 0 0")}
+35.09%{d:path("M46 46l28 228-4 104 0 0 0 0")}
+35.96%{d:path("M46 46l28 228-6 146 0 0 0 0")}
+36.55%{d:path("M46 46l28 228-7 166 0 0 0 0")}
+36.84%{d:path("M46 46l28 228-7 173 0 0 0 0")}
+37.43%{d:path("M46 46l28 228-7 179 0 0 0 0")}
+37.72%{d:path("M46 46l28 228-7 180 0 0 0 0")}
+38.01%{d:path("M46 46l28 228-7 180 2 2 0 0")}
+38.6%{d:path("M46 46l28 228-7 180 11 14 0 0")}
+39.18%{d:path("M46 46l28 228-7 180 28 34 0 0")}
+39.77%{d:path("M46 46l28 228-7 180 48 59 0 0")}
+40.64%{d:path("M46 46l28 228-7 180 83 102 0 0")}
+41.52%{d:path("M46 46l28 228-7 180 115 141 0 0")}
+42.11%{d:path("M46 46l28 228-7 180 132 162 0 0")}
+42.69%{d:path("M46 46l28 228-7 180 143 175 0 0")}
+43.27%{d:path("M46 46l28 228-7 180 147 180 0 0")}
+43.57%{d:path("M46 46l28 228-7 180 147 180 1 2")}
+44.15%{d:path("M46 46l28 228-7 180 147 180 11 13")}
+45.03%{d:path("M46 46l28 228-7 180 147 180 34 41")}
+45.91%{d:path("M46 46l28 228-7 180 147 180 60 72")}
+46.49%{d:path("M46 46l28 228-7 180 147 180 74 89")}
+47.08%{d:path("M46 46l28 228-7 180 147 180 85 102")}
+47.66%{d:path("M46 46l28 228-7 180 147 180 92 111")}
+48.83%{d:path("M46 46l28 228-7 180 147 180 98 117")}
+49.71%,73.68%,100%{d:path("M46 46l28 228-7 180 147 180 98 118")}
+}
+@keyframes cancer-path-drawn {
+0%,17.54%{opacity:0}
+23.68%,100%{opacity:1}
+}
+@keyframes cancer-path-shape-2 {
+37.72%,0%,17.54%{d:path("M164 9l0 0")}
+38.89%{d:path("M164 9l-2 4")}
+39.47%{d:path("M164 9l-8 11")}
+40.06%{d:path("M164 9l-17 25")}
+40.64%{d:path("M164 9l-31 46")}
+41.52%{d:path("M164 9l-60 87")}
+42.11%{d:path("M164 9l-81 117")}
+42.98%{d:path("M164 9l-111 162")}
+43.86%{d:path("M164 9l-135 196")}
+44.15%{d:path("M164 9l-140 204")}
+44.74%{d:path("M164 9l-149 216")}
+45.61%{d:path("M164 9l-154 224")}
+46.2%,46.78%,73.68%,100%{d:path("M164 9l-155 225")}
+}
+@keyframes cancer-path-drawn-3 {
+0%,17.54%{opacity:0}
+38.3%,100%{opacity:1}
+}
+@keyframes cancer-constel-cancer-fade {
+0%,17.54%,73.68%,100%{opacity:0}
+65.5%,23.98%{opacity:1;animation-timing-function:cubic-bezier(.66,0,.83,.83)}
+}
+@keyframes cancer-null-scale-translate-2 {
+0%,17.54%{translate:571px 512px}
+20.47%{translate:576px 512px;animation-timing-function:cubic-bezier(.17,.17,.31,.56)}
+23.98%{translate:528.4px 512px;animation-timing-function:cubic-bezier(.19,.69,.38,1)}
+65.5%,30.99%{translate:512px 512px;animation-timing-function:cubic-bezier(.63,0,.83,.83)}
+71.93%{translate:473.8px 512px}
+73.68%,100%{translate:453.8px 512px}
+}
+@keyframes cancer-circle-outer-colour {
+9.36%,0%{fill: var(--emoji-orange-8)}
+17.54%,100%{fill: var(--emoji-blue-65)}
+}
+@keyframes cancer-circle-outer-shape {
+9.36%,0%{d:path("M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z")}
+17.54%,100%{d:path("M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z")}
+}
+@keyframes cancer-circle-bevel-colour {
+9.36%,0%{fill: var(--emoji-yellow-33)}
+17.54%,100%{fill: var(--emoji-purple-18)}
+}
+@keyframes cancer-null-scale-translate-3 {
+9.36%,0%{translate:512px 512px}
+15.79%,17.54%,100%{translate:453.8px 512px}
+}
+@keyframes cancer-null-scale-scale-2 {
+9.36%,0%{scale:1 1}
+9.94%{scale:0.997 1}
+10.53%{scale:0.986 1}
+10.82%{scale:0.978 1}
+11.11%{scale:0.968 1}
+11.4%{scale:0.955 1}
+11.7%{scale:0.94 1}
+11.99%{scale:0.923 1}
+12.28%{scale:0.903 1}
+12.57%{scale:0.88 1}
+12.87%{scale:0.854 1}
+13.16%{scale:0.825 1}
+13.45%{scale:0.793 1}
+13.74%{scale:0.757 1}
+14.04%{scale:0.717 1}
+14.33%{scale:0.673 1}
+14.62%{scale:0.625 1}
+14.91%{scale:0.572 1}
+15.2%{scale:0.515 1}
+15.5%{scale:0.453 1}
+15.79%{scale:0.387 1}
+16.08%{scale:0.317 1}
+16.67%{scale:0.173 1}
+16.96%{scale:0.104 1}
+17.25%{scale:0.045 1}
+17.54%,100%{scale:0 1}
+}
+@keyframes cancer-shine-back-shape {
+9.36%,0%{d:path("M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z")}
+17.54%,100%{d:path("M190 202c5-22 22-42 45-58 22-15 37-20 55-21 14-1 31 9 29 26-2 12-7 24-21 42-10 12-27 28-43 38-13 8-29 13-39 12-15-2-30-20-26-39Z")}
+}
+@keyframes cancer-shine-back-fade {
+9.36%,0%{opacity:0.6}
+17.54%,100%{opacity:0}
+}
+@keyframes cancer-icon-cancer-fade {
+12.28%,0%{opacity:1}
+17.54%,100%{opacity:0}
+}
+@keyframes cancer-shine-fade {
+9.36%,0%{opacity:0.3}
+17.54%,100%{opacity:0}
+}
+@keyframes cancer-disc-cancer-shown {
+0%{opacity:1}
+17.54%,100%{opacity:0}
+}
+@keyframes cancer-circle-outer-colour-2 {
+0%,73.68%{fill: var(--emoji-purple-34)}
+74.56%{fill: var(--emoji-brown-62)}
+75.15%{fill: var(--emoji-brown-63)}
+75.73%{fill: var(--emoji-orange-98)}
+76.61%{fill: var(--emoji-orange-99)}
+77.49%{fill: var(--emoji-orange-49)}
+78.36%{fill: var(--emoji-orange-100)}
+80.12%,100%{fill: var(--emoji-orange-8)}
+}
+@keyframes cancer-circle-outer-shape-2 {
+0%,73.68%{d:path("M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z")}
+80.12%,100%{d:path("M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z")}
+}
+@keyframes cancer-circle-bevel-colour-2 {
+0%,73.68%{fill: var(--emoji-grey-77)}
+74.56%{fill: var(--emoji-yellow-75)}
+75.15%{fill: var(--emoji-yellow-76)}
+76.61%{fill: var(--emoji-yellow-77)}
+78.36%{fill: var(--emoji-yellow-33)}
+80.12%,100%{fill: var(--emoji-yellow-33)}
+}
+@keyframes cancer-null-scale-translate-4 {
+0%,73.68%{translate:571px 512px}
+76.61%{translate:596px 512px;animation-timing-function:cubic-bezier(.17,.17,.31,.69)}
+80.12%{translate:529.8px 512px;animation-timing-function:cubic-bezier(.19,.63,.38,1)}
+87.13%,100%{translate:512px 512px}
+}
+@keyframes cancer-null-scale-scale-3 {
+0%,73.68%{scale:0 1}
+73.98%{scale:0.06 1}
+74.27%{scale:0.141 1}
+74.85%{scale:0.324 1}
+75.15%{scale:0.412 1}
+75.44%{scale:0.493 1}
+75.73%{scale:0.567 1}
+76.02%{scale:0.634 1}
+76.32%{scale:0.694 1}
+76.61%{scale:0.747 1}
+76.9%{scale:0.793 1}
+77.19%{scale:0.834 1}
+77.49%{scale:0.869 1}
+77.78%{scale:0.899 1}
+78.07%{scale:0.925 1}
+78.36%{scale:0.946 1}
+78.65%{scale:0.963 1}
+78.95%{scale:0.977 1}
+79.24%{scale:0.987 1}
+79.53%{scale:0.995 1}
+79.82%{scale:0.999 1}
+80.12%,100%{scale:1 1}
+}
+@keyframes cancer-shine-back-shape-2 {
+0%,73.68%{d:path("M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z")}
+74.27%{d:path("M121 284c109-186 260-203 373-188 102 14 178 56 225 105 70 72 113 155 104 262-12 129-52 212-136 281-65 54-139 90-268 84-63-3-163-31-245-112-122-122-126-308-53-432Z")}
+75.44%{d:path("M121 284c109-186 262-207 375-192 102 14 182 55 223 109 43 56 71 122-17 185-38 27-84 52-160 112-67 52-112 105-161 163-54 63-119 140-207 55-124-120-126-308-53-432Z")}
+77.19%{d:path("M149 228c65-91 183-150 272-156 44 1 90-3 114 17 21 19 36 46 6 73-15 16-39 24-88 38-49 14-181 107-219 160-39 53-95 143-140 107-58-47-10-149 55-239Z")}
+81.29%{d:path("M160 206c45-60 113-104 193-119 20-3 63-5 79 3 13 5 22 18 14 31-6 11-22 15-34 18-76 19-150 45-203 116-26 35-43 112-76 107-32-5-29-80 27-156Z");animation-timing-function:cubic-bezier(.17,.17,.12,1)}
+87.13%,100%{d:path("M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z")}
+}
+@keyframes cancer-shine-back-fade-3 {
+0%,73.68%{opacity:0.1}
+80.12%,100%{opacity:0.6}
+}
+@keyframes cancer-group-shape-3 {
+0%,89.47%{d:path("M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 62 30 95 52 6 4 12 6 18 6 18 0 33-15 33-33 0-10-4-19-11-25-40-37-80-55-126-72-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z")}
+90.64%{d:path("M211 403c0-56 44-102 99-102s98 46 98 102-43 102-98 102-99-46-99-102ZM329 581c79-10 143-75 153-157 7-68-23-133-77-170 21-2 41-3 62-3 50 0 97 7 141 21 35 12 54 23 85 43 5 4 11 5 16 5 17 0 31-13 31-31 0-8-3-17-10-23-37-34-67-49-113-66-46-17-98-25-150-25-51 0-95 7-152 24-148 48-181 137-181 204 0 99 78 179 174 179 7 0 15-1 21-1Z")}
+92.11%{d:path("M210 404c0-58 44-104 100-104s100 46 100 104-45 103-100 103-100-46-100-103ZM329 582c80-9 144-75 154-157 7-69-23-134-77-171 21-2 40-3 61-3 50 0 97 7 141 21 35 12 50 19 80 39 5 4 11 5 16 5 17 0 30-13 30-30 0-8-3-17-10-22-36-34-61-47-107-64-46-17-98-25-150-25-51 0-95 7-152 24-148 48-182 137-182 205 0 99 78 179 175 179 8 0 15-1 21-1Z")}
+93.27%{d:path("M210 403c0-57 45-103 100-103s99 46 99 103-44 103-99 103-100-46-100-103ZM329 582c80-10 144-76 154-157 7-69-23-134-77-171 21-2 40-3 61-3 50 0 97 7 141 21 35 12 52 20 82 40 5 3 11 5 16 5 16 0 30-13 30-30 0-8-4-17-10-22-36-34-63-48-109-65-46-17-98-25-150-25-51 0-95 7-152 24-148 48-181 137-181 204 0 99 78 180 174 180 8 0 15-1 21-1Z")}
+96.2%{d:path("M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 67 27 96 47 5 3 10 4 15 4 16 0 29-12 29-28 0-8-3-16-10-22-34-32-75-56-121-73-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z")}
+100%{d:path("M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 67 27 96 47 5 3 11 4 15 4 16 0 29-12 29-28 0-8-3-16-9-22-35-32-76-56-122-73-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z")}
+}
+@keyframes cancer-group-shown {
+0%,73.68%{opacity:0}
+89.47%,100%{opacity:1}
+}
+@keyframes cancer-group-shape-4 {
+0%,87.13%{d:path("M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 62 30 95 52 6 4 12 6 18 6 18 0 33-15 33-33 0-10-4-19-11-25-40-37-80-55-126-72-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z")}
+88.6%{d:path("M211 403c0-56 44-102 99-102s99 46 99 102-44 103-99 103-99-46-99-103ZM329 582c80-10 144-76 153-158 8-68-22-133-77-170 21-2 41-3 62-3 50 0 97 7 141 21 35 12 52 21 83 42 5 3 11 5 16 5 17 0 31-14 31-31 0-8-3-17-10-23-37-34-65-48-111-65-46-17-98-25-150-25-51 0-95 7-152 24-148 48-181 137-181 204 0 99 78 179 174 179 7 0 15 0 21 0Z")}
+90.06%{d:path("M210 404c0-58 44-104 100-104s100 46 100 104-45 103-100 103-100-46-100-103ZM329 582c80-9 144-75 154-157 7-69-23-134-77-171 21-2 40-3 61-3 50 0 97 7 141 21 35 12 50 19 80 39 5 4 11 5 16 5 17 0 30-13 30-30 0-8-3-17-10-22-36-34-61-47-107-64-46-17-98-25-150-25-51 0-95 7-152 24-148 48-182 137-182 205 0 99 78 179 175 179 8 0 15-1 21-1Z")}
+90.94%{d:path("M210 403c0-57 45-103 100-103s99 46 99 103-44 103-99 103-100-46-100-103ZM329 582c80-10 144-76 154-157 7-69-23-134-77-171 21-2 40-3 61-3 50 0 97 7 141 21 35 12 52 20 82 40 5 3 11 5 16 5 16 0 30-13 30-30 0-8-4-17-10-22-36-34-63-48-109-65-46-17-98-25-150-25-51 0-95 7-152 24-148 48-181 137-181 204 0 99 78 180 174 180 8 0 15-1 21-1Z")}
+93.86%{d:path("M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 67 27 96 47 5 3 10 4 15 4 16 0 29-12 29-28 0-8-3-16-10-22-34-32-75-56-121-73-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z")}
+100%{d:path("M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 67 27 96 47 5 3 11 4 15 4 16 0 29-12 29-28 0-8-3-16-9-22-35-32-76-56-122-73-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z")}
+}
+@keyframes cancer-group-shown-3 {
+0%,73.68%{opacity:0}
+87.13%,100%{opacity:1}
+}
+@keyframes cancer-shape-layer-shape {
+0%,78.95%{d:path("M238-187c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+79.82%{d:path("M238-187c0 0-1 0-2-1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+80.41%{d:path("M238-187c0 0-3-3-10-7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+80.7%{d:path("M238-187c0 0-7-5-19-13 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+80.99%{d:path("M238-187c0 0-11-9-32-20 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+81.29%{d:path("M238-187c0 0-18-14-50-30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+81.58%{d:path("M238-187c0 0-27-21-73-42 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+81.87%{d:path("M238-187c0 0-39-30-103-54 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+82.16%{d:path("M238-187c0 0-55-42-140-66 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+82.46%{d:path("M238-187c0 0-74-57-183-75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+82.75%{d:path("M238-187c0 0-96-74-232-81 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+83.04%{d:path("M238-187c0 0-105-81-250-81-11 0-22 0-33 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+83.33%{d:path("M238-187c0 0-105-81-250-81-29 0-56 2-80 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+83.63%{d:path("M238-187c0 0-105-81-250-81-47 0-89 7-124 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+83.92%{d:path("M238-187c0 0-105-81-250-81-66 0-121 13-163 31 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+84.21%{d:path("M238-187c0 0-105-81-250-81-86 0-152 22-198 47 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+84.5%{d:path("M238-187c0 0-105-81-250-81-105 0-182 33-226 65 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+84.8%{d:path("M238-187c0 0-105-81-250-81-126 0-210 47-249 84 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+85.09%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100 0 1-1 1-2 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+85.38%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-6 8-13 20-19 34 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+85.67%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-12 16-27 44-29 81 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+85.96%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 7 1 16 3 25 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+86.26%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 17 5 40 17 62 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+86.55%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 26 13 69 45 98 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+86.84%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 36 25 102 87 124 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+87.13%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 4 0 8 0 12 0 0 0 0 0 0 0l0 0")}
+87.43%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 25 0 46-5 63-14 0 0 0 0 0 0l0 0")}
+87.72%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 45 0 78-18 100-43 0 0 0 0 0 0l0 0")}
+88.01%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 65 0 106-38 124-82 0 0 0 0 0 0l0 0")}
+88.3%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 86 0 129-66 134-124 0 0 0 0 0 0l0 0")}
+88.6%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 92 0 135-75 135-136 0-11-1-22-4-33l0 0")}
+88.89%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 92 0 135-75 135-136 0-27-8-54-22-77l0 0")}
+89.18%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 92 0 135-75 135-136 0-43-20-85-53-111l0 0")}
+89.47%,100%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 92 0 135-75 135-136 0-58-37-116-95-132l0 0")}
+}
+@keyframes cancer-shape-layer-drawn {
+0%,78.95%{opacity:0}
+79.82%,100%{opacity:1}
+}
+@keyframes cancer-shape-layer-shown {
+0%,73.68%,89.47%,100%{opacity:0}
+78.95%{opacity:1}
+}
+@keyframes cancer-shape-layer-shape-2 {
+0%,76.61%{d:path("M238-187c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+77.49%{d:path("M238-187c0 0-1 0-2-1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+78.07%{d:path("M238-187c0 0-3-3-10-7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+78.36%{d:path("M238-187c0 0-7-5-19-13 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+78.65%{d:path("M238-187c0 0-11-9-32-20 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+78.95%{d:path("M238-187c0 0-18-14-50-30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+79.24%{d:path("M238-187c0 0-27-21-73-42 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+79.53%{d:path("M238-187c0 0-39-30-103-54 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+79.82%{d:path("M238-187c0 0-55-42-140-66 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+80.12%{d:path("M238-187c0 0-74-57-183-75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+80.41%{d:path("M238-187c0 0-96-74-232-81 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+80.7%{d:path("M238-187c0 0-105-81-250-81-11 0-22 0-33 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+80.99%{d:path("M238-187c0 0-105-81-250-81-29 0-56 2-80 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+81.29%{d:path("M238-187c0 0-105-81-250-81-47 0-89 7-124 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+81.58%{d:path("M238-187c0 0-105-81-250-81-66 0-121 13-163 31 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+81.87%{d:path("M238-187c0 0-105-81-250-81-86 0-152 22-198 47 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+82.16%{d:path("M238-187c0 0-105-81-250-81-105 0-182 33-226 65 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+82.46%{d:path("M238-187c0 0-105-81-250-81-126 0-210 47-249 84 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+82.75%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100 0 1-1 1-2 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+83.04%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-6 8-13 20-19 34 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+83.33%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-12 16-27 44-29 81 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+83.63%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 7 1 16 3 25 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+83.92%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 17 5 40 17 62 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+84.21%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 26 13 69 45 98 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+84.5%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 36 25 102 87 124 0 0 0 0 0 0 0 0 0 0 0 0l0 0")}
+84.8%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 4 0 8 0 12 0 0 0 0 0 0 0l0 0")}
+85.09%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 25 0 46-5 63-14 0 0 0 0 0 0l0 0")}
+85.38%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 45 0 78-18 100-43 0 0 0 0 0 0l0 0")}
+85.67%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 65 0 106-38 124-82 0 0 0 0 0 0l0 0")}
+85.96%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 86 0 129-66 134-124 0 0 0 0 0 0l0 0")}
+86.26%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 92 0 135-75 135-136 0-11-1-22-4-33l0 0")}
+86.55%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 92 0 135-75 135-136 0-27-8-54-22-77l0 0")}
+86.84%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 92 0 135-75 135-136 0-43-20-85-53-111l0 0")}
+87.13%,100%{d:path("M238-187c0 0-105-81-250-81-145 0-235 62-263 100-13 18-30 50-30 94 0 44 37 132 133 132 92 0 135-75 135-136 0-58-37-116-95-132l0 0")}
+}
+@keyframes cancer-shape-layer-drawn-3 {
+0%,76.61%{opacity:0}
+77.49%,100%{opacity:1}
+}
+@keyframes cancer-shape-layer-shown-3 {
+0%,73.68%,87.13%,100%{opacity:0}
+76.61%{opacity:1}
+}
+@keyframes cancer-shine-fade-3 {
+0%,73.68%{opacity:0.1}
+80.12%,100%{opacity:0.3}
+}
+@keyframes cancer-disc-cancer-shown-3 {
+0%{opacity:0}
+73.68%,100%{opacity:1}
+}
+</style>
+<g class="cancer-disc-sky-shown-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="cancer-group" d="M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z"/></g><g class="cancer-null-scale"><g class="cancer-group-3"><g transform="translate(-480.3 -480.3)"><path class="cancer-group-2" d="M449 24c248 0 449 201 449 449s-201 449-449 449-449-201-449-449 201-449 449-449Z"/></g></g></g><g class="cancer-null-scale"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="cancer-group-fade-2"><path class="cancer-group-4" d="M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z"/></g></g></g></g><g class="cancer-disc-sky-shown-2"><g class="cancer-null-scale-2"><g transform="matrix(1 0 0 1 -512 -512)"><g class="cancer-constel-cancer-fade-2"><g transform="matrix(1 0 0 1 713.3 272.2)"><g opacity="0.5"><path class="cancer-layer" d="M26 13c0 7-6 13-13 13s-13-6-13-13 6-13 13-13 13 6 13 13Z"/></g><path class="cancer-layer" d="M20 13c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Z"/></g><g class="cancer-layer-2"><g transform="translate(-13 -13)"><g opacity="0.5"><path class="cancer-layer" d="M26 13c0 7-6 13-13 13s-13-6-13-13 6-13 13-13 13 6 13 13Z"/></g><path class="cancer-layer" d="M20 13c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Z"/></g></g><g transform="matrix(1 0 0 1 179.4 526.2)"><g opacity="0.5"><path class="cancer-layer" d="M33 16c0 10-7 17-17 17s-16-7-16-17 7-16 16-16 17 7 17 16Z"/></g><path class="cancer-layer" d="M25 16c0 5-4 9-9 9s-9-4-9-9 4-9 9-9 9 4 9 9Z"/></g><g class="cancer-layer-3"><g transform="translate(-15.8 -15.8)"><g opacity="0.5"><path class="cancer-layer" d="M32 16c0 8-8 16-16 16s-16-8-16-16 7-16 16-16 16 7 16 16Z"/></g><path class="cancer-layer" d="M24 16c0 5-3 8-8 8s-9-3-9-8 4-9 9-9 8 4 8 9Z"/></g></g><g class="cancer-star-shown-2"><g class="cancer-star"><g transform="translate(-31 -31)"><path class="cancer-layer" d="M65 25l19 6-22 9c-11 4-20 13-24 25l-7 19-6-19c-4-13-15-24-28-28l-19-6 18-5c12-4 23-14 27-27l8-21 7 20c4 13 14 23 27 27Z"/></g></g></g><g class="cancer-layer-4"><g transform="translate(-14.6 -14.6)"><g opacity="0.5"><path class="cancer-layer" d="M29 15c0 8-6 14-14 14s-15-6-15-14 7-15 15-15 14 7 14 15Z"/></g><path class="cancer-layer" d="M23 15c0 4-4 8-8 8s-8-4-8-8 3-8 8-8 8 3 8 8Z"/></g></g><g class="cancer-star-shown-4"><g class="cancer-star-2"><g transform="translate(-31 -31)"><path class="cancer-layer" d="M65 25l19 6-22 9c-11 4-20 13-24 25l-7 19-6-19c-4-13-15-24-28-28l-19-6 18-5c12-4 23-14 27-27l8-21 7 20c4 13 14 23 27 27Z"/></g></g></g><g transform="matrix(1 0 0 1 488.2 849.2)"><g opacity="0.5"><path class="cancer-layer" d="M28 14c0 8-6 14-14 14s-14-6-14-14 6-14 14-14 14 6 14 14Z"/></g><path class="cancer-layer" d="M22 14c0 4-4 8-8 8s-8-4-8-8 4-8 8-8 8 4 8 8Z"/></g><g transform="matrix(1 0 0 1 318.6 295.9)"><g opacity="0.5"><path class="cancer-layer" d="M25 13c0 7-5 12-12 12s-13-5-13-12 6-13 13-13 12 6 12 13Z"/></g><path class="cancer-layer" d="M20 13c0 3-4 7-7 7s-7-4-7-7 3-7 7-7 7 3 7 7Z"/></g><g class="cancer-layer-5"><g transform="translate(-12.6 -12.6)"><g opacity="0.5"><path class="cancer-layer" d="M25 13c0 7-5 12-12 12s-13-5-13-12 6-13 13-13 12 6 12 13Z"/></g><path class="cancer-layer" d="M20 13c0 3-4 7-7 7s-7-4-7-7 3-7 7-7 7 3 7 7Z"/></g></g><g transform="matrix(1 0 0 1 592.8 158.8)"><g opacity="0.5"><path class="cancer-layer" d="M23 11c0 7-5 12-12 12s-11-5-11-12 5-11 11-11 12 5 12 11Z"/></g><path class="cancer-layer" d="M18 11c0 4-3 7-7 7s-6-3-6-7 3-6 6-6 7 3 7 6Z"/></g><g class="cancer-layer-6"><g transform="translate(-10.2 -10.2)"><g opacity="0.5"><path class="cancer-layer" d="M20 10c0 6-4 10-10 10s-10-4-10-10 5-10 10-10 10 5 10 10Z"/></g><path class="cancer-layer" d="M16 10c0 3-3 6-6 6s-5-3-5-6 2-5 5-5 6 2 6 5Z"/></g></g><g transform="matrix(1 0 0 1 823.9 380.4)"><g opacity="0.5"><path class="cancer-layer" d="M20 10c0 6-4 10-10 10s-10-4-10-10 5-10 10-10 10 5 10 10Z"/></g><path class="cancer-layer" d="M16 10c0 3-3 6-6 6s-5-3-5-6 2-5 5-5 6 2 6 5Z"/></g><g class="cancer-layer-7"><g transform="translate(-10.2 -10.2)"><g opacity="0.5"><path class="cancer-layer" d="M20 10c0 6-4 10-10 10s-10-4-10-10 5-10 10-10 10 5 10 10Z"/></g><path class="cancer-layer" d="M16 10c0 3-3 6-6 6s-5-3-5-6 2-5 5-5 6 2 6 5Z"/></g></g><g transform="matrix(1 0 0 1 725.2 447.7)"><g opacity="0.5"><path class="cancer-layer" d="M66 33c0 18-15 33-33 33s-33-15-33-33 15-33 33-33 33 15 33 33Z"/></g><path class="cancer-layer" d="M51 33c0 10-8 18-18 18s-18-8-18-18 8-18 18-18 18 8 18 18Z"/></g><g class="cancer-layer-8"><g transform="translate(-33.1 -33.1)"><g opacity="0.5"><path class="cancer-layer" d="M66 33c0 18-15 33-33 33s-33-15-33-33 15-33 33-33 33 15 33 33Z"/></g><path class="cancer-layer" d="M51 33c0 10-8 18-18 18s-18-8-18-18 8-18 18-18 18 8 18 18Z"/></g></g><g class="cancer-layer-9"><g transform="translate(-33.1 -33.1)"><g opacity="0.5"><path class="cancer-layer" d="M66 33c0 18-15 33-33 33s-33-15-33-33 15-33 33-33 33 15 33 33Z"/></g><path class="cancer-layer" d="M51 33c0 10-8 18-18 18s-18-8-18-18 8-18 18-18 18 8 18 18Z"/></g></g><g class="cancer-layer-10"><g transform="translate(-67.3 -67.3)"><g opacity="0.5"><path class="cancer-layer" d="M134 67c0 37-30 67-67 67s-67-30-67-67 30-67 67-67 67 30 67 67Z"/></g><path class="cancer-layer" d="M104 67c0 21-16 37-37 37s-37-16-37-37 17-37 37-37 37 17 37 37Z"/></g></g><g class="cancer-layer-11"><g transform="translate(-67.3 -67.3)"><g opacity="0.5"><path class="cancer-layer" d="M134 67c0 37-30 67-67 67s-67-30-67-67 30-67 67-67 67 30 67 67Z"/></g><path class="cancer-layer" d="M104 67c0 21-16 37-37 37s-37-16-37-37 17-37 37-37 37 17 37 37Z"/></g></g><g class="cancer-layer-12"><g transform="translate(-97.6 -97.6)"><g opacity="0.5"><path class="cancer-layer" d="M195 98c0 53-44 97-97 97s-98-44-98-97 44-98 98-98 97 44 97 98Z"/></g><path class="cancer-layer" d="M151 98c0 29-24 53-53 53s-54-24-54-53 24-54 54-54 53 24 53 54Z"/></g></g><g class="cancer-layer-13"><g transform="translate(-67.3 -67.3)"><g opacity="0.5"><path class="cancer-layer" d="M134 67c0 37-30 67-67 67s-67-30-67-67 30-67 67-67 67 30 67 67Z"/></g><path class="cancer-layer" d="M104 67c0 21-16 37-37 37s-37-16-37-37 17-37 37-37 37 17 37 37Z"/></g></g><g class="cancer-layer-14"><g transform="translate(-67.3 -67.3)"><g opacity="0.5"><path class="cancer-layer" d="M134 67c0 37-30 67-67 67s-67-30-67-67 30-67 67-67 67 30 67 67Z"/></g><path class="cancer-layer" d="M104 67c0 21-16 37-37 37s-37-16-37-37 17-37 37-37 37 17 37 37Z"/></g></g><g class="cancer-layer-15"><g transform="translate(-67.3 -67.3)"><g opacity="0.5"><path class="cancer-layer" d="M134 67c0 37-30 67-67 67s-67-30-67-67 30-67 67-67 67 30 67 67Z"/></g><path class="cancer-layer" d="M104 67c0 21-16 37-37 37s-37-16-37-37 17-37 37-37 37 17 37 37Z"/></g></g><g transform="matrix(1 0 0 1 403.5 78.9)"><g class="cancer-path-drawn-2"><path class="cancer-path" d="M46 46l0 0 0 0 0 0 0 0"/></g></g><g transform="matrix(1 0 0 1 306.1 523.4)"><g class="cancer-path-drawn-4"><path class="cancer-path-2" d="M164 9l0 0"/></g></g></g></g></g></g><g class="cancer-disc-cancer-shown-2"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="cancer-circle-outer" d="M480 0c134 0 255 55 342 143 86 87 138 206 138 337 0 133-54 254-141 341-87 86-207 139-339 139s-251-53-338-139c-88-87-142-208-142-341 0-132 54-251 140-338 87-88 207-142 340-142Z"/></g><g class="cancer-null-scale-3"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="cancer-circle-bevel" d="M449 24c248 0 449 201 449 449s-201 449-449 449-449-201-449-449 201-449 449-449Z"/></g></g><g class="cancer-null-scale-3"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="cancer-shine-back-fade-2"><path class="cancer-shine-back" d="M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z"/></g></g></g><g class="cancer-null-scale-3"><g transform="matrix(1 0 0 1 -512 -512)"><g class="cancer-icon-cancer-fade-2"><g transform="matrix(1 0 0 1 512 512)"><g transform="matrix(-1 0 0 -1 480.3 480.2)"><path class="cancer-group-5" d="M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 67 27 96 47 5 3 11 4 15 4 16 0 29-12 29-28 0-8-3-16-9-22-35-32-76-56-122-73-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z"/></g></g><g transform="matrix(1 0 0 1 512 512)"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="cancer-group-5" d="M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 67 27 96 47 5 3 11 4 15 4 16 0 29-12 29-28 0-8-3-16-9-22-35-32-76-56-122-73-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z"/></g></g></g></g></g><g class="cancer-null-scale-3"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="cancer-shine-fade-2"><path class="cancer-shine-back" d="M160 206c36-57 113-104 193-119 20-3 40-4 57 2 13 5 23 17 16 30-6 12-21 16-33 20-74 24-143 52-185 115-16 24-39 115-69 98-31-18-24-76 21-146Z"/></g></g></g></g><g class="cancer-disc-cancer-shown-4"><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="cancer-circle-outer-2" d="M480 0c58 0 59 55 59 143 1 87 1 206 1 337 0 133 0 254-1 341 0 86-2 139-59 139s-58-53-58-139c0-87 0-208 0-341 0-132 0-251 0-338 0-88 1-142 58-142Z"/></g><g class="cancer-null-scale-4"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="cancer-circle-bevel-2" d="M449 24c248 0 449 201 449 449s-201 449-449 449-449-201-449-449 201-449 449-449Z"/></g></g><g class="cancer-null-scale-4"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="cancer-shine-back-fade-4"><path class="cancer-shine-back-2" d="M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z"/></g></g></g><g class="cancer-null-scale-4"><g transform="matrix(1 0 0 1 -512 -512)"><g class="cancer-group-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g transform="matrix(-1 0 0 -1 480.3 480.2)"><path class="cancer-group-6" d="M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 62 30 95 52 6 4 12 6 18 6 18 0 33-15 33-33 0-10-4-19-11-25-40-37-80-55-126-72-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z"/></g></g></g><g class="cancer-group-shown-4"><g transform="matrix(1 0 0 1 512 512)"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><path class="cancer-group-7" d="M215 402c0-55 42-99 95-99s95 44 95 99-42 98-95 98-95-44-95-98ZM329 578c78-10 142-75 151-155 7-68-22-132-76-168 21-3 42-4 63-4 50 0 97 7 141 21 35 12 62 30 95 52 6 4 12 6 18 6 18 0 33-15 33-33 0-10-4-19-11-25-40-37-80-55-126-72-46-17-98-25-150-25-51 0-95 7-152 24-148 48-179 136-179 203 0 97 77 177 172 177 7 0 15-1 21-1Z"/></g></g></g><g class="cancer-shape-layer-shown-2"><g transform="matrix(-1 0 0 -1 512 511)"><g class="cancer-shape-layer-drawn-2"><path class="cancer-shape-layer" d="M238-187c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0"/></g></g></g><g class="cancer-shape-layer-shown-4"><g transform="matrix(1 0 0 1 512 512)"><g class="cancer-shape-layer-drawn-4"><path class="cancer-shape-layer-2" d="M238-187c0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0l0 0"/></g></g></g></g></g><g class="cancer-null-scale-4"><g transform="matrix(1 0 0 1 -480.3 -480.3)"><g class="cancer-shine-fade-4"><path class="cancer-shine-back-2" d="M507 672c71-45 124-137 144-216 20-79 40-148 93-143 52 5 88 43 79 150-12 129-52 212-136 281-65 54-139 90-268 84-63-3-83-24-76-64 8-40 68-33 164-92Z"/></g></g></g></g>
+</svg>

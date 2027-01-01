@@ -1,0 +1,10 @@
+import { queryOptions } from '@tanstack/react-query'
+import { wikiRead } from '@/frontend/services/wikiRead'
+import { QUERY_KINDS } from '@/frontend/config/query/queryKinds'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const wikiQueries = {
+  all: (language: string) =>
+    queryOptions({ queryKey: ['wiki', 'all', language], queryFn: () => wikiRead(language), ...QUERY_KINDS.fixed }),
+}

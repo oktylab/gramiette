@@ -1,0 +1,8 @@
+import type { FormatFmt } from '@/frontend/utils/format/formatMakeFormat'
+import { leastHealthyKg } from '@/shared/calculations/energy/lowWeight'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function energyLeastWeight(heightCm: number, fmt: FormatFmt): string {
+  return `${fmt.num(Math.ceil(fmt.weightValue(leastHealthyKg(heightCm)) * 10) / 10, 1)} ${fmt.weightUnit}`
+}

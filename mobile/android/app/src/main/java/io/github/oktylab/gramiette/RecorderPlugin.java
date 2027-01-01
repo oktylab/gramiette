@@ -1,0 +1,262 @@
+package io.github.oktylab.gramiette;
+
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.Location;
+import android.net.Uri;
+import android.provider.Settings;
+import androidx.activity.result.ActivityResult;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+import java.io.IOException;
+import org.json.JSONObject;
+
+@CapacitorPlugin(
+    name = "Recorder",
+    permissions = {
+        @Permission(alias = "place", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION }),
+        @Permission(alias = "notice", strings = { "android.permission.POST_NOTIFICATIONS" })
+    }
+)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+public class RecorderPlugin extends Plugin {
+    private Whereabouts whereabouts;
+    private PluginCall watcher;
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void allowed(PluginCall call) {
+        call.resolve(new JSObject().put("allowed", allowed()));
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void ask(PluginCall call) {
+        if (allowed().equals("yes")) allowed(call);
+        else requestPermissionForAliases(new String[] { "place", "notice" }, call, "answered");
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PermissionCallback
+    private void answered(PluginCall call) {
+        allowed(call);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void openSettings(PluginCall call) {
+        Uri app = Uri.fromParts("package", getContext().getPackageName(), null);
+        getContext().startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        call.resolve();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void turnOn(PluginCall call) {
+        if (Places.isOn(getContext())) call.resolve(new JSObject().put("isOn", true));
+        else startActivityForResult(call, new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS), "turned");
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @ActivityCallback
+    private void turned(PluginCall call, ActivityResult result) {
+        if (call != null) call.resolve(new JSObject().put("isOn", Places.isOn(getContext())));
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod(returnType = PluginMethod.RETURN_CALLBACK)
+    public void watch(PluginCall call) {
+        if (!allowed().equals("yes")) {
+            call.reject("no location", "permission");
+            return;
+        }
+        call.setKeepAlive(true);
+        getBridge().executeOnMainThread(() -> {
+            forget();
+            watcher = call;
+            whereabouts = new Whereabouts(getContext(), new Whereabouts.Taker() {
+                @Override
+                public void off(boolean isOff) {
+                    call.resolve(new JSObject().put("isOff", isOff));
+                }
+
+                @Override
+                public void place(Location at, boolean isOld) {
+                    call.resolve(new JSObject()
+                        .put("lat", at.getLatitude())
+                        .put("lon", at.getLongitude())
+                        .put("acc", at.hasAccuracy() ? at.getAccuracy() : 999)
+                        .put("isOld", isOld));
+                }
+
+                @Override
+                public void heading(double degrees) {
+                    call.resolve(new JSObject().put("heading", degrees));
+                }
+            });
+            whereabouts.start();
+        });
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void unwatch(PluginCall call) {
+        onMain(call, this::forget);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private void forget() {
+        if (whereabouts != null) whereabouts.stop();
+        if (watcher != null) watcher.release(getBridge());
+        whereabouts = null;
+        watcher = null;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    protected void handleOnPause() {
+        if (whereabouts != null) whereabouts.stop();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    protected void handleOnResume() {
+        if (whereabouts != null && allowed().equals("yes")) whereabouts.start();
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void start(PluginCall call) {
+        if (!allowed().equals("yes")) {
+            call.reject("no location", "permission");
+            return;
+        }
+        RouteRun run = new RouteRun(call.getData());
+        onMain(call, () -> RecorderService.start(getContext(), run));
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void pause(PluginCall call) {
+        onMain(call, () -> {
+            if (RecorderService.now() != null) RecorderService.now().pause();
+        });
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void resume(PluginCall call) {
+        onMain(call, () -> {
+            if (RecorderService.now() != null) RecorderService.now().resume();
+        });
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void stop(PluginCall call) {
+        onMain(call, () -> {
+            if (RecorderService.now() != null) RecorderService.now().end();
+        });
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void read(PluginCall call) {
+        String id = call.getString("id", "");
+        long from = call.getData().optLong("from", 0);
+        withRecording(call, id, recording -> {
+            RecorderService running = RecorderService.of(id);
+            JSObject answer = new JSObject().put("isOff", !allowed().equals("yes") || !Places.isOn(getContext()));
+            RecordingFile.Piece piece = recording == null ? null : recording.read(from);
+            answer.put("text", piece == null ? "" : piece.text).put("to", piece == null ? from : piece.to);
+            answer.put("isAll", piece == null || piece.to >= recording.length());
+            if (running != null) answer.put("clock", clockOf(running.clock()));
+            return answer;
+        });
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @PluginMethod
+    public void finish(PluginCall call) {
+        String id = call.getString("id", "");
+        withRecording(call, id, recording -> {
+            RecorderService running = RecorderService.of(id);
+            if (running != null) running.finish();
+            if (recording == null) return new JSObject();
+            return new JSObject().put("path", recording.file.getPath());
+        });
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private interface Work {
+        JSObject on(RecordingFile recording) throws IOException;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private void withRecording(PluginCall call, String id, Work work) {
+        getBridge().executeOnMainThread(() -> {
+            RecorderService running = RecorderService.of(id);
+            try {
+                call.resolve(work.on(running == null ? RecordingFile.known(getContext().getFilesDir(), id) : running.recording()));
+            } catch (IOException | RuntimeException e) {
+                call.reject(e.toString(), "failed", e);
+            }
+        });
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private static JSObject clockOf(RouteClock clock) {
+        String since = clock.goingSince();
+        return new JSObject().put("seconds", clock.seconds()).put("goingSince", since == null ? JSONObject.NULL : since);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private String allowed() {
+        if (getContext().checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) return "yes";
+        return getPermissionState("place") == PermissionState.PROMPT ? "unasked" : "no";
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private void onMain(PluginCall call, Runnable work) {
+        getBridge().executeOnMainThread(() -> {
+            try {
+                work.run();
+                call.resolve();
+            } catch (RuntimeException e) {
+                call.reject(e.toString(), "failed", e);
+            }
+        });
+    }
+}

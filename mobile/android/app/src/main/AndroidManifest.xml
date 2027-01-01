@@ -1,45 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The open database of products (Open Food Facts). -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- The barcode scanner. A phone without a camera can still install the app. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
-    <!-- Reminders, on the minute. Android 12 grants the first of the two alarms by itself and newer versions
-         the second; on Android 14 the first would be off until somebody finds it in the settings. The
-         notifications plugin brings what a restart needs. VIBRATE is left out: Android vibrates by itself. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
-    <!-- Recording a route, with the screen off too. Never without the notice, so the location in the background
-         is not asked for. A phone without a satellite receiver counts the time. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-    <!-- Downloading the map of a place, which goes on behind other apps with its notice. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.barometer" android:required="false" />
 
-    <!-- Health Connect: a day's food and water go in, weight and body fat come out. -->
     <uses-permission android:name="android.permission.health.WRITE_NUTRITION" />
     <uses-permission android:name="android.permission.health.WRITE_HYDRATION" />
     <uses-permission android:name="android.permission.health.READ_WEIGHT" />
     <uses-permission android:name="android.permission.health.READ_BODY_FAT" />
 
-    <!-- Its library starts at Android 8, this app at 7: HealthPlugin asks for the version first. -->
     <uses-sdk tools:overrideLibrary="androidx.health.connect.client" />
 
-    <!-- Android hides other apps from this one. Seen are Health Connect, up to Android 13 an app, and the apps
-         that write there, whose names stand beside a weight. -->
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
         <intent>
@@ -52,6 +40,7 @@
     </queries>
 
     <application
+        android:name=".App"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
@@ -81,14 +70,10 @@
 
         <activity android:name=".ScanActivity" android:exported="false" android:theme="@style/ScannerTheme" />
 
-        <!-- Records a route from Start to the end of the activity. -->
         <service android:name=".RecorderService" android:exported="false" android:foregroundServiceType="location" />
 
-        <!-- Shows how far the download of a map is. -->
         <service android:name=".DownloadService" android:exported="false" android:foregroundServiceType="dataSync" />
 
-        <!-- "Why does this app want that?" in Android's list of permissions, and up to Android 13 in Health
-             Connect: both open the app. -->
         <activity-alias
             android:name=".HealthReason"
             android:exported="true"
@@ -105,7 +90,6 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- The home-screen widget. Only the system sends it anything. -->
         <receiver android:name=".DayWidget" android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -113,7 +97,6 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/day_widget" />
         </receiver>
 
-        <!-- What the person shares (FilesPlugin). -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

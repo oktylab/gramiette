@@ -1,8 +1,0 @@
-export { BarChart, type Level } from './BarChart'
-export { bucketOf, buckets } from './buckets'
-export type { TableData } from './plot/ChartTable'
-export { LineChart } from './LineChart'
-export type { Line } from './LineShape'
-export { mean } from './mean'
-export type { Readout } from './plot/readout'
-export { useBox } from './plot/useBox'

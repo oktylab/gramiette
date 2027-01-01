@@ -4,14 +4,28 @@ import { list, nodesOf, parse, read } from './tree'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A test of a service asks at least one endpoint which that service answers. Else it is a test of another one, under the
-// wrong name. A service that no endpoint calls is seen through those that use it.
+export const guide = 'docs/guides/tests.md'
+
+export const rules = ['Own question: a test of a service asks an endpoint this service answers']
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const broken: Record<string, string>[] = [
+  {
+    'src/backend/entrypoints/api/routes/diary/days.ts':
+      'export default routes(days, {\n  get: ({ scope }) => scope.use(DayService).get(),\n})\n',
+    'tests/backend/services/diary/DayService.test.ts': 'app.ask(foods.get)\n',
+  },
+]
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export function problems(root: string): string[] {
   const answered = Map.groupBy(
-    list(root, 'src/entrypoints/api/*.ts').flatMap((file) => answersIn(parse(root, file))),
+    list(root, 'src/backend/entrypoints/api/routes/**/*.ts').flatMap((file) => answersIn(parse(root, file))),
     ({ service }) => service,
   )
-  return list(root, 'tests/services/**/*.test.ts').flatMap((file) => {
+  return list(root, 'tests/backend/services/**/*.test.ts').flatMap((file) => {
     const service = placeOf(file).split('/').at(-1) ?? ''
     const own = (answered.get(service) ?? []).map(({ endpoint }) => endpoint)
     const shared = list(root, `${file.slice(0, file.lastIndexOf('/'))}/${service}.it.ts`)
@@ -23,7 +37,6 @@ export function problems(root: string): string[] {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// `routes(days, { list: ({ scope }) => scope.use(DayService)… })`: DayService answers `days.list`.
 function answersIn(source: ts.SourceFile): { service: string; endpoint: string }[] {
   return nodesOf(source)
     .filter(ts.isCallExpression)

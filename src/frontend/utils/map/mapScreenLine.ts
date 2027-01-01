@@ -1,0 +1,78 @@
+import type { UiPoint } from '@/frontend/schemas/uiShapes'
+import { MAP_LINE } from '@/frontend/config/map/mapLine'
+import type { LinePlace } from '@/shared/calculations/activity/line/line'
+import { mapApart } from './mapApart'
+import type { MapWayLine } from './mapWayLines'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface MapBend {
+  from: UiPoint
+  over: MapDot
+  to: UiPoint
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface MapDot extends UiPoint {
+  id: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface MapScreenLine {
+  is: MapWayLine['is']
+  pieces: MapDot[][]
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function screenLines(
+  lines: MapWayLine[],
+  project: (place: LinePlace) => UiPoint,
+  isBefore: (place: LinePlace) => boolean,
+): MapScreenLine[] {
+  return lines.map(({ is, places, ids }) => {
+    const pieces: MapDot[][] = []
+    let isDown = false
+    for (const [i, place] of places.entries()) {
+      const isSeen = isBefore(place)
+      if (isSeen && !isDown) pieces.push([])
+      if (isSeen) pieces.at(-1)?.push({ ...project(place), id: ids[i] ?? 0 })
+      isDown = isSeen
+    }
+    return { is, pieces }
+  })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function toTheRight(piece: MapDot[], px: number): MapDot[] {
+  const last = piece.length - 1
+  const kept: MapDot[] = []
+  for (const [i, dot] of piece.entries()) {
+    const before = kept.at(-1)
+    if (!before || i === last || mapApart(dot, before) >= MAP_LINE.apartPx) kept.push(dot)
+  }
+  if (!px) return kept
+  return kept.map((dot, i) => {
+    const near = (by: 1 | -1): MapDot => {
+      let at = i
+      while (kept[at + by] && mapApart(kept[at] ?? dot, dot) < MAP_LINE.aroundPx) at += by
+      return kept[at] ?? dot
+    }
+    const [one, other] = [near(-1), near(1)]
+    const far = mapApart(one, other) || 1
+    return { ...dot, x: dot.x - ((other.y - one.y) / far) * px, y: dot.y + ((other.x - one.x) / far) * px }
+  })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function bendsOf(piece: MapDot[]): MapBend[] {
+  const middle = (one: MapDot, other: MapDot): UiPoint => ({ x: (one.x + other.x) / 2, y: (one.y + other.y) / 2 })
+  return piece.map((over, i) => {
+    const [before, after] = [piece[i - 1], piece[i + 1]]
+    return { from: before ? middle(before, over) : over, over, to: after ? middle(over, after) : over }
+  })
+}

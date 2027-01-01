@@ -1,0 +1,53 @@
+import ts from 'typescript'
+import { lineOf, parse } from './tree'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export type ExportKind = 'hook' | 'function' | 'component' | 'class' | 'type' | 'constant' | 'object' | 'named'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export interface Exported {
+  name: string
+  kind: ExportKind
+  line: number
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function exportsOf(root: string, file: string): Exported[] {
+  const source = parse(root, file)
+  return source.statements
+    .filter((one) => ts.canHaveModifiers(one) && ts.getModifiers(one)?.some(isExport))
+    .flatMap((one) => {
+      const line = lineOf(source, one)
+      if (ts.isVariableStatement(one)) {
+        return one.declarationList.declarations.map(({ name, initializer }) => ({
+          name: name.getText(),
+          kind: kindOf(name.getText(), Boolean(initializer && isFunction(initializer)), file),
+          line,
+        }))
+      }
+      if (ts.isInterfaceDeclaration(one) || ts.isTypeAliasDeclaration(one)) {
+        return [{ name: one.name.text, kind: 'type' as const, line }]
+      }
+      if (ts.isClassDeclaration(one)) return [{ name: one.name?.text ?? 'default', kind: 'class' as const, line }]
+      if (!ts.isFunctionDeclaration(one) || !one.name) return []
+      return [{ name: one.name.text, kind: kindOf(one.name.text, true, file), line }]
+    })
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const isExport = ({ kind }: ts.ModifierLike): boolean => kind === ts.SyntaxKind.ExportKeyword
+
+const isFunction = (node: ts.Node): boolean => ts.isArrowFunction(node) || ts.isFunctionExpression(node)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function kindOf(name: string, isCode: boolean, file: string): ExportKind {
+  if (/^use[A-Z]/.test(name) && isCode) return 'hook'
+  if (/^[A-Z][A-Z0-9_]*$/.test(name)) return 'constant'
+  if (/^[A-Z]/.test(name)) return file.endsWith('.tsx') ? 'component' : 'named'
+  return isCode ? 'function' : 'object'
+}

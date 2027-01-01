@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji camera-flash">
+<style>
+.camera-flash { --loop: 1.2s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.camera-flash-lens { fill: #000000 }
+.camera-flash-camera { animation: camera-flash-camera-translate var(--time) cubic-bezier(.33,0,.67,1) }
+.camera-flash-control { fill: var(--emoji-blue-69) }
+.camera-flash-shutter { fill: var(--emoji-grey-47) }
+.camera-flash-shutter-2 { fill: var(--emoji-blue-22) }
+.camera-flash-shutter-3 { animation: camera-flash-shutter-translate var(--time) linear }
+.camera-flash-camera-2 { fill: var(--emoji-grey-38) }
+.camera-flash-camera-3 { fill: var(--emoji-grey-51) }
+.camera-flash-camera-4 { fill: var(--emoji-grey-15) }
+.camera-flash-camera-5 { fill: var(--emoji-blue-30) }
+.camera-flash-camera-6 { fill: var(--emoji-blue-29) }
+.camera-flash-flash { fill: var(--emoji-yellow-2); animation: camera-flash-flash-colour var(--time) cubic-bezier(.33,0,.67,1) }
+.camera-flash-flash-2 { fill: var(--emoji-blue-97) }
+.camera-flash-flash-shine { fill: var(--emoji-grey) }
+.camera-flash-flash-shine-2 { fill: var(--emoji-yellow-71) }
+.camera-flash-flash-shine-fade-2 { animation: camera-flash-flash-shine-fade var(--time) cubic-bezier(.33,0,.83,.83) }
+.camera-flash-camera-7 { animation: camera-flash-camera-translate-2 var(--time) linear }
+.camera-flash-flash-shine-shown-2 { animation: camera-flash-flash-shine-shown var(--time) steps(1, end) }
+.camera-flash-lens-2 { fill: var(--emoji-grey-5) }
+.camera-flash-viewfinder { fill: var(--emoji-blue-97); animation: camera-flash-viewfinder-colour var(--time) cubic-bezier(.33,0,.67,1) }
+.camera-flash-viewfinder-2 { fill: var(--emoji-grey-70) }
+.camera-flash-lens-3 { translate: 547.4px 458.3px; animation: camera-flash-lens-scale var(--time) linear }
+.camera-flash-shine { fill: var(--emoji-blue-22); animation: camera-flash-shine-shape var(--time) cubic-bezier(.33,0,0,1) }
+.camera-flash-flash-light { fill: var(--emoji-orange-14) }
+.camera-flash-flash-light-2 { translate: 530.7px 118.9px; animation: camera-flash-flash-light-scale var(--time) linear }
+.camera-flash-camera-8 { animation: camera-flash-camera-translate-3 var(--time) linear }
+.camera-flash-flash-light-shown-2 { animation: camera-flash-flash-light-shown var(--time) steps(1, end) }
+.camera-flash-flash-light-3 { translate: 530.7px 118.9px; animation: camera-flash-flash-light-scale-2 var(--time) linear }
+.camera-flash-camera-9 { animation: camera-flash-camera-translate-4 var(--time) linear }
+.camera-flash-flash-light-shown-4 { animation: camera-flash-flash-light-shown-3 var(--time) steps(1, end) }
+@keyframes camera-flash-camera-translate {
+16.67%,0%,47.22%,100%{translate:512.3px 620.2px}
+25%{translate:512.3px 640.2px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+36.11%{translate:512.3px 612.2px;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes camera-flash-shutter-translate {
+13.89%,0%,52.78%,100%{translate:121.2px 18.4px}
+15.28%{translate:121.2px 23.4px}
+16.67%{translate:121.2px 39.3px}
+18.06%{translate:121.2px 50.1px}
+19.44%{translate:121.2px 55.4px}
+20.83%{translate:121.2px 57.8px}
+27.78%,22.22%{translate:121.2px 58.5px}
+30.56%{translate:121.2px 57.9px}
+33.33%{translate:121.2px 56px}
+34.72%{translate:121.2px 54.3px}
+36.11%{translate:121.2px 51.8px}
+37.5%{translate:121.2px 48.2px}
+38.89%{translate:121.2px 42.7px}
+40.28%{translate:121.2px 33.5px}
+41.67%{translate:121.2px 18px}
+43.06%{translate:121.2px 9.9px}
+44.44%{translate:121.2px 8.4px}
+45.83%{translate:121.2px 6.9px}
+50%{translate:121.2px 15.5px}
+51.39%{translate:121.2px 17.6px}
+}
+@keyframes camera-flash-flash-colour {
+19.44%,0%,41.67%,100%{fill: var(--emoji-yellow-2)}
+38.89%,25%{fill: var(--emoji-grey);animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes camera-flash-flash-shine-fade {
+0%,22.22%,41.67%,100%{opacity:0}
+38.89%,30.56%{opacity:1}
+}
+@keyframes camera-flash-camera-translate-2 {
+0%,22.22%{translate:512.3px 635.1px}
+23.61%{translate:512.3px 638.8px}
+25%{translate:512.3px 640.2px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+36.11%{translate:512.3px 612.2px;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+47.22%,100%{translate:512.3px 620.2px}
+}
+@keyframes camera-flash-flash-shine-shown {
+0%,50%,100%{opacity:0}
+22.22%{opacity:1}
+}
+@keyframes camera-flash-viewfinder-colour {
+25%,0%,44.44%,100%{fill: var(--emoji-blue-97)}
+38.89%,30.56%{fill: var(--emoji-yellow-72);animation-timing-function:cubic-bezier(1,0,.67,1)}
+}
+@keyframes camera-flash-lens-scale {
+16.67%,0%,94.44%,100%{scale:1 1}
+18.06%{scale:1.022 1.022}
+19.44%{scale:1.13 1.13}
+20.83%{scale:1.408 1.408}
+22.22%{scale:1.641 1.641}
+23.61%{scale:1.78 1.78}
+25%{scale:1.872 1.872}
+26.39%{scale:1.937 1.937}
+27.78%{scale:1.984 1.984}
+29.17%{scale:2.018 2.018}
+30.56%{scale:2.043 2.043}
+31.94%{scale:2.061 2.061}
+33.33%{scale:2.072 2.072}
+34.72%{scale:2.078 2.078}
+36.11%{scale:2.08 2.08}
+37.5%{scale:2.069 2.069}
+38.89%{scale:2.034 2.034}
+40.28%{scale:1.965 1.965}
+41.67%{scale:1.852 1.852}
+43.06%{scale:1.67 1.67}
+44.44%{scale:1.368 1.368}
+47.22%{scale:0.18 0.18}
+48.61%{scale:0.19 0.19}
+50%{scale:0.232 0.232}
+51.39%{scale:0.315 0.315}
+52.78%{scale:0.413 0.413}
+54.17%{scale:0.498 0.498}
+55.56%{scale:0.567 0.567}
+56.94%{scale:0.624 0.624}
+58.33%{scale:0.672 0.672}
+59.72%{scale:0.712 0.712}
+61.11%{scale:0.747 0.747}
+62.5%{scale:0.778 0.778}
+63.89%{scale:0.805 0.805}
+65.28%{scale:0.829 0.829}
+66.67%{scale:0.85 0.85}
+68.06%{scale:0.869 0.869}
+69.44%{scale:0.886 0.886}
+72.22%{scale:0.915 0.915}
+73.61%{scale:0.928 0.928}
+76.39%{scale:0.948 0.948}
+80.56%{scale:0.971 0.971}
+84.72%{scale:0.987 0.987}
+88.89%{scale:0.996 0.996}
+91.67%{scale:0.999 0.999}
+}
+@keyframes camera-flash-shine-shape {
+22.22%,0%,55.56%,100%{d:path("M81 4c-51 12-81 61-81 97 0 29 20 22 26 11 16-27 35-50 69-59 13-4 29-12 27-28-2-22-24-25-41-21Z")}
+38.89%,33.33%{d:path("M73 1c-62 16-99 81-99 130 0 39 24 29 32 15 19-37 43-67 84-80 17-5 36-16 34-37-3-30-30-33-51-28Z");animation-timing-function:cubic-bezier(.17,0,0,1)}
+}
+@keyframes camera-flash-flash-light-scale {
+0%,27.78%{scale:0.818 0.818}
+29.17%{scale:0.876 0.876}
+30.56%{scale:0.917 0.917}
+31.94%{scale:0.947 0.947}
+33.33%{scale:0.969 0.969}
+34.72%{scale:0.983 0.983}
+36.11%{scale:0.993 0.993}
+37.5%{scale:0.998 0.998}
+38.89%{scale:1 1}
+40.28%{scale:0.88 0.88}
+41.67%,100%{scale:0 0}
+}
+@keyframes camera-flash-camera-translate-3 {
+0%,27.78%{translate:512.3px 633.3px}
+30.56%{translate:512.3px 623.9px}
+31.94%{translate:512.3px 619.7px}
+33.33%{translate:512.3px 616px}
+34.72%{translate:512.3px 613.3px}
+36.11%{translate:512.3px 612.2px;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+47.22%,100%{translate:512.3px 620.2px}
+}
+@keyframes camera-flash-flash-light-shown {
+0%,50%,100%{opacity:0}
+27.78%{opacity:1}
+}
+@keyframes camera-flash-flash-light-scale-2 {
+0%,19.44%,41.67%,100%{scale:0 0}
+20.83%{scale:0.073 0.073}
+22.22%{scale:0.22 0.22}
+23.61%{scale:0.378 0.378}
+25%{scale:0.6 0.6}
+26.39%{scale:0.734 0.734}
+27.78%{scale:0.818 0.818}
+29.17%{scale:0.876 0.876}
+30.56%{scale:0.917 0.917}
+31.94%{scale:0.947 0.947}
+33.33%{scale:0.969 0.969}
+34.72%{scale:0.983 0.983}
+36.11%{scale:0.993 0.993}
+37.5%{scale:0.998 0.998}
+38.89%{scale:1 1}
+40.28%{scale:0.88 0.88}
+}
+@keyframes camera-flash-camera-translate-4 {
+0%,19.44%{translate:512.3px 625.4px}
+22.22%{translate:512.3px 635.1px}
+23.61%{translate:512.3px 638.8px}
+25%{translate:512.3px 640.2px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+36.11%{translate:512.3px 612.2px;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+47.22%,100%{translate:512.3px 620.2px}
+}
+@keyframes camera-flash-flash-light-shown-3 {
+0%,50%,100%{opacity:0}
+19.44%{opacity:1}
+}
+</style>
+<defs><mask id="camera-flash-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="camera-flash-camera-7"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 286.7 205)"><path class="camera-flash-lens" d="M263 0c144 0 262 118 262 263s-118 262-262 262-263-118-263-262 118-263 263-263Z"/><path class="camera-flash-lens" d="M260 26c126 0 228 102 228 228s-102 228-228 228-227-102-227-228 102-228 227-228Z"/><path class="camera-flash-lens" d="M260 45c116 0 210 94 210 209s-94 210-210 210-209-94-209-210 94-209 209-209Z"/><path class="camera-flash-lens" d="M260 95c89 0 160 71 160 159s-71 160-160 160-159-72-159-160 71-159 159-159Z"/></g></g></g></mask></defs>
+<g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 406.6 318.7)"><path class="camera-flash-lens" d="M141 0c77 0 140 63 140 141s-63 140-140 140-141-63-141-140 63-141 141-141Z"/></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 246.9 -41.7)"><path class="camera-flash-control" d="M60 80l-44 0c-9 0-16-7-16-16l0-44c0-9 4-13 16-16s33-4 44 0c9 3 16 7 16 16l0 44c0 9-7 16-16 16Z"/></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g class="camera-flash-shutter-3"><g transform="translate(-72.8 -57.7)"><path class="camera-flash-shutter" d="M122 105l-98 0c-13 0-24-10-24-23l0-58c0-13 11-24 24-24l98 0c13 0 23 11 23 24l0 58c0 13-10 23-23 23Z"/><path class="camera-flash-shutter-2" d="M50 115l-32 0 0-83c0-9 7-16 16-16s16 7 16 16l0 83Z"/></g></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><path class="camera-flash-camera-2" d="M0 223l960 0 0 481-960 0 0-481Z"/><path class="camera-flash-camera-3" d="M0 693l0 22c0 16 13 29 29 29l903 0c15 0 28-13 28-29l0-22-960 0Z"/><path class="camera-flash-shutter" d="M315 76l-60 0c-19 0-35-16-35-35l0-5c0-20 16-36 35-36l60 0c19 0 35 16 35 36l0 5c0 19-15 35-35 35Z"/><path class="camera-flash-camera-3" d="M942 25l-909 0c-18 0-33 15-33 32l0 174 960 0 0-188c0-10-8-18-18-18Z"/><path class="camera-flash-camera-4" d="M53 679l-39 0c-8 0-14-6-14-14l0-367c0-8 6-14 14-14l39 0c7 0 13 6 13 14l0 367c0 8-6 14-13 14Z"/><path class="camera-flash-camera-4" d="M946 679l-39 0c-7 0-13-6-13-14l0-367c0-8 6-14 13-14l39 0c8 0 14 6 14 14l0 367c0 8-6 14-14 14Z"/><path class="camera-flash-camera-5" d="M33 733l0 0c-9 0-16-7-16-16l0-20 32 0 0 20c0 9-8 16-16 16Z"/><path class="camera-flash-camera-5" d="M943 220l-32 0 0-163c0-9 7-16 16-16s16 7 16 16l0 163Z"/><path class="camera-flash-camera-5" d="M58 220l-32 0 0-163c0-9 7-16 16-16s16 7 16 16l0 163Z"/><path class="camera-flash-camera-5" d="M927 733l0 0c-9 0-16-7-16-16l0-20 32 0 0 20c0 9-7 16-16 16Z"/><path class="camera-flash-camera-6" d="M547 296c90 0 163 72 163 162s-73 163-163 163-162-73-162-163 73-162 162-162Z"/></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 451 65.5)"><path class="camera-flash-flash" d="M4 90c-2 0-4-2-4-4l0-82c0-2 2-4 4-4l185 0c2 0 4 2 4 4l0 82c0 2-2 4-4 4l-185 0Z"/></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 447 61.5)"><path class="camera-flash-flash-2" d="M193 0l-185 0c-4 0-8 4-8 8l0 82c0 4 4 8 8 8l185 0c4 0 8-4 8-8l0-82c0-4-4-8-8-8ZM192 90l-184 0 0-82 184 0 0 82Z"/></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 473.3 81)"><path class="camera-flash-flash-shine" d="M11 59l0 0c-6 0-11-5-11-11l0-37c0-6 5-11 11-11s11 5 11 11l0 37c0 6-5 11-11 11Z"/><path class="camera-flash-flash-shine" d="M43 59l0 0c-5 0-9-4-9-9l0-41c0-5 4-9 9-9s8 4 8 9l0 41c0 5-4 9-8 9Z"/><path class="camera-flash-flash-shine" d="M70 59l0 0c-3 0-6-3-6-7l0-46c0-3 3-6 6-6s6 3 6 6l0 46c0 4-2 7-6 7Z"/></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 284.8 195.7)"><path class="camera-flash-camera-4" d="M263 0c144 0 262 118 262 263s-118 262-262 262-263-118-263-262 118-263 263-263Z"/></g></g></g><g class="camera-flash-flash-shine-shown-2"><g mask="url(#camera-flash-window)"><g class="camera-flash-camera-7"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 -0.3 62.5)"><g class="camera-flash-flash-shine-fade-2"><path class="camera-flash-flash-shine-2" d="M547 134c145 0 263 118 263 263s-118 262-263 262-262-117-262-262 117-263 262-263Z"/><path class="camera-flash-camera-6" d="M547 234c90 0 163 73 163 163s-73 162-163 162-162-72-162-162 73-163 162-163Z"/></g></g></g></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 319.4 230.2)"><path class="camera-flash-lens-2" d="M228 0c126 0 228 102 228 228s-102 228-228 228-228-102-228-228 102-228 228-228Z"/><path class="camera-flash-lens" d="M228 19c116 0 209 93 209 209s-93 209-209 209-209-93-209-209 93-209 209-209Z"/><path class="camera-flash-camera-6" d="M228 68c88 0 160 72 160 160s-72 160-160 160-160-72-160-160 72-160 160-160Z"/></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 707.4 61.5)"><path class="camera-flash-viewfinder" d="M161 132l-145 0c-9 0-16-7-16-15l0-101c0-9 7-16 16-16l145 0c8 0 15 7 15 16l0 101c0 8-7 15-15 15Z"/></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 707.4 61.5)"><path class="camera-flash-viewfinder-2" d="M0 113l0-96c0-9 8-17 17-17l143 0c8 0 11 5 11 5l-165 123c0 0-6-3-6-15Z"/></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 739.5 85.6)"><path class="camera-flash-camera-2" d="M0 0l112 0 0 84-112 0 0-84Z"/></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g class="camera-flash-lens-3"><g transform="translate(-71.2 -71.2)"><g opacity="0.25"><path class="camera-flash-lens" d="M71 0c40 0 71 32 71 71s-31 71-71 71-71-31-71-71 32-71 71-71Z"/></g></g></g></g></g><g class="camera-flash-camera"><g transform="translate(-480.3 -372)"><g transform="matrix(1 0 0 1 428.7 320.2)"><path class="camera-flash-shine" d="M81 4c-51 12-81 61-81 97 0 29 20 22 26 11 16-27 35-50 69-59 13-4 29-12 27-28-2-22-24-25-41-21Z"/></g></g></g><g class="camera-flash-flash-light-shown-2"><g class="camera-flash-camera-8"><g transform="translate(-480.3 -372)"><g class="camera-flash-flash-light-2"><g transform="translate(-230.7 -221.7)"><g transform="matrix(1 0 0 1 -126.2 -136.6)"><path class="camera-flash-flash-light" d="M7 436c-6-1-7-8-2-11l153-77c28-16 30-24 21-49l-90-261c-2-6 5-10 9-6l199 168c37 30 50 18 60 0l110-195c3-5 10-3 11 3l1 196c-1 37 15 30 67 17l171-48c5-1 10 5 6 10l-188 195c-12 15-11 20-6 42l38 110c2 4-2 8-6 8l-127-37c-19-4-28-4-40 16l-89 146c-3 3-11 7-14 0l-47-169c-6-20-14-20-35-24l-202-34Z"/></g></g></g></g></g></g><g class="camera-flash-flash-light-shown-4"><g class="camera-flash-camera-9"><g transform="translate(-480.3 -372)"><g class="camera-flash-flash-light-3"><g transform="translate(-230.7 -221.7)"><path class="camera-flash-flash-shine-2" d="M0 277l150-50-114-227 181 175 83-150-10 165 171-64-131 127 52 89-118-36-78 137-24-149-162-17Z"/></g></g></g></g></g>
+</svg>

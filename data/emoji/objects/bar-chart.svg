@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji bar-chart">
+<style>
+.bar-chart { --loop: 2.967s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.bar-chart-lines { fill: var(--emoji-grey) }
+.bar-chart-lines-2 { fill: none; stroke: var(--emoji-grey-51); stroke-width: 16 }
+.bar-chart-blue-bar { fill: var(--emoji-blue-77); animation: bar-chart-blue-bar-shape var(--time) cubic-bezier(.17,0,0,1) }
+.bar-chart-red-bar { fill: var(--emoji-red-29); animation: bar-chart-red-bar-shape var(--time) cubic-bezier(.17,0,0,1) }
+.bar-chart-green-bar { fill: var(--emoji-green-44); animation: bar-chart-green-bar-shape var(--time) cubic-bezier(.17,0,0,1) }
+.bar-chart-frame { fill: var(--emoji-grey-51) }
+@keyframes bar-chart-blue-bar-shape {
+8.99%,0%,98.88%,100%{d:path("M115 788l-95 0c-11 0-20-8-20-19l0-749c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 749c0 11-9 19-20 19Z");animation-timing-function:cubic-bezier(.33,0,0,1)}
+42.7%,31.46%{d:path("M115 788l-95 0c-11 0-20-8-20-19l0-229c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 229c0 11-9 19-20 19Z")}
+76.4%,65.17%{d:path("M115 788l-95 0c-11 0-20-8-20-19l0-341c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 341c0 11-9 19-20 19Z")}
+}
+@keyframes bar-chart-red-bar-shape {
+8.99%,0%,98.88%,100%{d:path("M135 396l-135 0 0-376c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 376 0 0Z");animation-timing-function:cubic-bezier(.33,0,0,1)}
+42.7%,31.46%{d:path("M135 396l-135 0 0-696c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 696 0 0Z")}
+76.4%,65.17%{d:path("M135 396l-135 0 0-212c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 212 0 0Z")}
+}
+@keyframes bar-chart-green-bar-shape {
+8.99%,0%,98.88%,100%{d:path("M135 552l-135 0 0-532c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 532Z");animation-timing-function:cubic-bezier(.33,0,0,1)}
+42.7%,31.46%{d:path("M135 552l-135 0 0-384c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 384Z")}
+76.4%,65.17%{d:path("M135 552l-135 0 0-824c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 824Z")}
+}
+</style>
+<g transform="matrix(1 0 0 1 31.8 31.8)"><path class="bar-chart-lines" d="M0 0l960 0 0 960-960 0 0-960Z"/><path class="bar-chart-lines-2" d="M960 163l-947 0"/><path class="bar-chart-lines-2" d="M960 318l-948 0"/><path class="bar-chart-lines-2" d="M960 472l-949 0"/><path class="bar-chart-lines-2" d="M960 627l-950 0"/><path class="bar-chart-lines-2" d="M960 781l-951 0"/></g><g transform="matrix(1 0 0 1 713.9 186.9)"><path class="bar-chart-blue-bar" d="M115 788l-95 0c-11 0-20-8-20-19l0-749c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 749c0 11-9 19-20 19Z"/></g><g transform="matrix(1 0 0 1 444.4 578.8)"><path class="bar-chart-red-bar" d="M135 396l-135 0 0-376c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 376 0 0Z"/></g><g transform="matrix(1 0 0 1 174.9 423.1)"><path class="bar-chart-green-bar" d="M135 552l-135 0 0-532c0-11 9-20 20-20l95 0c11 0 20 9 20 20l0 532Z"/></g><g transform="matrix(1 0 0 1 31.8 31.8)"><path class="bar-chart-frame" d="M960 928l-928 0 0-928-32 0 0 960 960 0 0-32Z"/><path class="bar-chart-frame" d="M960 0l-960 0 0 960 960 0 0-960ZM944 944l-928 0 0-928 928 0 0 928Z"/></g>
+</svg>

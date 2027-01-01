@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji banjo">
+<style>
+.banjo { --loop: 2.9s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.banjo-banjo { fill: var(--emoji-grey-51) }
+.banjo-banjo-2 { fill: var(--emoji-brown-11) }
+.banjo-banjo-3 { fill: var(--emoji-orange-34) }
+.banjo-banjo-4 { fill: var(--emoji-yellow-9) }
+.banjo-banjo-5 { fill: var(--emoji-grey-21) }
+.banjo-banjo-6 { fill: none; stroke: var(--emoji-grey-7); stroke-width: 4 }
+.banjo-banjo-7 { fill: none; stroke: var(--emoji-brown-11); stroke-width: 20.9 }
+.banjo-banjo-8 { animation: banjo-banjo-translate var(--time) cubic-bezier(.97,0,.67,1), banjo-banjo-rotate var(--time) cubic-bezier(.17,0,.67,1), banjo-banjo-scale var(--time) linear }
+.banjo-strings { fill: none; stroke: var(--emoji-grey-7); stroke-width: 4; animation: banjo-strings-shape var(--time) cubic-bezier(.5,0,.26,1) }
+.banjo-strings-2 { fill: none; stroke: var(--emoji-grey-7); stroke-width: 4; animation: banjo-strings-shape-2 var(--time) cubic-bezier(.5,0,.26,1) }
+.banjo-strings-3 { fill: none; stroke: var(--emoji-grey-7); stroke-width: 4; animation: banjo-strings-shape-3 var(--time) cubic-bezier(.5,0,.26,1) }
+.banjo-strings-4 { fill: none; stroke: var(--emoji-grey-7); stroke-width: 4; animation: banjo-strings-shape-4 var(--time) cubic-bezier(.5,0,.26,1) }
+@keyframes banjo-banjo-translate {
+3.45%,0%,82.76%,100%{translate:400.3px 542.3px}
+8.05%{translate:400.3px 554.3px;animation-timing-function:cubic-bezier(.97,0,.38,1)}
+21.84%{translate:396.3px 508.3px;animation-timing-function:cubic-bezier(.78,0,.67,1)}
+31.03%{translate:390.3px 540.3px;animation-timing-function:cubic-bezier(.33,0,.54,1)}
+41.38%{translate:396.3px 498.3px;animation-timing-function:cubic-bezier(.49,0,.67,1)}
+51.72%{translate:394.3px 528.3px;animation-timing-function:cubic-bezier(.33,0,.35,1)}
+59.77%{translate:398.3px 504.3px;animation-timing-function:cubic-bezier(.69,0,.56,1)}
+71.26%{translate:400.3px 554.3px;animation-timing-function:cubic-bezier(.57,0,.67,1)}
+77.01%{translate:400.3px 538.3px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes banjo-banjo-rotate {
+3.45%,0%,91.95%,100%{rotate:0deg}
+8.05%{rotate:-1deg;animation-timing-function:cubic-bezier(.97,0,.38,1)}
+24.14%{rotate:20deg;animation-timing-function:cubic-bezier(.78,0,.67,1)}
+33.33%{rotate:23deg;animation-timing-function:cubic-bezier(.33,0,.54,1)}
+43.68%{rotate:19deg;animation-timing-function:cubic-bezier(.49,0,.67,1)}
+54.02%{rotate:22deg;animation-timing-function:cubic-bezier(.33,0,.35,1)}
+62.07%{rotate:20deg;animation-timing-function:cubic-bezier(.69,0,.56,1)}
+73.56%{rotate:-2deg;animation-timing-function:cubic-bezier(.53,0,.67,1)}
+82.76%{rotate:1deg}
+}
+@keyframes banjo-banjo-scale {
+8.05%,0%,72.41%,100%{scale:1 1}
+12.07%{scale:0.997 0.997}
+13.79%{scale:0.992 0.992}
+14.94%{scale:0.986 0.986}
+16.09%{scale:0.976 0.976}
+16.67%{scale:0.969 0.969}
+17.24%{scale:0.957 0.957}
+17.82%{scale:0.938 0.938}
+18.39%{scale:0.922 0.922}
+18.97%{scale:0.914 0.914}
+19.54%{scale:0.908 0.908}
+20.69%,63.22%{scale:0.903 0.903}
+60.92%,22.99%{scale:0.9 0.9}
+64.37%{scale:0.909 0.909}
+65.52%{scale:0.917 0.917}
+66.67%{scale:0.931 0.931}
+67.24%{scale:0.94 0.94}
+68.97%{scale:0.974 0.974}
+69.54%{scale:0.983 0.983}
+70.11%{scale:0.99 0.99}
+71.26%{scale:0.998 0.998}
+}
+@keyframes banjo-strings-shape {
+21.84%,0%,85.06%,100%{d:path("M10 575c0 0 279-246 279-246 0 0 340-300 340-300l4-19");animation-timing-function:cubic-bezier(.52,0,.21,1)}
+31.03%{d:path("M10 575c0 0 189-159 282-241 113-100 337-305 337-305l4-19")}
+41.38%{d:path("M10 575c0 0 183-171 277-254 112-99 342-292 342-292l4-19")}
+51.72%{d:path("M10 575c0 0 219-190 281-244 73-65 338-302 338-302l4-19");animation-timing-function:cubic-bezier(.55,0,.15,1)}
+59.77%{d:path("M10 575c0 0 234-218 270-249 43-39 349-297 349-297l4-19");animation-timing-function:cubic-bezier(.48,0,.3,1)}
+71.26%{d:path("M10 575c0 0 279-242 279-242 0 0 340-304 340-304l4-19");animation-timing-function:cubic-bezier(.58,0,.06,1)}
+78.16%{d:path("M10 575c0 0 277-246 277-246 0 0 342-300 342-300l4-19");animation-timing-function:cubic-bezier(.58,0,.06,1)}
+}
+@keyframes banjo-strings-shape-2 {
+24.14%,0%,87.36%,100%{d:path("M10 650c0 0 259-231 259-231 0 0 361-323 361-323l76-86");animation-timing-function:cubic-bezier(.52,0,.21,1)}
+33.33%{d:path("M10 650c0 0 176-148 262-225 121-108 358-329 358-329l76-86")}
+43.68%{d:path("M10 650c0 0 168-162 256-240 119-107 364-314 364-314l76-86")}
+54.02%{d:path("M10 650c0 0 208-182 266-233 78-70 354-321 354-321l76-86");animation-timing-function:cubic-bezier(.55,0,.15,1)}
+62.07%{d:path("M10 650c0 0 223-209 257-239 46-41 363-315 363-315l76-86");animation-timing-function:cubic-bezier(.48,0,.3,1)}
+73.56%{d:path("M10 650c0 0 259-227 259-227 0 0 361-327 361-327l76-86");animation-timing-function:cubic-bezier(.58,0,.06,1)}
+80.46%{d:path("M10 650c0 0 259-234 259-234 0 0 361-320 361-320l76-86");animation-timing-function:cubic-bezier(.58,0,.06,1)}
+}
+@keyframes banjo-strings-shape-3 {
+22.99%,0%,86.21%,100%{d:path("M10 628c0 0 266-242 266-242 0 0 349-316 349-316l108-60");animation-timing-function:cubic-bezier(.52,0,.21,1)}
+32.18%{d:path("M10 628c0 0 182-153 270-233 117-106 345-325 345-325l108-60")}
+42.53%{d:path("M10 628c0 0 173-170 263-252 115-104 352-306 352-306l108-60")}
+52.87%{d:path("M10 628c0 0 210-189 269-242 75-68 346-316 346-316l108-60");animation-timing-function:cubic-bezier(.55,0,.15,1)}
+60.92%{d:path("M10 628c0 0 231-217 266-248 44-40 349-310 349-310l108-60");animation-timing-function:cubic-bezier(.48,0,.3,1)}
+72.41%{d:path("M10 628c0 0 266-238 266-238 0 0 349-320 349-320l108-60");animation-timing-function:cubic-bezier(.58,0,.06,1)}
+79.31%{d:path("M10 628c0 0 263-242 263-242 0 0 352-316 352-316l108-60");animation-timing-function:cubic-bezier(.58,0,.06,1)}
+}
+@keyframes banjo-strings-shape-4 {
+26.44%,0%,89.66%,100%{d:path("M10 575c0 0 268-246 268-246 0 0 342-314 342-314l21-5");animation-timing-function:cubic-bezier(.52,0,.21,1)}
+35.63%{d:path("M10 575c0 0 184-154 273-235 115-106 337-325 337-325l21-5")}
+45.98%{d:path("M10 575c0 0 175-169 265-251 114-104 345-309 345-309l21-5")}
+56.32%{d:path("M10 575c0 0 215-188 274-242 74-68 336-318 336-318l21-5");animation-timing-function:cubic-bezier(.55,0,.15,1)}
+64.37%{d:path("M10 575c0 0 234-219 269-251 44-40 341-309 341-309l21-5");animation-timing-function:cubic-bezier(.48,0,.3,1)}
+75.86%{d:path("M10 575c0 0 268-242 268-242 0 0 342-318 342-318l21-5");animation-timing-function:cubic-bezier(.58,0,.06,1)}
+82.76%{d:path("M10 575c0 0 266-246 266-246 0 0 344-314 344-314l21-5");animation-timing-function:cubic-bezier(.58,0,.06,1)}
+}
+</style>
+<g class="banjo-banjo-8"><g transform="translate(-404 -509.6)"><path class="banjo-banjo" d="M803 70l11 16c3 5 2 14-2 17s-13 7-18 4l-17-10c-8-4-9-14-3-20l8-9c6-6 16-5 21 2Z"/><path class="banjo-banjo" d="M879 8l11 16c4 5 2 12-1 17s-13 7-19 4l-17-10c-7-4-9-14-2-20l8-9c6-6 15-5 20 2Z"/><path class="banjo-banjo-2" d="M794 214c28-24 52-19 64-22 16-3 27-8 37-20-4-8-5-17-1-25 6-10 20-13 31-13s26 2 37-5c12-7 14-22 15-35l0-26c0 0-30-16-40-15l-143 161Z"/><path class="banjo-banjo" d="M885 204l-11-15c-4-5-3-13 2-17l2-3c4-4 11-5 16-2l17 10c7 4 9 14 3 21l-9 8c-6 6-15 5-20-2Z"/><path class="banjo-banjo" d="M965 146l-11-16c-4-5-3-12 1-17l3-2c4-4 11-5 16-2l17 9c7 4 9 15 3 21l-9 9c-6 5-15 5-20-2Z"/><path class="banjo-banjo-2" d="M866 141c-106 109-216 217-320 327-3 5-3 10-2 15 1 7 5 13 6 20 2 20-12 39-28 49-1 1-1 3-1 5 2 4 6 9 9 13 53 90 53 208-14 290-159 199-385 31-396 16l263-342 437-417 46 24Z"/><path class="banjo-banjo-3" d="M965 37c-18-23-51-35-76-24-7 3-14 7-17 14s-4 15-5 22c-1 10-2 22-10 28-19 14-34-1-34-1s-16 3-26 23c-4 8-6 21-10 29-1 4-5 7-5 7l-403 349 62 56 378-362c15-13 21-10 35-12 15-3 30-12 40-24-4-8-6-18-2-26 6-10 20-13 32-13s25 3 36-2 17-17 17-29-5-25-12-35Z"/><path class="banjo-banjo-3" d="M286 436c140 0 252 112 252 251s-112 252-252 252-251-113-251-252 112-251 251-251Z"/><path class="banjo-banjo" d="M443 885l30-29-32-36-30 29 32 36Z"/><path class="banjo-banjo" d="M538 702l-37-4-12 41 44 4 5-41Z"/><path class="banjo-banjo" d="M286 939l42-4 1-48-42 5-1 47Z"/><path class="banjo-banjo" d="M150 899l36 21 15-34c-11-6-26-13-38-19l-13 32Z"/><path class="banjo-banjo" d="M525 606l-16-39-35 10 12 40 39-11Z"/><path class="banjo-banjo-4" d="M272 899c-82 0-156-42-198-112-66-109-30-252 79-317 36-22 77-33 119-33 82 0 156 42 199 112 65 109 30 252-80 317-36 22-77 33-119 33Z"/><path class="banjo-banjo" d="M272 430c-42 0-84 11-122 34-113 67-150 214-82 327 45 74 124 115 204 115 42 0 84-11 123-34 113-67 149-214 82-327-45-74-124-115-205-115ZM272 430l0 14c80 0 152 40 193 109 31 51 39 111 25 169s-51 108-102 138c-35 21-75 32-116 32-79 0-151-40-192-108-31-52-40-112-25-170s50-108 102-138c35-21 75-32 115-32l0-14Z"/><path class="banjo-banjo-5" d="M263 454c113 0 204 91 204 204s-91 204-204 204-204-91-204-204 91-204 204-204Z"/><path class="banjo-banjo" d="M77 678c-2-35 8-83 43-130 14-20 20-39 0-52l-8-5c-73 67-89 163-69 239l13-4c21-5 22-26 21-48Z"/><path class="banjo-banjo-6" d="M194 668l-48 62"/><path class="banjo-banjo-6" d="M175 754l55-50"/><path class="banjo-banjo-6" d="M167 743l51-51"/><path class="banjo-banjo-6" d="M156 737l50-57"/><path class="banjo-banjo" d="M125 841l-45-42 10-32 45-48c3-4 8-4 12-1l38 38c3 3 3 8 0 12l-53 47-7 26Z"/><path class="banjo-banjo-7" d="M175 649l81 80"/><path class="banjo-banjo" d="M817 91c7 0 13 5 13 12s-6 12-13 12-12-5-12-12 6-12 12-12Z"/><path class="banjo-banjo" d="M861 127c7 0 12 5 12 12s-5 12-12 12-12-5-12-12 5-12 12-12Z"/><path class="banjo-banjo" d="M902 27c7 0 12 6 12 13s-5 12-12 12-12-6-12-12 5-13 12-13Z"/><path class="banjo-banjo" d="M941 62c7 0 13 6 13 12s-6 13-13 13-12-6-12-13 6-12 12-12Z"/></g></g><g class="banjo-banjo-8"><g transform="translate(-404 -509.6)"><g transform="matrix(1 0 0 1 184 93.1)"><path class="banjo-strings" d="M10 575c0 0 279-246 279-246 0 0 340-300 340-300l4-19"/></g></g></g><g class="banjo-banjo-8"><g transform="translate(-404 -509.6)"><g transform="matrix(1 0 0 1 196.1 29.5)"><path class="banjo-strings-2" d="M10 650c0 0 259-231 259-231 0 0 361-323 361-323l76-86"/></g></g></g><g class="banjo-banjo-8"><g transform="translate(-404 -509.6)"><g transform="matrix(1 0 0 1 208.2 64.5)"><path class="banjo-strings-3" d="M10 628c0 0 266-242 266-242 0 0 349-316 349-316l108-60"/></g></g></g><g class="banjo-banjo-8"><g transform="translate(-404 -509.6)"><g transform="matrix(1 0 0 1 220.3 129.1)"><path class="banjo-strings-4" d="M10 575c0 0 268-246 268-246 0 0 342-314 342-314l21-5"/></g></g></g>
+</svg>

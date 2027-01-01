@@ -1,9 +1,9 @@
-import type { Browser } from '@/page/app/look/textSize'
+import type { LookBrowser } from '@/frontend/services/look/lookTextSize'
 
-const APPLE_BODY = '-apple-system-body'
-
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export interface StubbedPage {
-  browser: Browser
+  browser: LookBrowser
   style: Map<string, string>
   classes: Set<string>
   attributes: Map<string, string>
@@ -11,11 +11,10 @@ export interface StubbedPage {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// A window with as much of a document as the text size and the motion need. `applePx`: the size an iPhone writes text in.
 export function stubPage({
   asksForLess = false,
   applePx,
-}: { asksForLess?: boolean; applePx?: number } = {}): StubbedPage {
+}: { asksForLess?: boolean; applePx?: number | undefined } = {}): StubbedPage {
   const style = new Map<string, string>()
   const classes = new Set<string>()
   const attributes = new Map<string, string>()
@@ -32,17 +31,16 @@ export function stubPage({
     document: { documentElement, createElement: () => ({ style: {}, remove: () => undefined }) },
     matchMedia: (query: string) => ({ media: query, matches: asksForLess && query.includes('reduce') }),
     getComputedStyle: (element: { style: { font?: string } }) => ({
-      fontSize: `${element.style.font === APPLE_BODY ? applePx : 16}px`,
+      fontSize: `${element.style.font === '-apple-system-body' ? applePx : 16}px`,
     }),
-    CSS: { supports: (_: string, value: string) => applePx !== undefined && value === APPLE_BODY },
+    CSS: { supports: (_: string, value: string) => applePx !== undefined && value === '-apple-system-body' },
   }
   // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- nobody writes a whole Window
-  return { browser: browser as unknown as Browser, style, classes, attributes }
+  return { browser: browser as unknown as LookBrowser, style, classes, attributes }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// As in a browser, writing `font` takes the size away too.
 function styleOf(values: Map<string, string>): object {
   return {
     get font() {

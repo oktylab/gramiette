@@ -1,0 +1,29 @@
+import type { ReactElement } from 'react'
+import type { UI_VALUE_LOOKS } from '@/frontend/config/ui/uiFieldLooks'
+import { UiDateSheet } from './UiDateSheet'
+import { UiSheetPill } from './UiSheetPill'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+interface UiDatePillProps {
+  look?: keyof typeof UI_VALUE_LOOKS | undefined
+  value: string
+  onChange: (date: string) => void
+  label: string
+  min?: string
+  max?: string
+  format: (date: string) => string
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export function UiDatePill({ look, format, ...asked }: UiDatePillProps): ReactElement {
+  return (
+    <UiSheetPill
+      look={look}
+      label={asked.label}
+      shown={format(asked.value)}
+      sheet={(close) => <UiDateSheet {...asked} onClose={close} />}
+    />
+  )
+}

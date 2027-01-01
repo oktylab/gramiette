@@ -1,0 +1,915 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji clinking-glasses">
+<style>
+.clinking-glasses { --loop: 2.333s; --time: calc(var(--loop) * var(--emoji-tempo)); --rest: 0.267; }
+.clinking-glasses-clink { fill: var(--emoji-red-11); animation: clinking-glasses-clink-shape var(--time) cubic-bezier(.17,0,.83,1) }
+.clinking-glasses-clink-2 { translate: 966.9px 350.4px; animation: clinking-glasses-clink-scale var(--time) linear }
+.clinking-glasses-clink-shown-2 { animation: clinking-glasses-clink-shown var(--time) steps(1, end) }
+.clinking-glasses-clink-3 { fill: var(--emoji-red-11); animation: clinking-glasses-clink-shape-2 var(--time) cubic-bezier(.17,0,.83,1) }
+.clinking-glasses-clink-4 { translate: 981.4px 222.7px; animation: clinking-glasses-clink-scale-2 var(--time) linear }
+.clinking-glasses-clink-5 { fill: var(--emoji-red-11); animation: clinking-glasses-clink-shape-3 var(--time) cubic-bezier(.17,0,.83,1) }
+.clinking-glasses-clink-6 { translate: 896.9px 123.4px; animation: clinking-glasses-clink-scale-3 var(--time) linear }
+.clinking-glasses-glass-right { fill: var(--emoji-grey-5) }
+.clinking-glasses-glass-right-2 { fill: var(--emoji-grey-10) }
+.clinking-glasses-glass-right-3 { fill: var(--emoji-grey-9) }
+.clinking-glasses-glass-right-4 { fill: var(--emoji-grey-29) }
+.clinking-glasses-glass-right-5 { fill: #ffffff }
+.clinking-glasses-glass-right-6 { animation: clinking-glasses-glass-right-translate var(--time) linear, clinking-glasses-glass-right-rotate var(--time) cubic-bezier(.33,0,.38,1) }
+.clinking-glasses-liquid-surface { fill: var(--emoji-yellow-44); animation: clinking-glasses-liquid-surface-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.clinking-glasses-liquid { fill: var(--emoji-yellow-5); animation: clinking-glasses-liquid-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.clinking-glasses-bubble { fill: var(--emoji-grey) }
+.clinking-glasses-bubble-2 { animation: clinking-glasses-bubble-translate var(--time) linear, clinking-glasses-bubble-rotate var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-bubble-scale var(--time) linear }
+.clinking-glasses-bubble-3 { animation: clinking-glasses-bubble-translate-2 var(--time) linear, clinking-glasses-bubble-rotate-2 var(--time) cubic-bezier(.17,.17,.67,1), clinking-glasses-bubble-scale-2 var(--time) linear }
+.clinking-glasses-bubble-4 { animation: clinking-glasses-bubble-translate-3 var(--time) linear, clinking-glasses-bubble-rotate-3 var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-bubble-scale-3 var(--time) linear }
+.clinking-glasses-bubble-5 { animation: clinking-glasses-bubble-translate-4 var(--time) linear, clinking-glasses-bubble-rotate-4 var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-bubble-scale-4 var(--time) linear }
+.clinking-glasses-bubble-6 { animation: clinking-glasses-bubble-translate-5 var(--time) linear, clinking-glasses-bubble-rotate-5 var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-bubble-scale-5 var(--time) linear }
+.clinking-glasses-bubbles { animation: clinking-glasses-bubbles-translate var(--time) linear, clinking-glasses-bubbles-rotate var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-bubbles-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.clinking-glasses-glass-right-7 { animation: clinking-glasses-glass-right-translate-2 var(--time) linear, clinking-glasses-glass-right-rotate-2 var(--time) linear }
+.clinking-glasses-bubbles-shown-2 { animation: clinking-glasses-bubbles-shown var(--time) steps(1, end) }
+.clinking-glasses-bubbles-2 { animation: clinking-glasses-bubbles-translate-2 var(--time) linear, clinking-glasses-bubbles-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-bubbles-scale-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.clinking-glasses-bubbles-3 { animation: clinking-glasses-bubbles-translate-3 var(--time) linear, clinking-glasses-bubbles-rotate-3 var(--time) cubic-bezier(.33,0,.83,.83), clinking-glasses-bubbles-scale-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.clinking-glasses-layer-outlines { animation: clinking-glasses-layer-outlines-translate var(--time) linear, clinking-glasses-layer-outlines-rotate var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-layer-outlines-scale var(--time) linear }
+.clinking-glasses-bubbles-4 { animation: clinking-glasses-bubbles-translate-4 var(--time) linear, clinking-glasses-bubbles-rotate-4 var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-bubbles-scale-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.clinking-glasses-glass-left { animation: clinking-glasses-glass-left-translate var(--time) linear, clinking-glasses-glass-left-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.clinking-glasses-liquid-surface-left { fill: var(--emoji-yellow-44); animation: clinking-glasses-liquid-surface-left-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.clinking-glasses-liquid-left { fill: var(--emoji-yellow-5); animation: clinking-glasses-liquid-left-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.clinking-glasses-layer-outlines-2 { fill: var(--emoji-grey) }
+.clinking-glasses-layer-outlines-3 { animation: clinking-glasses-layer-outlines-translate-2 var(--time) linear, clinking-glasses-layer-outlines-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-layer-outlines-scale-2 var(--time) linear }
+.clinking-glasses-layer-outlines-4 { animation: clinking-glasses-layer-outlines-translate-3 var(--time) linear, clinking-glasses-layer-outlines-rotate-3 var(--time) cubic-bezier(.17,.17,.67,1), clinking-glasses-layer-outlines-scale-3 var(--time) linear }
+.clinking-glasses-layer-outlines-5 { animation: clinking-glasses-layer-outlines-translate-4 var(--time) linear, clinking-glasses-layer-outlines-rotate-4 var(--time) cubic-bezier(.17,.17,.83,.83), clinking-glasses-layer-outlines-scale-4 var(--time) linear }
+.clinking-glasses-layer-outlines-6 { animation: clinking-glasses-layer-outlines-translate-5 var(--time) linear, clinking-glasses-layer-outlines-rotate-5 var(--time) cubic-bezier(.17,.17,.67,1), clinking-glasses-layer-outlines-scale-5 var(--time) linear }
+.clinking-glasses-layer-outlines-7 { animation: clinking-glasses-layer-outlines-translate-6 var(--time) linear, clinking-glasses-layer-outlines-scale-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.clinking-glasses-layer-outlines-shown-2 { animation: clinking-glasses-layer-outlines-shown var(--time) steps(1, end) }
+.clinking-glasses-layer-outlines-8 { animation: clinking-glasses-layer-outlines-translate-7 var(--time) linear, clinking-glasses-layer-outlines-rotate-6 var(--time) cubic-bezier(.17,.17,.67,1), clinking-glasses-layer-outlines-scale-7 var(--time) linear }
+.clinking-glasses-layer-outlines-9 { rotate: -46deg; animation: clinking-glasses-layer-outlines-translate-8 var(--time) linear, clinking-glasses-layer-outlines-scale-8 var(--time) linear }
+.clinking-glasses-layer-outlines-shown-4 { animation: clinking-glasses-layer-outlines-shown-3 var(--time) steps(1, end) }
+.clinking-glasses-layer-outlines-10 { animation: clinking-glasses-layer-outlines-translate-9 var(--time) linear, clinking-glasses-layer-outlines-scale-9 var(--time) linear }
+.clinking-glasses-layer-outlines-shown-6 { animation: clinking-glasses-layer-outlines-shown-5 var(--time) steps(1, end) }
+.clinking-glasses-layer-outlines-11 { rotate: 17deg; animation: clinking-glasses-layer-outlines-translate-10 var(--time) linear, clinking-glasses-layer-outlines-scale-10 var(--time) linear }
+.clinking-glasses-layer-outlines-12 { animation: clinking-glasses-layer-outlines-translate-11 var(--time) linear, clinking-glasses-layer-outlines-rotate-7 var(--time) cubic-bezier(.33,0,.83,.83), clinking-glasses-layer-outlines-scale-11 var(--time) linear }
+.clinking-glasses-layer-outlines-shown-8 { animation: clinking-glasses-layer-outlines-shown-7 var(--time) steps(1, end) }
+.clinking-glasses-layer-outlines-13 { animation: clinking-glasses-layer-outlines-translate-12 var(--time) linear, clinking-glasses-layer-outlines-scale-12 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.clinking-glasses-mask { fill: #ffffff; animation: clinking-glasses-liquid-left-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+@keyframes clinking-glasses-clink-shape {
+0%,24.29%{d:path("M20 36c-2 0-4 0-6-1l-2-2c-8-3-12-12-8-21s12-12 20-8l2 1c8 3 12 13 9 21-3 6-9 10-15 10Z")}
+27.14%,25.71%{d:path("M113 73c-2 0-4 0-6-1l-95-39c-8-3-12-12-8-21s12-12 20-8l95 38c8 3 12 13 9 21-3 6-9 10-15 10Z");animation-timing-function:cubic-bezier(.33,0,.22,1)}
+37.14%,100%{d:path("M113 73c-2 0-4 0-6-1l0-1c-8-3-12-12-9-20s13-13 21-9l0 0c8 3 12 13 9 21-3 6-9 10-15 10Z")}
+}
+@keyframes clinking-glasses-clink-scale {
+37.14%,0%,24.29%{scale:1 1}
+37.86%{scale:0.978 0.978}
+38.57%{scale:0.923 0.923}
+39.29%{scale:0.844 0.844}
+40%{scale:0.747 0.747}
+40.71%{scale:0.637 0.637}
+41.43%{scale:0.516 0.516}
+42.14%{scale:0.387 0.387}
+43.57%{scale:0.12 0.12}
+44.29%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-clink-shown {
+0%,47.14%,100%{opacity:0}
+24.29%{opacity:1}
+}
+@keyframes clinking-glasses-clink-shape-2 {
+0%,24.29%{d:path("M18 70c-7 0-13-5-15-12-3-8 2-17 11-20l6-1c8-3 17 2 19 11s-2 17-11 19l-5 2-5 1Z")}
+27.14%,25.71%{d:path("M18 70c-7 0-13-5-15-12-3-8 2-17 11-20l122-35c8-3 17 2 19 11s-2 17-11 19l-121 36-5 1Z");animation-timing-function:cubic-bezier(.33,0,.22,1)}
+34.29%,100%{d:path("M140 34c-7 0-14-4-16-11-2-9 3-18 11-20l1 0c8-3 17 2 19 11s-2 17-11 19l0 1-4 0Z")}
+}
+@keyframes clinking-glasses-clink-scale-2 {
+35.71%,0%,24.29%{scale:1 1}
+36.43%{scale:0.945 0.945}
+37.14%{scale:0.814 0.814}
+37.86%{scale:0.637 0.637}
+38.57%{scale:0.431 0.431}
+39.29%{scale:0.209 0.209}
+40%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-clink-shape-3 {
+0%,24.29%{d:path("M18 121c-3 0-6-1-8-3-8-5-10-15-5-22l31-46c5-8 15-10 23-5s9 15 4 22l-31 47c-3 4-8 7-14 7Z")}
+30%,25.71%{d:path("M18 121c-3 0-6-1-8-3-8-5-10-15-5-22l58-86c5-8 15-10 23-5s9 15 4 22l-58 87c-3 4-8 7-14 7Z");animation-timing-function:cubic-bezier(.33,0,.22,1)}
+42.86%,100%{d:path("M77 35c-3 0-6-1-9-3-7-5-9-15-4-22l-1 0c5-8 15-10 23-5s9 15 4 22l0 1c-3 4-8 7-13 7Z")}
+}
+@keyframes clinking-glasses-clink-scale-3 {
+41.43%,0%,24.29%{scale:1 1}
+42.14%{scale:0.945 0.945}
+42.86%{scale:0.814 0.814}
+43.57%{scale:0.637 0.637}
+44.29%{scale:0.431 0.431}
+45%{scale:0.209 0.209}
+45.71%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-glass-right-translate {
+1.43%,0%,84.29%,100%{translate:744.5px 540.9px;animation-timing-function:cubic-bezier(.33,0,.38,1)}
+11.43%{translate:798.5px 570.9px}
+12.86%{translate:798.3px 570.7px}
+14.29%{translate:797.6px 569.9px}
+15.71%{translate:796.4px 568.5px}
+17.14%{translate:794.4px 566.2px}
+18.57%{translate:791.4px 562.8px}
+19.29%{translate:789.4px 560.6px}
+20%{translate:787px 557.8px}
+20.71%{translate:784px 554.4px}
+21.43%{translate:780.4px 550.3px}
+22.14%{translate:775.8px 545px}
+22.86%{translate:769.8px 538px}
+23.57%{translate:761.3px 528.1px}
+24.29%{translate:748.9px 513.5px}
+25%{translate:735.8px 497.4px}
+25.71%{translate:730.2px 489.4px}
+26.43%{translate:729.8px 485.7px}
+27.86%{translate:730.9px 477.7px}
+29.29%{translate:733px 470.8px}
+30%{translate:734.3px 467.9px}
+30.71%{translate:736.1px 465.4px}
+31.43%{translate:738.8px 465.2px}
+32.14%{translate:740.3px 467.4px}
+32.86%{translate:741.2px 469.8px}
+33.57%{translate:742.4px 474.3px}
+34.29%{translate:744.3px 481.1px}
+35%{translate:746.4px 488.9px}
+37.86%{translate:755.2px 521.8px}
+38.57%{translate:757.2px 529.4px}
+39.29%{translate:759.1px 536.5px}
+40%{translate:760.8px 542.9px}
+40.71%{translate:762.2px 548.4px}
+41.43%{translate:763.4px 552.8px}
+42.14%{translate:764.2px 555.8px}
+42.86%{translate:764.5px 556.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+60%{translate:744.5px 532.9px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+71.43%{translate:744.5px 544.9px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes clinking-glasses-glass-right-rotate {
+1.43%,0%,87.14%,100%{rotate:0deg}
+12.86%{rotate:10deg;animation-timing-function:cubic-bezier(1,0,.83,.83)}
+25.71%{rotate:-5.5deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+42.86%{rotate:7deg;animation-timing-function:cubic-bezier(.33,0,0,1)}
+}
+@keyframes clinking-glasses-liquid-surface-shape {
+7.14%,0%,78.57%,100%{d:path("M2 42c0 0-3-14 8-17 11-3 50-13 85-14 37 0 88 9 88 9l-3 16c0 0-127 12-127 10s-27-2-28-2-23-2-23-2Z")}
+12.86%{d:path("M8 75c0 0-7-14 4-23 12-3 56-23 83-46 51-41 84-22 84-22l1 52c0 0-125 54-126 52s-26-2-28-2-18-11-18-11Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+20%{d:path("M18 105c0 0-25-66-15-72 13-5 53-31 92-39 39-4 88 10 88 10l-3 32c0 0-126 24-127 23s-16 57-17 57-18-11-18-11Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+22.86%{d:path("M11 59c0 0-18-56-8-61 10-14 56-12 92-7 35 5 88 23 88 23l-3 22c0 0-127 16-127 15s-23 19-24 19-18-11-18-11Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+25.71%{d:path("M7 33c0 0-19-68-8-72 13-6 62 17 96 28 33 11 89 31 89 31l-4 16c0 0-127 12-127 10s-27-2-28-2-18-11-18-11Z")}
+35.71%{d:path("M7 50c0 0-17-77-7-83 12-8 75-11 107-3 29 7 75 46 75 46l5 25c0 0-131 27-132 25s-26-2-28-2-20-8-20-8Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+50%{d:path("M9 89c0 0-6-30 2-38 9-10 55-37 87-51 35-15 83-1 83-1l-1 37c0 0-120 49-120 48s-27-3-28-3-23 8-23 8Z")}
+62.86%{d:path("M6 69c0 0-10-40-1-46 10-7 61-19 92-18 32 1 94 23 94 23l-2 28c0 0-132 13-132 12s-27-3-28-3-23 4-23 4Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes clinking-glasses-liquid-shape {
+7.14%,0%,78.57%,100%{d:path("M27 16c-22-2-33-7-34-9l10 54c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70-12-167-12-167 0 0-124 18-152 16Z")}
+12.86%{d:path("M60 28c-45-4-59 11-60 9l3 24c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70-12-209-12-209 0 0-61 78-119 70Z")}
+25.71%{d:path("M10-6c-19-4-28 16-21 15l14 52c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70-12-167-12-167 0 0-44 15-169-6Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+35.71%{d:path("M8-57c-20-2-29 25-22 23l17 95c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70 24-124-12-167-112 19-132-52-171-57Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+50%{d:path("M24 32c-19 4-29 24-22 22l1 7c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70 21-146-15-189-68-1-49 33-152 54Z");animation-timing-function:cubic-bezier(.17,0,.67,1)}
+62.86%{d:path("M27 9c-22-2-33-7-34-9l10 61c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70-12-162-12-162 0 0-124 6-152 4Z")}
+}
+@keyframes clinking-glasses-bubble-translate {
+0%{translate:188.7px 555.4px}
+10.71%{translate:191.6px 534.4px}
+15.71%{translate:192.2px 524.6px}
+20.71%{translate:191.5px 514.8px}
+23.57%{translate:190.2px 509.3px}
+25.71%{translate:188.7px 505.4px}
+28.57%{translate:186.5px 501.2px}
+31.43%{translate:183.6px 496.7px}
+42.14%{translate:170.4px 480.8px}
+48.57%{translate:162.4px 472.3px}
+55%{translate:154.9px 464.8px}
+60.71%{translate:149.2px 459.1px}
+66.43%{translate:144.7px 454.6px}
+71.43%{translate:142.1px 451.9px}
+75.71%,100%{translate:141.3px 451px}
+}
+@keyframes clinking-glasses-bubble-rotate {
+0%{rotate:34deg}
+25.71%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+75.71%,100%{rotate:-235deg}
+}
+@keyframes clinking-glasses-bubble-scale {
+12.86%,0%{scale:0.14 0.14;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.71%{scale:1 1}
+26.43%{scale:0.985 0.985}
+27.86%{scale:0.952 0.952}
+30%{scale:0.898 0.898}
+41.43%{scale:0.594 0.594}
+44.29%{scale:0.52 0.52}
+47.14%{scale:0.449 0.449}
+50%{scale:0.38 0.38}
+52.14%{scale:0.33 0.33}
+55%{scale:0.268 0.268}
+57.14%{scale:0.223 0.223}
+60%{scale:0.169 0.169}
+62.14%{scale:0.131 0.131}
+65%{scale:0.087 0.087}
+67.14%{scale:0.058 0.058}
+69.29%{scale:0.035 0.035}
+71.43%{scale:0.016 0.016}
+73.57%{scale:0.004 0.004}
+75.71%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-bubble-translate-2 {
+0%{translate:170.9px 464.5px}
+25.71%,100%{translate:170.9px 412.5px}
+}
+@keyframes clinking-glasses-bubble-rotate-2 {
+25.71%,0%{rotate:0deg}
+85.71%,100%{rotate:161deg}
+}
+@keyframes clinking-glasses-bubble-scale-2 {
+0%{scale:0.34 0.34;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.71%{scale:1 1}
+27.86%{scale:0.961 0.961}
+30.71%{scale:0.901 0.901}
+44.29%{scale:0.6 0.6}
+47.86%{scale:0.523 0.523}
+51.43%{scale:0.449 0.449}
+55%{scale:0.377 0.377}
+57.86%{scale:0.322 0.322}
+60.71%{scale:0.27 0.27}
+63.57%{scale:0.221 0.221}
+67.14%{scale:0.164 0.164}
+70%{scale:0.123 0.123}
+72.86%{scale:0.087 0.087}
+75.71%{scale:0.055 0.055}
+78.57%{scale:0.03 0.03}
+80.71%{scale:0.015 0.015}
+82.14%{scale:0.008 0.008}
+83.57%{scale:0.003 0.003}
+85.71%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-bubble-translate-3 {
+0%{translate:113.3px 374.4px}
+25.71%,100%{translate:113.3px 334.4px}
+}
+@keyframes clinking-glasses-bubble-rotate-3 {
+0%{rotate:30deg}
+25.71%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+68.57%,100%{rotate:-123deg}
+}
+@keyframes clinking-glasses-bubble-scale-3 {
+0%{scale:0.59 0.59;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.71%{scale:1 1}
+27.14%{scale:0.963 0.963}
+29.29%{scale:0.901 0.901}
+38.57%{scale:0.613 0.613}
+41.43%{scale:0.526 0.526}
+43.57%{scale:0.463 0.463}
+46.43%{scale:0.383 0.383}
+48.57%{scale:0.325 0.325}
+50.71%{scale:0.27 0.27}
+52.86%{scale:0.219 0.219}
+55%{scale:0.171 0.171}
+57.14%{scale:0.127 0.127}
+59.29%{scale:0.089 0.089}
+61.43%{scale:0.055 0.055}
+63.57%{scale:0.029 0.029}
+65%{scale:0.015 0.015}
+66.43%{scale:0.006 0.006}
+67.14%{scale:0.003 0.003}
+68.57%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-bubble-translate-4 {
+0%{translate:166px 338.5px}
+13.57%{translate:168.3px 327.1px}
+19.29%{translate:168.8px 322.3px}
+22.86%{translate:168.1px 319.4px}
+24.29%{translate:167.2px 318.6px}
+25.71%{translate:166px 318.5px}
+27.86%{translate:164px 319.1px}
+31.43%{translate:160.4px 321px}
+43.57%{translate:148.4px 329.1px}
+50%{translate:142.6px 333.3px}
+55.71%{translate:138.1px 336.7px}
+61.43%{translate:134.1px 339.7px}
+67.14%{translate:131.1px 341.9px}
+71.43%{translate:129.5px 343px}
+75.71%,100%{translate:128.9px 343.5px}
+}
+@keyframes clinking-glasses-bubble-rotate-4 {
+0%{rotate:62deg}
+25.71%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+75.71%,100%{rotate:103deg}
+}
+@keyframes clinking-glasses-bubble-scale-4 {
+0%{scale:0.74 0.74;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.71%{scale:1 1}
+26.43%{scale:0.985 0.985}
+27.86%{scale:0.952 0.952}
+30%{scale:0.898 0.898}
+41.43%{scale:0.594 0.594}
+44.29%{scale:0.52 0.52}
+47.14%{scale:0.449 0.449}
+50%{scale:0.38 0.38}
+52.14%{scale:0.33 0.33}
+55%{scale:0.268 0.268}
+57.14%{scale:0.223 0.223}
+60%{scale:0.169 0.169}
+62.14%{scale:0.131 0.131}
+65%{scale:0.087 0.087}
+67.14%{scale:0.058 0.058}
+69.29%{scale:0.035 0.035}
+71.43%{scale:0.016 0.016}
+73.57%{scale:0.004 0.004}
+75.71%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-bubble-translate-5 {
+0%{translate:131px 238px}
+1.43%{translate:132.2px 238.5px}
+7.86%{translate:136.2px 242.6px}
+11.43%{translate:139.4px 243.3px}
+17.14%{translate:144.3px 242px}
+25.71%{translate:151px 238px}
+33.57%{translate:161.5px 229.5px}
+45%{translate:176.2px 216.6px}
+88.57%,100%{translate:231px 166px}
+}
+@keyframes clinking-glasses-bubble-rotate-5 {
+0%{rotate:-69deg}
+25.71%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+88.57%,100%{rotate:149deg}
+}
+@keyframes clinking-glasses-bubble-scale-5 {
+0%{scale:0.85 0.85;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.71%{scale:1 1}
+27.86%{scale:0.962 0.962}
+30.71%{scale:0.906 0.906}
+34.29%{scale:0.832 0.832}
+45%{scale:0.604 0.604}
+48.57%{scale:0.53 0.53}
+52.14%{scale:0.459 0.459}
+55.71%{scale:0.39 0.39}
+58.57%{scale:0.337 0.337}
+62.14%{scale:0.274 0.274}
+65%{scale:0.227 0.227}
+68.57%{scale:0.172 0.172}
+71.43%{scale:0.132 0.132}
+75%{scale:0.088 0.088}
+77.86%{scale:0.058 0.058}
+80.71%{scale:0.033 0.033}
+83.57%{scale:0.014 0.014}
+85%{scale:0.007 0.007}
+86.43%{scale:0.003 0.003}
+88.57%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-bubbles-translate {
+0%,38.57%{translate:197.3px 614.7px}
+42.86%{translate:194.7px 608.2px}
+67.14%{translate:176.9px 572.3px}
+72.86%{translate:173.4px 563.6px}
+77.14%{translate:171.6px 556.7px}
+78.57%{translate:171.6px 555.4px}
+80%{translate:172.1px 554.1px}
+81.43%{translate:173.2px 553.3px}
+82.86%{translate:174.5px 553.1px}
+86.43%{translate:177.9px 553.5px}
+96.43%{translate:187.2px 556.1px}
+97.86%{translate:188.5px 556px}
+98.57%,100%{translate:188.7px 555.4px}
+}
+@keyframes clinking-glasses-bubbles-rotate {
+0%,38.57%{rotate:63deg}
+98.57%,100%{rotate:34deg}
+}
+@keyframes clinking-glasses-bubbles-scale {
+0%,38.57%{scale:0 0}
+75.71%{scale:0.619 0.619}
+98.57%,100%{scale:0.383 0.383}
+}
+@keyframes clinking-glasses-glass-right-translate-2 {
+0%,38.57%{translate:757.2px 529.4px}
+39.29%{translate:759.1px 536.5px}
+40%{translate:760.8px 542.9px}
+40.71%{translate:762.2px 548.4px}
+41.43%{translate:763.4px 552.8px}
+42.14%{translate:764.2px 555.8px}
+42.86%{translate:764.5px 556.9px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+60%{translate:744.5px 532.9px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+71.43%{translate:744.5px 544.9px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+84.29%,100%{translate:744.5px 540.9px}
+}
+@keyframes clinking-glasses-glass-right-rotate-2 {
+0%,38.57%{rotate:5.58deg}
+40.71%{rotate:6.59deg}
+42.14%{rotate:6.95deg}
+42.86%{rotate:7deg;animation-timing-function:cubic-bezier(.33,0,0,1)}
+87.14%,100%{rotate:0deg}
+}
+@keyframes clinking-glasses-bubbles-shown {
+0%{opacity:0}
+38.57%,100%{opacity:1}
+}
+@keyframes clinking-glasses-bubbles-translate-2 {
+0%,38.57%{translate:179.5px 523.9px}
+98.57%,100%{translate:170.9px 464.5px}
+}
+@keyframes clinking-glasses-bubbles-rotate-2 {
+0%,38.57%{rotate:-35deg}
+98.57%{rotate:0deg;animation-timing-function:linear}
+100%{rotate:2.84deg}
+}
+@keyframes clinking-glasses-bubbles-scale-2 {
+0%,38.57%{scale:0 0}
+98.57%{scale:0.34 0.34;animation-timing-function:linear}
+100%{scale:0.334 0.334}
+}
+@keyframes clinking-glasses-bubbles-translate-3 {
+0%,38.57%{translate:121.9px 433.8px}
+43.57%{translate:121.7px 432.9px}
+48.57%{translate:121.4px 430.5px}
+54.29%{translate:120.8px 426.5px}
+60.71%{translate:120px 420.7px}
+66.43%{translate:119.1px 414.7px}
+72.86%{translate:118px 407.2px}
+80%{translate:116.7px 398.2px}
+93.57%{translate:114.1px 380.3px}
+98.57%,100%{translate:113.3px 374.4px}
+}
+@keyframes clinking-glasses-bubbles-rotate-3 {
+0%,38.57%{rotate:84deg}
+98.57%,100%{rotate:30deg}
+}
+@keyframes clinking-glasses-bubbles-scale-3 {
+0%,38.57%{scale:0 0}
+70%,100%{scale:0.59 0.59}
+}
+@keyframes clinking-glasses-layer-outlines-translate {
+0%,38.57%{translate:198.7px 424.7px}
+98.57%,100%{translate:166px 338.5px}
+}
+@keyframes clinking-glasses-layer-outlines-rotate {
+0%,38.57%{rotate:5deg}
+98.57%,100%{rotate:62deg}
+}
+@keyframes clinking-glasses-layer-outlines-scale {
+0%,38.57%{scale:0 0}
+40.71%{scale:0.033 0.033}
+42.86%{scale:0.071 0.071}
+55%{scale:0.297 0.297}
+60.71%{scale:0.399 0.399}
+63.57%{scale:0.448 0.448}
+66.43%{scale:0.494 0.494}
+69.29%{scale:0.538 0.538}
+72.14%{scale:0.58 0.58}
+75%{scale:0.618 0.618}
+77.86%{scale:0.652 0.652}
+80.71%{scale:0.682 0.682}
+82.86%{scale:0.701 0.701}
+85%{scale:0.717 0.717}
+87.14%{scale:0.729 0.729}
+89.29%{scale:0.737 0.737}
+91.43%,100%{scale:0.74 0.74}
+}
+@keyframes clinking-glasses-bubbles-translate-4 {
+0%,38.57%{translate:139.6px 297.3px}
+43.57%{translate:138px 292.4px}
+63.57%{translate:129.4px 273.2px}
+70%{translate:127.4px 266.7px}
+75.71%{translate:126.1px 260.9px}
+81.43%{translate:125.7px 254.9px}
+87.14%{translate:126.3px 248.9px}
+92.86%{translate:128.1px 243.2px}
+98.57%{translate:131px 238px}
+100%{translate:132.2px 236.4px}
+}
+@keyframes clinking-glasses-bubbles-rotate-4 {
+0%,38.57%{rotate:-165deg}
+98.57%{rotate:-69deg;animation-timing-function:linear}
+100%{rotate:-65.29deg}
+}
+@keyframes clinking-glasses-bubbles-scale-4 {
+0%,38.57%{scale:0 0}
+98.57%{scale:0.85 0.85;animation-timing-function:linear}
+100%{scale:0.836 0.836}
+}
+@keyframes clinking-glasses-glass-left-translate {
+0%,72.86%,100%{translate:303.2px 544.7px;animation-timing-function:cubic-bezier(.17,0,0,1)}
+10%{translate:249.2px 586.7px}
+12.14%{translate:249.7px 586.7px}
+13.57%{translate:250.7px 586.8px}
+15.71%{translate:253.4px 586.8px}
+17.14%{translate:256.2px 586.7px}
+18.57%{translate:260.3px 586.4px}
+19.29%{translate:263px 586.1px}
+20%{translate:266.1px 585.6px}
+20.71%{translate:269.9px 585px}
+21.43%{translate:274.6px 583.9px}
+22.14%{translate:280.3px 582.1px}
+22.86%{translate:287.5px 579.1px}
+23.57%{translate:296.7px 573.2px}
+24.29%{translate:306.3px 561.2px}
+25%{translate:310.6px 547.1px}
+25.71%{translate:311px 540.2px}
+33.57%{translate:314.2px 500.8px}
+34.29%{translate:313.6px 500.3px}
+35%{translate:312.7px 505.5px}
+36.43%{translate:310.3px 519.9px}
+37.14%{translate:309.2px 526.8px}
+37.86%{translate:308.2px 533px}
+38.57%{translate:307.3px 538.5px}
+39.29%{translate:306.6px 543.3px}
+40%{translate:305.9px 547.5px}
+40.71%{translate:305.3px 551.2px}
+42.14%{translate:304.4px 557px}
+43.57%{translate:303.8px 561px}
+45%{translate:303.4px 563.4px}
+45.71%{translate:303.3px 564.2px}
+47.14%{translate:303.2px 564.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+58.57%{translate:303.2px 536.7px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes clinking-glasses-glass-left-rotate {
+0%,77.14%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.17,0,0,1)}
+10%{rotate:-7deg;animation-timing-function:cubic-bezier(1,0,.67,1)}
+25.71%{rotate:18.5deg;animation-timing-function:cubic-bezier(.33,0,.24,1)}
+47.14%{rotate:-2deg}
+58.57%{rotate:1deg}
+}
+@keyframes clinking-glasses-liquid-surface-left-shape {
+7.14%,0%,78.57%,100%{d:path("M0 46c0 0 5-3 14-8 6-3 32-3 53-3 28-1 65 2 90 13 14 6 24 8 24 26 1 18 0 0 0 0s-114 77-111 73-70-101-70-101Z")}
+15.71%{d:path("M0 46c0 0-11-37-2-42 6-3 44 1 60 1 42 1 96 12 114 48 10 19 6 21 5 39-1 18 0 0 0 0s-110 59-107 55-70-101-70-101Z")}
+25.71%{d:path("M0 46c0 0 2-5 12-10 5-3 36-17 53-28 42-27 120-98 136-99 16-1-9 120-13 140-4 17 0 0 0 0s-121 102-118 98-70-101-70-101Z")}
+34.29%{d:path("M-9 82c0 0 3-7 19-12 6-3 38-7 57-17 22-12 89-75 127-75 16-1-13 78-13 96 1 18 0 0 0 0s-114 77-111 73-79-65-79-65Z")}
+47.14%{d:path("M0 46c0 0-1-25 9-30 5-3 39-1 59 5 27 8 63 23 89 34 14 5 22 25 22 43 1 18 0 0 0 0s-112 53-109 49-70-101-70-101Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+58.57%{d:path("M-3 58c0 0 0-19 10-24 5-3 22-6 46-9 30-4 93 25 118 35 15 6 8 13 9 31 0 18 0 0 0 0s-113 60-110 56-73-89-73-89Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes clinking-glasses-liquid-left-shape {
+7.14%,0%,78.57%,100%{d:path("M105 42c-38-4-89-13-89-13s-16 84-15 153c1 70 24 163 70 168 48 6 83-66 101-147 16-70 24-150 24-150s-51-7-91-11Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+15.71%{d:path("M105 45c-39-23-82-60-82-60s-23 128-22 197c1 70 24 163 70 168 48 6 83-66 101-147 16-70 22-136 22-136s-46 4-89-22Z")}
+25.71%{d:path("M105 50c-38 1-89-21-89-21s-16 84-15 153c1 70 24 163 70 168 48 6 83-66 101-147 16-70 32-203 32-203s-60 49-99 50Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+34.29%{d:path("M123 56c-37 63-113 3-113 3s-10 54-9 123c1 70 24 163 70 168 48 6 83-66 101-147 16-70 43-246 43-246s-32-1-92 99Z");animation-timing-function:cubic-bezier(.33,0,.83,1)}
+47.14%{d:path("M101 48c-34-35-83-51-83-51s-18 116-17 185c1 70 24 163 70 168 48 6 83-66 101-147 16-70 24-136 24-136s-52 26-95-19Z")}
+58.57%{d:path("M105 42c-70 10-87-23-87-23s-18 94-17 163c1 70 24 163 70 168 48 6 83-66 101-147 16-70 24-150 24-150s-20-21-91-11Z");animation-timing-function:cubic-bezier(.17,.17,.83,1)}
+68.57%{d:path("M105 42c-37-11-89-13-89-13s-16 84-15 153c1 70 24 163 70 168 48 6 83-66 101-147 16-70 24-150 24-150s-51 1-91-11Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes clinking-glasses-layer-outlines-translate-2 {
+0%{translate:302.4px 644.3px}
+25.71%{translate:302.4px 624.3px}
+29.29%{translate:302.7px 616.7px}
+39.29%{translate:303.4px 592.7px}
+44.29%{translate:303.8px 581.1px}
+49.29%{translate:304.2px 570.4px}
+53.57%{translate:304.5px 562.2px}
+58.57%{translate:304.8px 554px}
+62.86%{translate:305px 548.6px}
+66.43%{translate:305.1px 545.5px}
+68.57%{translate:305.1px 544.6px}
+70%,100%{translate:305.1px 544.4px}
+}
+@keyframes clinking-glasses-layer-outlines-rotate-2 {
+0%{rotate:-46deg}
+25.71%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+60%,100%{rotate:-34deg}
+}
+@keyframes clinking-glasses-layer-outlines-scale-2 {
+0%{scale:0.74 0.74;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.71%{scale:1 1}
+27.86%{scale:0.963 0.963}
+30.71%{scale:0.908 0.908}
+34.29%{scale:0.836 0.836}
+45.71%{scale:0.598 0.598}
+49.29%{scale:0.526 0.526}
+52.86%{scale:0.456 0.456}
+56.43%{scale:0.389 0.389}
+60%{scale:0.325 0.325}
+63.57%{scale:0.264 0.264}
+66.43%{scale:0.219 0.219}
+70%{scale:0.166 0.166}
+72.86%{scale:0.127 0.127}
+76.43%{scale:0.085 0.085}
+79.29%{scale:0.055 0.055}
+82.14%{scale:0.031 0.031}
+85%{scale:0.014 0.014}
+87.86%{scale:0.003 0.003}
+90%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-layer-outlines-translate-3 {
+0%{translate:328.4px 556.4px}
+15.71%{translate:321.4px 538.4px}
+21.43%{translate:319.4px 531.6px}
+25.71%{translate:318.4px 526.4px}
+28.57%{translate:318.1px 523.5px}
+33.57%{translate:317.7px 517.5px}
+44.29%{translate:317.8px 504.8px}
+53.57%{translate:318.1px 495.4px}
+58.57%{translate:318.3px 491.3px}
+62.86%{translate:318.4px 488.5px}
+66.43%{translate:318.4px 487px}
+70%,100%{translate:318.4px 486.4px}
+}
+@keyframes clinking-glasses-layer-outlines-rotate-3 {
+25.71%,0%{rotate:0deg}
+60%,100%{rotate:-195deg}
+}
+@keyframes clinking-glasses-layer-outlines-scale-3 {
+0%{scale:0.42 0.42;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.71%{scale:1 1}
+27.86%{scale:0.957 0.957}
+30%{scale:0.91 0.91}
+32.86%{scale:0.842 0.842}
+42.86%{scale:0.603 0.603}
+46.43%{scale:0.52 0.52}
+49.29%{scale:0.455 0.455}
+52.14%{scale:0.393 0.393}
+55%{scale:0.334 0.334}
+57.86%{scale:0.277 0.277}
+60.71%{scale:0.224 0.224}
+63.57%{scale:0.174 0.174}
+66.43%{scale:0.129 0.129}
+69.29%{scale:0.089 0.089}
+72.14%{scale:0.055 0.055}
+75%{scale:0.028 0.028}
+77.14%{scale:0.013 0.013}
+79.29%{scale:0.003 0.003}
+81.43%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-layer-outlines-translate-4 {
+0%{translate:253.5px 478.9px}
+11.43%{translate:272px 476.6px}
+17.14%{translate:281.1px 474.9px}
+22.14%{translate:288.8px 472.3px}
+25.71%{translate:293.5px 468.9px}
+27.86%{translate:294.6px 467px}
+30.71%{translate:295.7px 463.8px}
+35.71%{translate:296.4px 457.7px}
+45.71%{translate:295.7px 445.9px}
+53.57%{translate:294.6px 437.9px}
+58.57%{translate:294px 433.7px}
+62.86%{translate:293.6px 431px}
+66.43%{translate:293.5px 429.5px}
+70%,100%{translate:293.5px 428.9px}
+}
+@keyframes clinking-glasses-layer-outlines-rotate-4 {
+0%{rotate:17deg}
+25.71%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+60%,100%{rotate:-141deg}
+}
+@keyframes clinking-glasses-layer-outlines-scale-4 {
+0%{scale:0.95 0.95;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.71%{scale:1 1}
+27.86%{scale:0.959 0.959}
+30.71%{scale:0.899 0.899}
+43.57%{scale:0.606 0.606}
+47.14%{scale:0.527 0.527}
+50.71%{scale:0.451 0.451}
+54.29%{scale:0.377 0.377}
+57.14%{scale:0.321 0.321}
+60%{scale:0.268 0.268}
+62.86%{scale:0.218 0.218}
+65.71%{scale:0.171 0.171}
+68.57%{scale:0.129 0.129}
+71.43%{scale:0.091 0.091}
+74.29%{scale:0.058 0.058}
+77.14%{scale:0.031 0.031}
+79.29%{scale:0.016 0.016}
+80.71%{scale:0.008 0.008}
+82.14%{scale:0.003 0.003}
+84.29%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-layer-outlines-translate-5 {
+0%{translate:342.3px 466.5px}
+2.14%{translate:343.2px 462.2px}
+6.43%{translate:346.5px 454.1px}
+9.29%{translate:348.3px 448.5px}
+11.43%{translate:349.1px 444.2px}
+13.57%{translate:349.4px 439.9px}
+16.43%{translate:349px 434.1px}
+19.29%{translate:347.7px 428.4px}
+22.14%{translate:345.6px 422.9px}
+25.71%{translate:342.3px 416.5px}
+30%{translate:341px 412px}
+35%{translate:340.5px 405.9px}
+45%{translate:340.8px 394.1px}
+53.57%{translate:341.5px 385.4px}
+58.57%{translate:341.9px 381.3px}
+62.86%{translate:342.2px 378.6px}
+66.43%{translate:342.3px 377px}
+70%,100%{translate:342.3px 376.5px}
+}
+@keyframes clinking-glasses-layer-outlines-rotate-5 {
+25.71%,0%{rotate:0deg}
+60%,100%{rotate:102deg}
+}
+@keyframes clinking-glasses-layer-outlines-scale-5 {
+0%{scale:0.65 0.65;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+25.71%{scale:1 1}
+27.86%{scale:0.962 0.962}
+30.71%{scale:0.906 0.906}
+34.29%{scale:0.832 0.832}
+45%{scale:0.604 0.604}
+48.57%{scale:0.53 0.53}
+52.14%{scale:0.459 0.459}
+55.71%{scale:0.39 0.39}
+58.57%{scale:0.337 0.337}
+62.14%{scale:0.274 0.274}
+65%{scale:0.227 0.227}
+68.57%{scale:0.172 0.172}
+71.43%{scale:0.132 0.132}
+75%{scale:0.088 0.088}
+77.86%{scale:0.058 0.058}
+80.71%{scale:0.033 0.033}
+83.57%{scale:0.014 0.014}
+85%{scale:0.007 0.007}
+86.43%{scale:0.003 0.003}
+88.57%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-layer-outlines-translate-6 {
+0%,27.14%{translate:282.3px 406.5px}
+28.57%{translate:283px 404.8px}
+32.14%{translate:286.7px 401.8px}
+34.29%{translate:288.5px 399.5px}
+35.71%{translate:289.1px 397.7px}
+37.86%{translate:289.4px 394.9px}
+40.71%{translate:288.9px 391.2px}
+43.57%{translate:287.8px 387.5px}
+52.86%,100%{translate:282.3px 376.5px}
+}
+@keyframes clinking-glasses-layer-outlines-scale-6 {
+0%,27.14%{scale:0.49 0.49}
+52.86%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-layer-outlines-shown {
+0%{opacity:0}
+27.14%,100%{opacity:1}
+}
+@keyframes clinking-glasses-layer-outlines-translate-7 {
+0%{translate:382.8px 415.1px}
+11.43%{translate:375.2px 391.6px}
+16.43%{translate:372.6px 381.1px}
+21.43%{translate:371.6px 370.3px}
+23.57%{translate:371.9px 365.7px}
+25.71%{translate:372.8px 361.1px}
+28.57%{translate:374.7px 356.2px}
+32.86%{translate:379px 348.4px}
+37.86%{translate:385.2px 339.7px}
+42.14%{translate:390.7px 332.8px}
+47.14%{translate:397px 325.3px}
+51.43%{translate:402.1px 319.6px}
+56.43%{translate:407.4px 313.8px}
+61.43%{translate:411.6px 309.1px}
+65.71%{translate:413.9px 306.3px}
+67.86%{translate:414.6px 305.4px}
+70%,100%{translate:414.8px 305.1px}
+}
+@keyframes clinking-glasses-layer-outlines-rotate-6 {
+25.71%,0%{rotate:0deg}
+60%,100%{rotate:40deg}
+}
+@keyframes clinking-glasses-layer-outlines-scale-7 {
+25.71%,0%{scale:1 1}
+27.86%{scale:0.967 0.967}
+31.43%{scale:0.906 0.906}
+47.86%{scale:0.6 0.6}
+52.14%{scale:0.522 0.522}
+55.71%{scale:0.459 0.459}
+60%{scale:0.387 0.387}
+63.57%{scale:0.329 0.329}
+67.14%{scale:0.274 0.274}
+70.71%{scale:0.222 0.222}
+74.29%{scale:0.174 0.174}
+77.86%{scale:0.13 0.13}
+81.43%{scale:0.091 0.091}
+85%{scale:0.057 0.057}
+88.57%{scale:0.03 0.03}
+91.43%{scale:0.014 0.014}
+94.29%{scale:0.004 0.004}
+97.14%,100%{scale:0 0}
+}
+@keyframes clinking-glasses-layer-outlines-translate-8 {
+0%,51.43%{translate:282.5px 704.3px}
+55%{translate:282.8px 703.5px}
+59.29%{translate:283.6px 701px}
+63.57%{translate:284.9px 697.1px}
+68.57%{translate:286.8px 691.4px}
+73.57%{translate:289.1px 684.6px}
+78.57%{translate:291.6px 677.1px}
+84.29%{translate:294.6px 667.8px}
+94.29%{translate:300.3px 650.8px}
+98.57%,100%{translate:302.4px 644.3px}
+}
+@keyframes clinking-glasses-layer-outlines-scale-8 {
+0%,51.43%{scale:0 0}
+52.86%{scale:0.002 0.002}
+55%{scale:0.01 0.01}
+57.14%{scale:0.023 0.023}
+59.29%{scale:0.041 0.041}
+61.43%{scale:0.063 0.063}
+63.57%{scale:0.089 0.089}
+65.71%{scale:0.117 0.117}
+68.57%{scale:0.16 0.16}
+70.71%{scale:0.194 0.194}
+73.57%{scale:0.243 0.243}
+75.71%{scale:0.282 0.282}
+78.57%{scale:0.336 0.336}
+84.29%{scale:0.451 0.451}
+95%{scale:0.674 0.674}
+97.14%{scale:0.715 0.715}
+98.57%,100%{scale:0.74 0.74}
+}
+@keyframes clinking-glasses-layer-outlines-shown-3 {
+0%{opacity:0}
+51.43%,100%{opacity:1}
+}
+@keyframes clinking-glasses-layer-outlines-translate-9 {
+0%,55.71%{translate:328.5px 660.4px}
+98.57%,100%{translate:328.4px 556.4px}
+}
+@keyframes clinking-glasses-layer-outlines-scale-9 {
+0%,55.71%{scale:0 0}
+57.14%{scale:0.001 0.001}
+59.29%{scale:0.006 0.006}
+60.71%{scale:0.012 0.012}
+62.86%{scale:0.023 0.023}
+65%{scale:0.037 0.037}
+67.14%{scale:0.053 0.053}
+71.43%{scale:0.092 0.092}
+75.71%{scale:0.136 0.136}
+80.71%{scale:0.195 0.195}
+85.71%{scale:0.257 0.257}
+95%{scale:0.379 0.379}
+97.14%{scale:0.405 0.405}
+98.57%,100%{scale:0.42 0.42}
+}
+@keyframes clinking-glasses-layer-outlines-shown-5 {
+0%{opacity:0}
+55.71%,100%{opacity:1}
+}
+@keyframes clinking-glasses-layer-outlines-translate-10 {
+0%,55.71%{translate:249.5px 524.9px}
+59.29%{translate:249.6px 524.2px}
+62.86%{translate:249.7px 522.3px}
+67.14%{translate:250px 519px}
+71.43%{translate:250.4px 514.8px}
+75.71%{translate:250.8px 509.9px}
+80.71%{translate:251.3px 503.6px}
+95%{translate:253.1px 483.4px}
+98.57%,100%{translate:253.5px 478.9px}
+}
+@keyframes clinking-glasses-layer-outlines-scale-10 {
+0%,55.71%{scale:0 0}
+57.14%{scale:0.003 0.003}
+57.86%{scale:0.006 0.006}
+59.29%{scale:0.015 0.015}
+60.71%{scale:0.027 0.027}
+62.86%{scale:0.053 0.053}
+65%{scale:0.084 0.084}
+67.14%{scale:0.121 0.121}
+69.29%{scale:0.162 0.162}
+71.43%{scale:0.208 0.208}
+73.57%{scale:0.257 0.257}
+75.71%{scale:0.309 0.309}
+77.86%{scale:0.363 0.363}
+80.71%{scale:0.44 0.44}
+82.86%{scale:0.5 0.5}
+85.71%{scale:0.582 0.582}
+95%{scale:0.856 0.856}
+97.14%{scale:0.915 0.915}
+98.57%,100%{scale:0.95 0.95}
+}
+@keyframes clinking-glasses-layer-outlines-translate-11 {
+0%,45.71%{translate:336.4px 534.2px}
+50%{translate:336.5px 533.2px}
+54.29%{translate:336.8px 530.6px}
+59.29%{translate:337.1px 526.1px}
+65%{translate:337.7px 519.5px}
+70.71%{translate:338.4px 511.7px}
+76.43%{translate:339.1px 503px}
+82.14%{translate:340px 493.6px}
+94.29%{translate:341.7px 472.9px}
+98.57%,100%{translate:342.3px 466.5px}
+}
+@keyframes clinking-glasses-layer-outlines-rotate-7 {
+0%,45.71%{rotate:-19deg}
+98.57%,100%{rotate:0deg}
+}
+@keyframes clinking-glasses-layer-outlines-scale-11 {
+0%,45.71%{scale:0 0}
+47.86%{scale:0.003 0.003}
+50%{scale:0.009 0.009}
+52.14%{scale:0.02 0.02}
+54.29%{scale:0.034 0.034}
+56.43%{scale:0.051 0.051}
+59.29%{scale:0.077 0.077}
+62.14%{scale:0.108 0.108}
+65%{scale:0.141 0.141}
+67.86%{scale:0.177 0.177}
+70.71%{scale:0.216 0.216}
+76.43%{scale:0.299 0.299}
+82.14%{scale:0.389 0.389}
+94.29%{scale:0.588 0.588}
+96.43%{scale:0.621 0.621}
+98.57%,100%{scale:0.65 0.65}
+}
+@keyframes clinking-glasses-layer-outlines-shown-7 {
+0%{opacity:0}
+45.71%,100%{opacity:1}
+}
+@keyframes clinking-glasses-layer-outlines-translate-12 {
+0%,38.57%{translate:380.8px 475.1px}
+98.57%,100%{translate:382.8px 415.1px}
+}
+@keyframes clinking-glasses-layer-outlines-scale-12 {
+0%,38.57%{scale:0 0}
+98.57%,100%{scale:1 1}
+}
+</style>
+<defs><mask id="clinking-glasses-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g transform="matrix(1 0 0 1 46.4 165.1)"><path class="clinking-glasses-glass-right-5" d="M-10-93c0 0 7 100 7 98l6 56c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70-12-167-12-167l-14-114-175 21ZM-3 5l0-2 0 2Z"/></g></g></g></mask><mask id="clinking-glasses-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g transform="matrix(1 0 0 1 46.4 165.1)"><path class="clinking-glasses-glass-right-5" d="M-10-93c0 0 7 100 7 98l6 56c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70-12-167-12-167l-14-114-175 21ZM-3 5l0-2 0 2Z"/></g></g></g></mask><mask id="clinking-glasses-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g transform="matrix(1 0 0 1 46.4 165.1)"><path class="clinking-glasses-glass-right-5" d="M-10-93c0 0 7 100 7 98l6 56c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70-12-167-12-167l-14-114-175 21ZM-3 5l0-2 0 2Z"/></g></g></g></mask><mask id="clinking-glasses-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="clinking-glasses-glass-right-7"><g transform="translate(-187.8 -433.4)"><g transform="matrix(1 0 0 1 46.4 165.1)"><path class="clinking-glasses-glass-right-5" d="M-10-93c0 0 7 100 7 98l6 56c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70-12-167-12-167l-14-114-175 21ZM-3 5l0-2 0 2Z"/></g></g></g></mask><mask id="clinking-glasses-window-5" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="clinking-glasses-glass-left"><g transform="translate(-186.9 -436)"><g transform="matrix(1 0 0 1 112.8 163.7)"><path class="clinking-glasses-glass-right-5" d="M16 29c0 0-16 84-15 153 1 70 24 163 70 168 48 6 83-66 101-147 16-70 32-203 32-203l17-126-189 46-16 109Z"/></g></g></g></mask><mask id="clinking-glasses-window-6" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="clinking-glasses-glass-left"><g transform="translate(-186.9 -436)"><g transform="matrix(1 0 0 1 112.8 163.7)"><path class="clinking-glasses-glass-right-5" d="M16 29c0 0-16 84-15 153 1 70 24 163 70 168 48 6 83-66 101-147 16-70 32-203 32-203l17-118-189 38-16 109Z"/></g></g></g></mask><mask id="clinking-glasses-window-7" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="clinking-glasses-glass-left"><g transform="translate(-186.9 -436)"><g transform="matrix(1 0 0 1 112.8 163.7)"><path class="clinking-glasses-mask" d="M105 42c-38-4-89-13-89-13s-16 84-15 153c1 70 24 163 70 168 48 6 83-66 101-147 16-70 24-150 24-150s-51-7-91-11Z"/></g></g></g></mask></defs>
+<g class="clinking-glasses-clink-shown-2"><g class="clinking-glasses-clink-2"><g transform="translate(-112.3 -57.1)"><path class="clinking-glasses-clink" d="M20 36c-2 0-4 0-6-1l-2-2c-8-3-12-12-8-21s12-12 20-8l2 1c8 3 12 13 9 21-3 6-9 10-15 10Z"/></g></g></g><g class="clinking-glasses-clink-shown-2"><g class="clinking-glasses-clink-4"><g transform="translate(-139.6 -19)"><path class="clinking-glasses-clink-3" d="M18 70c-7 0-13-5-15-12-3-8 2-17 11-20l6-1c8-3 17 2 19 11s-2 17-11 19l-5 2-5 1Z"/></g></g></g><g class="clinking-glasses-clink-shown-2"><g class="clinking-glasses-clink-6"><g transform="translate(-76.1 -19.5)"><path class="clinking-glasses-clink-5" d="M18 121c-3 0-6-1-8-3-8-5-10-15-5-22l31-46c5-8 15-10 23-5s9 15 4 22l-31 47c-3 4-8 7-14 7Z"/></g></g></g><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g opacity="0.5"><path class="clinking-glasses-glass-right" d="M371 774c-1-16-32-24-59-29-24-4-63-1-63-1l-19-90-7-81 11-59 22-60 14-84-2-121-22-176-11-51c0 0-39-17-109-10-78 7-125 39-125 39l5 53 16 170c0 0 21 111 53 177s53 72 71 119 35 181 35 181-34 8-66 23c-48 21-36 43-36 54 1 22 64 44 172 18s121-56 120-72Z"/></g><path class="clinking-glasses-glass-right-2" d="M243 768c-1-6-28-153-30-178-2-24 8-55 19-87 6-16 12-34 16-51 12-46 19-137 8-223-10-81-27-203-27-204l17-5c0 2 16 126 26 207 10 77 6 174-8 229-5 18-11 35-17 52-10 31-20 60-18 81 2 24 30 175 30 176l-16 3Z"/><path class="clinking-glasses-glass-right-3" d="M7 60c-4-1-6-4-6-9-1-11 12-30 110-42 73-9 117-6 130 4 3 3 5 6 5 8 0 5-5 8-10 8-3 1-6-1-8-4-3-2-23-10-115 1-79 10-96 25-96 25 0 4-3 9-8 9l-2 0Z"/><path class="clinking-glasses-glass-right-4" d="M184 762c-5 2-4 20 2 25 7 6 17 8 38 5 22-4 34-10 36-15s-3-24-3-24-16 9-33 12-34-6-40-3Z"/><path class="clinking-glasses-glass-right-5" d="M193 576c-12 3-13 17-8 47s20 123 21 129 6 17 26 13 9-12 6-30l-25-145c-2-10-11-16-20-14Z"/><path class="clinking-glasses-glass-right-5" d="M113 793c-16-4-20 15-13 26 4 7 12 12 23 14 15 3 30 1 31-10 1-9-14-7-23-13-6-3-9-14-18-17Z"/><path class="clinking-glasses-glass-right-4" d="M229 841c48-7 78-16 98-28 25-14 33-30 33-35 0-10-3-17-3-19 2-2 18 11 18 21-1 9 0 29-39 49-21 11-51 23-103 30-51 8-91 6-118-2-29-8-43-23-43-39 1-14 11-23 12-23 2 1-4 11 0 21 4 8 13 17 34 23 21 6 54 10 111 2Z"/></g></g><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g transform="matrix(1 0 0 1 0.2 13.1)"><path class="clinking-glasses-glass-right-5" d="M46 56c-26-3-38-8-39-8-5-2-7-7-5-12s7-6 12-4c0 0 33 13 110 5 84-9 106-33 107-33 3-3 8-4 12-1s4 9 1 13c-3 3-28 29-118 38-35 4-61 3-80 2Z"/></g></g></g><g mask="url(#clinking-glasses-window)"><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g transform="matrix(1 0 0 1 41.9 145.3)"><path class="clinking-glasses-liquid-surface" d="M2 42c0 0-3-14 8-17 11-3 50-13 85-14 37 0 88 9 88 9l-3 16c0 0-127 12-127 10s-27-2-28-2-23-2-23-2Z"/></g></g></g></g><g mask="url(#clinking-glasses-window-2)"><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g transform="matrix(1 0 0 1 46.4 165.1)"><path class="clinking-glasses-liquid" d="M27 16c-22-2-33-7-34-9l10 54c0 0 17 95 38 160 15 44 51 135 99 127 37-6 52-120 51-181-1-70-12-167-12-167 0 0-124 18-152 16Z"/></g></g></g></g><g mask="url(#clinking-glasses-window-3)"><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-bubble-2"><g transform="translate(-33.6 -71.6)"><path class="clinking-glasses-bubble" d="M28 5c-8-5-18-1-23 7-3 5-5 21 7 24s20-3 22-11 2-16-6-20Z"/></g></g></g></g></g><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-bubble-3"><g transform="translate(-45.3 -42.1)"><path class="clinking-glasses-bubble" d="M30 9c-11-9-30 2-28 18s13 20 24 16c10-4 16-25 4-34Z"/></g></g></g></g><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-bubble-4"><g transform="translate(39.5 -17.3)"><path class="clinking-glasses-bubble" d="M2 11c-2 11 10 17 21 18s16-4 16-11-6-14-18-16-18 1-19 9Z"/></g></g></g></g><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-bubble-5"><g transform="translate(-14.7 -61.3)"><path class="clinking-glasses-bubble" d="M29 4c-12-4-20 2-25 18-4 16 11 20 17 20 8 1 15-7 17-19s-1-17-9-19Z"/></g></g></g></g><g class="clinking-glasses-glass-right-6"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-bubble-6"><g transform="translate(-39.8 -32.9)"><path class="clinking-glasses-bubble" d="M6 27c5 6 14 5 22-1s8-17 3-21-14-4-20 1-11 15-5 21Z"/></g></g></g></g><g class="clinking-glasses-bubbles-shown-2"><g mask="url(#clinking-glasses-window-4)"><g class="clinking-glasses-glass-right-7"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-bubbles"><g transform="translate(-33.6 -71.6)"><path class="clinking-glasses-bubble" d="M28 5c-8-5-18-1-23 7-3 5-5 21 7 24s20-3 22-11 2-16-6-20Z"/></g></g></g></g></g></g><g class="clinking-glasses-bubbles-shown-2"><g class="clinking-glasses-glass-right-7"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-bubbles-2"><g transform="translate(-45.3 -42.1)"><path class="clinking-glasses-bubble" d="M30 9c-11-9-30 2-28 18s13 20 24 16c10-4 16-25 4-34Z"/></g></g></g></g></g><g class="clinking-glasses-bubbles-shown-2"><g class="clinking-glasses-glass-right-7"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-bubbles-3"><g transform="translate(39.5 -17.3)"><path class="clinking-glasses-bubble" d="M2 11c-2 11 10 17 21 18s16-4 16-11-6-14-18-16-18 1-19 9Z"/></g></g></g></g></g><g class="clinking-glasses-bubbles-shown-2"><g class="clinking-glasses-glass-right-7"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-layer-outlines"><g transform="translate(-14.7 -61.3)"><path class="clinking-glasses-bubble" d="M29 4c-12-4-20 2-25 18-4 16 11 20 17 20 8 1 15-7 17-19s-1-17-9-19Z"/></g></g></g></g></g><g class="clinking-glasses-bubbles-shown-2"><g class="clinking-glasses-glass-right-7"><g transform="translate(-187.8 -433.4)"><g class="clinking-glasses-bubbles-4"><g transform="translate(-39.8 -32.9)"><path class="clinking-glasses-bubble" d="M6 27c5 6 14 5 22-1s8-17 3-21-14-4-20 1-11 15-5 21Z"/></g></g></g></g></g><g class="clinking-glasses-glass-left"><g transform="translate(-186.9 -436)"><g opacity="0.5"><path class="clinking-glasses-glass-right" d="M266 28l-87-14-56 8c0 0-35 173-42 246-14 152 35 226 54 277 13 34 9 60 6 77l-14 124c0 0-49-9-90 7-35 13-31 37-29 42s75 54 165 64 123-20 123-20 17-24-21-49-81-32-81-32l17-166 28-60 36-52 31-71 21-84 35-267-96-30Z"/></g><path class="clinking-glasses-glass-right-2" d="M195 778l-21 0c0-1 20-142 27-189 4-25 23-48 41-72 17-24 37-50 48-82 21-61 38-143 44-210 5-52 23-174 23-175l15 4c0 2-17 121-22 172-6 68-24 153-45 214-12 34-32 62-50 86s-33 46-36 67c-8 46-23 184-24 185Z"/><path class="clinking-glasses-glass-right-3" d="M139 28l0 0 0 0ZM366 62c-4 2-8 0-10-3-2-2-19-14-110-27-88-13-106-3-108-2-3 3-7 4-11 2-4-3-6-8-3-12 4-8 27-20 125-6 53 8 117 20 123 37 2 5-1 10-6 11Z"/><path class="clinking-glasses-glass-right-5" d="M133 66c-2 12-12 54-13 59-2 14 20 14 24 2 5-15 13-46 12-52-2-7-21-16-23-9Z"/><path class="clinking-glasses-glass-right-2" d="M129 759c-6 4-8 16-6 20 4 8 22 13 35 15 20 3 34 1 37-12s-12-19-12-19-14 11-25 7-22-15-29-11Z"/><path class="clinking-glasses-glass-right-5" d="M37 781c-4 5-6 16 15 26s32 11 37 1-8-17-22-25c-12-6-23-13-30-2Z"/><path class="clinking-glasses-glass-right-5" d="M167 577c-2 9-22 170-23 175-1 8 3 17 15 18 12 2 19-3 21-11 1-5 18-145 20-158 2-17 6-36-12-40-14-3-19 9-21 16Z"/><path class="clinking-glasses-glass-right-4" d="M149 845c47 7 79 7 101 3 28-7 38-13 42-20 5-8 2-17 3-18 3-2 14 15 11 25-3 8-8 22-52 30-23 4-56 7-107-1-51-8-89-21-112-36-25-17-35-36-30-50 5-14 13-15 14-14s-3 4-2 15c1 9 8 20 26 32 18 12 48 25 106 34Z"/></g></g><g mask="url(#clinking-glasses-window-5)"><g class="clinking-glasses-glass-left"><g transform="translate(-186.9 -436)"><g transform="matrix(1 0 0 1 128.1 146.4)"><path class="clinking-glasses-liquid-surface-left" d="M0 46c0 0 5-3 14-8 6-3 32-3 53-3 28-1 65 2 90 13 14 6 24 8 24 26 1 18 0 0 0 0s-114 77-111 73-70-101-70-101Z"/></g></g></g></g><g mask="url(#clinking-glasses-window-6)"><g class="clinking-glasses-glass-left"><g transform="translate(-186.9 -436)"><g transform="matrix(1 0 0 1 112.8 163.7)"><path class="clinking-glasses-liquid-left" d="M105 42c-38-4-89-13-89-13s-16 84-15 153c1 70 24 163 70 168 48 6 83-66 101-147 16-70 24-150 24-150s-51-7-91-11Z"/></g></g></g></g><g mask="url(#clinking-glasses-window-7)"><g class="clinking-glasses-glass-left"><g transform="translate(-186.9 -436)"><g transform="matrix(1 0 0 1 -116.3 -108.7)"><g class="clinking-glasses-layer-outlines-3"><g transform="translate(-11.4 -57.9)"><path class="clinking-glasses-layer-outlines-2" d="M10 4c-10 5-8 18-5 24s11 10 19 5 10-13 6-22-13-11-20-7Z"/></g></g><g class="clinking-glasses-layer-outlines-4"><g transform="translate(-45.3 -29.9)"><path class="clinking-glasses-layer-outlines-2" d="M32 6c-10-6-22 2-27 13-4 8-5 22 5 28s23-5 28-14 2-23-6-27Z"/></g></g><g class="clinking-glasses-layer-outlines-5"><g transform="translate(24.9 -2.9)"><path class="clinking-glasses-layer-outlines-2" d="M8 25c5 2 12-2 14-8s0-14-7-15-12 3-13 9c-2 6 1 12 6 14Z"/></g></g><g class="clinking-glasses-layer-outlines-6"><g transform="translate(-47.8 -31.2)"><path class="clinking-glasses-layer-outlines-2" d="M8 8c-8 7 0 19 2 24 4 6 13 16 24 6 10-9 1-22-4-27-3-4-14-11-22-3Z"/></g></g><g class="clinking-glasses-layer-outlines-shown-2"><g class="clinking-glasses-layer-outlines-7"><g transform="translate(-47.8 -31.2)"><path class="clinking-glasses-layer-outlines-2" d="M8 8c-8 7 0 19 2 24 4 6 13 16 24 6 10-9 1-22-4-27-3-4-14-11-22-3Z"/></g></g></g><g class="clinking-glasses-layer-outlines-8"><g transform="translate(-43.4 -17.8)"><path class="clinking-glasses-layer-outlines-2" d="M3 25c3 8 12 14 22 10s14-14 12-23-14-12-24-8-13 11-10 21Z"/></g></g><g class="clinking-glasses-layer-outlines-shown-4"><g class="clinking-glasses-layer-outlines-9"><g transform="translate(-11.4 -57.9)"><path class="clinking-glasses-layer-outlines-2" d="M10 4c-10 5-8 18-5 24s11 10 19 5 10-13 6-22-13-11-20-7Z"/></g></g></g><g class="clinking-glasses-layer-outlines-shown-6"><g class="clinking-glasses-layer-outlines-10"><g transform="translate(-45.3 -29.9)"><path class="clinking-glasses-layer-outlines-2" d="M32 6c-10-6-22 2-27 13-4 8-5 22 5 28s23-5 28-14 2-23-6-27Z"/></g></g></g><g class="clinking-glasses-layer-outlines-shown-6"><g class="clinking-glasses-layer-outlines-11"><g transform="translate(24.9 -2.9)"><path class="clinking-glasses-layer-outlines-2" d="M8 25c5 2 12-2 14-8s0-14-7-15-12 3-13 9c-2 6 1 12 6 14Z"/></g></g></g><g class="clinking-glasses-layer-outlines-shown-8"><g class="clinking-glasses-layer-outlines-12"><g transform="translate(-47.8 -31.2)"><path class="clinking-glasses-layer-outlines-2" d="M8 8c-8 7 0 19 2 24 4 6 13 16 24 6 10-9 1-22-4-27-3-4-14-11-22-3Z"/></g></g></g><g class="clinking-glasses-bubbles-shown-2"><g class="clinking-glasses-layer-outlines-13"><g transform="translate(-43.4 -17.8)"><path class="clinking-glasses-layer-outlines-2" d="M3 25c3 8 12 14 22 10s14-14 12-23-14-12-24-8-13 11-10 21Z"/></g></g></g></g></g></g></g><g class="clinking-glasses-glass-left"><g transform="translate(-186.9 -436)"><g transform="matrix(1 0 0 1 121 15.1)"><path class="clinking-glasses-glass-right-5" d="M239 50c-14 5-55 15-121 4-75-13-111-35-112-36-4-3-6-8-3-12s8-6 12-3c0 0 35 22 106 33 77 14 117-4 117-4 4-2 10 0 12 4s0 10-5 12l-6 2Z"/></g></g></g>
+</svg>

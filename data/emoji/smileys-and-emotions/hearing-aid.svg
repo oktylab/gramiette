@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji hearing-aid">
+<style>
+.hearing-aid { --loop: 2.783s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.hearing-aid-aid-back { fill: var(--emoji-blue-149) }
+.hearing-aid-aid-back-2 { fill: var(--emoji-grey-51) }
+.hearing-aid-aid-back-3 { fill: var(--emoji-grey-109) }
+.hearing-aid-null-aid { animation: hearing-aid-null-aid-translate var(--time) cubic-bezier(.17,.17,.83,.83), hearing-aid-null-aid-rotate var(--time) cubic-bezier(.17,.17,.83,.83), hearing-aid-null-aid-scale var(--time) linear }
+.hearing-aid-null-all { translate: 512px 512px; animation: hearing-aid-null-all-scale var(--time) cubic-bezier(.33,0,.67,1) }
+.hearing-aid-ear { fill: var(--emoji-yellow-33) }
+.hearing-aid-ear-2 { fill: var(--emoji-orange-8) }
+.hearing-aid-ear-3 { fill: var(--emoji-orange-33) }
+.hearing-aid-ear-mask { fill: #ffffff }
+.hearing-aid-aid-front-tip { fill: var(--emoji-blue-149); animation: hearing-aid-aid-front-tip-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hearing-aid-aid-front-tip-2 { fill: var(--emoji-grey-51); animation: hearing-aid-aid-front-tip-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hearing-aid-aid-front-tip-3 { animation: hearing-aid-aid-front-tip-translate var(--time) cubic-bezier(.33,0,.83,.83), hearing-aid-aid-front-tip-rotate var(--time) cubic-bezier(.33,0,.83,.83) }
+.hearing-aid-aid-front { scale: 1.05 1.05; animation: hearing-aid-aid-front-translate var(--time) linear, hearing-aid-aid-front-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hearing-aid-mask { fill: #ffffff; animation: hearing-aid-mask-shape var(--time) steps(1, end) }
+.hearing-aid-aid-front-2 { fill: var(--emoji-blue-30); animation: hearing-aid-aid-front-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hearing-aid-aid-front-3 { fill: none; stroke: var(--emoji-blue-69); stroke-width: 24; animation: hearing-aid-aid-front-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hearing-aid-aid-front-4 { fill: var(--emoji-blue-135); animation: hearing-aid-aid-front-shape-3 var(--time) linear }
+.hearing-aid-aid-front-5 { fill: var(--emoji-blue-97); animation: hearing-aid-aid-front-shape-4 var(--time) cubic-bezier(.33,0,.83,.83) }
+.hearing-aid-mask-2 { fill: #ffffff; animation: hearing-aid-mask-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hearing-aid-aid-front-tube-shine { fill: var(--emoji-grey); animation: hearing-aid-aid-front-tube-shine-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hearing-aid-aid-front-tube-shine-fade-2 { animation: hearing-aid-aid-front-tube-shine-fade var(--time) cubic-bezier(.17,.17,.83,.83) }
+.hearing-aid-aid-front-ring { fill: var(--emoji-blue-97) }
+@keyframes hearing-aid-null-aid-translate {
+5.99%,0%,74.85%,88.02%,100%{translate:0px 0px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+10.78%{translate:0px -13.3px}
+16.17%{translate:-7.7px -30.7px}
+20.36%{translate:-47.7px 11.3px;animation-timing-function:steps(1, end)}
+46.71%{translate:-28.7px -53.4px;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+50.9%{translate:-26.8px -47.9px}
+63.47%{translate:-17.4px -7.5px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes hearing-aid-null-aid-rotate {
+10.78%,0%,74.85%,88.02%,100%{rotate:0deg}
+16.17%{rotate:5deg}
+20.36%{rotate:24.03deg;animation-timing-function:steps(1, end)}
+50.9%,46.71%{rotate:36deg;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+63.47%{rotate:18deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes hearing-aid-null-aid-scale {
+5.99%,0%,74.85%,88.02%,100%{scale:0.952 0.952}
+6.59%{scale:0.949 0.949}
+7.19%{scale:0.942 0.942}
+7.78%{scale:0.932 0.932}
+8.98%{scale:0.906 0.906}
+10.78%{scale:0.862 0.862;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+16.17%{scale:0.762 0.762;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+20.36%{scale:0.662 0.662;animation-timing-function:steps(1, end)}
+46.71%{scale:0.612 0.612}
+47.31%{scale:0.614 0.614}
+47.9%{scale:0.617 0.617}
+49.1%{scale:0.628 0.628}
+50.3%{scale:0.644 0.644}
+51.5%{scale:0.663 0.663}
+52.69%{scale:0.686 0.686}
+54.49%{scale:0.723 0.723}
+56.29%{scale:0.765 0.765}
+59.28%{scale:0.837 0.837}
+60.48%{scale:0.862 0.862}
+61.68%{scale:0.88 0.88}
+63.47%{scale:0.901 0.901}
+65.27%{scale:0.918 0.918}
+67.07%{scale:0.93 0.93}
+68.86%{scale:0.939 0.939}
+70.66%{scale:0.946 0.946}
+72.46%{scale:0.95 0.95}
+}
+@keyframes hearing-aid-null-all-scale {
+6.59%,46.71%,0%,28.14%,76.05%,100%{scale:1 1}
+13.17%,53.89%{scale:0.94 0.94}
+19.76%{scale:1.011 1.011}
+63.47%{scale:1.061 1.061}
+}
+@keyframes hearing-aid-aid-front-tip-shape {
+10.78%,0%,74.85%,88.02%,100%{d:path("M121 47c-20-26-90-47-90-47-4 6-26 35-28 49s-3 16 1 30c4 18-8 32-9 47-1 20 8 37 8 37s16 26 69 23c45-3 71-39 71-83 0-22-8-42-22-56Z")}
+13.17%{d:path("M124 35c-32-30-73-29-73-29-4 5-46 34-47 41s-3 8-1 15c3 10 4 24 6 49 2 25 6 47 20 59s25 23 57 21c49-3 78-47 78-92 0-21-24-51-40-64Z")}
+16.17%{d:path("M145 2c-48-35-92-17-92-17-4 5-47 60-47 60s-8 17-8 17c0 0 7 30 11 43 3 14 17 41 35 49s22 19 75 16c45-4 68-45 68-89 0-22-25-66-42-79Z");animation-timing-function:steps(1, end)}
+58.68%,50.9%{d:path("M129 31c-42-27-79-13-79-13-3 4-39 23-39 23s-8 17-8 17c0 0 4 33 8 46 3 14 17 37 34 48s31 23 65 16c34-8 48-42 51-66 3-36-17-61-32-71Z")}
+68.26%{d:path("M124 35c-32-30-73-29-73-29-4 5-46 34-47 41s-3 8-1 15c3 10 4 24 6 49 2 25 6 47 20 59s25 23 57 21c49-3 78-47 78-92 0-21-24-51-40-64Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes hearing-aid-aid-front-tip-shape-2 {
+10.78%,0%,74.85%,88.02%,100%{d:path("M121 47c-20-26-90-47-90-47-4 6-8 11-12 15-8 9-19 18-14 32 2 6 7 12 11 18 14 18 0 74 46 93 63 27 81-35 81-55 0-22-8-42-22-56Z")}
+13.17%{d:path("M108 49c-18-16-57-43-57-43-4 5-18-2-23 3-7 8-25 28-22 36 1 4-1 17 3 25 12 26-2 74 53 86 30 6 66-39 66-54 1-21-3-36-20-53Z")}
+16.17%{d:path("M143 42c-29-41-90-57-90-57-4 5-8 10-13 15-7 9-33 43-33 43 0 0-11 22-8 34 10 35 19 68 65 87 63 27 100-35 100-56 0-21-10-51-21-66Z");animation-timing-function:steps(1, end)}
+58.68%,50.9%{d:path("M115 60c-23-30-70-42-70-42-3 4-6 7-10 11-5 7-24 9-24 9 0 0-8 21-7 33 2 29 12 70 53 88 58 26 74-34 74-49 0-16-8-39-16-50Z")}
+68.26%{d:path("M108 49c-18-16-57-43-57-43-4 5-18-2-23 3-7 8-25 28-22 36 1 4-1 17 3 25 12 26-2 74 53 86 30 6 66-39 66-54 1-21-3-36-20-53Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes hearing-aid-aid-front-tip-translate {
+5.99%,0%,88.02%,100%{translate:249.8px 499.3px}
+58.68%,10.78%{translate:202.5px 458.2px;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+63.47%{translate:192.7px 454.1px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+74.85%{translate:274.5px 474.2px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes hearing-aid-aid-front-tip-rotate {
+5.99%,0%,88.02%,100%{rotate:0deg}
+63.47%,10.78%{rotate:-12deg;animation-timing-function:cubic-bezier(.18,.27,.67,1)}
+74.85%{rotate:-8.19deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes hearing-aid-aid-front-translate {
+10.78%,0%,88.02%,100%{translate:-305.3px -188.2px}
+11.38%{translate:-304.5px -215.8px}
+11.98%{translate:-301.4px -243.3px}
+12.57%{translate:-295.3px -270.2px}
+13.17%{translate:-285px -295.8px}
+13.77%{translate:-251.9px -351.1px}
+14.37%{translate:-197px -382.4px}
+14.97%{translate:-145.6px -388.7px}
+15.57%{translate:-93.8px -390.9px}
+50.9%,16.17%{translate:-42px -391px}
+53.29%{translate:-125.1px -378.3px}
+54.49%{translate:-166.6px -371.1px}
+55.09%{translate:-187.2px -367.1px}
+55.69%{translate:-201.1px -362.6px}
+56.29%{translate:-214.4px -356.5px}
+56.89%{translate:-227.2px -349.5px}
+57.49%{translate:-239.6px -341.8px}
+58.08%{translate:-251.6px -333.5px}
+58.68%{translate:-262.9px -324.2px}
+59.28%{translate:-268.6px -317.6px}
+60.48%{translate:-278.4px -303.2px}
+61.68%{translate:-287.3px -288.2px}
+63.47%{translate:-299.7px -265.2px;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+74.85%{translate:-313.3px -207.1px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes hearing-aid-aid-front-rotate {
+10.78%,0%,88.02%,100%{rotate:0deg}
+13.17%{rotate:54.44deg}
+50.9%,16.17%{rotate:110deg}
+63.47%{rotate:49deg;animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+74.85%{rotate:1deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes hearing-aid-mask-shape {
+0%,74.85%,100%{d:path("M0 0l0 482c0 0 163 0 214 36 58 40 70 66 72 112 0 15-5 32-17 52-12 20-14 44-11 62 12 4 282 6 490 7 81 0 153 0 196 0 27 0 43 0 43 0l0-751-987 0Z")}
+10.78%,61.08%{d:path("M0 0l1 630c0 0 9-94 66-121 32-14 58 56 60 110 1 54-1 70-1 90-1 20 129 17 132 35 12 4 282 6 490 7 81 0 153 0 196 0 27 0 43 0 43 0l0-751-987 0Z")}
+13.17%{d:path("M0 0l1 630c0 0 9-94 66-121 32-14 58 56 60 110 1 54 81-67 77-157-4-89-6-207 68-286 74-78 201-118 341-51 140 66 199 240 126 457-26 76 248 169 248 169l0-751-987 0Z")}
+}
+@keyframes hearing-aid-aid-front-shape {
+5.99%,0%,88.02%,100%{d:path("M203 495c-42-43-204-159-144-338 40-119 147-135 147-135l17 74c-39 16-72 54-83 90-45 134 87 209 112 260l-49 49Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+10.78%{d:path("M158 447c-43-43-155-136-99-287 36-100 147-133 147-133l15 58c-38 16-69 68-80 104-45 135 40 158 65 209l-48 49Z")}
+13.17%{d:path("M158 447c-43-43-149-169-93-320 37-100 147-133 147-133l15 58c-38 16-69 65-81 101-44 135 35 194 60 245l-48 49Z")}
+50.9%,14.37%{d:path("M158 447c-43-43-118-167-62-318 36-100 147-133 147-133l15 58c-38 16-69 65-81 101-44 134 4 192 29 243l-48 49Z")}
+63.47%{d:path("M158 447c-43-43-166-176-111-327 37-101 147-133 147-133l16 57c-39 16-70 66-81 102-45 134 52 201 77 252l-48 49Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+74.85%{d:path("M230 476c-48-36-224-124-164-303 40-119 147-135 147-135l17 74c-39 16-72 54-83 90-45 134 86 186 124 219l-41 55Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes hearing-aid-aid-front-shape-2 {
+5.99%,0%,88.02%,100%{d:path("M210 60c0 0-88 33-111 111-40 140 50 221 136 307");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+10.78%{d:path("M210 60c0 0-89 45-111 111-23 73-32 138 90 259")}
+13.17%{d:path("M216 28c0 0-89 44-110 111-24 72-39 170 83 291")}
+50.9%,14.37%{d:path("M247 29c0 0-89 45-110 112-24 72-70 168 52 289")}
+63.47%{d:path("M198 20c0 0-89 45-110 111-23 73-21 178 101 299");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+74.85%{d:path("M217 76c0 0-88 33-111 111-40 140 55 196 153 268");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes hearing-aid-aid-front-shape-3 {
+5.99%,0%,100%{d:path("M206 22c0 0-107 15-147 135-59 179 102 294 144 338l48-50c-25-51-156-126-112-260 12-36 45-73 83-90l-16-73ZM199 31l14 60c-37 18-69 54-81 92-34 103 30 171 77 221 14 15 26 28 34 39l-40 40c-4-4-8-8-13-12-57-52-175-158-123-312 32-97 108-122 132-128Z")}
+7.19%{d:path("M206 22c0 0-108 18-147 135-58 176 97 289 139 332l48-50c-26-50-150-123-106-254 12-36 44-74 82-91l-16-72ZM199 31l14 59c-37 18-69 55-81 93-34 102 28 167 72 216 14 15 26 28 33 39l-39 39c-4-4-9-8-13-12-56-51-169-154-118-306 32-95 108-121 132-128Z")}
+8.38%{d:path("M206 24c0 0-109 21-147 134-57 169 85 276 128 319l48-52c-27-48-138-117-95-239 12-36 44-78 81-95l-15-67ZM199 33l13 54c-36 18-68 58-80 96-34 101 24 160 61 203 14 16 26 29 33 40l-39 39c-4-4-9-8-14-12-54-52-156-148-106-293 31-91 108-121 132-127Z")}
+10.78%{d:path("M206 27c0 0-111 32-147 133-55 151 56 244 99 287l48-56c-30-43-104-102-66-203 13-35 43-87 80-104l-14-57ZM199 36l12 44c-36 17-67 65-79 103-33 97 13 141 33 171 12 18 25 30 32 42l-39 39c-4-4-9-8-14-12-49-55-124-131-76-261 30-82 107-120 131-126Z")}
+13.17%{d:path("M212-6c0 0-111 32-147 133-55 151 50 277 93 320l49-57c-28-32-99-137-61-238 13-35 43-84 80-101l-14-57ZM206 3l12 44c-37 18-68 65-80 103-34 103 9 172 29 203 11 16 24 34 31 41l-38 40c-3-2-11-12-16-16-43-51-114-166-72-290 29-82 110-118 134-125Z")}
+50.9%,14.37%{d:path("M243-4c0 0-111 32-147 133-55 151 19 275 62 318l48-56c-30-43-67-136-29-237 13-35 43-84 80-101l-14-57ZM237 5l12 44c-37 18-68 65-80 103-34 103-18 163-1 200 9 19 22 32 29 44l-39 39c-4-4-9-8-14-12-48-62-88-162-41-293 30-81 110-118 134-125Z")}
+63.47%{d:path("M194-13c0 0-110 32-147 133-55 151 68 284 111 327l48-56c-30-43-116-146-78-246 13-36 43-85 81-101l-15-57ZM188-4l12 44c-37 17-67 65-79 102-35 104 28 176 46 211 10 19 23 31 30 43l-39 39c-4-4-9-8-14-12-51-58-137-172-89-302 29-82 109-119 133-125Z")}
+70.06%{d:path("M208 24c0 0-108 20-147 134-58 172 103 272 149 310l43-59c-28-27-155-98-112-223 13-36 45-76 82-93l-15-69ZM201 33l13 56c-36 17-68 57-80 94-34 103 35 165 62 192 16 15 39 28 48 38l-35 43c-4-3-10-7-15-10-60-47-176-138-126-286 32-93 109-121 133-127Z")}
+72.46%{d:path("M211 34c0 0-107 16-146 135-59 176 111 268 159 305l41-60c-27-23-164-86-120-218 12-36 44-73 82-90l-16-72ZM205 42l13 60c-37 17-68 54-80 92-35 103 37 162 66 187 17 14 43 27 52 37l-33 44c-5-4-10-7-16-10-62-44-186-129-135-282 32-95 109-121 133-128Z")}
+74.25%{d:path("M213 38c0 0-108 15-147 135-59 179 116 266 164 303l40-60c-26-21-168-81-124-215 12-36 45-73 83-90l-16-73ZM206 46l14 61c-37 18-69 54-81 91-34 104 38 162 68 185 18 14 45 27 54 37l-33 44c-5-3-10-7-15-10-64-42-191-125-140-280 32-96 109-121 133-128Z")}
+77.84%{d:path("M212 36c0 0-107 15-147 135-59 179 114 270 162 308l41-59c-26-25-167-87-123-221 12-36 45-73 83-90l-16-73ZM205 45l14 60c-37 18-69 54-81 92-34 103 37 162 69 189 18 14 43 27 52 37l-34 44c-4-4-10-7-15-11-63-43-189-129-137-283 32-97 108-122 132-128Z")}
+84.43%{d:path("M207 25c0 0-107 15-146 135-59 179 104 289 147 331l47-51c-26-46-159-118-114-252 12-36 45-73 82-90l-16-73ZM201 34l13 60c-36 18-68 54-80 92-35 103 31 169 75 214 15 15 30 28 37 39l-38 40c-4-4-9-7-14-11-58-50-177-152-126-306 32-97 109-122 133-128Z")}
+86.83%{d:path("M206 22c0 0-107 15-146 135-60 180 102 294 144 337l48-50c-26-50-157-124-112-259 12-36 44-72 82-89l-16-74ZM200 31l13 61c-37 17-69 53-81 91-34 103 30 171 77 221 14 15 27 28 34 39l-39 39c-4-4-9-8-14-12-57-51-174-157-123-311 32-97 109-122 133-128Z")}
+}
+@keyframes hearing-aid-aid-front-shape-4 {
+5.99%,0%,88.02%,100%{d:path("M196 495l20 28c3 4 7 4 10 1l56-57c2-2 2-6 0-8l-27-23c-4-4-10-3-14 1l-43 46c-4 3-4 8-2 12Z")}
+63.47%,10.78%{d:path("M150 448l20 28c3 3 7 3 10 0l56-56c2-3 2-7 0-9l-26-23c-4-4-11-3-15 1l-43 46c-4 3-4 9-2 13Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+74.85%{d:path("M223 478l24 25c3 3 7 2 10-1l47-64c2-3 1-7-1-9l-30-18c-4-4-11-2-14 3l-36 51c-4 4-3 9 0 13Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes hearing-aid-mask-shape-2 {
+10.78%,0%{d:path("M0 0l0 71 0 936 615 0 0-456c0 0-52-144-132-190-110-62-265 25-266-53 0-55 35-102 35-102 15-22 56-57 56-57 0 0-65-149-65-149l-243 0Z")}
+13.17%{d:path("M0 0l0 71 0 936 615 0 0-456c0 0-52-144-132-190-110-62-281 18-269-60 7-47 38-95 38-95 13-20 31-38 51-54-1-73-38-152-38-152l-265 0Z");animation-timing-function:steps(1, end)}
+55.09%{d:path("M0 0l0 71 0 936 615 0 0-456c0 0-52-144-132-190-110-62-281 18-269-60 7-47 38-95 38-95 13-20 89-113 236-109-1-74 10-127 10-127l-498 30Z")}
+58.68%{d:path("M0 0l0 71 0 936 615 0 0-456c0 0-52-144-132-190-110-62-281 18-269-60 7-47 38-95 38-95 13-20 79-99 203-108-1-74-2-115-2-115l-453 17Z")}
+61.08%{d:path("M0 0l0 71 0 936 615 0 0-456c0 0-52-144-132-190-110-62-281 18-269-60 7-47 38-95 38-95 13-20 68-89 177-105-1-73-7-110-7-110l-422 9Z")}
+63.47%,100%{d:path("M0 0l0 71 0 936 615 0 0-456c0 0-52-144-132-190-110-62-235 44-254-47-12-57 23-108 23-108 13-20 62-78 154-100-1-73-14-106-14-106l-392 0Z")}
+}
+@keyframes hearing-aid-aid-front-tube-shine-shape {
+5.99%,0%,71.86%,100%{d:path("M147 82c-5 11-18 22-26 33-20 25-33 59-38 90-5 26-13 25-17 14-8-20-3-43 5-63 7-20 18-42 27-53 9-11 19-22 35-31 14-9 16 7 14 10Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+10.78%{d:path("M163 73c-5 7-15 17-23 23-19 15-32 40-45 58-11 15-17 12-17 4 0-16 6-25 14-38 8-13 23-28 31-34 8-7 16-17 30-21 12-5 12 7 10 8Z")}
+13.17%{d:path("M171 69c-4 3-9 7-14 9-10 4-20 12-29 15-7 3-10-1-7-6 3-8 8-11 12-15 5-4 14-9 19-10 4-2 10-3 16-3 7 1 6 8 3 10Z")}
+14.37%{d:path("M170 66c-1 2-3 5-5 7-3 2-8 5-12 5-4 0-7-4-5-8 2-5 4-7 5-8 1-2 5-4 7-5 1-1 5-1 7 0 3 0 5 4 3 9Z")}
+57.49%{d:path("M167 55c-2 2-4 4-7 5-3 2-9 3-12 2-4-1-7-5-3-9 3-4 5-5 6-6 2-2 7-3 8-3 2 0 6 0 8 1 3 2 3 6 0 10Z")}
+58.68%{d:path("M172 71c-2 3-6 6-10 7-6 3-14 8-20 10-6 1-9-3-5-8 3-6 6-8 9-11 3-3 10-6 13-7 3-1 8-1 12-1 4 2 4 7 1 10Z")}
+59.88%{d:path("M173 77c-4 4-10 7-14 9-10 5-20 13-28 17-7 3-11-1-8-6 3-8 8-11 12-15 5-5 14-10 18-11 5-2 10-4 16-4 7 1 6 7 4 10Z")}
+67.07%{d:path("M170 69c-6 7-16 17-24 23-18 15-30 41-42 59-10 15-16 13-17 5 0-16 5-25 13-38 7-14 21-31 29-37 8-6 16-16 30-20 13-5 12 7 11 8Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+}
+@keyframes hearing-aid-aid-front-tube-shine-fade {
+13.17%,0%,59.88%,100%{opacity:1}
+57.49%,14.37%{opacity:0}
+}
+</style>
+<defs><mask id="hearing-aid-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="hearing-aid-null-all"><g transform="matrix(1 0 0 1 -306.6 -444.3)"><path class="hearing-aid-ear-mask" d="M221 48c184-48 406 109 359 369-37 208-132 273-231 355-46 39-99 156-201 145-122-14-145-114-141-184 5-112 22-176 14-256-21-220 10-379 200-429Z"/></g></g></mask><mask id="hearing-aid-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="hearing-aid-null-all"><g transform="matrix(1 0 0 1 -491 -495.1)"><path class="hearing-aid-mask" d="M0 0l0 482c0 0 163 0 214 36 58 40 70 66 72 112 0 15-5 32-17 52-12 20-14 44-11 62 12 4 282 6 490 7 81 0 153 0 196 0 27 0 43 0 43 0l0-751-987 0Z"/></g></g></mask><mask id="hearing-aid-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="hearing-aid-null-all"><g transform="matrix(1 0 0 1 -490.5 -501.7)"><path class="hearing-aid-mask-2" d="M0 0l0 71 0 936 615 0 0-456c0 0-52-144-132-190-110-62-265 25-266-53 0-55 35-102 35-102 15-22 56-57 56-57 0 0-65-149-65-149l-243 0Z"/></g></g></mask><mask id="hearing-aid-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="hearing-aid-null-all"><g transform="matrix(1 0 0 1 -490.5 -501.7)"><path class="hearing-aid-ear-mask" d="M0 0l0 71 0 936 615 0 0-456c0 0-52-144-132-190-110-62-259 15-260-63-1-54 29-92 29-92 32-47 81-82 153-100 184-48 405 108 359 368l224 0 0-474-988 0Z"/></g></g></mask></defs>
+<g class="hearing-aid-null-all"><g class="hearing-aid-null-aid"><g transform="matrix(1.05 0 0 1.05 -248.9 -493.3)"><path class="hearing-aid-aid-back" d="M504 102c45 0 81 36 81 81s-36 80-81 80-81-36-81-80 37-81 81-81Z"/><path class="hearing-aid-aid-back" d="M348 101l0 0c-16-10-13-30-4-46l24-36c5-8 14-10 21-6l23 11c8 4 11 15 7 23l-24 41c-9 17-31 23-47 13Z"/><path class="hearing-aid-aid-back-2" d="M390 48c-110-48-203-43-260-34-16 2-109 24-109 24-14 2-21 14-18 29l11 76c2 14 12 23 26 21l32-5 0 48 235 200c18 70 81 122 157 122 90 0 163-59 155-196-6-77-41-202-229-285Z"/><path class="hearing-aid-aid-back" d="M534 482c0 0 13-58 5-127-14-136-114-316-315-307-64 3-132 29-185 74 3 14 296 265 296 265 8 33 111 141 128 141 56 0 106-23 133-74l0-2c-13 21-62 30-62 30Z"/><path class="hearing-aid-aid-back-3" d="M571 383c-21-21-16-96-42-162-17-42-34-72-65-104 17-1 65 34 103 108s44 143 27 160c-6 6-16 4-22-2-1 0-1 0-1 0Z"/><path class="hearing-aid-aid-back-2" d="M562 139c1-1 0-3-1-4-4-9-18-17-26-21-11-5-20-5-26-4 7 7 10 12 20 13 14 3 22 6 33 16Z"/><path class="hearing-aid-aid-back-2" d="M375 18c-1 1-2 4-1 6s3 3 5 4l26 10c2 1 5 1 7 1l2 0c1 0 1 0 1-1 0-2-1-4-3-6s-2-2-4-3l-19-10c-4-1-10-6-14-1Z"/></g></g></g><g mask="url(#hearing-aid-window)"><g class="hearing-aid-null-all"><g transform="matrix(1 0 0 1 -306.6 -444.3)"><path class="hearing-aid-ear" d="M221 48c184-48 406 109 359 369-37 208-132 273-231 355-46 39-99 156-201 145-122-14-145-114-141-184 5-112 22-176 14-256-21-220 10-379 200-429Z"/><path class="hearing-aid-ear-2" d="M367 576c-16 68-64 73-109 95-35 17-47 31-74 60-22 26-75 22-104-20-9-15-13-52 4-80 38-60 1-92 7-123 6-33 37-35 58-22 42 25 68 92 74 76 36-84-136-183-75-327 41-96 129-124 221-81 90 41 155 128 148 232-3 49-26 97-61 132 7-7 3-171-72-207-33-16-81-3-93 32-7 23 2 47 14 67 13 20 29 36 41 56 23 37 29 76 21 110Z"/><path class="hearing-aid-ear-2" d="M551 199c-5 9-5 21-3 28 43 131 19 373-195 509-17 11-21 34-20 52 5-6 11-11 16-16 99-82 209-145 246-353 15-85 32-190-44-220Z"/><path class="hearing-aid-ear-2" d="M178 894c-131 8-148-115-147-159 1-22-11-31-22-35-24 12-19 32-19 43-3 71 35 170 158 183 19 2 46 1 62-5 0-9-15-28-32-27Z"/><path class="hearing-aid-ear-3" d="M96 494c-2 4-4 9-5 14-6 31 31 63-7 123-12 20-13 44-10 62 18 7 45 8 75-20 19-18 26-46 22-72-11-65-43-69-75-107Z"/><path class="hearing-aid-ear-3" d="M397 667c107-144 154-248 109-397-20-66-90-127-151-146-56-17-118-7-164 27-28 20-84 91-75 174 8 67 39 100 59 125 34 38 38 58 41 57s15-16-18-66c-17-26-46-62-53-119-2-11-1-22 0-32 15 28 57 69 136 128 124 92 66 200 23 218-32 13-65 23-89 47-12 10-20 24-22 39 36-47 84-43 131-67 41-20 56-40 63-98 5-47-12-93-44-127-20-23-121-101-136-127-19-31-29-78 4-116 39-28 91-37 137-23 52 16 117 74 134 131 31 103-6 182-55 280-30 58-30 92-30 92Z"/><path class="hearing-aid-ear-3" d="M502 612c-70 84-142 106-202 170-18 19-71 117-192 118-3 0-6 2-7 6 14 5 25 17 43 19 102 11 165-102 211-140 59-49 175-116 155-174-3-1-5-1-8 1Z"/></g></g></g><g mask="url(#hearing-aid-window-2)"><g class="hearing-aid-null-all"><g class="hearing-aid-null-aid"><g class="hearing-aid-aid-front"><g transform="translate(-142.3 -263.4)"><g class="hearing-aid-aid-front-tip-3"><g transform="translate(-31.4 -49.6)"><path class="hearing-aid-aid-front-tip" d="M121 47c-20-26-90-47-90-47-4 6-26 35-28 49s-3 16 1 30c4 18-8 32-9 47-1 20 8 37 8 37s16 26 69 23c45-3 71-39 71-83 0-22-8-42-22-56Z"/><path class="hearing-aid-aid-front-tip-2" d="M121 47c-20-26-90-47-90-47-4 6-8 11-12 15-8 9-19 18-14 32 2 6 7 12 11 18 14 18 0 74 46 93 63 27 81-35 81-55 0-22-8-42-22-56Z"/></g></g></g></g></g></g></g><g mask="url(#hearing-aid-window-3)"><g class="hearing-aid-null-all"><g class="hearing-aid-null-aid"><g class="hearing-aid-aid-front"><g transform="translate(-142.3 -263.4)"><g opacity="0.6"><path class="hearing-aid-aid-front-2" d="M203 495c-42-43-204-159-144-338 40-119 147-135 147-135l17 74c-39 16-72 54-83 90-45 134 87 209 112 260l-49 49Z"/></g><path class="hearing-aid-aid-front-3" d="M210 60c0 0-88 33-111 111-40 140 50 221 136 307"/><path class="hearing-aid-aid-front-4" d="M206 22c0 0-107 15-147 135-59 179 102 294 144 338l48-50c-25-51-156-126-112-260 12-36 45-73 83-90l-16-73ZM199 31l14 60c-37 18-69 54-81 92-34 103 30 171 77 221 14 15 26 28 34 39l-40 40c-4-4-8-8-13-12-57-52-175-158-123-312 32-97 108-122 132-128Z"/><path class="hearing-aid-aid-front-5" d="M196 495l20 28c3 4 7 4 10 1l56-57c2-2 2-6 0-8l-27-23c-4-4-10-3-14 1l-43 46c-4 3-4 8-2 12Z"/></g></g></g></g></g><g class="hearing-aid-null-all"><g class="hearing-aid-null-aid"><g transform="matrix(1.05 0 0 1.05 -454.7 -464.8)"><g class="hearing-aid-aid-front-tube-shine-fade-2"><path class="hearing-aid-aid-front-tube-shine" d="M147 82c-5 11-18 22-26 33-20 25-33 59-38 90-5 26-13 25-17 14-8-20-3-43 5-63 7-20 18-42 27-53 9-11 19-22 35-31 14-9 16 7 14 10Z"/></g></g></g></g><g mask="url(#hearing-aid-window-4)"><g class="hearing-aid-null-all"><g class="hearing-aid-null-aid"><g transform="matrix(1.05 0 0 1.05 -454.7 -464.8)"><path class="hearing-aid-aid-front-ring" d="M283 70c-60 35-73 57-73 57s-28-44-32-60-9-37 12-48l39-14c14-5 28 2 34 14l20 51Z"/><path class="hearing-aid-aid-back-3" d="M196 35c-12 5-6 27 3 24s36-7 49-12c3 0 12-5 10-14-4-13-11-17-22-14-13 4-29 10-40 16Z"/></g></g></g></g>
+</svg>

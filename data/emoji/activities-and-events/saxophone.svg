@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji saxophone">
+<style>
+.saxophone { --loop: 1.883s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.saxophone-mouthpiece { fill: var(--emoji-grey-15); animation: saxophone-mouthpiece-shape var(--time) cubic-bezier(.79,0,.83,.83) }
+.saxophone-mouthpiece-2 { animation: saxophone-mouthpiece-translate var(--time) linear, saxophone-mouthpiece-scale var(--time) cubic-bezier(.17,.17,.83,.83) }
+.saxophone-mouthpiece-3 { animation: saxophone-mouthpiece-anchor var(--time) linear }
+.saxophone-saxophone { animation: saxophone-saxophone-translate var(--time) linear, saxophone-saxophone-rotate var(--time) cubic-bezier(.59,0,.33,1) }
+.saxophone-mouthpiece-shown-2 { animation: saxophone-mouthpiece-shown var(--time) steps(1, end) }
+.saxophone-mouthpiece-4 { fill: var(--emoji-grey-15); animation: saxophone-mouthpiece-shape-2 var(--time) linear }
+.saxophone-saxophone-2 { translate: 826.3px 207.2px }
+.saxophone-mouthpiece-shown-4 { animation: saxophone-mouthpiece-shown-3 var(--time) steps(1, end) }
+.saxophone-mouthpiece-5 { fill: var(--emoji-grey-15); animation: saxophone-mouthpiece-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.saxophone-mouthpiece-6 { translate: 401.6px 39.8px; scale: -1 1 }
+.saxophone-saxophone-3 { animation: saxophone-saxophone-translate-2 var(--time) linear, saxophone-saxophone-rotate-2 var(--time) cubic-bezier(.33,0,.34,1) }
+.saxophone-mouthpiece-shown-6 { animation: saxophone-mouthpiece-shown-5 var(--time) steps(1, end) }
+.saxophone-saxophone-4 { fill: var(--emoji-yellow-33); animation: saxophone-saxophone-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.saxophone-saxophone-5 { fill: var(--emoji-yellow-33); animation: saxophone-saxophone-shape-2 var(--time) cubic-bezier(.79,0,.83,.83) }
+.saxophone-saxophone-6 { fill: var(--emoji-yellow-33); animation: saxophone-saxophone-shape-3 var(--time) linear }
+.saxophone-buttons { fill: var(--emoji-orange-14) }
+.saxophone-buttons-2 { animation: saxophone-buttons-translate var(--time) linear, saxophone-buttons-rotate var(--time) cubic-bezier(.33,0,.83,.83) }
+.saxophone-buttons-3 { animation: saxophone-buttons-translate-2 var(--time) linear, saxophone-buttons-rotate-2 var(--time) linear }
+.saxophone-buttons-shown-2 { animation: saxophone-buttons-shown var(--time) steps(1, end) }
+.saxophone-saxophone-7 { fill: var(--emoji-yellow-33); animation: saxophone-saxophone-shape-4 var(--time) linear }
+.saxophone-saxophone-8 { fill: var(--emoji-yellow-33); animation: saxophone-saxophone-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.saxophone-saxophone-shown-2 { animation: saxophone-saxophone-shown var(--time) steps(1, end) }
+.saxophone-saxophone-9 { fill: var(--emoji-yellow-33); animation: saxophone-saxophone-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.saxophone-saxophone-10 { translate: 67.7px 255.2px; animation: saxophone-saxophone-rotate-3 var(--time) linear }
+.saxophone-saxophone-shown-4 { animation: saxophone-saxophone-shown-3 var(--time) steps(1, end) }
+.saxophone-hole { fill: var(--emoji-orange-160) }
+.saxophone-hole-2 { animation: saxophone-hole-translate var(--time) linear }
+.saxophone-saxophone-11 { fill: var(--emoji-yellow-33); animation: saxophone-saxophone-shape-7 var(--time) linear }
+.saxophone-saxophone-12 { animation: saxophone-saxophone-translate-3 var(--time) linear, saxophone-saxophone-rotate-4 var(--time) linear }
+.saxophone-saxophone-shown-6 { animation: saxophone-saxophone-shown-5 var(--time) steps(1, end) }
+.saxophone-hole-3 { animation: saxophone-hole-translate-2 var(--time) linear }
+.saxophone-brightness { fill: var(--emoji-yellow-88); animation: saxophone-brightness-shape var(--time) linear }
+.saxophone-brightness-2 { scale: -1 1; animation: saxophone-brightness-translate var(--time) linear, saxophone-brightness-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.saxophone-saxophone-13 { animation: saxophone-saxophone-translate-4 var(--time) linear, saxophone-saxophone-rotate-5 var(--time) cubic-bezier(.33,0,.34,1) }
+.saxophone-brightness-shown-2 { animation: saxophone-brightness-shown var(--time) steps(1, end) }
+.saxophone-brightness-3 { fill: var(--emoji-yellow-88) }
+.saxophone-brightness-4 { animation: saxophone-brightness-translate-2 var(--time) linear }
+.saxophone-brightness-shown-4 { animation: saxophone-brightness-shown-3 var(--time) steps(1, end) }
+.saxophone-brightness-5 { animation: saxophone-brightness-translate-3 var(--time) linear }
+.saxophone-brightness-shown-6 { animation: saxophone-brightness-shown-5 var(--time) steps(1, end) }
+.saxophone-saxophone-14 { animation: saxophone-saxophone-translate-5 var(--time) linear }
+@keyframes saxophone-mouthpiece-shape {
+31.86%,0%{d:path("M13 44l-13 21c0 0 7 23 51 39s112 13 112 13 15-10 9-25-18-10-37-34-17-38-42-48-53-10-65 6-15 28-15 28Z")}
+42.48%{d:path("M-158 2l-6 24c0 0 14 20 60 22s72-27 72-27 7-8 5-20-2-8-18-21-19-31-45-33-54 5-62 24-6 31-6 31Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+44.25%,100%{d:path("M-98 3l-15 19c0 0 4 24 45 44s88 17 88 17 13-5 13-19-6-11-17-33-8-38-31-51-50-17-65-3-18 26-18 26Z")}
+}
+@keyframes saxophone-mouthpiece-translate {
+42.48%,0%{translate:825px 157.8px}
+44.25%,100%{translate:517px 39.8px}
+}
+@keyframes saxophone-mouthpiece-scale {
+42.48%,0%{scale:1 1}
+44.25%,100%{scale:-1 1}
+}
+@keyframes saxophone-mouthpiece-anchor {
+42.48%,0%{translate:-38.1px -41.9px}
+44.25%,100%{translate:127.9px -3.9px}
+}
+@keyframes saxophone-saxophone-translate {
+0%,42.48%,100%{translate:826.3px 207.2px}
+0.88%{translate:829.9px 204.4px}
+2.65%{translate:839.2px 197.1px}
+3.54%{translate:843px 194.1px}
+4.42%{translate:846.1px 191.6px}
+5.31%{translate:848.6px 189.7px}
+6.19%{translate:850.6px 188.2px}
+7.96%{translate:853.1px 186.2px}
+8.85%{translate:853.8px 185.6px}
+31.86%,10.62%{translate:854.3px 185.2px}
+33.63%{translate:853.9px 185.5px}
+35.4%{translate:852.6px 186.6px}
+37.17%{translate:849.9px 188.7px}
+38.05%{translate:847.8px 190.4px}
+38.94%{translate:845px 192.6px}
+39.82%{translate:841.2px 195.5px}
+40.71%{translate:836.2px 199.4px}
+41.59%{translate:830.4px 204px}
+}
+@keyframes saxophone-saxophone-rotate {
+0%,42.48%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.17,.17,.33,1)}
+10.62%{rotate:11deg}
+21.24%{rotate:9deg}
+31.86%{rotate:12deg;animation-timing-function:cubic-bezier(1,0,.83,.83)}
+}
+@keyframes saxophone-mouthpiece-shown {
+0%{opacity:1}
+44.25%,100%{opacity:0}
+}
+@keyframes saxophone-mouthpiece-shape-2 {
+0%,92.92%{d:path("M-199-8l-6 24c0 0 12 20 51 22s61-27 61-27 6-8 5-20-2-8-15-21-17-31-39-33-46 5-53 24-4 31-4 31Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+93.81%{d:path("M-158 2l-6 24c0 0 14 20 60 22s72-27 72-27 7-8 5-20-2-8-18-21-19-31-45-33-54 5-62 24-6 31-6 31Z")}
+97.35%{d:path("M-49 29l-10 22c0 0 9 22 54 33s97-2 97-2 12-9 8-23-12-10-30-30-18-34-43-42-54-4-65 13-11 29-11 29Z")}
+98.23%{d:path("M-26 35l-11 21c0 0 8 23 53 35s103 4 103 4 13-9 8-24-15-9-32-31-18-36-43-44-54-7-65 10-13 29-13 29Z")}
+99.12%{d:path("M-6 39l-12 22c0 0 7 23 52 36s107 9 107 9 13-9 8-25-16-9-34-32-18-37-43-46-53-8-65 8-13 28-13 28Z")}
+100%{d:path("M7 43l-12 21c0 0 7 23 51 38s111 11 111 11 14-9 8-24-17-10-35-34-18-37-43-47-53-9-65 6-15 29-15 29Z")}
+}
+@keyframes saxophone-mouthpiece-shown-3 {
+0%{opacity:0}
+92.92%,100%{opacity:1}
+}
+@keyframes saxophone-mouthpiece-shape-3 {
+0%,44.25%,92.04%,100%{d:path("M-98 3l-15 19c0 0 4 24 45 44s88 17 88 17 13-5 13-19-6-11-17-33-8-38-31-51-50-17-65-3-18 26-18 26Z")}
+46.02%{d:path("M69 104l-10-3c0 0 6 47 51 61s76-8 76-8 9-6 10-18 0-9-12-26-11-34-36-43-53-8-65 8-14 29-14 29Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+81.42%,54.87%{d:path("M227 124l-13 21c0 0 7 23 51 39s112 13 112 13 15-10 9-25-18-10-37-34-17-38-42-48-53-10-65 6-15 28-15 28Z");animation-timing-function:cubic-bezier(.35,0,.83,.83)}
+90.27%{d:path("M69 104l-10-3c0 0 6 47 51 61s76-8 76-8 9-6 10-18 0-9-12-26-11-34-36-43-53-8-65 8-14 29-14 29Z")}
+}
+@keyframes saxophone-saxophone-translate-2 {
+0%,44.25%{translate:87.7px 261.2px}
+49.56%{translate:86.8px 261px}
+51.33%{translate:85.9px 260.7px}
+53.1%{translate:84.3px 260.2px}
+53.98%{translate:82.8px 259.8px}
+54.87%{translate:80.3px 259px}
+55.75%{translate:75.1px 257.5px}
+56.64%{translate:71.2px 256.3px}
+57.52%{translate:69.5px 255.8px}
+58.41%{translate:68.7px 255.5px}
+60.18%{translate:67.9px 255.3px}
+90.27%,61.95%{translate:67.7px 255.2px}
+92.04%,100%{translate:67.7px 275.2px}
+}
+@keyframes saxophone-saxophone-rotate-2 {
+0%,44.25%,92.04%,100%{rotate:0deg}
+61.95%{rotate:-13deg;animation-timing-function:cubic-bezier(.55,0,.38,1)}
+70.8%{rotate:-9deg;animation-timing-function:cubic-bezier(.35,0,.46,1)}
+81.42%{rotate:-13deg;animation-timing-function:cubic-bezier(.39,0,.83,.83)}
+90.27%{rotate:-0.27deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+}
+@keyframes saxophone-mouthpiece-shown-5 {
+0%,92.92%,100%{opacity:0}
+44.25%{opacity:1}
+}
+@keyframes saxophone-saxophone-shape {
+0%,44.25%,92.04%,100%{d:path("M297 8c17-9 29-11 45-10 28 2 52 31 54 76 3 42 9 136 17 188 32 70 68 211 68 211s-178 114-192 45-62-105-73-124c-8-11-13-24-13-37 0-55 87-101 195-101s195 46 195 101c0 14-6 27-15 39l-1 1c-7 9-47 70-42 107 5 40 57 198 20 286s-98 128-174 116c-65-10-170-94-146-219 64-331 37-501 37-501s0-33-3-65c-3-25-3-33-3-44 1-10 1-15 6-33 7-22 14-30 25-36Z")}
+46.02%{d:path("M168 104c3-6-9-52 33-78 21-13 42-12 67 10 23 21 34 74 49 120 26 53 187 388 187 388s-86 33-100-36-48-103-58-121c-9-11-14-24-14-37 0-55 88-101 195-101s195 46 195 101c0 14-5 27-15 39l-1 1c-7 9-52 70-47 108 5 40 42 204 6 292s-111 122-186 110c-65-10-148-69-168-200-1-230-78-496-78-496s-13-40-21-46c-5 2-10 14-35 13-19-2-29-32-28-44 2-14 6-16 19-23Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+81.42%,54.87%{d:path("M14 128c14-8 41-49 52-75 11-26 34-52 80-52 42-1 59 15 80 54 21 38 301 556 301 556s0-44-14-113-34-99-45-118c-8-11-13-24-13-37 0-55 87-101 195-101s195 46 195 101c0 14-6 27-15 39l-1 1c-7 9-57 72-52 109 5 40 29 210-8 298s-122 116-198 104c-65-10-126-46-188-181-62-135-230-572-230-572s-13-42-27-22c-15 20-37 51-68 62-31 11-40-13-44-19-4-5-14-26 0-34Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+90.27%{d:path("M168 104c3-6-9-52 33-78 21-13 42-12 67 10 23 21 50 74 65 120 26 53 171 388 171 388s-86 33-100-36-48-103-58-121c-9-11-14-24-14-37 0-55 88-101 195-101s195 46 195 101c0 14-5 27-15 39l-1 1c-7 9-52 70-47 108 5 40 42 204 6 292s-111 122-186 110c-65-10-148-69-168-200-1-230-78-496-78-496s-13-40-21-46c-5 2-10 14-35 13-19-2-29-32-28-44 2-14 6-16 19-23Z")}
+}
+@keyframes saxophone-saxophone-shape-2 {
+31.86%,0%{d:path("M831 128c-14-8-41-49-52-75-11-26-34-52-80-52-42-1-59 15-80 54-21 38-301 556-301 556s0-44 14-113c14-68 34-99 45-118 8-11 13-24 13-37 0-55-87-101-195-101s-195 46-195 101c0 14 6 27 15 39l1 1c8 9 57 72 52 109-5 40-28 210 8 298s122 116 198 104c65-10 126-46 188-181 62-135 230-572 230-572s13-42 28-22c14 20 36 51 67 62 31 11 40-13 44-19 4-5 14-26 0-34Z")}
+42.48%{d:path("M649 79c-15-3-7-23-17-45-13-25-31-49-73-33-41 15-47 35-53 80-6 43-106 500-106 500s76 4 90-65c14-68 34-99 45-118 8-11 13-24 13-37 0-55-87-101-195-101s-195 46-195 101c0 14 6 27 15 39l1 1c8 9 57 72 52 109-5 40-28 210 8 298s122 116 198 104c65-10 96-62 119-209 23-151 47-535 47-535s1-35 3-33c9 8 31 10 42 5 5-2 14-12 16-22 4-13 6-33-10-39Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+43.36%{d:path("M626 79c-13-5-5-23-15-44-12-26-31-50-73-34-40 15-47 36-53 80-6 43-82 499-82 499s107 48 113-65c13-68 36-100 46-118 8-11 13-24 13-37 0-55-87-101-195-101s3 156 3 211c0 14-134-90-125-78l29 43c31 51 24 121 10 165-13 38 6 111 43 199s38 124 114 112c68-12 96-62 119-210 23-151 10-531 10-531s-1-34 0-32c8 8 26 8 37 1 5-2 12-12 15-22 2-13 4-31-9-38Z");animation-timing-function:linear}
+44.25%,100%{d:path("M603 78c-10-6-4-22-13-43-11-26-30-50-73-34-40 16-47 36-53 81-5 42-58 498-58 498s137 91 136-67c12-66 37-99 47-117 9-11 13-24 13-37 0-56-87-101-195-101s-36 133-36 189c0 14-107-67-97-55l23 35c26 42 31 111 18 153-11 39-7 132 30 220s56 122 131 109c71-14 96-62 119-209 24-151-28-527-28-527s-2-33-1-31c6 7 21 5 32-4 3-2 9-13 12-22 2-13 3-29-7-38Z")}
+}
+@keyframes saxophone-saxophone-shape-3 {
+0%,92.92%{d:path("M637 72c-15-3-7-16-17-38-13-25-19-49-61-33-41 15-47 35-53 80-6 43-106 500-106 500s76 4 90-65 34-99 45-118c8-11 13-24 13-37 0-55-49-91-157-91s-115 38-115 93c0 14 6 27 15 39 1 1-56 5-56 5 25 37 57 65 43 149-6 40-42 167-14 258 20 66 88 102 168 98 66-3 96-62 119-209 23-151 47-535 47-535s1-42 3-40c9 7 19 10 30 5 5-2 14-12 16-22 4-13 6-33-10-39Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+93.81%{d:path("M649 79c-15-3-7-23-17-45-13-25-31-49-73-33-41 15-47 35-53 80-6 43-106 500-106 500s76 4 90-65 34-99 45-118c8-11 13-24 13-37 0-55-87-101-195-101s-195 46-195 101c0 14 6 27 15 39 1 1 1 1 1 1 8 9 57 72 52 109-5 40-28 210 8 298 37 88 122 116 198 104 65-10 96-62 119-209 23-151 47-535 47-535s1-35 3-33c9 8 31 10 42 5 5-2 14-12 16-22 4-13 6-33-10-39Z")}
+94.69%{d:path("M676 86c-15-3-12-26-23-49-12-25-30-50-74-36-40 13-48 32-56 76-8 42-135 508-135 508s65-3 79-71 34-100 44-118c9-12 14-24 14-37 0-56-88-101-195-101s-195 45-195 101c0 14 5 27 15 39 0 0 0 0 1 1 7 9 57 71 52 108-5 41-29 211 8 298 36 88 122 116 198 104 65-10 100-59 129-204 29-149 74-541 74-541s3-36 6-31c10 9 32 16 47 13 8 0 17-12 20-21 3-12 6-32-9-39Z")}
+96.46%{d:path("M740 104c-14-6-24-36-35-60-11-26-32-51-76-43-41 7-53 25-67 67-13 40-203 528-203 528s38-20 52-89 34-99 44-118c9-11 14-24 14-37 0-55-87-101-195-101s-195 46-195 101c0 14 5 27 15 39 0 1 1 1 1 1 7 9 57 72 52 109-5 40-29 210 8 298 36 88 122 116 198 104 65-10 111-54 153-195 43-143 139-554 139-554s7-38 15-27c12 14 34 31 55 34 18 4 27-13 30-21 4-9 10-29-5-36Z")}
+97.35%{d:path("M767 111c-15-6-29-40-40-65-12-26-33-51-77-45-42 5-55 22-71 64-15 39-232 535-232 535s27-27 41-95 34-100 45-118c8-12 13-24 13-37 0-56-87-101-195-101s-195 45-195 101c0 14 5 27 15 39 0 0 1 0 1 1 7 9 57 71 52 108-5 41-29 211 8 298 37 88 122 116 198 104 65-10 115-51 163-190 49-141 166-559 166-559s8-40 19-26c12 15 34 36 58 42 22 6 31-13 34-20 4-8 11-29-3-36Z")}
+98.23%{d:path("M788 117c-14-7-33-44-44-69-11-25-33-51-78-47-42 3-56 19-74 61-17 38-254 542-254 542s18-33 31-101 35-100 45-118c9-12 13-24 13-37 0-56-87-101-195-101s-194 45-194 101c0 13 5 27 15 39 0 0 0 0 0 1 8 9 58 71 53 108-5 40-29 210 7 298 37 88 122 116 198 104 65-10 119-49 172-187 53-139 187-564 187-564s10-40 21-24c14 17 36 41 62 48 25 8 34-13 37-19 4-7 12-28-2-35Z")}
+99.12%{d:path("M805 121c-14-7-37-45-47-71-12-26-34-51-79-49-43 2-58 18-77 58-18 39-272 547-272 547s11-36 25-105 34-100 45-118c8-11 13-24 13-37 0-56-87-101-195-101s-195 45-195 101c0 14 6 27 15 39 1 0 1 1 1 1 8 9 57 71 52 109-5 40-28 210 8 297 37 88 122 116 198 105 65-10 121-48 178-185 56-138 203-567 203-567s11-41 24-24c14 19 36 46 64 54 27 9 36-13 40-19 4-7 13-27-1-35Z")}
+100%{d:path("M817 124c-14-8-39-47-50-73-11-26-33-51-79-50-42 0-58 16-78 56-20 39-285 551-285 551s6-40 19-108 35-100 45-118c9-12 14-24 14-37 0-56-88-101-195-101s-195 45-195 101c0 14 5 27 15 39 0 0 0 0 1 1 7 9 57 71 52 108-5 41-29 211 8 298 36 88 122 116 197 105 65-11 124-48 183-184 59-136 216-569 216-569s12-41 25-23c14 19 36 48 66 58 29 10 38-13 41-19 5-6 14-27 0-35Z")}
+}
+@keyframes saxophone-buttons-translate {
+38.94%,0%{translate:574px 177.6px}
+39.82%{translate:569.1px 176.4px}
+40.71%{translate:558.3px 173.6px}
+41.59%{translate:544.4px 172px}
+42.48%{translate:530px 171.6px}
+43.36%{translate:519px 161.3px}
+44.25%,100%{translate:468.2px 154px}
+}
+@keyframes saxophone-buttons-rotate {
+38.94%,0%{rotate:0deg}
+42.48%{rotate:-16deg;animation-timing-function:cubic-bezier(.27,.67,.61,-2.16)}
+43.36%{rotate:-16.99deg;animation-timing-function:cubic-bezier(.3,.2,.64,.9)}
+44.25%,100%{rotate:-29.02deg}
+}
+@keyframes saxophone-buttons-translate-2 {
+0%,44.25%{translate:352.8px 154px}
+45.13%{translate:334.7px 152.6px}
+46.02%{translate:306.8px 158.7px}
+46.9%{translate:290.4px 165.7px}
+47.79%{translate:282.8px 169.8px}
+48.67%{translate:278.4px 172.4px}
+49.56%{translate:275.6px 174.2px}
+50.44%{translate:273.7px 175.4px}
+52.21%{translate:271.6px 176.9px}
+81.42%,54.87%{translate:270.6px 177.6px;animation-timing-function:cubic-bezier(.42,0,.1,.81)}
+87.61%{translate:282.2px 177.6px;animation-timing-function:cubic-bezier(.28,.01,.61,1)}
+90.27%{translate:308.6px 177.8px;animation-timing-function:cubic-bezier(.52,0,.23,.58)}
+91.15%{translate:334.1px 180.3px;animation-timing-function:cubic-bezier(.23,.35,.54,1)}
+92.04%{translate:342.6px 177.6px;animation-timing-function:cubic-bezier(.52,0,.23,.75)}
+92.92%{translate:437px 177.6px;animation-timing-function:cubic-bezier(.2,1,.54,1)}
+93.81%{translate:430.6px 177.6px}
+94.69%{translate:433.4px 177px}
+95.58%{translate:440.6px 175.2px}
+96.46%{translate:450.5px 172.9px}
+97.35%{translate:461.2px 170.3px}
+98.23%{translate:471.1px 168px}
+99.12%{translate:478.3px 166.2px}
+100%{translate:481px 165.6px}
+}
+@keyframes saxophone-buttons-rotate-2 {
+0%,44.25%{rotate:-29.02deg;animation-timing-function:cubic-bezier(.26,.49,0,1)}
+87.61%,54.87%{rotate:-50deg;animation-timing-function:cubic-bezier(.44,0,.81,1)}
+90.27%{rotate:-47deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+92.04%{rotate:-30deg;animation-timing-function:cubic-bezier(.17,0,.58,.76)}
+92.92%{rotate:-14.5deg;animation-timing-function:cubic-bezier(.42,-7.5,.83,1)}
+93.81%{rotate:-15deg}
+94.69%{rotate:-13.09deg}
+95.58%{rotate:-9.75deg}
+96.46%{rotate:-6.61deg}
+97.35%{rotate:-4.08deg}
+98.23%{rotate:-2.2deg}
+99.12%{rotate:-0.94deg}
+100%{rotate:-0.23deg}
+}
+@keyframes saxophone-buttons-shown {
+0%{opacity:0}
+44.25%,100%{opacity:1}
+}
+@keyframes saxophone-saxophone-shape-4 {
+0%,92.92%{d:path("M574 478c10-128-61 93-28 19 28-64 34-80 45-99 8-11 13-24 13-37 0-55-87-101-195-101s-195 46-195 101c0 14 6 27 15 39l1 1c8 9 57 72 52 109-5 40-28 210 8 298s87 110 164 106c88-4 122-66 132-142 19-152-22-162-12-294Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+93.81%{d:path("M528 571c0 0-28-3-26-67 2-70 22-87 33-106 8-11 13-24 13-37 0-55-87-101-195-101s-195 46-195 101c0 14 6 27 15 39l1 1c8 9 57 72 52 109-5 40-28 210 8 298s122 116 198 104c65-10 96-62 119-209 23-151-23-132-23-132Z")}
+94.69%{d:path("M497 577c0 0-24-9-20-74 3-69 24-89 34-107 9-12 14-24 14-37 0-56-88-101-195-101s-195 45-195 101c0 14 5 27 15 39l1 1c7 9 57 71 52 108-5 41-29 211 8 298s122 116 198 104c65-10 100-59 129-204 29-149-41-128-41-128Z")}
+96.46%{d:path("M423 591c0 0-14-24-6-90 8-69 28-93 38-112 9-11 14-24 14-37 0-55-87-101-195-101s-195 46-195 101c0 14 5 27 15 39l1 1c7 9 57 72 52 109-5 40-29 210 8 298s122 116 198 104c65-10 111-54 153-195 43-143-83-117-83-117Z")}
+97.35%{d:path("M393 597c0 0-10-30-1-97 10-69 30-95 41-113 8-12 13-24 13-37 0-56-87-101-195-101s-195 45-195 101c0 14 5 27 15 39l1 1c7 9 57 71 52 108-5 41-29 211 8 298s122 116 198 104c65-10 115-51 163-190 49-141-100-113-100-113Z")}
+98.23%{d:path("M368 601c0 0-7-34 4-101 11-69 32-97 42-115 9-12 13-24 13-37 0-56-87-101-195-101s-194 45-194 101c0 13 5 27 15 39l0 1c8 9 58 71 53 108-5 40-29 210 7 298s122 116 198 104c65-10 119-49 172-187 53-139-115-110-115-110Z")}
+99.12%{d:path("M349 605c0 0-4-38 8-106 12-69 32-98 43-116 8-11 13-24 13-37 0-56-87-101-195-101s-195 45-195 101c0 14 6 27 15 39l1 1c8 9 57 71 52 109-5 40-28 210 8 297s122 116 198 105c65-10 121-48 178-185 56-138-126-107-126-107Z")}
+100%{d:path("M335 608c0 0-2-41 10-109 13-69 34-99 44-117 9-12 14-24 14-37 0-56-88-101-195-101s-195 45-195 101c0 14 5 27 15 39l1 1c7 9 57 71 52 108-5 41-29 211 8 298s122 116 197 105c65-11 124-48 183-184 59-136-134-104-134-104Z")}
+}
+@keyframes saxophone-saxophone-shape-5 {
+0%,43.36%{d:path("M401 473c0 0-178 114-192 45-14-68-62-105-73-124-8-11-13-24-13-37 0-55 87-101 195-101s195 46 195 101c0 14-6 27-15 39l-1 1c-7 9-31 68-26 105 5 40 22 180-8 288-25 91-86 128-162 116-65-10-170-94-146-219 64-331 246-214 246-214Z")}
+44.25%{d:path("M481 473c0 0-178 114-192 45-14-68-62-105-73-124-8-11-13-24-13-37 0-55 87-101 195-101s195 46 195 101c0 14-6 27-15 39l-1 1c-7 9-47 70-42 107 5 40 57 198 20 286-37 88-98 128-174 116-65-10-170-94-146-219 64-331 246-214 246-214Z")}
+46.02%{d:path("M383 520c0 0 1-19 3-38 6-70-30-77-40-95-9-11-14-24-14-37 0-55 88-101 195-101s195 46 195 101c0 14-5 27-15 39l-1 1c-7 9-52 70-47 108 5 40 42 204 6 292-37 88-111 122-186 110-65-10-152-55-162-203 64-102 66-177 66-177Z")}
+46.9%{d:path("M394 572c0 0 27-38 28-85-3-70-31-83-41-102-9-11-13-24-13-37 0-55 87-101 194-101s195 46 195 101c0 14-5 27-15 39l-1 1c-7 9-53 71-48 108 5 40 38 206 2 294-37 88-114 120-190 108-65-10-136-49-161-193 48-157 50-133 50-133Z");animation-timing-function:linear}
+47.79%,100%{d:path("M438 585c0 0 18-40 15-94-7-70-33-89-43-107-9-12-13-24-13-37 0-56 87-101 195-101s194 45 194 101c0 13-5 27-14 38l-1 2c-8 9-55 70-50 108 5 40 35 207-2 295-36 88-116 119-192 107-65-10-133-48-170-189 11-150 81-123 81-123Z")}
+}
+@keyframes saxophone-saxophone-shown {
+0%,47.79%,100%{opacity:0}
+43.36%{opacity:1}
+}
+@keyframes saxophone-saxophone-shape-6 {
+0%,83.19%{d:path("M512 604c0 0 3-47-11-116s-36-100-46-118c-9-11-8-17-8-30 0-56 75-95 182-95s195 36 195 92c0 14-5 27-15 39l-1 1c-7 9-49 67-44 105 5 40 30 209-6 297s-120 116-196 105c-65-10-124-50-180-184-54-149 130-96 130-96Z")}
+84.96%{d:path("M491 595c0 0 7-52-6-121s-40-100-50-119c-8-11-10-20-10-33 0-56 81-98 188-98s182 38 182 94c0 14-5 27-15 39l-1 1c-7 9-39 71-34 109 5 40 34 208-3 296s-118 118-194 106c-65-10-121-55-169-188-41-168 112-86 112-86Z")}
+86.73%{d:path("M470 585c0 0 11-56-2-125s-42-101-52-119c-9-12-14-24-14-37 0-56 88-101 195-101s195 45 195 101c0 14-5 27-15 39l-1 1c-7 9-54 71-50 108 6 40 37 207 0 295s-115 119-191 107c-65-10-119-60-159-192-28-188 94-77 94-77Z")}
+88.5%{d:path("M436 591c0 0 14-38 0-107s-45-102-55-120c-9-11-14-24-14-37 0-56 88-101 195-101s177 46 177 102c0 13-5 27-15 39l-1 1c-7 9-35 70-30 107 5 40 39 206 3 293s-113 121-189 109c-65-10-133-64-163-196-15-209 92-90 92-90Z")}
+90.27%{d:path("M504 544c0 0-86 33-100-36s-48-103-58-121c-9-11-14-24-14-37 0-55 88-95 195-95s182 39 182 95c0 14-5 27-15 39l-1 1c-7 9-39 70-34 108 5 40 42 204 6 292s-111 122-186 110c-65-10-148-69-168-200-1-230 193-156 193-156Z")}
+92.04%,100%{d:path("M481 473c0 0-178 114-192 45s-62-105-73-124c-8-11-8-9-8-22 0-55 89-97 197-97s179 45 179 100c0 14-6 27-15 39l-1 1c-7 9-38 52-33 89 5 40 57 198 20 286s-98 128-174 116c-65-10-170-94-146-219 64-331 246-214 246-214Z")}
+}
+@keyframes saxophone-saxophone-rotate-3 {
+0%,83.19%{rotate:-11.72deg}
+84.07%{rotate:-9.84deg}
+84.96%{rotate:-7.42deg}
+85.84%{rotate:-5.18deg}
+86.73%{rotate:-3.43deg}
+87.61%{rotate:-2.16deg}
+88.5%{rotate:-1.27deg}
+89.38%{rotate:-0.66deg}
+90.27%{rotate:-0.27deg}
+92.04%,100%{rotate:0deg}
+}
+@keyframes saxophone-saxophone-shown-3 {
+0%,92.92%,100%{opacity:0}
+83.19%{opacity:1}
+}
+@keyframes saxophone-hole-translate {
+0%,44.25%{translate:403.6px 342.9px}
+45.13%{translate:480.7px 339.5px}
+46.02%{translate:534px 336.9px}
+46.9%{translate:571.5px 334.9px}
+47.79%{translate:598.2px 333.3px}
+48.67%{translate:616.7px 332.1px}
+49.56%{translate:629.3px 331px}
+50.44%{translate:638px 330.2px}
+51.33%{translate:643.9px 329.5px}
+52.21%{translate:647.8px 329px}
+53.1%{translate:650.2px 328.7px}
+53.98%{translate:651.4px 328.5px}
+81.42%,54.87%{translate:651.8px 328.5px;animation-timing-function:cubic-bezier(.45,0,.72,.56)}
+84.07%{translate:622px 331.6px;animation-timing-function:cubic-bezier(.26,.35,.54,.56)}
+86.73%{translate:588px 337.6px;animation-timing-function:cubic-bezier(.25,.23,.57,1)}
+90.27%{translate:539.7px 342px;animation-timing-function:cubic-bezier(.3,0,.66,.6)}
+91.15%{translate:467.5px 346.3px;animation-timing-function:cubic-bezier(.42,.49,.83,.83)}
+92.04%{translate:395.7px 334px;animation-timing-function:cubic-bezier(.17,.17,.59,.7)}
+93.81%{translate:253.8px 335.9px;animation-timing-function:cubic-bezier(.29,.55,.62,.57)}
+95.58%{translate:200.6px 331.3px;animation-timing-function:cubic-bezier(.26,.46,.59,.86)}
+100%{translate:114.6px 322.9px}
+}
+@keyframes saxophone-saxophone-shape-7 {
+0%,38.94%{d:path("M348 600c0 0 28-26 42-95 14-69 35-100 45-118 8-11 13-24 13-37 0-56-87-101-195-101s-195 45-195 101c0 14 6 27 15 39l1 1c8 9 57 71 53 109-6 40-29 210 7 297s122 116 198 105c65-10 115-52 162-192 48-141-146-109-146-109Z")}
+39.82%{d:path("M361 595c0 0 40-19 54-87 14-69 34-100 45-118 8-12 13-24 13-37 0-56-87-101-195-101s-195 45-195 101c0 14 6 27 15 39l1 1c7 9 57 71 52 108-5 41-29 211 8 298s122 116 198 105c65-11 110-55 151-196 42-144-147-113-147-113Z")}
+40.71%{d:path("M371 591c0 0 49-12 63-81 14-69 34-100 45-118 8-11 13-24 13-37 0-56-87-101-195-101s-195 45-195 101c0 14 6 27 15 39l1 1c8 9 57 71 52 109-5 40-28 210 8 297s122 116 198 105c65-10 106-56 143-199 37-146-148-116-148-116Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+42.48%{d:path("M400 581c0 0 124 46 138-23 14-68 10-131 21-150 8-11-11-34-11-47 0-55-87-101-195-101s-195 46-195 101c0 14 6 27 15 39l1 1c8 9 57 72 52 109-5 40-28 210 8 298s122 116 198 104c65-10 96-62 119-209 23-151-151-122-151-122Z")}
+43.36%,100%{d:path("M403 580c0 0 147 83 153-30 13-68 16-126 26-145 8-11-7-32-7-45 0-55-87-101-195-101s-195 46-195 101c0 14 6 27 15 39l1 1c8 9 57 71 53 109-6 40-35 210 2 298s122 116 198 104c68-12 96-62 119-210 23-151-170-121-170-121Z")}
+}
+@keyframes saxophone-saxophone-translate-3 {
+0%,38.94%{translate:845px 192.6px}
+39.82%{translate:841.2px 195.5px}
+40.71%{translate:836.2px 199.4px}
+41.59%{translate:830.4px 204px}
+42.48%,100%{translate:826.3px 207.2px}
+}
+@keyframes saxophone-saxophone-rotate-4 {
+0%,38.94%{rotate:9.33deg}
+39.82%{rotate:8.11deg}
+40.71%{rotate:6.15deg}
+41.59%{rotate:2.58deg}
+42.48%,100%{rotate:0deg}
+}
+@keyframes saxophone-saxophone-shown-5 {
+0%,43.36%,100%{opacity:0}
+38.94%{opacity:1}
+}
+@keyframes saxophone-hole-translate-2 {
+31.86%,0%{translate:195.2px 328.5px}
+32.74%{translate:195.7px 328.5px}
+33.63%{translate:197.4px 328.7px}
+34.51%{translate:200.4px 329.1px}
+35.4%{translate:205px 329.8px}
+36.28%{translate:211.5px 330.9px}
+37.17%{translate:220.3px 332.5px}
+38.05%{translate:232.2px 334.7px}
+38.94%{translate:248.1px 337.3px}
+39.82%{translate:269.6px 340.1px}
+40.71%{translate:298.2px 342.7px}
+41.59%{translate:331.6px 344.2px}
+42.48%{translate:355.2px 344.5px}
+43.36%{translate:433.6px 342.5px}
+44.25%,100%{translate:519px 338.9px}
+}
+@keyframes saxophone-brightness-shape {
+0%,42.48%{d:path("M85 10c4 0 7-1 9 1 5 2 8 7 9 12-10 41-25 61-13 136 5 55 5 111-3 159-8 43-29 84-46 108-1 2-5 1-4-2 10-27 21-94 14-134-8-41-11-78-23-120-9-37-14-61-20-100-4-23-2-28-6-45-1-7-1-10 6-11 10-2 19-1 29-1 16-1 32-2 48-3Z")}
+44.25%{d:path("M87 12c3 0 7 1 9 2 5 3 6 9 7 14-1 39-18 69-22 118-11 55-19 112-20 167-2 41-3 83 9 110 1 3-2 5-4 3-18-23-28-71-37-109-10-40-15-81-17-122-1-38 6-99 1-138-3-21-6-27-10-41-3-8 0-11 7-11 10 0 19 2 29 3 16 2 32 3 48 4Z")}
+45.13%{d:path("M88 13c3 0 6 1 9 3 4 2 5 8 6 14 2 38-15 72-25 112-17 55-27 112-26 169 0 40 6 83 28 111 2 3-1 6-4 4-28-21-44-62-55-99-11-40-16-82-14-124 1-38 13-111 7-151-2-19-6-26-11-40-3-7 1-10 8-10 10 0 19 2 28 4 16 3 33 5 49 7Z")}
+91.15%,46.02%{d:path("M88 13c3 1 6 1 9 3 4 3 5 9 6 14 3 38-14 74-27 110-19 55-30 112-28 170 1 40 10 83 36 112 3 2 0 6-3 4-32-20-52-58-63-95-12-40-17-82-14-124 3-38 16-117 11-157-3-19-7-26-12-39-3-8 1-11 9-11 9 1 18 3 28 5 16 4 32 6 48 8Z");animation-timing-function:cubic-bezier(.17,0,.83,.83)}
+92.04%{d:path("M110 8c3 0 6 0 9 2 4 3 6 8 7 13-1 40-17 70-20 119-11 55-17 112-18 166-2 42-2 84 9 112 1 2-2 4-4 2-18-23-28-71-38-109-11-41-15-81-18-122-2-38 5-98-1-137-3-21-5-27-10-41-3-8 0-11 7-11 10-1 19 1 28 2 17 2 33 3 49 4Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+92.92%{d:path("M258-6c3 0 6 0 9 1 5 2 7 7 9 12-7 42-22 64-11 132 2 55 2 111-3 161-6 43-20 85-30 111-1 2-4 1-4-1 2-27 6-90-3-129-9-41-14-78-24-120-9-37-10-69-18-108-4-23-3-28-8-44-2-7-1-10 6-11 9-2 19-1 28-1 17-1 33-2 49-3Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+93.81%,100%{d:path("M326-15c3-1 6-2 9-1 5 2 8 7 10 12-13 43-25 57-1 144 15 56 22 111 12 155-10 45-38 87-69 111-3 2-6-1-4-4 22-31 40-109 33-150-8-41-13-75-31-117-16-35-26-41-35-79-5-24-2-28-5-46-2-8-2-10 4-12 9-3 19-4 29-5 16-2 32-5 48-8Z")}
+}
+@keyframes saxophone-brightness-translate {
+0%,42.48%{translate:194.9px 662.1px}
+43.36%{translate:302.9px 661.4px}
+44.25%{translate:410.9px 658.5px}
+45.13%{translate:498.9px 654.8px}
+46.02%{translate:586.9px 650.4px}
+46.9%{translate:617.2px 648.7px}
+47.79%{translate:649.1px 646px}
+48.67%{translate:665.2px 643.9px}
+49.56%{translate:675px 642.1px}
+50.44%{translate:681.5px 640.9px}
+51.33%{translate:686px 640px}
+52.21%{translate:689px 639.5px}
+53.1%{translate:690.8px 639.3px}
+53.98%{translate:691.9px 639.2px}
+81.42%,54.87%{translate:692.2px 639.1px}
+82.3%{translate:691.8px 639.1px}
+83.19%{translate:683.4px 641.9px}
+84.07%{translate:668px 642px}
+84.96%{translate:655.3px 641.2px}
+85.84%{translate:640.3px 639.6px}
+86.73%{translate:625.8px 637.9px}
+87.61%{translate:611.4px 640px}
+88.5%{translate:599.8px 644.5px}
+89.38%{translate:592.7px 647.8px}
+90.27%{translate:590.1px 648.7px}
+91.15%{translate:522.6px 653.3px}
+92.04%,100%{translate:468.1px 658.7px}
+}
+@keyframes saxophone-brightness-rotate {
+0%,42.48%,90.27%,46.02%{rotate:0.05deg}
+44.25%{rotate:5.05deg}
+92.04%,100%{rotate:-2.95deg}
+}
+@keyframes saxophone-saxophone-translate-4 {
+44.25%,0%,42.48%{translate:87.7px 261.2px}
+49.56%{translate:86.8px 261px}
+51.33%{translate:85.9px 260.7px}
+53.1%{translate:84.3px 260.2px}
+53.98%{translate:82.8px 259.8px}
+54.87%{translate:80.3px 259px}
+55.75%{translate:75.1px 257.5px}
+56.64%{translate:71.2px 256.3px}
+57.52%{translate:69.5px 255.8px}
+58.41%{translate:68.7px 255.5px}
+60.18%{translate:67.9px 255.3px}
+90.27%,61.95%{translate:67.7px 255.2px}
+92.04%,100%{translate:67.7px 275.2px}
+}
+@keyframes saxophone-saxophone-rotate-5 {
+44.25%,0%,42.48%,92.04%,100%{rotate:0deg}
+61.95%{rotate:-13deg;animation-timing-function:cubic-bezier(.55,0,.38,1)}
+70.8%{rotate:-9deg;animation-timing-function:cubic-bezier(.35,0,.46,1)}
+81.42%{rotate:-13deg;animation-timing-function:cubic-bezier(.39,0,.83,.83)}
+90.27%{rotate:-0.27deg;animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+}
+@keyframes saxophone-brightness-shown {
+0%,93.81%,100%{opacity:0}
+42.48%{opacity:1}
+}
+@keyframes saxophone-brightness-translate-2 {
+31.86%,0%{translate:142.6px 639.9px}
+32.74%{translate:143.1px 639.9px}
+33.63%{translate:144.9px 640.2px}
+34.51%{translate:148px 640.6px}
+35.4%{translate:152.8px 641.3px}
+36.28%{translate:159.7px 642.4px}
+37.17%{translate:169px 643.9px}
+38.05%{translate:181.6px 646px}
+38.94%{translate:198.4px 648.7px}
+39.82%{translate:220.9px 652.2px}
+40.71%{translate:250.8px 656.5px}
+41.59%{translate:285.8px 660.4px}
+42.48%,100%{translate:310.6px 661.8px}
+}
+@keyframes saxophone-brightness-shown-3 {
+0%{opacity:1}
+42.48%,100%{opacity:0}
+}
+@keyframes saxophone-brightness-translate-3 {
+0%,93.81%{translate:310.6px 661.9px}
+94.69%{translate:277.7px 657px}
+95.58%{translate:246.3px 652.2px}
+96.46%{translate:219.4px 648.2px}
+97.35%{translate:197.3px 645px}
+98.23%{translate:177.1px 642.6px}
+99.12%{translate:162.6px 641px}
+100%{translate:150.4px 640.3px}
+}
+@keyframes saxophone-brightness-shown-5 {
+0%{opacity:0}
+93.81%,100%{opacity:1}
+}
+@keyframes saxophone-saxophone-translate-5 {
+0%,31.86%,83.19%,3.54%,56.64%{translate:512px 512px}
+0.88%{translate:512px 510.7px}
+1.77%{translate:512px 510px}
+32.74%,55.75%{translate:512px 512.6px}
+33.63%,54.87%{translate:512px 514.4px}
+34.51%,53.98%{translate:512px 517.2px}
+35.4%,53.1%{translate:512px 520.7px}
+36.28%,52.21%{translate:512px 524.8px}
+39.82%,48.67%{translate:512px 543.2px}
+40.71%,47.79%{translate:512px 547.3px}
+41.59%,46.9%{translate:512px 550.8px}
+42.48%,46.02%{translate:512px 553.6px}
+43.36%,45.13%{translate:512px 555.4px}
+44.25%{translate:512px 556px}
+84.07%{translate:517.6px 512.8px}
+84.96%{translate:526.5px 514.5px}
+85.84%{translate:529.1px 516.3px}
+86.73%{translate:530.5px 519px}
+87.61%{translate:531.1px 522.1px}
+89.38%{translate:530.7px 528.3px}
+92.04%{translate:528.1px 537.3px}
+93.81%{translate:525.3px 542.9px}
+94.69%{translate:523.4px 545.3px}
+95.58%{translate:520.7px 545.3px}
+96.46%{translate:518.4px 540px}
+97.35%{translate:516.7px 534.5px}
+100%{translate:512.8px 517.7px}
+}
+</style>
+<g class="saxophone-saxophone-14"><g transform="translate(-512 -512)"><g class="saxophone-mouthpiece-shown-2"><g class="saxophone-saxophone"><g transform="translate(-794.5 -145)"><g class="saxophone-mouthpiece-2"><g class="saxophone-mouthpiece-3"><path class="saxophone-mouthpiece" d="M13 44l-13 21c0 0 7 23 51 39s112 13 112 13 15-10 9-25-18-10-37-34-17-38-42-48-53-10-65 6-15 28-15 28Z"/></g></g></g></g></g><g class="saxophone-mouthpiece-shown-4"><g class="saxophone-saxophone-2"><g transform="translate(-794.5 -145)"><g transform="matrix(1 0 0 1 787 115.9)"><path class="saxophone-mouthpiece-4" d="M-199-8l-6 24c0 0 12 20 51 22s61-27 61-27 6-8 5-20-2-8-15-21-17-31-39-33-46 5-53 24-4 31-4 31Z"/></g></g></g></g><g class="saxophone-mouthpiece-shown-6"><g class="saxophone-saxophone-3"><g transform="translate(59.5 -199)"><g class="saxophone-mouthpiece-6"><g transform="translate(127.9 -3.9)"><path class="saxophone-mouthpiece-5" d="M-98 3l-15 19c0 0 4 24 45 44s88 17 88 17 13-5 13-19-6-11-17-33-8-38-31-51-50-17-65-3-18 26-18 26Z"/></g></g></g></g></g><g class="saxophone-mouthpiece-shown-6"><g class="saxophone-saxophone-3"><g transform="translate(59.5 -199)"><path class="saxophone-saxophone-4" d="M297 8c17-9 29-11 45-10 28 2 52 31 54 76 3 42 9 136 17 188 32 70 68 211 68 211s-178 114-192 45-62-105-73-124c-8-11-13-24-13-37 0-55 87-101 195-101s195 46 195 101c0 14-6 27-15 39l-1 1c-7 9-47 70-42 107 5 40 57 198 20 286s-98 128-174 116c-65-10-170-94-146-219 64-331 37-501 37-501s0-33-3-65c-3-25-3-33-3-44 1-10 1-15 6-33 7-22 14-30 25-36Z"/></g></g></g><g class="saxophone-mouthpiece-shown-2"><g class="saxophone-saxophone"><g transform="translate(-794.5 -145)"><path class="saxophone-saxophone-5" d="M831 128c-14-8-41-49-52-75-11-26-34-52-80-52-42-1-59 15-80 54-21 38-301 556-301 556s0-44 14-113c14-68 34-99 45-118 8-11 13-24 13-37 0-55-87-101-195-101s-195 46-195 101c0 14 6 27 15 39l1 1c8 9 57 72 52 109-5 40-28 210 8 298s122 116 198 104c65-10 126-46 188-181 62-135 230-572 230-572s13-42 28-22c14 20 36 51 67 62 31 11 40-13 44-19 4-5 14-26 0-34Z"/></g></g></g><g class="saxophone-mouthpiece-shown-4"><g class="saxophone-saxophone-2"><g transform="translate(-794.5 -145)"><path class="saxophone-saxophone-6" d="M637 72c-15-3-7-16-17-38-13-25-19-49-61-33-41 15-47 35-53 80-6 43-106 500-106 500s76 4 90-65 34-99 45-118c8-11 13-24 13-37 0-55-49-91-157-91s-115 38-115 93c0 14 6 27 15 39 1 1-56 5-56 5 25 37 57 65 43 149-6 40-42 167-14 258 20 66 88 102 168 98 66-3 96-62 119-209 23-151 47-535 47-535s1-42 3-40c9 7 19 10 30 5 5-2 14-12 16-22 4-13 6-33-10-39Z"/></g></g></g><g class="saxophone-mouthpiece-shown-2"><g class="saxophone-saxophone"><g transform="translate(-794.5 -145)"><g class="saxophone-buttons-2"><g transform="translate(-194 -36.5)"><path class="saxophone-buttons" d="M47 312c25 0 46 21 46 46s-21 47-46 47-47-21-47-47 21-46 47-46Z"/><path class="saxophone-buttons" d="M96 208c25 0 44 20 44 45s-19 44-44 44-45-20-45-44 20-45 45-45Z"/><path class="saxophone-buttons" d="M145 104c24 0 43 19 43 43s-19 43-43 43-43-19-43-43 19-43 43-43Z"/><path class="saxophone-buttons" d="M194 0c23 0 42 19 42 42s-19 41-42 41-41-19-41-41 19-42 41-42Z"/></g></g></g></g></g><g class="saxophone-buttons-shown-2"><g class="saxophone-saxophone-3"><g transform="translate(59.5 -199)"><g class="saxophone-buttons-3"><g transform="translate(-194 -36.5)"><path class="saxophone-buttons" d="M47 312c25 0 46 21 46 46s-21 47-46 47-47-21-47-47 21-46 47-46Z"/><path class="saxophone-buttons" d="M96 208c25 0 44 20 44 45s-19 44-44 44-45-20-45-44 20-45 45-45Z"/><path class="saxophone-buttons" d="M145 104c24 0 43 19 43 43s-19 43-43 43-43-19-43-43 19-43 43-43Z"/><path class="saxophone-buttons" d="M194 0c23 0 42 19 42 42s-19 41-42 41-41-19-41-41 19-42 41-42Z"/></g></g></g></g></g><g class="saxophone-mouthpiece-shown-4"><g class="saxophone-saxophone-2"><g transform="translate(-794.5 -145)"><path class="saxophone-saxophone-7" d="M574 478c10-128-61 93-28 19 28-64 34-80 45-99 8-11 13-24 13-37 0-55-87-101-195-101s-195 46-195 101c0 14 6 27 15 39l1 1c8 9 57 72 52 109-5 40-28 210 8 298s87 110 164 106c88-4 122-66 132-142 19-152-22-162-12-294Z"/></g></g></g><g class="saxophone-saxophone-shown-2"><g transform="matrix(1 0 0 1 147.2 62.2)"><path class="saxophone-saxophone-8" d="M401 473c0 0-178 114-192 45-14-68-62-105-73-124-8-11-13-24-13-37 0-55 87-101 195-101s195 46 195 101c0 14-6 27-15 39l-1 1c-7 9-31 68-26 105 5 40 22 180-8 288-25 91-86 128-162 116-65-10-170-94-146-219 64-331 246-214 246-214Z"/></g></g><g class="saxophone-saxophone-shown-4"><g class="saxophone-saxophone-10"><g transform="translate(59.5 -199)"><path class="saxophone-saxophone-9" d="M512 604c0 0 3-47-11-116s-36-100-46-118c-9-11-8-17-8-30 0-56 75-95 182-95s195 36 195 92c0 14-5 27-15 39l-1 1c-7 9-49 67-44 105 5 40 30 209-6 297s-120 116-196 105c-65-10-124-50-180-184-54-149 130-96 130-96Z"/></g></g></g><g class="saxophone-buttons-shown-2"><g class="saxophone-saxophone-3"><g transform="translate(59.5 -199)"><g class="saxophone-hole-2"><g transform="translate(-136.1 -56)"><path class="saxophone-hole" d="M136 0c75 0 136 25 136 56s-61 56-136 56-136-25-136-56 61-56 136-56Z"/></g></g></g></g></g><g class="saxophone-saxophone-shown-6"><g class="saxophone-saxophone-12"><g transform="translate(-794.5 -145)"><path class="saxophone-saxophone-11" d="M348 600c0 0 28-26 42-95 14-69 35-100 45-118 8-11 13-24 13-37 0-56-87-101-195-101s-195 45-195 101c0 14 6 27 15 39l1 1c8 9 57 71 53 109-6 40-29 210 7 297s122 116 198 105c65-10 115-52 162-192 48-141-146-109-146-109Z"/></g></g></g><g class="saxophone-mouthpiece-shown-2"><g class="saxophone-saxophone"><g transform="translate(-794.5 -145)"><g class="saxophone-hole-3"><g transform="translate(-136.1 -56)"><path class="saxophone-hole" d="M136 0c75 0 136 25 136 56s-61 56-136 56-136-25-136-56 61-56 136-56Z"/></g></g></g></g></g><g class="saxophone-brightness-shown-2"><g class="saxophone-saxophone-13"><g transform="translate(59.5 -199)"><g class="saxophone-brightness-2"><g transform="translate(-53.1 -214.3)"><path class="saxophone-brightness" d="M85 10c4 0 7-1 9 1 5 2 8 7 9 12-10 41-25 61-13 136 5 55 5 111-3 159-8 43-29 84-46 108-1 2-5 1-4-2 10-27 21-94 14-134-8-41-11-78-23-120-9-37-14-61-20-100-4-23-2-28-6-45-1-7-1-10 6-11 10-2 19-1 29-1 16-1 32-2 48-3Z"/></g></g></g></g></g><g class="saxophone-brightness-shown-4"><g class="saxophone-saxophone"><g transform="translate(-794.5 -145)"><g class="saxophone-brightness-4"><g transform="translate(-53.1 -214.3)"><path class="saxophone-brightness-3" d="M88 13c3 1 6 1 9 3 4 3 5 9 6 14 3 38-14 74-27 110-19 55-30 112-28 170 1 40 10 83 36 112 3 2 0 6-3 4-32-20-52-58-63-95-12-40-17-82-14-124 3-38 12-76 13-114 1-14 0-29-2-43s-7-26-12-39c-3-8 1-11 9-11 9 1 18 3 28 5 16 4 32 6 48 8Z"/></g></g></g></g></g><g class="saxophone-brightness-shown-6"><g class="saxophone-saxophone-2"><g transform="translate(-794.5 -145)"><g class="saxophone-brightness-5"><g transform="translate(-53.1 -214.3)"><path class="saxophone-brightness-3" d="M88 13c3 1 6 1 9 3 4 3 5 9 6 14 3 38-14 74-27 110-19 55-30 112-28 170 1 40 10 83 36 112 3 2 0 6-3 4-32-20-52-58-63-95-12-40-17-82-14-124 3-38 12-76 13-114 1-14 0-29-2-43s-7-26-12-39c-3-8 1-11 9-11 9 1 18 3 28 5 16 4 32 6 48 8Z"/></g></g></g></g></g></g></g>
+</svg>

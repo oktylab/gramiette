@@ -1,0 +1,28 @@
+import { z } from 'zod'
+import { Corrections, Heights, ReadFrom, Track, Unmapped } from './activityTrack'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const ActivityUnmapped = z.object({ id: z.guid(), unmapped: Unmapped.nullable() })
+
+export type ActivityUnmapped = z.infer<typeof ActivityUnmapped>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const ActivityFillInput = z.object({
+  unmapped: Unmapped,
+  way: z
+    .object({
+      corrections: Corrections,
+      ground: Heights.optional(),
+      track: Track,
+      readFrom: ReadFrom,
+      startedAt: z.iso.datetime(),
+      finishedAt: z.iso.datetime(),
+      startMoved: z.number().int(),
+      endMoved: z.number().int(),
+    })
+    .nullable(),
+})
+
+export type ActivityFillInput = z.infer<typeof ActivityFillInput>

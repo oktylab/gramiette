@@ -1,0 +1,716 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji love-letter">
+<style>
+.love-letter { --loop: 3.067s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.love-letter-heart { fill: var(--emoji-red-47) }
+.love-letter-heart-2 { animation: love-letter-heart-translate var(--time) cubic-bezier(.33,0,.67,1), love-letter-heart-scale var(--time) linear }
+.love-letter-nl-envelope { animation: love-letter-nl-envelope-translate var(--time) linear }
+.love-letter-heart-shown-2 { animation: love-letter-heart-shown var(--time) steps(1, end) }
+.love-letter-envelope { fill: var(--emoji-blue-174); animation: love-letter-envelope-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.love-letter-nl-envelope-2 { animation: love-letter-nl-envelope-translate-2 var(--time) linear }
+.love-letter-envelope-shown-2 { animation: love-letter-envelope-shown var(--time) steps(1, end) }
+.love-letter-envelope-2 { fill: var(--emoji-blue-174); animation: love-letter-envelope-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.love-letter-nl-envelope-3 { animation: love-letter-nl-envelope-translate-3 var(--time) linear }
+.love-letter-envelope-shown-4 { animation: love-letter-envelope-shown-3 var(--time) steps(1, end) }
+.love-letter-envelope-base { fill: #ffffff }
+.love-letter-envelope-base-2 { fill: var(--emoji-blue-174); animation: love-letter-envelope-base-shape var(--time) cubic-bezier(.45,0,.15,1) }
+.love-letter-envelope-base-3 { fill: none; stroke: var(--emoji-blue-174); stroke-width: 32 }
+.love-letter-nl-envelope-4 { animation: love-letter-nl-envelope-translate-4 var(--time) cubic-bezier(.2,0,.83,1) }
+.love-letter-envelope-3 { fill: var(--emoji-blue-174); animation: love-letter-envelope-shape-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.love-letter-heart-3 { fill: var(--emoji-red-47); animation: love-letter-heart-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.love-letter-heart-4 { fill: var(--emoji-red-29); animation: love-letter-heart-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.love-letter-heart-5 { animation: love-letter-heart-translate-2 var(--time) cubic-bezier(.23,.23,.47,.79), love-letter-heart-scale-2 var(--time) linear }
+.love-letter-nl-envelope-5 { animation: love-letter-nl-envelope-translate-5 var(--time) linear }
+.love-letter-heart-shown-4 { animation: love-letter-heart-shown-3 var(--time) steps(1, end) }
+.love-letter-heart-6 { fill: var(--emoji-pink-22) }
+.love-letter-heart-7 { fill: var(--emoji-pink-21) }
+.love-letter-heart-8 { animation: love-letter-heart-translate-3 var(--time) linear, love-letter-heart-rotate var(--time) cubic-bezier(.17,.17,.83,1.03), love-letter-heart-scale-3 var(--time) linear }
+.love-letter-envelope-mask { animation: love-letter-envelope-mask-translate var(--time) linear }
+.love-letter-nl-envelope-6 { animation: love-letter-nl-envelope-translate-6 var(--time) linear }
+.love-letter-heart-shown-6 { animation: love-letter-heart-shown-5 var(--time) steps(1, end) }
+.love-letter-heart-9 { animation: love-letter-heart-translate-4 var(--time) linear, love-letter-heart-rotate-2 var(--time) cubic-bezier(.33,0,.67,1), love-letter-heart-scale-4 var(--time) linear }
+.love-letter-envelope-mask-2 { animation: love-letter-envelope-mask-translate-2 var(--time) linear }
+.love-letter-nl-envelope-7 { translate: 512px 662px }
+.love-letter-envelope-mask-shown-2 { animation: love-letter-envelope-mask-shown var(--time) steps(1, end) }
+.love-letter-heart-shown-8 { animation: love-letter-heart-shown-7 var(--time) steps(1, end) }
+.love-letter-heart-10 { animation: love-letter-heart-translate-5 var(--time) linear, love-letter-heart-rotate-3 var(--time) linear, love-letter-heart-scale-5 var(--time) linear }
+.love-letter-envelope-mask-ok { fill: #ffffff; animation: love-letter-envelope-mask-ok-shape var(--time) cubic-bezier(1,0,.15,1) }
+.love-letter-envelope-mask-ok-2 { animation: love-letter-envelope-mask-ok-translate var(--time) linear }
+.love-letter-nl-envelope-8 { animation: love-letter-nl-envelope-translate-7 var(--time) linear }
+.love-letter-heart-shown-10 { animation: love-letter-heart-shown-9 var(--time) steps(1, end) }
+.love-letter-heart-11 { animation: love-letter-heart-translate-6 var(--time) linear, love-letter-heart-rotate-4 var(--time) cubic-bezier(.33,0,.83,1), love-letter-heart-scale-6 var(--time) cubic-bezier(.17,0,.67,1) }
+.love-letter-envelope-mask-3 { animation: love-letter-envelope-mask-translate-3 var(--time) linear }
+.love-letter-nl-envelope-9 { animation: love-letter-nl-envelope-translate-8 var(--time) linear }
+.love-letter-envelope-mask-shown-4 { animation: love-letter-envelope-mask-shown-3 var(--time) steps(1, end) }
+.love-letter-heart-shown-12 { animation: love-letter-heart-shown-11 var(--time) steps(1, end) }
+.love-letter-heart-12 { fill: var(--emoji-red-47); animation: love-letter-heart-shape-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.love-letter-heart-13 { fill: var(--emoji-red-29); animation: love-letter-heart-shape-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.love-letter-heart-14 { animation: love-letter-heart-translate-7 var(--time) cubic-bezier(.45,0,.15,1), love-letter-heart-scale-7 var(--time) linear }
+.love-letter-nl-envelope-10 { animation: love-letter-nl-envelope-translate-9 var(--time) linear }
+.love-letter-heart-shown-14 { animation: love-letter-heart-shown-13 var(--time) steps(1, end) }
+@keyframes love-letter-heart-translate {
+0%,22.28%{translate:50px -342px;animation-timing-function:cubic-bezier(.29,.9,.61,.62)}
+22.83%{translate:50.3px -376.7px;animation-timing-function:cubic-bezier(.07,1,.35,1)}
+30.43%{translate:51.3px -410.5px;animation-timing-function:cubic-bezier(.4,0,.67,1)}
+36.96%{translate:51.3px -396.5px}
+43.48%{translate:51.3px -404.5px}
+73.91%,50%{translate:51.3px -400.5px;animation-timing-function:cubic-bezier(.58,0,.85,.49)}
+82.61%{translate:51px -295.4px;animation-timing-function:linear}
+83.15%{translate:50.9px -268.3px;animation-timing-function:linear}
+83.7%,100%{translate:50.8px -226.8px}
+}
+@keyframes love-letter-heart-scale {
+0%,22.28%{scale:1 -0.265}
+22.83%{scale:1 -0.413}
+23.37%{scale:1 -0.538}
+23.91%{scale:1 -0.636}
+24.46%{scale:1 -0.715}
+25%{scale:1 -0.779}
+25.54%{scale:1 -0.831}
+26.09%{scale:1 -0.873}
+26.63%{scale:1 -0.907}
+27.17%{scale:1 -0.935}
+27.72%{scale:1 -0.957}
+28.26%{scale:1 -0.973}
+28.8%{scale:1 -0.986}
+29.35%{scale:1 -0.994}
+29.89%{scale:1 -0.999}
+73.91%,30.43%{scale:1 -1}
+75%{scale:1 -0.997}
+76.09%{scale:1 -0.988}
+76.63%{scale:1 -0.981}
+77.17%{scale:1 -0.972}
+77.72%{scale:1 -0.96}
+78.26%{scale:1 -0.945}
+78.8%{scale:1 -0.926}
+79.35%{scale:1 -0.904}
+79.89%{scale:1 -0.877}
+80.43%{scale:1 -0.844}
+80.98%{scale:1 -0.804}
+81.52%{scale:1 -0.753}
+82.07%{scale:1 -0.689}
+82.61%{scale:1 -0.604}
+83.15%{scale:1 -0.486}
+83.7%,100%{scale:1 -0.302}
+}
+@keyframes love-letter-nl-envelope-translate {
+0%,22.28%{translate:512px 654.7px}
+22.83%{translate:512px 656.8px}
+23.91%{translate:512px 659.9px}
+25%{translate:512px 661.5px}
+76.09%,26.09%{translate:512px 662px;animation-timing-function:cubic-bezier(.32,0,.65,1)}
+79.35%{translate:512px 682px}
+79.89%{translate:512px 681.8px}
+80.43%{translate:512px 681.1px}
+80.98%{translate:512px 679.7px}
+81.52%{translate:512px 677.6px}
+82.07%{translate:512px 674.4px}
+82.61%{translate:512px 669.8px}
+83.15%{translate:512px 663.1px}
+83.7%,100%{translate:512px 652.7px}
+}
+@keyframes love-letter-heart-shown {
+0%,83.7%,100%{opacity:0}
+22.28%{opacity:1}
+}
+@keyframes love-letter-envelope-shape {
+0%,22.28%{d:path("M459-284c0 0-5-29-19-37l-373-93c-18-3-47-10-68-9-20-1-48 6-67 10l-379 94c-11 6-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z")}
+22.83%{d:path("M459-284c0 0-5-29-19-37l-373-138c-14-6-32-18-69-19-24-1-53 13-66 20l-379 139c-11 6-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z")}
+23.91%{d:path("M459-284c0 0-5-29-19-37l-373-187c-14-6-32-18-69-18-24-1-53 13-66 19l-379 188c-11 6-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z")}
+25%{d:path("M459-284c0 0 2-27-12-35l-380-219c-14-6-32-18-69-19-24-1-52 13-66 20l-379 218c-11 6-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z")}
+26.09%,100%{d:path("M459-284c0 0 1-28-13-36l-379-218c-14-6-32-18-69-19-24-1-52 13-66 20l-379 218c-11 6-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z")}
+}
+@keyframes love-letter-nl-envelope-translate-2 {
+0%,22.28%{translate:512px 654.7px}
+22.83%{translate:512px 656.8px}
+23.91%{translate:512px 659.9px}
+25%{translate:512px 661.5px}
+26.09%,27.72%,100%{translate:512px 662px}
+}
+@keyframes love-letter-envelope-shown {
+0%,27.72%,100%{opacity:0}
+22.28%{opacity:1}
+}
+@keyframes love-letter-envelope-shape-2 {
+0%,77.17%{d:path("M459-284c0 0 4-27-10-35 0 0-406-245-443-246-24-1-453 246-453 246-13 8-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z")}
+80.43%{d:path("M459-284c0 0 4-27-10-35 0 0-427-209-444-209-27 0-452 209-452 209-13 8-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z")}
+82.61%{d:path("M459-284c0 0 10-24-12-35 0 0-440-110-446-110-9 0-448 110-448 110-13 8-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z")}
+83.7%,100%{d:path("M459-284c0 0 4-27-10-35 0 0-443-2-443-2 0 0-453 2-453 2-13 8-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z")}
+}
+@keyframes love-letter-nl-envelope-translate-3 {
+0%,77.17%{translate:512px 667.4px}
+78.26%{translate:512px 677px}
+78.8%{translate:512px 680.6px}
+79.35%{translate:512px 682px}
+79.89%{translate:512px 681.8px}
+80.43%{translate:512px 681.1px}
+80.98%{translate:512px 679.7px}
+81.52%{translate:512px 677.6px}
+82.07%{translate:512px 674.4px}
+82.61%{translate:512px 669.8px}
+83.15%{translate:512px 663.1px}
+83.7%{translate:512px 652.7px}
+84.24%{translate:512px 634.4px}
+84.78%,100%{translate:512px 592px}
+}
+@keyframes love-letter-envelope-shown-3 {
+0%,84.78%,100%{opacity:0}
+77.17%{opacity:1}
+}
+@keyframes love-letter-envelope-base-shape {
+17.39%,0%,73.91%,93.48%,100%{d:path("M49 18c-14 11-31 17-49 18-18-1-35-7-49-18l-157-70-245 335c-2 3-2 6 1 9 2 2 6 3 9 3 2 0 4 0 6-2l0 0 268-319 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 262 319 1 0c4 4 10 3 14-1 3-3 3-6 1-9l-242-334-154 69Z")}
+25%,20.65%{d:path("M50 26c-14 11-31 17-49 18-18-1-35-7-49-18l-157-78-246 335c-2 3-2 6 1 9 2 2 6 3 9 3 2 0 4 0 6-2l0 0 268-319 98 86c19 18 44 27 70 28 26-1 51-10 70-28l96-86 262 319 1 0c4 4 10 3 14-1 3-3 3-6 1-9l-244-337-151 80Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+30.43%{d:path("M50 25c-14 11-31 17-49 18-18-1-35-7-49-18l-157-77-246 335c-2 3-2 6 1 9 2 2 6 3 9 3 2 0 4 0 6-2l0 0 268-319 98 86c19 18 44 27 70 28 26-1 51-10 70-28l96-86 262 319 1 0c4 4 10 3 14-1 3-3 3-6 1-9l-244-337-151 79Z");animation-timing-function:cubic-bezier(.17,.17,.15,1)}
+}
+@keyframes love-letter-nl-envelope-translate-4 {
+7.61%,0%,96.74%,100%{translate:512px 512px}
+14.13%{translate:512px 488px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+76.09%,26.09%{translate:512px 662px;animation-timing-function:cubic-bezier(.32,0,.65,1)}
+79.35%{translate:512px 682px;animation-timing-function:cubic-bezier(.85,0,.15,1)}
+90.22%{translate:512px 502px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+}
+@keyframes love-letter-envelope-shape-3 {
+6.52%,0%,93.48%,100%{d:path("M459-284c0 0-12-13-28-1l-387 307c-14 12-26 28-44 29-18-1-34-19-48-31l-383-305c-16-12-28 1-28 1l-2 2 3 1c0 0 9 2 13 6l241 226 37 23 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 35-25 243-224c4-4 13-6 13-6l3-1-2-2Z");animation-timing-function:cubic-bezier(.45,0,.15,1)}
+10.87%{d:path("M459-284c0 0-12-13-28-1l-382 334c-14 11-31 17-49 18-18-1-35-7-49-18l-382-334c-16-12-28 1-28 1l-2 2 3 1c0 0 9 2 13 6l239 250 39 15 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-16 242-249c4-4 13-6 13-6l3-1-2-2Z");animation-timing-function:cubic-bezier(1,0,.15,1)}
+30.43%{d:path("M459-284c0 0 3-22-11-35l-377-255c-14-10-32-26-74-27-24-1-56 18-70 28l-383 258c-9 10-4 29-4 29l2 4 0 1c0 0 9 2 13 6l239 223 39 26 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-25 242-224c4-4 13-6 13-6l3-1-2-2Z");animation-timing-function:cubic-bezier(.45,0,.67,1)}
+36.96%{d:path("M459-284c0 0 6-20-8-34l-380-240c-14-10-32-26-74-27-24-1-56 18-70 28l-383 242c-9 10-4 29-4 29l2 4 0 1c0 0 9 2 13 6l239 223 39 26 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-25 242-224c4-4 13-6 13-6l3-1-2-2Z")}
+43.48%{d:path("M459-284c0 0 8-19-6-32l-382-250c-14-10-32-26-74-27-24-1-56 18-70 28l-383 250c-9 10-4 29-4 29l2 4 0 1c0 0 9 2 13 6l239 223 39 26 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-25 242-224c4-4 13-6 13-6l3-1-2-2Z")}
+50%{d:path("M459-284c0 0 8-19-5-32l-383-246c-14-10-32-26-74-27-24-1-56 18-70 28l-382 245c-9 10-5 30-5 30l2 4 0 1c0 0 9 2 13 6l239 223 39 26 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-25 242-224c4-4 13-6 13-6l3-1-2-2Z");animation-timing-function:cubic-bezier(.33,0,.15,1)}
+73.91%{d:path("M459-284c0 0 8-20-6-33l-382-245c-14-10-32-26-74-27-24-1-56 18-70 28l-380 245c-10 10-7 30-7 30l2 4 0 1c0 0 9 2 13 6l239 223 39 26 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-25 242-224c4-4 13-6 13-6l3-1-2-2Z");animation-timing-function:cubic-bezier(.85,0,.15,1)}
+}
+@keyframes love-letter-heart-shape {
+0%,83.7%{d:path("M101-184c-74 0-101 87-101 87s-27-87-102-87c-56 0-120 80-96 179s198 318 198 318 174-218 198-318-40-179-97-179Z")}
+84.24%,84.78%,100%{d:path("M101-184c-74 0-101 87-101 87s-27-87-102-87c-56 0-120 44-96 144s198 224 198 224 174-124 198-224-40-144-97-144Z")}
+}
+@keyframes love-letter-heart-shape-2 {
+0%,83.7%{d:path("M90-327c-66 0-90 221-90 221s-24-221-90-221c-49 0-106 182-85 272s175 201 175 201 154-112 175-201-36-272-85-272Z")}
+84.24%,84.78%,100%{d:path("M90-184c-66 0-90 78-90 78s-24-78-90-78c-49 0-106 39-85 129s175 201 175 201 154-112 175-201-36-129-85-129Z")}
+}
+@keyframes love-letter-heart-translate-2 {
+0%,83.7%{translate:50.6px -229px}
+84.78%{translate:50.3px -62px;animation-timing-function:cubic-bezier(.12,.57,.38,1)}
+93.48%,100%{translate:50px 50.5px}
+}
+@keyframes love-letter-heart-scale-2 {
+0%,83.7%{scale:1 0.07}
+84.24%{scale:1 0.385}
+84.78%{scale:1 0.565}
+85.33%{scale:1 0.678}
+85.87%{scale:1 0.759}
+86.41%{scale:1 0.818}
+86.96%{scale:1 0.864}
+87.5%{scale:1 0.9}
+88.04%{scale:1 0.928}
+88.59%{scale:1 0.95}
+89.13%{scale:1 0.967}
+89.67%{scale:1 0.98}
+90.22%{scale:1 0.989}
+90.76%{scale:1 0.995}
+91.3%{scale:1 0.999}
+91.85%,100%{scale:1 1}
+}
+@keyframes love-letter-nl-envelope-translate-5 {
+0%,83.7%{translate:512px 652.7px}
+84.24%{translate:512px 634.4px}
+85.33%{translate:512px 549.6px}
+85.87%{translate:512px 531.3px}
+86.41%{translate:512px 520.9px}
+86.96%{translate:512px 514.2px}
+87.5%{translate:512px 509.6px}
+88.04%{translate:512px 506.4px}
+88.59%{translate:512px 504.3px}
+89.13%{translate:512px 502.9px}
+89.67%{translate:512px 502.2px}
+90.22%{translate:512px 502px;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+96.74%,100%{translate:512px 512px}
+}
+@keyframes love-letter-heart-shown-3 {
+0%{opacity:0}
+83.7%,100%{opacity:1}
+}
+@keyframes love-letter-heart-translate-3 {
+28.26%,0%,26.09%{translate:411.1px 846.2px}
+29.89%{translate:418px 816.6px}
+32.07%{translate:427.8px 777.4px}
+34.24%{translate:438.6px 738.4px}
+35.87%{translate:447.5px 709.4px}
+37.5%{translate:457.5px 680.7px}
+38.59%{translate:465px 662px}
+39.67%{translate:473.9px 643.8px}
+40.22%{translate:479.1px 635.2px}
+40.76%{translate:484.9px 627.4px}
+41.85%{translate:498px 613.3px}
+42.39%{translate:505.1px 606.8px}
+43.48%{translate:520.3px 594.9px}
+44.02%{translate:528.3px 589.5px}
+45.11%{translate:544.9px 579.6px}
+45.65%{translate:553.4px 575.1px}
+46.74%{translate:570.9px 566.9px}
+47.83%{translate:588.8px 559.8px}
+48.37%{translate:597.9px 556.7px}
+49.46%{translate:616.4px 551.2px}
+50%{translate:625.8px 548.9px}
+51.09%{translate:644.7px 545.2px}
+51.63%{translate:654.3px 543.8px}
+52.72%{translate:673.5px 542.3px}
+53.26%{translate:683.1px 542.2px}
+54.89%{translate:707.2px 541.5px}
+56.52%{translate:731.1px 539px}
+58.15%{translate:754.8px 535px}
+59.78%{translate:778.2px 529.8px}
+61.41%{translate:801.4px 523.3px}
+63.04%{translate:824px 515.3px}
+64.13%{translate:838.6px 508.7px}
+64.67%{translate:845.6px 504.8px}
+65.22%{translate:852.1px 500.2px}
+66.3%{translate:864.4px 488.2px}
+66.85%{translate:869.9px 481.6px}
+67.93%{translate:879.6px 467.4px}
+68.48%{translate:883.7px 459.9px}
+69.02%{translate:887.3px 452.1px}
+70.11%{translate:893.1px 436px}
+71.2%{translate:897px 419.3px}
+72.28%{translate:899.4px 402.3px}
+72.83%{translate:899.9px 393.7px}
+73.91%{translate:900.1px 376.6px}
+75%{translate:898.9px 359.4px}
+76.09%{translate:896.6px 342.4px}
+77.17%{translate:893.1px 325.6px}
+78.26%{translate:888.6px 309.1px}
+79.35%{translate:883px 292.9px}
+80.43%,100%{translate:876.1px 277.2px}
+}
+@keyframes love-letter-heart-rotate {
+28.26%,0%,26.09%{rotate:0deg}
+40.22%{rotate:26deg;animation-timing-function:cubic-bezier(.17,.03,.83,.97)}
+58.7%{rotate:-12deg;animation-timing-function:cubic-bezier(.16,.26,.83,1.77)}
+71.74%{rotate:-14.97deg;animation-timing-function:cubic-bezier(.17,.06,.82,.93)}
+80.43%,100%{rotate:11deg}
+}
+@keyframes love-letter-heart-scale-3 {
+28.26%,0%,26.09%{scale:0.179 0.179;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+53.26%{scale:0.8 0.8}
+54.35%{scale:0.798 0.798}
+55.43%{scale:0.79 0.79}
+56.52%{scale:0.779 0.779}
+58.15%{scale:0.755 0.755}
+59.78%{scale:0.724 0.724}
+61.41%{scale:0.688 0.688}
+63.04%{scale:0.647 0.647}
+64.67%{scale:0.601 0.601}
+66.3%{scale:0.552 0.552}
+68.48%{scale:0.481 0.481}
+70.11%{scale:0.424 0.424}
+72.28%{scale:0.343 0.343}
+74.46%{scale:0.258 0.258}
+76.63%{scale:0.168 0.168}
+78.8%{scale:0.074 0.074}
+80.43%,100%{scale:0 0}
+}
+@keyframes love-letter-envelope-mask-translate {
+47.83%,0%,26.09%{translate:0px 0px}
+48.91%,100%{translate:0px 316px}
+}
+@keyframes love-letter-nl-envelope-translate-6 {
+76.09%,0%,26.09%{translate:512px 662px;animation-timing-function:cubic-bezier(.32,0,.65,1)}
+79.35%{translate:512px 682px}
+79.89%{translate:512px 681.8px}
+80.43%{translate:512px 681.1px}
+80.98%{translate:512px 679.7px}
+81.52%{translate:512px 677.6px}
+82.07%{translate:512px 674.4px}
+82.61%{translate:512px 669.8px}
+83.15%{translate:512px 663.1px}
+83.7%,100%{translate:512px 652.7px}
+}
+@keyframes love-letter-heart-shown-5 {
+0%,83.7%,100%{opacity:0}
+26.09%{opacity:1}
+}
+@keyframes love-letter-heart-translate-4 {
+0%,22.83%{translate:345.1px 775.7px}
+23.37%{translate:349.7px 767.6px}
+23.91%{translate:354.4px 758.9px}
+25%{translate:363.7px 739.9px}
+26.09%{translate:372.1px 719.3px}
+26.63%{translate:375.8px 708.6px}
+27.17%{translate:379.1px 697.5px}
+27.72%{translate:381.8px 686.1px}
+28.26%{translate:383.9px 674.6px}
+28.8%{translate:385.3px 662.9px}
+29.35%{translate:386px 651px}
+29.89%{translate:385.8px 639.1px}
+30.43%{translate:384.8px 627.2px}
+30.98%{translate:382.8px 615.4px}
+31.52%{translate:380.1px 603.8px}
+32.07%{translate:376.4px 592.4px}
+32.61%{translate:372px 581.3px}
+33.15%{translate:366.9px 570.5px}
+33.7%{translate:361.2px 560px}
+34.78%{translate:348.3px 540.1px}
+35.33%{translate:341.2px 530.6px}
+36.41%{translate:326.3px 512.5px}
+37.5%{translate:310.7px 495.3px}
+38.59%{translate:294.7px 478.7px}
+40.22%{translate:270.7px 454.6px}
+41.85%{translate:247.5px 430.8px}
+43.48%{translate:225.7px 406.7px}
+44.57%{translate:212.4px 390.3px}
+45.11%{translate:206.2px 382px}
+46.2%{translate:194.8px 365px}
+46.74%{translate:189.7px 356.4px}
+47.83%{translate:180.7px 338.9px}
+48.91%{translate:173.4px 321.1px}
+49.46%{translate:170.5px 312.2px}
+50.54%{translate:166px 294.5px}
+51.63%{translate:163.3px 277px}
+52.72%{translate:162.2px 260.1px}
+53.8%{translate:162.5px 243.8px}
+55.43%{translate:164.8px 220.9px}
+56.52%{translate:167.4px 206.8px}
+57.61%{translate:170.5px 193.7px}
+58.7%{translate:173.8px 181.7px}
+59.78%{translate:177.3px 170.9px}
+60.87%{translate:180.8px 161.2px}
+61.96%{translate:184.1px 152.7px}
+62.5%{translate:185.6px 148.9px}
+63.59%{translate:188.3px 142.4px}
+64.67%{translate:190.6px 137.4px}
+65.76%{translate:192.2px 133.8px}
+66.85%{translate:193px 131.9px}
+67.39%,100%{translate:193.1px 131.7px}
+}
+@keyframes love-letter-heart-rotate-2 {
+0%,22.83%{rotate:18deg}
+40.22%{rotate:-14.66deg}
+60.87%,100%{rotate:14deg}
+}
+@keyframes love-letter-heart-scale-4 {
+28.26%,0%,22.83%{scale:0.25 0.25}
+28.8%{scale:0.263 0.263}
+29.35%{scale:0.279 0.279}
+30.43%{scale:0.319 0.319}
+31.52%{scale:0.363 0.363}
+34.78%{scale:0.499 0.499}
+36.41%{scale:0.564 0.564}
+38.04%{scale:0.626 0.626}
+39.67%{scale:0.682 0.682}
+41.3%{scale:0.73 0.73}
+42.39%{scale:0.757 0.757}
+42.93%{scale:0.768 0.768}
+44.02%{scale:0.786 0.786}
+44.57%{scale:0.792 0.792}
+45.11%{scale:0.796 0.796}
+45.65%{scale:0.797 0.797;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+67.39%,100%{scale:0 0}
+}
+@keyframes love-letter-envelope-mask-translate-2 {
+31.52%,0%,26.09%{translate:0px 0px}
+32.61%,100%{translate:0px 316px}
+}
+@keyframes love-letter-envelope-mask-shown {
+0%,22.83%{opacity:0}
+26.09%,100%{opacity:1}
+}
+@keyframes love-letter-heart-shown-7 {
+0%,73.91%,100%{opacity:0}
+22.83%{opacity:1}
+}
+@keyframes love-letter-heart-translate-5 {
+15.22%,0%,10.87%{translate:288.1px 754.6px}
+15.76%{translate:292.8px 740.9px}
+16.3%{translate:298.1px 727.5px}
+16.85%{translate:303.9px 714.2px}
+17.39%{translate:310.4px 701.3px}
+17.93%{translate:317.6px 688.7px}
+18.48%{translate:325.5px 676.6px}
+19.02%{translate:334.1px 665px}
+19.57%{translate:343.5px 654px}
+20.11%{translate:353.7px 643.7px}
+20.65%{translate:364.5px 634.1px}
+21.2%{translate:376px 625.4px}
+21.74%{translate:388.2px 617.5px}
+22.28%{translate:400.8px 610.4px}
+22.83%{translate:413.9px 604.2px}
+23.37%{translate:427.3px 598.7px}
+23.91%{translate:440.9px 594px}
+24.46%{translate:454.8px 589.9px}
+25%{translate:468.8px 586.3px}
+26.09%{translate:497.2px 580.4px}
+28.8%{translate:568.6px 568.7px}
+29.89%{translate:597px 563.1px}
+30.43%{translate:611px 559.7px}
+30.98%{translate:624.9px 555.6px}
+31.52%{translate:638.5px 550.8px}
+32.07%{translate:651.8px 545px}
+32.61%{translate:664.6px 538.2px}
+33.15%{translate:676.7px 530.3px}
+33.7%{translate:687.9px 521.2px}
+34.24%{translate:698.1px 510.9px}
+34.78%{translate:707.1px 499.6px}
+35.33%{translate:712.4px 491.3px}
+35.87%{translate:717.1px 481.6px}
+36.41%{translate:721px 470.9px}
+36.96%{translate:724px 459.6px}
+37.5%{translate:726.2px 447.8px}
+38.04%{translate:727.7px 435.7px}
+38.59%{translate:728.6px 423.4px}
+39.13%{translate:729.1px 411.1px}
+40.22%{translate:728.9px 386.3px}
+41.3%{translate:727.9px 361.5px}
+42.93%{translate:725.8px 324.9px}
+44.57%{translate:723.7px 289.2px}
+46.2%{translate:722.8px 254.6px}
+47.83%{translate:723.7px 221.6px}
+48.91%{translate:725.7px 200.7px}
+50%{translate:728.9px 180.8px}
+51.09%{translate:733.4px 162.2px}
+52.17%{translate:739.4px 145.2px}
+53.26%{translate:746.5px 130px}
+53.8%{translate:750.4px 123.2px}
+54.35%{translate:754.5px 116.9px}
+54.89%{translate:758.7px 111.1px}
+55.43%{translate:762.9px 105.9px}
+55.98%{translate:767px 101.3px}
+56.52%{translate:771.1px 97.1px}
+57.07%{translate:775px 93.5px}
+57.61%{translate:778.5px 90.4px}
+58.7%{translate:784.6px 85.6px}
+59.24%{translate:786.9px 83.9px}
+59.78%,100%{translate:788.6px 82.7px}
+}
+@keyframes love-letter-heart-rotate-3 {
+15.22%,0%,10.87%{rotate:0deg;animation-timing-function:cubic-bezier(.25,0,.56,1.01)}
+28.26%{rotate:20.66deg;animation-timing-function:cubic-bezier(.27,0,.59,.77)}
+44.57%{rotate:-15.76deg}
+45.11%{rotate:-16.23deg}
+45.65%{rotate:-16.32deg}
+46.2%{rotate:-16.06deg}
+46.74%{rotate:-15.49deg}
+47.28%{rotate:-14.66deg}
+47.83%{rotate:-13.59deg}
+48.37%{rotate:-12.32deg}
+49.46%{rotate:-9.27deg}
+50.54%{rotate:-5.7deg}
+51.63%{rotate:-1.79deg}
+54.89%{rotate:10.36deg}
+55.98%{rotate:14.07deg}
+56.52%{rotate:15.78deg}
+57.61%{rotate:18.81deg}
+58.15%{rotate:20.09deg}
+58.7%{rotate:21.2deg}
+59.24%{rotate:22.09deg}
+59.78%,100%{rotate:22.76deg}
+}
+@keyframes love-letter-heart-scale-5 {
+15.22%,0%,10.87%{scale:0.28 0.28}
+15.76%{scale:0.301 0.301}
+16.3%{scale:0.327 0.327}
+16.85%{scale:0.355 0.355}
+17.93%{scale:0.417 0.417}
+20.65%{scale:0.575 0.575}
+21.74%{scale:0.635 0.635}
+22.83%{scale:0.691 0.691}
+23.91%{scale:0.743 0.743}
+25%{scale:0.79 0.79}
+26.09%{scale:0.833 0.833}
+26.63%{scale:0.852 0.852}
+27.72%{scale:0.888 0.888}
+28.8%{scale:0.919 0.919}
+29.89%{scale:0.945 0.945}
+30.98%,40.76%{scale:0.967 0.967}
+32.07%,39.67%{scale:0.984 0.984}
+33.15%,38.59%{scale:0.997 0.997}
+34.24%,37.5%{scale:1.005 1.005}
+34.78%,36.96%{scale:1.008 1.008}
+35.87%{scale:1.01 1.01}
+41.85%{scale:0.944 0.944}
+42.39%{scale:0.931 0.931}
+43.48%{scale:0.9 0.9}
+44.57%{scale:0.863 0.863}
+45.65%{scale:0.821 0.821}
+46.2%{scale:0.797 0.797}
+47.28%{scale:0.746 0.746}
+48.37%{scale:0.689 0.689}
+49.46%{scale:0.627 0.627}
+51.09%{scale:0.526 0.526}
+53.8%{scale:0.347 0.347}
+54.89%{scale:0.278 0.278}
+55.98%{scale:0.212 0.212}
+56.52%{scale:0.182 0.182}
+57.07%{scale:0.154 0.154}
+57.61%{scale:0.127 0.127}
+58.15%{scale:0.103 0.103}
+58.7%{scale:0.082 0.082}
+59.24%{scale:0.062 0.062}
+59.78%,100%{scale:0.046 0.046}
+}
+@keyframes love-letter-envelope-mask-ok-shape {
+0%,10.87%{d:path("M459-284c0 0-12-13-28-1l-382 334c-14 11-31 17-49 18-18-1-35-7-49-18l-382-334c-16-12-28 1-28 1l-2 2 3 1c0 0 9 2 13 6l239 250 39 15 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-16 242-249c4-4 13-6 13-6l3-1-2-2Z")}
+30.43%{d:path("M459-284c0 0-3-25-17-38l-371-252c-14-10-32-26-74-27-24-1-56 18-70 28l-383 258c-9 10-4 29-4 29l2 4 0 1c0 0 9 2 13 6l239 223 39 26 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-25 242-224c4-4 13-6 13-6l3-1-2-2Z");animation-timing-function:cubic-bezier(.45,0,.83,.83)}
+31.52%,100%{d:path("M1747-358c0 0-13-88-64-133l-1407-878c-54-35-124-92-282-94-93-5-212 60-265 97l-1452 899c-37 34-14 102-15 102l5 14 1 5c0 0 34 8 51 20l906 787 146 92 370 308c72 60 167 95 265 97 98-2 192-37 265-97l368-307 136-91 917-789c17-13 51-20 51-20l13-3-9-9Z")}
+}
+@keyframes love-letter-envelope-mask-ok-translate {
+27.17%,0%,10.87%{translate:50px 50px}
+28.26%{translate:90px 50px}
+30.43%{translate:130px 50px}
+32.07%{translate:190.1px 51.5px}
+32.61%{translate:210px 50px}
+33.7%{translate:215.7px 48.2px}
+34.78%{translate:220.7px 45.1px}
+35.87%{translate:224.6px 40.6px}
+38.04%,100%{translate:230px 30px}
+}
+@keyframes love-letter-nl-envelope-translate-7 {
+0%,10.87%{translate:512px 500.3px}
+13.04%{translate:512px 490.9px}
+13.59%{translate:512px 489px}
+14.13%{translate:512px 488px;animation-timing-function:cubic-bezier(.2,0,0,1)}
+26.09%,59.78%,100%{translate:512px 662px}
+}
+@keyframes love-letter-heart-shown-9 {
+0%,59.78%,100%{opacity:0}
+10.87%{opacity:1}
+}
+@keyframes love-letter-heart-translate-6 {
+38.04%,0%,21.74%{translate:350.1px 784.2px}
+39.13%{translate:364.1px 772px}
+40.76%{translate:383.4px 752px}
+42.39%{translate:401.1px 730.6px}
+44.02%{translate:417.1px 707.9px}
+45.65%{translate:431.5px 684.2px}
+46.74%{translate:440.1px 667.8px}
+48.37%{translate:451.4px 642.4px}
+49.46%{translate:457.9px 625.1px}
+51.09%{translate:466px 598.5px}
+52.17%{translate:470.4px 580.5px}
+53.26%{translate:473.8px 562.3px}
+54.89%{translate:477.3px 534.7px}
+55.98%{translate:478.6px 516.3px}
+57.61%{translate:478.9px 488.5px}
+59.24%{translate:477.4px 460.8px}
+60.87%{translate:474.1px 433.2px}
+62.5%{translate:469.2px 405.6px}
+64.13%{translate:462.4px 378.4px}
+65.76%{translate:453.7px 351.7px}
+67.39%{translate:443px 325.8px}
+68.48%{translate:434.9px 309px}
+70.11%{translate:421.3px 284.5px}
+71.74%{translate:406.6px 260.6px}
+74.46%{translate:381.3px 221.3px}
+76.09%{translate:366.8px 197.3px}
+77.72%{translate:353.8px 172.5px}
+78.8%{translate:346.3px 155.4px}
+79.35%{translate:342.9px 146.7px}
+80.43%{translate:337px 129px}
+80.98%{translate:334.4px 120px}
+82.07%{translate:330.1px 101.8px}
+83.15%{translate:327px 83.4px}
+84.78%{translate:324px 55.5px}
+85.87%{translate:323.2px 36.9px}
+86.96%,100%{translate:323.1px 18.2px}
+}
+@keyframes love-letter-heart-rotate-4 {
+38.04%,0%,21.74%{rotate:14deg}
+81.52%,100%{rotate:-14deg}
+}
+@keyframes love-letter-heart-scale-6 {
+38.04%,0%,21.74%{scale:0.251 0.251}
+60.87%{scale:1.343 1.343;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+86.96%,100%{scale:0 0}
+}
+@keyframes love-letter-envelope-mask-translate-3 {
+56.52%,0%,21.74%{translate:0px 0px}
+57.61%,100%{translate:0px 316px}
+}
+@keyframes love-letter-nl-envelope-translate-8 {
+0%,21.74%{translate:512px 652.1px}
+22.83%{translate:512px 656.8px}
+23.91%{translate:512px 659.9px}
+25%{translate:512px 661.5px}
+76.09%,26.09%{translate:512px 662px;animation-timing-function:cubic-bezier(.32,0,.65,1)}
+79.35%{translate:512px 682px}
+79.89%{translate:512px 681.8px}
+80.43%{translate:512px 681.1px}
+80.98%{translate:512px 679.7px}
+81.52%{translate:512px 677.6px}
+82.07%{translate:512px 674.4px}
+82.61%{translate:512px 669.8px}
+83.15%{translate:512px 663.1px}
+83.7%,100%{translate:512px 652.7px}
+}
+@keyframes love-letter-envelope-mask-shown-3 {
+0%,21.74%{opacity:1}
+83.7%,100%{opacity:0}
+}
+@keyframes love-letter-heart-shown-11 {
+0%,89.13%,100%{opacity:0}
+21.74%{opacity:1}
+}
+@keyframes love-letter-heart-shape-3 {
+20.65%,0%{d:path("M101-184c-74 0-101 87-101 87s-27-87-102-87c-56 0-120 44-96 144 24 100 198 224 198 224s174-124 198-224c24-100-40-144-97-144Z")}
+21.74%,100%{d:path("M101-288c-74 0-101 191-101 191s-27-191-102-191c-56 0-99 111-96 248 2 102 198 388 198 388s193-286 198-388c8-157-40-248-97-248Z")}
+}
+@keyframes love-letter-heart-shape-4 {
+20.65%,0%{d:path("M90-184c-66 0-90 78-90 78s-24-78-90-78c-49 0-106 39-85 129s175 201 175 201 154-112 175-201-36-129-85-129Z")}
+21.74%,100%{d:path("M90-331c-66 0-90 134-90 134s-24-144-90-144c-50 0-104 114-83 204s175 283 175 283 154-194 175-283-38-194-87-194Z")}
+}
+@keyframes love-letter-heart-translate-7 {
+6.52%,0%{translate:50px 50px}
+10.87%{translate:50px 74px;animation-timing-function:cubic-bezier(.62,0,.88,.34)}
+19.57%{translate:49.9px -57.5px;animation-timing-function:cubic-bezier(.33,1,.83,0)}
+20.65%{translate:49.8px -86.7px;animation-timing-function:cubic-bezier(.29,.77,.58,.24)}
+21.2%{translate:49.7px -119.9px;animation-timing-function:cubic-bezier(.27,.17,.59,.79)}
+21.74%{translate:49.6px -212.9px;animation-timing-function:linear}
+22.28%,100%{translate:49.6px -255.1px}
+}
+@keyframes love-letter-heart-scale-7 {
+10.87%,0%{scale:1 1}
+11.41%{scale:1 0.999}
+11.96%{scale:1 0.996}
+12.5%{scale:1 0.99}
+13.04%{scale:1 0.981}
+13.59%{scale:1 0.97}
+14.13%{scale:1 0.955}
+14.67%{scale:1 0.936}
+15.22%{scale:1 0.914}
+15.76%{scale:1 0.887}
+16.3%{scale:1 0.855}
+16.85%{scale:1 0.818}
+17.39%{scale:1 0.773}
+17.93%{scale:1 0.72}
+18.48%{scale:1 0.658}
+19.02%{scale:1 0.584}
+19.57%{scale:1 0.496}
+20.11%{scale:1 0.469}
+20.65%{scale:1 0.4}
+21.2%{scale:1 0.245}
+21.74%{scale:1 0.104}
+22.28%,100%{scale:1 -0.082}
+}
+@keyframes love-letter-nl-envelope-translate-9 {
+7.61%,0%{translate:512px 512px;animation-timing-function:cubic-bezier(.2,0,.83,1)}
+14.13%{translate:512px 488px}
+14.67%{translate:512px 492.1px}
+15.22%{translate:512px 510.3px}
+15.76%{translate:512px 541.1px}
+16.3%{translate:512px 567.2px}
+16.85%{translate:512px 586.2px}
+17.39%{translate:512px 600.7px}
+17.93%{translate:512px 612.2px}
+18.48%{translate:512px 621.5px}
+19.02%{translate:512px 629.1px}
+19.57%{translate:512px 635.5px}
+20.11%{translate:512px 640.8px}
+20.65%{translate:512px 645.3px}
+21.2%{translate:512px 649px}
+21.74%{translate:512px 652.1px}
+22.28%,100%{translate:512px 654.7px}
+}
+@keyframes love-letter-heart-shown-13 {
+0%{opacity:1}
+22.28%,100%{opacity:0}
+}
+</style>
+<defs><mask id="love-letter-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="love-letter-nl-envelope-6"><g transform="translate(-50 -50)"><g transform="matrix(1 0 0 1 50 50)"><g class="love-letter-envelope-mask"><path class="love-letter-envelope-base" d="M459-284c0 0 287-231 273-244l-99-660c-14-10-522-84-564-85-24-1-804 28-818 38l168 832c-9 10 121 117 121 117l2 4 0 1c0 0 9 2 13 6l239 223 39 26 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-25 242-224c4-4 13-6 13-6l3-1-2-2Z"/></g></g></g></g></mask><mask id="love-letter-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="love-letter-envelope-mask-shown-2"><g class="love-letter-nl-envelope-7"><g transform="translate(-50 -50)"><g transform="matrix(1 0 0 1 50 50)"><g class="love-letter-envelope-mask-2"><path class="love-letter-envelope-base" d="M459-284c0 0 287-231 273-244l-99-660c-14-10-522-84-564-85-24-1-804 28-818 38l168 832c-9 10 121 117 121 117l2 4 0 1c0 0 9 2 13 6l239 223 39 26 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-25 242-224c4-4 13-6 13-6l3-1-2-2Z"/></g></g></g></g></g></mask><mask id="love-letter-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="love-letter-nl-envelope-8"><g transform="translate(-50 -50)"><g class="love-letter-envelope-mask-ok-2"><path class="love-letter-envelope-mask-ok" d="M459-284c0 0-12-13-28-1l-382 334c-14 11-31 17-49 18-18-1-35-7-49-18l-382-334c-16-12-28 1-28 1l-2 2 3 1c0 0 9 2 13 6l239 250 39 15 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-16 242-249c4-4 13-6 13-6l3-1-2-2Z"/></g></g></g></mask><mask id="love-letter-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="love-letter-envelope-mask-shown-4"><g class="love-letter-nl-envelope-9"><g transform="translate(-50 -50)"><g transform="matrix(1 0 0 1 50 50)"><g class="love-letter-envelope-mask-3"><path class="love-letter-envelope-base" d="M459-284c0 0 287-231 273-244l-99-660c-14-10-522-84-564-85-24-1-804 28-818 38l168 832c-9 10 121 117 121 117l2 4 0 1c0 0 9 2 13 6l239 223 39 26 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-25 242-224c4-4 13-6 13-6l3-1-2-2Z"/></g></g></g></g></g></mask></defs>
+<g class="love-letter-heart-shown-2"><g class="love-letter-nl-envelope"><g transform="translate(-50 -50)"><g class="love-letter-heart-2"><path class="love-letter-heart" d="M101-184c-74 0-101 87-101 87s-27-87-102-87c-56 0-120 44-96 144s198 224 198 224 174-124 198-224-40-144-97-144Z"/><path class="love-letter-heart" d="M90-184c-66 0-90 78-90 78s-24-78-90-78c-49 0-106 39-85 129s175 201 175 201 154-112 175-201-36-129-85-129Z"/></g></g></g></g><g class="love-letter-envelope-shown-2"><g class="love-letter-nl-envelope-2"><g transform="translate(-50 -50)"><g transform="matrix(1 0 0 1 50 50)"><path class="love-letter-envelope" d="M459-284c0 0-5-29-19-37l-373-93c-18-3-47-10-68-9-20-1-48 6-67 10l-379 94c-11 6-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z"/></g></g></g></g><g class="love-letter-envelope-shown-4"><g class="love-letter-nl-envelope-3"><g transform="translate(-50 -50)"><g transform="matrix(1 0 0 1 50 50)"><path class="love-letter-envelope-2" d="M459-284c0 0 4-27-10-35 0 0-406-245-443-246-24-1-453 246-453 246-13 8-12 33-13 33l1 4 1 1c0 0 9 2 13 6l239 228 39 24 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 36-24 242-228c4-4 13-6 13-6l3-1-2-2Z"/></g></g></g></g><g class="love-letter-nl-envelope-4"><g transform="translate(-50 -50)"><g transform="matrix(1 0 0 1 50 50)"><path class="love-letter-envelope-base" d="M429 306l-858 0c-22 0-31-13-31-30l0-552c0-17 14-30 31-30l858 0c17 0 31 13 31 30l0 552c0 17-14 30-31 30Z"/><path class="love-letter-envelope-base-2" d="M49 18c-14 11-31 17-49 18-18-1-35-7-49-18l-157-70-245 335c-2 3-2 6 1 9 2 2 6 3 9 3 2 0 4 0 6-2l0 0 268-319 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 262 319 1 0c4 4 10 3 14-1 3-3 3-6 1-9l-242-334-154 69Z"/><path class="love-letter-envelope-base-3" d="M429 306l-858 0c-22 0-31-13-31-30l0-552c0-17 14-30 31-30l858 0c17 0 31 13 31 30l0 552c0 17-14 30-31 30Z"/></g></g></g><g class="love-letter-nl-envelope-4"><g transform="translate(-50 -50)"><g transform="matrix(1 0 0 1 50 50)"><path class="love-letter-envelope-3" d="M459-284c0 0-12-13-28-1l-387 307c-14 12-26 28-44 29-18-1-34-19-48-31l-383-305c-16-12-28 1-28 1l-2 2 3 1c0 0 9 2 13 6l241 226 37 23 97 87c19 18 44 27 70 28 26-1 51-10 70-28l97-87 35-25 243-224c4-4 13-6 13-6l3-1-2-2Z"/></g></g></g><g class="love-letter-heart-shown-4"><g class="love-letter-nl-envelope-5"><g transform="translate(-50 -50)"><g class="love-letter-heart-5"><path class="love-letter-heart-3" d="M101-184c-74 0-101 87-101 87s-27-87-102-87c-56 0-120 80-96 179s198 318 198 318 174-218 198-318-40-179-97-179Z"/><path class="love-letter-heart-4" d="M90-327c-66 0-90 221-90 221s-24-221-90-221c-49 0-106 182-85 272s175 201 175 201 154-112 175-201-36-272-85-272Z"/></g></g></g></g><g class="love-letter-heart-shown-6"><g mask="url(#love-letter-window)"><g class="love-letter-heart-8"><g transform="translate(-130.4 -12.1)"><path class="love-letter-heart-6" d="M224-159c-69 0-94 69-94 69s-24-69-93-69c-52 0-111 40-89 134s183 209 183 209 160-116 181-209-32-134-88-134Z"/><path class="love-letter-heart-7" d="M26-153c54 0 81 58 89 81 1 4 6 4 7 1l8-19c-11-35-41-69-93-69-22 0-44 7-62 22 16-11 34-16 51-16Z"/><path class="love-letter-heart-7" d="M224-159c-17 0-31 4-43 10 8-3 18-4 28-4 51 0 96 39 75 127-17 76-119 169-151 204 0 1-1 3-1 5 13-10 160-120 181-208 21-94-33-134-89-134Z"/></g></g></g></g><g class="love-letter-heart-shown-8"><g mask="url(#love-letter-window-2)"><g class="love-letter-heart-9"><g transform="translate(-130.4 -12.1)"><path class="love-letter-heart-6" d="M224-159c-69 0-94 69-94 69s-24-69-93-69c-52 0-111 40-89 134s183 209 183 209 160-116 181-209-32-134-88-134Z"/><path class="love-letter-heart-7" d="M26-153c54 0 81 58 89 81 1 4 6 4 7 1l8-19c-11-35-41-69-93-69-22 0-44 7-62 22 16-11 34-16 51-16Z"/><path class="love-letter-heart-7" d="M224-159c-17 0-31 4-43 10 8-3 18-4 28-4 51 0 96 39 75 127-17 76-119 169-151 204 0 1-1 3-1 5 13-10 160-120 181-208 21-94-33-134-89-134Z"/></g></g></g></g><g class="love-letter-heart-shown-10"><g mask="url(#love-letter-window-3)"><g class="love-letter-heart-10"><g transform="translate(-130.4 -12.1)"><path class="love-letter-heart-6" d="M224-159c-69 0-94 69-94 69s-24-69-93-69c-52 0-111 40-89 134s183 209 183 209 160-116 181-209-32-134-88-134Z"/><path class="love-letter-heart-7" d="M26-153c54 0 81 58 89 81 1 4 6 4 7 1l8-19c-11-35-41-69-93-69-22 0-44 7-62 22 16-11 34-16 51-16Z"/><path class="love-letter-heart-7" d="M224-159c-17 0-31 4-43 10 8-3 18-4 28-4 51 0 96 39 75 127-17 76-119 169-151 204 0 1-1 3-1 5 13-10 160-120 181-208 21-94-33-134-89-134Z"/></g></g></g></g><g class="love-letter-heart-shown-12"><g mask="url(#love-letter-window-4)"><g class="love-letter-heart-11"><g transform="translate(-130.4 -12.1)"><path class="love-letter-heart-6" d="M224-159c-69 0-94 69-94 69s-24-69-93-69c-52 0-111 40-89 134s183 209 183 209 160-116 181-209-32-134-88-134Z"/><path class="love-letter-heart-7" d="M26-153c54 0 81 58 89 81 1 4 6 4 7 1l8-19c-11-35-41-69-93-69-22 0-44 7-62 22 16-11 34-16 51-16Z"/><path class="love-letter-heart-7" d="M224-159c-17 0-31 4-43 10 8-3 18-4 28-4 51 0 96 39 75 127-17 76-119 169-151 204 0 1-1 3-1 5 13-10 160-120 181-208 21-94-33-134-89-134Z"/></g></g></g></g><g class="love-letter-heart-shown-14"><g class="love-letter-nl-envelope-10"><g transform="translate(-50 -50)"><g class="love-letter-heart-14"><path class="love-letter-heart-12" d="M101-184c-74 0-101 87-101 87s-27-87-102-87c-56 0-120 44-96 144 24 100 198 224 198 224s174-124 198-224c24-100-40-144-97-144Z"/><path class="love-letter-heart-13" d="M90-184c-66 0-90 78-90 78s-24-78-90-78c-49 0-106 39-85 129s175 201 175 201 154-112 175-201-36-129-85-129Z"/></g></g></g></g>
+</svg>

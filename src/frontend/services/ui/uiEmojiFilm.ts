@@ -1,0 +1,10 @@
+import type { UiEmoji } from '@/frontend/config/ui/uiEmojis'
+import { ApiError } from '@/frontend/services/api/ApiError'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export async function uiEmojiFilm(name: UiEmoji): Promise<string> {
+  const answer = await fetch(`/emoji/${name}.film.svg`)
+  if (!answer.ok) throw new ApiError(answer.status, 'unreachable', `film of ${name}`)
+  return answer.text()
+}

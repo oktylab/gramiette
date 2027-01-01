@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji ice-cream">
+<style>
+.ice-cream { --loop: 3.233s; --time: calc(var(--loop) * var(--emoji-tempo)); }
+.ice-cream-layer-outlines { fill: var(--emoji-blue-10) }
+.ice-cream-layer-outlines-2 { fill: var(--emoji-grey-8) }
+.ice-cream-layer-outlines-3 { fill: var(--emoji-grey-8) }
+.ice-cream-layer-outlines-4 { fill: var(--emoji-grey) }
+.ice-cream-layer-outlines-5 { fill: var(--emoji-grey-23) }
+.ice-cream-layer-outlines-6 { fill: var(--emoji-red-31) }
+.ice-cream-layer-outlines-7 { fill: var(--emoji-red-1) }
+.ice-cream-layer-outlines-8 { fill: var(--emoji-brown-5) }
+.ice-cream-layer-outlines-9 { fill: var(--emoji-yellow-14) }
+.ice-cream-layer-outlines-10 { fill: var(--emoji-yellow-2) }
+.ice-cream-layer-outlines-shown-2 { animation: ice-cream-layer-outlines-shown var(--time) steps(1, end) }
+.ice-cream-layer-outlines-11 { fill: var(--emoji-brown-7) }
+.ice-cream-layer-outlines-shown-4 { animation: ice-cream-layer-outlines-shown-3 var(--time) steps(1, end) }
+.ice-cream-beat-outlines-shown-2 { animation: ice-cream-beat-outlines-shown var(--time) steps(1, end) }
+.ice-cream-beat-shown-2 { animation: ice-cream-beat-shown var(--time) steps(1, end) }
+.ice-cream-beat-back-shown-2 { animation: ice-cream-beat-back-shown var(--time) steps(1, end) }
+.ice-cream-cup-shown-2 { animation: ice-cream-cup-shown var(--time) steps(1, end) }
+.ice-cream-cup-shown-4 { animation: ice-cream-cup-shown-3 var(--time) steps(1, end) }
+.ice-cream-strawberry { fill: var(--emoji-red-1); animation: ice-cream-strawberry-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.ice-cream-strawberry-2 { fill: var(--emoji-red-31); animation: ice-cream-strawberry-shape-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.ice-cream-strawberry-3 { fill: var(--emoji-red-31); animation: ice-cream-strawberry-shape-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.ice-cream-strawberry-4 { fill: var(--emoji-red-31); animation: ice-cream-strawberry-shape-4 var(--time) cubic-bezier(.33,0,.67,1) }
+.ice-cream-strawberry-5 { fill: var(--emoji-red-31); animation: ice-cream-strawberry-shape-5 var(--time) cubic-bezier(.33,0,.67,1) }
+.ice-cream-strawberry-6 { fill: var(--emoji-red-31); animation: ice-cream-strawberry-shape-6 var(--time) cubic-bezier(.33,0,.67,1) }
+.ice-cream-strawberry-7 { fill: var(--emoji-red-31); animation: ice-cream-strawberry-shape-7 var(--time) cubic-bezier(.33,0,.67,1) }
+.ice-cream-strawberry-8 { animation: ice-cream-strawberry-translate var(--time) linear }
+.ice-cream-strawberry-shown-2 { animation: ice-cream-strawberry-shown var(--time) steps(1, end) }
+.ice-cream-vanilla { animation: ice-cream-vanilla-translate var(--time) linear }
+.ice-cream-vanilla-shown-2 { animation: ice-cream-vanilla-shown var(--time) steps(1, end) }
+.ice-cream-strawberry-9 { animation: ice-cream-strawberry-translate-2 var(--time) linear }
+.ice-cream-strawberry-shown-4 { animation: ice-cream-strawberry-shown-3 var(--time) steps(1, end) }
+.ice-cream-vanilla-2 { fill: var(--emoji-yellow-2); animation: ice-cream-vanilla-shape var(--time) cubic-bezier(.17,.17,0,1) }
+.ice-cream-vanilla-3 { fill: var(--emoji-yellow-14); animation: ice-cream-vanilla-shape-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.ice-cream-vanilla-4 { fill: var(--emoji-yellow-14); animation: ice-cream-vanilla-shape-3 var(--time) cubic-bezier(.17,0,.67,1) }
+.ice-cream-vanilla-5 { fill: var(--emoji-yellow-14); animation: ice-cream-vanilla-shape-4 var(--time) cubic-bezier(.17,.17,0,1) }
+.ice-cream-vanilla-6 { fill: var(--emoji-yellow-14); animation: ice-cream-vanilla-shape-5 var(--time) cubic-bezier(.17,0,.67,1) }
+.ice-cream-vanilla-7 { animation: ice-cream-vanilla-translate-2 var(--time) linear }
+.ice-cream-vanilla-shown-4 { animation: ice-cream-vanilla-shown-3 var(--time) steps(1, end) }
+.ice-cream-chocolate { fill: var(--emoji-brown-5); animation: ice-cream-chocolate-shape var(--time) cubic-bezier(.17,.17,0,1) }
+.ice-cream-chocolate-2 { fill: var(--emoji-brown-7); animation: ice-cream-chocolate-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.ice-cream-chocolate-3 { fill: var(--emoji-brown-7); animation: ice-cream-chocolate-shape-3 var(--time) cubic-bezier(.17,.17,0,1) }
+.ice-cream-chocolate-4 { fill: var(--emoji-brown-7); animation: ice-cream-chocolate-shape-4 var(--time) cubic-bezier(.17,.17,0,1) }
+.ice-cream-chocolate-5 { fill: var(--emoji-brown-7); animation: ice-cream-chocolate-shape-5 var(--time) cubic-bezier(.17,.17,0,1) }
+.ice-cream-chocolate-6 { animation: ice-cream-chocolate-translate var(--time) linear }
+.ice-cream-chocolate-shown-2 { animation: ice-cream-chocolate-shown var(--time) steps(1, end) }
+.ice-cream-chocolate-7 { animation: ice-cream-chocolate-translate-2 var(--time) linear }
+.ice-cream-chocolate-shown-4 { animation: ice-cream-chocolate-shown-3 var(--time) steps(1, end) }
+@keyframes ice-cream-layer-outlines-shown {
+0%,48.45%,100%{opacity:0}
+41.24%{opacity:1}
+}
+@keyframes ice-cream-layer-outlines-shown-3 {
+0%,41.24%,100%{opacity:0}
+35.05%{opacity:1}
+}
+@keyframes ice-cream-beat-outlines-shown {
+0%,20.62%,100%{opacity:0}
+14.43%{opacity:1}
+}
+@keyframes ice-cream-beat-shown {
+0%,27.84%,100%{opacity:0}
+20.62%{opacity:1}
+}
+@keyframes ice-cream-beat-back-shown {
+0%,35.05%,100%{opacity:0}
+27.84%{opacity:1}
+}
+@keyframes ice-cream-cup-shown {
+0%{opacity:1}
+14.43%,100%{opacity:0}
+}
+@keyframes ice-cream-cup-shown-3 {
+0%{opacity:0}
+48.45%,100%{opacity:1}
+}
+@keyframes ice-cream-strawberry-shape {
+0%,74.23%{d:path("M60 291l-9-4c0 0-20-21-13-41s12-24 12-24-7-74 32-133 100-96 194-74c101 23 131 129 131 129l-19 97-179 78-149-28Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+77.32%{d:path("M48 276l-37 3c0 0-11-27 3-43s36-14 36-14-7-59 32-118 100-96 194-74c101 23 131 122 131 122l-19 89-179 78-161-43Z")}
+82.47%{d:path("M53 281l-35 1c0 0-14-25-3-43s35-17 35-17-7-74 32-133 100-95 194-74c101 23 131 128 131 128l-19 98-179 78-156-38Z")}
+89.69%,100%{d:path("M48 276l-37 3c0 0-11-27 3-43s36-14 36-14-7-67 32-126 100-96 194-74c101 23 131 122 131 122l-19 97-179 78-161-43Z")}
+}
+@keyframes ice-cream-strawberry-shape-2 {
+0%,74.23%{d:path("M149 286c0 0 29 6 58-12 18-12 22-26 22-26s60 8 102-22 70-98 70-98 14 27 18 66c3 28-1 35-1 35s11 20 13 31c4 35-8 49-8 49l-257 33-17-56Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+77.32%{d:path("M149 286c0 0 30 9 58-10 19-12 22-26 22-26s60 9 102-22 70-92 70-92 14 27 18 66c3 28-1 37-1 37s23-6 37 24c12 29-3 50-3 50l-286 29-17-56Z")}
+82.47%{d:path("M149 286c0 0 30 8 58-11 19-12 22-26 22-26s60 9 102-22 70-100 70-100 14 27 18 66c3 28-1 43-1 43s27 3 35 26c10 31-4 50-4 50l-283 30-17-56Z")}
+89.69%,100%{d:path("M149 286c0 0 30 9 58-10 19-12 22-26 22-26s60 9 102-22 70-100 70-100 14 27 18 66c3 28-1 45-1 45s23-6 37 24c12 29-3 50-3 50l-286 29-17-56Z")}
+}
+@keyframes ice-cream-strawberry-shape-3 {
+0%,74.23%{d:path("M306 140c-6-1-12 5-13 11s1 13 9 15 11-7 12-13-2-11-8-13Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+77.32%{d:path("M306 151c-6-1-12 5-13 11s1 13 9 15 11-7 12-13-2-11-8-13Z")}
+82.47%{d:path("M306 141c-6-2-12 5-13 11s1 13 9 15 11-7 12-13-2-11-8-13Z")}
+89.69%,100%{d:path("M306 143c-6-1-12 5-13 11s1 13 9 15 11-7 12-13-2-11-8-13Z")}
+}
+@keyframes ice-cream-strawberry-shape-4 {
+0%,74.23%{d:path("M172 135c-7-2-13 5-14 11s1 15 9 16c9 1 14-7 14-14s-3-11-9-13Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+77.32%{d:path("M172 148c-7-2-13 5-14 11s1 15 9 16c9 1 14-7 14-14s-3-11-9-13Z")}
+82.47%{d:path("M172 137c-7-2-13 5-14 11s1 15 9 16c9 1 14-7 14-14s-3-11-9-13Z")}
+89.69%,100%{d:path("M172 140c-7-2-13 5-14 11s1 15 9 16c9 1 14-7 14-14s-3-11-9-13Z")}
+}
+@keyframes ice-cream-strawberry-shape-5 {
+0%,74.23%{d:path("M360 91c-7-3-12 1-15 5s-5 12 1 16c6 3 13 0 16-5 3-6 2-13-2-16Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+77.32%{d:path("M360 105c-7-3-12 1-15 5s-5 12 1 16c6 3 13 0 16-5 3-6 2-13-2-16Z")}
+82.47%{d:path("M360 94c-7-3-12 1-15 5s-5 12 1 16c6 3 13-1 16-5 3-6 2-13-2-16Z")}
+89.69%,100%{d:path("M360 97c-7-3-12 1-15 5s-5 12 1 16c6 3 13 0 16-5 3-6 2-13-2-16Z")}
+}
+@keyframes ice-cream-strawberry-shape-6 {
+0%,74.23%{d:path("M206 79c-5-5-12-4-16 2-4 6-4 13 0 17 6 5 14 0 17-5 3-5 2-11-1-14Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+77.32%{d:path("M206 90c-5-5-12-4-16 2-4 6-4 13 0 17 6 5 14 0 17-5 3-5 2-11-1-14Z")}
+82.47%{d:path("M206 79c-5-4-12-3-16 3-4 6-4 13 0 16 6 6 14 0 17-4 3-5 2-11-1-15Z")}
+89.69%,100%{d:path("M206 82c-5-5-12-4-16 2-4 6-4 13 0 17 6 5 14 0 17-5 3-5 2-11-1-14Z")}
+}
+@keyframes ice-cream-strawberry-shape-7 {
+0%,74.23%{d:path("M125 173c-6-3-13-1-17 6-3 6-1 14 4 16 7 4 15-2 16-8s1-11-3-14Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+77.32%{d:path("M125 185c-6-3-13-1-17 6-3 6-1 14 4 16 7 4 15-2 16-8s1-11-3-14Z")}
+82.47%{d:path("M125 175c-6-4-13-1-17 6-3 6-1 13 4 16 7 4 15-3 16-8s1-12-3-14Z")}
+89.69%,100%{d:path("M125 177c-6-3-13-1-17 6-3 6-1 14 4 16 7 4 15-2 16-8s1-11-3-14Z")}
+}
+@keyframes ice-cream-strawberry-translate {
+0%,74.23%{translate:523.5px 178.6px}
+76.29%{translate:523.5px 183.4px}
+77.32%,89.69%,100%{translate:523.5px 184.6px}
+80.41%{translate:523.5px 183.5px}
+82.47%{translate:523.5px 183.9px}
+}
+@keyframes ice-cream-strawberry-shown {
+0%{opacity:0}
+74.23%,100%{opacity:1}
+}
+@keyframes ice-cream-vanilla-translate {
+56.7%,0%,54.64%{translate:650.6px -184.1px}
+62.89%,100%{translate:650.6px 477.9px}
+}
+@keyframes ice-cream-vanilla-shown {
+0%,62.89%,100%{opacity:0}
+54.64%{opacity:1}
+}
+@keyframes ice-cream-strawberry-translate-2 {
+0%,70.1%{translate:535.4px -202.4px}
+74.23%,100%{translate:535.4px 217.6px}
+}
+@keyframes ice-cream-strawberry-shown-3 {
+0%,74.23%,100%{opacity:0}
+70.1%{opacity:1}
+}
+@keyframes ice-cream-vanilla-shape {
+0%,62.89%{d:path("M785 330c19 43 48 155-6 192 0 0-90 110-223 80s-104-98-91-146c12-46 14-88 78-140 0-2 52-49 128-43 91 7 114 57 114 57Z")}
+68.04%{d:path("M815 366c25 42 38 119-16 156 0 0-143 107-276 77s-114-109-80-145c33-36 47-58 102-115 0-2 60-52 136-46 91 7 134 73 134 73Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.26%{d:path("M795 361c25 42 38 124-16 161 0 0-123 107-256 77s-114-109-80-145c33-36 47-58 102-115 0-2 50-56 126-51 91 7 124 73 124 73Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+80.41%,100%{d:path("M795 366c25 42 38 119-16 156 0 0-123 107-256 77s-114-109-80-145c33-36 47-58 102-115 0-2 50-52 126-46 91 7 124 73 124 73Z")}
+}
+@keyframes ice-cream-vanilla-shape-2 {
+0%,62.89%{d:path("M736 472c-64 70-161 74-162 72-63-2-101-33-116-59-17 40-6 94 98 117 133 30 223-80 223-80 37-25 43-69 35-108l-1-3c-10-40-27-79-28-80l0 0 0 0c1 1 14 71-49 141Z")}
+68.04%{d:path("M756 472c-64 70-214 71-215 69-63-2-101-33-116-59-17 40-6 94 98 117 133 30 276-77 276-77 37-25 43-69 35-108l-1-3c-10-40-27-59-28-60l0 0 0 0c1 1 14 51-49 121Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.26%{d:path("M736 472c-64 70-194 71-195 69-63-2-101-33-116-59-17 40-6 94 98 117 133 30 256-77 256-77 37-25 43-69 35-108l-1-8c-9-40-27-58-28-60l0 0 0 0c1 1 14 56-49 126Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+80.41%,100%{d:path("M736 472c-64 70-194 71-195 69-63-2-101-33-116-59-17 40-6 94 98 117 133 30 256-77 256-77 37-25 43-69 35-108l-1-3c-10-40-27-59-28-60l0 0 0 0c1 1 14 51-49 121Z")}
+}
+@keyframes ice-cream-vanilla-shape-3 {
+0%,62.89%{d:path("M694 403c-6-4-13 0-17 6s-4 15 3 19 14-1 17-8c3-5 4-13-3-17Z")}
+68.04%{d:path("M703 408c-6-4-13 0-17 6s-4 15 3 19 14-1 17-8c3-5 4-13-3-17Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+75.26%{d:path("M693 406c-6-4-13 0-17 7s-4 15 3 18 14 0 17-7c3-5 4-13-3-18Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+80.41%,100%{d:path("M693 408c-6-4-13 0-17 6s-4 15 3 19 14-1 17-8c3-5 4-13-3-17Z")}
+}
+@keyframes ice-cream-vanilla-shape-4 {
+0%,62.89%{d:path("M563 434c-5-5-13-3-19 3s-6 13-1 18 14 3 19-3c4-5 6-13 1-18Z")}
+68.04%,80.41%,100%{d:path("M549 438c-5-5-13-3-19 3s-6 13-1 18 14 3 19-3c4-5 6-13 1-18Z")}
+}
+@keyframes ice-cream-vanilla-shape-5 {
+0%,62.89%{d:path("M594 355c-4-2-8 0-11 4s-2 9 2 11 8 0 11-4c1-3 2-8-2-11Z")}
+68.04%,80.41%,100%{d:path("M594 365c-4-2-8 0-11 4s-2 9 2 11 8 0 11-4c1-3 2-8-2-11Z")}
+}
+@keyframes ice-cream-vanilla-translate-2 {
+0%,62.89%{translate:518px 510px}
+63.4%{translate:514.4px 512.2px}
+64.95%{translate:502.6px 519.4px}
+65.98%{translate:495.6px 523.5px}
+66.49%{translate:492.7px 525.3px}
+67.01%{translate:490.3px 526.7px}
+67.53%{translate:488.7px 527.7px}
+68.04%{translate:488px 528px}
+70.1%{translate:497.3px 521.7px}
+72.16%{translate:505.2px 516.5px}
+73.71%{translate:509.8px 513.5px}
+74.74%{translate:511.7px 512.2px}
+75.26%,100%{translate:512px 512px}
+}
+@keyframes ice-cream-vanilla-shown-3 {
+0%{opacity:0}
+62.89%,100%{opacity:1}
+}
+@keyframes ice-cream-chocolate-shape {
+0%,68.04%{d:path("M298 293l59-52-4-87 27-43c0 0-1-24-25-38-15-9-25-17-47-31-11-7-52-58-148-44-89 13-126 84-143 123-14 32-9 87-9 87l47 49c0 0 130 37 148 41s95-5 95-5Z")}
+76.29%,100%{d:path("M298 293l64-51-2-97 30-46c0 0-3-28-25-38-23-10-49 8-49 8 0 0-60-69-156-55-89 13-129 68-146 107-14 32-8 87-8 87l49 49c0 0 130 37 148 41s95-5 95-5Z")}
+}
+@keyframes ice-cream-chocolate-shape-2 {
+0%,68.04%{d:path("M178 246c0 0 66 33 112 13s62-58 59-77-7-35-7-35 12-5 22-20 8-38 8-38 21 20 16 57c-4 29-15 34-15 34s20 22 8 66c-11 41-43 53-43 53s1 9-1 17-3 29-3 29-131 12-221-23c-95-36-104-97-104-97s-2-24-1-22 34 45 89 53 81-10 81-10Z")}
+69.07%{d:path("M179 246c0 0 66 34 111 13s62-58 59-77-7-35-7-35 13-6 23-21 13-39 13-39 16 21 11 58c-4 29-16 35-16 35s20 23 9 66c-11 41-44 53-44 53s1 9 0 17-4 28-4 28-131 14-221-21c-95-36-104-98-104-98s-2-24-1-22 35 45 90 53 81-10 81-10Z")}
+71.13%{d:path("M181 246c0 0 65 34 111 14s60-59 57-78-7-35-7-35 14-8 25-24 17-39 17-39 11 22 6 59c-4 29-17 37-17 37s22 23 10 67c-11 40-45 52-45 52s2 9 1 17-4 24-4 24-132 20-222-15c-95-36-104-100-104-100s-3-24-2-22 38 46 93 53 81-10 81-10Z")}
+72.16%{d:path("M182 247c0 0 65 34 110 13s60-59 57-78-7-35-7-35 15-9 26-25 17-39 17-39 11 22 6 59c-4 29-18 38-18 38s22 23 10 67c-10 40-45 52-45 52s2 9 1 17-4 22-4 22-132 23-222-12c-95-37-105-101-105-101s-2-24-1-22 39 46 94 54 81-10 81-10Z")}
+76.29%{d:path("M186 248c0 0 63 34 108 14s58-61 55-80-7-35-7-35 18-13 29-29 12-40 12-40 16 23 11 60c-4 29-21 42-21 42s24 23 13 67c-11 41-48 52-48 52s3 9 2 17-4 14-4 14-133 34-223-1c-95-36-106-104-106-104s-2-24-1-22 44 47 99 54 81-9 81-9Z");animation-timing-function:cubic-bezier(.17,.17,0,1)}
+81.44%,100%{d:path("M186 248c0 0 63 34 109 14s57-61 54-80-7-35-7-35 19-14 29-29 11-41 11-41 18 23 13 60c-4 29-22 43-22 43s25 23 13 67c-11 41-48 52-48 52s4 9 2 17-3 14-3 14-128 25-218-10c-95-36-112-95-112-95s-2-24-1-22 44 47 99 55 81-10 81-10Z")}
+}
+@keyframes ice-cream-chocolate-shape-3 {
+0%,68.04%{d:path("M122 152c-7-6-17-2-21 4-4 5-6 15 0 21 8 6 17 0 21-4s6-16 0-21Z")}
+76.29%,100%{d:path("M122 159c-7-6-17-2-21 4-4 5-6 15 0 21 8 6 17 0 21-4s6-16 0-21Z")}
+}
+@keyframes ice-cream-chocolate-shape-4 {
+0%,68.04%{d:path("M136 64c-7 10 0 19 4 21 6 3 15-1 18-8s5-15-3-20c-8-4-16 2-19 7Z")}
+76.29%,100%{d:path("M135 81c-7 10 0 19 4 21 6 3 15-1 18-8s5-15-3-20c-8-4-16 2-19 7Z")}
+}
+@keyframes ice-cream-chocolate-shape-5 {
+0%,68.04%{d:path("M234 159c-9-5-15 2-18 7s-4 16 5 21 17-5 18-8c3-7 3-16-5-20Z")}
+76.29%,100%{d:path("M234 164c-9-5-15 2-18 7s-4 16 5 21 17-5 18-8c3-7 3-16-5-20Z")}
+}
+@keyframes ice-cream-chocolate-translate {
+0%,68.04%{translate:351px 579.3px}
+68.56%{translate:353.6px 578.8px}
+69.07%{translate:358px 577.7px}
+69.59%{translate:361.1px 576.9px}
+70.1%{translate:363.1px 576.4px}
+70.62%{translate:364.6px 576px}
+71.65%{translate:366.5px 575.6px}
+72.68%{translate:367.7px 575.3px}
+75.26%{translate:368.8px 575.2px}
+81.96%{translate:368.9px 577px}
+84.54%,100%{translate:369px 577.3px}
+}
+@keyframes ice-cream-chocolate-shown {
+0%{opacity:0}
+68.04%,100%{opacity:1}
+}
+@keyframes ice-cream-chocolate-translate-2 {
+63.92%,0%,62.89%{translate:408.9px -188.8px}
+68.04%,100%{translate:408.9px 431.2px}
+}
+@keyframes ice-cream-chocolate-shown-3 {
+0%,68.04%,100%{opacity:0}
+62.89%{opacity:1}
+}
+</style>
+<g class="ice-cream-layer-outlines-shown-2"><g transform="matrix(1 0 0 1 132.4 250.2)"><path class="ice-cream-layer-outlines" d="M146 65l-81 46-34 86c0 0 10 128 39 165 41 52 89 106 249 141 47 11 43 35 4 47-25 9-86 9-86 9-66 24-75 49-75 69s7 74 120 104c89 24 210 12 262-21s56-70 56-85c0-14-10-41-37-54-12-6-46 8-73 0-33-9-58-39-58-39s0-24 4-27 105-10 179-68 115-144 115-216-21-89-21-89l-83-56-134-31-176-11-170 30Z"/><path class="ice-cream-layer-outlines-2" d="M390 509c0 0-2 34 1 47s18 34 13 45c-4 11-26 15-57 10-49-7-29-35-36-27-14 17 19 47 68 47 45-1 68-19 68-31 1-13-9-20-12-34s-3-33-3-33 160 13 161 82-78 110-219 108c-93-2-210-31-209-101s156-89 156-89l6 0 0-16 0-12c0 0 14 3 31 4s32 0 32 0Z"/><path class="ice-cream-layer-outlines-3" d="M256 336l-154-54-64-108-12-32c0 0-26 68 2 150s139 192 341 192c194 0 282-95 307-137 50-82 49-162 49-162l-32 45-62 60-89 40-146 23-140-17Z"/><path class="ice-cream-layer-outlines-4" d="M54 289c-10 4 8 55 61 99s111 66 117 58-65-47-92-71c-44-40-74-91-86-86Z"/><path class="ice-cream-layer-outlines-4" d="M311 586c2 19 23 20 28 18 5-3 11-32 11-50s-6-38-14-40-4 33-8 44-19 21-17 28Z"/><path class="ice-cream-layer-outlines-5" d="M381 367l-11 0c-184-3-266-58-306-101-28-30-44-63-42-100 4-92 140-123 146-124l7 25c-2 0-115 36-117 105-2 28 8 48 30 71 51 54 155 88 290 90 215 3 310-95 314-151 3-48-61-98-123-115l3-26c74 20 154 71 153 138 0 85-111 188-344 188Z"/><path class="ice-cream-layer-outlines-6" d="M331 321c19-46 78-75 134-65 71 12 81 54 81 54s-52 18-109 21-106-10-106-10Z"/><path class="ice-cream-layer-outlines-7" d="M415 256c51-7 69 3 101 22 34 20 5 35-32 30s-75-18-82-30c-9-15 3-21 13-22Z"/><path class="ice-cream-layer-outlines-8" d="M207 310c24-44 85-71 140-55 69 20 74 62 74 62s-53 13-110 9-104-16-104-16Z"/><path class="ice-cream-layer-outlines-8" d="M298 250c51-1 68 10 97 32 32 24 1 36-35 27s-73-26-78-39c-8-15 5-20 16-20Z"/><path class="ice-cream-layer-outlines-9" d="M266 323c20-49 82-80 141-70 76 14 91 69 91 69s-57 15-117 17-115-16-115-16Z"/><path class="ice-cream-layer-outlines-10" d="M355 254c54-7 73 3 107 23 36 21 5 37-34 32s-80-20-87-32c-10-16 3-22 14-23Z"/><path class="ice-cream-layer-outlines-5" d="M569 67c-109-32-255-45-406 4-68 22-50-11 5-29 131-42 279-39 404-1"/></g></g><g class="ice-cream-layer-outlines-shown-4"><g transform="matrix(1 0 0 1 132.4 250.2)"><path class="ice-cream-layer-outlines" d="M146 65l-81 46-34 86c0 0 10 128 39 165 41 52 89 106 249 141 47 11 43 35 4 47-25 9-86 9-86 9-66 24-75 49-75 69s7 74 120 104c89 24 210 12 262-21s56-70 56-85c0-14-10-41-37-54-12-6-46 8-73 0-33-9-58-39-58-39s0-24 4-27 105-10 179-68 115-144 115-216-21-89-21-89l-83-56-134-31-176-11-170 30Z"/><path class="ice-cream-layer-outlines-2" d="M390 509c0 0-2 34 1 47s18 34 13 45c-4 11-26 15-57 10-49-7-29-35-36-27-14 17 19 47 68 47 45-1 68-19 68-31 1-13-9-20-12-34s-3-33-3-33 160 13 161 82-78 110-219 108c-93-2-210-31-209-101s156-89 156-89l6 0 0-16 0-12c0 0 14 3 31 4s32 0 32 0Z"/><path class="ice-cream-layer-outlines-3" d="M256 336l-154-54-64-108-12-32c0 0-26 68 2 150s139 192 341 192c194 0 282-95 307-137 50-82 49-162 49-162l-32 45-62 60-89 40-146 23-140-17Z"/><path class="ice-cream-layer-outlines-4" d="M54 289c-10 4 8 55 61 99s111 66 117 58-65-47-92-71c-44-40-74-91-86-86Z"/><path class="ice-cream-layer-outlines-4" d="M311 586c2 19 23 20 28 18 5-3 11-32 11-50s-6-38-14-40-4 33-8 44-19 21-17 28Z"/><path class="ice-cream-layer-outlines-5" d="M381 367l-11 0c-184-3-266-58-306-101-28-30-44-63-42-100 4-92 140-123 146-124l7 25c-2 0-115 36-117 105-2 28 8 48 30 71 51 54 155 88 290 90 215 3 310-95 314-151 3-48-61-98-123-115l3-26c74 20 154 71 153 138 0 85-111 188-344 188Z"/><path class="ice-cream-layer-outlines-5" d="M569 67c-109-32-255-45-406 4-68 22-50-11 5-29 131-42 279-39 404-1"/><path class="ice-cream-layer-outlines-6" d="M565 127c42 23 22 76 6 105s-129 45-167 40c-97-10-100-86-100-86l261-59Z"/><path class="ice-cream-layer-outlines-7" d="M388 218c43 0 241-31 187-85-39-39-135-4-174 1s-96 9-95 44 36 41 82 40Z"/><path class="ice-cream-layer-outlines-9" d="M324 235c-44 0-42 101 20 101 131 0 237-19 304-81s-324-20-324-20Z"/><path class="ice-cream-layer-outlines-11" d="M233 242c35-3 92 19 109 60 14 32 48 37 2 34-72-5-116-17-179-42s-37-44-37-44l105-8Z"/><path class="ice-cream-layer-outlines-8" d="M278 175c47 27 44 33 39 67s31 60 23 59c-41-3-264 23-209-81 22-42 96-75 147-45Z"/><path class="ice-cream-layer-outlines-10" d="M368 190c25-10 74-35 177-7 114 30 132 51 101 74s-102 52-246 27-63-83-32-94Z"/><path class="ice-cream-layer-outlines-9" d="M448 212c5 1 13 1 12-8-1-7-9-12-14-14-6-2-13 1-12 8 1 7 9 13 14 14Z"/><path class="ice-cream-layer-outlines-9" d="M502 219c3 0 6-2 4-6-1-3-6-4-9-4s-5 4-4 7 7 3 9 3Z"/><path class="ice-cream-layer-outlines-9" d="M543 242c3 0 6-2 4-6-1-3-6-4-8-3s-6 3-4 6 6 4 8 3Z"/><path class="ice-cream-layer-outlines-11" d="M217 273c4-1 9-3 4-7-4-4-12-4-16-3-5 1-9 5-4 8 3 3 12 3 16 2Z"/><path class="ice-cream-layer-outlines-11" d="M248 227c2-1 5-3 2-6-1-3-6-3-8-2s-5 4-3 7 7 2 9 1Z"/></g></g><g class="ice-cream-beat-outlines-shown-2"><path class="ice-cream-layer-outlines-7" d="M682 110c22 39-22 158-106 183-110 33-306-43-240-57s118-10 150-54c62-86 175-109 196-72Z"/><path class="ice-cream-layer-outlines" d="M278 315l-81 47-33 85c0 0 9 128 38 165 42 52 89 106 250 142 46 10 43 34 4 47-25 8-87 8-87 8-65 24-75 49-75 69s7 74 121 104c88 24 209 12 261-20s57-70 56-86c0-14-10-41-37-54-12-6-46 8-73 0-33-8-57-39-57-39s0-24 4-27 104-10 179-68 115-144 115-216-22-89-22-89l-83-55-480-13Z"/><path class="ice-cream-layer-outlines-2" d="M523 759c0 0-2 35 1 47s17 35 13 45c-5 12-26 15-57 10-50-7-30-34-37-27-14 17 19 48 68 47 45-1 68-18 69-31 0-12-9-19-13-33s-3-34-3-34 160 14 161 82-78 110-218 108c-93-2-211-31-210-100s156-89 156-89l7-1 0-15-1-13c0 0 15 3 31 4s33 0 33 0Z"/><path class="ice-cream-layer-outlines-3" d="M389 587l-155-54-64-109-11-31c0 0-26 67 1 149s140 192 341 192c195 0 282-95 307-136 51-82 49-162 49-162l-31 44-63 60-88 40-147 23-139-16Z"/><path class="ice-cream-layer-outlines-4" d="M187 539c-10 4 8 55 61 99s110 66 117 58-65-47-92-71c-45-39-75-91-86-86Z"/><path class="ice-cream-layer-outlines-4" d="M443 836c3 19 23 21 29 18 4-3 10-32 10-50s-5-38-14-40-3 33-8 45-18 20-17 27Z"/><path class="ice-cream-layer-outlines-5" d="M514 617l-12 0c-184-3-266-58-306-101-28-30-43-63-42-100 4-92 141-122 146-124l7 25c-1 0-114 37-117 105-1 28 8 48 31 72 50 53 154 87 289 89 216 3 310-95 314-151 3-48-61-98-122-114l3-27c73 20 153 71 153 138-1 85-112 188-344 188Z"/><path class="ice-cream-layer-outlines-7" d="M447 299c0 0 23 7 47-3-29 0-63-6-102-23-27-11-47-23-62-36-6 2-12 6-17 12-14 16-4 43-4 43l38-3 106 28-6-18Z"/><path class="ice-cream-layer-outlines-7" d="M681 109l1 3 0-2-1-1Z"/><path class="ice-cream-layer-outlines-7" d="M627 243l3-2-3 2Z"/><path class="ice-cream-layer-outlines-6" d="M447 299l6 18 12 39 280-27c0 0 19-24 6-53-13-30-35-24-35-24s5-17 2-45c-4-62-36-97-36-97l0 2c4 45-15 103-52 129l-3 2c-30 22-72 52-133 53-24 10-47 3-47 3Z"/><path class="ice-cream-layer-outlines-10" d="M547 339c0-2 50-52 126-46 91 7 124 73 124 73l-7 76-64 82c0 0-81 24-84 24s-113 10-113 10l-21-186 39-33Z"/><path class="ice-cream-layer-outlines-9" d="M541 541c1 2 131 1 195-69 65-72 51-122 51-121s18 20 28 60c6 24 1 48 1 48s-27 60-113 94c-102 39-198 29-198 29l36-41Z"/><path class="ice-cream-layer-outlines-9" d="M695 408c-6-4-13 0-17 6s-4 15 3 19 14-1 17-8c3-5 4-13-3-17Z"/><path class="ice-cream-layer-outlines-8" d="M501 545l63-50-1-97 30-47c0 0-3-27-26-37s-48 7-48 7-61-68-156-54c-89 13-130 67-146 107-14 31-10 87-10 87l49 49c0 0 130 37 148 41s97-6 97-6Z"/><path class="ice-cream-layer-outlines-11" d="M388 500c0 0 64 35 110 15s56-61 54-80-8-36-8-36 20-14 30-29 11-41 11-41 18 24 13 60c-4 29-22 44-22 44s25 23 13 67c-11 40-51 52-51 52s4 8 3 17-4 14-4 14-125 7-215-28c-94-36-114-77-114-77s-2-25-1-23 44 48 98 55 83-10 83-10Z"/><path class="ice-cream-layer-outlines-11" d="M325 412c-7-6-17-2-21 4-4 5-7 15 0 20 8 7 17 1 20-4s7-15 1-20Z"/><path class="ice-cream-layer-outlines-11" d="M338 334c-7 9 0 18 4 20 6 3 15 0 18-7s4-15-4-20c-7-4-15 1-18 7Z"/><path class="ice-cream-layer-outlines-11" d="M437 416c-9-5-15 3-18 8s-5 15 5 20 17-4 18-8c3-7 3-16-5-20Z"/><path class="ice-cream-layer-outlines-6" d="M578 196c-6-2-15 5-18 11s-6 14 3 15 16-7 18-13 2-11-3-13Z"/><path class="ice-cream-layer-outlines-6" d="M503 227c-4-1-9 3-11 7s-3 9 2 9 10-4 11-8 1-7-2-8Z"/></g><g class="ice-cream-beat-shown-2"><path class="ice-cream-layer-outlines" d="M278 315l-81 47-33 85c0 0 9 128 38 165 42 52 89 106 250 142 46 10 43 34 4 47-25 8-87 8-87 8-65 24-75 49-75 69s7 74 121 104c88 24 209 12 261-20s57-70 56-86c0-14-10-41-37-54-12-6-46 8-73 0-33-8-57-39-57-39s0-24 4-27 104-10 179-68 115-144 115-216-22-89-22-89l-83-55-480-13Z"/><path class="ice-cream-layer-outlines-2" d="M523 759c0 0-2 35 1 47s17 35 13 45c-5 12-26 15-57 10-50-7-30-34-37-27-14 17 19 48 68 47 45-1 68-18 69-31 0-12-9-19-13-33s-3-34-3-34 160 14 161 82-78 110-218 108c-93-2-211-31-210-100s156-89 156-89l7-1 0-15-1-13c0 0 15 3 31 4s33 0 33 0Z"/><path class="ice-cream-layer-outlines-3" d="M389 587l-155-54-64-109-11-31c0 0-26 67 1 149s140 192 341 192c195 0 282-95 307-136 51-82 49-162 49-162l-31 44-63 60-88 40-147 23-139-16Z"/><path class="ice-cream-layer-outlines-4" d="M187 539c-10 4 8 55 61 99s110 66 117 58-65-47-92-71c-45-39-75-91-86-86Z"/><path class="ice-cream-layer-outlines-4" d="M443 836c3 19 23 21 29 18 4-3 10-32 10-50s-5-38-14-40-3 33-8 45-18 20-17 27Z"/><path class="ice-cream-layer-outlines-5" d="M514 617l-12 0c-184-3-266-58-306-101-28-30-43-63-42-100 4-92 141-122 146-124l7 25c-1 0-114 37-117 105-1 28 8 48 31 72 50 53 154 87 289 89 216 3 310-95 314-151 3-48-61-98-122-114l3-27c73 20 153 71 153 138-1 85-112 188-344 188Z"/><path class="ice-cream-layer-outlines-7" d="M618 243l2-2-2 2Z"/><path class="ice-cream-layer-outlines-7" d="M672 110l0-1 0 3 0-2Z"/><path class="ice-cream-layer-outlines-6" d="M405 278l41 40 17 38 281-27c0 0 10-24-2-53-14-30-35-24-35-24s4-17 1-45c-3-62-36-97-36-97l0 2c4 45-15 103-52 129l-2 2c-31 22-213 35-213 35Z"/><path class="ice-cream-layer-outlines-7" d="M382 273c-26-11-46-23-61-36-6 2-13 6-18 12-14 16-3 43-3 43l37-3c0 0 84 1 45-16Z"/><path class="ice-cream-layer-outlines-10" d="M545 339c0-2 50-52 126-46 91 7 124 73 124 73l-5 76-64 82c0 0-81 24-84 24s-113 10-113 10-76-40-78-91 55-95 55-95l39-33Z"/><path class="ice-cream-layer-outlines-9" d="M527 543c1 1 145-1 209-71 65-72 49-122 49-121s18 20 28 60c6 24 3 48 3 48s-27 60-113 94c-102 39-198 29-198 29l22-39Z"/><path class="ice-cream-layer-outlines-9" d="M693 408c-6-4-13 0-17 6s-4 15 3 19 14-1 17-8c3-5 4-13-3-17Z"/><path class="ice-cream-layer-outlines-7" d="M672 110c22 39-22 158-106 183-34 10-77 10-118 4-89-12-167-51-122-61 65-15 118-10 150-54 62-86 175-109 196-72Z"/><path class="ice-cream-layer-outlines-6" d="M568 196c-6-2-15 5-18 11s-6 14 3 15 16-7 18-13 2-11-3-13Z"/><path class="ice-cream-layer-outlines-6" d="M493 227c-4-1-9 3-11 7s-3 9 2 9 10-4 11-8 1-7-2-8Z"/><path class="ice-cream-layer-outlines-11" d="M495 564c47 0 56 4 30-35s-76-97-37-136c16-16 35-36 43-42-46-7-61-17-99-50-54-47-103-45-169 8s-76 147 36 198 148 57 196 57Z"/><path class="ice-cream-layer-outlines-11" d="M289 420c-54-8-82 37-83 35l0 0c-1-2 2 23 2 23s20 41 114 77c90 35 215 28 215 28s3-6 4-14c1-6-1-13-2-16-8 3-223-130-250-133Z"/><path class="ice-cream-layer-outlines-8" d="M304 432c4 5 12 11 20 4 7-5 4-15 1-20-5-6-15-10-21-4-6 5-4 15 0 20Z"/><path class="ice-cream-layer-outlines-8" d="M398 421c2 4 8 8 14 3 5-4 3-11 0-14-3-5-10-7-15-3-4 4-2 11 1 14Z"/><path class="ice-cream-layer-outlines-8" d="M305 510c28 4 48 2 61-2-56-31-108-75-116-127-8-47 5-65 11-71-24 21-38 44-46 64-11 25-10 66-9 81 1 2 45 48 99 55Z"/></g><g class="ice-cream-beat-back-shown-2"><g transform="matrix(1 0 0 1 132.4 250.2)"><path class="ice-cream-layer-outlines" d="M146 65l-81 46 644 22-83-56-134-31-176-11-170 30Z"/><path class="ice-cream-layer-outlines-5" d="M381 367l-11 0c-184-3-266-58-306-101-28-30-44-63-42-100 4-92 140-123 146-124l7 25c-2 0-115 36-117 105-2 28 8 48 30 71 51 54 155 88 290 90 215 3 310-95 314-151 3-48-61-98-123-115l3-26c74 20 154 71 153 138 0 85-111 188-344 188Z"/><path class="ice-cream-layer-outlines-5" d="M569 67c-109-32-255-45-406 4-68 22-50-11 5-29 131-42 279-39 404-1"/></g></g><g class="ice-cream-beat-back-shown-2"><path class="ice-cream-layer-outlines" d="M278 315l-81 47-33 85c0 0 9 128 38 165 42 52 89 106 250 142 46 10 43 34 4 47-25 8-87 8-87 8-65 24-75 49-75 69s7 74 121 104c88 24 209 12 261-20s57-70 56-86c0-14-10-41-37-54-12-6-46 8-73 0-33-8-57-39-57-39s0-24 4-27 104-10 179-68 115-144 115-216-22-89-22-89l-83-55-480-13Z"/><path class="ice-cream-layer-outlines-2" d="M523 759c0 0-2 35 1 47s17 35 13 45c-5 12-26 15-57 10-50-7-30-34-37-27-14 17 19 48 68 47 45-1 68-18 69-31 0-12-9-19-13-33s-3-34-3-34 160 14 161 82-78 110-218 108c-93-2-211-31-210-100s156-89 156-89l7-1 0-15-1-13c0 0 15 3 31 4s33 0 33 0Z"/><path class="ice-cream-layer-outlines-3" d="M389 587l-155-54-64-109-11-31c0 0-26 67 1 149s140 192 341 192c195 0 282-95 307-136 51-82 49-162 49-162l-31 44-63 60-88 40-147 23-139-16Z"/><path class="ice-cream-layer-outlines-4" d="M187 539c-10 4 8 55 61 99s110 66 117 58-65-47-92-71c-45-39-75-91-86-86Z"/><path class="ice-cream-layer-outlines-4" d="M443 836c3 19 23 21 29 18 4-3 10-32 10-50s-5-38-14-40-3 33-8 45-18 20-17 27Z"/><path class="ice-cream-layer-outlines-5" d="M514 617l-12 0c-184-3-266-58-306-101-28-30-43-63-42-100 4-92 141-122 146-124l7 25c-1 0-114 37-117 105-1 28 8 48 31 72 50 53 154 87 289 89 216 3 310-95 314-151 3-48-61-98-122-114l3-27c73 20 153 71 153 138-1 85-112 188-344 188Z"/><path class="ice-cream-layer-outlines-6" d="M768 416c42 23 21 81 4 111s-129 45-167 40-82-148-82-148l245-3Z"/><path class="ice-cream-layer-outlines-7" d="M462 387c0 0 22 6 47-4-30 1-63-5-103-22-26-12-46-24-61-36-6 2-12 5-17 11-14 16-4 44-4 44l38-3 109 29-9-19Z"/><path class="ice-cream-layer-outlines-7" d="M642 331l3-2-3 2Z"/><path class="ice-cream-layer-outlines-6" d="M407 370l62 36 17 37 280-27c0 0 11-24-1-52-14-30-35-24-35-24s4-17 1-46c-3-62-36-97-36-97l0 2c4 46-15 104-52 130l-2 2c-31 21-234 39-234 39Z"/><path class="ice-cream-layer-outlines-7" d="M695 197c22 40-22 158-106 183-111 33-306-42-241-57s119-9 150-53c63-86 176-109 197-73Z"/><path class="ice-cream-layer-outlines-6" d="M590 283c-6-2-14 5-17 11s-6 14 2 15 16-6 19-13 2-11-4-13Z"/><path class="ice-cream-layer-outlines-6" d="M516 315c-4-1-9 3-11 7s-4 8 1 9 10-4 12-8 1-7-2-8Z"/><path class="ice-cream-layer-outlines-9" d="M540 492c-44 0-64 94-3 91 72-3 176-16 244-78s-241-13-241-13Z"/><path class="ice-cream-layer-outlines-10" d="M511 360c27-10 46 46 157 73 123 30 143 51 109 75s-109 51-265 27-35-164-1-175Z"/><path class="ice-cream-layer-outlines-9" d="M493 493c15 17 31 42 76 49s-18 19-38 13-38-62-38-62Z"/><path class="ice-cream-layer-outlines-11" d="M495 564c47 0 51 3 25-36s-88-96-49-135c7-7 32-15 39-23 9-8 5-22-6-25-27-7-43-19-72-44-54-47-113-45-179 8s-66 147 46 198 148 57 196 57Z"/><path class="ice-cream-layer-outlines-11" d="M355 451c-55-7-148 6-149 4l0 0c0 3 2 23 2 23s20 41 114 77c90 35 215 28 215 28s3-7 3-15c0-5-3-10-5-14-7 2-15 3-22 4-26 1-131-103-158-107Z"/><path class="ice-cream-layer-outlines-8" d="M305 510c28 4 48 2 61-2-56-31-108-75-116-127-10-58 3-72 3-72l0 0c-21 19-28 27-38 50-11 25-10 81-9 96 1 2 45 48 99 55Z"/><path class="ice-cream-layer-outlines-8" d="M303 431c4 5 12 11 20 4 7-5 4-15 1-20-5-6-15-10-21-4-6 5-4 15 0 20Z"/><path class="ice-cream-layer-outlines-9" d="M564 462c5 1 14 1 13-8-1-7-10-12-15-14-7-1-14 1-13 9 1 6 10 12 15 13Z"/><path class="ice-cream-layer-outlines-9" d="M622 469c3 0 7-2 5-6-2-3-7-4-10-3s-6 3-4 6 7 4 9 3Z"/><path class="ice-cream-layer-outlines-9" d="M667 492c2 0 6-2 4-6-2-3-7-3-10-3s-6 3-4 6 7 4 10 3Z"/><path class="ice-cream-layer-outlines-8" d="M397 420c2 4 8 8 14 3 5-4 3-11 0-14-3-5-10-7-15-3-4 4-2 11 1 14Z"/></g><g class="ice-cream-cup-shown-2"><g transform="matrix(1 0 0 1 132.4 291.1)"><path class="ice-cream-layer-outlines" d="M146 24l-81 46-34 86c0 0 10 128 39 165 41 52 89 106 249 141 47 11 43 35 4 47-25 9-86 9-86 9-66 24-75 49-75 69s7 74 120 104c89 24 210 12 262-21s56-70 56-85c0-14-10-41-37-54-12-6-46 8-73 0-33-9-58-39-58-39s0-24 4-27 105-10 179-68 115-144 115-216-21-89-21-89l-83-55-480-13Z"/><path class="ice-cream-layer-outlines-2" d="M390 468c0 0-2 34 1 47s18 35 13 45c-4 11-26 15-57 10-49-7-29-35-36-27-14 17 19 48 68 47 45-1 68-19 68-31 1-13-9-19-12-33s-3-34-3-34 160 13 161 82-78 110-219 108c-93-2-210-31-209-100s156-90 156-90l6 0 0-16 0-12c0 0 14 3 31 4s32 0 32 0Z"/><path class="ice-cream-layer-outlines-3" d="M256 296l-154-55-64-108-12-31c0 0-26 67 2 149s139 192 341 192c194 0 282-95 307-136 50-83 49-163 49-163l-32 45-62 60-89 40-146 23-140-16Z"/><path class="ice-cream-layer-outlines-4" d="M54 248c-10 4 8 55 61 99s111 66 117 58-65-47-92-71c-44-39-74-91-86-86Z"/><path class="ice-cream-layer-outlines-4" d="M311 545c2 19 23 21 28 18 5-3 11-32 11-50s-6-38-14-40-4 33-8 44-19 21-17 28Z"/><path class="ice-cream-layer-outlines-5" d="M381 326l-11 0c-184-3-266-58-306-101-28-30-44-63-42-100 4-92 140-122 146-124l7 25c-2 0-115 37-117 105-2 28 8 48 30 71 51 54 155 88 290 90 215 3 310-95 314-151 3-48-61-98-123-114l3-27c74 20 154 71 153 138 0 85-111 188-344 188Z"/></g></g><g class="ice-cream-cup-shown-2"><g transform="matrix(1 0 0 1 289.7 13.3)"><path class="ice-cream-layer-outlines-7" d="M48 276l-37 3c0 0-11-27 3-43s36-14 36-14-7-67 32-126 100-96 194-74c101 23 131 122 131 122l-19 97-179 78-161-43Z"/><path class="ice-cream-layer-outlines-6" d="M149 286c0 0 30 9 58-10 19-12 22-26 22-26s60 9 102-22 70-100 70-100 14 27 18 66c3 28-1 45-1 45s23-6 37 24c12 29-3 50-3 50l-286 29-17-56Z"/><path class="ice-cream-layer-outlines-6" d="M306 143c-6-1-12 5-13 11s1 13 9 15 11-7 12-13-2-11-8-13Z"/><path class="ice-cream-layer-outlines-6" d="M172 140c-7-2-13 5-14 11s1 15 9 16c9 1 14-7 14-14s-3-11-9-13Z"/><path class="ice-cream-layer-outlines-6" d="M360 97c-7-3-12 1-15 5s-5 12 1 16c6 3 13 0 16-5 3-6 2-13-2-16Z"/><path class="ice-cream-layer-outlines-6" d="M206 82c-5-5-12-4-16 2-4 6-4 13 0 17 6 5 14 0 17-5 3-5 2-11-1-14Z"/><path class="ice-cream-layer-outlines-6" d="M125 177c-6-3-13-1-17 6-3 6-1 14 4 16 7 4 15-2 16-8s1-11-3-14Z"/></g></g><g class="ice-cream-cup-shown-2"><g transform="matrix(1 0 0 1 504.8 287.2)"><path class="ice-cream-layer-outlines-10" d="M40 52c0-3 51-52 126-46 92 7 125 73 125 73l-6 76-64 82c0 0-81 24-84 24s-113 9-113 9l-23-185 39-33Z"/><path class="ice-cream-layer-outlines-9" d="M36 254c1 1 131 1 195-69 65-72 49-123 50-121s18 20 27 60c6 24 4 48 4 48s-27 60-113 93c-103 40-199 30-199 30l36-41Z"/><path class="ice-cream-layer-outlines-9" d="M188 120c-6-4-13 0-17 7s-4 15 3 18 14 0 17-7c3-5 4-13-3-18Z"/></g></g><g class="ice-cream-cup-shown-2"><g transform="matrix(1 0 0 1 200.8 252.6)"><path class="ice-cream-layer-outlines-8" d="M298 293l64-51-2-97 30-46c0 0-3-28-25-38s-49 8-49 8-60-69-156-55c-89 13-129 68-146 107-14 32-8 87-8 87l49 49c0 0 130 37 148 41s95-5 95-5Z"/><path class="ice-cream-layer-outlines-11" d="M186 248c0 0 63 34 109 14s57-61 54-80-7-35-7-35 19-14 29-29 11-41 11-41 18 23 13 60c-4 29-22 43-22 43s25 23 13 67c-11 41-48 52-48 52s4 9 2 17-3 14-3 14-125 7-215-28c-95-36-115-77-115-77s-2-24-1-22 44 47 99 55 81-10 81-10Z"/><path class="ice-cream-layer-outlines-11" d="M122 159c-7-6-17-2-21 4-4 5-6 15 0 21 8 6 17 0 21-4s6-16 0-21Z"/><path class="ice-cream-layer-outlines-11" d="M135 81c-7 10 0 19 4 21 6 3 15-1 18-8s5-15-3-20c-8-4-16 2-19 7Z"/><path class="ice-cream-layer-outlines-11" d="M234 164c-9-5-15 2-18 7s-4 16 5 21 17-5 18-8c3-7 3-16-5-20Z"/></g></g><g class="ice-cream-cup-shown-4"><g transform="matrix(1 0 0 1 132.4 250.2)"><path class="ice-cream-layer-outlines" d="M146 65l-81 46-34 86c0 0 10 128 39 165 41 52 89 106 249 141 47 11 43 35 4 47-25 9-86 9-86 9-66 24-75 49-75 69s7 74 120 104c89 24 210 12 262-21s56-70 56-85c0-14-10-41-37-54-12-6-46 8-73 0-33-9-58-39-58-39s0-24 4-27 105-10 179-68 115-144 115-216-21-89-21-89l-83-56-134-31-176-11-170 30Z"/><path class="ice-cream-layer-outlines-2" d="M390 509c0 0-2 34 1 47s18 34 13 45c-4 11-26 15-57 10-49-7-29-35-36-27-14 17 19 47 68 47 45-1 68-19 68-31 1-13-9-20-12-34s-3-33-3-33 160 13 161 82-78 110-219 108c-93-2-210-31-209-101s156-89 156-89l6 0 0-16 0-12c0 0 14 3 31 4s32 0 32 0Z"/><path class="ice-cream-layer-outlines-3" d="M256 336l-154-54-64-108-12-32c0 0-26 68 2 150s139 192 341 192c194 0 282-95 307-137 50-82 49-162 49-162l-32 45-62 60-89 40-146 23-140-17Z"/><path class="ice-cream-layer-outlines-4" d="M54 289c-10 4 8 55 61 99s111 66 117 58-65-47-92-71c-44-40-74-91-86-86Z"/><path class="ice-cream-layer-outlines-4" d="M311 586c2 19 23 20 28 18 5-3 11-32 11-50s-6-38-14-40-4 33-8 44-19 21-17 28Z"/><path class="ice-cream-layer-outlines-5" d="M569 67c-109-32-255-45-406 4-68 22-50-11 5-29 131-42 279-39 404-1"/></g></g><g class="ice-cream-cup-shown-4"><g transform="matrix(1 0 0 1 152.5 291.1)"><path class="ice-cream-layer-outlines-5" d="M361 326l-11 0c-184-3-266-58-306-101-29-30-44-63-42-100 4-92 140-122 146-124l6 25c-1 0-114 37-117 105-1 28 9 48 31 71 51 54 155 88 290 90 215 3 310-95 313-151 3-48-61-98-122-114l3-27c74 20 154 71 153 138 0 85-111 188-344 188Z"/></g></g><g class="ice-cream-strawberry-shown-2"><g class="ice-cream-strawberry-8"><g transform="translate(-233.8 -171.3)"><path class="ice-cream-strawberry" d="M60 291l-9-4c0 0-20-21-13-41s12-24 12-24-7-74 32-133 100-96 194-74c101 23 131 129 131 129l-19 97-179 78-149-28Z"/><path class="ice-cream-strawberry-2" d="M149 286c0 0 29 6 58-12 18-12 22-26 22-26s60 8 102-22 70-98 70-98 14 27 18 66c3 28-1 35-1 35s11 20 13 31c4 35-8 49-8 49l-257 33-17-56Z"/><path class="ice-cream-strawberry-3" d="M306 140c-6-1-12 5-13 11s1 13 9 15 11-7 12-13-2-11-8-13Z"/><path class="ice-cream-strawberry-4" d="M172 135c-7-2-13 5-14 11s1 15 9 16c9 1 14-7 14-14s-3-11-9-13Z"/><path class="ice-cream-strawberry-5" d="M360 91c-7-3-12 1-15 5s-5 12 1 16c6 3 13 0 16-5 3-6 2-13-2-16Z"/><path class="ice-cream-strawberry-6" d="M206 79c-5-5-12-4-16 2-4 6-4 13 0 17 6 5 14 0 17-5 3-5 2-11-1-14Z"/><path class="ice-cream-strawberry-7" d="M125 173c-6-3-13-1-17 6-3 6-1 14 4 16 7 4 15-2 16-8s1-11-3-14Z"/></g></g></g><g class="ice-cream-vanilla-shown-2"><g class="ice-cream-vanilla"><g transform="translate(-206.5 -187.2)"><path class="ice-cream-layer-outlines-10" d="M353 79c0 0-33-66-125-73-75-6-125 43-125 46-103 106-49 251 68 280 175 42 242-152 182-253Z"/><path class="ice-cream-layer-outlines-9" d="M251 120c-6-4-13 0-18 7s-3 15 3 18 14 0 18-7c2-5 3-13-3-18Z"/><path class="ice-cream-layer-outlines-9" d="M284 238c-83 60-186 30-214 19 21 36 57 64 101 75 128 31 199-66 203-159l0-1 0-1c1-21-1-42-7-61-10-30-24-45-24-46s22 115-59 174Z"/><path class="ice-cream-layer-outlines-9" d="M136 137c-7-4-14 0-18 6s-3 15 3 19 14-1 18-8c2-5 3-13-3-17Z"/><path class="ice-cream-layer-outlines-9" d="M158 65c-4-3-8 0-11 4s-2 9 2 11 8 0 11-5c1-3 2-8-2-10Z"/></g></g></g><g class="ice-cream-strawberry-shown-4"><g class="ice-cream-strawberry-9"><g transform="translate(-202.4 -202.8)"><path class="ice-cream-layer-outlines-7" d="M365 144c0 0-30-99-131-122-95-22-154 15-194 74s-33 126-33 126c-1 119 83 183 209 161s189-133 149-239Z"/><path class="ice-cream-layer-outlines-6" d="M263 143c-6-1-11 5-12 11s0 13 8 15 12-7 13-13-3-11-9-13Z"/><path class="ice-cream-layer-outlines-6" d="M129 140c-7-2-12 5-13 11s0 15 9 16c9 1 13-7 13-14s-2-11-9-13Z"/><path class="ice-cream-layer-outlines-6" d="M317 97c-6-3-11 1-14 5s-5 12 1 16c6 3 12 0 15-5 3-6 3-13-2-16Z"/><path class="ice-cream-layer-outlines-6" d="M163 82c-4-5-11-4-16 2-4 6-3 13 0 17 6 5 14 0 17-5 3-5 3-11-1-14Z"/><path class="ice-cream-layer-outlines-6" d="M82 177c-6-3-12-1-16 6-3 6-1 14 3 16 7 4 15-2 17-8s0-11-4-14Z"/><path class="ice-cream-layer-outlines-6" d="M192 307c-102 37-143 0-170-6 29 67 100 99 194 82 113-20 174-109 158-204-2-10-4-19-6-27l-3-8c0 0-2-4-4-11l0 0-1-1-2-4c0 0-59 139-166 179Z"/></g></g></g><g class="ice-cream-vanilla-shown-4"><g class="ice-cream-vanilla-7"><g transform="translate(-512 -512)"><path class="ice-cream-vanilla-2" d="M785 330c19 43 48 155-6 192 0 0-90 110-223 80s-104-98-91-146c12-46 14-88 78-140 0-2 52-49 128-43 91 7 114 57 114 57Z"/><path class="ice-cream-vanilla-3" d="M736 472c-64 70-161 74-162 72-63-2-101-33-116-59-17 40-6 94 98 117 133 30 223-80 223-80 37-25 43-69 35-108l-1-3c-10-40-27-79-28-80l0 0 0 0c1 1 14 71-49 141Z"/><path class="ice-cream-vanilla-4" d="M694 403c-6-4-13 0-17 6s-4 15 3 19 14-1 17-8c3-5 4-13-3-17Z"/><path class="ice-cream-vanilla-5" d="M563 434c-5-5-13-3-19 3s-6 13-1 18 14 3 19-3c4-5 6-13 1-18Z"/><path class="ice-cream-vanilla-6" d="M594 355c-4-2-8 0-11 4s-2 9 2 11 8 0 11-4c1-3 2-8-2-11Z"/></g></g></g><g class="ice-cream-chocolate-shown-2"><g class="ice-cream-chocolate-6"><g transform="translate(-168.2 -324.6)"><path class="ice-cream-chocolate" d="M298 293l59-52-4-87 27-43c0 0-1-24-25-38-15-9-25-17-47-31-11-7-52-58-148-44-89 13-126 84-143 123-14 32-9 87-9 87l47 49c0 0 130 37 148 41s95-5 95-5Z"/><path class="ice-cream-chocolate-2" d="M178 246c0 0 66 33 112 13s62-58 59-77-7-35-7-35 12-5 22-20 8-38 8-38 21 20 16 57c-4 29-15 34-15 34s20 22 8 66c-11 41-43 53-43 53s1 9-1 17-3 29-3 29-131 12-221-23c-95-36-104-97-104-97s-2-24-1-22 34 45 89 53 81-10 81-10Z"/><path class="ice-cream-chocolate-3" d="M122 152c-7-6-17-2-21 4-4 5-6 15 0 21 8 6 17 0 21-4s6-16 0-21Z"/><path class="ice-cream-chocolate-4" d="M136 64c-7 10 0 19 4 21 6 3 15-1 18-8s5-15-3-20c-8-4-16 2-19 7Z"/><path class="ice-cream-chocolate-5" d="M234 159c-9-5-15 2-18 7s-4 16 5 21 17-5 18-8c3-7 3-16-5-20Z"/></g></g></g><g class="ice-cream-chocolate-shown-4"><g class="ice-cream-chocolate-7"><g transform="translate(-211.3 -174.2)"><path class="ice-cream-layer-outlines-8" d="M316 69c0 0-60-69-156-55-89 13-129 68-146 107-14 32-8 87-8 87 14 97 97 140 202 128 118-14 214-129 108-267Z"/><path class="ice-cream-layer-outlines-11" d="M122 159c-7-6-17-2-21 4-4 5-6 15 0 21 8 6 17 0 21-4s6-16 0-21Z"/><path class="ice-cream-layer-outlines-11" d="M135 81c-7 10 0 19 4 21 6 3 15-1 18-8s5-15-3-20c-8-4-16 2-19 7Z"/><path class="ice-cream-layer-outlines-11" d="M234 164c-9-5-15 2-18 7s-4 16 5 21 17-5 18-8c3-7 3-16-5-20Z"/><path class="ice-cream-layer-outlines-11" d="M295 262c-46 20-100 40-184 19-64-16-104-77-105-78l-1 0 1 5c14 97 97 140 202 128 99-12 183-95 144-204 0 0-1 24-3 50s-9 60-54 80Z"/></g></g></g><g transform="matrix(1 0 0 1 152.5 291.1)"><path class="ice-cream-layer-outlines-5" d="M361 326l-11 0c-184-3-266-58-306-101-29-30-42-63-42-100 0-31 38-62 35 6-1 28 9 48 31 71 51 54 146 89 290 91 222 2 310-96 313-152 3-48 33-15 34-3 0 85-111 188-344 188Z"/></g>
+</svg>

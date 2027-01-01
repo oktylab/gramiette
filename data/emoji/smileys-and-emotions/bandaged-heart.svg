@@ -1,0 +1,401 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji bandaged-heart">
+<style>
+.bandaged-heart { --loop: 3.167s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.bandaged-heart-band-back { fill: var(--emoji-grey-61); animation: bandaged-heart-band-back-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-band-layout { animation: bandaged-heart-band-layout-translate var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-null-all { translate: 512px 512px }
+.bandaged-heart-band-back-shown-2 { animation: bandaged-heart-band-back-shown var(--time) steps(1, end) }
+.bandaged-heart-band-back-2 { fill: var(--emoji-grey-61); animation: bandaged-heart-band-back-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-band-layout-2 { translate: 0.1px -138px }
+.bandaged-heart-null-all-2 { translate: 512px 512px; animation: bandaged-heart-null-all-scale var(--time) linear }
+.bandaged-heart-band-back-shown-4 { animation: bandaged-heart-band-back-shown-3 var(--time) steps(1, end) }
+.bandaged-heart-heart { fill: var(--emoji-red-29) }
+.bandaged-heart-heart-2 { fill: var(--emoji-red-72) }
+.bandaged-heart-heart-3 { fill: var(--emoji-red-71) }
+.bandaged-heart-heart-shown-2 { animation: bandaged-heart-heart-shown var(--time) steps(1, end) }
+.bandaged-heart-null-all-3 { translate: 512px 512px; animation: bandaged-heart-null-all-scale-2 var(--time) linear }
+.bandaged-heart-heart-shown-4 { animation: bandaged-heart-heart-shown-3 var(--time) steps(1, end) }
+.bandaged-heart-shatter { fill: var(--emoji-red-73) }
+.bandaged-heart-shatter-2 { fill: none; stroke: var(--emoji-red-73); stroke-width: 1 }
+.bandaged-heart-shatter-3 { fill: none; stroke: var(--emoji-red-29); stroke-width: 1 }
+.bandaged-heart-shatter-4 { fill: none; stroke: var(--emoji-red-72); stroke-width: 1 }
+.bandaged-heart-shatter-5 { animation: bandaged-heart-shatter-translate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-shatter-shown-2 { animation: bandaged-heart-shatter-shown var(--time) steps(1, end) }
+.bandaged-heart-shatter-6 { animation: bandaged-heart-shatter-translate-2 var(--time) cubic-bezier(.17,.17,0,1) }
+.bandaged-heart-shatter-7 { animation: bandaged-heart-shatter-translate-3 var(--time) cubic-bezier(.17,.17,0,1) }
+.bandaged-heart-shatter-8 { fill: none; stroke: var(--emoji-red-29); stroke-width: 1.5 }
+.bandaged-heart-shatter-9 { animation: bandaged-heart-shatter-translate-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-crack { fill: none; stroke: var(--emoji-red-72); stroke-width: 14; animation: bandaged-heart-crack-shape var(--time) linear }
+.bandaged-heart-crack-drawn-2 { animation: bandaged-heart-crack-drawn var(--time) steps(1, end) }
+.bandaged-heart-crack-2 { fill: none; stroke: var(--emoji-red-72); stroke-width: 14; animation: bandaged-heart-crack-shape-2 var(--time) linear }
+.bandaged-heart-crack-3 { fill: none; stroke: var(--emoji-red-72); stroke-width: 14; animation: bandaged-heart-crack-shape-3 var(--time) linear }
+.bandaged-heart-crack-4 { fill: none; stroke: var(--emoji-red-72); stroke-width: 14; animation: bandaged-heart-crack-shape-4 var(--time) linear }
+.bandaged-heart-crack-shown-2 { animation: bandaged-heart-crack-shown var(--time) steps(1, end) }
+.bandaged-heart-band-unwrap { fill: var(--emoji-grey-1); animation: bandaged-heart-band-unwrap-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-band-unwrap-2 { fill: none; stroke: var(--emoji-grey-10); stroke-width: 13.9; stroke-linecap: round; stroke-linejoin: round; animation: bandaged-heart-band-unwrap-shape var(--time) cubic-bezier(.17,.17,.83,.83), bandaged-heart-band-unwrap-width var(--time) cubic-bezier(.17,.17,.67,1) }
+.bandaged-heart-band-unwrap-3 { fill: var(--emoji-grey-1); animation: bandaged-heart-band-unwrap-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-band-unwrap-4 { fill: none; stroke: var(--emoji-grey-10); stroke-width: 13.9; stroke-linecap: round; stroke-linejoin: round; animation: bandaged-heart-band-unwrap-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83), bandaged-heart-band-unwrap-width var(--time) cubic-bezier(.17,.17,.67,1) }
+.bandaged-heart-shatter-10 { animation: bandaged-heart-shatter-translate-5 var(--time) linear }
+.bandaged-heart-band-unwrap-shown-2 { animation: bandaged-heart-band-unwrap-shown var(--time) steps(1, end) }
+.bandaged-heart-band-shadow { fill: var(--emoji-grey-10); animation: bandaged-heart-band-shadow-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-band-unwrap-matte { fill: #ffffff; animation: bandaged-heart-band-unwrap-matte-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-band-unwrap-matte-2 { fill: none; stroke: #ffffff; stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; animation: bandaged-heart-band-unwrap-matte-shape var(--time) cubic-bezier(.17,.17,.83,.83), bandaged-heart-band-unwrap-matte-width var(--time) linear }
+.bandaged-heart-band-unwrap-matte-3 { fill: #ffffff; animation: bandaged-heart-band-unwrap-matte-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-band-unwrap-matte-4 { fill: none; stroke: #ffffff; stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; animation: bandaged-heart-band-unwrap-matte-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83), bandaged-heart-band-unwrap-matte-width var(--time) linear }
+.bandaged-heart-shatter-11 { animation: bandaged-heart-shatter-translate-6 var(--time) linear }
+.bandaged-heart-band-unwrap-matte-shown-2 { animation: bandaged-heart-band-unwrap-matte-shown var(--time) steps(1, end) }
+.bandaged-heart-band-wrap { fill: var(--emoji-grey-1); animation: bandaged-heart-band-wrap-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-band-wrap-2 { fill: none; stroke: var(--emoji-grey-10); stroke-width: 16.7; stroke-linecap: round; stroke-linejoin: round; animation: bandaged-heart-band-wrap-shape var(--time) cubic-bezier(.33,0,.83,.83), bandaged-heart-band-wrap-width var(--time) cubic-bezier(.33,0,.25,1) }
+.bandaged-heart-band-wrap-3 { fill: var(--emoji-grey-1); animation: bandaged-heart-band-wrap-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-band-wrap-4 { fill: none; stroke: var(--emoji-grey-10); stroke-width: 16.7; stroke-linecap: round; stroke-linejoin: round; animation: bandaged-heart-band-wrap-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83), bandaged-heart-band-wrap-width var(--time) cubic-bezier(.33,0,.25,1) }
+.bandaged-heart-band-wrap-fade-2 { animation: bandaged-heart-band-wrap-fade var(--time) steps(1, end) }
+.bandaged-heart-null-all-4 { translate: 512px 512px; animation: bandaged-heart-null-all-scale-3 var(--time) cubic-bezier(.33,0,.67,1) }
+.bandaged-heart-band-wrap-shown-2 { animation: bandaged-heart-band-wrap-shown var(--time) steps(1, end) }
+.bandaged-heart-band-shadow-2 { fill: var(--emoji-grey-10); animation: bandaged-heart-band-shadow-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-band-wrap-matte { fill: #ffffff; animation: bandaged-heart-band-wrap-matte-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-band-wrap-matte-2 { fill: none; stroke: #ffffff; stroke-width: 19.7; stroke-linecap: round; stroke-linejoin: round; animation: bandaged-heart-band-wrap-matte-shape var(--time) cubic-bezier(.33,0,.83,.83), bandaged-heart-band-wrap-matte-width var(--time) cubic-bezier(.33,0,.25,1) }
+.bandaged-heart-band-wrap-matte-3 { fill: #ffffff; animation: bandaged-heart-band-wrap-matte-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.bandaged-heart-band-wrap-matte-4 { fill: none; stroke: #ffffff; stroke-width: 19.7; stroke-linecap: round; stroke-linejoin: round; animation: bandaged-heart-band-wrap-matte-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83), bandaged-heart-band-wrap-matte-width var(--time) cubic-bezier(.33,0,.25,1) }
+.bandaged-heart-band-shadow-3 { fill: var(--emoji-grey-10); animation: bandaged-heart-band-shadow-shape-3 var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-band-layout-3 { fill: var(--emoji-grey-1); animation: bandaged-heart-band-layout-shape var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-band-layout-4 { fill: var(--emoji-grey-1); animation: bandaged-heart-band-layout-shape-2 var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-band-layout-5 { fill: var(--emoji-grey-10); animation: bandaged-heart-band-layout-shape-3 var(--time) linear }
+.bandaged-heart-band-layout-6 { fill: var(--emoji-grey-1); animation: bandaged-heart-band-layout-shape-4 var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-band-layout-7 { fill: var(--emoji-grey-10); animation: bandaged-heart-band-layout-shape-5 var(--time) linear }
+.bandaged-heart-band-layout-8 { fill: var(--emoji-grey-10); animation: bandaged-heart-band-layout-shape-6 var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-band-layout-9 { fill: var(--emoji-grey-61); animation: bandaged-heart-band-layout-shape-7 var(--time) cubic-bezier(.33,0,.83,.83) }
+.bandaged-heart-band-layout-shown-2 { animation: bandaged-heart-band-layout-shown var(--time) steps(1, end) }
+.bandaged-heart-band-layout-10 { fill: var(--emoji-grey-1) }
+.bandaged-heart-band-layout-11 { fill: var(--emoji-grey-10) }
+.bandaged-heart-band-layout-12 { fill: var(--emoji-grey-61) }
+.bandaged-heart-null-all-5 { translate: 512px 512px; animation: bandaged-heart-null-all-scale-4 var(--time) linear }
+.bandaged-heart-band-layout-shown-4 { animation: bandaged-heart-band-layout-shown-3 var(--time) steps(1, end) }
+@keyframes bandaged-heart-band-back-shape {
+10%,0%{d:path("M-345 44c0 0-60 25-39 59 21 34 87-1 87-1l-48-58Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+18.95%{d:path("M-345 44c0 0-54 32-33 66 21 34 81-8 81-8l-48-58Z")}
+24.21%{d:path("M-311 65c0 0-79 23-58 57 21 34 103 9 103 9l-45-66Z")}
+26.84%{d:path("M-269 80c0 0-94 43-83 59 10 17 137-7 137-7l-54-52Z")}
+28.42%{d:path("M-326 34c0 0-34 51-16 85 22 46 129 43 129 43l-113-128Z")}
+30%{d:path("M-436-75c0 0 5 141 29 192 36 75 196 74 196 74l-225-266Z")}
+31.05%{d:path("M-420-42c0 0-20 105 9 168 43 94 201 85 201 85l-210-253Z")}
+34.74%{d:path("M-324 107c0 0-33 55-4 118 34 73 203 101 203 101l-199-219Z")}
+39.47%,100%{d:path("M-213 252c0 0-14 18 15 81 34 73 134 74 134 74l-149-155Z")}
+}
+@keyframes bandaged-heart-band-layout-translate {
+10%,0%{translate:0.1px -166px}
+18.95%,100%{translate:0.1px -138px}
+}
+@keyframes bandaged-heart-band-back-shown {
+0%{opacity:1}
+40%,100%{opacity:0}
+}
+@keyframes bandaged-heart-band-back-shape-2 {
+0%,68.42%{d:path("M-295 68c0 0-104-5-165-71-17-18 42 101 57 124 21 34 87 42 87 42l21-95Z")}
+71.05%{d:path("M-237 30c0 0-156 3-192-22-30-19-18 106-8 126 41 82 197 48 197 48l3-152Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+80%{d:path("M-363 3c0 0-7 3-14 7-17 10-39 28-25 52 21 34 87-1 87-1l-48-58Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+84.74%,100%{d:path("M-349 11c0 0-6 3-14 7-16 10-39 28-25 52 21 34 88-1 88-1l-49-58Z")}
+}
+@keyframes bandaged-heart-null-all-scale {
+0%,68.42%{scale:0.98 0.98;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+81.05%{scale:1.01 1.01}
+82.63%{scale:1.005 1.005}
+85.26%,100%{scale:0.99 0.99}
+}
+@keyframes bandaged-heart-band-back-shown-3 {
+0%,85.26%,100%{opacity:0}
+68.42%{opacity:1}
+}
+@keyframes bandaged-heart-heart-shown {
+0%{opacity:1}
+28.42%,100%{opacity:0}
+}
+@keyframes bandaged-heart-null-all-scale-2 {
+0%,75.79%{scale:0.999 0.999}
+78.95%{scale:1.008 1.008}
+81.05%{scale:1.01 1.01}
+82.63%{scale:1.005 1.005}
+85.26%{scale:0.99 0.99}
+87.37%{scale:0.998 0.998}
+88.95%,100%{scale:1 1}
+}
+@keyframes bandaged-heart-heart-shown-3 {
+0%{opacity:0}
+75.79%,100%{opacity:1}
+}
+@keyframes bandaged-heart-shatter-translate {
+0%,26.84%,75.79%,100%{translate:249.6px 328px}
+32.63%{translate:243.7px 326.1px;animation-timing-function:cubic-bezier(.17,.17,0,1)}
+60%{translate:222.6px 315px;animation-timing-function:cubic-bezier(0,0,.83,.83)}
+}
+@keyframes bandaged-heart-shatter-shown {
+0%,75.79%,100%{opacity:0}
+26.84%{opacity:1}
+}
+@keyframes bandaged-heart-shatter-translate-2 {
+0%,26.84%,75.79%,100%{translate:405.4px 657.8px}
+65.26%{translate:379.4px 709.8px;animation-timing-function:cubic-bezier(0,0,.83,.83)}
+}
+@keyframes bandaged-heart-shatter-translate-3 {
+0%,26.84%,75.79%,100%{translate:653.9px 268.4px}
+67.89%{translate:678.9px 228.4px;animation-timing-function:cubic-bezier(0,0,.83,.83)}
+}
+@keyframes bandaged-heart-shatter-translate-4 {
+0%,26.84%,75.79%,100%{translate:732.2px 516.7px}
+28.95%{translate:737.9px 519.6px;animation-timing-function:cubic-bezier(.17,.17,0,1)}
+62.11%{translate:761.2px 529.7px;animation-timing-function:cubic-bezier(0,0,.83,.83)}
+}
+@keyframes bandaged-heart-crack-shape {
+22.63%,0%,18.42%{d:path("M-43-60l0 0 0 0 0 0")}
+23.16%{d:path("M-43-60l2 21 0 0 0 0")}
+23.68%{d:path("M-43-60l7 72 0 0 0 0")}
+24.21%{d:path("M-43-60l12 131 0 0 0 0")}
+24.74%{d:path("M-43-60l16 176 0 0 0 0")}
+25.26%{d:path("M-43-60l17 188 3 0 0 0")}
+25.79%{d:path("M-43-60l17 188 46 1 0 0")}
+26.32%{d:path("M-43-60l17 188 102 3 0 0")}
+26.84%{d:path("M-43-60l17 188 122 4 0 1")}
+27.37%{d:path("M-43-60l17 188 122 4 12 32")}
+27.89%{d:path("M-43-60l17 188 122 4 31 85")}
+28.42%{d:path("M-43-60l17 188 122 4 50 136")}
+28.95%,29.47%,100%{d:path("M-43-60l17 188 122 4 58 158")}
+}
+@keyframes bandaged-heart-crack-drawn {
+0%,18.42%{opacity:0}
+23.16%,100%{opacity:1}
+}
+@keyframes bandaged-heart-crack-shape-2 {
+22.63%,0%,18.42%{d:path("M-41-41l0 0")}
+23.16%{d:path("M-41-41l10-5")}
+23.68%{d:path("M-41-41l37-18")}
+24.21%{d:path("M-41-41l78-39")}
+24.74%{d:path("M-41-41l130-64")}
+25.26%{d:path("M-41-41l188-94")}
+25.79%{d:path("M-41-41l250-124")}
+26.32%{d:path("M-41-41l312-155")}
+26.84%{d:path("M-41-41l371-184")}
+27.37%{d:path("M-41-41l423-210")}
+27.89%{d:path("M-41-41l464-231")}
+28.42%{d:path("M-41-41l491-244")}
+28.95%,29.47%,100%{d:path("M-41-41l501-249")}
+}
+@keyframes bandaged-heart-crack-shape-3 {
+22.63%,0%,18.42%{d:path("M-43-60l0 0 0 0")}
+23.16%{d:path("M-43-60l3-41 0 0")}
+23.68%{d:path("M-43-60l5-72 0 0")}
+24.21%{d:path("M-43-60l5-72-13 7")}
+24.74%{d:path("M-43-60l5-72-41 22")}
+25.26%{d:path("M-43-60l5-72-82 43")}
+25.79%{d:path("M-43-60l5-72-130 69")}
+26.32%{d:path("M-43-60l5-72-181 96")}
+26.84%{d:path("M-43-60l5-72-233 124")}
+27.37%{d:path("M-43-60l5-72-280 149")}
+27.89%{d:path("M-43-60l5-72-318 169")}
+28.42%{d:path("M-43-60l5-72-344 183")}
+28.95%,29.47%,100%{d:path("M-43-60l5-72-354 188")}
+}
+@keyframes bandaged-heart-crack-shape-4 {
+22.63%,0%,18.42%{d:path("M-43-60l0 0 0 0 0 0")}
+23.16%{d:path("M-43-60l2-36 0 0 0 0")}
+23.68%{d:path("M-43-60l5-75 0 0 0 0")}
+24.21%{d:path("M-43-60l5-75-12-10 0 0")}
+24.74%{d:path("M-43-60l5-75-43-37 0 0")}
+25.26%{d:path("M-43-60l5-75-83-72 0 0")}
+25.79%{d:path("M-43-60l5-75-122-106 0 0")}
+26.32%{d:path("M-43-60l5-75-151-131 0 0")}
+26.84%{d:path("M-43-60l5-75-159-138 0-1")}
+27.37%{d:path("M-43-60l5-75-159-138 2-31")}
+27.89%{d:path("M-43-60l5-75-159-138 5-83")}
+28.42%{d:path("M-43-60l5-75-159-138 9-132")}
+28.95%,29.47%,100%{d:path("M-43-60l5-75-159-138 10-154")}
+}
+@keyframes bandaged-heart-crack-shown {
+0%,29.47%,100%{opacity:0}
+18.42%{opacity:1}
+}
+@keyframes bandaged-heart-band-unwrap-shape {
+0%,18.95%{d:path("M-463-183c340-44 676-44 908-25 19-51 19-124 19-124-240-51-683-65-949-31-4 48-1 121 22 180Z")}
+24.21%{d:path("M-436-110c206 44 608 86 814 35 30-45 77-150 77-150-257 11-681-3-945-51 5 50 28 116 54 166Z")}
+27.89%{d:path("M-344 8c168 80 452 86 599 59 49-35 110-124 110-124-277 29-541-1-800-80 21 55 61 109 91 145Z")}
+31.05%{d:path("M-230 148c221 52 402 65 440 39 37-27 85-165 85-165-120 106-384 39-384 39 0 0-141 87-141 87Z")}
+39.47%{d:path("M-25 269c30 22 96 22 109 13 37-28 34-69 34-69-45 26-135 20-135 20 0 0-8 36-8 36Z")}
+43.68%{d:path("M-30 286c0 0 19 7 33 0 21-11 19-17 19-17 0 0-48 7-48 7 0 0-4 10-4 10Z")}
+44.74%,100%{d:path("M-21 294c0 0 9 4 16 0 10-5 9-8 9-8 0 0-23 4-23 4 0 0-2 4-2 4Z")}
+}
+@keyframes bandaged-heart-band-unwrap-width {
+0%,18.95%{stroke-width:20}
+31.05%{stroke-width:14;animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+39.47%,100%{stroke-width:7}
+}
+@keyframes bandaged-heart-band-unwrap-shape-2 {
+0%,18.95%{d:path("M-470-188c72-45 191-108 327-160 286-110 433-155 533-166 40 47 61 95 68 155-349 68-736 230-852 316-43-53-76-145-76-145Z")}
+21.58%{d:path("M-468-185c68-32 187-77 351-127 285-97 445-153 534-174 32 55 43 117 44 173-322 80-715 215-849 278-45-52-80-150-80-150Z")}
+24.21%{d:path("M-465-181c63-21 183-47 374-95 284-84 451-152 529-182 25 64 25 138 20 191-295 92-688 201-839 241-48-51-84-155-84-155Z")}
+26.32%{d:path("M-461-174c56 2 177 10 419-33 282-59 444-141 501-188 10 78-8 166-26 213-244 114-617 175-800 172-55-49-94-164-94-164Z")}
+27.89%{d:path("M-458-168c50 18 172 53 453 12 281-40 428-125 470-186-1 90-29 182-56 224-205 130-559 156-766 120-59-48-101-170-101-170Z")}
+29.47%{d:path("M-447-142c27 14 72 120 359 77 286-44 525-126 557-211-2 64-49 166-80 208-211 132-580 166-714 142-93-36-122-216-122-216Z")}
+31.05%{d:path("M-437-116c6 9-26 187 265 141 292-46 610-126 632-236-3 40-56 150-91 193-216 133-600 177-661 165-128-25-145-263-145-263Z")}
+32.63%{d:path("M-396-64c14 21 4 163 254 126 249-38 532-112 571-200-12 47-76 137-110 172-178 111-510 156-575 137-112-25-138-214-140-235Z")}
+34.74%{d:path("M-341 7c25 35 45 129 238 104 194-26 407-94 467-150-24 54-80 117-112 141-127 81-389 130-460 101-92-26-129-149-133-196Z")}
+38.42%{d:path("M-229 119c51 51 99 83 195 77 95-5 197-35 234-62-12 32-48 71-65 88-37 29-177 82-258 38-57-28-92-103-106-141Z")}
+39.47%{d:path("M-197 152c58 55 115 69 182 69 68 0 110-15 160-50-15 35-31 70-44 86-11 14-116 68-199 19-48-28-82-89-99-124Z")}
+43.68%{d:path("M-75 258c27 10 44 10 61 10 23 0 42-4 67-18-11 18-26 35-35 40-16 9-35 13-50 4-11-6-30-19-43-36Z")}
+44.74%,100%{d:path("M-41 281c12 5 20 5 28 5 11 0 20-2 32-8-6 8-13 16-17 19-7 4-16 6-24 2-5-3-13-10-19-18Z")}
+}
+@keyframes bandaged-heart-shatter-translate-5 {
+26.84%,0%,18.95%{translate:405.4px 657.8px}
+27.89%{translate:404.4px 659.8px}
+28.95%{translate:402.7px 663.3px}
+29.47%{translate:401.4px 665.8px}
+31.05%{translate:396.9px 674.8px}
+32.11%{translate:394.3px 680px}
+33.16%{translate:392.2px 684.1px}
+34.74%{translate:389.8px 689px}
+36.84%{translate:387.4px 693.7px}
+38.95%{translate:385.7px 697.2px}
+41.58%{translate:384px 700.6px}
+44.74%,100%{translate:382.5px 703.5px}
+}
+@keyframes bandaged-heart-band-unwrap-shown {
+0%,44.74%,100%{opacity:0}
+18.95%{opacity:1}
+}
+@keyframes bandaged-heart-band-shadow-shape {
+18.95%,0%{d:path("M580-472l-252 76c0 0 70 62 80 180 10 118-41 230-96 304-144 192-312 355-312 355l564 65 16-980Z")}
+27.89%,100%{d:path("M580-472l-252 76c0 0 137 124 128 242-10 128-128 374-212 502-84 128-162 201-162 201l482-41 16-980Z")}
+}
+@keyframes bandaged-heart-band-unwrap-matte-shape {
+0%,18.95%{d:path("M-463-183c340-44 676-44 908-25 19-51 19-124 19-124-240-51-683-65-949-31-4 48-1 121 22 180Z")}
+24.21%{d:path("M-436-110c206 44 608 86 814 35 30-45 77-150 77-150-257 11-681-3-945-51 5 50 28 116 54 166Z")}
+27.89%{d:path("M-344 8c168 80 452 86 599 59 49-35 110-124 110-124-277 29-541-1-800-80 21 55 61 109 91 145Z");animation-timing-function:linear}
+28.42%,100%{d:path("M-325 31c177 76 444 83 573 56 47-34 106-131 106-131-251 42-515 6-731-60 17 46 27 105 52 135Z")}
+}
+@keyframes bandaged-heart-band-unwrap-matte-width {
+0%,18.95%{stroke-width:20}
+24.74%{stroke-width:16.3}
+28.42%,100%{stroke-width:14.5}
+}
+@keyframes bandaged-heart-band-unwrap-matte-shape-2 {
+0%,18.95%{d:path("M-470-188c72-45 191-108 327-160 286-110 433-155 533-166 40 47 61 95 68 155-349 68-736 230-852 316-43-53-76-145-76-145Z")}
+24.21%{d:path("M-465-181c63-21 183-47 374-95 284-84 451-152 529-182 25 64 25 138 20 191-295 92-688 201-839 241-48-51-84-155-84-155Z")}
+27.89%{d:path("M-458-168c50 18 172 53 453 12 281-40 428-125 470-186-1 90-29 182-56 224-205 130-559 156-766 120-59-48-101-170-101-170Z");animation-timing-function:linear}
+28.42%,100%{d:path("M-454-160c42 17 138 76 421 34 283-41 462-125 495-194 1 79-31 177-59 218-208 131-567 160-750 128-70-44-107-186-107-186Z")}
+}
+@keyframes bandaged-heart-shatter-translate-6 {
+26.84%,0%,18.95%{translate:405.4px 657.8px}
+27.89%{translate:404.4px 659.8px}
+28.42%,100%{translate:403.7px 661.3px}
+}
+@keyframes bandaged-heart-band-unwrap-matte-shown {
+0%{opacity:0}
+18.95%,100%{opacity:1}
+}
+@keyframes bandaged-heart-band-wrap-shape {
+0%,58.95%{d:path("M-490-406c0 0-2-13 6-30 23-54 65-95 65-95-23 24 4 2 2 6-38 34-73 119-73 119Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+60%{d:path("M-490-406c-5-43-16-75-1-122 19-51 93-72 93-72-15 25-13 50-19 75-38 34-59 67-73 119Z")}
+61.58%{d:path("M-490-406c0-40-1-71 27-93 20-51 85-85 85-85-25 8-30 37-45 64-34 31-58 53-67 114Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+63.16%{d:path("M-490-406c10-36 26-63 78-42 19-51 70-107 70-107-44-24-78-6-108 24-27 27-40 48-40 125Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+65.26%{d:path("M-493-274c111-54 291-122 486-112 3-56-10-137-10-137-185-1-339 37-463 101-22 37-19 80-13 148Z");animation-timing-function:cubic-bezier(.17,.17,.67,1)}
+68.42%{d:path("M-480-217c342-71 729-118 979-83 17-83-7-169-7-169-199-46-704 9-992 71-11 60 1 131 20 181Z")}
+72.63%{d:path("M-480-217c340-44 699-68 951-50 20-88-1-169-1-169-196-24-702 8-970 38-11 60 1 131 20 181Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+80%{d:path("M-480-244c340-44 679-30 930 23 19-51 11-162 11-162-240-51-686-56-952-22-6 48-7 108 11 161Z")}
+85.26%,100%{d:path("M-476-241c358 0 656-5 918 5 21-68 8-160 8-160-201-20-668-13-931 2-5 32-13 100 5 153Z")}
+}
+@keyframes bandaged-heart-band-wrap-width {
+68.42%,0%,58.95%{stroke-width:14}
+80%,100%{stroke-width:20}
+}
+@keyframes bandaged-heart-band-wrap-shape-2 {
+68.42%,0%,58.95%{d:path("M-499-179c1-2 2-5 3-8 2-3 4-5 5-6 3 2 35 40 90 67-4 29-11 72-6 114-71-64-92-167-92-167Z")}
+71.05%{d:path("M-499-179c5-24 27-61 45-87 26-35 57-62 73-74 53 22 117 46 172 73-86 54-240 211-235 265-34-83-55-177-55-177Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+80%{d:path("M-489-231c106-56 282-149 442-205 213-75 371-116 471-127 30 33 55 101 61 158-119-39-784 231-900 317-43-53-74-143-74-143Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+85.26%,100%{d:path("M-472-220c107-56 273-136 432-196 210-78 321-110 400-122 55 28 90 101 96 157-146 5-595 158-853 303-42-53-75-142-75-142Z")}
+}
+@keyframes bandaged-heart-band-wrap-fade {
+65.26%,0%,58.95%{opacity:0}
+68.42%,100%{opacity:1}
+}
+@keyframes bandaged-heart-null-all-scale-3 {
+62.63%,0%,58.95%{scale:1 1}
+68.42%{scale:0.98 0.98}
+81.05%{scale:1.01 1.01;animation-timing-function:linear}
+82.63%{scale:1.005 1.005;animation-timing-function:linear}
+85.26%,100%{scale:0.99 0.99}
+}
+@keyframes bandaged-heart-band-wrap-shown {
+0%,85.26%,100%{opacity:0}
+58.95%{opacity:1}
+}
+@keyframes bandaged-heart-band-shadow-shape-2 {
+0%,68.42%{d:path("M424-424c82 70 100 216 32 406-51 144-374 567-374 567l482-41c0 0 37-886 32-916-62-22-122-40-172-16Z")}
+71.05%{d:path("M374-342c94 132 6 334-78 462-84 128-214 429-214 429l482-41c0 0 5-810 0-840-62-22-140-34-190-10Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+80%{d:path("M422-247c7 121-47 254-131 382-84 128-209 414-209 414l482-41c0 0 16-692-4-713-31-33-81-39-138-42Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+84.74%,100%{d:path("M408-243c10 118-41 257-96 331-144 192-312 355-312 355l564 65c0 0 18-741 18-741 0 0-112-21-174-10Z")}
+}
+@keyframes bandaged-heart-band-wrap-matte-shape {
+0%,68.42%{d:path("M-480-217c342-71 729-118 979-83 17-83-7-169-7-169-199-46-704 9-992 71-11 60 1 131 20 181Z")}
+72.63%{d:path("M-480-217c340-44 699-68 951-50 20-88-1-169-1-169-196-24-702 8-970 38-11 60 1 131 20 181Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+80%{d:path("M-480-244c340-44 679-30 930 23 19-51 11-162 11-162-240-51-686-56-952-22-6 48-7 108 11 161Z")}
+85.26%,100%{d:path("M-476-241c358 0 656-5 918 5 21-68 8-160 8-160-201-20-668-13-931 2-5 32-13 100 5 153Z")}
+}
+@keyframes bandaged-heart-band-wrap-matte-width {
+0%,68.42%{stroke-width:14}
+80%,100%{stroke-width:20}
+}
+@keyframes bandaged-heart-band-wrap-matte-shape-2 {
+0%,68.42%{d:path("M-499-179c1-2 2-5 3-8 2-3 4-5 5-6 3 2 35 40 90 67-4 29-11 72-6 114-71-64-92-167-92-167Z")}
+71.05%{d:path("M-499-179c5-24 27-61 45-87 26-35 57-62 73-74 53 22 117 46 172 73-86 54-240 211-235 265-34-83-55-177-55-177Z");animation-timing-function:cubic-bezier(.17,.17,.25,1)}
+80%{d:path("M-489-231c106-56 282-149 442-205 213-75 371-116 471-127 30 33 55 101 61 158-119-39-784 231-900 317-43-53-74-143-74-143Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+85.26%,100%{d:path("M-472-220c107-56 273-136 432-196 210-78 321-110 400-122 55 28 90 101 96 157-146 5-595 158-853 303-42-53-75-142-75-142Z")}
+}
+@keyframes bandaged-heart-band-shadow-shape-3 {
+80%,0%,68.42%{d:path("M400-471c48 55 105 137 102 229-8 250-178 483-178 483l398-111-114-675c0 0-126 35-208 74Z")}
+84.74%,100%{d:path("M314-457c48 55 105 137 102 229-8 250-178 483-178 483l398-111-114-675c0 0-126 35-208 74Z")}
+}
+@keyframes bandaged-heart-band-layout-shape {
+10%,0%{d:path("M491 130l-14 0c5 9 7 15 7 15s2-6 7-15Z")}
+18.95%,100%{d:path("M491 126l-14 0c5 9 7 15 7 15s2-6 7-15Z")}
+}
+@keyframes bandaged-heart-band-layout-shape-2 {
+10%,0%{d:path("M957 142c-152-10-410-12-480-12-206 1-384 9-465 13-11 46-12 101 4 167l8 29c135-7 569-45 925-21l2-8c16-66 16-122 6-168Z")}
+18.95%,100%{d:path("M964 142c-152-10-417-16-487-16-206 1-389 13-470 17-8 47-7 101 9 167l8 29c137-18 576-61 929-21l2-8c16-66 20-122 9-168Z")}
+}
+@keyframes bandaged-heart-band-layout-shape-3 {
+0%{d:path("M957 141c3 8 4 15 5 23s2 14 2 22c1 15 1 30 1 44-2 30-7 60-14 88l-1 1-1 0c-77-5-154-7-231-7s-154 1-232 4-154 6-231 10l-231 15-2 0 0-2-7-24c-3-8-4-16-6-24-3-16-5-33-6-49-3-34-1-67 7-100l0-2 2 0c157-7 315-11 472-12 79 0 158 2 237 3 39 1 78 2 118 4l59 2 29 2 30 2ZM956 143l-117-1c-40 0-79 0-119 0l-59 1-59 0c-39 1-78 1-118 2s-78 2-117 3l-59 3-59 1c-79 3-157 7-236 11l19-15c-7 29-9 61-6 92 1 15 4 31 7 46 1 8 3 16 5 24l7 23-22-16 231-13c77-4 154-7 232-9 77-1 155-1 232 1 19 1 39 2 58 2s39 2 58 3c39 2 77 6 116 9l-8 6c4-14 7-28 10-42s5-29 6-44 2-29 2-44c0-7-1-14-1-22l-2-11-1-10Z")}
+11.05%{d:path("M958 141c2 8 3 15 4 23s2 14 2 22c2 15 1 30 1 44-2 30-7 60-14 88l0 1-2 0c-77-5-154-7-231-7s-154 1-232 3-154 7-231 11l-231 15-2 0 0-2-7-24c-3-8-4-16-6-24-3-16-5-33-6-49-3-34-1-67 7-100l0-2 2 0c157-7 315-11 472-12 79 0 158 1 237 3 39 1 78 2 118 4l59 2 29 2 31 2ZM956 143l-117-1c-40 0-79 0-119 0l-59 1-59 0c-39 0-78 1-118 2s-78 2-117 3l-59 2-59 2c-79 3-157 7-236 11l19-15c-7 29-9 61-6 92 1 15 4 31 7 46 1 8 3 16 5 24l7 23-22-16 231-13c77-4 154-7 232-9 77-1 155-1 232 1 19 1 39 2 58 2s39 2 58 3c39 2 78 6 116 9l-8 6c4-14 7-28 10-42s5-29 7-44 2-29 1-44c0-7 0-14-1-22l-1-11-2-10Z")}
+18.95%,100%{d:path("M965 141c2 8 4 15 5 23s0 14 1 22c1 15-2 30-2 44-2 30-7 60-14 88l-1 1-1 0c-77-5-158-11-235-11s-154 1-232 4-154 6-231 10l-231 19-2 0 0-2-7-24c-3-8-4-16-6-24-3-16-5-33-6-49-3-34-4-61 2-100l0-2 2 0c157-7 320-15 477-16 79 0 158 2 237 3 39 1 82 6 122 8l59 2 29 2 34 2ZM964 143l-121-1c-40 0-83-4-123-4l-59 1-59 0c-39 1-78 1-118 2s-78 2-117 3l-59 3-59 1c-79 3-162 11-241 15l19-15c-7 29-4 61-1 92 1 15 4 31 7 46 1 8 3 16 5 24l7 23-22-16 231-17c77-4 154-7 232-9 77-1 155 2 232 4 19 0 39 2 58 2s43 3 62 4c39 2 77 6 116 9l-8 6c4-14 7-28 10-42s5-29 6-44 5-29 4-44c0-7 1-14 0-22l-1-11-1-10Z")}
+}
+@keyframes bandaged-heart-band-layout-shape-4 {
+10%,0%{d:path("M857 1c-131 35-251 73-358 112-165 47-408 170-480 209 14 50 43 104 81 156 105-56 429-215 860-321-13-74-52-125-103-156Z")}
+18.95%,100%{d:path("M896 1c-135 12-290 69-397 108-165 47-408 174-480 213 14 50 43 104 81 156 105-72 436-231 867-321-12-74-26-118-71-156Z")}
+}
+@keyframes bandaged-heart-band-layout-shape-5 {
+0%{d:path("M857 0c15 9 27 18 39 30s22 23 31 37c17 27 29 58 34 90l0 1-1 0c-74 19-148 39-221 62s-146 48-218 74-143 56-213 87-139 63-207 99c0 0-2 1-2 1 0 0-1-2-1-2-17-24-33-49-47-75s-26-53-34-82l-1-1 2-1c66-35 134-68 202-99s137-61 208-87c35-13 71-22 106-35 35-13 71-25 107-36 71-23 143-44 216-63ZM857 3c0 0-107 34-107 34-35 12-71 24-106 37l-105 38c-35 14-72 25-106 38s-69 28-103 43l-51 23-51 23c-67 32-134 66-200 101l10-24c8 27 19 52 33 77s29 49 46 72l-27-6c34-18 69-35 104-51s70-32 105-48c71-30 143-59 215-85s146-49 220-70 148-40 224-56l-7 9c-4-30-13-61-30-88-8-13-17-25-28-37s-24-22-36-30Z")}
+11.05%{d:path("M858 0c15 9 27 19 39 30s22 24 30 37c18 27 29 58 34 90l1 1-2 0c-74 19-148 39-221 62s-146 48-218 74-143 56-213 87-140 64-206 99c-1 0-2 1-2 1 0 0-2-2-2-2-17-24-33-49-47-75s-26-53-34-82l-1-1 2-1c66-35 134-68 202-99s137-61 208-87c35-13 71-22 106-35 35-13 71-25 107-36 71-23 144-44 217-63ZM858 3c0 0-107 34-108 34-35 12-71 24-106 36l-105 39c-35 14-72 24-106 38s-69 28-103 43l-51 23-51 23c-67 32-134 66-200 101l10-24c8 27 19 52 33 77s29 49 46 72l-27-6c34-18 69-35 104-51s70-32 105-48c71-30 143-59 215-85s146-49 220-70 149-40 224-56l-6 9c-5-30-14-60-30-87-8-14-18-26-28-38s-24-22-36-30Z")}
+14.21%{d:path("M870 0c14 9 25 20 36 31s20 25 28 39c16 28 24 55 30 87l0 1-1 0c-75 19-151 38-224 61s-146 47-218 74-143 56-213 86-154 73-202 98c-2 2-5 6-4 8-1-1-4-6-4-6-17-24-33-49-47-75s-26-53-34-82l-1-1 2-1c66-35 134-69 202-101s137-60 208-86c35-13 71-22 106-36 35-12 71-24 107-35 71-23 155-47 229-62ZM870 2c0 0-110 32-120 35-33 10-71 23-106 35l-105 39c-35 14-72 24-106 38s-69 28-103 43l-51 23-51 23c-67 32-134 67-200 102l10-24c8 27 19 52 33 77s29 49 46 72l-27-6c34-18 69-36 104-52s70-33 105-48c71-30 143-59 215-85s146-49 220-70 151-39 226-55l-6 9c-4-30-10-57-25-85-7-13-16-26-26-38s-22-23-33-33Z")}
+18.95%,100%{d:path("M896 0c13 11 22 22 31 35s16 27 22 42c13 29 14 48 20 80l0 1-1 0c-74 19-156 35-229 58s-146 48-218 74-143 56-213 87-186 90-192 95c-7 5-10 15-7 21-4-4-11-14-11-14-17-24-33-49-47-75s-26-53-34-82l-1-1 2-1c66-35 134-72 202-103s137-61 208-87c35-13 71-22 106-35 35-13 71-25 107-36 71-23 180-53 255-59ZM896 2c0 0-116 25-146 34-29 8-71 21-106 34l-105 38c-35 14-72 25-106 38s-69 28-103 43l-51 23-51 23c-67 32-134 70-200 105l10-24c8 27 19 52 33 77s29 49 46 72l-27-6c34-18 69-37 104-53s70-34 105-50c71-30 143-59 215-85s146-49 220-70 156-36 231-52l-6 9c-4-30-2-49-14-79-5-14-13-28-21-41s-18-26-28-36Z")}
+}
+@keyframes bandaged-heart-band-layout-shape-6 {
+10%,0%{d:path("M963 185c-13-146-104-182-106-184-19 5-37 10-55 15 71 46 113 140 77 294l-1 4 71 4 2-8c1-4 16-80 12-125Z")}
+18.95%,100%{d:path("M970 185c-13-146-72-183-74-184-19 1-40 5-58 10 46 53 81 145 45 299l-1 4 71 4 2-8c1-4 19-80 15-125Z")}
+}
+@keyframes bandaged-heart-band-layout-shape-7 {
+10%,0%{d:path("M889 164l2 11 72 10-3-28-71 7Z")}
+18.95%,100%{d:path("M893 164l2 11 75 10-3-28-74 7Z")}
+}
+@keyframes bandaged-heart-band-layout-shown {
+0%{opacity:1}
+18.95%,100%{opacity:0}
+}
+@keyframes bandaged-heart-null-all-scale-4 {
+0%,85.26%{scale:0.99 0.99}
+87.37%{scale:0.998 0.998}
+88.95%,100%{scale:1 1}
+}
+@keyframes bandaged-heart-band-layout-shown-3 {
+0%{opacity:0}
+85.26%,100%{opacity:1}
+}
+</style>
+<defs><mask id="bandaged-heart-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="bandaged-heart-band-unwrap-matte-shown-2"><g class="bandaged-heart-shatter-11"><g transform="translate(-288.2 -294.7)"><g transform="matrix(1 0 0 1 410.8 288.9)"><path class="bandaged-heart-band-unwrap-matte" d="M-463-183c340-44 676-44 908-25 19-51 19-124 19-124-240-51-683-65-949-31-4 48-1 121 22 180Z"/><path class="bandaged-heart-band-unwrap-matte-2" d="M-463-183c340-44 676-44 908-25 19-51 19-124 19-124-240-51-683-65-949-31-4 48-1 121 22 180Z"/><path class="bandaged-heart-band-unwrap-matte-3" d="M-470-188c72-45 191-108 327-160 286-110 433-155 533-166 40 47 61 95 68 155-349 68-736 230-852 316-43-53-76-145-76-145Z"/><path class="bandaged-heart-band-unwrap-matte-4" d="M-470-188c72-45 191-108 327-160 286-110 433-155 533-166 40 47 61 95 68 155-349 68-736 230-852 316-43-53-76-145-76-145Z"/></g></g></g></g></mask><mask id="bandaged-heart-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="bandaged-heart-null-all-2"><g transform="matrix(1 0 0 1 16 140)"><path class="bandaged-heart-band-wrap-matte" d="M-480-217c342-71 729-118 979-83 17-83-7-169-7-169-199-46-704 9-992 71-11 60 1 131 20 181Z"/><path class="bandaged-heart-band-wrap-matte-2" d="M-480-217c342-71 729-118 979-83 17-83-7-169-7-169-199-46-704 9-992 71-11 60 1 131 20 181Z"/><path class="bandaged-heart-band-wrap-matte-3" d="M-499-179c1-2 2-5 3-8 2-3 4-5 5-6 3 2 35 40 90 67-4 29-11 72-6 114-71-64-92-167-92-167Z"/><path class="bandaged-heart-band-wrap-matte-4" d="M-499-179c1-2 2-5 3-8 2-3 4-5 5-6 3 2 35 40 90 67-4 29-11 72-6 114-71-64-92-167-92-167Z"/></g></g></mask><mask id="bandaged-heart-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="bandaged-heart-null-all-2"><g transform="matrix(1 0 0 1 16 140)"><path class="bandaged-heart-band-wrap-matte" d="M-480-217c342-71 729-118 979-83 17-83-7-169-7-169-199-46-704 9-992 71-11 60 1 131 20 181Z"/><path class="bandaged-heart-band-wrap-matte-2" d="M-480-217c342-71 729-118 979-83 17-83-7-169-7-169-199-46-704 9-992 71-11 60 1 131 20 181Z"/><path class="bandaged-heart-band-wrap-matte-3" d="M-499-179c1-2 2-5 3-8 2-3 4-5 5-6 3 2 35 40 90 67-4 29-11 72-6 114-71-64-92-167-92-167Z"/><path class="bandaged-heart-band-wrap-matte-4" d="M-499-179c1-2 2-5 3-8 2-3 4-5 5-6 3 2 35 40 90 67-4 29-11 72-6 114-71-64-92-167-92-167Z"/></g></g></mask></defs>
+<g class="bandaged-heart-band-back-shown-2"><g class="bandaged-heart-null-all"><g class="bandaged-heart-band-layout"><g transform="translate(-483.7 -240.6)"><g transform="matrix(1 0 0 1 483.6 378.6)"><path class="bandaged-heart-band-back" d="M-345 44c0 0-60 25-39 59 21 34 87-1 87-1l-48-58Z"/></g></g></g></g></g><g class="bandaged-heart-band-back-shown-4"><g class="bandaged-heart-null-all-2"><g class="bandaged-heart-band-layout-2"><g transform="translate(-483.7 -240.6)"><g transform="matrix(1 0 0 1 483.6 378.6)"><path class="bandaged-heart-band-back-2" d="M-295 68c0 0-104-5-165-71-17-18 42 101 57 124 21 34 87 42 87 42l21-95Z"/></g></g></g></g></g><g class="bandaged-heart-heart-shown-2"><g class="bandaged-heart-null-all"><g transform="matrix(1 0 0 1 -523.9 -440.5)"><path class="bandaged-heart-heart" d="M764 0c-176 0-240 179-240 179s-63-179-240-179c-133 0-284 105-228 344s469 537 469 537 411-298 467-537-85-344-228-344Z"/><path class="bandaged-heart-heart-2" d="M257 18c138 0 206 148 228 208 3 8 15 9 19 0l20-47c-29-90-107-179-240-179-55 0-113 18-159 57 40-26 87-39 132-39Z"/><path class="bandaged-heart-heart-2" d="M764 0c-43 0-81 9-111 28 21-8 47-10 73-10 130 0 246 98 193 326-45 195-307 432-388 522-5 6-6 15-6 15s411-298 467-537-85-344-228-344Z"/><path class="bandaged-heart-heart-3" d="M144 132c-6-27 38-78 100-79 56-2 52 48 14 69-38 22-109 32-114 10Z"/></g></g></g><g class="bandaged-heart-heart-shown-4"><g class="bandaged-heart-null-all-3"><g transform="matrix(1 0 0 1 -523.9 -440.5)"><path class="bandaged-heart-heart" d="M764 0c-176 0-240 179-240 179s-63-179-240-179c-133 0-284 105-228 344s469 537 469 537 411-298 467-537-85-344-228-344Z"/><path class="bandaged-heart-heart-2" d="M257 18c138 0 206 148 228 208 3 8 15 9 19 0l20-47c-29-90-107-179-240-179-55 0-113 18-159 57 40-26 87-39 132-39Z"/><path class="bandaged-heart-heart-2" d="M764 0c-43 0-81 9-111 28 21-8 47-10 73-10 130 0 246 98 193 326-45 195-307 432-388 522-5 6-6 15-6 15s411-298 467-537-85-344-228-344Z"/><path class="bandaged-heart-heart-3" d="M144 132c-6-27 38-78 100-79 56-2 52 48 14 69-38 22-109 32-114 10Z"/></g></g></g><g class="bandaged-heart-shatter-shown-2"><g class="bandaged-heart-shatter-5"><g transform="translate(-257.5 -254.8)"><path class="bandaged-heart-shatter" d="M317 3c26 3 35 8 47 50s50 159 50 159l101 80c0 0-66 36-189 102s-192 115-202 99 193-490 193-490Z"/><path class="bandaged-heart-shatter-2" d="M317 3c26 3 35 8 47 50s50 159 50 159l101 80c0 0-66 36-189 102s-192 115-202 99 193-490 193-490Z"/><path class="bandaged-heart-heart" d="M255 122c-39 22-110 32-115 10-6-27 38-78 101-79 56-2 51 48 14 69ZM321 166l9-131c-22-11-48-17-77-17-44 0-91 13-131 39 38-32 85-51 132-55-125 13-254 119-202 342 12 49 38 99 72 149l352-190-155-137Z"/><path class="bandaged-heart-shatter-3" d="M255 122c-39 22-110 32-115 10-6-27 38-78 101-79 56-2 51 48 14 69ZM321 166l9-131c-22-11-48-17-77-17-44 0-91 13-131 39 38-32 85-51 132-55-125 13-254 119-202 342 12 49 38 99 72 149l352-190-155-137Z"/><path class="bandaged-heart-heart-2" d="M253 18c29 0 55 6 77 17l2-29c-14-3-30-5-47-6l-5 0-4 0-1 0-5 0 0 0-10 1-1 0-4 1-1 0c-47 4-94 23-132 55 40-26 87-39 131-39Z"/><path class="bandaged-heart-shatter-4" d="M253 18c29 0 55 6 77 17l2-29c-14-3-30-5-47-6l-5 0-4 0-1 0-5 0 0 0-10 1-1 0-4 1-1 0c-47 4-94 23-132 55 40-26 87-39 131-39Z"/><path class="bandaged-heart-heart-3" d="M241 53c-63 1-107 52-101 79 5 22 76 12 115-10 37-21 42-71-14-69Z"/></g></g></g><g class="bandaged-heart-shatter-shown-2"><g class="bandaged-heart-shatter-6"><g transform="translate(-288.2 -294.7)"><path class="bandaged-heart-shatter" d="M352 11c4-11 21-6 22 5l22 250c0 0 50 2 83 9s41 23 68 76 29 82 26 93-209-78-240-162 19-271 19-271Z"/><path class="bandaged-heart-shatter-2" d="M352 11c4-11 21-6 22 5l22 250c0 0 50 2 83 9s41 23 68 76 29 82 26 93-209-78-240-162 19-271 19-271Z"/><path class="bandaged-heart-heart" d="M398 589c0 0 1-9 6-15 32-35 90-92 153-161l-71-138-112-11-22-168 0-85-352 191c135 198 398 387 398 387s81-59 175-145l0 0c-95 86-175 145-175 145Z"/><path class="bandaged-heart-shatter-3" d="M398 589c0 0 1-9 6-15 32-35 90-92 153-161l-71-138-112-11-22-168 0-85-352 191c135 198 398 387 398 387s81-59 175-145l0 0c-95 86-175 145-175 145Z"/><path class="bandaged-heart-heart-2" d="M398 589c0 0 80-59 175-145l-16-31c-63 69-121 126-153 161-5 6-6 15-6 15Z"/><path class="bandaged-heart-shatter-4" d="M398 589c0 0 80-59 175-145l-16-31c-63 69-121 126-153 161-5 6-6 15-6 15Z"/></g></g></g><g class="bandaged-heart-shatter-shown-2"><g class="bandaged-heart-shatter-7"><g transform="translate(-340.2 -194.2)"><path class="bandaged-heart-shatter" d="M155 388l27 0c0 0 498-208 482-243s-418 137-418 137l-91 106Z"/><path class="bandaged-heart-shatter-2" d="M155 388l27 0c0 0 498-208 482-243s-418 137-418 137l-91 106Z"/><path class="bandaged-heart-heart" d="M179 226c-3 9-15 8-18 0-18-48-64-150-151-191l-10 131 155 137 0 85 446-213c-24-108-108-157-199-157-26 0-52 2-73 10l0 0c-93 50-129 151-129 151l-2-3 2 3-21 47Z"/><path class="bandaged-heart-shatter-3" d="M179 226c-3 9-15 8-18 0-18-48-64-150-151-191l-10 131 155 137 0 85 446-213c-24-108-108-157-199-157-26 0-52 2-73 10l0 0c-93 50-129 151-129 151l-2-3 2 3-21 47Z"/><path class="bandaged-heart-heart-2" d="M12 6l-2 29c87 41 133 143 151 191 3 8 15 9 18 0l21-47-2-3c-8-22-59-149-186-170Z"/><path class="bandaged-heart-shatter-4" d="M12 6l-2 29c87 41 133 143 151 191 3 8 15 9 18 0l21-47-2-3c-8-22-59-149-186-170Z"/><path class="bandaged-heart-heart-2" d="M329 28c29-16 63-27 104-28-40 1-76 10-104 28Z"/><path class="bandaged-heart-heart-2" d="M402 18c91 0 175 49 199 157l63-30c-37-99-130-145-225-145l-6 0c-41 1-75 12-104 28l0 0c21-8 47-10 73-10Z"/><path class="bandaged-heart-shatter-4" d="M402 18c91 0 175 49 199 157l63-30c-37-99-130-145-225-145l-6 0c-41 1-75 12-104 28l0 0c21-8 47-10 73-10Z"/></g></g></g><g class="bandaged-heart-shatter-shown-2"><g class="bandaged-heart-shatter-9"><g transform="translate(-264.2 -295.9)"><path class="bandaged-heart-heart" d="M22 412l112 11 71 137c99-107 208-242 235-361 16-67 16-123 6-169l-446 213 22 169Z"/><path class="bandaged-heart-shatter-8" d="M22 412l112 11 71 137c99-107 208-242 235-361 16-67 16-123 6-169l-446 213 22 169Z"/><path class="bandaged-heart-heart" d="M221 591l0 1c119-108 260-259 291-392 6-23 9-44 11-64-2 20-5 41-11 64-31 132-172 284-291 391Z"/><path class="bandaged-heart-heart-2" d="M509 0l-63 30c10 46 10 102-6 169-27 119-136 254-235 361l16 31c119-107 260-259 291-391 6-23 9-44 11-64 5-53-1-98-14-136Z"/><path class="bandaged-heart-shatter-4" d="M509 0l-63 30c10 46 10 102-6 169-27 119-136 254-235 361l16 31c119-107 260-259 291-391 6-23 9-44 11-64 5-53-1-98-14-136Z"/></g></g></g><g class="bandaged-heart-crack-shown-2"><g transform="matrix(1 0 0 1 512 512)"><g class="bandaged-heart-crack-drawn-2"><path class="bandaged-heart-crack" d="M-43-60l0 0 0 0 0 0"/></g><g class="bandaged-heart-crack-drawn-2"><path class="bandaged-heart-crack-2" d="M-41-41l0 0"/></g><g class="bandaged-heart-crack-drawn-2"><path class="bandaged-heart-crack-3" d="M-43-60l0 0 0 0"/></g><g class="bandaged-heart-crack-drawn-2"><path class="bandaged-heart-crack-4" d="M-43-60l0 0 0 0 0 0"/></g></g></g><g class="bandaged-heart-band-unwrap-shown-2"><g class="bandaged-heart-shatter-10"><g transform="translate(-288.2 -294.7)"><g transform="matrix(1 0 0 1 410.8 288.9)"><path class="bandaged-heart-band-unwrap" d="M-463-183c340-44 676-44 908-25 19-51 19-124 19-124-240-51-683-65-949-31-4 48-1 121 22 180Z"/><path class="bandaged-heart-band-unwrap-2" d="M-463-183c340-44 676-44 908-25 19-51 19-124 19-124-240-51-683-65-949-31-4 48-1 121 22 180Z"/><path class="bandaged-heart-band-unwrap-3" d="M-470-188c72-45 191-108 327-160 286-110 433-155 533-166 40 47 61 95 68 155-349 68-736 230-852 316-43-53-76-145-76-145Z"/><path class="bandaged-heart-band-unwrap-4" d="M-470-188c72-45 191-108 327-160 286-110 433-155 533-166 40 47 61 95 68 155-349 68-736 230-852 316-43-53-76-145-76-145Z"/></g></g></g></g><g class="bandaged-heart-heart-shown-2"><g mask="url(#bandaged-heart-window)"><g class="bandaged-heart-null-all"><path class="bandaged-heart-band-shadow" d="M580-472l-252 76c0 0 70 62 80 180 10 118-41 230-96 304-144 192-312 355-312 355l564 65 16-980Z"/></g></g></g><g class="bandaged-heart-band-wrap-shown-2"><g class="bandaged-heart-null-all-4"><g transform="matrix(1 0 0 1 16 140)"><path class="bandaged-heart-band-wrap" d="M-490-406c0 0-2-13 6-30 23-54 65-95 65-95-23 24 4 2 2 6-38 34-73 119-73 119Z"/><path class="bandaged-heart-band-wrap-2" d="M-490-406c0 0-2-13 6-30 23-54 65-95 65-95-23 24 4 2 2 6-38 34-73 119-73 119Z"/><g class="bandaged-heart-band-wrap-fade-2"><path class="bandaged-heart-band-wrap-3" d="M-499-179c1-2 2-5 3-8 2-3 4-5 5-6 3 2 35 40 90 67-4 29-11 72-6 114-71-64-92-167-92-167Z"/><path class="bandaged-heart-band-wrap-4" d="M-499-179c1-2 2-5 3-8 2-3 4-5 5-6 3 2 35 40 90 67-4 29-11 72-6 114-71-64-92-167-92-167Z"/></g></g></g></g><g class="bandaged-heart-band-back-shown-4"><g mask="url(#bandaged-heart-window-2)"><g class="bandaged-heart-null-all-2"><path class="bandaged-heart-band-shadow-2" d="M424-424c82 70 100 216 32 406-51 144-374 567-374 567l482-41c0 0 37-886 32-916-62-22-122-40-172-16Z"/></g></g></g><g class="bandaged-heart-band-back-shown-4"><g mask="url(#bandaged-heart-window-3)"><g class="bandaged-heart-null-all-2"><path class="bandaged-heart-band-shadow-3" d="M400-471c48 55 105 137 102 229-8 250-178 483-178 483l398-111-114-675c0 0-126 35-208 74Z"/></g></g></g><g class="bandaged-heart-band-layout-shown-2"><g class="bandaged-heart-null-all"><g class="bandaged-heart-band-layout"><g transform="translate(-483.7 -240.6)"><path class="bandaged-heart-band-layout-3" d="M491 130l-14 0c5 9 7 15 7 15s2-6 7-15Z"/><path class="bandaged-heart-band-layout-4" d="M957 142c-152-10-410-12-480-12-206 1-384 9-465 13-11 46-12 101 4 167l8 29c135-7 569-45 925-21l2-8c16-66 16-122 6-168Z"/><path class="bandaged-heart-band-layout-5" d="M957 141c3 8 4 15 5 23s2 14 2 22c1 15 1 30 1 44-2 30-7 60-14 88l-1 1-1 0c-77-5-154-7-231-7s-154 1-232 4-154 6-231 10l-231 15-2 0 0-2-7-24c-3-8-4-16-6-24-3-16-5-33-6-49-3-34-1-67 7-100l0-2 2 0c157-7 315-11 472-12 79 0 158 2 237 3 39 1 78 2 118 4l59 2 29 2 30 2ZM956 143l-117-1c-40 0-79 0-119 0l-59 1-59 0c-39 1-78 1-118 2s-78 2-117 3l-59 3-59 1c-79 3-157 7-236 11l19-15c-7 29-9 61-6 92 1 15 4 31 7 46 1 8 3 16 5 24l7 23-22-16 231-13c77-4 154-7 232-9 77-1 155-1 232 1 19 1 39 2 58 2s39 2 58 3c39 2 77 6 116 9l-8 6c4-14 7-28 10-42s5-29 6-44 2-29 2-44c0-7-1-14-1-22l-2-11-1-10Z"/><path class="bandaged-heart-band-layout-6" d="M857 1c-131 35-251 73-358 112-165 47-408 170-480 209 14 50 43 104 81 156 105-56 429-215 860-321-13-74-52-125-103-156Z"/><path class="bandaged-heart-band-layout-7" d="M857 0c15 9 27 18 39 30s22 23 31 37c17 27 29 58 34 90l0 1-1 0c-74 19-148 39-221 62s-146 48-218 74-143 56-213 87-139 63-207 99c0 0-2 1-2 1 0 0-1-2-1-2-17-24-33-49-47-75s-26-53-34-82l-1-1 2-1c66-35 134-68 202-99s137-61 208-87c35-13 71-22 106-35 35-13 71-25 107-36 71-23 143-44 216-63ZM857 3c0 0-107 34-107 34-35 12-71 24-106 37l-105 38c-35 14-72 25-106 38s-69 28-103 43l-51 23-51 23c-67 32-134 66-200 101l10-24c8 27 19 52 33 77s29 49 46 72l-27-6c34-18 69-35 104-51s70-32 105-48c71-30 143-59 215-85s146-49 220-70 148-40 224-56l-7 9c-4-30-13-61-30-88-8-13-17-25-28-37s-24-22-36-30Z"/><path class="bandaged-heart-band-layout-8" d="M963 185c-13-146-104-182-106-184-19 5-37 10-55 15 71 46 113 140 77 294l-1 4 71 4 2-8c1-4 16-80 12-125Z"/><path class="bandaged-heart-band-layout-9" d="M889 164l2 11 72 10-3-28-71 7Z"/></g></g></g></g><g class="bandaged-heart-band-layout-shown-4"><g class="bandaged-heart-null-all-5"><g transform="matrix(1 0 0 1 -483.6 -406.6)"><path class="bandaged-heart-band-layout-10" d="M491 130l-14 0c5 9 7 15 7 15s2-6 7-15Z"/><path class="bandaged-heart-band-layout-10" d="M957 142c-152-10-410-12-480-12-206 1-384 9-465 13-11 46-12 101 4 167l8 29c135-7 569-45 925-21l2-8c16-66 16-122 6-168Z"/><path class="bandaged-heart-band-layout-11" d="M957 141c3 8 4 15 5 23s2 14 2 22c1 15 1 30 1 44-2 30-7 60-14 88l-1 1-1 0c-77-5-154-7-231-7s-154 1-232 4-154 6-231 10l-231 15-2 0 0-2-7-24c-3-8-4-16-6-24-3-16-5-33-6-49-3-34-1-67 7-100l0-2 2 0c157-7 315-11 472-12 79 0 158 2 237 3 39 1 78 2 118 4l59 2 29 2 30 2ZM956 143l-117-1c-40 0-79 0-119 0l-59 1-59 0c-39 1-78 1-118 2s-78 2-117 3l-59 3-59 1c-79 3-157 7-236 11l19-15c-7 29-9 61-6 92 1 15 4 31 7 46 1 8 3 16 5 24l7 23-22-16 231-13c77-4 154-7 232-9 77-1 155-1 232 1 19 1 39 2 58 2s39 2 58 3c39 2 77 6 116 9l-8 6c4-14 7-28 10-42s5-29 6-44 2-29 2-44c0-7-1-14-1-22l-2-11-1-10Z"/><path class="bandaged-heart-band-layout-10" d="M857 1c-131 35-251 73-358 112-165 47-408 170-480 209 14 50 43 104 81 156 105-56 429-215 860-321-13-74-52-125-103-156Z"/><path class="bandaged-heart-band-layout-11" d="M857 0c15 9 27 18 39 30s22 23 31 37c17 27 29 58 34 90l0 1-1 0c-74 19-148 39-221 62s-146 48-218 74-143 56-213 87-139 63-207 99l-2 1-1-2c-17-24-33-49-47-75s-26-53-34-82l-1-1 2-1c66-35 134-68 202-99s137-61 208-87c35-13 71-22 106-35 35-13 71-25 107-36 71-23 143-44 216-63ZM857 3l-107 34c-35 12-71 24-106 37l-105 38c-35 14-72 25-106 38s-69 28-103 43l-51 23-51 23c-67 32-134 66-200 101l10-24c8 27 19 52 33 77s29 49 46 72l-27-6c34-18 69-35 104-51s70-32 105-48c71-30 143-59 215-85s146-49 220-70 148-40 224-56l-7 9c-4-30-13-61-30-88-8-13-17-25-28-37s-24-22-36-30Z"/><path class="bandaged-heart-band-layout-11" d="M963 185c-13-146-104-182-106-184l-55 15c71 46 113 140 77 294l-1 4 71 4 2-8c1-4 16-80 12-125Z"/><path class="bandaged-heart-band-layout-12" d="M889 164l2 11 72 10-3-28-71 7Z"/></g></g></g>
+</svg>

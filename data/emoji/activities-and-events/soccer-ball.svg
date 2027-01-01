@@ -1,0 +1,823 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji soccer-ball">
+<style>
+.soccer-ball { --loop: 2s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.soccer-ball-base { fill: var(--emoji-grey-9) }
+.soccer-ball-base-2 { fill: #ffffff }
+.soccer-ball-null-bounce { animation: soccer-ball-null-bounce-translate var(--time) cubic-bezier(.33,0,.67,1), soccer-ball-null-bounce-scale var(--time) linear }
+.soccer-ball-pattern { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-2 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-3 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-4 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-5 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-6 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-6 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-7 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-7 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-8 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-8 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-9 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-9 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-10 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-10 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-11 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-11 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-12 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-12 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-13 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-13 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-14 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-14 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-15 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-15 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-16 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-16 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-17 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-17 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-18 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-18 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-19 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-19 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-20 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-20 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-21 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-21 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-shown-2 { animation: soccer-ball-pattern-shown var(--time) steps(1, end) }
+.soccer-ball-pattern-22 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-22 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-23 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-23 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-24 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-24 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-25 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-25 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-26 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-26 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-27 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-27 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-28 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-28 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-29 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-29 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-30 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-30 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-31 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-31 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-32 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-32 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-33 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-33 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-34 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-34 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-35 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-35 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-36 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-36 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-37 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-37 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-38 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-38 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-39 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-39 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-40 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-40 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-41 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-41 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-42 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-42 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-shown-4 { animation: soccer-ball-pattern-shown-3 var(--time) steps(1, end) }
+.soccer-ball-pattern-43 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-43 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-44 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-44 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-45 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-45 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-46 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-46 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-47 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-47 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-48 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-48 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-49 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-49 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-50 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-50 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-51 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-51 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-52 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-52 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-53 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-53 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-54 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-54 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-55 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-55 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-56 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-56 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-57 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-57 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-58 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-58 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-59 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-59 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-60 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-60 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-61 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-61 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-62 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-62 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-63 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-63 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-shown-6 { animation: soccer-ball-pattern-shown-5 var(--time) steps(1, end) }
+.soccer-ball-pattern-64 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-64 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-65 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-65 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-66 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-66 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-67 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-67 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-68 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-68 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-69 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-69 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-70 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-70 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-71 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-71 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-72 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-72 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-73 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-73 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-74 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-74 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-75 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-75 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-76 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-76 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-77 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-77 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-78 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-78 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-79 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-79 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-80 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-80 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-81 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-81 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-82 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-82 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-83 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-83 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-84 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-84 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-shown-8 { animation: soccer-ball-pattern-shown-7 var(--time) steps(1, end) }
+.soccer-ball-pattern-85 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-85 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-86 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-86 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-87 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-87 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-88 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-88 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-89 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-89 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-90 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-90 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-91 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-91 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-92 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-92 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-93 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-93 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-94 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-94 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-95 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-95 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-96 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-96 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-97 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-97 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-98 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-98 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-99 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-99 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-100 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-100 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-101 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-101 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-102 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-102 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-103 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-103 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-104 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-104 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-105 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-105 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-shown-10 { animation: soccer-ball-pattern-shown-9 var(--time) steps(1, end) }
+.soccer-ball-pattern-106 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-106 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-107 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-107 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-108 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-108 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-109 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-109 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-110 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-110 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-111 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-111 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-112 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-112 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-113 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-113 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-114 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-114 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-115 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-115 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-116 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-116 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-117 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-117 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-118 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-118 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-119 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-119 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-120 { fill: none; stroke: var(--emoji-grey-67); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; animation: soccer-ball-pattern-shape-120 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-121 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-121 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-122 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-122 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-123 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-123 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-124 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-124 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-125 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-125 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-126 { fill: var(--emoji-grey-52); animation: soccer-ball-pattern-shape-126 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.soccer-ball-pattern-shown-12 { animation: soccer-ball-pattern-shown-11 var(--time) steps(1, end) }
+.soccer-ball-pattern-loop { translate: -6px -478.8px; animation: soccer-ball-pattern-loop-rotate var(--time) cubic-bezier(.36,.19,.72,.98) }
+.soccer-ball-mask { fill: none; stroke: #ffffff; stroke-width: 29 }
+@keyframes soccer-ball-null-bounce-translate {
+16.67%,0%,38.33%,77.5%,100%{translate:524px 990.8px;animation-timing-function:cubic-bezier(.17,.17,.5,1)}
+27.5%{translate:524px 922.8px;animation-timing-function:cubic-bezier(.5,0,.83,.83)}
+41.67%,58.33%{translate:524px 990.8px}
+50%{translate:524px 962.8px}
+66.67%{translate:524px 974.8px}
+}
+@keyframes soccer-ball-null-bounce-scale {
+0%,38.33%,50%,34.17%,66.67%,100%{scale:1 1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+8.33%{scale:1.05 0.8}
+9.17%{scale:1.046 0.805}
+10%{scale:1.035 0.817}
+10.83%{scale:1.019 0.834}
+11.67%{scale:0.999 0.856}
+12.5%{scale:0.977 0.88}
+13.33%{scale:0.953 0.907}
+15.83%{scale:0.874 0.994}
+16.67%{scale:0.85 1.02}
+17.5%{scale:0.867 1.013}
+20%{scale:0.929 0.987}
+20.83%{scale:0.948 0.98}
+21.67%{scale:0.965 0.973}
+22.5%{scale:0.979 0.967}
+23.33%{scale:0.992 0.962}
+24.17%{scale:1.002 0.957}
+25%{scale:1.01 0.954}
+25.83%{scale:1.016 0.952}
+26.67%{scale:1.019 0.95}
+27.5%{scale:1.02 0.95}
+28.33%{scale:1.02 0.951}
+30%{scale:1.016 0.959}
+31.67%{scale:1.011 0.973}
+41.67%{scale:1.04 0.9;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+58.33%{scale:1.02 0.95;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes soccer-ball-pattern-shape {
+0%{d:path("M88 90c0 0-69-33-84-43")}
+8.33%{d:path("M266 196c0 0-83-57-142-75")}
+16.67%,100%{d:path("M436 270c0 0-89-48-192-74")}
+}
+@keyframes soccer-ball-pattern-shape-2 {
+0%{d:path("M-81 177c0 0 4 186 16 235")}
+8.33%{d:path("M7 251c0 0-5 151 10 230")}
+16.67%,100%{d:path("M94 325c0 0-14 133 5 240")}
+}
+@keyframes soccer-ball-pattern-shape-3 {
+0%{d:path("M-43 485c0 0-18-152 49-211")}
+8.33%{d:path("M87 527c0 0 79-88 146-147")}
+16.67%,100%{d:path("M263 623c0 0 122-110 189-169")}
+}
+@keyframes soccer-ball-pattern-shape-4 {
+0%{d:path("M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101")}
+8.33%{d:path("M119 694c54 46 190 93 190 93l109 143c0 0 0 31-21 52")}
+16.67%,100%{d:path("M301 800c125 67 242 78 242 78l76 84c0 0-56 54-194 44")}
+}
+@keyframes soccer-ball-pattern-shape-5 {
+0%{d:path("M537-10c0 0-162-28-269 47")}
+8.33%{d:path("M595 35c0 0-86 39-150 111")}
+16.67%,100%{d:path("M653 80c0 0-19 75-39 143")}
+}
+@keyframes soccer-ball-pattern-shape-6 {
+0%{d:path("M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z")}
+8.33%{d:path("M12 451c-3 2-42 60-53 92-18 48-16 113-16 113s-5 40 29 83c42 54 83 77 83 77s91-98 91-103-27-57-33-98c-6-39-7-105-10-107-4-3-17 1-42-19-24-18-45-41-49-38Z")}
+16.67%,100%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91s158-48 159-55-18-65-32-113c-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+}
+@keyframes soccer-ball-pattern-shape-7 {
+0%{d:path("M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z")}
+16.67%,100%{d:path("M-4 285c6 9 92 75 98 75s49-56 92-90c58-46 86-61 87-67s26-181 27-188-186 14-238 66c-55 54-73 195-66 204Z")}
+}
+@keyframes soccer-ball-pattern-shape-8 {
+0%{d:path("M913 405c0 0-74-31-183-49")}
+8.33%{d:path("M983 437c0 0 6-21-103-39")}
+16.67%,100%{d:path("M1054 469c0 0-11-99-120-117")}
+}
+@keyframes soccer-ball-pattern-shape-9 {
+0%{d:path("M436 270c0 0-89-48-192-74")}
+8.33%{d:path("M726 381c0 0-93-49-192-72")}
+16.67%,100%{d:path("M919 405c0 0-72-26-168-46")}
+}
+@keyframes soccer-ball-pattern-shape-10 {
+0%{d:path("M94 325c0 0-14 133 5 240")}
+8.33%{d:path("M406 462c0 0-10 106 12 208")}
+16.67%,100%{d:path("M645 534c0 0 39 122 40 221")}
+}
+@keyframes soccer-ball-pattern-shape-11 {
+0%{d:path("M263 623c0 0 122-110 189-169")}
+8.33%{d:path("M581 705c0 0 113-83 167-148")}
+16.67%,100%{d:path("M820 774c0 0 87-99 128-171")}
+}
+@keyframes soccer-ball-pattern-shape-12 {
+0%{d:path("M644 536c0 0 36 100 43 214")}
+8.33%{d:path("M864 607c0 0 65 99 30 203")}
+16.67%,100%{d:path("M989 623c0 0 6 97-61 192")}
+}
+@keyframes soccer-ball-pattern-shape-13 {
+0%{d:path("M301 800c125 67 242 78 242 78")}
+8.33%{d:path("M592 825c71 57 181 88 181 88")}
+16.67%,100%{d:path("M801 842c47 13 54 50 54 50")}
+}
+@keyframes soccer-ball-pattern-shape-14 {
+0%{d:path("M653 80c0 0-19 75-39 143")}
+8.33%{d:path("M719 85c0 0 98 112 108 210")}
+16.67%,100%{d:path("M785 91c0 0 119 60 159 189")}
+}
+@keyframes soccer-ball-pattern-shape-15 {
+0%{d:path("M941 605c0 0-38 87-132 174")}
+8.33%{d:path("M1004 587c0 0 15 116-40 195")}
+16.67%,100%{d:path("M1067 570c0 0-53 144-58 214")}
+}
+@keyframes soccer-ball-pattern-shape-16 {
+0%{d:path("M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z")}
+8.33%{d:path("M696 368c0 3 10 60 14 120s1 105 3 108c5 7 150 43 162 41s84-147 67-228c-1-8-109-156-115-154s-131 104-131 113Z")}
+16.67%,100%{d:path("M889 398c1 3 21 61 28 123s-3 127 0 130c5 7 70 3 85 1s37-135 4-289c-2-8-70-123-76-118s-44 144-41 153Z")}
+}
+@keyframes soccer-ball-pattern-shape-17 {
+0%{d:path("M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z")}
+16.67%,100%{d:path("M1056 398c0 0-12 61-12 66s9 27 13 56 0 72 3 74 39 2 39 2 14-52 8-109-51-89-51-89Z")}
+}
+@keyframes soccer-ball-pattern-shape-18 {
+0%{d:path("M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z")}
+8.33%{d:path("M895 774c-7 1-152 130-151 134s-13 53-13 53 75-5 134-32c77-33 112-81 112-81s16-92 11-93-83 18-93 19Z")}
+16.67%,100%{d:path("M935 779c-7 1-88 107-87 111s-55 92-55 92 85-52 112-63c57-24 96-80 96-80s17-71 13-71-71 10-79 11Z")}
+}
+@keyframes soccer-ball-pattern-shape-19 {
+0%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+8.33%{d:path("M407 630c-5 4-48 41-76 73-21 28-59 76-59 76s27 70 65 110c34 36 64 69 72 73 102-20 217-105 220-111 4-6-9-33-13-87-3-33-2-85-8-88-6-3-52-9-105-18-49-8-91-33-96-28Z")}
+16.67%,100%{d:path("M679 714c-4 4-54 45-95 79-29 25-86 77-86 77s18 32 48 75c16 24 19 24 32 34 184-23 254-114 260-118 7-5 4-34 6-52 3-17 10-60 6-64-6-4-34-8-87-18-45-8-79-17-84-13Z")}
+}
+@keyframes soccer-ball-pattern-shape-20 {
+0%{d:path("M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z")}
+8.33%{d:path("M211 401c6 9 188 78 195 78s48-39 84-79c49-54 72-77 73-83s-96-183-99-187c-2-3-197 13-229 47-30 31-31 215-24 224Z")}
+16.67%,100%{d:path("M414 482c6 9 232 84 239 84s40-55 69-100c39-63 57-94 58-100s-145-188-152-188c-5 0-209 56-220 72-5 8-1 223 6 232Z")}
+}
+@keyframes soccer-ball-pattern-shape-21 {
+0%{d:path("M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z")}
+16.67%,100%{d:path("M511 4c49 35 113 93 136 100 23 7 143 1 151 2s59 9 59-7c-1-15-106-96-128-105-79-32-264-23-218 10Z")}
+}
+@keyframes soccer-ball-pattern-shown {
+0%{opacity:1}
+16.67%,100%{opacity:0}
+}
+@keyframes soccer-ball-pattern-shape-22 {
+0%,16.67%{d:path("M88 90c0 0-69-33-84-43")}
+25%{d:path("M266 196c0 0-83-57-142-75")}
+33.33%,100%{d:path("M436 270c0 0-89-48-192-74")}
+}
+@keyframes soccer-ball-pattern-shape-23 {
+0%,16.67%{d:path("M-81 177c0 0 4 186 16 235")}
+25%{d:path("M7 251c0 0-5 151 10 230")}
+33.33%,100%{d:path("M94 325c0 0-14 133 5 240")}
+}
+@keyframes soccer-ball-pattern-shape-24 {
+0%,16.67%{d:path("M-43 485c0 0-18-152 49-211")}
+25%{d:path("M87 527c0 0 79-88 146-147")}
+33.33%,100%{d:path("M263 623c0 0 122-110 189-169")}
+}
+@keyframes soccer-ball-pattern-shape-25 {
+0%,16.67%{d:path("M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101")}
+25%{d:path("M119 694c54 46 190 93 190 93l109 143c0 0 0 31-21 52")}
+33.33%,100%{d:path("M301 800c125 67 242 78 242 78l76 84c0 0-56 54-194 44")}
+}
+@keyframes soccer-ball-pattern-shape-26 {
+0%,16.67%{d:path("M537-10c0 0-162-28-269 47")}
+25%{d:path("M595 35c0 0-86 39-150 111")}
+33.33%,100%{d:path("M653 80c0 0-19 75-39 143")}
+}
+@keyframes soccer-ball-pattern-shape-27 {
+0%,16.67%{d:path("M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z")}
+25%{d:path("M12 451c-3 2-42 60-53 92-18 48-16 113-16 113s-5 40 29 83c42 54 83 77 83 77s91-98 91-103-27-57-33-98c-6-39-7-105-10-107-4-3-17 1-42-19-24-18-45-41-49-38Z")}
+33.33%,100%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91s158-48 159-55-18-65-32-113c-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+}
+@keyframes soccer-ball-pattern-shape-28 {
+0%,16.67%{d:path("M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z")}
+33.33%,100%{d:path("M-4 285c6 9 92 75 98 75s49-56 92-90c58-46 86-61 87-67s26-181 27-188-186 14-238 66c-55 54-73 195-66 204Z")}
+}
+@keyframes soccer-ball-pattern-shape-29 {
+0%,16.67%{d:path("M913 405c0 0-74-31-183-49")}
+25%{d:path("M983 437c0 0 6-21-103-39")}
+33.33%,100%{d:path("M1054 469c0 0-11-99-120-117")}
+}
+@keyframes soccer-ball-pattern-shape-30 {
+0%,16.67%{d:path("M436 270c0 0-89-48-192-74")}
+25%{d:path("M726 381c0 0-93-49-192-72")}
+33.33%,100%{d:path("M919 405c0 0-72-26-168-46")}
+}
+@keyframes soccer-ball-pattern-shape-31 {
+0%,16.67%{d:path("M94 325c0 0-14 133 5 240")}
+25%{d:path("M406 462c0 0-10 106 12 208")}
+33.33%,100%{d:path("M645 534c0 0 39 122 40 221")}
+}
+@keyframes soccer-ball-pattern-shape-32 {
+0%,16.67%{d:path("M263 623c0 0 122-110 189-169")}
+25%{d:path("M581 705c0 0 113-83 167-148")}
+33.33%,100%{d:path("M820 774c0 0 87-99 128-171")}
+}
+@keyframes soccer-ball-pattern-shape-33 {
+0%,16.67%{d:path("M644 536c0 0 36 100 43 214")}
+25%{d:path("M864 607c0 0 65 99 30 203")}
+33.33%,100%{d:path("M989 623c0 0 6 97-61 192")}
+}
+@keyframes soccer-ball-pattern-shape-34 {
+0%,16.67%{d:path("M301 800c125 67 242 78 242 78")}
+25%{d:path("M592 825c71 57 181 88 181 88")}
+33.33%,100%{d:path("M801 842c47 13 54 50 54 50")}
+}
+@keyframes soccer-ball-pattern-shape-35 {
+0%,16.67%{d:path("M653 80c0 0-19 75-39 143")}
+25%{d:path("M719 85c0 0 98 112 108 210")}
+33.33%,100%{d:path("M785 91c0 0 119 60 159 189")}
+}
+@keyframes soccer-ball-pattern-shape-36 {
+0%,16.67%{d:path("M941 605c0 0-38 87-132 174")}
+25%{d:path("M1004 587c0 0 15 116-40 195")}
+33.33%,100%{d:path("M1067 570c0 0-53 144-58 214")}
+}
+@keyframes soccer-ball-pattern-shape-37 {
+0%,16.67%{d:path("M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z")}
+25%{d:path("M696 368c0 3 10 60 14 120s1 105 3 108c5 7 150 43 162 41s84-147 67-228c-1-8-109-156-115-154s-131 104-131 113Z")}
+33.33%,100%{d:path("M889 398c1 3 21 61 28 123s-3 127 0 130c5 7 70 3 85 1s37-135 4-289c-2-8-70-123-76-118s-44 144-41 153Z")}
+}
+@keyframes soccer-ball-pattern-shape-38 {
+0%,16.67%{d:path("M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z")}
+33.33%,100%{d:path("M1056 398c0 0-12 61-12 66s9 27 13 56 0 72 3 74 39 2 39 2 14-52 8-109-51-89-51-89Z")}
+}
+@keyframes soccer-ball-pattern-shape-39 {
+0%,16.67%{d:path("M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z")}
+25%{d:path("M895 774c-7 1-152 130-151 134s-13 53-13 53 75-5 134-32c77-33 112-81 112-81s16-92 11-93-83 18-93 19Z")}
+33.33%,100%{d:path("M935 779c-7 1-88 107-87 111s-55 92-55 92 85-52 112-63c57-24 96-80 96-80s17-71 13-71-71 10-79 11Z")}
+}
+@keyframes soccer-ball-pattern-shape-40 {
+0%,16.67%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+25%{d:path("M407 630c-5 4-48 41-76 73-21 28-59 76-59 76s27 70 65 110c34 36 64 69 72 73 102-20 217-105 220-111 4-6-9-33-13-87-3-33-2-85-8-88-6-3-52-9-105-18-49-8-91-33-96-28Z")}
+33.33%,100%{d:path("M679 714c-4 4-54 45-95 79-29 25-86 77-86 77s18 32 48 75c16 24 19 24 32 34 184-23 254-114 260-118 7-5 4-34 6-52 3-17 10-60 6-64-6-4-34-8-87-18-45-8-79-17-84-13Z")}
+}
+@keyframes soccer-ball-pattern-shape-41 {
+0%,16.67%{d:path("M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z")}
+25%{d:path("M211 401c6 9 188 78 195 78s48-39 84-79c49-54 72-77 73-83s-96-183-99-187c-2-3-197 13-229 47-30 31-31 215-24 224Z")}
+33.33%,100%{d:path("M414 482c6 9 232 84 239 84s40-55 69-100c39-63 57-94 58-100s-145-188-152-188c-5 0-209 56-220 72-5 8-1 223 6 232Z")}
+}
+@keyframes soccer-ball-pattern-shape-42 {
+0%,16.67%{d:path("M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z")}
+33.33%,100%{d:path("M511 4c49 35 113 93 136 100 23 7 143 1 151 2s59 9 59-7c-1-15-106-96-128-105-79-32-264-23-218 10Z")}
+}
+@keyframes soccer-ball-pattern-shown-3 {
+0%,33.33%,100%{opacity:0}
+16.67%{opacity:1}
+}
+@keyframes soccer-ball-pattern-shape-43 {
+0%,33.33%{d:path("M88 90c0 0-69-33-84-43")}
+41.67%{d:path("M266 196c0 0-83-57-142-75")}
+50%,100%{d:path("M436 270c0 0-89-48-192-74")}
+}
+@keyframes soccer-ball-pattern-shape-44 {
+0%,33.33%{d:path("M-81 177c0 0 4 186 16 235")}
+41.67%{d:path("M7 251c0 0-5 151 10 230")}
+50%,100%{d:path("M94 325c0 0-14 133 5 240")}
+}
+@keyframes soccer-ball-pattern-shape-45 {
+0%,33.33%{d:path("M-43 485c0 0-18-152 49-211")}
+41.67%{d:path("M87 527c0 0 79-88 146-147")}
+50%,100%{d:path("M263 623c0 0 122-110 189-169")}
+}
+@keyframes soccer-ball-pattern-shape-46 {
+0%,33.33%{d:path("M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101")}
+41.67%{d:path("M119 694c54 46 190 93 190 93l109 143c0 0 0 31-21 52")}
+50%,100%{d:path("M301 800c125 67 242 78 242 78l76 84c0 0-56 54-194 44")}
+}
+@keyframes soccer-ball-pattern-shape-47 {
+0%,33.33%{d:path("M537-10c0 0-162-28-269 47")}
+41.67%{d:path("M595 35c0 0-86 39-150 111")}
+50%,100%{d:path("M653 80c0 0-19 75-39 143")}
+}
+@keyframes soccer-ball-pattern-shape-48 {
+0%,33.33%{d:path("M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z")}
+41.67%{d:path("M12 451c-3 2-42 60-53 92-18 48-16 113-16 113s-5 40 29 83c42 54 83 77 83 77s91-98 91-103-27-57-33-98c-6-39-7-105-10-107-4-3-17 1-42-19-24-18-45-41-49-38Z")}
+50%,100%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91s158-48 159-55-18-65-32-113c-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+}
+@keyframes soccer-ball-pattern-shape-49 {
+0%,33.33%{d:path("M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z")}
+50%,100%{d:path("M-4 285c6 9 92 75 98 75s49-56 92-90c58-46 86-61 87-67s26-181 27-188-186 14-238 66c-55 54-73 195-66 204Z")}
+}
+@keyframes soccer-ball-pattern-shape-50 {
+0%,33.33%{d:path("M913 405c0 0-74-31-183-49")}
+41.67%{d:path("M983 437c0 0 6-21-103-39")}
+50%,100%{d:path("M1054 469c0 0-11-99-120-117")}
+}
+@keyframes soccer-ball-pattern-shape-51 {
+0%,33.33%{d:path("M436 270c0 0-89-48-192-74")}
+41.67%{d:path("M726 381c0 0-93-49-192-72")}
+50%,100%{d:path("M919 405c0 0-72-26-168-46")}
+}
+@keyframes soccer-ball-pattern-shape-52 {
+0%,33.33%{d:path("M94 325c0 0-14 133 5 240")}
+41.67%{d:path("M406 462c0 0-10 106 12 208")}
+50%,100%{d:path("M645 534c0 0 39 122 40 221")}
+}
+@keyframes soccer-ball-pattern-shape-53 {
+0%,33.33%{d:path("M263 623c0 0 122-110 189-169")}
+41.67%{d:path("M581 705c0 0 113-83 167-148")}
+50%,100%{d:path("M820 774c0 0 87-99 128-171")}
+}
+@keyframes soccer-ball-pattern-shape-54 {
+0%,33.33%{d:path("M644 536c0 0 36 100 43 214")}
+41.67%{d:path("M864 607c0 0 65 99 30 203")}
+50%,100%{d:path("M989 623c0 0 6 97-61 192")}
+}
+@keyframes soccer-ball-pattern-shape-55 {
+0%,33.33%{d:path("M301 800c125 67 242 78 242 78")}
+41.67%{d:path("M592 825c71 57 181 88 181 88")}
+50%,100%{d:path("M801 842c47 13 54 50 54 50")}
+}
+@keyframes soccer-ball-pattern-shape-56 {
+0%,33.33%{d:path("M653 80c0 0-19 75-39 143")}
+41.67%{d:path("M719 85c0 0 98 112 108 210")}
+50%,100%{d:path("M785 91c0 0 119 60 159 189")}
+}
+@keyframes soccer-ball-pattern-shape-57 {
+0%,33.33%{d:path("M941 605c0 0-38 87-132 174")}
+41.67%{d:path("M1004 587c0 0 15 116-40 195")}
+50%,100%{d:path("M1067 570c0 0-53 144-58 214")}
+}
+@keyframes soccer-ball-pattern-shape-58 {
+0%,33.33%{d:path("M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z")}
+41.67%{d:path("M696 368c0 3 10 60 14 120s1 105 3 108c5 7 150 43 162 41s84-147 67-228c-1-8-109-156-115-154s-131 104-131 113Z")}
+50%,100%{d:path("M889 398c1 3 21 61 28 123s-3 127 0 130c5 7 70 3 85 1s37-135 4-289c-2-8-70-123-76-118s-44 144-41 153Z")}
+}
+@keyframes soccer-ball-pattern-shape-59 {
+0%,33.33%{d:path("M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z")}
+50%,100%{d:path("M1056 398c0 0-12 61-12 66s9 27 13 56 0 72 3 74 39 2 39 2 14-52 8-109-51-89-51-89Z")}
+}
+@keyframes soccer-ball-pattern-shape-60 {
+0%,33.33%{d:path("M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z")}
+41.67%{d:path("M895 774c-7 1-152 130-151 134s-13 53-13 53 75-5 134-32c77-33 112-81 112-81s16-92 11-93-83 18-93 19Z")}
+50%,100%{d:path("M935 779c-7 1-88 107-87 111s-55 92-55 92 85-52 112-63c57-24 96-80 96-80s17-71 13-71-71 10-79 11Z")}
+}
+@keyframes soccer-ball-pattern-shape-61 {
+0%,33.33%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+41.67%{d:path("M407 630c-5 4-48 41-76 73-21 28-59 76-59 76s27 70 65 110c34 36 64 69 72 73 102-20 217-105 220-111 4-6-9-33-13-87-3-33-2-85-8-88-6-3-52-9-105-18-49-8-91-33-96-28Z")}
+50%,100%{d:path("M679 714c-4 4-54 45-95 79-29 25-86 77-86 77s18 32 48 75c16 24 19 24 32 34 184-23 254-114 260-118 7-5 4-34 6-52 3-17 10-60 6-64-6-4-34-8-87-18-45-8-79-17-84-13Z")}
+}
+@keyframes soccer-ball-pattern-shape-62 {
+0%,33.33%{d:path("M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z")}
+41.67%{d:path("M211 401c6 9 188 78 195 78s48-39 84-79c49-54 72-77 73-83s-96-183-99-187c-2-3-197 13-229 47-30 31-31 215-24 224Z")}
+50%,100%{d:path("M414 482c6 9 232 84 239 84s40-55 69-100c39-63 57-94 58-100s-145-188-152-188c-5 0-209 56-220 72-5 8-1 223 6 232Z")}
+}
+@keyframes soccer-ball-pattern-shape-63 {
+0%,33.33%{d:path("M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z")}
+50%,100%{d:path("M511 4c49 35 113 93 136 100 23 7 143 1 151 2s59 9 59-7c-1-15-106-96-128-105-79-32-264-23-218 10Z")}
+}
+@keyframes soccer-ball-pattern-shown-5 {
+0%,50%,100%{opacity:0}
+33.33%{opacity:1}
+}
+@keyframes soccer-ball-pattern-shape-64 {
+0%,50%{d:path("M88 90c0 0-69-33-84-43")}
+58.33%{d:path("M266 196c0 0-83-57-142-75")}
+66.67%,100%{d:path("M436 270c0 0-89-48-192-74")}
+}
+@keyframes soccer-ball-pattern-shape-65 {
+0%,50%{d:path("M-81 177c0 0 4 186 16 235")}
+58.33%{d:path("M7 251c0 0-5 151 10 230")}
+66.67%,100%{d:path("M94 325c0 0-14 133 5 240")}
+}
+@keyframes soccer-ball-pattern-shape-66 {
+0%,50%{d:path("M-43 485c0 0-18-152 49-211")}
+58.33%{d:path("M87 527c0 0 79-88 146-147")}
+66.67%,100%{d:path("M263 623c0 0 122-110 189-169")}
+}
+@keyframes soccer-ball-pattern-shape-67 {
+0%,50%{d:path("M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101")}
+58.33%{d:path("M119 694c54 46 190 93 190 93l109 143c0 0 0 31-21 52")}
+66.67%,100%{d:path("M301 800c125 67 242 78 242 78l76 84c0 0-56 54-194 44")}
+}
+@keyframes soccer-ball-pattern-shape-68 {
+0%,50%{d:path("M537-10c0 0-162-28-269 47")}
+58.33%{d:path("M595 35c0 0-86 39-150 111")}
+66.67%,100%{d:path("M653 80c0 0-19 75-39 143")}
+}
+@keyframes soccer-ball-pattern-shape-69 {
+0%,50%{d:path("M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z")}
+58.33%{d:path("M12 451c-3 2-42 60-53 92-18 48-16 113-16 113s-5 40 29 83c42 54 83 77 83 77s91-98 91-103-27-57-33-98c-6-39-7-105-10-107-4-3-17 1-42-19-24-18-45-41-49-38Z")}
+66.67%,100%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91s158-48 159-55-18-65-32-113c-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+}
+@keyframes soccer-ball-pattern-shape-70 {
+0%,50%{d:path("M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z")}
+66.67%,100%{d:path("M-4 285c6 9 92 75 98 75s49-56 92-90c58-46 86-61 87-67s26-181 27-188-186 14-238 66c-55 54-73 195-66 204Z")}
+}
+@keyframes soccer-ball-pattern-shape-71 {
+0%,50%{d:path("M913 405c0 0-74-31-183-49")}
+58.33%{d:path("M983 437c0 0 6-21-103-39")}
+66.67%,100%{d:path("M1054 469c0 0-11-99-120-117")}
+}
+@keyframes soccer-ball-pattern-shape-72 {
+0%,50%{d:path("M436 270c0 0-89-48-192-74")}
+58.33%{d:path("M726 381c0 0-93-49-192-72")}
+66.67%,100%{d:path("M919 405c0 0-72-26-168-46")}
+}
+@keyframes soccer-ball-pattern-shape-73 {
+0%,50%{d:path("M94 325c0 0-14 133 5 240")}
+58.33%{d:path("M406 462c0 0-10 106 12 208")}
+66.67%,100%{d:path("M645 534c0 0 39 122 40 221")}
+}
+@keyframes soccer-ball-pattern-shape-74 {
+0%,50%{d:path("M263 623c0 0 122-110 189-169")}
+58.33%{d:path("M581 705c0 0 113-83 167-148")}
+66.67%,100%{d:path("M820 774c0 0 87-99 128-171")}
+}
+@keyframes soccer-ball-pattern-shape-75 {
+0%,50%{d:path("M644 536c0 0 36 100 43 214")}
+58.33%{d:path("M864 607c0 0 65 99 30 203")}
+66.67%,100%{d:path("M989 623c0 0 6 97-61 192")}
+}
+@keyframes soccer-ball-pattern-shape-76 {
+0%,50%{d:path("M301 800c125 67 242 78 242 78")}
+58.33%{d:path("M592 825c71 57 181 88 181 88")}
+66.67%,100%{d:path("M801 842c47 13 54 50 54 50")}
+}
+@keyframes soccer-ball-pattern-shape-77 {
+0%,50%{d:path("M653 80c0 0-19 75-39 143")}
+58.33%{d:path("M719 85c0 0 98 112 108 210")}
+66.67%,100%{d:path("M785 91c0 0 119 60 159 189")}
+}
+@keyframes soccer-ball-pattern-shape-78 {
+0%,50%{d:path("M941 605c0 0-38 87-132 174")}
+58.33%{d:path("M1004 587c0 0 15 116-40 195")}
+66.67%,100%{d:path("M1067 570c0 0-53 144-58 214")}
+}
+@keyframes soccer-ball-pattern-shape-79 {
+0%,50%{d:path("M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z")}
+58.33%{d:path("M696 368c0 3 10 60 14 120s1 105 3 108c5 7 150 43 162 41s84-147 67-228c-1-8-109-156-115-154s-131 104-131 113Z")}
+66.67%,100%{d:path("M889 398c1 3 21 61 28 123s-3 127 0 130c5 7 70 3 85 1s37-135 4-289c-2-8-70-123-76-118s-44 144-41 153Z")}
+}
+@keyframes soccer-ball-pattern-shape-80 {
+0%,50%{d:path("M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z")}
+66.67%,100%{d:path("M1056 398c0 0-12 61-12 66s9 27 13 56 0 72 3 74 39 2 39 2 14-52 8-109-51-89-51-89Z")}
+}
+@keyframes soccer-ball-pattern-shape-81 {
+0%,50%{d:path("M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z")}
+58.33%{d:path("M895 774c-7 1-152 130-151 134s-13 53-13 53 75-5 134-32c77-33 112-81 112-81s16-92 11-93-83 18-93 19Z")}
+66.67%,100%{d:path("M935 779c-7 1-88 107-87 111s-55 92-55 92 85-52 112-63c57-24 96-80 96-80s17-71 13-71-71 10-79 11Z")}
+}
+@keyframes soccer-ball-pattern-shape-82 {
+0%,50%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+58.33%{d:path("M407 630c-5 4-48 41-76 73-21 28-59 76-59 76s27 70 65 110c34 36 64 69 72 73 102-20 217-105 220-111 4-6-9-33-13-87-3-33-2-85-8-88-6-3-52-9-105-18-49-8-91-33-96-28Z")}
+66.67%,100%{d:path("M679 714c-4 4-54 45-95 79-29 25-86 77-86 77s18 32 48 75c16 24 19 24 32 34 184-23 254-114 260-118 7-5 4-34 6-52 3-17 10-60 6-64-6-4-34-8-87-18-45-8-79-17-84-13Z")}
+}
+@keyframes soccer-ball-pattern-shape-83 {
+0%,50%{d:path("M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z")}
+58.33%{d:path("M211 401c6 9 188 78 195 78s48-39 84-79c49-54 72-77 73-83s-96-183-99-187c-2-3-197 13-229 47-30 31-31 215-24 224Z")}
+66.67%,100%{d:path("M414 482c6 9 232 84 239 84s40-55 69-100c39-63 57-94 58-100s-145-188-152-188c-5 0-209 56-220 72-5 8-1 223 6 232Z")}
+}
+@keyframes soccer-ball-pattern-shape-84 {
+0%,50%{d:path("M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z")}
+66.67%,100%{d:path("M511 4c49 35 113 93 136 100 23 7 143 1 151 2s59 9 59-7c-1-15-106-96-128-105-79-32-264-23-218 10Z")}
+}
+@keyframes soccer-ball-pattern-shown-7 {
+0%,66.67%,100%{opacity:0}
+50%{opacity:1}
+}
+@keyframes soccer-ball-pattern-shape-85 {
+0%,66.67%{d:path("M88 90c0 0-69-33-84-43")}
+75%{d:path("M266 196c0 0-83-57-142-75")}
+83.33%,100%{d:path("M436 270c0 0-89-48-192-74")}
+}
+@keyframes soccer-ball-pattern-shape-86 {
+0%,66.67%{d:path("M-81 177c0 0 4 186 16 235")}
+75%{d:path("M7 251c0 0-5 151 10 230")}
+83.33%,100%{d:path("M94 325c0 0-14 133 5 240")}
+}
+@keyframes soccer-ball-pattern-shape-87 {
+0%,66.67%{d:path("M-43 485c0 0-18-152 49-211")}
+75%{d:path("M87 527c0 0 79-88 146-147")}
+83.33%,100%{d:path("M263 623c0 0 122-110 189-169")}
+}
+@keyframes soccer-ball-pattern-shape-88 {
+0%,66.67%{d:path("M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101")}
+75%{d:path("M119 694c54 46 190 93 190 93l109 143c0 0 0 31-21 52")}
+83.33%,100%{d:path("M301 800c125 67 242 78 242 78l76 84c0 0-56 54-194 44")}
+}
+@keyframes soccer-ball-pattern-shape-89 {
+0%,66.67%{d:path("M537-10c0 0-162-28-269 47")}
+75%{d:path("M595 35c0 0-86 39-150 111")}
+83.33%,100%{d:path("M653 80c0 0-19 75-39 143")}
+}
+@keyframes soccer-ball-pattern-shape-90 {
+0%,66.67%{d:path("M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z")}
+75%{d:path("M12 451c-3 2-42 60-53 92-18 48-16 113-16 113s-5 40 29 83c42 54 83 77 83 77s91-98 91-103-27-57-33-98c-6-39-7-105-10-107-4-3-17 1-42-19-24-18-45-41-49-38Z")}
+83.33%,100%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91s158-48 159-55-18-65-32-113c-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+}
+@keyframes soccer-ball-pattern-shape-91 {
+0%,66.67%{d:path("M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z")}
+83.33%,100%{d:path("M-4 285c6 9 92 75 98 75s49-56 92-90c58-46 86-61 87-67s26-181 27-188-186 14-238 66c-55 54-73 195-66 204Z")}
+}
+@keyframes soccer-ball-pattern-shape-92 {
+0%,66.67%{d:path("M913 405c0 0-74-31-183-49")}
+75%{d:path("M983 437c0 0 6-21-103-39")}
+83.33%,100%{d:path("M1054 469c0 0-11-99-120-117")}
+}
+@keyframes soccer-ball-pattern-shape-93 {
+0%,66.67%{d:path("M436 270c0 0-89-48-192-74")}
+75%{d:path("M726 381c0 0-93-49-192-72")}
+83.33%,100%{d:path("M919 405c0 0-72-26-168-46")}
+}
+@keyframes soccer-ball-pattern-shape-94 {
+0%,66.67%{d:path("M94 325c0 0-14 133 5 240")}
+75%{d:path("M406 462c0 0-10 106 12 208")}
+83.33%,100%{d:path("M645 534c0 0 39 122 40 221")}
+}
+@keyframes soccer-ball-pattern-shape-95 {
+0%,66.67%{d:path("M263 623c0 0 122-110 189-169")}
+75%{d:path("M581 705c0 0 113-83 167-148")}
+83.33%,100%{d:path("M820 774c0 0 87-99 128-171")}
+}
+@keyframes soccer-ball-pattern-shape-96 {
+0%,66.67%{d:path("M644 536c0 0 36 100 43 214")}
+75%{d:path("M864 607c0 0 65 99 30 203")}
+83.33%,100%{d:path("M989 623c0 0 6 97-61 192")}
+}
+@keyframes soccer-ball-pattern-shape-97 {
+0%,66.67%{d:path("M301 800c125 67 242 78 242 78")}
+75%{d:path("M592 825c71 57 181 88 181 88")}
+83.33%,100%{d:path("M801 842c47 13 54 50 54 50")}
+}
+@keyframes soccer-ball-pattern-shape-98 {
+0%,66.67%{d:path("M653 80c0 0-19 75-39 143")}
+75%{d:path("M719 85c0 0 98 112 108 210")}
+83.33%,100%{d:path("M785 91c0 0 119 60 159 189")}
+}
+@keyframes soccer-ball-pattern-shape-99 {
+0%,66.67%{d:path("M941 605c0 0-38 87-132 174")}
+75%{d:path("M1004 587c0 0 15 116-40 195")}
+83.33%,100%{d:path("M1067 570c0 0-53 144-58 214")}
+}
+@keyframes soccer-ball-pattern-shape-100 {
+0%,66.67%{d:path("M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z")}
+75%{d:path("M696 368c0 3 10 60 14 120s1 105 3 108c5 7 150 43 162 41s84-147 67-228c-1-8-109-156-115-154s-131 104-131 113Z")}
+83.33%,100%{d:path("M889 398c1 3 21 61 28 123s-3 127 0 130c5 7 70 3 85 1s37-135 4-289c-2-8-70-123-76-118s-44 144-41 153Z")}
+}
+@keyframes soccer-ball-pattern-shape-101 {
+0%,66.67%{d:path("M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z")}
+83.33%,100%{d:path("M1056 398c0 0-12 61-12 66s9 27 13 56 0 72 3 74 39 2 39 2 14-52 8-109-51-89-51-89Z")}
+}
+@keyframes soccer-ball-pattern-shape-102 {
+0%,66.67%{d:path("M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z")}
+75%{d:path("M895 774c-7 1-152 130-151 134s-13 53-13 53 75-5 134-32c77-33 112-81 112-81s16-92 11-93-83 18-93 19Z")}
+83.33%,100%{d:path("M935 779c-7 1-88 107-87 111s-55 92-55 92 85-52 112-63c57-24 96-80 96-80s17-71 13-71-71 10-79 11Z")}
+}
+@keyframes soccer-ball-pattern-shape-103 {
+0%,66.67%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+75%{d:path("M407 630c-5 4-48 41-76 73-21 28-59 76-59 76s27 70 65 110c34 36 64 69 72 73 102-20 217-105 220-111 4-6-9-33-13-87-3-33-2-85-8-88-6-3-52-9-105-18-49-8-91-33-96-28Z")}
+83.33%,100%{d:path("M679 714c-4 4-54 45-95 79-29 25-86 77-86 77s18 32 48 75c16 24 19 24 32 34 184-23 254-114 260-118 7-5 4-34 6-52 3-17 10-60 6-64-6-4-34-8-87-18-45-8-79-17-84-13Z")}
+}
+@keyframes soccer-ball-pattern-shape-104 {
+0%,66.67%{d:path("M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z")}
+75%{d:path("M211 401c6 9 188 78 195 78s48-39 84-79c49-54 72-77 73-83s-96-183-99-187c-2-3-197 13-229 47-30 31-31 215-24 224Z")}
+83.33%,100%{d:path("M414 482c6 9 232 84 239 84s40-55 69-100c39-63 57-94 58-100s-145-188-152-188c-5 0-209 56-220 72-5 8-1 223 6 232Z")}
+}
+@keyframes soccer-ball-pattern-shape-105 {
+0%,66.67%{d:path("M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z")}
+83.33%,100%{d:path("M511 4c49 35 113 93 136 100 23 7 143 1 151 2s59 9 59-7c-1-15-106-96-128-105-79-32-264-23-218 10Z")}
+}
+@keyframes soccer-ball-pattern-shown-9 {
+0%,83.33%,100%{opacity:0}
+66.67%{opacity:1}
+}
+@keyframes soccer-ball-pattern-shape-106 {
+0%,83.33%{d:path("M88 90c0 0-69-33-84-43")}
+91.67%{d:path("M266 196c0 0-83-57-142-75")}
+100%{d:path("M436 270c0 0-89-48-192-74")}
+}
+@keyframes soccer-ball-pattern-shape-107 {
+0%,83.33%{d:path("M-81 177c0 0 4 186 16 235")}
+91.67%{d:path("M7 251c0 0-5 151 10 230")}
+100%{d:path("M94 325c0 0-14 133 5 240")}
+}
+@keyframes soccer-ball-pattern-shape-108 {
+0%,83.33%{d:path("M-43 485c0 0-18-152 49-211")}
+91.67%{d:path("M87 527c0 0 79-88 146-147")}
+100%{d:path("M263 623c0 0 122-110 189-169")}
+}
+@keyframes soccer-ball-pattern-shape-109 {
+0%,83.33%{d:path("M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101")}
+91.67%{d:path("M119 694c54 46 190 93 190 93l109 143c0 0 0 31-21 52")}
+100%{d:path("M301 800c125 67 242 78 242 78l76 84c0 0-56 54-194 44")}
+}
+@keyframes soccer-ball-pattern-shape-110 {
+0%,83.33%{d:path("M537-10c0 0-162-28-269 47")}
+91.67%{d:path("M595 35c0 0-86 39-150 111")}
+100%{d:path("M653 80c0 0-19 75-39 143")}
+}
+@keyframes soccer-ball-pattern-shape-111 {
+0%,83.33%{d:path("M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z")}
+91.67%{d:path("M12 451c-3 2-42 60-53 92-18 48-16 113-16 113s-5 40 29 83c42 54 83 77 83 77s91-98 91-103-27-57-33-98c-6-39-7-105-10-107-4-3-17 1-42-19-24-18-45-41-49-38Z")}
+100%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91s158-48 159-55-18-65-32-113c-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+}
+@keyframes soccer-ball-pattern-shape-112 {
+0%,83.33%{d:path("M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z")}
+100%{d:path("M-4 285c6 9 92 75 98 75s49-56 92-90c58-46 86-61 87-67s26-181 27-188-186 14-238 66c-55 54-73 195-66 204Z")}
+}
+@keyframes soccer-ball-pattern-shape-113 {
+0%,83.33%{d:path("M913 405c0 0-74-31-183-49")}
+91.67%{d:path("M983 437c0 0 6-21-103-39")}
+100%{d:path("M1054 469c0 0-11-99-120-117")}
+}
+@keyframes soccer-ball-pattern-shape-114 {
+0%,83.33%{d:path("M436 270c0 0-89-48-192-74")}
+91.67%{d:path("M726 381c0 0-93-49-192-72")}
+100%{d:path("M919 405c0 0-72-26-168-46")}
+}
+@keyframes soccer-ball-pattern-shape-115 {
+0%,83.33%{d:path("M94 325c0 0-14 133 5 240")}
+91.67%{d:path("M406 462c0 0-10 106 12 208")}
+100%{d:path("M645 534c0 0 39 122 40 221")}
+}
+@keyframes soccer-ball-pattern-shape-116 {
+0%,83.33%{d:path("M263 623c0 0 122-110 189-169")}
+91.67%{d:path("M581 705c0 0 113-83 167-148")}
+100%{d:path("M820 774c0 0 87-99 128-171")}
+}
+@keyframes soccer-ball-pattern-shape-117 {
+0%,83.33%{d:path("M644 536c0 0 36 100 43 214")}
+91.67%{d:path("M864 607c0 0 65 99 30 203")}
+100%{d:path("M989 623c0 0 6 97-61 192")}
+}
+@keyframes soccer-ball-pattern-shape-118 {
+0%,83.33%{d:path("M301 800c125 67 242 78 242 78")}
+91.67%{d:path("M592 825c71 57 181 88 181 88")}
+100%{d:path("M801 842c47 13 54 50 54 50")}
+}
+@keyframes soccer-ball-pattern-shape-119 {
+0%,83.33%{d:path("M653 80c0 0-19 75-39 143")}
+91.67%{d:path("M719 85c0 0 98 112 108 210")}
+100%{d:path("M785 91c0 0 119 60 159 189")}
+}
+@keyframes soccer-ball-pattern-shape-120 {
+0%,83.33%{d:path("M941 605c0 0-38 87-132 174")}
+91.67%{d:path("M1004 587c0 0 15 116-40 195")}
+100%{d:path("M1067 570c0 0-53 144-58 214")}
+}
+@keyframes soccer-ball-pattern-shape-121 {
+0%,83.33%{d:path("M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z")}
+91.67%{d:path("M696 368c0 3 10 60 14 120s1 105 3 108c5 7 150 43 162 41s84-147 67-228c-1-8-109-156-115-154s-131 104-131 113Z")}
+100%{d:path("M889 398c1 3 21 61 28 123s-3 127 0 130c5 7 70 3 85 1s37-135 4-289c-2-8-70-123-76-118s-44 144-41 153Z")}
+}
+@keyframes soccer-ball-pattern-shape-122 {
+0%,83.33%{d:path("M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z")}
+100%{d:path("M1056 398c0 0-12 61-12 66s9 27 13 56 0 72 3 74 39 2 39 2 14-52 8-109-51-89-51-89Z")}
+}
+@keyframes soccer-ball-pattern-shape-123 {
+0%,83.33%{d:path("M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z")}
+91.67%{d:path("M895 774c-7 1-152 130-151 134s-13 53-13 53 75-5 134-32c77-33 112-81 112-81s16-92 11-93-83 18-93 19Z")}
+100%{d:path("M935 779c-7 1-88 107-87 111s-55 92-55 92 85-52 112-63c57-24 96-80 96-80s17-71 13-71-71 10-79 11Z")}
+}
+@keyframes soccer-ball-pattern-shape-124 {
+0%,83.33%{d:path("M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z")}
+91.67%{d:path("M407 630c-5 4-48 41-76 73-21 28-59 76-59 76s27 70 65 110c34 36 64 69 72 73 102-20 217-105 220-111 4-6-9-33-13-87-3-33-2-85-8-88-6-3-52-9-105-18-49-8-91-33-96-28Z")}
+100%{d:path("M679 714c-4 4-54 45-95 79-29 25-86 77-86 77s18 32 48 75c16 24 19 24 32 34 184-23 254-114 260-118 7-5 4-34 6-52 3-17 10-60 6-64-6-4-34-8-87-18-45-8-79-17-84-13Z")}
+}
+@keyframes soccer-ball-pattern-shape-125 {
+0%,83.33%{d:path("M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z")}
+91.67%{d:path("M211 401c6 9 188 78 195 78s48-39 84-79c49-54 72-77 73-83s-96-183-99-187c-2-3-197 13-229 47-30 31-31 215-24 224Z")}
+100%{d:path("M414 482c6 9 232 84 239 84s40-55 69-100c39-63 57-94 58-100s-145-188-152-188c-5 0-209 56-220 72-5 8-1 223 6 232Z")}
+}
+@keyframes soccer-ball-pattern-shape-126 {
+0%,83.33%{d:path("M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z")}
+100%{d:path("M511 4c49 35 113 93 136 100 23 7 143 1 151 2s59 9 59-7c-1-15-106-96-128-105-79-32-264-23-218 10Z")}
+}
+@keyframes soccer-ball-pattern-shown-11 {
+0%{opacity:0}
+83.33%,100%{opacity:1}
+}
+@keyframes soccer-ball-pattern-loop-rotate {
+0%{rotate:0deg}
+8.33%{rotate:21.54deg;animation-timing-function:cubic-bezier(.62,.17,.74,.65)}
+16.67%{rotate:93.95deg;animation-timing-function:cubic-bezier(.36,.73,.98,.98)}
+41.67%{rotate:235.8deg;animation-timing-function:cubic-bezier(.4,.65,.97,.98)}
+58.33%{rotate:294.02deg;animation-timing-function:cubic-bezier(.36,.59,.74,.78)}
+100%{rotate:360deg}
+}
+</style>
+<defs><mask id="soccer-ball-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="soccer-ball-null-bounce"><g transform="matrix(1 0 0 1 -561.2 -969.7)"><g transform="matrix(1 0 0 1 54.6 7.1)"><path class="soccer-ball-base-2" d="M495 4c-284-4-495 240-481 500 17 306 236 460 493 459 269-2 473-193 468-481-6-288-218-474-480-478Z"/></g></g></g></mask><mask id="soccer-ball-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g class="soccer-ball-null-bounce"><g transform="matrix(1 0 0 1 -506.6 -962.6)"><path class="soccer-ball-mask" d="M495 4c-284-4-495 240-481 500 17 306 236 460 493 459 269-2 473-193 468-481-6-288-218-474-480-478Z"/><path class="soccer-ball-base-2" d="M495 4c-284-4-495 240-481 500 17 306 236 460 493 459 269-2 473-193 468-481-6-288-218-474-480-478Z"/></g></g></mask></defs>
+<g mask="url(#soccer-ball-window-2)"><g class="soccer-ball-null-bounce"><g transform="matrix(1 0 0 1 -561.2 -969.7)"><path class="soccer-ball-base" d="M550 11c-284-4-495 240-481 500 17 306 236 460 492 459 269-2 474-193 468-481-5-288-217-474-479-478Z"/><path class="soccer-ball-base-2" d="M325 101c-199 114-325 437-113 681 26 30 67 51 98 65 214 97 473-52 573-165 79-90 108-149 99-272-8-95-48-187-133-256-191-154-397-126-524-53Z"/></g></g><g mask="url(#soccer-ball-window)"><g class="soccer-ball-null-bounce"><g class="soccer-ball-pattern-loop"><g transform="translate(-512 -512)"><g class="soccer-ball-pattern-shown-2"><g transform="matrix(1 0 0 1 14.6 12.4)"><path class="soccer-ball-pattern" d="M88 90c0 0-69-33-84-43"/><path class="soccer-ball-pattern-2" d="M-81 177c0 0 4 186 16 235"/><path class="soccer-ball-pattern-3" d="M-43 485c0 0-18-152 49-211"/><path class="soccer-ball-pattern-4" d="M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101"/><path class="soccer-ball-pattern-5" d="M537-10c0 0-162-28-269 47"/><path class="soccer-ball-pattern-6" d="M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z"/><path class="soccer-ball-pattern-7" d="M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z"/><path class="soccer-ball-pattern-8" d="M913 405c0 0-74-31-183-49"/><path class="soccer-ball-pattern-9" d="M436 270c0 0-89-48-192-74"/><path class="soccer-ball-pattern-10" d="M94 325c0 0-14 133 5 240"/><path class="soccer-ball-pattern-11" d="M263 623c0 0 122-110 189-169"/><path class="soccer-ball-pattern-12" d="M644 536c0 0 36 100 43 214"/><path class="soccer-ball-pattern-13" d="M301 800c125 67 242 78 242 78"/><path class="soccer-ball-pattern-14" d="M653 80c0 0-19 75-39 143"/><path class="soccer-ball-pattern-15" d="M941 605c0 0-38 87-132 174"/><path class="soccer-ball-pattern-16" d="M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z"/><path class="soccer-ball-pattern-17" d="M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z"/><path class="soccer-ball-pattern-18" d="M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z"/><path class="soccer-ball-pattern-19" d="M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z"/><path class="soccer-ball-pattern-20" d="M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z"/><path class="soccer-ball-pattern-21" d="M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z"/></g></g><g class="soccer-ball-pattern-shown-4"><g transform="matrix(1 0 0 1 14.6 12.4)"><path class="soccer-ball-pattern-22" d="M88 90c0 0-69-33-84-43"/><path class="soccer-ball-pattern-23" d="M-81 177c0 0 4 186 16 235"/><path class="soccer-ball-pattern-24" d="M-43 485c0 0-18-152 49-211"/><path class="soccer-ball-pattern-25" d="M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101"/><path class="soccer-ball-pattern-26" d="M537-10c0 0-162-28-269 47"/><path class="soccer-ball-pattern-27" d="M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z"/><path class="soccer-ball-pattern-28" d="M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z"/><path class="soccer-ball-pattern-29" d="M913 405c0 0-74-31-183-49"/><path class="soccer-ball-pattern-30" d="M436 270c0 0-89-48-192-74"/><path class="soccer-ball-pattern-31" d="M94 325c0 0-14 133 5 240"/><path class="soccer-ball-pattern-32" d="M263 623c0 0 122-110 189-169"/><path class="soccer-ball-pattern-33" d="M644 536c0 0 36 100 43 214"/><path class="soccer-ball-pattern-34" d="M301 800c125 67 242 78 242 78"/><path class="soccer-ball-pattern-35" d="M653 80c0 0-19 75-39 143"/><path class="soccer-ball-pattern-36" d="M941 605c0 0-38 87-132 174"/><path class="soccer-ball-pattern-37" d="M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z"/><path class="soccer-ball-pattern-38" d="M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z"/><path class="soccer-ball-pattern-39" d="M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z"/><path class="soccer-ball-pattern-40" d="M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z"/><path class="soccer-ball-pattern-41" d="M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z"/><path class="soccer-ball-pattern-42" d="M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z"/></g></g><g class="soccer-ball-pattern-shown-6"><g transform="matrix(1 0 0 1 14.6 12.4)"><path class="soccer-ball-pattern-43" d="M88 90c0 0-69-33-84-43"/><path class="soccer-ball-pattern-44" d="M-81 177c0 0 4 186 16 235"/><path class="soccer-ball-pattern-45" d="M-43 485c0 0-18-152 49-211"/><path class="soccer-ball-pattern-46" d="M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101"/><path class="soccer-ball-pattern-47" d="M537-10c0 0-162-28-269 47"/><path class="soccer-ball-pattern-48" d="M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z"/><path class="soccer-ball-pattern-49" d="M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z"/><path class="soccer-ball-pattern-50" d="M913 405c0 0-74-31-183-49"/><path class="soccer-ball-pattern-51" d="M436 270c0 0-89-48-192-74"/><path class="soccer-ball-pattern-52" d="M94 325c0 0-14 133 5 240"/><path class="soccer-ball-pattern-53" d="M263 623c0 0 122-110 189-169"/><path class="soccer-ball-pattern-54" d="M644 536c0 0 36 100 43 214"/><path class="soccer-ball-pattern-55" d="M301 800c125 67 242 78 242 78"/><path class="soccer-ball-pattern-56" d="M653 80c0 0-19 75-39 143"/><path class="soccer-ball-pattern-57" d="M941 605c0 0-38 87-132 174"/><path class="soccer-ball-pattern-58" d="M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z"/><path class="soccer-ball-pattern-59" d="M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z"/><path class="soccer-ball-pattern-60" d="M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z"/><path class="soccer-ball-pattern-61" d="M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z"/><path class="soccer-ball-pattern-62" d="M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z"/><path class="soccer-ball-pattern-63" d="M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z"/></g></g><g class="soccer-ball-pattern-shown-8"><g transform="matrix(1 0 0 1 14.6 12.4)"><path class="soccer-ball-pattern-64" d="M88 90c0 0-69-33-84-43"/><path class="soccer-ball-pattern-65" d="M-81 177c0 0 4 186 16 235"/><path class="soccer-ball-pattern-66" d="M-43 485c0 0-18-152 49-211"/><path class="soccer-ball-pattern-67" d="M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101"/><path class="soccer-ball-pattern-68" d="M537-10c0 0-162-28-269 47"/><path class="soccer-ball-pattern-69" d="M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z"/><path class="soccer-ball-pattern-70" d="M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z"/><path class="soccer-ball-pattern-71" d="M913 405c0 0-74-31-183-49"/><path class="soccer-ball-pattern-72" d="M436 270c0 0-89-48-192-74"/><path class="soccer-ball-pattern-73" d="M94 325c0 0-14 133 5 240"/><path class="soccer-ball-pattern-74" d="M263 623c0 0 122-110 189-169"/><path class="soccer-ball-pattern-75" d="M644 536c0 0 36 100 43 214"/><path class="soccer-ball-pattern-76" d="M301 800c125 67 242 78 242 78"/><path class="soccer-ball-pattern-77" d="M653 80c0 0-19 75-39 143"/><path class="soccer-ball-pattern-78" d="M941 605c0 0-38 87-132 174"/><path class="soccer-ball-pattern-79" d="M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z"/><path class="soccer-ball-pattern-80" d="M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z"/><path class="soccer-ball-pattern-81" d="M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z"/><path class="soccer-ball-pattern-82" d="M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z"/><path class="soccer-ball-pattern-83" d="M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z"/><path class="soccer-ball-pattern-84" d="M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z"/></g></g><g class="soccer-ball-pattern-shown-10"><g transform="matrix(1 0 0 1 14.6 12.4)"><path class="soccer-ball-pattern-85" d="M88 90c0 0-69-33-84-43"/><path class="soccer-ball-pattern-86" d="M-81 177c0 0 4 186 16 235"/><path class="soccer-ball-pattern-87" d="M-43 485c0 0-18-152 49-211"/><path class="soccer-ball-pattern-88" d="M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101"/><path class="soccer-ball-pattern-89" d="M537-10c0 0-162-28-269 47"/><path class="soccer-ball-pattern-90" d="M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z"/><path class="soccer-ball-pattern-91" d="M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z"/><path class="soccer-ball-pattern-92" d="M913 405c0 0-74-31-183-49"/><path class="soccer-ball-pattern-93" d="M436 270c0 0-89-48-192-74"/><path class="soccer-ball-pattern-94" d="M94 325c0 0-14 133 5 240"/><path class="soccer-ball-pattern-95" d="M263 623c0 0 122-110 189-169"/><path class="soccer-ball-pattern-96" d="M644 536c0 0 36 100 43 214"/><path class="soccer-ball-pattern-97" d="M301 800c125 67 242 78 242 78"/><path class="soccer-ball-pattern-98" d="M653 80c0 0-19 75-39 143"/><path class="soccer-ball-pattern-99" d="M941 605c0 0-38 87-132 174"/><path class="soccer-ball-pattern-100" d="M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z"/><path class="soccer-ball-pattern-101" d="M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z"/><path class="soccer-ball-pattern-102" d="M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z"/><path class="soccer-ball-pattern-103" d="M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z"/><path class="soccer-ball-pattern-104" d="M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z"/><path class="soccer-ball-pattern-105" d="M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z"/></g></g><g class="soccer-ball-pattern-shown-12"><g transform="matrix(1 0 0 1 14.6 12.4)"><path class="soccer-ball-pattern-106" d="M88 90c0 0-69-33-84-43"/><path class="soccer-ball-pattern-107" d="M-81 177c0 0 4 186 16 235"/><path class="soccer-ball-pattern-108" d="M-43 485c0 0-18-152 49-211"/><path class="soccer-ball-pattern-109" d="M-9 629c14 29 72 57 72 57l94 175c0 0 5 53 102 101"/><path class="soccer-ball-pattern-110" d="M537-10c0 0-162-28-269 47"/><path class="soccer-ball-pattern-111" d="M-69 393c-2 2-13 93-20 126-8 32-2 75-2 75s20 58 50 101c38 54 63 62 63 62s-5-93-4-100-17-53-25-96c-9-50-22-84-23-87-1-3-12-13-22-37-7-19-14-46-17-44Z"/><path class="soccer-ball-pattern-112" d="M-161 179c8 11 78 29 81 29s28-38 48-76c25-46 48-61 57-71s7-112 9-119-112 9-136 29c-46 37-68 196-59 208Z"/><path class="soccer-ball-pattern-113" d="M913 405c0 0-74-31-183-49"/><path class="soccer-ball-pattern-114" d="M436 270c0 0-89-48-192-74"/><path class="soccer-ball-pattern-115" d="M94 325c0 0-14 133 5 240"/><path class="soccer-ball-pattern-116" d="M263 623c0 0 122-110 189-169"/><path class="soccer-ball-pattern-117" d="M644 536c0 0 36 100 43 214"/><path class="soccer-ball-pattern-118" d="M301 800c125 67 242 78 242 78"/><path class="soccer-ball-pattern-119" d="M653 80c0 0-19 75-39 143"/><path class="soccer-ball-pattern-120" d="M941 605c0 0-38 87-132 174"/><path class="soccer-ball-pattern-121" d="M408 249c-2 3-1 60 0 117s3 116 5 119c5 7 229 83 239 80s130-190 130-198c0-7-147-189-155-190s-216 64-219 72Z"/><path class="soccer-ball-pattern-122" d="M924 267c0 0-37 119-37 128s20 54 29 111-4 142 2 145 105 6 105 6 42-103 30-216-129-174-129-174Z"/><path class="soccer-ball-pattern-123" d="M682 713c-7 1-183 152-182 156s72 113 72 113 87 0 166-42c78-43 103-84 103-84s11-113 7-113-158-31-166-30Z"/><path class="soccer-ball-pattern-124" d="M93 524c-4 4-31 62-38 95-8 32-12 63-12 63s20 58 50 101c38 54 86 91 86 91 0 0 158-48 159-55 1-6-18-65-32-113-13-49-15-103-20-107-5-3-56-19-96-35-41-16-92-44-97-40Z"/><path class="soccer-ball-pattern-125" d="M0 289c6 9 88 71 94 71s49-56 92-90c58-46 86-61 87-67s18-145 19-152c1-7-186-30-238 22-55 54-61 207-54 216Z"/><path class="soccer-ball-pattern-126" d="M602-104c-33-3-113 102-92 113 49 26 128 95 136 96s190-1 205 1c14 2-20-129-38-145-32-29-155-60-211-65Z"/></g></g></g></g></g></g></g>
+</svg>

@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji television">
+<style>
+.television { --loop: 2.967s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.television-antenna { fill: var(--emoji-grey-36) }
+.television-antenna-2 { translate: 542.8px 305.8px; animation: television-antenna-rotate var(--time) cubic-bezier(1,0,.67,1) }
+.television-antenna-3 { translate: 481.6px 303.4px; animation: television-antenna-rotate-2 var(--time) cubic-bezier(.43,0,.67,1) }
+.television-television { fill: var(--emoji-blue-27) }
+.television-television-2 { fill: var(--emoji-grey-38) }
+.television-television-3 { fill: var(--emoji-blue-30) }
+.television-television-4 { translate: 841.9px 177.7px; animation: television-television-rotate var(--time) cubic-bezier(.83,0,.67,1) }
+.television-screen { fill: var(--emoji-blue-29) }
+.television-cyan { fill: var(--emoji-blue-159) }
+.television-cloud { fill: var(--emoji-grey) }
+.television-cloud-2 { animation: television-cloud-translate var(--time) linear }
+.television-cloud-3 { animation: television-cloud-translate-2 var(--time) linear }
+.television-landscape { fill: var(--emoji-green-11) }
+.television-landscape-2 { fill: var(--emoji-blue-128) }
+.television-landscape-3 { fill: var(--emoji-blue-282) }
+.television-landscape-4 { fill: var(--emoji-blue-24) }
+.television-landscape-5 { fill: var(--emoji-grey-5) }
+.television-landscape-6 { fill: var(--emoji-blue-208) }
+.television-landscape-7 { fill: var(--emoji-blue-120) }
+.television-landscape-8 { fill: var(--emoji-grey-5) }
+.television-landscape-9 { fill: var(--emoji-green-78) }
+.television-landscape-10 { fill: var(--emoji-green-21) }
+.television-landscape-11 { fill: var(--emoji-green-21) }
+.television-waterfall { fill: var(--emoji-blue-40) }
+.television-waterfall-2 { translate: 58.7px 208.6px; animation: television-waterfall-scale var(--time) linear }
+.television-waterfall-3 { fill: var(--emoji-grey); animation: television-waterfall-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.television-mask-waterfall { fill: #ffffff }
+.television-mask-waterfall-2 { fill: none; stroke: #ffffff; stroke-width: 2 }
+.television-shine-water { fill: var(--emoji-grey); animation: television-shine-water-shape var(--time) cubic-bezier(.17,.17,.83,.83) }
+.television-shine-water-2 { fill: var(--emoji-grey); animation: television-shine-water-shape-2 var(--time) linear }
+.television-shine-water-shown-2 { animation: television-shine-water-shown var(--time) steps(1, end) }
+.television-shine-water-3 { fill: var(--emoji-grey); animation: television-shine-water-shape-3 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.television-shine-water-4 { fill: var(--emoji-grey); animation: television-shine-water-shape-4 var(--time) linear }
+.television-shine-water-shown-4 { animation: television-shine-water-shown-3 var(--time) steps(1, end) }
+.television-shine-water-5 { fill: var(--emoji-grey); animation: television-shine-water-shape-5 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.television-shine-water-6 { fill: var(--emoji-grey); animation: television-shine-water-shape-6 var(--time) linear }
+.television-shine-water-shown-6 { animation: television-shine-water-shown-5 var(--time) steps(1, end) }
+.television-shine-water-7 { fill: var(--emoji-grey); animation: television-shine-water-shape-7 var(--time) linear }
+.television-shine-water-8 { fill: var(--emoji-grey); animation: television-shine-water-shape-8 var(--time) linear }
+.television-shine-water-shown-8 { animation: television-shine-water-shown-7 var(--time) steps(1, end) }
+.television-forest { fill: none; stroke: var(--emoji-green-24); stroke-width: 0 }
+.television-mask { fill: #ffffff; animation: television-mask-shape var(--time) linear }
+.television-screen-mask-fade-2 { animation: television-screen-mask-fade var(--time) linear }
+.television-landscape-video-shown-2 { animation: television-landscape-video-shown var(--time) steps(1, end) }
+.television-circle { translate: 438.7px 657.4px; animation: television-circle-scale var(--time) linear }
+.television-circle-shown-2 { animation: television-circle-shown var(--time) steps(1, end) }
+.television-circle-2 { translate: 439.5px 659px; animation: television-circle-scale-2 var(--time) linear }
+.television-circle-shown-4 { animation: television-circle-shown-3 var(--time) steps(1, end) }
+.television-line { translate: 440.5px 662.3px; animation: television-line-scale var(--time) linear }
+.television-line-shown-2 { animation: television-line-shown var(--time) steps(1, end) }
+.television-line-2 { translate: 440.5px 662.3px; animation: television-line-scale-2 var(--time) linear }
+.television-line-shown-4 { animation: television-line-shown-3 var(--time) steps(1, end) }
+.television-shade { stop-color: var(--emoji-grey) }
+.television-shade-2 { stop-color: var(--emoji-grey); stop-opacity: 0.5 }
+.television-shade-3 { stop-color: var(--emoji-grey); stop-opacity: 0 }
+.television-shine-screen { fill: url(#television-light) }
+@keyframes television-antenna-rotate {
+12.37%,0%,39.37%,100%{rotate:0deg}
+21.37%{rotate:-29deg;animation-timing-function:cubic-bezier(.55,0,0,1)}
+}
+@keyframes television-antenna-rotate-2 {
+11.25%,0%,33.74%,41.61%,100%{rotate:0deg}
+20.24%{rotate:33deg;animation-timing-function:cubic-bezier(.55,0,0,1)}
+}
+@keyframes television-television-rotate {
+13.5%,0%,76.48%,100%{rotate:0deg}
+21.37%{rotate:-51deg;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+66.36%,24.74%{rotate:-45deg;animation-timing-function:cubic-bezier(.9,0,.83,1)}
+71.98%{rotate:6deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes television-cloud-translate {
+0%,20.79%{translate:383.1px 495.7px}
+74.72%,100%{translate:463.7px 495.7px}
+}
+@keyframes television-cloud-translate-2 {
+0%,20.79%{translate:196.1px 421.5px}
+74.72%,100%{translate:381px 421.5px}
+}
+@keyframes television-waterfall-scale {
+0%,20.79%{scale:1.009 1.05}
+21.35%{scale:1.021 1.043}
+21.91%{scale:1.035 1.031}
+23.03%{scale:1.061 1.002}
+23.6%{scale:1.07 0.989}
+24.16%{scale:1.074 0.978}
+24.72%,24.46%{scale:1.074 0.974}
+25.28%{scale:1.07 0.983}
+25.84%{scale:1.064 1.004}
+26.97%{scale:1.052 1.059}
+27.53%{scale:1.048 1.084}
+28.09%{scale:1.046 1.101}
+28.67%{scale:1.047 1.107}
+29.21%{scale:1.048 1.099}
+29.78%{scale:1.046 1.081}
+31.46%{scale:1.035 1.006}
+32.02%{scale:1.034 0.987}
+32.58%{scale:1.037 0.976}
+32.89%{scale:1.04 0.976}
+33.15%{scale:1.042 0.978}
+33.71%{scale:1.04 0.991}
+34.27%{scale:1.03 1.012}
+34.83%{scale:1.016 1.037}
+35.39%{scale:0.998 1.062}
+35.96%{scale:0.981 1.085}
+36.52%{scale:0.965 1.101}
+37.1%{scale:0.953 1.108}
+37.64%{scale:0.949 1.103}
+38.2%{scale:0.951 1.089}
+38.76%{scale:0.958 1.07}
+39.89%{scale:0.98 1.027}
+40.45%{scale:0.992 1.009}
+41.01%{scale:1.002 0.997}
+41.31%{scale:1.006 0.995}
+41.57%{scale:1.009 0.995}
+42.13%{scale:1.01 1.002}
+42.7%{scale:1.008 1.015}
+44.38%{scale:0.993 1.068}
+44.94%{scale:0.992 1.083}
+45.53%{scale:0.997 1.092}
+46.07%{scale:1 1.097}
+46.63%{scale:0.993 1.1}
+47.19%{scale:0.981 1.101}
+48.31%{scale:0.95 1.105}
+48.88%{scale:0.939 1.109}
+49.44%{scale:0.935 1.115}
+49.74%{scale:0.937 1.119}
+50%{scale:0.941 1.123}
+50.56%{scale:0.948 1.126}
+51.12%{scale:0.956 1.124}
+51.69%{scale:0.965 1.118}
+53.37%{scale:0.99 1.093}
+53.95%{scale:0.997 1.086}
+54.49%{scale:1 1.077}
+55.06%{scale:0.994 1.062}
+55.62%{scale:0.982 1.042}
+56.74%{scale:0.954 1.001}
+57.3%{scale:0.943 0.984}
+57.87%{scale:0.939 0.974}
+58.17%{scale:0.941 0.972}
+58.43%{scale:0.945 0.973}
+58.99%{scale:0.953 0.982}
+59.55%{scale:0.961 0.999}
+60.11%{scale:0.969 1.022}
+61.24%{scale:0.984 1.072}
+61.8%{scale:0.989 1.094}
+62.38%{scale:0.992 1.109}
+62.92%{scale:0.992 1.115}
+63.48%{scale:0.986 1.111}
+64.04%{scale:0.978 1.101}
+64.61%{scale:0.968 1.085}
+65.17%{scale:0.959 1.067}
+65.73%{scale:0.953 1.049}
+66.29%{scale:0.952 1.033}
+66.59%{scale:0.954 1.026}
+67.42%{scale:0.966 1.013}
+67.98%{scale:0.974 1.006}
+69.66%{scale:0.999 0.99}
+70.22%{scale:1.005 0.983}
+70.81%{scale:1.009 0.975}
+71.35%{scale:1.009 0.974}
+71.91%{scale:1.005 0.988}
+73.03%{scale:0.997 1.035}
+73.62%,100%{scale:1 1.05}
+}
+@keyframes television-waterfall-shape {
+0%,20.79%{d:path("M130 368c0 0-8-8-16-7-8 0-10 2-10 2s-8-12-25-7-16 29-16 29l69-8-2-9Z");animation-timing-function:linear}
+23.62%,51.74%,65.23%{d:path("M130 368c0 0-10-9-18-9-8 0-9 7-9 7s-8-19-25-14-15 33-15 33l69-8-2-9Z")}
+26.99%{d:path("M130 368c0 0-8-11-16-10-8 0-9 5-9 5s-9-8-25-4-17 26-17 26l69-8-2-9Z")}
+31.49%,44.99%,58.49%,73.11%,100%{d:path("M130 368c0 0-7-9-15-9-8 0-13 8-13 8s-10-15-26-10-13 28-13 28l69-8-2-9Z")}
+33.74%,48.36%{d:path("M130 368c0 0-8-8-16-7-8 0-10 2-10 2s-8-12-24-7-17 29-17 29l69-8-2-9Z")}
+37.12%{d:path("M130 368c0 0-3-10-11-10-8 1-16 8-16 8s-8-19-25-14-15 33-15 33l69-8-2-9Z")}
+40.49%{d:path("M130 368c0 0-4-13-15-13-7 1-10 8-10 8s-9-8-25-4-17 26-17 26l69-8-2-9Z")}
+55.11%{d:path("M130 368c0 0-2-12-13-13-11-1-12 8-12 8s-9-8-25-4-17 26-17 26l69-8-2-9Z")}
+61.86%{d:path("M130 368c0 0-3-10-11-10-8 1-15 5-15 5s-8-12-24-7-17 29-17 29l69-8-2-9Z")}
+68.61%{d:path("M130 368c0 0-8-12-16-12-8 1-9 7-9 7s-9-8-25-4-17 26-17 26l69-8-2-9Z")}
+}
+@keyframes television-shine-water-shape {
+28.12%,0%,20.79%{d:path("M61 157c6 0 9 5 11 24 2 14 2 25-2 26-5 0-3-3-5-26-2-16-7-23-4-24Z")}
+41.61%,100%{d:path("M75 362c6-1 6 9 6 27 0 14 1 23-3 24-5 0-4-4-5-28-1-15-1-23 2-23Z")}
+}
+@keyframes television-shine-water-shape-2 {
+0%,20.79%{d:path("M50 166c-3 1 2 11 7 28 5 17 3 29 9 29s4-12-2-32c-5-18-9-28-14-25Z")}
+24.74%{d:path("M64 211c-4 1 3 7 6 25 1 7 0 19 6 19s3-9 2-20c-1-19-9-26-14-24Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+37.12%,100%{d:path("M87 354c-3 1-4 13-3 31 0 19-1 31 5 31s3-11 3-33c-1-18 1-30-5-29Z")}
+}
+@keyframes television-shine-water-shown {
+0%,20.79%{opacity:1}
+43.26%,100%{opacity:0}
+}
+@keyframes television-shine-water-shape-3 {
+51.74%,0%,44.38%{d:path("M61 157c6 0 9 5 11 24 2 14 2 25-2 26-5 0-3-3-5-26-2-16-7-23-4-24Z")}
+65.23%,100%{d:path("M75 362c6-1 6 9 6 27 0 14 1 23-3 24-5 0-4-4-5-28-1-15-1-23 2-23Z")}
+}
+@keyframes television-shine-water-shape-4 {
+0%,44.38%{d:path("M50 166c-3 1 2 11 7 28 5 17 3 29 9 29s3-13-2-32c-5-18-9-28-14-25Z")}
+48.36%{d:path("M64 211c-4 1 3 7 6 25 1 7 0 19 6 19s3-9 2-20c-1-19-9-26-14-24Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+60.73%,100%{d:path("M87 354c-3 1-4 13-3 31 0 19-1 31 5 31s3-11 3-33c-1-18 1-30-5-29Z")}
+}
+@keyframes television-shine-water-shown-3 {
+0%,20.79%,66.85%,100%{opacity:0}
+44.38%{opacity:1}
+}
+@keyframes television-shine-water-shape-5 {
+41.61%,0%,34.27%{d:path("M43 159c5-2 10 2 16 20 6 14 8 25 4 26-4 2-3-1-11-24-5-15-12-21-9-22Z")}
+55.11%,100%{d:path("M80 362c6-1 6 9 6 27 0 14 1 23-3 24-5 0-4-4-5-28-1-15-1-23 2-23Z")}
+}
+@keyframes television-shine-water-shape-6 {
+0%,34.27%{d:path("M50 166c-3 1 2 11 7 28 5 17 3 29 9 29s3-13-2-32c-5-18-9-28-14-25Z")}
+38.24%{d:path("M64 211c-4 1 3 7 6 25 1 7 0 19 6 19s3-9 2-20c-1-19-9-26-14-24Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+50.61%,100%{d:path("M87 354c-3 1-4 13-3 31 0 19-1 31 5 31s3-11 3-33c-1-18 1-30-5-29Z")}
+}
+@keyframes television-shine-water-shown-5 {
+0%,20.79%,56.74%,100%{opacity:0}
+34.27%{opacity:1}
+}
+@keyframes television-shine-water-shape-7 {
+65.23%,0%,57.87%{d:path("M61 157c6 0 9 5 11 24 2 14 2 25-2 26-5 0-3-3-5-26-2-16-7-23-4-24Z")}
+74.72%,100%{d:path("M71 301c5-1 6 8 7 26 1 15 1 24-2 25-5 0-4-4-5-28-1-15-4-23 0-23Z")}
+}
+@keyframes television-shine-water-shape-8 {
+0%,57.87%{d:path("M50 166c-3 1 2 10 6 28 6 17 4 29 10 28s3-12-2-31c-5-18-9-28-14-25Z")}
+61.86%{d:path("M64 211c-4 1 3 7 6 25 1 7 0 19 6 19s3-9 2-20c-1-19-9-26-14-24Z");animation-timing-function:cubic-bezier(.17,.17,.83,.83)}
+74.23%,100%{d:path("M87 354c-3 1-4 13-3 31 0 19-1 31 5 31s3-11 3-33c-1-18 1-30-5-29Z")}
+}
+@keyframes television-shine-water-shown-7 {
+0%,20.79%{opacity:0}
+57.87%,100%{opacity:1}
+}
+@keyframes television-mask-shape {
+0%,20.79%{d:path("M863 523c-254-56-525-56-778 0-56 12-58 242-2 254 254 56 526 56 780 0 55-12 55-242 0-254Z")}
+21.35%{d:path("M863 480c-254-56-525-56-778 0-56 12-58 327-2 340 254 56 526 56 780 0 55-13 55-328 0-340Z")}
+21.91%{d:path("M863 446c-254-56-525-56-778 0-56 12-58 395-2 407 254 56 526 56 780 0 55-12 55-395 0-407Z")}
+66.36%,22.49%{d:path("M863 429c-254-56-525-56-778 0-56 12-58 428-2 441 254 56 526 55 780 0 55-13 55-428 0-441Z");animation-timing-function:cubic-bezier(1,0,.83,1)}
+74.23%,100%{d:path("M863 643c-302-6-495-8-778 0-57 2-59-5-2-2 264 13 521 12 780 0 57-2 57 3 0 2Z")}
+}
+@keyframes television-screen-mask-fade {
+0%,20.79%{opacity:0.407}
+22.47%{opacity:0.672}
+23.6%{opacity:0.828}
+24.72%{opacity:0.946}
+25.28%{opacity:0.984}
+68.61%,25.87%{opacity:1;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+74.23%,100%{opacity:0.57}
+}
+@keyframes television-landscape-video-shown {
+0%,74.72%,100%{opacity:0}
+20.79%{opacity:1}
+}
+@keyframes television-circle-scale {
+0%,80.34%{scale:1.035 1.035}
+80.9%{scale:1.08 1.08}
+81.46%{scale:1.122 1.122}
+82.02%{scale:1.158 1.158}
+82.58%{scale:1.186 1.186}
+83.23%,83.15%{scale:1.2 1.2}
+83.71%{scale:1.171 1.171}
+84.27%{scale:1.081 1.081}
+84.83%{scale:0.95 0.95}
+85.39%{scale:0.79 0.79}
+85.96%{scale:0.61 0.61}
+86.52%{scale:0.416 0.416}
+87.08%{scale:0.215 0.215}
+87.64%{scale:0.025 0.025}
+87.73%,100%{scale:0 0}
+}
+@keyframes television-circle-shown {
+0%{opacity:0}
+80.34%,100%{opacity:1}
+}
+@keyframes television-circle-scale-2 {
+0%,74.72%{scale:0.977 0.977}
+75.28%{scale:0.929 0.929}
+75.84%{scale:0.875 0.875}
+76.4%{scale:0.816 0.816}
+76.97%{scale:0.755 0.755}
+78.09%{scale:0.629 0.629}
+78.73%,100%{scale:0.56 0.56}
+}
+@keyframes television-circle-shown-3 {
+0%,80.34%,100%{opacity:0}
+74.72%{opacity:1}
+}
+@keyframes television-line-scale {
+0%,74.72%{scale:0.742 0.8}
+75.28%{scale:0.48 0.597}
+75.84%{scale:0.359 0.503}
+76.4%{scale:0.288 0.449}
+76.97%{scale:0.245 0.415}
+77.53%{scale:0.219 0.395}
+78.09%{scale:0.205 0.384}
+78.73%,100%{scale:0.2 0.38}
+}
+@keyframes television-line-shown {
+0%,79.21%,100%{opacity:0}
+74.72%{opacity:1}
+}
+@keyframes television-line-scale-2 {
+0%,16.29%{scale:0.601 0.506}
+16.85%{scale:0.818 0.643}
+17.42%{scale:0.917 0.771}
+17.98%{scale:0.968 0.881}
+18.54%{scale:0.993 0.964}
+19.1%,19.12%,100%{scale:1 1}
+}
+@keyframes television-line-shown-3 {
+0%,20.79%,100%{opacity:0}
+16.29%{opacity:1}
+}
+</style>
+<defs><mask id="television-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 512 512)"><path class="television-mask-waterfall" d="M-250-46l0 232 0 0-198 0 0 0 0-232 0 0 198 0 0 0Z"/><path class="television-mask-waterfall-2" d="M-250-46l0 232 0 0-198 0 0 0 0-232 0 0 198 0 0 0Z"/></g></mask><mask id="television-window-2" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 0 30)"><g transform="matrix(1 0 0 1 108.7 272.7)"><g class="television-waterfall-2"><g transform="translate(19 85)"><path class="television-mask-waterfall" d="M-20-85c0 0 3 6 4 15 2 11 4 35 5 74s3 82 3 82l28-9c0 0-1-59-4-90s-8-46-16-59c-4-7-14-14-20-13Z"/></g></g></g></g></mask><mask id="television-window-3" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><path class="television-mask" d="M863 523c-254-56-525-56-778 0-56 12-58 242-2 254 254 56 526 56 780 0 55-12 55-242 0-254Z"/></mask><mask id="television-window-4" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 101.4 405.7)"><g class="television-screen-mask-fade-2"><path class="television-mask-waterfall" d="M352 0c-126 0-221 10-278 17-23 4-41 22-45 47-29 168-13 302-1 367 5 23 21 41 43 45 53 10 145 23 281 23 130 0 210-12 254-21 20-5 36-22 41-43 14-65 33-198-2-374-4-23-22-41-44-45-47-7-129-16-249-16Z"/></g></g></mask><mask id="television-window-5" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 101.4 405.7)"><path class="television-mask-waterfall" d="M352 0c-126 0-221 10-278 17-23 4-41 22-45 47-29 168-13 302-1 367 5 23 21 41 43 45 53 10 145 23 281 23 130 0 210-12 254-21 20-5 36-22 41-43 14-65 33-198-2-374-4-23-22-41-44-45-47-7-129-16-249-16Z"/></g></mask><mask id="television-window-6" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: alpha"><g transform="matrix(1 0 0 1 101.4 405.7)"><path class="television-mask-waterfall" d="M352 0c-126 0-221 10-278 17-23 4-41 22-45 47-29 168-13 302-1 367 5 23 21 41 43 45 53 10 145 23 281 23 130 0 210-12 254-21 20-5 36-22 41-43 14-65 33-198-2-374-4-23-22-41-44-45-47-7-129-16-249-16Z"/></g></mask><linearGradient id="television-light" gradientUnits="userSpaceOnUse" x1="6.1" y1="-237.9" x2="0" y2="71.4"><stop offset="0" class="television-shade"/><stop offset="0.5" class="television-shade-2"/><stop offset="1" class="television-shade-3"/></linearGradient></defs>
+<g class="television-antenna-2"><g transform="translate(-26.9 -209.1)"><path class="television-antenna" d="M14 231l-10-9c-3-3-4-8-1-11l184-207c3-3 8-4 11-1s4 8 1 11l-174 216c-3 3-8 4-11 1Z"/></g></g><g class="television-antenna-3"><g transform="translate(-172.6 -205.3)"><path class="television-antenna" d="M176 231l-173-218c-3-3-2-8 1-10s7-3 10 1l184 207c3 3 3 8 0 11l-11 9c-3 3-8 3-11 0Z"/></g></g><g transform="matrix(1 0 0 1 31.7 288.8)"><path class="television-antenna" d="M350 51c0-28 62-51 138-51s139 23 139 51l-277 0Z"/><path class="television-television" d="M925 703l-889 0c-20 0-36-16-36-37l0-594c0-20 16-37 36-37l889 0c19 0 35 17 35 37l0 594c0 21-16 37-35 37Z"/><path class="television-television-2" d="M899 668l-835 0c-16 0-28-12-28-28l0-544c0-16 12-29 28-29l835 0c16 0 28 13 28 29l0 544c0 16-12 28-28 28Z"/><path class="television-television-3" d="M726 600c-12 13-27 22-44 26-45 10-127 22-261 22-138 0-232-13-287-24-20-4-37-15-50-30l-31 49c-7 11 0 25 13 25l0 0 662 0 1 0c14 0 23-15 17-27l-20-41Z"/><path class="television-antenna" d="M887 643l-91 0c-9 0-16-8-16-17l0-190c0-9 7-16 16-16l91 0c10 0 17 7 17 16l0 190c0 9-7 17-17 17Z"/><path class="television-antenna" d="M842 123c30 0 55 24 55 55s-25 55-55 55-55-25-55-55 24-55 55-55Z"/><g class="television-television-4"><path class="television-television" d="M0-51l0 0c-4 0-8 3-9 7l-7 30c-2 9-2 19 0 28l7 30c1 4 5 7 9 7s8-3 9-7l7-30c2-9 2-19 0-28l-7-30c-1-4-5-7-9-7Z"/></g><path class="television-antenna" d="M842 265c30 0 55 25 55 55s-25 55-55 55-55-24-55-55 24-55 55-55Z"/><path class="television-television" d="M803 288l0 0c-3 3-3 8 0 11l18 25c5 7 13 13 21 17l28 14c3 2 8 1 11-3s3-8 0-11l-18-24c-6-8-13-14-22-18l-27-14c-4-1-8 0-11 3Z"/></g><g transform="matrix(1 0 0 1 101.4 405.7)"><path class="television-screen" d="M352 0c-126 0-221 10-278 17-23 4-41 22-45 47-29 168-13 302-1 367 5 23 21 41 43 45 53 10 145 23 281 23 130 0 210-12 254-21 20-5 36-22 41-43 14-65 33-198-2-374-4-23-22-41-44-45-47-7-129-16-249-16Z"/></g><g class="television-landscape-video-shown-2"><g mask="url(#television-window-4)"><g transform="matrix(0.99 0 0 0.99 0.1 13.1)"><g mask="url(#television-window-3)"><g transform="matrix(1 0 0 1 0 30)"><path class="television-cyan" d="M0 0H1024V1024H0Z"/></g><g transform="matrix(1 0 0 1 0 30)"><g class="television-cloud-2"><g transform="translate(-61.9 -18.6)"><path class="television-cloud" d="M3 20c3 15 24 13 55 14 35 0 61 3 63-15s-42-17-60-17-61 0-58 18Z"/></g></g></g><g transform="matrix(1 0 0 1 0 30)"><g class="television-cloud-3"><g transform="translate(-84 -24.7)"><path class="television-cloud" d="M1 24c0 19 31 24 83 25s84-4 83-24-60-22-90-24-77 3-76 23Z"/></g></g></g><g transform="matrix(1 0 0 1 0 30)"><g transform="matrix(1 0 0 1 108.7 272.7)"><path class="television-landscape" d="M669 401l0 227c0 23-19 42-42 42l-585 0c-23 0-42-19-42-42l0-229c0 0 212-6 356-8s313 10 313 10Z"/><path class="television-landscape-2" d="M569 670l-527 0c-21 0-39-16-41-36 0 0 28-15 56-22s107-29 105-66-77-34-73-74c2-19 34-39 70-51 47-16 101-21 102-20s-18 27-10 56 43 46 110 61 134 29 173 79c38 48 35 73 35 73Z"/><path class="television-landscape-3" d="M22 665c6 3 13 5 20 5l490 0c0 0-6-35-62-80-38-30-75-38-116-47-66-16-113-26-127-73-9-29 3-45 2-47s-110 20-111 48c-1 30 71 24 71 75-1 48-67 71-91 80-52 18-76 39-76 39Z"/><path class="television-landscape-4" d="M0 397l274 1-29-45c0 0-14-4-35-29s-80-111-96-136-38-52-60-51-54 14-54 14l0 246Z"/><path class="television-landscape-5" d="M0 125c0 0 13-4 27-3 20 1 42 18 42 18s-25 0-41 15c-13 12-28 33-28 33l0-63Z"/><path class="television-landscape-6" d="M335 216l-72 155 11 23 102-8 65-212-50-13-56 55Z"/><path class="television-landscape-7" d="M393 250l-17 50-8 61 189 16c0 0 80-184 80-185s-87-127-87-127l-67 24-54 70-36 91Z"/><path class="television-landscape-4" d="M669 93c0 0-29-26-46-32s-81-8-81-8l-57 20-49 57-29 65-15 56c0 0 10 12 15-9 3-16 8-37 29-82s62-86 97-82c27 4 40 44 47 72s9 86 9 86l-40 21-25 69-3 24c-2 14-2 29-2 29l112 3 38-27 0-262Z"/><path class="television-landscape-8" d="M264 358l17 2 20-50c6-16 11-29 16-34s17-6 20-11 16-46 25-61 21-29 30-32 17-2 17-2-11 32-17 58-16 72-16 72 10-5 14-10 5-15 7-23c5-40 12-59 17-76 7-22 22-53 30-66 17-28 29-38 44-48s42-22 73-20 78 13 78 13-34-27-82-26-78 19-103 48-39 68-39 68-14-10-33-5-35 10-53 42-42 98-42 98l-23 63Z"/><path class="television-landscape-8" d="M599 262c0 0-25-7-39 3-10 8-18 22-26 50-8 25-12 28-12 28-1-3 3-48 8-68 4-15 14-39 37-44 26-6 32 16 32 31Z"/><path class="television-landscape-4" d="M500 127c-7-1-9 7-9 28-1 23-2 42-2 42s-18 25-23 40-10 32-13 47c-2 11-5 26 1 29 9 3 18-37 26-61 8-27 27-49 27-49s0-25 0-46c-1-7 0-30-7-30Z"/><path class="television-landscape-4" d="M459 149c-7 1-9 11-9 23l-1 22c0 0-8 18-11 27s5 12 11 5 18-31 18-31l1-23c0-7 1-24-9-23Z"/><path class="television-landscape-9" d="M75 402c0 0 138-4 222-3s173 1 173 1-47-96-51-95-32 50-32 50-31-54-34-55-35 72-35 72l-14-21-17 26-21-47-39 54c0 0-7-3-17-3-14-1-31 7-31 7s-30-10-51-10-81 17-81 17l28 7Z"/><path class="television-landscape-10" d="M260 320c3 1 8 16 8 16l-22 54-19-6c0 0 29-65 33-64Z"/><path class="television-landscape-10" d="M287 377l6 11 16-30c0 0-5-9-6-9-2 0-16 28-16 28Z"/><path class="television-landscape-10" d="M353 299c-6 0-35 73-35 73s8 11 8 12c5 0 33-76 33-76s-4-9-6-9Z"/><path class="television-landscape-9" d="M438 416c0 0-2 7 2 8s35 5 84 3 145-4 145-4l0-68c0 0-41-94-46-93s-41 84-41 84-14-26-16-27-43 49-43 49-26-74-30-75-55 123-55 123Z"/><path class="television-landscape-10" d="M487 280c-5 0-38 78-43 90s-20 47-18 50 21 5 21 5 22-63 31-83 19-41 19-41-5-21-10-21Z"/><path class="television-landscape-10" d="M558 310c2-1 11 14 11 14s-34 59-36 60-10-16-10-16 28-54 35-58Z"/><path class="television-landscape-9" d="M0 605c0 0 23 3 40-9 24-17 26-35 26-35s6 9 31 10 37-21 36-24c0-2-25-32-25-32l-29-59 3-14-43-57-17-100c0 0-4-9-7-7s-15 25-15 25l0 302Z"/><path class="television-landscape-11" d="M43 464c-10-1-19-15-21-49s2-92-1-107-6-30-6-30 2-5 6 1 25 42 35 66 43 85 48 94c9 15 16 28 4 29s-28-10-28-10 20 41 26 50l23 33c0 0-3 10-19 5s-35-45-39-56-5-20-4-25c1-8 8-10 8-10s-8-9-12-15-8-15-8-15 3 41-12 39Z"/><path class="television-landscape-9" d="M631 406c0 0-102 30-106 34s-5 13 5 17 14 1 23 7c4 3-4 27-4 27s-43 14-44 20c-1 8 5 15 15 20 8 5 21 5 21 5s-50 38-47 48 13 25 37 24c22 0 25-8 37 1s12 29 44 27c22-1 28-15 39-21 9-5 18-5 18-5l0-187-38-17Z"/><path class="television-landscape-10" d="M620 326c-12 1-17 29-40 57s-55 58-55 58 2 6 10 6c12 0 21-10 30-7s7 19 21 20 33-17 45-18 13 13 25 12 13-6 13-6l0-37c0 0-19-25-26-46s-15-39-23-39Z"/><path class="television-landscape-10" d="M587 481c17 0 32-16 53-14s22 26 19 35-8 26-24 26-16-9-25-8-16 10-28 9-17-13-26-15-24 7-35 7-16-10-16-10 2-8 10-13 14-7 25-17 13-17 13-17 15 16 34 17Z"/><path class="television-landscape-10" d="M563 582c17 0 14 25 35 29s50-39 35-62-35 5-55 0-21-15-36-14-47 30-48 47c-1 9 15 14 31 12s30-12 38-12Z"/></g></g><g mask="url(#television-window)"><g transform="matrix(1 0 0 1 0 30)"><g transform="matrix(1 0 0 1 108.7 272.7)"><g class="television-waterfall-2"><g transform="translate(19 85)"><path class="television-waterfall" d="M-20-85c0 0 3 6 4 15 2 11 4 35 5 74s3 82 3 82l28-9c0 0-1-59-4-90s-8-46-16-59c-4-7-14-14-20-13Z"/></g></g><path class="television-waterfall-3" d="M130 368c0 0-8-8-16-7-8 0-10 2-10 2s-8-12-25-7-16 29-16 29l69-8-2-9Z"/></g></g></g><g mask="url(#television-window-2)"><g transform="matrix(1 0 0 1 4 0)"><g class="television-shine-water-shown-2"><g transform="matrix(1 0 0 1 108.7 302.7)"><path class="television-shine-water" d="M61 157c6 0 9 5 11 24 2 14 2 25-2 26-5 0-3-3-5-26-2-16-7-23-4-24Z"/><path class="television-shine-water-2" d="M50 166c-3 1 2 11 7 28 5 17 3 29 9 29s4-12-2-32c-5-18-9-28-14-25Z"/></g></g><g class="television-shine-water-shown-4"><g transform="matrix(1 0 0 1 108.7 302.7)"><path class="television-shine-water-3" d="M61 157c6 0 9 5 11 24 2 14 2 25-2 26-5 0-3-3-5-26-2-16-7-23-4-24Z"/><path class="television-shine-water-4" d="M50 166c-3 1 2 11 7 28 5 17 3 29 9 29s3-13-2-32c-5-18-9-28-14-25Z"/></g></g><g class="television-shine-water-shown-6"><g transform="matrix(1 0 0 1 108.7 302.7)"><path class="television-shine-water-5" d="M43 159c5-2 10 2 16 20 6 14 8 25 4 26-4 2-3-1-11-24-5-15-12-21-9-22Z"/><path class="television-shine-water-6" d="M50 166c-3 1 2 11 7 28 5 17 3 29 9 29s3-13-2-32c-5-18-9-28-14-25Z"/></g></g><g class="television-shine-water-shown-8"><g transform="matrix(1 0 0 1 108.7 302.7)"><path class="television-shine-water-7" d="M61 157c6 0 9 5 11 24 2 14 2 25-2 26-5 0-3-3-5-26-2-16-7-23-4-24Z"/><path class="television-shine-water-8" d="M50 166c-3 1 2 10 6 28 6 17 4 29 10 28s3-12-2-31c-5-18-9-28-14-25Z"/></g></g></g></g><g transform="matrix(1 0 0 1 512 512)"><path class="television-landscape-9" d="M-235 174c-53-24-105 5-105 5l-5 15 112-7c0 0 50 11-2-13Z"/><path class="television-forest" d="M-235 174c-53-24-105 5-105 5l-5 15 112-7c0 0 50 11-2-13Z"/></g><g transform="matrix(1 0 0 1 512 512)"><path class="television-landscape-11" d="M-346 139l-21 9c0 0 6 43 5 51s44-2 44-2l-28-58Z"/><path class="television-forest" d="M-346 139l-21 9c0 0 6 43 5 51s44-2 44-2l-28-58Z"/></g></g></g></g></g><g class="television-circle-shown-2"><g class="television-circle"><g transform="translate(-22.7 -25.5)"><path class="television-mask-waterfall" d="M2 24c9-3 16-11 20-22 0-2 3-2 4 0 3 12 7 20 17 23 2 0 2 3 0 4-10 4-16 13-19 20 0 2-3 2-4 0-3-9-9-17-18-21-2 0-2-3 0-4Z"/></g></g></g><g class="television-circle-shown-4"><g class="television-circle-2"><g transform="translate(-41.2 -41.2)"><path class="television-mask-waterfall" d="M82 41c0 23-18 41-41 41s-41-18-41-41 19-41 41-41 41 19 41 41Z"/></g></g></g><g class="television-line-shown-2"><g mask="url(#television-window-5)"><g class="television-line"><g transform="translate(-324.8 -10.1)"><path class="television-mask-waterfall" d="M649 20l-649 0 0-20 649 0 0 20Z"/></g></g></g></g><g class="television-line-shown-4"><g mask="url(#television-window-6)"><g class="television-line-2"><g transform="translate(-324.8 -10.1)"><path class="television-mask-waterfall" d="M649 20l-649 0 0-20 649 0 0 20Z"/></g></g></g></g><g transform="matrix(1 0 0 1 228.4 515.8)"><path class="television-shine-screen" d="M20-70c14-1 39 0 48 27s-11 35-21 43c-31 23-46 32-64 57-14 20-40 14-47 1-6-11-11-45 2-68 28-49 69-58 82-60Z"/></g>
+</svg>

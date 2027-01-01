@@ -1,13 +1,11 @@
-import { activities, type Activity, type GoingActivity } from '@/contracts/activities'
-import type { ActivityClock, Fixes } from '@/domain/activity'
+import type { Fixes } from '@/shared/schemas/activity/activityTrack'
+import { activities, type Activity, type GoingActivity, type ActivityClock } from '@/shared/schemas/activity/activities'
 import { fixesOf } from '../builders/fixes'
+import { finishWith } from '../builders/recording'
 import { it as base } from '../it'
 
-/**
- * `date`; `at(minutes, seconds)`: a moment of it, counted from 8 o'clock; `start(minutes)`, `clock(id, clock)`;
- * `finish(id, at, fixes)`: null when nobody moved; `straight(seconds, speed)`: the places of a way to the north;
- * `walked()`: a finished walk of 500 seconds with 1.4 m each
- */
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const it = base
   .extend('date', '2026-11-02')
   .extend(
@@ -29,7 +27,8 @@ export const it = base
     return (await app.ask(activities.clock, { params: { id }, body })).item
   })
   .extend('finish', ({ app }) => async (id: string, end: string, fixes: Fixes): Promise<Activity | null> => {
-    return (await app.ask(activities.finish, { params: { id }, body: { at: end, fixes } })).item
+    const { item } = await app.ask(activities.going, {})
+    return finishWith(app, { id, at: end, startedAt: item?.startedAt ?? '' }, fixes)
   })
   .extend('walked', ({ at, straight, start, finish }) => async (): Promise<Activity> => {
     const { id } = await start()

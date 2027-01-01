@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji raised-eyebrow">
+<style>
+.raised-eyebrow { --loop: 1.433s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.raised-eyebrow-shade { stop-color: var(--emoji-yellow-50) }
+.raised-eyebrow-shade-2 { stop-color: var(--emoji-yellow-51) }
+.raised-eyebrow-shade-3 { stop-color: var(--emoji-yellow-11) }
+.raised-eyebrow-shade-4 { stop-color: var(--emoji-yellow-16) }
+.raised-eyebrow-shade-5 { stop-color: var(--emoji-orange-73) }
+.raised-eyebrow-base-normal { fill: url(#raised-eyebrow-light) }
+.raised-eyebrow-null-all { animation: raised-eyebrow-null-all-translate var(--time) cubic-bezier(.33,0,.67,1) }
+.raised-eyebrow-base-shadow { fill: var(--emoji-orange-74) }
+.raised-eyebrow-base-matte { fill: #000000 }
+.raised-eyebrow-mouth { fill: var(--emoji-brown-39); animation: raised-eyebrow-mouth-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.raised-eyebrow-null-face { animation: raised-eyebrow-null-face-translate var(--time) cubic-bezier(.33,0,0,1) }
+.raised-eyebrow-eye { fill: var(--emoji-brown-39); animation: raised-eyebrow-eye-shape var(--time) cubic-bezier(.33,0,.67,1) }
+.raised-eyebrow-eye-2 { fill: var(--emoji-yellow-52); animation: raised-eyebrow-eye-shape-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.raised-eyebrow-eye-3 { translate: 48.3px 50.3px; animation: raised-eyebrow-eye-rotate var(--time) cubic-bezier(.33,0,.67,1) }
+.raised-eyebrow-eye-4 { translate: 349.4px 480.8px; animation: raised-eyebrow-eye-scale var(--time) linear }
+.raised-eyebrow-eye-5 { fill: var(--emoji-brown-39); animation: raised-eyebrow-eye-shape-3 var(--time) cubic-bezier(.17,0,.83,1) }
+.raised-eyebrow-eye-6 { fill: var(--emoji-yellow-52); animation: raised-eyebrow-eye-shape-4 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.raised-eyebrow-eye-7 { translate: 48.3px 50.3px; animation: raised-eyebrow-eye-rotate-2 var(--time) cubic-bezier(.33,0,.67,1) }
+.raised-eyebrow-eye-8 { translate: 669.9px 480.8px; animation: raised-eyebrow-eye-scale-2 var(--time) linear }
+.raised-eyebrow-eyebrows { fill: none; stroke: var(--emoji-brown-39); stroke-width: 36; stroke-linecap: round; animation: raised-eyebrow-eyebrows-shape var(--time) cubic-bezier(1,0,.37,1) }
+.raised-eyebrow-eyebrows-2 { translate: 344px 332.9px }
+.raised-eyebrow-eyebrows-3 { fill: none; stroke: var(--emoji-brown-39); stroke-width: 36; stroke-linecap: round; animation: raised-eyebrow-eyebrows-shape-2 var(--time) cubic-bezier(1,0,.37,1) }
+.raised-eyebrow-eyebrows-4 { fill: none; stroke: var(--emoji-brown-39); stroke-width: 36; stroke-linecap: round; animation: raised-eyebrow-eyebrows-shape-3 var(--time) cubic-bezier(1,0,.37,1) }
+.raised-eyebrow-eyebrows-5 { fill: none; stroke: var(--emoji-brown-39); stroke-width: 36; stroke-linecap: round; animation: raised-eyebrow-eyebrows-shape-4 var(--time) cubic-bezier(.17,0,0,1) }
+.raised-eyebrow-eyebrows-6 { fill: none; stroke: var(--emoji-brown-39); stroke-width: 36; stroke-linecap: round; animation: raised-eyebrow-eyebrows-shape-5 var(--time) cubic-bezier(.17,0,0,1) }
+.raised-eyebrow-eyebrows-7 { fill: none; stroke: var(--emoji-brown-39); stroke-width: 36; stroke-linecap: round; animation: raised-eyebrow-eyebrows-shape-6 var(--time) cubic-bezier(.17,0,0,1) }
+@keyframes raised-eyebrow-null-all-translate {
+9.3%,55.81%,0%,32.56%,79.07%,100%{translate:512px 512px}
+18.6%,65.12%{translate:512px 520px}
+}
+@keyframes raised-eyebrow-mouth-shape {
+6.98%,53.49%,0%,32.56%,79.07%,100%{d:path("M208 64l-176 0c-17 0-32-14-32-32s15-32 32-32l176 0c18 0 32 15 32 32s-14 32-32 32Z")}
+16.28%,62.79%{d:path("M188 64l-136 0c-17 0-32-14-32-32s15-32 32-32l136 0c18 0 32 15 32 32s-14 32-32 32Z");animation-timing-function:cubic-bezier(1,0,.67,1)}
+}
+@keyframes raised-eyebrow-null-face-translate {
+9.3%,55.81%,0%,34.88%,86.05%,100%{translate:2px 0px}
+16.28%{translate:2px 34px;animation-timing-function:cubic-bezier(.67,0,.28,1)}
+62.79%{translate:2px 34px;animation-timing-function:cubic-bezier(.67,0,0,1)}
+}
+@keyframes raised-eyebrow-eye-shape {
+6.98%,0%,65.12%,100%{d:path("M64 151c34 0 64-28 64-75s-30-76-64-76l0 0c-33 0-64 29-64 76s31 75 64 75Z")}
+55.81%,16.28%{d:path("M64 147c34 0 55-46 55-93s-21-90-55-90l0 0c-33 0-58 45-58 92s25 91 58 91Z");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes raised-eyebrow-eye-shape-2 {
+6.98%,0%,65.12%,100%{d:path("M13-19l0 0c0 0 0 0 0 0-6-2-12-2-18 0-5 1-10 5-13 11-2 5-2 9-2 14 1 5 4 9 7 13 6 2 12 2 18 1 5-2 10-6 13-12 4-9 2-20-5-27Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+13.95%{d:path("M33-44l0 0c0 0 0 0 0 0-5-2-12-2-17-1-6 2-10 6-13 12-2 5-3 9-2 14 1 5 3 9 7 13 5 2 12 2 17 0 6-1 10-6 13-11 4-9 3-20-5-27Z")}
+55.81%,16.28%{d:path("M9-55l0 0c-11-1-21 8-22 19 0 0 0 1 0 1-2 11 5 22 16 25 0 0 1 0 1 0 11 0 21-8 22-20 0 0 0 0 0 0 2-11-5-22-16-25 0 0-1 0-1 0Z")}
+58.14%{d:path("M33-44l0 0c0 0 0 0 0 0-5-2-12-2-17-1-6 2-10 6-13 12-2 5-3 9-2 14 1 5 3 9 7 13 5 2 12 2 17 0 6-1 10-6 13-11 4-9 3-20-5-27Z");animation-timing-function:cubic-bezier(.17,.17,.29,1)}
+}
+@keyframes raised-eyebrow-eye-rotate {
+6.98%,0%,16.28%,65.12%,100%{rotate:0deg}
+13.95%{rotate:-29deg}
+55.81%{rotate:0deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+58.14%{rotate:-29deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes raised-eyebrow-eye-scale {
+13.95%,0%,20.93%,76.74%,100%{scale:1 1;animation-timing-function:cubic-bezier(.27,0,.61,1)}
+16.28%{scale:1 1.03}
+17.44%{scale:1 1.025}
+19.77%{scale:1 1.004}
+60.47%{scale:1 1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+65.12%{scale:1 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+72.09%{scale:1 1.01;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes raised-eyebrow-eye-shape-3 {
+6.98%,0%,65.12%,100%{d:path("M64 147c34 0 55-46 55-93s-21-90-55-90l0 0c-33 0-58 45-58 92s25 91 58 91Z")}
+55.81%,16.28%{d:path("M64 151c34 0 64-28 64-75s-30-76-64-76l0 0c-33 0-64 29-64 76s31 75 64 75Z");animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes raised-eyebrow-eye-shape-4 {
+6.98%,0%,65.12%,100%{d:path("M9-55l0 0c-11-1-21 8-22 19 0 0 0 1 0 1-2 11 5 22 16 25 0 0 1 0 1 0 11 0 21-8 22-20 0 0 0 0 0 0 2-11-5-22-16-25 0 0-1 0-1 0Z")}
+9.3%{d:path("M33-44l0 0c0 0 0 0 0 0-5-2-12-2-17-1-6 2-10 6-13 12-2 5-3 9-2 14 1 5 3 9 7 13 5 2 12 2 17 0 6-1 10-6 13-11 4-9 3-20-5-27Z");animation-timing-function:cubic-bezier(.17,.17,.29,1)}
+55.81%,16.28%{d:path("M13-19l0 0c0 0 0 0 0 0-6-2-12-2-18 0-5 1-10 5-13 11-2 5-2 9-2 14 1 5 4 9 7 13 6 2 12 2 18 1 5-2 10-6 13-12 4-9 2-20-5-27Z");animation-timing-function:cubic-bezier(.33,0,.83,.83)}
+62.79%{d:path("M33-44l0 0c0 0 0 0 0 0-5-2-12-2-17-1-6 2-10 6-13 12-2 5-3 9-2 14 1 5 3 9 7 13 5 2 12 2 17 0 6-1 10-6 13-11 4-9 3-20-5-27Z")}
+}
+@keyframes raised-eyebrow-eye-rotate-2 {
+6.98%,0%,16.28%,65.12%,100%{rotate:0deg;animation-timing-function:cubic-bezier(.17,0,.67,1)}
+9.3%{rotate:-29deg;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+55.81%{rotate:0deg}
+62.79%{rotate:-29deg}
+}
+@keyframes raised-eyebrow-eye-scale-2 {
+11.63%,0%,27.91%,69.77%,100%{scale:1 1;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+16.28%{scale:1 0.96;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+23.26%{scale:1 1.01;animation-timing-function:cubic-bezier(.17,0,.83,1)}
+62.79%{scale:1 1;animation-timing-function:cubic-bezier(.27,0,.61,1)}
+65.12%{scale:1 1.03}
+66.28%{scale:1 1.025}
+68.6%{scale:1 1.004}
+}
+@keyframes raised-eyebrow-eyebrows-shape {
+4.65%,0%,74.42%,100%{d:path("M90 161c0 0 35-71 114-34 36 17 78 32 108 2")}
+55.81%,25.58%{d:path("M100 51c0 0 26-82 82-56 44 21 65 39 88 60");animation-timing-function:cubic-bezier(.17,0,0,1)}
+67.44%{d:path("M90 165c0 0 35-71 114-34 36 17 78 32 108 2");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes raised-eyebrow-eyebrows-shape-2 {
+4.65%,0%,74.42%,100%{d:path("M90 161c0 0 35-71 114-34 36 17 78 32 108 2")}
+55.81%,25.58%{d:path("M100 51c0 0 32-78 87-49 42 22 56 33 83 53");animation-timing-function:cubic-bezier(.17,0,0,1)}
+67.44%{d:path("M90 165c0 0 35-71 114-34 36 17 78 32 108 2");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+}
+@keyframes raised-eyebrow-eyebrows-shape-3 {
+4.65%,0%,67.44%,74.42%,100%{d:path("M90 161c0 0 15-81 94-44 36 17 98 42 128 12")}
+55.81%,25.58%{d:path("M100 51c0 0 26-88 82-62 44 21 65 45 88 66");animation-timing-function:cubic-bezier(.17,0,0,1)}
+}
+@keyframes raised-eyebrow-eyebrows-shape-4 {
+6.98%,0%,72.09%,100%{d:path("M100 51c0 0 26-82 82-56 44 21 65 39 88 60")}
+18.6%{d:path("M90 165c0 0 35-71 114-34 36 17 78 32 108 2");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+53.49%,25.58%{d:path("M90 161c0 0 35-71 114-34 36 17 78 32 108 2");animation-timing-function:cubic-bezier(1,0,.63,1)}
+}
+@keyframes raised-eyebrow-eyebrows-shape-5 {
+6.98%,0%,72.09%,100%{d:path("M100 51c0 0 26-87 82-61 44 21 65 44 88 65")}
+18.6%{d:path("M90 165c0 0 27-62 107-35 38 13 85 33 115 3");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+53.49%,25.58%{d:path("M90 161c0 0 32-65 111-29 36 17 81 27 111-3");animation-timing-function:cubic-bezier(1,0,.63,1)}
+}
+@keyframes raised-eyebrow-eyebrows-shape-6 {
+6.98%,0%,72.09%,100%{d:path("M100 51c0 0 18-67 78-52 41 11 69 35 92 56")}
+18.6%{d:path("M90 165c0 0 23-79 101-43 36 17 91 41 121 11");animation-timing-function:cubic-bezier(.17,0,.83,1)}
+53.49%,25.58%{d:path("M90 161c0 0 26-75 105-39 36 17 87 37 117 7");animation-timing-function:cubic-bezier(1,0,.63,1)}
+}
+</style>
+<defs><radialGradient id="raised-eyebrow-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56.2"><stop offset="0.48" class="raised-eyebrow-shade"/><stop offset="0.691" class="raised-eyebrow-shade-2"/><stop offset="0.902" class="raised-eyebrow-shade-3"/><stop offset="0.966" class="raised-eyebrow-shade-4"/><stop offset="1" class="raised-eyebrow-shade-5"/></radialGradient><mask id="raised-eyebrow-window" maskUnits="userSpaceOnUse" x="-8192" y="-8192" width="17408" height="17408" style="mask-type: luminance"><rect x="-8192" y="-8192" width="17408" height="17408" fill="#ffffff"/><g class="raised-eyebrow-null-all"><g transform="matrix(8 0 0 8 0 0)"><g transform="matrix(1 0 0 1 -2 -3)"><path class="raised-eyebrow-base-matte" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g></mask></defs>
+<g class="raised-eyebrow-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="raised-eyebrow-base-normal" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g><g mask="url(#raised-eyebrow-window)"><g class="raised-eyebrow-null-all"><g transform="matrix(8 0 0 8 0 0)"><path class="raised-eyebrow-base-shadow" d="M0 56c-28 0-58-18-58-56s30-56 58-56c16 0 30 5 40 15 12 10 18 24 18 41s-6 31-18 41c-10 10-25 15-40 15Z"/></g></g></g><g class="raised-eyebrow-null-all"><g class="raised-eyebrow-null-face"><g transform="translate(-512 -512)"><g transform="matrix(1 0 0 1 391.8 701.8)"><path class="raised-eyebrow-mouth" d="M208 64l-176 0c-17 0-32-14-32-32s15-32 32-32l176 0c18 0 32 15 32 32s-14 32-32 32Z"/></g></g></g></g><g class="raised-eyebrow-null-all"><g class="raised-eyebrow-null-face"><g transform="translate(-512 -512)"><g class="raised-eyebrow-eye-4"><g transform="translate(-64.3 -75.6)"><path class="raised-eyebrow-eye" d="M64 151c34 0 64-28 64-75s-30-76-64-76l0 0c-33 0-64 29-64 76s31 75 64 75Z"/><g class="raised-eyebrow-eye-3"><path class="raised-eyebrow-eye-2" d="M13-19l0 0c0 0 0 0 0 0-6-2-12-2-18 0-5 1-10 5-13 11-2 5-2 9-2 14 1 5 4 9 7 13 6 2 12 2 18 1 5-2 10-6 13-12 4-9 2-20-5-27Z"/></g></g></g></g></g></g><g class="raised-eyebrow-null-all"><g class="raised-eyebrow-null-face"><g transform="translate(-512 -512)"><g class="raised-eyebrow-eye-8"><g transform="translate(-64.3 -75.6)"><path class="raised-eyebrow-eye-5" d="M64 147c34 0 55-46 55-93s-21-90-55-90l0 0c-33 0-58 45-58 92s25 91 58 91Z"/><g class="raised-eyebrow-eye-7"><path class="raised-eyebrow-eye-6" d="M9-55l0 0c-11-1-21 8-22 19 0 0 0 1 0 1-2 11 5 22 16 25 0 0 1 0 1 0 11 0 21-8 22-20 0 0 0 0 0 0 2-11-5-22-16-25 0 0-1 0-1 0Z"/></g></g></g></g></g></g><g class="raised-eyebrow-null-all"><g class="raised-eyebrow-null-face"><g transform="translate(-512 -512)"><g class="raised-eyebrow-eyebrows-2"><g transform="translate(-201.1 -125.7)"><path class="raised-eyebrow-eyebrows" d="M90 161c0 0 35-71 114-34 36 17 78 32 108 2"/></g></g></g></g></g><g class="raised-eyebrow-null-all"><g class="raised-eyebrow-null-face"><g transform="translate(-512 -512)"><g class="raised-eyebrow-eyebrows-2"><g transform="translate(-201.1 -125.7)"><path class="raised-eyebrow-eyebrows-3" d="M90 161c0 0 35-71 114-34 36 17 78 32 108 2"/></g></g></g></g></g><g class="raised-eyebrow-null-all"><g class="raised-eyebrow-null-face"><g transform="translate(-512 -512)"><g class="raised-eyebrow-eyebrows-2"><g transform="translate(-201.1 -125.7)"><path class="raised-eyebrow-eyebrows-4" d="M90 161c0 0 15-81 94-44 36 17 98 42 128 12"/></g></g></g></g></g><g class="raised-eyebrow-null-all"><g class="raised-eyebrow-null-face"><g transform="translate(-512 -512)"><g transform="matrix(-1 0 0 1 867.1 207.2)"><path class="raised-eyebrow-eyebrows-5" d="M100 51c0 0 26-82 82-56 44 21 65 39 88 60"/></g></g></g></g><g class="raised-eyebrow-null-all"><g class="raised-eyebrow-null-face"><g transform="translate(-512 -512)"><g transform="matrix(-1 0 0 1 867.1 207.2)"><path class="raised-eyebrow-eyebrows-6" d="M100 51c0 0 26-87 82-61 44 21 65 44 88 65"/></g></g></g></g><g class="raised-eyebrow-null-all"><g class="raised-eyebrow-null-face"><g transform="translate(-512 -512)"><g transform="matrix(-1 0 0 1 867.1 207.2)"><path class="raised-eyebrow-eyebrows-7" d="M100 51c0 0 18-67 78-52 41 11 69 35 92 56"/></g></g></g></g>
+</svg>

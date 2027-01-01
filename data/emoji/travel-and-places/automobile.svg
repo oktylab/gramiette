@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="emoji automobile">
+<style>
+.automobile { --loop: 2.267s; --time: calc(var(--loop) * var(--emoji-tempo)) }
+.automobile-car { fill: var(--emoji-red-68) }
+.automobile-car-2 { fill: var(--emoji-red-69) }
+.automobile-car-3 { fill: var(--emoji-grey) }
+.automobile-car-4 { fill: var(--emoji-grey-39) }
+.automobile-car-5 { fill: var(--emoji-blue-69) }
+.automobile-car-6 { fill: var(--emoji-blue-1) }
+.automobile-car-7 { fill: var(--emoji-red-23) }
+.automobile-car-8 { animation: automobile-car-translate var(--time) linear }
+.automobile-move-car { animation: automobile-move-car-translate var(--time) cubic-bezier(.33,0,.67,1) }
+.automobile-car-shown-2 { animation: automobile-car-shown var(--time) steps(1, end) }
+.automobile-wheels { fill: var(--emoji-grey-57) }
+.automobile-wheels-2 { fill: var(--emoji-grey-9) }
+.automobile-wheels-3 { translate: 237.1px 501.3px; animation: automobile-wheels-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.automobile-wheels-4 { translate: 802.5px 506.1px; animation: automobile-wheels-rotate var(--time) cubic-bezier(.17,.17,.83,.83) }
+.automobile-car-9 { animation: automobile-car-translate-2 var(--time) linear }
+.automobile-move-car-2 { animation: automobile-move-car-translate-2 var(--time) cubic-bezier(.17,0,.67,1) }
+.automobile-car-shown-4 { animation: automobile-car-shown-3 var(--time) steps(1, end) }
+.automobile-wheels-5 { translate: 237.1px 501.3px; animation: automobile-wheels-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+.automobile-wheels-6 { translate: 802.5px 506.1px; animation: automobile-wheels-rotate-2 var(--time) cubic-bezier(.17,.17,.83,.83) }
+@keyframes automobile-car-translate {
+0%,44.12%,52.94%,60.29%,70.59%,100%{translate:490.4px 264.5px}
+44.85%,52.21%,69.85%{translate:490.4px 265.1px}
+47.79%,49.26%,66.91%{translate:490.4px 271.9px}
+48.53%,66.18%{translate:490.4px 272.5px}
+53.68%,71.32%{translate:490.4px 264.7px}
+56.62%,74.26%{translate:490.4px 268.2px}
+57.35%{translate:490.4px 268.5px}
+58.09%{translate:490.4px 267.8px}
+59.56%{translate:490.4px 265px}
+61.03%{translate:490.4px 264.8px}
+61.76%{translate:490.4px 265.7px}
+64.71%{translate:490.4px 271.2px}
+65.44%{translate:490.4px 272.1px}
+75%,80.88%,89.71%,95.59%{translate:490.4px 268.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+77.94%,85.29%,91.18%{translate:490.4px 264.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+}
+@keyframes automobile-move-car-translate {
+0%,44.12%{translate:1527.8px 642.2px;animation-timing-function:cubic-bezier(.17,.17,.4,1)}
+67.65%{translate:495.8px 642.2px}
+83.82%{translate:527.8px 642.2px}
+100%{translate:507.8px 642.2px}
+}
+@keyframes automobile-car-shown {
+0%{opacity:0}
+44.12%,100%{opacity:1}
+}
+@keyframes automobile-wheels-rotate {
+0%,44.12%{rotate:0deg}
+100%{rotate:4320deg}
+}
+@keyframes automobile-car-translate-2 {
+0%,16.18%,41.18%{translate:490.4px 264.5px}
+0.74%,41.91%{translate:490.4px 264.8px}
+3.68%{translate:490.4px 268.3px}
+4.41%,13.24%,22.06%,30.88%{translate:490.4px 268.5px}
+5.15%,12.5%,22.79%,30.15%{translate:490.4px 267.9px}
+8.09%,9.56%,25.74%,27.21%{translate:490.4px 261.1px}
+8.82%,26.47%{translate:490.4px 260.5px}
+13.97%,20.59%,31.62%{translate:490.4px 268px}
+15.44%,17.65%,33.09%{translate:490.4px 265.1px}
+33.82%{translate:490.4px 264.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+36.76%{translate:490.4px 268.5px;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+44.12%,100%{translate:490.4px 267.5px}
+}
+@keyframes automobile-move-car-translate-2 {
+0%{translate:507.8px 642.2px}
+14.71%{translate:531.8px 642.2px;animation-timing-function:cubic-bezier(.91,0,.83,.83)}
+30.88%,100%{translate:-516.2px 642.2px}
+}
+@keyframes automobile-car-shown-3 {
+0%{opacity:1}
+44.12%,100%{opacity:0}
+}
+@keyframes automobile-wheels-rotate-2 {
+0%{rotate:4320deg}
+44.12%,100%{rotate:7200deg}
+}
+</style>
+<g class="automobile-car-shown-2"><g class="automobile-move-car"><g transform="translate(-490.4 -264.5)"><g class="automobile-car-8"><g transform="translate(-490.4 -264.5)"><path class="automobile-car" d="M149 398l-140 43c0 0-9-42 0-85 9-46 20-73 20-73s13-31 52-56c33-22 108-44 125-55 12-8 31-21 61-53s53-67 105-91 79-20 136-24 118-2 164 0 82 23 94 31 43 33 59 50 34 41 49 53 37 27 56 38 32 21 36 31l4 11-14 140-807 40Z"/><path class="automobile-car-2" d="M9 441c0 0 21-37 70-76 42-34 80-52 138-61 51-7 155-5 326-4s295 1 310 0 37-14 62-30 34 8 34 8l28 81c0 0 1 94-1 117-1 15-22 41-32 45s-200 8-256 8-534-2-582-5c-22-2-52-14-67-28-26-26-30-55-30-55Z"/><path class="automobile-car-3" d="M41 282c0 0 64-8 69-4 5 4-20 47-26 56-4 4-60 31-60 31l0-39 17-44Z"/><path class="automobile-car-4" d="M6 375l25-13c0 0 4-25 7-37 4-19 15-44 15-44l-24 2c0 0-8 14-15 44-8 33-8 48-8 48Z"/><path class="automobile-car-5" d="M239 235c1 17 21 17 75 17 44 0 483 4 494-1 5-2 12-11 21-24 13-19 19-28 18-35-3-14-74-104-119-131-31-18-97-18-152-19-50 0-145-2-190 28-68 43-150 142-147 165Z"/><path class="automobile-car-6" d="M298 218c3 4 73 3 138 3 66-1 128 3 130 0 1-2 4-142 2-144-2-2-20-1-41-1-37 1-89 6-123 25-57 32-113 108-106 117Z"/><path class="automobile-car-6" d="M607 79c0 1-1 143 0 143 4 3 182 1 183-1s21-21 21-26-61-78-102-103c-18-12-101-14-102-13Z"/><path class="automobile-car-7" d="M281 270c5 14 32 20 50 19 26-3 42-18 45-50 3-36-13-52-25-54-12-3-71 60-71 60s-4 14 1 25Z"/><path class="automobile-car" d="M318 263c20-2 34-20 40-35s12-36-3-42c-19-8-35 1-47 14-10 12-29 37-28 45s12 21 38 18Z"/><path class="automobile-car-3" d="M953 232c-3 3-43 36-43 41s46 71 46 71l11 7 5-86c0-1-19-33-19-33Z"/><path class="automobile-car-4" d="M977 371c0 0 4-60 3-92 0-36-10-62-10-62l-17 15c0 0 5 31 5 52s-2 60-2 60l21 27Z"/></g></g></g></g></g><g class="automobile-car-shown-2"><g class="automobile-move-car"><g transform="translate(-490.4 -264.5)"><g class="automobile-wheels-3"><g transform="translate(-113.2 -110.8)"><path class="automobile-wheels" d="M1 115c1 44 36 107 113 108s116-58 114-118c-3-62-50-105-119-103-64 2-109 52-108 113Z"/><path class="automobile-wheels-2" d="M55 111c0 23 19 57 60 57s61-29 60-60c-1-33-28-57-62-56s-59 27-58 59Z"/></g></g></g></g></g><g class="automobile-car-shown-2"><g class="automobile-move-car"><g transform="translate(-490.4 -264.5)"><g class="automobile-wheels-4"><g transform="translate(-112.8 -111)"><path class="automobile-wheels" d="M1 114c1 44 35 107 110 107s114-58 112-117c-2-61-49-104-116-102-63 2-107 51-106 112Z"/><path class="automobile-wheels-2" d="M51 110c1 24 20 57 61 57s61-29 60-60c-2-32-28-56-63-56s-58 27-58 59Z"/></g></g></g></g></g><g class="automobile-car-shown-4"><g class="automobile-move-car-2"><g transform="translate(-490.4 -264.5)"><g class="automobile-car-9"><g transform="translate(-490.4 -264.5)"><path class="automobile-car" d="M149 398l-140 43c0 0-9-42 0-85 9-46 20-73 20-73s13-31 52-56c33-22 108-44 125-55 12-8 31-21 61-53s53-67 105-91 79-20 136-24 118-2 164 0 82 23 94 31 43 33 59 50 34 41 49 53 37 27 56 38 32 21 36 31l4 11-14 140-807 40Z"/><path class="automobile-car-2" d="M9 441c0 0 21-37 70-76 42-34 80-52 138-61 51-7 155-5 326-4s295 1 310 0 37-14 62-30 34 8 34 8l28 81c0 0 1 94-1 117-1 15-22 41-32 45s-200 8-256 8-534-2-582-5c-22-2-52-14-67-28-26-26-30-55-30-55Z"/><path class="automobile-car-3" d="M41 282c0 0 64-8 69-4 5 4-20 47-26 56-4 4-60 31-60 31l0-39 17-44Z"/><path class="automobile-car-4" d="M6 375l25-13c0 0 4-25 7-37 4-19 15-44 15-44l-24 2c0 0-8 14-15 44-8 33-8 48-8 48Z"/><path class="automobile-car-5" d="M239 235c1 17 21 17 75 17 44 0 483 4 494-1 5-2 12-11 21-24 13-19 19-28 18-35-3-14-74-104-119-131-31-18-97-18-152-19-50 0-145-2-190 28-68 43-150 142-147 165Z"/><path class="automobile-car-6" d="M298 218c3 4 73 3 138 3 66-1 128 3 130 0 1-2 4-142 2-144-2-2-20-1-41-1-37 1-89 6-123 25-57 32-113 108-106 117Z"/><path class="automobile-car-6" d="M607 79c0 1-1 143 0 143 4 3 182 1 183-1s21-21 21-26-61-78-102-103c-18-12-101-14-102-13Z"/><path class="automobile-car-7" d="M281 270c5 14 32 20 50 19 26-3 42-18 45-50 3-36-13-52-25-54-12-3-71 60-71 60s-4 14 1 25Z"/><path class="automobile-car" d="M318 263c20-2 34-20 40-35s12-36-3-42c-19-8-35 1-47 14-10 12-29 37-28 45s12 21 38 18Z"/><path class="automobile-car-3" d="M953 232c-3 3-43 36-43 41s46 71 46 71l11 7 5-86c0-1-19-33-19-33Z"/><path class="automobile-car-4" d="M977 371c0 0 4-60 3-92 0-36-10-62-10-62l-17 15c0 0 5 31 5 52s-2 60-2 60l21 27Z"/></g></g></g></g></g><g class="automobile-car-shown-4"><g class="automobile-move-car-2"><g transform="translate(-490.4 -264.5)"><g class="automobile-wheels-5"><g transform="translate(-113.2 -110.8)"><path class="automobile-wheels" d="M1 115c1 44 36 107 113 108s116-58 114-118c-3-62-50-105-119-103-64 2-109 52-108 113Z"/><path class="automobile-wheels-2" d="M55 111c0 23 19 57 60 57s61-29 60-60c-1-33-28-57-62-56s-59 27-58 59Z"/></g></g></g></g></g><g class="automobile-car-shown-4"><g class="automobile-move-car-2"><g transform="translate(-490.4 -264.5)"><g class="automobile-wheels-6"><g transform="translate(-112.8 -111)"><path class="automobile-wheels" d="M1 114c1 44 35 107 110 107s114-58 112-117c-2-61-49-104-116-102-63 2-107 51-106 112Z"/><path class="automobile-wheels-2" d="M51 110c1 24 20 57 61 57s61-29 60-60c-2-32-28-56-63-56s-58 27-58 59Z"/></g></g></g></g></g>
+</svg>

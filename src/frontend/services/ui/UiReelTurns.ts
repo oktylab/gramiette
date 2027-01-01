@@ -1,0 +1,81 @@
+import { clamp } from '@/shared/utils/numbers'
+import { UI_REEL } from '@/frontend/config/ui/ui'
+import { reducedMotion } from '@/frontend/services/look/lookReducedMotion'
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+export class UiReelTurns {
+  private sign: string
+  private value: number
+  private readonly signs = new Map<number, string>()
+  private goal = 0
+  private at = 0
+  private frame = 0
+  private before = 0
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  constructor(sign: string, value: number) {
+    this.sign = sign
+    this.value = value
+    this.signs.set(0, sign)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  turn(box: HTMLElement, sign: string, value: number): void {
+    const way = value < this.value ? -1 : 1
+    this.value = value
+    if (sign !== this.sign) {
+      const { mostBehind } = UI_REEL
+      this.sign = sign
+      this.goal += way
+      this.signs.set(this.goal, sign)
+      this.at = reducedMotion() ? this.goal : clamp(this.at, this.goal - mostBehind, this.goal + mostBehind)
+    }
+    this.draw(box)
+    if (this.frame || this.at === this.goal) return
+    this.before = performance.now()
+    this.run(box)
+  }
+
+  readonly stop = (): void => {
+    cancelAnimationFrame(this.frame)
+    this.frame = 0
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private run(box: HTMLElement): void {
+    this.frame = requestAnimationFrame((now) => {
+      const gone = Math.min(UI_REEL.frameMs, now - this.before)
+      this.before = now
+      this.at += (this.goal - this.at) * (1 - Math.exp(-gone / UI_REEL.turnMs))
+      const isThere = Math.abs(this.goal - this.at) < UI_REEL.settled
+      if (isThere) this.settle()
+      this.draw(box)
+      this.frame = 0
+      if (!isThere) this.run(box)
+    })
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private settle(): void {
+    this.at = this.goal
+    this.signs.clear()
+    this.signs.set(this.goal, this.sign)
+  }
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private draw(box: HTMLElement): void {
+    const upper = Math.floor(this.at)
+    for (const [i, face] of [...box.children].entries()) {
+      if (!(face instanceof HTMLElement)) continue
+      const sign = this.signs.get(upper + i) ?? ''
+      if (face.textContent !== sign) face.textContent = sign
+      face.style.transform = `translateY(${((upper + i - this.at) * 100).toFixed(2)}%)`
+    }
+  }
+}
